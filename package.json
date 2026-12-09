@@ -1,0 +1,16 @@
+{
+  "name": "alpoge-rh-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "数学科の学部生向け：リーマン予想と Levent Alpöge の証明ガイド",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.3"
+  }
+}
