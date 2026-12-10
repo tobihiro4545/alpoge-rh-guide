@@ -1,4 +1,4 @@
-import type { ChapterNavItem, ChapterStatus } from '../types/content';
+import type { ChapterNavItem } from '../types/content';
 
 interface LeftTocSidebarProps {
   chapters: ChapterNavItem[];
@@ -10,12 +10,6 @@ interface LeftTocSidebarProps {
   onToggleCollapse: () => void;
   onCloseMobileDrawer: () => void;
 }
-
-const STATUS_LABELS: Record<ChapterStatus, string> = {
-  published: '公開済',
-  draft: '執筆中',
-  planned: '準備中'
-};
 
 export function LeftTocSidebar({
   chapters,
@@ -53,28 +47,44 @@ export function LeftTocSidebar({
         aria-label="全体の章構成と節目次"
       >
         <div className="toc-scroll">
-          <h2 className="toc-heading">全体の構成（全12章）</h2>
+          <div className="toc-header-row">
+            <h2 className="toc-heading">目次（全12章）</h2>
+            <div className="toc-legend" aria-label="公開状況の凡例">
+              <span className="toc-legend-item">
+                <span className="toc-dot published" aria-hidden="true" />
+                公開
+              </span>
+              <span className="toc-legend-item">
+                <span className="toc-dot draft" aria-hidden="true" />
+                執筆
+              </span>
+            </div>
+          </div>
 
           <ul className="toc-chapter-list">
             {chapters.map((chapter) => {
               const isActive = chapter.id === activeChapterId;
+              const numLabel = String(chapter.number).padStart(2, '0');
               return (
-                <li key={chapter.id}>
+                <li key={chapter.id} className="toc-chapter-item">
                   <button
                     type="button"
-                    className={`toc-chapter-btn${isActive ? ' is-active' : ''}`}
+                    className={`toc-chapter-btn is-${chapter.status}${isActive ? ' is-active' : ''}`}
+                    title={`第${chapter.number}章 ${chapter.title}`}
                     onClick={() => {
                       onSelectChapter(chapter.id);
                       onCloseMobileDrawer();
                     }}
                   >
-                    <div className="toc-chapter-top">
-                      <span className="toc-chapter-num">第{chapter.number}章</span>
-                      <span className={`toc-status-badge ${chapter.status}`}>
-                        {STATUS_LABELS[chapter.status]}
-                      </span>
-                    </div>
-                    <span className="toc-chapter-title">{chapter.title}</span>
+                    <span className="toc-chapter-num">{numLabel}</span>
+                    <span className="toc-chapter-title">{chapter.tocTitle}</span>
+                    {chapter.status !== 'planned' && (
+                      <span
+                        className={`toc-dot ${chapter.status}`}
+                        title={chapter.status === 'published' ? '公開済' : '執筆中'}
+                        aria-label={chapter.status === 'published' ? '公開済' : '執筆中'}
+                      />
+                    )}
                   </button>
 
                   {isActive && chapter.sections.length > 0 && (
@@ -85,10 +95,12 @@ export function LeftTocSidebar({
                           <li key={sec.id}>
                             <a
                               href={`#${sec.id}`}
+                              title={`§${sec.label} ${sec.title}`}
                               className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
                               onClick={onCloseMobileDrawer}
                             >
-                              {sec.label} {sec.title}
+                              <span className="toc-sec-num">{sec.label}</span>
+                              <span className="toc-sec-title">{sec.tocTitle}</span>
                             </a>
                           </li>
                         );

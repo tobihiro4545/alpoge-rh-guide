@@ -8,12 +8,14 @@ export interface SectionNavItem {
   id: string;
   label: string;
   title: string;
+  tocTitle: string;
 }
 
 export interface ChapterNavItem {
   number: number;
   id: string;
   title: string;
+  tocTitle: string;
   subtitle: string;
   status: ChapterStatus;
   sections: SectionNavItem[];
