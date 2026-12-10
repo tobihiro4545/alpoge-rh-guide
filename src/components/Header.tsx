@@ -1,4 +1,4 @@
-import type { ThemeMode } from '../types/content';
+import type { FontSizeScale, ThemeMode } from '../types/content';
 
 interface HeaderProps {
   siteTitle: string;
@@ -6,11 +6,20 @@ interface HeaderProps {
   sectionTitle?: string;
   progressPercent: number;
   theme: ThemeMode;
+  fontSize: FontSizeScale;
+  splitOpen: boolean;
   onToggleTheme: () => void;
-  onOpenHelp: () => void;
-  onOpenMobileDrawer: () => void;
+  onChangeFontSize: (size: FontSizeScale) => void;
+  onToggleSplit: () => void;
+  onOpenTocDrawer: () => void;
   onSelectHomeChapter: () => void;
 }
+
+const FONT_SIZE_OPTIONS: { value: FontSizeScale; label: string }[] = [
+  { value: 'sm', label: '小' },
+  { value: 'md', label: '標準' },
+  { value: 'lg', label: '大' }
+];
 
 export function Header({
   siteTitle,
@@ -18,9 +27,12 @@ export function Header({
   sectionTitle,
   progressPercent,
   theme,
+  fontSize,
+  splitOpen,
   onToggleTheme,
-  onOpenHelp,
-  onOpenMobileDrawer,
+  onChangeFontSize,
+  onToggleSplit,
+  onOpenTocDrawer,
   onSelectHomeChapter
 }: HeaderProps) {
   return (
@@ -28,8 +40,8 @@ export function Header({
       <div className="header-left">
         <button
           type="button"
-          className="header-icon-btn mobile-menu-btn"
-          onClick={onOpenMobileDrawer}
+          className="header-icon-btn"
+          onClick={onOpenTocDrawer}
           aria-label="目次を開く"
         >
           <span aria-hidden="true">☰</span>
@@ -64,6 +76,31 @@ export function Header({
           <span>{progressPercent}%</span>
         </div>
 
+        <div className="font-size-group" role="group" aria-label="文字サイズ切替">
+          {FONT_SIZE_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              className={`font-size-btn${fontSize === opt.value ? ' is-active' : ''}`}
+              onClick={() => onChangeFontSize(opt.value)}
+              aria-pressed={fontSize === opt.value}
+              title={`文字サイズ：${opt.label}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className={`header-icon-btn split-toggle-btn${splitOpen ? ' is-on' : ''}`}
+          onClick={onToggleSplit}
+          aria-pressed={splitOpen}
+          title="右ワークベンチ（図解・補足）の表示切替"
+        >
+          <span>{splitOpen ? '見開き ON' : '見開き OFF'}</span>
+        </button>
+
         <button
           type="button"
           className="header-icon-btn"
@@ -72,18 +109,7 @@ export function Header({
           title={theme === 'light' ? 'ダークモードへ切り替え' : 'ライトモードへ切り替え'}
         >
           <span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span>
-          <span>{theme === 'light' ? 'ダーク' : 'ライト'}</span>
-        </button>
-
-        <button
-          type="button"
-          className="header-icon-btn"
-          onClick={onOpenHelp}
-          aria-label="非公開フィードバックの使い方"
-          title="非公開フィードバックの使い方"
-        >
-          <span aria-hidden="true">?</span>
-          <span>コメントの使い方</span>
+          <span className="header-btn-text">{theme === 'light' ? 'ダーク' : 'ライト'}</span>
         </button>
       </div>
     </header>

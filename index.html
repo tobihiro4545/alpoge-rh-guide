@@ -12,8 +12,15 @@
             ? saved
             : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
+          var fs = localStorage.getItem('rh_guide_font_size');
+          if (fs === 'sm' || fs === 'md' || fs === 'lg') {
+            document.documentElement.setAttribute('data-font-size', fs);
+          } else {
+            document.documentElement.setAttribute('data-font-size', 'md');
+          }
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-font-size', 'md');
         }
       })();
     </script>

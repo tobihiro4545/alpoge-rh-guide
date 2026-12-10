@@ -14,7 +14,6 @@
   --border: #DEDAD0;
   --border-subtle: #EAE6DC;
   --proof-line: #C7C1B5;
-  --calc-bg: #F6F4EF;
   --badge-published-bg: #E5F3EC;
   --badge-published-text: #145A38;
   --badge-draft-bg: #FBF1DF;
@@ -26,6 +25,8 @@
   --point-s: #1E4E8C;
   --point-sym: #0F766E;
   --point-conj: #64748B;
+  --scrollbar-thumb: rgba(31, 36, 43, 0.18);
+  --scrollbar-thumb-hover: rgba(31, 36, 43, 0.38);
   --shadow-sm: 0 2px 8px rgba(31, 36, 43, 0.06);
   --shadow-lg: 0 12px 32px rgba(31, 36, 43, 0.14);
 }
@@ -45,7 +46,6 @@
   --border: #2D333B;
   --border-subtle: #252A32;
   --proof-line: #3C4450;
-  --calc-bg: #181B21;
   --badge-published-bg: #163326;
   --badge-published-text: #6EE7B7;
   --badge-draft-bg: #362A16;
@@ -57,18 +57,33 @@
   --point-s: #6EA8FE;
   --point-sym: #34D399;
   --point-conj: #94A3B8;
+  --scrollbar-thumb: rgba(230, 232, 236, 0.18);
+  --scrollbar-thumb-hover: rgba(230, 232, 236, 0.38);
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+:root,
+[data-font-size='md'] {
+  --font-size-body: 18px;
+  --font-size-wb: 15.5px;
+}
+
+[data-font-size='sm'] {
+  --font-size-body: 16.5px;
+  --font-size-wb: 14.5px;
+}
+
+[data-font-size='lg'] {
+  --font-size-body: 20px;
+  --font-size-wb: 17px;
 }
 
 :root {
   --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
   --font-mono: "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
   --header-height: 56px;
-  --toc-width: 240px;
   --prose-max-width: 700px;
-  --margin-col-width: 280px;
-  --column-gap: 40px;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -91,8 +106,8 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: var(--font-size-body);
+  line-height: 1.9;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -111,7 +126,46 @@ button {
   font-family: inherit;
 }
 
-/* KaTeX 微調整：行間を壊さず、長式は横スクロール可能にする */
+/* KaTeX 微調整：大きい本文サイズに合わせて視認性を上げる */
 .katex {
-  font-size: 1.03em;
+  font-size: 1.07em;
+}
+
+.math-display-scroll .katex {
+  font-size: 1.12em;
+}
+
+/* AGY2 風モダン・ミニマルなスクロールバー（矢印なし・透明トラック・細身丸ピル型） */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
 }

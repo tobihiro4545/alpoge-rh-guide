@@ -4,11 +4,9 @@ interface LeftTocSidebarProps {
   chapters: ChapterNavItem[];
   activeChapterId: string;
   activeSectionId: string;
-  collapsed: boolean;
-  mobileDrawerOpen: boolean;
+  open: boolean;
   onSelectChapter: (chapterId: string) => void;
-  onToggleCollapse: () => void;
-  onCloseMobileDrawer: () => void;
+  onClose: () => void;
 }
 
 const STATUS_LABELS: Record<ChapterStatus, string> = {
@@ -21,40 +19,32 @@ export function LeftTocSidebar({
   chapters,
   activeChapterId,
   activeSectionId,
-  collapsed,
-  mobileDrawerOpen,
+  open,
   onSelectChapter,
-  onToggleCollapse,
-  onCloseMobileDrawer
+  onClose
 }: LeftTocSidebarProps) {
   return (
     <>
-      {mobileDrawerOpen && (
-        <div
-          className="toc-drawer-backdrop"
-          onClick={onCloseMobileDrawer}
-          aria-hidden="true"
-        />
-      )}
-
-      {collapsed && !mobileDrawerOpen && (
-        <button
-          type="button"
-          className="toc-expand-tab"
-          onClick={onToggleCollapse}
-          aria-label="目次を開く"
-        >
-          ▶ 目次を開く
-        </button>
-      )}
+      {open && <div className="toc-drawer-backdrop" onClick={onClose} aria-hidden="true" />}
 
       <aside
-        className={`toc-sidebar${mobileDrawerOpen ? ' drawer-open' : ''}`}
+        className={`toc-drawer${open ? ' is-open' : ''}`}
         aria-label="全体の章構成と節目次"
+        aria-hidden={!open}
       >
-        <div className="toc-scroll">
+        <div className="toc-drawer-header">
           <h2 className="toc-heading">全体の構成（全12章）</h2>
+          <button
+            type="button"
+            className="toc-close-btn"
+            onClick={onClose}
+            aria-label="目次を閉じる"
+          >
+            ×
+          </button>
+        </div>
 
+        <div className="toc-scroll">
           <ul className="toc-chapter-list">
             {chapters.map((chapter) => {
               const isActive = chapter.id === activeChapterId;
@@ -65,7 +55,7 @@ export function LeftTocSidebar({
                     className={`toc-chapter-btn${isActive ? ' is-active' : ''}`}
                     onClick={() => {
                       onSelectChapter(chapter.id);
-                      onCloseMobileDrawer();
+                      onClose();
                     }}
                   >
                     <div className="toc-chapter-top">
@@ -86,7 +76,7 @@ export function LeftTocSidebar({
                             <a
                               href={`#${sec.id}`}
                               className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
-                              onClick={onCloseMobileDrawer}
+                              onClick={onClose}
                             >
                               {sec.label} {sec.title}
                             </a>
@@ -99,18 +89,6 @@ export function LeftTocSidebar({
               );
             })}
           </ul>
-        </div>
-
-        <div className="toc-footer">
-          <button
-            type="button"
-            className="toc-collapse-btn"
-            onClick={onToggleCollapse}
-            aria-label="目次を折りたたむ"
-          >
-            <span aria-hidden="true">◀</span>
-            <span>目次を折りたたむ</span>
-          </button>
         </div>
       </aside>
     </>
