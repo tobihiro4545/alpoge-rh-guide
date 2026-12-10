@@ -29,3 +29,4 @@
 | 第20章 | `ch20-lean-formal-verification.md` | 形式検証（Lean）と現代数学における「証明の意味」 | 未作成 |
 | 終章 | `ch21-beyond-riemann-hypothesis.md` | リーマン予想が解けた「その先」の数学 | 未作成 |
 | 巻末補遺A | `app-a-integral-interchange.md` | 広義リーマン積分における極限交換定理 | 未作成 |
+| 巻末補遺B | `app-b-lebesgue-and-standard-definitions.md` | ルベーグ積分と現代数学の標準的定義への架け橋 | 未作成 |

@@ -21,5 +21,6 @@
   { "id": "main-inequality", "kind": "chapter", "stem": "main-inequality-and-completion", "title": "「小ささと大きさ」の激突——主要不等式（M）と167年越しの証明完結" },
   { "id": "lean-verification", "kind": "chapter", "stem": "lean-formal-verification", "title": "形式検証（Lean）と現代数学における「証明の意味」" },
   { "id": "epilogue", "kind": "epilogue", "label": "終章", "stem": "beyond-riemann-hypothesis", "title": "リーマン予想が解けた「その先」の数学" },
-  { "id": "app-a", "kind": "appendix", "code": "A", "label": "巻末補遺A", "file": "app-a-integral-interchange.md", "exFile": "ex-app-a.md", "title": "広義リーマン積分における極限交換定理" }
+  { "id": "app-a", "kind": "appendix", "code": "A", "label": "巻末補遺A", "file": "app-a-integral-interchange.md", "exFile": "ex-app-a.md", "title": "広義リーマン積分における極限交換定理" },
+  { "id": "app-b", "kind": "appendix", "code": "B", "label": "巻末補遺B", "file": "app-b-lebesgue-and-standard-definitions.md", "exFile": "ex-app-b.md", "title": "ルベーグ積分と現代数学の標準的定義への架け橋" }
 ]
