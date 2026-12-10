@@ -73,20 +73,20 @@ export function integrateRecipLog(a: number, b: number): number {
   const lo = Math.max(2, a);
   if (b <= lo) return 0;
 
-  // 対数スケール変化が大きい低い区間でも高精度になるよう分割数を調整
-  const panels = Math.min(24, Math.max(4, Math.ceil(Math.log10(b / lo + 1) * 8)));
-  const h = (b - lo) / panels;
+  // u = log t による置換積分 ∫_{log lo}^{log b} (e^u / u) du（16区間 × 8点ガウス＝ルジャンドル求積）
+  const u0 = Math.log(lo);
+  const u1 = Math.log(b);
+  const panels = 16;
+  const h = (u1 - u0) / panels;
   let total = 0;
 
   for (let k = 0; k < panels; k += 1) {
-    const x0 = lo + k * h;
-    const x1 = x0 + h;
-    const mid = 0.5 * (x0 + x1);
+    const mid = u0 + (k + 0.5) * h;
     const half = 0.5 * h;
     let sum = 0;
     for (let j = 0; j < GL_NODES.length; j += 1) {
-      const t = mid + half * GL_NODES[j];
-      sum += GL_WEIGHTS[j] / Math.log(t);
+      const u = mid + half * GL_NODES[j];
+      sum += (GL_WEIGHTS[j] * Math.exp(u)) / u;
     }
     total += half * sum;
   }

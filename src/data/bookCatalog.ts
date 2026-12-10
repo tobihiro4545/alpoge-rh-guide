@@ -223,18 +223,37 @@ function extractRefSections(rawMd: string, prefix: 'roadmap' | 'notation' | 'bib
 }
 
 function buildRoadmapMarkdown(): string {
-  // outline.md の §1〜§4 + §6 を抽出し、§5（23章分の個別シラバス）は「各章ページで閲覧可能」案内に整理
+  // outline.md の管理ヘッダを除き、§1〜§4 + §6 を読みやすく整形（§4.1表の予定ファイル列も非表示化）
+  const idxSec1 = outlineRaw.indexOf('## 1. 基本方針と本の背骨');
   const idxSec5 = outlineRaw.indexOf('\n## 5. 各章の詳細シラバス');
   const idxSec6 = outlineRaw.indexOf('\n## 6. 論理依存と構成の自己チェック');
-  if (idxSec5 === -1 || idxSec6 === -1) return outlineRaw;
+  if (idxSec1 === -1 || idxSec5 === -1 || idxSec6 === -1) return outlineRaw;
 
-  const head = outlineRaw.slice(0, idxSec5).trimEnd();
+  let head = outlineRaw.slice(idxSec1, idxSec5).trimEnd();
+  // §4.1 の表から「予定ファイル」列を落とし、章名をそのままクリック可能な章リンクにする
+  head = head
+    .replace('| 部 | 章 | タイトル | 予定ファイル |\n| :--- | :--- | :--- | :--- |', '| 部 | 章 | タイトル |\n| :--- | :--- | :--- |')
+    .replace(
+      /^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|$/gm,
+      (_, part, ch, title, file) => {
+        const cleanFile = file.replace(/^chapters\//, '');
+        const matchEntry = (chaptersJson as RawChapterMeta[]).find((e) => {
+          if (e.kind === 'preface') return cleanFile === `ch00-${e.stem}.md`;
+          if (e.kind === 'epilogue') return cleanFile.endsWith(`-${e.stem}.md`);
+          if (e.kind === 'appendix') return cleanFile === e.file;
+          return cleanFile.endsWith(`-${e.stem}.md`);
+        });
+        const linkedCh = matchEntry ? `[${ch}](#ch-${matchEntry.id})` : ch;
+        return `| ${part} | ${linkedCh} | ${title} |`;
+      }
+    );
+
   const tail = outlineRaw.slice(idxSec6).trimStart();
   const bridge = [
     '',
     '## 5. 各章の詳細シラバスについて',
     '',
-    '第1章〜第20章・終章・巻末補遺A/Bの個別シラバスは、左目次からそれぞれの章を選択してご覧いただけます（執筆済みの章はそのまま本編が表示されます）。',
+    '序文・第1章〜第20章・終章・巻末補遺A/Bの個別シラバスや本編は、左目次または上の構成表・依存マップからそれぞれの章を選択してご覧いただけます。',
     '',
     '---',
     ''
@@ -271,13 +290,18 @@ function parseOutlineSyllabi(): {
       prereqs[id] = prereqMatch[1].trim();
     }
 
-    // 先頭の <a id="ch-..."></a> と ### 章見出し行・メタ行はページヘッダー側で表示するため取り除く
-    const cleaned = rawSlice
+    // 先頭の <a id="ch-..."></a> と ### 章見出し行・状態/ファイルメタ行はページヘッダー側で表示するため取り除く
+    let cleaned = rawSlice
       .replace(/^<a\s+id="ch-[a-z0-9-]+"><\/a>\r?\n/, '')
       .replace(/^###\s+.+\r?\n/, '')
-      .replace(/^\r?\n*-\s+\*\*状態\*\*:.+\r?\n(-\s+\*\*ファイル\*\*:.+\r?\n)?/, '')
+      .replace(/^(?:\r?\n)*-\s+(?:\*\*)?状態(?:\*\*)?:\s*.+\r?\n(?:-\s+(?:\*\*)?ファイル(?:\*\*)?:\s*.+\r?\n)?/, '')
       .replace(/####\s+前提とする前章の道具\r?\n[\s\S]*?(?=\r?\n####|$)/, '')
       .trim();
+
+    // 巻末補遺A・Bの「- **目的**：...」を見出し付きで読みやすく整形
+    cleaned = cleaned
+      .replace(/^- \*\*目的\*\*：(.+)$/m, '#### 目的と扱う内容\n$1')
+      .replace(/^  (\d+)\.\s+/gm, '$1. ');
 
     slices[id] = cleaned;
   }
@@ -403,7 +427,7 @@ function buildBookPages(): BookPageNavItem[] {
       groupKey: 'closing',
       groupLabel: '終章・補遺',
       groupTitle: 'その先の数学と資料',
-      title: '全体アウトライン・論理依存マップ（outline.md）',
+      title: '全体アウトライン・論理依存マップ',
       tocTitle: TOC_TITLES.roadmap,
       status: 'published',
       filePath: 'outline.md',
@@ -418,7 +442,7 @@ function buildBookPages(): BookPageNavItem[] {
       groupKey: 'closing',
       groupLabel: '終章・補遺',
       groupTitle: 'その先の数学と資料',
-      title: '数学記号と表記の統一規則（NOTATION.md）',
+      title: '数学記号と表記の統一規則',
       tocTitle: TOC_TITLES.notation,
       status: 'published',
       filePath: 'NOTATION.md',
@@ -433,7 +457,7 @@ function buildBookPages(): BookPageNavItem[] {
       groupKey: 'closing',
       groupLabel: '終章・補遺',
       groupTitle: 'その先の数学と資料',
-      title: '参考文献・一次資料・検証区分（bibliography.md）',
+      title: '参考文献・一次資料・検証区分',
       tocTitle: TOC_TITLES.bibliography,
       status: 'published',
       filePath: 'references/bibliography.md',
@@ -520,7 +544,9 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
   const fileNameOnly = cleanPath.split('/').pop() ?? cleanPath;
   const byFile = FILE_STEM_TO_PAGE_ID[fileNameOnly];
   if (byFile) {
-    return { kind: 'internal', pageId: byFile, anchorId: rawAnchor || undefined };
+    const defaultExAnchor =
+      fileNameOnly.startsWith('ex00') && !rawAnchor ? 'sec-0-4' : rawAnchor || undefined;
+    return { kind: 'internal', pageId: byFile, anchorId: defaultExAnchor };
   }
 
   // 未作成 chapters/chXX-...md や exercises/exXX.md をパターンから推測解決

@@ -28,7 +28,7 @@ export function InteractivePrimeBarcode() {
       <div className="complex-lab-head">
         <div>
           <h4 className="complex-lab-title">
-            対話型図解 0.1（fig-00-02）：素数砂漠と双子素数の分布バーコード
+            対話型図解 0.1：素数砂漠と双子素数の分布バーコード
           </h4>
           <p className="complex-lab-sub">
             連続する 200 個の整数区間 <MathInline tex={`[${stats.start},\\ ${stats.end}]`} />{' '}
@@ -122,7 +122,9 @@ export function InteractivePrimeBarcode() {
         <div className="complex-control-card">
           <div className="complex-slider-row">
             <label className="complex-slider-label" htmlFor="prime-window-start">
-              <span>区間の開始位置 a</span>
+              <span>
+                区間の開始位置 <MathInline tex="a" />
+              </span>
               <span className="complex-mono">{stats.start.toLocaleString('ja-JP')}</span>
             </label>
             <input
@@ -172,7 +174,9 @@ export function InteractivePrimeBarcode() {
                 </td>
               </tr>
               <tr>
-                <td>平均間隔 vs log(a+100)</td>
+                <td>
+                  平均間隔 vs <MathInline tex="\log(a+100)" />
+                </td>
                 <td className="complex-mono">
                   実測 {observedAvgGap} / 理論 {stats.meanGapTheoretical.toFixed(2)}
                 </td>

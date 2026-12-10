@@ -103,11 +103,12 @@ export function BookPageView({
       { kind: 'prereq', id: 'prereq-sec-0-1', anchorId: 'sec-0-1', items: PREFACE_PREREQUISITES['sec-0-1'] },
       { kind: 'note', id: 'mn-0-1', anchorId: 'mn-0-1', note: PREFACE_MARGIN_NOTES[0] },
       { kind: 'note', id: 'mn-0-2', anchorId: 'mn-0-2', note: PREFACE_MARGIN_NOTES[1] },
-      { kind: 'prereq', id: 'prereq-sec-0-2', anchorId: 'sec-0-2', items: PREFACE_PREREQUISITES['sec-0-2'] },
       { kind: 'note', id: 'mn-0-3', anchorId: 'mn-0-3', note: PREFACE_MARGIN_NOTES[2] },
+      { kind: 'prereq', id: 'prereq-sec-0-2', anchorId: 'sec-0-2', items: PREFACE_PREREQUISITES['sec-0-2'] },
       { kind: 'note', id: 'mn-0-4', anchorId: 'mn-0-4', note: PREFACE_MARGIN_NOTES[3] },
-      { kind: 'prereq', id: 'prereq-sec-0-3', anchorId: 'sec-0-3', items: PREFACE_PREREQUISITES['sec-0-3'] },
-      { kind: 'note', id: 'mn-0-5', anchorId: 'mn-0-5', note: PREFACE_MARGIN_NOTES[4] }
+      { kind: 'note', id: 'mn-0-5', anchorId: 'mn-0-5', note: PREFACE_MARGIN_NOTES[4] },
+      { kind: 'note', id: 'mn-0-6', anchorId: 'mn-0-6', note: PREFACE_MARGIN_NOTES[5] },
+      { kind: 'note', id: 'mn-0-7', anchorId: 'mn-0-7', note: PREFACE_MARGIN_NOTES[6] }
     ];
   }, [isPreface]);
 
@@ -203,15 +204,12 @@ export function BookPageView({
             </div>
           )}
 
-          {page.filePath && (
-            <div className="companion-card-section">
-              <h3 className="companion-card-title">本編執筆のステータス</h3>
-              <p className="companion-muted">
-                現在この章は <code>outline.md</code> の詳細シラバスを表示しています。本編原稿（
-                <code>{page.filePath}</code>）を執筆すると自動的に本編組版へ切り替わります。
-              </p>
-            </div>
-          )}
+          <div className="companion-card-section">
+            <h3 className="companion-card-title">執筆状況について</h3>
+            <p className="companion-muted">
+              この章は現在、構成案（シラバス）の段階です。本編の執筆が完了するとこのページに本文と演習問題が収録されます。
+            </p>
+          </div>
         </div>
       );
     }
@@ -220,12 +218,9 @@ export function BookPageView({
     return (
       <div className="companion-card">
         <div className="companion-card-section">
-          <h3 className="companion-card-title">資料ファイル案内</h3>
+          <h3 className="companion-card-title">この資料について</h3>
           <p className="companion-muted">
-            ソース：<code>{page.filePath}</code>
-          </p>
-          <p className="companion-muted">
-            本編・演習の用語や相互参照の正本としてそのまま読み込まれています。
+            本編・演習全体で共通して参照する基礎資料です。左目次や本文リンクからいつでも確認できます。
           </p>
         </div>
 
@@ -266,8 +261,7 @@ export function BookPageView({
           </h1>
           {page.status === 'syllabus' && (
             <p className="chapter-lead">
-              以下は <code>outline.md</code> §5 に基づく「{page.label}」の設計シラバスです（本編{' '}
-              <code>{page.filePath}</code> は未作成のため、執筆後にこの画面へ自動的に本編が反映されます）。
+              以下は「{page.label}」で扱う内容と証明の道筋を示すシラバス（構成計画）です。
             </p>
           )}
         </header>

@@ -1,5 +1,7 @@
+import { MathInline } from './Math';
+
 export function LogIntegralFigure() {
-  // chapters/figures/ch00-log-integral.svg と同一の曲線 y = 1/log t をテーマ変数対応で描画
+  // テーマ変数対応版の y = 1/log t グラフ
   return (
     <figure className="inline-figure-card" aria-label="関数 y = 1 / log t のグラフと積分区間">
       <svg
@@ -134,7 +136,7 @@ export function LogIntegralFigure() {
         </text>
       </svg>
       <figcaption className="inline-figure-caption">
-        図 0.1：関数 y = 1 / log t のグラフと「なぜ t = 2 から積分するのか」（chapters/figures/ch00-log-integral.svg を基に構成）
+        図 0.1：関数 <MathInline tex="y = \frac{1}{\log t}" /> のグラフと「なぜ <MathInline tex="t = 2" /> から積分するのか」
       </figcaption>
     </figure>
   );

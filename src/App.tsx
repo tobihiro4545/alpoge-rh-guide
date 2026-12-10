@@ -108,10 +108,12 @@ export function App() {
       recordReturn = false,
       targetDesc?: string
     ) => {
-      if (recordReturn && (pageId !== activePageId || anchorId)) {
+      if (recordReturn && (pageId !== activePageId || anchorId || window.scrollY > 120)) {
         const activeSec = activePage.sections.find((s) => s.id === activeSectionId);
         const fromLabel = activeSec
-          ? `${activePage.label} §${activeSec.label}`
+          ? /^[0-9]+\.[0-9]+$/.test(activeSec.label)
+            ? `${activePage.label} §${activeSec.label}`
+            : `${activePage.label} ${activeSec.label}`
           : activePage.label;
 
         setReturnLocation({
@@ -157,11 +159,16 @@ export function App() {
 
   const currentSectionTitle = sectionTitlesMap[activeSectionId];
 
+  const headerChapterLabel = useMemo(() => {
+    const plainTitle = activePage.title.replace(/\$([^$]+)\$/g, '$1');
+    return plainTitle.length <= 24 ? `${activePage.label} ${plainTitle}` : `${activePage.label} ${activePage.tocTitle}`;
+  }, [activePage]);
+
   return (
     <>
       <Header
         siteTitle={siteConfig.siteTitle}
-        chapterLabel={`${activePage.label} ${activePage.tocTitle}`}
+        chapterLabel={headerChapterLabel}
         sectionTitle={currentSectionTitle}
         theme={theme}
         fontSize={fontSize}

@@ -52,11 +52,16 @@ export function LeftTocSidebar({
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
+    const activeSec = container.querySelector('.toc-section-link.is-current') as HTMLElement | null;
+    if (activeSec) {
+      activeSec.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     const activeBtn = container.querySelector('.toc-chapter-btn.is-active') as HTMLElement | null;
     if (activeBtn) {
       activeBtn.scrollIntoView({ block: 'nearest' });
     }
-  }, [activePageId]);
+  }, [activePageId, activeSectionId]);
 
   return (
     <>
@@ -145,7 +150,13 @@ export function LeftTocSidebar({
                                     href={`#${sec.id}`}
                                     title={`${sec.label} ${sec.title}`}
                                     className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
-                                    onClick={onCloseMobileDrawer}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      onCloseMobileDrawer();
+                                      document
+                                        .getElementById(sec.id)
+                                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    }}
                                   >
                                     <span className="toc-sec-num">{sec.label}</span>
                                     <span className="toc-sec-title">{sec.tocTitle}</span>

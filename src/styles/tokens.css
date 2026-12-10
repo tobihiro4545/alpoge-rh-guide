@@ -105,6 +105,10 @@ html {
   scroll-padding-top: calc(var(--header-height) + 24px);
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
 body {
   margin: 0;
   padding: 0;

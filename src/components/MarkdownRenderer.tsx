@@ -396,7 +396,7 @@ export function MarkdownRenderer({
 
           case 'table':
             return (
-              <div key={idx} className="md-table-wrap">
+              <div key={idx} id={blk.id} className="md-table-wrap">
                 <table className="md-table">
                   <thead>
                     <tr>

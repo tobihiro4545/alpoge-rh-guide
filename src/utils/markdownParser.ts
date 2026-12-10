@@ -45,7 +45,7 @@ export type MarkdownBlock =
     }
   | { type: 'svgFigure'; figureKey: 'ch00-log-integral'; alt: string }
   | { type: 'blockquote'; blocks: MarkdownBlock[] }
-  | { type: 'table'; headers: InlineToken[][]; rows: InlineToken[][][] }
+  | { type: 'table'; id?: string; headers: InlineToken[][]; rows: InlineToken[][][] }
   | { type: 'list'; ordered: boolean; items: ListItemAst[] }
   | { type: 'codeBlock'; lang: string; code: string }
   | { type: 'dagMap'; nodes: DagNode[] }
@@ -644,8 +644,9 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         rows.push(splitTableCells(lines[i]).map((cell) => parseInlineTokens(cell)));
         i += 1;
       }
+      const tableId = pendingAnchor;
       pendingAnchor = undefined;
-      rawBlocks.push({ type: 'table', headers, rows });
+      rawBlocks.push({ type: 'table', id: tableId, headers, rows });
       continue;
     }
 
