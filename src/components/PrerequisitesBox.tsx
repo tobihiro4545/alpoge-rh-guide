@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import type { PrerequisiteItem } from '../types/content';
+import { MathInline } from './Math';
+
+interface PrerequisitesBoxProps {
+  items: PrerequisiteItem[];
+  onExpandChange?: () => void;
+}
+
+export function PrerequisitesBox({ items, onExpandChange }: PrerequisitesBoxProps) {
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+
+  if (items.length === 0) return null;
+
+  const toggleItem = (id: string) => {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    if (onExpandChange) {
+      window.setTimeout(onExpandChange, 20);
+    }
+  };
+
+  return (
+    <div className="prereq-card" role="region" aria-label="必要な前提知識">
+      <div className="prereq-card-header">
+        <h3 className="prereq-card-title">必要な前提知識</h3>
+        <span className="prereq-card-hint">クリックで展開</span>
+      </div>
+      <ul className="prereq-list">
+        {items.map((item) => {
+          const isOpen = Boolean(openIds[item.id]);
+          return (
+            <li key={item.id} className="prereq-item">
+              <button
+                type="button"
+                className="prereq-item-btn"
+                aria-expanded={isOpen}
+                onClick={() => toggleItem(item.id)}
+              >
+                <span className="prereq-item-name">{item.title}</span>
+                <span className="prereq-item-toggle" aria-hidden="true">
+                  {isOpen ? '−' : '+'}
+                </span>
+              </button>
+              {isOpen && (
+                <div className="prereq-item-body">
+                  {item.formulaTex && (
+                    <div className="prereq-formula-wrap">
+                      <MathInline tex={item.formulaTex} />
+                    </div>
+                  )}
+                  {item.detailParagraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

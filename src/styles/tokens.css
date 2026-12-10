@@ -1,0 +1,117 @@
+:root,
+[data-theme='light'] {
+  /* デザイン仕様書 §2 ライトモード（生成り基調） */
+  --bg-main: #FAF9F6;
+  --bg-sub: #F3F1EC;
+  --bg-elevated: #FFFFFF;
+  --bg-accent-soft: #EBF2FA;
+  --bg-note-warm: #F9F4E8;
+  --text-main: #1F242B;
+  --text-sub: #57606A;
+  --accent: #1E4E8C;
+  --accent-hover: #163B6B;
+  --accent-border: #2B5E9E;
+  --border: #DEDAD0;
+  --border-subtle: #EAE6DC;
+  --proof-line: #C7C1B5;
+  --calc-bg: #F6F4EF;
+  --badge-published-bg: #E5F3EC;
+  --badge-published-text: #145A38;
+  --badge-draft-bg: #FBF1DF;
+  --badge-draft-text: #8A530B;
+  --badge-planned-bg: #ECEAE4;
+  --badge-planned-text: #5E6670;
+  --critical-strip-fill: rgba(30, 78, 140, 0.11);
+  --critical-line-stroke: #B45309;
+  --point-s: #1E4E8C;
+  --point-sym: #0F766E;
+  --point-conj: #64748B;
+  --shadow-sm: 0 2px 8px rgba(31, 36, 43, 0.06);
+  --shadow-lg: 0 12px 32px rgba(31, 36, 43, 0.14);
+}
+
+[data-theme='dark'] {
+  /* デザイン仕様書 §2 ダークモード（ダークスレート基調） */
+  --bg-main: #14171C;
+  --bg-sub: #1C2026;
+  --bg-elevated: #222730;
+  --bg-accent-soft: #1B293D;
+  --bg-note-warm: #232018;
+  --text-main: #E6E8EC;
+  --text-sub: #9BA3AE;
+  --accent: #6EA8FE;
+  --accent-hover: #8FC0FF;
+  --accent-border: #6EA8FE;
+  --border: #2D333B;
+  --border-subtle: #252A32;
+  --proof-line: #3C4450;
+  --calc-bg: #181B21;
+  --badge-published-bg: #163326;
+  --badge-published-text: #6EE7B7;
+  --badge-draft-bg: #362A16;
+  --badge-draft-text: #FCD34D;
+  --badge-planned-bg: #232830;
+  --badge-planned-text: #9BA3AE;
+  --critical-strip-fill: rgba(110, 168, 254, 0.14);
+  --critical-line-stroke: #F59E0B;
+  --point-s: #6EA8FE;
+  --point-sym: #34D399;
+  --point-conj: #94A3B8;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+:root {
+  --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+  --header-height: 56px;
+  --toc-width: 240px;
+  --prose-max-width: 700px;
+  --margin-col-width: 280px;
+  --column-gap: 40px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* KaTeX 微調整：行間を壊さず、長式は横スクロール可能にする */
+.katex {
+  font-size: 1.03em;
+}

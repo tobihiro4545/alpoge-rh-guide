@@ -1,0 +1,287 @@
+/* 章・節見出し */
+.chapter-header {
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.chapter-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.38;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.chapter-lead {
+  color: var(--text-sub);
+  font-size: 15.5px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.section-heading {
+  margin: 46px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 1.32rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.section-heading-num {
+  color: var(--accent);
+  margin-right: 10px;
+}
+
+/* コメントボタンを伴うラッパー */
+.commentable-block {
+  position: relative;
+}
+
+.block-comment-trigger {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  opacity: 0.25;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-sub);
+  font-size: 11.5px;
+  padding: 2px 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  z-index: 2;
+}
+
+.commentable-block:hover .block-comment-trigger,
+.block-comment-trigger:focus-visible {
+  opacity: 1;
+}
+
+.block-comment-trigger:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 通常の本文段落 */
+.prose-block {
+  padding: 2px 34px 2px 0;
+  margin: 0 0 16px;
+}
+
+.prose-block p {
+  margin: 0;
+}
+
+/* 本文中の注釈マーカー */
+.margin-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 3px;
+  padding: 0 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+/* 定義（Definition）ブロック：仕様書 §4.C */
+.math-card {
+  margin: 22px 0;
+  padding: 16px 42px 16px 20px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background-color: var(--bg-sub);
+}
+
+.math-card.is-definition {
+  border-left: 3.5px solid var(--text-sub);
+}
+
+.math-card.is-theorem,
+.math-card.is-lemma {
+  border-left: 4px solid var(--accent);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.math-card-label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.math-card.is-definition .math-card-label {
+  color: var(--text-main);
+}
+
+.math-card.is-theorem .math-card-label,
+.math-card.is-lemma .math-card-label {
+  color: var(--accent);
+}
+
+.math-card-body p {
+  margin: 0 0 10px;
+}
+
+.math-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 証明（Proof）ブロック：左細縦線＋末尾右寄せ □ */
+.proof-block {
+  margin: 18px 0 26px;
+  padding: 4px 36px 4px 18px;
+  border-left: 2px solid var(--proof-line);
+}
+
+.proof-title {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-right: 8px;
+}
+
+.proof-body p {
+  margin: 0 0 12px;
+}
+
+.proof-qed-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.proof-qed {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-sub);
+  user-select: none;
+}
+
+/* 詳細計算アコーディオン（仕様書 §4.C） */
+.calc-accordion {
+  margin: 18px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--calc-bg);
+  overflow: hidden;
+}
+
+.calc-accordion-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+
+.calc-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.calc-accordion-summary:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+.calc-accordion-chevron {
+  font-size: 12px;
+  color: var(--text-sub);
+  transition: transform 0.18s ease;
+}
+
+.calc-accordion[open] .calc-accordion-chevron {
+  transform: rotate(90deg);
+}
+
+.calc-accordion-body {
+  padding: 6px 18px 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14.5px;
+}
+
+.calc-accordion-body p {
+  margin: 10px 0;
+}
+
+/* ディスプレイ数式（上下余白1.25rem以上・横スクロール・右端式番号） */
+.math-display-row {
+  margin: 1.35rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.math-display-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  text-align: center;
+}
+
+.math-display-scroll .katex-display {
+  margin: 0;
+}
+
+.math-eq-number {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  white-space: nowrap;
+  padding-left: 6px;
+}
+
+/* 注目・道標ボックス */
+.call-out-note {
+  margin: 22px 0;
+  padding: 14px 40px 14px 18px;
+  border-left: 3.5px solid #B45309;
+  background-color: var(--bg-note-warm);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 14.5px;
+}
+
+.call-out-note-title {
+  font-weight: 700;
+  color: #9A5012;
+  margin-bottom: 6px;
+}
+
+[data-theme='dark'] .call-out-note-title {
+  color: #FBBF24;
+}
+
+@media (max-width: 899px) {
+  .block-comment-trigger {
+    opacity: 0.72;
+  }
+
+  .prose-block {
+    padding-right: 28px;
+  }
+}
