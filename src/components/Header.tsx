@@ -4,7 +4,6 @@ interface HeaderProps {
   siteTitle: string;
   chapterLabel: string;
   sectionTitle?: string;
-  progressPercent: number;
   theme: ThemeMode;
   fontSize: FontSizeScale;
   onToggleTheme: () => void;
@@ -23,7 +22,6 @@ export function Header({
   siteTitle,
   chapterLabel,
   sectionTitle,
-  progressPercent,
   theme,
   fontSize,
   onToggleTheme,
@@ -65,13 +63,6 @@ export function Header({
       </div>
 
       <div className="header-right">
-        <div className="reading-progress" title="現在の章の読了進捗">
-          <div className="reading-progress-track" aria-hidden="true">
-            <div className="reading-progress-fill" style={{ width: `${progressPercent}%` }} />
-          </div>
-          <span>{progressPercent}%</span>
-        </div>
-
         <div className="font-size-group" role="group" aria-label="文字サイズ切替">
           {FONT_SIZE_OPTIONS.map((opt) => (
             <button

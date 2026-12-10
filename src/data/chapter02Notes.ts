@@ -9,32 +9,37 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
     {
       id: 'pre-2-1-dirichlet',
       title: 'ゼータ関数のディリクレ級数とオイラー積',
-      summary: '1 < Re(s) での絶対収束と素数積',
+      summary: 'Re(s) > 1 での絶対収束と素数積',
       formulaTex:
-        '\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\in\\mathcal{P}} \\left(1 - p^{-s}\\right)^{-1} \\qquad (1 < \\operatorname{Re}(s))',
+        '\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\in\\mathcal{P}} \\left(1 - p^{-s}\\right)^{-1} \\qquad (\\operatorname{Re}(s) > 1)',
       detailParagraphs: [
         [
           t('実部が '),
           m('1'),
           t(' より真に大きい半平面 '),
-          m('1 < \\operatorname{Re}(s)'),
+          m('\\operatorname{Re}(s) > 1'),
           t(' では級数が広義一様絶対収束するため、項の並べ替えや正則な微分・積分が自由に許されます。')
         ],
         [
           t('この収束域では各素数因子 '),
           m('(1 - p^{-s})^{-1}'),
           t(' がゼロにならないため、'),
-          m('1 < \\operatorname{Re}(s)'),
+          m('\\operatorname{Re}(s) > 1'),
           t(' にゼータ関数の零点は一切存在しません。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch01',
+        anchorId: 'sec-1-2',
+        label: '第1章 §1.2 オイラー積の解説ページへ'
+      }
     },
     {
       id: 'pre-2-1-gamma',
       title: 'ガンマ関数の積分定義と極の位置',
       summary: '階乗の解析延長と 0 以下の整数極',
       formulaTex:
-        '\\Gamma(z) = \\int_0^{\\infty} e^{-t} t^{z-1}\\,dt \\qquad (0 < \\operatorname{Re}(z))',
+        '\\Gamma(z) = \\int_0^{\\infty} e^{-t} t^{z-1}\\,dt \\qquad (\\operatorname{Re}(z) > 0)',
       detailParagraphs: [
         [
           t('部分積分による漸化式 '),
@@ -50,7 +55,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('\\Gamma(z) \\neq 0'),
           t(' が成り立ちます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'def-2-1',
+        label: '本章 §2.1 定義 2.1（ガンマ因子）へ'
+      }
     },
     {
       id: 'pre-2-1-tonelli',
@@ -64,7 +74,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('e^{-\\pi n^2 u}'),
           t(' を含むため、絶対値和の積分が有限であることが容易に確かめられ、和と積分の交換が正当化されます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'calc-2-2',
+        label: '本章 §2.2 詳細計算（順序交換の正当化）へ'
+      }
     }
   ],
   'sec-2-2': [
@@ -91,7 +106,11 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('t^{-1/2} e^{-\\pi y^2 / t}'),
           t(' となります。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch04',
+        label: '第4章（フーリエ・メリン変換）へ'
+      }
     },
     {
       id: 'pre-2-2-poisson',
@@ -113,7 +132,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('x = 0'),
           t(' を代入することで得られます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'proof-2-1',
+        label: '本章 §2.2 補題 2.1 の証明へ'
+      }
     }
   ],
   'sec-2-3': [
@@ -122,7 +146,7 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
       title: 'テータ関数の反転公式（補題 2.1）',
       summary: '前節で証明した基本対称性',
       formulaTex:
-        '\\theta\\!\\left(\\frac{1}{u}\\right) = \\sqrt{u}\\,\\theta(u) \\qquad (0 < u)',
+        '\\theta\\!\\left(\\frac{1}{u}\\right) = \\sqrt{u}\\,\\theta(u) \\qquad (u > 0)',
       detailParagraphs: [
         [
           t('区間 '),
@@ -133,7 +157,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('[1, \\infty)'),
           t(' へ折り返す際に、この反転公式が積分の核を再利用可能な形へ整えます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'lem-2-1',
+        label: '本章 §2.2 補題 2.1（反転公式）へ'
+      }
     },
     {
       id: 'pre-2-3-uniform',
@@ -151,7 +180,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('F(s)'),
           t(' は複素平面全体で正則な整関数になります。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'proof-2-3',
+        label: '本章 §2.4 定理 2.1 の証明へ'
+      }
     }
   ],
   'sec-2-4': [
@@ -162,12 +196,17 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
       detailParagraphs: [
         [
           t('式 (2.6) の右辺が複素平面全体で整関数であり、かつ半平面 '),
-          m('1 < \\operatorname{Re}(s)'),
+          m('\\operatorname{Re}(s) > 1'),
           t(' 上で完備化ゼータ関数 '),
           m('\\xi(s)'),
           t(' と一致するため、右辺こそが全平面への唯一の解析接続を与えます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'lem-2-2',
+        label: '本章 §2.3 補題 2.2（対称積分表示）へ'
+      }
     },
     {
       id: 'pre-2-4-gamma-pole',
@@ -189,24 +228,34 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('\\zeta(s) = 0'),
           t(' となります。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'thm-2-1',
+        label: '本章 §2.4 定理 2.1（自明零点）へ'
+      }
     }
   ],
   'sec-2-5': [
     {
       id: 'pre-2-5-euler-nonvanishing',
       title: 'オイラー積による無零点域',
-      summary: '1 < Re(s) には零点が存在しない',
+      summary: 'Re(s) > 1 には零点が存在しない',
       detailParagraphs: [
         [
-          m('1 < \\operatorname{Re}(s)'),
+          m('\\operatorname{Re}(s) > 1'),
           t(' ではゼータ関数が収束する無限積 '),
           m('\\prod_{p\\in\\mathcal{P}} (1 - p^{-s})^{-1}'),
           t(' で書けるため、どの因子もゼロにならず '),
           m('\\zeta(s) \\neq 0'),
           t(' が確定します。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch01',
+        anchorId: 'sec-1-2',
+        label: '第1章 §1.2 オイラー積の解説ページへ'
+      }
     },
     {
       id: 'pre-2-5-schwarz',
@@ -225,7 +274,12 @@ export const CHAPTER02_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
           m('4'),
           t(' つ組の対称性が生じます。')
         ]
-      ]
+      ],
+      sourceRef: {
+        chapterId: 'ch02',
+        anchorId: 'fig-2-1',
+        label: '本章 §2.5 図 2.1（4つ組対称性）へ'
+      }
     }
   ]
 };

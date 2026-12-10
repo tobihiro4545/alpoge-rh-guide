@@ -1,14 +1,19 @@
 import { useState } from 'react';
-import type { PrerequisiteItem } from '../types/content';
+import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
 import { MathInline } from './Math';
 import { RichText } from './MathBlocks';
 
 interface PrerequisitesBoxProps {
   items: PrerequisiteItem[];
+  onNavigateSource?: (ref: PrerequisiteSourceRef) => void;
   onExpandChange?: () => void;
 }
 
-export function PrerequisitesBox({ items, onExpandChange }: PrerequisitesBoxProps) {
+export function PrerequisitesBox({
+  items,
+  onNavigateSource,
+  onExpandChange
+}: PrerequisitesBoxProps) {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
   if (items.length === 0) return null;
@@ -54,6 +59,16 @@ export function PrerequisitesBox({ items, onExpandChange }: PrerequisitesBoxProp
                       <RichText segments={segs} />
                     </p>
                   ))}
+                  {onNavigateSource && (
+                    <button
+                      type="button"
+                      className="prereq-source-link"
+                      onClick={() => onNavigateSource(item.sourceRef)}
+                    >
+                      <span>{item.sourceRef.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  )}
                 </div>
               )}
             </li>

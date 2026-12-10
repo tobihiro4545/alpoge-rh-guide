@@ -4,6 +4,8 @@ export type FontSizeScale = 'sm' | 'md' | 'lg';
 
 export type ChapterStatus = 'published' | 'draft' | 'planned';
 
+export type PartRoman = 'I' | 'II' | 'III' | 'IV' | 'V';
+
 export interface SectionNavItem {
   id: string;
   label: string;
@@ -14,6 +16,8 @@ export interface SectionNavItem {
 export interface ChapterNavItem {
   number: number;
   id: string;
+  partNumber: PartRoman;
+  partTitle: string;
   title: string;
   tocTitle: string;
   subtitle: string;
@@ -26,12 +30,19 @@ export type RichSegment =
   | { type: 'math'; tex: string }
   | { type: 'strong'; value: string };
 
+export interface PrerequisiteSourceRef {
+  chapterId: string;
+  anchorId?: string;
+  label: string;
+}
+
 export interface PrerequisiteItem {
   id: string;
   title: string;
   summary: string;
   formulaTex?: string;
   detailParagraphs: RichSegment[][];
+  sourceRef: PrerequisiteSourceRef;
 }
 
 export interface MarginNoteItem {

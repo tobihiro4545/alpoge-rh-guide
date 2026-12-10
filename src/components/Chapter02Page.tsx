@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, type RefObject } from 'react';
 import { CHAPTER02_MARGIN_NOTES, CHAPTER02_PREREQUISITES } from '../data/chapter02Notes';
 import { useMarginNotesLayout, type MarginSlotDescriptor } from '../hooks/useMarginNotesLayout';
-import type { MarginNoteItem, PrerequisiteItem } from '../types/content';
+import type { MarginNoteItem, PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
 import { InteractiveComplexPlane } from './InteractiveComplexPlane';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
@@ -16,13 +16,14 @@ import { PrerequisitesBox } from './PrerequisitesBox';
 
 interface Chapter02PageProps {
   proseRef: RefObject<HTMLElement>;
+  onNavigateSource: (ref: PrerequisiteSourceRef) => void;
 }
 
 type MarginSlot =
   | { kind: 'prereq'; id: string; anchorId: string; items: PrerequisiteItem[] }
   | { kind: 'note'; id: string; anchorId: string; note: MarginNoteItem };
 
-export function Chapter02Page({ proseRef }: Chapter02PageProps) {
+export function Chapter02Page({ proseRef, onNavigateSource }: Chapter02PageProps) {
   const marginRef = useRef<HTMLDivElement>(null);
 
   const marginSlots = useMemo<MarginSlot[]>(
@@ -114,14 +115,14 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
   return (
     <div className="tufte-grid">
-      {/* 中央カラム：証明本文（最大幅 700px） */}
+      {/* 中央カラム：証明本文（最大幅 840px） */}
       <article ref={proseRef} className="prose-column" aria-label="第2章 本文">
         <header className="chapter-header">
           <p className="chapter-eyebrow">第 2 章（公開サンプル）</p>
           <h1 className="chapter-title">リーマンの関数等式と完備化ゼータ関数</h1>
           <p className="chapter-lead">
             第1章ではディリクレ級数 <MathInline tex="\zeta(s) = \sum_{n=1}^{\infty} n^{-s}" /> が半平面{' '}
-            <MathInline tex="1 < \operatorname{Re}(s)" /> で定義され、素数の積と結ばれることを見た。本章では、ガンマ関数とヤコビのテータ関数を橋渡しにすることで、
+            <MathInline tex="\operatorname{Re}(s) > 1" /> で定義され、素数の積と結ばれることを見た。本章では、ガンマ関数とヤコビのテータ関数を橋渡しにすることで、
             <MathInline tex="s = 1" /> の壁を越えて複素平面全域へ解析接続し、直線{' '}
             <MathInline tex="\operatorname{Re}(s) = \frac{1}{2}" /> を鏡とする美しい関数等式{' '}
             <MathInline tex="\xi(s) = \xi(1 - s)" /> を一行ずつ完全に証明する。
@@ -136,13 +137,16 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           </h2>
 
           <div className="inline-margin-only">
-            <PrerequisitesBox items={CHAPTER02_PREREQUISITES['sec-2-1']} />
+            <PrerequisitesBox
+              items={CHAPTER02_PREREQUISITES['sec-2-1']}
+              onNavigateSource={onNavigateSource}
+            />
           </div>
 
           <ProseBlock id="blk-2-1-intro">
             <p>
               ディリクレ級数 <MathInline tex="\sum_{n=1}^{\infty} n^{-s}" /> は{' '}
-              <MathInline tex="1 < \operatorname{Re}(s)" /> の範囲でしか収束しない。したがって、素数分布の秘密が眠っている帯状の領域{' '}
+              <MathInline tex="\operatorname{Re}(s) > 1" /> の範囲でしか収束しない。したがって、素数分布の秘密が眠っている帯状の領域{' '}
               <MathInline tex="0 < \operatorname{Re}(s) < 1" />（臨界帯）へ踏み込むには、級数の形を一度ほぐして積分表示へ書き直す必要がある。
             </p>
           </ProseBlock>
@@ -173,22 +177,22 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             title="定義 2.1（アルキメデス局所因子と単項のメリン積分表示）"
           >
             <p>
-              複素数 <MathInline tex="s \in \mathbb{C}" />（<MathInline tex="0 < \operatorname{Re}(s)" />）に対して、
+              複素数 <MathInline tex="s \in \mathbb{C}" />（<MathInline tex="\operatorname{Re}(s) > 0" />）に対して、
               <MathInline tex="\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)" /> をゼータ関数の<strong>アルキメデス局所因子</strong>と呼ぶ。このとき任意の{' '}
               <MathInline tex="n \in \mathbb{N}" /> について次の積分恒等式が成り立つ：
             </p>
             <MathBlock
               id="eq-2-1"
               eqNumber="2.1"
-              tex="\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right) n^{-s} = \int_0^{\infty} e^{-\pi n^2 u}\,u^{\frac{s}{2}-1}\,du \qquad \bigl(0 < \operatorname{Re}(s)\bigr)."
+              tex="\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right) n^{-s} = \int_0^{\infty} e^{-\pi n^2 u}\,u^{\frac{s}{2}-1}\,du \qquad \bigl(\operatorname{Re}(s) > 0\bigr)."
             />
           </MathCard>
 
           <CalculationAccordion id="calc-2-1" summary="詳細計算：式 (2.1) の変数変換を一行ずつ追う">
             <p>
               ガンマ関数の定義 <MathInline tex="\Gamma(z) = \int_0^{\infty} e^{-t} t^{z-1}\,dt" />（
-              <MathInline tex="0 < \operatorname{Re}(z)" />）において <MathInline tex="z = \frac{s}{2}" /> とおき、変数変換{' '}
-              <MathInline tex="t = \pi n^2 u" />（<MathInline tex="0 < u < \infty" />）を施す。
+              <MathInline tex="\operatorname{Re}(z) > 0" />）において <MathInline tex="z = \frac{s}{2}" /> とおき、変数変換{' '}
+              <MathInline tex="t = \pi n^2 u" />（<MathInline tex="u > 0" />）を施す。
             </p>
             <MathBlock
               tex="\begin{aligned}
@@ -204,13 +208,13 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
           <ProseBlock id="blk-2-1-sum">
             <p>
-              ここで <MathInline tex="1 < \operatorname{Re}(s)" /> を仮定し、式 (2.1) をすべての{' '}
+              ここで <MathInline tex="\operatorname{Re}(s) > 1" /> を仮定し、式 (2.1) をすべての{' '}
               <MathInline tex="n \in \mathbb{N}" /> について足し合わせる。被積分関数の絶対値積分和が有限であるため（後の計算アコーディオンで厳密に確認する）、無限和と広義積分を交換でき、次の表示が得られる：
             </p>
             <MathBlock
               id="eq-2-2"
               eqNumber="2.2"
-              tex="\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s) = \int_0^{\infty} \left(\sum_{n=1}^{\infty} e^{-\pi n^2 u}\right) u^{\frac{s}{2}-1}\,du \qquad \bigl(1 < \operatorname{Re}(s)\bigr)."
+              tex="\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s) = \int_0^{\infty} \left(\sum_{n=1}^{\infty} e^{-\pi n^2 u}\right) u^{\frac{s}{2}-1}\,du \qquad \bigl(\operatorname{Re}(s) > 1\bigr)."
             />
           </ProseBlock>
         </section>
@@ -223,7 +227,10 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           </h2>
 
           <div className="inline-margin-only">
-            <PrerequisitesBox items={CHAPTER02_PREREQUISITES['sec-2-2']} />
+            <PrerequisitesBox
+              items={CHAPTER02_PREREQUISITES['sec-2-2']}
+              onNavigateSource={onNavigateSource}
+            />
           </div>
 
           <ProseBlock id="blk-2-2-intro">
@@ -237,7 +244,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
           <MathCard id="def-2-2" kind="definition" title="定義 2.2（ヤコビのテータ関数）">
             <p>
-              正の実数 <MathInline tex="0 < t" /> に対して、整数格子上のガウス和
+              正の実数 <MathInline tex="t > 0" /> に対して、整数格子上のガウス和
             </p>
             <MathBlock
               id="eq-2-3"
@@ -256,15 +263,15 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             title="補題 2.1（テータ関数の反転公式と指数減衰評価）"
           >
             <p>
-              任意の正の実数 <MathInline tex="0 < t" /> に対して、次の反転公式が成り立つ：
+              任意の正の実数 <MathInline tex="t > 0" /> に対して、次の反転公式が成り立つ：
             </p>
             <MathBlock
               id="eq-2-4"
               eqNumber="2.4"
-              tex="\theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t) \qquad (0 < t)."
+              tex="\theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t) \qquad (t > 0)."
             />
             <p>
-              さらに、<MathInline tex="1 \le t" /> の領域では{' '}
+              さらに、<MathInline tex="t \ge 1" /> の領域では{' '}
               <MathInline tex="0 \le \frac{1}{2}\bigl(\theta(t) - 1\bigr) \le \frac{e^{-\pi t}}{1 - e^{-\pi}}" />{' '}
               と指数的に急減少する。
             </p>
@@ -292,7 +299,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
           <ProofBlock id="proof-2-1">
             <p>
-              固定した <MathInline tex="0 < t" /> に対して関数 <MathInline tex="f_t(x) := e^{-\pi t x^2}" />（
+              固定した <MathInline tex="t > 0" /> に対して関数 <MathInline tex="f_t(x) := e^{-\pi t x^2}" />（
               <MathInline tex="x \in \mathbb{R}" />）を考える。ガウス関数の自己双対性と変数変換{' '}
               <MathInline tex="w = \sqrt{t}\,x" /> より、<MathInline tex="f_t" /> の標準フーリエ変換は
             </p>
@@ -307,7 +314,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             />
             <p>
               両辺に <MathInline tex="\sqrt{t}" /> を掛けて式 (2.4) が得られる。後半の減衰評価は、
-              <MathInline tex="1 \le t" /> かつ <MathInline tex="n \in \mathbb{N}" /> に対して{' '}
+              <MathInline tex="t \ge 1" /> かつ <MathInline tex="n \in \mathbb{N}" /> に対して{' '}
               <MathInline tex="n^2 \ge n" /> ゆえ <MathInline tex="e^{-\pi n^2 t} \le e^{-\pi n t} \le e^{-\pi t} (e^{-\pi})^{n-1}" />{' '}
               が成り立つことから、等比級数の和により直ちに従う。
             </p>
@@ -318,13 +325,13 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             summary="詳細計算：和と積分の順序交換（式 (2.2)）の厳密な正当化"
           >
             <p>
-              <MathInline tex="1 < \sigma := \operatorname{Re}(s)" /> とし、式 (2.2) で和と積分を交換できることを確かめる。非負項の積分を計算すると、
+              <MathInline tex="\sigma := \operatorname{Re}(s) > 1" /> とし、式 (2.2) で和と積分を交換できることを確かめる。非負項の積分を計算すると、
             </p>
             <MathBlock
               tex="\sum_{n=1}^{\infty} \int_0^{\infty} \bigl\lvert e^{-\pi n^2 u} u^{\frac{s}{2}-1} \bigr\rvert\,du = \sum_{n=1}^{\infty} \int_0^{\infty} e^{-\pi n^2 u} u^{\frac{\sigma}{2}-1}\,du = \pi^{-\sigma/2}\Gamma\!\left(\frac{\sigma}{2}\right)\sum_{n=1}^{\infty} n^{-\sigma} < \infty."
             />
             <p>
-              1 より真に大きい指数 <MathInline tex="\sigma" /> に対して <MathInline tex="\sum n^{-\sigma}" /> は収束するため、絶対値和の積分が有限となる。したがって、広義積分の優収束条件（巻末補遺に準拠）により無限和と積分を安全に交換できる。
+              <MathInline tex="\sigma > 1" /> に対して <MathInline tex="\sum n^{-\sigma}" /> は収束するため、絶対値和の積分が有限となる。したがって、広義積分の優収束条件（巻末補遺に準拠）により無限和と積分を安全に交換できる。
             </p>
           </CalculationAccordion>
         </section>
@@ -337,7 +344,10 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           </h2>
 
           <div className="inline-margin-only">
-            <PrerequisitesBox items={CHAPTER02_PREREQUISITES['sec-2-3']} />
+            <PrerequisitesBox
+              items={CHAPTER02_PREREQUISITES['sec-2-3']}
+              onNavigateSource={onNavigateSource}
+            />
           </div>
 
           <ProseBlock id="blk-2-3-intro" marginAnchorId="anchor-mn-2-3">
@@ -367,7 +377,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             title="定義 2.3（完備化ゼータ関数：リーマンのクシー関数）"
           >
             <p>
-              まず <MathInline tex="1 < \operatorname{Re}(s)" /> において、<strong>完備化ゼータ関数</strong>（リーマンのクシー関数）を次のように定義する：
+              まず <MathInline tex="\operatorname{Re}(s) > 1" /> において、<strong>完備化ゼータ関数</strong>（リーマンのクシー関数）を次のように定義する：
             </p>
             <MathBlock
               id="eq-2-5"
@@ -378,7 +388,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
           <MathCard id="lem-2-2" kind="lemma" title="補題 2.2（リーマンの対称積分表示）">
             <p>
-              <MathInline tex="1 < \operatorname{Re}(s)" /> に対して、式 (2.5) の <MathInline tex="\xi(s)" /> は次の積分表示を満たす：
+              <MathInline tex="\operatorname{Re}(s) > 1" /> に対して、式 (2.5) の <MathInline tex="\xi(s)" /> は次の積分表示を満たす：
             </p>
             <MathBlock
               id="eq-2-6"
@@ -389,7 +399,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
 
           <ProofBlock id="proof-2-2">
             <p>
-              <MathInline tex="1 < \operatorname{Re}(s)" /> とする。式 (2.2) の積分区間 <MathInline tex="(0, \infty)" /> を{' '}
+              <MathInline tex="\operatorname{Re}(s) > 1" /> とする。式 (2.2) の積分区間 <MathInline tex="(0, \infty)" /> を{' '}
               <MathInline tex="(0, 1]" /> と <MathInline tex="[1, \infty)" /> に分割する：
             </p>
             <MathBlock
@@ -428,7 +438,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             summary="詳細計算：境界項 (√u − 1)/2 の積分と係数の整理"
           >
             <p>
-              <MathInline tex="1 < \operatorname{Re}(s)" /> のもとで、<MathInline tex="\operatorname{Re}\!\left(\frac{1-s}{2}\right) < 0" /> かつ{' '}
+              <MathInline tex="\operatorname{Re}(s) > 1" /> のもとで、<MathInline tex="\operatorname{Re}\!\left(\frac{1-s}{2}\right) < 0" /> かつ{' '}
               <MathInline tex="\operatorname{Re}\!\left(-\frac{s}{2}\right) < -\frac{1}{2}" /> であることに注意する。したがって{' '}
               <MathInline tex="u \to \infty" /> で境界項は <MathInline tex="0" /> に消える：
             </p>
@@ -459,7 +469,10 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           </h2>
 
           <div className="inline-margin-only">
-            <PrerequisitesBox items={CHAPTER02_PREREQUISITES['sec-2-4']} />
+            <PrerequisitesBox
+              items={CHAPTER02_PREREQUISITES['sec-2-4']}
+              onNavigateSource={onNavigateSource}
+            />
           </div>
 
           <MathCard
@@ -483,7 +496,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           <ProofBlock id="proof-2-3">
             <p>
               まず式 (2.6) の右辺を <MathInline tex="\widetilde{\xi}(s)" /> とおき、これが <MathInline tex="\mathbb{C}" /> 全体で整関数であることを示す。任意の有界領域{' '}
-              <MathInline tex="\lvert s\rvert \le R" /> 上で、<MathInline tex="1 \le u" /> に対して{' '}
+              <MathInline tex="\lvert s\rvert \le R" /> 上で、<MathInline tex="u \ge 1" /> に対して{' '}
               <MathInline tex="\lvert u^{s/2 - 1}\rvert \le u^{R/2 - 1}" /> および{' '}
               <MathInline tex="\lvert u^{(1-s)/2 - 1}\rvert \le u^{(1+R)/2 - 1}" /> が成り立つ。
               補題 2.1 より <MathInline tex="\frac{\theta(u) - 1}{2} \ll e^{-\pi u}" /> であるから、被積分関数は{' '}
@@ -492,7 +505,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
             <p>
               また被積分関数は各 <MathInline tex="u \in [1, \infty)" /> を固定するごとに <MathInline tex="s" /> の整関数であるため、積分記号下の微分可能性により{' '}
               <MathInline tex="\widetilde{\xi}(s)" /> は <MathInline tex="\mathbb{C}" /> 全域で正則な整関数となる。補題 2.2 により半平面{' '}
-              <MathInline tex="1 < \operatorname{Re}(s)" /> で <MathInline tex="\widetilde{\xi}(s) = \xi(s)" /> であるから、一致の定理によって{' '}
+              <MathInline tex="\operatorname{Re}(s) > 1" /> で <MathInline tex="\widetilde{\xi}(s) = \xi(s)" /> であるから、一致の定理によって{' '}
               <MathInline tex="\widetilde{\xi}(s)" /> が <MathInline tex="\xi(s)" /> の唯一の全平面解析接続である。
             </p>
             <p>
@@ -553,7 +566,10 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
           </h2>
 
           <div className="inline-margin-only">
-            <PrerequisitesBox items={CHAPTER02_PREREQUISITES['sec-2-5']} />
+            <PrerequisitesBox
+              items={CHAPTER02_PREREQUISITES['sec-2-5']}
+              onNavigateSource={onNavigateSource}
+            />
           </div>
 
           <ProseBlock id="blk-2-5-strip">
@@ -561,7 +577,7 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
               関数等式 <MathInline tex="\xi(s) = \xi(1 - s)" /> が証明されたことで、ゼータ関数の零点が複素平面のどこに潜んでいるのかが一気に絞り込まれる。
             </p>
             <p style={{ marginTop: 12 }}>
-              まず <MathInline tex="1 < \operatorname{Re}(s)" /> では、オイラー積と <MathInline tex="\Gamma(s/2) \neq 0" /> により{' '}
+              まず <MathInline tex="\operatorname{Re}(s) > 1" /> では、オイラー積と <MathInline tex="\Gamma(s/2) \neq 0" /> により{' '}
               <MathInline tex="\xi(s) \neq 0" /> である。すると定理 2.1 の <MathInline tex="\xi(s) = \xi(1 - s)" /> から、鏡像側である{' '}
               <MathInline tex="\operatorname{Re}(s) < 0" /> においても <MathInline tex="\xi(s) \neq 0" /> が直ちに確定する（この領域で{' '}
               <MathInline tex="\zeta(s)" /> が消えるのは <MathInline tex="1/\Gamma(s/2)" /> が消える自明零点 <MathInline tex="-2, -4, \dots" /> のみ）。したがって、
@@ -597,7 +613,11 @@ export function Chapter02Page({ proseRef }: Chapter02PageProps) {
               style={{ top: `${topPx}px` }}
             >
               {slot.kind === 'prereq' ? (
-                <PrerequisitesBox items={slot.items} onExpandChange={recalculate} />
+                <PrerequisitesBox
+                  items={slot.items}
+                  onNavigateSource={onNavigateSource}
+                  onExpandChange={recalculate}
+                />
               ) : (
                 <MarginNoteCard note={slot.note} />
               )}

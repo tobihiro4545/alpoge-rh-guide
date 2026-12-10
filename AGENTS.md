@@ -87,5 +87,5 @@
 4. Markdown の表中で絶対値や条件を書く場合は、列区切り `|` との衝突を避けるため `\lvert`, `\rvert`, `\mid` を用いる。
 5. 作用素名は `\operatorname{Re}`, `\operatorname{Im}`, `\operatorname{Li}`, `\operatorname{li}`, `\operatorname{Res}` 等を用いる（`\Re`, `\Im` は使わない）。
 6. 記号は `NOTATION.md` に従い、新規記号が必要な場合は `NOTATION.md` を合わせて更新する。
-7. 不等号の向きは原則として数直線の向きに合わせ、右側が大きい値となる `<`, `\le`（および漸近評価の `\ll`）に統一する（`>`, `\ge` が混在して向きがひっくり返る記述を避ける）。
+7. 不等号の向きは数式として自然な語順を優先する。区間連鎖（`$0 < \operatorname{Re}(s) < 1$`）や上界評価（`$\lvert f(x)\rvert \le Cg(x)$`）には `<`, `\le`（および漸近評価の `\ll`）を用い、変数の定義域・正値性・下限条件（`$t > 0$`, `$\operatorname{Re}(s) > 1$`, `$x \ge 2$` 等）は主語となる変数を左辺に置く自然な向きで記述する。
 8. 章番号・章間参照および定理参照は、将来の章分割・順序変更に自動追従しハイパーリンクを維持するため、`macros/chapters.json` の章IDに基づく変数タグ（`<!--ch:slug-->...<!--/ch-->`、`<!--ref:slug#id|...-->...<!--/ref-->`、`<!--ex:slug-->...<!--/ex-->`）を用い、編集後に `node macros/sync-chapters.js` で同期・検証する。

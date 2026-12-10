@@ -85,10 +85,10 @@
   --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
   --font-mono: "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
   --header-height: 56px;
-  --toc-width: 268px;
-  --prose-max-width: 700px;
+  --toc-width: 308px;
+  --prose-max-width: 840px;
   --margin-col-width: 300px;
-  --column-gap: clamp(56px, 5vw, 76px);
+  --column-gap: clamp(56px, 5vw, 110px);
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
