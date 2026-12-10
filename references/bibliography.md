@@ -12,7 +12,7 @@
 2. **`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
    - 1859年論文の標準的なオンライン英訳。
 3. **`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
-   - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。第5章・第8章の主要参考文献。
+   - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。解析接続・関数等式・明示公式の主要参考文献。
 
 ---
 
@@ -23,12 +23,12 @@
 2. **`[Dav00]`** **Harold Davenport**, *Multiplicative Number Theory* (3rd ed., revised by Hugh L. Montgomery), Springer GTM 74 (2000; 初版 1967).
    - ディリクレ指標、ディリクレ$L$関数、素数定理、明示公式（ペロン公式・積分路移動）、チェビシェフ関数を簡潔かつ厳密に扱う標準教科書。
 3. **`[MV06]`** **Hugh L. Montgomery & Robert C. Vaughan**, *Multiplicative Number Theory I: Classical Theory*, Cambridge University Press (2006).
-   - 第1章〜第10章の解析的基礎（部分和分、ペロン公式、明示公式、RHの同値条件など）の現代的標準テキスト。
+   - 解析的基礎（部分和分、ペロン公式、明示公式、RHの同値条件など）の現代的標準テキスト。
 4. **`[IK04]`** **Henryk Iwaniec & Emmanuel Kowalski**, *Analytic Number Theory*, American Mathematical Society Colloquium Publications Vol. 53 (2004).
    - 古典解析的整数論からステパノフ法（Ch. 11）、保型形式・$L$関数論・指数和までを結ぶ大学院レベルの標準的総合書。
 5. **`[Bom00]`** **Enrico Bombieri**, *"Problems of the Millennium: The Riemann Hypothesis"*, Clay Mathematics Institute (2000).
    - CMI ミレニアム懸賞問題としての公式問題解説。
-6. **解析学基礎・複素解析・フーリエ解析（第2〜3章・第7章・付録A）**:
+6. **解析学基礎・複素解析・フーリエ解析**:
    - **`[Sug]`** 杉浦光夫『解析入門 I・II』（東京大学出版会）
    - **`[Rud76]`** Walter Rudin, *Principles of Mathematical Analysis* (3rd ed.)
    - **`[SS03-FA]`** Elias M. Stein & Rami Shakarchi, *Fourier Analysis: An Introduction* (Princeton Lectures in Analysis I, 2003)
@@ -48,7 +48,7 @@
    - 概説ノート: `remark.pdf`（`alpo.ge` にて公開）
    - 形式証明アーカイブ: `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）
    - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万〜1,740万行超、175,000以上のファイル/モジュールと報告されている。
-   - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は第13章執筆時に一次資料を精査するまで**要確認**）。
+   - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は該当章の執筆時に一次資料を精査するまで**要確認**）。
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
@@ -78,4 +78,4 @@
 
 ## 調査範囲の限定に関する注記
 
-本ファイルに記録したアルポゲ関連資料については、公開日・検証区分・大まかな戦略の把握に留めており、**`remark.pdf`、`lsernau/grh-lean`、解説ドラフト等の細部解読は第13〜14章の執筆フェーズで一次コード・論文を直接精査した上で行う**。未確認の数学的詳細を第1〜12章や管理ファイルに推測で書き込むことは禁止する。
+本ファイルに記録したアルポゲ関連資料については、公開日・検証区分・大まかな戦略の把握に留めており、**`remark.pdf`、`lsernau/grh-lean`、解説ドラフト等の細部解読はアルポゲの証明・形式検証を扱う章の執筆フェーズで一次コード・論文を直接精査した上で行う**。未確認の数学的詳細を先行する章や管理ファイルに推測で書き込むことは禁止する。
