@@ -101,7 +101,7 @@ export function LeftTocSidebar({
           <div className="toc-legend" aria-label="公開状況の凡例">
             <span className="toc-legend-item">
               <span className="toc-dot published" aria-hidden="true" />
-              本編
+              公開中
             </span>
           </div>
         </div>
@@ -127,7 +127,11 @@ export function LeftTocSidebar({
                         <button
                           type="button"
                           className={`toc-chapter-btn is-${page.status}${isActive ? ' is-active' : ''}`}
-                          title={`${page.label} ${page.title}`}
+                          title={
+                            page.status === 'published'
+                              ? `${page.label} ${page.title}`
+                              : `${page.label} ${page.title}（執筆中）`
+                          }
                           onClick={() => {
                             onSelectPage(page.id);
                             onCloseMobileDrawer();

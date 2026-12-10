@@ -72,15 +72,22 @@ export function renderInlineTokens(
             </a>
           );
         }
+        const targetPage = resolved.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
+        // 未執筆（執筆中）の章・ページへの本文内リンクは無効化し、通常のテキストとして表示する
+        if (!targetPage || targetPage.status !== 'published') {
+          return (
+            <span key={idx}>
+              {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+            </span>
+          );
+        }
         return (
           <a
             key={idx}
-            href={`#${resolved.anchorId ?? resolved.pageId ?? ''}`}
+            href={`#${resolved.anchorId ?? targetPage.id}`}
             onClick={(e) => {
               e.preventDefault();
-              if (resolved.pageId) {
-                onNavigateInternal(resolved.pageId, resolved.anchorId);
-              }
+              onNavigateInternal(targetPage.id, resolved.anchorId);
             }}
           >
             {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
@@ -127,26 +134,18 @@ export function MarkdownRenderer({
     const ListTag = ordered ? 'ol' : 'ul';
     return (
       <ListTag className="md-list">
-        {items.map((item, idx) => {
-          const marginNote = item.marginAnchorId ? marginNotesById?.[item.marginAnchorId] : undefined;
-          return (
-            <li key={idx} data-margin-anchor={item.marginAnchorId}>
-              <MarkdownRenderer
-                blocks={item.blocks}
-                currentPageId={currentPageId}
-                marginNotesById={marginNotesById}
-                onJumpMarginNote={onJumpMarginNote}
-                onNavigateInternal={onNavigateInternal}
-                onNavigateSourceRef={onNavigateSourceRef}
-              />
-              {marginNote && (
-                <div id={`inline-${marginNote.id}`} className="inline-margin-only">
-                  <MarginNoteCard note={marginNote} inline />
-                </div>
-              )}
-            </li>
-          );
-        })}
+        {items.map((item, idx) => (
+          <li key={idx}>
+            <MarkdownRenderer
+              blocks={item.blocks}
+              currentPageId={currentPageId}
+              marginNotesById={marginNotesById}
+              onJumpMarginNote={onJumpMarginNote}
+              onNavigateInternal={onNavigateInternal}
+              onNavigateSourceRef={onNavigateSourceRef}
+            />
+          </li>
+        ))}
       </ListTag>
     );
   };

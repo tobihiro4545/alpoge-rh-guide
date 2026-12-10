@@ -34,6 +34,7 @@ export function PrerequisitesBox({
       <ul className="prereq-list">
         {items.map((item) => {
           const isOpen = Boolean(openIds[item.id]);
+          const sourceRef = item.sourceRef;
           return (
             <li key={item.id} className="prereq-item">
               <button
@@ -59,13 +60,13 @@ export function PrerequisitesBox({
                       <RichText segments={segs} />
                     </p>
                   ))}
-                  {onNavigateSource && (
+                  {sourceRef && onNavigateSource && (
                     <button
                       type="button"
                       className="prereq-source-link"
-                      onClick={() => onNavigateSource(item.sourceRef)}
+                      onClick={() => onNavigateSource(sourceRef)}
                     >
-                      <span>{item.sourceRef.label}</span>
+                      <span>{sourceRef.label}</span>
                       <span aria-hidden="true">→</span>
                     </button>
                   )}

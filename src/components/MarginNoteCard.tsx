@@ -13,7 +13,9 @@ function MarginNoteBody({ note }: { note: MarginNoteItem }) {
         <span className="margin-note-num">注 {note.markerNumber}</span>
         <span className="margin-note-cat">{note.categoryLabel}</span>
       </div>
-      <h4 className="margin-note-title">{note.title}</h4>
+      <h4 className="margin-note-title">
+        「<RichText segments={note.quoteSegments} />」
+      </h4>
       {note.paragraphs.map((segs, idx) => (
         <p key={idx}>
           <RichText segments={segs} />
@@ -30,7 +32,7 @@ export function MarginNoteCard({ note, inline = false }: MarginNoteCardProps) {
         <summary className="margin-note-summary">
           <span className="margin-note-num">注 {note.markerNumber}</span>
           <span>
-            {note.categoryLabel}：{note.title}
+            {note.categoryLabel}：「<RichText segments={note.quoteSegments} />」
           </span>
         </summary>
         <div style={{ marginTop: 10 }}>

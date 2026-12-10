@@ -1,7 +1,4 @@
 import chaptersJson from '../../macros/chapters.json';
-import outlineRaw from '../../outline.md?raw';
-import notationRaw from '../../NOTATION.md?raw';
-import bibliographyRaw from '../../references/bibliography.md?raw';
 import type { BookPageNavItem, SectionNavItem, TocGroupKey } from '../types/content';
 
 interface RawChapterMeta {
@@ -65,9 +62,7 @@ const TOC_TITLES: Record<string, string> = {
   epilogue: 'リーマン予想のその先の数学',
   'app-a': '広義積分の極限交換定理',
   'app-b': 'ルベーグ積分と標準定義',
-  roadmap: '全体アウトライン・依存図',
-  notation: '数学記号と表記の統一規則',
-  bibliography: '参考文献・一次資料一覧'
+  bibliography: '参考文献一覧'
 };
 
 // 節目次用の短縮タイトル
@@ -76,28 +71,7 @@ const SECTION_TOC_TITLES: Record<string, string> = {
   'sec-0-2': 'ミクロのカオスと秩序',
   'sec-0-3': 'ゼータの意義と登山地図',
   'sec-0-4': '演習問題（全5問）',
-  'col-00-01': '数学者たちの発見の軌跡',
-  'sec-roadmap-1': '基本方針と本の背骨',
-  'sec-roadmap-2': 'なぜゼータ関数が主役か',
-  'sec-roadmap-3': '階段・平滑化・超関数',
-  'sec-roadmap-4': '章構成と論理依存図',
-  'sec-roadmap-6': '論理依存の自己チェック',
-  'sec-notation-1': '基本集合・整数論記号',
-  'sec-notation-2': '複素変数と解析記号',
-  'sec-notation-3': '漸近記号（O, ≪, ~）',
-  'sec-notation-4': '整数論的関数・計数関数',
-  'sec-notation-5': 'ゼータ関数と零点',
-  'sec-notation-6': 'ディリクレ指標とL関数',
-  'sec-notation-7': 'フーリエ・メリン・超関数',
-  'sec-notation-8': '数体・有限体上の曲線',
-  'sec-notation-9': '保型形式・テータ対応',
-  'sec-notation-10': '結果の前提仮定の明示',
-  'sec-notation-11': '日英用語対訳表',
-  'sec-notation-12': '日本語表記・管理ルール',
-  'sec-bib-1': 'A. 1859年リーマン原論文',
-  'sec-bib-2': 'B. 標準教科書・基礎解析',
-  'sec-bib-3': 'C. 2026年証明と検証状況',
-  'sec-bib-4': '調査範囲の限定に関する注記'
+  'col-00-01': '数学者たちの発見の軌跡'
 };
 
 function getPartGroupInfo(
@@ -174,183 +148,6 @@ function extractPublishedSections(rawMd: string): SectionNavItem[] {
   return items;
 }
 
-function extractRefSections(rawMd: string, prefix: 'roadmap' | 'notation' | 'bib'): SectionNavItem[] {
-  const items: SectionNavItem[] = [];
-  const lines = rawMd.split(/\r?\n/);
-  let bibCounter = 0;
-
-  for (const line of lines) {
-    const h2 = line.match(/^##\s+(.+)$/);
-    if (!h2) continue;
-    const full = h2[1].trim();
-
-    if (prefix === 'roadmap') {
-      const m = full.match(/^([0-9]+)\.\s*(.+)$/);
-      if (!m) continue;
-      const num = m[1];
-      if (num === '5') continue; // §5 個別章シラバスは目次から直接各章へ飛ぶ
-      const id = `sec-roadmap-${num}`;
-      items.push({
-        id,
-        label: num,
-        title: m[2].trim(),
-        tocTitle: SECTION_TOC_TITLES[id] ?? buildCompactSectionTitle(m[2])
-      });
-    } else if (prefix === 'notation') {
-      const m = full.match(/^([0-9]+)\.\s*(.+)$/);
-      if (!m) continue;
-      const num = m[1];
-      const id = `sec-notation-${num}`;
-      items.push({
-        id,
-        label: num,
-        title: m[2].trim(),
-        tocTitle: SECTION_TOC_TITLES[id] ?? buildCompactSectionTitle(m[2])
-      });
-    } else {
-      bibCounter += 1;
-      const id = `sec-bib-${bibCounter}`;
-      const labelMatch = full.match(/^([A-C])\./);
-      items.push({
-        id,
-        label: labelMatch ? labelMatch[1] : '注',
-        title: full,
-        tocTitle: SECTION_TOC_TITLES[id] ?? buildCompactSectionTitle(full)
-      });
-    }
-  }
-  return items;
-}
-
-function buildRoadmapMarkdown(): string {
-  // outline.md の管理ヘッダを除き、§1〜§4 + §6 を読みやすく整形（§4.1表の予定ファイル列も非表示化）
-  const idxSec1 = outlineRaw.indexOf('## 1. 基本方針と本の背骨');
-  const idxSec5 = outlineRaw.indexOf('\n## 5. 各章の詳細シラバス');
-  const idxSec6 = outlineRaw.indexOf('\n## 6. 論理依存と構成の自己チェック');
-  if (idxSec1 === -1 || idxSec5 === -1 || idxSec6 === -1) return outlineRaw;
-
-  let head = outlineRaw.slice(idxSec1, idxSec5).trimEnd();
-  // §4.1 の表から「予定ファイル」列を落とし、章名をそのままクリック可能な章リンクにする
-  head = head
-    .replace('| 部 | 章 | タイトル | 予定ファイル |\n| :--- | :--- | :--- | :--- |', '| 部 | 章 | タイトル |\n| :--- | :--- | :--- |')
-    .replace(
-      /^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|$/gm,
-      (_, part, ch, title, file) => {
-        const cleanFile = file.replace(/^chapters\//, '');
-        const matchEntry = (chaptersJson as RawChapterMeta[]).find((e) => {
-          if (e.kind === 'preface') return cleanFile === `ch00-${e.stem}.md`;
-          if (e.kind === 'epilogue') return cleanFile.endsWith(`-${e.stem}.md`);
-          if (e.kind === 'appendix') return cleanFile === e.file;
-          return cleanFile.endsWith(`-${e.stem}.md`);
-        });
-        const linkedCh = matchEntry ? `[${ch}](#ch-${matchEntry.id})` : ch;
-        return `| ${part} | ${linkedCh} | ${title} |`;
-      }
-    );
-
-  const tail = outlineRaw.slice(idxSec6).trimStart();
-  const bridge = [
-    '',
-    '## 5. 各章の詳細シラバスについて',
-    '',
-    '序文・第1章〜第20章・終章・巻末補遺A/Bの個別シラバスや本編は、左目次または上の構成表・依存マップからそれぞれの章を選択してご覧いただけます。',
-    '',
-    '---',
-    ''
-  ].join('\n');
-
-  return `${head}\n${bridge}${tail}`;
-}
-
-function parseOutlineSyllabi(): {
-  slices: Record<string, string>;
-  prereqs: Record<string, string>;
-  dependents: Record<string, string[]>;
-} {
-  const slices: Record<string, string> = {};
-  const prereqs: Record<string, string> = {};
-  const anchorRegex = /<a\s+id="ch-([a-z0-9-]+)"><\/a>/g;
-  const matches = [...outlineRaw.matchAll(anchorRegex)];
-
-  for (let i = 0; i < matches.length; i += 1) {
-    const id = matches[i][1];
-    const startIdx = matches[i].index ?? 0;
-    let endIdx =
-      i + 1 < matches.length
-        ? (matches[i + 1].index ?? outlineRaw.length)
-        : outlineRaw.indexOf('\n## 6. 論理依存と構成の自己チェック');
-    if (endIdx === -1 || endIdx < startIdx) endIdx = outlineRaw.length;
-
-    let rawSlice = outlineRaw.slice(startIdx, endIdx).trim();
-    rawSlice = rawSlice.replace(/\n---\s*$/, '').trim();
-
-    // 「#### 前提とする前章の道具」を抽出し、右カラム用へ渡す
-    const prereqMatch = rawSlice.match(/####\s+前提とする前章の道具\r?\n([\s\S]*?)(?=\r?\n####|\r?\n---|$)/);
-    if (prereqMatch) {
-      prereqs[id] = prereqMatch[1].trim();
-    }
-
-    // 先頭の <a id="ch-..."></a> と ### 章見出し行・状態/ファイルメタ行はページヘッダー側で表示するため取り除く
-    let cleaned = rawSlice
-      .replace(/^<a\s+id="ch-[a-z0-9-]+"><\/a>\r?\n/, '')
-      .replace(/^###\s+.+\r?\n/, '')
-      .replace(/^(?:\r?\n)*-\s+(?:\*\*)?状態(?:\*\*)?:\s*.+\r?\n(?:-\s+(?:\*\*)?ファイル(?:\*\*)?:\s*.+\r?\n)?/, '')
-      .replace(/####\s+前提とする前章の道具\r?\n[\s\S]*?(?=\r?\n####|$)/, '')
-      .trim();
-
-    // 巻末補遺A・Bの「- **目的**：...」を見出し付きで読みやすく整形
-    cleaned = cleaned
-      .replace(/^- \*\*目的\*\*：(.+)$/m, '#### 目的と扱う内容\n$1')
-      .replace(/^  (\d+)\.\s+/gm, '$1. ');
-
-    slices[id] = cleaned;
-  }
-
-  // §4.2 Mermaid DAG から依存関係を抽出
-  const nodeToId: Record<string, string> = {
-    C0: 'preface',
-    C1: 'prime-map',
-    C2: 'zeta-euler',
-    C3: 'holomorphic',
-    C4: 'residues',
-    C5: 'continuation',
-    C6: 'zeros',
-    C7: 'fourier',
-    C8: 'mellin',
-    C9: 'explicit-formula',
-    C10: 'riemann-1859',
-    C11: 'pnt',
-    C12: 'finite-fields',
-    C13: 'stepanov',
-    C14: 'smoothed-reduction',
-    C15: 'dirichlet-grh',
-    C16: 'number-fields',
-    C17: 'hermitian-lattices',
-    C18: 'theta-lifts',
-    C19: 'main-inequality',
-    C20: 'lean-verification',
-    C21: 'epilogue',
-    CA: 'app-a',
-    CB: 'app-b'
-  };
-
-  const dependents: Record<string, string[]> = {};
-  const edgeRegex = /^\s*(C[0-9A-B]+)\s+(?:-->|-\.->)\s+(C[0-9A-B]+)\s*$/gm;
-  let edgeMatch: RegExpExecArray | null;
-  while ((edgeMatch = edgeRegex.exec(outlineRaw)) !== null) {
-    const src = nodeToId[edgeMatch[1]];
-    const dst = nodeToId[edgeMatch[2]];
-    if (src && dst) {
-      if (!dependents[src]) dependents[src] = [];
-      if (!dependents[src].includes(dst)) dependents[src].push(dst);
-    }
-  }
-
-  return { slices, prereqs, dependents };
-}
-
-const OUTLINE_DATA = parseOutlineSyllabi();
-
 function buildBookPages(): BookPageNavItem[] {
   const rawList = chaptersJson as RawChapterMeta[];
   const totalChapters = rawList.filter((c) => c.kind === 'chapter').length;
@@ -393,9 +190,6 @@ function buildBookPages(): BookPageNavItem[] {
     const exMd = EXERCISE_FILES[exFileName];
     const isPublished = Boolean(chapterMd);
 
-    const rawMarkdown = chapterMd ?? OUTLINE_DATA.slices[entry.id] ?? '';
-    const sections = chapterMd ? extractPublishedSections(chapterMd) : [];
-
     return {
       id: entry.id,
       kind: entry.kind,
@@ -406,65 +200,28 @@ function buildBookPages(): BookPageNavItem[] {
       groupTitle,
       title: entry.title,
       tocTitle: TOC_TITLES[entry.id] ?? stripInlineMathForPlainTitle(entry.title).slice(0, 13),
-      status: isPublished ? 'published' : 'syllabus',
+      status: isPublished ? 'published' : 'writing',
       filePath: fileName ? `chapters/${fileName}` : undefined,
       exerciseFilePath: exMd ? `exercises/${exFileName}` : undefined,
-      rawMarkdown,
+      rawMarkdown: chapterMd,
       rawExerciseMarkdown: exMd,
-      syllabusPrereqs: OUTLINE_DATA.prereqs[entry.id],
-      syllabusDependents: OUTLINE_DATA.dependents[entry.id] ?? [],
-      sections
+      sections: chapterMd ? extractPublishedSections(chapterMd) : []
     };
   });
 
-  const roadmapMd = buildRoadmapMarkdown();
-  pages.push(
-    {
-      id: 'roadmap',
-      kind: 'reference',
-      badge: '図',
-      label: '全体構成',
-      groupKey: 'closing',
-      groupLabel: '終章・補遺',
-      groupTitle: 'その先の数学と資料',
-      title: '全体アウトライン・論理依存マップ',
-      tocTitle: TOC_TITLES.roadmap,
-      status: 'published',
-      filePath: 'outline.md',
-      rawMarkdown: roadmapMd,
-      sections: extractRefSections(outlineRaw, 'roadmap')
-    },
-    {
-      id: 'notation',
-      kind: 'reference',
-      badge: '記',
-      label: '記号一覧',
-      groupKey: 'closing',
-      groupLabel: '終章・補遺',
-      groupTitle: 'その先の数学と資料',
-      title: '数学記号と表記の統一規則',
-      tocTitle: TOC_TITLES.notation,
-      status: 'published',
-      filePath: 'NOTATION.md',
-      rawMarkdown: notationRaw,
-      sections: extractRefSections(notationRaw, 'notation')
-    },
-    {
-      id: 'bibliography',
-      kind: 'reference',
-      badge: '参',
-      label: '参考文献',
-      groupKey: 'closing',
-      groupLabel: '終章・補遺',
-      groupTitle: 'その先の数学と資料',
-      title: '参考文献・一次資料・検証区分',
-      tocTitle: TOC_TITLES.bibliography,
-      status: 'published',
-      filePath: 'references/bibliography.md',
-      rawMarkdown: bibliographyRaw,
-      sections: extractRefSections(bibliographyRaw, 'bib')
-    }
-  );
+  pages.push({
+    id: 'bibliography',
+    kind: 'reference',
+    badge: '参',
+    label: '参考文献',
+    groupKey: 'closing',
+    groupLabel: '終章・補遺',
+    groupTitle: 'その先の数学と資料',
+    title: '参考文献・一次資料一覧',
+    tocTitle: TOC_TITLES.bibliography,
+    status: 'writing',
+    sections: []
+  });
 
   return pages;
 }
@@ -514,7 +271,7 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
     return { kind: 'internal', pageId: currentPageId, anchorId: rawAnchor || undefined };
   }
 
-  // outline.md#ch-slug
+  // outline.md#ch-slug → 対象章へ解決（未執筆なら MarkdownRenderer 側でリンク無効化される）
   if (cleanPath === 'outline.md') {
     if (rawAnchor?.startsWith('ch-')) {
       const targetId = rawAnchor.slice(3);
@@ -522,11 +279,7 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
         return { kind: 'internal', pageId: targetId };
       }
     }
-    return { kind: 'internal', pageId: 'roadmap', anchorId: rawAnchor || undefined };
-  }
-
-  if (cleanPath === 'NOTATION.md') {
-    return { kind: 'internal', pageId: 'notation', anchorId: rawAnchor || undefined };
+    return { kind: 'internal', pageId: undefined };
   }
 
   if (cleanPath === 'references/bibliography.md' || cleanPath === 'bibliography.md') {
@@ -549,7 +302,6 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
     return { kind: 'internal', pageId: byFile, anchorId: defaultExAnchor };
   }
 
-  // 未作成 chapters/chXX-...md や exercises/exXX.md をパターンから推測解決
   const exNumMatch = fileNameOnly.match(/^ex(\d\d)\.md$/);
   if (exNumMatch) {
     const idx = Number(exNumMatch[1]);
@@ -562,9 +314,5 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
     if (found) return { kind: 'internal', pageId: found.id, anchorId: rawAnchor || undefined };
   }
 
-  if (cleanPath === 'AGENTS.md') {
-    return { kind: 'internal', pageId: 'roadmap', anchorId: 'sec-roadmap-1' };
-  }
-
-  return { kind: 'external', url: trimmed };
+  return { kind: 'internal', pageId: undefined };
 }

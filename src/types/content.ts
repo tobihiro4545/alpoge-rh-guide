@@ -4,7 +4,7 @@ export type FontSizeScale = 'sm' | 'md' | 'lg';
 
 export type PageKind = 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference';
 
-export type PageStatus = 'published' | 'draft' | 'syllabus';
+export type PageStatus = 'published' | 'writing';
 
 export type TocGroupKey =
   | 'intro'
@@ -37,8 +37,6 @@ export interface BookPageNavItem {
   exerciseFilePath?: string;
   rawMarkdown?: string;
   rawExerciseMarkdown?: string;
-  syllabusPrereqs?: string;
-  syllabusDependents?: string[];
   sections: SectionNavItem[];
 }
 
@@ -59,7 +57,7 @@ export interface PrerequisiteItem {
   summary: string;
   formulaTex?: string;
   detailParagraphs: RichSegment[][];
-  sourceRef: PrerequisiteSourceRef;
+  sourceRef?: PrerequisiteSourceRef;
 }
 
 export interface MarginNoteItem {
@@ -68,6 +66,6 @@ export interface MarginNoteItem {
   markerNumber: number;
   category: 'intuition' | 'figure' | 'history' | 'foreshadowing' | 'verification';
   categoryLabel: string;
-  title: string;
+  quoteSegments: RichSegment[];
   paragraphs: RichSegment[][];
 }

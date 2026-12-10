@@ -317,7 +317,7 @@
 }
 
 .toc-chapter-btn.is-planned,
-.toc-chapter-btn.is-syllabus {
+.toc-chapter-btn.is-writing {
   color: var(--text-sub);
 }
 
@@ -344,7 +344,7 @@
 }
 
 .toc-chapter-btn.is-planned .toc-chapter-num,
-.toc-chapter-btn.is-syllabus .toc-chapter-num {
+.toc-chapter-btn.is-writing .toc-chapter-num {
   color: var(--text-sub);
 }
 

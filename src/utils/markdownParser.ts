@@ -730,14 +730,19 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     }
 
     // Paragraph (gather lines until blank line or next block starter)
+    const isStandaloneBoldHeading = /^\*\*[^*].*\*\*(?:（[^）]*）)?$/.test(
+      stripSyncComments(trimmed)
+    );
     const paraLines: string[] = [trimmed];
     i += 1;
-    while (i < lines.length) {
-      const next = lines[i];
-      if (!next.trim() || isBlockStarter(next)) break;
-      if (trimmed.includes('|') && isTableSeparatorLine(next)) break;
-      paraLines.push(next.trim());
-      i += 1;
+    if (!isStandaloneBoldHeading) {
+      while (i < lines.length) {
+        const next = lines[i];
+        if (!next.trim() || isBlockStarter(next)) break;
+        if (trimmed.includes('|') && isTableSeparatorLine(next)) break;
+        paraLines.push(next.trim());
+        i += 1;
+      }
     }
 
     const tokens = parseInlineTokens(paraLines.join(' '));

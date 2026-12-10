@@ -1,8 +1,13 @@
 import { Fragment, useCallback, useMemo, useRef, type RefObject } from 'react';
-import { BOOK_PAGES, BOOK_PAGE_MAP } from '../data/bookCatalog';
+import { BOOK_PAGES } from '../data/bookCatalog';
 import { PREFACE_MARGIN_NOTES, PREFACE_PREREQUISITES } from '../data/prefaceSidecar';
 import { useMarginNotesLayout, type MarginSlotDescriptor } from '../hooks/useMarginNotesLayout';
-import type { MarginNoteItem, PrerequisiteItem, PrerequisiteSourceRef, BookPageNavItem } from '../types/content';
+import type {
+  BookPageNavItem,
+  MarginNoteItem,
+  PrerequisiteItem,
+  PrerequisiteSourceRef
+} from '../types/content';
 import { parseInlineTokens, parseMarkdownBlocks, type MarkdownBlock } from '../utils/markdownParser';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
@@ -40,7 +45,11 @@ function splitChapterForIntegratedExercises(blocks: MarkdownBlock[]): {
   let endExIdx = blocks.length;
   for (let i = exIdx + 1; i < blocks.length; i += 1) {
     const b = blocks[i];
-    if (b.type === 'hr' || (b.type === 'callout' && b.isHistoricalColumn) || (b.type === 'heading' && b.level === 2)) {
+    if (
+      b.type === 'hr' ||
+      (b.type === 'callout' && b.isHistoricalColumn) ||
+      (b.type === 'heading' && b.level === 2)
+    ) {
       endExIdx = i;
       break;
     }
@@ -63,32 +72,16 @@ export function BookPageView({
   const marginRef = useRef<HTMLDivElement>(null);
 
   const isPreface = page.id === 'preface' && page.status === 'published';
-  const refPrefix =
-    page.id === 'roadmap'
-      ? 'roadmap'
-      : page.id === 'notation'
-        ? 'notation'
-        : page.id === 'bibliography'
-          ? 'bib'
-          : undefined;
 
   const parsedMain = useMemo(() => {
-    if (!page.rawMarkdown) return [];
-    return parseMarkdownBlocks(page.rawMarkdown, {
-      stripTopH1: page.status === 'published',
-      refSectionPrefix: refPrefix
-    });
-  }, [page.rawMarkdown, page.status, refPrefix]);
+    if (!page.rawMarkdown || page.status !== 'published') return [];
+    return parseMarkdownBlocks(page.rawMarkdown, { stripTopH1: true });
+  }, [page.rawMarkdown, page.status]);
 
   const parsedExercises = useMemo(() => {
-    if (!page.rawExerciseMarkdown) return [];
+    if (!page.rawExerciseMarkdown || page.status !== 'published') return [];
     return parseMarkdownBlocks(page.rawExerciseMarkdown, { stripTopH1: true });
-  }, [page.rawExerciseMarkdown]);
-
-  const parsedSyllabusPrereqs = useMemo(() => {
-    if (!page.syllabusPrereqs) return [];
-    return parseMarkdownBlocks(page.syllabusPrereqs);
-  }, [page.syllabusPrereqs]);
+  }, [page.rawExerciseMarkdown, page.status]);
 
   const titleTokens = useMemo(() => parseInlineTokens(page.title), [page.title]);
 
@@ -108,7 +101,8 @@ export function BookPageView({
       { kind: 'note', id: 'mn-0-4', anchorId: 'mn-0-4', note: PREFACE_MARGIN_NOTES[3] },
       { kind: 'note', id: 'mn-0-5', anchorId: 'mn-0-5', note: PREFACE_MARGIN_NOTES[4] },
       { kind: 'note', id: 'mn-0-6', anchorId: 'mn-0-6', note: PREFACE_MARGIN_NOTES[5] },
-      { kind: 'note', id: 'mn-0-7', anchorId: 'mn-0-7', note: PREFACE_MARGIN_NOTES[6] }
+      { kind: 'note', id: 'mn-0-7', anchorId: 'mn-0-7', note: PREFACE_MARGIN_NOTES[6] },
+      { kind: 'note', id: 'mn-0-8', anchorId: 'mn-0-8', note: PREFACE_MARGIN_NOTES[7] }
     ];
   }, [isPreface]);
 
@@ -152,96 +146,98 @@ export function BookPageView({
 
   const splitContent = useMemo(
     () =>
-      page.rawExerciseMarkdown
+      page.status === 'published' && page.rawExerciseMarkdown
         ? splitChapterForIntegratedExercises(parsedMain)
         : null,
-    [page.rawExerciseMarkdown, parsedMain]
+    [page.status, page.rawExerciseMarkdown, parsedMain]
   );
 
-  const dependentPages = useMemo(
-    () => (page.syllabusDependents ?? []).map((id) => BOOK_PAGE_MAP[id]).filter(Boolean),
-    [page.syllabusDependents]
+  const renderPager = () => (
+    <nav className="chapter-pager" aria-label="前後の章への移動">
+      {prevPage ? (
+        prevPage.status === 'published' ? (
+          <button
+            type="button"
+            className="chapter-pager-btn is-prev"
+            onClick={() => onNavigatePage(prevPage.id)}
+          >
+            <span className="chapter-pager-dir">← 前の章へ</span>
+            <span className="chapter-pager-name">
+              {prevPage.label}：{prevPage.tocTitle}
+            </span>
+          </button>
+        ) : (
+          <div className="chapter-pager-btn is-prev is-writing" aria-label="前の章（執筆中）">
+            <span className="chapter-pager-dir">前の章（執筆中）</span>
+            <span className="chapter-pager-name">
+              {prevPage.label}：{prevPage.tocTitle}
+            </span>
+          </div>
+        )
+      ) : (
+        <div />
+      )}
+
+      {nextPage ? (
+        nextPage.status === 'published' ? (
+          <button
+            type="button"
+            className="chapter-pager-btn is-next"
+            onClick={() => onNavigatePage(nextPage.id)}
+          >
+            <span className="chapter-pager-dir">次の章へ →</span>
+            <span className="chapter-pager-name">
+              {nextPage.label}：{nextPage.tocTitle}
+            </span>
+          </button>
+        ) : (
+          <div className="chapter-pager-btn is-next is-writing" aria-label="次の章（執筆中）">
+            <span className="chapter-pager-dir">次の章（執筆中）</span>
+            <span className="chapter-pager-name">
+              {nextPage.label}：{nextPage.tocTitle}
+            </span>
+          </div>
+        )
+      ) : (
+        <div />
+      )}
+    </nav>
   );
 
-  const renderCompanionSidePanel = () => {
-    if (isPreface) return null;
-
-    if (page.status === 'syllabus') {
-      return (
-        <div className="companion-card">
-          <div className="companion-card-section">
-            <h3 className="companion-card-title">前提とする前章の道具</h3>
-            {parsedSyllabusPrereqs.length > 0 ? (
-              <MarkdownRenderer
-                blocks={parsedSyllabusPrereqs}
-                currentPageId={page.id}
-                onNavigateInternal={handleLinkNavigate}
-              />
-            ) : (
-              <p className="companion-muted">前章までの基礎事項</p>
-            )}
-          </div>
-
-          {dependentPages.length > 0 && (
-            <div className="companion-card-section">
-              <h3 className="companion-card-title">この章が土台となる後続の章</h3>
-              <ul className="companion-link-list">
-                {dependentPages.map((dep) => (
-                  <li key={dep.id}>
-                    <button
-                      type="button"
-                      className="companion-chip-btn"
-                      onClick={() => handleLinkNavigate(dep.id)}
-                    >
-                      <span className="companion-chip-badge">{dep.badge}</span>
-                      <span>
-                        {dep.label}：{dep.tocTitle}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="companion-card-section">
-            <h3 className="companion-card-title">執筆状況について</h3>
-            <p className="companion-muted">
-              この章は現在、構成案（シラバス）の段階です。本編の執筆が完了するとこのページに本文と演習問題が収録されます。
-            </p>
-          </div>
-        </div>
-      );
-    }
-
-    // Reference docs (roadmap / notation / bibliography)
+  if (page.status !== 'published') {
     return (
-      <div className="companion-card">
-        <div className="companion-card-section">
-          <h3 className="companion-card-title">この資料について</h3>
-          <p className="companion-muted">
-            本編・演習全体で共通して参照する基礎資料です。左目次や本文リンクからいつでも確認できます。
-          </p>
-        </div>
+      <div className="tufte-grid">
+        <article ref={proseRef} className="prose-column" aria-label={`${page.label} 執筆中`}>
+          <header className="chapter-header">
+            <p className="chapter-eyebrow">
+              {page.groupLabel} {page.groupTitle} ／ {page.label}
+              <span className="status-pill is-writing">執筆中</span>
+            </p>
+            <h1 className="chapter-title">
+              {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
+            </h1>
+          </header>
 
-        {page.sections.length > 0 && (
-          <div className="companion-card-section">
-            <h3 className="companion-card-title">この資料内の見出しジャンプ</h3>
-            <ul className="companion-sec-jump-list">
-              {page.sections.map((sec) => (
-                <li key={sec.id}>
-                  <a href={`#${sec.id}`} className="companion-sec-jump-link">
-                    <span className="companion-sec-num">{sec.label}</span>
-                    <span>{sec.tocTitle}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="draft-chapter-card">
+            <p style={{ marginTop: 0, fontWeight: 700 }}>このページは現在執筆中です。</p>
+            <p style={{ color: 'var(--text-sub)', marginBottom: 20 }}>
+              現在公開しているのは「序文 なぜ数学者は素数に惹かれるのか」です。以降の章・補遺・参考文献は、執筆が整い次第順次公開していきます。
+            </p>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => onNavigatePage('preface')}
+            >
+              ← 公開中の「序文」へ戻る
+            </button>
           </div>
-        )}
+
+          {renderPager()}
+        </article>
+        <aside ref={marginRef} className="margin-column" aria-hidden="true" />
       </div>
     );
-  };
+  }
 
   return (
     <div className="tufte-grid">
@@ -249,26 +245,12 @@ export function BookPageView({
         <header className="chapter-header">
           <p className="chapter-eyebrow">
             {page.groupLabel} {page.groupTitle} ／ {page.label}
-            {page.status === 'syllabus' && (
-              <span className="status-pill is-syllabus">シラバス（本編執筆予定）</span>
-            )}
-            {page.status === 'published' && page.kind === 'preface' && (
-              <span className="status-pill is-published">本編収録済み</span>
-            )}
+            <span className="status-pill is-published">公開中</span>
           </p>
           <h1 className="chapter-title">
             {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
           </h1>
-          {page.status === 'syllabus' && (
-            <p className="chapter-lead">
-              以下は「{page.label}」で扱う内容と証明の道筋を示すシラバス（構成計画）です。
-            </p>
-          )}
         </header>
-
-        {page.status === 'syllabus' && (
-          <div className="inline-margin-only">{renderCompanionSidePanel()}</div>
-        )}
 
         {splitContent ? (
           <>
@@ -334,37 +316,7 @@ export function BookPageView({
           />
         )}
 
-        <nav className="chapter-pager" aria-label="前後の章への移動">
-          {prevPage ? (
-            <button
-              type="button"
-              className="chapter-pager-btn is-prev"
-              onClick={() => onNavigatePage(prevPage.id)}
-            >
-              <span className="chapter-pager-dir">← 前へ</span>
-              <span className="chapter-pager-name">
-                {prevPage.label}：{prevPage.tocTitle}
-              </span>
-            </button>
-          ) : (
-            <div />
-          )}
-
-          {nextPage ? (
-            <button
-              type="button"
-              className="chapter-pager-btn is-next"
-              onClick={() => onNavigatePage(nextPage.id)}
-            >
-              <span className="chapter-pager-dir">次へ →</span>
-              <span className="chapter-pager-name">
-                {nextPage.label}：{nextPage.tocTitle}
-              </span>
-            </button>
-          ) : (
-            <div />
-          )}
-        </nav>
+        {renderPager()}
       </article>
 
       <aside
@@ -373,26 +325,25 @@ export function BookPageView({
         aria-label="前提知識とマージンノート"
         style={isPreface && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
       >
-        {isPreface
-          ? marginSlots.map((slot) => (
-              <div
-                key={slot.id}
-                data-margin-card={slot.id}
-                className="margin-item-positioned"
-                style={{ top: positions[slot.id] ?? 0 }}
-              >
-                {slot.kind === 'prereq' ? (
-                  <PrerequisitesBox
-                    items={slot.items}
-                    onNavigateSource={onNavigateSource}
-                    onExpandChange={recalculate}
-                  />
-                ) : (
-                  <MarginNoteCard note={slot.note} />
-                )}
-              </div>
-            ))
-          : renderCompanionSidePanel()}
+        {isPreface &&
+          marginSlots.map((slot) => (
+            <div
+              key={slot.id}
+              data-margin-card={slot.id}
+              className="margin-item-positioned"
+              style={{ top: positions[slot.id] ?? 0 }}
+            >
+              {slot.kind === 'prereq' ? (
+                <PrerequisitesBox
+                  items={slot.items}
+                  onNavigateSource={onNavigateSource}
+                  onExpandChange={recalculate}
+                />
+              ) : (
+                <MarginNoteCard note={slot.note} />
+              )}
+            </div>
+          ))}
       </aside>
     </div>
   );

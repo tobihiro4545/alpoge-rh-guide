@@ -307,7 +307,18 @@
 .historical-column .call-out-note-title {
   color: var(--accent);
   font-size: 1.05em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.historical-column .minor-heading {
+  margin: 22px 0 8px;
+  font-size: 1.02em;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.historical-column .minor-heading:first-of-type {
+  margin-top: 6px;
 }
 
 /* リスト・表・インラインコード・引用 */
@@ -329,11 +340,15 @@
 }
 
 .md-list > li {
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .md-list > li > .prose-block {
   margin-bottom: 8px;
+}
+
+.md-list > li > .prose-block:first-child {
+  margin-bottom: 4px;
 }
 
 .md-list > li > .prose-block:last-child {

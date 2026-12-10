@@ -4,57 +4,68 @@ export const PREFACE_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
   'sec-0-1': [
     {
       id: 'pre-well-ordering',
-      title: '自然数の整列性と整除記号',
+      title: '自然数の整列性',
       summary: '空でない自然数の部分集合には最小元が存在する。',
       formulaTex: '\\emptyset \\neq A \\subset \\mathbb{N} \\implies \\exists\\, \\min A',
       detailParagraphs: [
         [
           { type: 'text', value: '自然数全体の集合 ' },
           { type: 'math', tex: '\\mathbb{N} = \\{1, 2, 3, \\dots\\}' },
-          { type: 'text', value: ' の空でない部分集合に必ず最小元がとれること（整列性）を、' },
+          { type: 'text', value: ' の空でない部分集合には必ず最小の元が存在する、という基本性質（数学的帰納法の原理と同値）です。補題 0.1 では ' },
           { type: 'math', tex: 'D_n' },
-          { type: 'text', value: ' に適用して素因数の存在を導きます。整除 ' },
+          { type: 'text', value: ' の最小元として素因数を取り出します。' }
+        ]
+      ]
+    },
+    {
+      id: 'pre-divisibility',
+      title: '整除関係 a | b の基本性質',
+      summary: '割り切ることの推移律と線形結合への保存。',
+      formulaTex: 'a \\mid p,\\ p \\mid n \\implies a \\mid n \\qquad q \\mid N,\\ q \\mid M \\implies q \\mid (N - M)',
+      detailParagraphs: [
+        [
+          { type: 'text', value: '整数 ' },
+          { type: 'math', tex: 'a, b' },
+          { type: 'text', value: ' について ' },
           { type: 'math', tex: 'a \\mid b' },
           { type: 'text', value: ' は「' },
           { type: 'math', tex: 'b = ak' },
-          { type: 'text', value: ' となる整数 ' },
+          { type: 'text', value: ' を満たす整数 ' },
           { type: 'math', tex: 'k' },
-          { type: 'text', value: ' が存在する」という意味です。' }
+          { type: 'text', value: ' が存在する」という意味です。' },
+          { type: 'math', tex: 'N = q u,\\ M = q v' },
+          { type: 'text', value: ' なら ' },
+          { type: 'math', tex: 'N - M = q(u - v)' },
+          { type: 'text', value: ' となるため、補題 0.1 と定理 0.1 の証明でそのまま使われます。' }
         ]
-      ],
-      sourceRef: {
-        pageId: 'notation',
-        anchorId: 'sec-notation-1',
-        label: '記号一覧（基本集合と整数論）へ'
-      }
+      ]
     }
   ],
   'sec-0-2': [
     {
-      id: 'pre-log-calculus',
-      title: '自然対数 log t の微積分と部分積分',
-      summary: '(log t)′ = 1/t と部分積分により対数積分を評価する。',
-      formulaTex: '\\int u\\,dv = [uv] - \\int v\\,du,\\qquad \\log t \\le t - 1\\ (t > 0)',
+      id: 'pre-log-inequality',
+      title: '自然対数の不等式と広義積分の発散',
+      summary: 't > 1 で 1/log t ≥ 1/(t−1) が成り立つことと面積の発散。',
+      formulaTex: '0 < \\log t < t - 1\\quad (t > 1),\\qquad \\int_{1+\\varepsilon}^{2} \\frac{dt}{t - 1} = -\\log\\varepsilon \\xrightarrow{\\varepsilon\\to 0+} +\\infty',
       detailParagraphs: [
         [
-          { type: 'text', value: '接線の不等式 ' },
-          { type: 'math', tex: '\\log t \\le t - 1\\ (t > 1)' },
-          { type: 'text', value: ' から ' },
-          { type: 'math', tex: '\\frac{1}{\\log t} \\ge \\frac{1}{t-1}' },
-          { type: 'text', value: ' となり、' },
-          { type: 'math', tex: 't = 1' },
-          { type: 'text', value: ' の近くで積分が発散することが分かります。部分積分で ' },
-          { type: 'math', tex: '\\operatorname{Li}(x)' },
-          { type: 'text', value: ' と ' },
-          { type: 'math', tex: '\\frac{x}{\\log x}' },
-          { type: 'text', value: ' を比べる計算は演習問題 0.5 で詳しく確認します。' }
+          { type: 'text', value: '関数 ' },
+          { type: 'math', tex: 'f(t) = t - 1 - \\log t' },
+          { type: 'text', value: ' は ' },
+          { type: 'math', tex: 'f(1) = 0' },
+          { type: 'text', value: ' かつ ' },
+          { type: 'math', tex: "f'(t) = 1 - \\frac{1}{t} > 0\\ (t > 1)" },
+          { type: 'text', value: ' より、' },
+          { type: 'math', tex: 't > 1' },
+          { type: 'text', value: ' で ' },
+          { type: 'math', tex: '0 < \\log t < t - 1' },
+          { type: 'text', value: ' を満たします。逆数をとった比較評価 ' },
+          { type: 'math', tex: '\\frac{1}{\\log t} > \\frac{1}{t - 1}' },
+          { type: 'text', value: ' から、定義 0.2 の直後に述べた「区間 ' },
+          { type: 'math', tex: '(1, 2]' },
+          { type: 'text', value: ' の面積が無限大に発散すること」が導かれます。' }
         ]
-      ],
-      sourceRef: {
-        pageId: 'preface',
-        anchorId: 'exr-0-5',
-        label: '序文 演習問題 0.5（Li(x) の部分積分）へ'
-      }
+      ]
     }
   ]
 };
@@ -66,7 +77,7 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     markerNumber: 1,
     category: 'intuition',
     categoryLabel: '定義の背景',
-    title: 'なぜ 1 を素数に含めないのか？',
+    quoteSegments: [{ type: 'math', tex: '1' }, { type: 'text', value: 'は素数にも合成数にも含めない' }],
     paragraphs: [
       [
         { type: 'text', value: 'もし ' },
@@ -88,17 +99,17 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     markerNumber: 2,
     category: 'intuition',
     categoryLabel: '論理構造',
-    title: '素因数分解の一意性はまだ使っていない',
+    quoteSegments: [{ type: 'text', value: 'まだ素因数分解の一意性すら使っていない' }],
     paragraphs: [
       [
         { type: 'text', value: '補題 0.1 で示したのは「どんな ' },
         { type: 'math', tex: 'n \\ge 2' },
         { type: 'text', value: ' にも' },
         { type: 'strong', value: '少なくとも 1 つ' },
-        { type: 'text', value: '素因数が存在すること」だけで、分解の一意性はまだ使っていません。' }
+        { type: 'text', value: '素因数が存在すること」だけです。' }
       ],
       [
-        { type: 'text', value: '算術の基本定理（素因数分解の一意性）は、第1章でユークリッドの補題とともに改めて厳密に証明します。' }
+        { type: 'text', value: '分解が順番を除いてただ 1 通りに決まること（算術の基本定理）は第1章でユークリッドの補題から証明しますが、ユークリッドの定理自体はそれよりずっと弱い仮定だけで完結します。' }
       ]
     ]
   },
@@ -108,21 +119,26 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     markerNumber: 3,
     category: 'foreshadowing',
     categoryLabel: '計算例',
-    title: 'k = 5 まで素数が続くユークリッド数の罠',
+    quoteSegments: [
+      { type: 'math', tex: 'N = p_1\\cdots p_k + 1' },
+      { type: 'text', value: 'そのものが常に素数になるとは限らない' }
+    ],
     paragraphs: [
       [
         { type: 'text', value: '最初の 5 個の素数までは ' },
-        { type: 'math', tex: 'p_1\\cdots p_k + 1' },
-        { type: 'text', value: ' 自身が素数になります（' },
         { type: 'math', tex: '3,\\ 7,\\ 31,\\ 211,\\ 2311' },
-        { type: 'text', value: ' はすべて素数）。' }
-      ],
-      [
-        { type: 'text', value: 'しかし ' },
+        { type: 'text', value: ' といずれも素数になるため誤解しがちですが、' },
         { type: 'math', tex: 'k = 6' },
         { type: 'text', value: ' で初めて ' },
         { type: 'math', tex: '30031 = 59 \\times 509' },
-        { type: 'text', value: ' と割れ、以降も合成数が頻繁に現れます。それでも「新しい素因数」は必ずリストの外に見つかります。' }
+        { type: 'text', value: ' と割れ、以降も合成数が頻繁に現れます。' }
+      ],
+      [
+        { type: 'text', value: 'それでも「' },
+        { type: 'math', tex: 'N' },
+        { type: 'text', value: ' を割り切る新しい素因数 ' },
+        { type: 'math', tex: 'q' },
+        { type: 'text', value: ' が元のリストの外に見つかる」という論法にはまったく傷が付きません。' }
       ]
     ]
   },
@@ -132,7 +148,11 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     markerNumber: 4,
     category: 'intuition',
     categoryLabel: '記号の整理',
-    title: 'オフセット付き Li(x) と主値積分 li(x)',
+    quoteSegments: [
+      { type: 'text', value: '最小の素数である' },
+      { type: 'math', tex: 't = 2' },
+      { type: 'text', value: 'から始めれば特異点を避けられ' }
+    ],
     paragraphs: [
       [
         { type: 'text', value: '下端 ' },
@@ -160,16 +180,61 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     id: 'mn-0-5',
     anchorId: 'mn-0-5',
     markerNumber: 5,
+    category: 'intuition',
+    categoryLabel: '確率モデルの直観',
+    quoteSegments: [
+      { type: 'text', value: '標準偏差のスケールはおよそ' },
+      { type: 'math', tex: '\\sqrt{x}' },
+      { type: 'text', value: 'のオーダーになる' }
+    ],
+    paragraphs: [
+      [
+        { type: 'text', value: 'まず公平なコインを ' },
+        { type: 'math', tex: 'x' },
+        { type: 'text', value: ' 回投げる場面を考えます。表の回数の期待値は ' },
+        { type: 'math', tex: '\\frac{1}{2}x' },
+        { type: 'text', value: '（大数の法則）ですが、各回のブレがプラスとマイナスに互いに打ち消し合うため、分散は試行回数 ' },
+        { type: 'math', tex: 'x' },
+        { type: 'text', value: ' に比例して ' },
+        { type: 'math', tex: '\\frac{1}{4}x' },
+        { type: 'text', value: ' となり、その平方根である標準偏差は ' },
+        { type: 'math', tex: '\\frac{1}{2}\\sqrt{x}' },
+        { type: 'text', value: ' に縮みます（中心極限定理・平方根キャンセル）。' }
+      ],
+      [
+        { type: 'text', value: '同様に、各整数 ' },
+        { type: 'math', tex: '2 \\le n \\le x' },
+        { type: 'text', value: ' が独立に確率 ' },
+        { type: 'math', tex: 'p_n = \\frac{1}{\\log n}' },
+        { type: 'text', value: ' で「素数」になるランダム模型（クラメールのモデル）を考えると、平均個数は ' },
+        { type: 'math', tex: '\\sum_{n\\le x} p_n \\approx \\operatorname{Li}(x)' },
+        { type: 'text', value: '、分散は ' },
+        { type: 'math', tex: '\\sum_{n\\le x} p_n(1-p_n) \\approx \\frac{x}{\\log x}' },
+        { type: 'text', value: ' となるため、典型的なズレの幅（標準偏差）は ' },
+        { type: 'math', tex: '\\sqrt{x / \\log x}' },
+        { type: 'text', value: '、すなわち対数因子を除けば ' },
+        { type: 'math', tex: 'x^{1/2} = \\sqrt{x}' },
+        { type: 'text', value: ' のオーダーに収まります。' }
+      ]
+    ]
+  },
+  {
+    id: 'mn-0-6',
+    anchorId: 'mn-0-6',
+    markerNumber: 6,
     category: 'history',
     categoryLabel: '数値実験の戒め',
-    title: 'スキューズ数と最初の逆転の遠さ',
+    quoteSegments: [
+      { type: 'math', tex: '\\operatorname{Li}(x) < \\pi(x)' },
+      { type: 'text', value: 'と逆転する場所が無限回出現する' }
+    ],
     paragraphs: [
       [
         { type: 'text', value: '初めて ' },
         { type: 'math', tex: '\\pi(x) > \\operatorname{Li}(x)' },
-        { type: 'text', value: ' となる場所は極めて巨大で、現代の上界でもおよそ ' },
+        { type: 'text', value: ' となる場所は極めて巨大で、現代の精密化された上界（スキューズ数の改良評価）でもおよそ ' },
         { type: 'math', tex: '1.397 \\times 10^{316}' },
-        { type: 'text', value: ' 付近以下と評価されています。' }
+        { type: 'text', value: ' 付近以下としか抑えられていません。' }
       ],
       [
         { type: 'text', value: 'どれほど高速な計算機で ' },
@@ -179,19 +244,19 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-6',
-    anchorId: 'mn-0-6',
-    markerNumber: 6,
+    id: 'mn-0-7',
+    anchorId: 'mn-0-7',
+    markerNumber: 7,
     category: 'foreshadowing',
     categoryLabel: '記号の先取り',
-    title: '漸近記号 O(·) と ~ の意味',
+    quoteSegments: [{ type: 'math', tex: '\\lvert\\pi(x)-\\operatorname{Li}(x)\\rvert = O(\\sqrt{x}\\log x)' }],
     paragraphs: [
       [
-        { type: 'text', value: '記号 ' },
+        { type: 'text', value: '直前の ' },
         { type: 'math', tex: 'f(x) \\sim g(x)' },
         { type: 'text', value: ' は極限 ' },
         { type: 'math', tex: '\\lim_{x\\to\\infty} f(x)/g(x) = 1' },
-        { type: 'text', value: ' を、' },
+        { type: 'text', value: ' を意味し、' },
         { type: 'math', tex: 'f(x) = O(g(x))' },
         { type: 'text', value: ' は十分大きい ' },
         { type: 'math', tex: 'x' },
@@ -202,17 +267,17 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
         { type: 'text', value: ' と抑えられることを表します。' }
       ],
       [
-        { type: 'text', value: '第1章で導入し、詳細は記号一覧 §3 にまとめています。' }
+        { type: 'text', value: 'これらの漸近記号の厳密な定義と使い方は第1章で改めて導入します。' }
       ]
     ]
   },
   {
-    id: 'mn-0-7',
-    anchorId: 'mn-0-7',
-    markerNumber: 7,
+    id: 'mn-0-8',
+    anchorId: 'mn-0-8',
+    markerNumber: 8,
     category: 'verification',
     categoryLabel: '検証区分',
-    title: '形式検証と人間による散文解読の現在地',
+    quoteSegments: [{ type: 'text', value: '現在は人間の数学者による散文での解読・査読整理が進んでいる' }],
     paragraphs: [
       [
         { type: 'text', value: '2026年11月の発表では、' },
@@ -222,7 +287,7 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
       [
         { type: 'text', value: 'これとは別に、Michael Rubinstein の解説ノート、Leonidas Askianakis による構造監査論文（arXiv:2612.00887）、Luke Sernau による圧縮版（lsernau/grh-lean）など、' },
         { type: 'strong', value: '人間の数学者による解読・整理' },
-        { type: 'text', value: 'が現在進行形で進められています。' }
+        { type: 'text', value: 'が現在進行形で進められています（出典の詳細は巻末の「参考文献」へ整理予定）。' }
       ]
     ]
   }

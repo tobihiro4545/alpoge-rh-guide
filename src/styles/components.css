@@ -464,9 +464,9 @@
   color: var(--badge-published-text);
 }
 
-.status-pill.is-syllabus {
-  background-color: var(--badge-planned-bg);
-  color: var(--badge-planned-text);
+.status-pill.is-writing {
+  background-color: var(--badge-draft-bg);
+  color: var(--badge-draft-text);
 }
 
 /* 本文図版カード（テーマ対応 SVG） */
@@ -768,6 +768,16 @@
 .chapter-pager-btn.is-next {
   text-align: right;
   align-items: flex-end;
+}
+
+.chapter-pager-btn.is-writing {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.chapter-pager-btn.is-writing:hover {
+  border-color: var(--border);
+  background-color: var(--bg-sub);
 }
 
 .chapter-pager-btn:hover {
