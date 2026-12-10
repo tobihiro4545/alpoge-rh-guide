@@ -26,6 +26,6 @@
 | 第17章 | `ch17-hermitian-lattices-and-definite-unitary.md` | 整数の上に有限次元の舞台を作る——エルミート格子・CMテータ関数と総定値ユニタリ群 | 未作成 |
 | 第18章 | `ch18-chained-theta-lifts-and-gram-bounds.md` | テータリフトの連鎖——グラム行列式の「解析的上界」と「算術的下界」 | 未作成 |
 | 第19章 | `ch19-main-inequality-and-completion.md` | 「小ささと大きさ」の激突——主要不等式（M）と167年越しの証明完結 | 未作成 |
-| 第20章 | `ch20-lean-formalization.md` | 形式検証（Lean）と現代数学における「証明の意味」 | 未作成 |
+| 第20章 | `ch20-lean-formal-verification.md` | 形式検証（Lean）と現代数学における「証明の意味」 | 未作成 |
 | 終章 | `ch21-beyond-riemann-hypothesis.md` | リーマン予想が解けた「その先」の数学 | 未作成 |
 | 巻末補遺A | `app-a-integral-interchange.md` | 広義リーマン積分における極限交換定理 | 未作成 |

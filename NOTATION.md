@@ -87,7 +87,7 @@
 | $f \star g$ | 実数直線上の畳み込み $(f\star g)(x) = \int_{\mathbb{R}} f(t)g(x-t)\,dt$ | `\star` を用い、$*$ と区別する |
 | $f_0(x)$ | 跳びの点における中点正規化 $f_0(x) := \frac{1}{2}(f(x+)+f(x-))$ | $\psi_0, \pi_0, \Pi_0$ に適用 |
 | $\sum'_{n\le x}$ | 端点の項を半分にした和（$x\in\mathbb{N}$ のとき $n=x$ の項に係数 $\frac{1}{2}$ を掛ける） | ペロン公式・明示公式 |
-| $\operatorname{li}(x)$ | 対数積分（コーシーの主値）$\lim_{\varepsilon\to 0+}\left(\int_0^{1-\varepsilon}+\int_{1+\varepsilon}^x\right)\frac{dt}{\log t}$ | 素数分布の主項・明示公式 |
+| $\operatorname{li}(x)$ | 下端$0$の対数積分（$1 < x$では$t=1$の主値） | <!--ch:riemann-1859-->[第10章](./outline.md#ch-riemann-1859)<!--/ch-->（リーマン原論文の$R(x)$）で必要になった際に導入。序文以降は$2$から始まる$\operatorname{Li}(x)$を主用 |
 | $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | $\operatorname{li}(2)\approx 1.04516$ |
 
 ---
