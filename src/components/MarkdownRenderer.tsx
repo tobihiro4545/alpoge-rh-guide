@@ -51,12 +51,15 @@ export function renderInlineTokens(
             {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
           </em>
         );
+      case 'anchor':
+        return <span key={idx} id={tok.id} className="inline-anchor-target" />;
       case 'marginRef':
         return (
           <button
             key={idx}
             type="button"
             className="margin-marker"
+            data-margin-anchor={tok.noteId}
             onClick={() => onJumpMarginNote?.(tok.noteId)}
             aria-label={`マージンノート 注${tok.markerNumber} を表示`}
           >
@@ -244,10 +247,13 @@ export function MarkdownRenderer({
           }
 
           case 'paragraph': {
-            const marginNote = blk.marginAnchorId ? marginNotesById?.[blk.marginAnchorId] : undefined;
+            const noteIds = blk.marginAnchorIds ?? (blk.marginAnchorId ? [blk.marginAnchorId] : []);
+            const inlineNotes = noteIds
+              .map((nid) => marginNotesById?.[nid])
+              .filter((n): n is MarginNoteItem => Boolean(n));
             return (
               <Fragment key={idx}>
-                <div id={blk.id} className="prose-block" data-margin-anchor={blk.marginAnchorId}>
+                <div id={blk.id} className="prose-block">
                   <p>
                     {renderInlineTokens(
                       blk.tokens,
@@ -257,11 +263,11 @@ export function MarkdownRenderer({
                     )}
                   </p>
                 </div>
-                {marginNote && (
-                  <div id={`inline-${marginNote.id}`} className="inline-margin-only">
-                    <MarginNoteCard note={marginNote} inline />
+                {inlineNotes.map((marginNote) => (
+                  <div key={marginNote.id} id={`inline-${marginNote.id}`} className="inline-margin-only">
+                    <MarginNoteCard note={marginNote} inline onNavigate={onNavigateInternal} />
                   </div>
-                )}
+                ))}
               </Fragment>
             );
           }
@@ -270,30 +276,17 @@ export function MarkdownRenderer({
             return <MathBlock key={idx} tex={blk.tex} />;
 
           case 'mathCard': {
-            const marginNote = blk.marginAnchorId ? marginNotesById?.[blk.marginAnchorId] : undefined;
             return (
-              <Fragment key={idx}>
-                <MathCard
-                  id={blk.id}
-                  kind={blk.kind}
-                  title={blk.title}
-                  marginAnchorId={blk.marginAnchorId}
-                >
-                  <MarkdownRenderer
-                    blocks={blk.blocks}
-                    currentPageId={currentPageId}
-                    marginNotesById={marginNotesById}
-                    onJumpMarginNote={onJumpMarginNote}
-                    onNavigateInternal={onNavigateInternal}
-                    onNavigateSourceRef={onNavigateSourceRef}
-                  />
-                </MathCard>
-                {marginNote && (
-                  <div id={`inline-${marginNote.id}`} className="inline-margin-only">
-                    <MarginNoteCard note={marginNote} inline />
-                  </div>
-                )}
-              </Fragment>
+              <MathCard key={idx} id={blk.id} kind={blk.kind} title={blk.title}>
+                <MarkdownRenderer
+                  blocks={blk.blocks}
+                  currentPageId={currentPageId}
+                  marginNotesById={marginNotesById}
+                  onJumpMarginNote={onJumpMarginNote}
+                  onNavigateInternal={onNavigateInternal}
+                  onNavigateSourceRef={onNavigateSourceRef}
+                />
+              </MathCard>
             );
           }
 
@@ -312,31 +305,23 @@ export function MarkdownRenderer({
             );
 
           case 'callout': {
-            const marginNote = blk.marginAnchorId ? marginNotesById?.[blk.marginAnchorId] : undefined;
             return (
-              <Fragment key={idx}>
-                <CalloutNote
-                  id={blk.id}
-                  title={blk.title}
-                  variant={blk.variant}
-                  isHistoricalColumn={blk.isHistoricalColumn}
-                  marginAnchorId={blk.marginAnchorId}
-                >
-                  <MarkdownRenderer
-                    blocks={blk.blocks}
-                    currentPageId={currentPageId}
-                    marginNotesById={marginNotesById}
-                    onJumpMarginNote={onJumpMarginNote}
-                    onNavigateInternal={onNavigateInternal}
-                    onNavigateSourceRef={onNavigateSourceRef}
-                  />
-                </CalloutNote>
-                {marginNote && (
-                  <div id={`inline-${marginNote.id}`} className="inline-margin-only">
-                    <MarginNoteCard note={marginNote} inline />
-                  </div>
-                )}
-              </Fragment>
+              <CalloutNote
+                key={idx}
+                id={blk.id}
+                title={blk.title}
+                variant={blk.variant}
+                isHistoricalColumn={blk.isHistoricalColumn}
+              >
+                <MarkdownRenderer
+                  blocks={blk.blocks}
+                  currentPageId={currentPageId}
+                  marginNotesById={marginNotesById}
+                  onJumpMarginNote={onJumpMarginNote}
+                  onNavigateInternal={onNavigateInternal}
+                  onNavigateSourceRef={onNavigateSourceRef}
+                />
+              </CalloutNote>
             );
           }
 

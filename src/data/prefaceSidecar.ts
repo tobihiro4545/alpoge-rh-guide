@@ -1,74 +1,7 @@
 import type { MarginNoteItem, PrerequisiteItem } from '../types/content';
 
-export const PREFACE_PREREQUISITES: Record<string, PrerequisiteItem[]> = {
-  'sec-0-1': [
-    {
-      id: 'pre-well-ordering',
-      title: '自然数の整列性',
-      summary: '空でない自然数の部分集合には最小元が存在する。',
-      formulaTex: '\\emptyset \\neq A \\subset \\mathbb{N} \\implies \\exists\\, \\min A',
-      detailParagraphs: [
-        [
-          { type: 'text', value: '自然数全体の集合 ' },
-          { type: 'math', tex: '\\mathbb{N} = \\{1, 2, 3, \\dots\\}' },
-          { type: 'text', value: ' の空でない部分集合には必ず最小の元が存在する、という基本性質（数学的帰納法の原理と同値）です。補題 0.1 では ' },
-          { type: 'math', tex: 'D_n' },
-          { type: 'text', value: ' の最小元として素因数を取り出します。' }
-        ]
-      ]
-    },
-    {
-      id: 'pre-divisibility',
-      title: '整除関係 a | b の基本性質',
-      summary: '割り切ることの推移律と線形結合への保存。',
-      formulaTex: 'a \\mid p,\\ p \\mid n \\implies a \\mid n \\qquad q \\mid N,\\ q \\mid M \\implies q \\mid (N - M)',
-      detailParagraphs: [
-        [
-          { type: 'text', value: '整数 ' },
-          { type: 'math', tex: 'a, b' },
-          { type: 'text', value: ' について ' },
-          { type: 'math', tex: 'a \\mid b' },
-          { type: 'text', value: ' は「' },
-          { type: 'math', tex: 'b = ak' },
-          { type: 'text', value: ' を満たす整数 ' },
-          { type: 'math', tex: 'k' },
-          { type: 'text', value: ' が存在する」という意味です。' },
-          { type: 'math', tex: 'N = q u,\\ M = q v' },
-          { type: 'text', value: ' なら ' },
-          { type: 'math', tex: 'N - M = q(u - v)' },
-          { type: 'text', value: ' となるため、補題 0.1 と定理 0.1 の証明でそのまま使われます。' }
-        ]
-      ]
-    }
-  ],
-  'sec-0-2': [
-    {
-      id: 'pre-log-inequality',
-      title: '自然対数の不等式と広義積分の発散',
-      summary: 't > 1 で 1/log t ≥ 1/(t−1) が成り立つことと面積の発散。',
-      formulaTex: '0 < \\log t < t - 1\\quad (t > 1),\\qquad \\int_{1+\\varepsilon}^{2} \\frac{dt}{t - 1} = -\\log\\varepsilon \\xrightarrow{\\varepsilon\\to 0+} +\\infty',
-      detailParagraphs: [
-        [
-          { type: 'text', value: '関数 ' },
-          { type: 'math', tex: 'f(t) = t - 1 - \\log t' },
-          { type: 'text', value: ' は ' },
-          { type: 'math', tex: 'f(1) = 0' },
-          { type: 'text', value: ' かつ ' },
-          { type: 'math', tex: "f'(t) = 1 - \\frac{1}{t} > 0\\ (t > 1)" },
-          { type: 'text', value: ' より、' },
-          { type: 'math', tex: 't > 1' },
-          { type: 'text', value: ' で ' },
-          { type: 'math', tex: '0 < \\log t < t - 1' },
-          { type: 'text', value: ' を満たします。逆数をとった比較評価 ' },
-          { type: 'math', tex: '\\frac{1}{\\log t} > \\frac{1}{t - 1}' },
-          { type: 'text', value: ' から、定義 0.2 の直後に述べた「区間 ' },
-          { type: 'math', tex: '(1, 2]' },
-          { type: 'text', value: ' の面積が無限大に発散すること」が導かれます。' }
-        ]
-      ]
-    }
-  ]
-};
+// 序文では本書内の先行章が存在しないため、前提知識ボックスは配置しない
+export const PREFACE_PREREQUISITES: Record<string, PrerequisiteItem[]> = {};
 
 export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
   {
@@ -98,6 +31,42 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     anchorId: 'mn-0-2',
     markerNumber: 2,
     category: 'intuition',
+    categoryLabel: '基礎原理と記号',
+    quoteSegments: [{ type: 'text', value: '自然数の整列性' }],
+    paragraphs: [
+      [
+        { type: 'text', value: '自然数全体の集合 ' },
+        { type: 'math', tex: '\\mathbb{N} = \\{1, 2, 3, \\dots\\}' },
+        { type: 'text', value: ' の空でない任意の部分集合には必ず最小の元が存在する、という基本原理（数学的帰納法と同値）です。' }
+      ],
+      [
+        { type: 'text', value: 'また式中の ' },
+        { type: 'math', tex: 'd \\mid n' },
+        { type: 'text', value: ' は「' },
+        { type: 'math', tex: 'n = dk' },
+        { type: 'text', value: ' となる整数 ' },
+        { type: 'math', tex: 'k' },
+        { type: 'text', value: ' が存在する（' },
+        { type: 'math', tex: 'd' },
+        { type: 'text', value: ' が ' },
+        { type: 'math', tex: 'n' },
+        { type: 'text', value: ' を割り切る）」ことを表します。' },
+        { type: 'math', tex: 'a \\mid p' },
+        { type: 'text', value: ' かつ ' },
+        { type: 'math', tex: 'p \\mid n' },
+        { type: 'text', value: ' なら積の結合法則より ' },
+        { type: 'math', tex: 'a \\mid n' },
+        { type: 'text', value: ' が成り立ち、次の定理 0.1 の差 ' },
+        { type: 'math', tex: 'q \\mid (N - M)' },
+        { type: 'text', value: ' も同様に因数分解から従います。' }
+      ]
+    ]
+  },
+  {
+    id: 'mn-0-3',
+    anchorId: 'mn-0-3',
+    markerNumber: 3,
+    category: 'intuition',
     categoryLabel: '論理構造',
     quoteSegments: [{ type: 'text', value: 'まだ素因数分解の一意性すら使っていない' }],
     paragraphs: [
@@ -114,9 +83,9 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-3',
-    anchorId: 'mn-0-3',
-    markerNumber: 3,
+    id: 'mn-0-4',
+    anchorId: 'mn-0-4',
+    markerNumber: 4,
     category: 'foreshadowing',
     categoryLabel: '計算例',
     quoteSegments: [
@@ -143,9 +112,42 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-4',
-    anchorId: 'mn-0-4',
-    markerNumber: 4,
+    id: 'mn-0-5',
+    anchorId: 'mn-0-5',
+    markerNumber: 5,
+    category: 'intuition',
+    categoryLabel: '不等式と発散の確認',
+    quoteSegments: [
+      { type: 'math', tex: 't > 1' },
+      { type: 'text', value: 'で' },
+      { type: 'math', tex: '\\frac{1}{\\log t} \\ge \\frac{1}{t-1}' },
+      { type: 'text', value: 'となるため区間' },
+      { type: 'math', tex: '(1, 2]' },
+      { type: 'text', value: 'の面積すら無限大に発散してしまう' }
+    ],
+    paragraphs: [
+      [
+        { type: 'text', value: '関数 ' },
+        { type: 'math', tex: 'f(t) = t - 1 - \\log t' },
+        { type: 'text', value: ' は ' },
+        { type: 'math', tex: 'f(1) = 0' },
+        { type: 'text', value: ' かつ ' },
+        { type: 'math', tex: "f'(t) = 1 - \\frac{1}{t} > 0\\ (t > 1)" },
+        { type: 'text', value: ' より、' },
+        { type: 'math', tex: '0 < \\log t < t - 1' },
+        { type: 'text', value: ' を満たします。' }
+      ],
+      [
+        { type: 'text', value: 'したがって ' },
+        { type: 'math', tex: '\\int_{1+\\varepsilon}^{2} \\frac{dt}{\\log t} > \\int_{1+\\varepsilon}^{2} \\frac{dt}{t-1} = -\\log\\varepsilon \\xrightarrow{\\varepsilon\\to 0+} +\\infty' },
+        { type: 'text', value: ' となり、面積が発散します。' }
+      ]
+    ]
+  },
+  {
+    id: 'mn-0-6',
+    anchorId: 'mn-0-6',
+    markerNumber: 6,
     category: 'intuition',
     categoryLabel: '記号の整理',
     quoteSegments: [
@@ -177,9 +179,9 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-5',
-    anchorId: 'mn-0-5',
-    markerNumber: 5,
+    id: 'mn-0-7',
+    anchorId: 'mn-0-7',
+    markerNumber: 7,
     category: 'intuition',
     categoryLabel: '確率モデルの直観',
     quoteSegments: [
@@ -219,9 +221,9 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-6',
-    anchorId: 'mn-0-6',
-    markerNumber: 6,
+    id: 'mn-0-8',
+    anchorId: 'mn-0-8',
+    markerNumber: 8,
     category: 'history',
     categoryLabel: '数値実験の戒め',
     quoteSegments: [
@@ -239,14 +241,16 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
       [
         { type: 'text', value: 'どれほど高速な計算機で ' },
         { type: 'math', tex: '10^{20}' },
-        { type: 'text', value: ' まで調べても逆転に出会えないため、「表の見た目だけでは決して証明にならない」象徴的な例です。' }
+        { type: 'text', value: ' まで調べても逆転に出会えないため、「表の見た目だけでは決して証明にならない」象徴的な例です（文献：' },
+        { type: 'link', label: '[Lit1914]', pageId: 'bibliography', anchorId: 'bib-lit1914' },
+        { type: 'text', value: '）。' }
       ]
     ]
   },
   {
-    id: 'mn-0-7',
-    anchorId: 'mn-0-7',
-    markerNumber: 7,
+    id: 'mn-0-9',
+    anchorId: 'mn-0-9',
+    markerNumber: 9,
     category: 'foreshadowing',
     categoryLabel: '記号の先取り',
     quoteSegments: [{ type: 'math', tex: '\\lvert\\pi(x)-\\operatorname{Li}(x)\\rvert = O(\\sqrt{x}\\log x)' }],
@@ -272,9 +276,9 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
     ]
   },
   {
-    id: 'mn-0-8',
-    anchorId: 'mn-0-8',
-    markerNumber: 8,
+    id: 'mn-0-10',
+    anchorId: 'mn-0-10',
+    markerNumber: 10,
     category: 'verification',
     categoryLabel: '検証区分',
     quoteSegments: [{ type: 'text', value: '現在は人間の数学者による散文での解読・査読整理が進んでいる' }],
@@ -282,12 +286,24 @@ export const PREFACE_MARGIN_NOTES: MarginNoteItem[] = [
       [
         { type: 'text', value: '2026年11月の発表では、' },
         { type: 'strong', value: '計算機による形式検証' },
-        { type: 'text', value: '（Lean FRO・Mathlib Initiative や Andrew Sutherland らによる独立カーネルと標準公理上での証明検証）が完了しています。' }
+        { type: 'text', value: '（Lean FRO・Mathlib Initiative の共同声明 ' },
+        { type: 'link', label: '[LeanFRO26]', pageId: 'bibliography', anchorId: 'bib-leanfro26' },
+        { type: 'text', value: ' や Andrew Sutherland らによる独立カーネルと標準公理上での証明検証 ' },
+        { type: 'link', label: '[Sut26]', pageId: 'bibliography', anchorId: 'bib-sut26' },
+        { type: 'text', value: '）が完了しています。' }
       ],
       [
-        { type: 'text', value: 'これとは別に、Michael Rubinstein の解説ノート、Leonidas Askianakis による構造監査論文（arXiv:2612.00887）、Luke Sernau による圧縮版（lsernau/grh-lean）など、' },
+        { type: 'text', value: 'これとは別に、Michael Rubinstein の解説ノート ' },
+        { type: 'link', label: '[Rub26]', pageId: 'bibliography', anchorId: 'bib-rub26' },
+        { type: 'text', value: '、Leonidas Askianakis による構造監査論文 ' },
+        { type: 'link', label: '[Ask26]', pageId: 'bibliography', anchorId: 'bib-ask26' },
+        { type: 'text', value: '、Luke Sernau による圧縮版 ' },
+        { type: 'link', label: '[Ser26]', pageId: 'bibliography', anchorId: 'bib-ser26' },
+        { type: 'text', value: ' など、' },
         { type: 'strong', value: '人間の数学者による解読・整理' },
-        { type: 'text', value: 'が現在進行形で進められています（出典の詳細は巻末の「参考文献」へ整理予定）。' }
+        { type: 'text', value: 'が進行中です（詳細は公開中の「' },
+        { type: 'link', label: '参考文献 §C', pageId: 'bibliography', anchorId: 'sec-bib-c' },
+        { type: 'text', value: '」を参照）。' }
       ]
     ]
   }

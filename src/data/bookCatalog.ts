@@ -1,4 +1,5 @@
 import chaptersJson from '../../macros/chapters.json';
+import bibliographyRaw from '../../references/bibliography.md?raw';
 import type { BookPageNavItem, SectionNavItem, TocGroupKey } from '../types/content';
 
 interface RawChapterMeta {
@@ -60,8 +61,7 @@ const TOC_TITLES: Record<string, string> = {
   'main-inequality': '主要不等式と証明の完結',
   'lean-verification': 'Lean形式検証と証明の意味',
   epilogue: 'リーマン予想のその先の数学',
-  'app-a': '広義積分の極限交換定理',
-  'app-b': 'ルベーグ積分と標準定義',
+  appendix: '基礎定理と標準的定義',
   bibliography: '参考文献一覧'
 };
 
@@ -71,7 +71,10 @@ const SECTION_TOC_TITLES: Record<string, string> = {
   'sec-0-2': 'ミクロのカオスと秩序',
   'sec-0-3': 'ゼータの意義と登山地図',
   'sec-0-4': '演習問題（全5問）',
-  'col-00-01': '数学者たちの発見の軌跡'
+  'col-00-01': '数学者たちの発見の軌跡',
+  'sec-bib-a': '古典原典と1859年論文',
+  'sec-bib-b': '標準教科書と解析基礎',
+  'sec-bib-c': '2026年証明と検証資料'
 };
 
 function getPartGroupInfo(
@@ -116,16 +119,35 @@ function buildCompactSectionTitle(raw: string): string {
 function extractPublishedSections(rawMd: string): SectionNavItem[] {
   const items: SectionNavItem[] = [];
   const lines = rawMd.split(/\r?\n/);
+  let pendingSecAnchor: string | undefined;
 
   for (const line of lines) {
-    const h2 = line.match(/^##\s+(.+)$/);
+    const trimmed = line.trim();
+    const secAnchorMatch = trimmed.match(/^<a\s+id=["'](sec-[^"']+)["']\s*><\/a>$/i);
+    if (secAnchorMatch) {
+      pendingSecAnchor = secAnchorMatch[1];
+      continue;
+    }
+
+    const h2 = trimmed.match(/^##\s+(.+)$/);
     if (h2) {
       const heading = h2[1].trim();
-      const secMatch = heading.match(/^§([0-9]+\.[0-9]+)\s*(.*)$/);
+      const secMatch = heading.match(/^§([0-9A-Z]+\.[0-9]+)\s*(.*)$/);
       if (secMatch) {
         const label = secMatch[1];
         const title = secMatch[2].trim();
-        const id = `sec-${label.replace(/\./g, '-')}`;
+        const id = pendingSecAnchor ?? `sec-${label.replace(/\./g, '-')}`;
+        items.push({
+          id,
+          label,
+          title,
+          tocTitle: SECTION_TOC_TITLES[id] ?? buildCompactSectionTitle(title)
+        });
+      } else if (pendingSecAnchor) {
+        const alphaMatch = heading.match(/^([A-Z])\.\s*(.+)$/);
+        const label = alphaMatch ? alphaMatch[1] : '節';
+        const title = alphaMatch ? alphaMatch[2].trim() : heading;
+        const id = pendingSecAnchor;
         items.push({
           id,
           label,
@@ -133,8 +155,15 @@ function extractPublishedSections(rawMd: string): SectionNavItem[] {
           tocTitle: SECTION_TOC_TITLES[id] ?? buildCompactSectionTitle(title)
         });
       }
+      pendingSecAnchor = undefined;
+      continue;
     }
-    const colMatch = line.match(/<a\s+id=["'](col-[0-9-]+)["']\s*>/);
+
+    if (trimmed) {
+      pendingSecAnchor = undefined;
+    }
+
+    const colMatch = trimmed.match(/<a\s+id=["'](col-[0-9-]+)["']\s*>/);
     if (colMatch) {
       const id = colMatch[1];
       items.push({
@@ -179,8 +208,8 @@ function buildBookPages(): BookPageNavItem[] {
       fileName = `ch${pad}-${entry.stem}.md`;
       exFileName = `ex${pad}.md`;
     } else {
-      badge = `補${entry.code}`;
-      label = entry.label || `巻末補遺${entry.code}`;
+      badge = '補';
+      label = entry.label || '巻末補遺';
       fileName = entry.file || '';
       exFileName = entry.exFile || '';
     }
@@ -219,8 +248,10 @@ function buildBookPages(): BookPageNavItem[] {
     groupTitle: 'その先の数学と資料',
     title: '参考文献・一次資料一覧',
     tocTitle: TOC_TITLES.bibliography,
-    status: 'writing',
-    sections: []
+    status: 'published',
+    filePath: 'references/bibliography.md',
+    rawMarkdown: bibliographyRaw,
+    sections: extractPublishedSections(bibliographyRaw)
   });
 
   return pages;

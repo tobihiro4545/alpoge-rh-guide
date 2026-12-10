@@ -5,6 +5,7 @@ export type InlineToken =
   | { type: 'strong'; children: InlineToken[] }
   | { type: 'em'; children: InlineToken[] }
   | { type: 'link'; href: string; children: InlineToken[] }
+  | { type: 'anchor'; id: string }
   | { type: 'marginRef'; noteId: string; markerNumber: number };
 
 export interface DagNode {
@@ -15,7 +16,13 @@ export interface DagNode {
 
 export type MarkdownBlock =
   | { type: 'heading'; level: 1 | 2 | 3 | 4; id?: string; tokens: InlineToken[] }
-  | { type: 'paragraph'; id?: string; marginAnchorId?: string; tokens: InlineToken[] }
+  | {
+      type: 'paragraph';
+      id?: string;
+      marginAnchorId?: string;
+      marginAnchorIds?: string[];
+      tokens: InlineToken[];
+    }
   | { type: 'mathDisplay'; tex: string }
   | {
       type: 'mathCard';
@@ -23,6 +30,7 @@ export type MarkdownBlock =
       kind: 'definition' | 'lemma' | 'theorem' | 'proposition' | 'corollary';
       title: string;
       marginAnchorId?: string;
+      marginAnchorIds?: string[];
       blocks: MarkdownBlock[];
     }
   | { type: 'proof'; id: string; blocks: MarkdownBlock[] }
@@ -33,6 +41,7 @@ export type MarkdownBlock =
       title: string;
       isHistoricalColumn?: boolean;
       marginAnchorId?: string;
+      marginAnchorIds?: string[];
       blocks: MarkdownBlock[];
     }
   | { type: 'details'; id?: string; summary: string; blocks: MarkdownBlock[] }
@@ -84,8 +93,7 @@ const DAG_NODE_TO_ID: Record<string, string> = {
   C19: 'main-inequality',
   C20: 'lean-verification',
   C21: 'epilogue',
-  CA: 'app-a',
-  CB: 'app-b'
+  CA: 'appendix'
 };
 
 function stripSyncComments(input: string): string {
@@ -106,21 +114,33 @@ export function extractMarginIds(tokens: InlineToken[]): string[] {
   return ids;
 }
 
-function findFirstMarginIdInBlocks(blocks: MarkdownBlock[]): string | undefined {
-  for (const b of blocks) {
-    if (b.type === 'paragraph' || b.type === 'heading') {
-      if ('marginAnchorId' in b && b.marginAnchorId) return b.marginAnchorId;
-      const ids = extractMarginIds(b.tokens);
-      if (ids.length > 0) return ids[0];
-    } else if (b.type === 'list') {
-      for (const item of b.items) {
-        if (item.marginAnchorId) return item.marginAnchorId;
-        const found = findFirstMarginIdInBlocks(item.blocks);
-        if (found) return found;
+function findAllMarginIdsInBlocks(blocks: MarkdownBlock[]): string[] {
+  const seen = new Set<string>();
+  const collect = (blks: MarkdownBlock[]) => {
+    for (const b of blks) {
+      if (b.type === 'paragraph' || b.type === 'heading') {
+        if ('marginAnchorIds' in b && b.marginAnchorIds) {
+          for (const id of b.marginAnchorIds) seen.add(id);
+        } else if ('marginAnchorId' in b && b.marginAnchorId) {
+          seen.add(b.marginAnchorId);
+        }
+        for (const id of extractMarginIds(b.tokens)) seen.add(id);
+      } else if (b.type === 'list') {
+        for (const item of b.items) {
+          if (item.marginAnchorId) seen.add(item.marginAnchorId);
+          collect(item.blocks);
+        }
+      } else if (b.type === 'mathCard' || b.type === 'callout' || b.type === 'proof' || b.type === 'details' || b.type === 'blockquote') {
+        collect(b.blocks);
       }
     }
-  }
-  return undefined;
+  };
+  collect(blocks);
+  return Array.from(seen);
+}
+
+function findFirstMarginIdInBlocks(blocks: MarkdownBlock[]): string | undefined {
+  return findAllMarginIdsInBlocks(blocks)[0];
 }
 
 function parseNoteNumber(noteId: string): number {
@@ -210,10 +230,15 @@ export function parseInlineTokens(raw: string): InlineToken[] {
       }
     }
 
-    // Strip leftover inline <a id="..."></a>
+    // Preserve inline <a id="..."></a> anchor targets; skip empty anchors without id
     if (text.startsWith('<a ', pos)) {
-      const m = text.slice(pos).match(/^<a\s+[^>]*><\/a>/i);
+      const m = text.slice(pos).match(/^<a\s+([^>]*)><\/a>/i);
       if (m) {
+        const idMatch = m[1].match(/id=["']([^"']+)["']/i);
+        if (idMatch) {
+          flushText();
+          tokens.push({ type: 'anchor', id: idMatch[1] });
+        }
         pos += m[0].length;
         continue;
       }
@@ -382,13 +407,14 @@ function parseBlockquote(bqLines: string[], pendingAnchor?: string): MarkdownBlo
     const labelWord = cardHeaderMatch[1] as keyof typeof kindMap;
     const title = `${cardHeaderMatch[1]} ${cardHeaderMatch[2]}`;
     const inner = parseMarkdownBlocks(bqLines.slice(1).join('\n'));
-    const marginAnchorId = findFirstMarginIdInBlocks(inner);
+    const marginAnchorIds = findAllMarginIdsInBlocks(inner);
     return {
       type: 'mathCard',
       id: pendingAnchor ?? `card-${title}`,
       kind: kindMap[labelWord],
       title,
-      marginAnchorId,
+      marginAnchorId: marginAnchorIds[0],
+      marginAnchorIds,
       blocks: inner
     };
   }
@@ -580,13 +606,15 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         });
       } else {
         const inner = parseMarkdownBlocks(innerLines.join('\n'));
+        const marginAnchorIds = findAllMarginIdsInBlocks(inner);
         rawBlocks.push({
           type: 'callout',
           id: anchorId,
           variant: kind,
           title: rest,
           isHistoricalColumn: rest.includes('章末余白コラム'),
-          marginAnchorId: findFirstMarginIdInBlocks(inner),
+          marginAnchorId: marginAnchorIds[0],
+          marginAnchorIds,
           blocks: inner
         });
       }
@@ -746,7 +774,7 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     }
 
     const tokens = parseInlineTokens(paraLines.join(' '));
-    const marginIds = extractMarginIds(tokens);
+    const marginIds = Array.from(new Set(extractMarginIds(tokens)));
     const id = pendingAnchor;
     pendingAnchor = undefined;
 
@@ -754,6 +782,7 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
       type: 'paragraph',
       id,
       marginAnchorId: marginIds[0],
+      marginAnchorIds: marginIds,
       tokens
     });
   }

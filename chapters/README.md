@@ -1,6 +1,6 @@
 # `chapters/` ― 教科書本編・補遺の格納ディレクトリ
 
-本ディレクトリには、教科書本編（序文・第1章〜第20章・終章）および巻末補遺Aの Markdown 原稿を格納する。執筆方針は [AGENTS.md](../AGENTS.md)、記号規則は [NOTATION.md](../NOTATION.md)、各章のシラバスは [outline.md](../outline.md) を正本とする。
+本ディレクトリには、教科書本編（序文・第1章〜第20章・終章）および巻末補遺の Markdown 原稿を格納する。執筆方針は [AGENTS.md](../AGENTS.md)、記号規則は [NOTATION.md](../NOTATION.md)、各章のシラバスは [outline.md](../outline.md) を正本とする。
 
 ## 章構成と予定ファイル一覧（現在すべて未作成）
 
@@ -28,5 +28,4 @@
 | 第19章 | `ch19-main-inequality-and-completion.md` | 「小ささと大きさ」の激突——主要不等式（M）と167年越しの証明完結 | 未作成 |
 | 第20章 | `ch20-lean-formal-verification.md` | 形式検証（Lean）と現代数学における「証明の意味」 | 未作成 |
 | 終章 | `ch21-beyond-riemann-hypothesis.md` | リーマン予想が解けた「その先」の数学 | 未作成 |
-| 巻末補遺A | `app-a-integral-interchange.md` | 広義リーマン積分における極限交換定理 | 未作成 |
-| 巻末補遺B | `app-b-lebesgue-and-standard-definitions.md` | ルベーグ積分と現代数学の標準的定義への架け橋 | 未作成 |
+| 巻末補遺 | `appendix.md` | 本編を補う基礎定理の厳密証明と標準的定義への架け橋 | 未作成 |

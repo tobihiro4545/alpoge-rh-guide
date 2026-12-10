@@ -92,18 +92,16 @@ export function BookPageView({
 
   const marginSlots = useMemo<MarginSlot[]>(() => {
     if (!isPreface) return [];
-    return [
-      { kind: 'prereq', id: 'prereq-sec-0-1', anchorId: 'sec-0-1', items: PREFACE_PREREQUISITES['sec-0-1'] },
-      { kind: 'note', id: 'mn-0-1', anchorId: 'mn-0-1', note: PREFACE_MARGIN_NOTES[0] },
-      { kind: 'note', id: 'mn-0-2', anchorId: 'mn-0-2', note: PREFACE_MARGIN_NOTES[1] },
-      { kind: 'note', id: 'mn-0-3', anchorId: 'mn-0-3', note: PREFACE_MARGIN_NOTES[2] },
-      { kind: 'prereq', id: 'prereq-sec-0-2', anchorId: 'sec-0-2', items: PREFACE_PREREQUISITES['sec-0-2'] },
-      { kind: 'note', id: 'mn-0-4', anchorId: 'mn-0-4', note: PREFACE_MARGIN_NOTES[3] },
-      { kind: 'note', id: 'mn-0-5', anchorId: 'mn-0-5', note: PREFACE_MARGIN_NOTES[4] },
-      { kind: 'note', id: 'mn-0-6', anchorId: 'mn-0-6', note: PREFACE_MARGIN_NOTES[5] },
-      { kind: 'note', id: 'mn-0-7', anchorId: 'mn-0-7', note: PREFACE_MARGIN_NOTES[6] },
-      { kind: 'note', id: 'mn-0-8', anchorId: 'mn-0-8', note: PREFACE_MARGIN_NOTES[7] }
-    ];
+    const slots: MarginSlot[] = [];
+    for (const [secId, items] of Object.entries(PREFACE_PREREQUISITES)) {
+      if (items.length > 0) {
+        slots.push({ kind: 'prereq', id: `prereq-${secId}`, anchorId: secId, items });
+      }
+    }
+    for (const note of PREFACE_MARGIN_NOTES) {
+      slots.push({ kind: 'note', id: note.id, anchorId: note.anchorId, note });
+    }
+    return slots;
   }, [isPreface]);
 
   const layoutDescriptors = useMemo<MarginSlotDescriptor[]>(
@@ -221,7 +219,7 @@ export function BookPageView({
           <div className="draft-chapter-card">
             <p style={{ marginTop: 0, fontWeight: 700 }}>このページは現在執筆中です。</p>
             <p style={{ color: 'var(--text-sub)', marginBottom: 20 }}>
-              現在公開しているのは「序文 なぜ数学者は素数に惹かれるのか」です。以降の章・補遺・参考文献は、執筆が整い次第順次公開していきます。
+              現在公開しているのは「序文 なぜ数学者は素数に惹かれるのか」と「参考文献・一次資料一覧」です。本編の各章および巻末補遺は、執筆が整い次第順次公開していきます。
             </p>
             <button
               type="button"
@@ -340,7 +338,7 @@ export function BookPageView({
                   onExpandChange={recalculate}
                 />
               ) : (
-                <MarginNoteCard note={slot.note} />
+                <MarginNoteCard note={slot.note} onNavigate={handleLinkNavigate} />
               )}
             </div>
           ))}

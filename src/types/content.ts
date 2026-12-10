@@ -43,7 +43,8 @@ export interface BookPageNavItem {
 export type RichSegment =
   | { type: 'text'; value: string }
   | { type: 'math'; tex: string }
-  | { type: 'strong'; value: string };
+  | { type: 'strong'; value: string }
+  | { type: 'link'; label: string; pageId: string; anchorId?: string };
 
 export interface PrerequisiteSourceRef {
   pageId: string;

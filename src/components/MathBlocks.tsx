@@ -2,12 +2,32 @@ import type { ReactNode } from 'react';
 import type { RichSegment } from '../types/content';
 import { MathInline } from './Math';
 
-export function RichText({ segments }: { segments: RichSegment[] }) {
+export function RichText({
+  segments,
+  onNavigate
+}: {
+  segments: RichSegment[];
+  onNavigate?: (pageId: string, anchorId?: string, targetDesc?: string) => void;
+}) {
   return (
     <>
       {segments.map((seg, idx) => {
         if (seg.type === 'text') return <span key={idx}>{seg.value}</span>;
         if (seg.type === 'strong') return <strong key={idx}>{seg.value}</strong>;
+        if (seg.type === 'link') {
+          return (
+            <a
+              key={idx}
+              href={`#${seg.anchorId ?? seg.pageId}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.(seg.pageId, seg.anchorId, seg.label);
+              }}
+            >
+              {seg.label}
+            </a>
+          );
+        }
         return <MathInline key={idx} tex={seg.tex} />;
       })}
     </>
