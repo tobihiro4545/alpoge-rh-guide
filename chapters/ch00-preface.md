@@ -137,11 +137,11 @@ $$
 
 ※ ただし注意しよう。上の表のような数値実験は私たちの直感を導く大切な道標ではあるが、**数学の証明の代わりには一切ならない**。実際、上の表では常に$\pi(x) < \operatorname{Li}(x)$となっているにもかかわらず、ずっと巨大な$x$では$\operatorname{Li}(x) < \pi(x)$と逆転する場所が無限回出現することを、1914年に**ジョン・エデンサー・リトルウッド**（J. E. Littlewood）が証明している（リトルウッドの定理）。有限のデータだけを見て法則を信じることの危うさを、素数の世界は何度も私たちに突きつける。
 
-::: tip ここを覚えておこう（後の章への伏線）：「比が1」と「誤差が平方根」の違い、そして滑らかな平均
+::: tip ここを覚えておこう（後の章への伏線）：「比が1」と「誤差が平方根」の違い、そして滑らかな重みづけ
 この表の背後には、これから本書で取り組む**2つの段階の定理**が隠れています。
 
 1. **比の極限（素数定理・1896年にアダマールとド・ラ・ヴァレ・プーサンが独立に証明／<!--ch:pnt-->[第11章](../outline.md#ch-pnt)<!--/ch-->で証明）**：$\lim_{x\to\infty}\frac{\pi(x)}{\operatorname{Li}(x)} = 1$（あるいは$\pi(x)\sim \frac{x}{\log x}$）。これはガウスが予想した「大局的な平均のカーブ」を確定させる大定理ですが、これだけでは誤差$\pi(x)-\operatorname{Li}(x)$が$x^{0.99}$程度まで膨らむ可能性を否定できません。
-2. **誤差の限界（リーマン予想の核心）**：$\lvert\pi(x)-\operatorname{Li}(x)\rvert = O(\sqrt{x}\log x)$、つまり誤差の増え方が**平方根$\sqrt{x}=x^{1/2}$のスケールに張り付いている**こと。これがなぜ1859年に**ベルンハルト・リーマン**が予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に等価になるのかを<!--ch:explicit-formula,smoothed-reduction-->[第9章](../outline.md#ch-explicit-formula)・[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->で証明し、さらに「個別の素数を1つずつ数える代わりに、**滑らかな重みで平均した素数和**の誤差を$\sqrt{x}$に抑え込めればリーマン予想が勝てる」という戦略（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）へ繋ぎます。
+2. **誤差の限界（リーマン予想の核心）**：$\lvert\pi(x)-\operatorname{Li}(x)\rvert = O(\sqrt{x}\log x)$、つまり誤差の増え方が**平方根$\sqrt{x}=x^{1/2}$のスケールに張り付いている**こと。これがなぜ1859年に**ベルンハルト・リーマン**が予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に等価になるのかを<!--ch:explicit-formula,smoothed-reduction-->[第9章](../outline.md#ch-explicit-formula)・[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->で証明し、さらに「境目$x$でスパッと打ち切る階段関数$\pi(x)$を直接扱う代わりに、**滑らかな重みをつけた素数和**の誤差さえおよそ$\sqrt{x}$のスケール（$x^{1/2+\varepsilon}$のオーダー）以下に抑え込めれば、リーマン予想が証明できる」という戦略（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）へ繋ぎます。
 :::
 
 ---
