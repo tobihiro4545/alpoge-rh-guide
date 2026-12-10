@@ -1,0 +1,244 @@
+# 数学記号と表記の統一規則（NOTATION.md）
+
+すべての章・演習・付録・図解で以下の記号・用語・規約を統一する。記号の衝突（例：零点虚部とオイラー定数、チェビシェフ関数とディガンマ関数、複素実部と約数和など）を防ぐため、本書全体で厳格に区別する。新規記号を導入する場合は、必ず先に本ファイルへ登録すること。
+
+---
+
+## 1. 基本集合と整数論の基本記号
+
+| 記号 | 意味 | 備考 |
+| :--- | :--- | :--- |
+| $\mathbb{N}$ | 正の整数全体の集合 $\{1, 2, 3, \dots\}$ | $0$を含める場合は $\mathbb{Z}_{\ge 0}$ と明記する |
+| $\mathbb{Z}_{\ge 0}$ | 非負整数全体の集合 $\{0, 1, 2, \dots\}$ | |
+| $\mathbb{Z}$ | 整数全体の集合 | |
+| $\mathbb{Q}$ | 有理数全体の集合 | |
+| $\mathbb{R}$ | 実数全体の集合 | |
+| $\mathbb{C}$ | 複素数全体の集合 | |
+| $\mathbb{F}_q$ | 位数$q$の有限体 | 第11章以降で使用 |
+| $\mathcal{P}$ | 素数全体の集合 $\{2, 3, 5, 7, \dots\}$ | 和や積では $\sum_p$, $\prod_p$ を併用 |
+| $p$ | 素数 | **本書全体を通じて$p$は常に素数を表す**（指標や指数には使わない） |
+| $q$ | 正の整数（法）または素数冪 | 第10章では指標の法、第11章では有限体の位数。各章冒頭で明示する |
+| $\gcd(a,b)$ | $a$と$b$の最大公約数 | 開区間 $(a,b)$ との混同を避けるため、必ず $\gcd(a,b)$ と書く |
+| $(a,b)$ | 実数の開区間 $\{x\in\mathbb{R} : a < x < b\}$ | 最大公約数の意味では使わない |
+| $\#A$ | 有限集合$A$の元の個数 | 絶対値記号 $\lvert A\rvert$ との混同を避ける |
+| $\lfloor x \rfloor$ | 床関数（$x$以下の最大の整数） | |
+| $\{x\}$ | $x$の小数部分 $x - \lfloor x \rfloor$ | 集合 $\{x\}$ と文脈で明確に区別する |
+
+---
+
+## 2. 複素変数と解析記号
+
+| 記号 | 意味・規約 | 備考 |
+| :--- | :--- | :--- |
+| $s = \sigma + it$ | 複素解析・ゼータ関数における標準複素変数（$\sigma, t \in \mathbb{R}$） | |
+| $\rho = \beta + i\gamma$ | $\zeta(s)$または$L(s,\chi)$の非自明零点（$\beta, \gamma \in \mathbb{R}$） | |
+| $z$ | 一般の複素変数 | 複素解析の基礎章（第2〜3章）等で用いる |
+| $\tau$ | 上半平面 $\mathbb{H} = \{\tau\in\mathbb{C} : \operatorname{Im}(\tau) > 0\}$ の変数 | 第12章以降で使用 |
+| $e(x)$ | 標準指数関数 $e^{2\pi i x}$ | |
+| $\operatorname{Re}(s), \operatorname{Im}(s)$ | 複素数$s$の実部と虚部 | ローマン体 `\operatorname{Re}`, `\operatorname{Im}` を標準とし、$\Re, \Im$ は使わない |
+| $\lvert z\rvert$, $\overline{z}$ | 絶対値および複素共役 | 表の中では必ず `\lvert z\rvert` を用いる |
+| $\log x$ | 自然対数（底$e$） | 正の実数$x>0$上での標準対数。複素対数の枝は使用時に明記する（例：$\operatorname{Re}(s)>1$での $\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n} n^{-s}$） |
+| $\gamma_{\mathrm{E}}$ | オイラー・マスケローニ定数 $\lim_{N\to\infty}(\sum_{n=1}^N \frac{1}{n} - \log N)$ | 零点の虚部 $\gamma$ との衝突を避けるため、必ず添字付き $\gamma_{\mathrm{E}}$ と書く |
+| $\lim_{n\to\infty} a_n = L$ | 数列の極限 | $a_n \to L\ (n\to\infty)$ も併用 |
+| $S_N$ | 無限級数の第$N$部分和 $\sum_{n=1}^N a_n$ | 第0項から始める場合は $S_N = \sum_{n=0}^N a_n$ と明記する |
+
+---
+
+## 3. 漸近記号（第1章で厳密に導入）
+
+ここでは $g(x) > 0$（少なくとも考えている極限の近傍で正）とし、$x\to\infty$（または指定した点への極限）を考える。
+
+| 記号 | 定義・意味 | 備考 |
+| :--- | :--- | :--- |
+| $f(x) = O(g(x))$ | ある定数 $C>0$ が存在して $\lvert f(x)\rvert \le C g(x)$ が指定領域で成り立つ | |
+| $f(x) \ll g(x)$ | $f(x) = O(g(x))$ と同義（Vinogradov 記号） | $g(x) \gg f(x)$ は $f(x) \ll g(x)$ と同義 |
+| $f(x) = o(g(x))$ | $\lim f(x)/g(x) = 0$ | |
+| $f(x) \sim g(x)$ | $\lim f(x)/g(x) = 1$ | |
+| $f(x) \asymp g(x)$ | $f(x) \ll g(x)$ かつ $g(x) \ll f(x)$（$f,g>0$のとき同程度の大きさ） | |
+| $f(x) = \Omega(g(x))$ | $f(x) = o(g(x))$ の否定（$\limsup \lvert f(x)\rvert/g(x) > 0$） | |
+| $f(x) = \Omega_\pm(g(x))$ | $\limsup f(x)/g(x) > 0$ かつ $\liminf f(x)/g(x) < 0$ | 第8〜9章の振動評価で使用 |
+
+- **暗黙の定数の依存関係**：添字なしの $O(\cdot), \ll$ における暗黙の定数は**絶対定数**（パラメータに依存しない定数）とする。定数が $\varepsilon, \delta, q$ 等に依存する場合は、必ず $O_\varepsilon(\cdot), \ll_{\varepsilon, q}$ のように添字で明記する。
+- **定数使い回しの宣言**：証明中で $c, C, \varepsilon$ 等について「現れるたびに値が変わってよい」とする場合は、その章または証明の冒頭でその旨を明示的に宣言する。
+
+---
+
+## 4. 整数論的関数・計数関数
+
+| 記号 | 定義・意味 | 主な導入章 |
+| :--- | :--- | :--- |
+| $\pi(x)$ | $x$以下の素数の個数 $\sum_{p\le x} 1$ | 序文・第1章 |
+| $\pi(x; q, a)$ | $p \equiv a \pmod q$ を満たす$x$以下の素数の個数 | 第10章 |
+| $\vartheta(x)$ | 第1チェビシェフ関数 $\sum_{p\le x} \log p$ | 第1章（`\vartheta` を使用） |
+| $\psi(x)$ | 第2チェビシェフ関数 $\sum_{n\le x} \Lambda(n)$ | 第1章 |
+| $\Lambda(n)$ | フォン・マンゴルト関数（$n=p^k\ (k\ge 1)$ のとき $\log p$、それ以外は $0$） | 第1章 |
+| $\mu(n)$ | メビウス関数（無平方で素因子が$r$個のとき $(-1)^r$、平方因子を持てば $0$） | 第1章 |
+| $\varphi(n)$ | オイラーのトーシェント関数 $\#\{1\le a\le n : \gcd(a,n)=1\}$ | 第1章・第10章 |
+| $d(n)$ | $n$の正の約数の個数 $\sum_{d \mid n} 1$ | 第1章 |
+| $\omega(n), \Omega(n)$ | $n$の相異なる素因子の個数、および重複度を込めた素因子の個数 | 第1章 |
+| $\sigma_1(n)$ | $n$の正の約数の和 $\sum_{d \mid n} d$ | 第1章（$\sigma=\operatorname{Re}(s)$ との衝突回避のため添字 $1$ を付ける） |
+| $M(x)$ | メルテンス関数 $\sum_{n\le x} \mu(n)$ | 第1章・第9章 |
+| $\Pi(x)$ | リーマンの重み付き素数冪計数関数 $\sum_{p^k \le x} \frac{1}{k}$ | 第1章・第8章（Edwards『Riemann's Zeta Function』の $J(x)$ と同一） |
+| $R(x)$ | リーマンの近似関数 $\sum_{k=1}^\infty \frac{\mu(k)}{k}\operatorname{li}(x^{1/k})$ | 第8章 |
+| $\mathbf{1}_A$ | 集合$A$の指示関数 | 第1章 |
+| $\delta_1(n)$ | ディリクレ畳み込みの単位元（$n=1$ のとき $1$、$n>1$ のとき $0$） | 第1章 |
+| $\delta_a$ | 点$a$に台を持つディラックのデルタ超関数 | 第7章 |
+| $f * g$ | ディリクレ畳み込み $(f*g)(n) = \sum_{d \mid n} f(d)g(n/d)$ | 第1章 |
+| $f \star g$ | 実数直線上の畳み込み $(f\star g)(x) = \int_{\mathbb{R}} f(t)g(x-t)\,dt$ | 第7章（`\star` を用い、$*$ と区別する） |
+| $f_0(x)$ | 跳びの点における中点正規化 $f_0(x) := \frac{1}{2}(f(x+)+f(x-))$ | 第7〜8章（$\psi_0, \pi_0, \Pi_0$ に適用） |
+| $\sum'_{n\le x}$ | 端点の項を半分にした和（$x\in\mathbb{N}$ のとき $n=x$ の項に係数 $\frac{1}{2}$ を掛ける） | 第7〜8章 |
+| $\operatorname{li}(x)$ | 対数積分（コーシーの主値）$\lim_{\varepsilon\to 0+}\left(\int_0^{1-\varepsilon}+\int_{1+\varepsilon}^x\right)\frac{dt}{\log t}$ | 第1章・第8章 |
+| $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | 序文・第1章（$\operatorname{li}(2)\approx 1.04516$） |
+
+---
+
+## 5. ゼータ関数と零点
+
+| 記号 | 定義・意味 | 備考・導入章 |
+| :--- | :--- | :--- |
+| $\zeta(s)$ | リーマンゼータ関数（$\operatorname{Re}(s)>1$ で $\sum_{n=1}^\infty n^{-s}$、およびその有理型解析接続） | 第4〜5章 |
+| $\xi(s)$ | リーマンのクシー関数 $\frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ | 第5章（完備化ゼータとして $\Lambda(s)$ は使わない） |
+| $\Xi(t)$ | 臨界線上のクシー関数 $\xi(\frac{1}{2}+it)$ | 第5章 |
+| $\Gamma(s)$ | ガンマ関数（$\operatorname{Re}(s)>0$ で $\int_0^\infty e^{-t}t^{s-1}\,dt$） | 第3章 |
+| $\Gamma'(s)/\Gamma(s)$ | ガンマ関数の対数微分（ディガンマ関数） | **チェビシェフ関数との衝突を避け、$\psi(s)$ は使わない** |
+| $Z(t)$ | ハーディの $Z$ 関数 $e^{i\vartheta_{\mathrm{RS}}(t)}\zeta(\frac{1}{2}+it)$ | 第5章・第9章 |
+| $\vartheta_{\mathrm{RS}}(t)$ | リーマン・ジーゲルのテータ関数 $\arg\Gamma(\frac{1}{4}+\frac{it}{2}) - \frac{t}{2}\log\pi$ | 第5章（第1チェビシェフ関数 $\vartheta(x)$ と区別） |
+| $N(T)$ | $0 < \gamma \le T$ を満たす非自明零点 $\rho=\beta+i\gamma$ の個数（重複度込み） | 第6章（$T$ が零点の虚部と一致する場合は $\frac{1}{2}(N(T+)+N(T-))$ をとる） |
+| $S(T)$ | 偏角の変動項 $\frac{1}{\pi}\arg\zeta(\frac{1}{2}+iT)$ | 第6章（$2 \to 2+iT \to \frac{1}{2}+iT$ に沿って連続的に変化させた値） |
+| $\Theta$ | 非自明零点の実部の上限 $\sup_{\rho} \operatorname{Re}(\rho)$ | 第5章・第9章 |
+| $\sum_{\rho}$ | 非自明零点にわたる対称極限和 $\lim_{T\to\infty}\sum_{\lvert\gamma\rvert\le T}$ | 第6章・第8章（重複度込み） |
+| 臨界帯・臨界線 | 臨界帯：$0 < \sigma < 1$、臨界線：$\sigma = \frac{1}{2}$ | 第5章 |
+| 自明零点 | $\zeta(-2k) = 0\ (k\in\mathbb{N})$ | 第5章 |
+| $B_n$ | ベルヌーイ数（$\frac{z}{e^z-1}=\sum_{n=0}^\infty \frac{B_n}{n!}z^n$） | 第3〜5章（$B_1=-\frac{1}{2}$ の規約。これにより $\zeta(-n) = (-1)^n \frac{B_{n+1}}{n+1}\ (n\ge 0)$） |
+| $\Lambda_{\mathrm{dBN}}$ | ド・ブランジュ＝ニューマン定数 | 第9章（フォン・マンゴルト関数 $\Lambda(n)$ と区別） |
+
+---
+
+## 6. ディリクレ指標と $L$ 関数（第10章以降）
+
+| 記号 | 定義・意味 | 備考 |
+| :--- | :--- | :--- |
+| $\chi \bmod q$ | 法$q$のディリクレ指標 | |
+| $\chi_0$ | 法$q$の主指標（$\gcd(n,q)=1$ で $1$、それ以外で $0$） | |
+| 原始指標・導手 | $\chi$を誘導する最小の法を導手（conductor）といい、導手と法が一致するとき原始的（primitive）という | |
+| $G(\chi)$ | ガウス和 $\sum_{a=1}^q \chi(a)e(a/q)$ | $\tau\in\mathbb{H}$ との混同を避け、$\tau(\chi)$ ではなく $G(\chi)$ を用いる |
+| $L(s,\chi)$ | ディリクレ $L$ 関数（$\operatorname{Re}(s)>1$ で $\sum_{n=1}^\infty \chi(n)n^{-s}$） | |
+| $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | |
+| $\psi(x,\chi)$ | 指標で重み付けられたチェビシェフ関数 $\sum_{n\le x}\chi(n)\Lambda(n)$ | |
+| $\psi(x; q, a)$ | 算術級数に対するチェビシェフ関数 $\sum_{\substack{n\le x \\ n\equiv a\pmod q}}\Lambda(n)$ | |
+| $\chi_d$ | 基本判別式$d$に対応する2次（クロネッカー）指標 | 第10章・第12〜13章 |
+
+---
+
+## 7. フーリエ解析・メリン変換・超関数（規約確定）
+
+本節の規約は第7章で厳密に導入し、第8章・第10章・第12章を通じて一貫して使用する。
+
+| 記号 | 定義・意味 | 備考 |
+| :--- | :--- | :--- |
+| $\widehat{f}(y)$ | フーリエ変換 $\int_{\mathbb{R}} f(x) e^{-2\pi i xy}\,dx$ | **$\xi$はクシー関数と衝突するためフーリエ変換の変数に使わない** |
+| ガウス自己双対性 | $f(x)=e^{-\pi x^2}$ に対し $\widehat{f}(y)=e^{-\pi y^2}$ | 上記正規化により定数倍なしで自己双対となる |
+| ポアソン和公式 | $\sum_{n\in\mathbb{Z}} f(n) = \sum_{n\in\mathbb{Z}} \widehat{f}(n)$ | 適切な減衰・正則性条件のもとで成立 |
+| $\widetilde{f}(s)$ | メリン変換 $\int_0^\infty f(x) x^{s-1}\,dx$ | 指数関数座標 $x=e^u$ でフーリエ変換と対応 |
+| $\int_{(c)}$ | 直線 $\operatorname{Re}(s)=c$ に沿った上向きの複素線積分 $\int_{c-i\infty}^{c+i\infty}$ | |
+| $\mathcal{S}(\mathbb{R})$ | シュワルツ急減少関数空間 | |
+| $\mathcal{D}(\mathbb{R})$ | コンパクト台を持つ滑らかな関数の空間 $C_c^\infty(\mathbb{R})$ | |
+| $\mathcal{D}'(\mathbb{R}), \mathcal{S}'(\mathbb{R})$ | 超関数空間および緩増加超関数空間 | |
+| $\langle T, \varphi\rangle$ | 超関数$T$の試験関数$\varphi$への作用 | |
+| $H(x)$ | ヘビサイド関数（$x>0$ で $1$、$x<0$ で $0$） | |
+| $\theta(t)$ | ヤコビのテータ関数 $\sum_{n\in\mathbb{Z}} e^{-\pi n^2 t}\ (t>0)$ | リーマンの1859年論文の $\psi(x)$ には新記号を導入せず、$\frac{1}{2}(\theta(x)-1)$ と書く |
+| $(g, h)$ | ヴェイユの明示公式における試験関数対 | 上記フーリエ・メリン規約から導出する（詳細は第8章で明示し、別規約を持ち込まない） |
+
+---
+
+## 8. 代数・代数的整数論・有限体上の曲線（第10章以降・暫定）
+
+第10章〜第12章の執筆時に細部を確認・確定する。
+
+| 記号 | 意味（暫定） | 備考 |
+| :--- | :--- | :--- |
+| $(\mathbb{Z}/q\mathbb{Z})^\times$ | 法$q$の既約剰余類群 | |
+| $K, \mathcal{O}_K$ | 代数体およびその整数環 | |
+| $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
+| $\mathrm{N}\mathfrak{a}$ | イデアル$\mathfrak{a}$の絶対ノルム $\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}` を使用 |
+| $d_K$ | 代数体$K$の判別式 | |
+| $e(1/m)$ | $1$の原始$m$乗根 $e^{2\pi i/m}$ | ゼータ関数との衝突を避け **$\zeta_m$ は使わない** |
+| $\boldsymbol{\mu}_m$ | $1$の$m$乗根全体のなす巡回群 | 太字 `\boldsymbol{\mu}_m` |
+| $C/\mathbb{F}_q$ | 有限体$\mathbb{F}_q$上の曲線 | |
+| $N_n$ | 拡大体$\mathbb{F}_{q^n}$上の有理点の個数 $\#C(\mathbb{F}_{q^n})$ | |
+| $g$ | 曲線の種数 | |
+| $Z(C, u)$ | 合同ゼータ関数 $\exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ | |
+| $D^{(k)}$ | ハッセ（Hasse）微分作用素 | 第11章（ステパノフ法）で使用 |
+
+---
+
+## 9. 保型形式・テータ対応（第12章以降・暫定・執筆時確定）
+
+| 記号 | 意味（暫定） | 備考 |
+| :--- | :--- | :--- |
+| $\mathbb{H}$ | 上半平面 $\{\tau\in\mathbb{C} : \operatorname{Im}(\tau)>0\}$ | |
+| $\mathrm{SL}_2(\mathbb{Z})$ | 2次特殊線形群 | |
+| $M_k, S_k$ | 重さ$k$のモジュラー形式空間およびカスプ形式空間 | |
+| $\theta_L(\tau)$ | 格子$L$に付随するテータ級数 | |
+| $e(n\tau)$ | フーリエ展開（いわゆる$q$展開）の基底 $e^{2\pi i n\tau}$ | 指標の法や有限体位数$q$との衝突を避け、変数としての $q=e^{2\pi i\tau}$ は使わない |
+| $\mathbf{e}$ | 加法的指標（太字） | 第12〜13章で使用（詳細定義は第12章執筆時） |
+| $\mathrm{U}(n), \mathrm{U}(p,q)$ | ユニタリ群および不定値ユニタリ群 | |
+| $\omega$ | ヴェイユ表現 | 第12章内限定で使用（素因子個数 $\omega(n)$ と文脈分離） |
+
+---
+
+## 10. 結果の前提仮定・証明区分ラベル
+
+定理・命題には `AGENTS.md` §2.1 に従い、以下の証明区分タグを付与する。また、どの仮定のもとで成り立つ主張かを明確にするため、必要に応じて仮定ラベルを明記する。
+
+- **証明区分タグ**：`【本書で証明】`, `【演習で証明】`, `【引用】`, `【スケッチ】`, `【予想】`, `【条件付き(RH)】`, `【条件付き(GRH)】`
+- **仮定ラベル**：`(無条件)`（RH/GRH を仮定しない古典結果、またはアルポゲらの証明の引用後における無条件化結果）、`(RH)`（リーマン予想を仮定）、`(GRH)`（ディリクレ $L$ 関数または明示した族の一般化リーマン予想を仮定）。
+
+---
+
+## 11. 日英用語対訳表
+
+| 日本語 | 英語 | 備考 |
+| :--- | :--- | :--- |
+| 素数定理 | Prime Number Theorem (PNT) | |
+| リーマン予想 | Riemann Hypothesis (RH) | |
+| 一般化リーマン予想 | Generalized Riemann Hypothesis (GRH) | |
+| 非自明零点 | nontrivial zero | |
+| 臨界帯 | critical strip | $0 < \operatorname{Re}(s) < 1$ |
+| 臨界線 | critical line | $\operatorname{Re}(s) = \frac{1}{2}$ |
+| 解析接続 | analytic continuation | 有理型接続：meromorphic continuation |
+| 関数等式 | functional equation | |
+| 明示公式 | explicit formula | |
+| 無零点領域 | zero-free region | |
+| 平滑化 | smoothing | |
+| 軟化子 | mollifier | |
+| 超関数 | distribution | |
+| 試験関数 | test function | |
+| 緩増加超関数 | tempered distribution | |
+| ポアソン和公式 | Poisson summation formula | |
+| メリン変換 | Mellin transform | |
+| ペロン公式 | Perron's formula | |
+| 偏角原理 | argument principle | |
+| アダマール積 | Hadamard product | |
+| ディリクレ指標 | Dirichlet character | |
+| 原始指標 | primitive character | |
+| 関数体 | function field | |
+| ステパノフ法 | Stepanov's method | |
+| 保型形式 | automorphic form / modular form | |
+| テータ級数 | theta series | |
+| テータリフト | theta lift | 連鎖テータリフト：chained theta lifts |
+| ユニタリ群 | unitary group | |
+| ラリス内積公式 | Rallis inner product formula | |
+| 形式検証 | formal verification | |
+| 証明支援系 | proof assistant | |
+| カーネル | kernel | 証明検証器の中核 |
+| 公理監査 | axiom audit | |
+
+---
+
+## 12. 日本語表記・アンカー・管理ルール
+
+- **句読点**：全角の「、」「。」に統一する。
+- **空白規則**：和文とインライン数式 `$...$` の間に半角スペースを入れない。
+- **アンカーとID**：すべての定理・命題・補題・定義には一意のアンカー ID（例：`def-1-1`, `thm-5-3`）を付与する。
+- **記号の追加・変更**：新しい記号が必要になった場合は、本文で使う前に本ファイルを更新し、既存の記号と衝突しないことを確認する。
