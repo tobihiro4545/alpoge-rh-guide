@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chapter02Page } from './components/Chapter02Page';
 import { Header } from './components/Header';
 import { LeftTocSidebar } from './components/LeftTocSidebar';
-import { RightWorkbench } from './components/RightWorkbench';
 import { siteConfig } from './config/siteConfig';
 import { CHAPTERS } from './data/chapters';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { useTheme } from './hooks/useTheme';
-import type { FontSizeScale, WorkbenchTab } from './types/content';
+import type { FontSizeScale } from './types/content';
 
 function getInitialFontSize(): FontSizeScale {
   if (typeof window === 'undefined') return 'md';
@@ -20,26 +19,23 @@ function getInitialFontSize(): FontSizeScale {
   return 'md';
 }
 
-function getInitialSplitOpen(): boolean {
-  if (typeof window === 'undefined') return true;
+function getInitialTocCollapsed(): boolean {
+  if (typeof window === 'undefined') return false;
   try {
-    const saved = window.localStorage.getItem(siteConfig.storageKeys.splitOpen);
-    if (saved === 'false') return false;
+    return window.localStorage.getItem(siteConfig.storageKeys.tocCollapsed) === 'true';
   } catch {
-    // ignore storage errors
+    return false;
   }
-  return true;
 }
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const [activeChapterId, setActiveChapterId] = useState<string>('ch02');
   const [fontSize, setFontSize] = useState<FontSizeScale>(getInitialFontSize);
-  const [splitOpen, setSplitOpen] = useState<boolean>(getInitialSplitOpen);
-  const [tocDrawerOpen, setTocDrawerOpen] = useState<boolean>(false);
-  const [mobileWbOpen, setMobileWbOpen] = useState<boolean>(false);
-  const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTab>('figures');
-  const [highlightedTargetId, setHighlightedTargetId] = useState<string | null>(null);
+  const [tocCollapsed, setTocCollapsed] = useState<boolean>(getInitialTocCollapsed);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
+
+  const proseRef = useRef<HTMLElement>(null);
 
   const activeChapter = useMemo(
     () => CHAPTERS.find((c) => c.id === activeChapterId) ?? CHAPTERS[1],
@@ -75,62 +71,51 @@ export function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(siteConfig.storageKeys.splitOpen, String(splitOpen));
+      window.localStorage.setItem(siteConfig.storageKeys.tocCollapsed, String(tocCollapsed));
     } catch {
       // ignore storage errors
     }
-  }, [splitOpen]);
+  }, [tocCollapsed]);
 
   const handleSelectChapter = useCallback((chapterId: string) => {
     setActiveChapterId(chapterId);
-    setHighlightedTargetId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleOpenWorkbenchTarget = useCallback((tab: WorkbenchTab, targetId: string) => {
-    setSplitOpen(true);
-    setWorkbenchTab(tab);
-    setHighlightedTargetId(targetId);
-    if (window.innerWidth < 900) {
-      setMobileWbOpen(true);
-    }
-  }, []);
-
   const currentSectionTitle = sectionTitlesMap[activeSectionId];
-  const isChapter02 = activeChapterId === 'ch02';
 
   return (
     <>
       <Header
         siteTitle={siteConfig.siteTitle}
         chapterLabel={`第${activeChapter.number}章 ${activeChapter.title}`}
-        sectionTitle={isChapter02 ? currentSectionTitle : undefined}
-        progressPercent={isChapter02 ? progressPercent : 0}
+        sectionTitle={activeChapterId === 'ch02' ? currentSectionTitle : undefined}
+        progressPercent={activeChapterId === 'ch02' ? progressPercent : 0}
         theme={theme}
         fontSize={fontSize}
-        splitOpen={splitOpen}
         onToggleTheme={toggleTheme}
         onChangeFontSize={setFontSize}
-        onToggleSplit={() => setSplitOpen((prev) => !prev)}
-        onOpenTocDrawer={() => setTocDrawerOpen((prev) => !prev)}
+        onOpenMobileDrawer={() => setMobileDrawerOpen((prev) => !prev)}
         onSelectHomeChapter={() => handleSelectChapter('ch02')}
       />
 
-      <LeftTocSidebar
-        chapters={CHAPTERS}
-        activeChapterId={activeChapterId}
-        activeSectionId={activeSectionId}
-        open={tocDrawerOpen}
-        onSelectChapter={handleSelectChapter}
-        onClose={() => setTocDrawerOpen(false)}
-      />
+      <div className={`app-shell${tocCollapsed ? ' toc-collapsed' : ''}`}>
+        <LeftTocSidebar
+          chapters={CHAPTERS}
+          activeChapterId={activeChapterId}
+          activeSectionId={activeSectionId}
+          collapsed={tocCollapsed}
+          mobileDrawerOpen={mobileDrawerOpen}
+          onSelectChapter={handleSelectChapter}
+          onToggleCollapse={() => setTocCollapsed((prev) => !prev)}
+          onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
+        />
 
-      <div className={`split-shell${isChapter02 && splitOpen ? ' is-split' : ' is-single'}`}>
-        <main className="reading-pane">
-          {isChapter02 ? (
-            <Chapter02Page onOpenWorkbenchTarget={handleOpenWorkbenchTarget} />
+        <main className="main-workspace">
+          {activeChapterId === 'ch02' ? (
+            <Chapter02Page proseRef={proseRef} />
           ) : (
-            <article className="prose-column">
+            <article ref={proseRef} className="prose-column" style={{ width: '100%' }}>
               <header className="chapter-header">
                 <p className="chapter-eyebrow">第 {activeChapter.number} 章</p>
                 <h1 className="chapter-title">{activeChapter.title}</h1>
@@ -142,7 +127,7 @@ export function App() {
                   この章は現在「{activeChapter.status === 'draft' ? '執筆中' : '公開準備中'}」です。
                 </p>
                 <p style={{ color: 'var(--text-sub)' }}>
-                  現在のプロトタイプでは、第2章「リーマンの関数等式と完備化ゼータ関数」の見開き2段組レイアウト、折りたたみ詳細計算、前提知識展開、および対話型図解（図 2.1・図 2.2）を体験いただけます。
+                  現在のプロトタイプでは、第2章「リーマンの関数等式と完備化ゼータ関数」の完全な解説ページ、折りたたみ詳細計算、前提知識展開ボックス、右マージンノート、および本文内の対話型複素平面（図 2.1）を体験いただけます。
                 </p>
                 <button
                   type="button"
@@ -155,34 +140,7 @@ export function App() {
             </article>
           )}
         </main>
-
-        {isChapter02 && splitOpen && (
-          <RightWorkbench
-            activeTab={workbenchTab}
-            highlightedTargetId={highlightedTargetId}
-            activeSectionId={activeSectionId}
-            mobileOpen={mobileWbOpen}
-            onChangeTab={(tab) => {
-              setWorkbenchTab(tab);
-              setHighlightedTargetId(null);
-            }}
-            onCloseMobile={() => setMobileWbOpen(false)}
-          />
-        )}
       </div>
-
-      {isChapter02 && !mobileWbOpen && (
-        <button
-          type="button"
-          className="wb-mobile-fab"
-          onClick={() => {
-            setSplitOpen(true);
-            setMobileWbOpen(true);
-          }}
-        >
-          図解・補足を開く
-        </button>
-      )}
     </>
   );
 }

@@ -4,8 +4,6 @@ export type FontSizeScale = 'sm' | 'md' | 'lg';
 
 export type ChapterStatus = 'published' | 'draft' | 'planned';
 
-export type WorkbenchTab = 'figures' | 'supplements' | 'prerequisites';
-
 export interface SectionNavItem {
   id: string;
   label: string;
@@ -26,28 +24,21 @@ export type RichSegment =
   | { type: 'math'; tex: string }
   | { type: 'strong'; value: string };
 
-export interface SupplementBlock {
-  kind: 'paragraph' | 'math';
-  segments?: RichSegment[];
-  tex?: string;
-}
-
 export interface PrerequisiteItem {
   id: string;
-  sectionId: string;
-  sectionLabel: string;
   title: string;
   summary: string;
   formulaTex?: string;
   detailParagraphs: RichSegment[][];
 }
 
-export interface SupplementItem {
+export interface MarginNoteItem {
   id: string;
-  sectionId: string;
-  badge: string;
-  category: 'intuition' | 'calculation' | 'history' | 'foreshadowing';
+  anchorId: string;
+  markerNumber: number;
+  category: 'intuition' | 'figure' | 'history' | 'foreshadowing';
   categoryLabel: string;
   title: string;
-  blocks: SupplementBlock[];
+  paragraphs: RichSegment[][];
+  hasThetaInversionFigure?: boolean;
 }

@@ -4,6 +4,6 @@ export const siteConfig = {
   storageKeys: {
     theme: 'rh_guide_theme',
     fontSize: 'rh_guide_font_size',
-    splitOpen: 'rh_guide_split_open'
+    tocCollapsed: 'rh_guide_toc_collapsed'
   }
 } as const;

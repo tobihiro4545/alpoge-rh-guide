@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { RichSegment, WorkbenchTab } from '../types/content';
+import type { RichSegment } from '../types/content';
 import { MathInline } from './Math';
 
 export function RichText({ segments }: { segments: RichSegment[] }) {
@@ -14,33 +14,17 @@ export function RichText({ segments }: { segments: RichSegment[] }) {
   );
 }
 
-interface RefChipProps {
-  tab: WorkbenchTab;
-  targetId: string;
-  label: string;
-  variant?: 'note' | 'calc' | 'figure' | 'prereq';
-  onOpenTarget: (tab: WorkbenchTab, targetId: string) => void;
+interface ProseBlockProps {
+  id: string;
+  marginAnchorId?: string;
+  children: ReactNode;
 }
 
-export function RefChip({
-  tab,
-  targetId,
-  label,
-  variant = 'note',
-  onOpenTarget
-}: RefChipProps) {
+export function ProseBlock({ id, marginAnchorId, children }: ProseBlockProps) {
   return (
-    <button
-      type="button"
-      className={`ref-chip is-${variant}`}
-      onClick={() => onOpenTarget(tab, targetId)}
-      title={`右ワークベンチで「${label}」を開く`}
-    >
-      <span>{label}</span>
-      <span className="ref-chip-arrow" aria-hidden="true">
-        ▸
-      </span>
-    </button>
+    <div id={id} className="prose-block" data-margin-anchor={marginAnchorId}>
+      {children}
+    </div>
   );
 }
 
@@ -48,12 +32,18 @@ interface MathCardProps {
   id: string;
   kind: 'definition' | 'theorem' | 'lemma';
   title: string;
+  marginAnchorId?: string;
   children: ReactNode;
 }
 
-export function MathCard({ id, kind, title, children }: MathCardProps) {
+export function MathCard({ id, kind, title, marginAnchorId, children }: MathCardProps) {
   return (
-    <section id={id} className={`math-card is-${kind}`} aria-label={title}>
+    <section
+      id={id}
+      className={`math-card is-${kind}`}
+      data-margin-anchor={marginAnchorId}
+      aria-label={title}
+    >
       <div className="math-card-label">{title}</div>
       <div className="math-card-body">{children}</div>
     </section>
@@ -78,5 +68,41 @@ export function ProofBlock({ id, children }: ProofBlockProps) {
         </span>
       </div>
     </div>
+  );
+}
+
+interface CalculationAccordionProps {
+  id: string;
+  summary: string;
+  children: ReactNode;
+}
+
+export function CalculationAccordion({ id, summary, children }: CalculationAccordionProps) {
+  return (
+    <details id={id} className="calc-accordion">
+      <summary className="calc-accordion-summary">
+        <span>{summary}</span>
+        <span className="calc-accordion-chevron" aria-hidden="true">
+          ▶
+        </span>
+      </summary>
+      <div className="calc-accordion-body">{children}</div>
+    </details>
+  );
+}
+
+interface CalloutNoteProps {
+  id: string;
+  title: string;
+  marginAnchorId?: string;
+  children: ReactNode;
+}
+
+export function CalloutNote({ id, title, marginAnchorId, children }: CalloutNoteProps) {
+  return (
+    <aside id={id} className="call-out-note" data-margin-anchor={marginAnchorId}>
+      <div className="call-out-note-title">{title}</div>
+      <div>{children}</div>
+    </aside>
   );
 }

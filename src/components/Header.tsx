@@ -7,11 +7,9 @@ interface HeaderProps {
   progressPercent: number;
   theme: ThemeMode;
   fontSize: FontSizeScale;
-  splitOpen: boolean;
   onToggleTheme: () => void;
   onChangeFontSize: (size: FontSizeScale) => void;
-  onToggleSplit: () => void;
-  onOpenTocDrawer: () => void;
+  onOpenMobileDrawer: () => void;
   onSelectHomeChapter: () => void;
 }
 
@@ -28,11 +26,9 @@ export function Header({
   progressPercent,
   theme,
   fontSize,
-  splitOpen,
   onToggleTheme,
   onChangeFontSize,
-  onToggleSplit,
-  onOpenTocDrawer,
+  onOpenMobileDrawer,
   onSelectHomeChapter
 }: HeaderProps) {
   return (
@@ -40,8 +36,8 @@ export function Header({
       <div className="header-left">
         <button
           type="button"
-          className="header-icon-btn"
-          onClick={onOpenTocDrawer}
+          className="header-icon-btn mobile-menu-btn"
+          onClick={onOpenMobileDrawer}
           aria-label="目次を開く"
         >
           <span aria-hidden="true">☰</span>
@@ -93,23 +89,13 @@ export function Header({
 
         <button
           type="button"
-          className={`header-icon-btn split-toggle-btn${splitOpen ? ' is-on' : ''}`}
-          onClick={onToggleSplit}
-          aria-pressed={splitOpen}
-          title="右ワークベンチ（図解・補足）の表示切替"
-        >
-          <span>{splitOpen ? '見開き ON' : '見開き OFF'}</span>
-        </button>
-
-        <button
-          type="button"
           className="header-icon-btn"
           onClick={onToggleTheme}
           aria-label={theme === 'light' ? 'ダークモードへ切り替え' : 'ライトモードへ切り替え'}
           title={theme === 'light' ? 'ダークモードへ切り替え' : 'ライトモードへ切り替え'}
         >
           <span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span>
-          <span className="header-btn-text">{theme === 'light' ? 'ダーク' : 'ライト'}</span>
+          <span>{theme === 'light' ? 'ダーク' : 'ライト'}</span>
         </button>
       </div>
     </header>
