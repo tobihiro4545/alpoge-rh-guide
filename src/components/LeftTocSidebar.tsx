@@ -1,49 +1,62 @@
-import { useMemo } from 'react';
-import type { ChapterNavItem, PartRoman } from '../types/content';
+import { useEffect, useMemo, useRef } from 'react';
+import type { BookPageNavItem, TocGroupKey } from '../types/content';
 
 interface LeftTocSidebarProps {
-  chapters: ChapterNavItem[];
-  activeChapterId: string;
+  pages: BookPageNavItem[];
+  activePageId: string;
   activeSectionId: string;
   collapsed: boolean;
   mobileDrawerOpen: boolean;
-  onSelectChapter: (chapterId: string) => void;
+  onSelectPage: (pageId: string) => void;
   onToggleCollapse: () => void;
   onCloseMobileDrawer: () => void;
 }
 
-interface PartGroup {
-  partNumber: PartRoman;
-  partTitle: string;
-  chapters: ChapterNavItem[];
+interface TocGroup {
+  groupKey: TocGroupKey;
+  groupLabel: string;
+  groupTitle: string;
+  pages: BookPageNavItem[];
 }
 
 export function LeftTocSidebar({
-  chapters,
-  activeChapterId,
+  pages,
+  activePageId,
   activeSectionId,
   collapsed,
   mobileDrawerOpen,
-  onSelectChapter,
+  onSelectPage,
   onToggleCollapse,
   onCloseMobileDrawer
 }: LeftTocSidebarProps) {
-  const partGroups = useMemo<PartGroup[]>(() => {
-    const groups: PartGroup[] = [];
-    for (const ch of chapters) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const tocGroups = useMemo<TocGroup[]>(() => {
+    const groups: TocGroup[] = [];
+    for (const page of pages) {
       const last = groups[groups.length - 1];
-      if (last && last.partNumber === ch.partNumber) {
-        last.chapters.push(ch);
+      if (last && last.groupKey === page.groupKey) {
+        last.pages.push(page);
       } else {
         groups.push({
-          partNumber: ch.partNumber,
-          partTitle: ch.partTitle,
-          chapters: [ch]
+          groupKey: page.groupKey,
+          groupLabel: page.groupLabel,
+          groupTitle: page.groupTitle,
+          pages: [page]
         });
       }
     }
     return groups;
-  }, [chapters]);
+  }, [pages]);
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const activeBtn = container.querySelector('.toc-chapter-btn.is-active') as HTMLElement | null;
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ block: 'nearest' });
+    }
+  }, [activePageId]);
 
   return (
     <>
@@ -83,63 +96,54 @@ export function LeftTocSidebar({
           <div className="toc-legend" aria-label="公開状況の凡例">
             <span className="toc-legend-item">
               <span className="toc-dot published" aria-hidden="true" />
-              公開
-            </span>
-            <span className="toc-legend-item">
-              <span className="toc-dot draft" aria-hidden="true" />
-              執筆
+              本編
             </span>
           </div>
         </div>
 
-        <div className="toc-scroll">
-          {partGroups.map((group) => {
-            const hasActive = group.chapters.some((c) => c.id === activeChapterId);
+        <div ref={scrollContainerRef} className="toc-scroll">
+          {tocGroups.map((group) => {
+            const hasActive = group.pages.some((p) => p.id === activePageId);
             return (
-              <section key={group.partNumber} className="toc-part-group">
+              <section key={group.groupKey} className="toc-part-group">
                 <h2
                   className={`toc-part-header${hasActive ? ' is-current-part' : ''}`}
-                  title={`第${group.partNumber}部 ${group.partTitle}`}
+                  title={`${group.groupLabel} ${group.groupTitle}`}
                 >
-                  <span className="toc-part-num">第{group.partNumber}部</span>
-                  <span className="toc-part-title">{group.partTitle}</span>
+                  <span className="toc-part-num">{group.groupLabel}</span>
+                  <span className="toc-part-title">{group.groupTitle}</span>
                 </h2>
 
                 <ul className="toc-chapter-list">
-                  {group.chapters.map((chapter) => {
-                    const isActive = chapter.id === activeChapterId;
-                    const numLabel = String(chapter.number).padStart(2, '0');
+                  {group.pages.map((page) => {
+                    const isActive = page.id === activePageId;
                     return (
-                      <li key={chapter.id} className="toc-chapter-item">
+                      <li key={page.id} className="toc-chapter-item">
                         <button
                           type="button"
-                          className={`toc-chapter-btn is-${chapter.status}${isActive ? ' is-active' : ''}`}
-                          title={`第${chapter.number}章 ${chapter.title}`}
+                          className={`toc-chapter-btn is-${page.status}${isActive ? ' is-active' : ''}`}
+                          title={`${page.label} ${page.title}`}
                           onClick={() => {
-                            onSelectChapter(chapter.id);
+                            onSelectPage(page.id);
                             onCloseMobileDrawer();
                           }}
                         >
-                          <span className="toc-chapter-num">{numLabel}</span>
-                          <span className="toc-chapter-title">{chapter.tocTitle}</span>
-                          {chapter.status !== 'planned' && (
-                            <span
-                              className={`toc-dot ${chapter.status}`}
-                              title={chapter.status === 'published' ? '公開済' : '執筆中'}
-                              aria-label={chapter.status === 'published' ? '公開済' : '執筆中'}
-                            />
+                          <span className="toc-chapter-num">{page.badge}</span>
+                          <span className="toc-chapter-title">{page.tocTitle}</span>
+                          {page.status === 'published' && (
+                            <span className="toc-dot published" title="執筆済み" aria-label="執筆済み" />
                           )}
                         </button>
 
-                        {isActive && chapter.sections.length > 0 && (
+                        {isActive && page.sections.length > 0 && (
                           <ul className="toc-section-list">
-                            {chapter.sections.map((sec) => {
+                            {page.sections.map((sec) => {
                               const isCurrent = sec.id === activeSectionId;
                               return (
                                 <li key={sec.id}>
                                   <a
                                     href={`#${sec.id}`}
-                                    title={`§${sec.label} ${sec.title}`}
+                                    title={`${sec.label} ${sec.title}`}
                                     className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
                                     onClick={onCloseMobileDrawer}
                                   >

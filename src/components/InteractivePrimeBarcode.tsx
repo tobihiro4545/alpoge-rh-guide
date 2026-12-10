@@ -1,0 +1,190 @@
+import { useMemo, useState } from 'react';
+import { inspectPrimeWindow, isPrimeSmall } from '../utils/primeMath';
+import { MathInline } from './Math';
+
+const WINDOW_LENGTH = 200;
+const PRESETS = [
+  { label: '2〜201（序盤・密集）', start: 2 },
+  { label: '80〜279（長さ7の砂漠）', start: 80 },
+  { label: '1,300〜1,499', start: 1300 },
+  { label: '9,500〜9,699', start: 9500 },
+  { label: '90,000〜90,199', start: 90000 }
+];
+
+export function InteractivePrimeBarcode() {
+  const [start, setStart] = useState<number>(2);
+
+  const stats = useMemo(() => inspectPrimeWindow(start, WINDOW_LENGTH), [start]);
+
+  const observedAvgGap =
+    stats.primes.length >= 2
+      ? ((stats.primes[stats.primes.length - 1] - stats.primes[0]) / (stats.primes.length - 1)).toFixed(2)
+      : '—';
+
+  const rowStarts = [0, 50, 100, 150];
+
+  return (
+    <div className="complex-lab" role="region" aria-label="対話型図解 0.1：素数砂漠と双子素数の分布バーコード">
+      <div className="complex-lab-head">
+        <div>
+          <h4 className="complex-lab-title">
+            対話型図解 0.1（fig-00-02）：素数砂漠と双子素数の分布バーコード
+          </h4>
+          <p className="complex-lab-sub">
+            連続する 200 個の整数区間 <MathInline tex={`[${stats.start},\\ ${stats.end}]`} />{' '}
+            をバーコード表示します。青が通常の素数、琥珀が双子素数、斜線枠が区間内の最長合成数ギャップ（素数砂漠）です。
+          </p>
+        </div>
+      </div>
+
+      <div className="barcode-panel">
+        <svg
+          className="complex-svg"
+          viewBox="0 0 740 198"
+          role="img"
+          aria-label={`区間 ${stats.start} から ${stats.end} までの素数分布バーコード`}
+        >
+          <rect x="0" y="0" width="740" height="198" rx="6" fill="var(--bg-main)" />
+          {rowStarts.map((offset, rowIdx) => {
+            const yTop = 18 + rowIdx * 44;
+            const rowBegin = stats.start + offset;
+            const rowEnd = rowBegin + 49;
+            return (
+              <g key={rowIdx}>
+                <text x="12" y={yTop + 17} fontSize="11.5" fontFamily="var(--font-mono)" fill="var(--text-sub)">
+                  {rowBegin}–{rowEnd}
+                </text>
+                {Array.from({ length: 50 }, (_, colIdx) => {
+                  const n = rowBegin + colIdx;
+                  const x = 112 + colIdx * 12.2;
+                  const prime = isPrimeSmall(n);
+                  const twin = prime && stats.twinPrimeSet.has(n);
+                  const inMaxDesert =
+                    stats.maxDesertLen > 0 && n >= stats.maxDesertStart && n <= stats.maxDesertEnd;
+
+                  if (prime) {
+                    return (
+                      <g key={n}>
+                        <rect
+                          x={x}
+                          y={yTop}
+                          width="9.4"
+                          height="24"
+                          rx="2"
+                          fill={twin ? 'var(--critical-line-stroke)' : 'var(--accent)'}
+                        />
+                        <title>
+                          {n}（{twin ? '双子素数' : '素数'}）
+                        </title>
+                      </g>
+                    );
+                  }
+
+                  return (
+                    <g key={n}>
+                      <rect
+                        x={x + 1}
+                        y={yTop + 6}
+                        width="7.4"
+                        height="12"
+                        rx="1.5"
+                        fill={inMaxDesert ? 'var(--critical-strip-fill)' : 'var(--border-subtle)'}
+                        stroke={inMaxDesert ? 'var(--accent)' : 'none'}
+                        strokeWidth={inMaxDesert ? '1' : '0'}
+                      />
+                      <title>{n}（合成数）</title>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className="barcode-legend-row">
+          <span className="barcode-legend-item">
+            <span className="barcode-swatch is-prime" aria-hidden="true" />
+            素数
+          </span>
+          <span className="barcode-legend-item">
+            <span className="barcode-swatch is-twin" aria-hidden="true" />
+            双子素数（差 2）
+          </span>
+          <span className="barcode-legend-item">
+            <span className="barcode-swatch is-desert" aria-hidden="true" />
+            区間内の最長素数砂漠（{stats.maxDesertLen} 連続合成数：
+            {stats.maxDesertStart}–{stats.maxDesertEnd}）
+          </span>
+        </div>
+      </div>
+
+      <div className="barcode-bottom-grid">
+        <div className="complex-control-card">
+          <div className="complex-slider-row">
+            <label className="complex-slider-label" htmlFor="prime-window-start">
+              <span>区間の開始位置 a</span>
+              <span className="complex-mono">{stats.start.toLocaleString('ja-JP')}</span>
+            </label>
+            <input
+              id="prime-window-start"
+              className="complex-slider"
+              type="range"
+              min={2}
+              max={99800}
+              step={1}
+              value={stats.start}
+              onChange={(e) => setStart(Number(e.target.value))}
+            />
+          </div>
+          <div className="complex-preset-row">
+            {PRESETS.map((p) => (
+              <button
+                key={p.start}
+                type="button"
+                className="complex-preset-btn"
+                onClick={() => setStart(p.start)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="complex-control-card">
+          <table className="complex-readout-table">
+            <thead>
+              <tr>
+                <th>指標（区間幅 200）</th>
+                <th>実測 / 理論値</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>区間内の素数個数</td>
+                <td className="complex-mono">
+                  {stats.primes.length} 個（期待値 {stats.expectedByLog.toFixed(1)} 個）
+                </td>
+              </tr>
+              <tr>
+                <td>最長素数砂漠の長さ</td>
+                <td className="complex-mono">
+                  {stats.maxDesertLen} 連続（{stats.maxDesertStart}〜{stats.maxDesertEnd}）
+                </td>
+              </tr>
+              <tr>
+                <td>平均間隔 vs log(a+100)</td>
+                <td className="complex-mono">
+                  実測 {observedAvgGap} / 理論 {stats.meanGapTheoretical.toFixed(2)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p className="complex-lab-disclaimer">
+        ※ これは厳密なふるいテーブル（2〜100,000）を用いた観察用の可視化であり、双子素数の無限性や誤差限界の証明ではありません。
+      </p>
+    </div>
+  );
+}

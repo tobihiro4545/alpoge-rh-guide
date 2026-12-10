@@ -30,7 +30,7 @@ export function ProseBlock({ id, marginAnchorId, children }: ProseBlockProps) {
 
 interface MathCardProps {
   id: string;
-  kind: 'definition' | 'theorem' | 'lemma';
+  kind: 'definition' | 'lemma' | 'theorem' | 'proposition' | 'corollary';
   title: string;
   marginAnchorId?: string;
   children: ReactNode;
@@ -72,7 +72,7 @@ export function ProofBlock({ id, children }: ProofBlockProps) {
 }
 
 interface CalculationAccordionProps {
-  id: string;
+  id?: string;
   summary: string;
   children: ReactNode;
 }
@@ -92,16 +92,33 @@ export function CalculationAccordion({ id, summary, children }: CalculationAccor
 }
 
 interface CalloutNoteProps {
-  id: string;
+  id?: string;
   title: string;
+  variant?: 'tip' | 'info' | 'important' | 'note' | 'warning';
+  isHistoricalColumn?: boolean;
   marginAnchorId?: string;
   children: ReactNode;
 }
 
-export function CalloutNote({ id, title, marginAnchorId, children }: CalloutNoteProps) {
+export function CalloutNote({
+  id,
+  title,
+  variant = 'tip',
+  isHistoricalColumn = false,
+  marginAnchorId,
+  children
+}: CalloutNoteProps) {
+  const cls = isHistoricalColumn
+    ? 'historical-column'
+    : variant === 'important' || variant === 'warning'
+      ? 'call-out-note is-important'
+      : variant === 'info' || variant === 'note'
+        ? 'call-out-note is-info'
+        : 'call-out-note';
+
   return (
-    <aside id={id} className="call-out-note" data-margin-anchor={marginAnchorId}>
-      <div className="call-out-note-title">{title}</div>
+    <aside id={id} className={cls} data-margin-anchor={marginAnchorId}>
+      {title && <div className="call-out-note-title">{title}</div>}
       <div>{children}</div>
     </aside>
   );

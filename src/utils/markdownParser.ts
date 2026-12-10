@@ -1,0 +1,821 @@
+export type InlineToken =
+  | { type: 'text'; value: string }
+  | { type: 'math'; tex: string }
+  | { type: 'code'; value: string }
+  | { type: 'strong'; children: InlineToken[] }
+  | { type: 'em'; children: InlineToken[] }
+  | { type: 'link'; href: string; children: InlineToken[] }
+  | { type: 'marginRef'; noteId: string; markerNumber: number };
+
+export interface DagNode {
+  code: string;
+  chapterId: string;
+  label: string;
+}
+
+export type MarkdownBlock =
+  | { type: 'heading'; level: 1 | 2 | 3 | 4; id?: string; tokens: InlineToken[] }
+  | { type: 'paragraph'; id?: string; marginAnchorId?: string; tokens: InlineToken[] }
+  | { type: 'mathDisplay'; tex: string }
+  | {
+      type: 'mathCard';
+      id: string;
+      kind: 'definition' | 'lemma' | 'theorem' | 'proposition' | 'corollary';
+      title: string;
+      marginAnchorId?: string;
+      blocks: MarkdownBlock[];
+    }
+  | { type: 'proof'; id: string; blocks: MarkdownBlock[] }
+  | {
+      type: 'callout';
+      id?: string;
+      variant: 'tip' | 'info' | 'important' | 'note' | 'warning';
+      title: string;
+      isHistoricalColumn?: boolean;
+      marginAnchorId?: string;
+      blocks: MarkdownBlock[];
+    }
+  | { type: 'details'; id?: string; summary: string; blocks: MarkdownBlock[] }
+  | {
+      type: 'figureWidget';
+      id: string;
+      figureId: string;
+      title: string;
+      captionTokens: InlineToken[];
+    }
+  | { type: 'svgFigure'; figureKey: 'ch00-log-integral'; alt: string }
+  | { type: 'blockquote'; blocks: MarkdownBlock[] }
+  | { type: 'table'; headers: InlineToken[][]; rows: InlineToken[][][] }
+  | { type: 'list'; ordered: boolean; items: ListItemAst[] }
+  | { type: 'codeBlock'; lang: string; code: string }
+  | { type: 'dagMap'; nodes: DagNode[] }
+  | { type: 'hr' };
+
+export interface ListItemAst {
+  marginAnchorId?: string;
+  blocks: MarkdownBlock[];
+}
+
+export interface ParseOptions {
+  stripTopH1?: boolean;
+  refSectionPrefix?: 'roadmap' | 'notation' | 'bib';
+}
+
+const DAG_NODE_TO_ID: Record<string, string> = {
+  C0: 'preface',
+  C1: 'prime-map',
+  C2: 'zeta-euler',
+  C3: 'holomorphic',
+  C4: 'residues',
+  C5: 'continuation',
+  C6: 'zeros',
+  C7: 'fourier',
+  C8: 'mellin',
+  C9: 'explicit-formula',
+  C10: 'riemann-1859',
+  C11: 'pnt',
+  C12: 'finite-fields',
+  C13: 'stepanov',
+  C14: 'smoothed-reduction',
+  C15: 'dirichlet-grh',
+  C16: 'number-fields',
+  C17: 'hermitian-lattices',
+  C18: 'theta-lifts',
+  C19: 'main-inequality',
+  C20: 'lean-verification',
+  C21: 'epilogue',
+  CA: 'app-a',
+  CB: 'app-b'
+};
+
+function stripSyncComments(input: string): string {
+  return input
+    .replace(/<!--\/?(?:ch|chtext|chnum|ref|ex)(?:[:|][^>]*)?-->/g, '')
+    .replace(/<!--\/(?:ch|chtext|chnum|ref|ex)-->/g, '');
+}
+
+export function extractMarginIds(tokens: InlineToken[]): string[] {
+  const ids: string[] = [];
+  for (const tok of tokens) {
+    if (tok.type === 'marginRef') {
+      ids.push(tok.noteId);
+    } else if (tok.type === 'strong' || tok.type === 'em' || tok.type === 'link') {
+      ids.push(...extractMarginIds(tok.children));
+    }
+  }
+  return ids;
+}
+
+function findFirstMarginIdInBlocks(blocks: MarkdownBlock[]): string | undefined {
+  for (const b of blocks) {
+    if (b.type === 'paragraph' || b.type === 'heading') {
+      if ('marginAnchorId' in b && b.marginAnchorId) return b.marginAnchorId;
+      const ids = extractMarginIds(b.tokens);
+      if (ids.length > 0) return ids[0];
+    } else if (b.type === 'list') {
+      for (const item of b.items) {
+        if (item.marginAnchorId) return item.marginAnchorId;
+        const found = findFirstMarginIdInBlocks(item.blocks);
+        if (found) return found;
+      }
+    }
+  }
+  return undefined;
+}
+
+function parseNoteNumber(noteId: string): number {
+  const m = noteId.match(/-(\d+)$/);
+  return m ? Number(m[1]) : 1;
+}
+
+function findClosingDelimiter(str: string, openIdx: number, delim: string): number {
+  let i = openIdx + delim.length;
+  while (i < str.length) {
+    if (str[i] === '\\') {
+      i += 2;
+      continue;
+    }
+    if (str[i] === '$' && str[i + 1] !== '$') {
+      const endMath = findInlineMathEnd(str, i);
+      if (endMath !== -1) {
+        i = endMath + 1;
+        continue;
+      }
+    }
+    if (str[i] === '`') {
+      const endCode = str.indexOf('`', i + 1);
+      if (endCode !== -1) {
+        i = endCode + 1;
+        continue;
+      }
+    }
+    if (str.startsWith(delim, i)) {
+      return i;
+    }
+    i += 1;
+  }
+  return -1;
+}
+
+function findInlineMathEnd(str: string, startDollar: number): number {
+  let i = startDollar + 1;
+  while (i < str.length) {
+    if (str[i] === '\\') {
+      i += 2;
+      continue;
+    }
+    if (str[i] === '\n' || str[i] === '\r') return -1;
+    if (str[i] === '$') {
+      return i;
+    }
+    i += 1;
+  }
+  return -1;
+}
+
+export function parseInlineTokens(raw: string): InlineToken[] {
+  const text = stripSyncComments(raw);
+  const tokens: InlineToken[] = [];
+  let pos = 0;
+  let textBuf = '';
+
+  const flushText = () => {
+    if (textBuf) {
+      tokens.push({ type: 'text', value: textBuf });
+      textBuf = '';
+    }
+  };
+
+  while (pos < text.length) {
+    // Escaped dollar or backslash
+    if (text[pos] === '\\' && text[pos + 1] === '$') {
+      textBuf += '$';
+      pos += 2;
+      continue;
+    }
+
+    // Margin note anchor comment: <!--mn:mn-0-1-->
+    if (text.startsWith('<!--mn:', pos)) {
+      const end = text.indexOf('-->', pos);
+      if (end !== -1) {
+        const noteId = text.slice(pos + 7, end).trim();
+        flushText();
+        tokens.push({
+          type: 'marginRef',
+          noteId,
+          markerNumber: parseNoteNumber(noteId)
+        });
+        pos = end + 3;
+        continue;
+      }
+    }
+
+    // Strip leftover inline <a id="..."></a>
+    if (text.startsWith('<a ', pos)) {
+      const m = text.slice(pos).match(/^<a\s+[^>]*><\/a>/i);
+      if (m) {
+        pos += m[0].length;
+        continue;
+      }
+    }
+
+    // Inline math $...$ (not $$)
+    if (text[pos] === '$' && text[pos + 1] !== '$') {
+      const end = findInlineMathEnd(text, pos);
+      if (end !== -1 && end > pos + 1) {
+        flushText();
+        tokens.push({ type: 'math', tex: text.slice(pos + 1, end) });
+        pos = end + 1;
+        continue;
+      }
+    }
+
+    // Inline code `...`
+    if (text[pos] === '`') {
+      const end = text.indexOf('`', pos + 1);
+      if (end !== -1) {
+        flushText();
+        tokens.push({ type: 'code', value: text.slice(pos + 1, end) });
+        pos = end + 1;
+        continue;
+      }
+    }
+
+    // Markdown link [label](url)
+    if (text[pos] === '[') {
+      let bracketDepth = 0;
+      let closeBracket = -1;
+      for (let j = pos; j < text.length; j += 1) {
+        if (text[j] === '\\') {
+          j += 1;
+          continue;
+        }
+        if (text[j] === '[') bracketDepth += 1;
+        else if (text[j] === ']') {
+          bracketDepth -= 1;
+          if (bracketDepth === 0) {
+            closeBracket = j;
+            break;
+          }
+        }
+      }
+      if (closeBracket !== -1 && text[closeBracket + 1] === '(') {
+        const closeParen = text.indexOf(')', closeBracket + 2);
+        if (closeParen !== -1) {
+          const labelRaw = text.slice(pos + 1, closeBracket);
+          const href = text.slice(closeBracket + 2, closeParen).trim();
+          flushText();
+          tokens.push({
+            type: 'link',
+            href,
+            children: parseInlineTokens(labelRaw)
+          });
+          pos = closeParen + 1;
+          continue;
+        }
+      }
+    }
+
+    // Bare URL https://...
+    if (text.startsWith('https://', pos) || text.startsWith('http://', pos)) {
+      const m = text.slice(pos).match(/^https?:\/\/[^\s<>)」』）。、]+/);
+      if (m) {
+        flushText();
+        const url = m[0];
+        tokens.push({
+          type: 'link',
+          href: url,
+          children: [{ type: 'text', value: url }]
+        });
+        pos += url.length;
+        continue;
+      }
+    }
+
+    // Bold **...**
+    if (text.startsWith('**', pos)) {
+      const end = findClosingDelimiter(text, pos, '**');
+      if (end !== -1 && end > pos + 2) {
+        flushText();
+        tokens.push({
+          type: 'strong',
+          children: parseInlineTokens(text.slice(pos + 2, end))
+        });
+        pos = end + 2;
+        continue;
+      }
+    }
+
+    // Italic *...* (avoid matching standalone * operators like 1 * \Lambda)
+    if (text[pos] === '*' && text[pos + 1] !== '*' && text[pos + 1] !== ' ') {
+      const end = findClosingDelimiter(text, pos, '*');
+      if (end !== -1 && end > pos + 1 && text[end - 1] !== ' ') {
+        flushText();
+        tokens.push({
+          type: 'em',
+          children: parseInlineTokens(text.slice(pos + 1, end))
+        });
+        pos = end + 1;
+        continue;
+      }
+    }
+
+    textBuf += text[pos];
+    pos += 1;
+  }
+
+  flushText();
+  return tokens;
+}
+
+function splitTableCells(line: string): string[] {
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
+
+  const cells: string[] = [];
+  let cur = '';
+  let inMath = false;
+
+  for (let i = 0; i < trimmed.length; i += 1) {
+    const ch = trimmed[i];
+    if (ch === '\\' && i + 1 < trimmed.length) {
+      cur += ch + trimmed[i + 1];
+      i += 1;
+      continue;
+    }
+    if (ch === '$') {
+      inMath = !inMath;
+      cur += ch;
+      continue;
+    }
+    if (ch === '|' && !inMath) {
+      cells.push(cur.trim());
+      cur = '';
+      continue;
+    }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function isTableSeparatorLine(line: string): boolean {
+  return /^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(line);
+}
+
+function parseBlockquote(bqLines: string[], pendingAnchor?: string): MarkdownBlock {
+  const first = (bqLines[0] ?? '').trim();
+
+  // 定理・定義・補題・命題・系カード判定
+  const cardHeaderMatch = first.match(
+    /^\*\*(定義|補題|定理|命題|系)\s*([0-9]+(?:\.[0-9]+)?(?:（[^）]+）)?)\*\*\s*$/
+  );
+  if (cardHeaderMatch) {
+    const kindMap = {
+      定義: 'definition',
+      補題: 'lemma',
+      定理: 'theorem',
+      命題: 'proposition',
+      系: 'corollary'
+    } as const;
+    const labelWord = cardHeaderMatch[1] as keyof typeof kindMap;
+    const title = `${cardHeaderMatch[1]} ${cardHeaderMatch[2]}`;
+    const inner = parseMarkdownBlocks(bqLines.slice(1).join('\n'));
+    const marginAnchorId = findFirstMarginIdInBlocks(inner);
+    return {
+      type: 'mathCard',
+      id: pendingAnchor ?? `card-${title}`,
+      kind: kindMap[labelWord],
+      title,
+      marginAnchorId,
+      blocks: inner
+    };
+  }
+
+  // GitHub alert ([!IMPORTANT], [!NOTE], etc.)
+  const alertMatch = first.match(/^\[!(IMPORTANT|NOTE|TIP|WARNING|CAUTION)\]\s*(.*)$/i);
+  if (alertMatch) {
+    const tag = alertMatch[1].toLowerCase();
+    const variant =
+      tag === 'important'
+        ? 'important'
+        : tag === 'warning' || tag === 'caution'
+          ? 'warning'
+          : tag === 'tip'
+            ? 'tip'
+            : 'note';
+    const title = alertMatch[2].trim() || alertMatch[1].toUpperCase();
+    const inner = parseMarkdownBlocks(bqLines.slice(1).join('\n'));
+    return {
+      type: 'callout',
+      id: pendingAnchor,
+      variant,
+      title,
+      blocks: inner
+    };
+  }
+
+  return {
+    type: 'blockquote',
+    blocks: parseMarkdownBlocks(bqLines.join('\n'))
+  };
+}
+
+function isBlockStarter(line: string): boolean {
+  const t = line.trim();
+  if (!t) return true;
+  if (/^#{1,4}\s+/.test(t)) return true;
+  if (/^>\s?/.test(t)) return true;
+  if (/^:::\s*\w+/.test(t)) return true;
+  if (t === '$$') return true;
+  if (t === '---') return true;
+  if (/^```/.test(t)) return true;
+  if (/^!\[.*\]\(.*\)$/.test(t)) return true;
+  if (/^(?:-|\*)\s+/.test(t)) return true;
+  if (/^\d+\.\s+/.test(t)) return true;
+  if (/^<a\s+id=["'][^"']+["']\s*><\/a>$/i.test(t)) return true;
+  return false;
+}
+
+export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): MarkdownBlock[] {
+  const lines = rawMd.replace(/\r\n/g, '\n').split('\n');
+  const rawBlocks: MarkdownBlock[] = [];
+  let pendingAnchor: string | undefined;
+  let h1Stripped = false;
+  let bibSecCounter = 0;
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    // Standalone anchor <a id="..."></a>
+    const anchorOnly = trimmed.match(/^<a\s+id=["']([^"']+)["']\s*><\/a>$/i);
+    if (anchorOnly) {
+      pendingAnchor = anchorOnly[1];
+      i += 1;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(trimmed)) {
+      pendingAnchor = undefined;
+      rawBlocks.push({ type: 'hr' });
+      i += 1;
+      continue;
+    }
+
+    // Headings # .. ####
+    const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length as 1 | 2 | 3 | 4;
+      const content = headingMatch[2].trim();
+      if (level === 1 && options.stripTopH1 && !h1Stripped) {
+        h1Stripped = true;
+        pendingAnchor = undefined;
+        i += 1;
+        continue;
+      }
+
+      let id = pendingAnchor;
+      pendingAnchor = undefined;
+
+      if (!id && level === 2) {
+        const secMatch = content.match(/^§([0-9]+\.[0-9]+)/);
+        if (secMatch) {
+          id = `sec-${secMatch[1].replace(/\./g, '-')}`;
+        } else if (options.refSectionPrefix === 'roadmap') {
+          const rm = content.match(/^([0-9]+)\./);
+          if (rm) id = `sec-roadmap-${rm[1]}`;
+        } else if (options.refSectionPrefix === 'notation') {
+          const nm = content.match(/^([0-9]+)\./);
+          if (nm) id = `sec-notation-${nm[1]}`;
+        } else if (options.refSectionPrefix === 'bib') {
+          bibSecCounter += 1;
+          id = `sec-bib-${bibSecCounter}`;
+        }
+      }
+
+      rawBlocks.push({
+        type: 'heading',
+        level,
+        id,
+        tokens: parseInlineTokens(content)
+      });
+      i += 1;
+      continue;
+    }
+
+    // Fenced code blocks & Mermaid DAG
+    if (trimmed.startsWith('```')) {
+      const lang = trimmed.slice(3).trim().toLowerCase();
+      const codeLines: string[] = [];
+      i += 1;
+      while (i < lines.length && lines[i].trim() !== '```') {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // skip closing ```
+
+      const codeText = codeLines.join('\n');
+      if (lang === 'mermaid' && /flowchart\s+(?:TD|LR)/i.test(codeText)) {
+        const nodes: DagNode[] = [];
+        for (const cl of codeLines) {
+          const nm = cl.match(/^\s*(C[0-9A-B]+)\["([^"]+)"\]\s*$/);
+          if (nm && DAG_NODE_TO_ID[nm[1]]) {
+            nodes.push({
+              code: nm[1],
+              chapterId: DAG_NODE_TO_ID[nm[1]],
+              label: nm[2]
+            });
+          }
+        }
+        rawBlocks.push({ type: 'dagMap', nodes });
+      } else {
+        rawBlocks.push({ type: 'codeBlock', lang, code: codeText });
+      }
+      pendingAnchor = undefined;
+      continue;
+    }
+
+    // Container blocks ::: type title
+    const containerOpen = trimmed.match(/^:::\s*(tip|info|details|figure)\s*(.*)$/);
+    if (containerOpen) {
+      const kind = containerOpen[1] as 'tip' | 'info' | 'details' | 'figure';
+      const rest = containerOpen[2].trim();
+      const innerLines: string[] = [];
+      i += 1;
+      while (i < lines.length && lines[i].trim() !== ':::') {
+        innerLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // skip closing :::
+
+      const anchorId = pendingAnchor;
+      pendingAnchor = undefined;
+
+      if (kind === 'figure') {
+        const spaceIdx = rest.indexOf(' ');
+        const figureId = spaceIdx === -1 ? rest : rest.slice(0, spaceIdx);
+        const title = spaceIdx === -1 ? rest : rest.slice(spaceIdx + 1).trim();
+        rawBlocks.push({
+          type: 'figureWidget',
+          id: anchorId ?? figureId,
+          figureId,
+          title,
+          captionTokens: parseInlineTokens(innerLines.join(' ').trim())
+        });
+      } else if (kind === 'details') {
+        rawBlocks.push({
+          type: 'details',
+          id: anchorId,
+          summary: rest || '詳細を表示',
+          blocks: parseMarkdownBlocks(innerLines.join('\n'))
+        });
+      } else {
+        const inner = parseMarkdownBlocks(innerLines.join('\n'));
+        rawBlocks.push({
+          type: 'callout',
+          id: anchorId,
+          variant: kind,
+          title: rest,
+          isHistoricalColumn: rest.includes('章末余白コラム'),
+          marginAnchorId: findFirstMarginIdInBlocks(inner),
+          blocks: inner
+        });
+      }
+      continue;
+    }
+
+    // Standalone image line ![alt](src)
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      pendingAnchor = undefined;
+      if (imgMatch[2].includes('ch00-log-integral.svg')) {
+        rawBlocks.push({
+          type: 'svgFigure',
+          figureKey: 'ch00-log-integral',
+          alt: imgMatch[1]
+        });
+      }
+      i += 1;
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (trimmed === '$$') {
+      const mathLines: string[] = [];
+      i += 1;
+      while (i < lines.length && lines[i].trim() !== '$$') {
+        mathLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // skip closing $$
+      pendingAnchor = undefined;
+      rawBlocks.push({ type: 'mathDisplay', tex: mathLines.join('\n').trim() });
+      continue;
+    }
+
+    // Blockquote > ...
+    if (trimmed.startsWith('>')) {
+      const bqLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        bqLines.push(lines[i].replace(/^\s*>\s?/, ''));
+        i += 1;
+      }
+      const bqAnchor = pendingAnchor;
+      pendingAnchor = undefined;
+      rawBlocks.push(parseBlockquote(bqLines, bqAnchor));
+      continue;
+    }
+
+    // GFM Table
+    if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+      const headers = splitTableCells(trimmed).map((cell) => parseInlineTokens(cell));
+      i += 2; // skip header & separator
+      const rows: InlineToken[][][] = [];
+      while (i < lines.length && lines[i].trim() && lines[i].trim().includes('|')) {
+        rows.push(splitTableCells(lines[i]).map((cell) => parseInlineTokens(cell)));
+        i += 1;
+      }
+      pendingAnchor = undefined;
+      rawBlocks.push({ type: 'table', headers, rows });
+      continue;
+    }
+
+    // Ordered or Unordered List (supporting multi-line & indented $$ blocks)
+    const olStart = line.match(/^(\s*)(\d+)\.\s+(.*)$/);
+    const ulStart = line.match(/^(\s*)(-|\*)\s+(.*)$/);
+    if (olStart || ulStart) {
+      const baseIndent = (olStart ? olStart[1] : ulStart![1]).length;
+      const ordered = Boolean(olStart);
+      const markerWidth = olStart ? olStart[2].length + 2 : 2;
+      const items: ListItemAst[] = [];
+
+      while (i < lines.length) {
+        const curLine = lines[i];
+        const matchSame = ordered
+          ? curLine.match(/^(\s*)(\d+)\.\s+(.*)$/)
+          : curLine.match(/^(\s*)(-|\*)\s+(.*)$/);
+
+        if (!matchSame || matchSame[1].length !== baseIndent) {
+          break;
+        }
+
+        const itemLines: string[] = [matchSame[3]];
+        i += 1;
+
+        while (i < lines.length) {
+          const nextLine = lines[i];
+          const nextTrimmed = nextLine.trim();
+
+          if (!nextTrimmed) {
+            // Check whether list item continues after blank line with indented content or next same-level item
+            let lookAhead = i + 1;
+            while (lookAhead < lines.length && !lines[lookAhead].trim()) {
+              lookAhead += 1;
+            }
+            if (lookAhead >= lines.length) break;
+            const laLine = lines[lookAhead];
+            const laIndent = laLine.length - laLine.trimStart().length;
+            if (laIndent >= baseIndent + 2) {
+              itemLines.push('');
+              i += 1;
+              continue;
+            }
+            break;
+          }
+
+          const nextSame = ordered
+            ? nextLine.match(/^(\s*)(\d+)\.\s+(.*)$/)
+            : nextLine.match(/^(\s*)(-|\*)\s+(.*)$/);
+          if (nextSame && nextSame[1].length === baseIndent) {
+            break;
+          }
+
+          const nextIndent = nextLine.length - nextLine.trimStart().length;
+          if (nextIndent >= baseIndent + 2) {
+            const cut = Math.min(nextIndent, baseIndent + markerWidth);
+            itemLines.push(nextLine.slice(cut));
+            i += 1;
+            continue;
+          }
+
+          // Tight line wrap within same item if not another block starter
+          if (!isBlockStarter(nextLine)) {
+            itemLines.push(nextTrimmed);
+            i += 1;
+            continue;
+          }
+          break;
+        }
+
+        const itemBlocks = parseMarkdownBlocks(itemLines.join('\n'));
+        items.push({
+          marginAnchorId: findFirstMarginIdInBlocks(itemBlocks),
+          blocks: itemBlocks
+        });
+      }
+
+      pendingAnchor = undefined;
+      rawBlocks.push({ type: 'list', ordered, items });
+      continue;
+    }
+
+    // Paragraph (gather lines until blank line or next block starter)
+    const paraLines: string[] = [trimmed];
+    i += 1;
+    while (i < lines.length) {
+      const next = lines[i];
+      if (!next.trim() || isBlockStarter(next)) break;
+      if (trimmed.includes('|') && isTableSeparatorLine(next)) break;
+      paraLines.push(next.trim());
+      i += 1;
+    }
+
+    const tokens = parseInlineTokens(paraLines.join(' '));
+    const marginIds = extractMarginIds(tokens);
+    const id = pendingAnchor;
+    pendingAnchor = undefined;
+
+    rawBlocks.push({
+      type: 'paragraph',
+      id,
+      marginAnchorId: marginIds[0],
+      tokens
+    });
+  }
+
+  // Post-process: group "**証明.** ... $\blacksquare$" sequences into ProofBlock
+  const finalBlocks: MarkdownBlock[] = [];
+  let idx = 0;
+  let proofCounter = 0;
+
+  while (idx < rawBlocks.length) {
+    const blk = rawBlocks[idx];
+    if (
+      blk.type === 'paragraph' &&
+      blk.tokens[0]?.type === 'strong' &&
+      blk.tokens[0].children[0]?.type === 'text' &&
+      /^証明\.?$/.test(blk.tokens[0].children[0].value.trim())
+    ) {
+      proofCounter += 1;
+      const proofBlocks: MarkdownBlock[] = [];
+      let endIdx = idx;
+
+      while (endIdx < rawBlocks.length) {
+        let cur = rawBlocks[endIdx];
+        if (endIdx === idx && cur.type === 'paragraph') {
+          // 先頭の **証明.** と直後の空白を除去
+          const restTokens = cur.tokens.slice(1);
+          if (restTokens[0]?.type === 'text') {
+            restTokens[0] = {
+              type: 'text',
+              value: restTokens[0].value.replace(/^\s+/, '')
+            };
+          }
+          cur = { ...cur, tokens: restTokens };
+        }
+
+        const hasQED =
+          cur.type === 'paragraph' &&
+          cur.tokens.some(
+            (t) => t.type === 'math' && /\\blacksquare/.test(t.tex)
+          );
+
+        if (cur.type === 'paragraph' && hasQED) {
+          const cleanedTokens = cur.tokens.filter(
+            (t) => !(t.type === 'math' && t.tex.trim() === '\\blacksquare')
+          );
+          if (cleanedTokens.length > 0) {
+            proofBlocks.push({ ...cur, tokens: cleanedTokens });
+          }
+          endIdx += 1;
+          break;
+        }
+
+        proofBlocks.push(cur);
+        endIdx += 1;
+      }
+
+      finalBlocks.push({
+        type: 'proof',
+        id: `proof-auto-${proofCounter}`,
+        blocks: proofBlocks
+      });
+      idx = endIdx;
+      continue;
+    }
+
+    finalBlocks.push(blk);
+    idx += 1;
+  }
+
+  return finalBlocks;
+}

@@ -42,6 +42,28 @@
   margin-right: 10px;
 }
 
+.subsection-heading {
+  margin: 34px 0 14px;
+  font-size: 1.18rem;
+  line-height: 1.48;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.minor-heading {
+  margin: 24px 0 10px;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 34px 0;
+}
+
 /* 通常の本文段落 */
 .prose-block {
   margin: 0 0 18px;
@@ -90,7 +112,9 @@
 }
 
 .math-card.is-theorem,
-.math-card.is-lemma {
+.math-card.is-lemma,
+.math-card.is-proposition,
+.math-card.is-corollary {
   border-left: 4.5px solid var(--accent);
   border-top: 1px solid var(--border);
   border-right: 1px solid var(--border);
@@ -109,7 +133,9 @@
 }
 
 .math-card.is-theorem .math-card-label,
-.math-card.is-lemma .math-card-label {
+.math-card.is-lemma .math-card-label,
+.math-card.is-proposition .math-card-label,
+.math-card.is-corollary .math-card-label {
   color: var(--accent);
 }
 
@@ -251,4 +277,123 @@
 
 [data-theme='dark'] .call-out-note-title {
   color: #FBBF24;
+}
+
+.call-out-note.is-important {
+  border-left-color: #DC2626;
+}
+
+.call-out-note.is-info {
+  border-left-color: var(--accent);
+  background-color: var(--bg-sub);
+}
+
+.call-out-note.is-info .call-out-note-title {
+  color: var(--accent);
+}
+
+/* 章末余白コラム */
+.historical-column {
+  margin: 34px 0 28px;
+  padding: 22px 26px;
+  border: 1px solid var(--border);
+  border-left: 4.5px solid var(--accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-body) * 0.95);
+  line-height: 1.88;
+}
+
+.historical-column .call-out-note-title {
+  color: var(--accent);
+  font-size: 1.05em;
+  margin-bottom: 12px;
+}
+
+/* リスト・表・インラインコード・引用 */
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+}
+
+.md-list {
+  margin: 0 0 20px;
+  padding-left: 1.55em;
+  font-size: var(--font-size-body);
+  line-height: 1.9;
+}
+
+.md-list > li {
+  margin-bottom: 10px;
+}
+
+.md-list > li > .prose-block {
+  margin-bottom: 8px;
+}
+
+.md-list > li > .prose-block:last-child {
+  margin-bottom: 0;
+}
+
+.md-blockquote {
+  margin: 18px 0;
+  padding: 10px 18px;
+  border-left: 3px solid var(--border);
+  color: var(--text-sub);
+}
+
+.md-code-block {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.md-table-wrap {
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+}
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--font-size-body) * 0.9);
+  line-height: 1.68;
+}
+
+.md-table th,
+.md-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table thead th {
+  background-color: var(--bg-sub);
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.md-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.md-table tbody tr:hover {
+  background-color: var(--bg-sub);
 }

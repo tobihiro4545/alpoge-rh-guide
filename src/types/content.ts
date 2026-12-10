@@ -2,9 +2,18 @@ export type ThemeMode = 'light' | 'dark';
 
 export type FontSizeScale = 'sm' | 'md' | 'lg';
 
-export type ChapterStatus = 'published' | 'draft' | 'planned';
+export type PageKind = 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference';
 
-export type PartRoman = 'I' | 'II' | 'III' | 'IV' | 'V';
+export type PageStatus = 'published' | 'draft' | 'syllabus';
+
+export type TocGroupKey =
+  | 'intro'
+  | 'part-1'
+  | 'part-2'
+  | 'part-3'
+  | 'part-4'
+  | 'part-5'
+  | 'closing';
 
 export interface SectionNavItem {
   id: string;
@@ -13,15 +22,23 @@ export interface SectionNavItem {
   tocTitle: string;
 }
 
-export interface ChapterNavItem {
-  number: number;
+export interface BookPageNavItem {
   id: string;
-  partNumber: PartRoman;
-  partTitle: string;
+  kind: PageKind;
+  badge: string;
+  label: string;
+  groupKey: TocGroupKey;
+  groupLabel: string;
+  groupTitle: string;
   title: string;
   tocTitle: string;
-  subtitle: string;
-  status: ChapterStatus;
+  status: PageStatus;
+  filePath?: string;
+  exerciseFilePath?: string;
+  rawMarkdown?: string;
+  rawExerciseMarkdown?: string;
+  syllabusPrereqs?: string;
+  syllabusDependents?: string[];
   sections: SectionNavItem[];
 }
 
@@ -31,7 +48,7 @@ export type RichSegment =
   | { type: 'strong'; value: string };
 
 export interface PrerequisiteSourceRef {
-  chapterId: string;
+  pageId: string;
   anchorId?: string;
   label: string;
 }
@@ -49,9 +66,8 @@ export interface MarginNoteItem {
   id: string;
   anchorId: string;
   markerNumber: number;
-  category: 'intuition' | 'figure' | 'history' | 'foreshadowing';
+  category: 'intuition' | 'figure' | 'history' | 'foreshadowing' | 'verification';
   categoryLabel: string;
   title: string;
   paragraphs: RichSegment[][];
-  hasThetaInversionFigure?: boolean;
 }
