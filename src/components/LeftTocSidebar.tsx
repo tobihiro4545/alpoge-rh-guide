@@ -97,13 +97,6 @@ export function LeftTocSidebar({
           >
             ◀ 目次を折りたたむ
           </button>
-
-          <div className="toc-legend" aria-label="公開状況の凡例">
-            <span className="toc-legend-item">
-              <span className="toc-dot published" aria-hidden="true" />
-              公開中
-            </span>
-          </div>
         </div>
 
         <div ref={scrollContainerRef} className="toc-scroll">
@@ -139,9 +132,6 @@ export function LeftTocSidebar({
                         >
                           <span className="toc-chapter-num">{page.badge}</span>
                           <span className="toc-chapter-title">{page.tocTitle}</span>
-                          {page.status === 'published' && (
-                            <span className="toc-dot published" title="執筆済み" aria-label="執筆済み" />
-                          )}
                         </button>
 
                         {isActive && page.sections.length > 0 && (
