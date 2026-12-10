@@ -1,4 +1,5 @@
 import type { FontSizeScale, ThemeMode } from '../types/content';
+import { ShareMenu } from './ShareMenu';
 
 interface HeaderProps {
   siteTitle: string;
@@ -63,6 +64,8 @@ export function Header({
       </div>
 
       <div className="header-right">
+        <ShareMenu />
+
         <div className="font-size-group" role="group" aria-label="文字サイズ切替">
           {FONT_SIZE_OPTIONS.map((opt) => (
             <button

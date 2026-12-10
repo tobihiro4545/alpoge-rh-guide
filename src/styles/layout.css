@@ -120,9 +120,104 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.header-icon-btn:hover {
+.header-icon-btn:hover,
+.header-icon-btn.is-open {
   border-color: var(--accent);
   background-color: var(--bg-accent-soft);
+}
+
+/* SNS共有メニュー・ポップオーバー */
+.share-menu-wrap {
+  position: relative;
+}
+
+.share-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 308px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+}
+
+.share-popover-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+}
+
+.share-sns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.share-sns-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.share-sns-item:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.share-sns-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.share-sns-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.share-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.share-copy-btn {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.share-copy-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
 }
 
 .mobile-menu-btn {
@@ -394,6 +489,28 @@
 
 .toc-drawer-backdrop {
   display: none;
+}
+
+/* 左目次末尾：免責事項 */
+.toc-disclaimer {
+  margin-top: 14px;
+  padding: 12px 6px 6px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--text-sub);
+  white-space: normal;
+}
+
+.toc-disclaimer-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.toc-disclaimer-text {
+  margin: 0;
 }
 
 /* メイン領域：広い中央本文（最大840px）＋ 右寄せ補足カラム（300px） */

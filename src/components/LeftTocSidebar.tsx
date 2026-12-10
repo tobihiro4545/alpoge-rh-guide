@@ -163,12 +163,19 @@ export function LeftTocSidebar({
                       </li>
                     );
                   })}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      </aside>
+                  </ul>
+                </section>
+              );
+            })}
+
+            <footer className="toc-disclaimer" aria-label="免責事項">
+              <div className="toc-disclaimer-title">免責事項</div>
+              <p className="toc-disclaimer-text">
+                本サイトは学習・研究を目的とした非公式の数学解説であり、内容の正確性・完全性を保証するものではありません。2026年公開の証明に関する記述は公開資料に基づく独自の整理であり、原著者や関係機関とは無関係です（人間による学術的査読・解読は進行中です）。本サイトの利用により生じたいかなる損害についても作成者は責任を負いかねます。
+              </p>
+            </footer>
+          </div>
+        </aside>
     </>
   );
 }
