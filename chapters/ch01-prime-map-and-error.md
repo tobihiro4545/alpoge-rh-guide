@@ -11,11 +11,25 @@
 <a id="sec-1-1"></a>
 ## §1.1 算術の基本定理と数論的関数——掛け算を足し算に翻訳する
 
+::: prereq
+### 定義 0.1（素数・合成数） | <!--ref:preface#def-0-1|{label} §{n}.1 定義 {n}.1-->[序文 §0.1 定義 0.1](./ch00-preface.md#def-0-1)<!--/ref-->
+$2$以上の自然数で、$1$と自分自身以外に正の約数を持たないものを素数といい、素数全体の集合を$\mathcal{P}$と表す。$1$は素数にも合成数にも含めない。
+
+### 補題 0.1（素因数の存在） | <!--ref:preface#lem-0-1|{label} §{n}.1 補題 {n}.1-->[序文 §0.1 補題 0.1](./ch00-preface.md#lem-0-1)<!--/ref-->
+$2$以上のすべての自然数$n \in \mathbb{N}$は、少なくとも$1$つの素数$p \in \mathcal{P}$で約される。
+:::
+
 <!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->では、$2$以上のすべての自然数が素数の積で表せることまでは確認したが、「その分解が順番を除いてただ一通りである」という事実はまだ証明していなかった。まずは整数論の土台となるこの定理を、最小限の前提（自然数の整列性）から完全に証明しよう。
 
 <a id="def-1-1"></a>
 > **定義 1.1（最大公約数と互いに素）**
-> 整数$a, b \in \mathbb{Z}$に対し、$a = dk$となる整数$k \in \mathbb{Z}$が存在するとき「$d$は$a$を割り切る」といい$d \mid a$と書く（$d = 0$のときは$a = 0$のときに限り$0 \mid 0$とみなす）。
+> 整数$a, b \in \mathbb{Z}$に対し、$a = dk$となる整数$k \in \mathbb{Z}$が存在するとき「$d$は$a$を割り切る」<!--mn:mn-1-1-->といい$d \mid a$と書く。
+>
+> ::: margin mn-1-1 | 定義の補足 | $d$は$a$を割り切る
+> $d = 0$のときは$0 = 0 \cdot k$を満たす整数$k$が存在するため$0 \mid 0$とみなす一方、$a \ne 0$に対しては$0 \nmid a$となります。
+>
+> また$(a, b) \ne (0, 0)$のとき、$a$と$b$の少なくとも一方が$0$でないため、正の公約数は有限個しかなく、最大値$\gcd(a, b)$が一意に定まります。
+> :::
 >
 > $(a, b) \ne (0, 0)$のとき、$d \mid a$かつ$d \mid b$を満たす正の整数$d \in \mathbb{N}$を$a$と$b$の公約数といい、その最大値を**最大公約数**（greatest common divisor）と呼んで$\gcd(a, b)$と表す。特に$\gcd(a, b) = 1$のとき、$a$と$b$は**互いに素**（coprime）であるという。
 
@@ -27,8 +41,8 @@
 >    ax + by = \gcd(a, b)
 >    $$
 >
->    を満たす整数$x, y \in \mathbb{Z}$が存在する（**ベズーの等式**（Bézout's identity））。さらに、$a$と$b$の任意の公約数$c \in \mathbb{Z}$は$\gcd(a, b)$を割り切る。
-> 2. 素数$p \in \mathcal{P}$と整数$a, b \in \mathbb{Z}$について、$p \mid ab$ならば$p \mid a$または$p \mid b$が成り立つ（**ユークリッドの補題**（Euclid's lemma））。より一般に、$p \mid a_1 a_2 \cdots a_m$ならば、ある$1 \le j \le m$に対して$p \mid a_j$が成り立つ。
+>    を満たす整数$x, y \in \mathbb{Z}$が存在する。この関係式を**ベズーの等式**（Bézout's identity）という。さらに、$a$と$b$の任意の公約数$c \in \mathbb{Z}$は$\gcd(a, b)$を割り切る。
+> 2. 素数$p \in \mathcal{P}$と整数$a, b \in \mathbb{Z}$について、$p \mid ab$ならば$p \mid a$または$p \mid b$が成り立つ。この性質を**ユークリッドの補題**（Euclid's lemma）という。より一般に、$p \mid a_1 a_2 \cdots a_m$ならば、ある$1 \le j \le m$に対して$p \mid a_j$が成り立つ。
 
 **証明.** まず整数における除法の原理を確認しておく。任意の$a \in \mathbb{Z}$と$d \in \mathbb{N}$に対して、集合$S := \{a - kd : k \in \mathbb{Z},\ a - kd \ge 0\}$は非空である（実際、$a \ge 0$なら$k = 0$、$a < 0$なら$k = a$とおけば$a - ad = a(1-d) \ge 0$となる）。もし$0 \in S$なら$r = 0$、そうでなければ自然数の整列性から最小元$r \in S$がとれるので、いずれにせよ$a = qd + r\ (r \ge 0)$なる$q \in \mathbb{Z}$が存在する。もし$r \ge d$であれば$r - d = a - (q+1)d \ge 0$も$S$に属し$r$の最小性に反するため、$0 \le r < d$となる。
 
@@ -59,7 +73,13 @@
 
 <a id="thm-1-1"></a>
 > **定理 1.1（算術の基本定理）**
-> 任意の自然数$n \in \mathbb{N}$は、素数の冪の積として順序を除き一意的に表される（**算術の基本定理**（Fundamental Theorem of Arithmetic））。すなわち、$n = 1$は空積$1$とみなし、$n \ge 2$に対しては相異なる素数$p_1 < p_2 < \dots < p_r$と正の整数$e_1, e_2, \dots, e_r \in \mathbb{N}$の組がただ1通り存在して
+> 任意の自然数$n \in \mathbb{N}$は、素数の冪の積として順序を除き一意的に表される。これを**算術の基本定理**（Fundamental Theorem of Arithmetic）という。すなわち、$n = 1$は空積$1$とみなし<!--mn:mn-1-2-->、$n \ge 2$に対しては相異なる素数$p_1 < p_2 < \dots < p_r$と正の整数$e_1, e_2, \dots, e_r \in \mathbb{N}$の組がただ1通り存在して
+>
+> ::: margin mn-1-2 | 記号の約束 | $n = 1$は空積$1$とみなし
+> $0$個の数の掛け算（空積）を乗法の単位元$1$と約束し、$0$個の数の足し算（空和）を加法の単位元$0$と約束します。
+>
+> たとえば$n = 1$のときすべての素数$p$で$\nu_p(1) = 0$となるため、積$\prod_{p \in \mathcal{P}} p^{\nu_p(1)}$は空積$1$になり、和$\sum_p \nu_p(1)\log p$は空和$0 = \log 1$と整合します。
+> :::
 >
 > $$
 > n = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r}
@@ -75,7 +95,13 @@
 >
 > が成り立つ。
 
-**証明.** まず分解の存在を$n$に関する強い帰納法で示す。$n = 1$は空積とみなせる。$n \ge 2$とし、$n - 1$以下のすべての自然数が素数の積で表せると仮定する。<!--ref:preface#lem-0-1|補題 {n}.1-->[補題 0.1](./ch00-preface.md#lem-0-1)<!--/ref-->より$n$を割り切る素数$p$が存在する。$n = p$ならばそれ自体が素数であり、$p < n$ならば$2 \le n/p < n$に帰納法の仮定を適用して$n/p$が素数の積で表せるから、$n = p \cdot (n/p)$も素数の積で表せる。
+**証明.** まず分解の存在を$n$に関する強い帰納法<!--mn:mn-1-3-->で示す。$n = 1$は空積とみなせる。$n \ge 2$とし、$n - 1$以下のすべての自然数が素数の積で表せると仮定する。<!--ref:preface#lem-0-1|補題 {n}.1-->[補題 0.1](./ch00-preface.md#lem-0-1)<!--/ref-->より$n$を割り切る素数$p$が存在する。$n = p$ならばそれ自体が素数であり、$p < n$ならば$2 \le n/p < n$に帰納法の仮定を適用して$n/p$が素数の積で表せるから、$n = p \cdot (n/p)$も素数の積で表せる。
+
+::: margin mn-1-3 | 証明技法 | 強い帰納法
+通常の数学的帰納法では「$n-1$の成立」だけから「$n$の成立」を導きますが、**強い帰納法**（累積帰納法）では「$n$より真に小さいすべての自然数$1, 2, \dots, n-1$での成立」を仮定して「$n$の成立」を示します。
+
+$n/p$が$n-1$よりずっと小さくなる素因数分解の証明ではこの形が自然に使えます（論理的には通常の帰納法と同値です）。
+:::
 
 次に一意性を示す。$n \ge 1$について、もし
 
@@ -113,13 +139,15 @@ $$
 >    \mu(n) := \begin{cases} 1 & (n = 1), \\ (-1)^r & (n = p_1 p_2 \cdots p_r\text{：相異なる}r\text{個の素数の積}), \\ 0 & (n\text{が}p^2\text{で割り切れる素数}p\text{が存在するとき}). \end{cases}
 >    $$
 >
-> 4. **フォン・マンゴルト関数**（von Mangoldt function）$\Lambda(n)$：
+> 4. **フォン・マンゴルト関数**（von Mangoldt function）<!--mn:mn-1-4-->$\Lambda(n)$：
 >
 >    $$
 >    \Lambda(n) := \begin{cases} \log p & (n = p^k\text{、}p \in \mathcal{P},\ k \in \mathbb{N}\text{のとき}), \\ 0 & (\text{それ以外のとき}). \end{cases}
 >    $$
 >
->    （<!--ref:prime-map#thm-1-1|定理 {n}.1-->[定理 1.1](#thm-1-1)<!--/ref-->により$n = p^k$と表せるならば素数$p$は一意に定まるので、$\Lambda(n)$は矛盾なく定義される。）
+>    ::: margin mn-1-4 | 定義の整合性 | フォン・マンゴルト関数
+>    <!--ref:prime-map#thm-1-1|定理 {n}.1-->[定理 1.1](#thm-1-1)<!--/ref-->により、もし$n = p^k\ (k \ge 1)$と表せるならば素数$p$と指数$k$はただ1通りに定まるため、$\Lambda(n) = \log p$の値は表示の仕方に依らず矛盾なく定義されます（良定義性）。
+>    :::
 
 小さな$n$について$\mu(n)$と$\Lambda(n)$の値を並べて感覚を掴んでおこう。
 
@@ -253,6 +281,17 @@ $$
 <a id="sec-1-2"></a>
 ## §1.2 漸近記号と「階段を積分で扱う」技法——アーベルの部分和分
 
+::: prereq
+### 定義 0.2（オフセット付き対数積分$\operatorname{Li}(x)$） | <!--ref:preface#def-0-2|{label} §{n}.2 定義 {n}.2-->[序文 §0.2 定義 0.2](./ch00-preface.md#def-0-2)<!--/ref-->
+実数$x \ge 2$に対して定積分
+
+$$
+\operatorname{Li}(x) := \int_2^x \frac{dt}{\log t}
+$$
+
+をオフセット付き対数積分と定義する。
+:::
+
 素数の個数を扱うには、「大まかな増加の速さ」を簡潔かつ厳密に書き表すための**漸近記号**と、離散的な和（階段関数）を微積分の滑らかな積分へ橋渡しする**アーベルの部分和分**が欠かせない。ここで両者を厳密に揃えておこう。
 
 <a id="def-1-4"></a>
@@ -267,7 +306,13 @@ $$
 >
 >    と書く（$g(x) \gg f(x)$も同義である）。また$f(x) > 0$かつ$f(x) \ll g(x)$かつ$g(x) \ll f(x)$のとき$f(x) \asymp g(x)$と書く。
 > 2. **$o$記法と漸近的同値**：$\lim_{x\to\infty}\frac{f(x)}{g(x)} = 0$のとき$f(x) = o\bigl(g(x)\bigr)$と書き、$\lim_{x\to\infty}\frac{f(x)}{g(x)} = 1$（すなわち$f(x) - g(x) = o(g(x))$）のとき$f(x) \sim g(x)$と書いて、$f$と$g$は**漸近的同値**（asymptotic equivalence）であるという。
-> 3. **$\Omega$記法（$o$の否定と振動）**：実数値関数$f(x)$に対し、$\limsup_{x\to\infty}\frac{\lvert f(x)\rvert}{g(x)} > 0$のとき$f(x) = \Omega\bigl(g(x)\bigr)$と書く。さらに$\limsup_{x\to\infty}\frac{f(x)}{g(x)} > 0$かつ$\liminf_{x\to\infty}\frac{f(x)}{g(x)} < 0$の両方が成り立つとき、$f(x) = \Omega_\pm\bigl(g(x)\bigr)$と書く。
+> 3. **$\Omega$記法（$o$の否定と振動）**：実数値関数$f(x)$に対し、$\limsup_{x\to\infty}\frac{\lvert f(x)\rvert}{g(x)} > 0$のとき$f(x) = \Omega\bigl(g(x)\bigr)$と書く<!--mn:mn-1-5-->。さらに$\limsup_{x\to\infty}\frac{f(x)}{g(x)} > 0$かつ$\liminf_{x\to\infty}\frac{f(x)}{g(x)} < 0$の両方が成り立つとき、$f(x) = \Omega_\pm\bigl(g(x)\bigr)$と書く。
+>
+>    ::: margin mn-1-5 | 記号の補足 | $\limsup_{x\to\infty}\frac{\lvert f(x)\rvert}{g(x)} > 0$のとき$f(x) = \Omega\bigl(g(x)\bigr)$と書く
+>    上極限$\limsup_{x\to\infty} h(x)$は「十分大きい$x$をとり続けたときに$h(x)$が到達し得る最大側の集積値（$\lim_{X\to\infty}\sup_{x\ge X} h(x)$）」、下極限$\liminf_{x\to\infty} h(x)$はその最小側の集積値です。
+>
+>    したがって$f(x) = \Omega(g(x))$は「いくら大きい$X$を選んでも$\lvert f(x)\rvert \ge c\,g(x)$となる点$x \ge X$が絶えず現れる」ことを意味し、$\Omega_\pm$は正の側にも負の側にも無限回大きく振れることを表します。
+>    :::
 >
 > **暗黙の定数の約束**：添字のない$O(\cdot)$や$\ll$に現れる定数$C$は、特に断らない限り他のパラメータに依存しない**絶対定数**を表す。定数$C$や開始点$x_1$がパラメータ$\varepsilon, q, N$等に依存する場合は、必ず$O_\varepsilon(\cdot), \ll_{\varepsilon, q}$のように添字で明示する。
 
@@ -306,7 +351,13 @@ $$
 >
 >    が成り立つ（よく使うのは$m_0 = 1$または$m_0 = 2$の場合である）。
 
-**証明.** 1. $M := \lfloor y \rfloor$、$N := \lfloor x \rfloor$とおく。$0 \le y < x$より$M \le N$である。
+**証明.** 1. $M := \lfloor y \rfloor$、$N := \lfloor x \rfloor$とおく<!--mn:mn-1-6-->。$0 \le y < x$より$M \le N$である。
+
+::: margin mn-1-6 | 記号の整理 | $M := \lfloor y \rfloor$、$N := \lfloor x \rfloor$とおく
+記号$\lfloor x \rfloor$は**床関数**（$x$以下の最大の整数）を表し、元の数との差$\{x\} := x - \lfloor x \rfloor$を**小数部分**といいます。
+
+常に$\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$、すなわち$0 \le \{x\} < 1$が成り立ち、後の命題 1.2 や定理 1.5 でも誤差を評価する主役になります。
+:::
 
 まず$M = N$の場合を考える。このとき$y < n \le x$を満たす整数$n$は存在せず、左辺の和は空和$0$である。一方、区間$[y, x] \subset [M, M+1)$上で$A(t)$は常に定数$A(M)$（$= A(y) = A(x)$）に等しいから、右辺は
 
@@ -337,7 +388,13 @@ A(N)f(N) &= A(x)f(x) - A(x)\bigl(f(x) - f(N)\bigr) = A(x)f(x) - \int_N^x A(t)f'(
 \end{aligned}
 $$
 
-が成り立つ（各有限区間$[n, n+1]$上で被積分関数は端点の1点$n+1$のみで値が変わる区分的連続関数であり、リーマン積分の値は右端点の値に依存しない）。これらをすべて足し合わせれば区間$[y, x]$上の積分が繋がり、
+が成り立つ。ここで各有限区間$[n, n+1]$上の被積分関数は端点の1点$n+1$のみで値が変わる区分的連続関数<!--mn:mn-1-7-->であるため、これらをすべて足し合わせれば区間$[y, x]$上の積分が繋がり、
+
+::: margin mn-1-7 | 積分の厳密性 | 端点の1点$n+1$のみで値が変わる区分的連続関数
+有界閉区間$[n, n+1]$上の関数について、有限個の点（ここでは右端点$n+1$の1点のみ）の値を変更してもリーマン和の極限は変わらず、積分の値は同一になります。
+
+したがって$[n, n+1)$上で定数$A(n)$に等しい$A(t)f'(t)$を$[n, n+1]$上で積分した値は、$A(n)\bigl(f(n+1) - f(n)\bigr)$に厳密に一致します。
+:::
 
 $$
 \sum_{y < n \le x} a_n f(n) = A(x)f(x) - A(y)f(y) - \int_y^x A(t)f'(t)\,dt
@@ -427,6 +484,26 @@ $$
 <a id="sec-1-3"></a>
 ## §1.3 チェビシェフの階段$\psi(x)$と初等上下界
 
+::: prereq
+### 定義 0.1（素数計数関数$\pi(x)$） | <!--ref:preface#def-0-1|{label} §{n}.1 定義 {n}.1-->[序文 §0.1 定義 0.1](./ch00-preface.md#def-0-1)<!--/ref-->
+実数$x \ge 0$に対して$x$以下の素数の個数を$\pi(x) := \sum_{p \le x} 1$と定義する。
+
+### 定理 1.1（算術の基本定理と$p$-進付値$\nu_p(n)$） | <!--ref:prime-map#thm-1-1|第{n}章 §{n}.1 定理 {n}.1-->[第1章 §1.1 定理 1.1](#thm-1-1)<!--/ref-->
+任意の自然数$n \in \mathbb{N}$は素数の冪の積として順序を除き一意的に表され、$n = \prod_p p^{\nu_p(n)}$と$\nu_p(mn) = \nu_p(m) + \nu_p(n)$が成り立つ。
+
+### 定義 1.2（フォン・マンゴルト関数$\Lambda(n)$） | <!--ref:prime-map#def-1-2|第{n}章 §{n}.1 定義 {n}.2-->[第1章 §1.1 定義 1.2](#def-1-2)<!--/ref-->
+$n = p^k\ (k \ge 1)$のとき$\Lambda(n) = \log p$、それ以外で$0$をとる数論的関数。
+
+### 定義 1.4（漸近記号） | <!--ref:prime-map#def-1-4|第{n}章 §{n}.2 定義 {n}.4-->[第1章 §1.2 定義 1.4](#def-1-4)<!--/ref-->
+$O(\cdot)$、$\ll$、$\asymp$、および$\sim$の定義と、添字なしの暗黙定数が絶対定数である規約。
+
+### 定理 1.3（アーベルの部分和分公式） | <!--ref:prime-map#thm-1-3|第{n}章 §{n}.2 定理 {n}.3-->[第1章 §1.2 定理 1.3](#thm-1-3)<!--/ref-->
+階段関数$A(x) = \sum_{1 \le n \le x} a_n$と$f \in C^1([m_0, x])$に対して$\sum_{m_0 \le n \le x} a_n f(n) = A(x)f(x) - \int_{m_0}^x A(t)f'(t)\,dt$が成り立つ。
+
+### 命題 1.2（階乗の対数の漸近評価） | <!--ref:prime-map#prop-1-2|第{n}章 §{n}.2 命題 {n}.2-->[第1章 §1.2 命題 1.2](#prop-1-2)<!--/ref-->
+すべての実数$x \ge 2$に対して$\sum_{1 \le n \le x}\log n = x\log x - x + O(\log x)$が成り立つ。
+:::
+
 19世紀半ば、ロシアの数学者**パフヌティ・チェビシェフ**（Pafnuty Chebyshev）は、素数1個に1を足す$\pi(x)$の代わりに、素数$p$に重み$\log p$を付けて足し上げる次の2つの階段関数を導入した（[`[Che1852]`](../references/bibliography.md#bib-che1852)）。なぜこの重みづけがこれほど自然なのだろうか。まず定義を置き、$\pi(x)$との正確な関係を確認しよう。
 
 <a id="def-1-6"></a>
@@ -443,7 +520,13 @@ $$
 \vartheta(10) = \log(2 \cdot 3 \cdot 5 \cdot 7) = \log 210, \qquad \psi(10) = \log(2^3 \cdot 3^2 \cdot 5 \cdot 7) = \log 2520
 $$
 
-となる（$2520 = \operatorname{lcm}(1, 2, \dots, 10)$、すなわち$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$であることも興味深い）。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
+となる。なお、$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-1-8-->。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
+
+::: margin mn-1-8 | 計算例と性質 | $e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$
+$\operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$の素因数分解において、各素数$p \le x$の指数は「$p^k \le x$を満たす最大の整数$k = \lfloor \log x / \log p \rfloor$」に一致します。
+
+対数をとれば$\sum_{p \le x}\lfloor \log x / \log p\rfloor \log p = \psi(x)$となり、実際に$2520 = 2^3 \cdot 3^2 \cdot 5 \cdot 7 = \operatorname{lcm}(1, 2, \dots, 10)$と一致します。
+:::
 
 <a id="lem-1-2"></a>
 > **補題 1.2（$\psi(x)$と$\vartheta(x)$の差の評価）**
@@ -544,7 +627,7 @@ $$
 > \nu_p(n!) = \sum_{k=1}^\infty \left\lfloor \frac{n}{p^k}\right\rfloor
 > $$
 >
-> で与えられる（**ルジャンドルの公式**（Legendre's formula）；$p^k > n$の項は$0$なので有限和である）。したがって対数をとれば
+> で与えられる（$p^k > n$の項は$0$なので有限和である）。これを**ルジャンドルの公式**（Legendre's formula）という。したがって対数をとれば
 >
 > $$
 > \log(n!) = \sum_{d=1}^n \Lambda(d)\left\lfloor \frac{n}{d}\right\rfloor
@@ -566,7 +649,13 @@ $$
 
 が成り立つ。$\blacksquare$
 
-ここで$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$という**中心二項係数**の素因数分解にルジャンドルの公式を適用するだけで、素数定理の真のオーダー$x/\log x$を上下から定数倍で挟み撃ちにするチェビシェフの大定理が驚くほど鮮やかに証明できる。
+ここで$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$という**中心二項係数**<!--mn:mn-1-9-->の素因数分解にルジャンドルの公式を適用するだけで、素数定理の真のオーダー$x/\log x$を上下から定数倍で挟み撃ちにするチェビシェフの大定理が驚くほど鮮やかに証明できる。
+
+::: margin mn-1-9 | 発想のポイント | 中心二項係数
+$\binom{2m}{m} = \frac{2m(2m-1)\cdots(m+1)}{m!}$の形から分かる通り、$m < p \le 2m$の範囲にある素数$p$は分子には1回だけ現れ、分母の$m!$には一切現れません。
+
+したがって中心二項係数は「区間$(m, 2m]$の素数の積」を丸ごと約数として含み、逆に各素数の指数は常に$\lfloor \log(2m)/\log p\rfloor$以下に抑えられるため、$\psi$の上下界を同時に切り出せます。
+:::
 
 <a id="thm-1-4"></a>
 > **定理 1.4（チェビシェフの不等式）**
@@ -662,13 +751,19 @@ $$
 > すべての実数$x \ge 2$に対して、次が成り立つ（[`[Mer1874]`](../references/bibliography.md#bib-mer1874)）：
 >
 > 1. $\displaystyle \sum_{p \le x} \frac{\log p}{p} = \log x + O(1)$.
-> 2. ある定数$B_{\mathrm{M}} \in \mathbb{R}$（**メルテンス定数**（Mertens constant））が存在して、
+> 2. **メルテンス定数**（Mertens constant）と呼ばれる定数$B_{\mathrm{M}} \in \mathbb{R}$が存在して、
 >
 >    $$
 >    \sum_{p \le x} \frac{1}{p} = \log\log x + B_{\mathrm{M}} + O\left(\frac{1}{\log x}\right)
 >    $$
 >
->    が成り立つ。特に、素数の逆数和は発散する（$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$）。
+>    が成り立つ。特に、素数の逆数和は発散する（$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$）<!--mn:mn-1-10-->。
+>
+>    ::: margin mn-1-10 | 後の章への伏線 | 素数の逆数和は発散する
+>    たとえば平方数の逆数和$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$は収束しますが、素数の逆数和は$\log\log x$という極めて遅い速度ながらも無限大へ発散します。
+>
+>    これは素数が平方数よりずっと密に分布している証拠であり、<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->ではオイラー積を通じてこの発散を$\zeta(s)$の極$s = 1$と直接結びつけます。
+>    :::
 
 **証明.** 1. $N := \lfloor x \rfloor \ge 2$とおく。<!--ref:prime-map#lem-1-3|補題 {n}.3-->[補題 1.3](#lem-1-3)<!--/ref-->において$\lfloor N/d\rfloor = \frac{N}{d} - \{N/d\}$を用いると、
 
@@ -734,6 +829,20 @@ $$
 <a id="sec-1-4"></a>
 ## §1.4 「平均」の先の「誤差」という問い——$\operatorname{Li}(x)$からリーマン予想へ
 
+::: prereq
+### 定義 0.2（オフセット付き対数積分$\operatorname{Li}(x)$） | <!--ref:preface#def-0-2|{label} §{n}.2 定義 {n}.2-->[序文 §0.2 定義 0.2](./ch00-preface.md#def-0-2)<!--/ref-->
+$\operatorname{Li}(x) := \int_2^x \frac{dt}{\log t}\ (x \ge 2)$。
+
+### 補題 1.2（$\psi(x)$と$\vartheta(x)$の差の評価） | <!--ref:prime-map#lem-1-2|第{n}章 §{n}.3 補題 {n}.2-->[第1章 §1.3 補題 1.2](#lem-1-2)<!--/ref-->
+すべての$x \ge 1$に対し$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$が成り立つ。
+
+### 命題 1.3（$\pi(x)$と$\vartheta(x)$の相互変換と同値表現） | <!--ref:prime-map#prop-1-3|第{n}章 §{n}.3 命題 {n}.3-->[第1章 §1.3 命題 1.3](#prop-1-3)<!--/ref-->
+アーベルの部分和分による$\pi(x)$と$\vartheta(x)$の相互積分公式、および$\pi(x)\sim\frac{x}{\log x} \iff \vartheta(x)\sim x \iff \psi(x)\sim x$の同値性。
+
+### 定理 1.4・定理 1.5（チェビシェフの上下界とメルテンスの評価） | <!--ref:prime-map#thm-1-4|第{n}章 §{n}.3 定理 {n}.4-->[第1章 §1.3 定理 1.4](#thm-1-4)<!--/ref-->
+すべての$x \ge 2$で$\frac{\log 2}{4}x \le \psi(x) \le (4\log 2 + 2)x$および$\sum_{p \le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O\bigl(\frac{1}{\log x}\bigr)$が成り立つ。
+:::
+
 <!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->でガウスが見出したオフセット付き対数積分$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$に、もう一度立ち返ろう。<!--ref:prime-map#prop-1-3|命題 {n}.3-->[命題 1.3](#prop-1-3)<!--/ref-->では$\pi(x) \sim \frac{x}{\log x}$が$\psi(x) \sim x$と同値であることを示した。では、より精密に見えた$\operatorname{Li}(x)$は$\frac{x}{\log x}$とどの程度異なるのだろうか。部分積分を2回繰り返すだけで、$\operatorname{Li}(x)$の漸近的な姿がはっきりと浮かび上がる。
 
 <a id="prop-1-4"></a>
@@ -793,7 +902,13 @@ $$
    E_\psi(x) := \psi(x) - x, \qquad E_\pi(x) := \pi(x) - \operatorname{Li}(x)
    $$
 
-   の成長の限界である。<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->で眺めた表では、$E_\pi(x)$はおおよそ$\sqrt{x}$程度に抑え込まれていた。これが偶然の狭い範囲の錯覚ではなく、すべての$x \ge 2$に対して本当に平方根のスケール（$\psi(x) = x + O(\sqrt{x}(\log x)^2)$、あるいは任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$）に収まっているのか——この問いこそが**リーマン予想**（RH）そのものなのである。
+   の成長の限界である。<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->で眺めた表では、$E_\pi(x)$はおおよそ$\sqrt{x}$程度に抑え込まれていた。これが偶然の狭い範囲の錯覚ではなく、すべての$x \ge 2$に対して本当に平方根のスケール（$\psi(x) = x + O(\sqrt{x}(\log x)^2)$、あるいは任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$<!--mn:mn-1-11-->）に収まっているのか——この問いこそが**リーマン予想**（RH）そのものなのである。
+
+   ::: margin mn-1-11 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
+   任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、対数因子$(\log x)^2$は$O_\varepsilon(x^\varepsilon)$に吸収されます。
+
+   後半の平滑化された素数和の評価（<!--ch:smoothed-reduction-->[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->・<!--ch:main-inequality-->[第19章](../outline.md#ch-main-inequality)<!--/ch-->）では、この「任意の$\varepsilon > 0$に対する$x^{1/2+\varepsilon}$評価」がリーマン予想と同値な標準形として活躍します。
+   :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ$\pi(x)$ではなく$\psi(x)$が主戦場になるのか
 本書ではこれ以降、$\pi(x)$よりもチェビシェフの階段関数$\psi(x) = \sum_{n\le x}\Lambda(n)$を主な舞台として議論を進めます。その理由は次の3点にあります。
@@ -824,7 +939,7 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――チェビシェフはなぜ$n!$と$\log p$に目をつけたのか（1848–1852年）
 #### 1. 「ベルトランの仮説」とガウス・ルジャンドルの予想の壁
 
-1845年、フランスの数学者**ジョゼフ・ベルトラン**（Joseph Bertrand）は、任意の整数$n \ge 2$に対して$n$と$2n$の間に必ず素数が少なくとも$1$つ存在することを、$600$万以下の数表を調べることで経験的に予想した（**ベルトランの仮説**（Bertrand's postulate））。一方、ガウスやルジャンドルが素数の総数に対して$\operatorname{Li}(x)$や$\frac{x}{\log x - 1.08366}$という近似式を提案してからも、なぜ素数がそのような密度で現れるのかを証明した者は誰一人いなかった。
+1845年、フランスの数学者**ジョゼフ・ベルトラン**（Joseph Bertrand）は、任意の整数$n \ge 2$に対して$n$と$2n$の間に必ず素数が少なくとも$1$つ存在することを、$600$万以下の数表を調べることで経験的に予想した。この主張は**ベルトランの仮説**（Bertrand's postulate）と呼ばれる。一方、ガウスやルジャンドルが素数の総数に対して$\operatorname{Li}(x)$や$\frac{x}{\log x - 1.08366}$という近似式を提案してからも、なぜ素数がそのような密度で現れるのかを証明した者は誰一人いなかった。
 
 #### 2. 第1論文の洞察——実数$s \to 1+$の極限で「比例定数$1$」を見抜く（1848年）
 

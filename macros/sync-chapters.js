@@ -229,10 +229,238 @@ function collectTargetFiles() {
   return targets;
 }
 
+function splitOutsideMathByPipe(raw, maxSplits) {
+  const parts = [];
+  let cur = '';
+  let i = 0;
+  while (i < raw.length) {
+    if (parts.length >= maxSplits) {
+      cur += raw.slice(i);
+      break;
+    }
+    const ch = raw[i];
+    if (ch === '\\' && i + 1 < raw.length) {
+      cur += ch + raw[i + 1];
+      i += 2;
+      continue;
+    }
+    if (ch === '$' && raw[i + 1] !== '$') {
+      let j = i + 1;
+      let found = -1;
+      while (j < raw.length) {
+        if (raw[j] === '\\') { j += 2; continue; }
+        if (raw[j] === '$') { found = j; break; }
+        j += 1;
+      }
+      if (found !== -1) {
+        cur += raw.slice(i, found + 1);
+        i = found + 1;
+        continue;
+      }
+    }
+    if (ch === '`') {
+      const endCode = raw.indexOf('`', i + 1);
+      if (endCode !== -1) {
+        cur += raw.slice(i, endCode + 1);
+        i = endCode + 1;
+        continue;
+      }
+    }
+    if (ch === '|') {
+      parts.push(cur.trim());
+      cur = '';
+      i += 1;
+      continue;
+    }
+    cur += ch;
+    i += 1;
+  }
+  parts.push(cur.trim());
+  return parts;
+}
+
+function normalizeForQuoteMatch(text) {
+  return text
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/\*\*/g, '')
+    .replace(/\r?\n/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripMathAndCodeForParenCheck(line) {
+  let out = '';
+  let i = 0;
+  while (i < line.length) {
+    const ch = line[i];
+    if (ch === '\\' && i + 1 < line.length) {
+      i += 2;
+      continue;
+    }
+    if (ch === '$') {
+      let j = i + 1;
+      while (j < line.length) {
+        if (line[j] === '\\') { j += 2; continue; }
+        if (line[j] === '$') { break; }
+        j += 1;
+      }
+      if (j < line.length) {
+        out += ' MATH ';
+        i = j + 1;
+        continue;
+      }
+    }
+    if (ch === '`') {
+      const end = line.indexOf('`', i + 1);
+      if (end !== -1) {
+        out += ' CODE ';
+        i = end + 1;
+        continue;
+      }
+    }
+    out += ch;
+    i += 1;
+  }
+  return out.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function checkMarginAndPrereq(content, relFile) {
+  const norm = relFile.replace(/\\/g, '/');
+  if (!norm.startsWith('chapters/') || norm.endsWith('README.md')) return [];
+
+  const errors = [];
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  const bodyLines = [];
+  const marginBlocks = [];
+  const prereqBlocks = [];
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const cleanLine = line.replace(/^\s*>\s?/, '').trim();
+    const openMatch = cleanLine.match(/^:::\s*(margin|prereq)\b\s*(.*)$/);
+    if (openMatch) {
+      const kind = openMatch[1];
+      const rest = openMatch[2].trim();
+      const startLine = i + 1;
+      const inner = [];
+      let depth = 1;
+      i += 1;
+      while (i < lines.length) {
+        const curClean = lines[i].replace(/^\s*>\s?/, '').trim();
+        if (/^:::\s*(tip|info|details|figure|margin|prereq)\b/.test(curClean)) {
+          depth += 1;
+        } else if (curClean === ':::') {
+          depth -= 1;
+          if (depth === 0) {
+            i += 1;
+            break;
+          }
+        }
+        inner.push(curClean);
+        i += 1;
+      }
+      if (depth !== 0) {
+        errors.push(`${norm}:${startLine}: unclosed ::: ${kind} block`);
+      }
+      if (kind === 'margin') {
+        marginBlocks.push({ line: startLine, rest, inner });
+      } else {
+        prereqBlocks.push({ line: startLine, rest, inner });
+      }
+      continue;
+    }
+    bodyLines.push(line);
+    i += 1;
+  }
+
+  // 1. 序文に prereq がないことを確認 & prereq 各項目の記載元リンク検証
+  if (norm === 'chapters/ch00-preface.md' && prereqBlocks.length > 0) {
+    errors.push(`${norm}:${prereqBlocks[0].line}: preface must not contain ::: prereq`);
+  }
+  for (const pb of prereqBlocks) {
+    const itemHeaders = pb.inner.filter(l => /^###\s+/.test(l));
+    if (itemHeaders.length === 0) {
+      errors.push(`${norm}:${pb.line}: ::: prereq block has no ### items`);
+    }
+    for (const h of itemHeaders) {
+      const parts = splitOutsideMathByPipe(h.replace(/^###\s+/, ''), 1);
+      if (parts.length < 2 || !/\[[^\]]+\]\([^)]+\)/.test(parts[1])) {
+        errors.push(`${norm}:${pb.line}: prereq item missing source link: "${h}"`);
+      }
+    }
+  }
+
+  // 2. 本文 <!--mn:ID--> と ::: margin の1対1対応・出現順・引用見出し一致の検証
+  const bodyText = bodyLines.join('\n');
+  const refIds = [];
+  const refSeen = new Set();
+  const mnRe = /<!--mn:([^>]+)-->/g;
+  let m;
+  while ((m = mnRe.exec(bodyText)) !== null) {
+    const id = m[1].trim();
+    if (refSeen.has(id)) {
+      errors.push(`${norm}: duplicate <!--mn:${id}--> anchor in body`);
+    }
+    refSeen.add(id);
+    refIds.push(id);
+  }
+
+  const blockIds = [];
+  const blockSeen = new Set();
+  const normalizedBody = normalizeForQuoteMatch(bodyText);
+
+  for (const mb of marginBlocks) {
+    const parts = splitOutsideMathByPipe(mb.rest, 2);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) {
+      errors.push(`${norm}:${mb.line}: ::: margin header must be "id | category | quote"`);
+      continue;
+    }
+    const [id, , quote] = parts;
+    if (blockSeen.has(id)) {
+      errors.push(`${norm}:${mb.line}: duplicate ::: margin "${id}"`);
+    }
+    blockSeen.add(id);
+    blockIds.push(id);
+
+    const normQuote = normalizeForQuoteMatch(quote);
+    if (normQuote && !normalizedBody.includes(normQuote)) {
+      errors.push(`${norm}:${mb.line}: margin quote not found verbatim in body: "${quote}"`);
+    }
+  }
+
+  for (const id of refIds) {
+    if (!blockSeen.has(id)) {
+      errors.push(`${norm}: missing ::: margin block for <!--mn:${id}-->`);
+    }
+  }
+  for (const id of blockIds) {
+    if (!refSeen.has(id)) {
+      errors.push(`${norm}: missing <!--mn:${id}--> anchor in body for ::: margin`);
+    }
+  }
+  if (refIds.length === blockIds.length && refIds.some((id, idx) => id !== blockIds[idx])) {
+    errors.push(`${norm}: order of ::: margin blocks does not match order of <!--mn:...--> anchors`);
+  }
+
+  // 3. 二重丸カッコの検証
+  lines.forEach((line, idx) => {
+    const cleaned = stripMathAndCodeForParenCheck(line);
+    if (/（[^（）]*（/.test(cleaned)) {
+      errors.push(`${norm}:${idx + 1}: nested full-width parentheses found`);
+    }
+  });
+
+  return errors;
+}
+
 function main() {
   const files = collectTargetFiles();
   const outOfSync = [];
   const bareWarnings = [];
+  const marginErrors = [];
   let updatedCount = 0;
 
   for (const rel of files) {
@@ -249,11 +477,18 @@ function main() {
       }
     }
     bareWarnings.push(...checkBareChapterRefs(synced, rel));
+    marginErrors.push(...checkMarginAndPrereq(synced, rel));
   }
 
   if (bareWarnings.length > 0) {
     console.error('Untagged chapter references found:');
     bareWarnings.forEach(w => console.error('  ' + w));
+    process.exit(1);
+  }
+
+  if (marginErrors.length > 0) {
+    console.error('Margin note / prerequisite / parentheses validation errors:');
+    marginErrors.forEach(e => console.error('  ' + e));
     process.exit(1);
   }
 

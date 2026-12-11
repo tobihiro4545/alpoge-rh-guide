@@ -1,18 +1,21 @@
 import type { MarginNoteItem } from '../types/content';
-import { RichText } from './MathBlocks';
+import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
 
 interface MarginNoteCardProps {
   note: MarginNoteItem;
+  currentPageId: string;
   inline?: boolean;
-  onNavigate?: (pageId: string, anchorId?: string, targetDesc?: string) => void;
+  onNavigate: (pageId: string, anchorId?: string, targetDesc?: string) => void;
 }
 
 function MarginNoteBody({
   note,
+  currentPageId,
   onNavigate
 }: {
   note: MarginNoteItem;
-  onNavigate?: (pageId: string, anchorId?: string, targetDesc?: string) => void;
+  currentPageId: string;
+  onNavigate: (pageId: string, anchorId?: string, targetDesc?: string) => void;
 }) {
   return (
     <>
@@ -21,33 +24,31 @@ function MarginNoteBody({
         <span className="margin-note-cat">{note.categoryLabel}</span>
       </div>
       <h4 className="margin-note-title">
-        <RichText segments={note.quoteSegments} />
+        {renderInlineTokens(note.quoteTokens, currentPageId, onNavigate)}
       </h4>
-      {note.paragraphs.map((segs, idx) => (
-        <p key={idx}>
-          <RichText segments={segs} onNavigate={onNavigate} />
-        </p>
-      ))}
+      {renderCompactBlocks(note.blocks, currentPageId, onNavigate)}
     </>
   );
 }
 
-export function MarginNoteCard({ note, inline = false, onNavigate }: MarginNoteCardProps) {
+export function MarginNoteCard({
+  note,
+  currentPageId,
+  inline = false,
+  onNavigate
+}: MarginNoteCardProps) {
   if (inline) {
     return (
       <details className="margin-note-card is-inline">
         <summary className="margin-note-summary">
           <span className="margin-note-num">注 {note.markerNumber}</span>
           <span>
-            {note.categoryLabel}：<RichText segments={note.quoteSegments} />
+            {note.categoryLabel}：
+            {renderInlineTokens(note.quoteTokens, currentPageId, onNavigate)}
           </span>
         </summary>
         <div style={{ marginTop: 10 }}>
-          {note.paragraphs.map((segs, idx) => (
-            <p key={idx}>
-              <RichText segments={segs} onNavigate={onNavigate} />
-            </p>
-          ))}
+          {renderCompactBlocks(note.blocks, currentPageId, onNavigate)}
         </div>
       </details>
     );
@@ -55,7 +56,7 @@ export function MarginNoteCard({ note, inline = false, onNavigate }: MarginNoteC
 
   return (
     <aside className="margin-note-card" aria-label={`マージンノート ${note.markerNumber}`}>
-      <MarginNoteBody note={note} onNavigate={onNavigate} />
+      <MarginNoteBody note={note} currentPageId={currentPageId} onNavigate={onNavigate} />
     </aside>
   );
 }

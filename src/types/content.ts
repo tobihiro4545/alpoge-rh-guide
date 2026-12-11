@@ -1,3 +1,5 @@
+import type { InlineToken, MarkdownBlock } from '../utils/markdownParser';
+
 export type ThemeMode = 'light' | 'dark';
 
 export type FontSizeScale = 'sm' | 'md' | 'lg';
@@ -40,12 +42,6 @@ export interface BookPageNavItem {
   sections: SectionNavItem[];
 }
 
-export type RichSegment =
-  | { type: 'text'; value: string }
-  | { type: 'math'; tex: string }
-  | { type: 'strong'; value: string }
-  | { type: 'link'; label: string; pageId: string; anchorId?: string };
-
 export interface PrerequisiteSourceRef {
   pageId: string;
   anchorId?: string;
@@ -54,19 +50,21 @@ export interface PrerequisiteSourceRef {
 
 export interface PrerequisiteItem {
   id: string;
-  title: string;
-  summary: string;
-  formulaTex?: string;
-  detailParagraphs: RichSegment[][];
-  sourceRef?: PrerequisiteSourceRef;
+  titleTokens: InlineToken[];
+  blocks: MarkdownBlock[];
+  sourceHref?: string;
+  sourceLabelTokens?: InlineToken[];
 }
 
 export interface MarginNoteItem {
   id: string;
   anchorId: string;
   markerNumber: number;
-  category: 'intuition' | 'figure' | 'history' | 'foreshadowing' | 'verification';
   categoryLabel: string;
-  quoteSegments: RichSegment[];
-  paragraphs: RichSegment[][];
+  quoteTokens: InlineToken[];
+  blocks: MarkdownBlock[];
 }
+
+export type MarginSlotItem =
+  | { kind: 'prereq'; id: string; anchorId: string; items: PrerequisiteItem[] }
+  | { kind: 'note'; id: string; anchorId: string; note: MarginNoteItem };

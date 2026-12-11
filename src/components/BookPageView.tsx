@@ -1,14 +1,18 @@
 import { Fragment, useCallback, useMemo, useRef, type RefObject } from 'react';
 import { BOOK_PAGES } from '../data/bookCatalog';
-import { PREFACE_MARGIN_NOTES, PREFACE_PREREQUISITES } from '../data/prefaceSidecar';
 import { useMarginNotesLayout, type MarginSlotDescriptor } from '../hooks/useMarginNotesLayout';
 import type {
   BookPageNavItem,
-  MarginNoteItem,
-  PrerequisiteItem,
+  MarginSlotItem,
   PrerequisiteSourceRef
 } from '../types/content';
-import { parseInlineTokens, parseMarkdownBlocks, type MarkdownBlock } from '../utils/markdownParser';
+import {
+  extractPageMarginData,
+  inlineTokensToPlainText,
+  parseInlineTokens,
+  parseMarkdownBlocks,
+  type MarkdownBlock
+} from '../utils/markdownParser';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
 import { PrerequisitesBox } from './PrerequisitesBox';
@@ -20,10 +24,6 @@ interface BookPageViewProps {
   onNavigateSource: (ref: PrerequisiteSourceRef) => void;
 }
 
-type MarginSlot =
-  | { kind: 'prereq'; id: string; anchorId: string; items: PrerequisiteItem[] }
-  | { kind: 'note'; id: string; anchorId: string; note: MarginNoteItem };
-
 function splitChapterForIntegratedExercises(blocks: MarkdownBlock[]): {
   beforeExercises: MarkdownBlock[];
   exercisesSectionHeading: Extract<MarkdownBlock, { type: 'heading' }> | null;
@@ -31,7 +31,10 @@ function splitChapterForIntegratedExercises(blocks: MarkdownBlock[]): {
   afterExercises: MarkdownBlock[];
 } {
   const exIdx = blocks.findIndex(
-    (b) => b.type === 'heading' && b.level === 2 && b.id === 'sec-0-4'
+    (b) =>
+      b.type === 'heading' &&
+      b.level === 2 &&
+      inlineTokensToPlainText(b.tokens).includes('演習問題')
   );
   if (exIdx === -1) {
     return {
@@ -71,8 +74,6 @@ export function BookPageView({
 }: BookPageViewProps) {
   const marginRef = useRef<HTMLDivElement>(null);
 
-  const isPreface = page.id === 'preface' && page.status === 'published';
-
   const parsedMain = useMemo(() => {
     if (!page.rawMarkdown || page.status !== 'published') return [];
     return parseMarkdownBlocks(page.rawMarkdown, { stripTopH1: true });
@@ -83,26 +84,32 @@ export function BookPageView({
     return parseMarkdownBlocks(page.rawExerciseMarkdown, { stripTopH1: true });
   }, [page.rawExerciseMarkdown, page.status]);
 
+  const splitContent = useMemo(
+    () =>
+      page.status === 'published' && page.rawExerciseMarkdown
+        ? splitChapterForIntegratedExercises(parsedMain)
+        : null,
+    [page.status, page.rawExerciseMarkdown, parsedMain]
+  );
+
   const titleTokens = useMemo(() => parseInlineTokens(page.title), [page.title]);
 
-  const marginNotesById = useMemo(() => {
-    if (!isPreface) return {};
-    return Object.fromEntries(PREFACE_MARGIN_NOTES.map((n) => [n.id, n]));
-  }, [isPreface]);
+  const { marginNotesById, marginSlots } = useMemo(() => {
+    if (page.status !== 'published') {
+      return { marginNotesById: {}, marginSlots: [] as MarginSlotItem[] };
+    }
+    const groups = splitContent
+      ? [
+          splitContent.beforeExercises,
+          splitContent.exercisesIntro,
+          parsedExercises,
+          splitContent.afterExercises
+        ]
+      : [parsedMain];
+    return extractPageMarginData(groups);
+  }, [page.status, splitContent, parsedMain, parsedExercises]);
 
-  const marginSlots = useMemo<MarginSlot[]>(() => {
-    if (!isPreface) return [];
-    const slots: MarginSlot[] = [];
-    for (const [secId, items] of Object.entries(PREFACE_PREREQUISITES)) {
-      if (items.length > 0) {
-        slots.push({ kind: 'prereq', id: `prereq-${secId}`, anchorId: secId, items });
-      }
-    }
-    for (const note of PREFACE_MARGIN_NOTES) {
-      slots.push({ kind: 'note', id: note.id, anchorId: note.anchorId, note });
-    }
-    return slots;
-  }, [isPreface]);
+  const hasMarginContent = page.status === 'published' && marginSlots.length > 0;
 
   const layoutDescriptors = useMemo<MarginSlotDescriptor[]>(
     () => marginSlots.map((s) => ({ id: s.id, anchorId: s.anchorId })),
@@ -113,7 +120,7 @@ export function BookPageView({
     proseRef,
     marginRef,
     layoutDescriptors,
-    isPreface
+    hasMarginContent
   );
 
   const jumpToMarginNote = useCallback((noteId: string) => {
@@ -141,14 +148,6 @@ export function BookPageView({
   const currentIdx = BOOK_PAGES.findIndex((p) => p.id === page.id);
   const prevPage = currentIdx > 0 ? BOOK_PAGES[currentIdx - 1] : null;
   const nextPage = currentIdx >= 0 && currentIdx < BOOK_PAGES.length - 1 ? BOOK_PAGES[currentIdx + 1] : null;
-
-  const splitContent = useMemo(
-    () =>
-      page.status === 'published' && page.rawExerciseMarkdown
-        ? splitChapterForIntegratedExercises(parsedMain)
-        : null,
-    [page.status, page.rawExerciseMarkdown, parsedMain]
-  );
 
   const renderPager = () => (
     <nav className="chapter-pager" aria-label="前後の章への移動">
@@ -219,7 +218,11 @@ export function BookPageView({
           <div className="draft-chapter-card">
             <p style={{ marginTop: 0, fontWeight: 700 }}>このページは現在執筆中です。</p>
             <p style={{ color: 'var(--text-sub)', marginBottom: 20 }}>
-              現在公開しているのは「序文 なぜ数学者は素数に惹かれるのか」と「参考文献・一次資料一覧」です。本編の各章および巻末補遺は、執筆が整い次第順次公開していきます。
+              現在公開しているのは「
+              {BOOK_PAGES.filter((p) => p.status === 'published')
+                .map((p) => p.label)
+                .join('・')}
+              」です。未公開の各章および巻末補遺は、執筆が整い次第順次公開していきます。
             </p>
             <button
               type="button"
@@ -255,7 +258,6 @@ export function BookPageView({
             <MarkdownRenderer
               blocks={splitContent.beforeExercises}
               currentPageId={page.id}
-              prerequisitesBySection={isPreface ? PREFACE_PREREQUISITES : undefined}
               marginNotesById={marginNotesById}
               onJumpMarginNote={jumpToMarginNote}
               onNavigateInternal={handleLinkNavigate}
@@ -269,7 +271,8 @@ export function BookPageView({
                     splitContent.exercisesSectionHeading.tokens,
                     page.id,
                     handleLinkNavigate,
-                    jumpToMarginNote
+                    jumpToMarginNote,
+                    marginNotesById
                   )}
                 </h2>
                 <MarkdownRenderer
@@ -295,7 +298,6 @@ export function BookPageView({
             <MarkdownRenderer
               blocks={splitContent.afterExercises}
               currentPageId={page.id}
-              prerequisitesBySection={isPreface ? PREFACE_PREREQUISITES : undefined}
               marginNotesById={marginNotesById}
               onJumpMarginNote={jumpToMarginNote}
               onNavigateInternal={handleLinkNavigate}
@@ -306,7 +308,6 @@ export function BookPageView({
           <MarkdownRenderer
             blocks={parsedMain}
             currentPageId={page.id}
-            prerequisitesBySection={isPreface ? PREFACE_PREREQUISITES : undefined}
             marginNotesById={marginNotesById}
             onJumpMarginNote={jumpToMarginNote}
             onNavigateInternal={handleLinkNavigate}
@@ -321,9 +322,9 @@ export function BookPageView({
         ref={marginRef}
         className="margin-column"
         aria-label="前提知識とマージンノート"
-        style={isPreface && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
+        style={hasMarginContent && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
       >
-        {isPreface &&
+        {hasMarginContent &&
           marginSlots.map((slot) => (
             <div
               key={slot.id}
@@ -334,11 +335,17 @@ export function BookPageView({
               {slot.kind === 'prereq' ? (
                 <PrerequisitesBox
                   items={slot.items}
+                  currentPageId={page.id}
+                  onNavigateInternal={handleLinkNavigate}
                   onNavigateSource={onNavigateSource}
                   onExpandChange={recalculate}
                 />
               ) : (
-                <MarginNoteCard note={slot.note} onNavigate={handleLinkNavigate} />
+                <MarginNoteCard
+                  note={slot.note}
+                  currentPageId={page.id}
+                  onNavigate={handleLinkNavigate}
+                />
               )}
             </div>
           ))}

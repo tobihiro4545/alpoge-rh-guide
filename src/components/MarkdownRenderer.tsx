@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
-import type { MarginNoteItem, PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
+import type { MarginNoteItem, PrerequisiteSourceRef } from '../types/content';
 import type { InlineToken, ListItemAst, MarkdownBlock } from '../utils/markdownParser';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
@@ -13,7 +13,6 @@ import { PrerequisitesBox } from './PrerequisitesBox';
 interface MarkdownRendererProps {
   blocks: MarkdownBlock[];
   currentPageId: string;
-  prerequisitesBySection?: Record<string, PrerequisiteItem[]>;
   marginNotesById?: Record<string, MarginNoteItem>;
   onJumpMarginNote?: (noteId: string) => void;
   onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void;
@@ -25,7 +24,8 @@ export function renderInlineTokens(
   tokens: InlineToken[],
   currentPageId: string,
   onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void,
-  onJumpMarginNote?: (noteId: string) => void
+  onJumpMarginNote?: (noteId: string) => void,
+  marginNotesById?: Record<string, MarginNoteItem>
 ): ReactNode {
   return tokens.map((tok, idx) => {
     switch (tok.type) {
@@ -42,18 +42,31 @@ export function renderInlineTokens(
       case 'strong':
         return (
           <strong key={idx}>
-            {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+            {renderInlineTokens(
+              tok.children,
+              currentPageId,
+              onNavigateInternal,
+              onJumpMarginNote,
+              marginNotesById
+            )}
           </strong>
         );
       case 'em':
         return (
           <em key={idx}>
-            {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+            {renderInlineTokens(
+              tok.children,
+              currentPageId,
+              onNavigateInternal,
+              onJumpMarginNote,
+              marginNotesById
+            )}
           </em>
         );
       case 'anchor':
         return <span key={idx} id={tok.id} className="inline-anchor-target" />;
-      case 'marginRef':
+      case 'marginRef': {
+        const num = marginNotesById?.[tok.noteId]?.markerNumber ?? tok.markerNumber;
         return (
           <button
             key={idx}
@@ -61,17 +74,24 @@ export function renderInlineTokens(
             className="margin-marker"
             data-margin-anchor={tok.noteId}
             onClick={() => onJumpMarginNote?.(tok.noteId)}
-            aria-label={`マージンノート 注${tok.markerNumber} を表示`}
+            aria-label={`マージンノート 注${num} を表示`}
           >
-            注{tok.markerNumber}
+            注{num}
           </button>
         );
+      }
       case 'link': {
         const resolved = resolveBookHref(tok.href, currentPageId);
         if (resolved.kind === 'external' && resolved.url) {
           return (
             <a key={idx} href={resolved.url} target="_blank" rel="noopener noreferrer">
-              {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+              {renderInlineTokens(
+                tok.children,
+                currentPageId,
+                onNavigateInternal,
+                onJumpMarginNote,
+                marginNotesById
+              )}
             </a>
           );
         }
@@ -80,7 +100,13 @@ export function renderInlineTokens(
         if (!targetPage || targetPage.status !== 'published') {
           return (
             <span key={idx}>
-              {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+              {renderInlineTokens(
+                tok.children,
+                currentPageId,
+                onNavigateInternal,
+                onJumpMarginNote,
+                marginNotesById
+              )}
             </span>
           );
         }
@@ -93,10 +119,67 @@ export function renderInlineTokens(
               onNavigateInternal(targetPage.id, resolved.anchorId);
             }}
           >
-            {renderInlineTokens(tok.children, currentPageId, onNavigateInternal, onJumpMarginNote)}
+            {renderInlineTokens(
+              tok.children,
+              currentPageId,
+              onNavigateInternal,
+              onJumpMarginNote,
+              marginNotesById
+            )}
           </a>
         );
       }
+      default:
+        return null;
+    }
+  });
+}
+
+export function renderCompactBlocks(
+  blocks: MarkdownBlock[],
+  currentPageId: string,
+  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void
+): ReactNode {
+  return blocks.map((blk, idx) => {
+    switch (blk.type) {
+      case 'paragraph':
+        return (
+          <p key={idx}>
+            {renderInlineTokens(blk.tokens, currentPageId, onNavigateInternal)}
+          </p>
+        );
+      case 'mathDisplay':
+        return (
+          <div key={idx} className="prereq-formula-wrap">
+            <MathInline tex={blk.tex} />
+          </div>
+        );
+      case 'list': {
+        const Tag = blk.ordered ? 'ol' : 'ul';
+        return (
+          <Tag key={idx} className="md-list">
+            {blk.items.map((item, iIdx) => (
+              <li key={iIdx}>
+                {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
+              </li>
+            ))}
+          </Tag>
+        );
+      }
+      case 'blockquote':
+        return (
+          <blockquote key={idx} className="md-blockquote">
+            {renderCompactBlocks(blk.blocks, currentPageId, onNavigateInternal)}
+          </blockquote>
+        );
+      case 'codeBlock':
+        return (
+          <pre key={idx} className="md-code-block">
+            <code>{blk.code}</code>
+          </pre>
+        );
+      case 'hr':
+        return <hr key={idx} className="section-divider" />;
       default:
         return null;
     }
@@ -126,7 +209,6 @@ function splitIntoExerciseCards(blocks: MarkdownBlock[]): {
 export function MarkdownRenderer({
   blocks,
   currentPageId,
-  prerequisitesBySection,
   marginNotesById,
   onJumpMarginNote,
   onNavigateInternal,
@@ -182,7 +264,8 @@ export function MarkdownRenderer({
                   card.heading.tokens,
                   currentPageId,
                   onNavigateInternal,
-                  onJumpMarginNote
+                  onJumpMarginNote,
+                  marginNotesById
                 )}
               </h3>
               <div className="exercise-card-body">
@@ -210,65 +293,96 @@ export function MarkdownRenderer({
             return <hr key={idx} className="section-divider" />;
 
           case 'heading': {
-            const inlinePrereqs = blk.id ? prerequisitesBySection?.[blk.id] : undefined;
             if (blk.level === 2) {
               return (
-                <Fragment key={idx}>
-                  <h2
-                    id={blk.id}
-                    className="section-heading"
-                    data-margin-anchor={inlinePrereqs ? blk.id : undefined}
-                  >
-                    {renderInlineTokens(blk.tokens, currentPageId, onNavigateInternal, onJumpMarginNote)}
-                  </h2>
-                  {inlinePrereqs && inlinePrereqs.length > 0 && (
-                    <div className="inline-margin-only">
-                      <PrerequisitesBox
-                        items={inlinePrereqs}
-                        onNavigateSource={onNavigateSourceRef}
-                      />
-                    </div>
+                <h2
+                  key={idx}
+                  id={blk.id}
+                  className="section-heading"
+                  data-margin-anchor={blk.id}
+                >
+                  {renderInlineTokens(
+                    blk.tokens,
+                    currentPageId,
+                    onNavigateInternal,
+                    onJumpMarginNote,
+                    marginNotesById
                   )}
-                </Fragment>
+                </h2>
               );
             }
             if (blk.level === 3) {
               return (
                 <h3 key={idx} id={blk.id} className="subsection-heading">
-                  {renderInlineTokens(blk.tokens, currentPageId, onNavigateInternal, onJumpMarginNote)}
+                  {renderInlineTokens(
+                    blk.tokens,
+                    currentPageId,
+                    onNavigateInternal,
+                    onJumpMarginNote,
+                    marginNotesById
+                  )}
                 </h3>
               );
             }
             return (
               <h4 key={idx} id={blk.id} className="minor-heading">
-                {renderInlineTokens(blk.tokens, currentPageId, onNavigateInternal, onJumpMarginNote)}
+                {renderInlineTokens(
+                  blk.tokens,
+                  currentPageId,
+                  onNavigateInternal,
+                  onJumpMarginNote,
+                  marginNotesById
+                )}
               </h4>
             );
           }
 
           case 'paragraph': {
-            const noteIds = blk.marginAnchorIds ?? (blk.marginAnchorId ? [blk.marginAnchorId] : []);
-            const inlineNotes = noteIds
-              .map((nid) => marginNotesById?.[nid])
-              .filter((n): n is MarginNoteItem => Boolean(n));
             return (
-              <Fragment key={idx}>
-                <div id={blk.id} className="prose-block">
-                  <p>
-                    {renderInlineTokens(
-                      blk.tokens,
-                      currentPageId,
-                      onNavigateInternal,
-                      onJumpMarginNote
-                    )}
-                  </p>
-                </div>
-                {inlineNotes.map((marginNote) => (
-                  <div key={marginNote.id} id={`inline-${marginNote.id}`} className="inline-margin-only">
-                    <MarginNoteCard note={marginNote} inline onNavigate={onNavigateInternal} />
-                  </div>
-                ))}
-              </Fragment>
+              <div key={idx} id={blk.id} className="prose-block">
+                <p>
+                  {renderInlineTokens(
+                    blk.tokens,
+                    currentPageId,
+                    onNavigateInternal,
+                    onJumpMarginNote,
+                    marginNotesById
+                  )}
+                </p>
+              </div>
+            );
+          }
+
+          case 'prereqBlock': {
+            if (blk.items.length === 0) return null;
+            return (
+              <div
+                key={idx}
+                className="inline-margin-only"
+                data-margin-anchor={!blk.sectionId ? blk.id : undefined}
+              >
+                <PrerequisitesBox
+                  items={blk.items}
+                  currentPageId={currentPageId}
+                  onNavigateInternal={onNavigateInternal}
+                  onNavigateSource={onNavigateSourceRef}
+                />
+              </div>
+            );
+          }
+
+          case 'marginBlock': {
+            const note = marginNotesById?.[blk.noteId];
+            if (!note) return null;
+            return (
+              <div key={idx} id={`inline-${note.id}`} className="inline-margin-only">
+                <MarginNoteCard
+                  note={note}
+                  inline
+                  currentPageId={currentPageId}
+                  onNavigate={onNavigateInternal}
+                />
+              </div>
             );
           }
 
@@ -353,7 +467,8 @@ export function MarkdownRenderer({
                         blk.captionTokens,
                         currentPageId,
                         onNavigateInternal,
-                        onJumpMarginNote
+                        onJumpMarginNote,
+                        marginNotesById
                       )}
                     </p>
                   </CalloutNote>
@@ -390,7 +505,8 @@ export function MarkdownRenderer({
                             cell,
                             currentPageId,
                             onNavigateInternal,
-                            onJumpMarginNote
+                            onJumpMarginNote,
+                            marginNotesById
                           )}
                         </th>
                       ))}
@@ -405,7 +521,8 @@ export function MarkdownRenderer({
                               cell,
                               currentPageId,
                               onNavigateInternal,
-                              onJumpMarginNote
+                              onJumpMarginNote,
+                              marginNotesById
                             )}
                           </td>
                         ))}

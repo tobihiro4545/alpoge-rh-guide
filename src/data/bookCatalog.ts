@@ -72,6 +72,12 @@ const SECTION_TOC_TITLES: Record<string, string> = {
   'sec-0-3': 'ゼータの意義と登山地図',
   'sec-0-4': '演習問題（全5問）',
   'col-00-01': '数学者たちの発見の軌跡',
+  'sec-1-1': '算術の基本定理と数論関数',
+  'sec-1-2': '漸近記号とアーベル和分',
+  'sec-1-3': 'チェビシェフ関数と上下界',
+  'sec-1-4': '平均の先の誤差という問い',
+  'sec-1-5': '演習問題（全5問）',
+  'col-01-01': 'チェビシェフの発見の軌跡',
   'sec-bib-a': '古典原典と1859年論文',
   'sec-bib-b': '標準教科書と解析基礎',
   'sec-bib-c': '2026年証明と検証資料'
@@ -120,9 +126,23 @@ function extractPublishedSections(rawMd: string): SectionNavItem[] {
   const items: SectionNavItem[] = [];
   const lines = rawMd.split(/\r?\n/);
   let pendingSecAnchor: string | undefined;
+  let marginOrPrereqDepth = 0;
 
   for (const line of lines) {
     const trimmed = line.trim();
+    if (/^:::\s*(margin|prereq)\b/.test(trimmed)) {
+      marginOrPrereqDepth += 1;
+      continue;
+    }
+    if (marginOrPrereqDepth > 0) {
+      if (/^:::\s*(tip|info|details|figure|margin|prereq)\b/.test(trimmed)) {
+        marginOrPrereqDepth += 1;
+      } else if (trimmed === ':::') {
+        marginOrPrereqDepth -= 1;
+      }
+      continue;
+    }
+
     const secAnchorMatch = trimmed.match(/^<a\s+id=["'](sec-[^"']+)["']\s*><\/a>$/i);
     if (secAnchorMatch) {
       pendingSecAnchor = secAnchorMatch[1];
@@ -318,10 +338,13 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
   }
 
   // chapters/... or exercises/...
+  const getExAnchor = (pageId: string) =>
+    BOOK_PAGE_MAP[pageId]?.sections.find((s) => s.title.includes('演習問題'))?.id;
+
   const byFull = FILE_STEM_TO_PAGE_ID[cleanPath];
   if (byFull) {
     const defaultExAnchor =
-      cleanPath.startsWith('exercises/ex00') && !rawAnchor ? 'sec-0-4' : rawAnchor || undefined;
+      cleanPath.startsWith('exercises/ex') && !rawAnchor ? getExAnchor(byFull) : rawAnchor || undefined;
     return { kind: 'internal', pageId: byFull, anchorId: defaultExAnchor };
   }
 
@@ -329,7 +352,7 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
   const byFile = FILE_STEM_TO_PAGE_ID[fileNameOnly];
   if (byFile) {
     const defaultExAnchor =
-      fileNameOnly.startsWith('ex00') && !rawAnchor ? 'sec-0-4' : rawAnchor || undefined;
+      fileNameOnly.startsWith('ex') && !rawAnchor ? getExAnchor(byFile) : rawAnchor || undefined;
     return { kind: 'internal', pageId: byFile, anchorId: defaultExAnchor };
   }
 

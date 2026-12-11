@@ -1,3 +1,5 @@
+import type { MarginNoteItem, MarginSlotItem, PrerequisiteItem } from '../types/content';
+
 export type InlineToken =
   | { type: 'text'; value: string }
   | { type: 'math'; tex: string }
@@ -58,6 +60,14 @@ export type MarkdownBlock =
   | { type: 'list'; ordered: boolean; items: ListItemAst[] }
   | { type: 'codeBlock'; lang: string; code: string }
   | { type: 'dagMap'; nodes: DagNode[] }
+  | { type: 'prereqBlock'; id: string; sectionId?: string; items: PrerequisiteItem[] }
+  | {
+      type: 'marginBlock';
+      noteId: string;
+      categoryLabel: string;
+      quoteTokens: InlineToken[];
+      blocks: MarkdownBlock[];
+    }
   | { type: 'hr' };
 
 export interface ListItemAst {
@@ -464,10 +474,259 @@ function isBlockStarter(line: string): boolean {
   return false;
 }
 
+export function inlineTokensToPlainText(tokens: InlineToken[]): string {
+  return tokens
+    .map((tok) => {
+      switch (tok.type) {
+        case 'text':
+        case 'code':
+          return tok.value;
+        case 'math':
+          return tok.tex;
+        case 'strong':
+        case 'em':
+        case 'link':
+          return inlineTokensToPlainText(tok.children);
+        default:
+          return '';
+      }
+    })
+    .join('');
+}
+
+function splitOutsideMathByPipe(raw: string, maxSplits: number): string[] {
+  const parts: string[] = [];
+  let cur = '';
+  let i = 0;
+
+  while (i < raw.length) {
+    if (parts.length >= maxSplits) {
+      cur += raw.slice(i);
+      break;
+    }
+    const ch = raw[i];
+    if (ch === '\\' && i + 1 < raw.length) {
+      cur += ch + raw[i + 1];
+      i += 2;
+      continue;
+    }
+    if (ch === '$' && raw[i + 1] !== '$') {
+      const endMath = findInlineMathEnd(raw, i);
+      if (endMath !== -1) {
+        cur += raw.slice(i, endMath + 1);
+        i = endMath + 1;
+        continue;
+      }
+    }
+    if (ch === '`') {
+      const endCode = raw.indexOf('`', i + 1);
+      if (endCode !== -1) {
+        cur += raw.slice(i, endCode + 1);
+        i = endCode + 1;
+        continue;
+      }
+    }
+    if (ch === '|') {
+      parts.push(cur.trim());
+      cur = '';
+      i += 1;
+      continue;
+    }
+    cur += ch;
+    i += 1;
+  }
+  parts.push(cur.trim());
+  return parts;
+}
+
+function parsePrereqItems(
+  innerLines: string[],
+  sectionId?: string,
+  prereqSeq = 1
+): PrerequisiteItem[] {
+  const rawItems: { header: string; bodyLines: string[] }[] = [];
+  for (const line of innerLines) {
+    const h3 = line.trim().match(/^###\s+(.+)$/);
+    if (h3) {
+      rawItems.push({ header: h3[1].trim(), bodyLines: [] });
+    } else if (rawItems.length > 0) {
+      rawItems[rawItems.length - 1].bodyLines.push(line);
+    }
+  }
+
+  return rawItems.map((entry, idx) => {
+    const parts = splitOutsideMathByPipe(entry.header, 1);
+    const titleRaw = parts[0] ?? entry.header;
+    const sourceRaw = parts[1] ?? '';
+    const titleTokens = parseInlineTokens(titleRaw);
+
+    let sourceHref: string | undefined;
+    let sourceLabelTokens: InlineToken[] | undefined;
+    if (sourceRaw) {
+      const sourceTokens = parseInlineTokens(sourceRaw);
+      const findFirstLink = (toks: InlineToken[]): Extract<InlineToken, { type: 'link' }> | null => {
+        for (const t of toks) {
+          if (t.type === 'link') return t;
+          if (t.type === 'strong' || t.type === 'em') {
+            const inner = findFirstLink(t.children);
+            if (inner) return inner;
+          }
+        }
+        return null;
+      };
+      const linkTok = findFirstLink(sourceTokens);
+      if (linkTok) {
+        sourceHref = linkTok.href;
+        sourceLabelTokens = linkTok.children;
+      } else {
+        sourceLabelTokens = sourceTokens;
+      }
+    }
+
+    const baseId = sectionId ?? `sec-${prereqSeq}`;
+    return {
+      id: `${baseId}-prereq-${idx + 1}`,
+      titleTokens,
+      blocks: parseMarkdownBlocks(entry.bodyLines.join('\n')),
+      sourceHref,
+      sourceLabelTokens
+    };
+  });
+}
+
+export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
+  marginNotesById: Record<string, MarginNoteItem>;
+  marginSlots: MarginSlotItem[];
+} {
+  const refOrderMap = new Map<string, number>();
+  const rawMarginMap = new Map<
+    string,
+    Extract<MarkdownBlock, { type: 'marginBlock' }>
+  >();
+
+  const registerRefIds = (ids: string[]) => {
+    for (const id of ids) {
+      if (!refOrderMap.has(id)) {
+        refOrderMap.set(id, refOrderMap.size + 1);
+      }
+    }
+  };
+
+  const scanPass1 = (blocks: MarkdownBlock[]) => {
+    for (const b of blocks) {
+      if (b.type === 'marginBlock') {
+        if (!rawMarginMap.has(b.noteId)) {
+          rawMarginMap.set(b.noteId, b);
+        }
+        continue;
+      }
+      if (b.type === 'prereqBlock') {
+        continue;
+      }
+      if (b.type === 'paragraph' || b.type === 'heading') {
+        registerRefIds(extractMarginIds(b.tokens));
+      } else if (b.type === 'figureWidget') {
+        registerRefIds(extractMarginIds(b.captionTokens));
+      } else if (b.type === 'table') {
+        for (const h of b.headers) registerRefIds(extractMarginIds(h));
+        for (const row of b.rows) {
+          for (const cell of row) registerRefIds(extractMarginIds(cell));
+        }
+      } else if (b.type === 'list') {
+        for (const item of b.items) scanPass1(item.blocks);
+      } else if (
+        b.type === 'mathCard' ||
+        b.type === 'callout' ||
+        b.type === 'proof' ||
+        b.type === 'details' ||
+        b.type === 'blockquote'
+      ) {
+        scanPass1(b.blocks);
+      }
+    }
+  };
+
+  for (const grp of blockGroups) scanPass1(grp);
+
+  let fallbackSeq = refOrderMap.size;
+  const marginNotesById: Record<string, MarginNoteItem> = {};
+  for (const [noteId, blk] of rawMarginMap.entries()) {
+    const markerNumber = refOrderMap.get(noteId) ?? (fallbackSeq += 1);
+    marginNotesById[noteId] = {
+      id: noteId,
+      anchorId: noteId,
+      markerNumber,
+      categoryLabel: blk.categoryLabel,
+      quoteTokens: blk.quoteTokens,
+      blocks: blk.blocks
+    };
+  }
+
+  const marginSlots: MarginSlotItem[] = [];
+  const seenSlotIds = new Set<string>();
+
+  const pushNoteSlots = (ids: string[]) => {
+    for (const id of ids) {
+      const note = marginNotesById[id];
+      if (note && !seenSlotIds.has(note.id)) {
+        seenSlotIds.add(note.id);
+        marginSlots.push({ kind: 'note', id: note.id, anchorId: note.anchorId, note });
+      }
+    }
+  };
+
+  const scanPass2 = (blocks: MarkdownBlock[]) => {
+    for (const b of blocks) {
+      if (b.type === 'prereqBlock') {
+        if (b.items.length > 0 && !seenSlotIds.has(b.id)) {
+          seenSlotIds.add(b.id);
+          marginSlots.push({
+            kind: 'prereq',
+            id: b.id,
+            anchorId: b.sectionId ?? b.id,
+            items: b.items
+          });
+        }
+        continue;
+      }
+      if (b.type === 'marginBlock') {
+        continue;
+      }
+      if (b.type === 'paragraph' || b.type === 'heading') {
+        pushNoteSlots(extractMarginIds(b.tokens));
+      } else if (b.type === 'figureWidget') {
+        pushNoteSlots(extractMarginIds(b.captionTokens));
+      } else if (b.type === 'table') {
+        for (const h of b.headers) pushNoteSlots(extractMarginIds(h));
+        for (const row of b.rows) {
+          for (const cell of row) pushNoteSlots(extractMarginIds(cell));
+        }
+      } else if (b.type === 'list') {
+        for (const item of b.items) scanPass2(item.blocks);
+      } else if (
+        b.type === 'mathCard' ||
+        b.type === 'callout' ||
+        b.type === 'proof' ||
+        b.type === 'details' ||
+        b.type === 'blockquote'
+      ) {
+        scanPass2(b.blocks);
+      }
+    }
+  };
+
+  for (const grp of blockGroups) scanPass2(grp);
+
+  return { marginNotesById, marginSlots };
+}
+
 export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): MarkdownBlock[] {
   const lines = rawMd.replace(/\r\n/g, '\n').split('\n');
   const rawBlocks: MarkdownBlock[] = [];
   let pendingAnchor: string | undefined;
+  let currentSectionId: string | undefined;
+  let prereqCounter = 0;
+  let marginCounter = 0;
   let h1Stripped = false;
   let bibSecCounter = 0;
 
@@ -528,6 +787,10 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         }
       }
 
+      if (level === 2) {
+        currentSectionId = id;
+      }
+
       rawBlocks.push({
         type: 'heading',
         level,
@@ -571,17 +834,28 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     }
 
     // Container blocks ::: type title
-    const containerOpen = trimmed.match(/^:::\s*(tip|info|details|figure)\s*(.*)$/);
+    const containerOpen = trimmed.match(/^:::\s*(tip|info|details|figure|margin|prereq)\b\s*(.*)$/);
     if (containerOpen) {
-      const kind = containerOpen[1] as 'tip' | 'info' | 'details' | 'figure';
+      const kind = containerOpen[1] as 'tip' | 'info' | 'details' | 'figure' | 'margin' | 'prereq';
       const rest = containerOpen[2].trim();
       const innerLines: string[] = [];
+      let depth = 1;
       i += 1;
-      while (i < lines.length && lines[i].trim() !== ':::') {
-        innerLines.push(lines[i]);
+      while (i < lines.length) {
+        const cur = lines[i];
+        const curTrim = cur.trim();
+        if (/^:::\s*(tip|info|details|figure|margin|prereq)\b/.test(curTrim)) {
+          depth += 1;
+        } else if (curTrim === ':::') {
+          depth -= 1;
+          if (depth === 0) {
+            i += 1; // skip closing :::
+            break;
+          }
+        }
+        innerLines.push(cur);
         i += 1;
       }
-      i += 1; // skip closing :::
 
       const anchorId = pendingAnchor;
       pendingAnchor = undefined;
@@ -602,6 +876,38 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
           type: 'details',
           id: anchorId,
           summary: rest || '詳細を表示',
+          blocks: parseMarkdownBlocks(innerLines.join('\n'))
+        });
+      } else if (kind === 'prereq') {
+        prereqCounter += 1;
+        const items = parsePrereqItems(innerLines, currentSectionId, prereqCounter);
+        rawBlocks.push({
+          type: 'prereqBlock',
+          id: anchorId ?? (currentSectionId ? `prereq-${currentSectionId}` : `prereq-auto-${prereqCounter}`),
+          sectionId: currentSectionId,
+          items
+        });
+      } else if (kind === 'margin') {
+        marginCounter += 1;
+        const parts = splitOutsideMathByPipe(rest, 2);
+        let noteId = `mn-auto-${marginCounter}`;
+        let categoryLabel = '補足';
+        let quoteRaw = '';
+        if (parts.length >= 3) {
+          noteId = parts[0] || noteId;
+          categoryLabel = parts[1] || '補足';
+          quoteRaw = parts[2];
+        } else if (parts.length === 2) {
+          noteId = parts[0] || noteId;
+          quoteRaw = parts[1];
+        } else if (parts.length === 1 && parts[0]) {
+          noteId = parts[0];
+        }
+        rawBlocks.push({
+          type: 'marginBlock',
+          noteId,
+          categoryLabel,
+          quoteTokens: parseInlineTokens(quoteRaw),
           blocks: parseMarkdownBlocks(innerLines.join('\n'))
         });
       } else {

@@ -1,16 +1,21 @@
 import { useState } from 'react';
+import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
-import { MathInline } from './Math';
-import { RichText } from './MathBlocks';
+import { inlineTokensToPlainText } from '../utils/markdownParser';
+import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
 
 interface PrerequisitesBoxProps {
   items: PrerequisiteItem[];
+  currentPageId: string;
+  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void;
   onNavigateSource?: (ref: PrerequisiteSourceRef) => void;
   onExpandChange?: () => void;
 }
 
 export function PrerequisitesBox({
   items,
+  currentPageId,
+  onNavigateInternal,
   onNavigateSource,
   onExpandChange
 }: PrerequisitesBoxProps) {
@@ -34,7 +39,13 @@ export function PrerequisitesBox({
       <ul className="prereq-list">
         {items.map((item) => {
           const isOpen = Boolean(openIds[item.id]);
-          const sourceRef = item.sourceRef;
+          const resolved = item.sourceHref ? resolveBookHref(item.sourceHref, currentPageId) : null;
+          const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
+          const canJump = Boolean(targetPage && targetPage.status === 'published' && onNavigateSource);
+          const sourceLabel = item.sourceLabelTokens
+            ? inlineTokensToPlainText(item.sourceLabelTokens)
+            : targetPage?.label ?? '';
+
           return (
             <li key={item.id} className="prereq-item">
               <button
@@ -43,30 +54,33 @@ export function PrerequisitesBox({
                 aria-expanded={isOpen}
                 onClick={() => toggleItem(item.id)}
               >
-                <span className="prereq-item-name">{item.title}</span>
+                <span className="prereq-item-name">
+                  {renderInlineTokens(item.titleTokens, currentPageId, onNavigateInternal)}
+                </span>
                 <span className="prereq-item-toggle" aria-hidden="true">
                   {isOpen ? '−' : '+'}
                 </span>
               </button>
               {isOpen && (
                 <div className="prereq-item-body">
-                  {item.formulaTex && (
-                    <div className="prereq-formula-wrap">
-                      <MathInline tex={item.formulaTex} />
-                    </div>
-                  )}
-                  {item.detailParagraphs.map((segs, idx) => (
-                    <p key={idx}>
-                      <RichText segments={segs} />
-                    </p>
-                  ))}
-                  {sourceRef && onNavigateSource && (
+                  {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
+                  {canJump && targetPage && onNavigateSource && (
                     <button
                       type="button"
                       className="prereq-source-link"
-                      onClick={() => onNavigateSource(sourceRef)}
+                      onClick={() =>
+                        onNavigateSource({
+                          pageId: targetPage.id,
+                          anchorId: resolved?.anchorId,
+                          label: sourceLabel
+                        })
+                      }
                     >
-                      <span>{sourceRef.label}</span>
+                      <span>
+                        {item.sourceLabelTokens
+                          ? renderInlineTokens(item.sourceLabelTokens, currentPageId, onNavigateInternal)
+                          : sourceLabel}
+                      </span>
                       <span aria-hidden="true">→</span>
                     </button>
                   )}
