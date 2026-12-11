@@ -13,18 +13,24 @@
    - 素数の個数$\pi(x)$に対する初期の近似式を提案した古典的数論書（第2版では経験的調整定数 $1.08366$ を含む近似式 $\frac{x}{\log x - 1.08366}$ を提示した）。
 3. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauss Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447 に収録。素数表を用いて$1000$区間ごとの素数個数を手計算で集計した経験、素数密度が約 $1/\log x$ に従うという発見と積分 $\int \frac{dx}{\log x}$ による近似、ならびにルジャンドルの定数に対する考察を直接記した一次資料。
-4. <a id="bib-rie1859"></a>**`[Rie1859]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*, *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, November 1859, pp. 671–680.
+4. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
+   - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
+5. <a id="bib-che1852"></a>**`[Che1852]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Mémoire sur les nombres premiers"*, サンクトペテルブルク帝国科学アカデミー提出（1850年）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 366–390.
+   - 対数重み付き計数関数$\vartheta(x), \psi(x)$と階乗の対数分解を導入し、初等的上下界$c_1 x \le \psi(x) \le c_2 x$およびベルトランの仮説を証明した第2論文。
+6. <a id="bib-rie1859"></a>**`[Rie1859]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*, *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, November 1859, pp. 671–680.
    - 一次資料（原論文）。リーマンゼータ関数の解析接続、関数等式、非自明零点、素数計数関数$\Pi(x)$に対する明示公式、およびリーマン予想の定式化を含む8ページの原典。
    - **Clay Mathematics Institute (CMI)** によるゲッティンゲン大学図書館所蔵の自筆草稿デジタルアーカイブおよび歴史的解説: https://www.claymath.org/library/historical/riemann/
-5. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
+7. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
    - 1859年論文の標準的なオンライン英訳。
-6. <a id="bib-edw74"></a>**`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
+8. <a id="bib-edw74"></a>**`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
    - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。解析接続・関数等式・明示公式の主要参考文献。
-7. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
+9. <a id="bib-mer1874"></a>**`[Mer1874]`** **フランツ・メルテンス**（Franz Mertens）, *"Ein Beitrag zur analytischen Zahlentheorie"*, *Journal für die reine und angewandte Mathematik* **78** (1874), pp. 46–62.
+   - 素数定理に先立ち、初等的手法と部分和分によって$\sum_{p\le x}\frac{\log p}{p} = \log x + O(1)$および$\sum_{p\le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$等を証明した原論文。
+10. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
    - 直線$\operatorname{Re}(s) = 1$上の無零点性を通じて素数定理を独立に証明した原論文。
-8. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
+11. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
    - アダマールと独立に素数定理を証明した原論文。
-9. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
+12. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
    - 差$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文。
 
 ---

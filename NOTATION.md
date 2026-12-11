@@ -23,6 +23,9 @@
 | $\#A$ | 有限集合$A$の元の個数 | 絶対値記号 $\lvert A\rvert$ との混同を避ける |
 | $\lfloor x \rfloor$ | 床関数（$x$以下の最大の整数） | |
 | $\{x\}$ | $x$の小数部分 $x - \lfloor x \rfloor$ | 集合 $\{x\}$ と文脈で明確に区別する |
+| $\operatorname{lcm}(a,b)$ | $a$と$b$の最小公倍数 | |
+| $\nu_p(n)$ | $n \in \mathbb{N}$の素因数分解における素数$p$の指数（$p$-進付値） | $n = \prod_p p^{\nu_p(n)}$ |
+| $\binom{n}{k}$ | 二項係数 $\frac{n!}{k!(n-k)!}$ | |
 
 ---
 
@@ -39,6 +42,7 @@
 | $\lvert z\rvert$, $\overline{z}$ | 絶対値および複素共役 | 表の中では必ず `\lvert z\rvert` を用いる |
 | $\log x$ | 自然対数（底$e$） | 正の実数$x>0$上での標準対数。複素対数の枝は使用時に明記する（例：$\operatorname{Re}(s)>1$での $\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n} n^{-s}$） |
 | $\gamma_{\mathrm{E}}$ | オイラー・マスケローニ定数 $\lim_{N\to\infty}(\sum_{n=1}^N \frac{1}{n} - \log N)$ | 零点の虚部 $\gamma$ との衝突を避けるため、必ず添字付き $\gamma_{\mathrm{E}}$ と書く |
+| $B_{\mathrm{M}}$ | メルテンス定数 $\lim_{x\to\infty}\bigl(\sum_{p\le x}\frac{1}{p} - \log\log x\bigr)$ | ベルヌーイ数$B_n$との衝突を避けるため添字$\mathrm{M}$を付ける |
 | $\lim_{n\to\infty} a_n = L$ | 数列の極限 | $a_n \to L\ (n\to\infty)$ も併用 |
 | $S_N$ | 無限級数の第$N$部分和 $\sum_{n=1}^N a_n$ | 第0項から始める場合は $S_N = \sum_{n=0}^N a_n$ と明記する |
 
@@ -81,10 +85,13 @@
 | $\Pi(x)$ | リーマンの重み付き素数冪計数関数 $\sum_{p^k \le x} \frac{1}{k}$ | Edwards『Riemann's Zeta Function』の $J(x)$ と同一 |
 | $R(x)$ | リーマンの近似関数 $\sum_{k=1}^\infty \frac{\mu(k)}{k}\operatorname{li}(x^{1/k})$ | リーマンの明示公式 |
 | $\mathbf{1}_A$ | 集合$A$の指示関数 | 初等整数論 |
+| $\mathbf{1}$ | すべての$n \in \mathbb{N}$に対し$\mathbf{1}(n) = 1$をとる定数関数 | ディリクレ畳み込みで $f * \mathbf{1}$ 等として使用 |
+| $\operatorname{id}$ | すべての$n \in \mathbb{N}$に対し$\operatorname{id}(n) = n$をとる恒等関数 | 数論的関数の畳み込みで使用 |
 | $\delta_1(n)$ | ディリクレ畳み込みの単位元（$n=1$ のとき $1$、$n>1$ のとき $0$） | ディリクレ畳み込み |
 | $\delta_a$ | 点$a$に台を持つディラックのデルタ超関数 | 超関数・平滑化 |
 | $f * g$ | ディリクレ畳み込み $(f*g)(n) = \sum_{d \mid n} f(d)g(n/d)$ | 整数論的関数の畳み込み |
 | $f \star g$ | 実数直線上の畳み込み $(f\star g)(x) = \int_{\mathbb{R}} f(t)g(x-t)\,dt$ | `\star` を用い、$*$ と区別する |
+| $\int_{y+}^x f(t)\,dA(t)$ | 階段関数$A(x)=\sum_{n\le x}a_n$に対するリーマン・スティルチェス積分 $\sum_{y < n \le x}a_n f(n)$ | アーベルの部分和分・メリン表示で使用 |
 | $f_0(x)$ | 跳びの点における中点正規化 $f_0(x) := \frac{1}{2}(f(x+)+f(x-))$ | $\psi_0, \pi_0, \Pi_0$ に適用 |
 | $\sum'_{n\le x}$ | 端点の項を半分にした和（$x\in\mathbb{N}$ のとき $n=x$ の項に係数 $\frac{1}{2}$ を掛ける） | ペロン公式・明示公式 |
 | $\operatorname{li}(x)$ | 下端$0$の対数積分（$x > 1$では$t=1$の主値） | <!--ch:riemann-1859-->[第10章](./outline.md#ch-riemann-1859)<!--/ch-->（リーマン原論文の$R(x)$）で必要になった際に導入。序文以降は$2$から始まる$\operatorname{Li}(x)$を主用 |
