@@ -1,3 +1,7 @@
+import {
+  PUBLISHED_CHAPTER_FILES,
+  PUBLISHED_EXERCISE_FILES
+} from 'virtual:published-book-content';
 import chaptersJson from '../../macros/chapters.json';
 import bibliographyRaw from '../../references/bibliography.md?raw';
 import type { BookPageNavItem, SectionNavItem, TocGroupKey } from '../types/content';
@@ -10,32 +14,9 @@ interface RawChapterMeta {
   code?: string;
   file?: string;
   exFile?: string;
+  status?: 'published' | 'writing';
   title: string;
 }
-
-const chapterRawGlob = import.meta.glob('../../chapters/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true
-}) as Record<string, string>;
-
-const exerciseRawGlob = import.meta.glob('../../exercises/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true
-}) as Record<string, string>;
-
-function normalizeFileMap(globObj: Record<string, string>): Record<string, string> {
-  const map: Record<string, string> = {};
-  for (const [key, val] of Object.entries(globObj)) {
-    const fileName = key.split('/').pop() ?? key;
-    map[fileName] = val;
-  }
-  return map;
-}
-
-const CHAPTER_FILES = normalizeFileMap(chapterRawGlob);
-const EXERCISE_FILES = normalizeFileMap(exerciseRawGlob);
 
 // 左目次で 15px 表示・幅 308px において折り返しや「...」省略を出さない短縮タイトル（全角13文字以内）
 const TOC_TITLES: Record<string, string> = {
@@ -235,9 +216,11 @@ function buildBookPages(): BookPageNavItem[] {
     }
 
     const { groupKey, groupLabel, groupTitle } = getPartGroupInfo(entry.kind, chapterNum);
-    const chapterMd = CHAPTER_FILES[fileName];
-    const exMd = EXERCISE_FILES[exFileName];
-    const isPublished = Boolean(chapterMd);
+    const chapterMd =
+      entry.status === 'published' ? PUBLISHED_CHAPTER_FILES[fileName] : undefined;
+    const exMd =
+      entry.status === 'published' ? PUBLISHED_EXERCISE_FILES[exFileName] : undefined;
+    const isPublished = entry.status === 'published' && Boolean(chapterMd);
 
     return {
       id: entry.id,
@@ -251,10 +234,10 @@ function buildBookPages(): BookPageNavItem[] {
       tocTitle: TOC_TITLES[entry.id] ?? stripInlineMathForPlainTitle(entry.title).slice(0, 13),
       status: isPublished ? 'published' : 'writing',
       filePath: fileName ? `chapters/${fileName}` : undefined,
-      exerciseFilePath: exMd ? `exercises/${exFileName}` : undefined,
-      rawMarkdown: chapterMd,
-      rawExerciseMarkdown: exMd,
-      sections: chapterMd ? extractPublishedSections(chapterMd) : []
+      exerciseFilePath: exFileName ? `exercises/${exFileName}` : undefined,
+      rawMarkdown: isPublished ? chapterMd : undefined,
+      rawExerciseMarkdown: isPublished ? exMd : undefined,
+      sections: isPublished && chapterMd ? extractPublishedSections(chapterMd) : []
     };
   });
 

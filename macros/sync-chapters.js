@@ -49,8 +49,16 @@ function loadChapters() {
     } else {
       throw new Error(`Unknown chapter kind: ${entry.kind}`);
     }
+    const status = entry.status ?? 'writing';
+    if (status !== 'published' && status !== 'writing') {
+      throw new Error(`Invalid status "${entry.status}" for chapter "${entry.id}" (expected "published" or "writing")`);
+    }
+    if (status === 'published' && !fs.existsSync(path.join(ROOT, chapterPath))) {
+      throw new Error(`Chapter "${entry.id}" is marked "published", but file does not exist: ${chapterPath}`);
+    }
     const resolved = {
       ...entry,
+      status,
       num,
       pad,
       label,
