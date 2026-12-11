@@ -55,6 +55,7 @@ function main() {
   const originUrl = runGit(['remote', 'get-url', 'origin'], ROOT);
   const userName = getGitConfigOrDefault('user.name', 'github-pages-bot');
   const userEmail = getGitConfigOrDefault('user.email', 'github-pages-bot@users.noreply.github.com');
+  const extraHeader = getGitConfigOrDefault('http.https://github.com/.extraheader', '');
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'alpoge-gh-pages-'));
   try {
@@ -64,6 +65,9 @@ function main() {
     runGit(['checkout', '-b', 'gh-pages'], tmpDir);
     runGit(['config', 'user.name', userName], tmpDir);
     runGit(['config', 'user.email', userEmail], tmpDir);
+    if (extraHeader) {
+      runGit(['config', '--local', 'http.https://github.com/.extraheader', extraHeader], tmpDir);
+    }
     runGit(['add', '-A'], tmpDir);
     runGit(['commit', '-m', 'Deploy GitHub Pages'], tmpDir);
     execFileSync('git', ['push', '--force', originUrl, 'HEAD:refs/heads/gh-pages'], {
