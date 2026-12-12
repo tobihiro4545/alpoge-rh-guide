@@ -8,7 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | 序文 | `ch00-preface.md` | なぜ数学者は素数に惹かれるのか | 公開中（`published`） |
 | 第1章 | `ch01-prime-map-and-error.md` | 素数分布の地図と「誤差」という問い | 執筆中（`writing`・初稿・非公開） |
-| 第2章 | `ch02-zeta-and-euler-product.md` | ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか | 未作成 |
+| 第2章 | `ch02-zeta-and-euler-product.md` | ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか | 執筆中（`writing`・初稿・非公開） |
 | 第3章 | `ch03-holomorphic-and-cauchy.md` | 虚数の次元へ漕ぎ出す——正則関数・コーシーの積分定理・一致の定理 | 未作成 |
 | 第4章 | `ch04-residues-and-argument-principle.md` | 特異点を回り、零点を数える——留数定理・偏角の原理・無限積 | 未作成 |
 | 第5章 | `ch05-continuation-and-functional-equation.md` | 壁の向こうの対称性——ガンマ関数・解析接続・関数等式 | 未作成 |

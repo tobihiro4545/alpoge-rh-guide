@@ -4,7 +4,7 @@
 
 実をいうと、素数を単純に$1$個ずつ数え上げる素数計数関数$\pi(x)$は、素数の「掛け算」の性質と直接かみ合いにくい。そこで本章では視点をわずかにずらし、素数$p$を「$1$」ではなく「$\log p$」という対数の重みで数え、さらに素数冪$p^k$も込めた**チェビシェフの階段関数**$\psi(x)$を主役に据える。すると、掛け算の基本法則である算術の基本定理が$\log n = \sum_{d \mid n}\Lambda(d)$という劇的に美しい等式へ姿を変え、階乗$\log(n!)$や**アーベルの部分和分**と結びついて、素数の個数の真の成長オーダー（$\pi(x) \asymp \frac{x}{\log x}$）と素数逆数和の発散を初等的な解析だけで完全に捉えられるようになる。
 
-そして本章の最後に、初等的な道具がぶつかる限界を確認し、「平均$\psi(x) \sim x$の先に潜む『誤差$\psi(x)-x$』は一体どこまで小さくなるのか」という、<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->のゼータ関数へ乗り出すための決定的な問いを立てる。
+そして本章の最後に、初等的な道具がぶつかる限界を確認し、「平均$\psi(x) \sim x$の先に潜む『誤差$\psi(x)-x$』は一体どこまで小さくなるのか」という、<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->のゼータ関数へ乗り出すための決定的な問いを立てる。
 
 ---
 
@@ -259,7 +259,7 @@ $$
 \mu * \mathbf{1} = \delta_1, \qquad \log = \mathbf{1} * \Lambda
 $$
 
-は、<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->でディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間に、ただの掛け算へと一変します。
+は、<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->でディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間に、ただの掛け算へと一変します。
 
 具体的には、$\zeta(s) = \sum_{n=1}^\infty \mathbf{1}(n) n^{-s}$に対して、$\mu * \mathbf{1} = \delta_1$は逆数公式
 
@@ -762,7 +762,7 @@ $$
 >    ::: margin mn-1-10 | 後の章への伏線 | 素数の逆数和は発散する
 >    たとえば平方数の逆数和$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$は収束しますが、素数の逆数和は$\log\log x$という極めて遅い速度ながらも無限大へ発散します。
 >
->    これは素数が平方数よりずっと密に分布している証拠であり、<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->ではオイラー積を通じてこの発散を$\zeta(s)$の極$s = 1$と直接結びつけます。
+>    これは素数が平方数よりずっと密に分布している証拠であり、<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->ではオイラー積を通じてこの発散を$\zeta(s)$の極$s = 1$と直接結びつけます。
 >    :::
 
 **証明.** 1. $N := \lfloor x \rfloor \ge 2$とおく。<!--ref:prime-map#lem-1-3|補題 {n}.3-->[補題 1.3](#lem-1-3)<!--/ref-->において$\lfloor N/d\rfloor = \frac{N}{d} - \{N/d\}$を用いると、
@@ -921,10 +921,10 @@ $$
    <!--ref:prime-map#prop-1-3|命題 {n}.3-->[命題 1.3](#prop-1-3)<!--/ref-->の部分和分を使うだけで、「もし$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが機械的に導けます（この翻訳は本書の<!--ex:prime-map#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->で実際に体験します）。
 3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
 
-   <!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->で$\Lambda(n)$のディリクレ級数は$-\zeta'(s)/\zeta(s)$になり、<!--ch:explicit-formula-->[第9章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
+   <!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->で$\Lambda(n)$のディリクレ級数は$-\zeta'(s)/\zeta(s)$になり、<!--ch:explicit-formula-->[第9章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
 :::
 
-「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。
+「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。
 
 ---
 
@@ -943,7 +943,7 @@ $$
 
 #### 2. 第1論文の洞察——実数$s \to 1+$の極限で「比例定数$1$」を見抜く（1848年）
 
-サンクトペテルブルクの若きチェビシェフは、まず1848年（1852年にフランス語版が公刊 [`[Che1850]`](../references/bibliography.md#bib-che1850)）の論文において、実数$s > 1$に対する級数$\sum_{n=1}^\infty n^{-s}$の$s \to 1+$での振る舞いを調べ、もし比$\frac{\pi(x)}{x/\log x}$が極限を持つならば、その極限値は$1$以外に（またルジャンドルの調整定数も$1$以外に）あり得ないことを証明した。このとき既に、実軸上のゼータ級数と素数分布の強い結びつきがチェビシェフの頭の中にあった（本書<!--ch:zeta-euler-->[第2章](../outline.md#ch-zeta-euler)<!--/ch-->でその仕組みを直接見る）。
+サンクトペテルブルクの若きチェビシェフは、まず1848年（1852年にフランス語版が公刊 [`[Che1850]`](../references/bibliography.md#bib-che1850)）の論文において、実数$s > 1$に対する級数$\sum_{n=1}^\infty n^{-s}$の$s \to 1+$での振る舞いを調べ、もし比$\frac{\pi(x)}{x/\log x}$が極限を持つならば、その極限値は$1$以外に（またルジャンドルの調整定数も$1$以外に）あり得ないことを証明した。このとき既に、実軸上のゼータ級数と素数分布の強い結びつきがチェビシェフの頭の中にあった（本書<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->でその仕組みを直接見る）。
 
 #### 3. 第2論文の閃き——$n!$の対数分解から$\vartheta(x)$と$\psi(x)$へ（1850年）
 
