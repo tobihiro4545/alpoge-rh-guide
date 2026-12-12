@@ -94,8 +94,8 @@
 | $\int_{y+}^x f(t)\,dA(t)$ | 階段関数$A(x)=\sum_{n\le x}a_n$に対するリーマン・スティルチェス積分 $\sum_{y < n \le x}a_n f(n)$ | アーベルの部分和分・メリン表示で使用 |
 | $f_0(x)$ | 跳びの点における中点正規化 $f_0(x) := \frac{1}{2}(f(x+)+f(x-))$ | $\psi_0, \pi_0, \Pi_0$ に適用 |
 | $\sum'_{n\le x}$ | 端点の項を半分にした和（$x\in\mathbb{N}$ のとき $n=x$ の項に係数 $\frac{1}{2}$ を掛ける） | ペロン公式・明示公式 |
-| $\operatorname{li}(x)$ | 下端$0$の対数積分（$x > 1$では$t=1$の主値） | <!--ch:riemann-1859-->[第10章](./outline.md#ch-riemann-1859)<!--/ch-->（リーマン原論文の$R(x)$）で必要になった際に導入。序文以降は$2$から始まる$\operatorname{Li}(x)$を主用 |
-| $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | $\operatorname{li}(2)\approx 1.04516$ |
+| $\operatorname{li}(x)$ | コーシー主値による対数積分 $\lim_{\varepsilon\to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t}+\int_{1+\varepsilon}^x\frac{dt}{\log t}\bigr)\ (x>1)$ | 序文のスキューズ数（$x \ge 2$での最初の逆転位置）や<!--ch:riemann-1859-->[第10章](./outline.md#ch-riemann-1859)<!--/ch-->のリーマン原論文$R(x)$で使用。数値比較表等では特異点を含まない$\operatorname{Li}(x)$と明確に区別する |
+| $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | $x \ge 2$で滑らかに定義され、$\operatorname{li}(2)\approx 1.04516$ |
 
 ---
 

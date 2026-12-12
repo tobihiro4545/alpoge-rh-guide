@@ -32,7 +32,7 @@ export function InteractivePrimeBarcode() {
           </h4>
           <p className="complex-lab-sub">
             連続する 200 個の整数区間 <MathInline tex={`[${stats.start},\\ ${stats.end}]`} />{' '}
-            をバーコード表示します。青が通常の素数、琥珀が双子素数、斜線枠が区間内の最長合成数ギャップ（素数砂漠）です。
+            をバーコード表示します。青が通常の素数、琥珀が双子素数、強調枠が区間内の最長合成数ギャップ（素数砂漠）です。
           </p>
         </div>
       </div>
@@ -164,7 +164,7 @@ export function InteractivePrimeBarcode() {
               <tr>
                 <td>区間内の素数個数</td>
                 <td className="complex-mono">
-                  {stats.primes.length} 個（期待値 {stats.expectedByLog.toFixed(1)} 個）
+                  {stats.primes.length} 個（対数密度積分 {stats.expectedByLog.toFixed(1)} 個）
                 </td>
               </tr>
               <tr>

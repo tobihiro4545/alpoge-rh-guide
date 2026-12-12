@@ -6,6 +6,10 @@
 }
 
 .chapter-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -73,6 +77,11 @@
 
 .prose-block p {
   margin: 0;
+}
+
+.prose-block a,
+.md-list a {
+  overflow-wrap: anywhere;
 }
 
 /* 本文中の注釈マーカー */

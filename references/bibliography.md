@@ -7,16 +7,16 @@
 <a id="sec-bib-a"></a>
 ## A. 古典数論の原典とリーマン1859年論文
 
-1. <a id="bib-euclid"></a>**`[Euc]`** **ユークリッド**（Euclid）, 『原論』（*Elements*）, 第9巻命題20（紀元前300年頃；標準英訳 Thomas L. Heath, *The Thirteen Books of Euclid's Elements*, Vol. 2, Cambridge University Press, 1908 / Dover 再刊, 1956）.
-   - 任意の有限個の素数に対し、それらの積に $1$ を加えた数を割り切る素数を考えることで新たな素数が存在することを構成的に示した古典的記録。
+1. <a id="bib-euclid"></a>**`[Euc]`** **ユークリッド**（Euclid）, 『原論』（*Elements*）, 第9巻命題20（紀元前300年頃；標準英訳 Thomas L. Heath, *The Thirteen Books of Euclid's Elements*, Vol. 2, Cambridge University Press, 1908 / Dover 再刊, 1956；オンライン対照版 David E. Joyce 編: https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html）.
+   - 原典では、任意に与えられた有限個の素数$A, B, C$に対し、それらで割り切れる最小の数（最小公倍数$\operatorname{lcm}(A, B, C)$、相異なる素数では積$ABC$に等しい）に単位$1$を加えた数を考えることで、元のリストに含まれない新たな素数が存在することを構成的に示している。
 2. <a id="bib-eul1735"></a>**`[Eul1735]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De summis serierum reciprocarum"* (Eneström E41), サンクトペテルブルク帝国科学アカデミー発表（1735年12月5日）；*Commentarii Academiae Scientiarum Petropolitanae* **7** (1740), pp. 123–134（『オイラー全集』 *Leonhardi Euleri Opera Omnia*, Ser. 1, Vol. 14, pp. 73–86 に収録）.
    - $\frac{\sin x}{x}$の零点からの無限乗積展開という大胆な着想によってバーゼル問題$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$（および一般の偶数での特殊値$\zeta(2k)$）を初めて決定した歴史的論文。
 3. <a id="bib-eul1737"></a>**`[Eul1737]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Variae observationes circa series infinitas"* (Eneström E72), サンクトペテルブルク帝国科学アカデミー発表（1737年4月25日）；*Commentarii Academiae Scientiarum Petropolitanae* **9** (1744), pp. 160–188（*Opera Omnia*, Ser. 1, Vol. 14, pp. 217–244 に収録）.
-   - 調和級数・ゼータ級数から素数の倍数を順次篩い落とす計算を通じてオイラー積$\sum_{n=1}^\infty n^{-s} = \prod_{p}(1 - p^{-s})^{-1}$を発見し、$s \to 1$の挙動から素数の逆数和$\sum_p \frac{1}{p}$の発散を導いた解析的整数論の出発点となる論文。
-4. <a id="bib-legendre"></a>**`[Leg1798]`** **アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）, *Essai sur la théorie des nombres*, Paris, Duprat (1798; 第2版 1808).
-   - 素数の個数$\pi(x)$に対する初期の近似式を提案した古典的数論書（第2版では経験的調整定数 $1.08366$ を含む近似式 $\frac{x}{\log x - 1.08366}$ を提示した）。
+   - 調和級数・ゼータ級数から素数の倍数を順次篩い落とす計算を通じてオイラー積$\sum_{n=1}^\infty n^{-s} = \prod_{p}(1 - p^{-s})^{-1}$（実変数では$s > 1$、複素変数では絶対収束域$\operatorname{Re}(s) > 1$で成立）を発見し、$s \to 1+$の挙動から素数の逆数和$\sum_p \frac{1}{p}$の発散を導いた解析的整数論の出発点となる論文。
+4. <a id="bib-legendre"></a>**`[Leg1798]`** **アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）, *Essai sur la théorie des nombres*, Paris, Duprat (初版 1798)；第2版 Paris, Courcier (1808).
+   - 素数の個数$\pi(x)$に対する初期の経験的近似式を提案した古典的数論書。1798年の初版では一般形$\frac{x}{A\log x + B}$を提案し、1808年の第2版（p. 394）で初めて具体的な経験定数$1.08366$を導入して$\frac{x}{\log x - 1.08366}$という近似式を提示した。
 5. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
-   - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauss Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447 に収録。素数表を用いて$1000$区間ごとの素数個数を手計算で集計した経験、素数密度が約 $1/\log x$ に従うという発見と積分 $\int \frac{dx}{\log x}$ による近似、ならびにルジャンドルの定数に対する考察を直接記した一次資料。
+   - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から対数表・素数表を用いて$1000$区間ごとの素数個数を$300$万まで集計した経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料。
 6. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
    - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
 7. <a id="bib-che1852"></a>**`[Che1852]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Mémoire sur les nombres premiers"*, サンクトペテルブルク帝国科学アカデミー提出（1850年）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 366–390.
@@ -35,7 +35,13 @@
 13. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
     - アダマールと独立に素数定理を証明した原論文。
 14. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
-    - 差$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文。
+    - 主値積分$\operatorname{li}(x) = \lim_{\varepsilon \to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t} + \int_{1+\varepsilon}^x \frac{dt}{\log t}\bigr)$に対して$\pi(x) - \operatorname{li}(x) = \Omega_{\pm}\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$（$x \to \infty$）を示し、差$\pi(x) - \operatorname{li}(x)$および定数$\operatorname{li}(2)$だけ異なる$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文（最初の逆転位置の具体的な数値上界は与えていない）。
+15. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
+    - 素数分布の揺らぎに関する発見的な確率模型（$n \ge 3$の各整数が独立に確率$1/\log n$で選ばれるベルヌーイ試行）を導入し、素数間隔や誤差の確率論的予想を論じた論文。
+16. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
+    - リーマンゼータ関数の低位零点の厳密計算とLehmanの方法の改良により、主値積分$\operatorname{li}(x)$に対して$e^{727.9513\dots} \approx 1.397 \times 10^{316}$付近に$\pi(x) - \operatorname{li}(x) > 0$となる領域が存在すること（$x \ge 2$で初めて$\pi(x) > \operatorname{li}(x)$となるスキューズ数の無条件上界）を証明した原論文。
+17. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
+    - チェビシェフ関数$\psi(x)$の誤差評価に対する解析的手法により、$2 \le x \le 10^{19}$のすべての実数$x$において厳密に$\pi(x) < \operatorname{li}(x)$が成り立つことを無条件に検証した原論文。
 
 ---
 
@@ -65,36 +71,40 @@
 ## C. レヴェント・アルポゲによる2026年の証明資料と検証状況
 
 > [!IMPORTANT] 検証区分に関する注記
-> 以下の資料群については、**形式証明チェッカーによる検証（Lean カーネル・独立チェッカー）**、**数学者による環境・命題確認**、**公式声明**、および**人間向けの数学的解読・査読の進行状況**を厳密に区別して扱う。
+> 以下の資料群については、①**形式証明の公開**、②**Lean 4 カーネルによる機械検証**、③**独立した証明チェッカーによる検証**、④**人間が読める形への書き直しと数学的検証**、⑤**学術誌での論文査読**、⑥**クレイ数学研究所（CMI）によるミレニアム懸賞問題の正式認定**の6段階を厳密に区別して扱う。また、証明対象はリーマンゼータ関数$\zeta(s)$のリーマン予想（RH）およびディリクレ$L$関数$L(s,\chi)$に対する一般化リーマン予想（GRH）であり、あらゆる一般の$L$関数に対するGRHではない。
 
 ### C-1. 一次発表・アルポゲ本人の資料
 
 1. <a id="bib-alp26"></a>**`[Alp26]`** **レヴェント・アルポゲ**（Levent Alpöge, Anthropic）, 発表日: **2026年11月20日**
    - 概説ノート: `remark.pdf`（`alpo.ge` にて公開）
    - 形式証明アーカイブ: `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）
-   - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万〜1,740万行超、175,000以上のファイル/モジュールと報告されている。
+   - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計で約1,740万行、175,000以上のファイル/モジュール）と報告されている。
    - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は第V部の該当章執筆時に一次資料を精査するまで**要確認**）。
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
 1. <a id="bib-riemirror"></a>**`[RieMirror]`** **コミュニティミラー**: `Tomodovodoo/Riemann`（GitHub）
    - 元アーカイブの Lean 4 ソースツリー（約1,740万行・175,000超モジュール）のミラー。
-2. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
+2. <a id="bib-leancomm26"></a>**`[LeanComm26]`** **Lean コミュニティ検証・整理リポジトリ**: https://github.com/leanprover-community/riemann-hypothesis
+   - Lean コミュニティにより公開された検証・整理用リポジトリ。
+3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
-3. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開）
+4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開）
    - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
 
 ### C-3. 独立した計算機検証・公式声明
 
-1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog）
+1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/）
    - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証。
+3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明**（https://www.claymath.org/news/millennium-prize-problems-update/）
+   - 2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と、人間の数学者による深い数学的理解、査読付き学術誌への出版、および所定の検証期間を経た広範な数学界の受容とは明確に区別されることを表明。現時点でミレニアム懸賞問題の正式な解決認定および賞金授与は行われていない。
 
-### C-4. 人間向け解説・構造監査・学術分析（進行中）
+### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
-1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**
-   - 独立した Lean 検証に加え、人間可読な解説ノート・作業ドラフト（*"The Alpöge–Claude proof of the hypothesis explained for the Riemann zeta function"* 等）を公開・更新中。
+1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**（解説資料ポータル: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/）
+   - 独立した Lean 検証に加え、人間が読める形への書き直し・解説ノート・作業ドラフト（*"The Alpöge–Claude proof of the hypothesis explained for the Riemann zeta function"* 等）を公開・更新中。
 2. <a id="bib-ask26"></a>**`[Ask26]`** **Leonidas Askianakis（Stanford University）**, *"Recombining earlier mathematics in an AI-assisted proof: The Alpöge–Claude Lean proof of the Riemann hypothesis"*, **arXiv:2612.00887**（2026年12月1日公開）
    - 形式証明の主要ステップを逆向きに辿って58個の鍵ステップを監査した論文。Behrend の1946年の球面構成の算術的変奏による岩澤塔（Iwasawa tower）の選択など、既存手法の再結合構造を分析。一方で人間の数学的理解・総合的な査読整理は継続課題であることも指摘。
 3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: `ArtificialZeng/riemann-hypothesis-auditing`（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
@@ -103,4 +113,4 @@
 
 ## 本書における細部精査の立場について
 
-本一覧に記録した2026年の証明関連資料については、現時点では公開日・検証区分・大まかな証明戦略の把握に留めており、`remark.pdf`、`lsernau/grh-lean`、解説ドラフトおよび形式証明コードの細部解読は、第V部の各章を執筆する段階で一次資料を直接精査した上で本文へ反映する。
+本一覧に記録した2026年の証明関連資料については、現時点では公開日・検証区分・公開資料で報告されている大まかな証明戦略の把握に留めており、`remark.pdf`、`lsernau/grh-lean`、解説ドラフトおよび形式証明コードの細部解読は、第V部の各章を執筆する段階で一次資料を直接精査した上で本文へ反映する。

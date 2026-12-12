@@ -410,8 +410,14 @@ export function InteractivePrimeStaircase() {
       </div>
 
       <p className="complex-lab-disclaimer">
-        ※ 数値計算は直感を得るための実験であり、証明ではありません（巨大な <MathInline tex="x" />{' '}
-        ではリトルウッドの定理により <MathInline tex="\operatorname{Li}(x) < \pi(x)" /> となる点も存在します）。
+        ※ 数値計算は直感を得るための実験であり、証明ではありません（本図のオフセット付き{' '}
+        <MathInline tex="\operatorname{Li}(x)" /> は小さな <MathInline tex="x \in [2, 7]" /> で{' '}
+        <MathInline tex="\operatorname{Li}(x) < \pi(x)" /> となったのち{' '}
+        <MathInline tex="x \ge 8" /> の表示範囲では常に <MathInline tex="\operatorname{Li}(x) > \pi(x)" />{' '}
+        となりますが、はるか巨大な <MathInline tex="x" /> ではリトルウッドの定理により{' '}
+        <MathInline tex="\operatorname{Li}(x) < \pi(x)" />、さらに主値積分{' '}
+        <MathInline tex="\operatorname{li}(x)" /> でも <MathInline tex="\operatorname{li}(x) < \pi(x)" />{' '}
+        となる場所が無限回現れます）。
       </p>
     </div>
   );
