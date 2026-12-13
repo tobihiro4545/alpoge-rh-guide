@@ -241,18 +241,26 @@
   margin: 12px 0;
 }
 
-/* ディスプレイ数式（上下余白・横スクロール・右端式番号） */
+/* ディスプレイ数式（上下余白・折返し/適応縮小・右端式番号） */
 .math-display-row {
   margin: 1.4rem 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
+  gap: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.math-display-row.has-eq-number {
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
 }
 
 .math-display-scroll {
-  overflow-x: auto;
-  overflow-y: hidden;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
   padding: 6px 2px;
   text-align: center;
 }

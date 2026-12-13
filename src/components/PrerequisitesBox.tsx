@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
 import { inlineTokensToPlainText } from '../utils/markdownParser';
-import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
+import { isPublicStatus } from '../utils/pageStatus';
 import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
 
 interface PrerequisitesBoxProps {
@@ -69,7 +69,7 @@ export function PrerequisitesBox({
                     <button
                       type="button"
                       className="prereq-source-link"
-                      aria-label={`${sourceLabel}（${getPageStatusMeta(targetPage.status).label}）へ移動`}
+                      aria-label={`${sourceLabel}へ移動`}
                       onClick={() =>
                         onNavigateSource({
                           pageId: targetPage.id,

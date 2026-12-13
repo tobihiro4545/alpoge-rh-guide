@@ -31,6 +31,7 @@ export type MarkdownBlock =
       id: string;
       kind: 'definition' | 'lemma' | 'theorem' | 'proposition' | 'corollary';
       title: string;
+      titleTokens: InlineToken[];
       marginAnchorId?: string;
       marginAnchorIds?: string[];
       blocks: MarkdownBlock[];
@@ -41,23 +42,31 @@ export type MarkdownBlock =
       id?: string;
       variant: 'tip' | 'info' | 'important' | 'note' | 'warning';
       title: string;
+      titleTokens: InlineToken[];
       isHistoricalColumn?: boolean;
       marginAnchorId?: string;
       marginAnchorIds?: string[];
       blocks: MarkdownBlock[];
     }
-  | { type: 'details'; id?: string; summary: string; blocks: MarkdownBlock[] }
+  | {
+      type: 'details';
+      id?: string;
+      summary: string;
+      summaryTokens: InlineToken[];
+      blocks: MarkdownBlock[];
+    }
   | {
       type: 'figureWidget';
       id: string;
       figureId: string;
       title: string;
+      titleTokens: InlineToken[];
       captionTokens: InlineToken[];
     }
   | { type: 'svgFigure'; figureKey: 'ch00-log-integral'; alt: string }
   | { type: 'blockquote'; blocks: MarkdownBlock[] }
   | { type: 'table'; id?: string; headers: InlineToken[][]; rows: InlineToken[][][] }
-  | { type: 'list'; ordered: boolean; items: ListItemAst[] }
+  | { type: 'list'; ordered: boolean; start?: number; items: ListItemAst[] }
   | { type: 'codeBlock'; lang: string; code: string }
   | { type: 'dagMap'; nodes: DagNode[] }
   | { type: 'prereqBlock'; id: string; sectionId?: string; items: PrerequisiteItem[] }
@@ -140,7 +149,16 @@ function findAllMarginIdsInBlocks(blocks: MarkdownBlock[]): string[] {
           if (item.marginAnchorId) seen.add(item.marginAnchorId);
           collect(item.blocks);
         }
-      } else if (b.type === 'mathCard' || b.type === 'callout' || b.type === 'proof' || b.type === 'details' || b.type === 'blockquote') {
+      } else if (b.type === 'figureWidget') {
+        for (const id of extractMarginIds(b.titleTokens)) seen.add(id);
+        for (const id of extractMarginIds(b.captionTokens)) seen.add(id);
+      } else if (b.type === 'mathCard' || b.type === 'callout') {
+        for (const id of extractMarginIds(b.titleTokens)) seen.add(id);
+        collect(b.blocks);
+      } else if (b.type === 'details') {
+        for (const id of extractMarginIds(b.summaryTokens)) seen.add(id);
+        collect(b.blocks);
+      } else if (b.type === 'proof' || b.type === 'blockquote') {
         collect(b.blocks);
       }
     }
@@ -403,8 +421,8 @@ function parseBlockquote(bqLines: string[], pendingAnchor?: string): MarkdownBlo
   const first = (bqLines[0] ?? '').trim();
 
   // 定理・定義・補題・命題・系カード判定
-  const cardHeaderMatch = first.match(
-    /^\*\*(定義|補題|定理|命題|系)\s*([0-9]+(?:\.[0-9]+)?(?:（[^）]+）)?)\*\*\s*$/
+  const cardHeaderMatch = stripSyncComments(first).match(
+    /^\*\*(定義|補題|定理|命題|系)\s*([0-9A-Z]+(?:\.[0-9]+)?(?:（.+）)?)\*\*\s*$/
   );
   if (cardHeaderMatch) {
     const kindMap = {
@@ -415,14 +433,19 @@ function parseBlockquote(bqLines: string[], pendingAnchor?: string): MarkdownBlo
       系: 'corollary'
     } as const;
     const labelWord = cardHeaderMatch[1] as keyof typeof kindMap;
-    const title = `${cardHeaderMatch[1]} ${cardHeaderMatch[2]}`;
+    const rawTitle = `${cardHeaderMatch[1]} ${cardHeaderMatch[2]}`;
+    const titleTokens = parseInlineTokens(rawTitle);
+    const title = inlineTokensToPlainText(titleTokens);
     const inner = parseMarkdownBlocks(bqLines.slice(1).join('\n'));
-    const marginAnchorIds = findAllMarginIdsInBlocks(inner);
+    const marginAnchorIds = Array.from(
+      new Set([...extractMarginIds(titleTokens), ...findAllMarginIdsInBlocks(inner)])
+    );
     return {
       type: 'mathCard',
       id: pendingAnchor ?? `card-${title}`,
       kind: kindMap[labelWord],
       title,
+      titleTokens,
       marginAnchorId: marginAnchorIds[0],
       marginAnchorIds,
       blocks: inner
@@ -441,13 +464,21 @@ function parseBlockquote(bqLines: string[], pendingAnchor?: string): MarkdownBlo
           : tag === 'tip'
             ? 'tip'
             : 'note';
-    const title = alertMatch[2].trim() || alertMatch[1].toUpperCase();
+    const rawTitle = alertMatch[2].trim() || alertMatch[1].toUpperCase();
+    const titleTokens = parseInlineTokens(rawTitle);
+    const title = inlineTokensToPlainText(titleTokens);
     const inner = parseMarkdownBlocks(bqLines.slice(1).join('\n'));
+    const marginAnchorIds = Array.from(
+      new Set([...extractMarginIds(titleTokens), ...findAllMarginIdsInBlocks(inner)])
+    );
     return {
       type: 'callout',
       id: pendingAnchor,
       variant,
       title,
+      titleTokens,
+      marginAnchorId: marginAnchorIds[0],
+      marginAnchorIds,
       blocks: inner
     };
   }
@@ -626,6 +657,7 @@ export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
       if (b.type === 'paragraph' || b.type === 'heading') {
         registerRefIds(extractMarginIds(b.tokens));
       } else if (b.type === 'figureWidget') {
+        registerRefIds(extractMarginIds(b.titleTokens));
         registerRefIds(extractMarginIds(b.captionTokens));
       } else if (b.type === 'table') {
         for (const h of b.headers) registerRefIds(extractMarginIds(h));
@@ -634,13 +666,13 @@ export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
         }
       } else if (b.type === 'list') {
         for (const item of b.items) scanPass1(item.blocks);
-      } else if (
-        b.type === 'mathCard' ||
-        b.type === 'callout' ||
-        b.type === 'proof' ||
-        b.type === 'details' ||
-        b.type === 'blockquote'
-      ) {
+      } else if (b.type === 'mathCard' || b.type === 'callout') {
+        registerRefIds(extractMarginIds(b.titleTokens));
+        scanPass1(b.blocks);
+      } else if (b.type === 'details') {
+        registerRefIds(extractMarginIds(b.summaryTokens));
+        scanPass1(b.blocks);
+      } else if (b.type === 'proof' || b.type === 'blockquote') {
         scanPass1(b.blocks);
       }
     }
@@ -695,6 +727,7 @@ export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
       if (b.type === 'paragraph' || b.type === 'heading') {
         pushNoteSlots(extractMarginIds(b.tokens));
       } else if (b.type === 'figureWidget') {
+        pushNoteSlots(extractMarginIds(b.titleTokens));
         pushNoteSlots(extractMarginIds(b.captionTokens));
       } else if (b.type === 'table') {
         for (const h of b.headers) pushNoteSlots(extractMarginIds(h));
@@ -703,13 +736,13 @@ export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
         }
       } else if (b.type === 'list') {
         for (const item of b.items) scanPass2(item.blocks);
-      } else if (
-        b.type === 'mathCard' ||
-        b.type === 'callout' ||
-        b.type === 'proof' ||
-        b.type === 'details' ||
-        b.type === 'blockquote'
-      ) {
+      } else if (b.type === 'mathCard' || b.type === 'callout') {
+        pushNoteSlots(extractMarginIds(b.titleTokens));
+        scanPass2(b.blocks);
+      } else if (b.type === 'details') {
+        pushNoteSlots(extractMarginIds(b.summaryTokens));
+        scanPass2(b.blocks);
+      } else if (b.type === 'proof' || b.type === 'blockquote') {
         scanPass2(b.blocks);
       }
     }
@@ -718,6 +751,199 @@ export function extractPageMarginData(blockGroups: MarkdownBlock[][]): {
   for (const grp of blockGroups) scanPass2(grp);
 
   return { marginNotesById, marginSlots };
+}
+
+const QED_REGEX = /\\(?:blacksquare|qed)\b/;
+
+function lineEndsWithQED(line: string): boolean {
+  return /\$(?:[^$]*\\(?:blacksquare|qed)\b[^$]*)\$\*{0,2}\s*$/.test(line.trim());
+}
+
+function isProofStartParagraph(blk: MarkdownBlock): boolean {
+  return (
+    blk.type === 'paragraph' &&
+    blk.tokens[0]?.type === 'strong' &&
+    blk.tokens[0].children[0]?.type === 'text' &&
+    /^証明[.:：]?$/.test(blk.tokens[0].children[0].value.trim())
+  );
+}
+
+function isProofHardBoundary(blk: MarkdownBlock): boolean {
+  if (
+    blk.type === 'mathCard' ||
+    blk.type === 'hr' ||
+    blk.type === 'prereqBlock' ||
+    blk.type === 'figureWidget' ||
+    blk.type === 'svgFigure' ||
+    blk.type === 'callout' ||
+    blk.type === 'dagMap'
+  ) {
+    return true;
+  }
+  if (blk.type === 'heading' && blk.level <= 3) {
+    return true;
+  }
+  return isProofStartParagraph(blk);
+}
+
+function tokensHaveQED(tokens: InlineToken[]): boolean {
+  for (const tok of tokens) {
+    if (tok.type === 'math' && QED_REGEX.test(tok.tex)) {
+      return true;
+    }
+    if (
+      (tok.type === 'strong' || tok.type === 'em' || tok.type === 'link') &&
+      tokensHaveQED(tok.children)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function blockListHasQED(blocks: MarkdownBlock[]): boolean {
+  for (const b of blocks) {
+    if (b.type === 'paragraph' && tokensHaveQED(b.tokens)) return true;
+    if (b.type === 'mathDisplay' && QED_REGEX.test(b.tex)) return true;
+    if (b.type === 'list') {
+      for (const item of b.items) {
+        if (blockListHasQED(item.blocks)) return true;
+      }
+    }
+    if (b.type === 'blockquote' && blockListHasQED(b.blocks)) return true;
+  }
+  return false;
+}
+
+function stripQEDFromTex(tex: string): string {
+  return tex
+    .replace(/(?:\\(?:q?quad|,|;|:|!|enspace|thinspace)\s*)*\\(?:blacksquare|qed)\b\s*/g, '')
+    .trim();
+}
+
+function stripQEDFromTokens(tokens: InlineToken[]): { tokens: InlineToken[]; found: boolean } {
+  let found = false;
+  const out: InlineToken[] = [];
+  for (const tok of tokens) {
+    if (tok.type === 'math' && QED_REGEX.test(tok.tex)) {
+      found = true;
+      const cleanedTex = stripQEDFromTex(tok.tex);
+      if (cleanedTex) {
+        out.push({ type: 'math', tex: cleanedTex });
+      }
+      continue;
+    }
+    if (tok.type === 'strong' || tok.type === 'em') {
+      const res = stripQEDFromTokens(tok.children);
+      if (res.found) {
+        found = true;
+        if (res.tokens.length > 0) {
+          out.push({ ...tok, children: res.tokens });
+        }
+        continue;
+      }
+    }
+    out.push(tok);
+  }
+  if (found && out.length > 0) {
+    const last = out[out.length - 1];
+    if (last.type === 'text') {
+      const trimmedVal = last.value.replace(/\s+$/, '');
+      if (trimmedVal) {
+        out[out.length - 1] = { type: 'text', value: trimmedVal };
+      } else {
+        out.pop();
+      }
+    }
+  }
+  return { tokens: out, found };
+}
+
+function stripQEDFromBlocks(blocks: MarkdownBlock[]): {
+  blocks: MarkdownBlock[];
+  found: boolean;
+  trailingBlocks: MarkdownBlock[];
+} {
+  const kept: MarkdownBlock[] = [];
+  for (let k = 0; k < blocks.length; k += 1) {
+    const res = stripQEDFromBlock(blocks[k]);
+    if (res.block) {
+      kept.push(res.block);
+    }
+    if (res.found) {
+      return {
+        blocks: kept,
+        found: true,
+        trailingBlocks: [...res.trailingBlocks, ...blocks.slice(k + 1)]
+      };
+    }
+  }
+  return { blocks: kept, found: false, trailingBlocks: [] };
+}
+
+function stripQEDFromBlock(blk: MarkdownBlock): {
+  block: MarkdownBlock | null;
+  found: boolean;
+  trailingBlocks: MarkdownBlock[];
+} {
+  if (blk.type === 'paragraph') {
+    const res = stripQEDFromTokens(blk.tokens);
+    if (!res.found) return { block: blk, found: false, trailingBlocks: [] };
+    if (res.tokens.length === 0) return { block: null, found: true, trailingBlocks: [] };
+    return { block: { ...blk, tokens: res.tokens }, found: true, trailingBlocks: [] };
+  }
+
+  if (blk.type === 'mathDisplay') {
+    if (!QED_REGEX.test(blk.tex)) return { block: blk, found: false, trailingBlocks: [] };
+    const cleanedTex = stripQEDFromTex(blk.tex);
+    if (!cleanedTex) return { block: null, found: true, trailingBlocks: [] };
+    return { block: { ...blk, tex: cleanedTex }, found: true, trailingBlocks: [] };
+  }
+
+  if (blk.type === 'list') {
+    const keptItems: ListItemAst[] = [];
+    for (let j = 0; j < blk.items.length; j += 1) {
+      const item = blk.items[j];
+      const res = stripQEDFromBlocks(item.blocks);
+      if (res.found) {
+        if (res.blocks.length > 0) {
+          keptItems.push({
+            ...item,
+            marginAnchorId: findFirstMarginIdInBlocks(res.blocks),
+            blocks: res.blocks
+          });
+        }
+        const trailing: MarkdownBlock[] = [...res.trailingBlocks];
+        const remainingItems = blk.items.slice(j + 1);
+        if (remainingItems.length > 0) {
+          trailing.push({
+            ...blk,
+            start: blk.ordered ? (blk.start ?? 1) + j + 1 : undefined,
+            items: remainingItems
+          });
+        }
+        return {
+          block: keptItems.length > 0 ? { ...blk, items: keptItems } : null,
+          found: true,
+          trailingBlocks: trailing
+        };
+      }
+      keptItems.push(item);
+    }
+    return { block: blk, found: false, trailingBlocks: [] };
+  }
+
+  if (blk.type === 'blockquote') {
+    const res = stripQEDFromBlocks(blk.blocks);
+    if (!res.found) return { block: blk, found: false, trailingBlocks: [] };
+    return {
+      block: res.blocks.length > 0 ? { ...blk, blocks: res.blocks } : null,
+      found: true,
+      trailingBlocks: res.trailingBlocks
+    };
+  }
+
+  return { block: blk, found: false, trailingBlocks: [] };
 }
 
 export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): MarkdownBlock[] {
@@ -863,19 +1089,28 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
       if (kind === 'figure') {
         const spaceIdx = rest.indexOf(' ');
         const figureId = spaceIdx === -1 ? rest : rest.slice(0, spaceIdx);
-        const title = spaceIdx === -1 ? rest : rest.slice(spaceIdx + 1).trim();
+        const rawTitle = spaceIdx === -1 ? rest : rest.slice(spaceIdx + 1).trim();
+        const titleTokens = parseInlineTokens(rawTitle);
+        const captionRaw = innerLines
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .join(' ');
         rawBlocks.push({
           type: 'figureWidget',
           id: anchorId ?? figureId,
           figureId,
-          title,
-          captionTokens: parseInlineTokens(innerLines.join(' ').trim())
+          title: inlineTokensToPlainText(titleTokens),
+          titleTokens,
+          captionTokens: parseInlineTokens(captionRaw)
         });
       } else if (kind === 'details') {
+        const rawSummary = rest || '詳細を表示';
+        const summaryTokens = parseInlineTokens(rawSummary);
         rawBlocks.push({
           type: 'details',
           id: anchorId,
-          summary: rest || '詳細を表示',
+          summary: inlineTokensToPlainText(summaryTokens),
+          summaryTokens,
           blocks: parseMarkdownBlocks(innerLines.join('\n'))
         });
       } else if (kind === 'prereq') {
@@ -911,14 +1146,19 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
           blocks: parseMarkdownBlocks(innerLines.join('\n'))
         });
       } else {
+        const titleTokens = rest ? parseInlineTokens(rest) : [];
+        const title = inlineTokensToPlainText(titleTokens);
         const inner = parseMarkdownBlocks(innerLines.join('\n'));
-        const marginAnchorIds = findAllMarginIdsInBlocks(inner);
+        const marginAnchorIds = Array.from(
+          new Set([...extractMarginIds(titleTokens), ...findAllMarginIdsInBlocks(inner)])
+        );
         rawBlocks.push({
           type: 'callout',
           id: anchorId,
           variant: kind,
-          title: rest,
-          isHistoricalColumn: rest.includes('章末余白コラム'),
+          title,
+          titleTokens,
+          isHistoricalColumn: title.includes('章末余白コラム'),
           marginAnchorId: marginAnchorIds[0],
           marginAnchorIds,
           blocks: inner
@@ -984,13 +1224,13 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
       continue;
     }
 
-    // Ordered or Unordered List (supporting multi-line & indented $$ blocks)
+    // Ordered or Unordered List (supporting multi-line, loose items & indented $$ blocks)
     const olStart = line.match(/^(\s*)(\d+)\.\s+(.*)$/);
     const ulStart = line.match(/^(\s*)(-|\*)\s+(.*)$/);
     if (olStart || ulStart) {
       const baseIndent = (olStart ? olStart[1] : ulStart![1]).length;
       const ordered = Boolean(olStart);
-      const markerWidth = olStart ? olStart[2].length + 2 : 2;
+      const startNum = olStart ? Number(olStart[2]) : undefined;
       const items: ListItemAst[] = [];
 
       while (i < lines.length) {
@@ -1003,7 +1243,11 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
           break;
         }
 
+        const itemMarkerWidth = ordered ? matchSame[2].length + 2 : 2;
         const itemLines: string[] = [matchSame[3]];
+        let hasIndentedOrBlank = false;
+        let inMathBlock = false;
+        let containerDepth = 0;
         i += 1;
 
         while (i < lines.length) {
@@ -1011,7 +1255,7 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
           const nextTrimmed = nextLine.trim();
 
           if (!nextTrimmed) {
-            // Check whether list item continues after blank line with indented content or next same-level item
+            // Check whether list item continues after blank line with indented content
             let lookAhead = i + 1;
             while (lookAhead < lines.length && !lines[lookAhead].trim()) {
               lookAhead += 1;
@@ -1020,11 +1264,30 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
             const laLine = lines[lookAhead];
             const laIndent = laLine.length - laLine.trimStart().length;
             if (laIndent >= baseIndent + 2) {
+              hasIndentedOrBlank = true;
               itemLines.push('');
               i += 1;
               continue;
             }
             break;
+          }
+
+          const nextIndent = nextLine.length - nextLine.trimStart().length;
+
+          if ((inMathBlock || containerDepth > 0) && nextIndent >= baseIndent + 2) {
+            const cut = Math.min(nextIndent, baseIndent + itemMarkerWidth);
+            const dedented = nextLine.slice(cut);
+            const dt = dedented.trim();
+            if (dt === '$$') {
+              inMathBlock = !inMathBlock;
+            } else if (/^:::\s*(tip|info|details|figure|margin|prereq)\b/.test(dt)) {
+              containerDepth += 1;
+            } else if (dt === ':::' && containerDepth > 0) {
+              containerDepth -= 1;
+            }
+            itemLines.push(dedented);
+            i += 1;
+            continue;
           }
 
           const nextSame = ordered
@@ -1034,21 +1297,36 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
             break;
           }
 
-          const nextIndent = nextLine.length - nextLine.trimStart().length;
           if (nextIndent >= baseIndent + 2) {
-            const cut = Math.min(nextIndent, baseIndent + markerWidth);
-            itemLines.push(nextLine.slice(cut));
+            hasIndentedOrBlank = true;
+            const cut = Math.min(nextIndent, baseIndent + itemMarkerWidth);
+            const dedented = nextLine.slice(cut);
+            const dt = dedented.trim();
+            if (dt === '$$') {
+              inMathBlock = !inMathBlock;
+            } else if (/^:::\s*(tip|info|details|figure|margin|prereq)\b/.test(dt)) {
+              containerDepth += 1;
+            } else if (dt === ':::' && containerDepth > 0) {
+              containerDepth -= 1;
+            }
+            itemLines.push(dedented);
             i += 1;
             continue;
           }
 
-          // Tight line wrap within same item if not another block starter
-          if (!isBlockStarter(nextLine)) {
-            itemLines.push(nextTrimmed);
-            i += 1;
-            continue;
+          const prevLine = itemLines[itemLines.length - 1] ?? '';
+          if (
+            nextIndent < baseIndent ||
+            hasIndentedOrBlank ||
+            lineEndsWithQED(prevLine) ||
+            isBlockStarter(nextLine)
+          ) {
+            break;
           }
-          break;
+
+          // Tight line wrap within same item
+          itemLines.push(nextTrimmed);
+          i += 1;
         }
 
         const itemBlocks = parseMarkdownBlocks(itemLines.join('\n'));
@@ -1056,10 +1334,38 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
           marginAnchorId: findFirstMarginIdInBlocks(itemBlocks),
           blocks: itemBlocks
         });
+
+        if (blockListHasQED(itemBlocks)) {
+          break;
+        }
+
+        // Loose list: skip blank line(s) when followed by another item of the same list at baseIndent
+        if (i < lines.length && !lines[i].trim()) {
+          let lookAhead = i + 1;
+          while (lookAhead < lines.length && !lines[lookAhead].trim()) {
+            lookAhead += 1;
+          }
+          if (lookAhead < lines.length) {
+            const laLine = lines[lookAhead];
+            const laSame = ordered
+              ? laLine.match(/^(\s*)(\d+)\.\s+(.*)$/)
+              : laLine.match(/^(\s*)(-|\*)\s+(.*)$/);
+            if (laSame && laSame[1].length === baseIndent) {
+              i = lookAhead;
+              continue;
+            }
+          }
+          break;
+        }
       }
 
       pendingAnchor = undefined;
-      rawBlocks.push({ type: 'list', ordered, items });
+      rawBlocks.push({
+        type: 'list',
+        ordered,
+        ...(ordered && startNum !== undefined && startNum !== 1 ? { start: startNum } : {}),
+        items
+      });
       continue;
     }
 
@@ -1069,13 +1375,15 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     );
     const paraLines: string[] = [trimmed];
     i += 1;
-    if (!isStandaloneBoldHeading) {
+    if (!isStandaloneBoldHeading && !lineEndsWithQED(trimmed)) {
       while (i < lines.length) {
         const next = lines[i];
         if (!next.trim() || isBlockStarter(next)) break;
         if (trimmed.includes('|') && isTableSeparatorLine(next)) break;
-        paraLines.push(next.trim());
+        const nextTrimmed = next.trim();
+        paraLines.push(nextTrimmed);
         i += 1;
+        if (lineEndsWithQED(nextTrimmed)) break;
       }
     }
 
@@ -1100,48 +1408,48 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
 
   while (idx < rawBlocks.length) {
     const blk = rawBlocks[idx];
-    if (
-      blk.type === 'paragraph' &&
-      blk.tokens[0]?.type === 'strong' &&
-      blk.tokens[0].children[0]?.type === 'text' &&
-      /^証明\.?$/.test(blk.tokens[0].children[0].value.trim())
-    ) {
+    if (isProofStartParagraph(blk)) {
       proofCounter += 1;
       const proofBlocks: MarkdownBlock[] = [];
+      const afterProofBlocks: MarkdownBlock[] = [];
       let endIdx = idx;
 
       while (endIdx < rawBlocks.length) {
         let cur = rawBlocks[endIdx];
+        if (endIdx > idx && isProofHardBoundary(cur)) {
+          break;
+        }
+
         if (endIdx === idx && cur.type === 'paragraph') {
           // 先頭の **証明.** と直後の空白を除去
           const restTokens = cur.tokens.slice(1);
           if (restTokens[0]?.type === 'text') {
-            restTokens[0] = {
-              type: 'text',
-              value: restTokens[0].value.replace(/^\s+/, '')
-            };
+            const stripped = restTokens[0].value.replace(/^\s+/, '');
+            if (stripped) {
+              restTokens[0] = { type: 'text', value: stripped };
+            } else {
+              restTokens.shift();
+            }
           }
           cur = { ...cur, tokens: restTokens };
         }
 
-        const hasQED =
-          cur.type === 'paragraph' &&
-          cur.tokens.some(
-            (t) => t.type === 'math' && /\\blacksquare/.test(t.tex)
-          );
-
-        if (cur.type === 'paragraph' && hasQED) {
-          const cleanedTokens = cur.tokens.filter(
-            (t) => !(t.type === 'math' && t.tex.trim() === '\\blacksquare')
-          );
-          if (cleanedTokens.length > 0) {
-            proofBlocks.push({ ...cur, tokens: cleanedTokens });
+        const qedRes = stripQEDFromBlock(cur);
+        if (qedRes.found) {
+          if (
+            qedRes.block &&
+            (qedRes.block.type !== 'paragraph' || qedRes.block.tokens.length > 0)
+          ) {
+            proofBlocks.push(qedRes.block);
           }
+          afterProofBlocks.push(...qedRes.trailingBlocks);
           endIdx += 1;
           break;
         }
 
-        proofBlocks.push(cur);
+        if (cur.type !== 'paragraph' || cur.tokens.length > 0) {
+          proofBlocks.push(cur);
+        }
         endIdx += 1;
       }
 
@@ -1150,6 +1458,9 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         id: `proof-auto-${proofCounter}`,
         blocks: proofBlocks
       });
+      for (const trailing of afterProofBlocks) {
+        finalBlocks.push(trailing);
+      }
       idx = endIdx;
       continue;
     }

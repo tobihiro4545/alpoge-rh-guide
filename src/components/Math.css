@@ -1,0 +1,291 @@
+/* ==========================================================================
+   KaTeX レスポンシブ折返し・段別展開・適応縮小スタイル
+   ========================================================================== */
+
+/* インライン数式：自然な .base 単位の折返しと必要時の適応縮小 */
+.math-inline-wrap {
+  display: inline;
+  white-space: normal;
+  max-width: 100%;
+  --math-scale: 1;
+}
+
+.math-inline-wrap .katex {
+  font-size: calc(1.07em * var(--math-scale, 1));
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.math-inline-wrap .katex-html {
+  white-space: normal;
+}
+
+/* KaTeX の .base は最小の原子単位として内部での分断を防ぎつつ、.base 間の折返しを許可 */
+.math-inline-wrap .katex .base,
+.math-display-scroll .katex .base {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 注釈・前提知識カード内の独立数式ラッパー（renderCompactBlocks 経由の MathInline） */
+.prereq-formula-wrap {
+  overflow-x: visible;
+  overflow-y: visible;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.prereq-formula-wrap > .math-inline-wrap {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.prereq-formula-wrap > .math-inline-wrap .katex {
+  line-height: 1.55;
+}
+
+.prereq-formula-wrap > .math-inline-wrap .katex-html > .base {
+  padding-block: 0.12em;
+}
+
+/* ディスプレイ数式：.base 単位の折返しを優先し、横スクロールや切り捨てを発生させない */
+.math-display-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  --math-scale: 1;
+}
+
+.math-display-scroll .katex-display {
+  margin: 0;
+  max-width: 100%;
+}
+
+.math-display-scroll .katex-display > .katex {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  font-size: calc(1.12em * var(--math-scale, 1));
+  line-height: 1.55;
+}
+
+.math-display-scroll .katex-display > .katex > .katex-html {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* 折返し後の複数行でも分数・総和・積分が上下で重ならないよう縦余白を確保 */
+.math-display-scroll .katex-display > .katex > .katex-html > .base {
+  padding-block: 0.14em;
+}
+
+/* .mtable 内のセル（行列・連立など）は KaTeX 固有の縦配置を維持し、内部折返しによる重なりを防ぐ */
+.katex .mtable,
+.katex .mtable .base {
+  white-space: nowrap;
+}
+
+/* 長い aligned / gathered 環境の段別折返しレイアウト */
+.math-aligned-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55em;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.math-aligned-stack.is-gathered {
+  text-align: center;
+}
+
+.math-aligned-row {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  --math-scale: 1;
+}
+
+.math-aligned-row.is-lhs-lead {
+  margin-bottom: -0.22em;
+}
+
+.math-aligned-row.is-continuation {
+  padding-left: 1.15em;
+}
+
+.math-aligned-stack:not(.is-gathered) .math-aligned-row .katex-display > .katex {
+  text-align: left;
+}
+
+.math-aligned-row .katex-display > .katex {
+  font-size: calc(1.12em * var(--math-scale, 1));
+}
+
+/* 長い cases / dcases 環境のレスポンシブ折返しレイアウト */
+.math-cases-responsive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em 0.5em;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.math-cases-affix {
+  min-width: 0;
+  max-width: 100%;
+  --math-scale: 1;
+}
+
+.math-cases-affix .katex-display > .katex,
+.math-cases-affix .katex {
+  font-size: calc(1.12em * var(--math-scale, 1));
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.math-cases-body {
+  display: grid;
+  grid-template-columns: 0.85em minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0 0.35em;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.math-cases-brace {
+  display: block;
+  width: 0.85em;
+  height: 100%;
+  min-height: 2.2em;
+  color: currentColor;
+  overflow: visible;
+}
+
+.math-cases-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.1em 0;
+}
+
+.math-cases-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.85em;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+.math-cases-val,
+.math-cases-cond {
+  min-width: 0;
+  max-width: 100%;
+  --math-scale: 1;
+}
+
+.math-cases-val {
+  flex: 0 1 auto;
+  min-width: min(2em, 100%);
+}
+
+.math-cases-cond {
+  flex: 1 1 9em;
+}
+
+.math-cases-val .katex,
+.math-cases-cond .katex {
+  font-size: calc(1.12em * var(--math-scale, 1));
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.math-cases-val .katex-html > .base,
+.math-cases-cond .katex-html > .base {
+  padding-block: 0.1em;
+}
+
+/* 表セル・注釈見出し内でも数式が自然な単位で折返せるようにする */
+.md-table th .math-inline-wrap,
+.md-table td .math-inline-wrap {
+  white-space: normal;
+}
+
+/* インライン注釈の折りたたみ見出し内で長い数式が flex コンテナからはみ出さないようにする */
+.margin-note-summary > .margin-note-num {
+  flex-shrink: 0;
+}
+
+.margin-note-summary > span:not(.margin-note-num) {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* 狭幅（スマホ）では段別インデントを控えめにして横幅を確保 */
+@media (max-width: 600px) {
+  .math-aligned-row.is-continuation {
+    padding-left: 0.85em;
+  }
+}
+
+/* 小画面スマホでは入れ子コンテナの左右余白を節約し、数式の実効幅を確保 */
+@media (max-width: 480px) {
+  .exercise-card {
+    padding: 14px 10px;
+  }
+
+  .calc-accordion-summary {
+    padding: 11px 12px;
+  }
+
+  .calc-accordion-body {
+    padding: 8px 10px 16px;
+  }
+
+  .math-card {
+    padding: 16px 12px;
+  }
+
+  .md-list {
+    padding-left: 1.15em;
+  }
+
+  .math-display-scroll {
+    padding-inline: 0;
+  }
+
+  .math-aligned-row.is-continuation {
+    padding-left: 0.4em;
+  }
+
+  .margin-note-card.is-inline {
+    padding: 10px 10px;
+  }
+
+  .margin-note-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .margin-note-summary > span:not(.margin-note-num) {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+}

@@ -17,18 +17,27 @@ export function ProseBlock({ id, marginAnchorId, children }: ProseBlockProps) {
 interface MathCardProps {
   id: string;
   kind: 'definition' | 'lemma' | 'theorem' | 'proposition' | 'corollary';
-  title: string;
+  title: ReactNode;
+  ariaLabel?: string;
   marginAnchorId?: string;
   children: ReactNode;
 }
 
-export function MathCard({ id, kind, title, marginAnchorId, children }: MathCardProps) {
+export function MathCard({
+  id,
+  kind,
+  title,
+  ariaLabel,
+  marginAnchorId,
+  children
+}: MathCardProps) {
+  const accessibleLabel = ariaLabel ?? (typeof title === 'string' ? title : undefined);
   return (
     <section
       id={id}
       className={`math-card is-${kind}`}
       data-margin-anchor={marginAnchorId}
-      aria-label={title}
+      aria-label={accessibleLabel}
     >
       <div className="math-card-label">{title}</div>
       <div className="math-card-body">{children}</div>
@@ -59,7 +68,7 @@ export function ProofBlock({ id, children }: ProofBlockProps) {
 
 interface CalculationAccordionProps {
   id?: string;
-  summary: string;
+  summary: ReactNode;
   children: ReactNode;
 }
 
@@ -79,7 +88,8 @@ export function CalculationAccordion({ id, summary, children }: CalculationAccor
 
 interface CalloutNoteProps {
   id?: string;
-  title: string;
+  title?: ReactNode;
+  ariaLabel?: string;
   variant?: 'tip' | 'info' | 'important' | 'note' | 'warning';
   isHistoricalColumn?: boolean;
   marginAnchorId?: string;
@@ -89,6 +99,7 @@ interface CalloutNoteProps {
 export function CalloutNote({
   id,
   title,
+  ariaLabel,
   variant = 'tip',
   isHistoricalColumn = false,
   marginAnchorId,
@@ -101,9 +112,16 @@ export function CalloutNote({
       : variant === 'info' || variant === 'note'
         ? 'call-out-note is-info'
         : 'call-out-note';
+  const accessibleLabel =
+    ariaLabel ?? (typeof title === 'string' && title.trim() ? title : undefined);
 
   return (
-    <aside id={id} className={cls} data-margin-anchor={marginAnchorId}>
+    <aside
+      id={id}
+      className={cls}
+      data-margin-anchor={marginAnchorId}
+      aria-label={accessibleLabel}
+    >
       {title && <div className="call-out-note-title">{title}</div>}
       <div>{children}</div>
     </aside>
