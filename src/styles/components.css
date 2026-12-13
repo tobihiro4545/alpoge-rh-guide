@@ -785,3 +785,36 @@
   font-size: 15px;
   font-weight: 600;
 }
+
+/* 章見出しステータスバッジ（静的表示） */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.status-pill.is-verified {
+  background-color: var(--badge-verified-bg);
+  color: var(--badge-verified-text);
+  border: 1px solid var(--badge-verified-border);
+}
+
+.status-pill.is-ai-reviewed {
+  background-color: var(--badge-ai-reviewed-bg);
+  color: var(--badge-ai-reviewed-text);
+  border: 1px solid var(--badge-ai-reviewed-border);
+}
+
+.status-pill.is-writing {
+  background-color: var(--badge-writing-bg);
+  color: var(--badge-writing-text);
+  border: 1px solid var(--badge-writing-border);
+}
