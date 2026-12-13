@@ -17,6 +17,7 @@ import { isPublicStatus } from '../utils/pageStatus';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
 import { PrerequisitesBox } from './PrerequisitesBox';
+import { StatusBadge } from './StatusBadge';
 
 interface BookPageViewProps {
   page: BookPageNavItem;
@@ -222,6 +223,7 @@ export function BookPageView({
               <span>
                 {page.groupLabel} {page.groupTitle} ／ {page.label}
               </span>
+              <StatusBadge status={page.status} />
             </div>
             <h1 className="chapter-title">
               {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
@@ -259,6 +261,7 @@ export function BookPageView({
             <span>
               {page.groupLabel} {page.groupTitle} ／ {page.label}
             </span>
+            <StatusBadge status={page.status} />
           </div>
           <h1 className="chapter-title">
             {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
