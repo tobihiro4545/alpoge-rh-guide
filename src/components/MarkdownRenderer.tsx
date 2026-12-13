@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { MarginNoteItem, PrerequisiteSourceRef } from '../types/content';
 import type { InlineToken, ListItemAst, MarkdownBlock } from '../utils/markdownParser';
+import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
 import { LogIntegralFigure } from './LogIntegralFigure';
@@ -96,8 +97,8 @@ export function renderInlineTokens(
           );
         }
         const targetPage = resolved.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
-        // 未執筆（執筆中）の章・ページへの本文内リンクは無効化し、通常のテキストとして表示する
-        if (!targetPage || targetPage.status !== 'published') {
+        // 未執筆（writing）の章・ページへの本文内・演習内・注釈内リンクは無効化し、通常のテキストとして表示する
+        if (!targetPage || !isPublicStatus(targetPage.status)) {
           return (
             <span key={idx}>
               {renderInlineTokens(
@@ -546,16 +547,30 @@ export function MarkdownRenderer({
           case 'dagMap':
             return (
               <div key={idx} className="dag-card" role="region" aria-label="全体の論理依存マップ">
-                <div className="dag-card-title">論理依存マップ（クリックで各章ページへ移動）</div>
+                <div className="dag-card-title">論理依存マップ（公開済みの章をクリックで移動）</div>
                 <div className="dag-grid">
                   {blk.nodes.map((node) => {
                     const page = BOOK_PAGE_MAP[node.chapterId];
-                    const isPub = page?.status === 'published';
+                    const isPub = page ? isPublicStatus(page.status) : false;
+                    if (!page || !isPub) {
+                      return (
+                        <div
+                          key={node.code}
+                          className="dag-node-btn is-writing"
+                          aria-label={`${node.code} ${node.label}（執筆中）`}
+                        >
+                          <span className="dag-node-code">{node.code}</span>
+                          <span className="dag-node-label">{node.label}</span>
+                        </div>
+                      );
+                    }
+                    const statusLabel = getPageStatusMeta(page.status).label;
                     return (
                       <button
                         key={node.code}
                         type="button"
-                        className={`dag-node-btn${isPub ? ' is-published' : ''}`}
+                        className={`dag-node-btn is-public is-${page.status}`}
+                        aria-label={`${node.code} ${node.label}（${statusLabel}）`}
                         onClick={() => onNavigateInternal(node.chapterId)}
                       >
                         <span className="dag-node-code">{node.code}</span>

@@ -6,7 +6,9 @@ export type FontSizeScale = 'sm' | 'md' | 'lg';
 
 export type PageKind = 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference';
 
-export type PageStatus = 'published' | 'writing';
+export type PublicPageStatus = 'verified' | 'ai-reviewed';
+
+export type PageStatus = PublicPageStatus | 'writing';
 
 export type TocGroupKey =
   | 'intro'

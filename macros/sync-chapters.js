@@ -12,6 +12,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK_ONLY = process.argv.includes('--check');
+const VALID_STATUSES = new Set(['writing', 'ai-reviewed', 'verified']);
+const PUBLIC_STATUSES = new Set(['ai-reviewed', 'verified']);
 
 function loadChapters() {
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, 'chapters.json'), 'utf8'));
@@ -49,12 +51,16 @@ function loadChapters() {
     } else {
       throw new Error(`Unknown chapter kind: ${entry.kind}`);
     }
-    const status = entry.status ?? 'writing';
-    if (status !== 'published' && status !== 'writing') {
-      throw new Error(`Invalid status "${entry.status}" for chapter "${entry.id}" (expected "published" or "writing")`);
+    if (typeof entry.status !== 'string' || !VALID_STATUSES.has(entry.status)) {
+      throw new Error(
+        `Invalid or missing status ${JSON.stringify(entry.status)} for chapter "${entry.id}" (expected "writing", "ai-reviewed", or "verified")`
+      );
     }
-    if (status === 'published' && !fs.existsSync(path.join(ROOT, chapterPath))) {
-      throw new Error(`Chapter "${entry.id}" is marked "published", but file does not exist: ${chapterPath}`);
+    const status = entry.status;
+    if (PUBLIC_STATUSES.has(status) && !fs.existsSync(path.join(ROOT, chapterPath))) {
+      throw new Error(
+        `Chapter "${entry.id}" is marked "${status}", but file does not exist: ${chapterPath}`
+      );
     }
     const resolved = {
       ...entry,

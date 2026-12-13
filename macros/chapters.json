@@ -1,5 +1,5 @@
 [
-  { "id": "preface", "kind": "preface", "label": "序文", "stem": "preface", "status": "published", "title": "なぜ数学者は素数に惹かれるのか" },
+  { "id": "preface", "kind": "preface", "label": "序文", "stem": "preface", "status": "verified", "title": "なぜ数学者は素数に惹かれるのか" },
   { "id": "prime-map", "kind": "chapter", "stem": "prime-map-and-error", "status": "writing", "title": "素数分布の地図と「誤差」という問い" },
   { "id": "zeta-euler", "kind": "chapter", "stem": "zeta-and-euler-product", "status": "writing", "title": "ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか" },
   { "id": "holomorphic", "kind": "chapter", "stem": "holomorphic-and-cauchy", "status": "writing", "title": "虚数の次元へ漕ぎ出す——正則関数・コーシーの積分定理・一致の定理" },
