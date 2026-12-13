@@ -8,7 +8,7 @@
 
 Markdown 原稿内で章番号をハードコードすると、将来章を追加・分割した際に参照番号とリンクがすべてずれてしまう。これを防ぐため、本書では**不変の章スラッグ（意味ID）**に基づく変数タグと同期スクリプトを用いる。
 
-- [chapters.json](./chapters.json)：序文・各章・終章・巻末補遺の並び順、スラッグ ID、および公開ステータス（`"status": "writing" | "published"`）の正本。新規執筆した章や未校正の初稿は必ず `"writing"` とし、ユーザーからの明示的な公開指示後にのみ `"published"` へ変更する（`"writing"` の原稿・演習はビルド成果物 `dist/` へ一切含まれない）。
+- [chapters.json](./chapters.json)：序文・各章・終章・巻末補遺の並び順、スラッグ ID、および公開ステータス（`"status": "writing" | "ai-reviewed" | "verified"`）の正本。`"writing"` はサイト未公開であり、新規執筆した章や査読前の初稿は必ず `"writing"` のままとする（`"writing"` の原稿・演習はビルド成果物 `dist/` へ一切含まれない）。`"ai-reviewed"` は Codex による査読後に Codex が別コミットで公開対象にする区分、`"verified"` はユーザーの校正と明示的な指示があった場合のみ移行する区分であり、Gemini は `status` を変更しない。
 - [sync-chapters.js](./sync-chapters.js)：各ファイル内の変数タグを読み取り、現在の章番号と有効な相対ハイパーリンクへ自動更新・検証するスクリプト。
 
 ### 使用する変数タグ
@@ -22,7 +22,7 @@ Markdown 原稿内で章番号をハードコードすると、将来章を追�
 | `<!--ref:preface#lem-0-1\|補題 {n}.1-->...<!--/ref-->` | `[補題 0.1](#lem-0-1)` | 定理・補題・命題・定義・コラムのアンカー参照 |
 | `<!--ex:preface-->...<!--/ex-->` | `[ex00.md](../exercises/ex00.md)` | 演習ファイル・演習問題アンカー（`#exr-0-1` 等）への参照 |
 
-未執筆の章は自動的に [outline.md](../outline.md) の該当章アンカー（`#ch-<id>`）へリンクされ、本編ファイル（`chapters/chXX-....md` や `exercises/exXX.md`）が作成された時点で `node macros/sync-chapters.js` を再実行すると、自動的に本編ファイルへの直リンクへ切り替わる。
+未執筆の章は自動的に [outline.md](../outline.md) の該当章アンカー（`#ch-<id>`）へリンクされ、本編ファイル（`chapters/chXX-....md` や `exercises/exXX.md`）が作成されたあとに `node macros/sync-chapters.js` で同期すると、自動的に本編ファイルへの直リンクへ切り替わる。
 
 ### 実行コマンド
 
@@ -33,6 +33,8 @@ node macros/sync-chapters.js
 # 変更せず整合性のみ検証（リンク先・アンカー切れ・直書き章番号の検出）
 node macros/sync-chapters.js --check
 ```
+
+`node macros/sync-chapters.js` の同期処理は全ファイルへ波及するため、単体での先行執筆時は `--check` のみを使用する。新規原稿の追加に伴う対象外ファイルの同期は申し送りとし、機械同期は査読用作業場所で行う（手順の詳細は [協業手順](../docs/COLLABORATION.md) を参照）。
 
 ---
 
