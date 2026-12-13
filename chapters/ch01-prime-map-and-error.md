@@ -16,7 +16,7 @@
 $2$以上の自然数で、$1$と自分自身以外に正の約数を持たないものを素数といい、素数全体の集合を$\mathcal{P}$と表す。$1$は素数にも合成数にも含めない。
 
 ### 補題 0.1（素因数の存在） | <!--ref:preface#lem-0-1|{label} §{n}.1 補題 {n}.1-->[序文 §0.1 補題 0.1](./ch00-preface.md#lem-0-1)<!--/ref-->
-$2$以上のすべての自然数$n \in \mathbb{N}$は、少なくとも$1$つの素数$p \in \mathcal{P}$で約される。
+$2$以上のすべての自然数$n \in \mathbb{N}$は、少なくとも$1$つの素数$p \in \mathcal{P}$で割り切れる。
 :::
 
 <!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->では、$2$以上のすべての自然数が素数の積で表せることまでは確認したが、「その分解が順番を除いてただ一通りである」という事実はまだ証明していなかった。まずは整数論の土台となるこの定理を、最小限の前提（自然数の整列性）から完全に証明しよう。
@@ -113,7 +113,7 @@ $$
 
 と2通りに表せたとする。$p_1$は左辺を割り切るので$p_1 \mid q_1 q_2 \cdots q_l$である。<!--ref:prime-map#lem-1-1|補題 {n}.1-->[補題 1.1](#lem-1-1)<!--/ref--> (2)より、ある$j$に対して$p_1 \mid q_j$となる。$q_j$は素数で$p_1 \ge 2$なので$p_1 = q_j \ge q_1$が成り立つ。全く同様に$q_1 \mid p_1 \cdots p_k$から$q_1 \ge p_1$を得る。よって$p_1 = q_1$である。
 
-もし$k = 1$であれば$p_1 = q_1 q_2 \cdots q_l$より、$l \ge 2$とすると$q_2 \ge 2$ゆえ右辺が$2q_1 = 2p_1 > p_1$となって矛盾するから、$l = 1$かつ$p_1 = q_1$で一意に決まる（$l = 1$の場合も同様である）。$k \ge 2$かつ$l \ge 2$のときは、両辺を$p_1$で割れば
+もし$k = 1$であれば$p_1 = q_1 q_2 \cdots q_l$より、$l \ge 2$とすると$q_2 \ge 2$ゆえ右辺は$2q_1$以上となり、$p_1 \ge 2q_1 = 2p_1 > p_1$となって矛盾するから、$l = 1$かつ$p_1 = q_1$で一意に決まる（$l = 1$の場合も同様である）。$k \ge 2$かつ$l \ge 2$のときは、両辺を$p_1$で割れば
 
 $$
 2 \le \frac{n}{p_1} = p_2 \cdots p_k = q_2 \cdots q_l < n
@@ -201,7 +201,7 @@ $$
 \bigl((f * g) * h\bigr)(n) = \sum_{mc=n}\left(\sum_{ab=m} f(a)g(b)\right)h(c) = \sum_{abc=n} f(a)g(b)h(c) = \bigl(f * (g * h)\bigr)(n)
 $$
 
-より結合律が成り立つ。さらに$(f * \delta_1)(n) = \sum_{d \mid n} f(d)\delta_1(n/d)$では$n/d = 1$すなわち$d = n$の項のみが$1$で残るため$f(n)$に等しい。
+より結合律が成り立つ。さらに$(f * \delta_1)(n) = \sum_{d \mid n} f(d)\delta_1(n/d)$では、因子$\delta_1(n/d)$は$n/d = 1$すなわち$d = n$のときのみ$1$（それ以外で$0$）となり、残る項全体は$f(n)$に等しい。
 
 2. $n = 1$のときは約数が$d = 1$のみなので$\sum_{d \mid 1}\mu(d) = \mu(1) = 1 = \delta_1(1)$。$n \ge 2$とし、素因数分解を$n = p_1^{e_1} \cdots p_r^{e_r}\ (r \ge 1,\ e_i \ge 1)$とする。約数$d \mid n$のうち$\mu(d) \ne 0$となるのは、$d$が無平方であるとき、すなわち各素数$p_i$の指数が$0$か$1$であるものに限られる。そのような無平方な約数$d$のうちちょうど$k$個の素因子を持つものは$\binom{r}{k}$個あり、いずれも$\mu(d) = (-1)^k$を与える。したがって二項定理より
 
@@ -263,18 +263,18 @@ $$
 \mu * \mathbf{1} = \delta_1, \qquad \log = \mathbf{1} * \Lambda
 $$
 
-は、<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->でディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間に、ただの掛け算へと一変します。
+は、<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->で絶対収束するディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間に、ただの掛け算へと一変します。
 
-具体的には、$\zeta(s) = \sum_{n=1}^\infty \mathbf{1}(n) n^{-s}$に対して、$\mu * \mathbf{1} = \delta_1$は逆数公式
+具体的には、絶対収束域$\operatorname{Re}(s) > 1$における$\zeta(s) = \sum_{n=1}^\infty \mathbf{1}(n) n^{-s}$に対して、$\mu * \mathbf{1} = \delta_1$は逆数公式
 
 $$
-\frac{1}{\zeta(s)} = \sum_{n=1}^\infty \frac{\mu(n)}{n^s}
+\frac{1}{\zeta(s)} = \sum_{n=1}^\infty \frac{\mu(n)}{n^s} \qquad (\operatorname{Re}(s) > 1)
 $$
 
 を生む根拠になり、$\log = \mathbf{1} * \Lambda$は対数微分の公式
 
 $$
--\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}
+-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} \qquad (\operatorname{Re}(s) > 1)
 $$
 
 を導く主役になります。さらに<!--ch:riemann-1859-->[第10章](../outline.md#ch-riemann-1859)<!--/ch-->でリーマンの1859年論文を読み解く際にも、素数冪計数関数$\Pi(x)$から素数計数関数$\pi(x)$と近似式$R(x)$を取り出す決定的な一手で再び**メビウスの反転公式**が登場します。ここで記号$*$と$\Lambda(n), \mu(n)$の手触りをしっかり掴んでおいてください。
@@ -371,7 +371,7 @@ $$
 
 となり一致する。
 
-次に$M < N$（すなわち$M + 1 \le N$）の場合を考える。各整数$n$に対し$a_n = A(n) - A(n-1)$が成り立つので、和の添字をずらして整理すると
+次に$M < N$（すなわち$1 \le M + 1 \le N$）の場合を考える。各正整数$n \in \mathbb{N}$に対し$a_n = A(n) - A(n-1)$が成り立つので、和の添字をずらして整理すると
 
 $$
 \begin{aligned}
@@ -392,12 +392,12 @@ A(N)f(N) &= A(x)f(x) - A(x)\bigl(f(x) - f(N)\bigr) = A(x)f(x) - \int_N^x A(t)f'(
 \end{aligned}
 $$
 
-が成り立つ。ここで各有限区間$[n, n+1]$上の被積分関数は端点の1点$n+1$のみで値が変わる区分的連続関数<!--mn:mn-1-7-->であるため、これらをすべて足し合わせれば区間$[y, x]$上の積分が繋がり、
+が成り立つ。ここで各区間$[n, n+1]$（および$[y, M+1]$）上では、$A(t)$が右端点を除く半開区間$[n, n+1)$（および$[y, M+1)$）で一定であり、被積分関数$A(t)f'(t)$は連続関数$A(n)f'(t)$（および$A(M)f'(t)$）と右端点の1点のみで値が異なり得る区分的連続関数<!--mn:mn-1-7-->であるため、これらをすべて足し合わせれば区間$[y, x]$上の積分が繋がり、
 
-::: margin mn-1-7 | 積分の厳密性 | 端点の1点$n+1$のみで値が変わる区分的連続関数
-有界閉区間$[n, n+1]$上の関数について、有限個の点（ここでは右端点$n+1$の1点のみ）の値を変更してもリーマン和の極限は変わらず、積分の値は同一になります。
+::: margin mn-1-7 | 積分の厳密性 | 右端点の1点のみで値が異なり得る区分的連続関数
+有界閉区間$[n, n+1]$上の関数について、有限個の点（ここでは右端点$n+1$の1点のみ）の値を変更してもリーマン和の極限は変わらず、積分の値は同一になります（区間$[y, M+1]$でも同様です）。
 
-したがって$[n, n+1)$上で定数$A(n)$に等しい$A(t)f'(t)$を$[n, n+1]$上で積分した値は、$A(n)\bigl(f(n+1) - f(n)\bigr)$に厳密に一致します。
+したがって$[n, n+1)$上で一定値$A(n)$をとる$A(t)$により$A(t)f'(t) = A(n)f'(t)$となるため、$A(t)f'(t)$を$[n, n+1]$上で積分した値は$\int_n^{n+1} A(n)f'(t)\,dt = A(n)\bigl(f(n+1) - f(n)\bigr)$に厳密に一致します。
 :::
 
 $$
@@ -430,7 +430,7 @@ $$
 > \int_{y+}^x f(t)\,dA(t) := \sum_{y < n \le x} a_n f(n).
 > $$
 >
-> これを用いると、<!--ref:prime-map#thm-1-3|定理 {n}.3-->[定理 1.3](#thm-1-3)<!--/ref--> (1)は通常の部分積分と同じ姿で
+> これを用いると、$f \in C^1([y, x])$のとき<!--ref:prime-map#thm-1-3|定理 {n}.3-->[定理 1.3](#thm-1-3)<!--/ref--> (1)は通常の部分積分と同じ姿で
 >
 > $$
 > \int_{y+}^x f(t)\,dA(t) = \bigl[A(t)f(t)\bigr]_y^x - \int_y^x A(t)f'(t)\,dt
@@ -442,7 +442,7 @@ $$
 
 <a id="fig-01-02"></a>
 ::: figure fig-01-02 対話型図解 1.1：面積分解としてのアーベルの部分和分（未実装）
-階段関数$A(t)$と滑らかな重み$f(t)$の積の面積を「境界の長方形$A(x)f(x) - A(y)f(y)$」と「縦の短冊の和$\sum a_n f(n)$」および「横のスライス積分$\int A(t)f'(t)\,dt$」に分解して幾何学的に確かめる図解（未実装）。
+$a_n \ge 0$、$f(t) \ge 0$、$f'(t) \ge 0$の例において、境界の長方形の面積差$A(x)f(x) - A(y)f(y)$を、短冊の和$\sum_{y < n \le x} a_n f(n)$と積分$\int_y^x A(t)f'(t)\,dt$の2つの領域に分解して幾何学的に確かめる図解（未実装）。
 :::
 
 アーベルの部分和分の最初の実戦として、次節でメルテンスの評価を証明するときに直ちに必要になる「階乗の対数$\log(\lfloor x \rfloor !) = \sum_{n \le x}\log n$」の漸近式を計算しておこう。
@@ -524,7 +524,7 @@ $$
 \vartheta(10) = \log(2 \cdot 3 \cdot 5 \cdot 7) = \log 210, \qquad \psi(10) = \log(2^3 \cdot 3^2 \cdot 5 \cdot 7) = \log 2520
 $$
 
-となる。なお、$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-1-8-->。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
+となる。なお、$x \ge 1$に対しては$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-1-8-->。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
 
 ::: margin mn-1-8 | 計算例と性質 | $e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$
 $\operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$の素因数分解において、各素数$p \le x$の指数は「$p^k \le x$を満たす最大の整数$k = \lfloor \log x / \log p \rfloor$」に一致します。
@@ -559,7 +559,7 @@ $$
 \psi(x) - \vartheta(x) = \sum_{p \le x} \left(\left\lfloor \frac{\log x}{\log p}\right\rfloor - 1\right)\log p \ge 0.
 $$
 
-ここで$p > \sqrt{x}$のときは$1 \le \frac{\log x}{\log p} < 2$となるため$\left\lfloor \frac{\log x}{\log p}\right\rfloor - 1 = 0$であり、和に残るのは$p \le \sqrt{x}$の素数のみである。各$p \le \sqrt{x}$に対して$\left\lfloor \frac{\log x}{\log p}\right\rfloor - 1 < \frac{\log x}{\log p}$を用いると、
+ここで和の対象のうち$\sqrt{x} < p \le x$を満たす素数では$1 \le \frac{\log x}{\log p} < 2$となるため$\left\lfloor \frac{\log x}{\log p}\right\rfloor - 1 = 0$であり、和に残るのは$p \le \sqrt{x}$の素数のみである。各$p \le \sqrt{x}$に対して$\left\lfloor \frac{\log x}{\log p}\right\rfloor - 1 < \frac{\log x}{\log p}$を用いると、
 
 $$
 \psi(x) - \vartheta(x) \le \sum_{p \le \sqrt{x}} \left(\frac{\log x}{\log p}\right)\log p = \pi(\sqrt{x})\log x \le \sqrt{x}\log x
@@ -567,7 +567,7 @@ $$
 
 を得る（$x \ge 1$に対し$\pi(\sqrt{x}) \le \sqrt{x}$）。$\blacksquare$
 
-$\pi(x)$と$\vartheta(x)$の間はアーベルの部分和分でいつでも往来できるため、「素数定理」の主主張も$\pi(x)$、$\vartheta(x)$、$\psi(x)$のどれで書いても完全に同値になる。
+$\pi(x)$と$\vartheta(x)$の間はアーベルの部分和分でいつでも往来できるため、素数定理の主張も$\pi(x)$、$\vartheta(x)$、$\psi(x)$のどれで書いても完全に同値になる。
 
 <a id="prop-1-3"></a>
 > **命題 1.3（$\pi(x)$と$\vartheta(x)$の相互変換および素数定理の同値表現）**
@@ -611,7 +611,7 @@ $$
 \frac{\pi(x)}{x/\log x} = \frac{\vartheta(x)}{x} + \frac{\log x}{x}\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt
 $$
 
-となり、第2項は$\frac{C\log x}{(\log 2)^2\sqrt{x}} + \frac{4C}{\log x} \to 0\ (x \to \infty)$である。よって$\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = \lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$を得る。
+となり、第2項は$0 \le \frac{\log x}{x}\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt \le \frac{C\log x}{(\log 2)^2\sqrt{x}} + \frac{4C}{\log x} \to 0\ (x \to \infty)$と挟まれるため$0$に収束する。よって$\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = \lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$を得る。
 
 逆に$\pi(x) \sim \frac{x}{\log x} \implies \vartheta(x) \sim x$を示す。仮定より定数$C' > 0$が存在してすべての$t \ge 2$で$\pi(t) \le C'\frac{t}{\log t}$が成り立つ。$x > 4$で積分を同様に2分割すると、
 
@@ -619,7 +619,7 @@ $$
 \int_2^x \frac{\pi(t)}{t}\,dt \le \int_2^{\sqrt{x}} \frac{C'}{\log 2}\,dt + \int_{\sqrt{x}}^x \frac{C'}{\log\sqrt{x}}\,dt \le \frac{C'\sqrt{x}}{\log 2} + \frac{2C'x}{\log x}.
 $$
 
-したがって(1)の第1式を$x$で割ると$\frac{\vartheta(x)}{x} = \frac{\pi(x)}{x/\log x} - \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt$となり、誤差の積分項は$\frac{C'}{(\log 2)\sqrt{x}} + \frac{2C'}{\log x} \to 0\ (x \to \infty)$である。ゆえに$\lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$が成り立つ。$\blacksquare$
+したがって(1)の第1式を$x$で割ると$\frac{\vartheta(x)}{x} = \frac{\pi(x)}{x/\log x} - \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt$となり、誤差の積分項は$0 \le \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt \le \frac{C'}{(\log 2)\sqrt{x}} + \frac{2C'}{\log x} \to 0\ (x \to \infty)$と挟まれるため$0$に収束する。ゆえに$\lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$が成り立つ。$\blacksquare$
 
 では、これらチェビシェフの階段関数$\vartheta(x), \psi(x)$を使って、実際に素数の分布をどれほど精密に捕まえられるだろうか。チェビシェフが突破口にしたのは、実は素数表ではなく**階乗$n!$の素因数分解**だった。
 
@@ -897,7 +897,7 @@ $$
    初等的な数論と微積分の部分和分だけで、$\psi(x)$は確かに$x$に比例する大きさ（$c_1 x \le \psi(x) \le c_2 x$）を持ち、$\sum_{p\le x}1/p$の主要項が$\log\log x$になることまで厳密に証明できた。
 2. **まだ届かない壁（素数定理）**
 
-   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第11章](../outline.md#ch-pnt)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(1+it) \ne 0$を示すことで初めて達成された。
+   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第11章](../outline.md#ch-pnt)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
 3. **さらにその先の真の問い（誤差の大きさ）**
 
    だが、素数定理$\psi(x) \sim x$さえも、まだ「平均の地図」が完成したにすぎない。私たちが本当に知りたいのは、その平均からの**誤差**
@@ -906,12 +906,12 @@ $$
    E_\psi(x) := \psi(x) - x, \qquad E_\pi(x) := \pi(x) - \operatorname{Li}(x)
    $$
 
-   の成長の限界である。<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->で眺めた表では、$E_\pi(x)$はおおよそ$\sqrt{x}$程度に抑え込まれていた。これが偶然の狭い範囲の錯覚ではなく、すべての$x \ge 2$に対して本当に平方根のスケール（$\psi(x) = x + O(\sqrt{x}(\log x)^2)$、あるいは任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$<!--mn:mn-1-11-->）に収まっているのか——この問いこそが**リーマン予想**（RH）そのものなのである。
+   の成長の限界である。<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->で眺めた表では、$E_\pi(x)$はおおよそ$\sqrt{x}$程度に抑え込まれていた。これが偶然の狭い範囲の錯覚ではなく、すべての$x \ge 2$に対して対数因子を込めて$E_\pi(x) = O(\sqrt{x}\log x)$や$E_\psi(x) = O(\sqrt{x}(\log x)^2)$、あるいは両者とも任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$<!--mn:mn-1-11-->に収まっているのか——後の章で同値性を証明する通り、この平方根スケールの誤差評価こそが**リーマン予想**（RH）の核心なのである。
 
    ::: margin mn-1-11 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
-   任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、対数因子$(\log x)^2$は$O_\varepsilon(x^\varepsilon)$に吸収されます。
+   任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、$\log x$や$(\log x)^2$といった対数因子は$O_\varepsilon(x^\varepsilon)$に吸収されます。
 
-   後半の平滑化された素数和の評価（<!--ch:smoothed-reduction-->[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->・<!--ch:main-inequality-->[第19章](../outline.md#ch-main-inequality)<!--/ch-->）では、この「任意の$\varepsilon > 0$に対する$x^{1/2+\varepsilon}$評価」がリーマン予想と同値な標準形として活躍します。
+   後半の平滑化された素数和の評価（<!--ch:smoothed-reduction-->[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->・<!--ch:main-inequality-->[第19章](../outline.md#ch-main-inequality)<!--/ch-->）では、非負性や滑らかさなど適切な条件を満たす重み関数に対し、この種の「任意の$\varepsilon > 0$に対する$x^{1/2+\varepsilon}$評価」がリーマン予想と同値になることを証明して活用します。
    :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ$\pi(x)$ではなく$\psi(x)$が主戦場になるのか
@@ -919,13 +919,13 @@ $$
 
 1. **素数冪の誤差は平方根スケールに吸収される**
 
-   <!--ref:prime-map#lem-1-2|補題 {n}.2-->[補題 1.2](#lem-1-2)<!--/ref-->より$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$ですから、$x^{1/2}$級の誤差を争うリーマン予想の舞台でも、素数冪の混入によるズレは全く悪さをしません。
+   <!--ref:prime-map#lem-1-2|補題 {n}.2-->[補題 1.2](#lem-1-2)<!--/ref-->より$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$ですから、対数因子を含む$O(\sqrt{x}(\log x)^2)$や任意の$\varepsilon > 0$に対する$O_\varepsilon(x^{1/2+\varepsilon})$の誤差評価（後の章でリーマン予想との同値性を示す対象）において、素数冪の混入によるズレはその誤差枠に収まります。
 2. **$\psi(x)$の誤差評価から$\pi(x)$の誤差評価が直ちに従う**
 
    <!--ref:prime-map#prop-1-3|命題 {n}.3-->[命題 1.3](#prop-1-3)<!--/ref-->の部分和分を使うだけで、「もし$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが機械的に導けます（この翻訳は本書の<!--ex:prime-map#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->で実際に体験します）。
 3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
 
-   <!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->で$\Lambda(n)$のディリクレ級数は$-\zeta'(s)/\zeta(s)$になり、<!--ch:explicit-formula-->[第9章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
+   <!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->で$\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は絶対収束域$\operatorname{Re}(s) > 1$において$-\zeta'(s)/\zeta(s)$に等しくなり、<!--ch:explicit-formula-->[第9章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)・[第19章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
 :::
 
 「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。
@@ -943,25 +943,25 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――チェビシェフはなぜ$n!$と$\log p$に目をつけたのか（1848–1852年）
 #### 1. 「ベルトランの仮説」とガウス・ルジャンドルの予想の壁
 
-1845年、フランスの数学者**ジョゼフ・ベルトラン**（Joseph Bertrand）は、任意の整数$n \ge 2$に対して$n$と$2n$の間に必ず素数が少なくとも$1$つ存在することを、$600$万以下の数表を調べることで経験的に予想した。この主張は**ベルトランの仮説**（Bertrand's postulate）と呼ばれる。一方、ガウスやルジャンドルが素数の総数に対して$\operatorname{Li}(x)$や$\frac{x}{\log x - 1.08366}$という近似式を提案してからも、なぜ素数がそのような密度で現れるのかを証明した者は誰一人いなかった。
+1845年、フランスの数学者**ジョゼフ・ベルトラン**（Joseph Bertrand）は、任意の整数$n > 3$に対して$n$と$2n - 2$の間に少なくとも$1$つの素数が存在するという予想（現代ではしばしば「任意の整数$n \ge 2$に対して$n < p < 2n$を満たす素数$p$が存在する」という形で述べられる）を数表の観察から提唱した。この主張は**ベルトランの仮説**（Bertrand's postulate）と呼ばれる。一方、ガウスやルジャンドルが素数の総数に対して$\operatorname{Li}(x)$や$\frac{x}{\log x - 1.08366}$という近似式を提案してからも、なぜ素数がそのような密度で現れるのかを証明した者は誰一人いなかった。
 
-#### 2. 第1論文の洞察——実数$s \to 1+$の極限で「比例定数$1$」を見抜く（1848年）
+#### 2. 第1論文の成果——実数$s \to 1+$の極限と「比例定数$1$」（1848年）
 
-サンクトペテルブルクの若きチェビシェフは、まず1848年（1852年にフランス語版が公刊 [`[Che1850]`](../references/bibliography.md#bib-che1850)）の論文において、実数$s > 1$に対する級数$\sum_{n=1}^\infty n^{-s}$の$s \to 1+$での振る舞いを調べ、もし比$\frac{\pi(x)}{x/\log x}$が極限を持つならば、その極限値は$1$以外に（またルジャンドルの調整定数も$1$以外に）あり得ないことを証明した。このとき既に、実軸上のゼータ級数と素数分布の強い結びつきがチェビシェフの頭の中にあった（本書<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->でその仕組みを直接見る）。
+サンクトペテルブルクのチェビシェフは、1848年提出の論文（1851年刊・1852年仏語再録 [`[Che1850]`](../references/bibliography.md#bib-che1850)）において、実数$s > 1$に対する級数$\sum_{n=1}^\infty n^{-s}$の$s \to 1+$での振る舞いを調べ、もし比$\frac{\pi(x)}{x/\log x}$が極限を持つならばその極限値は$1$以外にないこと、またこれとは別に極限$\lim_{x\to\infty}\bigl(\log x - \frac{x}{\pi(x)}\bigr)$が存在するならばルジャンドルの補正項にあたるその極限値も$1$以外にないことを証明した。この論文では既に、実軸上のゼータ級数と素数分布の結びつきが解析的道具として用いられている（本書<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->でその仕組みを直接見る）。
 
-#### 3. 第2論文の閃き——$n!$の対数分解から$\vartheta(x)$と$\psi(x)$へ（1850年）
+#### 3. 第2論文の手法——$n!$の対数分解から$\vartheta(x)$と$\psi(x)$へ（1850年）
 
-しかし実軸$s > 1$上の議論だけでは、$\frac{\pi(x)}{x/\log x}$がそもそも振動せずに極限を持つかどうかも、一定の幅に収まるかどうかも決まらない。そこでチェビシェフは1850年の第2論文（[`[Che1852]`](../references/bibliography.md#bib-che1852)）で、発想をがらりと変えて$n!$の素因数分解に目を向けた。
+しかしこの第1論文の結果だけでは、$\frac{\pi(x)}{x/\log x}$がそもそも極限を持つかどうかも、一定の幅に収まるかどうかも決まらない。1850年提出の第2論文（[`[Che1852]`](../references/bibliography.md#bib-che1852)）で、チェビシェフは別のアプローチとして$n!$の素因数分解を用いた。
 
-$n!$の対数$\log(n!)$は、微積分側からは$n\log n - n$のように滑らかに増えることが分かっている。一方、素因数側から見るとルジャンドルの公式（<!--ref:prime-map#lem-1-3|補題 {n}.3-->[補題 1.3](#lem-1-3)<!--/ref-->）によって$\log(n!) = \sum_{m=1}^n \psi(n/m)$と表せる。つまり、**「$\psi(x)$を$1$倍、$1/2$倍、$1/3$倍、……と縮小して重ね合わせた和が$x\log x - x$に極めて近い」**のである。
+階乗の対数$T(x) := \log(\lfloor x \rfloor !)$は、微積分側からは$x\log x - x$のように滑らかに増えることが分かっている。一方、素因数側から見るとルジャンドルの公式（<!--ref:prime-map#lem-1-3|補題 {n}.3-->[補題 1.3](#lem-1-3)<!--/ref-->）によって$T(x) = \sum_{m=1}^{\lfloor x \rfloor} \psi(x/m)$と表せる。つまり、**「$\psi(x)$を$1$倍、$1/2$倍、$1/3$倍、……と縮小して重ね合わせた和が$x\log x - x$に極めて近い」**のである。
 
-チェビシェフはこの和から$\psi(x)$単体だけを浮かび上がらせるため、まず本編で見た$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$に対応する$\psi(2m) - 2\psi(m)$型の差分を考え、さらに$30$の約数を利用した巧妙な交代和
+本編で用いた中心二項係数の対数$\log\binom{2m}{m} = T(2m) - 2T(m)$は、この重ね合わせから$\psi$の上下界を切り出す最も単純な差分$T(x) - 2T(x/2)$にあたる。チェビシェフは第2論文において、$30$の約数を利用したより精密な線形結合
 
 $$
-T(x) - T\left(\frac{x}{2}\right) - T\left(\frac{x}{3}\right) - T\left(\frac{x}{5}\right) + T\left(\frac{x}{30}\right) \qquad \bigl(T(x) := \log(\lfloor x \rfloor !)\bigr)
+T(x) - T\left(\frac{x}{2}\right) - T\left(\frac{x}{3}\right) - T\left(\frac{x}{5}\right) + T\left(\frac{x}{30}\right)
 $$
 
-を組み立てた。この一工夫によって、チェビシェフは十分大きい$x$に対して$0.92129\dots \le \frac{\psi(x)}{x} \le 1.10555\dots$という驚くべき狭い帯に$\psi(x)/x$を閉じ込め、同時に「任意の$n \ge 2$に対して$(n, 2n)$に素数がある」というベルトランの仮説を完全に証明したのである。
+を用いた。この線形結合によって、チェビシェフは$0.92129\dots \le \liminf_{x\to\infty}\frac{\psi(x)}{x} \le \limsup_{x\to\infty}\frac{\psi(x)}{x} \le 1.10555\dots$という極めて狭い上下極限の評価を示し、同時にベルトランの仮説（原形の$n > 3$に対する$(n, 2n - 2)$内の素数存在、ひいては現代の表現でいう任意の$n \ge 2$に対する$(n, 2n)$内の素数存在）を完全に証明したのである。
 
-だが同時に、この$0.92$と$1.10$のわずか数パーセントの隙間を初等的な実数の線形結合だけで$1$へ詰め切ることは、のちの試みでも壁に突き当たり続けた。チェビシェフの論文から7年後の1859年、リーマンが$s$を**複素平面**へ解き放ち（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）、ゼータ関数の零点の言葉で素数の階段を分解するまで、数学は次の一歩を待つことになったのである。
+今回得られた上下界だけからは、極限が$1$であると結論づけることはできない。1859年、リーマンは$s$を**複素平面**へ解き放ち（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）、ゼータ関数の零点を通じて素数の分布を読み解く道を開いた。
 :::
