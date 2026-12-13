@@ -1293,17 +1293,17 @@ export function EulerProductFigure() {
               <>
                 <strong>観察ポイント：</strong>
                 <MathInline tex="s = 1" /> でも有限の打ち切り <MathInline tex="E_P(1)" /> や{' '}
-                <MathInline tex="S_N(1)" /> 自体は有限値です。しかし上限を大きくすると、それぞれ{' '}
-                <MathInline tex="e^{\gamma_{\mathrm{E}}}\log P" /> や{' '}
-                <MathInline tex="\log N + \gamma_{\mathrm{E}}" /> に沿って際限なく増え続けます。
+                <MathInline tex="S_N(1)" /> 自体は有限値ですが、上限を大きくすると際限なく増え続けます。メルテンスの積の漸近式{' '}
+                <MathInline tex="e^{\gamma_{\mathrm{E}}}\log P" /> は参考の比較曲線（ここでは証明しません）であり、
+                <MathInline tex="\log N + \gamma_{\mathrm{E}}" /> とあわせて増え方の目安を見比べられます。
               </>
             ) : Math.abs(s - 2) < 1e-6 ? (
               <>
                 <strong>観察ポイント：</strong>
                 <MathInline tex="s = 2" /> の収束先はバーゼル問題の値{' '}
                 <MathInline tex="\pi^2/6 \approx 1.644934" /> です。
-                <MathInline tex="E_P(2)" /> は <MathInline tex="P" /> 以下の素因数からなる自然数を無限個ぶん先取りしているため、同じ上限では{' '}
-                <MathInline tex="S_P(2)" /> より速く <MathInline tex="\zeta(2)" /> に迫ります。
+                <MathInline tex="E_P(2)" /> は <MathInline tex="P" /> 以下の素因数からなる自然数を無限個ぶん先取りしているため（<MathInline tex="S_P(2) \le E_P(2) \le \zeta(2)" />）、同じ上限なら有限和{' '}
+                <MathInline tex="S_P(2)" /> よりも極限値 <MathInline tex="\zeta(2)" /> に近くなります。
               </>
             ) : s <= 1.2 ? (
               <>
@@ -1324,7 +1324,8 @@ export function EulerProductFigure() {
       </div>
 
       <p className="ch2-disclaimer">
-        ※ 本図の数値例は対数領域での補償加算（<MathInline tex="\operatorname{log1p}" /> と Kahan 加算）およびオイラー・マクローリン公式による高精度数値計算であり、直感を得るための実験です。オイラー積の等式や発散の厳密な証明は本文の定理 2.2 および補題 2.1 に拠ります。
+        ※ 本図の数値例は対数領域での補償加算（<MathInline tex="\operatorname{log1p}" /> と Kahan 加算）およびオイラー・マクローリン公式による高精度数値計算であり、直感を得るための実験です。
+        <MathInline tex="s > 1" /> におけるオイラー積の等式は本文の定理 2.2 に拠ります。また <MathInline tex="s = 1" /> での有限積 <MathInline tex="E_P(1)" /> の発散は、固定した <MathInline tex="P" /> に対して定理 2.2 の証明中の有限和と有限積の不等式 <MathInline tex="S_P(s) \le E_P(s)" />（<MathInline tex="s > 1" />）に <MathInline tex="s \to 1^+" /> を適用すると、両辺が有限かつ連続であることから <MathInline tex="S_P(1) \le E_P(1)" /> が得られ、補題 2.1 により調和和 <MathInline tex="S_P(1)" /> が発散することから従います。
       </p>
     </section>
   );
