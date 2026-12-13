@@ -5,6 +5,7 @@ import {
 import chaptersJson from '../../macros/chapters.json';
 import bibliographyRaw from '../../references/bibliography.md?raw';
 import type { BookPageNavItem, SectionNavItem, TocGroupKey } from '../types/content';
+import { isPublicStatus, parsePageStatus } from '../utils/pageStatus';
 
 interface RawChapterMeta {
   id: string;
@@ -14,7 +15,7 @@ interface RawChapterMeta {
   code?: string;
   file?: string;
   exFile?: string;
-  status?: 'published' | 'writing';
+  status?: string;
   title: string;
 }
 
@@ -223,11 +224,16 @@ function buildBookPages(): BookPageNavItem[] {
     }
 
     const { groupKey, groupLabel, groupTitle } = getPartGroupInfo(entry.kind, chapterNum);
-    const chapterMd =
-      entry.status === 'published' ? PUBLISHED_CHAPTER_FILES[fileName] : undefined;
-    const exMd =
-      entry.status === 'published' ? PUBLISHED_EXERCISE_FILES[exFileName] : undefined;
-    const isPublished = entry.status === 'published' && Boolean(chapterMd);
+    const status = parsePageStatus(entry.status, entry.id);
+    const isPublic = isPublicStatus(status);
+    const chapterMd = isPublic ? PUBLISHED_CHAPTER_FILES[fileName] : undefined;
+    const exMd = isPublic ? PUBLISHED_EXERCISE_FILES[exFileName] : undefined;
+
+    if (isPublic && !chapterMd) {
+      throw new Error(
+        `Missing bundled markdown for public page "${entry.id}" (status: "${status}")`
+      );
+    }
 
     return {
       id: entry.id,
@@ -239,12 +245,12 @@ function buildBookPages(): BookPageNavItem[] {
       groupTitle,
       title: entry.title,
       tocTitle: TOC_TITLES[entry.id] ?? stripInlineMathForPlainTitle(entry.title).slice(0, 13),
-      status: isPublished ? 'published' : 'writing',
+      status,
       filePath: fileName ? `chapters/${fileName}` : undefined,
       exerciseFilePath: exFileName ? `exercises/${exFileName}` : undefined,
-      rawMarkdown: isPublished ? chapterMd : undefined,
-      rawExerciseMarkdown: isPublished ? exMd : undefined,
-      sections: isPublished && chapterMd ? extractPublishedSections(chapterMd) : []
+      rawMarkdown: isPublic ? chapterMd : undefined,
+      rawExerciseMarkdown: isPublic ? exMd : undefined,
+      sections: isPublic && chapterMd ? extractPublishedSections(chapterMd) : []
     };
   });
 
@@ -258,7 +264,7 @@ function buildBookPages(): BookPageNavItem[] {
     groupTitle: 'その先の数学と資料',
     title: '参考文献・一次資料一覧',
     tocTitle: TOC_TITLES.bibliography,
-    status: 'published',
+    status: 'verified',
     filePath: 'references/bibliography.md',
     rawMarkdown: bibliographyRaw,
     sections: extractPublishedSections(bibliographyRaw)
@@ -312,7 +318,7 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
     return { kind: 'internal', pageId: currentPageId, anchorId: rawAnchor || undefined };
   }
 
-  // outline.md#ch-slug → 対象章へ解決（未執筆なら MarkdownRenderer 側でリンク無効化される）
+  // outline.md#ch-slug → 対象章へ解決（writing なら MarkdownRenderer 側でリンク無効化される）
   if (cleanPath === 'outline.md') {
     if (rawAnchor?.startsWith('ch-')) {
       const targetId = rawAnchor.slice(3);

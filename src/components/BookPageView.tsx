@@ -13,9 +13,11 @@ import {
   parseMarkdownBlocks,
   type MarkdownBlock
 } from '../utils/markdownParser';
+import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
 import { PrerequisitesBox } from './PrerequisitesBox';
+import { StatusBadge } from './StatusBadge';
 
 interface BookPageViewProps {
   page: BookPageNavItem;
@@ -73,29 +75,31 @@ export function BookPageView({
   onNavigateSource
 }: BookPageViewProps) {
   const marginRef = useRef<HTMLDivElement>(null);
+  const isPublic = isPublicStatus(page.status);
+  const statusMeta = getPageStatusMeta(page.status);
 
   const parsedMain = useMemo(() => {
-    if (!page.rawMarkdown || page.status !== 'published') return [];
+    if (!page.rawMarkdown || !isPublic) return [];
     return parseMarkdownBlocks(page.rawMarkdown, { stripTopH1: true });
-  }, [page.rawMarkdown, page.status]);
+  }, [page.rawMarkdown, isPublic]);
 
   const parsedExercises = useMemo(() => {
-    if (!page.rawExerciseMarkdown || page.status !== 'published') return [];
+    if (!page.rawExerciseMarkdown || !isPublic) return [];
     return parseMarkdownBlocks(page.rawExerciseMarkdown, { stripTopH1: true });
-  }, [page.rawExerciseMarkdown, page.status]);
+  }, [page.rawExerciseMarkdown, isPublic]);
 
   const splitContent = useMemo(
     () =>
-      page.status === 'published' && page.rawExerciseMarkdown
+      isPublic && page.rawExerciseMarkdown
         ? splitChapterForIntegratedExercises(parsedMain)
         : null,
-    [page.status, page.rawExerciseMarkdown, parsedMain]
+    [isPublic, page.rawExerciseMarkdown, parsedMain]
   );
 
   const titleTokens = useMemo(() => parseInlineTokens(page.title), [page.title]);
 
   const { marginNotesById, marginSlots } = useMemo(() => {
-    if (page.status !== 'published') {
+    if (!isPublic) {
       return { marginNotesById: {}, marginSlots: [] as MarginSlotItem[] };
     }
     const groups = splitContent
@@ -107,9 +111,9 @@ export function BookPageView({
         ]
       : [parsedMain];
     return extractPageMarginData(groups);
-  }, [page.status, splitContent, parsedMain, parsedExercises]);
+  }, [isPublic, splitContent, parsedMain, parsedExercises]);
 
-  const hasMarginContent = page.status === 'published' && marginSlots.length > 0;
+  const hasMarginContent = isPublic && marginSlots.length > 0;
 
   const layoutDescriptors = useMemo<MarginSlotDescriptor[]>(
     () => marginSlots.map((s) => ({ id: s.id, anchorId: s.anchorId })),
@@ -148,23 +152,34 @@ export function BookPageView({
   const currentIdx = BOOK_PAGES.findIndex((p) => p.id === page.id);
   const prevPage = currentIdx > 0 ? BOOK_PAGES[currentIdx - 1] : null;
   const nextPage = currentIdx >= 0 && currentIdx < BOOK_PAGES.length - 1 ? BOOK_PAGES[currentIdx + 1] : null;
+  const publicPages = useMemo(() => BOOK_PAGES.filter((p) => isPublicStatus(p.status)), []);
+  const firstPublicPage = publicPages[0] ?? BOOK_PAGES[0];
 
   const renderPager = () => (
     <nav className="chapter-pager" aria-label="前後の章への移動">
       {prevPage ? (
-        prevPage.status === 'published' ? (
+        isPublicStatus(prevPage.status) ? (
           <button
             type="button"
-            className="chapter-pager-btn is-prev"
+            className={`chapter-pager-btn is-prev is-${prevPage.status}`}
+            aria-label={`前の章へ：${prevPage.label} ${prevPage.tocTitle}（${getPageStatusMeta(prevPage.status).label}）`}
             onClick={() => onNavigatePage(prevPage.id)}
           >
-            <span className="chapter-pager-dir">← 前の章へ</span>
+            <span className="chapter-pager-dir">
+              <span>← 前の章へ</span>
+              <span className={`chapter-pager-status is-${prevPage.status}`} aria-hidden="true">
+                {getPageStatusMeta(prevPage.status).label}
+              </span>
+            </span>
             <span className="chapter-pager-name">
               {prevPage.label}：{prevPage.tocTitle}
             </span>
           </button>
         ) : (
-          <div className="chapter-pager-btn is-prev is-writing" aria-label="前の章（執筆中）">
+          <div
+            className="chapter-pager-btn is-prev is-writing"
+            aria-label={`前の章（執筆中）：${prevPage.label} ${prevPage.tocTitle}`}
+          >
             <span className="chapter-pager-dir">前の章（執筆中）</span>
             <span className="chapter-pager-name">
               {prevPage.label}：{prevPage.tocTitle}
@@ -176,19 +191,28 @@ export function BookPageView({
       )}
 
       {nextPage ? (
-        nextPage.status === 'published' ? (
+        isPublicStatus(nextPage.status) ? (
           <button
             type="button"
-            className="chapter-pager-btn is-next"
+            className={`chapter-pager-btn is-next is-${nextPage.status}`}
+            aria-label={`次の章へ：${nextPage.label} ${nextPage.tocTitle}（${getPageStatusMeta(nextPage.status).label}）`}
             onClick={() => onNavigatePage(nextPage.id)}
           >
-            <span className="chapter-pager-dir">次の章へ →</span>
+            <span className="chapter-pager-dir">
+              <span className={`chapter-pager-status is-${nextPage.status}`} aria-hidden="true">
+                {getPageStatusMeta(nextPage.status).label}
+              </span>
+              <span>次の章へ →</span>
+            </span>
             <span className="chapter-pager-name">
               {nextPage.label}：{nextPage.tocTitle}
             </span>
           </button>
         ) : (
-          <div className="chapter-pager-btn is-next is-writing" aria-label="次の章（執筆中）">
+          <div
+            className="chapter-pager-btn is-next is-writing"
+            aria-label={`次の章（執筆中）：${nextPage.label} ${nextPage.tocTitle}`}
+          >
             <span className="chapter-pager-dir">次の章（執筆中）</span>
             <span className="chapter-pager-name">
               {nextPage.label}：{nextPage.tocTitle}
@@ -201,15 +225,17 @@ export function BookPageView({
     </nav>
   );
 
-  if (page.status !== 'published') {
+  if (!isPublic) {
     return (
       <div className="tufte-grid">
-        <article ref={proseRef} className="prose-column" aria-label={`${page.label} 執筆中`}>
+        <article ref={proseRef} className="prose-column" aria-label={`${page.label}（${statusMeta.label}）`}>
           <header className="chapter-header">
-            <p className="chapter-eyebrow">
-              {page.groupLabel} {page.groupTitle} ／ {page.label}
-              <span className="status-pill is-writing">執筆中</span>
-            </p>
+            <div className="chapter-eyebrow">
+              <span>
+                {page.groupLabel} {page.groupTitle} ／ {page.label}
+              </span>
+              <StatusBadge status={page.status} pageId={page.id} />
+            </div>
             <h1 className="chapter-title">
               {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
             </h1>
@@ -219,17 +245,15 @@ export function BookPageView({
             <p style={{ marginTop: 0, fontWeight: 700 }}>このページは現在執筆中です。</p>
             <p style={{ color: 'var(--text-sub)', marginBottom: 20 }}>
               現在公開しているのは「
-              {BOOK_PAGES.filter((p) => p.status === 'published')
-                .map((p) => p.label)
-                .join('・')}
-              」です。未公開の各章および巻末補遺は、執筆が整い次第順次公開していきます。
+              {publicPages.map((p) => p.label).join('・')}
+              」です。未公開の各章および巻末補遺は、執筆と査読が整い次第順次公開していきます。
             </p>
             <button
               type="button"
               className="btn-primary"
-              onClick={() => onNavigatePage('preface')}
+              onClick={() => onNavigatePage(firstPublicPage.id)}
             >
-              ← 公開中の「序文」へ戻る
+              ← 公開中の「{firstPublicPage.label}」へ戻る
             </button>
           </div>
 
@@ -242,12 +266,14 @@ export function BookPageView({
 
   return (
     <div className="tufte-grid">
-      <article ref={proseRef} className="prose-column" aria-label={`${page.label} 本文`}>
+      <article ref={proseRef} className="prose-column" aria-label={`${page.label} 本文（${statusMeta.label}）`}>
         <header className="chapter-header">
-          <p className="chapter-eyebrow">
-            {page.groupLabel} {page.groupTitle} ／ {page.label}
-            <span className="status-pill is-published">公開中</span>
-          </p>
+          <div className="chapter-eyebrow">
+            <span>
+              {page.groupLabel} {page.groupTitle} ／ {page.label}
+            </span>
+            <StatusBadge status={page.status} pageId={page.id} />
+          </div>
           <h1 className="chapter-title">
             {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
           </h1>

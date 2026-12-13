@@ -451,12 +451,11 @@
   color: var(--text-main);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   white-space: nowrap;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
-.toc-chapter-btn.is-planned,
 .toc-chapter-btn.is-writing {
   color: var(--toc-unpublished);
 }
@@ -467,7 +466,6 @@
   color: var(--text-main);
 }
 
-.toc-chapter-btn.is-planned:hover,
 .toc-chapter-btn.is-writing:hover {
   color: var(--text-sub);
 }
@@ -487,12 +485,11 @@
   font-size: 12.5px;
   font-weight: 700;
   color: var(--accent);
-  width: 28px;
+  width: 24px;
   flex-shrink: 0;
   opacity: 0.9;
 }
 
-.toc-chapter-btn.is-planned .toc-chapter-num,
 .toc-chapter-btn.is-writing .toc-chapter-num {
   color: var(--toc-unpublished);
 }
@@ -500,16 +497,46 @@
 .toc-chapter-title {
   flex: 1;
   min-width: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.38;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.toc-chapter-btn.is-planned .toc-chapter-title,
 .toc-chapter-btn.is-writing .toc-chapter-title {
   font-weight: 500;
+}
+
+.toc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.toc-status-badge.is-verified {
+  background-color: var(--badge-verified-bg);
+  color: var(--badge-verified-text);
+  border: 1px solid var(--badge-verified-border);
+}
+
+.toc-status-badge.is-ai-reviewed {
+  background-color: var(--badge-ai-reviewed-bg);
+  color: var(--badge-ai-reviewed-text);
+  border: 1px solid var(--badge-ai-reviewed-border);
+}
+
+.toc-status-badge.is-writing {
+  background-color: var(--badge-writing-bg);
+  color: var(--badge-writing-text);
+  border: 1px solid var(--badge-writing-border);
 }
 
 .toc-section-list {
@@ -564,6 +591,47 @@
 
 .toc-drawer-backdrop {
   display: none;
+}
+
+/* 左目次末尾：公開区分の見方 */
+.toc-status-legend {
+  margin-top: 14px;
+  padding: 12px 6px 2px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-sub);
+  white-space: normal;
+}
+
+.toc-legend-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.toc-legend-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toc-legend-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.toc-legend-row dt {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.toc-legend-row dd {
+  margin: 0;
+  color: var(--text-sub);
 }
 
 /* 左目次末尾：免責事項 */

@@ -4,13 +4,18 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+type ChapterStatus = 'writing' | 'ai-reviewed' | 'verified';
+
+const VALID_STATUSES = new Set<string>(['writing', 'ai-reviewed', 'verified']);
+const PUBLIC_STATUSES = new Set<ChapterStatus>(['ai-reviewed', 'verified']);
+
 interface RawChapterMeta {
   id: string;
   kind: 'preface' | 'chapter' | 'epilogue' | 'appendix';
   stem?: string;
   file?: string;
   exFile?: string;
-  status?: 'published' | 'writing';
+  status?: string;
 }
 
 const VIRTUAL_ID = 'virtual:published-book-content';
@@ -59,14 +64,21 @@ function publishedBookContentPlugin(): Plugin {
           exFileName = entry.exFile || '';
         }
 
-        // status が "published" の章のみをビルド成果物に含める（"writing" は一切読み込まない）
-        if (entry.status !== 'published') continue;
+        if (typeof entry.status !== 'string' || !VALID_STATUSES.has(entry.status)) {
+          throw new Error(
+            `Invalid or missing status ${JSON.stringify(entry.status)} for chapter "${entry.id}" (expected "writing", "ai-reviewed", or "verified")`
+          );
+        }
+        const status = entry.status as ChapterStatus;
+
+        // status が公開対象（"verified" / "ai-reviewed"）の章のみをビルド成果物に含める（"writing" は原稿・演習ともに一切読み込まない）
+        if (!PUBLIC_STATUSES.has(status)) continue;
 
         if (fileName) {
           const chapAbs = path.join(ROOT_DIR, 'chapters', fileName);
           if (!fs.existsSync(chapAbs)) {
             throw new Error(
-              `Published chapter "${entry.id}" file not found: chapters/${fileName}`
+              `Public chapter "${entry.id}" (status: "${status}") file not found: chapters/${fileName}`
             );
           }
           this.addWatchFile(chapAbs);

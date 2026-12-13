@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
 import { inlineTokensToPlainText } from '../utils/markdownParser';
+import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
 import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
 
 interface PrerequisitesBoxProps {
@@ -41,7 +42,7 @@ export function PrerequisitesBox({
           const isOpen = Boolean(openIds[item.id]);
           const resolved = item.sourceHref ? resolveBookHref(item.sourceHref, currentPageId) : null;
           const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
-          const canJump = Boolean(targetPage && targetPage.status === 'published' && onNavigateSource);
+          const canJump = Boolean(targetPage && isPublicStatus(targetPage.status) && onNavigateSource);
           const sourceLabel = item.sourceLabelTokens
             ? inlineTokensToPlainText(item.sourceLabelTokens)
             : targetPage?.label ?? '';
@@ -68,6 +69,7 @@ export function PrerequisitesBox({
                     <button
                       type="button"
                       className="prereq-source-link"
+                      aria-label={`${sourceLabel}（${getPageStatusMeta(targetPage.status).label}）へ移動`}
                       onClick={() =>
                         onNavigateSource({
                           pageId: targetPage.id,
