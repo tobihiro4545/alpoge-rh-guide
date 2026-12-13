@@ -1,8 +1,15 @@
 import { Fragment, type ReactNode } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { MarginNoteItem, PrerequisiteSourceRef } from '../types/content';
-import type { InlineToken, ListItemAst, MarkdownBlock } from '../utils/markdownParser';
-import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
+import {
+  inlineTokensToPlainText,
+  type InlineToken,
+  type ListItemAst,
+  type MarkdownBlock
+} from '../utils/markdownParser';
+import { isPublicStatus } from '../utils/pageStatus';
+import { AbelFigure, PrimeRaceFigure } from './ChapterOneFigures';
+import { EulerProductFigure, ZetaFigure } from './ChapterTwoFigures';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
 import { LogIntegralFigure } from './LogIntegralFigure';
@@ -10,6 +17,7 @@ import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
 import { CalculationAccordion, CalloutNote, MathCard, ProofBlock } from './MathBlocks';
 import { PrerequisitesBox } from './PrerequisitesBox';
+import '../styles/md-table.css';
 
 interface MarkdownRendererProps {
   blocks: MarkdownBlock[];
@@ -156,15 +164,26 @@ export function renderCompactBlocks(
           </div>
         );
       case 'list': {
-        const Tag = blk.ordered ? 'ol' : 'ul';
+        const listChildren = blk.items.map((item, iIdx) => (
+          <li key={iIdx}>
+            {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
+          </li>
+        ));
+        if (blk.ordered) {
+          return (
+            <ol
+              key={idx}
+              className="md-list"
+              start={blk.start && blk.start !== 1 ? blk.start : undefined}
+            >
+              {listChildren}
+            </ol>
+          );
+        }
         return (
-          <Tag key={idx} className="md-list">
-            {blk.items.map((item, iIdx) => (
-              <li key={iIdx}>
-                {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
-              </li>
-            ))}
-          </Tag>
+          <ul key={idx} className="md-list">
+            {listChildren}
+          </ul>
         );
       }
       case 'blockquote':
@@ -216,24 +235,27 @@ export function MarkdownRenderer({
   onNavigateSourceRef,
   groupExercises = false
 }: MarkdownRendererProps) {
-  const renderListItems = (items: ListItemAst[], ordered: boolean) => {
-    const ListTag = ordered ? 'ol' : 'ul';
-    return (
-      <ListTag className="md-list">
-        {items.map((item, idx) => (
-          <li key={idx}>
-            <MarkdownRenderer
-              blocks={item.blocks}
-              currentPageId={currentPageId}
-              marginNotesById={marginNotesById}
-              onJumpMarginNote={onJumpMarginNote}
-              onNavigateInternal={onNavigateInternal}
-              onNavigateSourceRef={onNavigateSourceRef}
-            />
-          </li>
-        ))}
-      </ListTag>
-    );
+  const renderListItems = (items: ListItemAst[], ordered: boolean, start?: number) => {
+    const listItems = items.map((item, idx) => (
+      <li key={idx}>
+        <MarkdownRenderer
+          blocks={item.blocks}
+          currentPageId={currentPageId}
+          marginNotesById={marginNotesById}
+          onJumpMarginNote={onJumpMarginNote}
+          onNavigateInternal={onNavigateInternal}
+          onNavigateSourceRef={onNavigateSourceRef}
+        />
+      </li>
+    ));
+    if (ordered) {
+      return (
+        <ol className="md-list" start={start && start !== 1 ? start : undefined}>
+          {listItems}
+        </ol>
+      );
+    }
+    return <ul className="md-list">{listItems}</ul>;
   };
 
   if (groupExercises) {
@@ -392,7 +414,19 @@ export function MarkdownRenderer({
 
           case 'mathCard': {
             return (
-              <MathCard key={idx} id={blk.id} kind={blk.kind} title={blk.title}>
+              <MathCard
+                key={idx}
+                id={blk.id}
+                kind={blk.kind}
+                title={renderInlineTokens(
+                  blk.titleTokens,
+                  currentPageId,
+                  onNavigateInternal,
+                  onJumpMarginNote,
+                  marginNotesById
+                )}
+                ariaLabel={inlineTokensToPlainText(blk.titleTokens)}
+              >
                 <MarkdownRenderer
                   blocks={blk.blocks}
                   currentPageId={currentPageId}
@@ -420,11 +454,23 @@ export function MarkdownRenderer({
             );
 
           case 'callout': {
+            const hasTitle = blk.titleTokens.length > 0;
             return (
               <CalloutNote
                 key={idx}
                 id={blk.id}
-                title={blk.title}
+                title={
+                  hasTitle
+                    ? renderInlineTokens(
+                        blk.titleTokens,
+                        currentPageId,
+                        onNavigateInternal,
+                        onJumpMarginNote,
+                        marginNotesById
+                      )
+                    : undefined
+                }
+                ariaLabel={hasTitle ? inlineTokensToPlainText(blk.titleTokens) : undefined}
                 variant={blk.variant}
                 isHistoricalColumn={blk.isHistoricalColumn}
               >
@@ -442,7 +488,17 @@ export function MarkdownRenderer({
 
           case 'details':
             return (
-              <CalculationAccordion key={idx} id={blk.id} summary={blk.summary}>
+              <CalculationAccordion
+                key={idx}
+                id={blk.id}
+                summary={renderInlineTokens(
+                  blk.summaryTokens,
+                  currentPageId,
+                  onNavigateInternal,
+                  onJumpMarginNote,
+                  marginNotesById
+                )}
+              >
                 <MarkdownRenderer
                   blocks={blk.blocks}
                   currentPageId={currentPageId}
@@ -454,15 +510,38 @@ export function MarkdownRenderer({
               </CalculationAccordion>
             );
 
-          case 'figureWidget':
+          case 'figureWidget': {
+            const hasTitle = blk.titleTokens.length > 0;
             return (
               <div key={idx} id={blk.id}>
                 {blk.figureId === 'fig-00-02' ? (
                   <InteractivePrimeBarcode />
                 ) : blk.figureId === 'fig-00-01' ? (
                   <InteractivePrimeStaircase />
+                ) : blk.figureId === 'fig-01-02' ? (
+                  <AbelFigure />
+                ) : blk.figureId === 'fig-01-01' ? (
+                  <PrimeRaceFigure />
+                ) : blk.figureId === 'fig-02-01' ? (
+                  <EulerProductFigure />
+                ) : blk.figureId === 'fig-02-02' ? (
+                  <ZetaFigure />
                 ) : (
-                  <CalloutNote title={blk.title} variant="tip">
+                  <CalloutNote
+                    title={
+                      hasTitle
+                        ? renderInlineTokens(
+                            blk.titleTokens,
+                            currentPageId,
+                            onNavigateInternal,
+                            onJumpMarginNote,
+                            marginNotesById
+                          )
+                        : undefined
+                    }
+                    ariaLabel={hasTitle ? inlineTokensToPlainText(blk.titleTokens) : undefined}
+                    variant="tip"
+                  >
                     <p>
                       {renderInlineTokens(
                         blk.captionTokens,
@@ -476,6 +555,7 @@ export function MarkdownRenderer({
                 )}
               </div>
             );
+          }
 
           case 'svgFigure':
             return <LogIntegralFigure key={idx} />;
@@ -501,7 +581,7 @@ export function MarkdownRenderer({
                   <thead>
                     <tr>
                       {blk.headers.map((cell, cIdx) => (
-                        <th key={cIdx}>
+                        <th key={cIdx} scope="col">
                           {renderInlineTokens(
                             cell,
                             currentPageId,
@@ -516,17 +596,39 @@ export function MarkdownRenderer({
                   <tbody>
                     {blk.rows.map((row, rIdx) => (
                       <tr key={rIdx}>
-                        {row.map((cell, cIdx) => (
-                          <td key={cIdx}>
-                            {renderInlineTokens(
-                              cell,
-                              currentPageId,
-                              onNavigateInternal,
-                              onJumpMarginNote,
-                              marginNotesById
-                            )}
-                          </td>
-                        ))}
+                        {row.map((cell, cIdx) => {
+                          const headerTokens = blk.headers[cIdx];
+                          const isEmptyCell =
+                            cIdx > 0 &&
+                            cell.every((tok) => tok.type === 'text' && tok.value.trim() === '');
+                          return (
+                            <td
+                              key={cIdx}
+                              className={isEmptyCell ? 'md-table-cell-empty' : undefined}
+                            >
+                              {headerTokens && headerTokens.length > 0 && (
+                                <span className="md-table-cell-label">
+                                  {renderInlineTokens(
+                                    headerTokens,
+                                    currentPageId,
+                                    onNavigateInternal,
+                                    onJumpMarginNote,
+                                    marginNotesById
+                                  )}
+                                </span>
+                              )}
+                              <span className="md-table-cell-value">
+                                {renderInlineTokens(
+                                  cell,
+                                  currentPageId,
+                                  onNavigateInternal,
+                                  onJumpMarginNote,
+                                  marginNotesById
+                                )}
+                              </span>
+                            </td>
+                          );
+                        })}
                       </tr>
                     ))}
                   </tbody>
@@ -535,7 +637,11 @@ export function MarkdownRenderer({
             );
 
           case 'list':
-            return <Fragment key={idx}>{renderListItems(blk.items, blk.ordered)}</Fragment>;
+            return (
+              <Fragment key={idx}>
+                {renderListItems(blk.items, blk.ordered, blk.start)}
+              </Fragment>
+            );
 
           case 'codeBlock':
             return (
@@ -557,20 +663,19 @@ export function MarkdownRenderer({
                         <div
                           key={node.code}
                           className="dag-node-btn is-writing"
-                          aria-label={`${node.code} ${node.label}（執筆中）`}
+                          aria-label={`${node.code} ${node.label}`}
                         >
                           <span className="dag-node-code">{node.code}</span>
                           <span className="dag-node-label">{node.label}</span>
                         </div>
                       );
                     }
-                    const statusLabel = getPageStatusMeta(page.status).label;
                     return (
                       <button
                         key={node.code}
                         type="button"
-                        className={`dag-node-btn is-public is-${page.status}`}
-                        aria-label={`${node.code} ${node.label}（${statusLabel}）`}
+                        className="dag-node-btn is-public"
+                        aria-label={`${node.code} ${node.label}`}
                         onClick={() => onNavigateInternal(node.chapterId)}
                       >
                         <span className="dag-node-code">{node.code}</span>

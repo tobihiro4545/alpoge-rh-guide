@@ -1,0 +1,142 @@
+/* マークダウン表のレスポンシブ表示（PCは従来の表、狭幅は行ごとの縦並び対応表） */
+.md-table-wrap {
+  container-type: inline-size;
+  container-name: md-table;
+  max-width: 100%;
+}
+
+.md-table-wrap .md-table thead th {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.45;
+  vertical-align: bottom;
+}
+
+.md-table-wrap .md-table th,
+.md-table-wrap .md-table td {
+  overflow-wrap: break-word;
+}
+
+.md-table-wrap .md-table .inline-code,
+.md-table-wrap .md-table a {
+  overflow-wrap: anywhere;
+}
+
+.md-table-cell-label {
+  display: none;
+}
+
+.md-table-cell-value {
+  display: inline;
+}
+
+/* やや狭いPC本文カラムや大文字設定でも表がはみ出さないよう余白と文字サイズを微調整 */
+@container md-table (max-width: 780px) {
+  .md-table-wrap .md-table {
+    font-size: calc(var(--font-size-body) * 0.84);
+    line-height: 1.6;
+  }
+
+  .md-table-wrap .md-table th,
+  .md-table-wrap .md-table td {
+    padding: 8px 9px;
+  }
+}
+
+/* 狭い幅（スマホ・狭い本文カラム）では1行ごとに見出しと値を対応付けた縦並び表示へ切替 */
+@container md-table (max-width: 640px) {
+  .md-table-wrap .md-table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    line-height: 1.55;
+  }
+
+  .md-table-wrap .md-table thead {
+    display: none;
+  }
+
+  .md-table-wrap .md-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .md-table-wrap .md-table tbody tr {
+    display: block;
+    width: 100%;
+  }
+
+  .md-table-wrap .md-table tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .md-table-wrap .md-table tbody tr:hover {
+    background-color: transparent;
+  }
+
+  .md-table-wrap .md-table tbody tr td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 10px;
+    row-gap: 3px;
+    width: 100%;
+    padding: 6px 10px;
+    border-bottom: none;
+  }
+
+  .md-table-wrap .md-table tbody tr td.md-table-cell-empty {
+    display: none;
+  }
+
+  .md-table-wrap .md-table tbody tr td:first-child {
+    background-color: var(--bg-sub);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 10px;
+  }
+
+  .md-table-wrap .md-table tbody tr:first-child td:first-child {
+    border-top-left-radius: calc(var(--radius-md) - 1px);
+    border-top-right-radius: calc(var(--radius-md) - 1px);
+  }
+
+  .md-table-wrap .md-table tbody tr td:first-child:last-child {
+    border-bottom: none;
+  }
+
+  .md-table-wrap .md-table tbody tr td:not(:first-child):not(.md-table-cell-empty) ~ td:not(.md-table-cell-empty) {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .md-table-wrap .md-table .md-table-cell-label {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: calc(var(--font-size-body) * 0.76);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-sub);
+    overflow-wrap: break-word;
+  }
+
+  .md-table-wrap .md-table .md-table-cell-value {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: calc(var(--font-size-body) * 0.88);
+    line-height: 1.55;
+    color: var(--text-main);
+    overflow-wrap: break-word;
+  }
+
+  .md-table-wrap .md-table tbody tr td:first-child .md-table-cell-label {
+    font-weight: 700;
+  }
+
+  .md-table-wrap .md-table tbody tr td:first-child .md-table-cell-value {
+    font-weight: 700;
+  }
+}

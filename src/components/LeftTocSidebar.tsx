@@ -1,6 +1,55 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { BookPageNavItem, TocGroupKey } from '../types/content';
-import { getPageStatusMeta, isPublicStatus, PAGE_STATUS_ORDER } from '../utils/pageStatus';
+import { isPublicStatus } from '../utils/pageStatus';
+
+const TEX_SYMBOL_MAP: Record<string, string> = {
+  psi: 'ψ',
+  vartheta: 'ϑ',
+  theta: 'θ',
+  pi: 'π',
+  zeta: 'ζ',
+  Gamma: 'Γ',
+  Lambda: 'Λ',
+  mu: 'μ',
+  xi: 'ξ',
+  chi: 'χ',
+  sigma: 'σ',
+  varepsilon: 'ε',
+  epsilon: 'ε',
+  rho: 'ρ',
+  gamma: 'γ',
+  alpha: 'α',
+  beta: 'β',
+  delta: 'δ',
+  Delta: 'Δ',
+  Omega: 'Ω',
+  infty: '∞',
+  sim: '∼',
+  le: '≤',
+  leq: '≤',
+  ge: '≥',
+  geq: '≥',
+  ne: '≠',
+  neq: '≠',
+  to: '→',
+  times: '×',
+  cdot: '·'
+};
+
+function formatPlainMathText(text: string): string {
+  const convertTex = (tex: string): string =>
+    tex
+      .replace(/\\(?:operatorname|mathrm|mathbb|mathcal|mathbf|text)\{([^{}]+)\}/g, '$1')
+      .replace(/\\(?:left|right|bigl|bigr|Bigl|Bigr)\b/g, '')
+      .replace(/\\([A-Za-z]+)\b/g, (match, name: string) => TEX_SYMBOL_MAP[name] ?? match)
+      .replace(/\\[,;! ]/g, ' ')
+      .replace(/[{}]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const withoutDollars = text.replace(/\$([^$]+)\$/g, (_, inner: string) => convertTex(inner));
+  return withoutDollars.includes('\\') ? convertTex(withoutDollars) : withoutDollars;
+}
 
 interface LeftTocSidebarProps {
   pages: BookPageNavItem[];
@@ -117,15 +166,14 @@ export function LeftTocSidebar({
                   {group.pages.map((page) => {
                     const isActive = page.id === activePageId;
                     const isPublic = isPublicStatus(page.status);
-                    const statusMeta = getPageStatusMeta(page.status);
-                    const fullStatusLabel = `${page.label} ${page.title}（${statusMeta.label}）`;
+                    const fullLabel = `${page.label} ${formatPlainMathText(page.title)}`;
                     return (
                       <li key={page.id} className="toc-chapter-item">
                         <button
                           type="button"
-                          className={`toc-chapter-btn is-${page.status}${isPublic ? ' is-public' : ''}${isActive ? ' is-active' : ''}`}
-                          title={fullStatusLabel}
-                          aria-label={fullStatusLabel}
+                          className={`toc-chapter-btn${isPublic ? ' is-public' : ' is-writing'}${isActive ? ' is-active' : ''}`}
+                          title={fullLabel}
+                          aria-label={fullLabel}
                           aria-current={isActive ? 'page' : undefined}
                           onClick={() => {
                             onSelectPage(page.id);
@@ -133,26 +181,21 @@ export function LeftTocSidebar({
                           }}
                         >
                           <span className="toc-chapter-num">{page.badge}</span>
-                          <span className="toc-chapter-title">{page.tocTitle}</span>
-                          {isPublic && (
-                            <span
-                              className={`toc-status-badge is-${page.status}`}
-                              aria-hidden="true"
-                            >
-                              {statusMeta.label}
-                            </span>
-                          )}
+                          <span className="toc-chapter-title">
+                            {formatPlainMathText(page.tocTitle)}
+                          </span>
                         </button>
 
                         {isActive && isPublic && page.sections.length > 0 && (
                           <ul className="toc-section-list">
                             {page.sections.map((sec) => {
                               const isCurrent = sec.id === activeSectionId;
+                              const plainSecTitle = formatPlainMathText(sec.title);
                               return (
                                 <li key={sec.id}>
                                   <a
                                     href={`#${sec.id}`}
-                                    title={`${sec.label} ${sec.title}`}
+                                    title={`${sec.label} ${plainSecTitle}`}
                                     className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
                                     aria-current={isCurrent ? 'location' : undefined}
                                     onClick={(e) => {
@@ -164,7 +207,9 @@ export function LeftTocSidebar({
                                     }}
                                   >
                                     <span className="toc-sec-num">{sec.label}</span>
-                                    <span className="toc-sec-title">{sec.tocTitle}</span>
+                                    <span className="toc-sec-title">
+                                      {formatPlainMathText(sec.tocTitle)}
+                                    </span>
                                   </a>
                                 </li>
                               );
@@ -179,31 +224,14 @@ export function LeftTocSidebar({
             );
           })}
 
-          <section className="toc-status-legend" aria-label="公開区分の見方">
-            <h3 className="toc-legend-title">公開区分</h3>
-            <dl className="toc-legend-list">
-              {PAGE_STATUS_ORDER.map((st) => {
-                const item = getPageStatusMeta(st);
-                return (
-                  <div key={st} className="toc-legend-row">
-                    <dt>
-                      <span className={`toc-status-badge is-${st}`}>{item.label}</span>
-                    </dt>
-                    <dd>{item.shortDescription}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </section>
-
           <footer className="toc-disclaimer" aria-label="免責事項">
-              <div className="toc-disclaimer-title">免責事項</div>
-              <p className="toc-disclaimer-text">
-                本サイトは学習・研究を目的とした非公式の数学解説であり、内容の正確性・完全性を保証するものではありません。2026年公開の証明に関する記述は公開資料に基づく独自の整理であり、原著者や関係機関とは無関係です（人間が読める形への書き直しと数学的検証・学術誌での査読は進行中であり、ミレニアム懸賞問題の正式認定も未了です）。本サイトの利用により生じたいかなる損害についても作成者は責任を負いかねます。
-              </p>
-            </footer>
-          </div>
-        </aside>
+            <div className="toc-disclaimer-title">免責事項</div>
+            <p className="toc-disclaimer-text">
+              本サイトは学習・研究を目的とした非公式の数学解説であり、内容の正確性・完全性を保証するものではありません。2026年公開の証明に関する記述は公開資料に基づく独自の整理であり、原著者や関係機関とは無関係です（人間が読める形への書き直しと数学的検証・学術誌での査読は進行中であり、ミレニアム懸賞問題の正式認定も未了です）。本サイトの利用により生じたいかなる損害についても作成者は責任を負いかねます。
+            </p>
+          </footer>
+        </div>
+      </aside>
     </>
   );
 }

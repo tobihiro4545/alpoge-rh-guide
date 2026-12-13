@@ -13,11 +13,10 @@ import {
   parseMarkdownBlocks,
   type MarkdownBlock
 } from '../utils/markdownParser';
-import { getPageStatusMeta, isPublicStatus } from '../utils/pageStatus';
+import { isPublicStatus } from '../utils/pageStatus';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
 import { PrerequisitesBox } from './PrerequisitesBox';
-import { StatusBadge } from './StatusBadge';
 
 interface BookPageViewProps {
   page: BookPageNavItem;
@@ -76,7 +75,6 @@ export function BookPageView({
 }: BookPageViewProps) {
   const marginRef = useRef<HTMLDivElement>(null);
   const isPublic = isPublicStatus(page.status);
-  const statusMeta = getPageStatusMeta(page.status);
 
   const parsedMain = useMemo(() => {
     if (!page.rawMarkdown || !isPublic) return [];
@@ -161,16 +159,11 @@ export function BookPageView({
         isPublicStatus(prevPage.status) ? (
           <button
             type="button"
-            className={`chapter-pager-btn is-prev is-${prevPage.status}`}
-            aria-label={`前の章へ：${prevPage.label} ${prevPage.tocTitle}（${getPageStatusMeta(prevPage.status).label}）`}
+            className="chapter-pager-btn is-prev"
+            aria-label={`前の章へ：${prevPage.label} ${prevPage.tocTitle}`}
             onClick={() => onNavigatePage(prevPage.id)}
           >
-            <span className="chapter-pager-dir">
-              <span>← 前の章へ</span>
-              <span className={`chapter-pager-status is-${prevPage.status}`} aria-hidden="true">
-                {getPageStatusMeta(prevPage.status).label}
-              </span>
-            </span>
+            <span className="chapter-pager-dir">← 前の章へ</span>
             <span className="chapter-pager-name">
               {prevPage.label}：{prevPage.tocTitle}
             </span>
@@ -194,16 +187,11 @@ export function BookPageView({
         isPublicStatus(nextPage.status) ? (
           <button
             type="button"
-            className={`chapter-pager-btn is-next is-${nextPage.status}`}
-            aria-label={`次の章へ：${nextPage.label} ${nextPage.tocTitle}（${getPageStatusMeta(nextPage.status).label}）`}
+            className="chapter-pager-btn is-next"
+            aria-label={`次の章へ：${nextPage.label} ${nextPage.tocTitle}`}
             onClick={() => onNavigatePage(nextPage.id)}
           >
-            <span className="chapter-pager-dir">
-              <span className={`chapter-pager-status is-${nextPage.status}`} aria-hidden="true">
-                {getPageStatusMeta(nextPage.status).label}
-              </span>
-              <span>次の章へ →</span>
-            </span>
+            <span className="chapter-pager-dir">次の章へ →</span>
             <span className="chapter-pager-name">
               {nextPage.label}：{nextPage.tocTitle}
             </span>
@@ -228,13 +216,12 @@ export function BookPageView({
   if (!isPublic) {
     return (
       <div className="tufte-grid">
-        <article ref={proseRef} className="prose-column" aria-label={`${page.label}（${statusMeta.label}）`}>
+        <article ref={proseRef} className="prose-column" aria-label={page.label}>
           <header className="chapter-header">
             <div className="chapter-eyebrow">
               <span>
                 {page.groupLabel} {page.groupTitle} ／ {page.label}
               </span>
-              <StatusBadge status={page.status} pageId={page.id} />
             </div>
             <h1 className="chapter-title">
               {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
@@ -266,13 +253,12 @@ export function BookPageView({
 
   return (
     <div className="tufte-grid">
-      <article ref={proseRef} className="prose-column" aria-label={`${page.label} 本文（${statusMeta.label}）`}>
+      <article ref={proseRef} className="prose-column" aria-label={`${page.label} 本文`}>
         <header className="chapter-header">
           <div className="chapter-eyebrow">
             <span>
               {page.groupLabel} {page.groupTitle} ／ {page.label}
             </span>
-            <StatusBadge status={page.status} pageId={page.id} />
           </div>
           <h1 className="chapter-title">
             {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
