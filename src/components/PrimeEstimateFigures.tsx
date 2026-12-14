@@ -191,7 +191,7 @@ export function RiemannRFigure() {
     [rangeMeta.isLogX]
   );
 
-  // 区間データ計算（小規模は全素数位置の厳密ステップ、中規模・対数スケールは標本点）
+  // 区間データ計算（小規模は全素数位置の階段・誤差は素数位置で跳ぶ折れ線近似、中規模・対数スケールは標本点 201 点）
   const plotData = useMemo(() => {
     const piPts: Array<readonly [number, number]> = [];
     const liPts: Array<readonly [number, number]> = [];
@@ -223,7 +223,7 @@ export function RiemannRFigure() {
     };
 
     if (rangeMeta.isExactStep) {
-      // 小規模 [10, 1000]：素数位置 p で厳密な階段（左極限・右極限）を描く
+      // 小規模 [10, 1000]：素数位置 p で階段を描く（厳密な π(x) は素数では右側の値。誤差は素数位置で跳ぶ折れ線近似）
       const primes = getPrimesInHalfOpen(rangeMeta.minX, rangeMeta.maxX);
       let count = primePi(rangeMeta.minX);
       piPts.push([rangeMeta.minX, count]);
@@ -256,7 +256,7 @@ export function RiemannRFigure() {
         rPts.push([x, riemannR(x)]);
       }
     } else {
-      // 中規模・対数スケール：標本点（約 200 点）
+      // 中規模・対数スケール：標本点（両端含め 201 点）
       const sampleSteps = 200;
       const loCoord = rangeMeta.isLogX ? Math.log10(rangeMeta.minX) : rangeMeta.minX;
       const hiCoord = rangeMeta.isLogX ? Math.log10(rangeMeta.maxX) : rangeMeta.maxX;
@@ -465,10 +465,10 @@ export function RiemannRFigure() {
   );
 
   const samplingNote = rangeMeta.isExactStep
-    ? '各素数位置の厳密ステップ描画'
+    ? 'π(x) 厳密階段／誤差は素数位置で跳ぶ折れ線近似'
     : rangeMeta.isLogX
-      ? '対数間隔の標本点描画（200点）'
-      : '等間隔の標本点描画（200点）';
+      ? '対数間隔の標本点描画（両端含め201点）'
+      : '等間隔の標本点描画（両端含め201点）';
 
   const valueLegend: LegendItem[] = [
     ...(showPi ? [{ id: 'l-pi', kind: 'line' as const, color: 'primary' as const, label: <MathInline tex="\pi(x)" /> }] : []),
@@ -567,9 +567,10 @@ export function RiemannRFigure() {
       }
       subtitle={
         <>
-          素数計数関数 <MathInline tex="\pi(x)" /> に対し、コーシー主値 <MathInline tex="\operatorname{li}(x)" />、2項近似{' '}
+          素数計数関数 <MathInline tex="\pi(x)" /> に対し、コーシー主値 <MathInline tex="\operatorname{li}(x)" />（
+          <MathInline tex="x>1" />）、2項近似{' '}
           <MathInline tex="\operatorname{li}_2(x)=\operatorname{li}(x)-\tfrac{1}{2}\operatorname{li}(\sqrt{x})" />、およびグラム級数{' '}
-          <MathInline tex="R(x)" />（いずれも 45 項打切り）を比較します。差の符号はすべて{' '}
+          <MathInline tex="R(x)" />（<MathInline tex="x>0" /> で定義、いずれも 45 項打切り）を比較します。差の符号はすべて{' '}
           <strong>
             <MathInline tex="\text{近似}(x)-\pi(x)" />
           </strong>{' '}
@@ -619,14 +620,15 @@ export function RiemannRFigure() {
           <MathInline tex="R(x)-\pi(x)" /> のゼロ軸まわりの振動を対比しましょう。
         </>,
         <>
-          小規模領域 <MathInline tex="[10, 1000]" /> に切り替え、素数位置ごとの厳密な階段（鋸歯状の誤差）上で、個々の{' '}
+          小規模領域 <MathInline tex="[10, 1000]" /> に切り替え、素数位置ごとの階段（厳密な <MathInline tex="\pi(x)" />{' '}
+          は素数では右側の値、誤差は素数位置で跳ぶ折れ線近似）上で、個々の{' '}
           <MathInline tex="x_0" /> によっては <MathInline tex="|R(x_0)-\pi(x_0)|" /> が他より大きくなる瞬間もあることを確かめましょう。
         </>
       ]}
       disclaimer={
         <>
           <strong>証明との区別：</strong>
-          本図解は <MathInline tex="x \le 10^6" /> の有限範囲と 45 項打切り級数による数値実験であり、漸近的な優劣や精度改善がすべての{' '}
+          本図解は <MathInline tex="x \le 10^6" /> の有限範囲と 45 項打切り級数（Euler–Maclaurin で再計算した定数表を使用し、数値表示は丸めと打切りを含む）による数値実験であり、漸近的な優劣や精度改善がすべての{' '}
           <MathInline tex="x" /> で成立することを保証しません。また、観察範囲で <MathInline tex="\operatorname{li}(x) - \pi(x) > 0" />{' '}
           が続いて見えても、リトルウッドの定理により符号反転は無限回起こります。本図解は素数定理やリーマン予想の厳密な証明を代替しません。
         </>
@@ -644,10 +646,10 @@ export function RiemannRFigure() {
               }
               note={
                 rangeMeta.isLogX
-                  ? '縦軸は log₁₀(個数)（標本点描画）'
+                  ? '縦軸は log₁₀(個数)（標本点・両端含め201点）'
                   : rangeMeta.isExactStep
-                    ? '素数位置で厳密な階段描画'
-                    : '標本点描画（200点）'
+                    ? '素数位置で厳密な階段描画（素数では右側の値）'
+                    : '標本点描画（両端含め201点）'
               }
               legend={valueLegend}
             >
@@ -676,7 +678,7 @@ export function RiemannRFigure() {
               note={
                 fullErrorPanel.series.length === 0
                   ? '近似曲線を 1 つ以上オンにすると描画されます'
-                  : `符号は 近似 − π（${rangeMeta.isExactStep ? '厳密鋸歯' : '標本点'}）`
+                  : `符号は 近似 − π（${rangeMeta.isExactStep ? '素数位置で跳ぶ折れ線近似' : '標本点・両端含め201点'}）`
               }
               legend={fullErrLegend}
             >
@@ -906,8 +908,9 @@ export function RiemannRFigure() {
               </label>
             </div>
             <p className="p3-help-note">
-              <MathInline tex="\operatorname{li}(x)" />（主値）・2項近似・<MathInline tex="R(x)" /> はすべて {SERIES_TERMS} 項まで評価しています（
-              <MathInline tex="\zeta(2)\dots\zeta(46)" /> 数表使用）。
+              <MathInline tex="\operatorname{li}(x)" />（主値・<MathInline tex="x>1" />）・2項近似・
+              <MathInline tex="R(x)" />（グラム級数・<MathInline tex="x>0" /> で定義、<MathInline tex="R(1)=1" />）はすべて {SERIES_TERMS} 項打切りで評価しています（
+              <MathInline tex="\zeta(2)\dots\zeta(46)" /> は Euler–Maclaurin で再計算した定数表を使用、数値表示は丸めと打切りを含みます）。
             </p>
           </div>
         </div>
@@ -926,7 +929,7 @@ export function RiemannRFigure() {
                 実測素数個数 <MathInline tex="\pi(x_0)" />
               </dt>
               <dd className="p3-readout-val is-primary">{formatInteger(atX0.pi)}</dd>
-              <dd className="p3-readout-sub">エラトステネスの篩による厳密値（x ≤ 10⁶）</dd>
+              <dd className="p3-readout-sub">エラトステネスの篩による厳密値（x ≤ 10⁶、素数では右側の値）</dd>
             </div>
 
             <div className="p3-readout-row">
@@ -1627,17 +1630,17 @@ export function CosineZeroFreeFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 25.2：無条件誤差オーダーと RH / 準RH 誤差オーダーの比較（fig-25-02）
+ * 対話型図解 25.2：無条件誤差オーダーと RH / 実部上界仮定（Θ ≤ Θ₀）誤差オーダーの比較（fig-25-02）
  * ============================================================================ */
 
 const FIG2502_DEFAULT_LOG10_X = 10;
-const FIG2502_DEFAULT_THETA = 0.5;
+const FIG2502_DEFAULT_THETA0 = 0.5;
 const FIG2502_DEFAULT_MODE: PrimeErrorMode = 'psi_rel';
 
 export function PrimeErrorFigure() {
   const uid = useId();
   const [log10X, setLog10X] = useState<number>(FIG2502_DEFAULT_LOG10_X);
-  const [theta, setTheta] = useState<number>(FIG2502_DEFAULT_THETA);
+  const [theta0, setTheta0] = useState<number>(FIG2502_DEFAULT_THETA0);
   const [mode, setMode] = useState<PrimeErrorMode>(FIG2502_DEFAULT_MODE);
   const [showClassical, setShowClassical] = useState<boolean>(true);
   const [showVK, setShowVK] = useState<boolean>(true);
@@ -1646,7 +1649,7 @@ export function PrimeErrorFigure() {
 
   const handleReset = useCallback(() => {
     setLog10X(FIG2502_DEFAULT_LOG10_X);
-    setTheta(FIG2502_DEFAULT_THETA);
+    setTheta0(FIG2502_DEFAULT_THETA0);
     setMode(FIG2502_DEFAULT_MODE);
     setShowClassical(true);
     setShowVK(true);
@@ -1654,11 +1657,11 @@ export function PrimeErrorFigure() {
     setShowEmpirical(true);
   }, []);
 
-  const isExactRH = Math.abs(theta - 0.5) < 1e-6;
+  const isExactRH = Math.abs(theta0 - 0.5) < 1e-6;
   // log10 X = 2 でも横軸区間が退化しないよう、log10 X ≤ 2.5 では下端を 1（x = 10）へ拡張する
   const minLog10X = log10X <= 2.5 ? 1 : 2;
 
-  const atX = useMemo(() => evalErrorOrdersLog10(log10X, theta, mode), [log10X, theta, mode]);
+  const atX = useMemo(() => evalErrorOrdersLog10(log10X, theta0, mode), [log10X, theta0, mode]);
 
   // 実測点（x ≤ min(X, 10^6)）：誤差 0 の対数評価は回避
   const empiricalData = useMemo(() => {
@@ -1668,15 +1671,17 @@ export function PrimeErrorFigure() {
     return sampleEmpiricalErrors(minLog10X, log10X, mode, 38);
   }, [showEmpirical, minLog10X, log10X, mode]);
 
-  // x = X 自体が 10^6 以下なら、その点での実測誤差も計算
+  // x = X 自体が 10^6 以下なら、その点（非整数時は四捨五入した整数 x）での実測誤差も計算
   const empiricalAtX = useMemo(() => {
     if (log10X > 6 + 1e-9) return null;
-    const xInt = clamp(Math.round(Math.pow(10, log10X)), 10, MAX_SIEVE_X);
+    const rawX = Math.pow(10, log10X);
+    const xInt = clamp(Math.round(rawX), 10, MAX_SIEVE_X);
+    const isRounded = Math.abs(rawX - xInt) > 1e-6;
     const val =
       mode === 'psi_rel'
         ? Math.abs(chebyshevPsi(xInt) - xInt) / xInt
         : Math.abs(primePi(xInt) - liPrincipalValue(xInt));
-    return { xInt, val };
+    return { xInt, isRounded, val };
   }, [log10X, mode]);
 
   // 左パネル：誤差オーダーの対数グラフ
@@ -1698,7 +1703,7 @@ export function PrimeErrorFigure() {
 
     for (let i = 0; i <= steps; i += 1) {
       const u = minLog10X + ((log10X - minLog10X) * i) / steps;
-      const vals = evalErrorOrdersLog10(u, theta, mode);
+      const vals = evalErrorOrdersLog10(u, theta0, mode);
       classicalPts.push([u, vals.classical]);
       vkPts.push([u, vals.vk]);
       quasiPts.push([u, vals.quasiRH]);
@@ -1764,7 +1769,7 @@ export function PrimeErrorFigure() {
       series.push({ id: 'err-vk', points: vkPts, color: 'amber', strokeWidth: 1.9, dash: '5 3' });
       markers.push({ id: 'm-vk', x: log10X, y: atX.vk, color: 'amber', kind: 'diamond', radius: 3.5 });
     }
-    // Θ = 0.50 かつ RH 表示オンのときは重複描画を避けて 1 本の曲線に統合する
+    // Θ₀ = 0.50（RH：Θ ≤ 1/2）かつ RH 表示オンのときは重複描画を避けて 1 本の曲線に統合する
     if (showRH) {
       series.push({ id: 'err-rh', points: rhPts, color: 'secondary', strokeWidth: 2.2 });
       markers.push({ id: 'm-rh', x: log10X, y: atX.rh, color: 'secondary', kind: 'dot', radius: 4.0 });
@@ -1796,9 +1801,9 @@ export function PrimeErrorFigure() {
     ];
 
     return { xDomain, xTicks, yDomain: [yMin, yMax] as readonly [number, number], yTicks, series, markers, vLines };
-  }, [minLog10X, log10X, theta, mode, showClassical, showVK, showRH, isExactRH, atX, empiricalData.samples]);
+  }, [minLog10X, log10X, theta0, mode, showClassical, showVK, showRH, isExactRH, atX, empiricalData.samples]);
 
-  // 右パネル：臨界帯 0 ≤ σ ≤ 1 と零点上限 Θ・古典的無零点境界（模式図）
+  // 右パネル：臨界帯 0 ≤ σ ≤ 1 と仮定上界 Θ₀（Θ ≤ Θ₀）・古典的無零点境界（模式図）
   const rightPlot = useMemo(() => {
     const boundaryPts: Array<readonly [number, number]> = [];
     const steps = 180;
@@ -1815,7 +1820,7 @@ export function PrimeErrorFigure() {
     const bands: PlotBand[] = [
       {
         id: 'assumed-zf-strip',
-        x0: theta,
+        x0: theta0,
         x1: 1.0,
         color: isExactRH ? 'secondary' : 'violet'
       }
@@ -1829,7 +1834,7 @@ export function PrimeErrorFigure() {
         color: 'secondary',
         dash: '5 3',
         strokeWidth: 1.5,
-        label: isExactRH ? 'Θ = 0.50' : '0.5'
+        label: isExactRH ? 'Θ₀ = 0.50' : '0.5'
       },
       {
         id: 'cs-one',
@@ -1843,11 +1848,11 @@ export function PrimeErrorFigure() {
     if (!isExactRH) {
       vLines.push({
         id: 'cs-theta',
-        value: theta,
+        value: theta0,
         color: 'violet',
         dash: 'none',
         strokeWidth: 2.0,
-        label: theta >= 0.6 && theta <= 0.92 ? 'Θ' : undefined
+        label: theta0 >= 0.6 && theta0 <= 0.92 ? 'Θ₀' : undefined
       });
     }
 
@@ -1864,7 +1869,7 @@ export function PrimeErrorFigure() {
       vLines,
       series
     };
-  }, [theta, isExactRH]);
+  }, [theta0, isExactRH]);
 
   const leftLegend: LegendItem[] = [
     ...(showClassical
@@ -1914,11 +1919,11 @@ export function PrimeErrorFigure() {
             label:
               mode === 'psi_rel' ? (
                 <>
-                  条件付き RH{isExactRH ? '（Θ=0.50 と一致）' : ''} <MathInline tex="x^{-1/2}(\log x)^2" />
+                  条件付き RH{isExactRH ? '（Θ₀=0.50 と一致）' : ''} <MathInline tex="x^{-1/2}(\log x)^2" />
                 </>
               ) : (
                 <>
-                  条件付き RH{isExactRH ? '（Θ=0.50 と一致）' : ''} <MathInline tex="x^{1/2}\log x" />
+                  条件付き RH{isExactRH ? '（Θ₀=0.50 と一致）' : ''} <MathInline tex="x^{1/2}\log x" />
                 </>
               )
           }
@@ -1933,13 +1938,13 @@ export function PrimeErrorFigure() {
             label:
               mode === 'psi_rel' ? (
                 <>
-                  準RH (<MathInline tex={`\\Theta=${theta.toFixed(2)}`} />){' '}
-                  <MathInline tex="x^{\Theta-1}(\log x)^2" />
+                  実部の上界を仮定 (<MathInline tex={`\\Theta\\le\\Theta_0=${theta0.toFixed(2)}`} />){' '}
+                  <MathInline tex="x^{\Theta_0-1}(\log x)^2" />
                 </>
               ) : (
                 <>
-                  準RH (<MathInline tex={`\\Theta=${theta.toFixed(2)}`} />){' '}
-                  <MathInline tex="x^{\Theta}\log x" />
+                  実部の上界を仮定 (<MathInline tex={`\\Theta\\le\\Theta_0=${theta0.toFixed(2)}`} />){' '}
+                  <MathInline tex="x^{\Theta_0}\log x" />
                 </>
               )
           }
@@ -1979,7 +1984,8 @@ export function PrimeErrorFigure() {
       color: isExactRH ? 'secondary' : 'violet',
       label: (
         <>
-          仮定する無零点帯 <MathInline tex={`\\operatorname{Re}\\rho > ${theta.toFixed(2)}`} />
+          仮定する無零点帯 <MathInline tex={`\\sigma > \\Theta_0 = ${theta0.toFixed(2)}`} />（
+          <MathInline tex="\Theta\le\Theta_0" />）
         </>
       )
     },
@@ -1992,7 +1998,7 @@ export function PrimeErrorFigure() {
   ];
 
   const logXSliderId = `${uid}-f2502-logx`;
-  const thetaSliderId = `${uid}-f2502-theta`;
+  const theta0SliderId = `${uid}-f2502-theta`;
   const clToggleId = `${uid}-f2502-cl`;
   const vkToggleId = `${uid}-f2502-vk`;
   const rhToggleId = `${uid}-f2502-rh`;
@@ -2007,11 +2013,14 @@ export function PrimeErrorFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 25.2：無条件誤差オーダーとリーマン予想・準リーマン予想誤差オーダーの比較"
+      ariaLabel="対話型図解 25.2：無条件誤差オーダーとリーマン予想・実部の上界を仮定した誤差オーダー（Θ ≤ Θ₀）の比較"
       title="対話型図解 25.2：無条件の誤差オーダーとリーマン予想（RH）誤差オーダーの比較"
       subtitle={
         <>
-          無条件の素数定理（古典・ヴィノグラードフ＝コロボフ）と条件付き（準RH・RH：定理 25.3 フォン・コッホの対応）の漸近オーダー{' '}
+          無条件の素数定理（古典・ヴィノグラードフ＝コロボフ型）と、非自明零点の実部の上限{' '}
+          <MathInline tex="\Theta = \sup_\rho \operatorname{Re}\rho" />（定義 16.3 の固定値）に対し任意の固定実数{' '}
+          <MathInline tex="\Theta_0 \in [1/2, 1)" /> で実部の上界 <MathInline tex="\Theta \le \Theta_0" />{' '}
+          を仮定した条件付き評価（RH は <MathInline tex="\Theta_0 = 1/2" />、定理 25.3 フォン・コッホの対応）の漸近オーダー{' '}
           <MathInline tex="O(\cdot)" /> を、定数例{' '}
           <MathInline tex={`c=${ERROR_EXAMPLE_C_CLASSICAL.toFixed(2)},\\; c'=${ERROR_EXAMPLE_C_VK.toFixed(2)}`} />{' '}
           による数値例として対数スケールで比較します。
@@ -2023,7 +2032,9 @@ export function PrimeErrorFigure() {
             <span className="p3-toolbar-label">表示対象と状態（定数例によるオーダー比較）</span>
             <div className="p3-toolbar-actions">
               <span className={`p3-status-pill ${isExactRH ? 'is-ok' : 'is-info'}`}>
-                {isExactRH ? '現在 Θ = 0.50（RH と一致）' : `現在 準RH：Θ = ${theta.toFixed(2)}`}
+                {isExactRH
+                  ? '現在 仮定 Θ ≤ Θ₀ = 0.50（RH と一致）'
+                  : `現在 実部の上界を仮定：Θ ≤ Θ₀ = ${theta0.toFixed(2)}`}
               </span>
               <button type="button" className="p3-chip-btn is-reset" onClick={handleReset}>
                 初期値へ戻す
@@ -2052,13 +2063,17 @@ export function PrimeErrorFigure() {
       }
       questions={[
         <>
-          <MathInline tex="\log_{10} X" /> を <MathInline tex="6 \to 10 \to 18" /> と伸ばし、無条件曲線（緩やかな減少）と RH 曲線（傾き{' '}
-          <MathInline tex="-1/2" /> または <MathInline tex="+1/2" /> の直線）のあいだに何桁の開きが生じるか確認しましょう。
+          <MathInline tex="\log_{10} X" /> を <MathInline tex="6 \to 10 \to 18" /> と伸ばし、無条件曲線（
+          <MathInline tex="\psi" /> の相対誤差では緩やかに減少、<MathInline tex="\pi" /> の絶対誤差では{' '}
+          <MathInline tex="x" /> を掛けるため増加）と RH 曲線（<MathInline tex="\log x" />{' '}
+          因子もかかるため厳密な直線ではなく、両対数グラフでの漸近的な傾きが{' '}
+          <MathInline tex="-1/2" /> または <MathInline tex="+1/2" /> の曲線）のあいだに何桁の開きが生じるか確認しましょう。
         </>,
         <>
-          <MathInline tex="\Theta" /> スライダーを <MathInline tex="0.50" /> から <MathInline tex="0.95" />{' '}
-          へ動かし、右パネルの無零点帯の縮小と左パネルの誤差直線の傾き変化（
-          <MathInline tex="x^{\Theta-1}" /> / <MathInline tex="x^{\Theta}" />）が 1 対 1 に連動する様子を観察しましょう。
+          仮定上界 <MathInline tex="\Theta_0" /> スライダー（<MathInline tex="\Theta \le \Theta_0" />）を{' '}
+          <MathInline tex="0.50" /> から <MathInline tex="0.95" />{' '}
+          へ動かし、右パネルの無零点帯の縮小と左パネルの誤差曲線の漸近的な傾き変化（
+          <MathInline tex="x^{\Theta_0-1}(\log x)^2" /> / <MathInline tex="x^{\Theta_0}\log x" />）が連動する様子を観察しましょう。
         </>,
         <>
           <MathInline tex="x \le 10^6" /> の実測点（青ドット）を重ね描きし、有限範囲の実測誤差がどの水準に落ちているかを確かめましょう。
@@ -2098,7 +2113,7 @@ export function PrimeErrorFigure() {
           legend={leftLegend}
         >
           <CartesianPlot
-            ariaLabel={`誤差オーダー数値例の対数グラフ（${mode === 'psi_rel' ? '相対誤差 |ψ(x)-x|/x' : '絶対誤差 |π(x)-li(x)|'}、比較上限 X = ${xDisplayStr}、Θ = ${theta.toFixed(2)}）。`}
+            ariaLabel={`誤差オーダー数値例の対数グラフ（${mode === 'psi_rel' ? '相対誤差 |ψ(x)-x|/x' : '絶対誤差 |π(x)-li(x)|'}、比較上限 X = ${xDisplayStr}、仮定上界 Θ₀ = ${theta0.toFixed(2)}、Θ ≤ Θ₀）。`}
             xDomain={leftPlot.xDomain}
             yDomain={leftPlot.yDomain}
             xTicks={leftPlot.xTicks}
@@ -2116,14 +2131,14 @@ export function PrimeErrorFigure() {
         <PartThreePlotCard
           heading={
             <>
-              零点上限 <MathInline tex="\Theta" /> と誤差指数の対応マップ
+              仮定上界 <MathInline tex="\Theta_0" />（<MathInline tex="\Theta \le \Theta_0" />）と誤差指数の対応マップ
             </>
           }
-          note="臨界帯 0 ≤ σ ≤ 1（古典境界は模式図）"
+          note="臨界帯 0 ≤ σ ≤ 1（Θ = sup Re ρ に対する仮定上界 Θ₀、古典境界は模式図）"
           legend={rightLegend}
         >
           <CartesianPlot
-            ariaLabel={`臨界帯 0 ≤ σ ≤ 1 における零点上限 σ = ${theta.toFixed(2)} と古典的無零点境界模式図 1 - c0/log(t+2) の対応マップ。`}
+            ariaLabel={`臨界帯 0 ≤ σ ≤ 1 における仮定上界 σ = Θ₀ = ${theta0.toFixed(2)}（Θ ≤ Θ₀）と古典的無零点境界模式図 1 - c0/log(t+2) の対応マップ。`}
             xDomain={rightPlot.xDomain}
             yDomain={rightPlot.yDomain}
             xTicks={rightPlot.xTicks}
@@ -2177,34 +2192,34 @@ export function PrimeErrorFigure() {
           </div>
 
           <div className="p3-control-block">
-            <label className="p3-control-label" htmlFor={thetaSliderId}>
+            <label className="p3-control-label" htmlFor={theta0SliderId}>
               <span>
-                準リーマン予想上限 <MathInline tex="\Theta \in [0.50, 0.95]" />
+                実部の上界仮定 <MathInline tex="\Theta \le \Theta_0" />（<MathInline tex="\Theta_0 \in [0.50, 0.95]" />）
               </span>
               <span className="p3-mono">
-                Θ = {theta.toFixed(2)}
+                Θ₀ = {theta0.toFixed(2)}
                 {isExactRH ? ' (RH)' : ''}
               </span>
             </label>
             <input
-              id={thetaSliderId}
+              id={theta0SliderId}
               type="range"
               className="p3-slider"
-              aria-label="準リーマン予想上限 Θ（0.50 から 0.95）"
+              aria-label="実部の上界仮定 Θ₀（Θ ≤ Θ₀、0.50 から 0.95）"
               min={0.5}
               max={0.95}
               step={0.01}
-              value={theta}
-              onChange={(e) => setTheta(Number(e.target.value))}
+              value={theta0}
+              onChange={(e) => setTheta0(Number(e.target.value))}
             />
-            <div className="p3-btn-row" role="group" aria-label="準リーマン予想上限 Θ のプリセット">
+            <div className="p3-btn-row" role="group" aria-label="実部の上界仮定 Θ₀ のプリセット">
               {[0.5, 0.6, 0.75, 0.9].map((tv) => (
                 <button
                   key={tv}
                   type="button"
-                  className={`p3-chip-btn is-sm${Math.abs(theta - tv) < 1e-6 ? ' is-active' : ''}`}
-                  aria-pressed={Math.abs(theta - tv) < 1e-6}
-                  onClick={() => setTheta(tv)}
+                  className={`p3-chip-btn is-sm${Math.abs(theta0 - tv) < 1e-6 ? ' is-active' : ''}`}
+                  aria-pressed={Math.abs(theta0 - tv) < 1e-6}
+                  onClick={() => setTheta0(tv)}
                 >
                   {tv === 0.5 ? '0.50 (RH)' : tv.toFixed(2)}
                 </button>
@@ -2223,7 +2238,7 @@ export function PrimeErrorFigure() {
                   checked={showClassical}
                   onChange={(e) => setShowClassical(e.target.checked)}
                 />
-                <span>無条件（アダマール＝ド・ラ・ヴァレ・プサン）</span>
+                <span>無条件（アダマール＝ド・ラ・ヴァレ・プーサン）</span>
               </label>
 
               <label className={`p3-toggle-label${showVK ? ' is-checked' : ''}`} htmlFor={vkToggleId}>
@@ -2234,7 +2249,7 @@ export function PrimeErrorFigure() {
                   checked={showVK}
                   onChange={(e) => setShowVK(e.target.checked)}
                 />
-                <span>無条件最良古典（ヴィノグラードフ＝コロボフ）</span>
+                <span>無条件（ヴィノグラードフ＝コロボフ型）</span>
               </label>
 
               <label className={`p3-toggle-label${showRH ? ' is-checked' : ''}`} htmlFor={rhToggleId}>
@@ -2245,7 +2260,7 @@ export function PrimeErrorFigure() {
                   checked={showRH}
                   onChange={(e) => setShowRH(e.target.checked)}
                 />
-                <span>条件付き（RH：Θ = 0.50）</span>
+                <span>条件付き（RH：Θ₀ = 0.50）</span>
               </label>
 
               <label className={`p3-toggle-label${showEmpirical ? ' is-checked' : ''}`} htmlFor={empToggleId}>
@@ -2294,18 +2309,18 @@ export function PrimeErrorFigure() {
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                条件付き・準RH（<MathInline tex={`\\Theta=${theta.toFixed(2)}`} />）
+                条件付き・実部の上界を仮定（<MathInline tex={`\\Theta\\le\\Theta_0=${theta0.toFixed(2)}`} />）
               </dt>
               <dd className="p3-readout-val">{formatLog10Magnitude(atX.quasiRH, 2)}</dd>
               <dd className="p3-readout-sub">
                 {isExactRH
-                  ? 'Θ = 0.50 のため RH 数値例と一致'
+                  ? 'Θ₀ = 0.50 のため RH 数値例と一致'
                   : `RH に対する倍率：${formatLog10Magnitude(deltaQuasiVsRh, 2)}（+${deltaQuasiVsRh.toFixed(2)} 桁）`}
               </dd>
             </div>
 
             <div className="p3-readout-row is-highlight">
-              <dt className="p3-readout-key">条件付き・RH（Θ = 0.50）</dt>
+              <dt className="p3-readout-key">条件付き・RH（Θ₀ = 0.50）</dt>
               <dd className="p3-readout-val is-secondary">{formatLog10Magnitude(atX.rh, 2)}</dd>
               <dd className="p3-readout-sub">
                 無条件（古典）/ RH 比：{formatLog10Magnitude(deltaClVsRh, 2)}（桁差 {formatSigned(deltaClVsRh, 2)}）
@@ -2315,13 +2330,16 @@ export function PrimeErrorFigure() {
             {empiricalAtX !== null ? (
               <div className="p3-readout-row">
                 <dt className="p3-readout-key">
-                  実測誤差（x = {formatInteger(empiricalAtX.xInt)}）
+                  {empiricalAtX.isRounded
+                    ? `実測誤差（X を四捨五入した x = ${formatInteger(empiricalAtX.xInt)}）`
+                    : `実測誤差（x = ${formatInteger(empiricalAtX.xInt)}）`}
                 </dt>
                 <dd className="p3-readout-val is-primary">
                   {empiricalAtX.val <= 1e-15 ? '0（対数表示外）' : formatScientific(empiricalAtX.val, 3)}
                 </dd>
                 <dd className="p3-readout-sub">
                   {mode === 'psi_rel' ? '|ψ(x) − x| / x の実測値' : '|π(x) − li(x)| の実測値（主値 li）'}
+                  {empiricalAtX.isRounded ? `（上限 X = ${xDisplayStr} を四捨五入）` : ''}
                 </dd>
               </div>
             ) : null}
@@ -2329,14 +2347,15 @@ export function PrimeErrorFigure() {
 
           <div className="p3-insight-box is-info">
             <strong>指数対応（定理 25.3 の直感）：</strong>
-            零点の実部上限 <MathInline tex={`\\Theta = ${theta.toFixed(2)}`} /> に対し、
+            非自明零点の実部の上限 <MathInline tex="\Theta = \sup_\rho \operatorname{Re}\rho" />（定義 16.3 の固定値）に対し、任意の固定実数による仮定{' '}
+            <MathInline tex={`\\Theta \\le \\Theta_0 = ${theta0.toFixed(2)}`} /> を置くと、
             {mode === 'psi_rel' ? (
               <>
-                相対誤差オーダーは <MathInline tex={`x^{${(theta - 1).toFixed(2)}}(\\log x)^2`} />
+                相対誤差オーダーは <MathInline tex={`x^{${(theta0 - 1).toFixed(2)}}(\\log x)^2`} />
               </>
             ) : (
               <>
-                絶対誤差オーダーは <MathInline tex={`x^{${theta.toFixed(2)}}\\log x`} />
+                絶対誤差オーダーは <MathInline tex={`x^{${theta0.toFixed(2)}}\\log x`} />
               </>
             )}{' '}
             の形で変化します。ここでは比例定数・指数定数 <MathInline tex="c, c'" />{' '}

@@ -3,8 +3,8 @@
  *
  * - fig-24-01（RiemannRFigure）と fig-25-02（PrimeErrorFigure）で
  *   x ≤ 10^6 の素数篩・π(x)・ψ(x) テーブルを共有し、初回参照時に遅延初期化する。
- * - li(x)（小文字・コーシー主値）、2項近似 li(x) − (1/2)li(√x)、
- *   リーマンのグラム級数 R(x) はすべて 45 項まで評価する。
+ * - li(x)（小文字・コーシー主値、x > 1）、2項近似 li(x) − (1/2)li(√x)（x > 1）、
+ *   リーマンのグラム級数 R(x)（x > 0 で定義、R(1) = 1）はすべて 45 項打切りで評価する。
  */
 
 import { clamp } from './PartThreePlot';
@@ -19,7 +19,8 @@ const LN10 = Math.LN10;
 const LOG10_E = Math.LOG10E;
 
 /**
- * ζ(2) から ζ(46) までの 45 項数表（添字 k-1 が ζ(k+1) に対応）
+ * ζ(2) から ζ(46) までの 45 項数表（添字 k-1 が ζ(k+1) に対応）。
+ * Euler–Maclaurin の和公式で再計算した定数であり、45 項の数値表示は丸めと打切りを含む。
  */
 export const ZETA_K_PLUS_1: readonly number[] = [
   1.6449340668482264,
@@ -242,11 +243,11 @@ export function liTwoTermApprox(x: number): number {
 }
 
 /**
- * リーマンの近似関数 R(x) をグラム級数 45 項で評価する（x > 1）。
+ * リーマンの近似関数 R(x) をグラム級数 45 項で評価する（x > 0 で定義、R(1) = 1）。
  * R(x) = 1 + Σ_{k=1}^{45} (log x)^k / (k · k! · ζ(k+1))
  */
 export function riemannR(x: number): number {
-  if (x <= 1) return Number.NaN;
+  if (x <= 0) return Number.NaN;
   const u = Math.log(x);
   let term = 1;
   let sum = 1;
@@ -404,12 +405,13 @@ export interface ErrorOrderLog10Set {
 
 /**
  * log10(x) = u（x ≥ 10）における各漸近オーダー数値例の常用対数を返す。
- * - psi_rel：無条件 exp(−c√log x), exp(−c'(log x)^{3/5}(log log x)^{-1/5})、条件付き x^{Θ−1} (log x)^2
- * - pi_abs ：無条件は上式の x 倍、条件付きは x^Θ log x
+ * 非自明零点の実部の上限 Θ = sup Re(ρ)（固定値）に対する任意の固定実数 Θ₀ ∈ [1/2, 1) の仮定 Θ ≤ Θ₀（定理 25.3）を用いる。
+ * - psi_rel：無条件 exp(−c√log x), exp(−c'(log x)^{3/5}(log log x)^{-1/5})、条件付き x^{Θ₀−1} (log x)^2
+ * - pi_abs ：無条件は上式の x 倍、条件付きは x^{Θ₀} log x
  */
 export function evalErrorOrdersLog10(
   log10X: number,
-  theta: number,
+  theta0: number,
   mode: PrimeErrorMode
 ): ErrorOrderLog10Set {
   const lnX = Math.max(LN10, log10X * LN10);
@@ -424,7 +426,7 @@ export function evalErrorOrdersLog10(
     return {
       classical: classicalRelLog10,
       vk: vkRelLog10,
-      quasiRH: (theta - 1) * log10X + 2 * log10LnX,
+      quasiRH: (theta0 - 1) * log10X + 2 * log10LnX,
       rh: -0.5 * log10X + 2 * log10LnX
     };
   }
@@ -432,7 +434,7 @@ export function evalErrorOrdersLog10(
   return {
     classical: log10X + classicalRelLog10,
     vk: log10X + vkRelLog10,
-    quasiRH: theta * log10X + log10LnX,
+    quasiRH: theta0 * log10X + log10LnX,
     rh: 0.5 * log10X + log10LnX
   };
 }
