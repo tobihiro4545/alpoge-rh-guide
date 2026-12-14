@@ -43,10 +43,10 @@
    と食い違ってしまう<!--mn:mn-17-1-->！
 
 ::: margin mn-17-1 | 面積が無限遠へ逃げる仕組み | $\mathbb{R}$全体で一様収束すらしている関数列でも、極限交換が破綻する
-1つ目の例では「面積$1$の塊がそのまま無限遠へ歩いて去る」ため、2つ目の例では「高さを$1/n$に押し潰す代わりに幅を$2n$へ広げて無限遠の裾野に面積$1$を薄く隠す」ため、極限関数の積分値と食い違います。どちらも「すべての$f_n$の上から一斉に被せる可積分な天井$M(x)$」が存在しないことが唯一の原因です。実際、$g_n(x)$をすべて上から押さえる最小の包絡関数は$x = 0$の近傍を除いてもおよそ$\frac{1}{4\lvert x\rvert}$の速さでしか減衰せず、$\int_1^\infty \frac{dx}{x} = \infty$と発散してしまいます。
+1つ目の例では「面積$1$の塊がそのまま無限遠へ歩いて去る」ため、2つ目の例では「高さを$1/n$に押し潰す代わりに幅を$2n$へ広げて無限遠の裾野に面積$1$を薄く隠す」ため、極限関数の積分値と食い違います。どちらも、すべての関数を上から一斉に被せる可積分な「天井」$M(x)$を持たないため、無限遠へ逃げる面積を食い止められません。実際、$g_n(x)$をすべて上から押さえる最小の包絡関数は$x = 0$の近傍を除いてもおよそ$\frac{1}{4\lvert x\rvert}$の速さでしか減衰せず、$\int_1^\infty \frac{dx}{x} = \infty$と発散してしまいます。
 :::
 
-この2つの反例が教えてくれる本質は1つだけである。無限区間上の積分極限を安全に交換するために必要なのは、「有限区間（有界領域）での良い収束」に加えて、**無限遠の裾野に面積が逃げ出せないよう、関数列全体を一括で上から押さえ込むただ1つの可積分な「天井」$M(x)$の存在**である。
+この2つの反例が教えてくれる教訓は明快である。無限区間上の積分極限を安全に交換するための強力な十分条件として、「有限区間（有界領域）での良い収束」に加えて、**無限遠の裾野に面積が逃げ出せないよう、関数列全体を一括で上から押さえ込むただ1つの可積分な「天井」$M(x)$の存在**を課すのが有効である（なお$n^{-1}\mathbf{1}_{[n, n + 1]}(x)$は積分が$0$へ収束して極限交換が成り立つものの共通の可積分優関数を持たないため、優関数の存在は必要条件ではなく、実用上きわめて扱いやすい十分条件である）。
 
 この考え方を厳密な定義に据えるため、まず本書で扱う関数のクラスと**広義リーマン積分**（improper Riemann integral）の定義を明確にしておこう<!--mn:mn-17-2-->。
 
@@ -91,18 +91,18 @@ $u \colon [p_0, b) \to \mathbb{R}$が局所区分的連続かつ$\int_{p_0}^b \l
 
 <a id="thm-17-1"></a>
 > **定理 17.1（広義リーマン積分の優収束型極限交換定理と積分記号下の微分）**
-> $I = (a, b)$（$-\infty \le a < b \le +\infty$）を開区間とする（片側の端点$a$または$b$が有限で閉区間側$[a, b)$や$(a, b]$になっている場合も端点の極限を固定値に読み替えて同様に成り立つ）。
+> $I = (a, b)$（$-\infty \le a < b \le +\infty$）を開区間とする（片側または両側の端点が有限で閉端点を含む半開区間$[a, b),\ (a, b]$や有界閉区間$[a, b]$の場合も、閉端点側の極限操作を固定値に読み替え、$\mathrm{PC}_{\mathrm{loc}}(I)$を閉端点まで含めて区分的連続な関数族——有界閉区間なら$\mathrm{PC}([a, b])$——として同様に成り立つ）。
 >
 > 1. **数列版（優収束型極限交換定理）**
 >    関数列$f_n \in \mathrm{PC}_{\mathrm{loc}}(I)$（$n \in \mathbb{N}$）と極限関数$f \in \mathrm{PC}_{\mathrm{loc}}(I)$が次の2条件を満たすと仮定する：
 >    - **コンパクト一様収束**
->      $I$に含まれる任意の有界閉区間$[c, d] \subset I$に対して、有限個の例外点$S_{c, d} \subset [c, d]$を除き各連続小区間の閉包に片側連続延長した意味で、あるいは$[c, d]$全体で一様に、
+>      $I$に含まれる任意の有界閉区間$[c, d] \subset I$に対して、$n$に依らない共通の有限個の例外点集合$S_{c, d} \subset [c, d]$が存在して、
 >      $$
 >      \lim_{n \to \infty}\sup_{x \in [c, d] \setminus S_{c, d}} \lvert f_n(x) - f(x)\rvert = 0
 >      $$
 >      が成り立つ（とくに各$f_n$と$f$が$I$上で連続で各$[c, d] \subset I$上に一様収束する場合は$S_{c, d} = \emptyset$で満たされる）。
 >    - **共通の可積分優関数**
->      非負関数$M \in \mathrm{PC}_{\mathrm{loc}}(I)$が存在して、$\int_a^b M(x)\,dx < \infty$であり、すべての$n \in \mathbb{N}$と各$[c, d] \subset I$の有限個の例外点を除くすべての$x \in I$で
+>      非負関数$M \in \mathrm{PC}_{\mathrm{loc}}(I)$が存在して、$\int_a^b M(x)\,dx < \infty$であり、任意の有界閉区間$[c, d] \subset I$に対して$n$に依らない共通の有限個の例外点集合$E_{c, d} \subset [c, d]$が存在して、すべての$n \in \mathbb{N}$とすべての$x \in [c, d] \setminus E_{c, d}$で
 >      $$
 >      \lvert f_n(x)\rvert \le M(x)
 >      $$
@@ -114,17 +114,17 @@ $u \colon [p_0, b) \to \mathbb{R}$が局所区分的連続かつ$\int_{p_0}^b \l
 >    $$
 >    が成り立つ。さらに$\lim_{n\to\infty}\int_a^b \lvert f_n(x) - f(x)\rvert\,dx = 0$も成り立つ。
 > 2. **連続パラメータ版（連続性と積分記号下の微分）**
->    $J \subset \mathbb{R}$を開区間（または有界閉区間）とし、関数$f\colon J \times I \to \mathbb{C}$は次の条件を満たすとする：
+>    $J \subset \mathbb{R}$を開区間または有界閉区間（長さ正）とし、関数$f\colon J \times I \to \mathbb{C}$は次の条件を満たすとする：
 >    - （a）任意の固定した$y \in J$に対し$x \mapsto f(y, x)$は$\mathrm{PC}_{\mathrm{loc}}(I)$に属し、さらに任意の有界閉区間$[c, d] \subset I$に対し有限個の分割点$c = t_0 < t_1 < \cdots < t_m = d$が存在して各$J \times (t_{j-1}, t_j)$上で$f$は連続、かつ両端極限$\lim_{x\to t_{j-1}+}f(y,x)$と$\lim_{x\to t_j-}f(y,x)$が$J$の任意のコンパクト部分集合上で一様に存在する（$f$が$J \times I$上で連続なら無条件に満たされる）。
->    - （b）$J$内の任意のコンパクト部分区間$K \subset J$に対して$\int_a^b M_K(x)\,dx < \infty$を満たす優関数$M_K \in \mathrm{PC}_{\mathrm{loc}}(I)$が存在し、すべての$(y, x) \in K \times I$で$\lvert f(y, x)\rvert \le M_K(x)$が成り立つ。
+>    - （b）$J$内の任意のコンパクト部分区間$K \subset J$に対して$\int_a^b M_K(x)\,dx < \infty$を満たす優関数$M_K \in \mathrm{PC}_{\mathrm{loc}}(I)$が存在し、任意の$[c, d] \subset I$で（a）の分割点を除くすべての$(y, x) \in K \times ([c, d] \setminus \{t_0, \dots, t_m\})$において$\lvert f(y, x)\rvert \le M_K(x)$が成り立つ。
 >
->    このとき$F(y) := \int_a^b f(y, x)\,dx$は$J$上絶対収束して連続である。さらに偏導関数$\partial_y f(y, x)$が$J \times I$上（$x$の有限分割点を除き）存在して同じ条件（a）, （b）（ある優関数$N_K \in \mathrm{PC}_{\mathrm{loc}}(I)$に対し$\lvert \partial_y f(y, x)\rvert \le N_K(x)$かつ$\int_a^b N_K(x)\,dx < \infty$）を満たすならば、$F$は$J$上$C^1$級であり、すべての$y \in J$に対して積分記号下の微分
+>    このとき$F(y) := \int_a^b f(y, x)\,dx$は$J$上絶対収束して連続である。さらに任意の$[c, d] \subset I$に対し有限個の分割点を除き偏導関数$\partial_y f(y, x)$が存在し（$J$が端点を含む場合、端点での$\partial_y f$は片側微分とみなす）、分割点上で適当な有限値に補完したものが同じ条件（a）, （b）（ある優関数$N_K \in \mathrm{PC}_{\mathrm{loc}}(I)$に対し$\lvert \partial_y f(y, x)\rvert \le N_K(x)$かつ$\int_a^b N_K(x)\,dx < \infty$）を満たすならば、$F$は$J$上$C^1$級であり、すべての$y \in J$に対して積分記号下の微分（$J$の端点では片側微分）
 >    $$
 >    F'(y) = \int_a^b \frac{\partial f}{\partial y}(y, x)\,dx
 >    $$
 >    が成り立つ。
 
-**証明.** **(1)** まず各$f_n$は$\lvert f_n(x)\rvert \le M(x)$（有限個の例外点を除く）より各$[c, d] \subset I$上で$\int_c^d \lvert f_n(x)\rvert\,dx \le \int_c^d M(x)\,dx \le \int_a^b M(x)\,dx < \infty$ゆえ、$I$上で絶対収束する。極限関数$f$も、任意の$x \in I$の周囲の閉区間$[c, d] \subset I$上で（有限個の例外点を除き）各点収束$\lvert f(x)\rvert = \lim_{n\to\infty}\lvert f_n(x)\rvert \le M(x)$を満たすため、同様に$\int_a^b \lvert f(x)\rvert\,dx \le \int_a^b M(x)\,dx < \infty$であり、$f$も$I$上で絶対収束する。また同様にして$\lvert f_n(x) - f(x)\rvert \le 2M(x)$が有限個の例外点を除き成り立つ。
+**証明.** **(1)** 任意の$[c, d] \subset I$に対し、$n$に依らない有限集合$F_{c, d} := S_{c, d} \cup E_{c, d} \subset [c, d]$をおく。すべての$n \in \mathbb{N}$と$x \in [c, d] \setminus F_{c, d}$で$\lvert f_n(x)\rvert \le M(x)$であり、有限個の例外点はリーマン積分を変えないから$\int_c^d \lvert f_n(x)\rvert\,dx \le \int_c^d M(x)\,dx \le \int_a^b M(x)\,dx < \infty$ゆえ、各$f_n$は$I$上で絶対収束する。極限関数$f$も、すべての$x \in [c, d] \setminus F_{c, d}$で各点収束$\lvert f(x)\rvert = \lim_{n\to\infty}\lvert f_n(x)\rvert \le M(x)$を満たすため、同様に$\int_c^d \lvert f(x)\rvert\,dx \le \int_c^d M(x)\,dx$となり$I$上で絶対収束する。また同じ$x \in [c, d] \setminus F_{c, d}$で$\lvert f_n(x) - f(x)\rvert \le 2M(x)$が成り立つから、$[c', c] \subset I$や$[d, d'] \subset I$上で積分して$c' \to a+,\ d' \to b-$をとれば尾部でも$\int_{a+}^c \lvert f_n - f\rvert\,dx \le 2\int_{a+}^c M\,dx$および$\int_d^{b-} \lvert f_n - f\rvert\,dx \le 2\int_d^{b-} M\,dx$が従う。
 
 任意の$\varepsilon > 0$をとる。$\int_a^b M(x)\,dx < \infty$であるから、ある有界閉区間$[c, d] \subset I$を選べば、左右の尾部の積分を
 $$
@@ -155,36 +155,36 @@ $$
 $$
 が成り立ち、主張(1)が証明された。
 
-**(2)** まず$F(y)$の連続性を示す。任意の$y_0 \in J$をとり、$y_0$を含むコンパクト部分区間$K = [y_0 - \delta, y_0 + \delta] \cap J \subset J$（$\delta > 0$）とその上の優関数$M_K$を固定する。$J$内の$y_0$へ収束する任意の点列$\{y_n\}_{n=1}^\infty \subset K$をとると、任意の$[c, d] \subset I$に対して仮定（a）の分割点$c = t_0 < \cdots < t_m = d$上で$f$は各小閉区間$[t_{j-1}, t_j]$に端点極限を補えば$K \times [t_{j-1}, t_j]$上連続であり、コンパクト集合上の一様連続性より$\sup_{x \in [t_{j-1}, t_j]\setminus\{t_{j-1}, t_j\}}\lvert f(y_n, x) - f(y_0, x)\rvert \to 0$（$n \to \infty$）が成り立つ。有限個の$j = 1, \dots, m$の最大をとれば、分割点を除く$[c, d]$上で$f(y_n, x) \to f(y_0, x)$が一様収束し、かつ$\lvert f(y_n, x)\rvert \le M_K(x)$が成立する。よって(1)より$F(y_n) \to F(y_0)$となり、点列連続性から$F$は$y_0$で連続である<!--mn:mn-17-4-->。
+**(2)** まず$F(y)$の連続性を示す。任意の$y_0 \in J$をとり、$y_0$を含むコンパクト部分区間$K = [y_0 - \delta, y_0 + \delta] \cap J \subset J$（$\delta > 0$）とその上の優関数$M_K$を固定する。$K$内の$y_0$へ収束する任意の点列$\{y_n\}_{n=1}^\infty \subset K$をとると、任意の$[c, d] \subset I$に対して仮定（a）の分割点$c = t_0 < \cdots < t_m = d$上で$f$は各小閉区間$[t_{j-1}, t_j]$に端点極限を補えば$K \times [t_{j-1}, t_j]$上連続であり、コンパクト集合上の一様連続性より$\sup_{x \in (t_{j-1}, t_j)}\lvert f(y_n, x) - f(y_0, x)\rvert \to 0$（$n \to \infty$）が成り立つ。有限個の$j = 1, \dots, m$の最大をとれば、$n$に依らない共通の分割点集合$\{t_0, \dots, t_m\}$を除く$[c, d]$上で$f(y_n, x) \to f(y_0, x)$が一様収束し、かつ$\lvert f(y_n, x)\rvert \le M_K(x)$が成立する。よって(1)より$F(y_n) \to F(y_0)$となり、点列連続性から$F$は$y_0$で連続である<!--mn:mn-17-4-->。
 
 ::: margin mn-17-4 | 複素数値関数での平均値の定理回避 | 点列連続性から$F$は$y_0$で連続である
 実数値関数なら平均値の定理で$\frac{f(y_0+h)-f(y_0)}{h} = f'(y_0+\theta h)$と書けますが、複素数値関数では実部と虚部で別々の$\theta$が出てしまい1つの点に揃えられません。その代わりに微積分学の基本定理を実部・虚部に適用して$\int_0^1 \partial_y f(y_0 + \theta h, x)\,d\theta$と積分表示すれば、複素数値のまま1本の式で優関数$N_K(x)$による抑え込みが完了します。
 :::
 
-次に$J$の内点$y_0 \in J$における微分可能性を示す（$J$が閉区間$[y_1, y_2]$の端点を含む場合は片側極限$h \to 0+$または$h \to 0-$と読み替える）。十分小さい$\delta > 0$をとり$K := [y_0 - \delta, y_0 + \delta] \subset J$とおく。$\lvert h\rvert \in (0, \delta]$なる任意の実数列$h_n \to 0$をとる。$x \in I$が固定された任意の$[c, d]$の分割点外にあるとき、$y \mapsto f(y, x)$は$K$上$C^1$級であるから、実部と虚部にそれぞれ微積分学の基本定理を適用することで
+次に任意の$y_0 \in J$における微分可能性を示す（$J$が閉区間$[y_1, y_2]$の端点を含む場合、$y_0 = y_1$では右微分$h_n \to 0+$、$y_0 = y_2$では左微分$h_n \to 0-$である）。十分小さい$\delta > 0$をとり$K := [y_0 - \delta, y_0 + \delta] \cap J \subset J$とおき、$h_n \ne 0$かつ$y_0 + h_n \in K$を満たす任意の実数列$h_n \to 0$をとる。任意の有界閉区間$[c, d] \subset I$を固定し、$f$および$\partial_y f$に対する仮定（a）の分割点の**共通細分**$c = s_0 < s_1 < \cdots < s_r = d$をとって$S_{c, d} := \{s_0, s_1, \dots, s_r\}$とおく。$x \in [c, d] \setminus S_{c, d}$にあるとき、$y \mapsto f(y, x)$は$K$上$C^1$級であるから、実部と虚部にそれぞれ微積分学の基本定理を適用することで
 $$
 \frac{f(y_0 + h_n, x) - f(y_0, x)}{h_n}
 = \int_0^1 \frac{\partial f}{\partial y}(y_0 + \theta h_n, x)\,d\theta
 $$
-が成り立つ。右辺の絶対値は$\int_0^1 N_K(x)\,d\theta = N_K(x)$で上から抑えられるから、差分商関数
+が成り立つ。この右辺の絶対値は$\int_0^1 N_K(x)\,d\theta = N_K(x)$で上から抑えられるから、差分商関数
 $$
 q_n(x) := \frac{f(y_0 + h_n, x) - f(y_0, x)}{h_n}
 $$
-は$\mathrm{PC}_{\mathrm{loc}}(I)$に属し、共通の広義可積分優関数$N_K(x)$によって$\lvert q_n(x)\rvert \le N_K(x)$を満たす。さらに任意の$[c, d] \subset I$上で、各連続小閉区間$[t_{j-1}, t_j]$ごとに$\partial_y f$の延長が$K \times [t_{j-1}, t_j]$上一様連続であるから、
+は$\mathrm{PC}_{\mathrm{loc}}(I)$に属し、$n$に依らない有限集合$S_{c, d}$を除くすべての$x \in [c, d] \setminus S_{c, d}$で共通の広義可積分優関数$N_K(x)$によって$\lvert q_n(x)\rvert \le N_K(x)$を満たす。さらに各開小区間$(s_{j-1}, s_j)$上で、$\partial_y f$の連続延長がコンパクト集合$K \times [s_{j-1}, s_j]$上一様連続であるから、任意の$x \in (s_{j-1}, s_j)$に対し
 $$
 \begin{aligned}
 \left\lvert q_n(x) - \frac{\partial f}{\partial y}(y_0, x)\right\rvert
 &\le \int_0^1 \left\lvert \frac{\partial f}{\partial y}(y_0 + \theta h_n, x) - \frac{\partial f}{\partial y}(y_0, x)\right\rvert d\theta \\
-&\le \sup_{\substack{\theta \in [0, 1] \\ x' \in [t_{j-1}, t_j]}} \left\lvert \frac{\partial f}{\partial y}(y_0 + \theta h_n, x') - \frac{\partial f}{\partial y}(y_0, x')\right\rvert \xrightarrow{n \to \infty} 0
+&\le \sup_{\substack{\theta \in [0, 1] \\ x' \in (s_{j-1}, s_j)}} \left\lvert \frac{\partial f}{\partial y}(y_0 + \theta h_n, x') - \frac{\partial f}{\partial y}(y_0, x')\right\rvert \xrightarrow{n \to \infty} 0
 \end{aligned}
 $$
-と各分割区間上で一様に収束する。したがって(1)を$q_n(x)$と優関数$N_K(x)$に適用すれば、
+となり、有限個の$j = 1, \dots, r$の最大をとって$[c, d] \setminus S_{c, d}$上で一様に収束する。したがって(1)を$q_n(x)$と優関数$N_K(x)$に適用すれば、
 $$
 \lim_{n \to \infty}\frac{F(y_0 + h_n) - F(y_0)}{h_n}
 = \lim_{n \to \infty}\int_a^b q_n(x)\,dx
 = \int_a^b \frac{\partial f}{\partial y}(y_0, x)\,dx
 $$
-が得られる。これは任意の零列$h_n \to 0$で成立するから$F'(y_0) = \int_a^b \partial_y f(y_0, x)\,dx$である。さらに$\partial_y f$も条件（a）, （b）を満たすから、前半の連続性により$y \mapsto F'(y)$も$J$上で連続、すなわち$F \in C^1(J)$である。$\blacksquare$
+が得られる。これは条件を満たす任意の零列$h_n \to 0$で成立するから$F'(y_0) = \int_a^b \partial_y f(y_0, x)\,dx$である（$J$の端点では片側微分）。さらに$\partial_y f$も条件（a）, （b）を満たすから、前半の連続性により$y \mapsto F'(y)$も$J$上で連続、すなわち$F \in C^1(J)$である。$\blacksquare$
 
 この定理を1度手にしてしまえば、今後の章で「$e^{-\pi \varepsilon^2 y^2}$というガウス因子のぼかしを外す極限$\varepsilon \to 0+$」や「メリン変換・フーリエ変換のパラメータ微分」に出会うたび、何の後ろめたさもなくただちに極限交換と微分が実行できる。
 
@@ -224,36 +224,53 @@ $$
 と、**値が正反対に食い違ってしまう**<!--mn:mn-17-5-->！
 
 ::: margin mn-17-5 | なぜ反復積分が$+\pi/4$と$-\pi/4$に割れたのか | 値が正反対に食い違ってしまう
-理由は$\int_1^\infty \int_1^\infty \lvert f(x, y)\rvert\,dx\,dy = \infty$だからです。極座標で$(x, y) = (r\cos\theta, r\sin\theta)$と眺めれば、$f(x, y) = \frac{\cos(2\theta)}{r^2}$であり、絶対値の積分は$\int r^{-2} \cdot r\,dr = \int \frac{dr}{r} = \infty$と対数発散します。正の山の体積も負の谷の体積もともに$+\infty$であるため、切り出し方（$x$軸方向に先に足すか$y$軸方向に先に足すか）によって$\infty - \infty$の打ち消し合いが変わり、任意の値になり得るのです。
+背景には$\int_1^\infty\bigl(\int_1^\infty \lvert f(x, y)\rvert\,dx\bigr)\,dy = \infty$（絶対発散）があります。極座標$(x, y) = (r\cos\theta, r\sin\theta)$で$f(x, y) = \frac{\cos(2\theta)}{r^2}$であり、固定した角度幅$\theta \in [\frac{\pi}{6}, \frac{\pi}{4}]$に制限すれば$r \ge 2$で$x, y \ge 1$かつ$\cos(2\theta) \ge 0$となるため、$[1, R] \times [1, R]$上の正の部分の積分だけで$\int_2^R \int_{\pi/6}^{\pi/4} \frac{\cos(2\theta)}{r}\,d\theta\,dr = \frac{2 - \sqrt{3}}{4}\log\frac{R}{2} \to +\infty$と対数発散します。対称に$\theta \in [\frac{\pi}{4}, \frac{\pi}{3}]$側でも負の部分が$-\infty$へ発散するため、切り出し方（$x$軸方向に先に足すか$y$軸方向に先に足すか）によって$\infty - \infty$の打ち消し合いが変わり、反復積分の値が食い違ってしまうのです。
 :::
 
-つまり無限領域上の積分順序交換では、**「絶対値$\lvert f(x, y)\rvert$の積分が有限であること（絶対収束）」**が不可欠である。さらにルベーグ積分を経由せず広義リーマン積分だけで完結させるため、有限長方形の場合の反復積分交換（補題 17.1）を確認したうえで、無限長方形上の**フビニ型積分順序交換定理**を証明しよう。
+つまり無限領域上の積分順序交換を安全に保証するための鍵となる十分条件が、**「絶対値$\lvert f(x, y)\rvert$の積分が有限であること（絶対収束）」**である（絶対収束しなくても順序交換が偶然成り立つ例はあるが、一般には絶対収束なしに交換は保証できない）。さらにルベーグ積分を経由せず広義リーマン積分だけで完結させるため、有限長方形の場合の反復積分交換（補題 17.1）を確認したうえで、無限長方形上の**フビニ型積分順序交換定理**を証明しよう。
 
 <a id="lem-17-1"></a>
 > **補題 17.1（有界閉長方形上の格子区分的連続関数の反復積分交換）**
-> 有界閉長方形$R = [c, d] \times [u, v]$（$c < d,\ u < v$）において、有限個の分割点$c = x_0 < x_1 < \cdots < x_p = d$および$u = y_0 < y_1 < \cdots < y_q = v$が存在し、各開小長方形$(x_{i-1}, x_i) \times (y_{j-1}, y_j)$上で複素数値関数$f(x, y)$が連続であって、かつ閉小長方形$[x_{i-1}, x_i] \times [y_{j-1}, y_j]$全体へ連続関数$f_{i,j}$として連続延長できると仮定する（とくに$f$が$R$全体で連続な場合を含む）。このとき、両方向の反復積分が存在して等しい：
+> 有界閉長方形$R = [c, d] \times [u, v]$（$c < d,\ u < v$）において、有限個の分割点$c = x_0 < x_1 < \cdots < x_p = d$および$u = y_0 < y_1 < \cdots < y_q = v$が存在し、複素数値関数$f\colon R \to \mathbb{C}$が次の2条件を満たすと仮定する（とくに$f$が$R$全体で連続な場合を含む）：
+>
+> - 各開小長方形$(x_{i-1}, x_i) \times (y_{j-1}, y_j)$上で$f$は連続であり、かつ閉小長方形$[x_{i-1}, x_i] \times [y_{j-1}, y_j]$全体へ連続関数$f_{i, j}$として連続延長できる。
+> - 各縦の格子線$x = x_i$（$0 \le i \le p$）上で$y \mapsto f(x_i, y)$は$\mathrm{PC}([u, v])$に属し、各横の格子線$y = y_j$（$0 \le j \le q$）上で$x \mapsto f(x, y_j)$は$\mathrm{PC}([c, d])$に属する。
+>
+> このとき、すべての$x \in [c, d]$に対して$G(x) := \int_u^v f(x, y)\,dy$が、すべての$y \in [u, v]$に対して$H(y) := \int_c^d f(x, y)\,dx$が存在してそれぞれ$\mathrm{PC}([c, d])$、$\mathrm{PC}([u, v])$に属し、両方向の反復積分が存在して等しい：
 > $$
 > \int_c^d \left(\int_u^v f(x, y)\,dy\right)dx
 > = \int_u^v \left(\int_c^d f(x, y)\,dx\right)dy.
 > $$
 
-**証明.** 加法性により各小長方形$[x_{i-1}, x_i] \times [y_{j-1}, y_j]$ごとに示せばよく、境界線分$x = x_i$または$y = y_j$上での値の違いは1次元積分$\int_c^d$や$\int_u^v$を変えないため、最初から$f$が$R = [c, d] \times [u, v]$全体で連続である場合（連続延長$f_{i, j}$）を示せば十分である。
+**証明.** まず内側の積分$G(x) = \int_u^v f(x, y)\,dy$がすべての$x \in [c, d]$で存在することを確認する。各開区間$x \in (x_{i-1}, x_i)$では、$y \mapsto f(x, y)$は各$(y_{j-1}, y_j)$上で連続関数$f_{i, j}(x, y)$に一致し端点$y_0, \dots, y_q$で有限な片側極限を持つため$\mathrm{PC}([u, v])$に属し、有限点$y_0, \dots, y_q$での値は1次元積分を変えないから
+$$
+G(x) = \sum_{j=1}^q \int_{y_{j-1}}^{y_j} f_{i, j}(x, y)\,dy =: G_i(x) \qquad \bigl(x \in (x_{i-1}, x_i)\bigr)
+$$
+となる。また各格子線$x = x_i$（$0 \le i \le p$）上でも仮定より$y \mapsto f(x_i, y) \in \mathrm{PC}([u, v])$ゆえ$G(x_i)$が有限値として存在する。各$f_{i, j}$はコンパクト集合$[x_{i-1}, x_i] \times [y_{j-1}, y_j]$上で一様連続であるから$G_i$は閉区間$[x_{i-1}, x_i]$上で連続（$x' \to x$で$\bigl\lvert \int_{y_{j-1}}^{y_j}(f_{i, j}(x', y) - f_{i, j}(x, y))\,dy\bigr\rvert \le (y_j - y_{j-1})\sup_y\lvert f_{i, j}(x', y) - f_{i, j}(x, y)\rvert \to 0$）である。よって$G$は各$(x_{i-1}, x_i)$上で連続かつ各分割点で有限な片側極限を持ち$G \in \mathrm{PC}([c, d])$となる。外側のリーマン積分は有限個の分割点$x_0, \dots, x_p$での値$G(x_i)$の変更に影響されないため、
+$$
+\begin{aligned}
+\int_c^d G(x)\,dx
+&= \sum_{i=1}^p \int_{x_{i-1}}^{x_i} G_i(x)\,dx \\
+&= \sum_{i=1}^p \sum_{j=1}^q \int_{x_{i-1}}^{x_i}\left(\int_{y_{j-1}}^{y_j} f_{i, j}(x, y)\,dy\right)dx.
+\end{aligned}
+$$
+まったく対称に$H(y) = \int_c^d f(x, y)\,dx$もすべての$y \in [u, v]$で存在して$H \in \mathrm{PC}([u, v])$に属し、$\int_u^v H(y)\,dy = \sum_{j=1}^q \sum_{i=1}^p \int_{y_{j-1}}^{y_j}\bigl(\int_{x_{i-1}}^{x_i} f_{i, j}(x, y)\,dx\bigr)\,dy$となる。
 
-$R$はコンパクトであるから$f$は$R$上で一様連続である。よって$G(x) := \int_u^v f(x, y)\,dy$は$[c, d]$上連続（$x' \to x$で$\lvert G(x') - G(x)\rvert \le (v - u)\sup_{y\in[u,v]}\lvert f(x', y) - f(x, y)\rvert \to 0$）であり、同様に$H(y) := \int_c^d f(x, y)\,dx$も$[u, v]$上連続なので両辺の反復積分は確かに存在する。
+したがって、最初から$f$が$R = [c, d] \times [u, v]$全体で連続である場合（各連続延長$f_{i, j}$）について両辺の一致を示せば十分である。このとき$G(x) = \int_u^v f(x, y)\,dy$は$[c, d]$上連続、$H(y) = \int_c^d f(x, y)\,dx$も$[u, v]$上連続である。等しさを示すため、$F(t) := \int_c^t \bigl(\int_u^v f(x, y)\,dy\bigr)\,dx - \int_u^v \bigl(\int_c^t f(x, y)\,dx\bigr)\,dy$（$t \in [c, d]$）とおく。明らかに$F(c) = 0$である。第1項は$G$の連続性より$t$に関して微分可能で導関数は$G(t) = \int_u^v f(t, y)\,dy$。第2項の積分核$K(t, y) := \int_c^t f(x, y)\,dx$は$R$上で連続、かつ$\partial_t K(t, y) = f(t, y)$も$R$上で連続であるから、<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (2)（有界閉区間$[u, v]$と$[c, d]$に対する積分記号下微分）により第2項の導関数も$\int_u^v f(t, y)\,dy$に一致する。したがってすべての$t \in [c, d]$で$F'(t) = 0$となり、$F(d) = F(c) = 0$が従う。$\blacksquare$
 
-等しさを示すため、$F(t) := \int_c^t \bigl(\int_u^v f(x, y)\,dy\bigr)\,dx - \int_u^v \bigl(\int_c^t f(x, y)\,dx\bigr)\,dy$（$t \in [c, d]$）とおく。明らかに$F(c) = 0$である。第1項は$G$の連続性より$t$に関して微分可能で導関数は$G(t) = \int_u^v f(t, y)\,dy$。第2項の積分核$K(t, y) := \int_c^t f(x, y)\,dx$は$R$上で連続、かつ$\partial_t K(t, y) = f(t, y)$も$R$上で連続であるから、<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (2)（有限閉区間$[u, v]$と$[c, d]$に対する積分記号下微分）により第2項の導関数も$\int_u^v f(t, y)\,dy$に一致する。したがってすべての$t \in [c, d]$で$F'(t) = 0$となり、$F(d) = F(c) = 0$が従う。$\blacksquare$
-
-いま補題 17.1 と<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref-->を組み合わせると、無限領域上の反復積分交換および無限級数との項別積分交換がすっきり証明できる。
+いま補題 17.1 と<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref-->を組み合わせると、無限領域上の反復積分交換がすっきり証明でき、続いてその離散版にあたる無限級数との項別積分交換も得られる。
 
 <a id="thm-17-2"></a>
 > **定理 17.2（無限領域上の広義リーマン積分のフビニ型順序交換定理）**
-> $I_1 = (a, b)$および$I_2 = (c, d)$を開区間とする（$-\infty \le a < b \le +\infty,\ -\infty \le c < d \le +\infty$。閉端点を含む半開・半無限区間も同様）。関数$f\colon I_1 \times I_2 \to \mathbb{C}$が次の3条件を満たすと仮定する：
+> $I_1 = (a, b)$および$I_2 = (c, d)$を開区間とする（$-\infty \le a < b \le +\infty,\ -\infty \le c < d \le +\infty$。閉端点を含む半開・半無限区間や有界閉区間も同様）。関数$f\colon I_1 \times I_2 \to \mathbb{C}$が次の3条件を満たすと仮定する：
 >
-> 1. **局所格子区分的連続性**
->    任意の有界閉長方形$[p, q] \times [r, s] \subset I_1 \times I_2$上で$f$は<!--ref:improper-schwartz#lem-17-1|補題 {n}.1-->[補題 17.1](#lem-17-1)<!--/ref-->の仮定（格子状の小長方形ごとの連続延長可能性、とくに$I_1 \times I_2$全体で連続な場合を含む）を満たす。
+> 1. **固定した局所有限格子に基づく区分的連続性**
+>    各軸に固定した局所有限な分割点集合$P_1 \subset I_1$および$P_2 \subset I_2$（任意の有界閉区間$K_1 \subset I_1,\ K_2 \subset I_2$に対して$P_1 \cap K_1,\ P_2 \cap K_2$が有限集合となる点集合。$f$が$I_1 \times I_2$全体で連続なら$P_1 = P_2 = \emptyset$）が存在して、次を満たす：
+>    - $I_1 \setminus P_1$の各連結成分$U$と$I_2 \setminus P_2$の各連結成分$V$の積$U \times V$上で$f$は連続であり、任意の有界閉長方形$[p, q] \times [r, s] \subset I_1 \times I_2$に対して非空な各開小長方形$(U \cap (p, q)) \times (V \cap (r, s))$上の制限は閉小長方形$\overline{U \cap (p, q)} \times \overline{V \cap (r, s)}$へ連続延長できる（片側連続延長が可能）。
+>    - 各縦の格子線$x \in P_1$に対して$y \mapsto f(x, y)$は$\mathrm{PC}_{\mathrm{loc}}(I_2)$に属し、各横の格子線$y \in P_2$に対して$x \mapsto f(x, y)$は$\mathrm{PC}_{\mathrm{loc}}(I_1)$に属する。
 > 2. **両方向の局所一様尾部支配**
->    - $I_1$内の任意の有界閉区間$K_1 \subset I_1$に対し$\int_c^d M_{K_1}(y)\,dy < \infty$なる非負関数$M_{K_1} \in \mathrm{PC}_{\mathrm{loc}}(I_2)$が存在し、すべての$(x, y) \in K_1 \times I_2$（有限個の格子直線を除く）で$\lvert f(x, y)\rvert \le M_{K_1}(y)$が成り立つ。
->    - $I_2$内の任意の有界閉区間$K_2 \subset I_2$に対し$\int_a^b L_{K_2}(x)\,dx < \infty$なる非負関数$L_{K_2} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$が存在し、すべての$(x, y) \in I_1 \times K_2$（有限個の格子直線を除く）で$\lvert f(x, y)\rvert \le L_{K_2}(x)$が成り立つ。
+>    - $I_1$内の任意の有界閉区間$K_1 \subset I_1$に対し$\int_c^d M_{K_1}(y)\,dy < \infty$なる非負関数$M_{K_1} \in \mathrm{PC}_{\mathrm{loc}}(I_2)$が存在し、すべての$(x, y) \in K_1 \times I_2$で$\lvert f(x, y)\rvert \le M_{K_1}(y)$が成り立つ。
+>    - $I_2$内の任意の有界閉区間$K_2 \subset I_2$に対し$\int_a^b L_{K_2}(x)\,dx < \infty$なる非負関数$L_{K_2} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$が存在し、すべての$(x, y) \in I_1 \times K_2$で$\lvert f(x, y)\rvert \le L_{K_2}(x)$が成り立つ。
 > 3. **絶対値の反復可積分性**
 >    片側の反復絶対積分が有限である、すなわち
 >    $$
@@ -261,7 +278,7 @@ $R$はコンパクトであるから$f$は$R$上で一様連続である。よ�
 >    $$
 >    （または$x$と$y$を入れ替えた反復絶対積分が有限である）。
 >
-> このとき、内側の積分$G(x) := \int_c^d f(x, y)\,dy$（$x \in I_1$）および$H(y) := \int_a^b f(x, y)\,dx$（$y \in I_2$）はそれぞれ局所区分的連続かつ$I_1, I_2$上で絶対収束し、両方向の反復積分が存在して一致する：
+> このとき、内側の積分$G(x) := \int_c^d f(x, y)\,dy$（すべての$x \in I_1$）および$H(y) := \int_a^b f(x, y)\,dx$（すべての$y \in I_2$）は全点で絶対収束して存在し、それぞれ局所区分的連続かつ$I_1, I_2$上で絶対収束し、両方向の反復積分が存在して一致する：
 > $$
 > \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx
 > = \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy.
@@ -269,9 +286,27 @@ $R$はコンパクトであるから$f$は$R$上で一様連続である。よ�
 
 **証明.** 対称性より仮定(3)は$\int_a^b\bigl(\int_c^d \lvert f(x, y)\rvert\,dy\bigr)\,dx < \infty$の形で与えられているとしてよい。
 
-まず内側の関数$G(x) = \int_c^d f(x, y)\,dy$と$\widetilde{G}(x) := \int_c^d \lvert f(x, y)\rvert\,dy$の性質を調べる。仮定(1)と(2)（$M_{K_1}(y)$による支配）および<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)により、任意の$K_1 = [p, q] \subset I_1$上の分割点外から$x_n \to x_0$をとれば$G(x_n) \to G(x_0)$かつ$\widetilde{G}(x_n) \to \widetilde{G}(x_0)$となり（分割点$x = x_i$でも左右極限が存在するため）、$G, \widetilde{G} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$である。さらに$\lvert G(x)\rvert \le \widetilde{G}(x)$と仮定(3)より$\int_a^b \lvert G(x)\rvert\,dx \le \int_a^b \widetilde{G}(x)\,dx < \infty$であるから、左辺の反復積分$\int_a^b G(x)\,dx$は絶対収束する。まったく同様に、条件(2)の$L_{K_2}(x)$から$H \in \mathrm{PC}_{\mathrm{loc}}(I_2)$も従う。
+まず内側の積分が全点で絶対収束することを確認する。任意の$x \in I_1$に対し$x$を含む有界閉区間$K_1 \subset I_1$をとると、仮定(1)より$y \mapsto f(x, y)$は（$x \in P_1$でも$x \notin P_1$でも）$\mathrm{PC}_{\mathrm{loc}}(I_2)$に属し、仮定(2)よりすべての$y \in I_2$で$\lvert f(x, y)\rvert \le M_{K_1}(y)$（$\int_c^d M_{K_1}(y)\,dy < \infty$）を満たす。したがって$G(x) = \int_c^d f(x, y)\,dy$および$\widetilde{G}(x) := \int_c^d \lvert f(x, y)\rvert\,dy$はすべての$x \in I_1$で絶対収束して存在する。まったく対称に、$H(y) = \int_a^b f(x, y)\,dx$および$\widetilde{H}(y) := \int_a^b \lvert f(x, y)\rvert\,dx$もすべての$y \in I_2$で絶対収束して存在する。
 
-次に、$I_1$および$I_2$を尽くす有界閉区間列$A_k = [p_k, q_k] \subset I_1$（$p_k \downarrow a,\ q_k \uparrow b$）および$B_m = [r_m, s_m] \subset I_2$（$r_m \downarrow c,\ s_m \uparrow d$）をそれぞれ固定する。各$k, m \in \mathbb{N}$に対し長方形$A_k \times B_m$上で<!--ref:improper-schwartz#lem-17-1|補題 {n}.1-->[補題 17.1](#lem-17-1)<!--/ref-->を適用すると、
+次に$I_1, I_2$を尽くす有界閉区間列$A_k = [p_k, q_k] \subset I_1$（$p_k \downarrow a,\ q_k \uparrow b$）および$B_m = [r_m, s_m] \subset I_2$（$r_m \downarrow c,\ s_m \uparrow d$）を固定し、截断した関数
+$$
+\begin{aligned}
+G_m(x) &:= \int_{r_m}^{s_m} f(x, y)\,dy, \\
+\widetilde{G}_m(x) &:= \int_{r_m}^{s_m} \lvert f(x, y)\rvert\,dy, \\
+H_k(y) &:= \int_{p_k}^{q_k} f(x, y)\,dx, \\
+\widetilde{H}_k(y) &:= \int_{p_k}^{q_k} \lvert f(x, y)\rvert\,dx
+\end{aligned}
+$$
+を用いて$G, \widetilde{G} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$および$H, \widetilde{H} \in \mathrm{PC}_{\mathrm{loc}}(I_2)$を示す。任意の有界閉区間$K_1 = [p, q] \subset I_1$を固定し、$\{p, q\} \cup (P_1 \cap K_1)$を並べて$m$に依らない同じ有限分割$p = x_0 < x_1 < \cdots < x_N = q$をとる。各$m \in \mathbb{N}$に対し長方形$K_1 \times B_m$上で$f$と$\lvert f\rvert$はいずれも<!--ref:improper-schwartz#lem-17-1|補題 {n}.1-->[補題 17.1](#lem-17-1)<!--/ref-->の仮定を満たす（縦線$x = x_i \notin P_1$は端点$p, q$のみであり、各$y$小開区間上の片側連続性から自動的に$\mathrm{PC}(B_m)$に属する）。よって補題 17.1 の証明より、各$G_m$（および$\widetilde{G}_m$）は同じ分割$x_0 < \cdots < x_N$に関して$\mathrm{PC}(K_1)$に属し、各開小区間$(x_{i-1}, x_i)$上で連続であって閉小区間$[x_{i-1}, x_i]$へ連続関数$G_{m, i}$（および$\widetilde{G}_{m, i}$）として片側連続延長できる（ただし分割点$x_i$での関数値$G_m(x_i)$自体は左右極限$G_{m, i}(x_i), G_{m, i+1}(x_i)$とは一般に区別される）。一方、仮定(2)によりすべての$x \in K_1$に対して一様な尾部評価
+$$
+\begin{aligned}
+\lvert G_m(x) - G(x)\rvert &\le \int_{c+}^{r_m} M_{K_1}(y)\,dy + \int_{s_m}^{d-} M_{K_1}(y)\,dy \xrightarrow{m \to \infty} 0, \\
+\lvert \widetilde{G}_m(x) - \widetilde{G}(x)\rvert &\le \int_{c+}^{r_m} M_{K_1}(y)\,dy + \int_{s_m}^{d-} M_{K_1}(y)\,dy \xrightarrow{m \to \infty} 0
+\end{aligned}
+$$
+が成り立つ。とくに各$(x_{i-1}, x_i)$上で$G_m \to G$が一様収束するため、連続延長$G_{m, i}$は$[x_{i-1}, x_i]$全体でも一様コーシー列（$\sup_{x\in[x_{i-1}, x_i]}\lvert G_{m, i}(x) - G_{m', i}(x)\rvert = \sup_{x\in(x_{i-1}, x_i)}\lvert G_m(x) - G_{m'}(x)\rvert \to 0$）となり、閉区間$[x_{i-1}, x_i]$上の連続関数$G_{\infty, i}$へ一様収束する。$G_{\infty, i}$は$(x_{i-1}, x_i)$上で$G$に一致するから、$G$は各$(x_{i-1}, x_i)$上で連続かつ各分割点で有限な左右極限$G_{\infty, i}(x_i),\ G_{\infty, i+1}(x_i)$を持ち（分割点での値$G(x_i)$自体もすでに有限値として存在するため）、$G \in \mathrm{PC}(K_1)$である。$\widetilde{G}$についてもまったく同様であり、$K_1$の任意性から$G, \widetilde{G} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$が従う。さらに$\lvert G(x)\rvert \le \widetilde{G}(x)$と仮定(3)より$\int_a^b \lvert G(x)\rvert\,dx \le \int_a^b \widetilde{G}(x)\,dx < \infty$ゆえ、左辺の反復積分$\int_a^b G(x)\,dx$は絶対収束する。まったく対称に、任意の$K_2 = [r, s] \subset I_2$上でも固定分割$\{r, s\} \cup (P_2 \cap K_2)$と$L_{K_2}(x)$による一様尾部評価から、$H_k, \widetilde{H}_k \in \mathrm{PC}(K_2)$の片側延長がそれぞれ一様収束して$H, \widetilde{H} \in \mathrm{PC}_{\mathrm{loc}}(I_2)$となる。
+
+いま各$k, m \in \mathbb{N}$に対し長方形$A_k \times B_m$上で<!--ref:improper-schwartz#lem-17-1|補題 {n}.1-->[補題 17.1](#lem-17-1)<!--/ref-->を適用すると、
 $$
 \int_{p_k}^{q_k}\left(\int_{r_m}^{s_m} f(x, y)\,dy\right)dx
 = \int_{r_m}^{s_m}\left(\int_{p_k}^{q_k} f(x, y)\,dx\right)dy
@@ -283,11 +318,12 @@ $$
 :::
 
 **ステップ1（$m$を固定して$k \to \infty$をとる）.**
-左辺について、$G_m(x) := \int_{r_m}^{s_m} f(x, y)\,dy$とおくと$\lvert G_m(x)\rvert \le \widetilde{G}(x)$であり、仮定(3)から$\int_a^b \widetilde{G}(x)\,dx < \infty$ゆえ$G_m$の$I_1$上の広義積分は絶対収束して$k \to \infty$で$\int_a^b G_m(x)\,dx$へ収束する。一方右辺については、$B_m$上の関数
+左辺について、$G_m \in \mathrm{PC}_{\mathrm{loc}}(I_1)$かつすべての$x \in I_1$で$\lvert G_m(x)\rvert \le \widetilde{G}(x)$であり、仮定(3)から$\int_a^b \widetilde{G}(x)\,dx < \infty$ゆえ$G_m$の$I_1$上の広義積分は絶対収束して$k \to \infty$で$\int_a^b G_m(x)\,dx$へ収束する。一方右辺については、$H_k, H \in \mathrm{PC}(B_m)$であり、すべての$y \in B_m$で
 $$
-H_k(y) := \int_{p_k}^{q_k} f(x, y)\,dx
+\lvert H_k(y) - H(y)\rvert
+\le \int_{a+}^{p_k} L_{B_m}(x)\,dx + \int_{q_k}^{b-} L_{B_m}(x)\,dx \xrightarrow{k \to \infty} 0
 $$
-は$y \in B_m$上（有限個の分割点を除き）$\lvert H_k(y)\rvert \le \int_{p_k}^{q_k} L_{B_m}(x)\,dx \le \int_a^b L_{B_m}(x)\,dx$で一様に抑えられ、かつ$B_m$の任意の分割区間上で$f$は$x$と$y$について$\int_a^b L_{B_m}(x)\,dx < \infty$のもと$H_k(y) \to H(y)$が一様に成り立つ（実際、$\lvert H_k(y) - H(y)\rvert \le \int_{a+}^{p_k} L_{B_m}(x)\,dx + \int_{q_k}^{b-} L_{B_m}(x)\,dx \xrightarrow{k \to \infty} 0$は$y \in B_m$に依らない）。したがって有界閉区間$B_m$上で極限と積分が交換でき、すべての$m \in \mathbb{N}$に対して
+が$y \in B_m$に関し一様に成り立つ。したがって有界閉区間$B_m$上で極限と積分が交換でき（<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)の有界閉区間版）、すべての$m \in \mathbb{N}$に対して
 $$
 \int_a^b \left(\int_{r_m}^{s_m} f(x, y)\,dy\right)dx
 = \int_{r_m}^{s_m} H(y)\,dy
@@ -295,7 +331,7 @@ $$
 が確定する。
 
 **ステップ2（$m \to \infty$をとる）.**
-まず上の式の$f$を$\lvert f\rvert$に置き換えて同じステップ1（ただし右辺で$H$の代わりに$\widetilde{H}_k(y) := \int_{p_k}^{q_k} \lvert f(x, y)\rvert\,dx \to \widetilde{H}(y) := \int_a^b \lvert f(x, y)\rvert\,dx$を用いる）を繰り返すと、すべての$m \in \mathbb{N}$で
+まず上の式の$f$を$\lvert f\rvert$に置き換えて同じステップ1（$\widetilde{G}_m, \widetilde{H}_k, \widetilde{H}$を用いる）を繰り返すと、すべての$m \in \mathbb{N}$で
 $$
 \int_{r_m}^{s_m} \widetilde{H}(y)\,dy
 = \int_a^b \left(\int_{r_m}^{s_m} \lvert f(x, y)\rvert\,dy\right)dx
@@ -303,34 +339,67 @@ $$
 $$
 が得られる。$\widetilde{H}(y) \ge 0$と$r_m \downarrow c,\ s_m \uparrow d$および$\lvert H(y)\rvert \le \widetilde{H}(y)$から、$\int_c^d \lvert H(y)\rvert\,dy \le \int_c^d \widetilde{H}(y)\,dy \le \int_a^b \widetilde{G}(x)\,dx < \infty$、すなわち右辺の反復積分$\int_c^d H(y)\,dy$も絶対収束し、$m \to \infty$でステップ1の右辺は$\int_c^d H(y)\,dy$へ収束する。
 
-最後にステップ1の左辺$\int_a^b G_m(x)\,dx$の$m \to \infty$の極限を<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)で評価しよう。任意の有界閉区間$K_1 \subset I_1$（およびその分割点外）において、条件(2)の優関数$M_{K_1}$により
+最後にステップ1の左辺$\int_a^b G_m(x)\,dx$の$m \to \infty$の極限を<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)で評価しよう。すでに示した通り、任意の有界閉区間$K_1 \subset I_1$上で
 $$
 \lvert G_m(x) - G(x)\rvert
 \le \int_{c+}^{r_m} M_{K_1}(y)\,dy + \int_{s_m}^{d-} M_{K_1}(y)\,dy \xrightarrow{m \to \infty} 0
 $$
-が$x \in K_1$（分割点外）に関し一様に成り立つ。さらにすべての$m \in \mathbb{N}$と$x \in I_1$で$\lvert G_m(x)\rvert \le \widetilde{G}(x)$であり、$\int_a^b \widetilde{G}(x)\,dx < \infty$である。ゆえに<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)より
+がすべての$x \in K_1$に関し一様に成り立つ。さらにすべての$m \in \mathbb{N}$とすべての$x \in I_1$で$\lvert G_m(x)\rvert \le \widetilde{G}(x)$であり、$\widetilde{G} \in \mathrm{PC}_{\mathrm{loc}}(I_1)$かつ$\int_a^b \widetilde{G}(x)\,dx < \infty$である。ゆえに<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)より
 $$
 \lim_{m \to \infty}\int_a^b G_m(x)\,dx = \int_a^b G(x)\,dx
 $$
 となり、以上を合わせて$\int_a^b G(x)\,dx = \int_c^d H(y)\,dy$が完全に証明された。$\blacksquare$
 
-なお、本定理の直系として「無限級数（数え上げ測度での積分）と広義積分の交換」も同じく<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)から1撃で得られる。<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->のポアソン和公式や<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->の平滑化ペロン公式、<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->のテータ積分表示で何度も使う基本道具なので、系として刻んでおこう。
+なお、本定理の離散版にあたる「無限級数（数え上げの和）と広義積分の交換」も、有限部分和に対する絶対積分評価から同じ精神で導くことができる。<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->のポアソン和公式や<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->の平滑化ペロン公式、<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->のテータ積分表示で何度も使う基本道具なので、系として刻んでおこう。
 
 <a id="cor-17-1"></a>
 > **系 17.1（無限級数と広義リーマン積分の項別積分交換）**
-> $I = (a, b)$を開区間とし、関数列$u_n \in \mathrm{PC}_{\mathrm{loc}}(I)$（$n \in \mathbb{N}$）が次の2条件を満たすとする：
+> $I = (a, b)$を開区間とし（閉端点を含む半開・有界閉区間も同様）、関数列$u_n \in \mathrm{PC}_{\mathrm{loc}}(I)$（$n \in \mathbb{N}$）が次の2条件を満たすとする：
 >
 > 1. 各$u_n$は$I$上で絶対可積分であり、さらに総和が有限である：$\sum_{n=1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx < \infty$。
-> 2. 任意の有界閉区間$[c, d] \subset I$に対し（有限個の例外点を除き）$\sum_{n=1}^\infty \sup_{x\in[c, d]\setminus S_{c,d}} \lvert u_n(x)\rvert < \infty$が成り立ち、和関数$S(x) := \sum_{n=1}^\infty u_n(x)$は$\mathrm{PC}_{\mathrm{loc}}(I)$に属する（とくに各$u_n$が連続で各$[c, d] \subset I$上$\sum \lvert u_n\rvert$が一様収束すれば$S$は連続ゆえ自動的に満たされる）。
+> 2. 任意の有界閉区間$[c, d] \subset I$に対して、ある有限個の例外点集合$S_{c, d} \subset [c, d]$を除いた$[c, d] \setminus S_{c, d}$上で級数$\sum_{n=1}^\infty u_n(x)$が一様収束し、その和関数$S(x) := \sum_{n=1}^\infty u_n(x)$（例外点上では必要に応じて任意の有限値で補完したもの）は$\mathrm{PC}_{\mathrm{loc}}(I)$に属する（とくに各$u_n$が$I$上で連続かつ任意の$[c, d] \subset I$上で$\sum_{n=1}^\infty \sup_{x\in[c, d]} \lvert u_n(x)\rvert < \infty$を満たせば、級数は各$[c, d]$上で一様収束して和$S$も連続となるため、この条件は自動的に満たされる）。
 >
-> このとき$S$は$I$上絶対可積分であり、項別積分
+> このとき$S$は$I$上絶対可積分であり（有限個の例外点での補完値の選び方は積分に影響しない）、項別積分
 > $$
-> \int_a^b \left(\sum_{n=1}^\infty u_n(x)\right)dx
+> \int_a^b S(x)\,dx
 > = \sum_{n=1}^\infty \int_a^b u_n(x)\,dx
 > $$
-> が成り立つ（$\sum_{n\in\mathbb{Z}}$や$\sum_{n=0}^\infty$も番号付けを直せば同一）。
+> が成り立つ（各点で級数が収束するとき左辺は$\int_a^b \bigl(\sum_{n=1}^\infty u_n(x)\bigr)\,dx$であり、$\sum_{n\in\mathbb{Z}}$や$\sum_{n=0}^\infty$も番号付けを直せば同一）。
 
-**証明.** 任意の有限部分和$S_N(x) := \sum_{n=1}^N u_n(x)$に対して、有限和の積分は積分と交換するから$\int_a^b S_N(x)\,dx = \sum_{n=1}^N \int_a^b u_n(x)\,dx$。また非負部分和$M_N(x) := \sum_{n=1}^N \lvert u_n(x)\rvert$は各$x \in I$で単調非減少かつ$\int_a^b M_N(x)\,dx \le C := \sum_{n=1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx < \infty$である。実は$M(x) := \sum_{n=1}^\infty \lvert u_n(x)\rvert$自体が条件(2)から各$[c, d] \subset I$で一様収束極限（よって$\mathrm{PC}_{\mathrm{loc}}(I)$に属する）であり、かつ任意の$[c, d] \subset I$で$\int_c^d M(x)\,dx = \lim_{N\to\infty}\int_c^d M_N(x)\,dx \le C$ゆえ$\int_a^b M(x)\,dx \le C < \infty$が成り立つ！ あとは$\lvert S_N(x)\rvert \le M(x)$と条件(2)による$S_N \to S$のコンパクト一様収束のもとで<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref--> (1)を適用すれば、$\lim_{N\to\infty}\int_a^b S_N(x)\,dx = \int_a^b S(x)\,dx$、すなわち結論を得る。$\blacksquare$
+**証明.** 有限部分和$S_N(x) := \sum_{n=1}^N u_n(x) \in \mathrm{PC}_{\mathrm{loc}}(I)$（ただし$S_0(x) := 0$）をおく。任意の$N \in \mathbb{Z}_{\ge 0}$と有界閉区間$[c, d] \subset I$を固定し、条件(2)の有限例外点集合$S_{c, d} \subset [c, d]$をとる。任意の整数$M > N$に対し、有限和の三角不等式と非負性より
+$$
+\begin{aligned}
+\int_c^d \lvert S_M(x) - S_N(x)\rvert\,dx
+&\le \sum_{n=N+1}^M \int_c^d \lvert u_n(x)\rvert\,dx \\
+&\le \sum_{n=N+1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx.
+\end{aligned}
+$$
+一方、$[c, d] \setminus S_{c, d}$上で$S_M \to S$が一様収束するから、逆三角不等式$\bigl\lvert \lvert S_M - S_N\rvert - \lvert S - S_N\rvert\bigr\rvert \le \lvert S_M - S\rvert$および有限点$S_{c, d}$がリーマン積分を変えないことにより、
+$$
+\begin{aligned}
+&\left\lvert \int_c^d \lvert S_M(x) - S_N(x)\rvert\,dx - \int_c^d \lvert S(x) - S_N(x)\rvert\,dx\right\rvert \\
+&\qquad \le (d - c)\sup_{x \in [c, d] \setminus S_{c, d}} \lvert S_M(x) - S(x)\rvert \xrightarrow{M \to \infty} 0.
+\end{aligned}
+$$
+よって$M \to \infty$とすれば、任意の有界閉区間$[c, d] \subset I$と$N \in \mathbb{Z}_{\ge 0}$に対し
+$$
+\int_c^d \lvert S(x) - S_N(x)\rvert\,dx
+\le \sum_{n=N+1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx
+$$
+が成り立つ。右辺は$[c, d]$に依らない有限定数であり被積分関数は非負ゆえ、定点$p_0 \in I$の左右で$c \to a+,\ d \to b-$と区間を尽くせば単調収束性により$S - S_N$は$I$上絶対可積分であり、
+$$
+\int_a^b \lvert S(x) - S_N(x)\rvert\,dx
+\le \sum_{n=N+1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx
+$$
+を得る。とくに$N = 0$とすれば$\int_a^b \lvert S(x)\rvert\,dx \le \sum_{n=1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx < \infty$より$S$は$I$上絶対可積分である。さらに$N \ge 1$では有限和の線形性$\int_a^b S_N(x)\,dx = \sum_{n=1}^N \int_a^b u_n(x)\,dx$より
+$$
+\begin{aligned}
+\left\lvert \int_a^b S(x)\,dx - \sum_{n=1}^N \int_a^b u_n(x)\,dx\right\rvert
+&\le \int_a^b \lvert S(x) - S_N(x)\rvert\,dx \\
+&\le \sum_{n=N+1}^\infty \int_a^b \lvert u_n(x)\rvert\,dx \xrightarrow{N \to \infty} 0
+\end{aligned}
+$$
+となり、結論の等式が従う。$\blacksquare$
 
 ---
 
@@ -347,14 +416,14 @@ $$
 
 無限積分の極限交換と順序交換という「解析学の安全ベルト」を完全に手に入れたところで、いよいよ関数を「波（周波数）」へ分解する**フーリエ変換**の舞台を整えよう。
 
-任意の可積分関数$f(x)$に対してそのフーリエ変換
+任意の絶対可積分関数$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に対してそのフーリエ変換
 $$
 \widehat{f}(y) := \int_{-\infty}^{\infty} f(x) e^{-2\pi i x y}\,dx
 $$
-を定めたとき、次章以降でやりたいのは「周波数側$\widehat{f}(y)$を足し戻して元の$f(x)$を復元する（フーリエ反転公式）」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する（ポアソン和公式）」といった操作である。ところがここで$1$つの大問題が生じる。もし$f(x)$が単なる可積分関数（あるいは不連続な矩形窓$\mathbf{1}_{[-1, 1]}(x)$）にすぎない場合、そのフーリエ変換$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$は$\lvert y\rvert \to \infty$で$\frac{1}{\lvert y\rvert}$の速さでしか減衰せず、**$\widehat{f}(y)$自身が絶対可積分ではなくなってしまう**のだ！
-- 空間側$f(x)$が$1$回でも不連続（跳び）を持つと、周波数側$\widehat{f}(y)$は$O(\lvert y\rvert^{-1})$でしか落ちない。
-- 空間側$f(x)$が連続だが角（折れ目、$C^1$でない点）を持つと、$\widehat{f}(y)$は$O(\lvert y\rvert^{-2})$で落ちる。
-- 空間側$f(x)$が$k$回連続微分可能なら、部分積分を$k$回繰り返すことで$\widehat{f}(y)$は$O(\lvert y\rvert^{-k})$で速く減衰する！
+を定めたとき、次章以降でやりたいのは「周波数側$\widehat{f}(y)$を足し戻して元の$f(x)$を復元する（フーリエ反転公式）」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する（ポアソン和公式）」といった操作である。ところがここで$1$つの大問題が生じる。もし$f(x)$が単に絶対可積分であるにすぎない場合、そのフーリエ変換$\widehat{f}(y)$は必ずしも絶対可積分になるとは限らないのだ。たとえば不連続な矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$は絶対可積分だが、そのフーリエ変換は$y = 0$で$\widehat{f}(0) = 2$、$y \ne 0$で$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$となる。この関数は各区間$[n/2, (n+1)/2]$（$n \in \mathbb{N}$）上の絶対値の積分が$\frac{2}{\pi^2(n+1)}$以上で下から抑えられ調和級数により発散するため、**$\widehat{f}(y)$自身が絶対可積分ではなくなってしまう**！
+- たとえば跳び（不連続点）を持つ矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$では、$\widehat{f}(0) = 2$、$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$（$y \ne 0$）となり、高周波での減衰は$O(\lvert y\rvert^{-1})$にとどまる。
+- 連続だが角（$C^1$でない折れ目）を持つ三角窓$\Delta(x) := \max(0, 1 - \lvert x\rvert)$では、$\widehat{\Delta}(0) = 1$、$\widehat{\Delta}(y) = \bigl(\frac{\sin(\pi y)}{\pi y}\bigr)^2$（$y \ne 0$）となり、減衰は$O(\lvert y\rvert^{-2})$に改善する。
+- さらに$f$がコンパクト台を持つ$C^k$級関数（$f \in C_c^k(\mathbb{R})$）である場合——より一般に$f \in C^k(\mathbb{R})$かつ$f, f', \dots, f^{(k)}$がすべて絶対可積分で、$\lvert x\rvert \to \infty$で$f^{(j)}(x) \to 0$（$0 \le j \le k - 1$）を満たす場合——には、部分積分を$k$回繰り返すことで境界項が消え、$\widehat{f}(y) = O(\lvert y\rvert^{-k})$と速く減衰する。
 
 つまり、**「空間側での滑らかさ（微分可能性の階数）」が「周波数側での無限遠減衰の速さ」に翻訳され、逆に「空間側での無限遠減衰の速さ（$x^m$を掛けても可積分）」が「周波数側での微分可能性の階数」に翻訳される**<!--mn:mn-17-7-->。
 
@@ -392,7 +461,7 @@ $$
 $$
 （より一般に任意の$m \in \mathbb{Z}_{\ge 0}$と$k \in \mathbb{Z}_{\ge 0}$に対し$\lvert f^{(k)}(x)\rvert \le \frac{\lVert f\rVert_{0,k} + \lVert f\rVert_{m,k}}{1 + \lvert x\rvert^m}$）が成り立つ。$\int_{-\infty}^{\infty}\frac{dx}{1 + x^2} = \pi < \infty$ゆえ、$f$およびすべての導関数$x^m f^{(k)}(x)$は$\mathbb{R}$上で**絶対可積分**であり、$\widehat{f}(y)$はすべての$y \in \mathbb{R}$で絶対収束する。
 
-さらに$\mathcal{S}(\mathbb{R})$は線型空間であり、$f, g \in \mathcal{S}(\mathbb{R})$の積$fg$（ライプニッツ則より）、多項式乗算$x^m f(x)$、微分$f^{(k)}(x)$、平行移動$f(x - h)$、定数倍スケーリング$f(ax)$（$a \in \mathbb{R} \setminus \{0\}$）のすべてについて閉じている（<!--ex:improper-schwartz#exr-17-4|問題 {n}.4-->[問題 17.4](../exercises/ex17.md#exr-17-4)<!--/ex-->）。
+さらに$\mathcal{S}(\mathbb{R})$は線型空間であり、$f, g \in \mathcal{S}(\mathbb{R})$の積$fg$（ライプニッツ則より）、多項式乗算$x^m f(x)$、微分$f^{(k)}(x)$について閉じている（<!--ex:improper-schwartz#exr-17-4|問題 {n}.4-->[問題 17.4](../exercises/ex17.md#exr-17-4)<!--/ex-->）。加えて平行移動$f_h(x) := f(x - h)$（$h \in \mathbb{R}$）と定数倍スケーリング$D_a f(x) := f(ax)$（$a \in \mathbb{R} \setminus \{0\}$）についても閉じている：実際、$u = x - h$とおいて$x^m = (u + h)^m$を二項展開すれば$\lVert f_h\rVert_{m, k} \le \sum_{j=0}^m \binom{m}{j}\lvert h\rvert^{m-j}\lVert f\rVert_{j, k} < \infty$が得られ、また$u = ax$とおけば$(D_a f)^{(k)}(x) = a^k f^{(k)}(u)$より$\lVert D_a f\rVert_{m, k} = \lvert a\rvert^{k - m}\lVert f\rVert_{m, k} < \infty$となる。
 
 ではいよいよ、フーリエ変換が$\mathcal{S}(\mathbb{R})$の上でどのように作用し、なぜ**$\mathcal{S}(\mathbb{R})$を$\mathcal{S}(\mathbb{R})$自身へ写す**のかを証明しよう。
 
@@ -483,11 +552,11 @@ $$
 $$
 変調は$\int f(x)e^{2\pi i h x}e^{-2\pi i x y}\,dx = \int f(x)e^{-2\pi i x(y - h)}\,dx = \widehat{f}(y - h)$。スケーリングは$a > 0$のとき$u = ax$（$dx = a^{-1}du$）で積分の向きはそのまま、$a < 0$のとき$u = ax$（$dx = a^{-1}du = -\lvert a\rvert^{-1}du$）で積分の上下限が$\infty$から$-\infty$へ反転するため符号が打ち消し合い、いずれの場合も$\frac{1}{\lvert a\rvert}\widehat{f}\bigl(\frac{y}{a}\bigr)$となる。最後の共役は積分の複素共役をとれば$\overline{e^{-2\pi i x y}} = e^{-2\pi i x(-y)}$ゆえ$\overline{\widehat{f}(-y)}$を得る<!--mn:mn-17-9-->。$\blacksquare$
 
-::: margin mn-17-9 | 2π のついた正規化がなぜ美しいのか | スケーリング則
+::: margin mn-17-9 | 2π のついた正規化がなぜ美しいのか | スケーリング
 フーリエ変換の指数に$e^{-2\pi i x y}$と$2\pi$を含めたことで、平行移動$f_h \leftrightarrow e^{-2\pi i h y}\widehat{f}$の指数とスケーリング則の対称性がきれいになり、さらに次章以降で$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$やポアソン和公式$\sum f(n) = \sum \widehat{f}(n)$に一切の$\sqrt{2\pi}$や$(2\pi)^{-1}$の余分な係数が付かなくなります。
 :::
 
-定理 17.3 の(4)にあるスケーリング則$\widehat{D_a f}(y) = \frac{1}{\lvert a\rvert}\widehat{f}\bigl(\frac{y}{a}\bigr)$は、波の解析において極めて重要な直観を表している。空間側で関数をぎゅっと$a$倍（$a > 1$）に**縮めて**狭い領域に閉じ込めると、周波数側では$y/a$となってグラフが横に$a$倍に**広がる**。逆に空間側でゆっくり広がる波を作ると、周波数側では原点近くに鋭く集中する。この「位置の局在と周波数の広がりの反比例」と「滑らかさ$\leftrightarrow$減衰の双対性」を、以下の図解仕様で確認しておこう。
+定理 17.3 の(4)にあるスケーリング則$\widehat{D_a f}(y) = \frac{1}{\lvert a\rvert}\widehat{f}\bigl(\frac{y}{a}\bigr)$は、波の解析において極めて重要な直観を表している。空間側で関数$f(ax)$（$a > 1$）のように横幅を$\frac{1}{a}$倍にぎゅっと**縮めて**狭い領域に閉じ込めると、周波数側では$y/a$となってグラフが横に$a$倍に**広がる**。逆に空間側でゆっくり広がる波を作ると、周波数側では原点近くに鋭く集中する。この「位置の局在と周波数の広がりの反比例」と「滑らかさ$\leftrightarrow$減衰の双対性」を、以下の図解仕様で確認しておこう。
 
 <a id="fig-17-01"></a>
 ::: figure fig-17-01 対話型図解 17.1：滑らかさと無限遠減衰のフーリエ双対性（未実装）
@@ -520,7 +589,7 @@ $$
 
 #### 2. ローラン・シュワルツと「シュワルツ空間$\mathcal{S}(\mathbb{R})$」の発明
 
-フーリエ解析の舞台として$\mathcal{S}(\mathbb{R})$が決定的な役割を果たすことを定式化したのは、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）である。シュワルツは1945年から1950年にかけて出版された理論（1950–1951年の大著 *Théorie des distributions*）の中で、ディラックのデルタ関数や階段関数の微分を厳密に扱うための「超関数論」を構築した。
+フーリエ解析の舞台として$\mathcal{S}(\mathbb{R})$が決定的な役割を果たすことを定式化したのは、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）である。シュワルツは1945年以降の論文で理論を発表し、1950–1951年の大著 *Théorie des distributions* に体系化する中で、ディラックのデルタ関数や階段関数の微分を厳密に扱うための「超関数論」を構築した。
 
 シュワルツがこの理論で最も苦心した点の1つが、「超関数にフーリエ変換をどう定義するか」という問題であった。台が有界な試験関数空間$\mathcal{D}(\mathbb{R}) = C_c^\infty(\mathbb{R})$は微分に対しては非常に扱いやすいが、フーリエ変換をとると（<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->の一致の定理の精神に通じる複素解析的剛性により、恒等的に$0$でない限り）**コンパクトな台を持たなくなってしまう**ため、$\mathcal{D}(\mathbb{R})$はフーリエ変換で閉じていない！
 

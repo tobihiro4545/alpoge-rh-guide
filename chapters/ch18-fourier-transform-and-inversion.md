@@ -8,11 +8,11 @@ f(x) = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy
 $$
 という**フーリエ反転公式**（Fourier inversion formula）である。もしこれが証明できれば、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は単なる線型写像ではなく、構造を丸ごと保存する**全単射**であり、空間側と周波数側が完全に1対1で対応する「双対の鏡」になる。さらにこの反転公式こそが、<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->のポアソン和公式やテータ変換、<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->のメリン反転公式を通じて、最終的に素数の階段とゼータ零点を結びつける核心である。
 
-ところが、反転公式を正面から計算しようとすると、いきなり壁にぶつかる。左辺から$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$に$\widehat{f}(y) = \int_{-\infty}^\infty f(t)e^{-2\pi i t y}\,dt$をそのまま代入すると、
+ところが、反転公式を正面から計算しようとすると、いきなり壁にぶつかる。右辺の$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$に$\widehat{f}(y) = \int_{-\infty}^\infty f(t)e^{-2\pi i t y}\,dt$をそのまま代入すると、
 $$
 \int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t) e^{2\pi i (x - t) y}\,dt\right)dy
 $$
-という2重積分になるが、被積分関数の絶対値は$\lvert f(t)\rvert$であり、$y$について積分すると$\int_{-\infty}^\infty \lvert f(t)\rvert\,dy = +\infty$と発散してしまう！ したがってそのままではフビニの定理（<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->）が使えない。
+という2重積分になるが、被積分関数の絶対値は$\lvert f(t)\rvert$であり、$f(t) \ne 0$なる点では$y$について積分すると$\int_{-\infty}^\infty \lvert f(t)\rvert\,dy = +\infty$と発散してしまう（したがって$f \not\equiv 0$である限り絶対積分が収束しない）！ そのためそのままではフビニの定理（<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->）が使えない。
 
 この壁を突破する鮮やかなアイデアが、**ガウス関数による「ぼかし（正則化）」**である。まず<!--ref:fourier#sec-18-1|§{n}.1-->[§18.1](#sec-18-1)<!--/ref-->で、複素線積分の長方形周回路（<!--ref:cauchy-integral#thm-6-2|第{n}章 定理 {n}.2-->[第6章 定理 6.2](./ch06-cauchy-integral-and-analyticity.md#thm-6-2)<!--/ref-->）を用いて、ガウス関数$g(x) = e^{-\pi x^2}$がフーリエ変換しても完全に同じ形に戻る**自己双対性**$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$を完全証明する。続いて<!--ref:fourier#sec-18-2|§{n}.2-->[§18.2](#sec-18-2)<!--/ref-->で、周波数側に減衰因子$e^{-\pi \varepsilon^2 y^2}$を掛けてフビニの定理を安全に発動し、空間側に現れる幅$\varepsilon$の鋭い釣鐘**ガウス近似単位元**（Gaussian approximate identity）の極限$\varepsilon \to 0+$をとることで、**フーリエ反転公式**を1行の濁りもなく証明する。最後に<!--ref:fourier#sec-18-3|§{n}.3-->[§18.3](#sec-18-3)<!--/ref-->で、空間と周波数の間で内積と$L^2$エネルギーが完全に保存される**パーセバルの等式**と**プランシュレル等式**を証明しよう。
 
@@ -70,21 +70,21 @@ $$
 $$
 G(t) := \left(\int_0^t e^{-u^2}\,du\right)^2 + \int_0^1 \frac{e^{-t^2(1 + v^2)}}{1 + v^2}\,dv
 $$
-を考える（第2項は有界閉区間$[0, 1]$上の連続関数である）。任意の$t \in [0, \infty)$で$f(t, v) := \frac{e^{-t^2(1 + v^2)}}{1 + v^2}$は$[0, \infty) \times [0, 1]$上$C^1$級であり、$\partial_t f(t, v) = -2t e^{-t^2(1 + v^2)}$も連続ゆえ<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2) により$G$は$[0, \infty)$上$C^1$級であり、第1項では微積分学の基本定理と連鎖律から
+を考える（各$t \ge 0$に対して第2項の被積分関数は有界閉区間$[0, 1]$上で連続である）。$f(t, v) := \frac{e^{-t^2(1 + v^2)}}{1 + v^2}$と$\partial_t f(t, v) = -2t e^{-t^2(1 + v^2)}$は$[0, \infty) \times [0, 1]$上で連続であり、任意の$T > 0$に対し$[0, T] \times [0, 1]$上で有界ゆえ、各$[0, T]$に<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2) を適用することで$G$は$[0, \infty)$上$C^1$級となる。第1項では微積分学の基本定理と連鎖律を用いて、
 $$
-\begin{aligned}
-G'(t)
-&= 2 e^{-t^2}\int_0^t e^{-u^2}\,du - 2t e^{-t^2}\int_0^1 e^{-t^2 v^2}\,dv \\
-&= 2 e^{-t^2}\int_0^t e^{-u^2}\,du - 2 e^{-t^2}\int_0^t e^{-w^2}\,dw = 0
-\end{aligned}
+G'(t) = 2 e^{-t^2}\int_0^t e^{-u^2}\,du - 2t e^{-t^2}\int_0^1 e^{-t^2 v^2}\,dv
 $$
-となる（第2項で$w = t v,\ dw = t\,dv$と置換した）。よって$G(t)$は$[0, \infty)$上で定数であり、$G(0) = \int_0^1 \frac{dv}{1 + v^2} = \frac{\pi}{4}$に等しい。一方、$t \ge 1$では第2項について
+を得る。$t = 0$では両項とも直接$0$ゆえ$G'(0) = 0$であり、$t > 0$では第2項で$w = t v$（$dw = t\,dv$）と置換することで
+$$
+G'(t) = 2 e^{-t^2}\int_0^t e^{-u^2}\,du - 2 e^{-t^2}\int_0^t e^{-w^2}\,dw = 0
+$$
+となる。よって$G(t)$は$[0, \infty)$上で定数であり、$G(0) = \int_0^1 \frac{dv}{1 + v^2} = \frac{\pi}{4}$に等しい。一方、$t \ge 1$では第2項について
 $$
 0 \le \int_0^1 \frac{e^{-t^2(1 + v^2)}}{1 + v^2}\,dv \le e^{-t^2}\int_0^1 dv = e^{-t^2} \xrightarrow{t \to \infty} 0
 $$
 であるから、$t \to \infty$の極限をとれば$\bigl(\int_0^\infty e^{-u^2}\,du\bigr)^2 = \frac{\pi}{4}$を得る。被積分関数は正ゆえ$\int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}$、すなわち$\int_{-\infty}^\infty e^{-\pi x^2}\,dx = 1$である。$\blacksquare$
 
-なお、補題 18.1 の一般次元版、とくに複素変数の$z$についての「シフト不変性」を組み込んだものが、次の**ガウス関数の自己双対性定理**である。
+なお、補題 18.1 を複素平面の水平直線へ広げ、複素定数$w$についての「シフト不変性」を組み込んだものが、次の**ガウス関数の自己双対性定理**である。
 
 <a id="thm-18-1"></a>
 > **定理 18.1（ガウス関数$e^{-\pi x^2}$のフーリエ自己双対性とスケール変換）**
@@ -201,7 +201,7 @@ $\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$。
 $$
 I_\varepsilon(x) := \int_{-\infty}^{\infty} \widehat{f}(y) e^{-\pi \varepsilon^2 y^2} e^{2\pi i x y}\,dy
 $$
-を計算したらどうなるだろうか。任意の$f \in \mathcal{S}(\mathbb{R})$（あるいはもっと広く$\int\lvert f\rvert < \infty$かつ$\int\lvert\widehat{f}\rvert < \infty$の関数）に対して、
+を計算したらどうなるだろうか。任意の$f \in \mathcal{S}(\mathbb{R})$（あるいはもっと広く、$\mathbb{R}$上で有界かつ連続で$\int\lvert f\rvert < \infty$かつ$\int\lvert\widehat{f}\rvert < \infty$を満たす関数）に対して、
 1. まず$\varepsilon \to 0+$の極限では、$\bigl\lvert \widehat{f}(y) e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y}\bigr\rvert \le \lvert \widehat{f}(y)\rvert$であり$\int_{-\infty}^\infty \lvert \widehat{f}(y)\rvert\,dy < \infty$ゆえ、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (1) によって直ちに
    $$
    \lim_{\varepsilon \to 0+} I_\varepsilon(x)
@@ -212,7 +212,7 @@ $$
    $$
    I_\varepsilon(x) = \int_{-\infty}^{\infty} f(t) K_\varepsilon(x - t)\,dt = (f \star K_\varepsilon)(x)
    $$
-   となる！ そして$\varepsilon \to 0+$で幅$\varepsilon$のガウス核$K_\varepsilon$は点$x$の重みだけを切り出す**近似単位元**（approximate identity）として振る舞い、$I_\varepsilon(x) \to f(x)$に収束する。
+   となる！ そして$\varepsilon \to 0+$で幅$\varepsilon$のガウス核$K_\varepsilon$は点$x$の重みだけを切り出す**近似単位元**（approximate identity）として振る舞い、$f$の有界性と連続性から$I_\varepsilon(x) \to f(x)$に収束する。
 
 すなわち、$\lim_{\varepsilon\to 0+} I_\varepsilon(x)$を2通りの道から計算するだけで、
 $$
@@ -220,16 +220,16 @@ f(x) = \lim_{\varepsilon \to 0+} I_\varepsilon(x) = \int_{-\infty}^{\infty} \wid
 $$
 と反転公式が鮮やかに落ちるのである！
 
-この筋道を1行の飛躍もなく仕上げるため、まず**連続畳み込み**と**ガウス近似単位元**の性質を定式化・証明しよう。記号については`NOTATION.md`に従い、ディリクレ畳み込み$*$と明確に区別して連続畳み込みには$\star$を用いる。
+この筋道を1行の飛躍もなく仕上げるため、まず**連続畳み込み**と**ガウス近似単位元**の性質を定式化・証明しよう。記号については本書の規約に従い、ディリクレ畳み込み$*$と明確に区別して連続畳み込みには$\star$を用いる。
 
 <a id="def-18-1"></a>
 > **定義 18.1（連続畳み込みとガウス近似単位元）**
 > 1. **実数直線上の連続畳み込み**
->    $\mathbb{R}$上で絶対可積分な関数$f, g \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に対し、少なくとも一方が有界（あるいは両者が$\mathcal{S}(\mathbb{R})$に属する）のとき、すべての$x \in \mathbb{R}$における**連続畳み込み**（convolution）$f \star g$を
+>    局所区分的連続関数$f, g \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$のうち、一方が$\mathbb{R}$上で有界であり他方が$\mathbb{R}$上で絶対可積分であるとする（とくに両者が$\mathcal{S}(\mathbb{R})$に属するときや、定数関数のような有界関数と絶対可積分な核の組を含む）。このとき各$x \in \mathbb{R}$に対して$t \mapsto f(t)g(x - t)$は$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に属し、有界側の上界と可積分側の積分で抑えられるため広義積分が絶対収束する。そこで**連続畳み込み**（convolution）$f \star g$を
 >    $$
 >    (f \star g)(x) := \int_{-\infty}^{\infty} f(t) g(x - t)\,dt
 >    $$
->    と定める。
+>    と定める（たとえば$\sup\lvert f\rvert \le M$かつ$\int_{\mathbb{R}}\lvert g\rvert < \infty$なら$\int_{\mathbb{R}}\lvert f(t)g(x - t)\rvert\,dt \le M\int_{\mathbb{R}}\lvert g(u)\rvert\,du < \infty$であり、役割を入れ替えても同様である）。
 > 2. **ガウス近似単位元（ガウス核）**
 >    各$\varepsilon > 0$に対して、すべての$x \in \mathbb{R}$上で定義される**ガウス近似単位元**（Gaussian approximate identity）$K_\varepsilon \in \mathcal{S}(\mathbb{R})$を
 >    $$
@@ -248,7 +248,7 @@ $$
 >    $K_\varepsilon$は任意の$\varepsilon > 0$で次を満たす：
 >    - $K_\varepsilon(x) > 0$（$\forall x \in \mathbb{R}$）かつ$\int_{-\infty}^\infty K_\varepsilon(x)\,dx = 1$、
 >    - 任意の$\delta > 0$に対して$\lim_{\varepsilon \to 0+}\int_{\lvert x\rvert \ge \delta} K_\varepsilon(x)\,dx = 0$。
-> 3. **ガウス核による近似（有界連続関数・$\mathcal{S}(\mathbb{R})$での収束）**
+> 3. **ガウス核による近似（点ごと収束と一様収束）**
 >    $f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$が$\mathbb{R}$上で有界（$\sup_{t\in\mathbb{R}}\lvert f(t)\rvert \le M < \infty$）かつある点$x \in \mathbb{R}$で左右極限$f(x+), f(x-)$を持つならば、
 >    $$
 >    \lim_{\varepsilon \to 0+} (f \star K_\varepsilon)(x) = \frac{f(x+) + f(x-)}{2}
@@ -273,7 +273,7 @@ $$
 $a, b \ge 0$に対して$\max(a, b) \le a + b$かつ$a + b \le 2\max(a, b)$ゆえ、$(a + b)^m \le 2^m \max(a, b)^m \le 2^m(a^m + b^m)$がすべての$m \in \mathbb{Z}_{\ge 0}$で成り立ちます。これにより畳み込みの重み$x^m$を$f$側の変数$t$と$g$側の変数$x - t$へきれいに分離できます。
 :::
 
-次にフーリエ変換$\widehat{f \star g}(y)$を計算しよう。2変数関数$\Phi(x, t) := f(t)g(x - t)e^{-2\pi i x y}$は$\mathbb{R} \times \mathbb{R}$上連続であり、任意の有界閉区間$K_1 = [-R, R]$上の$x$に対し$\lvert \Phi(x, t)\rvert \le \lVert g\rVert_{0,0}\lvert f(t)\rvert$（$\int \lvert f\rvert < \infty$）、任意の$K_2 = [-R, R]$上の$t$に対し$\lvert \Phi(x, t)\rvert \le \lVert f\rVert_{0,0}\lvert g(x - t)\rvert$（$\int \lvert g(x-t)\rvert dx = \int \lvert g\rvert < \infty$）、かつ反復絶対積分も
+次にフーリエ変換$\widehat{f \star g}(y)$を計算しよう。2変数関数$\Phi(x, t) := f(t)g(x - t)e^{-2\pi i x y}$は$\mathbb{R} \times \mathbb{R}$上連続であり、任意の有界閉区間$K_1 = [-R, R]$上の$x$に対し$\lvert \Phi(x, t)\rvert \le \lVert g\rVert_{0,0}\lvert f(t)\rvert$（$\int \lvert f\rvert < \infty$）を満たす。また$g \in \mathcal{S}(\mathbb{R})$ゆえある定数$C > 0$で$\lVert f\rVert_{0,0}\lvert g(u)\rvert \le \frac{C}{1 + u^2}$が成り立つから、任意の$K_2 = [-R, R]$上の$t$（$\lvert t\rvert \le R$）に対し$\lvert x - t\rvert \ge \max(0, \lvert x\rvert - R)$を用いて$\lvert \Phi(x, t)\rvert \le \frac{C}{1 + \max(0, \lvert x\rvert - R)^2}$と$t$に依らない可積分優関数で抑えられ、かつ反復絶対積分も
 $$
 \int_{-\infty}^{\infty}\left(\int_{-\infty}^{\infty} \lvert \Phi(x, t)\rvert\,dx\right)dt
 = \left(\int_{-\infty}^{\infty} \lvert f(t)\rvert\,dt\right)\left(\int_{-\infty}^{\infty} \lvert g(u)\rvert\,du\right) < \infty
@@ -337,8 +337,7 @@ $$
 >    $$
 >    が成り立つ。
 > 3. **$\mathcal{S}(\mathbb{R})$上の全単射性と$\mathcal{F}^4 = \mathrm{id}$**
->    逆フーリエ変換$\mathcal{F}^{-1}g(x) := \int_{-\infty}^\infty g(y)e^{2\pi i x y}\,dy = \widehat{g}(-x)$を定めると、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は全単射な線型同型であり、$\mathcal{F}^{-1}\mathcal{F} = \mathcal{F}\mathcal{F}^{-1} = \mathrm{id}_{\mathcal{S}(\mathbb{R})}$、およびすべての$f \in \mathcal{S}(\mathbb{R})$で
->    を満たす（とくに$(\mathcal{F}^2 f)(x) = f(-x)$および$(\mathcal{F}^4 f)(x) = f(x)$）：
+>    逆フーリエ変換$\mathcal{F}^{-1}g(x) := \int_{-\infty}^\infty g(y)e^{2\pi i x y}\,dy = \widehat{g}(-x)$を定めると、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は全単射な線型同型であり、$\mathcal{F}^{-1}\mathcal{F} = \mathcal{F}\mathcal{F}^{-1} = \mathrm{id}_{\mathcal{S}(\mathbb{R})}$、およびすべての$f \in \mathcal{S}(\mathbb{R})$で次を満たす：
 >    $$
 >    \begin{aligned}
 >    (\mathcal{F}^2 f)(x) &= f(-x), \\
@@ -346,7 +345,7 @@ $$
 >    \end{aligned}
 >    $$
 
-**証明.** **(1)** 2変数関数$\Psi(t, y) := f(t) h(y) e^{-2\pi i t y}$は$\mathbb{R} \times \mathbb{R}$上で局所格子区分的連続（<!--ref:improper-schwartz#lem-17-1|第{n}章 補題 {n}.1-->[第17章 補題 17.1](./ch17-improper-integrals-and-schwartz-space.md#lem-17-1)<!--/ref-->の仮定を満たす。なぜなら$f$と$h$がそれぞれ1変数として区分的連続なので小長方形上で連続延長可能だからである）であり、$\sup\lvert f\rvert = M_1 < \infty,\ \sup\lvert h\rvert = M_2 < \infty$ゆえ、すべての$(t, y) \in \mathbb{R} \times \mathbb{R}$で
+**証明.** **(1)** 2変数関数$\Psi(t, y) := f(t) h(y) e^{-2\pi i t y}$は$\mathbb{R} \times \mathbb{R}$上で局所格子区分的連続（<!--ref:improper-schwartz#lem-17-1|第{n}章 補題 {n}.1-->[第17章 補題 17.1](./ch17-improper-integrals-and-schwartz-space.md#lem-17-1)<!--/ref-->の仮定を満たす。実際、$f$と$h$はそれぞれ1変数として局所区分的連続ゆえ任意の有界閉長方形の各小長方形上で連続延長可能であり、さらに格子線上でも一方の変数を固定した関数は他方の変数について区分的連続である）であり、$\sup\lvert f\rvert = M_1 < \infty,\ \sup\lvert h\rvert = M_2 < \infty$ゆえ、すべての$(t, y) \in \mathbb{R} \times \mathbb{R}$で
 $$
 \begin{aligned}
 \lvert \Psi(t, y)\rvert &\le M_1 \lvert h(y)\rvert, \\
@@ -381,7 +380,7 @@ $$
 がすべての$\varepsilon > 0$で成り立つ<!--mn:mn-18-4-->。
 
 ::: margin mn-18-4 | 乗算公式が2つの積分を橋渡しする | すべての$\varepsilon > 0$で成り立つ
-左辺は「周波数側に幅$\varepsilon$のガウス減衰窓を乗せた積分」、右辺は「空間側を幅$\varepsilon$のガウス近似単位元で撫でた畳み込み平均」です。乗算公式によってこの2つが常にぴったり等しくなり、あとは$\varepsilon \to 0+$の極限を左右別々にとるだけで反転公式が生まれます。
+左辺は「周波数側に幅$1/\varepsilon$のガウス減衰窓$e^{-\pi\varepsilon^2 y^2}$を乗せた積分」、右辺は「空間側を幅$\varepsilon$のガウス近似単位元で撫でた畳み込み平均」です。乗算公式によってこの2つが常にぴったり等しくなり、あとは$\varepsilon \to 0+$の極限を左右別々にとるだけで反転公式が生まれます。
 :::
 
 ここで任意の零列$\varepsilon_n \to 0+$に対して両辺の極限をとる。左辺の被積分関数は$\bigl\lvert\widehat{f}(y)e^{-\pi\varepsilon_n^2 y^2}e^{2\pi i x y}\bigr\rvert \le \lvert\widehat{f}(y)\rvert$で上から抑えられ、仮定より$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert\,dy < \infty$、かつ各有界閉区間$[-R, R]$上で$e^{-\pi\varepsilon_n^2 y^2} \to 1$が一様収束するから、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (1) により左辺は$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$へ収束する。一方右辺は、$f$が有界かつ連続であることから<!--ref:fourier#lem-18-2|補題 {n}.2-->[補題 18.2](#lem-18-2)<!--/ref--> (3) により$f(x)$へ収束する。ゆえに両辺が一致し、反転公式を得る。
@@ -510,5 +509,5 @@ $$
 
 しかしフーリエ自身の時代には、フーリエ積分がいつ・どの意味で収束し、$\int dy$と$\int dt$の順序をどう正当化すべきかという厳密な証明はまだ整っていなかった。**オーギュスタン＝ルイ・コーシー**（Augustin-Louis Cauchy）や**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）ら19世紀の解析学者は、積分を有限区間$[-R, R]$で打ち切ってディリクレ核の極限として扱う路線（ディリクレ積分の厳密化）を確立した一方、後の調和解析（たとえば Stein–Shakarchi [`[SS03-FA]`](../references/bibliography.md#bib-ss03-fa) 等）では、**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）の名を冠したガウス核$e^{-\pi\varepsilon^2 y^2}$による正則化（近似単位元）を用いる本章の方法が、計算の見通しの良さと極限交換の完全な透明性から標準的な現代証明として定着した。
 
-また、$2$乗可積分関数全体$L^2(\mathbb{R})$の上でフーリエ変換がエネルギーを保存するユニタリ変換になることを1910年に確立したのがフランスの数学者**ミシェル・プランシュレル**（Michel Plancherel）であり、1799年に級数版（無限和の積の公式）を予見した**マルク＝アントワーヌ・パーセバル**（Marc-Antoine Parseval）の名と並んで今日まで語り継がれている。
+また、$2$乗可積分関数全体$L^2(\mathbb{R})$の上でフーリエ変換がエネルギーを保存するユニタリ変換になることを1910年に確立したのがスイスの数学者**ミシェル・プランシュレル**（Michel Plancherel）であり、1799年に級数版（無限和の積の公式）を予見した**マルク＝アントワーヌ・パーセバル**（Marc-Antoine Parseval）の名と並んで今日まで語り継がれている。
 :::
