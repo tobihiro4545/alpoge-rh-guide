@@ -525,7 +525,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    初等的な数論と微積分の部分和分だけで、$\psi(x)$は確かに$x$に比例する大きさ（$c_1 x \le \psi(x) \le c_2 x$）を持ち、$\sum_{p\le x}1/p$の主要項が$\log\log x$になることまで厳密に証明できた。
 2. **まだ届かない壁（素数定理）**
 
-   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
+   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
 3. **さらにその先の真の問い（誤差の大きさ）**
 
    だが、素数定理$\psi(x) \sim x$さえも、まだ「平均の地図」が完成したにすぎない。私たちが本当に知りたいのは、その平均からの**誤差**
@@ -553,7 +553,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    <!--ref:prime-map#thm-2-1|定理 {n}.1-->[定理 2.1](#thm-2-1)<!--/ref-->の部分和分を使うだけで、「もし$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが機械的に導けます（この翻訳は本書の<!--ex:prime-map#exr-2-3|問題 {n}.3-->[問題 2.3](../exercises/ex02.md#exr-2-3)<!--/ex-->で実際に体験します）。
 3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
 
-   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第20章](../outline.md#ch-mellin)・[第31章](../outline.md#ch-smoothed-reduction)・[第44章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
+   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに後半（<!--ch:mellin,smoothed-reduction,main-inequality-->[第20章](./ch20-mellin-transform-and-smoothing.md)・[第31章](../outline.md#ch-smoothed-reduction)・[第44章](../outline.md#ch-main-inequality)<!--/ch-->）で登場するアルポゲの証明が最終的に評価する対象も、この$\Lambda(n)$に滑らかな窓関数を掛けた「平滑化素数冪和」$\sum_{n=1}^\infty \Lambda(n)w(n/X)$です。
 :::
 
 「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。

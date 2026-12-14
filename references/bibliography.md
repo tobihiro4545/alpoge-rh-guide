@@ -84,6 +84,44 @@
     - $\log\Gamma(a)$の漸近展開（スターリング展開と剰余評価）を論じた原論文。
 38. <a id="bib-jen1899"></a>**`[Jen1899]`** **J. L. W. V. Jensen**, *« Sur un nouvel et important théorème de la théorie des fonctions »*, *Acta Mathematica* **22** (1899), pp. 359–364（https://doi.org/10.1007/BF02417878 ）.
     - 円板内の零点と円周上の絶対値の対数平均を結びつけるイェンセンの公式を導いた原論文。
+39. <a id="bib-rie1854"></a>**`[Rie1854]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *Ueber die Darstellbarkeit einer Function durch eine trigonometrische Reihe*（1854年の教授資格論文、没後1867年刊；https://www.e-rara.ch/zut/doi/10.3931/e-rara-49760?lang=de ）.
+    - リーマン積分の定式化を論じた教授資格論文。
+40. <a id="bib-leb1902"></a>**`[Leb1902]`** **アンリ・ルベーグ**（Henri Lebesgue）, *"Intégrale, longueur, aire"*, *Annali di Matematica Pura ed Applicata* **7** (1902), 231–359（https://doi.org/10.1007/BF02420592 ）.
+    - 測度に基づく積分を論じた論文。優収束定理の発表時期については Jal Choksi, *"A history of the convergence theorems of (Lebesgue) integration"* (1999), https://www2.cms.math.ca/Events/winter99/abstracts/node89.html を参照。
+41. <a id="bib-sch50"></a>**`[Sch50]`** **ローラン・シュワルツ**（Laurent Schwartz）, *Théorie des distributions*, tomes I et II, Hermann, Paris, 1950–1951, Actualités scientifiques et industrielles 1091, 1122.
+    - 超関数とフーリエ変換を扱った著作（受賞歴: https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/1950/index.html ）。
+42. <a id="bib-fou1822"></a>**`[Fou1822]`** **ジョゼフ・フーリエ**（Joseph Fourier）, *Théorie analytique de la chaleur*, Firmin Didot, Paris, 1822（https://www.e-rara.ch/zut/content/structure/6187666?query=fourier ）.
+    - 熱伝導とフーリエ級数・積分を扱った著作（1807年と1811年の原稿から刊行までの経緯: https://www.univ-irem.fr/fourier ）。
+43. <a id="bib-par1799"></a>**`[Par1799]`** **マルク＝アントワーヌ・パーセバル**（Marc-Antoine Parseval）, *"Mémoire sur les séries et sur l'intégration complète d'une équation aux différences partielles linéaires du second ordre, à coefficiens constants"*, 1799年4月5日報告；*Savans étrangers* **1** (1806), 638–648.
+    - 級数に関する1799年4月5日の報告として発表され、1806年に刊行された論文（伝記・書誌: https://mathshistory.st-andrews.ac.uk/DSB/Parseval.pdf ）。
+44. <a id="bib-pla1910"></a>**`[Pla1910]`** **ミシェル・プランシュレル**（Michel Plancherel）, *"Contribution à l'étude de la représentation d'une fonction arbitraire par des intégrales définies"*, *Rendiconti del Circolo Matematico di Palermo* **30** (1910), 289–335（https://doi.org/10.1007/BF03014877 ）.
+45. <a id="bib-dir1829"></a>**`[Dir1829]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Sur la convergence des séries trigonométriques qui servent à représenter une fonction arbitraire entre des limites données"*, *Journal für die reine und angewandte Mathematik* **4** (1829), 157–169（https://doi.org/10.1515/crll.1829.4.157 ）.
+46. <a id="bib-jor1881"></a>**`[Jor1881]`** **カミーユ・ジョルダン**（Camille Jordan）, *"Sur la série de Fourier"*, *Comptes rendus de l'Académie des sciences, Paris* **92** (1881), 228–230.
+    - 有界変動関数への拡張を論じた論文。
+47. <a id="bib-poi1823"></a>**`[Poi1823]`** **シメオン・ドニ・ポアソン**（Siméon Denis Poisson）, *"Suite du mémoire sur les intégrales définies et sur la sommation des séries"*, *Journal de l'École polytechnique* **12**, 19e cahier (1823), 404–509.
+    - p. 420 はガウス関数に対応する場合（歴史的解説: Y. Kosmann-Schwarzbach §2.5, https://sigma-journal.com/2022/092/ ）。
+48. <a id="bib-jac1829"></a>**`[Jac1829]`** **カール・グスタフ・ヤコブ・ヤコビ**（Carl Gustav Jacob Jacobi）, *Fundamenta nova theoriae functionum ellipticarum*, Regiomonti, Bornträger, 1829（https://www.e-rara.ch/zut/content/titleinfo/1234083 ）.
+    - テータ関数を扱う著作。
+49. <a id="bib-mel1910"></a>**`[Mel1910]`** **ヤルマル・メリン**（Hjalmar Mellin）, *"Abriss einer einheitlichen Theorie der Gamma- und der hypergeometrischen Funktionen"*, *Mathematische Annalen* **68** (1910), 305–337（https://doi.org/10.1007/BF01475775 ）.
+    - 一連の論文の書誌は https://mathshistory.st-andrews.ac.uk/Extras/Mellin_publications/ を参照。
+50. <a id="bib-cah1894"></a>**`[Cah1894]`** **ウジェーヌ・カーエン**（Eugène Cahen）, *"Sur la fonction $\zeta(s)$ de Riemann et sur des fonctions analogues"*, *Annales scientifiques de l'École normale supérieure*, 3e série, **11** (1894), 75–164（https://www.numdam.org/articles/10.24033/asens.401/ ）.
+51. <a id="bib-hr1915"></a>**`[HR1915]`** **G. H. Hardy & Marcel Riesz**, *The General Theory of Dirichlet's Series*, Cambridge University Press, 1915（https://assets.cambridge.org/97811074/93872/frontmatter/9781107493872_frontmatter.pdf ）.
+    - ディリクレ級数の理論を扱った著作。
+52. <a id="bib-wei1952"></a>**`[Wei1952]`** **アンドレ・ヴェイユ**（André Weil）, *"Sur les « formules explicites » de la théorie des nombres premiers"*, *Communications du Séminaire mathématique de l'Université de Lund*, tome supplémentaire (1952), 252–265.
+    - 明示公式と正値性判定を論じた論文（仏語転写版: https://denisevellachemla.eu/transc-Weil-1952.pdf ）。
+53. <a id="bib-per1908"></a>**`[Per1908]`** **オスカー・ペロン**（Oskar Perron）, *"Zur Theorie der Dirichletschen Reihen"*, *Journal für die reine und angewandte Mathematik* **134** (1908), 95–143（https://doi.org/10.1515/crll.1908.134.95 ）.
+54. <a id="bib-lan1909"></a>**`[Lan1909]`** **エドムント・ランダウ**（Edmund Landau）, *Handbuch der Lehre von der Verteilung der Primzahlen*, Teubner, Leipzig / Berlin, 1909（https://katalog.bibliothek.kit.edu/bib/793945 ）.
+    - 素数分布論を体系化した著作。
+55. <a id="bib-man1895"></a>**`[Man1895]`** **ハンス・フォン・マンゴルト**（Hans von Mangoldt）, *"Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“"*, *Journal für die reine und angewandte Mathematik* **114** (1895), 255–305（https://doi.org/10.1515/crll.1895.114.255 ）.
+    - $\psi$の明示公式を論じた論文（零点個数に関する1905年論文 `[Man1905]` とは区別される）。
+56. <a id="bib-mer1898"></a>**`[Mer1898]`** **フランツ・メルテンス**（Franz Mertens）, *"Über eine Eigenschaft der Riemann'schen $\zeta$-Function"*, *Sitzungsberichte der kaiserlichen Akademie der Wissenschaften in Wien, mathematisch-naturwissenschaftliche Classe*, **107**, Abt. IIa (1898).
+    - 実部$1$での無零点性を論じた論文。
+57. <a id="bib-dlvp1899"></a>**`[dlVP1899]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Sur la fonction $\zeta(s)$ de Riemann et le nombre des nombres premiers inférieurs à une limite donnée"*, *Mémoires de l'Académie royale de Belgique* **59** (1899), 1–74（https://www.persee.fr/doc/marb_0770-8459_1899_num_59_1_2449 ）.
+    - 定量的な無零点領域と素数定理の誤差を論じた論文。
+58. <a id="bib-koc1901"></a>**`[Koc1901]`** **ヘルゲ・フォン・コッホ**（Helge von Koch）, *"Sur la distribution des nombres premiers"*, *Acta Mathematica* **24** (1901), 159頁以下（https://doi.org/10.1007/BF02403071 ）.
+    - RHから素数分布の誤差評価を導く論文。
+59. <a id="bib-mty24"></a>**`[MTY24]`** **Michael J. Mossinghoff, Timothy S. Trudgian & Andrew Yang**, *"Explicit zero-free regions for the Riemann zeta-function"*, *Research in Number Theory* **10**, article 11 (2024)（https://doi.org/10.1007/s40993-023-00498-y ）.
+    - ヴィノグラードフ＝コロボフ型の無零点領域の現代的な定量評価。
 
 ---
 

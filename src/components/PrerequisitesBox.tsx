@@ -40,12 +40,27 @@ export function PrerequisitesBox({
       <ul className="prereq-list">
         {items.map((item) => {
           const isOpen = Boolean(openIds[item.id]);
-          const resolved = item.sourceHref ? resolveBookHref(item.sourceHref, currentPageId) : null;
-          const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
-          const canJump = Boolean(targetPage && isPublicStatus(targetPage.status) && onNavigateSource);
-          const sourceLabel = item.sourceLabelTokens
-            ? inlineTokensToPlainText(item.sourceLabelTokens)
-            : targetPage?.label ?? '';
+          const jumpableSources = onNavigateSource
+            ? item.sources.flatMap((source, sourceIdx) => {
+                const resolved = source.href ? resolveBookHref(source.href, currentPageId) : null;
+                const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
+                if (!targetPage || !isPublicStatus(targetPage.status)) {
+                  return [];
+                }
+                const hasLabelTokens = source.labelTokens.length > 0;
+                const plainLabel = hasLabelTokens ? inlineTokensToPlainText(source.labelTokens) : '';
+                const sourceLabel = plainLabel || targetPage.label;
+                return [
+                  {
+                    key: `${item.id}-source-${sourceIdx}-${source.href}`,
+                    pageId: targetPage.id,
+                    anchorId: resolved?.anchorId,
+                    label: sourceLabel,
+                    labelTokens: hasLabelTokens && plainLabel ? source.labelTokens : undefined
+                  }
+                ];
+              })
+            : [];
 
           return (
             <li key={item.id} className="prereq-item">
@@ -65,27 +80,29 @@ export function PrerequisitesBox({
               {isOpen && (
                 <div className="prereq-item-body">
                   {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
-                  {canJump && targetPage && onNavigateSource && (
-                    <button
-                      type="button"
-                      className="prereq-source-link"
-                      aria-label={`${sourceLabel}へ移動`}
-                      onClick={() =>
-                        onNavigateSource({
-                          pageId: targetPage.id,
-                          anchorId: resolved?.anchorId,
-                          label: sourceLabel
-                        })
-                      }
-                    >
-                      <span>
-                        {item.sourceLabelTokens
-                          ? renderInlineTokens(item.sourceLabelTokens, currentPageId, onNavigateInternal)
-                          : sourceLabel}
-                      </span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  )}
+                  {onNavigateSource &&
+                    jumpableSources.map((src) => (
+                      <button
+                        key={src.key}
+                        type="button"
+                        className="prereq-source-link"
+                        aria-label={`${src.label}へ移動`}
+                        onClick={() =>
+                          onNavigateSource({
+                            pageId: src.pageId,
+                            anchorId: src.anchorId,
+                            label: src.label
+                          })
+                        }
+                      >
+                        <span>
+                          {src.labelTokens
+                            ? renderInlineTokens(src.labelTokens, currentPageId, onNavigateInternal)
+                            : src.label}
+                        </span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
                 </div>
               )}
             </li>

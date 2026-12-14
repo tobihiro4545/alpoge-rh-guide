@@ -105,10 +105,10 @@ $$
 $$
 $\gamma \ne 0$ゆえ虚部の符号差から$\rho \ne \overline{\rho},\ \rho \ne 1 - \rho$。残る一致条件は$\rho = 1 - \overline{\rho} \iff \beta = \frac12$のみゆえ、$\beta = \frac12$で$2$点組、$\beta \ne \frac12$で相異なる$4$頂点となる。$\blacksquare$
 
-本書では開帯$0 < \sigma < 1$を臨界帯と呼び、閉帯$0 \le \sigma \le 1$と区別する。実は境界上にも零点はない（$s = 1$は極で、すべての$t \in \mathbb{R} \setminus \{0\}$に対し$\zeta(1 + it) \ne 0$。<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で証明）。現時点では未証明ゆえ、本章は閉帯のまま完結させる<!--mn:mn-16-1-->。
+本書では開帯$0 < \sigma < 1$を臨界帯と呼び、閉帯$0 \le \sigma \le 1$と区別する。実は境界上にも零点はない（$s = 1$は極で、すべての$t \in \mathbb{R} \setminus \{0\}$に対し$\zeta(1 + it) \ne 0$。<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で証明）。現時点では未証明ゆえ、本章は閉帯のまま完結させる<!--mn:mn-16-1-->。
 
 ::: margin mn-16-1 | 閉帯で閉じる意義 | 閉帯のまま完結させる
-「$0 < \beta < 1$」を先取りすると、<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で本章の$\zeta'/\zeta$展開から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）を示す際に循環論法が生じます。閉帯$0 \le \beta \le 1$のまま閉じることで論理順序を保ちます。
+「$0 < \beta < 1$」を先取りすると、<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で本章の$\zeta'/\zeta$展開から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）を示す際に循環論法が生じます。閉帯$0 \le \beta \le 1$のまま閉じることで論理順序を保ちます。
 :::
 
 <a id="fig-16-01"></a>
@@ -142,7 +142,7 @@ $$
 $$
 であり、階乗$(n - 1)!$を含むため、スターリングの公式を直観の目安にすると$\log\xi(2n) = n\log n + O(n)$の速さで増大する。もっとも正の偶数上の増大だけから言えるのは位数が$1$以上だという下界の見通しにすぎない。位数ちょうど$\kappa(\xi) = 1$を確定するには、複素平面の全方向からの上界と正の実軸上の下界の両方が必要であり、直後の<!--ref:zeros#lem-16-1|補題 {n}.1-->[補題 16.1](#lem-16-1)<!--/ref-->ではスターリングの公式に頼らず、$\Gamma$のオイラー積分・$\zeta$の積分表示・対称性$\xi(s) = \xi(1 - s)$によって初等的にその両側を示す。こうして$\xi(s)$は**位数$\kappa(\xi) = 1$の整関数**と確定し、ちょうど前章のアダマール分解定理が適用できる臨界の位数に収まる。
 
-しかも、$\kappa(\xi) = 1$と正の実軸上の増大下界$\log\xi(x) \gg x\log x$（$x \to +\infty$）を組み合わせると<!--mn:mn-16-2-->、**非自明零点が有限個（あるいは$0$個）しか存在しない可能性を直ちに排除できる**。なぜなら、もし零点が有限個しかなければ、位数$1$以下のアダマール分解定理より$\xi(s)$は多項式と定数と$e^{Cs}$の積の形に限られ、正の実軸上で$\log\xi(x) \le O(x)$（高々$1$次式の増大）しか許されないからだ。正の実軸上で$\log\Gamma(x/2)$（ひいては$\log\xi(x)$）が$x\log x$のオーダーで増大する勢いを支えるために、閉帯$0 \le \operatorname{Re}(s) \le 1$には**無限個の非自明零点**が並ばざるを得ないのである（開帯$0 < \operatorname{Re}(s) < 1$への絞り込みは<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で示す）。
+しかも、$\kappa(\xi) = 1$と正の実軸上の増大下界$\log\xi(x) \gg x\log x$（$x \to +\infty$）を組み合わせると<!--mn:mn-16-2-->、**非自明零点が有限個（あるいは$0$個）しか存在しない可能性を直ちに排除できる**。なぜなら、もし零点が有限個しかなければ、位数$1$以下のアダマール分解定理より$\xi(s)$は多項式と定数と$e^{Cs}$の積の形に限られ、正の実軸上で$\log\xi(x) \le O(x)$（高々$1$次式の増大）しか許されないからだ。正の実軸上で$\log\Gamma(x/2)$（ひいては$\log\xi(x)$）が$x\log x$のオーダーで増大する勢いを支えるために、閉帯$0 \le \operatorname{Re}(s) \le 1$には**無限個の非自明零点**が並ばざるを得ないのである（開帯$0 < \operatorname{Re}(s) < 1$への絞り込みは<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で示す）。
 
 ::: margin mn-16-2 | 位数1と実軸上の増大下界を組み合わせる理由 | $\kappa(\xi) = 1$と正の実軸上の増大下界
 位数$\kappa(f) = 1$だけでは零点の存在は従いません。たとえば$e^s$も位数$1$ですが零点を$1$つも持ちません。また$\log\xi(x)$が$x\log x$程度で増大すること自体は、任意の$\varepsilon > 0$で$r\log r = o(r^{1 + \varepsilon})$となるため位数$1$と完全に両立します。零点が有限個（$0$個含む）なら位数$1$以下のアダマール分解定理から$\xi(s)$は多項式$\times$定数$\times e^{Cs}$の形に限られ、正の実軸上で$\log\xi(x) \le O(x)$に縛られるため、下界$\log\xi(x) \gg x\log x$と矛盾して零点の無限性が導かれるのが要点です。
@@ -340,7 +340,7 @@ $$
 第$2$式に$s = 0$を代入すると、$2$つの無限和はいずれも各項が$0$となって消え、$-1 - (-1) = 0$と相殺して$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi)$が復元される（<!--ex:functional-equation#exr-13-2|第{n}章 問題 {n}.2-->[第13章 問題 13.2](../exercises/ex13.md#exr-13-2)<!--/ex-->の検算）。各極の留数は$s = 1$で$-1$、$s = -2n$で$+1$、各非自明零点$\rho$で$+\operatorname{ord}_\rho(\zeta)$である。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$-\zeta'/\zeta$の展開が明示公式と素数定理の要になる
-<!--ref:zeros#thm-16-2|定理 {n}.2-->[定理 16.2](#thm-16-2)<!--/ref-->の$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \sum_\rho(\frac{1}{s - \rho} + \frac{1}{\rho}) + \cdots$は、<!--ch:zeta-wall-->[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->の$\sum_{n=1}^\infty \Lambda(n)n^{-s}$（$\operatorname{Re}(s) > 1$）と表裏一体です。<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->では滑らかな窓関数に対応する急減少な重みを掛けて積分路を左へ移し、**平滑化明示公式**を導きます。さらに<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->では鋭い打ち切りの重み$x^s/s$を用いて、$s = 1$から主項$x$、各$\rho$から振動項$-x^\rho/\rho$を取り出す**フォン・マンゴルトの明示公式**へ到達します。<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->では実部評価から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）と素数定理へ至ります。
+<!--ref:zeros#thm-16-2|定理 {n}.2-->[定理 16.2](#thm-16-2)<!--/ref-->の$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \sum_\rho(\frac{1}{s - \rho} + \frac{1}{\rho}) + \cdots$は、<!--ch:zeta-wall-->[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->の$\sum_{n=1}^\infty \Lambda(n)n^{-s}$（$\operatorname{Re}(s) > 1$）と表裏一体です。<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->では滑らかな窓関数に対応する急減少な重みを掛けて積分路を左へ移し、**平滑化明示公式**を導きます。さらに<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->では鋭い打ち切りの重み$x^s/s$を用いて、$s = 1$から主項$x$、各$\rho$から振動項$-x^\rho/\rho$を取り出す**フォン・マンゴルトの明示公式**へ到達します。<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->では実部評価から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）と素数定理へ至ります。
 :::
 
 ---
@@ -527,7 +527,7 @@ $$
 
 残る$2 \le T \le 4$では<!--ref:zeros#lem-16-2|補題 {n}.2-->[補題 16.2](#lem-16-2)<!--/ref-->より$|S(T)| \le N(T) + 1 + \frac1\pi|\vartheta_{\mathrm{RS}}(T)|$。$[2, 4]$上で$0 \le N(T) \le N(4+)$かつ連続関数$\vartheta_{\mathrm{RS}}$は有界ゆえ絶対定数$M_0 > 0$で$|S(T)| \le M_0$。$\log T \ge \log 2$で割り戻せば、すべての$T \ge 2$で$|S(T)| \le C\log T$となる絶対定数$C > 0$を得る。$\blacksquare$
 
-複素スターリング公式と上の$2$補題を合わせて零点個数公式と局所密度を得る。第$3$項の「単位高さ区間内の零点数が$O(\log T)$以下」という局所密度評価は、のちに<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->で打ち切り明示公式の水平積分路を「零点の隙間を縫って安全に通す高さ$T_k$」を選び出すときの絶対的切り札になる。
+複素スターリング公式と上の$2$補題を合わせて零点個数公式と局所密度を得る。第$3$項の「単位高さ区間内の零点数が$O(\log T)$以下」という局所密度評価は、のちに<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->で打ち切り明示公式の水平積分路を「零点の隙間を縫って安全に通す高さ$T_k$」を選び出すときの絶対的切り札になる。
 
 <a id="thm-16-3"></a>
 > **定理 16.3（リーマン＝フォン・マンゴルトの零点個数公式と局所密度）**
@@ -700,7 +700,7 @@ $h$は$(t_0 - r, t_0 + r)$上$C^\infty$級かつ$h(t_0) \ne 0$であり、$t \ne
 最後に、有限の数値検証と一般の証明の違いを確認しておく。どれほど高い$T$まで零点が臨界線上にあると検証しても、零点は無限個続くため有限範囲の検算はRHの証明にならない（証明の検証状況の整理は<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->に譲る）。次部では零点の実部$\beta$が素数分布の誤差をどう支配するかを解き明かす。
 
 ::: tip ここを覚えておこう（後の章への伏線）：第II部の完結から第III部へ
-本章で第II部「複素平面への船出と零点の姿」が完結しました。非自明零点の配置と計数公式は揃いましたが、「零点の実部が$\frac12$に揃うこと」と「素数を数えたときの誤差が対数因子を伴う平方根規模に収まること」を結ぶ橋はまだ架かっていません。次章（<!--ch:improper-schwartz-->[第17章](../outline.md#ch-improper-schwartz)<!--/ch-->）からは第III部「明示公式・1859年原論文の読解・古典の壁」へ進み、広義積分の極限交換・フーリエ変換・ポアソン和公式・メリン変換・シュワルツ超関数・ペロン公式を経て<!--ch:distributions-weil,explicit-formula-->[第21章](../outline.md#ch-distributions-weil)・[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式へ向かいます。
+本章で第II部「複素平面への船出と零点の姿」が完結しました。非自明零点の配置と計数公式は揃いましたが、「零点の実部が$\frac12$に揃うこと」と「素数を数えたときの誤差が対数因子を伴う平方根規模に収まること」を結ぶ橋はまだ架かっていません。次章（<!--ch:improper-schwartz-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)<!--/ch-->）からは第III部「明示公式・1859年原論文の読解・古典の壁」へ進み、広義積分の極限交換・フーリエ変換・ポアソン和公式・メリン変換・シュワルツ超関数・ペロン公式を経て<!--ch:distributions-weil,explicit-formula-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)・[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式へ向かいます。
 :::
 
 ---

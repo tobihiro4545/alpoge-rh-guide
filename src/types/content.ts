@@ -59,12 +59,16 @@ export interface PrerequisiteSourceRef {
   label: string;
 }
 
+export interface PrerequisiteSourceLink {
+  href: string;
+  labelTokens: InlineToken[];
+}
+
 export interface PrerequisiteItem {
   id: string;
   titleTokens: InlineToken[];
   blocks: MarkdownBlock[];
-  sourceHref?: string;
-  sourceLabelTokens?: InlineToken[];
+  sources: PrerequisiteSourceLink[];
 }
 
 export interface MarginNoteItem {

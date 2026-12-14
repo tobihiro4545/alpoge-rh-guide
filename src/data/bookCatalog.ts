@@ -43,7 +43,7 @@ const TOC_TITLES: Record<string, string> = {
   'stirling-jensen': 'スターリングとイェンセン',
   'hadamard-product': '整関数の種数とアダマール積',
   zeros: '臨界帯の零点とリーマン予想',
-  'improper-schwartz': '広義積分極限交換と超関数',
+  'improper-schwartz': '広義積分とシュワルツ空間',
   fourier: 'フーリエ変換と反転公式',
   'poisson-theta': 'ポアソン和とテータ反転',
   mellin: 'メリン変換と平滑化素数和',
