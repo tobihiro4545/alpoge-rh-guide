@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type ModuleNode, type Plugin, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
+import { extractPublishedSections } from './src/data/extractSections';
+import type { SectionNavItem } from './src/types/content';
 
 type ChapterStatus = 'writing' | 'ai-reviewed' | 'verified';
 
@@ -18,99 +20,341 @@ interface RawChapterMeta {
   status?: string;
 }
 
-const VIRTUAL_ID = 'virtual:published-book-content';
-const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
+interface PublishedPageEntry {
+  id: string;
+  chapterAbsPath: string;
+  exerciseAbsPath?: string;
+}
+
+interface PublishedCatalog {
+  list: PublishedPageEntry[];
+  byId: Map<string, PublishedPageEntry>;
+  watchDirs: string[];
+}
+
+type FigureImportSpec = readonly [componentFile: string, exportName?: string];
+
+const VIRTUAL_INDEX_ID = 'virtual:published-book-content';
+const RESOLVED_VIRTUAL_INDEX_ID = `\0${VIRTUAL_INDEX_ID}`;
+const VIRTUAL_PAGE_PREFIX = 'virtual:published-book-page/';
+const RESOLVED_VIRTUAL_PAGE_PREFIX = `\0${VIRTUAL_PAGE_PREFIX}`;
+const INITIAL_PAGE_ID = 'preface';
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const CHAPTERS_JSON_PATH = path.join(ROOT_DIR, 'macros', 'chapters.json');
+const CHAPTERS_DIR = path.join(ROOT_DIR, 'chapters');
+const EXERCISES_DIR = path.join(ROOT_DIR, 'exercises');
+
+// 公開章の本文・演習から参照される図IDとコンポーネントの対応表（writing 章の専用図は公開されるまで一切 import されない）
+const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
+  'fig-00-01': ['InteractivePrimeStaircase'],
+  'fig-00-02': ['InteractivePrimeBarcode'],
+  'ch00-log-integral': ['LogIntegralFigure'],
+  'fig-01-01': ['ChapterOneFigures', 'AbelFigure'],
+  'fig-02-01': ['ChapterOneFigures', 'PrimeRaceFigure'],
+  'fig-03-01': ['ChapterTwoFigures', 'EulerProductFigure'],
+  'fig-04-01': ['ChapterTwoFigures', 'ZetaFigure'],
+  'fig-05-01': ['ComplexPowerFigure'],
+  'fig-06-01': ['ContourDeformationFigure'],
+  'fig-07-01': ['ZetaContinuationFigure'],
+  'fig-08-01': ['KeyholeResidueFigure']
+};
+
+function extractUsedFigureIds(markdownSources: string[]): string[] {
+  const found = new Set<string>();
+
+  for (const rawMd of markdownSources) {
+    let inCodeFence = false;
+    const lines = rawMd.split(/\r?\n/);
+
+    for (const line of lines) {
+      const normalized = line.replace(/^(?:\s*>\s*)+/, '').trim();
+      if (normalized.startsWith('```')) {
+        inCodeFence = !inCodeFence;
+        continue;
+      }
+      if (inCodeFence) continue;
+
+      const figMatch = normalized.match(/^:::\s*figure\s+([^\s]+)/);
+      if (figMatch && Object.prototype.hasOwnProperty.call(FIGURE_IMPORTS, figMatch[1])) {
+        found.add(figMatch[1]);
+        continue;
+      }
+
+      if (/^!\[[^\]]*\]\([^)]*ch00-log-integral\.svg[^)]*\)$/.test(normalized)) {
+        found.add('ch00-log-integral');
+      }
+    }
+  }
+
+  return Array.from(found);
+}
+
+function readPublishedMarkdown(pageId: string, absPath: string): string {
+  const content = fs.readFileSync(absPath, 'utf8');
+  if (content.trim().length === 0) {
+    const relPath = path.relative(ROOT_DIR, absPath).replace(/\\/g, '/');
+    throw new Error(`Public page "${pageId}" markdown file is empty: ${relPath}`);
+  }
+  return content;
+}
+
+function collectPublishedCatalog(): PublishedCatalog {
+  const rawList = JSON.parse(fs.readFileSync(CHAPTERS_JSON_PATH, 'utf8')) as RawChapterMeta[];
+  const totalChapters = rawList.filter((c) => c.kind === 'chapter').length;
+  let chapterNum = 0;
+
+  const published: PublishedPageEntry[] = [];
+
+  for (const entry of rawList) {
+    let fileName = '';
+    let exFileName = '';
+
+    if (entry.kind === 'preface') {
+      fileName = `ch00-${entry.stem}.md`;
+      exFileName = 'ex00.md';
+    } else if (entry.kind === 'chapter') {
+      chapterNum += 1;
+      const pad = String(chapterNum).padStart(2, '0');
+      fileName = `ch${pad}-${entry.stem}.md`;
+      exFileName = `ex${pad}.md`;
+    } else if (entry.kind === 'epilogue') {
+      const idx = totalChapters + 1;
+      const pad = String(idx).padStart(2, '0');
+      fileName = `ch${pad}-${entry.stem}.md`;
+      exFileName = `ex${pad}.md`;
+    } else {
+      fileName = entry.file || '';
+      exFileName = entry.exFile || '';
+    }
+
+    if (typeof entry.status !== 'string' || !VALID_STATUSES.has(entry.status)) {
+      throw new Error(
+        `Invalid or missing status ${JSON.stringify(entry.status)} for chapter "${entry.id}" (expected "writing", "ai-reviewed", or "verified")`
+      );
+    }
+    const status = entry.status as ChapterStatus;
+
+    // status が公開対象（"verified" / "ai-reviewed"）の章のみをビルド成果物に含める（"writing" は原稿・演習・専用図ともに一切読み込まない）
+    if (!PUBLIC_STATUSES.has(status)) continue;
+
+    if (!fileName) {
+      throw new Error(
+        `Public chapter "${entry.id}" (status: "${status}") has no chapter file configured`
+      );
+    }
+
+    const chapAbs = path.join(CHAPTERS_DIR, fileName);
+    if (!fs.existsSync(chapAbs)) {
+      throw new Error(
+        `Public chapter "${entry.id}" (status: "${status}") file not found: chapters/${fileName}`
+      );
+    }
+
+    const exAbs = exFileName ? path.join(EXERCISES_DIR, exFileName) : undefined;
+    published.push({
+      id: entry.id,
+      chapterAbsPath: chapAbs,
+      exerciseAbsPath: exAbs && fs.existsSync(exAbs) ? exAbs : undefined
+    });
+  }
+
+  const bibAbs = path.join(ROOT_DIR, 'references', 'bibliography.md');
+  if (!fs.existsSync(bibAbs)) {
+    throw new Error('Public page "bibliography" file not found: references/bibliography.md');
+  }
+  published.push({
+    id: 'bibliography',
+    chapterAbsPath: bibAbs
+  });
+
+  const watchDirs = [CHAPTERS_DIR, EXERCISES_DIR].filter((dir) => fs.existsSync(dir));
+  return {
+    list: published,
+    byId: new Map(published.map((page) => [page.id, page])),
+    watchDirs
+  };
+}
+
+function isBookContentPath(file: string): boolean {
+  const norm = file.replace(/\\/g, '/');
+  return (
+    norm.endsWith('/macros/chapters.json') ||
+    norm.includes('/chapters/') ||
+    norm.endsWith('/chapters') ||
+    norm.includes('/exercises/') ||
+    norm.endsWith('/exercises') ||
+    norm.endsWith('/references/bibliography.md')
+  );
+}
+
+function invalidateBookModules(server: ViteDevServer, file?: string): ModuleNode[] {
+  const affected: ModuleNode[] = [];
+  const indexMod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_INDEX_ID);
+  if (indexMod) {
+    server.moduleGraph.invalidateModule(indexMod);
+    affected.push(indexMod);
+  }
+  for (const [modId, mod] of server.moduleGraph.idToModuleMap) {
+    if (modId.startsWith(RESOLVED_VIRTUAL_PAGE_PREFIX)) {
+      server.moduleGraph.invalidateModule(mod);
+      affected.push(mod);
+    }
+  }
+  if (file) {
+    const fileMods = server.moduleGraph.getModulesByFile(file.replace(/\\/g, '/'));
+    if (fileMods) {
+      for (const mod of fileMods) {
+        server.moduleGraph.invalidateModule(mod);
+        affected.push(mod);
+      }
+    }
+  }
+  return affected;
+}
 
 function publishedBookContentPlugin(): Plugin {
+  let cachedCatalog: PublishedCatalog | null = null;
+
+  const getPublishedCatalog = (): PublishedCatalog => {
+    if (!cachedCatalog) {
+      cachedCatalog = collectPublishedCatalog();
+    }
+    return cachedCatalog;
+  };
+
   return {
     name: 'published-book-content',
+    buildStart() {
+      cachedCatalog = null;
+    },
+    watchChange(id) {
+      if (isBookContentPath(id)) {
+        cachedCatalog = null;
+      }
+    },
     resolveId(id) {
-      if (id === VIRTUAL_ID) return RESOLVED_VIRTUAL_ID;
+      if (id === VIRTUAL_INDEX_ID) return RESOLVED_VIRTUAL_INDEX_ID;
+      if (id.startsWith(VIRTUAL_PAGE_PREFIX)) return `\0${id}`;
       return undefined;
     },
     load(id) {
-      if (id !== RESOLVED_VIRTUAL_ID) return undefined;
+      if (id === RESOLVED_VIRTUAL_INDEX_ID) {
+        this.addWatchFile(CHAPTERS_JSON_PATH);
 
-      const chaptersJsonPath = path.join(ROOT_DIR, 'macros', 'chapters.json');
-      this.addWatchFile(chaptersJsonPath);
-
-      const rawList = JSON.parse(fs.readFileSync(chaptersJsonPath, 'utf8')) as RawChapterMeta[];
-      const totalChapters = rawList.filter((c) => c.kind === 'chapter').length;
-      let chapterNum = 0;
-
-      const publishedChapters: Record<string, string> = {};
-      const publishedExercises: Record<string, string> = {};
-
-      for (const entry of rawList) {
-        let fileName = '';
-        let exFileName = '';
-
-        if (entry.kind === 'preface') {
-          fileName = `ch00-${entry.stem}.md`;
-          exFileName = 'ex00.md';
-        } else if (entry.kind === 'chapter') {
-          chapterNum += 1;
-          const pad = String(chapterNum).padStart(2, '0');
-          fileName = `ch${pad}-${entry.stem}.md`;
-          exFileName = `ex${pad}.md`;
-        } else if (entry.kind === 'epilogue') {
-          const idx = totalChapters + 1;
-          const pad = String(idx).padStart(2, '0');
-          fileName = `ch${pad}-${entry.stem}.md`;
-          exFileName = `ex${pad}.md`;
-        } else {
-          fileName = entry.file || '';
-          exFileName = entry.exFile || '';
+        const catalog = getPublishedCatalog();
+        for (const dir of catalog.watchDirs) {
+          this.addWatchFile(dir);
         }
 
-        if (typeof entry.status !== 'string' || !VALID_STATUSES.has(entry.status)) {
-          throw new Error(
-            `Invalid or missing status ${JSON.stringify(entry.status)} for chapter "${entry.id}" (expected "writing", "ai-reviewed", or "verified")`
+        const publishedSections: Record<string, SectionNavItem[]> = {};
+        const hasPreloadedPreface = catalog.byId.has(INITIAL_PAGE_ID);
+
+        for (const page of catalog.list) {
+          this.addWatchFile(page.chapterAbsPath);
+          if (page.exerciseAbsPath) {
+            this.addWatchFile(page.exerciseAbsPath);
+          }
+          const rawMd = readPublishedMarkdown(page.id, page.chapterAbsPath);
+          publishedSections[page.id] = extractPublishedSections(rawMd);
+        }
+
+        const lines: string[] = [];
+        if (hasPreloadedPreface) {
+          lines.push(
+            `import * as __prefacePage from ${JSON.stringify(`${VIRTUAL_PAGE_PREFIX}${INITIAL_PAGE_ID}`)};`
           );
         }
-        const status = entry.status as ChapterStatus;
 
-        // status が公開対象（"verified" / "ai-reviewed"）の章のみをビルド成果物に含める（"writing" は原稿・演習ともに一切読み込まない）
-        if (!PUBLIC_STATUSES.has(status)) continue;
+        lines.push(`export const PUBLISHED_PAGE_SECTIONS = ${JSON.stringify(publishedSections)};`);
+        lines.push(
+          hasPreloadedPreface
+            ? `export const PRELOADED_PAGE_CONTENTS = { ${JSON.stringify(INITIAL_PAGE_ID)}: __prefacePage };`
+            : 'export const PRELOADED_PAGE_CONTENTS = {};'
+        );
 
-        if (fileName) {
-          const chapAbs = path.join(ROOT_DIR, 'chapters', fileName);
-          if (!fs.existsSync(chapAbs)) {
-            throw new Error(
-              `Public chapter "${entry.id}" (status: "${status}") file not found: chapters/${fileName}`
-            );
+        const loaderEntries = catalog.list.map((page) => {
+          if (page.id === INITIAL_PAGE_ID && hasPreloadedPreface) {
+            return `  ${JSON.stringify(page.id)}: () => Promise.resolve(__prefacePage)`;
           }
-          this.addWatchFile(chapAbs);
-          publishedChapters[fileName] = fs.readFileSync(chapAbs, 'utf8');
-        }
+          return `  ${JSON.stringify(page.id)}: () => import(${JSON.stringify(`${VIRTUAL_PAGE_PREFIX}${page.id}`)})`;
+        });
+        lines.push(`export const PUBLISHED_PAGE_LOADERS = {\n${loaderEntries.join(',\n')}\n};`);
 
-        if (exFileName) {
-          const exAbs = path.join(ROOT_DIR, 'exercises', exFileName);
-          if (fs.existsSync(exAbs)) {
-            this.addWatchFile(exAbs);
-            publishedExercises[exFileName] = fs.readFileSync(exAbs, 'utf8');
-          }
-        }
+        return lines.join('\n');
       }
 
-      return [
-        `export const PUBLISHED_CHAPTER_FILES = ${JSON.stringify(publishedChapters)};`,
-        `export const PUBLISHED_EXERCISE_FILES = ${JSON.stringify(publishedExercises)};`
-      ].join('\n');
-    },
-    handleHotUpdate({ file, server }) {
-      const norm = file.replace(/\\/g, '/');
-      if (
-        norm.endsWith('/macros/chapters.json') ||
-        norm.includes('/chapters/') ||
-        norm.includes('/exercises/')
-      ) {
-        const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID);
-        if (mod) {
-          server.moduleGraph.invalidateModule(mod);
-          return [mod];
+      if (id.startsWith(RESOLVED_VIRTUAL_PAGE_PREFIX)) {
+        const pageId = id.slice(RESOLVED_VIRTUAL_PAGE_PREFIX.length).split('?')[0];
+        this.addWatchFile(CHAPTERS_JSON_PATH);
+
+        const catalog = getPublishedCatalog();
+        for (const dir of catalog.watchDirs) {
+          this.addWatchFile(dir);
         }
+
+        const target = catalog.byId.get(pageId);
+        if (!target) {
+          throw new Error(`Requested page "${pageId}" is not published`);
+        }
+
+        this.addWatchFile(target.chapterAbsPath);
+        const rawMarkdown = readPublishedMarkdown(pageId, target.chapterAbsPath);
+
+        let rawExerciseMarkdown: string | undefined;
+        if (target.exerciseAbsPath) {
+          this.addWatchFile(target.exerciseAbsPath);
+          rawExerciseMarkdown = fs.readFileSync(target.exerciseAbsPath, 'utf8');
+        }
+
+        const figureIds = extractUsedFigureIds(
+          rawExerciseMarkdown ? [rawMarkdown, rawExerciseMarkdown] : [rawMarkdown]
+        );
+
+        const importLines: string[] = [];
+        const figureEntries: string[] = [];
+        figureIds.forEach((figId, idx) => {
+          const [componentFile, exportName = componentFile] = FIGURE_IMPORTS[figId];
+          const localName = `__fig_${idx}`;
+          importLines.push(
+            `import { ${exportName} as ${localName} } from ${JSON.stringify(`/src/components/${componentFile}.tsx`)};`
+          );
+          figureEntries.push(`  ${JSON.stringify(figId)}: ${localName}`);
+        });
+
+        return [
+          ...importLines,
+          `export const rawMarkdown = ${JSON.stringify(rawMarkdown)};`,
+          `export const rawExerciseMarkdown = ${rawExerciseMarkdown === undefined ? 'undefined' : JSON.stringify(rawExerciseMarkdown)};`,
+          `export const figures = {\n${figureEntries.join(',\n')}\n};`
+        ].join('\n');
+      }
+
+      return undefined;
+    },
+    configureServer(server) {
+      const onFsEvent = (file: string, triggerReload: boolean) => {
+        if (!isBookContentPath(file)) return;
+        cachedCatalog = null;
+        if (!triggerReload) return;
+        const affected = invalidateBookModules(server, file);
+        if (affected.length > 0) {
+          server.ws.send({ type: 'full-reload' });
+        }
+      };
+      server.watcher.on('add', (file) => onFsEvent(file, true));
+      server.watcher.on('unlink', (file) => onFsEvent(file, true));
+      server.watcher.on('change', (file) => onFsEvent(file, false));
+    },
+    handleHotUpdate({ file, modules, server }) {
+      if (!isBookContentPath(file)) return undefined;
+      cachedCatalog = null;
+      for (const mod of modules) {
+        server.moduleGraph.invalidateModule(mod);
+      }
+      const affected = invalidateBookModules(server, file);
+      if (affected.length > 0 || modules.length > 0) {
+        server.ws.send({ type: 'full-reload' });
+        return [];
       }
       return undefined;
     }
@@ -119,5 +363,18 @@ function publishedBookContentPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), publishedBookContentPlugin()],
-  base: './'
+  base: './',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const norm = id.replace(/\\/g, '/');
+          if (norm.includes('/node_modules/katex/') && !norm.endsWith('.css')) {
+            return 'katex';
+          }
+          return undefined;
+        }
+      }
+    }
+  }
 });
