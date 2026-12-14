@@ -1,4 +1,4 @@
-# 第<!--chnum:argument-products-->9<!--/chnum-->章 境界を歩いて零点を数える――偏角の原理とルーシェの定理
+# 第<!--chnum:argument-products-->9<!--/chnum-->章 境界を歩いて零点を数える——有理型関数・偏角の原理とルーシェの定理
 
 <!--ch:residues-->[第8章](./ch08-laurent-series-and-residues.md)<!--/ch-->の留数定理は、領域の内部を直接覗き込む代わりに**境界を$1$周する線積分**だけで内部の極の留数和を計算する魔法を与えてくれた。本章ではこの視点を「方程式の解やゼータ関数の零点を数える」という全く新しい方向へ押し広げる。
 
@@ -10,7 +10,7 @@ $$
 
 なぜ境界を$1$周するだけで内部の零点と極の個数の差$N_0 - N_\infty$が読み取れるのか。さらに、境界上で小さな摂動を加えても「原点へ巻き付く回数（整数！）」が連続的には変化できないため、内部の零点総数がびくともしない――**ルーシェの定理**――のはなぜか。
 
-本章では、<!--ref:argument-products#sec-9-1|§{n}.1-->[§9.1](#sec-9-1)<!--/ref-->で**有理型関数**の位数（零点を正・極を負で統一する指標）と局所因数分解・一致の定理を整え、<!--ref:argument-products#sec-9-2|§{n}.2-->[§9.2](#sec-9-2)<!--/ref-->で**偏角の原理**を、<!--ref:argument-products#sec-9-3|§{n}.3-->[§9.3](#sec-9-3)<!--/ref-->で**ルーシェの定理**と代数学の基本定理・恒等式伝播への応用を完全証明する。これらは次章の無限積・<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$・<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の関数等式、そして<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->でリーマンゼータ関数の零点個数$N(T)$を数え上げる心臓部となる。
+本章では、<!--ref:argument-products#sec-9-1|§{n}.1-->[§9.1](#sec-9-1)<!--/ref-->で**有理型関数**の位数（零点を正・極を負で統一する指標）と局所因数分解・一致の定理・恒等式の伝播を整え、<!--ref:argument-products#sec-9-2|§{n}.2-->[§9.2](#sec-9-2)<!--/ref-->で**偏角の原理**を、<!--ref:argument-products#sec-9-3|§{n}.3-->[§9.3](#sec-9-3)<!--/ref-->で**ルーシェの定理**と零点個数の安定性（代数学の基本定理への応用を含む）を完全証明する。これらは次章の無限積・<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$・<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の関数等式、そして<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->でリーマンゼータ関数の零点個数$N(T)$を数え上げる心臓部となる。
 
 ---
 
@@ -117,13 +117,13 @@ $$
 閉曲線の巻き数の定義（<!--ref:residues#def-8-3|定義 {n}.3-->[定義 8.3](./ch08-laurent-series-and-residues.md#def-8-3)<!--/ref-->）、偏角の持ち上げによる計算（<!--ref:residues#lem-8-1|補題 {n}.1-->[補題 8.1](./ch08-laurent-series-and-residues.md#lem-8-1)<!--/ref-->）、および留数定理。
 
 ### 対数微分$f'/f$の留数 | <!--ref:argument-products#lem-9-1|§{n}.1 補題 {n}.1-->[§9.1 補題 9.1](#lem-9-1)<!--/ref-->
-有理型関数の零点・極の有限性と$\operatorname{Res}_{z=a}(f'/f) = \operatorname{ord}_a(f)$。
+恒等的に零でない有理型関数の零点・極がコンパクト部分集合内で有限であることと、$\operatorname{Res}_{z=a}(f'/f) = \operatorname{ord}_a(f)$。
 :::
 
 いよいよ境界$1$周から内部の零点と極を数える**偏角の原理**（argument principle）を証明しよう。その意味を最も直感的に捉えるには、$z(t)$と像$w(t) = f(z(t))$の「$2$人$3$脚」を思い浮かべるとよい。
-- $z$が単なる$m$次式$z^m$の上を単位円に沿って反時計回りに$1$周すると、$w = z^m = e^{im\theta}$は原点$w = 0$の周りを反時計回りにちょうど**$m$周**する（偏角が$+2\pi m$増える）。
-- 逆に$z^{-m}$なら、$w = e^{-im\theta}$は原点周りを逆向き（時計回り）に**$m$周**する（偏角が$-2\pi m$減る）。
-- 一般の有理型関数$f$でも、閉曲線$\gamma$が内部に零点や極をいくつ囲んでいるかに応じて、像曲線$f \circ \gamma$の原点周りの総回転数$\operatorname{Ind}(f \circ \gamma, 0) = \frac{1}{2\pi}\Delta_\gamma \arg f$が、そのまま「内部の零点重複度和 $-$ 極の位数和」にぴったり一致する！
+- $z = e^{i\theta}$が単位円上を反時計回りに$1$周するとき、単なる$m$次式$w = z^m = e^{im\theta}$は原点$w = 0$の周りを反時計回りにちょうど**$m$周**する（偏角変化は$+2\pi m$、すなわち偏角が$2\pi m$増える）。
+- 逆に$w = z^{-m} = e^{-im\theta}$なら、像点は原点周りを逆向き（時計回り）に**$m$周**する（偏角変化は$-2\pi m$、すなわち偏角が$2\pi m$減る）。
+- 一般の有理型関数$f$でも、境界上に零点も極も持たない正の向きの単純閉曲線$\gamma$（内部の点の巻き数が$1$、外部が$0$となる場合）に沿って歩けば、像曲線$f \circ \gamma$の原点周りの総回転数$\operatorname{Ind}(f \circ \gamma, 0) = \frac{1}{2\pi}\Delta_\gamma \arg f$が、そのまま「内部の零点重複度和 $-$ 極の位数和」にぴったり一致する！
 
 <a id="thm-9-1"></a>
 > **定理 9.1（偏角の原理）**
@@ -159,7 +159,7 @@ $$
 
 **証明.** **(1)** <!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(2)より$f'/f$は$\Omega \setminus S$上正則、各$c \in S$の留数は$\operatorname{ord}_c(f)$である。<!--ref:residues#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->（留数定理）を適用し$2\pi i$で割れば、$S = Z_f \cup P$（互いに素）から(1)を得る。
 
-**(2)** $\gamma$の各$C^1$小区間上で$f$は正則（<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (1)より$f'$は連続）ゆえ、<!--ref:cauchy-integral#lem-6-1|第{n}章 補題 {n}.1-->[第6章 補題 6.1](./ch06-cauchy-integral-and-analyticity.md#lem-6-1)<!--/ref-->の連鎖律により$\Gamma = f \circ \gamma$は区分的$C^1$級で$\Gamma'(t) = f'(\gamma(t))\gamma'(t)$、さらに$\Gamma(t) \ne 0$、$\Gamma(t_0) = \Gamma(t_1)$である。線積分と巻き数の定義（<!--ref:residues#def-8-3|第{n}章 定義 {n}.3-->[第8章 定義 8.3](./ch08-laurent-series-and-residues.md#def-8-3)<!--/ref-->）より、
+**(2)** $\gamma$の各$C^1$小区間上で$f$は正則（<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (1)より$f'$は連続）ゆえ、<!--ref:cauchy-integral#lem-6-1|第{n}章 補題 {n}.1-->[第6章 補題 6.1](./ch06-cauchy-integral-and-analyticity.md#lem-6-1)<!--/ref--> (2)の証明中で示した連鎖律により$\Gamma = f \circ \gamma$は区分的$C^1$級で$\Gamma'(t) = f'(\gamma(t))\gamma'(t)$、さらに$\Gamma(t) \ne 0$、$\Gamma(t_0) = \Gamma(t_1)$である。線積分と巻き数の定義（<!--ref:residues#def-8-3|第{n}章 定義 {n}.3-->[第8章 定義 8.3](./ch08-laurent-series-and-residues.md#def-8-3)<!--/ref-->）より、
 $$
 \begin{aligned}
 \frac{1}{2\pi i}\int_\gamma \frac{f'(z)}{f(z)}\,dz
@@ -188,7 +188,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：偏角の原理が$\zeta(s)$の非自明零点を数える
-<!--ref:argument-products#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref-->は<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の**リーマン＝フォン・マンゴルトの零点個数公式**$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$の心臓部です。$\xi(s)$は極を持たないため、臨界帯を囲む長方形に沿う$\xi(s)$の偏角変化$\frac{1}{2\pi}\Delta \arg\xi$がそのまま内部の非自明零点総数$N(T)$を返します。また第III部の明示公式における$-\frac{\zeta'(s)}{\zeta(s)}$の留数和も<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->の直接の延長にあります。
+<!--ref:argument-products#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref-->は<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の**リーマン＝フォン・マンゴルトの零点個数公式**$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$の心臓部です。$\xi(s)$は極を持たないため、$T > 0$が零点の虚部と一致せず境界上に零点がない長方形に限れば、上半平面の正の高さ$T$まで（$0 < \operatorname{Im}(s) \le T$）の臨界帯を囲む長方形に沿う$\xi(s)$の偏角変化$\frac{1}{2\pi}\Delta \arg\xi$がそのまま内部の非自明零点総数$N(T)$を返します（境界上に零点が乗る高さ$T$では片側極限の平均$\frac{1}{2}(N(T+) + N(T-))$として定めます）。また第III部の明示公式における$-\frac{\zeta'(s)}{\zeta(s)}$の留数和も<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->の直接の延長にあります。
 :::
 
 ---
@@ -204,7 +204,7 @@ $$
 原点を通らない区分的$C^1$級閉曲線の巻き数が常に整数であること。
 
 ### 偏角の原理 | <!--ref:argument-products#thm-9-1|§{n}.2 定理 {n}.1-->[§9.2 定理 9.1](#thm-9-1)<!--/ref-->
-有理型関数の零点有限性（<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->）と対数微分の周回積分による零点計数。
+コンパクト部分集合内での零点の有限性（<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->）と対数微分の周回積分による零点計数。
 :::
 
 $5$次方程式$z^5 + 3z^2 + 1 = 0$の根を$1$つずつ求めずに、単位円板$D(0, 1)$の中に何個あるかを知りたい。実はこれは一瞬で分かる。$|z| = 1$上で
@@ -273,7 +273,7 @@ $$
 - **多項式の根分布**：冒頭の$P(z) = z^5 + 3z^2 + 1$は$|z| = 1$で$|z^5 + 1| \le 2 < 3 = |3z^2|$ゆえ$D(0, 1)$内に$2$個、$|z| = 2$で$|3z^2 + 1| \le 13 < 32 = |z^5|$ゆえ$D(0, 2)$内に$5$個の零点を持つ。したがって円環$1 < |z| < 2$にはちょうど$3$個ある。
 - **代数学の基本定理の即座の証明**：$n \ge 1$次多項式$P(z) = a_n z^n + \sum_{k=0}^{n - 1} a_k z^k$（$a_n \ne 0$）に対し$M := \sum_{k=0}^{n - 1}|a_k|$とし、$R > \max\bigl(1, \frac{M}{|a_n|}\bigr)$をとれば、$C(0, R)$上で$|P(z) - a_n z^n| \le MR^{n - 1} < |a_n|R^n$。<!--ref:argument-products#thm-9-2|定理 {n}.2-->[定理 9.2](#thm-9-2)<!--/ref-->より$P$は$D(0, R)$内に重複度込みでちょうど$n$個の零点を持つ！
 
-ルーシェの定理の最大の威力は「近似関数列が収束したとき、零点の個数や単射性が極限でも保存される（**フルヴィッツの定理**、<!--ex:argument-products#exr-9-4|問題 {n}.4-->[問題 9.4](../exercises/ex09.md#exr-9-4)<!--/ex-->）」ことにある。また正則関数が値の近傍を何重に覆うか（**局所$m$対$1$性と開写像定理**、<!--ex:argument-products#exr-9-3|問題 {n}.3-->[問題 9.3](../exercises/ex09.md#exr-9-3)<!--/ex-->）も直ちに従う。
+ルーシェの定理の最大の威力は「正則関数列が広義一様収束するとき、恒等的に零でない極限関数の孤立零点のまわりでは重複度込みの零点個数が十分大きい番号で安定し、さらに単射な正則関数列の極限は単射または定数関数に限られる（**フルヴィッツの定理**、<!--ex:argument-products#exr-9-4|問題 {n}.4-->[問題 9.4](../exercises/ex09.md#exr-9-4)<!--/ex-->）」ことにある。また正則関数が値の近傍を何重に覆うか（**局所$m$対$1$性と開写像定理**、<!--ex:argument-products#exr-9-3|問題 {n}.3-->[問題 9.3](../exercises/ex09.md#exr-9-3)<!--/ex-->）も直ちに従う。
 
 ::: tip ここを覚えておこう（後の章への伏線）：有限から無限への準備が整った
 本章の偏角の原理とルーシェの定理は「有限個の零点や有界領域」を自在に扱う技術です。次の<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->では無限個の零点を持つ関数を無限積として組み立て、<!--ch:stirling-jensen-->[第14章](./ch14-stirling-formula-and-jensen.md)<!--/ch-->〜<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->の整関数論を経て、<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の$\xi(s)$の零点計数で本章の定理が再び主役に返り咲きます。
@@ -294,11 +294,11 @@ $$
 
 方程式を解かずに指定領域内の根の個数を決定する問題は、19世紀前半の重要な主題であった。両端$a, b$が根でない実数区間$(a, b)$内の実根個数については、**シャルル・フランソワ・シュトゥルム**（Charles François Sturm）が1829年に発表した定理（多項式列の符号変化を両端で比較する代数的計数法）が知られていた。
 
-一方、複素平面上の閉曲線内部の複素根（虚根を含む根）の個数を境界の偏角変化から数える定理は、コーシーに帰される定理として1830年代に議論された。1836年、**ジョゼフ・リウヴィル**（Joseph Liouville）創刊の『純粋および応用数学誌』第$1$巻に、シュトゥルムとリウヴィルは共著論文『方程式の虚根に関するコーシー氏の定理の証明』（[`[StuL1836]`](../references/bibliography.md#bib-stul1836)）を発表し、同巻にシュトゥルム単独の『同じ定理の別証明』（[`[Stu1836]`](../references/bibliography.md#bib-stu1836)）が続いた。
+一方、複素平面上の閉曲線内部の複素根（虚根を含む根）の個数を境界の偏角変化から数える定理は、コーシーに帰される定理として1830年代に議論された。1836年、リウヴィル創刊の『純粋および応用数学誌』第$1$巻に、シュトゥルムとリウヴィルは共著論文『方程式の虚根に関するコーシー氏の定理の証明』（[`[StuL1836]`](../references/bibliography.md#bib-stul1836)）を発表し、同巻にシュトゥルム単独の『同じ定理の別証明』（[`[Stu1836]`](../references/bibliography.md#bib-stu1836)）が続いた。
 
 #### 2. 1836年論文の位置づけと、ルーシェの1862年論文
 
 これら$2$編の一次資料から、閉曲線による複素根の計数定理が**コーシーに帰されるもの**として扱われていたこと、またシュトゥルムが続報（[`[Stu1836]`](../references/bibliography.md#bib-stu1836)）で偏角変化だけでなく多項式の因数分解による別証も与えたことが確認できる。「内部を解かず境界の情報から根の個数を読み取る」という問題意識が1830年代のフランスで代数的・幾何学的双方から検証されていたのである。
 
-その後、**ウジェーヌ・ルーシェ**（Eugène Rouché）が1862年に境界支配条件$|g| < |f|$による零点数の不変性（定理 9.2）を発表し、現代の複素解析における標準道具として確立された（現代的な再構成のもとで、偏角の原理は有理型関数の留数定理、ルーシェの定理は整数の連続性から簡潔に導かれている）。
+その後、ルーシェが1862年の論文（[`[Rou1862]`](../references/bibliography.md#bib-rou1862)）で境界支配条件$|g| < |f|$による零点数の不変性（定理 9.2）を発表し、現代の複素解析における標準道具として確立された（現代的な再構成のもとで、偏角の原理は有理型関数の留数定理、ルーシェの定理は連続な整数値関数の定数性から簡潔に導かれている）。
 :::

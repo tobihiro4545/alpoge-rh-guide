@@ -470,12 +470,12 @@ $k \ge 2$の項は$\mathbb{C} \setminus \{a_j\}$に原始関数$\frac{(z - a_j)^
 
 単連結性を外すと反例がある：$\Omega = A(0; \frac{1}{2}, 2)$、$S = \emptyset$、$f(z) = \frac{1}{z}$、$\gamma = C(0, 1)$では右辺$0$に対し左辺$2\pi i$。
 
-<!--ref:residues#thm-8-3|定理 {n}.3-->[定理 8.3](#thm-8-3)<!--/ref-->の威力をすぐ次の鍵穴路へ進む前に、半円周回路によるウォームアップで体感しておこう。$f(z) = \frac{1}{1 + z^2}$を上半平面と実軸で囲まれる半円盤の境界$\gamma_R$（区間$[-R, R]$と上半円弧$C_R^+$、$R > 1$）に沿って反時計回りに積分すると、内部にある孤立特異点は$1$位の極$z = i$だけであり、<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](#prop-8-1)<!--/ref-->より$\operatorname{Res}_{z=i}\frac{1}{1 + z^2} = \frac{1}{2i}$である。したがって$\int_{\gamma_R}\frac{dz}{1 + z^2} = 2\pi i \cdot \frac{1}{2i} = \pi$となる。上半円弧$C_R^+$上の積分はML評価により$\le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため<!--mn:mn-8-5-->、実積分$\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$が極の留数計算一発で復元される。
+<!--ref:residues#thm-8-3|定理 {n}.3-->[定理 8.3](#thm-8-3)<!--/ref-->の威力をすぐ次の鍵穴路へ進む前に、半円周回路によるウォームアップで体感しておこう。$f(z) = \frac{1}{1 + z^2}$を上半平面と実軸で囲まれる半円盤の境界$\gamma_R$（区間$[-R, R]$と上半円弧$C_R^+$、$R > 1$）に沿って反時計回りに積分すると、内部にある孤立特異点は$1$位の極$z = i$だけであり、<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](#prop-8-1)<!--/ref-->より$\operatorname{Res}_{z=i}\frac{1}{1 + z^2} = \frac{1}{2i}$である。したがって$\int_{\gamma_R}\frac{dz}{1 + z^2} = 2\pi i \cdot \frac{1}{2i} = \pi$となる。上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため<!--mn:mn-8-5-->、対称極限$\lim_{R \to \infty}\int_{-R}^R \frac{dx}{1 + x^2} = \pi$を得る。さらに$\lvert x\rvert \ge 1$で$0 < \frac{1}{1 + x^2} \le \frac{1}{x^2}$より両側の広義積分$\int_{-\infty}^0$と$\int_0^\infty$がいずれも収束するから、広義実積分$\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$が極の留数計算一発で復元される。
 
-::: margin mn-8-5 | 留数積分の見取り図 | 上半円弧$C_R^+$上の積分はML評価により$\le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため
-$\arctan x$の原始関数を知っていれば容易なこの積分も、複素平面で見ると「$R \to \infty$で消える補助円弧を足して閉曲線を作り、内部の極の留数和へ変換する」という普遍的な型として統一されます。
+::: margin mn-8-5 | 留数積分の見取り図 | 上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため
+$\frac{1}{1 + x^2}$の原始関数$\arctan x$を知っていれば容易なこの積分も、複素平面で見ると「$R \to \infty$で消える補助円弧を足して閉曲線を作り、内部の極の留数和へ変換する」という普遍的な型として統一されます。
 
-同じ型でより複雑な積分$\int_{-\infty}^\infty \frac{dx}{(1 + x^2)^3}$や、次節の多価関数を含む$\int_0^\infty \frac{x^{s-1}}{1 + x}\,dx$も同じ仕組みで機械的に解けます。
+同じ型でより複雑な積分$\int_{-\infty}^\infty \frac{dx}{(1 + x^2)^3}$や、次節の多価関数を含む$\int_0^\infty \frac{x^{s-1}}{1 + x}\,dx$（$0 < \operatorname{Re}(s) < 1$）も同じ仕組みで機械的に解けます。
 :::
 
 ---
@@ -508,7 +508,7 @@ $a > 0$で$\lvert a^s\rvert = a^{\operatorname{Re}(s)}$。
 ::: margin mn-8-6 | 分岐切断をまたぐ仕組み | 複素べきの下側の値が上側の$e^{2\pi i s}$倍となる
 なぜ正実軸の上岸と下岸を逆に辿ると打ち消し合わないのでしょうか。もし$z^{s-1}$が一価関数（$s \in \mathbb{Z}$のときなど）なら上岸と下岸の値は等しく、往復の積分はぴったり相殺して$0$になってしまいます。
 
-ここでは$s \notin \mathbb{Z}$なので、原点を反時計回りに1周して下岸へ到達すると対数の虚部が$0$から$2\pi$へ増え、$z^{s-1}$に$e^{2\pi i(s-1)} = e^{2\pi i s}$という「位相差の傷」が残ります。この相殺の失敗そのものが$(1 - e^{2\pi i s})$を生む源泉であり、同じ仕掛けが<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路でも再登場します。
+ここでは$s \notin \mathbb{Z}$なので、原点を反時計回りに1周して下岸へ到達すると対数の虚部が$0$から$2\pi$へ増え、$z^{s-1}$には$e^{2\pi i(s-1)} = e^{2\pi i s} = e^{-2\pi\operatorname{Im}(s)}e^{2\pi i\operatorname{Re}(s)}$という複素倍率が掛かります（複素$s$では一般には$\lvert e^{2\pi i s}\rvert = e^{-2\pi\operatorname{Im}(s)} \ne 1$であり、位相差だけでなく大きさの倍率も変わります）。この相殺の失敗そのものが$(1 - e^{2\pi i s})$を生む源泉であり、同じ仕掛けが<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路でも再登場します。
 :::
 
 <a id="thm-8-4"></a>
