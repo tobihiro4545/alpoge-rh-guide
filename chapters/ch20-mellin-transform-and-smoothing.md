@@ -2,7 +2,7 @@
 
 <!--ch:fourier..poisson-theta-->[第18章](./ch18-fourier-transform-and-inversion.md)〜[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->を通じて、私たちは加法群$(\mathbb{R}, +)$上の関数を「純粋な波 $e^{2\pi i x y}$」へと分解し、また復元する**フーリエ変換**・**フーリエ反転公式**・**ポアソン和公式**を完成させた。
 
-ところが、素数分布の主役であるディリクレ級数やオイラー積が住んでいるのは、足し算ではなく**掛け算の世界**（乗法半群 $(\mathbb{R}_{>0}, \times)$）である。素数冪 $n = p^k$ の寄与が複素変数 $s$ のもとで $n^{-s}$ というべき乗を伴って現れ、積分核にも $x^{s-1}\,dx = x^s\,\frac{dx}{x}$ が現れるのは、すべて掛け算に対して不変な測度 $\frac{dx}{x}$ が背後で働いているからにほかならない。
+ところが、素数分布の主役であるディリクレ級数やオイラー積が住んでいるのは、足し算ではなく**掛け算の世界**（乗法群 $(\mathbb{R}_{>0}, \times)$）である。素数冪 $n = p^k$ の寄与が複素変数 $s$ のもとで $n^{-s}$ というべき乗を伴って現れ、積分核にも $x^{s-1}\,dx = x^s\,\frac{dx}{x}$ が現れるのは、すべて掛け算に対して不変な測度 $\frac{dx}{x}$ が背後で働いているからにほかならない。
 
 では、足し算のレンズであるフーリエ変換に、対数による座標変換 $x = e^u$（$u = \log x$）を施して「掛け算の世界」へ持ち込むと何が起きるだろうか。それこそが、正の実軸 $(0, \infty)$ 上の関数を複素右半平面・帯領域の正則関数へ翻訳する**メリン変換**（Mellin transform）
 
@@ -10,7 +10,7 @@ $$
 \widetilde{f}(s) := \int_0^\infty f(x) x^{s-1}\,dx
 $$
 
-である<!--mn:mn-20-1-->。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数 $\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$ は、指数関数 $f(x) = e^{-x}$ のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の $\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$ も、後章（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）でリーマンがテータ関数 $\frac{1}{2}(\theta(x) - 1)$ から $\xi(s)$ を生み出す積分も、すべてメリン変換の言葉で統一される。
+である<!--mn:mn-20-1-->。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数 $\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数 $f(x) = e^{-x}$ のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の $\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）でリーマンが $\operatorname{Re}(s) > 1$ においてテータ関数 $\frac{1}{2}(\theta(x) - 1)$ のメリン変換 $\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ から $\xi(s)$ を生み出す積分も、すべてメリン変換の言葉で統一される。
 
 ::: margin mn-20-1 | 掛け算を足し算に翻訳する | 対数による座標変換 $x = e^u$（$u = \log x$）
 微分積分学において $\frac{d}{du} = x\frac{d}{dx}$ であり、$dx/x = du$ です。したがって正の実軸 $(0, \infty)$ 上でスケール変換 $x \mapsto ax$（$a > 0$）を行うことは、対数座標 $u = \log x$ の上で平行移動 $u \mapsto u + \log a$ を行うことと完全に等価です。
@@ -20,14 +20,14 @@ $$
 
 チェビシェフ関数 $\psi(x) = \sum_{n \le x} \Lambda(n)$ は、素数冪 $n = p^k$ を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数 $\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が $1/s$ のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
 
-これに対して、指示関数 $\mathbf{1}_{(0, 1]}(y)$ の角をコンパクト台の $C^\infty$ 級バンプ関数や軟化子で少しだけ「撫でて」丸めた滑らかな窓関数 $w \in C_c^\infty((0, \infty))$ を重みに選ぶと、事態は劇的に一変する。部分積分を何回でも繰り返せるため、メリン変換 $\widetilde{w}(\sigma + it)$ は縦方向 $t \to \pm\infty$ に任意の多項式より速く急減衰し、平滑化された素数和
+これに対して、$0$ 側も切り落としたコンパクト台の $C^\infty$ 級窓関数 $w \in C_c^\infty((0, \infty))$ を重みに選んだり、あるいは $0$ の近傍では $1$ に留めたまま指示関数 $\mathbf{1}_{(0, 1]}(y)$ の角（$y = 1$）だけを対称な軟化子で「撫でて」丸めた滑らかな切断重み $w_\varepsilon$ を用いたりすると、事態は劇的に一変する。部分積分を何回でも繰り返せるため、メリン変換 $\widetilde{w}(\sigma + it)$（および $\operatorname{Re}(s) > 0$ 上の $\widetilde{w_\varepsilon}(\sigma + it)$）は縦方向 $t \to \pm\infty$ に任意の多項式より速く急減衰し、任意の $c > 1$ と $x > 0$ に対して平滑化された素数和
 
 $$
 \sum_{n=1}^\infty \Lambda(n)\,w\!\left(\frac{n}{x}\right)
 = \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,x^s\,ds
 $$
 
-が**一点の留保もなく絶対収束**として成立するのである！ なぜ対称な軟化子で階段を撫でると跳びの点では自然に中点 $\frac{1}{2}(\psi(x+) + \psi(x-))$ に収束するのか、そしてなぜこの「平滑化素数和」がリーマン予想への現代的アプローチ（第IV部・第V部）の主役となるのか——本章でその解析的基礎を一歩ずつ完全に証明しよう。
+（および $w_\varepsilon$ に対する同型の公式）が**一点の留保もなく絶対収束**として成立するのである！ なぜ対称な軟化子で階段を撫でると跳びの点では自然に中点 $\frac{1}{2}(\psi(x+) + \psi(x-))$ に収束するのか、そしてなぜこの「平滑化素数和」がリーマン予想への現代的アプローチ（第IV部・第V部）の主役となるのか——本章でその解析的基礎を一歩ずつ完全に証明しよう。
 
 ---
 
@@ -37,15 +37,15 @@ $$
 ::: prereq
 ### 広義二重積分の順序交換定理（絶対可積分型） | <!--ref:improper-schwartz#thm-17-2|第{n}章 §{n}.2 定理 {n}.2-->[第17章 §17.2 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->
 格子区分的連続な2変数関数に対するフビニ型の反復積分順序交換。
-### パラメータ付き広義積分の正則性定理 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.2 定理 {n}.4-->[第7章 §7.2 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->
+### パラメータ付き広義積分の正則性定理 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->
 開領域上でパラメータ正則・広義一様支配される広義積分の正則性と積分記号下の微分。
 ### フーリエ反転公式 | <!--ref:fourier#thm-18-2|第{n}章 §{n}.2 定理 {n}.2-->[第18章 §18.2 定理 18.2](./ch18-fourier-transform-and-inversion.md#thm-18-2)<!--/ref-->
-連続かつ可積分でフーリエ像も可積分な関数の反転公式 $f(u) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i u y}\,dy$。
+有界・連続かつ可積分でフーリエ像も可積分な関数の反転公式 $f(u) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i u y}\,dy$。
 ### 複素スターリングの公式 | <!--ref:stirling-jensen#thm-14-1|第{n}章 §{n}.2 定理 {n}.1-->[第14章 §14.2 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref-->
 角領域 $\lvert\arg s\rvert \le \pi - \delta$ における $\operatorname{Log}\Gamma(s)$ の漸近展開と鉛直方向指数減衰。
 :::
 
-まず、メリン変換と複素平面上の鉛直積分路を正確に定義する。記号は `NOTATION.md` に準拠し、メリン変換を $\widetilde{f}(s)$、垂線 $\operatorname{Re}(s) = c$ 上の線積分を $\frac{1}{2\pi i}\int_{(c)}$ と表記する。
+まず、メリン変換と複素平面上の鉛直積分路を正確に定義する。本書の記号規約に従い、メリン変換を $\widetilde{f}(s)$、垂線 $\operatorname{Re}(s) = c$ 上の線積分を $\frac{1}{2\pi i}\int_{(c)}$ と表記する。
 
 <a id="def-20-1"></a>
 > **定義 20.1（メリン変換・収束帯と鉛直積分記号）**
@@ -58,7 +58,7 @@ $$
 >    := \int_0^\infty f(x) x^{s - 1}\,dx
 >    = \lim_{\substack{a \to 0+ \\ b \to +\infty}} \int_a^b f(x) x^{s - 1}\,dx
 >    $$
->    が収束するとき、これを $f$ の**メリン変換**と呼ぶ。実数 $\sigma_1 < \sigma_2$ が存在して、すべての $c \in (\sigma_1, \sigma_2)$ に対し $\int_0^\infty \lvert f(x)\rvert x^{c - 1}\,dx < \infty$ となるとき、開帯領域 $S(\sigma_1, \sigma_2) := \{s \in \mathbb{C} : \sigma_1 < \operatorname{Re}(s) < \sigma_2\}$ を $f$ の（絶対収束）**基本帯領域**と呼ぶ。
+>    が収束するとき、これを $f$ の**メリン変換**と呼ぶ。拡張実数 $-\infty \le \sigma_1 < \sigma_2 \le +\infty$（すなわち $\sigma_1 = -\infty$ や $\sigma_2 = +\infty$ も許す）が存在して、すべての $c \in (\sigma_1, \sigma_2)$ に対し $\int_0^\infty \lvert f(x)\rvert x^{c - 1}\,dx < \infty$ となるとき、開帯領域 $S(\sigma_1, \sigma_2) := \{s \in \mathbb{C} : \sigma_1 < \operatorname{Re}(s) < \sigma_2\}$ を $f$ の（絶対収束）**基本帯領域**と呼ぶ。
 > 2. **対数座標とフーリエ変換との対応**
 >    変数変換 $x = e^u$（$u = \log x \in \mathbb{R},\ \frac{dx}{x} = du$）のもとで、各 $c \in (\sigma_1, \sigma_2)$ に対して関数 $G_c \colon \mathbb{R} \to \mathbb{C}$ を
 >    $$
@@ -72,7 +72,7 @@ $$
 >    $$
 >    が成り立つ（<!--ref:fourier#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-fourier-transform-and-inversion.md#thm-18-2)<!--/ref--> で定義した逆フーリエ核 $e^{2\pi i u y}$ がそのまま現れる）。
 > 3. **鉛直積分記号**
->    実数 $c \in \mathbb{R}$ と関数 $F \colon \{c + it : t \in \mathbb{R}\} \to \mathbb{C}$ に対し、直線 $\operatorname{Re}(s) = c$ を下から上へ辿る広義線積分を
+>    実数 $c \in \mathbb{R}$ と関数 $F \colon \{c + it : t \in \mathbb{R}\} \to \mathbb{C}$（$t \mapsto F(c + it) \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$）に対し、広義リーマン積分 $\int_{-\infty}^{\infty} F(c + it)\,dt$ が収束するとき、直線 $\operatorname{Re}(s) = c$ を下から上へ辿る広義線積分を
 >    $$
 >    \frac{1}{2\pi i}\int_{(c)} F(s)\,ds
 >    := \frac{1}{2\pi}\int_{-\infty}^{\infty} F(c + it)\,dt
@@ -85,7 +85,7 @@ $$
 以下の定理で、帯領域上の正則性、フーリエ反転公式からただちに導かれるメリン反転公式、2つの関数の積をスペクトル積へ移すメリン＝パーセバル等式、そしてガンマ関数を反転する**カーエン＝メリン積分**（Cahen–Mellin integral）を一挙に証明しよう。
 
 <a id="thm-20-1"></a>
-> **定理 20.1（メリン変換の正則性・反転公式・パーセヴァル等式・カーエン＝メリン積分）**
+> **定理 20.1（メリン変換の正則性・反転公式・パーセバル等式・カーエン＝メリン積分）**
 > 関数 $f \in \mathrm{PC}_{\mathrm{loc}}((0, \infty))$ が基本帯領域 $S(\sigma_1, \sigma_2)$（$\sigma_1 < \sigma_2$、ただし $\sigma_1 = -\infty$ や $\sigma_2 = +\infty$ も許す）を持つとする。すなわちすべての $c \in (\sigma_1, \sigma_2)$ に対して $\int_0^\infty \lvert f(x)\rvert x^{c - 1}\,dx < \infty$ が成り立つとする。このとき以下が成立する：
 >
 > 1. **帯領域での正則性と項別微分**
@@ -184,38 +184,47 @@ $$
 
 **(4)** $f(x) := e^{-x}$（$x > 0$）を考える。任意の $c > 0$ に対して $\int_0^\infty e^{-x} x^{c - 1}\,dx = \Gamma(c) < \infty$（<!--ref:gamma-function#lem-11-1|第{n}章 補題 {n}.1-->[第11章 補題 11.1](./ch11-gamma-function-and-reflection.md#lem-11-1)<!--/ref-->）ゆえ基本帯領域は $(0, +\infty)$ であり、そこで $\widetilde{f}(s) = \Gamma(s)$ が成り立つ。
 
-$G_c(u) = e^{-e^u}e^{cu}$ は $\mathbb{R}$ 上連続であり、$y := e^u > 0$ に対し $y^c e^{-y}$ は $y = c$ で最大値 $(c/e)^c$ をとるから $\mathbb{R}$ 上有界である。残る仮定 $\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$ を <!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref-->（複素スターリングの公式）から確かめよう。$c > 0$ よりすべての $t \in \mathbb{R}$ で $s = c + it$ は右開半平面 $\{\operatorname{Re}(s) > 0\}$ に含まれるため $\lvert\arg s\rvert < \frac{\pi}{2} \le \pi - \frac{\pi}{4}$ であり、同定理（$\delta = \frac{\pi}{4}$）より $\lvert t\rvert \ge \max(1, c)$ に対して
+$G_c(u) = e^{-e^u}e^{cu}$ は $\mathbb{R}$ 上連続であり、$y := e^u > 0$ に対し $y^c e^{-y}$ は $y = c$ で最大値 $(c/e)^c$ をとるから $\mathbb{R}$ 上有界である。残る仮定 $\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$ を <!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref-->（複素スターリングの公式）から確かめよう。以下 $\operatorname{Log}\Gamma(s)$ は <!--ref:stirling-jensen#def-14-1|第{n}章 定義 {n}.1-->[第14章 定義 14.1](./ch14-stirling-formula-and-jensen.md#def-14-1)<!--/ref--> で定めた $U_0 := \mathbb{C} \setminus (-\infty, 0]$ 上の一価正則な枝（$e^{\operatorname{Log}\Gamma(s)} = \Gamma(s)$ ゆえ $\operatorname{Re}(\operatorname{Log}\Gamma(s)) = \log\lvert\Gamma(s)\rvert$）とする。$c > 0$ よりすべての $t \in \mathbb{R}$ で $s = c + it$ は右開半平面 $\{\operatorname{Re}(s) > 0\}$ に含まれるため主値偏角は $\lvert\operatorname{Arg} s\rvert < \frac{\pi}{2} \le \pi - \frac{\pi}{4}$ であり、同定理（$\delta = \frac{\pi}{4}$）より $\lvert t\rvert \ge \max(1, c)$ に対して
 
 $$
 \operatorname{Log}\Gamma(s)
 = \left(s - \frac{1}{2}\right)\operatorname{Log}s - s + \frac{1}{2}\log(2\pi) + O_c\!\left(\frac{1}{\lvert t\rvert}\right)
 $$
 
-が成り立つ。$s = c + it$ とおくと、$\log\lvert c + it\rvert = \log\lvert t\rvert + O_c(t^{-2})$ かつ $\arg(c + it) = \operatorname{sgn}(t)\frac{\pi}{2} - \arctan\!\left(\frac{c}{\lvert t\rvert}\right) = \operatorname{sgn}(t)\frac{\pi}{2} - \frac{c}{\lvert t\rvert} + O_c(\lvert t\rvert^{-3})$ であるから、実部をとれば
+が成り立つ。$s = c + it$（$\lvert t\rvert \ge \max(1, c)$）に対し、$\log\lvert c + it\rvert = \log\lvert t\rvert + O_c(t^{-2})$、かつ $t < 0$ も含めて主値偏角は
+
+$$
+\operatorname{Arg}(c + it)
+= \operatorname{sgn}(t)\left(\frac{\pi}{2} - \arctan\!\left(\frac{c}{\lvert t\rvert}\right)\right)
+= \operatorname{sgn}(t)\frac{\pi}{2} - \frac{c}{t} + O_c(\lvert t\rvert^{-3})
+$$
+
+（$-\operatorname{sgn}(t)\frac{c}{\lvert t\rvert} = -\frac{c}{t}$ および $0 < u \le 1$ での $\arctan u = u + O(u^3)$ による）であるから、実部をとれば
 
 $$
 \begin{aligned}
 \log\lvert\Gamma(c + it)\rvert
-&= \left(c - \frac{1}{2}\right)\log\lvert c + it\rvert - t\arg(c + it) - c \\
+&= \operatorname{Re}\bigl(\operatorname{Log}\Gamma(c + it)\bigr) \\
+&= \left(c - \frac{1}{2}\right)\log\lvert c + it\rvert - t\operatorname{Arg}(c + it) - c \\
 &\quad + \frac{1}{2}\log(2\pi) + O_c\!\left(\frac{1}{\lvert t\rvert}\right) \\
 &= \left(c - \frac{1}{2}\right)\log\lvert t\rvert - \frac{\pi}{2}\lvert t\rvert + \frac{1}{2}\log(2\pi) + O_c\!\left(\frac{1}{\lvert t\rvert}\right)
 \end{aligned}
 $$
 
-となる（$t \cdot \frac{c}{t} = c$ と $-c$ が相殺する<!--mn:mn-20-2-->！）。したがって $\lvert t\rvert \ge \max(1, c)$ で $\lvert\Gamma(c + it)\rvert \ll_c \lvert t\rvert^{c - 1/2} e^{-\frac{\pi}{2}\lvert t\rvert}$ であり、有界区間 $[-\max(1, c), \max(1, c)]$ 上で連続有界ゆえ $\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$ が確定する。よって (2) を適用すれば $e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$ がすべての $c > 0,\ x > 0$ で成立する。$\blacksquare$
+となる（$-t \cdot \left(-\frac{c}{t}\right) = +c$ と $-c$ が $t > 0,\ t < 0$ の両方で相殺する<!--mn:mn-20-2-->！）。したがって $\lvert t\rvert \ge \max(1, c)$ で $\lvert\Gamma(c + it)\rvert \ll_c \lvert t\rvert^{c - 1/2} e^{-\frac{\pi}{2}\lvert t\rvert}$ であり、有界区間 $[-\max(1, c), \max(1, c)]$ 上で連続有界ゆえ $\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$ が確定する。よって (2) を適用すれば $e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$ がすべての $c > 0,\ x > 0$ で成立する。$\blacksquare$
 
-::: margin mn-20-2 | 相殺して純粋な指数減衰が残る | $t \cdot \frac{c}{t} = c$ と $-c$ が相殺する
+::: margin mn-20-2 | 相殺して純粋な指数減衰が残る | $-t \cdot \left(-\frac{c}{t}\right) = +c$ と $-c$ が $t > 0,\ t < 0$ の両方で相殺する
 スターリング展開の実部において、$\operatorname{Re}(-s) = -c$ と虚軸方向偏角の線形補正 $-t \cdot (-c/t) = +c$ がちょうど打ち消し合うため、$\lvert \Gamma(c + it)\rvert$ の漸近形 $\sqrt{2\pi}\lvert t\rvert^{c-1/2}e^{-\frac{\pi}{2}\lvert t\rvert}$ には $\exp(\pm c)$ の因子が現れません。この指数減衰 $e^{-\frac{\pi}{2}\lvert t\rvert}$ こそが、リーマン原論文の第2証明でガンマ因子とテータ積分を結び合わせる駆動力になります。
 :::
 
-カーエン＝メリン積分（<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (4)）はすでに即戦力として輝く。実際、$x$ を $n/X$ へ置き換えて $\Lambda(n)$ を掛けて足し上げれば（後に <!--ref:mellin#thm-20-3|定理 {n}.3-->[定理 20.3](#thm-20-3)<!--/ref--> で正当化する通り）、$\operatorname{Re}(s) = c > 1$ 上の線積分だけで
+カーエン＝メリン積分（<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (4)）はすでに即戦力として輝く。実際、$x$ を $n/X$ へ置き換えて $\Lambda(n)$ を掛けて足し上げると（指数重み $e^{-y}$ はコンパクト台ではないため後の <!--ref:mellin#thm-20-3|定理 {n}.3-->[定理 20.3](#thm-20-3)<!--/ref--> の直接の適用対象ではないが、<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref--> を用いて <!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex--> で同様に正当化する）、$\operatorname{Re}(s) = c > 1$ 上の線積分だけで
 
 $$
 \sum_{n = 1}^{\infty} \Lambda(n) e^{-n / X}
 = \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right) \Gamma(s)\,X^s\,ds
 $$
 
-が得られ、左から積分路を動かすだけで $\psi(X)$ の滑らかな版 $e^{-n/X}$ の漸近展開が即座に読める（<!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->）。しかし、$e^{-y}$ のような指数減衰重みは $0 < y < \infty$ 全体へ無限に裾を引いてしまうため、「ちょうど区間 $[0, x]$ の近傍だけを切り取りたい」ときには、有限区間外で完全にゼロになる**コンパクト台の滑らかな関数**が欲しくなる。それが次節の主役である。
+が得られ、積分路を左へ移動するだけで $\psi(X)$ の指数重み版 $\sum_{n=1}^\infty \Lambda(n)e^{-n/X}$ の漸近展開が即座に読める（<!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->）。しかし、$e^{-y}$ のような指数減衰重みは $0 < y < \infty$ 全体へ無限に裾を引いてしまうため、「ちょうど区間 $[0, x]$ の近傍だけを切り取りたい」ときには、有限区間外で完全にゼロになる**コンパクト台の滑らかな関数**が欲しくなる。それが次節の主役である。
 
 ---
 
@@ -227,7 +236,7 @@ $$
 まずは、有限な区間の外では恒等的に $0$ であるにもかかわらず、実数全体で $C^\infty$ 級（無限回微分可能）という不思議な関数——**バンプ関数**（bump function）と**軟化子**（mollifier）——を、一点の曖昧さもなく手で構成して $C^\infty$ 性を完全証明しよう<!--mn:mn-20-3-->。
 
 ::: margin mn-20-3 | なぜ非解析関数が必要なのか | 無限回微分可能（$C^\infty$ 級）
-複素関数の一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）によれば、実解析関数が区間 $(-1, 0)$ 上で恒等的に $0$ なら、$\mathbb{R}$ 全体で $0$ になってしまいます。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な $C^\infty$ 級関数**でなければならず、その典型が本質的特異点の性質を用いた $e^{-1/t}$ なのです。
+各点の近傍で収束する局所べき級数で表される実解析関数 $f$ が区間 $(-1, 0)$ 上で恒等的に $0$ なら、すべての導関数が $0$ となる集合 $\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$ は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$ の連結性から $f$ は $\mathbb{R}$ 全体で $0$ になってしまいます（複素正則関数の一致の定理 <!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref--> と同じ原理です）。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な $C^\infty$ 級関数**でなければならず、その典型が $t = 0$ で各階微分がすべて $0$ になる $e^{-1/t}$ なのです。
 :::
 
 <a id="lem-20-1"></a>
@@ -321,7 +330,7 @@ $$
 >    = \int_{-\varepsilon}^{\varepsilon} F(x e^{-u})\,\rho_\varepsilon^{(k)}(u)\,du
 >    = \int_0^\infty F(t)\,\left(\frac{d}{du}\right)^k\!\left.\rho_\varepsilon(u)\right\rvert_{u = \log(x/t)}\,\frac{dt}{t}
 >    $$
->    が成り立つ。とくに $F$ が $\psi(x)$ のように原点近傍で $0$（つまり $x < 2$ で $F(x) = 0$）ならば、$F_\varepsilon(x)$ も $x < 2 e^{-\varepsilon}$ で $0$ である。
+>    が成り立つ。とくに $0 < x < 2$ で $F(x) = 0$（たとえば $F = \psi$）ならば、$0 < x < 2 e^{-\varepsilon}$ で $F_\varepsilon(x) = 0$ である。
 > 2. **連続区間上の一様収束**
 >    $F$ が開区間 $I \subset (0, \infty)$ 上で連続ならば、任意の有界閉区間 $[a, b] \subset I$ 上で $\varepsilon \to 0+$ のとき
 >    $$
@@ -336,7 +345,7 @@ $$
 >    = \frac{F(x_0+) + F(x_0-)}{2}.
 >    $$
 
-**証明.** **(1)** 変数変換 $v = \log x - u$（すなわち $t = x e^{-u} = e^v,\ u = \log x - v,\ du = dv$）を行うと、
+**証明.** **(1)** 変数変換 $v = \log x - u$（すなわち $t = x e^{-u} = e^v,\ u = \log x - v,\ du = -dv$。積分区間の上下が反転して符号が相殺する）を行うと、
 
 $$
 F_\varepsilon(x)
@@ -346,7 +355,7 @@ $$
 
 まず任意のコンパクト区間 $[a, b] \subset (0, \infty)$ を固定すると、$x \in [a, b]$ に対して $\log x - v \in [-\varepsilon, \varepsilon]$ の外では $\rho_\varepsilon(\log x - v) \equiv 0$ となるため、積分範囲は固定された有界閉区間 $J := [\log a - \varepsilon, \log b + \varepsilon]$ に完全に収まる。$v \in J$ 上で $v \mapsto F(e^v)$ は区分的連続ゆえ有界（$M := \sup_{v \in J}\lvert F(e^v)\rvert < \infty$）である。
 
-ここで $x \in (a, b)$ とし、有限個の不連続点を除いた各小閉区間上で $(x, v) \mapsto F(e^v)\rho_\varepsilon(\log x - v)$ およびその $x$ に関する偏導関数は連続である。より直接的に、$G_\varepsilon(w) := \int_J F(e^v)\rho_\varepsilon(w - v)\,dv$（ただし $w = \log x \in (\log a, \log b)$）とおいて、任意の $w_0 \in (\log a, \log b)$ と $h \ne 0$ に対する差分商を考えると、$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$ より平均値の定理から
+ここで $G_\varepsilon(w) := F_\varepsilon(e^w) = \int_{-\infty}^\infty F(e^v)\rho_\varepsilon(w - v)\,dv$（$w \in \mathbb{R}$）とおくと、$w \in (\log a, \log b)$ では $G_\varepsilon(w) = \int_J F(e^v)\rho_\varepsilon(w - v)\,dv$ と表せる。任意の $w_0 \in (\log a, \log b)$ と $w_0 + h \in (\log a, \log b)$（$h \ne 0$）に対する差分商を考えると、$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$ より平均値の定理から
 
 $$
 \left\lvert \frac{\rho_\varepsilon(w_0 + h - v) - \rho_\varepsilon(w_0 - v)}{h} - \rho_\varepsilon'(w_0 - v)\right\rvert
@@ -363,20 +372,20 @@ $$
 \end{aligned}
 $$
 
-となり、$G_\varepsilon'(w) = \int_J F(e^v)\rho_\varepsilon'(w - v)\,dv$ がすべての $w \in (\log a, \log b)$ で成立する。まったく同じ議論を $\rho_\varepsilon', \rho_\varepsilon'', \dots$ に帰納的に繰り返せば、すべての $k \in \mathbb{Z}_{\ge 0}$ で $G_\varepsilon \in C^\infty(\mathbb{R})$ かつ $G_\varepsilon^{(k)}(w) = \int_J F(e^v)\rho_\varepsilon^{(k)}(w - v)\,dv$ が成り立つ。$w = \log x$ に関する微分は $\frac{d}{dw} = x\frac{d}{dx}$ であるから、$F_\varepsilon(x) = G_\varepsilon(\log x) \in C^\infty((0, \infty))$ かつ
+となり、$G_\varepsilon'(w) = \int_J F(e^v)\rho_\varepsilon'(w - v)\,dv = \int_{w - \varepsilon}^{w + \varepsilon} F(e^v)\rho_\varepsilon'(w - v)\,dv$ がすべての $w \in (\log a, \log b)$ で成立する。まったく同じ議論を $\rho_\varepsilon', \rho_\varepsilon'', \dots$ に帰納的に繰り返せば、固定した区間 $(\log a, \log b)$ 上で $G_\varepsilon \in C^\infty((\log a, \log b))$ かつすべての $k \in \mathbb{Z}_{\ge 0}$ で $G_\varepsilon^{(k)}(w) = \int_J F(e^v)\rho_\varepsilon^{(k)}(w - v)\,dv = \int_{w - \varepsilon}^{w + \varepsilon} F(e^v)\rho_\varepsilon^{(k)}(w - v)\,dv$ が成り立つ。$[a, b] \subset (0, \infty)$ は任意ゆえ、$G_\varepsilon \in C^\infty(\mathbb{R})$ かつ $G_\varepsilon^{(k)}(w) = \int_{w - \varepsilon}^{w + \varepsilon} F(e^v)\rho_\varepsilon^{(k)}(w - v)\,dv$ がすべての $w \in \mathbb{R}$ で成立する。$w = \log x$ に関する微分は $\frac{d}{dw} = x\frac{d}{dx}$ であるから、$F_\varepsilon(x) = G_\varepsilon(\log x) \in C^\infty((0, \infty))$ かつ
 
 $$
 \left(x\frac{d}{dx}\right)^k F_\varepsilon(x)
 = \int_{-\varepsilon}^{\varepsilon} F(x e^{-u})\,\rho_\varepsilon^{(k)}(u)\,du
 $$
 
-を得る（$u = \log x - v$ へ戻し、$t = e^v$ で書き直せば第2の等式にもなる）。さらに $x < 2 e^{-\varepsilon}$ かつ $u \in [-\varepsilon, \varepsilon]$ のとき $x e^{-u} < 2 e^{-\varepsilon} e^{\varepsilon} = 2$ ゆえ $F(t) = 0\ (t < 2)$ なら $F_\varepsilon(x) = 0$ である。
+を得る（$u = \log x - v$ へ戻し、$t = e^v$ で書き直せば第2の等式にもなる）。さらに $0 < x < 2 e^{-\varepsilon}$ かつ $u \in [-\varepsilon, \varepsilon]$ のとき $0 < x e^{-u} < 2 e^{-\varepsilon} e^{\varepsilon} = 2$ ゆえ、$0 < t < 2$ で $F(t) = 0$ なら $0 < x < 2 e^{-\varepsilon}$ で $F_\varepsilon(x) = 0$ である。
 
 ::: margin mn-20-4 | 一様テイラー余項の威力 | $\rho_\varepsilon \in C_c^\infty(\mathbb{R})$ より平均値の定理から
 ここでは区間 $J$ が有限閉区間であり、かつ軟化子 $\rho_\varepsilon$ の2階導関数が有界（$\sup\lvert\rho_\varepsilon''\rvert < \infty$）であるため、広義積分でもルベーグ優収束定理も使わずに、初等的な不等式だけで差分商の極限と積分の交換が一撃で正当化されます。
 :::
 
-**(2)** $[a, b] \subset I$ を固定する。$I$ は開区間なので $\delta_0 > 0$ を十分小さく選べば、閉区間 $K := [a e^{-\delta_0}, b e^{\delta_0}] \subset I$ とできる。$F$ はコンパクト区間 $K$ 上で連続ゆえ一様連続である。よって任意の $\eta > 0$ に対し $\delta \in (0, \delta_0)$ が存在して、$t_1, t_2 \in K$ が $\lvert t_1 - t_2\rvert < b(e^\delta - 1)$ あるいはより単純に $x \in [a, b],\ \lvert u\rvert \le \delta$ のとき $\lvert x e^{-u} - x\rvert \le b(e^\delta - 1)$ が十分小さくなり $\lvert F(x e^{-u}) - F(x)\rvert < \eta$ がすべての $x \in [a, b]$ と $\lvert u\rvert \le \delta$ で成り立つ。このとき $0 < \varepsilon \le \delta$ に対し、$\rho_\varepsilon \ge 0$ かつ $\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)\,du = 1$ を用いれば、すべての $x \in [a, b]$ で
+**(2)** $[a, b] \subset I$ を固定する。$I$ は開区間なので $\delta_0 > 0$ を十分小さく選べば、閉区間 $K := [a e^{-\delta_0}, b e^{\delta_0}] \subset I$ とできる。$F$ はコンパクト区間 $K$ 上で連続ゆえ一様連続である。よって任意の $\eta > 0$ に対し、まずある $\gamma > 0$ が存在して、$t_1, t_2 \in K$ が $\lvert t_1 - t_2\rvert < \gamma$ を満たせば $\lvert F(t_1) - F(t_2)\rvert < \eta$ となる。次に $\delta \in (0, \delta_0]$ を $b(e^\delta - 1) < \gamma$ となるように選ぶ。任意の $x \in [a, b]$ と $\lvert u\rvert \le \delta$ に対して $x,\, x e^{-u} \in K$ かつ $\lvert x e^{-u} - x\rvert \le b\max(e^\delta - 1,\, 1 - e^{-\delta}) = b(e^\delta - 1) < \gamma$ が成り立つため、$\lvert F(x e^{-u}) - F(x)\rvert < \eta$ がすべての $x \in [a, b]$ と $\lvert u\rvert \le \delta$ で成り立つ。このとき $0 < \varepsilon \le \delta$ に対し、$\rho_\varepsilon \ge 0$ かつ $\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)\,du = 1$ を用いれば、すべての $x \in [a, b]$ で
 
 $$
 \begin{aligned}
@@ -427,7 +436,7 @@ $$
 ::: prereq
 ### 無限級数と広義リーマン積分の項別積分交換 | <!--ref:improper-schwartz#cor-17-1|第{n}章 §{n}.2 系 {n}.1-->[第17章 §17.2 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->
 重み $a_n$ と関数 $K(n, t)$ に対する和と広義積分の順序交換。
-### $\operatorname{Re}(s) > 1$ における $\zeta'/\zeta$ のディリクレ級数 | <!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.3 定理 {n}.5-->[第7章 §7.3 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->
+### $\operatorname{Re}(s) > 1$ における $\zeta'/\zeta$ のディリクレ級数 | <!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->
 $\operatorname{Re}(s) > 1$ 上の絶対収束表示 $-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}$。
 ### メリン変換と反転公式 | <!--ref:mellin#thm-20-1|§{n}.1 定理 {n}.1-->[§20.1 定理 20.1](#thm-20-1)<!--/ref-->
 基本帯領域での正則性とメリン反転公式 $w(y) = \frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$。
@@ -473,7 +482,7 @@ $$
 >    \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
 >    = \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,x^s\,ds
 >    $$
->    が成り立つ。また <!--ref:mellin#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref--> の軟化子による平滑化チェビシェフ関数 $\psi_\varepsilon(x) := (\psi *_\times \widetilde{K}_\varepsilon)(x)$（ただし $x > 0,\ \varepsilon > 0$）に対しても、同じ線積分公式が重み $w_\varepsilon(y) := \int_{-\varepsilon}^\varepsilon \mathbf{1}_{(0, 1]}(y e^u)\rho_\varepsilon(u)\,du = \int_{-\infty}^{\min(\varepsilon, -\log y)}\rho_\varepsilon(u)\,du$ を用いて成り立つ（ただし $\widetilde{w_\varepsilon}(s) = \frac{\widehat{\rho_\varepsilon}(t/(2\pi))}{s} = \frac{1}{s}\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du$ が $s \ne 0$ で同じく $O_\varepsilon((1 + \lvert t\rvert)^{-N})$ と急減衰する）。
+>    が成り立つ。また <!--ref:mellin#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref--> の軟化子による平滑化チェビシェフ関数 $\psi_\varepsilon(x) := (\psi *_\times \widetilde{K}_\varepsilon)(x)$（ただし $x > 0,\ \varepsilon > 0$）に対しても、同じ線積分公式が重み $w_\varepsilon(y) := \int_{-\varepsilon}^\varepsilon \mathbf{1}_{(0, 1]}(y e^u)\rho_\varepsilon(u)\,du = \int_{-\infty}^{-\log y}\rho_\varepsilon(u)\,du$ を用いて成り立つ（ただし $\operatorname{Re}(s) > 0$ で $\widetilde{w_\varepsilon}(s) = \frac{1}{s}\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du$ が成り立ち、任意の $0 < c_1 \le \sigma \le c_2$ と $N \in \mathbb{Z}_{\ge 0}$ に対し $\lvert\widetilde{w_\varepsilon}(\sigma + it)\rvert \ll_{\varepsilon, N, c_1, c_2} (1 + \lvert t\rvert)^{-N}$ と急減衰する）。
 
 **証明.** **(1)** $\operatorname{supp}(w) \subset [a, b] \subset (0, \infty)$ であるから、すべての $c \in \mathbb{R}$ に対して $\int_0^\infty \lvert w(x)\rvert x^{c-1}\,dx = \int_a^b \lvert w(x)\rvert x^{c-1}\,dx < \infty$ が成り立ち、基本帯領域は $(-\infty, +\infty)$、すなわち $\mathbb{C}$ 全体となる。よって <!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (1) より $\widetilde{w}(s)$ は整関数である。
 
@@ -491,7 +500,7 @@ $$
 
 が成り立つ。$w \in C_c^\infty((0, \infty))$ のとき $\theta_x w = x w'$ も同じ区間 $[a, b]$ 内に台を持つ $C_c^\infty((0, \infty))$ の元であるから、$N$ に関する帰納法で直ちにすべての $N \in \mathbb{Z}_{\ge 0}$ に拡張される。
 
-これより $c_1 \le \sigma \le c_2$ の範囲の任意の $s = \sigma + it$ に対して、$x \in [a, b]$ で $x^{\sigma - 1} \le a^{c_1 - 1} + b^{c_2 - 1} =: M_{a, b, c_1, c_2}$ が成り立つから、
+これより $c_1 \le \sigma \le c_2$ の範囲の任意の $s = \sigma + it$ に対して、$x \in [a, b]$ で単調性から $x^{\sigma - 1} \le \max(x^{c_1 - 1},\, x^{c_2 - 1}) \le \max\bigl(a^{c_1 - 1},\, a^{c_2 - 1},\, b^{c_1 - 1},\, b^{c_2 - 1}\bigr) =: M_{a, b, c_1, c_2}$ が成り立つから、
 
 $$
 \lvert s\rvert^N \lvert\widetilde{w}(\sigma + it)\rvert
@@ -500,7 +509,7 @@ $$
 =: A_N < \infty.
 $$
 
-まず $N = 0$ により $\lvert\widetilde{w}(\sigma + it)\rvert \le A_0$ が $\lvert t\rvert \le 1$ 上で成り立ち、$\lvert t\rvert \ge 1$ では $1 + \lvert t\rvert \le 2\lvert t\rvert \le 2\lvert s\rvert$ ゆえ $\lvert\widetilde{w}(\sigma + it)\rvert \le A_N \lvert s\rvert^{-N} \le 2^N A_N (1 + \lvert t\rvert)^{-N}$ を得る。したがって定数 $C_{w, N, c_1, c_2} := \max\bigl(2^N A_0,\, 2^N A_N\bigr)$ をとれば、すべての $\sigma \in [c_1, c_2]$ と $t \in \mathbb{R}$ で $\lvert\widetilde{w}(\sigma + it)\rvert \le C_{w, N, c_1, c_2}(1 + \lvert t\rvert)^{-N}$ が成り立つ。
+まず $N = 0$ により $\lvert\widetilde{w}(\sigma + it)\rvert \le A_0$ が $\lvert t\rvert \le 1$ 上で成り立ち、$\lvert t\rvert \ge 1$ では $1 + \lvert t\rvert \le 2\lvert t\rvert \le 2\lvert s\rvert$ ゆえ $\lvert\widetilde{w}(\sigma + it)\rvert \le A_N \lvert s\rvert^{-N} \le 2^N A_N (1 + \lvert t\rvert)^{-N}$ を得る。したがって定数 $C_{w, N, c_1, c_2} := \max\bigl(1,\, 2^N A_0,\, 2^N A_N\bigr) > 0$ をとれば（$w \equiv 0$ の場合も正定数となる）、すべての $\sigma \in [c_1, c_2]$ と $t \in \mathbb{R}$ で $\lvert\widetilde{w}(\sigma + it)\rvert \le C_{w, N, c_1, c_2}(1 + \lvert t\rvert)^{-N}$ が成り立つ。
 
 **(2)** $c > \sigma_a$ を固定する。まず各 $n \in \mathbb{N}$ について $G_c(u) = w(e^u)e^{cu} \in C_c^\infty(\mathbb{R})$ であり、かつ (1) の $N = 2$ より $\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$ であるため、<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2)（メリン反転公式）を $y = n/x$ で適用すると
 
@@ -518,7 +527,7 @@ $$
 < \infty
 $$
 
-となる。また $t \mapsto \widetilde{w}(c + it)x^{c+it}n^{-c-it}$ は $\mathbb{R}$ 上連続であるから、級数と広義リーマン積分の項別積分交換定理（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）がそのまま適用でき<!--mn:mn-20-5-->、
+となる。また各項 $u_n(t) := \frac{1}{2\pi} a_n \widetilde{w}(c + it) x^{c+it} n^{-c-it}$ は $\mathbb{R}$ 上連続であり、$\sup_{t\in\mathbb{R}}\lvert\widetilde{w}(c+it)\rvert =: M_w < \infty$ ゆえ任意の有界閉区間 $[-R, R] \subset \mathbb{R}$ 上で $\sum_{n=1}^\infty \sup_{t\in[-R, R]}\lvert u_n(t)\rvert \le \frac{M_w x^c}{2\pi}\sum_{n=1}^\infty \frac{\lvert a_n\rvert}{n^c} < \infty$ が成り立つ（ワイエルシュトラスのM判定法より各コンパクト区間上で一様収束し、和関数も連続である）。よって級数と広義リーマン積分の項別積分交換定理（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）の2条件がともに満たされ<!--mn:mn-20-5-->、
 
 $$
 \begin{aligned}
@@ -547,17 +556,17 @@ $$
 \end{aligned}
 $$
 
-と書き表せる（ここで $w_\varepsilon(y) := \int_{-\varepsilon}^\varepsilon \mathbf{1}_{(0, 1]}(y e^u)\rho_\varepsilon(u)\,du$ であり、$y \ge e^\varepsilon$ では常に $y e^u \ge 1$ かつ $e^u = 1/y \implies u = -\log y \le -\varepsilon$ で積分範囲は空となるため $w_\varepsilon(y) = 0$、また $0 < y \le e^{-\varepsilon}$ では恒等的に $w_\varepsilon(y) = 1$ である）。
+と書き表せる（ここで $w_\varepsilon(y) := \int_{-\varepsilon}^\varepsilon \mathbf{1}_{(0, 1]}(y e^u)\rho_\varepsilon(u)\,du = \int_{-\infty}^{-\log y}\rho_\varepsilon(u)\,du$ であり、$y > e^\varepsilon$ ではすべての $u \in [-\varepsilon, \varepsilon]$ で $y e^u > 1$、また $y = e^\varepsilon$ でも $y e^u \le 1$ となるのは左端点 $u = -\varepsilon$ のみで積分に寄与しないため $y \ge e^\varepsilon$ で $w_\varepsilon(y) = 0$、一方 $0 < y \le e^{-\varepsilon}$ ではすべての $u \in [-\varepsilon, \varepsilon]$ で $y e^u \le 1$ ゆえ恒等的に $w_\varepsilon(y) = 1$ である）。
 
 $w_\varepsilon$ は原点近傍で $1$ のまま留まるためコンパクト台ではないが、$0 < y \le e^{-\varepsilon}$ 上で定数 $1$・それ以上で $C^\infty$ 級かつ台の上端が $e^\varepsilon$ ゆえ、$\operatorname{Re}(s) > 0$ においてメリン変換
 
 $$
 \widetilde{w_\varepsilon}(s)
 = \int_0^\infty w_\varepsilon(y) y^{s - 1}\,dy
-= \int_0^\infty \left(\int_{-\varepsilon}^{\min(\varepsilon, -\log y)} \rho_\varepsilon(u)\,du\right) y^{s - 1}\,dy
+= \int_0^{e^\varepsilon} \left(\int_{-\infty}^{-\log y} \rho_\varepsilon(u)\,du\right) y^{s - 1}\,dy
 $$
 
-が存在し、部分積分（$y = e^{-u}$ のところで $w_\varepsilon'(y) = -\frac{1}{y}\rho_\varepsilon(-\log y) = -\frac{1}{y}\rho_\varepsilon(\log y)$ となるため、$\lim_{y\to 0+} w_\varepsilon(y)y^s = 0$ より）を行うと、$\operatorname{Re}(s) > 0$ のすべての $s$ に対して
+が存在し、部分積分（$w_\varepsilon'(y) = -\frac{1}{y}\rho_\varepsilon(-\log y) = -\frac{1}{y}\rho_\varepsilon(\log y)$ および $\operatorname{Re}(s) > 0$ での $\lim_{y\to 0+} w_\varepsilon(y)y^s = 0$ による）を行うと、$\operatorname{Re}(s) > 0$ のすべての $s$ に対して
 
 $$
 \begin{aligned}
@@ -569,7 +578,7 @@ $$
 \end{aligned}
 $$
 
-となる！ この右辺の第2因子 $\widetilde{\kappa_\varepsilon}(s) := \int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du$（ただし $u = -\log y$ で見ればコンパクト台関数 $\kappa_\varepsilon(y) := \rho_\varepsilon(\log y) \in C_c^\infty((0, \infty))$ のメリン変換そのもの）に (1) を適用すれば、任意の $N \in \mathbb{Z}_{\ge 0}$ と閉帯領域 $\operatorname{Re}(s) \in [c_1, c_2]$ 上で $\widetilde{\kappa_\varepsilon}(\sigma + it) \ll_{\varepsilon, N, c_1, c_2} (1 + \lvert t\rvert)^{-N}$ が成り立つため、$\widetilde{w_\varepsilon}(s) = \frac{1}{s}\widetilde{\kappa_\varepsilon}(s)$ も $\operatorname{Re}(s) = c > 1$ 上で絶対可積分（かつ $w_\varepsilon(e^u)e^{cu}$ は $\mathbb{R}$ 上連続有界で可積分）となる。よって再び <!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) と <!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref--> を適用すれば、
+となる！ この右辺の第2因子 $\widetilde{\kappa_\varepsilon}(s) := \int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du$（ただし $u = \log y$ で見ればコンパクト台関数 $\kappa_\varepsilon(y) := \rho_\varepsilon(\log y) \in C_c^\infty((0, \infty))$ のメリン変換そのもの）に (1) を適用すれば、任意の $N \in \mathbb{Z}_{\ge 0}$ と閉帯領域 $0 < c_1 \le \operatorname{Re}(s) \le c_2$ 上で $\lvert\widetilde{\kappa_\varepsilon}(\sigma + it)\rvert \ll_{\varepsilon, N, c_1, c_2} (1 + \lvert t\rvert)^{-N}$ かつ $\lvert s\rvert \ge c_1 > 0$ が成り立つため、$\lvert\widetilde{w_\varepsilon}(\sigma + it)\rvert = \frac{1}{\lvert s\rvert}\lvert\widetilde{\kappa_\varepsilon}(\sigma + it)\rvert \ll_{\varepsilon, N, c_1, c_2} (1 + \lvert t\rvert)^{-N}$ となる。とくに $\operatorname{Re}(s) = c > 1$ 上で $\widetilde{w_\varepsilon}(c + it)$ は連続有界かつ絶対可積分であり（また $w_\varepsilon(e^u)e^{cu}$ は $\mathbb{R}$ 上連続有界かつ可積分である）、さらに各項 $v_n(t) := \frac{1}{2\pi}\Lambda(n)\widetilde{w_\varepsilon}(c + it)x^{c+it}n^{-c-it}$（$n \ge 2$）は連続かつ任意の有界閉区間 $[-R, R] \subset \mathbb{R}$ 上で $\sum_{n=2}^\infty \sup_{t\in[-R, R]}\lvert v_n(t)\rvert \le \frac{x^c}{2\pi}\bigl(\sup_{t\in\mathbb{R}}\lvert\widetilde{w_\varepsilon}(c+it)\rvert\bigr)\sum_{n=2}^\infty \frac{\Lambda(n)}{n^c} < \infty$（M判定法によりコンパクト上一様収束・和は連続）および $\sum_{n=2}^\infty \int_{-\infty}^\infty \lvert v_n(t)\rvert\,dt < \infty$ を満たす。よって再び <!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) と <!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref--> を適用すれば、
 
 $$
 \psi_\varepsilon(x)
@@ -580,7 +589,7 @@ $$
 が任意の $c > 1$ と $x > 0$ で絶対収束等式として成立する。$\blacksquare$
 
 ここで立ち止まって、<!--ref:mellin#thm-20-3|定理 {n}.3-->[定理 20.3](#thm-20-3)<!--/ref--> (3) の最後の式を見つめてみよう！
-平滑化前の生の階段関数 $\psi_0(x)$ のペロン積分核は $\frac{1}{s}$ であり、これは $\lvert t\rvert \to \infty$ で $1/\lvert t\rvert$ の速度でしか減らない（絶対収束しない！）。ところが対数スケールで幅 $\varepsilon$ の軟化子を1つ掛けただけで、積分核は $\frac{\widetilde{\kappa_\varepsilon}(s)}{s}$ へと化け、**分子の $\widetilde{\kappa_\varepsilon}(s)$ が $t \to \pm\infty$ で $(1 + \lvert t\rvert)^{-N}$ の急減衰をもたらす**ため、積分が一瞬にして完全な絶対収束の安全な海へ着水するのである。しかも $\varepsilon \to 0+$ のとき $\widetilde{\kappa_\varepsilon}(s) = \int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du \to 1$ ゆえ、$\varepsilon$ を小さくするほど「$\lvert t\rvert \lesssim 1/\varepsilon$ の高周波まで生き残り、$\lvert t\rvert \gg 1/\varepsilon$ で急激に減衰するローパス・フィルター」として働くことが手に取るように分かる。
+平滑化前の生の階段関数 $\psi_0(x)$ のペロン積分核は $\frac{1}{s}$ であり、これは $\lvert t\rvert \to \infty$ で $1/\lvert t\rvert$ の速度でしか減らない（絶対収束しない！）。ところが対数スケールで幅 $\varepsilon$ の軟化子を1つ掛けただけで、積分核は $\frac{\widetilde{\kappa_\varepsilon}(s)}{s}$ へと化け、**分子の $\widetilde{\kappa_\varepsilon}(s)$ が $t \to \pm\infty$ で $(1 + \lvert t\rvert)^{-N}$ の急減衰をもたらす**ため、積分が一瞬にして完全な絶対収束の安全な海へ着水するのである。しかも $\varepsilon \to 0+$ のとき $\widetilde{\kappa_\varepsilon}(s) = \int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du = \int_{-1}^1 \rho(v)e^{\varepsilon s v}\,dv \to 1$ ゆえ、$\varepsilon$ を小さくするほど周波数尺度 $1/\varepsilon$ を目安として「$\lvert t\rvert$ が $1/\varepsilon$ 程度までは応答を残し、$\lvert t\rvert \gg 1/\varepsilon$ で急激に減衰するローパス・フィルター」として働くことが手に取るように分かる。
 
 ::: tip ここを覚えておこう（後の章への伏線）
 <!--ref:mellin#thm-20-3|定理 {n}.3-->[定理 20.3](#thm-20-3)<!--/ref--> の 2 種類の平滑化素数和――
@@ -598,8 +607,8 @@ $$
 
 <a id="fig-20-01"></a>
 ::: figure fig-20-01 対話型図解 20.1：軟化子の空間バンド幅 $\varepsilon$ とメリン像 $\widetilde{w_\varepsilon}(c+it)$ の急減衰双対（未実装）
-1. 対数空間側の軟化子幅 $\varepsilon$ をスライダーで動かし、鋭い階段関数 $\psi(x)$ の角が $C^\infty$ 級の滑らかな坂道 $\psi_\varepsilon(x)$ に丸められ、素数冪の跳びの位置で必ず中点値 $\psi_0(p^k)$ を通る様子を観察しよう。
-2. 同時に周波数側のメリン像 $\lvert\widetilde{w_\varepsilon}(1/2 + it)\rvert$ と「カットオフ周波数 $t \approx 1/\varepsilon$」を描画し、$\varepsilon$ を半分にすると滑らかな減衰帯域が $2$ 倍に広がる不確定性原理を実感しよう。
+1. 対数空間側の軟化子幅 $\varepsilon$ をスライダーで動かし、鋭い階段関数 $\psi(x)$ の角が $C^\infty$ 級の滑らかな坂道 $\psi_\varepsilon(x)$ に丸められる様子を観察しよう（有限の $\varepsilon > 0$ では付近の別の素数冪の跳びが窓に混入すると必ずしも中点値には一致しないが、$\varepsilon \to 0+$ の極限で各跳びの位置は必ず中点値 $\psi_0(p^k)$ へ収束する）。
+2. 同時に周波数側のメリン像 $\lvert\widetilde{w_\varepsilon}(1/2 + it)\rvert$ と周波数尺度の目安 $\lvert t\rvert \approx 1/\varepsilon$ を描画し、$\varepsilon$ を半分にすると減衰の周波数尺度が $2$ 倍に広がる不確定性原理を実感しよう。
 :::
 
 ---
@@ -607,10 +616,10 @@ $$
 <a id="sec-20-4"></a>
 ## §20.4 演習問題
 
-本章で学んだメリン変換・対称軟化子・平滑化ペロン表示の威力を、計算と証明を通じて体に染み込ませよう。解答は各問下の折りたたみ欄を参照せよ（[`ex20.md`](../exercises/ex20.md)）。
+本章で学んだメリン変換・対称軟化子・平滑化ペロン表示の威力を、計算と証明を通じて体に染み込ませよう。各問の詳細・ヒント・解答は、それぞれのリンク先の演習ページを参照せよ。
 
 1. **問題 20.1（計算・応用｜★★☆）**
-   カーエン＝メリン積分（<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (4)）を拡張して重み $(n/x)^k e^{-n/x}$ を含む平滑化素数和 $\sum_{n=2}^\infty \Lambda(n)e^{-n/x}$ を $\frac{1}{2\pi i}\int_{(c)}(-\frac{\zeta'}{\zeta}(s))\Gamma(s)x^s\,ds$ へ書き換え、線積分を左へ移動して $x - \sum_\rho \Gamma(\rho)x^\rho$ 型の展開を導け（<!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->）。
+   カーエン＝メリン積分（<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (4)）を拡張して重み $(n/x)^k e^{-n/x}$（$k \in \mathbb{Z}_{\ge 0}$）に対する平滑化素数和 $\sum_{n=2}^\infty \Lambda(n)(n/x)^k e^{-n/x}$ を $\frac{1}{2\pi i}\int_{(c)}(-\frac{\zeta'(s)}{\zeta(s)})\Gamma(s + k)x^s\,ds$ へ書き換え、とくに $k = 0$ の場合に線積分を $\operatorname{Re}(s) = -\frac{1}{2}$ へ移動して $x - \sum_\rho \Gamma(\rho)x^\rho - \log(2\pi) + O(x^{-1/2})$ 型の展開と漸近主項 $x$ を導け（<!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->）。
 2. **問題 20.2（計算｜★★☆）**
    チェザロ＝リース平均重み $r_k(y) := (1 - y)_+^{k - 1}$（$k \ge 1$）のメリン変換 $\widetilde{r_k}(s) = \frac{\Gamma(k)\Gamma(s)}{\Gamma(s + k)}$（ベータ関数表示）を計算し、$k$ が増えるにつれてペロン核が $s^{-k}$ の速さで減衰して絶対収束化する仕組みを確かめよ（<!--ex:mellin#exr-20-2|問題 20.2-->[問題 20.2](../exercises/ex20.md#exr-20-2)<!--/ex-->）。
 3. **問題 20.3（証明｜★★☆）**
@@ -626,11 +635,11 @@ $$
 
 **ヤルマル・メリン**（Robert Hjalmar Mellin）は1896年から1902年にかけて発表した一連の論文で、超幾何級数やガンマ関数の積によって表される特殊関数の漸近展開を統一的に扱うために、今日「メリン変換」と呼ばれる積分変換とその複素反転公式を体系化した（メリン自身は反転公式の積分核を対称に保つため $\int_{c-i\infty}^{c+i\infty}$ を系統的に用いた）。
 
-これとほぼ同時期の1894年、フランスの数学者**ウジェーヌ・カーエン**（Eugène Cahen）は学位論文において $e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（本節の「カーエン＝メリン積分」）を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時はまだ厳密な収束条件に不備が残っており、その後の1908年に**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->）や**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）・**マルセル・リース**（Marcel Riesz）らが厳密な解析理論へと鍛え上げた。
+これとほぼ同時期の1894年、フランスの数学者**ウジェーヌ・カーエン**（Eugène Cahen）は学位論文において $e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（本節の「カーエン＝メリン積分」）を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時はまだ厳密な収束条件に不備が残っており、その後1908年の**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->）の論文や、1915年の**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）と**マルセル・リース**（Marcel Riesz）の著書などを通じて厳密な解析理論へと鍛え上げられた。
 
 #### 2. 「平滑化」という現代数論の共通言語
 
 リーマンの1859年論文や1895年のフォン・マンゴルトの証明は、鋭く不連続な指示関数 $\mathbf{1}_{(0, 1]}$ のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える問題のほとんどすべてで、まず**滑らかなコンパクト台関数 $w \in C_c^\infty((0, \infty))$ や軟化子**を使って問題を「平滑化」してから解析し、最後にバンプ関数の幅を詰めて元の鋭い階段（あるいは片側不等式）へ戻す、という二段構えの戦術が標準となった（<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->でその帰着のカラクリを完全に証明する）。
 
-なお、このアイデア自体は純粋数学の内部から生まれただけでなく、1940年代に偏微分方程式論で**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）や**ソボレフ**（Sergei Sobolev）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解を滑らかな関数で近似するために創始した「フリードリヒス軟化子」とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->）では、まさにこの軟化子とテスト関数 $C_c^\infty$ を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
+なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->）では、まさにこの軟化子とテスト関数 $C_c^\infty$ を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
 :::
