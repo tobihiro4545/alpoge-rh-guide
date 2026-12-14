@@ -2,7 +2,7 @@
 
 <!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->の最後で、私たちは任意の打ち切り高さ$T \ge 2$に対してチェビシェフ階段$\psi_0(x)$を非自明零点の有限和と誤差項$O_x\!\left(\frac{(\log T)^2}{T}\right)$で表す**打ち切り明示公式**（<!--ref:perron-distributions#thm-22-3|第{n}章 定理 {n}.3-->[第22章 定理 22.3](./ch22-perron-formula-and-horizontal-contours.md#thm-22-3)<!--/ref-->）を完成させた。
 
-前章の打ち切り公式で$-\frac{\zeta'(0)}{\zeta(0)}$のまま置いていた原点留数の値は、すでに<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref-->からも$-\log(2\pi)$と判明している。本章ではまずその値を2通りの方法で改めて確認したうえで、極限$T \to \infty$をとる。すると誤差項$O_x\!\left(\frac{(\log T)^2}{T}\right)$が消滅し、ついに解析的整数論の記念碑的等式——**フォン・マンゴルトの明示公式**（von Mangoldt's explicit formula）——
+前章の打ち切り公式で$-\frac{\zeta'(0)}{\zeta(0)}$のまま置いていた原点留数の値は、すでに<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref-->からも$-\log(2\pi)$と判明している。本章ではまずその値を2通りの方法で改めて確認したうえで、極限$T \to \infty$をとる。すると誤差項$O_x\!\left(\frac{(\log T)^2}{T}\right)$が消滅し、ついに解析的整数論の記念碑的等式である**フォン・マンゴルトの明示公式**（von Mangoldt's explicit formula）
 
 $$
 \psi_0(x)
@@ -31,7 +31,7 @@ $$
 非対称形関数等式と$\zeta'(s)/\zeta(s)$の大域部分分数展開。
 :::
 
-明示公式の右辺に現れる2つの低次項——原点$s = 0$での留数$-\frac{\zeta'(0)}{\zeta(0)}$と自明零点の寄与$\sum_{k=1}^\infty \frac{x^{-2k}}{2k}$——をまず整理しよう。<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref-->の部分分数展開からも、また関数等式の直接微分からも、まったく同じ値が2通りの美しい計算で確認できる<!--mn:mn-23-1-->。
+明示公式の右辺に現れる2つの低次項（原点$s = 0$での留数$-\frac{\zeta'(0)}{\zeta(0)}$と自明零点の寄与$\sum_{k=1}^\infty \frac{x^{-2k}}{2k}$）をまず整理しよう。<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref-->の部分分数展開からも、また関数等式の直接微分からも、まったく同じ値が2通りの美しい計算で確認できる<!--mn:mn-23-1-->。
 
 ::: margin mn-23-1 | 原点の値$\zeta'(0)$とゼータ正規化 | 2通りの美しい計算で確認
 $\zeta(0) = -\frac{1}{2}$かつ$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi)$ですから、ただちに$\zeta'(0) = -\frac{1}{2}\log(2\pi)$も得られます。$\operatorname{Re}(s) > 1$における$\zeta'(s) = -\sum_{n=1}^\infty (\log n)n^{-s}$との形式的な対応から、符号を反転した$-\zeta'(0) = \frac{1}{2}\log(2\pi)$は「すべての正の整数の対数の和$\sum_{n=1}^\infty \log n$のゼータ正規化値」として数理物理学（カシミール効果や行列式正規化）にも登場する有名な定数です。
@@ -126,7 +126,7 @@ $$
 
 となる。$0 < 1 - x^{-2} < 1$ゆえ$-\frac{1}{2}\log(1 - x^{-2}) > 0$である。$\blacksquare$
 
-ここで各項の大きさと役割を整理しておこう。$x \ge 2$の範囲では自明零点の寄与$-\frac{1}{2}\log(1 - x^{-2})$は$0$と$\frac{1}{2}\log(4/3) \approx 0.144$の間に収まり、$x$が大きくなると$\frac{1}{2x^2} + O(x^{-4})$として急速に小さくなる（$x$の大きい領域では有界かつ微小な補正である）。同様に$-\log(2\pi) \approx -1.837877$も不変の小さな定数オフセットにすぎない。ところが$x \to 1+$に近づくにつれて自明零点項$-\frac{1}{2}\log(1 - x^{-2})$は対数的に$+\infty$へ駆け上がる——この特異性が明示公式の中でどのように相殺されているのかは<!--ex:explicit-formula#exr-23-1|問題 {n}.1-->[問題 23.1](../exercises/ex23.md#exr-23-1)<!--/ex-->で詳しく確かめることになる。
+ここで各項の大きさと役割を整理しておこう。$x \ge 2$の範囲では自明零点の寄与$-\frac{1}{2}\log(1 - x^{-2})$は$0$と$\frac{1}{2}\log(4/3) \approx 0.144$の間に収まり、$x$が大きくなると$\frac{1}{2x^2} + O(x^{-4})$として急速に小さくなる（$x$の大きい領域では有界かつ微小な補正である）。同様に$-\log(2\pi) \approx -1.837877$も不変の小さな定数オフセットにすぎない。ところが$x \to 1+$に近づくにつれて自明零点項$-\frac{1}{2}\log(1 - x^{-2})$は対数的に$+\infty$へ駆け上がる。この特異性が明示公式の中でどのように相殺されているのかは<!--ex:explicit-formula#exr-23-1|問題 {n}.1-->[問題 23.1](../exercises/ex23.md#exr-23-1)<!--/ex-->で詳しく確かめることになる。
 
 また、上の補題によって<!--ref:perron-distributions#thm-22-3|第{n}章 定理 {n}.3-->[第22章 定理 22.3](./ch22-perron-formula-and-horizontal-contours.md#thm-22-3)<!--/ref-->で$-\frac{\zeta'(0)}{\zeta(0)}$のまま置いていた原点留数が厳密に$-\log(2\pi)$として整理された。なお、台が$(0, \infty)$内のコンパクト集合に収まる滑らかな窓関数$w \in C_c^\infty((0, \infty))$を用いる平滑化明示公式（<!--ref:distributions-weil#thm-21-3|第{n}章 定理 {n}.3-->[第21章 定理 21.3](./ch21-distributions-and-weil-explicit-formula.md#thm-21-3)<!--/ref--> (1)）では、メリン変換$\widetilde{w}(s)$が整関数であり$-\frac{\zeta'(s)}{\zeta(s)}$も$s = 0$で正則（$\zeta(0) = -\frac{1}{2} \ne 0$）であるため、被積分関数に原点$s = 0$の極は生じない。これに対して本章では、不連続な階段を切り出すために核$\frac{1}{s}$を乗じているため、$s = 0$に1位の極が現れて原点留数$-\frac{\zeta'(0)}{\zeta(0)} = -\log(2\pi)$が寄与するという違いがある。
 
@@ -142,7 +142,7 @@ $$
 閉帯$0 \le \beta \le 1$、$\gamma \ne 0$、共役対称性、$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$、および単位閉区間内の零点総数$O(\log T)$。
 :::
 
-ついに、1895年に**ハンス・フォン・マンゴルト**（Hans von Mangoldt）が歴史上初めて完全に証明した明示公式を確立する瞬間がやってきた。この定理において特に注意してほしいのは、非自明零点にわたる無限和では**高さについて対称な極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$**を採用すること、そしてこの級数は絶対収束しないため**項を無条件に並べ替えることはできない**ことである。その「絶対収束しないこと」自体も、零点個数公式から厳密に証明しよう。
+ついに、1895年に**ハンス・フォン・マンゴルト**（Hans von Mangoldt）が証明した$\psi$の明示公式を確立する瞬間がやってきた。この定理において特に注意してほしいのは、非自明零点にわたる無限和では**高さについて対称な極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$**を採用すること、そしてこの級数は絶対収束しないため**項を無条件に並べ替えることはできない**ことである。その「絶対収束しないこと」自体も、零点個数公式から厳密に証明しよう。
 
 <a id="thm-23-1"></a>
 > **定理 23.1（フォン・マンゴルトの明示公式と条件収束性）**
@@ -163,7 +163,8 @@ $$
 >
 >    $$
 >    \begin{aligned}
->    &\sup_{x \in [a, b]} \left\lvert \psi(x) - \left(x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})\right)\right\rvert \\
+>    &\sup_{x \in [a, b]} \biggl\lvert \psi(x) - \biggl(x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} \\
+>    &\qquad\qquad - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})\biggr)\biggr\rvert \\
 >    &\quad = O_{a, b}\!\left(\frac{(\log T)^2}{T}\right) \xrightarrow{T \to \infty} 0
 >    \end{aligned}
 >    $$
@@ -182,7 +183,8 @@ $$
 
 $$
 \begin{aligned}
-&\left\lvert \psi_0(x) - \left(x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})\right)\right\rvert \\
+&\biggl\lvert \psi_0(x) - \biggl(x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} \\
+&\qquad - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})\biggr)\biggr\rvert \\
 &\quad \le C_x\,\frac{(\log T)^2}{T}
 \end{aligned}
 $$
@@ -194,38 +196,44 @@ $$
 逆に、素数冪$q = p^k$を含む任意の非退化区間$I \subset (1, \infty)$（開・半開・閉のいずれでもよく、$q$が端点であってもよい）を考える。各$T \ge 2$に対し部分和
 
 $$
+\begin{aligned}
 F_T(x)
-:= x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})
+&:= x - \sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho} \\
+&\quad - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})
+\end{aligned}
 $$
 
 は$(1, \infty)$上で連続である。もし$F_T$が$I$上で$\psi_0$に一様収束するならば、一様収束する連続関数列の極限は連続であるから（<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref-->）、制限$\psi_0|_I$は$I$上で連続でなければならない。ところが$I$は非退化区間ゆえ、$q$が$I$の左端でなければ$q$の左側が$I$に含まれて$\lim_{x \to q-,\, x \in I}\psi_0(x) = \psi(q-) = \psi_0(q) - \frac{1}{2}\log p \ne \psi_0(q)$となり、$q$が$I$の左端であれば右端ではないため$q$の右側が$I$に含まれて$\lim_{x \to q+,\, x \in I}\psi_0(x) = \psi(q+) = \psi_0(q) + \frac{1}{2}\log p \ne \psi_0(q)$となる。いずれの場合も$\psi_0|_I$は$x = q$で不連続となり矛盾する。よって$I$上では一様収束しない。
 
 **(3)** 任意の$x > 1$を固定する。非自明零点$\rho = \beta + i\gamma$はすべて閉帯$0 \le \beta \le 1$に属するため（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)；境界$\beta = 0, 1$上の無零点性は<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で示す）、$x^\beta \ge 1$が成り立つ。
 
-任意の整数$k \ge 2$に対し、半開区間$(2^{k - 1}, 2^k]$に含まれる非自明零点の重複度込み実個数を
+任意の整数$k \ge 2$に対し、半開区間$(2^{k - 1}, 2^k]$に含まれる非自明零点の重複度込み実個数を（相異なる零点の集合$Z_\xi$にわたって位数を加え、重複度を二重計数しないように）
 
 $$
 M_k := \sum_{\substack{\rho \in Z_\xi \\ 2^{k - 1} < \gamma \le 2^k}} \operatorname{ord}_\rho(\xi)
 $$
 
-とおく。<!--ref:zeros#def-16-1|第{n}章 定義 {n}.1-->[第16章 定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref--> (2)の中点規約では、高さ$t$上にある零点の重複度和を$m(t) := \sum_{\gamma = t}\operatorname{ord}_\rho(\xi)$とおくと$N(t+) - N(t) = \frac{1}{2}m(t)$であるから、
+とおく。<!--ref:zeros#def-16-1|第{n}章 定義 {n}.1-->[第16章 定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref--> (2)の中点規約では、高さ$t$上にある相異なる零点の重複度和を$m(t) := \sum_{\rho \in Z_\xi,\ \gamma = t}\operatorname{ord}_\rho(\xi)$とおくと$N(t+) - N(t) = \frac{1}{2}m(t)$であるから、
 
 $$
 \begin{aligned}
 M_k
 &= N(2^k+) - N(2^{k - 1}+) \\
-&= \bigl(N(2^k) - N(2^{k - 1})\bigr) + \frac{1}{2}m(2^k) - \frac{1}{2}m(2^{k - 1})
+&= \bigl(N(2^k) - N(2^{k - 1})\bigr) \\
+&\quad + \frac{1}{2}m(2^k) - \frac{1}{2}m(2^{k - 1})
 \end{aligned}
 $$
 
-が成り立つ。ここで<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (3)（両端を含む単位閉区間内の零点個数上界）より$0 \le m(2^k) \le \sum_{2^k \le \gamma \le 2^k + 1}\operatorname{ord}_\rho(\xi) = O(\log 2^k) = O(k)$、同様に$m(2^{k - 1}) = O(k)$であるから、両端の補正は$O(k)$に収まる。さらに同定理(2)（リーマン＝フォン・マンゴルトの公式）の$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$を合わせると、十分大きいすべての整数$k \ge k_0$に対して
+が成り立つ。ここで<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (3)（両端を含む単位閉区間内の零点個数上界）より$0 \le m(2^k) \le \sum_{\rho \in Z_\xi,\ 2^k \le \gamma \le 2^k + 1}\operatorname{ord}_\rho(\xi) = O(\log 2^k) = O(k)$、同様に$m(2^{k - 1}) = O(k)$であるから、両端の補正は$O(k)$に収まる。さらに同定理(2)（リーマン＝フォン・マンゴルトの公式）の$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$を合わせると、十分大きいすべての整数$k \ge k_0$に対して
 
 $$
 \begin{aligned}
 M_k
 &= N(2^k) - N(2^{k - 1}) + O(k) \\
-&= \frac{2^k}{2\pi}\log\frac{2^k}{2\pi e} - \frac{2^{k - 1}}{2\pi}\log\frac{2^{k - 1}}{2\pi e} + O(k) \\
-&= \frac{2^{k - 1}}{2\pi}\log\frac{2^k}{2\pi e} + \frac{2^{k - 1}\log 2}{2\pi} + O(k) \\
+&= \frac{2^k}{2\pi}\log\frac{2^k}{2\pi e} \\
+&\quad - \frac{2^{k - 1}}{2\pi}\log\frac{2^{k - 1}}{2\pi e} + O(k) \\
+&= \frac{2^{k - 1}}{2\pi}\log\frac{2^k}{2\pi e} \\
+&\quad + \frac{2^{k - 1}\log 2}{2\pi} + O(k) \\
 &\ge c_1\,k\,2^{k - 1}
 \end{aligned}
 $$
@@ -237,8 +245,8 @@ $$
 \sum_{2^{k - 1} < \gamma \le 2^k} \left\lvert\frac{x^\rho}{\rho}\right\rvert
 &\ge \sum_{2^{k - 1} < \gamma \le 2^k} \frac{1}{2^{k + 1}} \\
 &= \frac{M_k}{2^{k + 1}} \\
-&\ge \frac{c_1\,k\,2^{k - 1}}{2^{k + 1}}
-= \frac{c_1}{4}\,k
+&\ge \frac{c_1\,k\,2^{k - 1}}{2^{k + 1}} \\
+&= \frac{c_1}{4}\,k
 \end{aligned}
 $$
 
@@ -306,7 +314,7 @@ $(0, 1)$上で$\zeta(s) < 0$。
 >    = -\frac{2 e^{(\beta - 1/2)u}}{\sqrt{\beta^2 + \gamma^2}} \sin\!\left(\gamma u + \arctan\!\left(\frac{\beta}{\gamma}\right)\right)
 >    $$
 >
->    において、リーマン予想（すべての$\rho$で$\beta = \frac{1}{2}$）は、すべての単一波の振幅が定数$\frac{2}{\lvert\rho\rvert}$に揃い、$\beta > \frac{1}{2}$によって指数増大する単一波が1つも現れないことに対応する。
+>    において、リーマン予想（すべての$\rho$で$\beta = \frac{1}{2}$）は、すべての単一波の振幅がそれぞれ$u$に依存しない定数$\frac{2}{\lvert\rho\rvert}$（各対ごとに異なる一定値）に保たれ、$\beta > \frac{1}{2}$によって指数増大する単一波が1つも現れないことに対応する。
 
 **証明.** **(1)** 非自明零点$\rho = \beta + i\gamma$は<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2), (3)より$0 \le \beta \le 1$かつ$\gamma \ne 0$を満たし、共役対称性$\zeta(\overline{s}) = \overline{\zeta(s)}$より$\rho$（$\gamma > 0$）が重複度$m_\rho$の零点であれば$\overline{\rho} = \beta - i\gamma$も同じ重複度$m_\rho$の零点となる。
 
@@ -315,7 +323,8 @@ $(0, 1)$上で$\zeta(s) < 0$。
 $$
 \begin{aligned}
 W_\rho(x)
-&= -2\operatorname{Re}\!\left(\frac{x^\beta(\beta - i\gamma)\bigl(\cos(\gamma\log x) + i\sin(\gamma\log x)\bigr)}{\beta^2 + \gamma^2}\right) \\
+&= -\frac{2 x^\beta}{\beta^2 + \gamma^2}\operatorname{Re}\Bigl((\beta - i\gamma) \\
+&\qquad \times \bigl(\cos(\gamma\log x) + i\sin(\gamma\log x)\bigr)\Bigr) \\
 &= -\frac{2 x^\beta}{\beta^2 + \gamma^2}\Bigl(\beta\cos(\gamma\log x) + \gamma\sin(\gamma\log x)\Bigr).
 \end{aligned}
 $$
@@ -345,9 +354,9 @@ $$
 :::
 
 <a id="fig-23-01"></a>
-::: figure fig-23-01 対話型図解 23.1：非自明零点の波形重ね合わせと$(\beta, \gamma)$のスペクトル解剖（未実装）
-1. ゼータの非自明零点$\gamma_1, \dots, \gamma_K$（最大$K = 50$対）を1組ずつ重ね合わせてゆき、正弦波$W_{\rho_k}(x)$の和が$x - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2}) + \sum_{k=1}^K W_{\rho_k}(x)$として次第に本物のチェビシェフ階段$\psi_0(x)$の垂直な跳びを刻み出す様子を観察しよう。
-2. さらに「仮想零点対$\rho_* = \beta_* + i\gamma_*,\ \overline{\rho_*}$の追加（あるいは第1零点対の実部$\beta_1$を$0.5$から$0.75$へずらす）」スライダーを操作し、$\beta_* > 1/2$の単一波形$W_{\rho_*}(x)$が生む包絡線$x^{\beta_*}$の増大を観察しよう（これは1組の共役対だけを動かす教育用の簡易模型であり、実際の$\zeta(s)$の臨界線外零点が従う4つ組対称性$\{\rho_*, 1 - \rho_*, \overline{\rho_*}, 1 - \overline{\rho_*}\}$とは異なる点に注意）。
+::: figure fig-23-01 対話型図解 23.1：非自明零点の波形重ね合わせと$(\beta, \gamma)$のスペクトル解剖
+1. ゼータの最初の50対の非自明零点$\gamma_1, \dots, \gamma_K$（$K = 0, \dots, 50$対、数値出典は[`[LMFDB]`](../references/bibliography.md#bib-lmfdb-zeta)）を重ね合わせ、有限部分和$\psi_K(x) = x - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2}) + \sum_{k=1}^K W_{\rho_k}(x)$を、短区間$x \in [2, 35]$（線形軸）および長区間$x \in [2, 1000]$（対数軸）で真のチェビシェフ階段$\psi_0(x)$や正規化誤差$(\psi_0(x) - x)/\sqrt{x}$と比較しよう。$K$を増やすにつれて素数冪の位置に急峻な立ち上がりと段差の輪郭が浮かび上がる様子、および対数等間隔標本（1001点／1801点）上の離散RMS・最大誤差の推移を観察できる（ただし有限個の連続波の和は常に連続関数であり、正確な中点値や垂直の跳びを再現するわけではない）。
+2. さらに仮想零点対$\rho_* = \beta_* + i\gamma_*,\ \overline{\rho_*}$を1対だけ追加するトグルとスライダー（$\beta_* \in [0.50, 0.90],\ \gamma_* \in [5, 50]$）を操作し、$\beta_* > \frac{1}{2}$の単一波形$W_{\rho_*}(x)$が生む包絡線$\pm\frac{2 x^{\beta_*}}{\lvert\rho_*\rvert}$（正規化時は$\pm\frac{2 x^{\beta_* - 1/2}}{\lvert\rho_*\rvert}$）の増大と、$\gamma_*$による角周波数の変化を観察しよう（既存の$K$対に単一対を追加する教育用の簡易模型であり、実際の$\zeta(s)$の臨界線外零点が従う4つ組対称性$\{\rho_*, 1 - \rho_*, \overline{\rho_*}, 1 - \overline{\rho_*}\}$とは異なる点、また数値実験は厳密な証明に代わらない点に注意）。
 :::
 
 ---
@@ -360,7 +369,17 @@ $$
 1. **問題 23.1（計算・証明｜★★☆）**
    $0 < x \le 1$において打ち切りペロン積分が$0$へ収束することを示し、対称和$S_T(x) := \sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$が$0 < x < 1$では対称性$\rho \mapsto 1 - \rho$を通じた$y = 1/x$との双対関係から、$x = 1$では共役ペア和の絶対収束から極限を持つことを証明せよ。さらに有限長方形の留数計算により$\operatorname{Re}(s) = -\frac{1}{2}$上の線積分との関係を導き、任意の$\delta > 0$に対して区間$(1, 1 + \delta)$上で$S_T(x)$が一様収束しないことを確かめよ（<!--ex:explicit-formula#exr-23-1|問題 {n}.1-->[問題 23.1](../exercises/ex23.md#exr-23-1)<!--/ex-->）。
 2. **問題 23.2（証明｜★★☆）**
-   階段$\psi(x)$を1回積分した関数$\psi_1(x) := \int_0^x \psi(t)\,dt$に対して、<!--ex:perron-distributions#exr-22-1|第{n}章 問題 {n}.1-->[第22章 問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->の結果から絶対収束明示公式$\psi_1(x) = \frac{x^2}{2} - \sum_\rho \frac{x^{\rho + 1}}{\rho(\rho + 1)} - x\log(2\pi) + \frac{\zeta'(-1)}{\zeta(-1)} - \sum_{k=1}^\infty \frac{x^{1 - 2k}}{2k(2k - 1)}$を導き、$\lvert\rho + 1\rvert \ge \lvert\rho\rvert$を通じて零点和が絶対収束することを確かめよ（<!--ex:explicit-formula#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->）。
+   階段$\psi(x)$を1回積分した関数$\psi_1(x) := \int_0^x \psi(t)\,dt$に対して、<!--ex:perron-distributions#exr-22-1|第{n}章 問題 {n}.1-->[第22章 問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->の結果から絶対収束明示公式
+
+   $$
+   \begin{aligned}
+   \psi_1(x)
+   &= \frac{x^2}{2} - \sum_{\rho} \frac{x^{\rho + 1}}{\rho(\rho + 1)} - x\log(2\pi) \\
+   &\quad + \frac{\zeta'(-1)}{\zeta(-1)} - \sum_{k = 1}^{\infty} \frac{x^{1 - 2k}}{2k(2k - 1)}
+   \end{aligned}
+   $$
+
+   を導き、$\lvert\rho + 1\rvert \ge \lvert\rho\rvert$を通じて零点和が絶対収束することを確かめよ（<!--ex:explicit-formula#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->）。
 3. **問題 23.3（計算｜★★☆）**
    <!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref--> (3)の部分分数展開と$s = 1$近傍の正規収束を用いて、すべての非自明零点にわたる和$\sum_\rho \frac{1}{\rho(1 - \rho)} = 2 + \gamma_{\mathrm{E}} - \log(4\pi)$および$\frac{\xi'(1)}{\xi(1)} = -B$を厳密に計算せよ（<!--ex:explicit-formula#exr-23-3|問題 {n}.3-->[問題 23.3](../exercises/ex23.md#exr-23-3)<!--/ex-->）。
 4. **問題 23.4（評価・応用｜★★★）**
@@ -374,7 +393,7 @@ $$
 
 1859年のリーマンの原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)；次章<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->で詳しく読む）には、素数冪$p^k$に重み$\frac{1}{k}$を付けた計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$を非自明零点に由来する項で表す明示公式が提示されていた。しかし原論文の記述はきわめて簡潔であり、$\xi(s)$の無限積表示や零点にわたる無限和の収束、対数積分項の扱いなど、完全な正当化は後の世代の課題として残された（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
 
-この課題に初めて厳密な証明を与えたのが、ドイツの数学者**ハンス・フォン・マンゴルト**（Hans von Mangoldt）の1895年の論文 *Zu Riemanns Abhandlung "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*（*Journal für die reine und angewandte Mathematik* 第114巻；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)参照）である。
+このうち明示公式の厳密化に決定的な突破口を開き、1895年に$\psi$の明示公式を証明したのが、ドイツの数学者ハンス・フォン・マンゴルトの論文 *Zu Riemanns Abhandlung "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*（*Journal für die reine und angewandte Mathematik* 第114巻；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)参照）である。
 
 #### 2. 主役を$\Pi_0(x)$から$\psi_0(x)$へ移した着眼
 
