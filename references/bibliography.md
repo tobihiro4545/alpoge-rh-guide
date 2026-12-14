@@ -170,6 +170,10 @@
    - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
 9. <a id="bib-han96"></a>**`[Han96]`** **Søren Have Hansen**, *Rational Points on Curves over Finite Fields*, 1996, Thm. 2.4（https://gkorpal.github.io/files/hansen_curves-over-finite-fields.pdf#page=16 ）.
    - 第28章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
+10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ）.
+    - 第27章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
+11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://www-math.mit.edu/~poonen/papers/curves.pdf ）.
+    - 第28章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
 
 ---
 

@@ -867,8 +867,8 @@ export function QuotientRingTableFigure() {
         </>,
         <>
           <MathInline tex="\mathbb{F}_2: T^2+T+1" /> 対 <MathInline tex="T^2+1=(T+1)^2" /> で{' '}
-          <MathInline tex="g=T" /> と <MathInline tex="g=T+1" /> を切り替え、重根型の可約法では <MathInline tex="T" /> は単元のまま{' '}
-          <MathInline tex="T+1" /> が二乗が零になる非零元（冪零元）になる様子を観察しましょう。
+          <MathInline tex="g=T" /> と <MathInline tex="g=T+1" /> を切り替え、重根型の可約法では <MathInline tex="T" /> に逆元があるのに、非零元{' '}
+          <MathInline tex="T+1" /> は二乗すると零になることを確かめましょう。
         </>
       ]}
       disclaimer="注記：本図解は小規模な有限体・多項式剰余環に対する厳密計算の結果を可視化した直感補助であり、既約多項式による商環が体であることや一般の代数的証明の代わりにはなりません。"

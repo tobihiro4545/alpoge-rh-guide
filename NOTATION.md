@@ -220,6 +220,16 @@
 | $\operatorname{ev}_\gamma$ | 代入準同型写像$f(T) \mapsto f(\gamma)$ | `\operatorname{ev}`を用いる。核$\ker(\operatorname{ev}_\gamma)$から最小多項式を定める際に使用 |
 | $\operatorname{ord}_{F^\times}(x)$ | 有限体$F$の乗法群$F^\times$における元$x$の位数（$x^m = 1$となる最小の正の整数$m$） | 有理型関数$f$の点$a$における位数$\operatorname{ord}_a(f)$（§2）と区別するため群$F^\times$を添字に付す（文脈が明らかな場合は$\operatorname{ord}(x)$と略記） |
 | $N_{F^\times}(d)$ | 乗法群$F^\times$における位数$d$の元の個数$\#\{x \in F^\times : \operatorname{ord}_{F^\times}(x) = d\}$ | 零点計数関数$N(T)$や有理点個数$N_n$と添字$F^\times$で区別する |
+| $\varphi_p, \mathrm{Frob}_q$ | 標数$p$の体における$p$乗写像$\varphi_p(x) := x^p$とその$r$回反復（$q = p^r$）である$q$乗写像（フロベニウス写像）$\mathrm{Frob}_q(x) := x^q = \varphi_p^r(x)$ | オイラーのトーシェント関数$\varphi(n)$（§4）とは添字$p$で区別する |
+| $\operatorname{Fix}_E(\sigma^m)$ | 拡大体$E$上の自己同型$\sigma$の$m$回反復による固定体$\{x \in E : \sigma^m(x) = x\}$ | 主に$\sigma = \mathrm{Frob}_q$に適用する |
+| $\mathcal{O}_q(\alpha), d(\alpha)$ | $\alpha$の$\mathrm{Frob}_q$軌道$\mathcal{O}_q(\alpha) := \{\alpha, \alpha^q, \alpha^{q^2}, \dots\}$および軌道長$d(\alpha) := \#\mathcal{O}_q(\alpha)$ | 漸近記号$O(\cdot)$（§3）・約数個数関数$d(n)$（§4）とは添字・引数で区別する |
+| $\mathcal{M}_q, \mathcal{I}_q, I_q(d)$ | $\mathbb{F}_q[T]$のモニック多項式全体$\mathcal{M}_q$、モニック既約多項式全体$\mathcal{I}_q$、それぞれの次数$d$の部分集合$\mathcal{M}_q(d), \mathcal{I}_q(d)$、および既約個数$I_q(d) := \#\mathcal{I}_q(d)$ | 花文字$\mathcal{M}_q(d), \mathcal{I}_q(d)$は集合、通常文字$I_q(d)$は個数として区別する |
+| $\mathrm{N}(f)$ | 非零多項式$f \in \mathbb{F}_q[T] \setminus \{0\}$のノルム$q^{\deg f} = \#(\mathbb{F}_q[T]/(f))$ | イデアルノルム$\mathrm{N}\mathfrak{a}$の多項式版。零点計数関数$N(T)$（§5）とは引数で区別する |
+| $\Lambda_q(f)$ | $\mathbb{F}_q[T]$のフォン・マンゴルト関数（$f = P^k\ (P \in \mathcal{I}_q,\ k \ge 1)$のとき$\deg P$、それ以外の$f \in \mathcal{M}_q$では$0$） | 整数版$\Lambda(n)$（§4）の多項式版 |
+| $\psi_q(n)$ | 次数ちょうど$n$のモニック多項式にわたる和$\sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f)$（$n \in \mathbb{N}$） | 累積和の整数版$\psi(x)$とは異なり次数$n$のみの和（$\psi_q(n) = \sum_{d \mid n} d\,I_q(d) = q^n$） |
+| $Z_{\mathbb{F}_q[T]}(u), \zeta_{\mathbb{F}_q[T]}(s)$ | 多項式環$\mathbb{F}_q[T]$のゼータ関数$Z_{\mathbb{F}_q[T]}(u) := \sum_{f \in \mathcal{M}_q} u^{\deg f} = \frac{1}{1 - qu}$（$\lvert u\rvert < q^{-1}$）および$\zeta_{\mathbb{F}_q[T]}(s) := \sum_{f \in \mathcal{M}_q} \mathrm{N}(f)^{-s} = Z_{\mathbb{F}_q[T]}(q^{-s})$（$\operatorname{Re}(s) > 1$） | それぞれ有理関数・全平面上の有理型関数へ接続される |
+| $Z_{\mathbb{P}^1}(u), \widehat{\zeta}_{\mathbb{F}_q(T)}(s), \xi_{\mathbb{F}_q(T)}(s)$ | 無限遠点の局所因子$(1 - u)^{-1}$（$u = q^{-s}$で$(1 - q^{-s})^{-1}$）を含めたゼータ関数$Z_{\mathbb{P}^1}(u) := (1 - u)^{-1}Z_{\mathbb{F}_q[T]}(u)$、$\widehat{\zeta}_{\mathbb{F}_q(T)}(s) := (1 - q^{-s})^{-1}\zeta_{\mathbb{F}_q[T]}(s) = Z_{\mathbb{P}^1}(q^{-s})$、および完備化$\xi_{\mathbb{F}_q(T)}(s) := q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$ | $\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$を満たす。フーリエ変換$\widehat{f}$とは文脈で区別する |
+| $\nu_P(R), \nu_\infty(R)$ | 非零有理関数$R = f/g \in \mathbb{F}_q(T)^\times$（$f, g \in \mathbb{F}_q[T] \setminus \{0\}$）に対する有限素点$P \in \mathcal{I}_q$の付値$\nu_P(R) := \nu_P(f) - \nu_P(g)$および無限遠付値$\nu_\infty(R) := \deg g - \deg f$ | 上記$\nu_P(f)$を有理関数体へ拡張した定義 |
 | $K, \mathcal{O}_K$ | 代数体およびその整数環 | |
 | $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
 | $\mathrm{N}\mathfrak{a}$ | イデアル$\mathfrak{a}$の絶対ノルム $\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}` を使用 |
