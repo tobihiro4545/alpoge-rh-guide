@@ -1002,7 +1002,7 @@ export function FrobeniusFigure() {
   // 次数内訳の帯グラフ幾何
   const bandGeom = useMemo(() => {
     const W = 440;
-    const H = 62;
+    const H = 72;
     const padL = 14;
     const padR = 14;
     const barW = W - padL - padR;
@@ -1678,7 +1678,7 @@ export function FrobeniusFigure() {
 
               <text
                 x={bandGeom.W * 0.5}
-                y={bandGeom.H - 2}
+                y={bandGeom.H - 7}
                 textAnchor="middle"
                 fontSize={10}
                 fill="var(--text-sub)"
