@@ -248,6 +248,132 @@
   user-select: none;
 }
 
+/* 最小多項式・共役根展開・個数恒等式の折返し表示 */
+.frob-poly-val {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  row-gap: 2px;
+  column-gap: 0;
+}
+
+.frob-poly-val > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container p3-root (max-width: 440px) {
+  .frob-poly-val {
+    justify-content: flex-start;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 480px) {
+    .frob-poly-val {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.frob-root-expand {
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-expand-label {
+  margin-bottom: 2px;
+}
+
+.frob-root-expand-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0.35em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-product > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-minpoly {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0.35em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-eq-op {
+  flex-shrink: 0;
+  line-height: 1.45;
+}
+
+.frob-poly-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 2px;
+  column-gap: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-poly-terms > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .frob-factor-eq {
   display: flex;
   flex-wrap: wrap;
@@ -267,9 +393,19 @@
 
 .frob-factor-term {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  row-gap: 1px;
+  column-gap: 0;
   padding: 0 3px;
   border-radius: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-factor-term > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .frob-factor-term.is-active {

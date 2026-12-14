@@ -324,7 +324,7 @@ function formatMinPoly(
   spec: FieldModelSpec,
   omegaId: number | null,
   omegaPlus1Id: number | null
-): { tex: string; factorTex: string; text: string } {
+): { tex: string; factorTex: string; text: string; termTexs: string[] } {
   const texTerms: string[] = [];
   const textTerms: string[] = [];
   for (let deg = coeffIds.length - 1; deg >= 0; deg -= 1) {
@@ -368,7 +368,8 @@ function formatMinPoly(
   const tex = texTerms.length === 0 ? '0' : texTerms.join(' + ');
   const text = textTerms.length === 0 ? '0' : textTerms.join(' + ');
   const factorTex = texTerms.length >= 2 ? `(${tex})` : tex;
-  return { tex, factorTex, text };
+  const termTexs = texTerms.length === 0 ? ['0'] : texTerms;
+  return { tex, factorTex, text, termTexs };
 }
 
 interface FieldElementInfo {
@@ -394,7 +395,9 @@ interface OrbitInfo {
   readonly minPolyTex: string;
   readonly minPolyFactorTex: string;
   readonly minPolyText: string;
+  readonly minPolyTermTexs: readonly string[];
   readonly rootProductTex: string;
+  readonly rootFactorTexs: readonly string[];
 }
 
 interface DegreeStat {
@@ -630,7 +633,9 @@ function buildFrobeniusModelData(spec: FieldModelSpec): FrobeniusModelData {
       minPolyTex: fmt.tex,
       minPolyFactorTex: fmt.factorTex,
       minPolyText: fmt.text,
-      rootProductTex: rootFactors.join('')
+      minPolyTermTexs: fmt.termTexs,
+      rootProductTex: rootFactors.join(''),
+      rootFactorTexs: rootFactors
     };
   });
 
@@ -1014,14 +1019,18 @@ export function FrobeniusFigure() {
     return { W, H, padL, barW, barY, barH, segments };
   }, [data.degreeStats, spec.size]);
 
-  const sumFormulaTex = useMemo(() => {
-    const symbolic = data.degreeStats
-      .map((st) => `${st.d}\\cdot I_{${spec.q}}(${st.d})`)
-      .join(' + ');
-    const numeric = data.degreeStats
-      .map((st) => `${st.d}\\cdot ${st.orbitCount}`)
-      .join(' + ');
-    return `${spec.q}^{${spec.n}} = ${symbolic} = ${numeric} = ${data.totalElemsFromSum}`;
+  const sumFormula = useMemo(() => {
+    const lhsTex = `${spec.q}^{${spec.n}}`;
+    const symbolicTerms = data.degreeStats.map((st, idx) =>
+      idx === 0
+        ? `${st.d}\\cdot I_{${spec.q}}(${st.d})`
+        : `{}+ ${st.d}\\cdot I_{${spec.q}}(${st.d})`
+    );
+    const numericTerms = data.degreeStats.map((st, idx) =>
+      idx === 0 ? `${st.d}\\cdot ${st.orbitCount}` : `{}+ ${st.d}\\cdot ${st.orbitCount}`
+    );
+    const totalTex = String(data.totalElemsFromSum);
+    return { lhsTex, symbolicTerms, numericTerms, totalTex };
   }, [data.degreeStats, data.totalElemsFromSum, spec.q, spec.n]);
 
   return (
@@ -1991,12 +2000,37 @@ export function FrobeniusFigure() {
               <dt className="p3-readout-key">
                 最小多項式（<MathInline tex={`\\mathbb{F}_{${spec.q}}[X]`} /> 上）
               </dt>
-              <dd className="p3-readout-val is-secondary">
-                <MathInline tex={`m_x(X) = ${selectedOrbit.minPolyTex}`} />
+              <dd className="p3-readout-val is-secondary frob-poly-val">
+                <MathInline tex="m_x(X)" />
+                {selectedOrbit.minPolyTermTexs.map((termTex, idx) => (
+                  <MathInline
+                    key={`mval-${idx}`}
+                    tex={idx === 0 ? `{}= ${termTex}` : `{}+ ${termTex}`}
+                  />
+                ))}
               </dd>
-              <dd className="p3-readout-sub">
-                軌道上の共役根展開：
-                <MathInline tex={`${selectedOrbit.rootProductTex} = ${selectedOrbit.minPolyTex}`} />
+              <dd className="p3-readout-sub frob-root-expand">
+                <div className="frob-root-expand-label">軌道上の共役根展開：</div>
+                <div className="frob-root-expand-body">
+                  <div className="frob-root-product">
+                    {selectedOrbit.rootFactorTexs.map((factorTex, idx) => (
+                      <MathInline key={`rf-${idx}`} tex={factorTex} />
+                    ))}
+                  </div>
+                  <div className="frob-root-minpoly">
+                    <span className="frob-eq-op">
+                      <MathInline tex="=" />
+                    </span>
+                    <div className="frob-poly-terms">
+                      {selectedOrbit.minPolyTermTexs.map((termTex, idx) => (
+                        <MathInline
+                          key={`mp-${idx}`}
+                          tex={idx === 0 ? termTex : `{}+ ${termTex}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </dd>
             </div>
 
@@ -2024,20 +2058,66 @@ export function FrobeniusFigure() {
             <span>全因子の和と <MathInline tex={`X^{${spec.size}} - X`} /> の既約因子分解</span>
           </div>
           <div className="p3-insight-box" style={{ marginTop: 0 }}>
-            <div>
-              <strong>個数恒等式：</strong>
-              <MathInline tex={sumFormulaTex} />
+            <div className="frob-sum-identity">
+              <div className="frob-sum-head">
+                <strong>個数恒等式：</strong>
+                <MathInline tex={sumFormula.lhsTex} />
+              </div>
+              <div className="frob-sum-steps" aria-label="個数恒等式の展開">
+                <div className="frob-sum-step">
+                  <span className="frob-eq-op">
+                    <MathInline tex="=" />
+                  </span>
+                  <div className="frob-poly-terms">
+                    {sumFormula.symbolicTerms.map((termTex, idx) => (
+                      <MathInline key={`sym-${idx}`} tex={termTex} />
+                    ))}
+                  </div>
+                </div>
+                <div className="frob-sum-step">
+                  <span className="frob-eq-op">
+                    <MathInline tex="=" />
+                  </span>
+                  <div className="frob-poly-terms">
+                    {sumFormula.numericTerms.map((termTex, idx) => (
+                      <MathInline key={`num-${idx}`} tex={termTex} />
+                    ))}
+                  </div>
+                </div>
+                <div className="frob-sum-step">
+                  <span className="frob-eq-op">
+                    <MathInline tex="=" />
+                  </span>
+                  <div className="frob-poly-terms">
+                    <MathInline tex={sumFormula.totalTex} />
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="frob-factor-eq" aria-label={`Xの${spec.size}乗引くXの既約因子分解`}>
               <MathInline tex={`X^{${spec.size}} - X =`} />
               {data.orbits.map((orbit) => {
                 const isActive = orbit.index === selectedOrbit.index;
+                const terms = orbit.minPolyTermTexs;
                 return (
                   <span
                     key={`feq-${orbit.index}`}
                     className={`frob-factor-term${isActive ? ' is-active' : ''}`}
                   >
-                    <MathInline tex={orbit.minPolyFactorTex} />
+                    {terms.length >= 2 ? (
+                      terms.map((termTex, idx) => {
+                        const isFirst = idx === 0;
+                        const isLast = idx === terms.length - 1;
+                        const segTex = isFirst
+                          ? `(${termTex}`
+                          : isLast
+                            ? `{}+ ${termTex})`
+                            : `{}+ ${termTex}`;
+                        return <MathInline key={`ft-${idx}`} tex={segTex} />;
+                      })
+                    ) : (
+                      <MathInline tex={orbit.minPolyFactorTex} />
+                    )}
                   </span>
                 );
               })}
