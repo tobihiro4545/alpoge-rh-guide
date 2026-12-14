@@ -135,6 +135,8 @@
 | 臨界帯・臨界線 | 臨界帯：$0 < \sigma < 1$、臨界線：$\sigma = \frac{1}{2}$ | |
 | 自明零点 | $\zeta(-2k) = 0\ (k\in\mathbb{N})$ | |
 | $B_n$ | ベルヌーイ数（$\frac{z}{e^z-1}=\sum_{n=0}^\infty \frac{B_n}{n!}z^n$） | $B_1=-\frac{1}{2}$ の規約。これにより $\zeta(-n) = (-1)^n \frac{B_{n+1}}{n+1}\ (n\ge 0)$ |
+| $\mathcal{H}_r$ | 半径$r \in (0, 2\pi)$のハンケル路（正の実軸の上岸$\infty \to r$、原点周りの正向き円周、下岸$r \to \infty$） | <!--ch:continuation-->[第11章](./chapters/ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の解析接続・関数等式で使用 |
+| $H(s)$ | ハンケル積分$-\frac{1}{2\pi i}\int_{\mathcal{H}_r}\frac{(-z)^{s-1}}{e^z - 1}\,dz$（打ち切り版は$H_R(s)$） | <!--ch:continuation-->[第11章](./chapters/ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->内限定。調和数$H_N$・ヘビサイド関数$H(x)$とは引数・文脈で区別する |
 | $\Lambda_{\mathrm{dBN}}$ | ド・ブランジュ＝ニューマン定数 | フォン・マンゴルト関数 $\Lambda(n)$ と区別 |
 
 ---

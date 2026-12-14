@@ -13,7 +13,7 @@ $$
 $$
 が**ガンマ関数**（gamma function）である。この積分は以前の<!--ex:identity-continuation#exr-7-3|問題 {n}.3-->[問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex-->でも一度登場したが、本章では右半平面での性質を含め基礎から改めて本格的に扱う。自然数$n \in \mathbb{N}$に対し、$a = n$とおけば$\int_0^\infty e^{-nu} u^{s-1}\,du = \Gamma(s)n^{-s}$となって$n^{-s}$の前に因子$\Gamma(s)$が付く。一方、$s$を$s/2$に替えて$a = \pi n^2$とおけば$\int_0^\infty e^{-\pi n^2 u} u^{s/2 - 1}\,du = \pi^{-s/2}\Gamma(s/2)\,n^{-s}$となり、$n^{-s}$の前に因子$\pi^{-s/2}\Gamma(s/2)$が現れる。また$s = 1, 2, 3$を計算すると$\Gamma(1) = 1$、部分積分で$\Gamma(2) = 1$、$\Gamma(3) = 2\Gamma(2) = 2$となり、$n \in \mathbb{N}$に対する階乗$(n - 1)!$を滑らかに補間する関数が現れる。
 
-本章の副題にある「無限素数を担う関数」の意味も確認しておこう。<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (2)のオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は、$\operatorname{Re}(s) > 1$ですべての素数$p = 2, 3, 5, \dots$にわたる無限積である。数論では普通の素数$p$に対応する尺度を有限素点と呼ぶが、「有限」は個数が有限という意味ではなく、普通の素数に対応する有限素点は無限個ある。一方、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->で現れる$\pi^{-s/2}\Gamma(s/2)$は、実数の絶対値に対応する実素点（無限素点）の因子であり、オイラー積の中に混ぜるのではなく$\zeta(s)$の横に別に添えることで初めて$s \leftrightarrow 1 - s$の対称性が現れる<!--mn:mn-10-1-->。
+本章の副題にある「無限素数を担う関数」の意味も確認しておこう。<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (2)のオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は、$\operatorname{Re}(s) > 1$ですべての素数$p = 2, 3, 5, \dots$にわたる無限積である。数論では普通の素数$p$に対応する尺度を有限素点と呼ぶが、「有限」は個数が有限という意味ではなく、普通の素数に対応する有限素点は無限個ある。一方、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->で現れる$\pi^{-s/2}\Gamma(s/2)$は、実数の絶対値に対応する実素点（無限素点）の因子であり、オイラー積の中に混ぜるのではなく$\zeta(s)$の横に別に添えることで初めて$s \leftrightarrow 1 - s$の対称性が現れる<!--mn:mn-10-1-->。
 
 ::: margin mn-10-1 | 「無限素数」という見方の位置づけ | 実数の絶対値に対応する実素点（無限素点）の因子
 数論では、有理数体$\mathbb{Q}$の絶対値として各素数$p$の$p$進絶対値（有限素点、無限個ある）と実数の通常絶対値（実素点・無限素点）を並べ、後者を比喩的に「無限素数」と呼ぶことがあります。$\zeta(s)$のオイラー積はすべての有限素点にわたる無限積であり、$\pi^{-s/2}\Gamma(s/2)$は実素点側の因子として別に添えます。
@@ -212,7 +212,7 @@ $$
   $[1, c]$上では$|e^{-\varepsilon u} u^{s-1} - u^{s-1}| \le (1 - e^{-\varepsilon c}) u^{\sigma - 1} \le 1 - e^{-\varepsilon c} \to 0$（$\varepsilon \to 0+$）と一様収束するため右辺の積分は$A \ne 0$へ収束する一方、$|\varepsilon^s| = \varepsilon^\sigma \ge 1$である。よって$\left|\int_\varepsilon^{c\varepsilon} e^{-t} t^{s-1}\,dt\right|$は$\varepsilon \to 0+$で$0$へ収束せず、広義積分$\lim_{\varepsilon \to 0+}\int_\varepsilon^1 e^{-t} t^{s-1}\,dt$の収束に対するコーシー条件に反する。たとえば実数$s = -\frac{1}{2}$では$\Gamma\bigl(-\frac{1}{2}\bigr) = \frac{\Gamma(1/2)}{-1/2} = -2\Gamma\bigl(\frac{1}{2}\bigr) < 0$（<!--ref:gamma-function#sec-10-3|§{n}.3-->[§10.3](#sec-10-3)<!--/ref-->で$-2\sqrt{\pi}$と確定）であり、正の被積分関数$e^{-t} t^{-3/2}$の積分では決して得られない。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$\Gamma(s)$の負整数極が$\zeta(s)$の「自明な零点」を生む
-<!--ref:gamma-function#thm-10-1|定理 {n}.1-->[定理 10.1](#thm-10-1)<!--/ref-->の単純極$s = 0, -1, -2, \dots$は、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->の関数等式で決定的な役割を果たします。完備化関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$は整関数になるため、$s = -2k$（$k \in \mathbb{N}$）での$\Gamma(s/2)$の単純極を打ち消すべく$\zeta(-2k) = 0$（自明な零点）が強制されます。
+<!--ref:gamma-function#thm-10-1|定理 {n}.1-->[定理 10.1](#thm-10-1)<!--/ref-->の単純極$s = 0, -1, -2, \dots$は、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の関数等式で決定的な役割を果たします。完備化関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$は整関数になるため、$s = -2k$（$k \in \mathbb{N}$）での$\Gamma(s/2)$の単純極を打ち消すべく$\zeta(-2k) = 0$（自明な零点）が強制されます。
 :::
 
 ---
@@ -240,7 +240,7 @@ $\sum_{n=1}^\infty n^{-2} < \infty$の収束性。
 $\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上の正則性、漸化式$\Gamma(s + 1) = s\Gamma(s)$、極と留数。
 :::
 
-実軸$\mathbb{R} \setminus \mathbb{Z}_{\le 0}$上では$\Gamma(x) \ne 0$と分かった。「では複素平面全体でも$\Gamma(s)$は零点を持たないか」という問いは、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$を$\xi(s)$へ完備化し、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->で$\xi(s)$の零点と$\zeta(s)$の非自明零点を1対1に対応づけて分類するうえで欠かせない要石である。
+実軸$\mathbb{R} \setminus \mathbb{Z}_{\le 0}$上では$\Gamma(x) \ne 0$と分かった。「では複素平面全体でも$\Gamma(s)$は零点を持たないか」という問いは、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->で$\zeta(s)$を$\xi(s)$へ完備化し、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->で$\xi(s)$の零点と$\zeta(s)$の非自明零点を1対1に対応づけて分類するうえで欠かせない要石である。
 
 **$\mathbb{Z}_{\le 0}$に単純零点を持つ整関数の無限積$W(s)$を独立に構成し、$\Gamma(s)W(s) = 1$を直接示せば**、$\Gamma(s)$の無零点性も$1/\Gamma(s)$の無限積表示も一度に手に入る。その鍵は、オイラー積分の$e^{-t}$を多項式$\left(1 - \frac{t}{N}\right)^N$に替えた近似積分である。
 
@@ -479,7 +479,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：$1/\Gamma(s)$の積と$\Gamma'(s)/\Gamma(s)$の展開
-<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
+<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
 :::
 
 ---
@@ -659,7 +659,7 @@ $$
 両公式の極集合の対応も確認しておこう。相補公式では、$s \in \mathbb{N}$で$\Gamma(1 - s)$が、$s \in \mathbb{Z}_{\le 0}$で$\Gamma(s)$が単純極を持ち、右辺$\frac{\pi}{\sin(\pi s)}$の極集合$\mathbb{Z}$と一致する（整関数版は$\mathbb{C}$全域で成立）。倍数公式では、$s = -n$で$\Gamma(s)$が、$s = -n - \frac{1}{2}$で$\Gamma\bigl(s + \frac{1}{2}\bigr)$が単純極を持ち、右辺$\Gamma(2s)$の極集合$\frac{1}{2}\mathbb{Z}_{\le 0}$と一致する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：相補公式と倍数公式がリーマンの関数等式を対称形へ変える
-<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-10-3|定理 {n}.3-->[定理 10.3](#thm-10-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1-s)/2}\Gamma\bigl((1-s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は<!--ch:fourier-->[第14章](../outline.md#ch-fourier)<!--/ch-->のフーリエ解析の土台にもなります。
+<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-10-3|定理 {n}.3-->[定理 10.3](#thm-10-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1-s)/2}\Gamma\bigl((1-s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は<!--ch:fourier-->[第14章](../outline.md#ch-fourier)<!--/ch-->のフーリエ解析の土台にもなります。
 :::
 
 ---

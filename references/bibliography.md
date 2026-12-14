@@ -62,6 +62,8 @@
     - 同じコーシーの定理に対して、多項式の因数分解を用いる別証などを展開したシュトゥルム単独の続報論文。
 27. <a id="bib-eul1729"></a>**`[Eul1729]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt"* (Eneström E19), 1729年執筆・1738年刊行, *Commentarii academiae scientiarum Petropolitanae* **5**, pp. 36–57（https://scholarlycommons.pacific.edu/euler-works/19/）.
     - 正の整数に対する階乗を非整数へ補間する問題に取り組み、現在の記法で$\Gamma(x + 1)$にあたる関数を無限積および積分の形で導入した原典論文。
+28. <a id="bib-eul1749"></a>**`[Eul1749]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques"* (Eneström E352), 1749年執筆・1768年刊行（https://scholarlycommons.pacific.edu/euler-works/352/）.
+    - 発散級数の形式的な操作を通じて、正のべきと負のべきの級数（現在の記法で交代ゼータ関数や$\zeta(s)$と$\zeta(1 - s)$に対応する関係）の間の対称性を予見した一次資料。
 
 ---
 

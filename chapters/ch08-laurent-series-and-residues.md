@@ -563,7 +563,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：留数定理と鍵穴路が支える後半の展開
-留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->の相補公式とハンケル路（両岸の向きと枝から生じる係数$1 - e^{2\pi i s}$を取り出す仕組み）、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。
+留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと枝から生じる係数$1 - e^{2\pi i s}$を取り出す仕組み）、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。
 :::
 
 <a id="fig-08-01"></a>
