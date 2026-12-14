@@ -1,9 +1,9 @@
 [
   { "id": "preface", "kind": "preface", "label": "序文", "stem": "preface", "status": "verified", "title": "なぜ数学者は素数に惹かれるのか" },
-  { "id": "arithmetic-abel", "kind": "chapter", "stem": "arithmetic-and-abel-summation", "status": "writing", "title": "素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う" },
-  { "id": "prime-map", "kind": "chapter", "stem": "chebyshev-and-prime-error", "status": "writing", "title": "チェビシェフの階段と「誤差」という問い——素数分布の地図を描く" },
-  { "id": "zeta-euler", "kind": "chapter", "stem": "zeta-and-euler-product", "status": "writing", "title": "ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか" },
-  { "id": "zeta-wall", "kind": "chapter", "stem": "log-derivative-and-real-wall", "status": "writing", "title": "対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ" },
+  { "id": "arithmetic-abel", "kind": "chapter", "stem": "arithmetic-and-abel-summation", "status": "ai-reviewed", "title": "素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う" },
+  { "id": "prime-map", "kind": "chapter", "stem": "chebyshev-and-prime-error", "status": "ai-reviewed", "title": "チェビシェフの階段と「誤差」という問い——素数分布の地図を描く" },
+  { "id": "zeta-euler", "kind": "chapter", "stem": "zeta-and-euler-product", "status": "ai-reviewed", "title": "ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか" },
+  { "id": "zeta-wall", "kind": "chapter", "stem": "log-derivative-and-real-wall", "status": "ai-reviewed", "title": "対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ" },
   { "id": "complex-powers", "kind": "chapter", "stem": "holomorphic-and-complex-powers", "status": "writing", "title": "虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$" },
   { "id": "cauchy-integral", "kind": "chapter", "stem": "cauchy-integral-and-analyticity", "status": "writing", "title": "複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす" },
   { "id": "identity-continuation", "kind": "chapter", "stem": "identity-theorem-and-zeta-extension", "status": "writing", "title": "一致の定理とパラメータ積分——局所が全体を縛り上げ、$\\zeta(s)$が壁を越える" },
