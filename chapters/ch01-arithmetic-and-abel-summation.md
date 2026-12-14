@@ -152,13 +152,13 @@ $2$以上の自然数$n$は素数の冪の積として順序を除きただ1通�
 >
 > 1. **単位関数** $\delta_1(n) := \begin{cases} 1 & (n = 1), \\ 0 & (n > 1). \end{cases}$
 > 2. **定数関数** $\mathbf{1}(n) := 1\ (n \in \mathbb{N})$、および**恒等関数** $\operatorname{id}(n) := n\ (n \in \mathbb{N})$。
-> 3. **メビウス関数**（Möbius function）$\mu(n)$：正の整数$n$が$1$より大きい平方数で割り切れない（すなわちすべての素数$p$について$\nu_p(n) \le 1$である）とき、$n$は**無平方**（square-free）であるという。$n$の標準分解を用いて
+> 3. **メビウス関数**（Möbius function）$\mu(n)$：正の整数$n$が$1$より大きい平方数で割り切れない（すなわちすべての素数$p$について$\nu_p(n) \le 1$である）とき、$n$は**無平方**（square-free）であるという。無平方な$n > 1$の標準分解を相異なる$r$個の素数の積$n = p_1 \cdots p_r$とすると、$r$はただ1通りに定まる。これを用いて
 >
 >    $$
->    \mu(n) := \begin{cases} 1 & (n = 1), \\ (-1)^r & (n = p_1 p_2 \cdots p_r\text{：相異なる}r\text{個の素数の積}), \\ 0 & (n\text{が}p^2\text{で割り切れる素数}p\text{が存在するとき}). \end{cases}
+>    \mu(n) := \begin{cases} 1 & (n = 1), \\ (-1)^r & (n > 1\text{ かつ無平方}), \\ 0 & (\text{無平方でない}). \end{cases}
 >    $$
 >
-> 4. **フォン・マンゴルト関数**（von Mangoldt function）<!--mn:mn-1-4-->$\Lambda(n)$：
+> 4. **フォン・マンゴルト関数**（von Mangoldt function）<!--mn:mn-1-4-->：
 >
 >    $$
 >    \Lambda(n) := \begin{cases} \log p & (n = p^k\text{、}p \in \mathcal{P},\ k \in \mathbb{N}\text{のとき}), \\ 0 & (\text{それ以外のとき}). \end{cases}
