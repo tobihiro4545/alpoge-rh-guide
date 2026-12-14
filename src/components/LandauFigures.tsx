@@ -307,7 +307,7 @@ function LandauComplexPlaneSvg({
         className="p3-svg"
         viewBox={`0 0 ${geom.W} ${geom.H}`}
         role="img"
-        aria-label={`複素平面の同縮尺図。Re(s)>1、中心 1 半径 ${r.toFixed(2)} の仮定円板、中心 σ=${sigma.toFixed(3)} 半径 R=${R.toFixed(3)} のテイラー円板、実点 σ−h=${sigmaMinusH.toFixed(3)}`}
+        aria-label={`複素平面の同縮尺図。Re(s)>1、中心 1 半径 ${r.toFixed(2)} の仮定円板、中心 σ=${sigma.toFixed(4)} 半径 R=${R.toFixed(3)} のテイラー円板、実点 σ−h=${sigmaMinusH.toFixed(5)}`}
       >
         <defs>
           <clipPath id={clipId}>
@@ -535,7 +535,7 @@ export function LandauTaylorDiskFigure() {
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard
           heading={<>複素平面の幾何（仮定円板 <MathInline tex="D(1,r)" /> と内側円板 <MathInline tex="D(\sigma,R)" />）</>}
-          note="※仮定円板は背理法の仮想領域（実正則域ではない）"
+          note="※仮定円板は背理法の仮想領域（実例の正則域ではない）"
           legend={leftLegend}
         >
           <LandauComplexPlaneSvg
@@ -547,7 +547,7 @@ export function LandauTaylorDiskFigure() {
           />
           <div className="ld-inspect-bar" aria-live="polite">
             <span className="p3-mono">
-              σ={data.sigma.toFixed(3)} / R={data.R.toFixed(3)} / σ−h={data.sigmaMinusH.toFixed(3)}
+              σ={data.sigma.toFixed(4)} / R={data.R.toFixed(3)} / σ−h={data.sigmaMinusH.toFixed(5)}
             </span>
             <span
               className={`ld-inspect-detail ${
@@ -574,7 +574,7 @@ export function LandauTaylorDiskFigure() {
             yDomain={data.yDomain}
             xTicks={FIG31_1_X_TICKS}
             yTicks={data.yTicks}
-            xLabel="打ち切り項数 K（0 .. 60）"
+            xLabel="和の上限 K（0 .. 60）"
             yLabel="log₁₀(部分和)"
             hLines={rightHLines}
             series={rightSeries}
@@ -582,7 +582,7 @@ export function LandauTaylorDiskFigure() {
           />
           <div className="ld-inspect-bar" aria-live="polite">
             <span className="p3-mono">
-              K=60：log₁₀直接={data.log10DirectAtMaxK.toFixed(2)} / log₁₀展開={data.log10TaylorAtMaxK.toFixed(2)}
+              K=60：log₁₀直接≈{formatSignedPlain(data.log10DirectAtMaxK, 2)} / log₁₀展開≈{formatSignedPlain(data.log10TaylorAtMaxK, 2)}
             </span>
             <span
               className={`ld-inspect-detail ${
@@ -723,15 +723,16 @@ export function LandauTaylorDiskFigure() {
             <div className="p3-readout-row">
               <dt className="p3-readout-key">円板の配置</dt>
               <dd className="ld-math-flow">
-                <MathInline tex={`\\sigma = 1 + r/4 = ${data.sigma.toFixed(3)},`} />
+                <MathInline tex="\sigma = 1 + r/4" />
+                <MathInline tex={`= ${data.sigma.toFixed(4)},`} />
                 <MathInline tex={`R = r/2 = ${data.R.toFixed(3)}`} />
               </dd>
               <dd className="ld-math-flow">
-                <MathInline tex={`h = ${data.h.toFixed(4)},`} />
-                <MathInline tex={`\\sigma - h = ${data.sigmaMinusH.toFixed(4)}`} />
+                <MathInline tex={`h = ${data.h.toFixed(5)},`} />
+                <MathInline tex={`\\sigma - h = ${data.sigmaMinusH.toFixed(5)}`} />
               </dd>
               <dd className="p3-readout-sub">
-                <MathInline tex="0 < h < R" /> より <MathInline tex="\sigma-h \in D(\sigma, R) \subset D(1, r)" />（左端 <MathInline tex={`1 - r/4 = ${(1 - r / 4).toFixed(3)}`} />）
+                <MathInline tex="0 < h < R" /> より <MathInline tex="\sigma-h \in D(\sigma, R) \subset D(1, r)" />（左端 <MathInline tex={`1 - r/4 = ${(1 - r / 4).toFixed(4)}`} />）
               </dd>
             </div>
 
@@ -985,6 +986,22 @@ export function computeZeroPairModelData(
 
 const FIG31_2_LEFT_X_TICKS = [0, 10, 20, 30, 40, 50, 60] as const;
 const FIG31_2_RIGHT_Y_TICKS = [-1, -0.5, 0, 0.5, 1, 1.5] as const;
+const ZERO_MODEL_BOUNDARY_EPS = 0.01;
+
+function isNearZeroModelBoundary(amp: number, threshold: number): boolean {
+  return (
+    Math.abs(amp - 1) < ZERO_MODEL_BOUNDARY_EPS ||
+    Math.abs(threshold - 1) < ZERO_MODEL_BOUNDARY_EPS ||
+    Math.abs(threshold - ZERO_MODEL_RIGHT_Y_MAX) < ZERO_MODEL_BOUNDARY_EPS
+  );
+}
+
+function formatClipU(uClip: number, lo: number, hi: number): string {
+  const edgeDist = Math.min(Math.abs(uClip - lo), Math.abs(hi - uClip));
+  if (edgeDist < 0.005) return uClip.toFixed(4);
+  if (edgeDist < 0.05) return uClip.toFixed(3);
+  return uClip.toFixed(2);
+}
 
 export function LandauZeroModelFigure() {
   const sliderBetaId = useId();
@@ -1105,6 +1122,25 @@ export function LandauZeroModelFigure() {
   const yLog10 = data.windowStart / Math.LN10;
   const y32Log10 = data.windowEnd / Math.LN10;
 
+  const ampStart = Math.pow(10, data.log10AmpStart);
+  const ampEnd = Math.pow(10, data.log10AmpEnd);
+  const startHighPrecision = isNearZeroModelBoundary(ampStart, data.thresholdStart);
+  const endHighPrecision = isNearZeroModelBoundary(ampEnd, data.thresholdEnd);
+  const peakHighPrecision =
+    data.selectedPeak !== null &&
+    isNearZeroModelBoundary(data.selectedPeak.wValue, data.selectedPeak.threshold);
+
+  const startLogDigits = startHighPrecision ? 6 : 3;
+  const endLogDigits = endHighPrecision ? 6 : 3;
+  const startThrNoteDigits = startHighPrecision ? 6 : 2;
+  const endThrNoteDigits = endHighPrecision ? 6 : 2;
+  const peakDigits = peakHighPrecision ? 6 : 3;
+  const peakBarThrDigits = peakHighPrecision
+    ? 6
+    : data.selectedPeak !== null && data.selectedPeak.threshold > ZERO_MODEL_RIGHT_Y_MAX
+      ? 2
+      : 3;
+
   const handleReset = () => {
     setBetaTick(ZERO_MODEL_BETA_TICK_DEFAULT);
     setTauTick(ZERO_MODEL_TAU_TICK_DEFAULT);
@@ -1157,14 +1193,14 @@ export function LandauZeroModelFigure() {
           />
           <div className="ld-inspect-bar" aria-live="polite">
             <span className="p3-mono">
-              窓端 log₁₀A：{data.log10AmpStart.toFixed(2)} → {data.log10AmpEnd.toFixed(2)}
+              窓端 log₁₀A ≈ {formatSignedPlain(data.log10AmpStart, startLogDigits)} → {formatSignedPlain(data.log10AmpEnd, endLogDigits)}
             </span>
             <span className={`ld-inspect-detail ${data.log10AmpEnd > 0 ? 'is-ok' : 'is-amber'}`}>
               {data.uCrossOne !== null
                 ? data.uCrossOne <= 0
                   ? '全 u ≥ 0 で A(u) ≥ 1'
                   : `A(u)=1 の交点 u≈${data.uCrossOne.toFixed(1)}`
-                : `β=0.50 で一定（A≈${formatCompactVal(Math.pow(10, data.log10AmpStart), 3)}）`}
+                : `β=0.50 で一定（A≈${formatCompactVal(ampStart, startHighPrecision ? 6 : 3)}）`}
             </span>
           </div>
         </PartThreePlotCard>
@@ -1174,10 +1210,10 @@ export function LandauZeroModelFigure() {
           note={
             data.oorEntireWindow
               ? Math.abs(data.thresholdStart - data.thresholdEnd) < 1e-4
-                ? `閾値 1/A(u) ≈ ${formatCompactVal(data.thresholdStart, 2)} > 1.5（一定・窓全体で上端外）`
-                : `閾値 1/A(u) = ${formatCompactVal(data.thresholdEnd, 2)}..${formatCompactVal(data.thresholdStart, 2)} > 1.5（窓全体で上端外）`
+                ? `閾値 1/A(u) ≈ ${formatCompactVal(data.thresholdStart, startThrNoteDigits)} > 1.5（一定・窓全体で上端外）`
+                : `閾値 1/A(u) ≈ ${formatCompactVal(data.thresholdEnd, endThrNoteDigits)}..${formatCompactVal(data.thresholdStart, startThrNoteDigits)} > 1.5（窓全体で上端外）`
               : data.oorInterval
-                ? `u ∈ [${data.oorInterval[0].toFixed(1)}, ${data.oorInterval[1].toFixed(1)}] で 1/A(u) > 1.5（上端外）`
+                ? `約 u = ${formatClipU(data.oorInterval[1], data.windowStart, data.windowEnd)} で上端に達し、それより左では 1/A(u) > 1.5（上端外）`
                 : '表示域 [−1.25, 1.5] 内に閾値が収まる'
           }
           legend={rightLegend}
@@ -1199,7 +1235,7 @@ export function LandauZeroModelFigure() {
           <div className="ld-inspect-bar" aria-live="polite">
             <span className="p3-mono">
               {data.selectedPeak
-                ? `位相の山 u*=${data.selectedPeak.u.toFixed(2)}（窓内 ${data.peaks.length} 個）`
+                ? `位相の山 u*≈${data.selectedPeak.u.toFixed(2)}（窓内 ${data.peaks.length} 個）`
                 : '窓内に位相の山（2πの倍数）なし'}
             </span>
             <span
@@ -1209,8 +1245,8 @@ export function LandauZeroModelFigure() {
             >
               {data.selectedPeak
                 ? data.selectedPeak.threshold > ZERO_MODEL_RIGHT_Y_MAX
-                  ? `1/A(u*)≈${formatCompactVal(data.selectedPeak.threshold, 2)}（上端外 > 1.5）`
-                  : `1/A(u*)≈${formatCompactVal(data.selectedPeak.threshold, 3)}`
+                  ? `1/A(u*)≈${formatCompactVal(data.selectedPeak.threshold, peakBarThrDigits)}（上端外 > 1.5）`
+                  : `1/A(u*)≈${formatCompactVal(data.selectedPeak.threshold, peakBarThrDigits)}`
                 : 'U や τ を広げると山が現れる'}
             </span>
           </div>
@@ -1381,12 +1417,13 @@ export function LandauZeroModelFigure() {
                     <MathInline tex={`u^* \\approx ${data.selectedPeak.u.toFixed(3)}`} />
                     <MathInline tex={`(k=${data.selectedPeak.k}),`} />
                     <MathInline tex="W(u^*) = A(u^*)" />
-                    <MathInline tex={`\\approx ${formatCompactTex(data.selectedPeak.wValue, 3)}`} />
+                    <MathInline tex={`\\approx ${formatCompactTex(data.selectedPeak.wValue, peakDigits)}`} />
                   </dd>
                   <dd className="ld-math-flow is-rose">
                     <MathInline tex="1/A(u^*)" />
-                    <MathInline tex={`\\approx ${formatCompactTex(data.selectedPeak.threshold, 3)},`} />
-                    <MathInline tex={`\\log_{10} W(u^*) \\approx ${data.selectedPeak.log10W.toFixed(3)}`} />
+                    <MathInline tex={`\\approx ${formatCompactTex(data.selectedPeak.threshold, peakDigits)},`} />
+                    <MathInline tex="\log_{10} W(u^*)" />
+                    <MathInline tex={`\\approx ${formatSignedTex(data.selectedPeak.log10W, peakDigits)}`} />
                   </dd>
                   <dd className="p3-readout-sub">
                     {data.peakStatus === 'exceeds-one'

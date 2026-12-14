@@ -346,7 +346,7 @@ export function StepanovFigure() {
               ) : current.exceedsTrivial ? (
                 <span className="p3-status-pill is-amber">U &gt; E 成立・ただし B &gt; q（自明界超え）</span>
               ) : (
-                <span className="p3-status-pill is-ok">U &gt; E 成立・非自明上界（B ≤ q）</span>
+                <span className="p3-status-pill is-ok">U &gt; E 成立・自明界以下（B ≤ q）</span>
               )}
             </div>
           </div>
@@ -531,7 +531,7 @@ export function StepanovFigure() {
               </dd>
               <dd className="p3-readout-sub">
                 {current.feasible
-                  ? 'U > E より、線形系の次元比較から非零な補助多項式の存在が保証されます。'
+                  ? '次元比較で非零の係数組が存在します。本文の不消滅の証明と合わせて補助多項式も非零と分かります。'
                   : 'U ≤ E です。非零多項式が不存在とは言えませんが、この方法の次元比較だけでは存在を保証できません。'}
               </dd>
             </div>
@@ -563,7 +563,7 @@ export function StepanovFigure() {
                   <dd className="p3-readout-sub">
                     {current.exceedsTrivial
                       ? `選択中の組で B = ${formatInt(current.B)} > q = ${formatInt(q)}（自明界超え）。m を √q 付近に寄せ、成立最小に近い b を選ぶと上界が縮みます。`
-                      : `選択中の組で |S| = ${formatInt(charSum.absSum)} ≤ B = ${formatInt(current.B)} ≤ q = ${formatInt(q)}（自明界 q 未満）。`}
+                      : `選択中の組で |S| = ${formatInt(charSum.absSum)} ≤ B = ${formatInt(current.B)} ≤ q = ${formatInt(q)}（自明界 q 以下）。`}
                   </dd>
                 </>
               ) : (
