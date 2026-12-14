@@ -1,8 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLongestPrimeDesert, inspectPrimeWindow, isPrimeSmall } from '../utils/primeMath';
 import { MathInline } from './Math';
 
 const WINDOW_LENGTH = 200;
+const COMPACT_PANEL_WIDTH = 540;
+const PC_ROW_STARTS = [0, 50, 100, 150];
+const COMPACT_ROW_STARTS = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180];
 const PRESETS = [
   { label: '2〜201（序盤・密集）', start: 2 },
   { label: '80〜279（最長13個）', start: 80 },
@@ -17,6 +20,36 @@ function formatInt(n: number): string {
 
 export function InteractivePrimeBarcode() {
   const [start, setStart] = useState<number>(2);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const [isCompact, setIsCompact] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 600 : false
+  );
+
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const w = el.clientWidth;
+      if (w > 0) {
+        setIsCompact(w < COMPACT_PANEL_WIDTH);
+      }
+    };
+
+    update();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(update);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    const mql = window.matchMedia('(max-width: 600px)');
+    const onChange = (e: MediaQueryListEvent) => setIsCompact(e.matches);
+    setIsCompact(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
 
   const longestRecord = useMemo(() => getLongestPrimeDesert(), []);
   const stats = useMemo(() => inspectPrimeWindow(start, WINDOW_LENGTH), [start]);
@@ -47,10 +80,12 @@ export function InteractivePrimeBarcode() {
       ? ((stats.primes[stats.primes.length - 1] - stats.primes[0]) / (stats.primes.length - 1)).toFixed(2)
       : '—';
 
-  const rowStarts = [0, 50, 100, 150];
-
   return (
-    <div className="complex-lab" role="region" aria-label="対話型図解 0.1：素数砂漠と双子素数の分布バーコード">
+    <div
+      className="complex-lab prime-fig-lab"
+      role="region"
+      aria-label="対話型図解 0.1：素数砂漠と双子素数の分布バーコード"
+    >
       <div className="complex-lab-head">
         <div>
           <h4 className="complex-lab-title">
@@ -99,69 +134,117 @@ export function InteractivePrimeBarcode() {
         </button>
       </div>
 
-      <div className="barcode-panel">
-        <svg
-          className="complex-svg"
-          viewBox="0 0 740 198"
-          role="img"
-          aria-label={`区間 ${stats.start} から ${stats.end} までの素数分布バーコード`}
-        >
-          <rect x="0" y="0" width="740" height="198" rx="6" fill="var(--bg-main)" />
-          {rowStarts.map((offset, rowIdx) => {
-            const yTop = 18 + rowIdx * 44;
-            const rowBegin = stats.start + offset;
-            const rowEnd = rowBegin + 49;
-            return (
-              <g key={rowIdx}>
-                <text x="12" y={yTop + 17} fontSize="11.5" fontFamily="var(--font-mono)" fill="var(--text-sub)">
-                  {rowBegin}–{rowEnd}
-                </text>
-                {Array.from({ length: 50 }, (_, colIdx) => {
-                  const n = rowBegin + colIdx;
-                  const x = 112 + colIdx * 12.2;
-                  const prime = isPrimeSmall(n);
-                  const twin = prime && stats.twinPrimeSet.has(n);
-                  const inMaxDesert =
-                    stats.maxDesertLen > 0 && n >= stats.maxDesertStart && n <= stats.maxDesertEnd;
+      <div ref={panelRef} className="barcode-panel">
+        {isCompact ? (
+          <div
+            className="barcode-compact-list"
+            role="img"
+            aria-label={`区間 ${stats.start} から ${stats.end} までの素数分布バーコード`}
+          >
+            {COMPACT_ROW_STARTS.map((offset, rowIdx) => {
+              const rowBegin = stats.start + offset;
+              const rowEnd = rowBegin + 19;
+              return (
+                <div key={rowIdx} className="barcode-compact-row">
+                  <div className="barcode-compact-range">
+                    {rowBegin}–{rowEnd}
+                  </div>
+                  <div className="barcode-compact-bars">
+                    {Array.from({ length: 20 }, (_, colIdx) => {
+                      const n = rowBegin + colIdx;
+                      const prime = isPrimeSmall(n);
+                      const twin = prime && stats.twinPrimeSet.has(n);
+                      const inMaxDesert =
+                        !prime &&
+                        stats.maxDesertLen > 0 &&
+                        n >= stats.maxDesertStart &&
+                        n <= stats.maxDesertEnd;
 
-                  if (prime) {
+                      const barClass = prime
+                        ? twin
+                          ? 'barcode-compact-bar is-twin'
+                          : 'barcode-compact-bar is-prime'
+                        : inMaxDesert
+                          ? 'barcode-compact-bar is-composite is-desert'
+                          : 'barcode-compact-bar is-composite';
+
+                      return (
+                        <span
+                          key={n}
+                          className={barClass}
+                          title={prime ? `${n}（${twin ? '双子素数' : '素数'}）` : `${n}（合成数）`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <svg
+            className="complex-svg prime-static-svg"
+            viewBox="0 0 740 198"
+            role="img"
+            aria-label={`区間 ${stats.start} から ${stats.end} までの素数分布バーコード`}
+          >
+            <rect x="0" y="0" width="740" height="198" rx="6" fill="var(--bg-main)" />
+            {PC_ROW_STARTS.map((offset, rowIdx) => {
+              const yTop = 18 + rowIdx * 44;
+              const rowBegin = stats.start + offset;
+              const rowEnd = rowBegin + 49;
+              return (
+                <g key={rowIdx}>
+                  <text x="12" y={yTop + 17} fontSize="11.5" fontFamily="var(--font-mono)" fill="var(--text-sub)">
+                    {rowBegin}–{rowEnd}
+                  </text>
+                  {Array.from({ length: 50 }, (_, colIdx) => {
+                    const n = rowBegin + colIdx;
+                    const x = 112 + colIdx * 12.2;
+                    const prime = isPrimeSmall(n);
+                    const twin = prime && stats.twinPrimeSet.has(n);
+                    const inMaxDesert =
+                      stats.maxDesertLen > 0 && n >= stats.maxDesertStart && n <= stats.maxDesertEnd;
+
+                    if (prime) {
+                      return (
+                        <g key={n}>
+                          <rect
+                            x={x}
+                            y={yTop}
+                            width="9.4"
+                            height="24"
+                            rx="2"
+                            fill={twin ? 'var(--critical-line-stroke)' : 'var(--accent)'}
+                          />
+                          <title>
+                            {n}（{twin ? '双子素数' : '素数'}）
+                          </title>
+                        </g>
+                      );
+                    }
+
                     return (
                       <g key={n}>
                         <rect
-                          x={x}
-                          y={yTop}
-                          width="9.4"
-                          height="24"
-                          rx="2"
-                          fill={twin ? 'var(--critical-line-stroke)' : 'var(--accent)'}
+                          x={x + 1}
+                          y={yTop + 6}
+                          width="7.4"
+                          height="12"
+                          rx="1.5"
+                          fill={inMaxDesert ? 'var(--critical-strip-fill)' : 'var(--border-subtle)'}
+                          stroke={inMaxDesert ? 'var(--accent)' : 'none'}
+                          strokeWidth={inMaxDesert ? '1' : '0'}
                         />
-                        <title>
-                          {n}（{twin ? '双子素数' : '素数'}）
-                        </title>
+                        <title>{n}（合成数）</title>
                       </g>
                     );
-                  }
-
-                  return (
-                    <g key={n}>
-                      <rect
-                        x={x + 1}
-                        y={yTop + 6}
-                        width="7.4"
-                        height="12"
-                        rx="1.5"
-                        fill={inMaxDesert ? 'var(--critical-strip-fill)' : 'var(--border-subtle)'}
-                        stroke={inMaxDesert ? 'var(--accent)' : 'none'}
-                        strokeWidth={inMaxDesert ? '1' : '0'}
-                      />
-                      <title>{n}（合成数）</title>
-                    </g>
-                  );
-                })}
-              </g>
-            );
-          })}
-        </svg>
+                  })}
+                </g>
+              );
+            })}
+          </svg>
+        )}
 
         <div className="barcode-legend-row">
           <span className="barcode-legend-item">

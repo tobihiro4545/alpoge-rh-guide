@@ -667,6 +667,164 @@
   }
 }
 
+/* 図 0.1 / 0.2 専用：静的 SVG の縦スクロール確保と狭幅スマホ向け表示 */
+.prime-static-svg {
+  cursor: default;
+  touch-action: auto;
+}
+
+.prime-fig-lab .barcode-swatch {
+  flex-shrink: 0;
+}
+
+.barcode-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.barcode-compact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barcode-compact-range {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--text-sub);
+}
+
+.barcode-compact-bars {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+  height: 20px;
+}
+
+.barcode-compact-bar {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+}
+
+.barcode-compact-bar.is-prime {
+  height: 20px;
+  background-color: var(--accent);
+}
+
+.barcode-compact-bar.is-twin {
+  height: 20px;
+  background-color: var(--critical-line-stroke);
+}
+
+.barcode-compact-bar.is-composite {
+  height: 10px;
+  border-radius: 1.5px;
+  background-color: var(--border-subtle);
+}
+
+.barcode-compact-bar.is-desert {
+  background-color: var(--critical-strip-fill);
+  border: 1px solid var(--accent);
+}
+
+.staircase-compact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.staircase-compact-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.staircase-compact-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.staircase-compact-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-sub);
+}
+
+.staircase-compact-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.staircase-compact-legend-item.is-main {
+  color: var(--text-main);
+}
+
+.staircase-compact-line {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  flex-shrink: 0;
+  border-top: 2.5px solid var(--accent);
+}
+
+.staircase-compact-line.is-li {
+  border-top-color: var(--critical-line-stroke);
+}
+
+.staircase-compact-line.is-xlogx {
+  border-top: 2px dashed var(--point-conj);
+}
+
+.staircase-compact-line.is-sqrt {
+  border-top: 2px dashed var(--point-sym);
+}
+
+@media (max-width: 600px) {
+  .prime-fig-lab {
+    padding: 14px 12px;
+  }
+
+  .prime-fig-lab .barcode-panel {
+    padding: 8px;
+  }
+
+  .prime-fig-lab .complex-control-card {
+    padding: 11px 12px;
+  }
+
+  .prime-fig-lab .complex-slider-label {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .prime-fig-lab .complex-readout-table {
+    font-size: 13px;
+  }
+
+  .prime-fig-lab .complex-readout-table th,
+  .prime-fig-lab .complex-readout-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .prime-fig-lab .barcode-legend-row {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+}
+
 /* 演習問題カード群（exercises/ex00.md 連携） */
 .exercises-intro-box {
   margin-bottom: 20px;

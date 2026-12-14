@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { approxLi, approxXOverLogX, isPrimeSmall } from '../utils/primeMath';
 import { MathInline } from './Math';
 
@@ -9,6 +9,7 @@ const MIN_LOG_X = Math.round(Math.log10(MIN_X) * 100) / 100;
 const MAX_LOG_X = Math.round(Math.log10(MAX_X) * 100) / 100;
 const PRESETS = [30, 100, 1000, 10000, 100000];
 const CURVE_SAMPLES = 160;
+const COMPACT_PANEL_WIDTH = 540;
 
 function xToSliderLog(x: number): number {
   const snapped = Math.round(Math.log10(x) * 100) / 100;
@@ -61,6 +62,36 @@ export function InteractivePrimeStaircase() {
   const [showLi, setShowLi] = useState<boolean>(true);
   const [showXLogX, setShowXLogX] = useState<boolean>(true);
   const [showSqrtBand, setShowSqrtBand] = useState<boolean>(true);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const [isCompact, setIsCompact] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 600 : false
+  );
+
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const w = el.clientWidth;
+      if (w > 0) {
+        setIsCompact(w < COMPACT_PANEL_WIDTH);
+      }
+    };
+
+    update();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(update);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    const mql = window.matchMedia('(max-width: 600px)');
+    const onChange = (e: MediaQueryListEvent) => setIsCompact(e.matches);
+    setIsCompact(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
 
   const upperX = useMemo(() => {
     const raw = Math.round(Math.pow(10, logX));
@@ -120,16 +151,16 @@ export function InteractivePrimeStaircase() {
 
   const chart = useMemo(() => {
     const minSample = 2;
-    const plotLeft = 64;
-    const plotRight = 734;
+    const plotLeft = isCompact ? 54 : 64;
+    const plotRight = isCompact ? 274 : 734;
     const plotW = plotRight - plotLeft;
     const xSpan = Math.max(1, upperX - minSample);
 
     const mapX = (x: number) => plotLeft + ((x - minSample) / xSpan) * plotW;
 
-    // 上段：階段と近似曲線 (y: 28..208)
-    const topTopY = 28;
-    const topZeroY = 208;
+    // 上段：階段と近似曲線（PC: y 28..208 / 狭幅: y 12..136）
+    const topTopY = isCompact ? 12 : 28;
+    const topZeroY = isCompact ? 136 : 208;
     const topH = topZeroY - topTopY;
     const topMax = Math.ceil(Math.max(8, baseData.endPi, baseData.endLi, baseData.endXLog) * 1.08);
     const mapTopY = (y: number) => topZeroY - (y / topMax) * topH;
@@ -152,9 +183,9 @@ export function InteractivePrimeStaircase() {
       return parts.join(' ');
     };
 
-    // 下段：誤差 Li(x) - pi(x) と sqrt(x) (y: 250..372、負の領域を含む)
-    const errTopY = 250;
-    const errBottomY = 372;
+    // 下段：誤差 Li(x) - pi(x) と sqrt(x)（負の領域を含む。PC: y 250..372 / 狭幅: y 12..130）
+    const errTopY = isCompact ? 12 : 250;
+    const errBottomY = isCompact ? 130 : 372;
     const errTotalH = errBottomY - errTopY;
     const errMax = Math.ceil(
       Math.max(3, baseData.maxDiff, showSqrtBand ? baseData.endSqrt : 0) * 1.15
@@ -219,11 +250,11 @@ export function InteractivePrimeStaircase() {
       endXLog: baseData.endXLog,
       endSqrt: baseData.endSqrt
     };
-  }, [baseData, upperX, showSqrtBand]);
+  }, [baseData, upperX, showSqrtBand, isCompact]);
 
   return (
     <div
-      className="complex-lab"
+      className="complex-lab prime-fig-lab"
       role="region"
       aria-label="対話型図解 0.2：ズームアウトする素数の階段と誤差の揺らぎ"
     >
@@ -241,262 +272,497 @@ export function InteractivePrimeStaircase() {
         </div>
       </div>
 
-      <div className="barcode-panel">
-        <svg
-          className="complex-svg"
-          viewBox="0 0 760 400"
-          role="img"
-          aria-label={`x=2 から ${upperX} までの素数計数関数と誤差比較グラフ`}
-        >
-          <rect x="0" y="0" width="760" height="400" rx="6" fill="var(--bg-main)" />
-
-          {/* 上段パネル */}
-          <text x={chart.plotLeft} y="20" fontSize="13" fontWeight="bold" fill="var(--text-main)">
-            上段：素数の階段 π(x) と連続近似曲線
-          </text>
-          <line
-            x1={chart.plotLeft}
-            y1={chart.topZeroY}
-            x2={chart.plotRight}
-            y2={chart.topZeroY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft}
-            y1={chart.topTopY}
-            x2={chart.plotLeft}
-            y2={chart.topZeroY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft - 4}
-            y1={chart.topTopY}
-            x2={chart.plotLeft}
-            y2={chart.topTopY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft - 4}
-            y1={chart.topZeroY}
-            x2={chart.plotLeft}
-            y2={chart.topZeroY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <text
-            x={chart.plotLeft - 8}
-            y={chart.topTopY}
-            dy="0.35em"
-            textAnchor="end"
-            fontSize="12"
-            fill="var(--text-sub)"
-          >
-            {chart.topMax.toLocaleString('ja-JP')}
-          </text>
-          <text
-            x={chart.plotLeft - 8}
-            y={chart.topZeroY}
-            dy="0.35em"
-            textAnchor="end"
-            fontSize="12"
-            fill="var(--text-sub)"
-          >
-            0
-          </text>
-
-          {showXLogX && (
-            <path
-              d={chart.xLogXPath}
-              fill="none"
-              stroke="var(--point-conj)"
-              strokeWidth="2"
-              strokeDasharray="5,4"
-            />
-          )}
-          {showLi && (
-            <path
-              d={chart.liPath}
-              fill="none"
-              stroke="var(--critical-line-stroke)"
-              strokeWidth="2.3"
-            />
-          )}
-          <path d={chart.piStepPath} fill="none" stroke="var(--accent)" strokeWidth="2.4" />
-
-          {/* 上段凡例 */}
-          <g fontSize="12">
-            <line x1="82" y1="46" x2="104" y2="46" stroke="var(--accent)" strokeWidth="2.5" />
-            <text x="110" y="50" fill="var(--text-main)">
-              π(x)
-            </text>
-            {showLi && (
-              <>
+      <div ref={panelRef} className="barcode-panel">
+        {isCompact ? (
+          <div className="staircase-compact-stack">
+            <div className="staircase-compact-section">
+              <p className="staircase-compact-title">上段：素数の階段 π(x) と連続近似曲線</p>
+              <div className="staircase-compact-legend">
+                <span className="staircase-compact-legend-item is-main">
+                  <span className="staircase-compact-line" aria-hidden="true" />
+                  π(x)
+                </span>
+                {showLi && (
+                  <span className="staircase-compact-legend-item is-main">
+                    <span className="staircase-compact-line is-li" aria-hidden="true" />
+                    Li(x)
+                  </span>
+                )}
+                {showXLogX && (
+                  <span className="staircase-compact-legend-item">
+                    <span className="staircase-compact-line is-xlogx" aria-hidden="true" />
+                    x / log x
+                  </span>
+                )}
+              </div>
+              <svg
+                className="complex-svg prime-static-svg"
+                viewBox="0 0 280 148"
+                role="img"
+                aria-label={`x=2 から ${upperX} までの素数計数関数と近似曲線`}
+              >
+                <rect x="0" y="0" width="280" height="148" rx="6" fill="var(--bg-main)" />
                 <line
-                  x1="156"
-                  y1="46"
-                  x2="178"
-                  y2="46"
-                  stroke="var(--critical-line-stroke)"
-                  strokeWidth="2.4"
+                  x1={chart.plotLeft}
+                  y1={chart.topZeroY}
+                  x2={chart.plotRight}
+                  y2={chart.topZeroY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
                 />
-                <text x="184" y="50" fill="var(--text-main)">
-                  Li(x)
+                <line
+                  x1={chart.plotLeft}
+                  y1={chart.topTopY}
+                  x2={chart.plotLeft}
+                  y2={chart.topZeroY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft - 4}
+                  y1={chart.topTopY}
+                  x2={chart.plotLeft}
+                  y2={chart.topTopY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft - 4}
+                  y1={chart.topZeroY}
+                  x2={chart.plotLeft}
+                  y2={chart.topZeroY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <text
+                  x={chart.plotLeft - 6}
+                  y={chart.topTopY}
+                  dy="0.35em"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  {chart.topMax.toLocaleString('ja-JP')}
                 </text>
-              </>
-            )}
+                <text
+                  x={chart.plotLeft - 6}
+                  y={chart.topZeroY}
+                  dy="0.35em"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  0
+                </text>
+                {showXLogX && (
+                  <path
+                    d={chart.xLogXPath}
+                    fill="none"
+                    stroke="var(--point-conj)"
+                    strokeWidth="1.7"
+                    strokeDasharray="4,3"
+                  />
+                )}
+                {showLi && (
+                  <path
+                    d={chart.liPath}
+                    fill="none"
+                    stroke="var(--critical-line-stroke)"
+                    strokeWidth="1.9"
+                  />
+                )}
+                <path d={chart.piStepPath} fill="none" stroke="var(--accent)" strokeWidth="2" />
+              </svg>
+            </div>
+
+            <div className="staircase-compact-section">
+              <p className="staircase-compact-title">下段：誤差 Li(x) − π(x) と基準スケール √x の比較</p>
+              <div className="staircase-compact-legend">
+                <span className="staircase-compact-legend-item is-main">
+                  <span className="staircase-compact-line" aria-hidden="true" />
+                  Li(x) − π(x)
+                </span>
+                {showSqrtBand && (
+                  <span className="staircase-compact-legend-item">
+                    <span className="staircase-compact-line is-sqrt" aria-hidden="true" />
+                    √x
+                  </span>
+                )}
+              </div>
+              <svg
+                className="complex-svg prime-static-svg"
+                viewBox="0 0 280 162"
+                role="img"
+                aria-label={`x=2 から ${upperX} までの誤差 Li(x) − π(x) と √x の比較`}
+              >
+                <rect x="0" y="0" width="280" height="162" rx="6" fill="var(--bg-main)" />
+                <line
+                  x1={chart.plotLeft}
+                  y1={chart.errBottomY}
+                  x2={chart.plotRight}
+                  y2={chart.errBottomY}
+                  stroke="var(--border-subtle)"
+                  strokeWidth="0.9"
+                  strokeDasharray="2.5,2.5"
+                />
+                <line
+                  x1={chart.plotLeft}
+                  y1={chart.errZeroY}
+                  x2={chart.plotRight}
+                  y2={chart.errZeroY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft}
+                  y1={chart.errTopY}
+                  x2={chart.plotLeft}
+                  y2={chart.errBottomY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft - 4}
+                  y1={chart.errTopY}
+                  x2={chart.plotLeft}
+                  y2={chart.errTopY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft - 4}
+                  y1={chart.errZeroY}
+                  x2={chart.plotLeft}
+                  y2={chart.errZeroY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={chart.plotLeft - 4}
+                  y1={chart.errBottomY}
+                  x2={chart.plotLeft}
+                  y2={chart.errBottomY}
+                  stroke="var(--text-sub)"
+                  strokeWidth="1"
+                />
+                <text
+                  x={chart.plotLeft - 6}
+                  y={chart.errTopY}
+                  dy="0.35em"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  {chart.errMax.toLocaleString('ja-JP')}
+                </text>
+                <text
+                  x={chart.plotLeft - 6}
+                  y={chart.errZeroY}
+                  dy="0.35em"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  0
+                </text>
+                <text
+                  x={chart.plotLeft - 6}
+                  y={chart.errBottomY}
+                  dy="0.35em"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  {`−${Math.abs(chart.errMin).toLocaleString('ja-JP')}`}
+                </text>
+                {showSqrtBand && (
+                  <path
+                    d={chart.sqrtPath}
+                    fill="none"
+                    stroke="var(--point-sym)"
+                    strokeWidth="1.7"
+                    strokeDasharray="5,3"
+                  />
+                )}
+                <path
+                  d={chart.diffPath}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="1.9"
+                  strokeLinejoin="round"
+                />
+                <text x={chart.plotLeft} y="152" fontSize="12.5" fill="var(--text-sub)">
+                  x = 2
+                </text>
+                <text
+                  x={chart.plotRight}
+                  y="152"
+                  textAnchor="end"
+                  fontSize="12.5"
+                  fill="var(--text-sub)"
+                >
+                  X = {upperX.toLocaleString('ja-JP')}
+                </text>
+              </svg>
+            </div>
+          </div>
+        ) : (
+          <svg
+            className="complex-svg prime-static-svg"
+            viewBox="0 0 760 400"
+            role="img"
+            aria-label={`x=2 から ${upperX} までの素数計数関数と誤差比較グラフ`}
+          >
+            <rect x="0" y="0" width="760" height="400" rx="6" fill="var(--bg-main)" />
+
+            {/* 上段パネル */}
+            <text x={chart.plotLeft} y="20" fontSize="13" fontWeight="bold" fill="var(--text-main)">
+              上段：素数の階段 π(x) と連続近似曲線
+            </text>
+            <line
+              x1={chart.plotLeft}
+              y1={chart.topZeroY}
+              x2={chart.plotRight}
+              y2={chart.topZeroY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft}
+              y1={chart.topTopY}
+              x2={chart.plotLeft}
+              y2={chart.topZeroY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft - 4}
+              y1={chart.topTopY}
+              x2={chart.plotLeft}
+              y2={chart.topTopY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft - 4}
+              y1={chart.topZeroY}
+              x2={chart.plotLeft}
+              y2={chart.topZeroY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <text
+              x={chart.plotLeft - 8}
+              y={chart.topTopY}
+              dy="0.35em"
+              textAnchor="end"
+              fontSize="12"
+              fill="var(--text-sub)"
+            >
+              {chart.topMax.toLocaleString('ja-JP')}
+            </text>
+            <text
+              x={chart.plotLeft - 8}
+              y={chart.topZeroY}
+              dy="0.35em"
+              textAnchor="end"
+              fontSize="12"
+              fill="var(--text-sub)"
+            >
+              0
+            </text>
+
             {showXLogX && (
-              <>
-                <line
-                  x1="234"
-                  y1="46"
-                  x2="256"
-                  y2="46"
-                  stroke="var(--point-conj)"
-                  strokeWidth="2"
-                  strokeDasharray="4,3"
-                />
-                <text x="262" y="50" fill="var(--text-sub)">
-                  x / log x
-                </text>
-              </>
+              <path
+                d={chart.xLogXPath}
+                fill="none"
+                stroke="var(--point-conj)"
+                strokeWidth="2"
+                strokeDasharray="5,4"
+              />
             )}
-          </g>
+            {showLi && (
+              <path
+                d={chart.liPath}
+                fill="none"
+                stroke="var(--critical-line-stroke)"
+                strokeWidth="2.3"
+              />
+            )}
+            <path d={chart.piStepPath} fill="none" stroke="var(--accent)" strokeWidth="2.4" />
 
-          {/* 下段パネル */}
-          <text x={chart.plotLeft} y="238" fontSize="13" fontWeight="bold" fill="var(--text-main)">
-            下段：誤差 Li(x) − π(x) と基準スケール √x の比較
-          </text>
-          <line
-            x1={chart.plotLeft}
-            y1={chart.errBottomY}
-            x2={chart.plotRight}
-            y2={chart.errBottomY}
-            stroke="var(--border-subtle)"
-            strokeWidth="1"
-            strokeDasharray="3,3"
-          />
-          <line
-            x1={chart.plotLeft}
-            y1={chart.errZeroY}
-            x2={chart.plotRight}
-            y2={chart.errZeroY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft}
-            y1={chart.errTopY}
-            x2={chart.plotLeft}
-            y2={chart.errBottomY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft - 4}
-            y1={chart.errTopY}
-            x2={chart.plotLeft}
-            y2={chart.errTopY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft - 4}
-            y1={chart.errZeroY}
-            x2={chart.plotLeft}
-            y2={chart.errZeroY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={chart.plotLeft - 4}
-            y1={chart.errBottomY}
-            x2={chart.plotLeft}
-            y2={chart.errBottomY}
-            stroke="var(--text-sub)"
-            strokeWidth="1.2"
-          />
-          <text
-            x={chart.plotLeft - 8}
-            y={chart.errTopY}
-            dy="0.35em"
-            textAnchor="end"
-            fontSize="12"
-            fill="var(--text-sub)"
-          >
-            {chart.errMax.toLocaleString('ja-JP')}
-          </text>
-          <text
-            x={chart.plotLeft - 8}
-            y={chart.errZeroY}
-            dy="0.35em"
-            textAnchor="end"
-            fontSize="12"
-            fill="var(--text-sub)"
-          >
-            0
-          </text>
-          <text
-            x={chart.plotLeft - 8}
-            y={chart.errBottomY}
-            dy="0.35em"
-            textAnchor="end"
-            fontSize="12"
-            fill="var(--text-sub)"
-          >
-            {`−${Math.abs(chart.errMin).toLocaleString('ja-JP')}`}
-          </text>
+            {/* 上段凡例 */}
+            <g fontSize="12">
+              <line x1="82" y1="46" x2="104" y2="46" stroke="var(--accent)" strokeWidth="2.5" />
+              <text x="110" y="50" fill="var(--text-main)">
+                π(x)
+              </text>
+              {showLi && (
+                <>
+                  <line
+                    x1="156"
+                    y1="46"
+                    x2="178"
+                    y2="46"
+                    stroke="var(--critical-line-stroke)"
+                    strokeWidth="2.4"
+                  />
+                  <text x="184" y="50" fill="var(--text-main)">
+                    Li(x)
+                  </text>
+                </>
+              )}
+              {showXLogX && (
+                <>
+                  <line
+                    x1="234"
+                    y1="46"
+                    x2="256"
+                    y2="46"
+                    stroke="var(--point-conj)"
+                    strokeWidth="2"
+                    strokeDasharray="4,3"
+                  />
+                  <text x="262" y="50" fill="var(--text-sub)">
+                    x / log x
+                  </text>
+                </>
+              )}
+            </g>
 
-          {showSqrtBand && (
-            <path
-              d={chart.sqrtPath}
-              fill="none"
-              stroke="var(--point-sym)"
-              strokeWidth="2"
-              strokeDasharray="6,4"
-            />
-          )}
-          <path
-            d={chart.diffPath}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-
-          {/* 下段凡例 */}
-          <g fontSize="12">
-            <line x1="82" y1="266" x2="104" y2="266" stroke="var(--accent)" strokeWidth="2.3" />
-            <text x="110" y="270" fill="var(--text-main)">
-              Li(x) − π(x)
+            {/* 下段パネル */}
+            <text x={chart.plotLeft} y="238" fontSize="13" fontWeight="bold" fill="var(--text-main)">
+              下段：誤差 Li(x) − π(x) と基準スケール √x の比較
             </text>
-            {showSqrtBand && (
-              <>
-                <line
-                  x1="196"
-                  y1="266"
-                  x2="218"
-                  y2="266"
-                  stroke="var(--point-sym)"
-                  strokeWidth="2"
-                  strokeDasharray="5,3"
-                />
-                <text x="224" y="270" fill="var(--text-sub)">
-                  √x
-                </text>
-              </>
-            )}
-          </g>
+            <line
+              x1={chart.plotLeft}
+              y1={chart.errBottomY}
+              x2={chart.plotRight}
+              y2={chart.errBottomY}
+              stroke="var(--border-subtle)"
+              strokeWidth="1"
+              strokeDasharray="3,3"
+            />
+            <line
+              x1={chart.plotLeft}
+              y1={chart.errZeroY}
+              x2={chart.plotRight}
+              y2={chart.errZeroY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft}
+              y1={chart.errTopY}
+              x2={chart.plotLeft}
+              y2={chart.errBottomY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft - 4}
+              y1={chart.errTopY}
+              x2={chart.plotLeft}
+              y2={chart.errTopY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft - 4}
+              y1={chart.errZeroY}
+              x2={chart.plotLeft}
+              y2={chart.errZeroY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={chart.plotLeft - 4}
+              y1={chart.errBottomY}
+              x2={chart.plotLeft}
+              y2={chart.errBottomY}
+              stroke="var(--text-sub)"
+              strokeWidth="1.2"
+            />
+            <text
+              x={chart.plotLeft - 8}
+              y={chart.errTopY}
+              dy="0.35em"
+              textAnchor="end"
+              fontSize="12"
+              fill="var(--text-sub)"
+            >
+              {chart.errMax.toLocaleString('ja-JP')}
+            </text>
+            <text
+              x={chart.plotLeft - 8}
+              y={chart.errZeroY}
+              dy="0.35em"
+              textAnchor="end"
+              fontSize="12"
+              fill="var(--text-sub)"
+            >
+              0
+            </text>
+            <text
+              x={chart.plotLeft - 8}
+              y={chart.errBottomY}
+              dy="0.35em"
+              textAnchor="end"
+              fontSize="12"
+              fill="var(--text-sub)"
+            >
+              {`−${Math.abs(chart.errMin).toLocaleString('ja-JP')}`}
+            </text>
 
-          <text x={chart.plotLeft} y="392" fontSize="12" fill="var(--text-sub)">
-            x = 2
-          </text>
-          <text x={chart.plotRight} y="392" textAnchor="end" fontSize="12" fill="var(--text-sub)">
-            X = {upperX.toLocaleString('ja-JP')}
-          </text>
-        </svg>
+            {showSqrtBand && (
+              <path
+                d={chart.sqrtPath}
+                fill="none"
+                stroke="var(--point-sym)"
+                strokeWidth="2"
+                strokeDasharray="6,4"
+              />
+            )}
+            <path
+              d={chart.diffPath}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+
+            {/* 下段凡例 */}
+            <g fontSize="12">
+              <line x1="82" y1="266" x2="104" y2="266" stroke="var(--accent)" strokeWidth="2.3" />
+              <text x="110" y="270" fill="var(--text-main)">
+                Li(x) − π(x)
+              </text>
+              {showSqrtBand && (
+                <>
+                  <line
+                    x1="196"
+                    y1="266"
+                    x2="218"
+                    y2="266"
+                    stroke="var(--point-sym)"
+                    strokeWidth="2"
+                    strokeDasharray="5,3"
+                  />
+                  <text x="224" y="270" fill="var(--text-sub)">
+                    √x
+                  </text>
+                </>
+              )}
+            </g>
+
+            <text x={chart.plotLeft} y="392" fontSize="12" fill="var(--text-sub)">
+              x = 2
+            </text>
+            <text x={chart.plotRight} y="392" textAnchor="end" fontSize="12" fill="var(--text-sub)">
+              X = {upperX.toLocaleString('ja-JP')}
+            </text>
+          </svg>
+        )}
       </div>
 
       <div className="barcode-bottom-grid">
