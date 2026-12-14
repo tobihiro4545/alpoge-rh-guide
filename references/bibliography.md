@@ -140,6 +140,8 @@
     - 第32章・第33章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
 68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811).
     - 第34章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
+69. <a id="bib-moore1896"></a>**`[Moore1896]`** **E. H. Moore**, *"A doubly-infinite system of simple groups"*, *Mathematical Papers Read at the International Mathematical Congress (Chicago, 1893)*, Macmillan, 1896, pp. 208–242.
+    - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
 
 ---
 
@@ -180,10 +182,9 @@
 ### C-1. 一次発表・アルポゲ本人の資料
 
 1. <a id="bib-alp26"></a>**`[Alp26]`** **レヴェント・アルポゲ**（Levent Alpöge, Anthropic）, 発表日: **2026年11月20日**
-   - 概説ノート: `remark.pdf`（`alpo.ge` にて公開: https://alpo.ge/remark.pdf ）
-   - 形式証明アーカイブ: `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）
-   - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計で約1,740万行、175,000以上のファイル/モジュール）と報告されている。
-   - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は第V部の該当章執筆時に一次資料を精査するまで**要確認**）。
+   - 出典（一次資料）: 概説ノート `remark.pdf`（`alpo.ge` にて公開: https://alpo.ge/remark.pdf ）および形式証明アーカイブ `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）。
+   - 概要（対象と規模の報告）: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計・独立検算報告で約1,740万行、175,000以上のファイル/モジュール）と報告されている（検算ログの詳細は `[Sut26]` を参照）。
+   - 概要（`remark.pdf` で示された高水準の戦略）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想。
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
@@ -193,23 +194,26 @@
    - Lean コミュニティにより公開された検証・整理用リポジトリ。
 3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
-4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開）
+4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
    - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
+   - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
 
 ### C-3. 独立した計算機検証・公式声明
 
 1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/）
    - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
-   - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証。
+   - MIT の独立検算ログ: 原版 https://math.mit.edu/~drew/grh/ （Lean v4.33.1、175,187ファイル、総17,374,215行）、短縮版 https://math.mit.edu/~drew/shortgrh/ （readable は `src` 配下803ファイル、総477,124行うち空白・コメント除外299,902行、compact は794ファイル、総112,827行うち空白・コメント除外76,149行）。いずれも同ログの報告による。
+   - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
    - **ミレニアム懸賞問題の公式規定**（Rules）では、受賞審査に進むための要件として、世界的な評価を持つ所定の査読付き出版媒体（または CMI が定める基準を満たす媒体）での出版、出版後最低2年間の経過、およびその間に国際的な数学界で広範な受容が得られることを定めている。2026年12月14日現在、ミレニアム懸賞問題の正式な解決認定および賞金授与は行われていない。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
-1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**（解説資料ポータル: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/）
+1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**（解説資料ポータル: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ ）
    - 独立した Lean 検証に加え、人間が読める形への書き直し・解説ノート・作業ドラフト（*"The Alpöge–Claude proof of the hypothesis explained for the Riemann zeta function"* 等）を公開・更新中。
+   - 原版ゼータ専用解説 v2（2026年12月9日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf ）は (M) を H0〜H12 へ帰着し、短縮版解説 v1.5.15（2026年12月11日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf ）は3定理の証明を Lean に依拠する。
 2. <a id="bib-ask26"></a>**`[Ask26]`** **Leonidas Askianakis（Stanford University）**, *"Recombining earlier mathematics in an AI-assisted proof: The Alpöge–Claude Lean proof of the Riemann hypothesis"*, **arXiv:2612.00887**（2026年12月1日公開）
    - 形式証明の主要ステップを逆向きに辿って58個の鍵ステップを監査した論文。Behrend の1946年の球面構成の算術的変奏による岩澤塔（Iwasawa tower）の選択など、既存手法の再結合構造を分析。一方で人間の数学的理解・総合的な査読整理は継続課題であることも指摘。
 3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: `ArtificialZeng/riemann-hypothesis-auditing`（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
@@ -218,4 +222,4 @@
 
 ## 本書における細部精査の立場について
 
-本一覧に記録した2026年の証明関連資料については、現時点では公開日・検証区分・公開資料で報告されている大まかな証明戦略の把握に留めており、`remark.pdf`、`lsernau/grh-lean`、解説ドラフトおよび形式証明コードの細部解読は、第V部の各章を執筆する段階で一次資料を直接精査した上で本文へ反映する。
+本一覧に記録した2026年の証明関連資料を参照するにあたっては、アルポゲらの原版（`[Alp26]`）と Sernau による短縮・再構成版（`[Ser26]`）を区別し、本文内で証明を与える箇所と、各形式化および外部定理・解説資料から引用する箇所を明示する。また、公開されている検証ログの参照と、自分での Lean 再実行や人間による全証明の査読とを混同せず、検証区分に沿って扱う。
