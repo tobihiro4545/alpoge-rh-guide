@@ -26,7 +26,7 @@
 9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81.
    - ディリクレ指標と$L$級数を導入し、実変数$s \to 1+$の極限挙動と$L(1,\chi) \ne 0$から算術級数中の素数の無限性を証明した解析的整数論の記念碑的論文。
 10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
-    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から対数表・素数表を用いて$1000$区間ごとの素数個数を$300$万まで集計した経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料。
+    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から素数の頻度に関心を持ち、対数表・素数表を用いて$100$万までは長さ$1000$の区間ごとに集計し、のちに$300$万まで調べた経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料（集計表の解説: https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 ）。
 11. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
     - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
 12. <a id="bib-rie1851"></a>**`[Rie1851]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse*（ゲッティンゲン大学学位論文, Göttingen, 1851年12月16日；転写版: https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Grund/）.
@@ -122,7 +122,7 @@
 ### C-1. 一次発表・アルポゲ本人の資料
 
 1. <a id="bib-alp26"></a>**`[Alp26]`** **レヴェント・アルポゲ**（Levent Alpöge, Anthropic）, 発表日: **2026年11月20日**
-   - 概説ノート: `remark.pdf`（`alpo.ge` にて公開）
+   - 概説ノート: `remark.pdf`（`alpo.ge` にて公開: https://alpo.ge/remark.pdf ）
    - 形式証明アーカイブ: `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）
    - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計で約1,740万行、175,000以上のファイル/モジュール）と報告されている。
    - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は第V部の該当章執筆時に一次資料を精査するまで**要確認**）。
@@ -144,8 +144,9 @@
    - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証。
-3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明**（https://www.claymath.org/news/millennium-prize-problems-update/）
-   - 2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と、人間の数学者による深い数学的理解、査読付き学術誌への出版、および所定の検証期間を経た広範な数学界の受容とは明確に区別されることを表明。現時点でミレニアム懸賞問題の正式な解決認定および賞金授与は行われていない。
+3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
+   - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
+   - **ミレニアム懸賞問題の公式規定**（Rules）では、受賞審査に進むための要件として、世界的な評価を持つ所定の査読付き出版媒体（または CMI が定める基準を満たす媒体）での出版、出版後最低2年間の経過、およびその間に国際的な数学界で広範な受容が得られることを定めている。2026年12月14日現在、ミレニアム懸賞問題の正式な解決認定および賞金授与は行われていない。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
