@@ -15,32 +15,44 @@
    - 調和級数・ゼータ級数から素数の倍数を順次篩い落とす計算を通じてオイラー積$\sum_{n=1}^\infty n^{-s} = \prod_{p}(1 - p^{-s})^{-1}$（実変数では$s > 1$、複素変数では絶対収束域$\operatorname{Re}(s) > 1$で成立）を発見し、$s \to 1+$の挙動から素数の逆数和$\sum_p \frac{1}{p}$の発散を導いた解析的整数論の出発点となる論文。
 4. <a id="bib-legendre"></a>**`[Leg1798]`** **アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）, *Essai sur la théorie des nombres*, Paris, Duprat (初版 1798)；第2版 Paris, Courcier (1808).
    - 素数の個数$\pi(x)$に対する初期の経験的近似式を提案した古典的数論書。1798年の初版では一般形$\frac{x}{A\log x + B}$を提案し、1808年の第2版（p. 394）で初めて具体的な経験定数$1.08366$を導入して$\frac{x}{\log x - 1.08366}$という近似式を提示した。
-5. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
+5. <a id="bib-cau1825"></a>**`[Cau1825]`** **オーギュスタン＝ルイ・コーシー**（Augustin-Louis Cauchy）, *Mémoire sur les intégrales définies, prises entre des limites imaginaires*, Paris, De Bure Frères (1825)（*Œuvres complètes*, Sér. 2, Tome XV, pp. 41–89 に収録）.
+   - 複素平面上の線積分の経路不変性（コーシーの積分定理の原型）を体系化し、実定積分の複素解析的評価を開拓した歴史的論文。
+6. <a id="bib-abel1826"></a>**`[Abe1826]`** **ニールス・ヘンリック・アーベル**（Niels Henrik Abel）, *"Untersuchungen über die Reihe $1 + \frac{m}{1}x + \frac{m\cdot(m-1)}{1\cdot 2}x^2 + \dots$"*, *Journal für die reine und angewandte Mathematik* **1** (1826), pp. 311–339.
+   - 二項級数の収束領域の厳密な解析を通じて、部分和の差から級数の収束を導く部分和分法（アーベルの補題・アーベルの定理）を確立した古典的論文。
+7. <a id="bib-mob1832"></a>**`[Mob1832]`** **アウグスト・フェルディナント・メビウス**（August Ferdinand Möbius）, *"Über eine besondere Art von Umkehrung der Reihen"*, *Journal für die reine und angewandte Mathematik* **9** (1832), pp. 105–123.
+   - ベキ級数および算術的積の反転公式を通じて、後にメビウス関数$\mu(n)$と呼ばれる係数とメビウスの反転公式を導入した原論文。
+8. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81.
+   - ディリクレ指標と$L$級数を導入し、実変数$s \to 1+$の極限挙動と$L(1,\chi) \ne 0$から算術級数中の素数の無限性を証明した解析的整数論の記念碑的論文。
+9. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から対数表・素数表を用いて$1000$区間ごとの素数個数を$300$万まで集計した経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料。
-6. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
-   - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
-7. <a id="bib-che1852"></a>**`[Che1852]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Mémoire sur les nombres premiers"*, サンクトペテルブルク帝国科学アカデミー提出（1850年）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 366–390.
-   - 対数重み付き計数関数$\vartheta(x), \psi(x)$と階乗の対数分解を導入し、初等的上下界$c_1 x \le \psi(x) \le c_2 x$およびベルトランの仮説を証明した第2論文。
-8. <a id="bib-rie1859"></a>**`[Rie1859]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*, *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, November 1859, pp. 671–680.
-   - 一次資料（原論文）。リーマンゼータ関数の解析接続、関数等式、非自明零点、素数計数関数$\Pi(x)$に対する明示公式、およびリーマン予想の定式化を含む8ページの原典。
-   - **Clay Mathematics Institute (CMI)** によるゲッティンゲン大学図書館所蔵の自筆草稿デジタルアーカイブおよび歴史的解説: https://www.claymath.org/library/historical/riemann/
-9. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
-   - 1859年論文の標準的なオンライン英訳。
-10. <a id="bib-edw74"></a>**`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
+10. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
+    - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
+11. <a id="bib-rie1851"></a>**`[Rie1851]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse*（ゲッティンゲン大学学位論文, 1851年；『リーマン全集』 *Bernhard Riemann's Gesammelte Mathematische Werke*, pp. 3–48 に収録）.
+    - コーシー＝リーマン方程式を満たす正則関数を幾何学的写像（等角写像・リーマン面）として捉え直し、「局所的性質が関数全体を一意に規定する」という現代複素関数論の基礎を築いた学位論文。
+12. <a id="bib-che1852"></a>**`[Che1852]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Mémoire sur les nombres premiers"*, サンクトペテルブルク帝国科学アカデミー提出（1850年）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 366–390.
+    - 対数重み付き計数関数$\vartheta(x), \psi(x)$と階乗の対数分解を導入し、初等的上下界$c_1 x \le \psi(x) \le c_2 x$およびベルトランの仮説を証明した第2論文。
+13. <a id="bib-rie1859"></a>**`[Rie1859]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*, *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, November 1859, pp. 671–680.
+    - 一次資料（原論文）。リーマンゼータ関数の解析接続、関数等式、非自明零点、素数計数関数$\Pi(x)$に対する明示公式、およびリーマン予想の定式化を含む8ページの原典。
+    - **Clay Mathematics Institute (CMI)** によるゲッティンゲン大学図書館所蔵の自筆草稿デジタルアーカイブおよび歴史的解説: https://www.claymath.org/library/historical/riemann/
+14. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
+    - 1859年論文の標準的なオンライン英訳。
+15. <a id="bib-edw74"></a>**`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
     - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。解析接続・関数等式・明示公式の主要参考文献。
-11. <a id="bib-mer1874"></a>**`[Mer1874]`** **フランツ・メルテンス**（Franz Mertens）, *"Ein Beitrag zur analytischen Zahlentheorie"*, *Journal für die reine und angewandte Mathematik* **78** (1874), pp. 46–62.
+16. <a id="bib-mer1874"></a>**`[Mer1874]`** **フランツ・メルテンス**（Franz Mertens）, *"Ein Beitrag zur analytischen Zahlentheorie"*, *Journal für die reine und angewandte Mathematik* **78** (1874), pp. 46–62.
     - 素数定理に先立ち、初等的手法と部分和分によって$\sum_{p\le x}\frac{\log p}{p} = \log x + O(1)$および$\sum_{p\le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$等を証明した原論文。
-12. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
+17. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
     - 直線$\operatorname{Re}(s) = 1$上の無零点性を通じて素数定理を独立に証明した原論文。
-13. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
+18. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
     - アダマールと独立に素数定理を証明した原論文。
-14. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
+19. <a id="bib-gou1900"></a>**`[Gou1900]`** **エドゥアール・グルサ**（Édouard Goursat）, *"Sur la définition générale des fonctions analytiques, d'après Cauchy"*, *Transactions of the American Mathematical Society* **1** (1900), No. 1, pp. 14–16.
+    - コーシーの積分定理において「導関数$f'(z)$の連続性」という余分な仮定を除去し、複素微分可能性のみから三角形周回積分が零になること（グルサの補題）を初等的に証明した論文。
+20. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
     - 主値積分$\operatorname{li}(x) = \lim_{\varepsilon \to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t} + \int_{1+\varepsilon}^x \frac{dt}{\log t}\bigr)$に対して$\pi(x) - \operatorname{li}(x) = \Omega_{\pm}\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$（$x \to \infty$）を示し、差$\pi(x) - \operatorname{li}(x)$および定数$\operatorname{li}(2)$だけ異なる$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文（最初の逆転位置の具体的な数値上界は与えていない）。
-15. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
+21. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
     - 素数分布の揺らぎに関する発見的な確率模型（$n \ge 3$の各整数が独立に確率$1/\log n$で選ばれるベルヌーイ試行）を導入し、素数間隔や誤差の確率論的予想を論じた論文。
-16. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
+22. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
     - リーマンゼータ関数の低位零点の厳密計算とLehmanの方法の改良により、主値積分$\operatorname{li}(x)$に対して$e^{727.9513\dots} \approx 1.397 \times 10^{316}$付近に$\pi(x) - \operatorname{li}(x) > 0$となる領域が存在すること（$x \ge 2$で初めて$\pi(x) > \operatorname{li}(x)$となるスキューズ数の無条件上界）を証明した原論文。
-17. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
+23. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
     - チェビシェフ関数$\psi(x)$の誤差評価に対する解析的手法により、$2 \le x \le 10^{19}$のすべての実数$x$において厳密に$\pi(x) < \operatorname{li}(x)$が成り立つことを無条件に検証した原論文。
 
 ---

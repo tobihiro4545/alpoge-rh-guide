@@ -60,7 +60,7 @@ $$
 ::: margin mn-0-3 | 論理構造 | まだ素因数分解の一意性すら使っていない
 補題 0.1 で示したのは「どんな$n \ge 2$にも**少なくとも1つ**素因数が存在すること」だけです。
 
-分解が順番を除いてただ1通りに決まること（算術の基本定理）は<!--ch:prime-map-->[第1章](./ch01-prime-map-and-error.md)<!--/ch-->でユークリッドの補題から証明しますが、ユークリッドの定理自体はそれよりずっと弱い仮定だけで完結します。
+分解が順番を除いてただ1通りに決まること（算術の基本定理）は<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->でユークリッドの補題から証明しますが、ユークリッドの定理自体はそれよりずっと弱い仮定だけで完結します。
 :::
 
 <a id="thm-0-1"></a>
@@ -100,7 +100,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：「足し算」と「掛け算」の断絶
 ユークリッドの証明の最大のポイントは、素数たちの積$p_1\cdots p_k$（掛け算の世界）に**たった$+1$（足し算）をした瞬間に、それまで持っていた素因数の情報がすべてリセットされる**点にあります。数学的に言えば、$p_1\cdots p_k + 1$は元の積と互いに素になり、元のリストのどの素数でも割り切れなくなるのです。
 
-整数論が難しい理由は、まさにこの**「足し算（数の並び・間隔）」と「掛け算（素因数分解）」の仲の悪さ**に集約されます。この断絶を1本の等号で結び直す翻訳機が<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->の**オイラー積**であり、掛け算のスケール移動を足し算の平行移動へ変えるレンズが<!--ch:mellin-->[第8章](../outline.md#ch-mellin)<!--/ch-->の**対数スケールとフーリエ・メリン変換**です。さらに<!--ch:number-fields..theta-lifts-->[第16章](../outline.md#ch-number-fields)〜[第18章](../outline.md#ch-theta-lifts)<!--/ch-->では、単純な整数$\mathbb{Z}$の代わりに虚二次体・円分体の格子を使うことで、素数の情報を「割り切れるという性質（可除性）」として取り出します。この「足し算と掛け算の翻訳」が本書全体の基本リズムになります。
+整数論が難しい理由は、まさにこの**「足し算（数の並び・間隔）」と「掛け算（素因数分解）」の仲の悪さ**に集約されます。この断絶を1本の等号で結び直す翻訳機が<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->の**オイラー積**であり、掛け算のスケール移動を足し算の平行移動へ変えるレンズが<!--ch:mellin-->[第16章](../outline.md#ch-mellin)<!--/ch-->の**対数スケールとフーリエ・メリン変換**です。さらに<!--ch:number-fields..theta-lifts-->[第28章](../outline.md#ch-number-fields)〜[第32章](../outline.md#ch-theta-lifts)<!--/ch-->では、単純な整数$\mathbb{Z}$の代わりに虚二次体・円分体の格子を使うことで、素数の情報を「割り切れるという性質（可除性）」として取り出します。この「足し算と掛け算の翻訳」が本書全体の基本リズムになります。
 :::
 
 ---
@@ -164,7 +164,7 @@ $$
 
 と定める狭義の対数積分も標準的に用いられます。
 
-定数$\operatorname{li}(2) \approx 1.04516$を用いると、すべての$x \ge 2$で$\operatorname{Li}(x) = \operatorname{li}(x) - \operatorname{li}(2)$が成り立ちます。本書の数値比較表では特異点を含まない定積分$\operatorname{Li}(x)$を用いますが、後述するスキューズ数の問題（$x \ge 2$における最初の逆転位置）や<!--ch:riemann-1859-->[第10章](../outline.md#ch-riemann-1859)<!--/ch-->のリーマン原論文の近似式$R(x)$では主値積分$\operatorname{li}(x)$を明確に区別して用います。
+定数$\operatorname{li}(2) \approx 1.04516$を用いると、すべての$x \ge 2$で$\operatorname{Li}(x) = \operatorname{li}(x) - \operatorname{li}(2)$が成り立ちます。本書の数値比較表では特異点を含まない定積分$\operatorname{Li}(x)$を用いますが、後述するスキューズ数の問題（$x \ge 2$における最初の逆転位置）や<!--ch:riemann-1859-->[第19章](../outline.md#ch-riemann-1859)<!--/ch-->のリーマン原論文の近似式$R(x)$では主値積分$\operatorname{li}(x)$を明確に区別して用います。
 :::
 
 実際に素数の個数$\pi(x)$と、より粗い近似$\frac{x}{\log x}$、およびガウスが考えたオフセット付き対数積分$\operatorname{Li}(x)$の値を$x = 10^1$から$10^8$まで計算して並べると、次のようになる（小数点以下第3位を四捨五入した数値確認）。
@@ -214,18 +214,18 @@ $$
 
 1. **比の極限（素数定理）**
 
-   $\lim_{x\to\infty}\frac{\pi(x)}{\operatorname{Li}(x)} = 1$、すなわち$\pi(x)\sim \frac{x}{\log x}$が成り立つこと。1896年に**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が独立に証明した大定理であり（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）、本書では<!--ch:pnt-->[第11章](../outline.md#ch-pnt)<!--/ch-->で証明します。ただし「比が$1$に近づく」だけでは、誤差$\pi(x)-\operatorname{Li}(x)$が$x^{0.99}$程度まで膨らむ可能性を否定できません。
+   $\lim_{x\to\infty}\frac{\pi(x)}{\operatorname{Li}(x)} = 1$、すなわち$\pi(x)\sim \frac{x}{\log x}$が成り立つこと。1896年に**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が独立に証明した大定理であり（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）、本書では<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->で証明します。ただし「比が$1$に近づく」だけでは、誤差$\pi(x)-\operatorname{Li}(x)$が$x^{0.99}$程度まで膨らむ可能性を否定できません。
 2. **誤差の上界（リーマン予想の核心）と重み付き素数冪和への帰着**
 
-   $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$<!--mn:mn-0-9-->が成り立つこと、すなわち誤差の大きさが**対数因子を除いて平方根$\sqrt{x}=x^{1/2}$のスケール以下に上から抑えられる**こと（指数に注目した形では、任意の$\varepsilon > 0$に対して$\pi(x)-\operatorname{Li}(x) = O_\varepsilon(x^{1/2+\varepsilon})$が成り立つこととも同値になります）。これがなぜ1859年にリーマンが予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に同値になるのかを<!--ch:explicit-formula,smoothed-reduction-->[第9章](../outline.md#ch-explicit-formula)・[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->で証明します。
+   $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$<!--mn:mn-0-9-->が成り立つこと、すなわち誤差の大きさが**対数因子を除いて平方根$\sqrt{x}=x^{1/2}$のスケール以下に上から抑えられる**こと（指数に注目した形では、任意の$\varepsilon > 0$に対して$\pi(x)-\operatorname{Li}(x) = O_\varepsilon(x^{1/2+\varepsilon})$が成り立つこととも同値になります）。これがなぜ1859年にリーマンが予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に同値になるのかを<!--ch:explicit-formula,smoothed-reduction-->[第18章](../outline.md#ch-explicit-formula)・[第25章](../outline.md#ch-smoothed-reduction)<!--/ch-->で証明します。
 
    ::: margin mn-0-9 | 漸近記号と上界の意味 | $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$
    直前の$f(x) \sim g(x)$は比の極限$\lim_{x\to\infty} f(x)/g(x) = 1$（漸近同値）を表します。これに対し$f(x) = O(g(x))$（$g(x) > 0$）は、十分大きいすべての$x$に対してある絶対定数$C > 0$で$\lvert f(x)\rvert \le C g(x)$と**上から抑えられること（上界）**を意味し、誤差が常に$\sqrt{x}\log x$程度の大きさであり続けるという意味ではありません。
 
-   また$O_\varepsilon(x^{1/2+\varepsilon})$のように添字$\varepsilon$を付けた記号は、上界の定数$C = C(\varepsilon) > 0$が$\varepsilon$に依存してよい（ただし$x$には依らない）ことを明示します。これらの漸近記号の厳密な定義は<!--ch:prime-map-->[第1章](./ch01-prime-map-and-error.md)<!--/ch-->で導入します。
+   また$O_\varepsilon(x^{1/2+\varepsilon})$のように添字$\varepsilon$を付けた記号は、上界の定数$C = C(\varepsilon) > 0$が$\varepsilon$に依存してよい（ただし$x$には依らない）ことを明示します。これらの漸近記号の厳密な定義は<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->で導入します。
    :::
 
-   さらに<!--ch:mellin,smoothed-reduction-->[第8章](../outline.md#ch-mellin)・[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->では、境目$x$で不連続に打ち切る$\pi(x)$の代わりに、**フォン・マンゴルト関数**（von Mangoldt function）$\Lambda(n)$（$n = p^k$のとき$\log p$、それ以外で$0$）に滑らかな重み関数$w$を掛けた素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$と主項$\widetilde{w}(1)X := \bigl(\int_0^\infty w(u)\,du\bigr)X$を扱います。恒等的に$0$の重み$w \equiv 0$では自明に誤差も$0$になるため重み関数の条件が不可欠ですが、たとえば$(0,\infty)$上のコンパクト台を持つ滑らかな関数$w \in C_c^\infty((0,\infty))$の全体にわたって、任意の$\varepsilon > 0$に対し（定数が$w$と$\varepsilon$に依存してよい評価として）$\sum_{n=1}^\infty \Lambda(n)w(n/X) = \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$が成り立てばリーマン予想が導かれます。また非負かつ恒等的に$0$でない滑らかな重み$w \ge 0$で、そのメリン変換$\widetilde{w}(s) = \int_0^\infty w(u)u^{s-1}\,du$が$\operatorname{Re}(s) > \frac{1}{2}$に零点を持たないものに対しては、ランダウの正値性定理により上からの**片側評価**$\sum_{n=1}^\infty \Lambda(n)w(n/X) \le \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$だけでも十分条件になります。2026年のアルポゲらの証明では、この古典的な帰着とは区別されるさらに精密な形として、長いスケール区間（窓区間）にわたる適切な滑らかな重み族への片側評価とディリクレ指標の補助評価を組み合わせる帰着が用いられます（正確な条件と定式化は<!--ch:smoothed-reduction,dirichlet-grh-->[第14章](../outline.md#ch-smoothed-reduction)・[第15章](../outline.md#ch-dirichlet-grh)<!--/ch-->で扱います）。
+   さらに<!--ch:mellin,smoothed-reduction-->[第16章](../outline.md#ch-mellin)・[第25章](../outline.md#ch-smoothed-reduction)<!--/ch-->では、境目$x$で不連続に打ち切る$\pi(x)$の代わりに、**フォン・マンゴルト関数**（von Mangoldt function）$\Lambda(n)$（$n = p^k$のとき$\log p$、それ以外で$0$）に滑らかな重み関数$w$を掛けた素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$と主項$\widetilde{w}(1)X := \bigl(\int_0^\infty w(u)\,du\bigr)X$を扱います。恒等的に$0$の重み$w \equiv 0$では自明に誤差も$0$になるため重み関数の条件が不可欠ですが、たとえば$(0,\infty)$上のコンパクト台を持つ滑らかな関数$w \in C_c^\infty((0,\infty))$の全体にわたって、任意の$\varepsilon > 0$に対し（定数が$w$と$\varepsilon$に依存してよい評価として）$\sum_{n=1}^\infty \Lambda(n)w(n/X) = \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$が成り立てばリーマン予想が導かれます。また非負かつ恒等的に$0$でない滑らかな重み$w \ge 0$で、そのメリン変換$\widetilde{w}(s) = \int_0^\infty w(u)u^{s-1}\,du$が$\operatorname{Re}(s) > \frac{1}{2}$に零点を持たないものに対しては、ランダウの正値性定理により上からの**片側評価**$\sum_{n=1}^\infty \Lambda(n)w(n/X) \le \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$だけでも十分条件になります。2026年のアルポゲらの証明では、この古典的な帰着とは区別されるさらに精密な形として、長いスケール区間（窓区間）にわたる適切な滑らかな重み族への片側評価とディリクレ指標の補助評価を組み合わせる帰着が用いられます（正確な条件と定式化は<!--ch:smoothed-reduction,dirichlet-grh-->[第25章](../outline.md#ch-smoothed-reduction)・[第27章](../outline.md#ch-dirichlet-grh)<!--/ch-->で扱います）。
 :::
 
 ---
@@ -235,36 +235,36 @@ $$
 
 なぜ「素数計数関数の誤差が対数因子を除いて$\sqrt{x}$のスケール以下に抑えられること」を証明するために、複素数の関数であるリーマンゼータ関数$\zeta(s)$が登場し、しかも現代数学のあらゆる分野を横断することになるのだろうか。その理由は、ゼータ関数が単なる計算道具ではなく、次の**4つの意味で数学の中心軸**だからである。
 
-1. **離散（素数）と連続（解析）を結ぶロゼッタ・ストーン**（<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->）
+1. **離散（素数）と連続（解析）を結ぶロゼッタ・ストーン**（<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
 
    18世紀に**レオンハルト・オイラー**（Leonhard Euler）が発見したオイラー積$\zeta(s) = \sum_{n=1}^\infty n^{-s} = \prod_{p \in \mathcal{P}}(1-p^{-s})^{-1}$（$\operatorname{Re}(s) > 1$）は、級数と無限積がともに絶対収束する半平面$\operatorname{Re}(s) > 1$において素数の掛け算を解析関数の言葉に翻訳し、$\zeta(2)=\frac{\pi^2}{6}$という驚きを通じて離散と連続の繋がりを見せる。なお、後の解析接続によって$\zeta(s)$自体は$s \ne 1$なる全複素平面へ延びるが、この無限積表示がそのまま収束して成り立つのは$\operatorname{Re}(s) > 1$の領域であり、臨界帯$0 < \operatorname{Re}(s) < 1$でオイラー積をそのまま使うことはできない。
-2. **有限素点と無限素点が合流する大域的対称性**（<!--ch:continuation-->[第5章](../outline.md#ch-continuation)<!--/ch-->）
+2. **有限素点と無限素点が合流する大域的対称性**（<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->）
 
    各素数$p$に対応する**有限素点**（finite place）の局所因子に、実数体の構造に由来する**無限素点**（infinite place）のガンマ関数$\Gamma$因子が合流することで、リーマンが1859年に見出した$\operatorname{Re}(s)=\frac{1}{2}$を鏡とする関数等式$\xi(s)=\xi(1-s)$が初めて完結する。
-3. **数の世界が奏でる固有スペクトルとしての零点**（<!--ch:explicit-formula..riemann-1859-->[第9章](../outline.md#ch-explicit-formula)〜[第10章](../outline.md#ch-riemann-1859)<!--/ch-->）
+3. **数の世界が奏でる固有スペクトルとしての零点**（<!--ch:explicit-formula..riemann-1859-->[第18章](../outline.md#ch-explicit-formula)〜[第19章](../outline.md#ch-riemann-1859)<!--/ch-->）
 
    リーマンと**ハンス・フォン・マンゴルト**（Hans von Mangoldt）の明示公式により、ゼータ関数の零点$\rho=\beta+i\gamma$は、素数の揺らぎを合成する波の「振幅を決める指数（$\beta$）と周波数（$\gamma$）」そのものであることが判明する。
-4. **幾何・合同式・数体を貫く共通言語**（<!--ch:finite-fields,dirichlet-grh..main-inequality-->[第12章](../outline.md#ch-finite-fields)・[第15章](../outline.md#ch-dirichlet-grh)〜[第19章](../outline.md#ch-main-inequality)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->）
+4. **幾何・合同式・数体を貫く共通言語**（<!--ch:congruence-zeta,dirichlet-characters,dedekind-hecke,theta-lifts..main-inequality-->[第22章](../outline.md#ch-congruence-zeta)・[第26章](../outline.md#ch-dirichlet-characters)・[第29章](../outline.md#ch-dedekind-hecke)・[第32章](../outline.md#ch-theta-lifts)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->）
 
    ゼータ関数は、対象の世界を広げるにつれて、**アンドレ・ヴェイユ**（André Weil）が証明し**セルゲイ・ステパノフ**（Sergei Stepanov）が初等化した有限体上の曲線の「合同ゼータ関数」、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）が導入した合同式の「ディリクレ$L$関数」、**リヒャルト・デデキント**（Richard Dedekind）や**エーリッヒ・ヘッケ**（Erich Hecke）が築いた数体の「デデキントゼータ・ヘッケ$L$関数」へと自在に姿を変える。そして最後には、こうして広がったゼータの仲間（ヘッケ$L$関数）の値の評価が、本家$\zeta(s)$のリーマン予想の証明そのものを支えることになる。
 
 本書の旅は、大きく5つの部と<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->に分かれている。
 
-- **第I部：素数の階段とゼータ関数の誕生**（<!--ch:prime-map..zeta-euler-->[第1章](./ch01-prime-map-and-error.md)〜[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->）
+- **第I部：素数の階段とゼータ関数の誕生**（<!--ch:arithmetic-abel..zeta-wall-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
 
-  チェビシェフ関数$\psi(x)$、部分和分、オイラー積と$\zeta(2)=\pi^2/6$を通じて、実軸$s=1$の壁に出会う。
-- **第II部：複素平面への船出と零点の姿**（<!--ch:holomorphic..zeros-->[第3章](../outline.md#ch-holomorphic)〜[第6章](../outline.md#ch-zeros)<!--/ch-->）
+  算術の基本定理・アーベルの部分和分・チェビシェフ関数$\psi(x)$から始め、オイラー積と$\zeta(2)=\pi^2/6$を経て、実軸$s=1$の壁に出会う。
+- **第II部：複素平面への船出と零点の姿**（<!--ch:complex-powers..zeros-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第13章](../outline.md#ch-zeros)<!--/ch-->）
 
-  この登山に必要な複素解析（一致の定理、留数定理、偏角原理、ガンマ関数、アダマール積）を基礎から手に入れ、$s=1$の壁を越えて関数等式を証明し、リーマン予想を厳密に定式化する。
-- **第III部：明示公式・1859年原論文の読解・古典の壁**（<!--ch:fourier..pnt-->[第7章](../outline.md#ch-fourier)〜[第11章](../outline.md#ch-pnt)<!--/ch-->）
+  この登山に必要な複素解析（複素べき、コーシーの積分定理・公式、一致の定理、留数定理、偏角原理、ガンマ関数、アダマール積）を基礎から手に入れ、$s=1$の壁を越えて関数等式を証明し、リーマン予想を厳密に定式化する。
+- **第III部：明示公式・1859年原論文の読解・古典の壁**（<!--ch:fourier..pnt-->[第14章](../outline.md#ch-fourier)〜[第20章](../outline.md#ch-pnt)<!--/ch-->）
 
-  フーリエ変換、メリン変換、平滑化と超関数、ポアソン和公式を道具として構築し、明示公式を証明する。そのうえで<!--ch:riemann-1859-->[第10章](../outline.md#ch-riemann-1859)<!--/ch-->では1859年のリーマン原論文全8ページを通しで読み解き、<!--ch:pnt-->[第11章](../outline.md#ch-pnt)<!--/ch-->で素数定理を証明するとともに「なぜ古典的解析では$\operatorname{Re}(s)=\frac{1}{2}$に届かないのか」の壁を確認する。
-- **第IV部：別世界からの設計図と帰着**（<!--ch:finite-fields..dirichlet-grh-->[第12章](../outline.md#ch-finite-fields)〜[第15章](../outline.md#ch-dirichlet-grh)<!--/ch-->）
+  広義リーマン積分の極限交換定理、フーリエ変換、ポアソン和公式、メリン変換、平滑化と超関数を道具として構築し、明示公式を証明する。そのうえで<!--ch:riemann-1859-->[第19章](../outline.md#ch-riemann-1859)<!--/ch-->では1859年のリーマン原論文全8ページを通しで読み解き、<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->で素数定理を証明するとともに「なぜ古典的解析では$\operatorname{Re}(s)=\frac{1}{2}$に届かないのか」の壁を確認する。
+- **第IV部：別世界からの設計図と帰着**（<!--ch:finite-fields..dirichlet-grh-->[第21章](../outline.md#ch-finite-fields)〜[第27章](../outline.md#ch-dirichlet-grh)<!--/ch-->）
 
-  有限体上の具体的な代数曲線に対するリーマン予想（曲線版ヴェイユ予想）を**ステパノフ法**（Stepanov's method）で初等的に証明し（<!--ch:finite-fields..stepanov-->[第12章](../outline.md#ch-finite-fields)〜[第13章](../outline.md#ch-stepanov)<!--/ch-->）、整数上で証明するための「滑らかな重みつき素数冪和の片側評価による帰着」（<!--ch:smoothed-reduction-->[第14章](../outline.md#ch-smoothed-reduction)<!--/ch-->）と、ディリクレ$L$関数に対する一般化リーマン予想（GRH）および数体への入口（<!--ch:dirichlet-grh-->[第15章](../outline.md#ch-dirichlet-grh)<!--/ch-->）を整える。
-- **第V部：2026年の証明完結と形式検証**（<!--ch:number-fields..lean-verification-->[第16章](../outline.md#ch-number-fields)〜[第20章](../outline.md#ch-lean-verification)<!--/ch-->）
+  有限体上の具体的な代数曲線に対するリーマン予想（曲線版ヴェイユ予想）を**ステパノフ法**（Stepanov's method）で初等的に証明し（<!--ch:finite-fields..stepanov-->[第21章](../outline.md#ch-finite-fields)〜[第24章](../outline.md#ch-stepanov)<!--/ch-->）、整数上で証明するための「滑らかな重みつき素数冪和の片側評価による帰着」（<!--ch:smoothed-reduction-->[第25章](../outline.md#ch-smoothed-reduction)<!--/ch-->）と、ディリクレ$L$関数に対する一般化リーマン予想（GRH）（<!--ch:dirichlet-characters..dirichlet-grh-->[第26章](../outline.md#ch-dirichlet-characters)〜[第27章](../outline.md#ch-dirichlet-grh)<!--/ch-->）を整える。
+- **第V部：2026年の証明完結と形式検証**（<!--ch:number-fields..lean-verification-->[第28章](../outline.md#ch-number-fields)〜[第35章](../outline.md#ch-lean-verification)<!--/ch-->）
 
-  2026年11月20日、数論学者レヴェント・アルポゲは、内部版Claudeとの協働により、リーマン予想およびディリクレ$L$関数に対するGRH（あらゆる一般の$L$関数に対する予想ではなく、ディリクレ指標の$L$関数$L(s,\chi)$に対するもの）の証明を約1,700万行のLean 4コードとして公開した（[`[Alp26]`](../references/bibliography.md#bib-alp26)）。翌11月21日にはLean FRO・Mathlib InitiativeによるLeanカーネルおよび標準公理上での**形式検証**（formal verification）の完了声明が出され（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）、独立した複数の証明チェッカーによる検証も確認されている（[`[Sut26]`](../references/bibliography.md#bib-sut26)）。一方で、現在は人間が読める形への書き直しと数学的検証が進められている段階にあり<!--mn:mn-0-10-->、学術誌での論文査読やクレイ数学研究所によるミレニアム懸賞問題の正式認定が完了したわけではない（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）。<!--ch:number-fields..main-inequality-->[第16章](../outline.md#ch-number-fields)〜[第19章](../outline.md#ch-main-inequality)<!--/ch-->では、公開概説`remark.pdf`や解説資料（[`[Rub26]`](../references/bibliography.md#bib-rub26)・[`[Ask26]`](../references/bibliography.md#bib-ask26)）で報告されている証明の骨格——虚二次体・CM体の不活性素数、総定値ユニタリ群上の有限次元空間としてのエルミート格子、そして1859年のテータ関数が167年後に発展した「テータリフトの連鎖」とグラム行列式の上界・下界の比較——を一次資料と照合しながら段階的に追い、未照合の細部は誠実に区別して注記する。続く<!--ch:lean-verification-->[第20章](../outline.md#ch-lean-verification)<!--/ch-->では、なぜ機械検証を信頼できるのかという形式検証の意味と人間の理解との関係を問い直す。
+  2026年11月20日、数論学者レヴェント・アルポゲは、内部版Claudeとの協働により、リーマン予想およびディリクレ$L$関数に対するGRH（あらゆる一般の$L$関数に対する予想ではなく、ディリクレ指標の$L$関数$L(s,\chi)$に対するもの）の証明を約1,700万行のLean 4コードとして公開した（[`[Alp26]`](../references/bibliography.md#bib-alp26)）。翌11月21日にはLean FRO・Mathlib InitiativeによるLeanカーネルおよび標準公理上での**形式検証**（formal verification）の完了声明が出され（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）、独立した複数の証明チェッカーによる検証も確認されている（[`[Sut26]`](../references/bibliography.md#bib-sut26)）。一方で、現在は人間が読める形への書き直しと数学的検証が進められている段階にあり<!--mn:mn-0-10-->、学術誌での論文査読やクレイ数学研究所によるミレニアム懸賞問題の正式認定が完了したわけではない（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）。<!--ch:number-fields..main-inequality-->[第28章](../outline.md#ch-number-fields)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->では、公開概説`remark.pdf`や解説資料（[`[Rub26]`](../references/bibliography.md#bib-rub26)・[`[Ask26]`](../references/bibliography.md#bib-ask26)）で報告されている証明の骨格——虚二次体・CM体の不活性素数、総定値ユニタリ群上の有限次元空間としてのエルミート格子、そして1859年のテータ関数が167年後に発展した「テータリフトの連鎖」とグラム行列式の上界・下界の比較——を一次資料と照合しながら段階的に追い、未照合の細部は誠実に区別して注記する。続く<!--ch:lean-verification-->[第35章](../outline.md#ch-lean-verification)<!--/ch-->では、なぜ機械検証を信頼できるのかという形式検証の意味と人間の理解との関係を問い直す。
 
   ::: margin mn-0-10 | 検証区分の整理 | 現在は人間が読める形への書き直しと数学的検証が進められている段階にあり
   2026年11月以降の状況は、各段階を厳密に区別して把握する必要があります。まず**形式証明の公開**（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、**Lean 4カーネルによる機械検証**（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)・[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）、および**独立した証明チェッカーによる検証**（[`[Sut26]`](../references/bibliography.md#bib-sut26)）は完了しています。
@@ -275,7 +275,7 @@ $$
 
   リーマン予想およびディリクレ$L$関数に対するGRHの形式証明によって仮定が外れる定理群と、一般の保型$L$関数・高次デデキントゼータに対するGRHや双子素数予想などなお残る未解決の山脈を見渡す。
 
-なお、本書ではルベーグ積分を前提としないため、<!--ch:holomorphic-->[第3章](../outline.md#ch-holomorphic)<!--/ch-->や<!--ch:fourier..mellin-->[第7章](../outline.md#ch-fourier)〜[第8章](../outline.md#ch-mellin)<!--/ch-->で使う広義積分と極限の交換定理には<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->で厳密な証明を与え、あわせて本編から切り出した基礎命題や標準的定義との対応も各節に整理する。
+なお、本書ではルベーグ積分を前提としないため、<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:fourier..mellin-->[第14章](../outline.md#ch-fourier)〜[第16章](../outline.md#ch-mellin)<!--/ch-->で使う広義積分と極限の交換定理も巻末補遺へ逃がさず本編の中で基礎から厳密に証明し、<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->では一般的な専門書における標準的定義（ルベーグ積分・超関数・スキーム・アデール保型表現）との対応を解説する。
 
 ---
 
@@ -300,5 +300,5 @@ $$
 
 さらに同じ書簡の後半でガウスは、エンケの知らせを受けて確認したルジャンドル『数論試論』第2版（1808年、[`[Leg1798]`](../references/bibliography.md#bib-legendre)）の近似式$\frac{x}{\log x - 1.08366}$にも言及している（なお、1798年の初版では一般形$\frac{x}{A\log x + B}$が論じられ、具体的な定数$1.08366$が導入されたのは1808年の第2版である）。ここでガウスは、実際の$\pi(x)$に式$\frac{x}{\log x - A}$を一致させる値$A(x) := \log x - \frac{x}{\pi(x)}$を計算して表と突き合わせ、$x$を大きくすると$A(x)$が$1.08366$よりしだいに減少して積分近似$\int \frac{dt}{\log t}$との間に系統的なずれが生じることを指摘した。ただし、$x \to \infty$における$A(x)$の極限が$1$になるのか別の値になるのかについて、ガウス自身は書簡の中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に言葉を留保している。
 
-現代数学の言葉で整理すれば、動いていくのはルジャンドルの固定定数$1.08366$そのものではなく、可変量$A(x) = \log x - \frac{x}{\pi(x)}$である。そして$\lim_{x \to \infty} A(x)$が存在するならばその極限値が$1$に限られることは同時期にチェビシェフが証明し（[`[Che1850]`](../references/bibliography.md#bib-che1850)）、実際に$\lim_{x\to\infty} A(x) = 1$が成り立つことは<!--ch:prime-map-->[第1章](./ch01-prime-map-and-error.md)<!--/ch-->で学ぶ部分積分と素数定理から従う。膨大な手計算という泥臭い実験と、慎重な数値比較が結びついた一次資料の証言である。
+現代数学の言葉で整理すれば、動いていくのはルジャンドルの固定定数$1.08366$そのものではなく、可変量$A(x) = \log x - \frac{x}{\pi(x)}$である。そして$\lim_{x \to \infty} A(x)$が存在するならばその極限値が$1$に限られることは同時期にチェビシェフが証明し（[`[Che1850]`](../references/bibliography.md#bib-che1850)）、実際に$\lim_{x\to\infty} A(x) = 1$が成り立つことは<!--ch:arithmetic-abel..prime-map-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->で学ぶ部分和分と後半の素数定理から従う。膨大な手計算という泥臭い実験と、慎重な数値比較が結びついた一次資料の証言である。
 :::
