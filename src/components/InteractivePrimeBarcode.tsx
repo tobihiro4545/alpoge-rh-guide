@@ -1,20 +1,46 @@
 import { useMemo, useState } from 'react';
-import { inspectPrimeWindow, isPrimeSmall } from '../utils/primeMath';
+import { getLongestPrimeDesert, inspectPrimeWindow, isPrimeSmall } from '../utils/primeMath';
 import { MathInline } from './Math';
 
 const WINDOW_LENGTH = 200;
 const PRESETS = [
   { label: '2〜201（序盤・密集）', start: 2 },
-  { label: '80〜279（長さ7の砂漠）', start: 80 },
+  { label: '80〜279（最長13個）', start: 80 },
   { label: '1,300〜1,499', start: 1300 },
   { label: '9,500〜9,699', start: 9500 },
   { label: '90,000〜90,199', start: 90000 }
 ];
 
+function formatInt(n: number): string {
+  return n.toLocaleString('ja-JP');
+}
+
 export function InteractivePrimeBarcode() {
   const [start, setStart] = useState<number>(2);
 
+  const longestRecord = useMemo(() => getLongestPrimeDesert(), []);
   const stats = useMemo(() => inspectPrimeWindow(start, WINDOW_LENGTH), [start]);
+
+  const maxWindowStart = longestRecord.rangeEnd - WINDOW_LENGTH + 1;
+  const longestSpanStart = longestRecord.prevPrime ?? longestRecord.start;
+  const longestSpanEnd = longestRecord.nextPrime ?? longestRecord.end;
+  const longestSpanLength = longestSpanEnd - longestSpanStart + 1;
+  const longestWindowStart = Math.max(
+    longestRecord.rangeStart,
+    Math.min(
+      maxWindowStart,
+      longestSpanStart - Math.floor((WINDOW_LENGTH - longestSpanLength) / 2)
+    )
+  );
+  const isLongestInView =
+    longestRecord.length > 0 &&
+    stats.start <= longestSpanStart &&
+    stats.end >= longestSpanEnd;
+
+  const rangeCapLabel =
+    longestRecord.rangeEnd % 10000 === 0
+      ? `${formatInt(longestRecord.rangeEnd / 10000)}万以下`
+      : `${formatInt(longestRecord.rangeEnd)}以下`;
 
   const observedAvgGap =
     stats.primes.length >= 2
@@ -32,9 +58,45 @@ export function InteractivePrimeBarcode() {
           </h4>
           <p className="complex-lab-sub">
             連続する 200 個の整数区間 <MathInline tex={`[${stats.start},\\ ${stats.end}]`} />{' '}
-            をバーコード表示します。青が通常の素数、琥珀が双子素数、強調枠が区間内の最長合成数ギャップ（素数砂漠）です。
+            をバーコード表示します。青が通常の素数、琥珀が双子素数（相方が区間外にある場合も含む）、強調枠が区間内の最長合成数ギャップ（素数砂漠、最長が複数ある場合は先頭）です。
           </p>
         </div>
+      </div>
+
+      <div className={`barcode-record-bar${isLongestInView ? ' is-in-view' : ''}`}>
+        <div className="barcode-record-body">
+          <div className="barcode-record-head">
+            <span className="barcode-record-badge">{rangeCapLabel}で最長</span>
+            <span className="barcode-record-summary">
+              <strong className="complex-mono">
+                {formatInt(longestRecord.start)}〜{formatInt(longestRecord.end)}
+              </strong>
+              （合成数が <strong className="complex-mono">{formatInt(longestRecord.length)}</strong>{' '}
+              個連続）
+            </span>
+            {isLongestInView && <span className="barcode-record-status">現在の窓に表示中</span>}
+          </div>
+          {longestRecord.prevPrime !== null &&
+            longestRecord.nextPrime !== null &&
+            longestRecord.primeGap !== null && (
+              <p className="barcode-record-detail">
+                両側の素数{' '}
+                <span className="complex-mono">{formatInt(longestRecord.prevPrime)}</span> と{' '}
+                <span className="complex-mono">{formatInt(longestRecord.nextPrime)}</span> の間隔は{' '}
+                <strong className="complex-mono">{formatInt(longestRecord.primeGap)}</strong>
+                （連続合成数 <span className="complex-mono">{formatInt(longestRecord.length)}</span>{' '}
+                個 + 1）
+              </p>
+            )}
+        </div>
+        <button
+          type="button"
+          className={`barcode-record-btn${isLongestInView ? ' is-active' : ''}`}
+          aria-pressed={isLongestInView}
+          onClick={() => setStart(longestWindowStart)}
+        >
+          {isLongestInView ? '最長区間を表示中' : '最長区間を表示'}
+        </button>
       </div>
 
       <div className="barcode-panel">
@@ -112,8 +174,8 @@ export function InteractivePrimeBarcode() {
           </span>
           <span className="barcode-legend-item">
             <span className="barcode-swatch is-desert" aria-hidden="true" />
-            区間内の最長素数砂漠（{stats.maxDesertLen} 連続合成数：
-            {stats.maxDesertStart}–{stats.maxDesertEnd}）
+            表示区間内の最長素数砂漠（{formatInt(stats.maxDesertLen)} 連続合成数：
+            {formatInt(stats.maxDesertStart)}〜{formatInt(stats.maxDesertEnd)}）
           </span>
         </div>
       </div>
@@ -131,8 +193,8 @@ export function InteractivePrimeBarcode() {
               id="prime-window-start"
               className="complex-slider"
               type="range"
-              min={2}
-              max={99800}
+              min={longestRecord.rangeStart}
+              max={maxWindowStart}
               step={1}
               value={stats.start}
               onChange={(e) => setStart(Number(e.target.value))}
@@ -168,9 +230,10 @@ export function InteractivePrimeBarcode() {
                 </td>
               </tr>
               <tr>
-                <td>最長素数砂漠の長さ</td>
+                <td>表示区間内の最長素数砂漠</td>
                 <td className="complex-mono">
-                  {stats.maxDesertLen} 連続（{stats.maxDesertStart}〜{stats.maxDesertEnd}）
+                  {formatInt(stats.maxDesertLen)} 連続（{formatInt(stats.maxDesertStart)}〜
+                  {formatInt(stats.maxDesertEnd)}）
                 </td>
               </tr>
               <tr>

@@ -469,6 +469,147 @@
 }
 
 /* 素数分布バーコード図解 */
+.barcode-record-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.barcode-record-bar.is-in-view {
+  border-color: var(--accent-border);
+  background-color: var(--bg-accent-soft);
+}
+
+.barcode-record-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.barcode-record-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: calc(var(--font-size-wb) * 0.92);
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.barcode-record-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.barcode-record-bar.is-in-view .barcode-record-badge {
+  background-color: var(--bg-main);
+  border-color: var(--accent-border);
+}
+
+.barcode-record-summary {
+  color: var(--text-main);
+}
+
+.barcode-record-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--badge-verified-text);
+  background-color: var(--badge-verified-bg);
+  border: 1px solid var(--badge-verified-border);
+  white-space: nowrap;
+}
+
+.barcode-record-detail {
+  margin: 0;
+  font-size: calc(var(--font-size-wb) * 0.87);
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+.barcode-record-detail strong {
+  color: var(--text-main);
+}
+
+.barcode-record-btn {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+[data-theme='dark'] .barcode-record-btn {
+  color: #0D1117;
+}
+
+.barcode-record-btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.barcode-record-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.barcode-record-btn.is-active {
+  background-color: var(--bg-main);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+[data-theme='dark'] .barcode-record-btn.is-active {
+  color: var(--accent);
+}
+
+.barcode-record-btn.is-active:hover {
+  background-color: var(--bg-sub);
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .barcode-record-bar {
+    padding: 10px 12px;
+  }
+
+  .barcode-record-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 .barcode-panel {
   background-color: var(--bg-main);
   border: 1px solid var(--border);
