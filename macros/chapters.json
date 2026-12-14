@@ -12,7 +12,7 @@
   { "id": "gamma-function", "kind": "chapter", "stem": "gamma-function-and-reflection", "status": "ai-reviewed", "title": "無限素数を担う関数——ガンマ関数$\\Gamma(s)$の解析接続・無限積・相補公式" },
   { "id": "continuation", "kind": "chapter", "stem": "analytic-continuation-and-functional-equation", "status": "ai-reviewed", "title": "壁の向こうの鏡像対称性——ハンケル積分・自明な零点とリーマンの関数等式" },
   { "id": "hadamard-product", "kind": "chapter", "stem": "stirling-jensen-and-hadamard-product", "status": "ai-reviewed", "title": "整関数を零点から組み立てる——スターリング公式・イェンセンの公式とアダマール積" },
-  { "id": "zeros", "kind": "chapter", "stem": "critical-strip-zeros-and-riemann-hypothesis", "status": "writing", "title": "臨界帯の幾何学とリーマン予想——$\\xi(s)$の零点展開と個数公式$N(T)$" },
+  { "id": "zeros", "kind": "chapter", "stem": "critical-strip-zeros-and-riemann-hypothesis", "status": "ai-reviewed", "title": "臨界帯の幾何学とリーマン予想——$\\xi(s)$の零点展開と個数公式$N(T)$" },
   { "id": "fourier", "kind": "chapter", "stem": "fourier-transform-and-inversion", "status": "writing", "title": "波を分解するレンズ——広義積分の極限交換・シュワルツ空間とフーリエ反転公式" },
   { "id": "poisson-theta", "kind": "chapter", "stem": "fourier-series-poisson-and-theta", "status": "writing", "title": "周期化が生む鏡——フーリエ級数・ポアソン和公式とヤコビのテータ反転" },
   { "id": "mellin", "kind": "chapter", "stem": "mellin-transform-and-smoothing", "status": "writing", "title": "階段を滑らかに撫でる——対数スケールのメリン変換と平滑化素数和" },
