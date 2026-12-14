@@ -63,6 +63,7 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-12-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
   'fig-13-01': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
   'fig-14-01': ['JensenFigure'],
+  'fig-15-01': ['HadamardFigure'],
   'fig-16-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
   'fig-16-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
   'fig-16-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure']
