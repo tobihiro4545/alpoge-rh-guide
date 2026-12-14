@@ -1,13 +1,63 @@
 import { useMemo, useState } from 'react';
-import { approxLi, approxXOverLogX, exactPi } from '../utils/primeMath';
+import { approxLi, approxXOverLogX, isPrimeSmall } from '../utils/primeMath';
 import { MathInline } from './Math';
 
 const MIN_X = 30;
 const MAX_X = 100000;
+const LOG_STEP = 0.01;
+const MIN_LOG_X = Math.round(Math.log10(MIN_X) * 100) / 100;
+const MAX_LOG_X = Math.round(Math.log10(MAX_X) * 100) / 100;
 const PRESETS = [30, 100, 1000, 10000, 100000];
+const CURVE_SAMPLES = 160;
+
+function xToSliderLog(x: number): number {
+  const snapped = Math.round(Math.log10(x) * 100) / 100;
+  return Math.max(MIN_LOG_X, Math.min(MAX_LOG_X, snapped));
+}
+
+interface PrimeLiCache {
+  primes: Int32Array;
+  liAtPrime: Float64Array;
+}
+
+let cachedPrimeLi: PrimeLiCache | null = null;
+
+function getPrimeLiCache(): PrimeLiCache {
+  if (cachedPrimeLi) return cachedPrimeLi;
+
+  const primeList: number[] = [];
+  for (let n = 2; n <= MAX_X; n += 1) {
+    if (isPrimeSmall(n)) {
+      primeList.push(n);
+    }
+  }
+
+  const primes = Int32Array.from(primeList);
+  const liAtPrime = new Float64Array(primes.length);
+  for (let i = 0; i < primes.length; i += 1) {
+    liAtPrime[i] = approxLi(primes[i]);
+  }
+
+  cachedPrimeLi = { primes, liAtPrime };
+  return cachedPrimeLi;
+}
+
+function countPrimesUpTo(primes: Int32Array, limit: number): number {
+  let lo = 0;
+  let hi = primes.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (primes[mid] <= limit) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo;
+}
 
 export function InteractivePrimeStaircase() {
-  const [logX, setLogX] = useState<number>(Math.log10(1000));
+  const [logX, setLogX] = useState<number>(xToSliderLog(1000));
   const [showLi, setShowLi] = useState<boolean>(true);
   const [showXLogX, setShowXLogX] = useState<boolean>(true);
   const [showSqrtBand, setShowSqrtBand] = useState<boolean>(true);
@@ -17,95 +67,159 @@ export function InteractivePrimeStaircase() {
     return Math.max(MIN_X, Math.min(MAX_X, raw));
   }, [logX]);
 
-  const chart = useMemo(() => {
-    const samples = 130;
+  const baseData = useMemo(() => {
+    const { primes, liAtPrime } = getPrimeLiCache();
     const minSample = 2;
-    const xs: number[] = [];
-    const pis: number[] = [];
-    const lis: number[] = [];
-    const xlogs: number[] = [];
-    const diffs: number[] = [];
-    const sqrts: number[] = [];
+    const primeCount = countPrimesUpTo(primes, upperX);
 
-    for (let i = 0; i <= samples; i += 1) {
-      const t = minSample + ((upperX - minSample) * i) / samples;
-      const piVal = exactPi(t);
-      const liVal = approxLi(t);
-      const xlogVal = approxXOverLogX(t);
-      xs.push(t);
-      pis.push(piVal);
-      lis.push(liVal);
-      xlogs.push(xlogVal);
-      diffs.push(liVal - piVal);
-      sqrts.push(Math.sqrt(t));
+    const xs = new Float64Array(CURVE_SAMPLES + 1);
+    const lis = new Float64Array(CURVE_SAMPLES + 1);
+    const xlogs = new Float64Array(CURVE_SAMPLES + 1);
+    const sqrts = new Float64Array(CURVE_SAMPLES + 1);
+
+    for (let i = 0; i <= CURVE_SAMPLES; i += 1) {
+      const t =
+        i === CURVE_SAMPLES ? upperX : minSample + ((upperX - minSample) * i) / CURVE_SAMPLES;
+      xs[i] = t;
+      lis[i] = approxLi(t);
+      xlogs[i] = approxXOverLogX(t);
+      sqrts[i] = Math.sqrt(t);
     }
 
-    const maxY = Math.max(8, pis[pis.length - 1], lis[lis.length - 1]) * 1.08;
-    const maxErr =
-      Math.max(3, ...diffs.map((d) => Math.abs(d)), ...(showSqrtBand ? sqrts : [0])) * 1.15;
+    const endPi = primeCount;
+    const endLi = lis[CURVE_SAMPLES];
+    const endXLog = xlogs[CURVE_SAMPLES];
+    const endSqrt = sqrts[CURVE_SAMPLES];
 
+    let maxDiff = endLi - endPi;
+    let minDiff = liAtPrime[0] - 1;
+    for (let i = 1; i < primeCount; i += 1) {
+      const liP = liAtPrime[i];
+      const beforeJump = liP - i;
+      const afterJump = liP - (i + 1);
+      if (beforeJump > maxDiff) maxDiff = beforeJump;
+      if (afterJump < minDiff) minDiff = afterJump;
+    }
+
+    return {
+      primes,
+      liAtPrime,
+      primeCount,
+      xs,
+      lis,
+      xlogs,
+      sqrts,
+      maxDiff,
+      minDiff,
+      endPi,
+      endLi,
+      endXLog,
+      endSqrt
+    };
+  }, [upperX]);
+
+  const chart = useMemo(() => {
+    const minSample = 2;
     const plotLeft = 64;
     const plotRight = 734;
     const plotW = plotRight - plotLeft;
+    const xSpan = Math.max(1, upperX - minSample);
 
-    const mapX = (x: number) =>
-      plotLeft + ((x - minSample) / Math.max(1, upperX - minSample)) * plotW;
+    const mapX = (x: number) => plotLeft + ((x - minSample) / xSpan) * plotW;
 
-    // 上段：階段と近似曲線 (y: 26..218)
-    const topZeroY = 218;
-    const topH = 190;
-    const mapTopY = (y: number) => topZeroY - (y / maxY) * topH;
+    // 上段：階段と近似曲線 (y: 28..208)
+    const topTopY = 28;
+    const topZeroY = 208;
+    const topH = topZeroY - topTopY;
+    const topMax = Math.ceil(Math.max(8, baseData.endPi, baseData.endLi, baseData.endXLog) * 1.08);
+    const mapTopY = (y: number) => topZeroY - (y / topMax) * topH;
 
-    let piStepPath = '';
-    if (upperX <= 400) {
-      let prevPi = 0;
-      piStepPath = `M ${mapX(2).toFixed(1)} ${mapTopY(0).toFixed(1)}`;
-      for (let n = 2; n <= upperX; n += 1) {
-        const curPi = exactPi(n);
-        const px = mapX(n).toFixed(1);
-        piStepPath += ` L ${px} ${mapTopY(prevPi).toFixed(1)} L ${px} ${mapTopY(curPi).toFixed(1)}`;
-        prevPi = curPi;
-      }
-    } else {
-      piStepPath = xs
-        .map((x, idx) => {
-          const px = mapX(x).toFixed(1);
-          const py = mapTopY(pis[idx]).toFixed(1);
-          if (idx === 0) return `M ${px} ${py}`;
-          const prevY = mapTopY(pis[idx - 1]).toFixed(1);
-          return `L ${px} ${prevY} L ${px} ${py}`;
-        })
-        .join(' ');
+    // 上段 π(x)：x=2 で右連続に 1、実際の素数位置でのみ +1 ジャンプ
+    const piParts: string[] = [`M ${mapX(2).toFixed(2)} ${mapTopY(1).toFixed(2)}`];
+    for (let i = 1; i < baseData.primeCount; i += 1) {
+      piParts.push(`H ${mapX(baseData.primes[i]).toFixed(2)} V ${mapTopY(i + 1).toFixed(2)}`);
     }
+    if (baseData.primes[baseData.primeCount - 1] < upperX) {
+      piParts.push(`H ${mapX(upperX).toFixed(2)}`);
+    }
+    const piStepPath = piParts.join(' ');
 
-    const buildLinePath = (arr: number[], mapY: (v: number) => number) =>
-      xs
-        .map((x, idx) => `${idx === 0 ? 'M' : 'L'} ${mapX(x).toFixed(1)} ${mapY(arr[idx]).toFixed(1)}`)
-        .join(' ');
+    const buildLinePath = (arr: Float64Array, mapY: (v: number) => number) => {
+      const parts: string[] = new Array(CURVE_SAMPLES + 1);
+      for (let i = 0; i <= CURVE_SAMPLES; i += 1) {
+        parts[i] = `${i === 0 ? 'M' : 'L'} ${mapX(baseData.xs[i]).toFixed(2)} ${mapY(arr[i]).toFixed(2)}`;
+      }
+      return parts.join(' ');
+    };
 
-    // 下段：誤差 Li(x) - pi(x) と sqrt(x) (y: 262..370)
-    const errZeroY = 370;
-    const errH = 108;
-    const mapErrY = (v: number) => errZeroY - (v / maxErr) * errH;
+    // 下段：誤差 Li(x) - pi(x) と sqrt(x) (y: 250..372、負の領域を含む)
+    const errTopY = 250;
+    const errBottomY = 372;
+    const errTotalH = errBottomY - errTopY;
+    const errMax = Math.ceil(
+      Math.max(3, baseData.maxDiff, showSqrtBand ? baseData.endSqrt : 0) * 1.15
+    );
+    const errMin = -Math.max(
+      Math.ceil(Math.max(1, -baseData.minDiff) * 1.2),
+      Math.ceil(errMax * 0.18)
+    );
+    const errSpan = errMax - errMin;
+    const mapErrY = (v: number) => errTopY + ((errMax - v) / errSpan) * errTotalH;
+    const errZeroY = mapErrY(0);
+
+    // 下段 Li(x) - pi(x)：x=2 で -1、曲線サンプルと素数点での -1 ジャンプを合成
+    const diffParts: string[] = [
+      `M ${mapX(2).toFixed(2)} ${mapErrY(baseData.liAtPrime[0] - 1).toFixed(2)}`
+    ];
+    let curPi = 1;
+    let pIdx = 1;
+    let sIdx = 1;
+
+    while (pIdx < baseData.primeCount || sIdx <= CURVE_SAMPLES) {
+      const nextP = pIdx < baseData.primeCount ? baseData.primes[pIdx] : Infinity;
+      const nextS = sIdx <= CURVE_SAMPLES ? baseData.xs[sIdx] : Infinity;
+
+      if (nextS < nextP) {
+        const v = baseData.lis[sIdx] - curPi;
+        diffParts.push(`L ${mapX(nextS).toFixed(2)} ${mapErrY(v).toFixed(2)}`);
+        sIdx += 1;
+      } else {
+        const liP = baseData.liAtPrime[pIdx];
+        const px = mapX(nextP).toFixed(2);
+        const yBefore = mapErrY(liP - curPi).toFixed(2);
+        curPi = pIdx + 1;
+        const yAfter = mapErrY(liP - curPi).toFixed(2);
+        diffParts.push(`L ${px} ${yBefore} V ${yAfter}`);
+        pIdx += 1;
+        if (nextS === nextP) {
+          sIdx += 1;
+        }
+      }
+    }
+    const diffPath = diffParts.join(' ');
 
     return {
-      maxY,
-      maxErr,
+      topMax,
+      errMax,
+      errMin,
+      topTopY,
       topZeroY,
+      errTopY,
       errZeroY,
+      errBottomY,
       plotLeft,
       plotRight,
       piStepPath,
-      liPath: buildLinePath(lis, mapTopY),
-      xLogXPath: buildLinePath(xlogs, mapTopY),
-      diffPath: buildLinePath(diffs, mapErrY),
-      sqrtPath: buildLinePath(sqrts, mapErrY),
-      endPi: exactPi(upperX),
-      endLi: approxLi(upperX),
-      endXLog: approxXOverLogX(upperX),
-      endSqrt: Math.sqrt(upperX)
+      liPath: buildLinePath(baseData.lis, mapTopY),
+      xLogXPath: buildLinePath(baseData.xlogs, mapTopY),
+      diffPath,
+      sqrtPath: buildLinePath(baseData.sqrts, mapErrY),
+      endPi: baseData.endPi,
+      endLi: baseData.endLi,
+      endXLog: baseData.endXLog,
+      endSqrt: baseData.endSqrt
     };
-  }, [upperX, showSqrtBand]);
+  }, [baseData, upperX, showSqrtBand]);
 
   return (
     <div
@@ -150,18 +264,42 @@ export function InteractivePrimeStaircase() {
           />
           <line
             x1={chart.plotLeft}
-            y1="28"
+            y1={chart.topTopY}
             x2={chart.plotLeft}
             y2={chart.topZeroY}
             stroke="var(--text-sub)"
             strokeWidth="1.2"
           />
-          <text x={chart.plotLeft - 8} y="34" textAnchor="end" fontSize="12" fill="var(--text-sub)">
-            {Math.round(chart.maxY).toLocaleString('ja-JP')}
+          <line
+            x1={chart.plotLeft - 4}
+            y1={chart.topTopY}
+            x2={chart.plotLeft}
+            y2={chart.topTopY}
+            stroke="var(--text-sub)"
+            strokeWidth="1.2"
+          />
+          <line
+            x1={chart.plotLeft - 4}
+            y1={chart.topZeroY}
+            x2={chart.plotLeft}
+            y2={chart.topZeroY}
+            stroke="var(--text-sub)"
+            strokeWidth="1.2"
+          />
+          <text
+            x={chart.plotLeft - 8}
+            y={chart.topTopY}
+            dy="0.35em"
+            textAnchor="end"
+            fontSize="12"
+            fill="var(--text-sub)"
+          >
+            {chart.topMax.toLocaleString('ja-JP')}
           </text>
           <text
             x={chart.plotLeft - 8}
             y={chart.topZeroY}
+            dy="0.35em"
             textAnchor="end"
             fontSize="12"
             fill="var(--text-sub)"
@@ -228,9 +366,18 @@ export function InteractivePrimeStaircase() {
           </g>
 
           {/* 下段パネル */}
-          <text x={chart.plotLeft} y="252" fontSize="13" fontWeight="bold" fill="var(--text-main)">
+          <text x={chart.plotLeft} y="238" fontSize="13" fontWeight="bold" fill="var(--text-main)">
             下段：誤差 Li(x) − π(x) と基準スケール √x の比較
           </text>
+          <line
+            x1={chart.plotLeft}
+            y1={chart.errBottomY}
+            x2={chart.plotRight}
+            y2={chart.errBottomY}
+            stroke="var(--border-subtle)"
+            strokeWidth="1"
+            strokeDasharray="3,3"
+          />
           <line
             x1={chart.plotLeft}
             y1={chart.errZeroY}
@@ -241,23 +388,65 @@ export function InteractivePrimeStaircase() {
           />
           <line
             x1={chart.plotLeft}
-            y1="262"
+            y1={chart.errTopY}
+            x2={chart.plotLeft}
+            y2={chart.errBottomY}
+            stroke="var(--text-sub)"
+            strokeWidth="1.2"
+          />
+          <line
+            x1={chart.plotLeft - 4}
+            y1={chart.errTopY}
+            x2={chart.plotLeft}
+            y2={chart.errTopY}
+            stroke="var(--text-sub)"
+            strokeWidth="1.2"
+          />
+          <line
+            x1={chart.plotLeft - 4}
+            y1={chart.errZeroY}
             x2={chart.plotLeft}
             y2={chart.errZeroY}
             stroke="var(--text-sub)"
             strokeWidth="1.2"
           />
-          <text x={chart.plotLeft - 8} y="268" textAnchor="end" fontSize="12" fill="var(--text-sub)">
-            {Math.round(chart.maxErr).toLocaleString('ja-JP')}
+          <line
+            x1={chart.plotLeft - 4}
+            y1={chart.errBottomY}
+            x2={chart.plotLeft}
+            y2={chart.errBottomY}
+            stroke="var(--text-sub)"
+            strokeWidth="1.2"
+          />
+          <text
+            x={chart.plotLeft - 8}
+            y={chart.errTopY}
+            dy="0.35em"
+            textAnchor="end"
+            fontSize="12"
+            fill="var(--text-sub)"
+          >
+            {chart.errMax.toLocaleString('ja-JP')}
           </text>
           <text
             x={chart.plotLeft - 8}
             y={chart.errZeroY}
+            dy="0.35em"
             textAnchor="end"
             fontSize="12"
             fill="var(--text-sub)"
           >
             0
+          </text>
+          <text
+            x={chart.plotLeft - 8}
+            y={chart.errBottomY}
+            dy="0.35em"
+            textAnchor="end"
+            fontSize="12"
+            fill="var(--text-sub)"
+          >
+            {`−${Math.abs(chart.errMin).toLocaleString('ja-JP')}`}
           </text>
 
           {showSqrtBand && (
@@ -269,36 +458,42 @@ export function InteractivePrimeStaircase() {
               strokeDasharray="6,4"
             />
           )}
-          <path d={chart.diffPath} fill="none" stroke="var(--accent)" strokeWidth="2.2" />
+          <path
+            d={chart.diffPath}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
 
           {/* 下段凡例 */}
           <g fontSize="12">
-            <line x1="82" y1="278" x2="104" y2="278" stroke="var(--accent)" strokeWidth="2.3" />
-            <text x="110" y="282" fill="var(--text-main)">
+            <line x1="82" y1="266" x2="104" y2="266" stroke="var(--accent)" strokeWidth="2.3" />
+            <text x="110" y="270" fill="var(--text-main)">
               Li(x) − π(x)
             </text>
             {showSqrtBand && (
               <>
                 <line
                   x1="196"
-                  y1="278"
+                  y1="266"
                   x2="218"
-                  y2="278"
+                  y2="266"
                   stroke="var(--point-sym)"
                   strokeWidth="2"
                   strokeDasharray="5,3"
                 />
-                <text x="224" y="282" fill="var(--text-sub)">
+                <text x="224" y="270" fill="var(--text-sub)">
                   √x
                 </text>
               </>
             )}
           </g>
 
-          <text x={chart.plotLeft} y="390" fontSize="12" fill="var(--text-sub)">
+          <text x={chart.plotLeft} y="392" fontSize="12" fill="var(--text-sub)">
             x = 2
           </text>
-          <text x={chart.plotRight} y="390" textAnchor="end" fontSize="12" fill="var(--text-sub)">
+          <text x={chart.plotRight} y="392" textAnchor="end" fontSize="12" fill="var(--text-sub)">
             X = {upperX.toLocaleString('ja-JP')}
           </text>
         </svg>
@@ -317,9 +512,9 @@ export function InteractivePrimeStaircase() {
               id="staircase-zoom-x"
               className="complex-slider"
               type="range"
-              min={Math.log10(MIN_X)}
-              max={Math.log10(MAX_X)}
-              step={0.01}
+              min={MIN_LOG_X}
+              max={MAX_LOG_X}
+              step={LOG_STEP}
               value={logX}
               onChange={(e) => setLogX(Number(e.target.value))}
             />
@@ -331,7 +526,7 @@ export function InteractivePrimeStaircase() {
                 key={val}
                 type="button"
                 className="complex-preset-btn"
-                onClick={() => setLogX(Math.log10(val))}
+                onClick={() => setLogX(xToSliderLog(val))}
               >
                 {val.toLocaleString('ja-JP')}
               </button>
@@ -411,10 +606,12 @@ export function InteractivePrimeStaircase() {
 
       <p className="complex-lab-disclaimer">
         ※ 数値計算は直感を得るための実験であり、証明ではありません（本図のオフセット付き{' '}
-        <MathInline tex="\operatorname{Li}(x)" /> は小さな <MathInline tex="x \in [2, 7]" /> で{' '}
-        <MathInline tex="\operatorname{Li}(x) < \pi(x)" /> となったのち{' '}
-        <MathInline tex="x \ge 8" /> の表示範囲では常に <MathInline tex="\operatorname{Li}(x) > \pi(x)" />{' '}
-        となりますが、はるか巨大な <MathInline tex="x" /> ではリトルウッドの定理により{' '}
+        <MathInline tex="\operatorname{Li}(x)" /> は小さな <MathInline tex="x = 2, 3, 4, 5, 7" /> では{' '}
+        <MathInline tex="\operatorname{Li}(x) < \pi(x)" /> となる一方、<MathInline tex="x = 6" /> では{' '}
+        <MathInline tex="\operatorname{Li}(6) > \pi(6)" /> と逆転し、<MathInline tex="x \ge 8" />{' '}
+        はこの図の範囲内で常に <MathInline tex="\operatorname{Li}(x) > \pi(x)" />{' '}
+        です。この序盤の逆転は十分先のリトルウッドの定理とは別で、はるか巨大な{' '}
+        <MathInline tex="x" /> ではリトルウッドの定理により{' '}
         <MathInline tex="\operatorname{Li}(x) < \pi(x)" />、さらに主値積分{' '}
         <MathInline tex="\operatorname{li}(x)" /> でも <MathInline tex="\operatorname{li}(x) < \pi(x)" />{' '}
         となる場所が無限回現れます）。
