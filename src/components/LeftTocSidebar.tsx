@@ -115,6 +115,20 @@ export function LeftTocSidebar({
     }
   }, [activePageId, activeSectionId]);
 
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+
+    // layout.css のドロワー表示幅を離れたら、一時的な開閉状態だけを戻す。
+    const fixedTocViewport = window.matchMedia('(min-width: 1880px)');
+    if (fixedTocViewport.matches) {
+      onCloseMobileDrawer();
+      return;
+    }
+
+    fixedTocViewport.addEventListener('change', onCloseMobileDrawer);
+    return () => fixedTocViewport.removeEventListener('change', onCloseMobileDrawer);
+  }, [mobileDrawerOpen, onCloseMobileDrawer]);
+
   return (
     <>
       {mobileDrawerOpen && (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 
 export interface MarginSlotDescriptor {
   id: string;
@@ -47,10 +47,11 @@ export function useMarginNotesLayout(
     setTotalHeight(minNextTop);
   }, [enabled, proseRef, marginRef, slots]);
 
+  useLayoutEffect(recalculate, [recalculate]);
+
   useEffect(() => {
     if (!enabled) return;
 
-    const raf = window.requestAnimationFrame(recalculate);
     const proseEl = proseRef.current;
     const marginEl = marginRef.current;
 
@@ -68,7 +69,6 @@ export function useMarginNotesLayout(
     document.addEventListener('toggle', onToggle, true);
 
     return () => {
-      window.cancelAnimationFrame(raf);
       observer.disconnect();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('toggle', onToggle, true);

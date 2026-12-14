@@ -1177,6 +1177,75 @@ function formatContinuationRhs(rhs: string): string {
   return BINARY_START_RE.test(rhs) ? `{}${rhs}` : rhs;
 }
 
+// 原稿の整列を保ち、同じ変形と分かる行だけを広幅表示用に詰める。
+function compactAlignedTex(tex: string): string | null {
+  const aligned = findFirstTopLevelEnv(tex, ALIGNED_ENVS);
+  if (!aligned || aligned.envName !== 'aligned') return null;
+
+  const prefix = tex.slice(0, aligned.envStart).trim();
+  const suffix = tex.slice(aligned.envEnd).trim();
+  if ((prefix && prefix !== '\\displaystyle') || (suffix && !/^[.,;]$/.test(suffix))) {
+    return null;
+  }
+
+  const body = tex.slice(aligned.bodyStart, aligned.bodyEnd);
+  if (/%|\\(?:begin|tag|intertext|nonumber|notag)\b|\\\\(?:\*|\s*\[)/.test(body)) {
+    return null;
+  }
+
+  const sourceRows = splitTopLevelRows(body).map(splitTopLevelCols);
+  if (sourceRows.length < 2 || sourceRows.some((cols) => cols.length > 2)) return null;
+
+  const relation = /^(?:[:<>]?=|[<>]|\\(?:leq?|geq?|ll|gg|sim|simeq|approx|equiv|asymp)(?![a-zA-Z]))/;
+  const indent = /^(?:\\q?quad(?![a-zA-Z])\s*)+/;
+  const endsStatement = /[.,;:]\s*$|\\(?:q?quad|text)\b/;
+  const rows: string[][] = [];
+
+  for (const cols of sourceRows) {
+    const previous = rows[rows.length - 1];
+    const rhs = cols.length === 2 && !cols[0] ? cols[1].replace(indent, '') : '';
+    if (previous && BINARY_START_RE.test(rhs) && !endsStatement.test(previous.join(' '))) {
+      previous[previous.length - 1] += ' ' + rhs;
+    } else {
+      rows.push(cols);
+    }
+  }
+
+  // 最初の左辺だけの行は、その下に整列された最初の関係式に付ける。
+  if (
+    rows.length >= 2 &&
+    rows[0].length === 1 &&
+    !endsStatement.test(rows[0][0]) &&
+    rows[1].length === 2 &&
+    !rows[1][0] &&
+    relation.test(rows[1][1].replace(indent, ''))
+  ) {
+    rows[1] = [rows[0][0], rows[1][1].replace(indent, '')];
+    rows.shift();
+  }
+
+  if (
+    sourceRows.length <= 3 &&
+    rows.length === 2 &&
+    rows[0].length === 2 &&
+    rows[0][0] &&
+    relation.test(rows[0][1]) &&
+    !endsStatement.test(rows[0][1]) &&
+    rows[1].length === 2 &&
+    !rows[1][0] &&
+    relation.test(rows[1][1].replace(indent, ''))
+  ) {
+    rows[0][1] += ' ' + rows[1][1].replace(indent, '');
+    rows.pop();
+  }
+
+  if (rows.length === sourceRows.length) return null;
+  if (rows.length === 1) return prefix + ' ' + rows[0].join(' ') + suffix;
+
+  return prefix + ' \\begin{aligned}' + rows.map((cols) => cols.join(' & ')).join(' \\\\ ') +
+    '\\end{aligned}' + suffix;
+}
+
 interface AlignedRowItem {
   html: string;
   isContinuation: boolean;
@@ -1480,13 +1549,21 @@ interface InlineEntry {
   observedContainer: HTMLElement | null;
 }
 
+type BlockLayout = 'native' | 'compact' | 'responsive';
+
+function shouldScrollFormulas(): boolean {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
 interface BlockEntry {
   kind: 'block';
   rowEl: HTMLElement;
   scrollEl: HTMLElement;
   hasStructured: boolean;
-  isResponsive: () => boolean;
-  setResponsive: (next: boolean) => void;
+  hasCompact: boolean;
+  layout: () => BlockLayout;
+  setLayout: (next: BlockLayout) => void;
+  cachedCompactWidth: number | null;
   cachedNativeWidth: number | null;
   cachedFontGen: number;
   lastObservedRowWidth: number;
@@ -1510,6 +1587,19 @@ function getHorizontalPadding(el: HTMLElement): number {
 function getContentBoxWidth(el: HTMLElement): { availWidth: number; padX: number } {
   const padX = getHorizontalPadding(el);
   return { availWidth: el.clientWidth - padX, padX };
+}
+
+function getFollowingPunctuationWidth(el: HTMLElement): number {
+  const text = el.nextSibling;
+  if (!(text instanceof Text)) return 0;
+
+  const punctuation = text.data.match(/^[、。，．・：；？！）〕］｝〉》」』】〗〙…‥]+/)?.[0];
+  if (!punctuation) return 0;
+
+  const range = document.createRange();
+  range.setStart(text, 0);
+  range.setEnd(text, punctuation.length);
+  return range.getBoundingClientRect().width;
 }
 
 function getAvailableWidthForInline(el: HTMLElement): number {
@@ -1633,13 +1723,15 @@ function measureFormulaMetrics(
 
 function computeAdaptiveScale(target: ScaleTarget, contentWidth: number): number {
   if (contentWidth <= target.availWidth + 0.5) return 1;
-  const safeAvail = Math.max(24, target.availWidth - 2);
-  const rawRatio = safeAvail / contentWidth;
+  const rawRatio = (target.availWidth - 2) / contentWidth;
+  if (target.kind === 'block' || target.isStandaloneBlockInline) {
+    // PC で折り返せない部分が残る場合、はみ出す幅に応じて縮小する。
+    return rawRatio;
+  }
 
-  // フォントサイズに応じて過度な極小化を防ぐ（実効フォントサイズ約 10.5px 以上を維持）
+  // 文章中では小さくなりすぎないよう、周囲の文字サイズも考慮する。
   const parentFontPx = parseFloat(window.getComputedStyle(target.el).fontSize) || 18;
-  const katexMult = target.kind === 'block' ? 1.12 : 1.07;
-  const basePx = parentFontPx * katexMult;
+  const basePx = parentFontPx * 1.07;
   const minScale = Math.min(1, Math.max(0.55, 10.5 / basePx));
 
   return Math.max(minScale, Math.min(1, rawRatio));
@@ -1740,6 +1832,7 @@ class MathLayoutManager {
     this.fontGeneration += 1;
     for (const entry of this.entries) {
       if (entry.kind === 'block') {
+        entry.cachedCompactWidth = null;
         entry.cachedNativeWidth = null;
         entry.lastObservedRowWidth = -1;
       }
@@ -1856,6 +1949,7 @@ class MathLayoutManager {
     const stateTransitions: Array<() => void> = [];
     const finalScaleWrites: Array<{ el: HTMLElement; scale: number }> = [];
     const wrapClassWrites: Array<{ el: HTMLElement; cls: string; add: boolean }> = [];
+    const scrollFormulas = shouldScrollFormulas();
 
     // Phase 1: 可視性・利用可能幅の確認と対象収集
     for (let i = 0; i < batch.length; i += 1) {
@@ -1865,21 +1959,43 @@ class MathLayoutManager {
         const { availWidth, padX } = getContentBoxWidth(entry.scrollEl);
         if (availWidth < 40) continue;
 
-        entry.lastObservedRowWidth = entry.rowEl.getBoundingClientRect().width;
+        if (scrollFormulas) {
+          if (entry.layout() !== 'native') stateTransitions.push(() => entry.setLayout('native'));
+          finalScaleWrites.push({ el: entry.scrollEl, scale: 1 });
+          continue;
+        }
+
+        if (entry.hasCompact) {
+          if (entry.layout() === 'compact') {
+            if (entry.cachedCompactWidth === null) {
+              const compact = entry.scrollEl.querySelector<HTMLElement>('.math-compact');
+              if (compact) entry.cachedCompactWidth = compact.getBoundingClientRect().width;
+            }
+            if (entry.cachedCompactWidth !== null && entry.cachedCompactWidth <= availWidth) {
+              continue;
+            }
+            stateTransitions.push(() => entry.setLayout('native'));
+            continue;
+          }
+          if (entry.cachedCompactWidth === null || entry.cachedCompactWidth + 2 <= availWidth) {
+            stateTransitions.push(() => entry.setLayout('compact'));
+            continue;
+          }
+        }
 
         if (entry.hasStructured) {
-          if (entry.isResponsive()) {
+          if (entry.layout() === 'responsive') {
             if (
               entry.cachedFontGen !== this.fontGeneration ||
               entry.cachedNativeWidth === null
             ) {
               // フォントサイズ変更時などはネイティブ表示で再判定する
-              stateTransitions.push(() => entry.setResponsive(false));
+              stateTransitions.push(() => entry.setLayout('native'));
               continue;
             }
             if (availWidth >= entry.cachedNativeWidth + 6) {
               // 十分な幅に戻ったら元のネイティブ aligned / cases / qquad 表示へ復帰
-              stateTransitions.push(() => entry.setResponsive(false));
+              stateTransitions.push(() => entry.setLayout('native'));
               continue;
             }
             // 段別展開中の各行・各セルを独立に適応縮小・折返しチェック
@@ -1911,6 +2027,11 @@ class MathLayoutManager {
         if (!entry.el.isConnected) continue;
         const availWidth = getAvailableWidthForInline(entry.el);
         if (availWidth < 40) continue;
+        if (scrollFormulas && entry.el.closest('.prereq-formula-wrap')) {
+          finalScaleWrites.push({ el: entry.el, scale: 1 });
+          wrapClassWrites.push({ el: entry.el, cls: 'is-force-wrap', add: false });
+          continue;
+        }
         scaleTargets.push({
           el: entry.el,
           kind: 'inline',
@@ -1936,7 +2057,7 @@ class MathLayoutManager {
       if (intrinsicWidth <= probe.availWidth + 1) {
         finalScaleWrites.push({ el: probe.entry.scrollEl, scale: 1 });
       } else {
-        stateTransitions.push(() => probe.entry.setResponsive(true));
+        stateTransitions.push(() => probe.entry.setLayout('responsive'));
       }
     }
 
@@ -1959,10 +2080,24 @@ class MathLayoutManager {
             ? metrics.unwrappedWidth
             : target.el.getBoundingClientRect().width / curScale;
         const maxBase = metrics.maxBaseWidth > 0 ? metrics.maxBaseWidth : unwrapped;
-        const needForceWrap = unwrapped > target.availWidth + 1;
-        wrapClassWrites.push({ el: target.el, cls: 'is-force-wrap', add: needForceWrap });
-        const scale =
-          maxBase <= target.availWidth + 1 ? 1 : computeAdaptiveScale(target, maxBase);
+        const punctuationWidth =
+          scrollFormulas && target.el.classList.contains('is-nowrap') && target.el.closest('.prose-column')
+            ? getFollowingPunctuationWidth(target.el)
+            : 0;
+        const overflowsWithPunctuation = unwrapped + punctuationWidth > target.availWidth + 1;
+        const scaleWithPunctuation = (target.availWidth - punctuationWidth - 1) / unwrapped;
+        const fitsWithSmallReduction =
+          overflowsWithPunctuation && unwrapped <= target.availWidth + 1 && scaleWithPunctuation >= 0.9;
+        wrapClassWrites.push({
+          el: target.el,
+          cls: 'is-force-wrap',
+          add: overflowsWithPunctuation && !fitsWithSmallReduction
+        });
+        const scale = fitsWithSmallReduction
+          ? scaleWithPunctuation
+          : maxBase <= target.availWidth + 1
+            ? 1
+            : computeAdaptiveScale(target, maxBase);
         finalScaleWrites.push({ el: target.el, scale });
       }
     }
@@ -2056,14 +2191,24 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
   const rowRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const entryRef = useRef<BlockEntry | null>(null);
-  const [responsiveState, setResponsiveState] = useState<{ tex: string; active: boolean }>({
+  const [layoutState, setLayoutState] = useState<{ tex: string; mode: BlockLayout }>({
     tex,
-    active: false
+    mode: 'native'
   });
-  const isResponsive = responsiveState.tex === tex && responsiveState.active;
-  const responsiveRef = useRef<boolean>(false);
+  const layout = layoutState.tex === tex ? layoutState.mode : 'native';
+  const isResponsive = layout === 'responsive';
+  const layoutRef = useRef<BlockLayout>('native');
 
   const structured = useMemo(() => extractStructuredMath(tex), [tex]);
+  const compactHtml = useMemo(() => {
+    const compact = compactAlignedTex(tex);
+    if (!compact) return null;
+    try {
+      return katex.renderToString(compact, { displayMode: true, throwOnError: true, strict: false });
+    } catch {
+      return null;
+    }
+  }, [tex]);
   const html = useMemo(() => renderKatexSafe(tex, true, true), [tex]);
 
   useLayoutEffect(() => {
@@ -2076,12 +2221,14 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
       rowEl,
       scrollEl,
       hasStructured: structured !== null,
-      isResponsive: () => responsiveRef.current,
-      setResponsive: (next: boolean) => {
-        setResponsiveState((prev) =>
-          prev.tex === tex && prev.active === next ? prev : { tex, active: next }
+      hasCompact: compactHtml !== null,
+      layout: () => layoutRef.current,
+      setLayout: (next: BlockLayout) => {
+        setLayoutState((prev) =>
+          prev.tex === tex && prev.mode === next ? prev : { tex, mode: next }
         );
       },
+      cachedCompactWidth: null,
       cachedNativeWidth: null,
       cachedFontGen: -1,
       lastObservedRowWidth: -1
@@ -2094,17 +2241,17 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
       entryRef.current = null;
       applyScale(scrollEl, 1);
     };
-  }, [tex, structured]);
+  }, [tex, structured, compactHtml]);
 
   useLayoutEffect(() => {
-    responsiveRef.current = isResponsive;
+    layoutRef.current = layout;
     const entry = entryRef.current;
     if (!entry) return;
     if (!isResponsive && scrollRef.current) {
       applyScale(scrollRef.current, 1);
     }
     mathLayoutManager.measureNow(entry);
-  }, [tex, structured, isResponsive]);
+  }, [tex, structured, layout]);
 
   const activeAligned =
     isResponsive &&
@@ -2126,7 +2273,9 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
         ref={scrollRef}
         className={`math-display-scroll${isResponsive ? ' is-stacked' : ''}`}
       >
-        {activeAligned ? (
+        {layout === 'compact' && compactHtml ? (
+          <div className="math-compact" dangerouslySetInnerHTML={{ __html: compactHtml }} />
+        ) : activeAligned ? (
           <div
             className={`math-aligned-stack${activeAligned.kind === 'gathered' ? ' is-gathered' : ''}`}
           >
@@ -2193,7 +2342,7 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
             )}
           </div>
         ) : (
-          <div dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="math-native" dangerouslySetInnerHTML={{ __html: html }} />
         )}
       </div>
       {eqNumber ? <span className="math-eq-number">({eqNumber})</span> : null}

@@ -94,9 +94,9 @@
   --font-mono: "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
   --header-height: 56px;
   --toc-width: 308px;
-  --prose-max-width: 840px;
-  --margin-col-width: 300px;
-  --column-gap: clamp(56px, 5vw, 110px);
+  --prose-max-width: 1260px;
+  --margin-col-width: clamp(288px, 16vw, 300px);
+  --column-gap: 32px;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
