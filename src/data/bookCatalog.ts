@@ -35,30 +35,40 @@ const TOC_TITLES: Record<string, string> = {
   'cauchy-integral': 'コーシーの積分定理と公式',
   'identity-continuation': '一致の定理と臨界帯への接続',
   residues: 'ローラン展開と留数定理',
-  'argument-products': '偏角の原理と無限積',
+  'argument-products': '偏角の原理とルーシェの定理',
+  'infinite-products': '無限積と正弦関数の積表示',
   'gamma-function': 'ガンマ関数と相補公式',
-  continuation: '解析接続と関数等式',
-  'hadamard-product': 'スターリングとアダマール積',
+  continuation: 'ハンケル路とゼータ解析接続',
+  'functional-equation': '関数等式と完備化クシー関数',
+  'stirling-jensen': 'スターリングとイェンセン',
+  'hadamard-product': '整関数の種数とアダマール積',
   zeros: '臨界帯の零点とリーマン予想',
+  'improper-schwartz': '広義積分極限交換と超関数',
   fourier: 'フーリエ変換と反転公式',
   'poisson-theta': 'ポアソン和とテータ反転',
   mellin: 'メリン変換と平滑化素数和',
-  'perron-distributions': 'ペロン公式と超関数',
+  'distributions-weil': 'シュワルツ超関数と明示公式',
+  'perron-distributions': 'ペロン公式と複素線積分',
   'explicit-formula': '明示公式と零点スペクトル',
   'riemann-1859': '1859年リーマン原論文',
   pnt: '素数定理と古典的手法の壁',
-  'finite-fields': '有限体とフロベニウス写像',
+  'finite-fields': '有限体と体拡大の基礎',
+  'frobenius-function-field': 'フロベニウスと関数体入門',
   'congruence-zeta': '合同ゼータと曲線版RH',
   'hasse-derivatives': '指標和とハッセ微分作用素',
   stepanov: 'ステパノフ法の完全証明',
   'smoothed-reduction': '重みつき素数和と片側帰着',
-  'dirichlet-characters': 'ディリクレ指標と算術級数',
+  'dirichlet-characters': 'ディリクレ指標と直交性',
+  'primes-in-progressions': '算術級数定理の完全証明',
   'dirichlet-grh': 'ガウス和とディリクレGRH',
   'number-fields': '数体の素数分解と不活性素数',
   'dedekind-hecke': 'デデキントゼータとヘッケL',
   'hermitian-lattices': 'エルミート格子とユニタリ群',
-  'cm-theta-behrend': 'CMテータ可除性とベーレント',
+  'lattice-theta-poincare': '格子テータ級数とポアンカレ',
+  'cm-theta-behrend': 'CM楕円曲線のテータ可除性',
+  'behrend-iwasawa-tower': 'ベーレントと岩澤類の塔',
   'theta-lifts': '連鎖テータリフトと解析上界',
+  'gram-upper-bound': 'ポアンカレ対とグラム上界',
   'arithmetic-lower-bound': 'ラリス内積公式と算術下界',
   'main-inequality': '主要不等式と証明の完結',
   'lean-verification': 'Lean検証と証明の意味',
@@ -78,13 +88,13 @@ function getPartGroupInfo(
     if (chapterNumber <= 4) {
       return { groupKey: 'part-1', groupLabel: '第I部', groupTitle: '素数の階段とゼータの誕生' };
     }
-    if (chapterNumber <= 13) {
+    if (chapterNumber <= 16) {
       return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素平面への船出と零点の姿' };
     }
-    if (chapterNumber <= 20) {
+    if (chapterNumber <= 25) {
       return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: '明示公式と1859年原論文' };
     }
-    if (chapterNumber <= 27) {
+    if (chapterNumber <= 34) {
       return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '別世界からの設計図と帰着' };
     }
     return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '2026年の証明完結と形式検証' };
