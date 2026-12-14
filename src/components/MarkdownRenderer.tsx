@@ -19,6 +19,7 @@ import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
 import { CalculationAccordion, CalloutNote, MathCard, ProofBlock } from './MathBlocks';
 import { PrerequisitesBox } from './PrerequisitesBox';
+import { ZetaContinuationFigure } from './ZetaContinuationFigure';
 import '../styles/md-table.css';
 
 interface MarkdownRendererProps {
@@ -532,6 +533,8 @@ export function MarkdownRenderer({
                   <ComplexPowerFigure />
                 ) : blk.figureId === 'fig-06-01' ? (
                   <ContourDeformationFigure />
+                ) : blk.figureId === 'fig-07-01' ? (
+                  <ZetaContinuationFigure />
                 ) : (
                   <CalloutNote
                     title={

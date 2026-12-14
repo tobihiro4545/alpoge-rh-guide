@@ -287,9 +287,9 @@ $$
 \mu * \mathbf{1} = \delta_1, \qquad \log = \mathbf{1} * \Lambda
 $$
 
-は、まず<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$上の絶対収束するディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間にただの掛け算へと一変し、さらに複素解析を整えた<!--ch:identity-continuation-->[第7章](../outline.md#ch-identity-continuation)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へと広がります。
+は、まず<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$上の絶対収束するディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$を導入した瞬間にただの掛け算へと一変し、さらに複素解析を整えた<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へと広がります。
 
-具体的には、$\zeta(s) = \sum_{n=1}^\infty \mathbf{1}(n) n^{-s}$に対して、<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->では実数$s > 1$で、<!--ch:identity-continuation-->[第7章](../outline.md#ch-identity-continuation)<!--/ch-->では複素半平面$\operatorname{Re}(s) > 1$へ広げたうえで、$\mu * \mathbf{1} = \delta_1$は逆数公式
+具体的には、$\zeta(s) = \sum_{n=1}^\infty \mathbf{1}(n) n^{-s}$に対して、<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->では実数$s > 1$で、<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->では複素半平面$\operatorname{Re}(s) > 1$へ広げたうえで、$\mu * \mathbf{1} = \delta_1$は逆数公式
 
 $$
 \frac{1}{\zeta(s)} = \sum_{n=1}^\infty \frac{\mu(n)}{n^s}

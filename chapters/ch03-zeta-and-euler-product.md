@@ -541,7 +541,7 @@ $$
 > 2. **ユークリッドの定理（素数の無限性）の解析的別証**：素数の集合$\mathcal{P}$は無限集合である。
 > 3. **素数の逆数和の発散（オイラーによる別証）**：$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$が成り立つ。
 
-**証明.** **(1)** $\zeta(s) = 1 + \sum_{n=2}^\infty n^{-s} > 1$は級数の定義からも直ちに分かるが、実は後に複素数$s = \sigma + it$へ進んだとき、**各項の絶対値比較だけでは$\zeta(s) \ne 0$と言えなくなる一方で、オイラー積（と絶対収束積の非零性）は複素半平面$\operatorname{Re}(s) > 1$全体で$\zeta(s) \ne 0$を保証する最強の武器になる**（<!--ch:identity-continuation-->[第7章](../outline.md#ch-identity-continuation)<!--/ch-->・<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の伏線）。
+**証明.** **(1)** $\zeta(s) = 1 + \sum_{n=2}^\infty n^{-s} > 1$は級数の定義からも直ちに分かるが、実は後に複素数$s = \sigma + it$へ進んだとき、**各項の絶対値比較だけでは$\zeta(s) \ne 0$と言えなくなる一方で、オイラー積（と絶対収束積の非零性）は複素半平面$\operatorname{Re}(s) > 1$全体で$\zeta(s) \ne 0$を保証する最強の武器になる**（<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->・<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の伏線）。
 
 **(2)** 仮に素数全体の集合$\mathcal{P}$が有限集合であったとする。このとき<!--ref:zeta-euler#thm-3-3|定理 {n}.3-->[定理 3.3](#thm-3-3)<!--/ref-->の右辺は有限個の因子の積であるから、$s \to 1+$の極限をとると
 

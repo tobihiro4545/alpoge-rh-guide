@@ -275,7 +275,7 @@ $$
 
   リーマン予想およびディリクレ$L$関数に対するGRHの形式証明によって仮定が外れる定理群と、一般の保型$L$関数・高次デデキントゼータに対するGRHや双子素数予想などなお残る未解決の山脈を見渡す。
 
-なお、本書ではルベーグ積分を前提としないため、<!--ch:identity-continuation-->[第7章](../outline.md#ch-identity-continuation)<!--/ch-->や<!--ch:fourier..mellin-->[第14章](../outline.md#ch-fourier)〜[第16章](../outline.md#ch-mellin)<!--/ch-->で使う広義積分と極限の交換定理も巻末補遺へ逃がさず本編の中で基礎から厳密に証明し、<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->では一般的な専門書における標準的定義（ルベーグ積分・超関数・スキーム・アデール保型表現）との対応を解説する。
+なお、本書ではルベーグ積分を前提としないため、<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:fourier..mellin-->[第14章](../outline.md#ch-fourier)〜[第16章](../outline.md#ch-mellin)<!--/ch-->で使う広義積分と極限の交換定理も巻末補遺へ逃がさず本編の中で基礎から厳密に証明し、<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->では一般的な専門書における標準的定義（ルベーグ積分・超関数・スキーム・アデール保型表現）との対応を解説する。
 
 ---
 

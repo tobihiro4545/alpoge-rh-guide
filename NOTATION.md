@@ -51,6 +51,8 @@
 | $S_N$ | 無限級数の第$N$部分和 $\sum_{n=1}^N a_n$ | 第0項から始める場合は $S_N = \sum_{n=0}^N a_n$ と明記する |
 | $D_N(s)$ | $\zeta(s)$のディリクレ級数の第$N$部分和$\sum_{n=1}^N n^{-s}$ | 有限和として$S_N(s)$とも記す |
 | $\Delta u$ | 平面のラプラシアン$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ | 調和関数（$\Delta u = 0$）の議論で使用。幾何の三角形$\Delta$とは区別する |
+| $\Omega_+$ | 穿孔右半平面$\{s \in \mathbb{C} : \operatorname{Re}(s) > 0\} \setminus \{1\}$ | 開半平面$\operatorname{Re}(s) > 0$から$s = 1$を除いた領域。$\zeta(s)$の$\operatorname{Re}(s) > 0$への解析接続で使用 |
+| $\eta(s)$ | ディリクレの交代ゼータ関数$\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^s}$（$\operatorname{Re}(s) > 0$） | $\Omega_+$上で$\eta(s) = (1 - 2^{1-s})\zeta(s)$を満たす。商表示$\zeta(s) = \frac{\eta(s)}{1 - 2^{1-s}}$は分母非零の点（$1 - 2^{1-s} \ne 0$、すなわち任意の$k \in \mathbb{Z}$に対し$s \ne 1 + \frac{2\pi i k}{\log 2}$）でのみ用いる |
 
 ---
 
