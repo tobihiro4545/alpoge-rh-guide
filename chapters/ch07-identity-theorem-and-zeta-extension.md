@@ -75,7 +75,7 @@
 ::: tip ここを覚えておこう（後の章への伏線）：一致の定理が保証する「解析接続の絶対的一意性」
 実軸上の開区間$(1, \infty)$全体の上で、あるいは点列$s = 2 + \frac{1}{n}\ (n \in \mathbb{N})$のように共通の連結な領域$\Omega \supset (1, \infty)$の内部に集積点を持つ点列上で一致する2つの関数が、ともに$\Omega$上で正則であるならば、<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](#thm-7-1)<!--/ref-->によって$\Omega$全体で完全に一致します（たとえば整数点列$s = 2, 3, 4, \dots$だけでは$\Omega$の内部に集積点を持たないため不十分であり、実際に整関数$0$と$\sin(\pi s)$はすべての整数で一致しても恒等的には等しくありません）。なお、一致の定理が保証するのは「共通の連結領域上に一価正則な延長が存在するときの一意性」であり、延長そのものの存在や多価関数に対する経路独立性までは保証しない点にも留意してください。
 
-つまり、**実数$s > 1$における全自然数にわたるゼータ級数$\sum_{n=1}^\infty n^{-s}$という「たった1本の半直線上の情報」から、共通の連結領域への正則延長が存在しさえすれば、その値は最初からただ1通りに運命づけられている**のです。実際、本章§7.4では臨界帯$0 < \operatorname{Re}(s) < 1$を含む穿孔半平面$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$への延長を構成し、さらに後の<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->では虚軸と実部が負の領域$\operatorname{Re}(s) \le 0$（負の整数点を含む）にまで延ばして$\mathbb{C} \setminus \{1\}$全体への解析接続を確立しますが、どの領域においても非自明零点の位置を含め延長の値は一意に定まります。この意味で、第II部〜第V部の主役は「私たちが都合よく作った延長」ではなく、素数の世界がもともと内包している唯一無二の関数$\zeta(s)$です。
+つまり、**実数$s > 1$における全自然数にわたるゼータ級数$\sum_{n=1}^\infty n^{-s}$という「たった1本の半直線上の情報」から、共通の連結領域への正則延長が存在しさえすれば、その値は最初からただ1通りに運命づけられている**のです。実際、本章§7.4では臨界帯$0 < \operatorname{Re}(s) < 1$を含む穿孔半平面$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$への延長を構成し、さらに後の<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->では虚軸と実部が負の領域$\operatorname{Re}(s) \le 0$（負の整数点を含む）にまで延ばして$\mathbb{C} \setminus \{1\}$全体への解析接続を確立しますが、どの領域においても非自明零点の位置を含め延長の値は一意に定まります。この意味で、第II部〜第V部の主役は「私たちが都合よく作った延長」ではなく、素数の世界がもともと内包している唯一無二の関数$\zeta(s)$です。
 :::
 
 一致の定理と平均値の性質を組み合わせると、領域上の**非定数**正則関数の絶対値が内点で極大値（さらには最大値）をとれないという**最大値の原理**も瞬時に得られる。
@@ -420,7 +420,7 @@ $$
 
 ついに私たちは実数$s = 1$の壁を越え、**臨界帯$0 < \operatorname{Re}(s) < 1$の内部までゼータ関数をただ一通りに延ばすこと**に成功した！ 実軸上ではあれほど越えがたく見えた$s = 1$の無限大は、2次元の複素平面へ漕ぎ出した途端、回り込んで反対側へ渡れるたった1つの穴（孤立特異点である単純極）へと姿を変えたのである。
 
-さらに<!--ch:residues..argument-products-->[第8章](./ch08-laurent-series-and-residues.md)〜[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
+さらに<!--ch:residues..argument-products-->[第8章](./ch08-laurent-series-and-residues.md)〜[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
 
 
 <a id="fig-07-01"></a>
@@ -433,7 +433,7 @@ $$
 <a id="sec-7-5"></a>
 ## §7.5 演習問題
 
-本章で確立した一致の定理、最大値の原理、ワイエルシュトラスの収束定理、およびパラメータ付き広義積分の正則性を自分の手で動かして定着させるため、4つの演習問題（<!--ex:identity-continuation#exr-7-1|問題 {n}.1-->[問題 7.1](../exercises/ex07.md#exr-7-1)<!--/ex-->〜<!--ex:identity-continuation#exr-7-4|問題 {n}.4-->[問題 7.4](../exercises/ex07.md#exr-7-4)<!--/ex-->）を用意した。特に<!--ex:identity-continuation#exr-7-2|問題 {n}.2-->[問題 7.2](../exercises/ex07.md#exr-7-2)<!--/ex-->では交代ゼータ関数$\eta(s)$を通じて臨界帯での$\zeta(s)$の別表示と極$s = 1$での留数$1$を確かめ、<!--ex:identity-continuation#exr-7-3|問題 {n}.3-->[問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex-->では<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->の主役となるオイラーのガンマ関数$\Gamma(s) = \int_0^\infty e^{-t}t^{s-1}\,dt$の$\operatorname{Re}(s) > 0$における正則性を自力で証明する。
+本章で確立した一致の定理、最大値の原理、ワイエルシュトラスの収束定理、およびパラメータ付き広義積分の正則性を自分の手で動かして定着させるため、4つの演習問題（<!--ex:identity-continuation#exr-7-1|問題 {n}.1-->[問題 7.1](../exercises/ex07.md#exr-7-1)<!--/ex-->〜<!--ex:identity-continuation#exr-7-4|問題 {n}.4-->[問題 7.4](../exercises/ex07.md#exr-7-4)<!--/ex-->）を用意した。特に<!--ex:identity-continuation#exr-7-2|問題 {n}.2-->[問題 7.2](../exercises/ex07.md#exr-7-2)<!--/ex-->では交代ゼータ関数$\eta(s)$を通じて臨界帯での$\zeta(s)$の別表示と極$s = 1$での留数$1$を確かめ、<!--ex:identity-continuation#exr-7-3|問題 {n}.3-->[問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex-->では<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の主役となるオイラーのガンマ関数$\Gamma(s) = \int_0^\infty e^{-t}t^{s-1}\,dt$の$\operatorname{Re}(s) > 0$における正則性を自力で証明する。
 
 ---
 

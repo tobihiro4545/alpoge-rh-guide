@@ -238,7 +238,7 @@ $$
 1. **離散（素数）と連続（解析）を結ぶロゼッタ・ストーン**（<!--ch:zeta-euler..zeta-wall-->[第3章](./ch03-zeta-and-euler-product.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
 
    18世紀に**レオンハルト・オイラー**（Leonhard Euler）が発見したオイラー積$\zeta(s) = \sum_{n=1}^\infty n^{-s} = \prod_{p \in \mathcal{P}}(1-p^{-s})^{-1}$（$\operatorname{Re}(s) > 1$）は、級数と無限積がともに絶対収束する半平面$\operatorname{Re}(s) > 1$において素数の掛け算を解析関数の言葉に翻訳し、$\zeta(2)=\frac{\pi^2}{6}$という驚きを通じて離散と連続の繋がりを見せる。なお、後の解析接続によって$\zeta(s)$自体は$s \ne 1$なる全複素平面へ延びるが、この無限積表示がそのまま収束して成り立つのは$\operatorname{Re}(s) > 1$の領域であり、臨界帯$0 < \operatorname{Re}(s) < 1$でオイラー積をそのまま使うことはできない。
-2. **有限素点と無限素点が合流する大域的対称性**（<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->）
+2. **有限素点と無限素点が合流する大域的対称性**（<!--ch:gamma-function..continuation-->[第10章](./ch10-gamma-function-and-reflection.md)〜[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->）
 
    各素数$p$に対応する**有限素点**（finite place）の局所因子に、実数体の構造に由来する**無限素点**（infinite place）のガンマ関数$\Gamma$因子が合流することで、リーマンが1859年に見出した$\operatorname{Re}(s)=\frac{1}{2}$を鏡とする関数等式$\xi(s)=\xi(1-s)$が初めて完結する。
 3. **数の世界が奏でる固有スペクトルとしての零点**（<!--ch:explicit-formula..riemann-1859-->[第18章](../outline.md#ch-explicit-formula)〜[第19章](../outline.md#ch-riemann-1859)<!--/ch-->）

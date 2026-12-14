@@ -237,7 +237,7 @@ $$
 - **多項式の根分布**：冒頭の$P(z) = z^5 + 3z^2 + 1$は$|z| = 1$で$|z^5 + 1| \le 2 < 3 = |3z^2|$ゆえ$D(0, 1)$内に$2$個、$|z| = 2$で$|3z^2 + 1| \le 13 < 32 = |z^5|$ゆえ$D(0, 2)$内に$5$個の零点を持つ。したがって円環$1 < |z| < 2$にはちょうど$3$個ある。
 - **代数学の基本定理の別証**：$n \ge 1$次多項式$P(z) = a_n z^n + \sum_{k=0}^{n-1} a_k z^k$（$a_n \ne 0$）に対し$M := \sum_{k=0}^{n-1}|a_k|$とし、$R > \max\bigl(1, \frac{M}{|a_n|}\bigr)$をとれば、$C(0, R)$上で$|P(z) - a_n z^n| \le MR^{n-1} < |a_n|R^n$。<!--ref:argument-products#thm-9-2|定理 {n}.2-->[定理 9.2](#thm-9-2)<!--/ref-->より$P$は$D(0, R)$内に重複度込みでちょうど$n$個の零点を持つ。
 
-次に、解析接続した有理型関数同士の関係式が領域全体へそのまま伝播することを証明しよう。<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->の関数等式を全平面へ広げる根拠である。
+次に、解析接続した有理型関数同士の関係式が領域全体へそのまま伝播することを証明しよう。<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の関数等式を全平面へ広げる根拠である。
 
 <a id="prop-9-1"></a>
 > **命題 9.1（有理型関数の演算・一致の定理と恒等式の伝播）**

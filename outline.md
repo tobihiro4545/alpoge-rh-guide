@@ -25,7 +25,7 @@
 
 1. **段階1：足し算の世界と掛け算の世界を結ぶ「ロゼッタ・ストーン」（<!--ch:zeta-euler..zeta-wall-->[第3章](./chapters/ch03-zeta-and-euler-product.md)〜[第4章](./chapters/ch04-log-derivative-and-real-wall.md)<!--/ch-->）**
    - オイラー積$\sum_{n=1}^\infty n^{-s} = \prod_p (1-p^{-s})^{-1}$は、左辺の「連続・解析・足し算」と右辺の「離散・素数・掛け算」を1本の等号で直結する。さらに$\zeta(2)=\frac{\pi^2}{6}$を証明することで、「素数だけの無限積から円周率$\pi$が湧き出す」衝撃を体験し、対数微分$-\zeta'(s)/\zeta(s)$を通じて素数階段$\psi(x)$と直結する。
-2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..continuation-->[第10章](./chapters/ch10-gamma-function-and-reflection.md)〜[第11章](#ch-continuation)<!--/ch-->）**
+2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..continuation-->[第10章](./chapters/ch10-gamma-function-and-reflection.md)〜[第11章](./chapters/ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->）**
    - なぜ$\zeta(s)$単体ではなく$\pi^{-s/2}\Gamma(s/2)$を掛けて$\xi(s)$を作ると、完璧な鏡像対称性$\xi(s)=\xi(1-s)$が現れるのか。すべての素数$p$の局所因子$(1-p^{-s})^{-1}$に実数（無限素数$\infty$）を担う$\Gamma$因子が合流した瞬間、初めて全体が対称性を結ぶという数論の真理を見る。
 3. **段階3：数の世界が奏でる「固有スペクトル」としての零点（<!--ch:explicit-formula..riemann-1859-->[第18章](#ch-explicit-formula)〜[第19章](#ch-riemann-1859)<!--/ch-->）**
    - 明示公式によって、ゼータの零点$\rho=\beta+i\gamma$は素数分布の揺らぎを支配する固有振動（実部$\beta$が振幅の成長スケール$x^\beta$、虚部$\gamma$が対数軸の周波数）であることが判明する。リーマン予想は「数の世界に異常な共鳴がなく、最も調和の取れた平方根の揺らぎに収まっているか」という根本命題になる。
@@ -350,9 +350,9 @@ flowchart TD
 - **ファイル**: `chapters/ch11-analytic-continuation-and-functional-equation.md` / `exercises/ex11.md`
 - **動機（段階2後半）**: フーリエ解析を一切使わず第6〜10章の複素積分だけで$\zeta(s)$を$\mathbb{C}\setminus\{1\}$全域へ接続し、負の整数値、自明な零点、そして完璧な鏡像対称性$\xi(s)=\xi(1-s)$を確立する。
 - **節構成**:
-  - **§11.1 ハンケル積分表示と$\zeta(s)$の全平面有理型接続**：ハンケル路$\mathcal{H}$上の積分表示による$\zeta(s)$の$\mathbb{C}\setminus\{1\}$への解析接続と極$s=1$の確定（`thm-11-1`）、`fig-11-01`（ハンケル路の変形と極$\pm 2\pi i n$の拾い上げ・未実装）。
+  - **§11.1 ハンケル積分表示と$\zeta(s)$の全平面有理型接続**：ハンケル路$\mathcal{H}$上の積分表示による$\zeta(s)$の$\mathbb{C}\setminus\{1\}$への解析接続と極$s=1$の確定（`thm-11-1`）、`fig-11-01`（ハンケル路の変形と極$\pm 2\pi i n$の拾い上げ）。
   - **§11.2 負の整数値・ベルヌーイ数と自明な零点**：留数計算による$\zeta(-n)=(-1)^n\frac{B_{n+1}}{n+1}$および自明な零点$\zeta(-2k)=0$（`thm-11-2`）の完全証明。
-  - **§11.3 リーマンの関数等式と「無限素数」$\Gamma$因子の秘密**：非対称形関数等式と完備化$\xi(s)=\frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)=\xi(1-s)$（`thm-11-3`）の完全証明と数論的意味、`fig-11-02`（$\xi(s)=\xi(1-s)$の鏡像対称性マップ・未実装）。
+  - **§11.3 リーマンの関数等式と「無限素数」$\Gamma$因子の秘密**：非対称形関数等式と完備化$\xi(s)=\frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)=\xi(1-s)$（`thm-11-3`）の完全証明と数論的意味、`fig-11-02`（$\xi(s)=\xi(1-s)$の鏡像対称性マップ）。
   - **§11.4 演習問題**＋**章末余白コラム（`col-11-01`）**：発散級数で関数等式を予見したオイラー（1749年）と、ハンケル路で厳密化したリーマン（1859年）。
 
 <a id="ch-hadamard-product"></a>
