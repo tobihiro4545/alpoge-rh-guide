@@ -82,7 +82,8 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-26-02': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
   'fig-27-01': ['FrobeniusFigure', 'FrobeniusFigure'],
   'fig-28-01': ['EllipticCurveFigure', 'EllipticCurveFigure'],
-  'fig-29-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure']
+  'fig-29-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure'],
+  'fig-30-01': ['StepanovFigure', 'StepanovFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
