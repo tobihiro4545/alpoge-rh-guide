@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { siteConfig } from '../config/siteConfig';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
+import type { BookPageNavItem, SectionNavItem } from '../types/content';
+import { buildShareOptions, type ShareScope } from '../utils/shareLink';
+
+interface ShareMenuProps {
+  activePage: BookPageNavItem;
+  activeSection?: SectionNavItem;
+}
 
 interface SnsTarget {
   id: string;
@@ -8,9 +15,7 @@ interface SnsTarget {
   icon: JSX.Element;
 }
 
-function buildSnsTargets(): SnsTarget[] {
-  const shareUrl = siteConfig.publicUrl;
-  const shareText = siteConfig.shareText;
+function buildSnsTargets(shareUrl: string, shareText: string): SnsTarget[] {
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);
   const encodedCombined = encodeURIComponent(`${shareText} ${shareUrl}`);
@@ -18,11 +23,23 @@ function buildSnsTargets(): SnsTarget[] {
   return [
     {
       id: 'x',
-      label: 'X (Twitter)',
-      href: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
+      label: 'Xで共有',
+      href: `https://x.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
       icon: (
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
         </svg>
       )
     },
@@ -99,12 +116,124 @@ function buildSnsTargets(): SnsTarget[] {
   ];
 }
 
-export function ShareMenu() {
-  const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
+export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
+  const options = useMemo(
+    () => buildShareOptions(activePage, activeSection),
+    [activePage, activeSection]
+  );
+  const defaultScope = options[0].scope;
 
-  const snsTargets = buildSnsTargets();
+  const [open, setOpen] = useState(false);
+  const [selectedScope, setSelectedScope] = useState<ShareScope>(defaultScope);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const scopeBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const manualCopyInputRef = useRef<HTMLInputElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const copyRequestIdRef = useRef(0);
+
+  const resetCopyStatus = useCallback(() => {
+    copyRequestIdRef.current += 1;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    setCopyStatus('idle');
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      copyRequestIdRef.current += 1;
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (copyStatus === 'error' && open) {
+      manualCopyInputRef.current?.focus();
+      manualCopyInputRef.current?.select();
+    }
+  }, [copyStatus, open]);
+
+  useEffect(() => {
+    setSelectedScope(defaultScope);
+    resetCopyStatus();
+  }, [activePage.id, activeSection?.id, defaultScope, resetCopyStatus]);
+
+  const closeMenu = useCallback(
+    (restoreFocus = false) => {
+      resetCopyStatus();
+      setOpen(false);
+      if (restoreFocus) {
+        triggerRef.current?.focus();
+      }
+    },
+    [resetCopyStatus]
+  );
+
+  const handleToggleOpen = () => {
+    if (open) {
+      closeMenu(false);
+      return;
+    }
+    let initialScope: ShareScope = defaultScope;
+    if (
+      defaultScope === 'section' &&
+      activeSection &&
+      activeSection.id === activePage.sections[0]?.id
+    ) {
+      const firstHeadingEl = document.getElementById(activeSection.id);
+      const threshold = Math.max(140, Math.round(window.innerHeight * 0.28));
+      if (firstHeadingEl && firstHeadingEl.getBoundingClientRect().top > threshold) {
+        initialScope =
+          options.find((opt) => opt.scope === 'page')?.scope ??
+          options.find((opt) => opt.scope === 'top')?.scope ??
+          defaultScope;
+      }
+    }
+    setSelectedScope(initialScope);
+    resetCopyStatus();
+    setOpen(true);
+  };
+
+  const handleSelectScope = (scope: ShareScope) => {
+    setSelectedScope(scope);
+    resetCopyStatus();
+  };
+
+  const handleScopeKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (options.length <= 1) return;
+
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (index + 1) % options.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (index - 1 + options.length) % options.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = options.length - 1;
+    }
+
+    if (nextIndex >= 0) {
+      e.preventDefault();
+      handleSelectScope(options[nextIndex].scope);
+      scopeBtnRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const selectedOption =
+    options.find((opt) => opt.scope === selectedScope) ?? options[0];
+
+  const snsTargets = useMemo(
+    () => buildSnsTargets(selectedOption.url, selectedOption.text),
+    [selectedOption.url, selectedOption.text]
+  );
+
   const canWebShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   useEffect(() => {
@@ -112,12 +241,13 @@ export function ShareMenu() {
 
     const onPointerDown = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
+        closeMenu(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        e.preventDefault();
+        closeMenu(true);
       }
     };
 
@@ -127,51 +257,85 @@ export function ShareMenu() {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   const handleCopyUrl = async () => {
-    const url = siteConfig.publicUrl;
+    const url = selectedOption.url;
+    resetCopyStatus();
+    const requestId = copyRequestIdRef.current;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
       } else {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
+        const textarea = document.createElement('textarea');
+        textarea.value = url;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        let copiedOk = false;
+        try {
+          textarea.select();
+          copiedOk = document.execCommand('copy');
+        } finally {
+          textarea.remove();
+        }
+        if (!copiedOk) {
+          throw new Error('execCommand copy failed');
+        }
       }
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyRequestIdRef.current !== requestId) {
+        return;
+      }
+      setCopyStatus('copied');
+      copyTimerRef.current = window.setTimeout(() => {
+        if (copyRequestIdRef.current !== requestId) {
+          return;
+        }
+        copyTimerRef.current = null;
+        setCopyStatus('idle');
+      }, 2200);
     } catch {
-      // クリップボードアクセス拒否時は何もしない
+      if (copyRequestIdRef.current !== requestId) {
+        return;
+      }
+      setCopyStatus('error');
     }
   };
 
   const handleNativeShare = async () => {
     try {
       await navigator.share({
-        title: siteConfig.siteTitle,
-        text: siteConfig.shareText,
-        url: siteConfig.publicUrl
+        title: selectedOption.nativeTitle,
+        text: selectedOption.text,
+        url: selectedOption.url
       });
-      setOpen(false);
+      closeMenu(false);
     } catch {
       // ユーザーキャンセル時は無視
     }
   };
 
+  const copyLabel =
+    copyStatus === 'copied'
+      ? '✓ URLをコピーしました'
+      : copyStatus === 'error'
+        ? 'コピーに失敗しました'
+        : selectedOption.copyButtonLabel;
+
   return (
     <div ref={wrapRef} className="share-menu-wrap">
       <button
+        ref={triggerRef}
         type="button"
         className={`header-icon-btn share-trigger-btn${open ? ' is-open' : ''}`}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleToggleOpen}
         aria-expanded={open}
-        aria-haspopup="true"
-        aria-label="SNSで共有"
-        title="序文の最初のページをSNSで共有"
+        aria-haspopup="dialog"
+        aria-controls={open ? 'share-popover-panel' : undefined}
+        aria-label="共有メニュー"
+        title="このページや節へのリンクを共有"
       >
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="18" cy="5" r="3" />
@@ -184,8 +348,43 @@ export function ShareMenu() {
       </button>
 
       {open && (
-        <div className="share-popover" role="dialog" aria-label="SNSで共有">
-          <div className="share-popover-header">SNSで共有（序文トップページへのリンク）</div>
+        <div
+          id="share-popover-panel"
+          className="share-popover"
+          role="dialog"
+          aria-label="リンクを共有"
+        >
+          <div className="share-popover-header">共有するリンク</div>
+
+          {options.length > 1 && (
+            <div className="share-scope-group" role="radiogroup" aria-label="共有範囲の選択">
+              {options.map((opt, index) => {
+                const isSelected = opt.scope === selectedOption.scope;
+                return (
+                  <button
+                    key={opt.scope}
+                    ref={(el) => {
+                      scopeBtnRefs.current[index] = el;
+                    }}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
+                    className={`share-scope-btn${isSelected ? ' is-active' : ''}`}
+                    onClick={() => handleSelectScope(opt.scope)}
+                    onKeyDown={(e) => handleScopeKeyDown(e, index)}
+                  >
+                    {opt.selectorLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="share-target-summary">
+            <div className="share-target-context">{selectedOption.contextLabel}</div>
+            <div className="share-target-title">{selectedOption.targetLabel}</div>
+          </div>
 
           <div className="share-sns-grid">
             {snsTargets.map((sns) => (
@@ -195,7 +394,7 @@ export function ShareMenu() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="share-sns-item"
-                onClick={() => setOpen(false)}
+                onClick={() => closeMenu(false)}
               >
                 <span className="share-sns-icon">{sns.icon}</span>
                 <span className="share-sns-label">{sns.label}</span>
@@ -204,9 +403,38 @@ export function ShareMenu() {
           </div>
 
           <div className="share-popover-actions">
-            <button type="button" className="share-copy-btn" onClick={handleCopyUrl}>
-              {copied ? '✓ URLをコピーしました' : '序文ページのURLをコピー'}
+            <button
+              type="button"
+              className={`share-copy-btn${
+                copyStatus === 'copied'
+                  ? ' is-copied'
+                  : copyStatus === 'error'
+                    ? ' is-error'
+                    : ''
+              }`}
+              onClick={handleCopyUrl}
+              aria-live="polite"
+            >
+              {copyLabel}
             </button>
+
+            {copyStatus === 'error' && (
+              <div className="share-manual-copy">
+                <label htmlFor="share-manual-url-input" className="share-manual-copy-label">
+                  手動でURLをコピーしてください
+                </label>
+                <input
+                  ref={manualCopyInputRef}
+                  id="share-manual-url-input"
+                  type="text"
+                  readOnly
+                  value={selectedOption.url}
+                  className="share-manual-copy-input"
+                  onFocus={(e) => e.currentTarget.select()}
+                  onClick={(e) => e.currentTarget.select()}
+                />
+              </div>
+            )}
 
             {canWebShare && (
               <button type="button" className="share-copy-btn" onClick={handleNativeShare}>
