@@ -205,7 +205,7 @@ $$
 
 は$(1, \infty)$上で連続である。もし$F_T$が$I$上で$\psi_0$に一様収束するならば、一様収束する連続関数列の極限は連続であるから（<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref-->）、制限$\psi_0|_I$は$I$上で連続でなければならない。ところが$I$は非退化区間ゆえ、$q$が$I$の左端でなければ$q$の左側が$I$に含まれて$\lim_{x \to q-,\, x \in I}\psi_0(x) = \psi(q-) = \psi_0(q) - \frac{1}{2}\log p \ne \psi_0(q)$となり、$q$が$I$の左端であれば右端ではないため$q$の右側が$I$に含まれて$\lim_{x \to q+,\, x \in I}\psi_0(x) = \psi(q+) = \psi_0(q) + \frac{1}{2}\log p \ne \psi_0(q)$となる。いずれの場合も$\psi_0|_I$は$x = q$で不連続となり矛盾する。よって$I$上では一様収束しない。
 
-**(3)** 任意の$x > 1$を固定する。非自明零点$\rho = \beta + i\gamma$はすべて閉帯$0 \le \beta \le 1$に属するため（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)；境界$\beta = 0, 1$上の無零点性は<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で示す）、$x^\beta \ge 1$が成り立つ。
+**(3)** 任意の$x > 1$を固定する。非自明零点$\rho = \beta + i\gamma$はすべて閉帯$0 \le \beta \le 1$に属するため（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)；境界$\beta = 0, 1$上の無零点性は<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で示す）、$x^\beta \ge 1$が成り立つ。
 
 任意の整数$k \ge 2$に対し、半開区間$(2^{k - 1}, 2^k]$に含まれる非自明零点の重複度込み実個数を（相異なる零点の集合$Z_\xi$にわたって位数を加え、重複度を二重計数しないように）
 
@@ -260,7 +260,7 @@ $$
 
 第1の奇跡は、**不連続点におけるピンポイントの再現力**である。整数$n \ge 2$に対して左辺の$\psi_0(n)$は、$n = p^k$のときに限って高さ$\Lambda(p^k) = \log p$だけ跳び、異なる素因数を2個以上持つ整数（$n = 6, 10, 12, 14, 15, \dots$）では微動だにせず平らである。それにもかかわらず、右辺には$\Lambda(n)$や素数判定の情報が1文字も書かれておらず、ただゼータ関数の零点$\rho$だけが並んでいる。つまり、**ゼータ関数のすべての非自明零点$\rho$の位相と位置の総体が共鳴・相殺し合った結果、$x = p^k$の座標上でのみ特異な跳びを生じ、異なる素因数を2個以上持つ整数では完璧に平らを保つ**という驚異の対応が成立しているのである。
 
-第2の奇跡は、**滑らかな区間における一様性と誤差の定量評価**である。(2)が示すように、素数冪の点さえ外した閉区間$[a, b]$上では部分和$\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$が$O_{a, b}((\log T)^2 / T)$の速度で一様に真の値へ収束する。逆に$x$を大きく動かして素数分布の漸近公式（<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->）を導く場面では、無限極限$T \to \infty$を急いで取るのではなく、前章<!--ref:perron-distributions#thm-22-3|第{n}章 定理 {n}.3-->[第22章 定理 22.3](./ch22-perron-formula-and-horizontal-contours.md#thm-22-3)<!--/ref--> (1)の有限打ち切り$T = T(x)$へ立ち戻り、零点の個数・実部の上界と打ち切り誤差を釣り合わせることが決定的に重要になる。
+第2の奇跡は、**滑らかな区間における一様性と誤差の定量評価**である。(2)が示すように、素数冪の点さえ外した閉区間$[a, b]$上では部分和$\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$が$O_{a, b}((\log T)^2 / T)$の速度で一様に真の値へ収束する。逆に$x$を大きく動かして素数分布の漸近公式（<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）を導く場面では、無限極限$T \to \infty$を急いで取るのではなく、前章<!--ref:perron-distributions#thm-22-3|第{n}章 定理 {n}.3-->[第22章 定理 22.3](./ch22-perron-formula-and-horizontal-contours.md#thm-22-3)<!--/ref--> (1)の有限打ち切り$T = T(x)$へ立ち戻り、零点の個数・実部の上界と打ち切り誤差を釣り合わせることが決定的に重要になる。
 
 ---
 
@@ -345,7 +345,7 @@ $$
 = -\frac{2 e^{(\beta - 1/2)u}}{\sqrt{\beta^2 + \gamma^2}} \sin\!\left(\gamma u + \arctan\!\left(\frac{\beta}{\gamma}\right)\right)
 $$
 
-となる。すべての零点で$\beta = \frac{1}{2}$なら各単一波の振幅は定数$\frac{2}{\lvert\rho\rvert}$に保たれ、逆に$\beta > \frac{1}{2}$の零点があればその単一波の包絡線は$e^{(\beta - 1/2)u}$と指数的に増大する。もっとも、実際の誤差$\psi_0(x) - x$は無数の波の無限和であり、他の波との打ち消し合いを排除して単一波の増大から誤差全体の大きさを直ちに断定することはできない（特殊な仮定のもとで例外4つ組1組の寄与が他の零点和を上回る機構は<!--ex:explicit-formula#exr-23-4|問題 {n}.4-->[問題 23.4](../exercises/ex23.md#exr-23-4)<!--/ex-->で、より一般的な零点配置と誤差評価の関係は<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->以降で扱う）。$\blacksquare$
+となる。すべての零点で$\beta = \frac{1}{2}$なら各単一波の振幅は定数$\frac{2}{\lvert\rho\rvert}$に保たれ、逆に$\beta > \frac{1}{2}$の零点があればその単一波の包絡線は$e^{(\beta - 1/2)u}$と指数的に増大する。もっとも、実際の誤差$\psi_0(x) - x$は無数の波の無限和であり、他の波との打ち消し合いを排除して単一波の増大から誤差全体の大きさを直ちに断定することはできない（特殊な仮定のもとで例外4つ組1組の寄与が他の零点和を上回る機構は<!--ex:explicit-formula#exr-23-4|問題 {n}.4-->[問題 23.4](../exercises/ex23.md#exr-23-4)<!--/ex-->で、より一般的な零点配置と誤差評価の関係は<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->以降で扱う）。$\blacksquare$
 
 ここで素数の不連続な階段$\psi_0(x) - x$を「波の重ね合わせ」として眺めてみよう。対数座標$u = \log x$上で$e^{u/2}$で割って正規化した誤差$\frac{\psi_0(e^u) - e^u}{e^{u/2}}$は、定数項と自明零点項に由来する減衰項を除けば、非自明零点の虚部$\gamma_1 \approx 14.1347,\ \gamma_2 \approx 21.0220,\ \gamma_3 \approx 25.0109, \dots$（数値は[`[LMFDB]`](../references/bibliography.md#bib-lmfdb-zeta)による）を角周波数とする振動波の重ね合わせで表される<!--mn:mn-23-3-->。各零点が固有の角周波数$\gamma$を担うこの構造こそが、素数分布の揺らぎとゼータ零点を結びつけるスペクトル的な見取り図である。
 
@@ -391,7 +391,7 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ハンス・フォン・マンゴルトの1895年の突破口
 #### 1. リーマンの1859年論文から36年後の証明
 
-1859年のリーマンの原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)；次章<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->で詳しく読む）には、素数冪$p^k$に重み$\frac{1}{k}$を付けた計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$を非自明零点に由来する項で表す明示公式が提示されていた。しかし原論文の記述はきわめて簡潔であり、$\xi(s)$の無限積表示や零点にわたる無限和の収束、対数積分項の扱いなど、完全な正当化は後の世代の課題として残された（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
+1859年のリーマンの原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)；次章<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で詳しく読む）には、素数冪$p^k$に重み$\frac{1}{k}$を付けた計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$を非自明零点に由来する項で表す明示公式が提示されていた。しかし原論文の記述はきわめて簡潔であり、$\xi(s)$の無限積表示や零点にわたる無限和の収束、対数積分項の扱いなど、完全な正当化は後の世代の課題として残された（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
 
 このうち明示公式の厳密化に決定的な突破口を開き、1895年に$\psi$の明示公式を証明したのが、ドイツの数学者ハンス・フォン・マンゴルトの論文 *Zu Riemanns Abhandlung "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*（*Journal für die reine und angewandte Mathematik* 第114巻、[`[Man1895]`](../references/bibliography.md#bib-man1895)；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)参照）である。
 

@@ -206,7 +206,7 @@ $$
 > が成り立ち、右辺の広義積分もまた絶対収束する。
 >
 > ::: margin mn-7-1 | 補遺との接続 | 広義リーマン積分
-> 実変数に対する広義リーマン積分の一般の極限交換定理は<!--ch:improper-schwartz-->[第17章](../outline.md#ch-improper-schwartz)<!--/ch-->冒頭で正面から証明し、ルベーグ積分への橋渡しは<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.1 で体系的に扱います。
+> 実変数に対する広義リーマン積分の一般の極限交換定理は<!--ch:improper-schwartz-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)<!--/ch-->冒頭で正面から証明し、ルベーグ積分への橋渡しは<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.1 で体系的に扱います。
 >
 > なお<!--ref:identity-continuation#thm-7-4|定理 {n}.4-->[定理 7.4](#thm-7-4)<!--/ref-->自体は、下の証明のとおり、有界閉区間上のリーマン積分の基本性質と既出の複素解析の基本定理（<!--ref:cauchy-integral#thm-6-1|第{n}章 定理 {n}.1-->[第6章 定理 6.1](./ch06-cauchy-integral-and-analyticity.md#thm-6-1)<!--/ref-->、<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref-->、<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](#thm-7-3)<!--/ref-->）から自己完結に証明されます。
 > :::

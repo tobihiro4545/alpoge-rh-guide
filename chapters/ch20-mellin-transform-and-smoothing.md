@@ -14,11 +14,11 @@ $$
 \widetilde{f}(s) := \int_0^\infty f(x) x^{s-1}\,dx
 $$
 
-である。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
+である。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
 
-しかし本章が目指すもう一つの、そして現代解析的整数論および本書後半（<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->、<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->、<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）へ直結する決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
+しかし本章が目指すもう一つの、そして現代解析的整数論および本書後半（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->、<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->、<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）へ直結する決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
 
-チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$は、素数冪$n = p^k$を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数$\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が$1/s$のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
+チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$は、素数冪$n = p^k$を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数$\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が$1/s$のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
 
 これに対して、$0$側も切り落としたコンパクト台の$C^\infty$級窓関数$w \in C_c^\infty((0, \infty))$を重みに選んだり、あるいは$0$の近傍では$1$に留めたまま指示関数$\mathbf{1}_{(0, 1]}(y)$の角（$y = 1$）だけを対称な軟化子で「撫でて」丸めた滑らかな切断重み$w_\varepsilon$を用いたりすると、事態は劇的に一変する。部分積分を何回でも繰り返せるため、メリン変換$\widetilde{w}(\sigma + it)$（および$\operatorname{Re}(s) > 0$上の$\widetilde{w_\varepsilon}(\sigma + it)$）は縦方向$t \to \pm\infty$に任意の多項式より速く急減衰し、任意の$c > 1$と$x > 0$に対して平滑化された素数和
 
@@ -674,7 +674,7 @@ $$
 2. 対称軟化子による階段近似$\psi_\varepsilon(x) = \sum \Lambda(n) w_\varepsilon(n/x)$
 
 は、これから先の第III部〜第V部を通じて何度も再登場する主役です。
-- **<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->**
+- **<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->**
   (1)における$\widetilde{w}(s)$の任意の多項式より速い急減衰と有理型極の構造だけを使い、積分路を左へ移すことで**ヴェイユ型平滑化明示公式**を1行の条件収束トラブルもなしに完全証明します。
 - **<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->**
   $\psi(x)$の階段誤差評価を、「幅$w$の平滑化素数和の上界」へと正確に帰着させます（軟化子の幅$\varepsilon$の最適化が誤差指数を決めます）。
@@ -712,11 +712,11 @@ $$
 
 **ヤルマル・メリン**（Robert Hjalmar Mellin）は19世紀末から20世紀初頭にかけて、ガンマ関数や超幾何関数の研究のなかで今日「メリン変換」と呼ばれる積分変換と反転の関係を体系化し、1910年にはその成果を総括した論文（[`[Mel1910]`](../references/bibliography.md#bib-mel1910)）を発表した。
 
-同じ19世紀末の1894年には、フランスの数学者**ウジェーヌ・カーエン**（Eugène Cahen）が学位論文（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）において、現代の記法で書けば$e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（$x > 0,\ c > 0$、本節の「カーエン＝メリン積分」）にあたる積分表示を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時は収束条件の厳密な扱いになお課題が残っており、一般ディリクレ級数の和や反転公式をめぐる理論は、1908年の**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->）の論文（[`[Per1908]`](../references/bibliography.md#bib-per1908)）や、1915年の**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）と**マルセル・リース**（Marcel Riesz）の著書（[`[HR1915]`](../references/bibliography.md#bib-hr1915)）をはじめとする20世紀初頭の研究を通じて次第に整備されていった。
+同じ19世紀末の1894年には、フランスの数学者**ウジェーヌ・カーエン**（Eugène Cahen）が学位論文（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）において、現代の記法で書けば$e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（$x > 0,\ c > 0$、本節の「カーエン＝メリン積分」）にあたる積分表示を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時は収束条件の厳密な扱いになお課題が残っており、一般ディリクレ級数の和や反転公式をめぐる理論は、1908年の**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->）の論文（[`[Per1908]`](../references/bibliography.md#bib-per1908)）や、1915年の**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）と**マルセル・リース**（Marcel Riesz）の著書（[`[HR1915]`](../references/bibliography.md#bib-hr1915)）をはじめとする20世紀初頭の研究を通じて次第に整備されていった。
 
 #### 2. 「平滑化」という現代数論の共通言語
 
 リーマンの1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）や1895年のフォン・マンゴルトの証明（[`[Man1895]`](../references/bibliography.md#bib-man1895)）は、鋭い階段関数$\mathbf{1}_{(0,1)}(t) + \tfrac{1}{2}\mathbf{1}_{\{1\}}(t)$（$t > 0$、跳びでは中点規約）のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える多くの問題で、まず**滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$や軟化子**を使って問題を「平滑化」してから解析し、最後にバンプ関数の幅を詰めて元の鋭い階段（あるいは片側不等式）へ戻す、という二段構えの戦術が標準となった（その帰着の仕組みは後の<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->で詳しく扱う予定である）。
 
-なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->）では、まさにこの軟化子とテスト関数$C_c^\infty$を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
+なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）では、まさにこの軟化子とテスト関数$C_c^\infty$を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
 :::

@@ -2,7 +2,7 @@
 
 <!--ch:mellin..distributions-weil-->[第20章](./ch20-mellin-transform-and-smoothing.md)〜[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->では、滑らかな試験関数$w \in C_c^\infty((0, \infty))$や$h \in \mathcal{D}(\mathbb{R})$で素数和を「撫でる」ことにより、絶対収束のまま明示公式を証明した。
 
-しかしいよいよ、私たちの本来の目標である**生の素数階段**$\psi_0(x) = \sum_{n \le x}' \Lambda(n)$（素数冪の位置で垂直に跳び、跳びの点では左右極限の平均をとる関数）そのものの明示公式と、<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->の**素数定理の証明**へ踏み込む時が来た。
+しかしいよいよ、私たちの本来の目標である**生の素数階段**$\psi_0(x) = \sum_{n \le x}' \Lambda(n)$（素数冪の位置で垂直に跳び、跳びの点では左右極限の平均をとる関数）そのものの明示公式と、<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->の**素数定理の証明**へ踏み込む時が来た。
 
 この「鋭い階段」を切り出すために、積分核を滑らかな$\widetilde{w}(s)$から生の$\frac{1}{s}$へ取り替えると、何が難しくなるのだろうか。任意の実数$y > 0$と$c > 0$に対し、高さについて対称な極限をとった積分
 
@@ -463,7 +463,7 @@ $$
 >    \end{aligned}
 >    $$
 >
->    とくに半整数$x = N + \frac{1}{2}$では$\langle x\rangle = \frac{1}{2}$ゆえ、誤差項は単に$O\!\left(\frac{x(\log(xT))^2}{T}\right)$となる（なお$x \ge 2$で$-\frac{\zeta'(0)}{\zeta(0)} - \frac{1}{2}\log(1 - x^{-2}) = O(1)$であり、$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi)$は<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref--> (3)第$2$式の$s = 0$からも直ちに得られ、<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->でも別途導出する）。
+>    とくに半整数$x = N + \frac{1}{2}$では$\langle x\rangle = \frac{1}{2}$ゆえ、誤差項は単に$O\!\left(\frac{x(\log(xT))^2}{T}\right)$となる（なお$x \ge 2$で$-\frac{\zeta'(0)}{\zeta(0)} - \frac{1}{2}\log(1 - x^{-2}) = O(1)$であり、$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi)$は<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref--> (3)第$2$式の$s = 0$からも直ちに得られ、<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->でも別途導出する）。
 > 2. **固定$x > 1$および素数冪を含まないコンパクト区間上の局所一様形**
 >    任意の$x > 1$を$1$つ固定するとき（$x$が素数冪であっても構わない）、すべての$T \ge 2$に対して
 >
@@ -536,8 +536,8 @@ $$
 **(2)** $c = 2$と固定する。固定$x > 1$、あるいは素数冪を含まないコンパクト区間$[a, b] \subset (1, \infty)$上では、<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (2)(B)よりペロン誤差が$O_x(1/T)$（または$[a, b]$上一様に$O_{a, b}(1/T)$）、<!--ref:perron-distributions#thm-22-2|定理 {n}.2-->[定理 22.2](#thm-22-2)<!--/ref--> (3)と<!--ref:perron-distributions#lem-22-2|補題 {n}.2-->[補題 22.2](#lem-22-2)<!--/ref--> (2)より水平路誤差が$O_x\!\left(\frac{(\log T)^2}{T}\right)$（または$[a, b]$上一様に$O_{a, b}\!\left(\frac{(\log T)^2}{T}\right)$）、さらに$T < \lvert\gamma\rvert < T_*$の寄与も$O_x\!\left(\frac{\log T}{T}\right)$（または$[a, b]$上一様に$O_b\!\left(\frac{\log T}{T}\right)$）となるため、まったく同じ長方形計算から(2)の両主張が直ちに証明される。$\blacksquare$
 
 見事である！<!--ref:perron-distributions#thm-22-3|定理 {n}.3-->[定理 22.3](#thm-22-3)<!--/ref-->は$2$つの歴史的大定理への直接の滑走路になっている：
-- (2)において$T \to \infty$の極限をとれば、誤差項$\frac{(\log T)^2}{T} \to 0$により、ただちに**フォン・マンゴルトの明示公式**（<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->）が全$x > 1$（しかも素数冪を含まない閉区間上では一様収束！）で誕生する。
-- 一方(1)で$x$に応じて最適な打ち切り高さ$T = T(x)$を選べば、<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->で無零点領域と結合して**素数定理の誤差項付き完全証明**が一気に完成する。
+- (2)において$T \to \infty$の極限をとれば、誤差項$\frac{(\log T)^2}{T} \to 0$により、ただちに**フォン・マンゴルトの明示公式**（<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->）が全$x > 1$（しかも素数冪を含まない閉区間上では一様収束！）で誕生する。
+- 一方(1)で$x$に応じて最適な打ち切り高さ$T = T(x)$を選べば、<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で無零点領域と結合して**素数定理の誤差項付き完全証明**が一気に完成する。
 
 ---
 
@@ -569,5 +569,5 @@ $$
 
 一方、臨界帯を横切る水平積分路を非自明零点から離して評価し、素数分布論の解析的道具立てを体系化した代表的な古典が、ドイツの数学者**エドムント・ランダウ**（Edmund Landau）による1909年の大著*Handbuch der Lehre von der Verteilung der Primzahlen*（[`[Lan1909]`](../references/bibliography.md#bib-lan1909)）である。
 
-本章<!--ref:perron-distributions#sec-22-2|§{n}.2-->[§22.2](#sec-22-2)<!--/ref-->〜<!--ref:perron-distributions#sec-22-3|§{n}.3-->[§22.3](#sec-22-3)<!--/ref-->で組んだ「単位区間の零点個数評価$O(\log T)$と鳩の巣原理による良い高さ$T_*$の選択、局所部分分数展開$\sum_{\lvert t - \gamma\rvert \le 1} \frac{1}{s - \rho} + O(\log\lvert t\rvert)$、そして定量誤差$O\!\left(\frac{x(\log(xT))^2}{T}\right)$を伴う打ち切り明示公式」もまた、ランダウ以来の伝統を現代の教科書（[`[Dav00]`](../references/bibliography.md#bib-dav00), [`[Tit86]`](../references/bibliography.md#bib-tit86), [`[MV06]`](../references/bibliography.md#bib-mv06)）が簡明に再構成した標準証明である。このただ$1$本の定理（<!--ref:perron-distributions#thm-22-3|定理 {n}.3-->[定理 22.3](#thm-22-3)<!--/ref-->）を土台として、次の<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式も<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->の素数定理も一気に導き出されるのである。
+本章<!--ref:perron-distributions#sec-22-2|§{n}.2-->[§22.2](#sec-22-2)<!--/ref-->〜<!--ref:perron-distributions#sec-22-3|§{n}.3-->[§22.3](#sec-22-3)<!--/ref-->で組んだ「単位区間の零点個数評価$O(\log T)$と鳩の巣原理による良い高さ$T_*$の選択、局所部分分数展開$\sum_{\lvert t - \gamma\rvert \le 1} \frac{1}{s - \rho} + O(\log\lvert t\rvert)$、そして定量誤差$O\!\left(\frac{x(\log(xT))^2}{T}\right)$を伴う打ち切り明示公式」もまた、ランダウ以来の伝統を現代の教科書（[`[Dav00]`](../references/bibliography.md#bib-dav00), [`[Tit86]`](../references/bibliography.md#bib-tit86), [`[MV06]`](../references/bibliography.md#bib-mv06)）が簡明に再構成した標準証明である。このただ$1$本の定理（<!--ref:perron-distributions#thm-22-3|定理 {n}.3-->[定理 22.3](#thm-22-3)<!--/ref-->）を土台として、次の<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式も<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->の素数定理も一気に導き出されるのである。
 :::

@@ -24,7 +24,7 @@ $$
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 $$
 
-（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->のディリクレ$L$関数の対称性を支え、さらには第V部（<!--ch:lattice-theta-poincare-->[第38章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを駆動する**黄金の反転対称性**にほかならない。
+（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->のディリクレ$L$関数の対称性を支え、さらには第V部（<!--ch:lattice-theta-poincare-->[第38章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを駆動する**黄金の反転対称性**にほかならない。
 
 まず<!--ref:poisson-theta#sec-19-1|§{n}.1-->[§19.1](#sec-19-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-19-3|§{n}.3-->[§19.3](#sec-19-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**および$t \to 0+,\ t \to \infty$の精密な漸近評価を確立しよう。
 
@@ -425,7 +425,7 @@ $f \in \mathcal{S}(\mathbb{R})$に対する$\sum_{m\in\mathbb{Z}} f(x + m) = \su
 > \end{aligned}
 > $$
 >
-> と定義する（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->で読む1859年のリーマン原論文における$\sum_{n=1}^\infty e^{-\pi n^2 x}$は、この記号を用いて$\frac{1}{2}(\theta(x) - 1)$と表される）。
+> と定義する（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で読む1859年のリーマン原論文における$\sum_{n=1}^\infty e^{-\pi n^2 x}$は、この記号を用いて$\frac{1}{2}(\theta(x) - 1)$と表される）。
 
 なぜ$\theta(t)$が数論においてこれほど決定的な関数なのか。まず$t \to +\infty$では、$n \ne 0$の項が$e^{-\pi t}, e^{-4\pi t}, e^{-9\pi t}, \dots$と$t$に関して指数的に消えていくため、$\theta(t)$はほぼ$1$であり、その差$\theta(t) - 1 = O(e^{-\pi t})$はどんな$t^k$を掛けても積分が収束するほど速く落ちる。
 
@@ -530,7 +530,7 @@ $$
 
 ::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第V部まで3度主役になる
 本章の<!--ref:poisson-theta#thm-19-3|定理 {n}.3-->[定理 19.3](#thm-19-3)<!--/ref-->は、本書後半のクライマックスへ向けた最大の伏線です。
-1. **1859年リーマン論文の第2証明（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）**
+1. **1859年リーマン論文の第2証明（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）**
    $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、極項$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出して関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
 2. **ディリクレ$L$関数の関数等式（<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->）**
    <!--ref:poisson-theta#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref--> (4)（シフト・変調付きポアソン和公式）とガウス和$G(\chi)$を組み合わせることで、原始指標$\chi \bmod q$に付随するテータ級数$\theta(t, \chi)$の反転公式が得られ、ディリクレ$L$関数$L(s, \chi)$の関数等式が証明されます。

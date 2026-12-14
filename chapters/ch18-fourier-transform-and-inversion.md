@@ -8,7 +8,7 @@ $$
 f(x) = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy
 $$
 
-という**フーリエ反転公式**（Fourier inversion formula）である。もしこれが証明できれば、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は単なる線型写像ではなく、構造を丸ごと保存する**全単射**であり、空間側と周波数側が完全に1対1で対応する「双対の鏡」になる。さらにこの反転公式こそが、<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->のポアソン和公式やテータ変換、<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->のメリン反転公式を通じて、最終的に素数の階段とゼータ零点を結びつける核心である。
+という**フーリエ反転公式**（Fourier inversion formula）である。もしこれが証明できれば、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は単なる線型写像ではなく、構造を丸ごと保存する**全単射**であり、空間側と周波数側が完全に1対1で対応する「双対の鏡」になる。さらにこの反転公式こそが、<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式やテータ変換、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->のメリン反転公式を通じて、最終的に素数の階段とゼータ零点を結びつける核心である。
 
 ところが、反転公式を正面から計算しようとすると、いきなり壁にぶつかる。右辺の$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$に$\widehat{f}(y) = \int_{-\infty}^\infty f(t)e^{-2\pi i t y}\,dt$をそのまま代入すると、
 
@@ -419,7 +419,7 @@ $$
 
 (2) より十分小さい$\varepsilon > 0$をとれば第2項は$\frac{\eta}{2}$未満になり、全体が$\eta$未満に抑えられるため、$\lim_{\varepsilon\to 0+}(f \star K_\varepsilon)(x) = \frac{f(x+) + f(x-)}{2}$が成り立つ。さらに$f$が$\mathbb{R}$上一様連続かつ有界（$\sup\lvert f\rvert \le M$）のときは、$f(x+) = f(x-) = f(x)$であり、かつ上の$\delta > 0$が$x \in \mathbb{R}$に依存せずに選べるため、$x$について上限をとった$\sup_{x\in\mathbb{R}}\lvert (f\star K_\varepsilon)(x) - f(x)\rvert \to 0$（一様収束）も同時に成り立つ（とくに$f \in \mathcal{S}(\mathbb{R})$は$\lim_{\lvert x\rvert\to\infty}f(x) = 0$かつ連続ゆえ一様連続かつ有界である）。$\blacksquare$
 
-なお、<!--ref:fourier#lem-18-2|補題 {n}.2-->[補題 18.2](#lem-18-2)<!--/ref--> (3) の中で「有界な区分的連続関数をガウス核で畳み込むと、跳びの点で中点$\frac{1}{2}(f(x+)+f(x-))$に収束する」ことを同時に証明しておいた点は、<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->や<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->で階段関数を滑らかにする際にも直結する見事な仕組みである。
+なお、<!--ref:fourier#lem-18-2|補題 {n}.2-->[補題 18.2](#lem-18-2)<!--/ref--> (3) の中で「有界な区分的連続関数をガウス核で畳み込むと、跳びの点で中点$\frac{1}{2}(f(x+)+f(x-))$に収束する」ことを同時に証明しておいた点は、<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->や<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で階段関数を滑らかにする際にも直結する見事な仕組みである。
 
 これでいよいよ、フーリエ解析の最高峰の1つ**フーリエ反転公式**を証明できる。
 
@@ -543,7 +543,7 @@ $\widehat{\overline{g}}(y) = \overline{\widehat{g}(-y)}$（<!--ref:improper-schw
 
 空間側$f(x)$と周波数側$\widehat{f}(y)$が1対1に結びついた今、もう1つ自然な問いが浮かぶ。関数を波に分解したとき、**元の信号の「全エネルギー」$\int_{-\infty}^\infty \lvert f(x)\rvert^2\,dx$と、周波数スペクトルの「全エネルギー」$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert^2\,dy$は等しいのだろうか**。また、2つの関数$f, g$の内積（直交性や重なり具合）はフーリエ変換前後で保存されるのだろうか。
 
-私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる！ これが**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、次節以降のメリン＝パーセバル公式（<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->）や、第V部で2次モーメントをスペクトル側へ移す解析の直接の土台である。
+私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる！ これが**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、次節以降のメリン＝パーセバル公式（<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->）や、第V部で2次モーメントをスペクトル側へ移す解析の直接の土台である。
 
 <a id="thm-18-3"></a>
 > **定理 18.3（パーセバルの等式とプランシュレル等式）**
@@ -610,9 +610,9 @@ $$
 
 ::: tip ここを覚えておこう（後の章への伏線）：フーリエ反転とプランシュレルが次の3つの扉を開く
 本章の3大定理は、すぐ次の3つの章で決定的な働きをします。
-1. **周期化とポアソン和公式（<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->）**
+1. **周期化とポアソン和公式（<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->）**
    $\mathcal{S}(\mathbb{R})$関数の周期和$\sum_{m\in\mathbb{Z}} f(x+m)$のフーリエ係数が$\widehat{f}(n)$であることからポアソン和公式が成り立ち、とくにガウス関数の自己双対性（<!--ref:fourier#thm-18-1|定理 {n}.1-->[定理 18.1](#thm-18-1)<!--/ref-->）を放り込むことで**ヤコビのテータ反転公式**$\theta(1/t) = \sqrt{t}\,\theta(t)$が誕生します。
-2. **メリン反転と平滑化（<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->）**
+2. **メリン反転と平滑化（<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->）**
    対数座標$x = e^u$で変数変換するだけで、フーリエ反転公式（<!--ref:fourier#thm-18-2|定理 {n}.2-->[定理 18.2](#thm-18-2)<!--/ref-->）とパーセバル等式（<!--ref:fourier#thm-18-3|定理 {n}.3-->[定理 18.3](#thm-18-3)<!--/ref-->）がそのまま**メリン反転公式**と**メリン＝パーセバル公式**へ変身し、素数和の平滑化表示を駆動します。
 3. **2次モーメント評価（第V部・アルポゲの証明）**
    プランシュレル等式によって空間の2乗平均とスペクトルの2乗平均を自由に行き来する視点は、後半のテータリフトの連鎖における2次モーメント評価でも基本構造として受け継がれます。

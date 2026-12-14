@@ -449,7 +449,7 @@ $$
 
 となり、以上を合わせて$\int_a^b G(x)\,dx = \int_c^d H(y)\,dy$が完全に証明された。$\blacksquare$
 
-なお、本定理の離散版にあたる「無限級数（数え上げの和）と広義積分の交換」も、有限部分和に対する絶対積分評価から同じ精神で導くことができる。<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->のポアソン和公式や<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->の平滑化ペロン公式、<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->のテータ積分表示で何度も使う基本道具なので、系として刻んでおこう。
+なお、本定理の離散版にあたる「無限級数（数え上げの和）と広義積分の交換」も、有限部分和に対する絶対積分評価から同じ精神で導くことができる。<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式や<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->の平滑化ペロン公式、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のテータ積分表示で何度も使う基本道具なので、系として刻んでおこう。
 
 <a id="cor-17-1"></a>
 > **系 17.1（無限級数と広義リーマン積分の項別積分交換）**
@@ -575,7 +575,7 @@ $$
 \lvert x\rvert^{2n} e^{-\pi a x^2} \le \frac{n!}{(\pi a)^n}
 $$
 
-がすべての$x \in \mathbb{R}$で成り立つため、すべての$m, k \in \mathbb{Z}_{\ge 0}$で$\lVert g_a\rVert_{m, k} < \infty$、すなわち$g_a \in \mathcal{S}(\mathbb{R})$である。さらに多項式と$g_a$の積$P(x)e^{-\pi a x^2}$も、あるいは<!--ch:mellin-->[第20章](../outline.md#ch-mellin)<!--/ch-->で構成するコンパクト台を持つ滑らかな関数族$C_c^\infty(\mathbb{R})$（台が有界閉区間$[-R, R]$に収まる$C^\infty$級関数は$\lvert x\rvert > R$で恒等的に$0$ゆえ、自動的に$\lVert f\rVert_{m,k} < \infty$となる）もすべて$\mathcal{S}(\mathbb{R})$に属する！
+がすべての$x \in \mathbb{R}$で成り立つため、すべての$m, k \in \mathbb{Z}_{\ge 0}$で$\lVert g_a\rVert_{m, k} < \infty$、すなわち$g_a \in \mathcal{S}(\mathbb{R})$である。さらに多項式と$g_a$の積$P(x)e^{-\pi a x^2}$も、あるいは<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で構成するコンパクト台を持つ滑らかな関数族$C_c^\infty(\mathbb{R})$（台が有界閉区間$[-R, R]$に収まる$C^\infty$級関数は$\lvert x\rvert > R$で恒等的に$0$ゆえ、自動的に$\lVert f\rVert_{m,k} < \infty$となる）もすべて$\mathcal{S}(\mathbb{R})$に属する！
 
 また、任意の$f \in \mathcal{S}(\mathbb{R})$に対して、$\lvert x\rvert \le 1$では$\lvert f(x)\rvert \le \lVert f\rVert_{0,0}$、$\lvert x\rvert > 1$では$\lvert f(x)\rvert \le \lVert f\rVert_{2,0} x^{-2}$であるから、すべての$x \in \mathbb{R}$で
 
@@ -722,7 +722,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：シュワルツ空間$\mathcal{S}(\mathbb{R})$が第III部全体を貫く共通舞台になる
-本章で築いた3つの柱（<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref-->、<!--ref:improper-schwartz#thm-17-2|定理 {n}.2-->[定理 17.2](#thm-17-2)<!--/ref-->、<!--ref:improper-schwartz#thm-17-3|定理 {n}.3-->[定理 17.3](#thm-17-3)<!--/ref-->）は、第III部すべての定理を駆動するエンジンです。<!--ch:fourier-->[第18章](../outline.md#ch-fourier)<!--/ch-->ではガウス関数$e^{-\pi x^2}$の自己双対性と反転公式を証明して$\mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$が全単射であることを示し、<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の関数を周期化してポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->では、$\mathcal{S}(\mathbb{R})$を試験関数として受け取る連続線形汎関数こそが「緩増加超関数$\mathcal{S}'(\mathbb{R})$」の正体であり、素数の階段$\psi(x)$を微分したスパイク列$\sum \Lambda(n)\delta_n$もこの双対性の上で明示公式へと化けます。
+本章で築いた3つの柱（<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref-->、<!--ref:improper-schwartz#thm-17-2|定理 {n}.2-->[定理 17.2](#thm-17-2)<!--/ref-->、<!--ref:improper-schwartz#thm-17-3|定理 {n}.3-->[定理 17.3](#thm-17-3)<!--/ref-->）は、第III部すべての定理を駆動するエンジンです。<!--ch:fourier-->[第18章](./ch18-fourier-transform-and-inversion.md)<!--/ch-->ではガウス関数$e^{-\pi x^2}$の自己双対性と反転公式を証明して$\mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$が全単射であることを示し、<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の関数を周期化してポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->では、$\mathcal{S}(\mathbb{R})$を試験関数として受け取る連続線形汎関数こそが「緩増加超関数$\mathcal{S}'(\mathbb{R})$」の正体であり、素数の階段$\psi(x)$を微分したスパイク列$\sum \Lambda(n)\delta_n$もこの双対性の上で明示公式へと化けます。
 :::
 
 ---
@@ -750,5 +750,5 @@ $$
 
 超関数論における重要な課題の1つが、「超関数にフーリエ変換をどう定義するか」という問題であった。台が有界な試験関数空間$\mathcal{D}(\mathbb{R}) = C_c^\infty(\mathbb{R})$は微分に対しては非常に扱いやすいが、フーリエ変換では閉じていない。その見通しは次の通りである。$f \in \mathcal{D}(\mathbb{R})$では積分範囲が有限区間に限られ、複素パラメータに延ばした被積分関数が各コンパクト集合上でその有限区間上一様に有界となるため、複素パラメータに関する<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->によりフーリエ変換は複素変数の整関数へ延びる。もし変換もコンパクト台を持つとすれば実軸上の開区間で消えることになり、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）より変換は恒等的に$0$、さらに次章で証明するフーリエ反転公式（<!--ref:fourier#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-fourier-transform-and-inversion.md#thm-18-2)<!--/ref-->）によって元の関数自身も恒等的に$0$となる。したがって恒等的に$0$でない限り、フーリエ変換は**コンパクトな台を持たなくなってしまう**のである。
 
-そこでシュワルツは、「台が有界である」という条件を緩め、「関数自身だけでなくすべての階数の導関数も無限遠で任意の多項式より速く$0$へ減衰する（急減少する）」という条件に差し替えることで、フーリエ変換のもとで完全に自分自身へ写る美しい空間$\mathcal{S}(\mathbb{R})$を定式化した（後の<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->で学ぶ緩増加超関数$\mathcal{S}'(\mathbb{R})$の双対舞台である）。この単純だが絶妙な空間の設計によって、フーリエ反転公式、ポアソン和公式、そして素数分布の明示公式までが、淀みない1本の直線で結ばれることになったのである。
+そこでシュワルツは、「台が有界である」という条件を緩め、「関数自身だけでなくすべての階数の導関数も無限遠で任意の多項式より速く$0$へ減衰する（急減少する）」という条件に差し替えることで、フーリエ変換のもとで完全に自分自身へ写る美しい空間$\mathcal{S}(\mathbb{R})$を定式化した（後の<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->で学ぶ緩増加超関数$\mathcal{S}'(\mathbb{R})$の双対舞台である）。この単純だが絶妙な空間の設計によって、フーリエ反転公式、ポアソン和公式、そして素数分布の明示公式までが、淀みない1本の直線で結ばれることになったのである。
 :::
