@@ -67,9 +67,9 @@
 ここで証明の工夫に注目しよう。未証明の「多重連結版コーシーの積分公式」は一切使わない。固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$の$w = z$の穴を<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref-->で埋めれば、$g_z$は円環$A$全体で正則となり、内円と外円を<!--ref:cauchy-integral#thm-6-3|第{n}章 定理 {n}.3-->[第6章 定理 6.3](./ch06-cauchy-integral-and-analyticity.md#thm-6-3)<!--/ref-->の自由ホモトピーでそのまま結べるのである<!--mn:mn-8-4-->。
 
 ::: margin mn-8-4 | 具体例での確認 | 固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$
-同じ関数$f(z) = \frac{1}{z(z-1)} = \frac{1}{z-1} - \frac{1}{z}$であっても、展開する円環によって姿がまったく変わります。
+同じ関数$f(z) = \frac{1}{z(1 - z)} = \frac{1}{z} + \frac{1}{1 - z}$であっても、展開する円環によって姿がまったく変わります。
 
-原点中心の円環$0 < \lvert z\rvert < 1$では$\frac{1}{z-1} = -\sum_{n=0}^\infty z^n$ゆえ$f(z) = -\frac{1}{z} - 1 - z - z^2 - \cdots$となり（負べきは$-\frac{1}{z}$だけ）、一方外側の円環$\lvert z\rvert > 1$では$\frac{1}{z-1} = \sum_{k=1}^\infty z^{-k}$ゆえ$f(z) = \sum_{k=2}^\infty z^{-k}$となります。ローラン展開は「どのドーナツ型円環の上で見ているか」まで含めて一意に定まります。
+原点中心の円環$0 < \lvert z\rvert < 1$では$\frac{1}{1 - z} = \sum_{n=0}^\infty z^n$ゆえ$f(z) = \frac{1}{z} + 1 + z + z^2 + \cdots$となり（負べきは$\frac{1}{z}$だけ）、一方外側の円環$\lvert z\rvert > 1$では$\frac{1}{1 - z} = -\sum_{k=1}^\infty z^{-k}$ゆえ$f(z) = -\sum_{k=2}^\infty z^{-k}$となります。ローラン展開は「どのドーナツ型円環の上で見ているか」まで含めて一意に定まります。
 :::
 
 <a id="thm-8-1"></a>
@@ -470,7 +470,7 @@ $k \ge 2$の項は$\mathbb{C} \setminus \{a_j\}$に原始関数$\frac{(z - a_j)^
 
 単連結性を外すと反例がある：$\Omega = A(0; \frac{1}{2}, 2)$、$S = \emptyset$、$f(z) = \frac{1}{z}$、$\gamma = C(0, 1)$では右辺$0$に対し左辺$2\pi i$。
 
-<!--ref:residues#thm-8-3|定理 {n}.3-->[定理 8.3](#thm-8-3)<!--/ref-->の威力をすぐ次の鍵穴路へ進む前に、半円周回路によるウォームアップで体感しておこう。$f(z) = \frac{1}{1 + z^2}$を上半平面と実軸で囲まれる半円盤の境界$\gamma_R$（区間$[-R, R]$と上半円弧$C_R^+$、$R > 1$）に沿って反時計回りに積分すると、内部にある孤立特異点は$1$位の極$z = i$だけであり、<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](#prop-8-1)<!--/ref-->より$\operatorname{Res}_{z=i}\frac{1}{1 + z^2} = \frac{1}{2i}$である。したがって$\int_{\gamma_R}\frac{dz}{1 + z^2} = 2\pi i \cdot \frac{1}{2i} = \pi$となる。上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため<!--mn:mn-8-5-->、対称極限$\lim_{R \to \infty}\int_{-R}^R \frac{dx}{1 + x^2} = \pi$を得る。さらに$\lvert x\rvert \ge 1$で$0 < \frac{1}{1 + x^2} \le \frac{1}{x^2}$より両側の広義積分$\int_{-\infty}^0$と$\int_0^\infty$がいずれも収束するから、広義実積分$\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$が極の留数計算一発で復元される。
+<!--ref:residues#thm-8-3|定理 {n}.3-->[定理 8.3](#thm-8-3)<!--/ref-->の威力をすぐ次の鍵穴路へ進む前に、半円周回路によるウォームアップで体感しておこう。$f(z) = \frac{1}{1 + z^2}$を上半平面と実軸で囲まれる半円盤の境界$\gamma_R$（区間$[-R, R]$と上半円弧$C_R^+$、$R > 1$）に沿って反時計回りに積分すると、$f$の孤立特異点は$1$位の極$z = \pm i$の2点である。<!--ref:residues#prop-8-2|命題 {n}.2-->[命題 8.2](#prop-8-2)<!--/ref-->により、$i$から上向き半直線$R_{i, \pi/2}$は円弧$C_R^+$（$z = R e^{i\theta},\ \theta \in [0, \pi]$）を内点$\theta_* = \frac{\pi}{2}$で$v'(\frac{\pi}{2}) = R > 0$の正符号に1回だけ横切るため$\operatorname{Ind}(\gamma_R, i) = 1$、$-i$から下向き半直線$R_{-i, -\pi/2}$は$\gamma_R$と交わらず$\operatorname{Ind}(\gamma_R, -i) = 0$である。<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](#prop-8-1)<!--/ref-->より$\operatorname{Res}_{z=i}\frac{1}{1 + z^2} = \frac{1}{2i}$であるから、$\int_{\gamma_R}\frac{dz}{1 + z^2} = 2\pi i \cdot \frac{1}{2i} = \pi$となる。上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため<!--mn:mn-8-5-->、対称極限$\lim_{R \to \infty}\int_{-R}^R \frac{dx}{1 + x^2} = \pi$を得る。さらに$\lvert x\rvert \ge 1$で$0 < \frac{1}{1 + x^2} \le \frac{1}{x^2}$より両側の広義積分$\int_{-\infty}^0$と$\int_0^\infty$がいずれも収束するから、広義実積分$\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$が極の留数計算一発で復元される。
 
 ::: margin mn-8-5 | 留数積分の見取り図 | 上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため
 $\frac{1}{1 + x^2}$の原始関数$\arctan x$を知っていれば容易なこの積分も、複素平面で見ると「$R \to \infty$で消える補助円弧を足して閉曲線を作り、内部の極の留数和へ変換する」という普遍的な型として統一されます。
@@ -583,7 +583,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：留数定理と鍵穴路が支える後半の展開
-留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..functional-equation-->[第11章](./ch11-gamma-function-and-reflection.md)〜[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと枝から生じる係数$1 - e^{2\pi i s}$を取り出す仕組み）、<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。
+留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..functional-equation-->[第11章](./ch11-gamma-function-and-reflection.md)〜[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと分岐から係数差を取り出す仕組み）、<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。なお、本章の鍵穴路が$z^{s-1}$から係数$1 - e^{2\pi i s}$を取り出すのに対し、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路では$(-z)^{s-1}$を採り、上岸$\infty \to r$・下岸$r \to \infty$の合計から正規化前の係数$e^{i\pi(s-1)} - e^{-i\pi(s-1)} = -2i\sin(\pi s)$が生じます。
 :::
 
 <a id="fig-08-01"></a>

@@ -443,7 +443,7 @@ $$
 $$
 \lim_{s \to 1}\left(\zeta_+(s) - \frac{1}{s - 1}\right) = 1 - \int_1^\infty \frac{\{x\}}{x^2}\,dx
 $$
-となります。区間$[k, k+1]$ごとに積分すると$\sum_{k=1}^{N-1}\bigl(\log\frac{k+1}{k} - \frac{1}{k+1}\bigr) = \log N - H_N + 1$となるため、極限はオイラー＝マスケローニ定数$\gamma_{\mathrm{E}} = \lim_{N\to\infty}(H_N - \log N) \approx 0.57721$に一致します。
+となります。区間$[k, k+1]$ごとに積分すると$\sum_{k=1}^{N-1}\bigl(\log\frac{k+1}{k} - \frac{1}{k+1}\bigr) = \log N - H_N + 1$となるため、極限はオイラー＝マスケローニ定数$\gamma_{\mathrm{E}} = \lim_{N\to\infty}(H_N - \log N) \approx 0.577216$に一致します。
 
 つまり$\zeta(s)$は$s = 1$の周りで$\frac{1}{s-1} + \gamma_{\mathrm{E}} + O(s-1)$と振る舞います。
 :::
