@@ -133,9 +133,9 @@
 | $\operatorname{Log}\Gamma(s)$ | スリット平面$\mathbb{C} \setminus (-\infty, 0]$上の$\Gamma(s)$の正則対数（正の実軸$x > 0$で実対数$\log\Gamma(x)$に一致） | $\exp\bigl(\operatorname{Log}\Gamma(s)\bigr) = \Gamma(s)$を満たす。値$\Gamma(s)$へ主値対数$\operatorname{Log}$を直接合成した$\operatorname{Log}(\Gamma(s))$とは異なる |
 | $\Gamma'(s)/\Gamma(s)$ | ガンマ関数の対数微分（ディガンマ関数） | **チェビシェフ関数との衝突を避け、$\psi(s)$ は使わない** |
 | $Z(t)$ | ハーディの $Z$ 関数 $e^{i\vartheta_{\mathrm{RS}}(t)}\zeta(\frac{1}{2}+it)$ | |
-| $\vartheta_{\mathrm{RS}}(t)$ | リーマン・ジーゲルのテータ関数 $\arg\Gamma(\frac{1}{4}+\frac{it}{2}) - \frac{t}{2}\log\pi$ | 第1チェビシェフ関数 $\vartheta(x)$ と区別 |
-| $N(T)$ | $0 < \gamma \le T$ を満たす非自明零点 $\rho=\beta+i\gamma$ の個数（重複度込み） | $T$ が零点の虚部と一致する場合は $\frac{1}{2}(N(T+)+N(T-))$ をとる |
-| $S(T)$ | 偏角の変動項 $\frac{1}{\pi}\arg\zeta(\frac{1}{2}+iT)$ | $2 \to 2+iT \to \frac{1}{2}+iT$ に沿って連続的に変化させた値 |
+| $\vartheta_{\mathrm{RS}}(t)$ | リーマン・ジーゲルのテータ関数 $\operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4}+\frac{it}{2})\bigr) - \frac{t}{2}\log\pi$ | 正の実軸で実となる正則対数$\operatorname{Log}\Gamma$の虚部を用い$\vartheta_{\mathrm{RS}}(0)=0$。第1チェビシェフ関数$\vartheta(x)$と区別 |
+| $N(T)$ | リーマンゼータ関数の非自明零点 $\rho = \beta + i\gamma$ の計数関数（$T > 0$ が非自明零点の虚部と一致しないときは $0 < \gamma \le T$ の個数・重複度込み） | $T$ が非自明零点の虚部と一致する場合は左右極限の平均 $\frac{1}{2}(N(T+) + N(T-))$ をとる |
+| $S(T)$ | 偏角の変動項（$T > 0$ が非自明零点の虚部と一致しないときは $2 \to 2 + iT \to \frac{1}{2} + iT$ に沿う連続偏角による $\frac{1}{\pi}\arg\zeta(\frac{1}{2} + iT)$、始点$2$で$0$） | $T$ が非自明零点の虚部と一致する場合は左右極限の平均 $\frac{1}{2}(S(T+) + S(T-))$ をとる |
 | $\Theta$ | 非自明零点の実部の上限 $\sup_{\rho} \operatorname{Re}(\rho)$ | |
 | $\sum_{\rho}$ | 非自明零点にわたる対称極限和 $\lim_{T\to\infty}\sum_{\lvert\gamma\rvert\le T}$ | 重複度込み |
 | 臨界帯・臨界線 | 臨界帯：$0 < \sigma < 1$、臨界線：$\sigma = \frac{1}{2}$ | |

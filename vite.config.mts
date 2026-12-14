@@ -62,7 +62,10 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-10-01': ['GammaPolesFigure'],
   'fig-11-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
   'fig-11-02': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
-  'fig-12-01': ['JensenFigure']
+  'fig-12-01': ['JensenFigure'],
+  'fig-13-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
+  'fig-13-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
+  'fig-13-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {

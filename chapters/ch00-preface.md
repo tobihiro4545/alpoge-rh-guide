@@ -253,7 +253,7 @@ $$
 - **第I部：素数の階段とゼータ関数の誕生**（<!--ch:arithmetic-abel..zeta-wall-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
 
   算術の基本定理・アーベルの部分和分・チェビシェフ関数$\psi(x)$から始め、オイラー積と$\zeta(2)=\pi^2/6$を経て、実軸$s=1$の壁に出会う。
-- **第II部：複素平面への船出と零点の姿**（<!--ch:complex-powers..zeros-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第13章](../outline.md#ch-zeros)<!--/ch-->）
+- **第II部：複素平面への船出と零点の姿**（<!--ch:complex-powers..zeros-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）
 
   この登山に必要な複素解析（複素べき、コーシーの積分定理・公式、一致の定理、留数定理、偏角原理、ガンマ関数、アダマール積）を基礎から手に入れ、$s=1$の壁を越えて関数等式を証明し、リーマン予想を厳密に定式化する。
 - **第III部：明示公式・1859年原論文の読解・古典の壁**（<!--ch:fourier..pnt-->[第14章](../outline.md#ch-fourier)〜[第20章](../outline.md#ch-pnt)<!--/ch-->）

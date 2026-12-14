@@ -671,7 +671,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：整関数$\xi(s)$から零点積とリーマン予想へ
-整関数$\xi(s)$は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール分解定理と<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$の主役です。零点全体が臨界線$\operatorname{Re}(s) = \frac{1}{2}$を鏡に対称配置されるからこそ、すべての非自明零点が鏡の上に乗るかというリーマン予想が定式化されます。また<!--ch:poisson-theta-->[第15章](../outline.md#ch-poisson-theta)<!--/ch-->と<!--ch:riemann-1859-->[第19章](../outline.md#ch-riemann-1859)<!--/ch-->では、テータ反転公式から同じ関数等式を導くリーマンの第2証明にも出会います。
+整関数$\xi(s)$は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール分解定理と<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の零点個数公式$N(T)$の主役です。零点全体が臨界線$\operatorname{Re}(s) = \frac{1}{2}$を鏡に対称配置されるからこそ、すべての非自明零点が鏡の上に乗るかというリーマン予想が定式化されます。また<!--ch:poisson-theta-->[第15章](../outline.md#ch-poisson-theta)<!--/ch-->と<!--ch:riemann-1859-->[第19章](../outline.md#ch-riemann-1859)<!--/ch-->では、テータ反転公式から同じ関数等式を導くリーマンの第2証明にも出会います。
 :::
 
 ---

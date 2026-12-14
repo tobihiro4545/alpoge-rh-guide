@@ -103,7 +103,7 @@ $$
 \frac{P'(s)}{P(s)} = \sum_{j=1}^d \frac{1}{s - \rho_j}
 $$
 
-となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極やガンマ因子由来の項も伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第8章](./ch08-laurent-series-and-residues.md)・[第18章](../outline.md#ch-explicit-formula)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$を零点たちの波へ分解する**明示公式**が誕生する。
+となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極やガンマ因子由来の項も伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第8章](./ch08-laurent-series-and-residues.md)・[第18章](../outline.md#ch-explicit-formula)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$を零点たちの波へ分解する**明示公式**が誕生する。
 
 
 ---
@@ -516,7 +516,7 @@ $$
 - **壁を迂回し、延長先をただ1通りに定める（<!--ch:complex-powers..continuation-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->）**
 
   2次元の複素平面では、$s = 1$は領域を分断する壁ではなく「ぐるりと回り込んで反対側へ渡れるたった1つの点」であり、$\mathbb{C} \setminus \{1\}$は連結な開集合になる。そして連結な開集合の全点で複素微分可能な関数（正則関数）には、小さな領域で値が決まれば延長先が存在する限りただ1通りにしか定まらないという驚異の剛性（**一致の定理**）が備わっている。<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->では、まずハンケル積分表示によって$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への正則な延長（$s = 1$では$1$位の極）を具体的に構成してその**存在**を示し、一致の定理によってその**一意性**を保証する。こうして定まった大域的な$\zeta(s)$の上に、**完璧な鏡像対称性（関数等式）**が姿を現す。
-- **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-1859-->[第13章](../outline.md#ch-zeros)〜[第19章](../outline.md#ch-riemann-1859)<!--/ch-->）**
+- **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-1859-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)〜[第19章](../outline.md#ch-riemann-1859)<!--/ch-->）**
 
   $s = \sigma + it$に対して$n^{-s}$を計算すると、
 
