@@ -1,5 +1,10 @@
 import chaptersJson from '../../macros/chapters.json';
-import type { MarginNoteItem, MarginSlotItem, PrerequisiteItem } from '../types/content';
+import type {
+  MarginNoteItem,
+  MarginSlotItem,
+  PrerequisiteItem,
+  PrerequisiteSourceLink
+} from '../types/content';
 
 export type InlineToken =
   | { type: 'text'; value: string }
@@ -595,27 +600,19 @@ function parsePrereqItems(
     const sourceRaw = parts[1] ?? '';
     const titleTokens = parseInlineTokens(titleRaw);
 
-    let sourceHref: string | undefined;
-    let sourceLabelTokens: InlineToken[] | undefined;
+    const sources: PrerequisiteSourceLink[] = [];
     if (sourceRaw) {
       const sourceTokens = parseInlineTokens(sourceRaw);
-      const findFirstLink = (toks: InlineToken[]): Extract<InlineToken, { type: 'link' }> | null => {
+      const collectLinks = (toks: InlineToken[]) => {
         for (const t of toks) {
-          if (t.type === 'link') return t;
-          if (t.type === 'strong' || t.type === 'em') {
-            const inner = findFirstLink(t.children);
-            if (inner) return inner;
+          if (t.type === 'link') {
+            sources.push({ href: t.href, labelTokens: t.children });
+          } else if (t.type === 'strong' || t.type === 'em') {
+            collectLinks(t.children);
           }
         }
-        return null;
       };
-      const linkTok = findFirstLink(sourceTokens);
-      if (linkTok) {
-        sourceHref = linkTok.href;
-        sourceLabelTokens = linkTok.children;
-      } else {
-        sourceLabelTokens = sourceTokens;
-      }
+      collectLinks(sourceTokens);
     }
 
     const baseId = sectionId ?? `sec-${prereqSeq}`;
@@ -623,8 +620,7 @@ function parsePrereqItems(
       id: `${baseId}-prereq-${idx + 1}`,
       titleTokens,
       blocks: parseMarkdownBlocks(entry.bodyLines.join('\n')),
-      sourceHref,
-      sourceLabelTokens
+      sources
     };
   });
 }
