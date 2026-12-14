@@ -1,7 +1,7 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { MathInline } from './Math';
 import {
-  CartesianPlot, PartThreeColumns, PartThreeFigure, PartThreePlotCard, clamp,
+  CartesianPlot, PartThreeColumns, PartThreeFigure, PartThreePlotCard, clamp, useContainerWidth,
   type LegendItem, type PlotGuideLine, type PlotMarker, type PlotSeries
 } from './PartThreePlot';
 import './PrimeRaceFigure.css';
@@ -253,7 +253,7 @@ export function buildExactStepPoints(
   return pts;
 }
 
-/** 全域表示向け：各画素幅バケット内で最小・最大を時系列順に保存する縮約頂点列（逆転を欠落させない） */
+/** 全域表示向け：全域を bucketCount 区間に分けて各区間の先頭・最小・最大・末尾を時系列順で抽出する縮約頂点列 */
 export function buildDecimatedEnvelopePoints(
   values: ArrayLike<number>,
   xMinInput: number,
@@ -292,40 +292,86 @@ export function buildDecimatedEnvelopePoints(
   return pts;
 }
 
-function buildNiceScale(rawLo: number, rawHi: number, clampMinZero: boolean, forceAroundZero: boolean) {
+function buildNiceScale(
+  rawLo: number,
+  rawHi: number,
+  clampMinZero: boolean,
+  forceAroundZero: boolean,
+  compactTicks = false
+) {
   const baseLo = clampMinZero ? Math.max(0, forceAroundZero ? Math.min(0, rawLo) : rawLo) : forceAroundZero ? Math.min(0, rawLo) : rawLo;
   const baseHi = forceAroundZero ? Math.max(0, rawHi) : rawHi;
   const pad = Math.max(1, Math.max(2, baseHi - baseLo) * 0.1);
   const paddedLo = clampMinZero && !forceAroundZero ? Math.max(0, baseLo - pad) : baseLo - pad;
   const paddedHi = Math.max(baseHi + pad, paddedLo + 4);
-  const roughStep = (paddedHi - paddedLo) / 4.5;
-  const pow10 = Math.pow(10, Math.floor(Math.log10(Math.max(1e-6, roughStep))));
+  const targetDiv = compactTicks ? (forceAroundZero ? 3.5 : 3) : 4;
+  const maxTicks = compactTicks ? (forceAroundZero ? 5 : 4) : 5;
+  const roughStep = (paddedHi - paddedLo) / targetDiv;
+  let pow10 = Math.pow(10, Math.floor(Math.log10(Math.max(1, roughStep))));
   const norm = roughStep / pow10;
-  const step = Math.max(1, (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * pow10);
+  let stepIdx = norm <= 1 ? 0 : norm <= 2 ? 1 : norm <= 5 ? 2 : 3;
+  const multipliers = [1, 2, 5, 10] as const;
 
-  let yMin = Math.floor(paddedLo / step) * step;
-  if (clampMinZero && yMin < 0) yMin = 0;
-  if (forceAroundZero && yMin >= 0) yMin = -step;
-  let yMax = Math.ceil(paddedHi / step) * step;
-  if (forceAroundZero && yMax <= 0) yMax = step;
+  const computeForStep = (step: number) => {
+    let yMin = Math.floor(paddedLo / step) * step;
+    if (clampMinZero && yMin < 0) yMin = 0;
+    if (forceAroundZero && yMin >= 0) yMin = -step;
+    let yMax = Math.ceil(paddedHi / step) * step;
+    if (forceAroundZero && yMax <= 0) yMax = step;
 
-  const yTicks: number[] = [];
-  for (let v = yMin; v <= yMax + step * 1e-6; v += step) yTicks.push(Math.round(v));
-  return { yDomain: [yMin, yMax] as const, yTicks };
+    const yTicks: number[] = [];
+    for (let v = yMin; v <= yMax + step * 1e-6; v += step) yTicks.push(Math.round(v));
+    return { yMin, yMax, yTicks };
+  };
+
+  let step = Math.max(1, multipliers[stepIdx] * pow10);
+  let scale = computeForStep(step);
+  while (scale.yTicks.length > maxTicks) {
+    stepIdx += 1;
+    if (stepIdx >= multipliers.length) {
+      pow10 *= 10;
+      stepIdx = 1;
+    }
+    step = Math.max(1, multipliers[stepIdx] * pow10);
+    scale = computeForStep(step);
+  }
+  return { yDomain: [scale.yMin, scale.yMax] as const, yTicks: scale.yTicks };
 }
 
-function buildXTicksForRange(viewLo: number, viewHi: number, scope: PrimeRaceViewScope): readonly number[] {
+function buildXTicksForRange(
+  viewLo: number,
+  viewHi: number,
+  scope: PrimeRaceViewScope,
+  compactTicks = false
+): readonly number[] {
   if (scope === 'global') {
+    if (compactTicks) {
+      const mid = Math.round(viewHi / 2);
+      const raw = mid > viewLo && mid < viewHi ? [viewLo, mid, viewHi] : [viewLo, viewHi];
+      return raw.filter((v, idx, arr) => v >= viewLo && v <= viewHi && (idx === 0 || v > arr[idx - 1]));
+    }
     const step = Math.round(viewHi / 4);
     const raw = step > viewLo ? [viewLo, step, step * 2, step * 3, viewHi] : [viewLo, Math.round((viewLo + viewHi) / 2), viewHi];
     return raw.filter((v, idx, arr) => v >= viewLo && v <= viewHi && (idx === 0 || v > arr[idx - 1]));
   }
-  const step = viewHi - viewLo <= 200 ? 50 : 100;
+  const span = Math.max(1, viewHi - viewLo);
+  const step = compactTicks ? (span <= 200 ? 100 : 200) : (span <= 200 ? 50 : 100);
   const ticks: number[] = [];
   const firstMult = Math.ceil(viewLo / step) * step;
-  if (firstMult - viewLo >= step * 0.65) ticks.push(viewLo);
   for (let v = firstMult; v <= viewHi; v += step) ticks.push(v);
-  if (ticks.length === 0 || viewHi - ticks[ticks.length - 1] >= step * 0.65) ticks.push(viewHi);
+  if (compactTicks) {
+    if (ticks.length < 3) {
+      const leftGap = ticks.length > 0 ? ticks[0] - viewLo : span;
+      const rightGap = ticks.length > 0 ? viewHi - ticks[ticks.length - 1] : span;
+      if (leftGap >= rightGap && leftGap >= step * 0.5) ticks.unshift(viewLo);
+      else if (rightGap >= step * 0.5) ticks.push(viewHi);
+    }
+    if (ticks.length === 0) return viewLo < viewHi ? [viewLo, viewHi] : [viewLo];
+    return ticks;
+  }
+  if (ticks.length === 0) return viewLo < viewHi ? [viewLo, viewHi] : [viewLo];
+  if (ticks[0] - viewLo >= step * 0.85) ticks.unshift(viewLo);
+  if (viewHi - ticks[ticks.length - 1] >= step * 0.85) ticks.push(viewHi);
   return ticks;
 }
 
@@ -334,7 +380,8 @@ export function buildPrimeRacePlotData(
   table: PrimeRaceTable,
   xInput: number,
   scope: PrimeRaceViewScope,
-  bucketCount: number = PRIME_RACE_GLOBAL_BUCKETS
+  bucketCount: number = PRIME_RACE_GLOBAL_BUCKETS,
+  compactTicks = false
 ): PrimeRacePlotData {
   const [viewLo, viewHi] = computeViewRange(xInput, scope, table.maxX);
   const isDecimated = scope === 'global' && viewHi - viewLo + 1 > bucketCount;
@@ -342,7 +389,7 @@ export function buildPrimeRacePlotData(
     isDecimated ? buildDecimatedEnvelopePoints(arr, viewLo, viewHi, bucketCount) : buildExactStepPoints(arr, viewLo, viewHi);
 
   const countMin = scope === 'global' ? 0 : Math.min(table.pMinus[viewLo], table.pPlus[viewLo]);
-  const countScale = buildNiceScale(countMin, Math.max(table.pMinus[viewHi], table.pPlus[viewHi]), true, false);
+  const countScale = buildNiceScale(countMin, Math.max(table.pMinus[viewHi], table.pPlus[viewHi]), true, false, compactTicks);
   let dMin = table.delta[viewLo];
   let dMax = table.delta[viewLo];
   for (let n = viewLo + 1; n <= viewHi; n += 1) {
@@ -350,7 +397,7 @@ export function buildPrimeRacePlotData(
     if (v < dMin) dMin = v;
     if (v > dMax) dMax = v;
   }
-  const deltaScale = buildNiceScale(dMin, dMax, false, true);
+  const deltaScale = buildNiceScale(dMin, dMax, false, true, compactTicks);
   const span = Math.max(1, viewHi - viewLo);
   const padRight = span * 0.04;
   const padLeft = viewLo > 20 ? Math.min(viewLo - 1, span * 0.04) : 0;
@@ -358,7 +405,7 @@ export function buildPrimeRacePlotData(
   return {
     viewLo, viewHi, isDecimated,
     xDomain: [viewLo - padLeft, viewHi + padRight],
-    xTicks: buildXTicksForRange(viewLo, viewHi, scope),
+    xTicks: buildXTicksForRange(viewLo, viewHi, scope, compactTicks),
     pMinusPoints: sample(table.pMinus),
     pPlusPoints: sample(table.pPlus),
     deltaPoints: sample(table.delta),
@@ -385,15 +432,21 @@ const formatSignedIntTex = (val: number) => (Number.isFinite(val) && Math.trunc(
 const formatCompactTick = (v: number): string => {
   if (!Number.isFinite(v)) return '';
   if (Math.abs(v) < 1e-9) return '0';
-  const sign = v < 0 ? '−' : '';
-  const av = Math.abs(v);
-  if (av >= 1_000) {
-    const k = av / 1_000;
-    return `${sign}${Math.abs(k - Math.round(k)) < 1e-6 ? Math.round(k) : Number(k.toFixed(1))}k`;
+  const r = Math.round(v);
+  const sign = r < 0 ? '−' : '';
+  const av = Math.abs(r);
+  if (Math.abs(v - r) < 1e-6 && av >= 1_000) {
+    if (av % 1_000 === 0) return `${sign}${av / 1_000}k`;
+    if (av % 100 === 0) return `${sign}${(av / 1_000).toFixed(1)}k`;
   }
-  return `${sign}${Math.round(av)}`;
+  return `${sign}${av}`;
 };
-const formatPlainXTick = (v: number): string => (Number.isFinite(v) ? String(Math.round(v)) : '');
+const formatPlainXTick = (v: number): string => {
+  if (!Number.isFinite(v)) return '';
+  const r = Math.round(v);
+  if (r === 0) return '0';
+  return r < 0 ? `−${Math.abs(r)}` : String(r);
+};
 
 const normalizeDigits = (raw: string): string =>
   raw.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/[\s,_]/g, '');
@@ -427,6 +480,9 @@ function getCachedPrimeRaceTable(q: PrimeRaceModulus): PrimeRaceTable {
 export function PrimeRaceFigure() {
   const sliderXId = useId();
   const inputXId = useId();
+  const plotWidthRef = useRef<HTMLDivElement>(null);
+  const plotWidth = useContainerWidth(plotWidthRef, 420);
+  const isNarrowPlot = plotWidth < 360;
   const [q, setQ] = useState<PrimeRaceModulus>(PRIME_RACE_DEFAULT_Q);
   const [x, setX] = useState<number>(PRIME_RACE_DEFAULT_X);
   const [xDraft, setXDraft] = useState<string>(String(PRIME_RACE_DEFAULT_X));
@@ -438,7 +494,10 @@ export function PrimeRaceFigure() {
   const snap = useMemo(() => getPrimeRaceSnapshot(table, safeX), [table, safeX]);
   const adjacent = useMemo(() => findAdjacentPrimes(safeX, table.primes), [safeX, table.primes]);
   const nearbyRows = useMemo(() => getNearbyPrimes(table, safeX, 4), [table, safeX]);
-  const plotData = useMemo(() => buildPrimeRacePlotData(table, safeX, scope), [table, safeX, scope]);
+  const plotData = useMemo(
+    () => buildPrimeRacePlotData(table, safeX, scope, PRIME_RACE_GLOBAL_BUCKETS, isNarrowPlot),
+    [table, safeX, scope, isNarrowPlot]
+  );
 
   const setExactX = (nextX: number) => {
     const clamped = sanitizeX(nextX, PRIME_RACE_X_MAX, safeX);
@@ -504,9 +563,10 @@ export function PrimeRaceFigure() {
         ? { cls: 'is-amber', text: `Δ(${formatInt(safeX)}) = 0（同数）` }
         : { cls: 'is-ok', text: `Δ(${formatInt(safeX)}) = ${formatSignedInt(snap.delta)}（${leadClass} mod ${q} がリード）` };
   const plotModeNote = plotData.isDecimated
-    ? `全域縮約（${formatInt(plotData.viewLo)}..${formatInt(plotData.viewHi)}、各画素幅の最小・最大を時系列順に保持）`
+    ? `全域を${PRIME_RACE_GLOBAL_BUCKETS}区間に分けて各区間の先頭・最小・最大・末尾を時系列順で表示`
     : `正確な右連続階段（${formatInt(plotData.viewLo)}..${formatInt(plotData.viewHi)}）`;
   const xTickFormatter = scope === 'global' ? formatCompactTick : formatPlainXTick;
+  const yTickFormatter = scope === 'global' ? formatCompactTick : formatPlainXTick;
 
   return (
     <PartThreeFigure
@@ -538,13 +598,15 @@ export function PrimeRaceFigure() {
     >
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard heading={<>剰余類ごとの素数階段 <MathInline tex="P_-(x), P_+(x)" /></>} note={plotModeNote} legend={leftLegend}>
-          <CartesianPlot
-            ariaLabel={`法 ${q}、区間 ${plotData.viewLo} から ${plotData.viewHi} における P_-(x) と P_+(x) の階段グラフ`}
-            xDomain={plotData.xDomain} yDomain={plotData.countYDomain} xTicks={plotData.xTicks} yTicks={plotData.countYTicks}
-            formatXTick={xTickFormatter} formatYTick={formatCompactTick}
-            xLabel={`x（${formatInt(plotData.viewLo)} .. ${formatInt(plotData.viewHi)}）`} yLabel="個数 P₋, P₊"
-            vLines={leftVLines} series={leftSeries} markers={leftMarkers}
-          />
+          <div ref={plotWidthRef} className="pr-plot-frame">
+            <CartesianPlot
+              ariaLabel={`法 ${q}、区間 ${plotData.viewLo} から ${plotData.viewHi} における P_-(x) と P_+(x) の階段グラフ`}
+              xDomain={plotData.xDomain} yDomain={plotData.countYDomain} xTicks={plotData.xTicks} yTicks={plotData.countYTicks}
+              formatXTick={xTickFormatter} formatYTick={yTickFormatter}
+              xLabel={`x（${formatInt(plotData.viewLo)} .. ${formatInt(plotData.viewHi)}）`} yLabel="個数 P₋, P₊"
+              vLines={leftVLines} series={leftSeries} markers={leftMarkers}
+            />
+          </div>
           <div className="pr-inspect-bar" aria-live="polite">
             <span className="p3-mono">x={formatInt(safeX)}：P₋={formatInt(snap.pMinus)} / P₊={formatInt(snap.pPlus)}</span>
             <span className={`pr-inspect-detail ${snap.delta < 0 ? 'is-rose' : 'is-primary'}`}>
@@ -557,7 +619,7 @@ export function PrimeRaceFigure() {
           <CartesianPlot
             ariaLabel={`法 ${q}、区間 ${plotData.viewLo} から ${plotData.viewHi} における符号付き差 Δ(x) とゼロ線のグラフ`}
             xDomain={plotData.xDomain} yDomain={plotData.deltaYDomain} xTicks={plotData.xTicks} yTicks={plotData.deltaYTicks}
-            formatXTick={xTickFormatter} formatYTick={formatCompactTick}
+            formatXTick={xTickFormatter} formatYTick={yTickFormatter}
             xLabel={`x（${formatInt(plotData.viewLo)} .. ${formatInt(plotData.viewHi)}）`} yLabel="差 Δ(x)"
             hLines={rightHLines} vLines={rightVLines} series={rightSeries} markers={rightMarkers}
           />
@@ -649,7 +711,7 @@ export function PrimeRaceFigure() {
           </div>
 
           <p className="p3-help-note">
-            手元視野は <MathInline tex="x\pm 200" />（端では幅 400 を保つよう調整）で正確な右連続階段を描きます。全域視野は表示用に各画素幅の最小・最大を時系列順に保持して縮約するため、1 点の逆転も見失いません。
+            手元視野は <MathInline tex="x\pm 200" />（端では幅 400 を保つよう調整）で正確な右連続階段を描きます。全域視野は全域を{PRIME_RACE_GLOBAL_BUCKETS}区間に分けて各区間の先頭・最小・最大・末尾を時系列順で表示します（最初の逆転を印で示し、正確な位置は手元表示で確認）。
           </p>
         </div>
 
