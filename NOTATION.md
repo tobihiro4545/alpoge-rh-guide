@@ -241,10 +241,14 @@
 | $C/\mathbb{F}_q$ | 有限体$\mathbb{F}_q$上の滑らかな射影曲線 | とくに奇標数で無平方非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル |
 | $N_n$ | 滑らかな射影曲線$C$の拡大体$\mathbb{F}_{q^n}$上の有理点の個数 $\#C(\mathbb{F}_{q^n})$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$（$n \in \mathbb{N}$）。零点計数関数$N(T)$や$N_{F^\times}(d)$とは添字$n$で区別する |
 | $N_n^{\mathrm{aff}}, N_n^\infty$ | アフィン曲線$y^2 = f(x)$上の$\mathbb{F}_{q^n}$-有理点個数$N_n^{\mathrm{aff}}$および滑らかな射影モデル$C$の$\mathbb{F}_{q^n}$-有理な無限遠点の個数$N_n^\infty$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$としてアフィン部と無限遠点を分離して扱う |
-| $g$ | 滑らかな射影曲線$C$の種数 | 無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$ |
+| $g$ | 滑らかな射影曲線$C$の種数 | 奇標数における無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$ |
 | $Z(C, u), \zeta_C(s)$ | 滑らかな射影曲線$C/\mathbb{F}_q$の合同ゼータ関数 $Z(C, u) := \exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ および $\zeta_C(s) := Z(C, q^{-s})$ | $u = q^{-s}$により$\operatorname{Re}(s) = \frac{1}{2}$が$\lvert u\rvert = q^{-1/2}$に対応する |
-| $P(u), \alpha_1, \dots, \alpha_{2g}$ | $Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$の分子多項式$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u) \in \mathbb{Z}[u]$（$\deg P = 2g,\ P(0) = 1$）および逆根$\alpha_1, \dots, \alpha_{2g} \in \mathbb{C}$ | $N_n = q^n + 1 - \sum_{j=1}^{2g}\alpha_j^n$を満たし、曲線版RHはすべての$j$で$\lvert\alpha_j\rvert = \sqrt{q}$ |
-| $D^{(k)}$ | ハッセ（Hasse）微分作用素 | ステパノフ法で使用 |
+| $P(u), \alpha_1, \dots, \alpha_{2g}$ | 滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$の$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$における分子多項式$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u) \in \mathbb{Z}[u]$（$\deg P = 2g,\ P(0) = 1$）および逆根$\alpha_1, \dots, \alpha_{2g} \in \mathbb{C}$ | $N_n = q^n + 1 - \sum_{j=1}^{2g}\alpha_j^n$を満たし、曲線版RHはすべての$j$で$\lvert\alpha_j\rvert = \sqrt{q}$ |
+| $\chi_2, \chi_{2,n}$ | 奇素数冪$q$に対する$\mathbb{F}_q, \mathbb{F}_{q^n}$の整数値二次指標（$0$では$0$、非零平方元で$1$、非平方元で$-1$） | $\chi_{2,1} = \chi_2$。ディリクレ2次指標$\chi_d$（§6）とは文脈で区別する |
+| $S_n(f)$ | 二次指標和 $\sum_{x \in \mathbb{F}_{q^n}} \chi_{2,n}(f(x))$ | $N_n^{\mathrm{aff}} = q^n + S_n(f)$（とくに$N_1^{\mathrm{aff}} = q + S_1(f)$）。部分和$S_N$（§2）とは引数で区別する |
+| $R_0, R_+, R_-$ | 基礎体$\mathbb{F}_q$上で$\chi_2(f(x))$がそれぞれ$0, +1, -1$となる$x \in \mathbb{F}_q$の個数 | $R_0 + R_+ + R_- = q$、$S_1(f) = R_+ - R_-$ |
+| $D^{(k)}$ | ハッセ（Hasse）微分作用素 $D^{(k)}F(X) := [T^k]F(X + T)$ | $k \ge p$でも非零になり得る。ステパノフ法で使用 |
+| $U_k(X), e$ | 奇素数冪$q$に対する$e := (q - 1)/2$および$U_k(X) := f^k D^{(k)}(f^e)/f^e$ | ハッセ微分の次数評価およびステパノフ法で使用 |
 
 ---
 

@@ -130,6 +130,7 @@
     - 第28章で述べる数体と関数体の類比および合同ゼータ関数の背景について、1940年3月にルーアンから送られた書簡の英訳を確認できる。
 63. <a id="bib-has1936"></a>**`[Has1936]`** **ヘルムート・ハッセ**（Helmut Hasse）, *"Theorie der höheren Differentiale in einem algebraischen Funktionenkörper mit vollkommenem Konstantenkörper bei beliebiger Charakteristik"*, pp. 50–54；**オスヴァルト・タイヒミュラー**（Oswald Teichmüller）, *"Differentialrechnung bei Charakteristik p"*, pp. 89–99（別論文としていずれも *J. reine angew. Math.* **175** (1936) に収録；https://www.degruyterbrill.com/journal/key/crll/1936/175/html ）.
     - 第29章で導入する標数$p$の高階微分（ハッセ微分作用素）の原典として、同一巻に収められた両者の別論文の書誌を確認できる。
+    - 背景史の参照として、Peter Roquette, *The Riemann hypothesis in characteristic p, its origin and development, Part 3. The elliptic case* (2006年9月18日版), p.10『1936 Higher differentials』（ https://www.mathi.uni-heidelberg.de/~roquette/rv3.pdf#page=10 ）を併記する。
 64. <a id="bib-ste1969"></a>**`[Ste1969]`** **S. A. Stepanov**, *"On the number of points of a hyperelliptic curve over a finite prime field"*, *Math. USSR-Izv.* **3** (1969), pp. 1103–1114（https://doi.org/10.1070/IM1969v003n05ABEH000834 ）.
     - 第30章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
 65. <a id="bib-bom1973"></a>**`[Bom1973]`** **エンリコ・ボンビエリ**（Enrico Bombieri）, *"Counting points on curves over finite fields"*, *Séminaire Bourbaki* 1972/73, exposé 430（1974年刊；https://www.numdam.org/item/SB_1972-1973__15__234_0/ ）.
@@ -170,7 +171,7 @@
    - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
 9. <a id="bib-han96"></a>**`[Han96]`** **Søren Have Hansen**, *Rational Points on Curves over Finite Fields*, 1996, Thm. 2.4（https://gkorpal.github.io/files/hansen_curves-over-finite-fields.pdf#page=16 ）.
    - 第28章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
-10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ）.
+10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ；アルティンの非自明零点の検算例を扱う著者公開稿 §3.1: https://www.mathi.uni-heidelberg.de/~roquette/2017rv_with_pictures.pdf#page=38 ）.
     - 第27章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
 11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://www-math.mit.edu/~poonen/papers/curves.pdf ）.
     - 第28章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
