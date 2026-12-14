@@ -13,7 +13,7 @@
 ガウス関数の自己双対性$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$（`thm-18-1`）、ガウス近似単位元$K_\varepsilon(x) = \varepsilon^{-1}e^{-\pi x^2/\varepsilon^2}$による畳み込み収束（`lem-18-2`）とフーリエ反転公式（`thm-18-2`）、プランシュレル等式（`thm-18-3`）、および不確定性不等式（`exr-18-4`）の幾何学的意味を視覚化することを目的とする。
 
 1. **空間幅と周波数幅のトレードオフ（不確定性）**
-   正規化した確率密度$\frac{\lvert f(x)\rvert^2}{\int_{\mathbb{R}} \lvert f(u)\rvert^2\,du}$と$\frac{\lvert\widehat{f}(y)\rvert^2}{\int_{\mathbb{R}} \lvert\widehat{f}(v)\rvert^2\,dv}$による標準偏差$\Delta x,\ \Delta y$と**標準偏差積**$\Delta x \cdot \Delta y$を比較する。パラメータ$a$を動かすと、ガウス関数$f_a(x) = e^{-\pi a x^2}$および変調ガウス波$f(x) = e^{2\pi i y_0 x}e^{-\pi a x^2}$（$y_0 = 1.5$）では空間側と周波数側の一方が狭くなるほど他方が広がり、標準偏差積が最小下界$\Delta x \cdot \Delta y = \frac{1}{4\pi}$を厳密に保つ。三角窓では$\Delta x \cdot \Delta y = \frac{\sqrt{30}}{20\pi} > \frac{1}{4\pi}$（有限・非最小）となり、不連続な矩形窓では周波数二次モーメント$\int_{-\infty}^{\infty} y^2 \lvert\widehat{f}(y)\rvert^2\,dy$が発散して$\Delta y = \infty$、$\Delta x \cdot \Delta y = \infty$となる様子を観察する。
+   正規化した確率密度$\frac{\lvert f(x)\rvert^2}{\int_{\mathbb{R}} \lvert f(u)\rvert^2\,du}$と$\frac{\lvert\widehat{f}(y)\rvert^2}{\int_{\mathbb{R}} \lvert\widehat{f}(v)\rvert^2\,dv}$による標準偏差$\Delta x,\ \Delta y$と**標準偏差積**$\Delta x \cdot \Delta y$を比較する。パラメータ$a$を動かすと、ガウス関数$f_a(x) = e^{-\pi a x^2}$および変調ガウス波$f(x) = e^{2\pi i y_0 x}e^{-\pi a x^2}$（$y_0 = 1.5$）では空間側と周波数側の一方が狭くなるほど他方が広がり、標準偏差積が最小下界$\Delta x \cdot \Delta y = \frac{1}{4\pi}$を厳密に保つ。三角窓では$\Delta x \cdot \Delta y = \frac{\sqrt{30}}{20\pi} > \frac{1}{4\pi}$（有限・非最小）となる一方、不連続な矩形窓では$\int_{-\infty}^{\infty} \lvert y\rvert\lvert\widehat{f}(y)\rvert^2\,dy = \infty$のため通常の平均$\mu_y$・標準偏差$\Delta y$・標準偏差積$\Delta x \cdot \Delta y$はいずれも未定義であり、UI 上の$\infty$表示は通常の標準偏差ではなく、対称中心$0$まわりの二次モーメント$\frac{1}{\lVert f\rVert_2^2}\int_{-\infty}^{\infty} y^2\lvert\widehat{f}(y)\rvert^2\,dy$（およびその平方根と$\Delta x$の積）が発散することを示す様子を観察する。
 2. **ガウス近似単位元による反転復元と畳み込み極限**
    正則化反転積分$I_\varepsilon(x) := \int_{-\infty}^{\infty} \widehat{f}(y) e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y}\,dy = (f \star K_\varepsilon)(x)$において、$\varepsilon$を$1.00$から$0.04$へ小さくするにつれ、連続関数（ガウス関数・変調ガウス波・三角窓）ではぼかしが消えて元の関数$f(x)$へ復元される過程を体験する。不連続な矩形窓の跳びの点$x = \pm a$における中点$\frac{1}{2}$への収束は、連続関数を仮定するフーリエ反転定理（`thm-18-2` (2)）の直接の適用ではなく、ガウス畳み込み$f \star K_\varepsilon$の$\varepsilon \to 0+$極限（`lem-18-2` (3)）として得られることを確認する。
 3. **エネルギー保存則（プランシュレル等式）**
@@ -45,7 +45,7 @@
 ## 5. 計算式・数値アルゴリズム・精度と証明との区別
 
 - **標準偏差の定義式**
-  正規化した$\lvert f\rvert^2$と$\lvert\widehat{f}\rvert^2$（平均$\mu_x = 0$、および変調ガウス波のみ$\mu_y = y_0 = 1.5$、その他は$\mu_y = 0$）に対する標準偏差を次で定める：
+  正規化した$\lvert f\rvert^2$と$\lvert\widehat{f}\rvert^2$（空間側は全プリセットで平均$\mu_x = 0$；周波数側は変調ガウス波で$\mu_y = y_0 = 1.5$、ガウス関数・三角窓で$\mu_y = 0$。矩形窓は$\int_{-\infty}^{\infty} \lvert y\rvert\lvert\widehat{f}(y)\rvert^2\,dy = \infty$のため通常の平均$\mu_y$・標準偏差$\Delta y$・標準偏差積$\Delta x \cdot \Delta y$はいずれも未定義）に対する標準偏差を次で定める：
 
   $$
   \begin{aligned}
@@ -57,10 +57,10 @@
 - **各プリセットの閉形式量**
   - **ガウス関数・変調ガウス波**：$\lVert f\rVert_2^2 = \lVert\widehat{f}\rVert_2^2 = \frac{1}{\sqrt{2a}}$、$\Delta x = \frac{1}{\sqrt{4\pi a}}$、$\Delta y = \sqrt{\frac{a}{4\pi}}$、$\Delta x \cdot \Delta y = \frac{1}{4\pi}$。正則化反転像$I_\varepsilon(x)$とエネルギー$\lVert I_\varepsilon\rVert_2^2$も閉形式で評価する（$D := 1 + a\varepsilon^2$とおくと、ガウス関数は$I_\varepsilon(x) = D^{-1/2}e^{-\pi a x^2 / D}$、$\lVert I_\varepsilon\rVert_2^2 = \frac{1}{\sqrt{2a D}}$；変調ガウス波はさらに減衰係数$\exp\!\bigl(-\frac{\pi\varepsilon^2 y_0^2}{D}\bigr)$と実効搬送周波数$y_c = \frac{y_0}{D}$が掛かり、$\lVert I_\varepsilon\rVert_2^2 = \frac{1}{\sqrt{2a D}}\exp\!\bigl(-\frac{2\pi\varepsilon^2 y_0^2}{D}\bigr)$）。
   - **三角窓**：$\lVert f\rVert_2^2 = \lVert\widehat{f}\rVert_2^2 = \frac{2a}{3}$、$\Delta x = \frac{a}{\sqrt{10}}$、$\Delta y = \frac{\sqrt{3}}{2\pi a}$、$\Delta x \cdot \Delta y = \frac{\sqrt{30}}{20\pi} > \frac{1}{4\pi}$。
-  - **矩形窓**：$\lVert f\rVert_2^2 = \lVert\widehat{f}\rVert_2^2 = 2a$、$\Delta x = \frac{a}{\sqrt{3}}$。一方、$\widehat{f}(y) = \frac{\sin(2\pi a y)}{\pi y}$に対して$y^2\lvert\widehat{f}(y)\rvert^2 = \frac{\sin^2(2\pi a y)}{\pi^2}$が非可積分ゆえ周波数二次モーメントは発散し、$\Delta y = \infty$、$\Delta x \cdot \Delta y = \infty$である。
+  - **矩形窓**：$\lVert f\rVert_2^2 = \lVert\widehat{f}\rVert_2^2 = 2a$、$\Delta x = \frac{a}{\sqrt{3}}$。一方、$\widehat{f}(y) = \frac{\sin(2\pi a y)}{\pi y}$に対して$\int_{-\infty}^{\infty} \lvert y\rvert\lvert\widehat{f}(y)\rvert^2\,dy = \infty$となるため通常の平均$\mu_y$・標準偏差$\Delta y$・標準偏差積$\Delta x \cdot \Delta y$は未定義である。さらに$y^2\lvert\widehat{f}(y)\rvert^2 = \frac{\sin^2(2\pi a y)}{\pi^2}$が非可積分ゆえ対称中心$0$まわりの二次モーメント$\frac{1}{\lVert f\rVert_2^2}\int_{-\infty}^{\infty} y^2\lvert\widehat{f}(y)\rvert^2\,dy$が発散し、UI における$\infty$表示はこの二次モーメント（およびその平方根と$\Delta x$の積）の発散を表す（通常の標準偏差ではない）。
 - **数値近似と精度**
   - 三角窓・矩形窓の$\widehat{f}(y)$に現れる正規化sinc関数$\frac{\sin(\pi u)}{\pi u}$は、`normalizedSinc`により$\lvert u\rvert < 10^{-4}$で4次テイラー展開$1 - \frac{(\pi u)^2}{6} + \frac{(\pi u)^4}{120}$を用いて$0/0$除算を回避し連続延長を近似する。
   - 三角窓・矩形窓の正則化反転像$I_\varepsilon(x) = (f \star K_\varepsilon)(x)$は、誤差関数$\operatorname{erf}$を含む解析表示をAbramowitz & Stegun 7.1.26に基づく有理近似`erfApprox`（$\lvert x\rvert > 6$では$\pm 1$に飽和、最大絶対誤差$< 1.5 \times 10^{-7}$）で**近似評価**している。
-  - 三角窓・矩形窓の正則化像エネルギー$\lVert I_\varepsilon\rVert_2^2$は、上記の`erf`近似による$I_\varepsilon(x)$を有限区間$[-a - 5\varepsilon, a + 5\varepsilon]$上で400分割の中点則により**数値積分した近似値**である（ガウス関数・変調ガウス波は閉形式の倍精度浮動小数点評価）。
+  - 正則化像エネルギー$\lVert I_\varepsilon\rVert_2^2$の評価方法はプリセットごとに異なる。ガウス関数・変調ガウス波は閉形式の倍精度浮動小数点評価であり、矩形窓は解析式$2a\operatorname{erf}\!\left(\frac{\sqrt{2\pi}\,a}{\varepsilon}\right) - \frac{\sqrt{2}\,\varepsilon}{\pi}\left(1 - e^{-2\pi a^2/\varepsilon^2}\right)$を`erfApprox`で近似評価する。有限区間$[-a - 5\varepsilon, a + 5\varepsilon]$上で上記の`erf`近似による$I_\varepsilon(x)$を400分割の中点則で**数値積分**するのは三角窓のみである。
 - **証明との区別**
   本図解のグラフと数値ゲージ（誤差関数近似や数値積分を含む）は、不確定性関係・ガウス近似単位元による反転復元と中点収束・プランシュレル等式の直感を掴むための数値確認であり、定理 18.1〜18.3・補題 18.2 および問題 18.4 の解析的証明を代替するものではない。

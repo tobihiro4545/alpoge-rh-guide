@@ -49,7 +49,7 @@
   - ガウス関数：$g_a(x) = e^{-\pi a x^2}$、$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$
   - 1次エルミート×ガウス：$f(x) = 2\pi x e^{-\pi a x^2} = -\frac{1}{a}g_a'(x)$、$\widehat{f}(y) = (-2\pi i y)a^{-3/2}e^{-\pi y^2/a}$（純虚関数のため線形プロットでは虚部$\operatorname{Im}\widehat{f}(y) = -2\pi y a^{-3/2}e^{-\pi y^2/a}$を描画）
 - **数値アルゴリズムと精度**：
-  - `normalizedSinc(u)`は$\lvert u\rvert < 10^{-4}$の原点近傍で4次テイラー展開$1 - \frac{(\pi u)^2}{6} + \frac{(\pi u)^4}{120}$を用いて$0/0$除算を回避する（打ち切り誤差は$\frac{(\pi u)^6}{720} \lesssim 10^{-24}$でIEEE 754倍精度の丸め誤差以下）。
+  - `normalizedSinc(u)`は$\lvert u\rvert < 10^{-4}$の原点近傍で4次テイラー展開$1 - \frac{(\pi u)^2}{6} + \frac{(\pi u)^4}{120}$を用いて$0/0$除算を回避する（打ち切り誤差は$\frac{(\pi u)^6}{7!} < 2 \times 10^{-25}$でIEEE 754倍精度の丸め誤差以下）。
   - グラフ描画のサンプリングは、空間側$x \in [-6, 6]$でガウス系2種が$360$等分（矩形窓・三角窓は不連続点・折れ点の厳密座標で折れ線描画）、周波数側$y \in [-12, 12]$が$600$等分（刻み$\Delta y = 0.04$）、対数減衰プロットが$\lvert y\rvert \in [0.2, 12]$の対数等間隔$420$等分である。
   - 数値読み取りカードの$\sup_{y\in\mathbb{R}}\lvert y\rvert^k\lvert\widehat{f}(y)\rvert$および空間側半ノルム$\lVert f\rVert_{0, k}$は閉形式の厳密極値公式で評価する（三角窓の$k = 1$は$\frac{1}{\pi}\sup_{u>0}\frac{\sin^2 u}{u} \approx \frac{0.7246113537767085}{\pi}$の約15桁定数、ガウス系の3次エルミート最大値は厳密代数式$C_3 = \sqrt{3 - \sqrt{6}}\sqrt{6}\,e^{-(3 - \sqrt{6})/2}$を使用）。有限区間$\lvert y\rvert \le 12$の最大値は$600$等分標本上の最大値であり、$\lvert y\rvert = 12$での値とともに倍精度計算値を整形表示する（$10^{-14}$未満は`< 10⁻¹⁴`表記）。
   - 矩形窓（$k \ge 2$）および三角窓（$k = 3$）では$\widehat{f}(y)$が無限個の零点列上で$0$をとるため$\lvert y\rvert \to \infty$で$\lvert y\rvert^k\lvert\widehat{f}(y)\rvert \to +\infty$となるわけではないが、振動の極大値が非有界に増大し$\sup_{y\in\mathbb{R}}\lvert y\rvert^k\lvert\widehat{f}(y)\rvert = \infty$となる。

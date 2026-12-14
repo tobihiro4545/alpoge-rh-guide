@@ -916,12 +916,11 @@ export function SchwartzSmoothnessDecayFigure() {
             {preset === 'hermite1' ? (
               <>
                 <strong>多項式乗算と微分の交換則：</strong>
-                <MathInline tex="f(x) = 2\pi x e^{-\pi a x^2} = -\frac{1}{a}g_a'(x)" /> のフーリエ像は純虚関数{' '}
-                <MathInline tex="(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}" /> です。定理 17.3 の交換則では、空間側の{' '}
-                <MathInline tex="x" /> 乗算が周波数側の微分（
-                <MathInline tex="i\,\frac{d}{dy}\widehat{g_a}(y)" />）に、空間側の{' '}
-                <MathInline tex="x" /> 微分が周波数側の <MathInline tex="y" /> 乗算（
-                <MathInline tex="2\pi i y\,\widehat{g_a}(y)" />）に対応し、いずれも同じ像を与えながら{' '}
+                <MathInline tex="g_a(x) = e^{-\pi a x^2}" /> とおくと{' '}
+                <MathInline tex="f(x) = 2\pi x g_a(x) = -\frac{1}{a}g_a'(x)" /> です。定理 17.3 の交換則により、前者から{' '}
+                <MathInline tex="\widehat{f}(y) = i\,\frac{d}{dy}\widehat{g_a}(y)" />、後者から{' '}
+                <MathInline tex="\widehat{f}(y) = -\frac{2\pi i y}{a}\widehat{g_a}(y)" /> を得ます。ともに純虚関数{' '}
+                <MathInline tex="(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}" /> に一致し、
                 <MathInline tex="\mathcal{S}(\mathbb{R})" /> に留まります。
               </>
             ) : freqData.isUnbounded ? (
@@ -2557,7 +2556,7 @@ export function GibbsMidpointConvergenceFigure() {
           <MathInline tex="x = 0" /> では <MathInline tex="S_N(F;0)" /> が常に中点 0 に一致する（のこぎり波自身の実際の値は{' '}
           <MathInline tex="\widetilde{B}_1(0) = \{0\} - \frac{1}{2} = -\frac{1}{2}" /> であり赤点の中点 0 とは別）一方、すぐ脇（のこぎり波は{' '}
           <MathInline tex="x = \pm\frac{1}{2(N+1)}" />、矩形波は{' '}
-          <MathInline tex="x = \pm\frac{1}{4\lceil N/2\rceil}" />）に跳び幅の約 8.95% のオーバーシュートが消えずに残ることを確認しましょう。
+          <MathInline tex="x = \pm\frac{1}{4\lceil N/2\rceil}" />）に <MathInline tex="N \to \infty" /> で跳び幅の約 8.95% へ収束するオーバーシュートが消えずに残ることを確認しましょう（なお低次数では超過が生じないこともあります）。
         </>,
         <>
           同じ <MathInline tex="N" /> で<strong>フェイェール平均</strong>{' '}
@@ -2883,7 +2882,7 @@ export function GibbsMidpointConvergenceFigure() {
                       </>
                     ) : (
                       <>
-                        この次数 N = {N} では超過なし（第 1 極値 x = ±{metrics.peakX.toFixed(4)} で値{' '}
+                        この次数 N = {N} では超過なし（正側の第 1 極値 x = +{metrics.peakX.toFixed(4)} で値{' '}
                         {formatSigned(metrics.snAtPeak, 4)}、理論極限{' '}
                         {(GIBBS_CONSTANT * 100).toFixed(2)}%）
                       </>
