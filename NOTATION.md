@@ -148,6 +148,7 @@
 | $\mathcal{H}_r$ | 半径$r \in (0, 2\pi)$のハンケル路（正の実軸の上岸$\infty \to r$、原点周りの正向き円周、下岸$r \to \infty$） | <!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の解析接続・関数等式で使用 |
 | $H(s)$ | ハンケル積分$-\frac{1}{2\pi i}\int_{\mathcal{H}_r}\frac{(-z)^{s-1}}{e^z - 1}\,dz$（打ち切り版は$H_R(s)$） | <!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->内限定。調和数$H_N$・ヘビサイド関数$H(x)$とは引数・文脈で区別する |
 | $\Lambda_{\mathrm{dBN}}$ | ド・ブランジュ＝ニューマン定数 | フォン・マンゴルト関数 $\Lambda(n)$ と区別 |
+| $G(x), \int_1^\infty G(x)x^{-s-1}\,dx$ | 平滑化素数冪和$G(x) := \sum_{n\le x}\Lambda(n)(x/n - 1) - x\log x + (1 + \gamma_{\mathrm{E}})x$（$x \ge 1$）とその変換 | 第31章で使用。右半平面$\sigma = \operatorname{Re}(s) > 1$で$\int_1^\infty G(x)x^{-s-1}\,dx = \frac{1}{s(s - 1)}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr) - \frac{1}{(s - 1)^2} + \frac{1 + \gamma_{\mathrm{E}}}{s - 1}$と計算され、$s = 1$の極が消える。ガウス和$G(\chi)$（§6）とは引数・文脈で区別する |
 
 ---
 
@@ -252,7 +253,7 @@
 | $m, a, b$ | ステパノフ法の補助多項式パラメータ（重複度$m$および$X, X^q$の次数上限パラメータ$a, b$） | 第30章内限定。$q \ge 9$での推奨選択は$m = \lfloor\sqrt{q}\rfloor,\ a = e = (q - 1)/2,\ b = \lceil m/2\rceil + 2d + 2$ |
 | $U, E$ | 補助多項式構成の未知数の個数$U = 2ab$および線形方程式数の上限$E = m(a + b - 1) + (d - 1)m(m - 1)/2$ | 第30章内限定。多項式$U_k(X)$とは添字・引数で区別する |
 | $N_+, N_-, Z$ | $N_\pm := R_\pm,\ Z := R_0$（$\chi_2(f(x))$が$\pm 1, 0$となる$x \in \mathbb{F}_q$の個数） | 第30章内限定。有理点個数$N_n$や合同ゼータ関数$Z(C, u)$とは添字・引数の有無で区別する |
-| $D, B$ | 補助多項式の次数上界$D := a - 1 + q(b - 1) + ed$および$U > E$の場合の指標和の上界$B := 2\lfloor D/m\rfloor - q + d$ | 第30章内限定。ベルヌーイ数$B_n$・メルテンス定数$B_{\mathrm{M}}$・ハッセ微分$D^{(k)}$と区別する |
+| $D, B$ | ステパノフ法における補助多項式の次数上界$D := a - 1 + q(b - 1) + ed$および指標和の上界$B := 2\lfloor D/m\rfloor - q + d$ | 第30章内限定。奇素数冪$q$、無平方・非定数$f$、$a, b, m \in \mathbb{N}$、$a = e = (q - 1)/2$、$m < q$、$U > E$の場合の上界。ベルヌーイ数$B_n$・メルテンス定数$B_{\mathrm{M}}$・ハッセ微分$D^{(k)}$と区別する |
 
 ---
 
