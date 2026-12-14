@@ -22,26 +22,41 @@ interface RawChapterMeta {
 // 左目次で 15px 表示・幅 308px において折り返しや「...」省略を出さない短縮タイトル（全角13文字以内）
 const TOC_TITLES: Record<string, string> = {
   preface: 'なぜ素数に惹かれるのか',
-  'prime-map': '素数分布の地図と誤差の問い',
+  'arithmetic-abel': '算術の基本定理と部分和分',
+  'prime-map': '素数階段と誤差という問い',
   'zeta-euler': 'ゼータの誕生とオイラー積',
-  holomorphic: '正則関数と一致の定理',
-  residues: '留数定理・偏角原理・無限積',
+  'zeta-wall': '対数微分と実数s=1の壁',
+  'complex-powers': '複素微分とべき級数・対数',
+  'cauchy-integral': 'コーシーの積分定理と公式',
+  'identity-continuation': '一致の定理と臨界帯への接続',
+  residues: 'ローラン展開と留数定理',
+  'argument-products': '偏角の原理と無限積',
+  'gamma-function': 'ガンマ関数と相補公式',
   continuation: '解析接続と関数等式',
-  zeros: '零点の配置とアダマール積',
-  fourier: 'フーリエ変換とポアソン和',
-  mellin: 'メリン変換・平滑化と超関数',
-  'explicit-formula': '明示公式と零点のスペクトル',
-  'riemann-1859': '1859年リーマン原論文読解',
+  'hadamard-product': 'スターリングとアダマール積',
+  zeros: '臨界帯の零点とリーマン予想',
+  fourier: 'フーリエ変換と反転公式',
+  'poisson-theta': 'ポアソン和とテータ反転',
+  mellin: 'メリン変換と平滑化素数和',
+  'perron-distributions': 'ペロン公式と超関数',
+  'explicit-formula': '明示公式と零点スペクトル',
+  'riemann-1859': '1859年リーマン原論文',
   pnt: '素数定理と古典的手法の壁',
-  'finite-fields': '有限体と合同ゼータ関数',
+  'finite-fields': '有限体とフロベニウス写像',
+  'congruence-zeta': '合同ゼータと曲線版RH',
+  'hasse-derivatives': '指標和とハッセ微分作用素',
   stepanov: 'ステパノフ法の完全証明',
   'smoothed-reduction': '重みつき素数和と片側帰着',
-  'dirichlet-grh': 'ディリクレL関数とGRH',
+  'dirichlet-characters': 'ディリクレ指標と算術級数',
+  'dirichlet-grh': 'ガウス和とディリクレGRH',
   'number-fields': '数体の素数分解と不活性素数',
+  'dedekind-hecke': 'デデキントゼータとヘッケL',
   'hermitian-lattices': 'エルミート格子とユニタリ群',
-  'theta-lifts': '連鎖テータリフトと上下界',
+  'cm-theta-behrend': 'CMテータ可除性とベーレント',
+  'theta-lifts': '連鎖テータリフトと解析上界',
+  'arithmetic-lower-bound': 'ラリス内積公式と算術下界',
   'main-inequality': '主要不等式と証明の完結',
-  'lean-verification': 'Lean形式検証と証明の意味',
+  'lean-verification': 'Lean検証と証明の意味',
   epilogue: 'リーマン予想のその先の数学',
   appendix: '基礎定理と標準的定義',
   bibliography: '参考文献一覧'
@@ -54,19 +69,47 @@ const SECTION_TOC_TITLES: Record<string, string> = {
   'sec-0-3': 'ゼータの意義と登山地図',
   'sec-0-4': '演習問題（全5問）',
   'col-00-01': '数学者たちの発見の軌跡',
-  'sec-1-1': '算術の基本定理と数論関数',
-  'sec-1-2': '漸近記号とアーベル和分',
-  'sec-1-3': 'チェビシェフ関数と上下界',
-  'sec-1-4': '平均の先の誤差という問い',
-  'sec-1-5': '演習問題（全5問）',
-  'col-01-01': 'チェビシェフの発見の軌跡',
-  'sec-2-1': 'ディリクレ級数と一様収束',
-  'sec-2-2': 'オイラー積と素因数分解',
-  'sec-2-3': 'バーゼル問題と円周率',
-  'sec-2-4': 'ゼータと素数階段の直結',
-  'sec-2-5': '実数s=1の壁と複素平面へ',
-  'sec-2-6': '演習問題（全5問）',
-  'col-02-01': 'オイラーの発見の軌跡',
+  'sec-1-1': '算術の基本定理',
+  'sec-1-2': '数論的関数と畳み込み',
+  'sec-1-3': '漸近記号と部分和分',
+  'sec-1-4': '演習問題（全4問）',
+  'col-01-01': 'メビウスとアーベル',
+  'sec-2-1': '三つの素数階段の同値性',
+  'sec-2-2': 'チェビシェフの不等式',
+  'sec-2-3': 'メルテンスの初等評価',
+  'sec-2-4': '平均の先の誤差という問い',
+  'sec-2-5': '演習問題（全4問）',
+  'col-02-01': 'チェビシェフの軌跡',
+  'sec-3-1': 'ゼータ級数と一様収束',
+  'sec-3-2': '項別微分と畳み込み',
+  'sec-3-3': 'オイラー積と素因数分解',
+  'sec-3-4': 'バーゼル問題と円周率',
+  'sec-3-5': '演習問題（全4問）',
+  'col-03-01': 'オイラーの発見の軌跡',
+  'sec-4-1': 'ゼータの逆数と対数微分',
+  'sec-4-2': '対数微分のメリン積分表示',
+  'sec-4-3': 's>0への延長とs=1の極',
+  'sec-4-4': 'チェビシェフの極限定理',
+  'sec-4-5': '演習問題（全4問）',
+  'col-04-01': 'ディリクレと実軸の壁',
+  'sec-5-1': '複素平面の領域と複素微分',
+  'sec-5-2': 'コーシー＝リーマン方程式',
+  'sec-5-3': 'べき級数と複素指数関数',
+  'sec-5-4': '複素対数の枝と複素べき',
+  'sec-5-5': '演習問題（全4問）',
+  'col-05-01': 'リーマンの1851年論文',
+  'sec-6-1': '複素線積分とグルサの補題',
+  'sec-6-2': 'コーシーの積分定理',
+  'sec-6-3': 'コーシーの積分公式',
+  'sec-6-4': 'べき級数とリュービル',
+  'sec-6-5': '演習問題（全4問）',
+  'col-06-01': 'コーシーとグルサの軌跡',
+  'sec-7-1': '一致の定理と最大値の原理',
+  'sec-7-2': 'モレラの定理と一様極限',
+  'sec-7-3': '広義積分の正則性',
+  'sec-7-4': '臨界帯への一意的解析接続',
+  'sec-7-5': '演習問題（全4問）',
+  'col-07-01': '解析接続と二人の飛躍',
   'sec-bib-a': '古典原典と1859年論文',
   'sec-bib-b': '標準教科書と解析基礎',
   'sec-bib-c': '2026年証明と検証資料'
@@ -80,19 +123,19 @@ function getPartGroupInfo(
     return { groupKey: 'intro', groupLabel: '導入', groupTitle: '素数の謎への招待' };
   }
   if (kind === 'chapter') {
-    if (chapterNumber <= 2) {
+    if (chapterNumber <= 4) {
       return { groupKey: 'part-1', groupLabel: '第I部', groupTitle: '素数の階段とゼータの誕生' };
     }
-    if (chapterNumber <= 6) {
-      return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素平面への船出と零点' };
+    if (chapterNumber <= 13) {
+      return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素平面への船出と零点の姿' };
     }
-    if (chapterNumber <= 11) {
+    if (chapterNumber <= 20) {
       return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: '明示公式と1859年原論文' };
     }
-    if (chapterNumber <= 15) {
-      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '有限体とステパノフ法' };
+    if (chapterNumber <= 27) {
+      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '別世界からの設計図と帰着' };
     }
-    return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '2026年の証明と形式検証' };
+    return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '2026年の証明完結と形式検証' };
   }
   return { groupKey: 'closing', groupLabel: '終章・補遺', groupTitle: 'その先の数学と資料' };
 }

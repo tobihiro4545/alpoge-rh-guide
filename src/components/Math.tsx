@@ -3,63 +3,188 @@ import katex from 'katex';
 import './Math.css';
 
 // ============================================================================
-// TeX 解析・安全なソフト改行注入（\allowbreak）および構造化展開（aligned / gathered / cases）
+// TeX 解析・区切り保護・演算子先頭型セグメント分割および構造化展開
 // ============================================================================
 
-const PREFIX_ARG_COMMANDS = new Set([
+const DELIM_SIZE_MODS = new Set([
+  '\\big',
+  '\\Big',
+  '\\bigg',
+  '\\Bigg',
+  '\\bigl',
+  '\\Bigl',
+  '\\biggl',
+  '\\Biggl',
+  '\\bigr',
+  '\\Bigr',
+  '\\biggr',
+  '\\Biggr',
+  '\\middle'
+]);
+
+const OPEN_DELIMS = new Set([
+  '(',
+  '[',
+  '\\{',
+  '\\lvert',
+  '\\lVert',
+  '\\lfloor',
+  '\\lceil',
+  '\\langle'
+]);
+
+const CLOSE_DELIMS = new Set([
+  ')',
+  ']',
+  '\\}',
+  '\\rvert',
+  '\\rVert',
+  '\\rfloor',
+  '\\rceil',
+  '\\rangle'
+]);
+
+const REL_CMDS = new Set([
+  '\\le',
+  '\\leq',
+  '\\ge',
+  '\\geq',
+  '\\ne',
+  '\\neq',
+  '\\sim',
+  '\\simeq',
+  '\\approx',
+  '\\equiv',
+  '\\cong',
+  '\\ll',
+  '\\gg',
+  '\\asymp',
+  '\\in',
+  '\\notin',
+  '\\ni',
+  '\\subset',
+  '\\subseteq',
+  '\\supset',
+  '\\supseteq',
+  '\\to',
+  '\\rightarrow',
+  '\\leftarrow',
+  '\\mapsto',
+  '\\longrightarrow',
+  '\\longmapsto',
+  '\\Rightarrow',
+  '\\Leftarrow',
+  '\\Leftrightarrow',
+  '\\implies',
+  '\\iff',
+  '\\mid',
+  '\\parallel',
+  '\\perp',
+  '\\propto',
+  '\\prec',
+  '\\preceq',
+  '\\succ',
+  '\\succeq'
+]);
+
+const ARROW_ARG_REL_CMDS = new Set(['\\xrightarrow', '\\xleftarrow']);
+const ADD_BIN_CMDS = new Set(['\\pm', '\\mp']);
+
+const NON_OPERAND_END_CMDS = new Set([
+  '\\sum',
+  '\\prod',
+  '\\coprod',
+  '\\int',
+  '\\iint',
+  '\\iiint',
+  '\\oint',
+  '\\bigcup',
+  '\\bigcap',
+  '\\bigoplus',
+  '\\bigotimes',
+  '\\lim',
+  '\\limsup',
+  '\\liminf',
+  '\\sup',
+  '\\inf',
+  '\\max',
+  '\\min',
+  '\\sin',
+  '\\cos',
+  '\\tan',
+  '\\cot',
+  '\\sec',
+  '\\csc',
+  '\\arcsin',
+  '\\arccos',
+  '\\arctan',
+  '\\sinh',
+  '\\cosh',
+  '\\tanh',
+  '\\exp',
+  '\\log',
+  '\\ln',
+  '\\lg',
+  '\\arg',
+  '\\deg',
+  '\\det',
+  '\\dim',
+  '\\gcd',
+  '\\hom',
+  '\\ker',
+  '\\Re',
+  '\\Im',
+  '\\operatorname',
+  '\\cdot',
+  '\\times',
+  '\\setminus',
+  '\\cup',
+  '\\cap',
+  '\\ast',
+  '\\star',
+  '\\circ',
+  '\\oplus',
+  '\\otimes',
+  '\\quad',
+  '\\qquad',
+  '\\,',
+  '\\;',
+  '\\:',
+  '\\ ',
+  '\\!',
+  '\\allowbreak',
+  '\\not'
+]);
+
+const MANDATORY_ARG_CMDS = new Set([
   '\\frac',
   '\\tfrac',
   '\\dfrac',
+  '\\binom',
   '\\sqrt',
+  '\\overline',
+  '\\underline',
   '\\hat',
+  '\\widehat',
   '\\tilde',
+  '\\widetilde',
   '\\bar',
   '\\vec',
   '\\dot',
   '\\ddot',
-  '\\overline',
-  '\\underline',
-  '\\big',
-  '\\bigl',
-  '\\bigr',
-  '\\Big',
-  '\\Bigl',
-  '\\Bigr',
-  '\\bigg',
-  '\\biggl',
-  '\\biggr',
-  '\\Bigg',
-  '\\Biggl',
-  '\\Biggr',
-  '\\left',
-  '\\right',
-  '\\not'
-]);
-
-const NO_BREAK_BEFORE_COMMANDS = new Set([
-  '\\}',
-  '\\bigr',
-  '\\Bigr',
-  '\\biggr',
-  '\\Biggr',
-  '\\right',
-  '\\quad',
-  '\\qquad',
-  '\\allowbreak'
-]);
-
-const OPEN_OR_BREAK_TOKENS = new Set([
-  '(',
-  '[',
-  '\\{',
-  '\\bigl',
-  '\\Bigl',
-  '\\biggl',
-  '\\Biggl',
-  '\\left',
-  '\\quad',
-  '\\qquad',
-  '\\allowbreak'
+  '\\mathbb',
+  '\\mathcal',
+  '\\mathrm',
+  '\\mathbf',
+  '\\mathit',
+  '\\mathsf',
+  '\\text',
+  '\\mbox',
+  '\\pmod',
+  '\\substack',
+  '\\overset',
+  '\\underset',
+  '\\stackrel'
 ]);
 
 const ALIGNED_ENVS = new Set(['aligned', 'aligned*', 'align', 'align*']);
@@ -71,7 +196,6 @@ const TEX_DIM_RE =
 const BINARY_START_RE = /^(\+|-|\\pm\b|\\mp\b|\\cdot\b|\\times\b|\*)/;
 const WIDE_INLINE_CMD_RE =
   /\\(frac|tfrac|dfrac|int|sum|prod|lim|begin|left|binom|sqrt|text|operatorname|substack|qquad|quad|pmod|xrightarrow|overset|underset|stackrel)/;
-const KINSOKU_START_RE = /^[、。：；，．\])}）」』】]/;
 
 function readCommand(tex: string, start: number): { cmd: string; end: number } {
   const len = tex.length;
@@ -95,6 +219,23 @@ function skipSpaces(tex: string, index: number): number {
     i += 1;
   }
   return i;
+}
+
+function trimSafe(s: string): string {
+  let a = 0;
+  while (a < s.length && /\s/.test(s[a])) a += 1;
+  let b = s.length;
+  while (b > a && /\s/.test(s[b - 1])) {
+    let bs = 0;
+    let k = b - 2;
+    while (k >= a && s[k] === '\\') {
+      bs += 1;
+      k -= 1;
+    }
+    if (bs % 2 === 1) break;
+    b -= 1;
+  }
+  return s.slice(a, b);
 }
 
 function readBalancedBrace(
@@ -125,283 +266,610 @@ function readBalancedBrace(
   return { content: tex.slice(start + 1, i - 1), end: i };
 }
 
-function isNoBreakBeforeNext(tex: string, index: number): boolean {
-  const i = skipSpaces(tex, index);
-  if (i >= tex.length) return true;
-  const ch = tex[i];
-  if (
-    ch === '^' ||
-    ch === '_' ||
-    ch === "'" ||
-    ch === ')' ||
-    ch === ']' ||
-    ch === '}' ||
-    ch === ',' ||
-    ch === ';' ||
-    ch === '.'
-  ) {
-    return true;
-  }
-  if (ch === '\\') {
-    const { cmd } = readCommand(tex, i);
-    if (NO_BREAK_BEFORE_COMMANDS.has(cmd)) return true;
-  }
-  return false;
-}
-
-function splitPlainTextCommand(inner: string): string {
-  if (inner.length < 6 || /[\\{}$]/.test(inner)) {
-    return `\\text{${inner}}`;
-  }
-  const parts: string[] = [];
-  let start = 0;
-  for (let i = 0; i < inner.length; i += 1) {
-    const ch = inner[i];
-    if (ch === '、' || ch === '。' || ch === '：' || ch === '；' || ch === ' ') {
-      const rest = inner.slice(i + 1);
-      if (rest.trim().length > 0) {
-        parts.push(inner.slice(start, i + 1));
-        start = i + 1;
+function readOptionalBracket(tex: string, start: number): { end: number } | null {
+  if (tex[start] !== '[') return null;
+  let depth = 1;
+  let i = start + 1;
+  while (i < tex.length && depth > 0) {
+    const ch = tex[i];
+    if (ch === '\\') {
+      i = readCommand(tex, i).end;
+      continue;
+    }
+    if (ch === '{') {
+      const b = readBalancedBrace(tex, i);
+      if (b) {
+        i = b.end;
+        continue;
       }
     }
+    if (ch === '[') {
+      depth += 1;
+    } else if (ch === ']') {
+      depth -= 1;
+    }
+    i += 1;
   }
-  if (parts.length === 0) {
-    return `\\text{${inner}}`;
-  }
-  if (start < inner.length) {
-    parts.push(inner.slice(start));
-  }
-  return parts.map((p) => `\\text{${p}}`).join('\\allowbreak ');
+  return depth === 0 ? { end: i } : null;
 }
 
-function injectSoftBreaks(tex: string): string {
-  let out = '';
+function estimatePlainLen(s: string): number {
+  return s
+    .replace(/\\operatorname\{([^}]*)\}/g, '$1')
+    .replace(/\\text\{([^}]*)\}/g, '$1')
+    .replace(
+      /\\(?:mathbb|mathcal|mathrm|mathbf|mathit|mathsf|overline|underline|hat|tilde|bar|vec)\{([^}]*)\}/g,
+      '$1'
+    )
+    .replace(/\\[a-zA-Z]+/g, 'X')
+    .replace(/[{}\s_^]/g, '').length;
+}
+
+function protectMatchedDelimiters(tex: string, maxInnerPlain = 22): string {
+  const stack: Array<{ innerStart: number; braceDepth: number; envDepth: number; lrDepth: number }> = [];
+  const pairs: Array<{ start: number; end: number }> = [];
   let i = 0;
   let braceDepth = 0;
   let envDepth = 0;
-  let leftRightDepth = 0;
-  let prevNonSpace = '';
+  let lrDepth = 0;
   const len = tex.length;
 
   while (i < len) {
     const ch = tex[i];
-
     if (ch === '%') {
-      const lineStart = i;
       while (i < len && tex[i] !== '\n') i += 1;
-      out += tex.slice(lineStart, i);
+      continue;
+    }
+    if (ch === '{') {
+      braceDepth += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === '}') {
+      while (stack.length > 0 && stack[stack.length - 1].braceDepth >= braceDepth) {
+        stack.pop();
+      }
+      braceDepth = Math.max(0, braceDepth - 1);
+      i += 1;
+      continue;
+    }
+    if (ch === '&') {
+      while (
+        stack.length > 0 &&
+        stack[stack.length - 1].braceDepth === braceDepth &&
+        stack[stack.length - 1].envDepth === envDepth
+      ) {
+        stack.pop();
+      }
+      i += 1;
+      continue;
+    }
+    if (ch === '\\') {
+      const { cmd, end } = readCommand(tex, i);
+      if (cmd === '\\\\') {
+        while (
+          stack.length > 0 &&
+          stack[stack.length - 1].braceDepth === braceDepth &&
+          stack[stack.length - 1].envDepth === envDepth
+        ) {
+          stack.pop();
+        }
+        i = end;
+        continue;
+      }
+      if (cmd === '\\begin') {
+        const b = readBalancedBrace(tex, skipSpaces(tex, end));
+        if (b) {
+          envDepth += 1;
+          i = b.end;
+          continue;
+        }
+      }
+      if (cmd === '\\end') {
+        const b = readBalancedBrace(tex, skipSpaces(tex, end));
+        if (b) {
+          while (stack.length > 0 && stack[stack.length - 1].envDepth >= envDepth) {
+            stack.pop();
+          }
+          envDepth = Math.max(0, envDepth - 1);
+          i = b.end;
+          continue;
+        }
+      }
+      if (cmd === '\\left') {
+        lrDepth += 1;
+        const dPos = skipSpaces(tex, end);
+        i = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
+        continue;
+      }
+      if (cmd === '\\right') {
+        while (stack.length > 0 && stack[stack.length - 1].lrDepth >= lrDepth) {
+          stack.pop();
+        }
+        lrDepth = Math.max(0, lrDepth - 1);
+        const dPos = skipSpaces(tex, end);
+        i = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
+        continue;
+      }
+      if (DELIM_SIZE_MODS.has(cmd)) {
+        const dPos = skipSpaces(tex, end);
+        if (dPos < len) {
+          let dToken: string;
+          let dEnd: number;
+          if (tex[dPos] === '\\') {
+            const c2 = readCommand(tex, dPos);
+            dToken = c2.cmd;
+            dEnd = c2.end;
+          } else {
+            dToken = tex[dPos];
+            dEnd = dPos + 1;
+          }
+          if (OPEN_DELIMS.has(dToken) || cmd.endsWith('l')) {
+            stack.push({ innerStart: dEnd, braceDepth, envDepth, lrDepth });
+            i = dEnd;
+            continue;
+          }
+          if (CLOSE_DELIMS.has(dToken) || cmd.endsWith('r')) {
+            if (stack.length > 0) {
+              const top = stack[stack.length - 1];
+              if (top.braceDepth === braceDepth && top.envDepth === envDepth && top.lrDepth === lrDepth) {
+                stack.pop();
+                pairs.push({ start: top.innerStart, end: i });
+              }
+            }
+            i = dEnd;
+            continue;
+          }
+        }
+        i = end;
+        continue;
+      }
+      if (OPEN_DELIMS.has(cmd)) {
+        stack.push({ innerStart: end, braceDepth, envDepth, lrDepth });
+        i = end;
+        continue;
+      }
+      if (CLOSE_DELIMS.has(cmd)) {
+        if (stack.length > 0) {
+          const top = stack[stack.length - 1];
+          if (top.braceDepth === braceDepth && top.envDepth === envDepth && top.lrDepth === lrDepth) {
+            stack.pop();
+            pairs.push({ start: top.innerStart, end: i });
+          }
+        }
+        i = end;
+        continue;
+      }
+      i = end;
+      continue;
+    }
+    if (OPEN_DELIMS.has(ch)) {
+      stack.push({ innerStart: i + 1, braceDepth, envDepth, lrDepth });
+      i += 1;
+      continue;
+    }
+    if (CLOSE_DELIMS.has(ch)) {
+      if (stack.length > 0) {
+        const top = stack[stack.length - 1];
+        if (top.braceDepth === braceDepth && top.envDepth === envDepth && top.lrDepth === lrDepth) {
+          stack.pop();
+          pairs.push({ start: top.innerStart, end: i });
+        }
+      }
+      i += 1;
+      continue;
+    }
+    i += 1;
+  }
+
+  const valid = pairs.filter((p) => {
+    if (p.end <= p.start) return false;
+    const inner = trimSafe(tex.slice(p.start, p.end));
+    return inner.length > 0 && estimatePlainLen(inner) <= maxInnerPlain;
+  });
+  if (valid.length === 0) return tex;
+
+  const opens = new Map<number, number>();
+  const closes = new Map<number, number>();
+  for (const p of valid) {
+    opens.set(p.start, (opens.get(p.start) ?? 0) + 1);
+    closes.set(p.end, (closes.get(p.end) ?? 0) + 1);
+  }
+  let res = '';
+  for (let pos = 0; pos <= len; pos += 1) {
+    const closeCount = closes.get(pos);
+    if (closeCount) res += '}'.repeat(closeCount);
+    const openCount = opens.get(pos);
+    if (openCount) res += '{'.repeat(openCount);
+    if (pos < len) res += tex[pos];
+  }
+  return res;
+}
+
+type SplitKind = 'rel' | 'bin' | 'after' | 'pmod';
+
+function segmentTopLevelFormula(inputTex: string): string {
+  const tex = protectMatchedDelimiters(inputTex, 22);
+  if (/\\tag\b/.test(tex)) return tex;
+
+  const len = tex.length;
+  let i = 0;
+  let lrDepth = 0;
+  let delimDepth = 0;
+  let prevKind: 'start' | 'ord' | 'op' | 'rel' | 'bin' | 'open' | 'punct' = 'start';
+  const rawSplits: Array<{ index: number; kind: SplitKind }> = [];
+  const fullPlainLen = estimatePlainLen(tex);
+
+  function consumeScriptsAndArgs(pos: number): number {
+    let p = pos;
+    while (p < len) {
+      const sp = skipSpaces(tex, p);
+      if (sp < len && (tex[sp] === '^' || tex[sp] === '_')) {
+        const q = skipSpaces(tex, sp + 1);
+        if (q < len && tex[q] === '{') {
+          const b = readBalancedBrace(tex, q);
+          if (b) {
+            p = b.end;
+            continue;
+          }
+        } else if (q < len && tex[q] === '\\') {
+          p = readCommand(tex, q).end;
+          continue;
+        } else if (q < len) {
+          p = q + 1;
+          continue;
+        }
+      }
+      if (sp < len && tex[sp] === "'") {
+        p = sp + 1;
+        continue;
+      }
+      break;
+    }
+    return p;
+  }
+
+  while (i < len) {
+    const ch = tex[i];
+    if (ch === '%') {
+      while (i < len && tex[i] !== '\n') i += 1;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      i += 1;
+      continue;
+    }
+    if (ch === '&') return tex;
+
+    if (ch === '{') {
+      const b = readBalancedBrace(tex, i);
+      if (!b) return tex;
+      i = consumeScriptsAndArgs(b.end);
+      if (lrDepth === 0) prevKind = 'ord';
       continue;
     }
 
+    const isOuter = lrDepth === 0 && delimDepth === 0;
+
     if (ch === '\\') {
       const { cmd, end } = readCommand(tex, i);
-      const isTopLevel = braceDepth === 0 && envDepth === 0 && leftRightDepth === 0;
-
-      if (cmd === '\\begin') {
-        out += cmd;
-        i = end;
-        const braceStart = skipSpaces(tex, i);
-        const braced = readBalancedBrace(tex, braceStart);
-        if (braced) {
-          out += tex.slice(i, braced.end);
-          i = braced.end;
-          envDepth += 1;
-          prevNonSpace = cmd;
-        }
-        continue;
-      }
-
-      if (cmd === '\\end') {
-        out += cmd;
-        i = end;
-        const braceStart = skipSpaces(tex, i);
-        const braced = readBalancedBrace(tex, braceStart);
-        if (braced) {
-          out += tex.slice(i, braced.end);
-          i = braced.end;
-          envDepth = Math.max(0, envDepth - 1);
-          prevNonSpace = cmd;
-        }
-        continue;
-      }
-
+      if (cmd === '\\\\' || cmd === '\\begin') return tex;
       if (cmd === '\\left') {
-        out += cmd;
-        i = end;
-        leftRightDepth += 1;
-        const delimPos = skipSpaces(tex, i);
-        if (delimPos < len) {
-          if (tex[delimPos] === '\\') {
-            const d = readCommand(tex, delimPos);
-            out += tex.slice(i, d.end);
-            i = d.end;
-          } else {
-            out += tex.slice(i, delimPos + 1);
-            i = delimPos + 1;
-          }
-        }
-        prevNonSpace = '\\left';
+        lrDepth += 1;
+        const dPos = skipSpaces(tex, end);
+        i = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
         continue;
       }
-
       if (cmd === '\\right') {
-        out += cmd;
+        lrDepth = Math.max(0, lrDepth - 1);
+        const dPos = skipSpaces(tex, end);
+        const nextPos = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
+        i = consumeScriptsAndArgs(nextPos);
+        if (lrDepth === 0) prevKind = 'ord';
+        continue;
+      }
+      if (lrDepth > 0) {
         i = end;
-        leftRightDepth = Math.max(0, leftRightDepth - 1);
-        const delimPos = skipSpaces(tex, i);
-        if (delimPos < len) {
-          if (tex[delimPos] === '\\') {
-            const d = readCommand(tex, delimPos);
-            out += tex.slice(i, d.end);
-            i = d.end;
-          } else {
-            out += tex.slice(i, delimPos + 1);
-            i = delimPos + 1;
-          }
-        }
-        prevNonSpace = '\\right';
         continue;
       }
 
-      if (isTopLevel && (cmd === '\\quad' || cmd === '\\qquad')) {
-        out += cmd;
-        i = end;
-        if (!isNoBreakBeforeNext(tex, i)) {
-          out += '\\allowbreak ';
-          prevNonSpace = '\\allowbreak';
-        } else {
-          prevNonSpace = cmd;
+      if (DELIM_SIZE_MODS.has(cmd)) {
+        const dPos = skipSpaces(tex, end);
+        if (dPos < len) {
+          const dEnd = tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1;
+          const dTok = tex.slice(dPos, dEnd);
+          if (OPEN_DELIMS.has(dTok) || cmd.endsWith('l')) {
+            delimDepth += 1;
+            prevKind = 'open';
+            i = dEnd;
+            continue;
+          }
+          if (CLOSE_DELIMS.has(dTok) || cmd.endsWith('r')) {
+            delimDepth = Math.max(0, delimDepth - 1);
+            i = consumeScriptsAndArgs(dEnd);
+            prevKind = 'ord';
+            continue;
+          }
         }
+        i = end;
+        continue;
+      }
+      if (OPEN_DELIMS.has(cmd)) {
+        delimDepth += 1;
+        prevKind = 'open';
+        i = end;
+        continue;
+      }
+      if (CLOSE_DELIMS.has(cmd)) {
+        delimDepth = Math.max(0, delimDepth - 1);
+        i = consumeScriptsAndArgs(end);
+        prevKind = 'ord';
         continue;
       }
 
-      if (isTopLevel && cmd === '\\pmod') {
-        const prevBlocksBreak =
-          prevNonSpace === '^' ||
-          prevNonSpace === '_' ||
-          PREFIX_ARG_COMMANDS.has(prevNonSpace) ||
-          OPEN_OR_BREAK_TOKENS.has(prevNonSpace);
-        if (out.trim().length > 0 && !prevBlocksBreak) {
-          out += '\\allowbreak ';
-        }
-        out += cmd;
+      if (isOuter && (cmd === '\\quad' || cmd === '\\qquad')) {
         i = end;
-        prevNonSpace = cmd;
+        rawSplits.push({ index: i, kind: 'after' });
+        prevKind = 'punct';
         continue;
       }
 
-      if (isTopLevel && cmd === '\\text') {
-        const braceStart = skipSpaces(tex, end);
-        const braced = readBalancedBrace(tex, braceStart);
-        if (braced) {
-          const prevBlocksBreak =
-            prevNonSpace === '^' ||
-            prevNonSpace === '_' ||
-            PREFIX_ARG_COMMANDS.has(prevNonSpace) ||
-            OPEN_OR_BREAK_TOKENS.has(prevNonSpace);
-          if (
-            out.trim().length > 0 &&
-            !prevBlocksBreak &&
-            !KINSOKU_START_RE.test(braced.content)
-          ) {
-            out += '\\allowbreak ';
-          }
-          out += splitPlainTextCommand(braced.content);
-          i = braced.end;
-          if (!isNoBreakBeforeNext(tex, i)) {
-            out += '\\allowbreak ';
-            prevNonSpace = '\\allowbreak';
-          } else {
-            prevNonSpace = '\\text';
-          }
+      if (isOuter && (cmd === '\\ ' || cmd === '\\;' || cmd === '\\,')) {
+        const nx = skipSpaces(tex, end);
+        if (
+          nx < len &&
+          (tex[nx] === '(' ||
+            tex.slice(nx).startsWith('\\bigl(') ||
+            tex.slice(nx).startsWith('\\Bigl(') ||
+            tex.slice(nx).startsWith('\\text{'))
+        ) {
+          i = end;
+          rawSplits.push({ index: i, kind: 'after' });
+          prevKind = 'punct';
           continue;
         }
       }
 
-      out += cmd;
-      i = end;
-      prevNonSpace = cmd;
+      if (isOuter && cmd === '\\pmod' && fullPlainLen > 20) {
+        const pStart = i;
+        let p = skipSpaces(tex, end);
+        if (p < len && tex[p] === '{') {
+          const b = readBalancedBrace(tex, p);
+          if (b) p = b.end;
+        } else if (p < len && tex[p] === '\\') {
+          p = readCommand(tex, p).end;
+        } else if (p < len) {
+          p += 1;
+        }
+        if (prevKind === 'ord') {
+          rawSplits.push({ index: pStart, kind: 'pmod' });
+        }
+        i = consumeScriptsAndArgs(p);
+        prevKind = 'ord';
+        continue;
+      }
+
+      if (isOuter && (REL_CMDS.has(cmd) || ARROW_ARG_REL_CMDS.has(cmd) || cmd === '\\not')) {
+        const relStart = i;
+        let p = end;
+        if (cmd === '\\not') {
+          const np = skipSpaces(tex, p);
+          if (np < len && tex[np] === '\\') p = readCommand(tex, np).end;
+          else if (np < len) p = np + 1;
+        } else if (ARROW_ARG_REL_CMDS.has(cmd)) {
+          let np = skipSpaces(tex, p);
+          if (np < len && tex[np] === '[') {
+            const ob = readOptionalBracket(tex, np);
+            if (ob) np = skipSpaces(tex, ob.end);
+          }
+          if (np < len && tex[np] === '{') {
+            const bb = readBalancedBrace(tex, np);
+            if (bb) p = bb.end;
+          }
+        }
+        p = consumeScriptsAndArgs(p);
+        if (prevKind === 'ord') {
+          rawSplits.push({ index: relStart, kind: 'rel' });
+        }
+        prevKind = 'rel';
+        i = p;
+        continue;
+      }
+
+      if (isOuter && ADD_BIN_CMDS.has(cmd)) {
+        if (prevKind === 'ord') {
+          rawSplits.push({ index: i, kind: 'bin' });
+          prevKind = 'bin';
+        } else {
+          prevKind = 'open';
+        }
+        i = end;
+        continue;
+      }
+
+      if (cmd === '\\operatorname') {
+        let p = skipSpaces(tex, end);
+        if (p < len && tex[p] === '*') p = skipSpaces(tex, p + 1);
+        if (p < len && tex[p] === '{') {
+          const b = readBalancedBrace(tex, p);
+          if (b) p = b.end;
+        }
+        i = consumeScriptsAndArgs(p);
+        prevKind = 'op';
+        continue;
+      }
+
+      if (NON_OPERAND_END_CMDS.has(cmd)) {
+        i = consumeScriptsAndArgs(end);
+        if (
+          cmd !== '\\,' &&
+          cmd !== '\\;' &&
+          cmd !== '\\:' &&
+          cmd !== '\\ ' &&
+          cmd !== '\\!' &&
+          cmd !== '\\allowbreak'
+        ) {
+          prevKind = 'op';
+        }
+        continue;
+      }
+
+      let p = end;
+      if (cmd === '\\sqrt') {
+        const sp = skipSpaces(tex, p);
+        if (sp < len && tex[sp] === '[') {
+          const ob = readOptionalBracket(tex, sp);
+          if (ob) p = ob.end;
+        }
+      }
+      while (MANDATORY_ARG_CMDS.has(cmd)) {
+        const sp = skipSpaces(tex, p);
+        if (sp < len && tex[sp] === '{') {
+          const b = readBalancedBrace(tex, sp);
+          if (b) {
+            p = b.end;
+            continue;
+          }
+        }
+        break;
+      }
+      i = consumeScriptsAndArgs(p);
+      prevKind = 'ord';
       continue;
     }
 
-    if (ch === '{') {
-      braceDepth += 1;
-      out += ch;
+    if (OPEN_DELIMS.has(ch)) {
+      delimDepth += 1;
+      prevKind = 'open';
       i += 1;
-      prevNonSpace = ch;
+      continue;
+    }
+    if (CLOSE_DELIMS.has(ch)) {
+      delimDepth = Math.max(0, delimDepth - 1);
+      i = consumeScriptsAndArgs(i + 1);
+      prevKind = 'ord';
       continue;
     }
 
-    if (ch === '}') {
-      braceDepth = Math.max(0, braceDepth - 1);
-      out += ch;
+    if (isOuter && (ch === '=' || ch === '<' || ch === '>' || ch === ':')) {
+      const relStart = i;
+      let p = i + 1;
+      while (p < len && (tex[p] === '=' || tex[p] === ':')) p += 1;
+      if (prevKind === 'ord') {
+        rawSplits.push({ index: relStart, kind: 'rel' });
+      }
+      prevKind = 'rel';
+      i = p;
+      continue;
+    }
+
+    if (isOuter && (ch === '+' || ch === '-')) {
+      if (prevKind === 'ord') {
+        const nx = skipSpaces(tex, i + 1);
+        if (nx < len && !/^[,;.)\]}]/.test(tex.slice(nx))) {
+          rawSplits.push({ index: i, kind: 'bin' });
+          prevKind = 'bin';
+          i += 1;
+          continue;
+        }
+      }
+      prevKind = 'open';
       i += 1;
-      prevNonSpace = ch;
       continue;
     }
 
-    const isTopLevel = braceDepth === 0 && envDepth === 0 && leftRightDepth === 0;
-    if (isTopLevel && (ch === ',' || ch === ';')) {
-      const isThousandsSep =
+    if (isOuter && (ch === ',' || ch === ';')) {
+      const isThousands =
         ch === ',' &&
         i > 0 &&
         i + 1 < len &&
         /[0-9]/.test(tex[i - 1]) &&
         /[0-9]/.test(tex[i + 1]);
-      const prevBlocksBreak =
-        prevNonSpace === '^' ||
-        prevNonSpace === '_' ||
-        PREFIX_ARG_COMMANDS.has(prevNonSpace);
-
-      out += ch;
       i += 1;
-
-      if (!isThousandsSep && !prevBlocksBreak) {
-        const nextIdx = skipSpaces(tex, i);
-        if (nextIdx < len && tex[nextIdx] === '\\') {
-          const { cmd: nextCmd, end: nextEnd } = readCommand(tex, nextIdx);
-          if (nextCmd === '\\quad' || nextCmd === '\\qquad') {
-            prevNonSpace = ch;
-            continue;
-          }
-          if (nextCmd === '\\ ' || nextCmd === '\\;' || nextCmd === '\\,') {
-            out += tex.slice(i, nextEnd);
-            i = nextEnd;
-            if (!isNoBreakBeforeNext(tex, i)) {
-              out += '\\allowbreak ';
-              prevNonSpace = '\\allowbreak';
-            } else {
-              prevNonSpace = nextCmd;
-            }
+      if (!isThousands) {
+        const nx = skipSpaces(tex, i);
+        if (nx < len && tex[nx] === '\\') {
+          const { cmd: nc, end: ne } = readCommand(tex, nx);
+          if (nc === '\\,' || nc === '\\;' || nc === '\\ ' || nc === '\\:') {
+            i = ne;
+          } else if (nc === '\\quad' || nc === '\\qquad') {
+            prevKind = 'punct';
             continue;
           }
         }
-        if (!isNoBreakBeforeNext(tex, i)) {
-          out += '\\allowbreak ';
-          prevNonSpace = '\\allowbreak';
-        } else {
-          prevNonSpace = ch;
-        }
-        continue;
+        rawSplits.push({ index: i, kind: 'after' });
+        prevKind = 'punct';
       }
-
-      prevNonSpace = ch;
       continue;
     }
 
-    out += ch;
-    if (ch !== ' ' && ch !== '\t' && ch !== '\n' && ch !== '\r') {
-      prevNonSpace = ch;
-    }
-    i += 1;
+    i = consumeScriptsAndArgs(i + 1);
+    prevKind = 'ord';
   }
 
+  const splits = rawSplits.filter((sp, idx) => {
+    if (sp.kind === 'bin') {
+      const nextIdx = idx + 1 < rawSplits.length ? rawSplits[idx + 1].index : len;
+      const rhsPiece = tex.slice(sp.index + 1, nextIdx);
+      if (estimatePlainLen(rhsPiece) <= 3) return false;
+    }
+    return true;
+  });
+
+  if (splits.length === 0) return tex;
+
+  function formatWrappedSegment(rawPiece: string, leadKind: SplitKind | ''): { text: string; wrapped: boolean } {
+    const trimmed = trimSafe(rawPiece);
+    if (!trimmed) return { text: '', wrapped: false };
+    if (estimatePlainLen(trimmed) > 24) {
+      return { text: trimmed, wrapped: false };
+    }
+    if (leadKind === 'bin') {
+      if (trimmed.startsWith('\\pm') || trimmed.startsWith('\\mp')) {
+        const opLen = 3;
+        return { text: `{${trimmed.slice(0, opLen)}\\:${trimmed.slice(opLen)}}`, wrapped: true };
+      }
+      if (trimmed[0] === '+' || trimmed[0] === '-') {
+        return { text: `{${trimmed[0]}\\:${trimmed.slice(1)}}`, wrapped: true };
+      }
+    }
+    return { text: `{${trimmed}}`, wrapped: true };
+  }
+
+  let out = '';
+  let segStart = 0;
+  let nextLeadKind: SplitKind | '' = '';
+
+  for (const sp of splits) {
+    const piece = tex.slice(segStart, sp.index);
+    const { text } = formatWrappedSegment(piece, nextLeadKind);
+    if (text) {
+      out += text;
+      const nextRaw = trimSafe(tex.slice(sp.index, sp.index + 32));
+      const nextWillWrap = nextRaw.length > 0 && estimatePlainLen(nextRaw) <= 24;
+      if (sp.kind === 'rel') {
+        out += '\\;\\allowbreak ';
+      } else if (sp.kind === 'bin') {
+        out += nextWillWrap ? '\\:\\allowbreak ' : '\\allowbreak ';
+      } else {
+        out += '\\allowbreak ';
+      }
+    }
+    segStart = sp.index;
+    nextLeadKind = sp.kind === 'after' || sp.kind === 'pmod' ? '' : sp.kind;
+  }
+  const tail = formatWrappedSegment(tex.slice(segStart), nextLeadKind);
+  if (tail.text) out += tail.text;
   return out;
+}
+
+function enhanceTexForLineBreaking(tex: string): string {
+  return segmentTopLevelFormula(tex);
 }
 
 function renderKatexSafe(tex: string, displayMode: boolean, allowSoftBreaks = true): string {
   if (allowSoftBreaks) {
-    const enhanced = injectSoftBreaks(tex);
+    const enhanced = enhanceTexForLineBreaking(tex);
     if (enhanced !== tex) {
       try {
         return katex.renderToString(enhanced, {
@@ -422,7 +890,7 @@ function renderKatexSafe(tex: string, displayMode: boolean, allowSoftBreaks = tr
 }
 
 function renderKatexStrict(tex: string, displayMode: boolean): string {
-  const enhanced = injectSoftBreaks(tex);
+  const enhanced = enhanceTexForLineBreaking(tex);
   try {
     return katex.renderToString(enhanced, {
       displayMode,
@@ -736,9 +1204,116 @@ type StructuredMath = StructuredAligned | StructuredCases;
 
 const ALL_ALIGN_GATHER_ENVS = new Set([...ALIGNED_ENVS, ...GATHERED_ENVS]);
 
+function splitTopLevelQquad(tex: string): string[] | null {
+  const clauses: string[] = [];
+  let start = 0;
+  let i = 0;
+  let braceDepth = 0;
+  let lrDepth = 0;
+  let delimDepth = 0;
+  const len = tex.length;
+
+  while (i < len) {
+    const ch = tex[i];
+    if (ch === '%') {
+      while (i < len && tex[i] !== '\n') i += 1;
+      continue;
+    }
+    if (ch === '{') {
+      braceDepth += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === '}') {
+      braceDepth = Math.max(0, braceDepth - 1);
+      i += 1;
+      continue;
+    }
+    if (ch === '\\') {
+      const { cmd, end } = readCommand(tex, i);
+      if (cmd === '\\left') {
+        lrDepth += 1;
+        const dPos = skipSpaces(tex, end);
+        i = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
+        continue;
+      }
+      if (cmd === '\\right') {
+        lrDepth = Math.max(0, lrDepth - 1);
+        const dPos = skipSpaces(tex, end);
+        i = dPos < len ? (tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1) : end;
+        continue;
+      }
+      if (DELIM_SIZE_MODS.has(cmd)) {
+        const dPos = skipSpaces(tex, end);
+        if (dPos < len) {
+          const dEnd = tex[dPos] === '\\' ? readCommand(tex, dPos).end : dPos + 1;
+          const dTok = tex.slice(dPos, dEnd);
+          if (OPEN_DELIMS.has(dTok) || cmd.endsWith('l')) delimDepth += 1;
+          else if (CLOSE_DELIMS.has(dTok) || cmd.endsWith('r')) delimDepth = Math.max(0, delimDepth - 1);
+          i = dEnd;
+          continue;
+        }
+      }
+      if (OPEN_DELIMS.has(cmd)) {
+        delimDepth += 1;
+        i = end;
+        continue;
+      }
+      if (CLOSE_DELIMS.has(cmd)) {
+        delimDepth = Math.max(0, delimDepth - 1);
+        i = end;
+        continue;
+      }
+      if (cmd === '\\qquad' && braceDepth === 0 && lrDepth === 0 && delimDepth === 0) {
+        const piece = trimSafe(tex.slice(start, i)).replace(/[,;]$/, '').trim();
+        const rawPiece = trimSafe(tex.slice(start, i));
+        if (piece.length > 0) {
+          clauses.push(rawPiece);
+        }
+        start = end;
+      }
+      i = end;
+      continue;
+    }
+    if (OPEN_DELIMS.has(ch)) {
+      delimDepth += 1;
+    } else if (CLOSE_DELIMS.has(ch)) {
+      delimDepth = Math.max(0, delimDepth - 1);
+    }
+    i += 1;
+  }
+
+  if (clauses.length === 0) return null;
+  const tail = trimSafe(tex.slice(start));
+  if (tail.length > 0) {
+    clauses.push(tail);
+  }
+  return clauses.length >= 2 ? clauses : null;
+}
+
 function extractStructuredMath(tex: string): StructuredMath | null {
   const trimmed = tex.trim();
-  if (!trimmed.includes('\\begin{') || /\\tag\b/.test(trimmed)) {
+  if (/\\tag\b/.test(trimmed)) {
+    return null;
+  }
+
+  if (!trimmed.includes('\\begin{')) {
+    // トップレベル \qquad で並置された複数式を狭幅時のみ縦積み展開する
+    if (trimmed.includes('\\qquad')) {
+      const clauses = splitTopLevelQquad(trimmed);
+      if (clauses) {
+        try {
+          const rows: AlignedRowItem[] = clauses.map((clause) => ({
+            html: renderKatexStrict(clause, true),
+            isContinuation: false,
+            isLhsLead: false
+          }));
+          return { kind: 'gathered', rows };
+        } catch {
+          return null;
+        }
+      }
+    }
     return null;
   }
 
@@ -924,6 +1499,7 @@ interface ScaleTarget {
   kind: 'inline' | 'block';
   availWidth: number;
   padX: number;
+  isStandaloneBlockInline?: boolean;
 }
 
 function getHorizontalPadding(el: HTMLElement): number {
@@ -1027,35 +1603,32 @@ function applyScale(el: HTMLElement, scale: number): void {
   }
 }
 
-function measureMaxBaseWidth(container: HTMLElement): number {
-  let maxBase = 0;
+function measureFormulaMetrics(
+  container: HTMLElement,
+  currentScale: number
+): { unwrappedWidth: number; maxBaseWidth: number } {
+  const safeScale = currentScale > 0.05 ? currentScale : 1;
+  let unwrappedWidth = 0;
+  let maxBaseWidth = 0;
   const htmlNodes = container.querySelectorAll<HTMLElement>('.katex-html');
   for (let i = 0; i < htmlNodes.length; i += 1) {
+    let lineSum = 0;
     const children = htmlNodes[i].children;
     for (let j = 0; j < children.length; j += 1) {
       const child = children[j] as HTMLElement;
-      if (child.classList.contains('base')) {
-        const w = child.getBoundingClientRect().width;
-        if (w > maxBase) maxBase = w;
+      const w = child.getBoundingClientRect().width / safeScale;
+      if (w > 0) {
+        lineSum += w;
+        if (child.classList.contains('base') && w > maxBaseWidth) {
+          maxBaseWidth = w;
+        }
       }
     }
+    if (lineSum > unwrappedWidth) {
+      unwrappedWidth = lineSum;
+    }
   }
-  return maxBase;
-}
-
-function measureTargetOverflowWidth(target: ScaleTarget): number {
-  const maxBase = measureMaxBaseWidth(target.el);
-  if (target.kind === 'inline') {
-    if (maxBase > 0) return maxBase;
-    return target.el.getBoundingClientRect().width;
-  }
-  let maxWidth = Math.max(maxBase, target.el.scrollWidth - target.padX);
-  const htmlNodes = target.el.querySelectorAll<HTMLElement>('.katex-html');
-  for (let i = 0; i < htmlNodes.length; i += 1) {
-    const sw = htmlNodes[i].scrollWidth;
-    if (sw > maxWidth) maxWidth = sw;
-  }
-  return maxWidth;
+  return { unwrappedWidth, maxBaseWidth };
 }
 
 function computeAdaptiveScale(target: ScaleTarget, contentWidth: number): number {
@@ -1275,12 +1848,14 @@ class MathLayoutManager {
     interface NativeProbe {
       entry: BlockEntry;
       availWidth: number;
+      padX: number;
     }
 
     const nativeProbes: NativeProbe[] = [];
     const scaleTargets: ScaleTarget[] = [];
     const stateTransitions: Array<() => void> = [];
     const finalScaleWrites: Array<{ el: HTMLElement; scale: number }> = [];
+    const wrapClassWrites: Array<{ el: HTMLElement; cls: string; add: boolean }> = [];
 
     // Phase 1: 可視性・利用可能幅の確認と対象収集
     for (let i = 0; i < batch.length; i += 1) {
@@ -1302,12 +1877,12 @@ class MathLayoutManager {
               stateTransitions.push(() => entry.setResponsive(false));
               continue;
             }
-            if (availWidth >= entry.cachedNativeWidth + 4) {
-              // 十分な幅に戻ったら元のネイティブ aligned / cases 表示へ復帰
+            if (availWidth >= entry.cachedNativeWidth + 6) {
+              // 十分な幅に戻ったら元のネイティブ aligned / cases / qquad 表示へ復帰
               stateTransitions.push(() => entry.setResponsive(false));
               continue;
             }
-            // 段別展開中の各行・各セルを独立に適応縮小チェック
+            // 段別展開中の各行・各セルを独立に適応縮小・折返しチェック
             const units = entry.scrollEl.querySelectorAll<HTMLElement>('.math-fit-unit');
             for (let u = 0; u < units.length; u += 1) {
               const unit = units[u];
@@ -1322,7 +1897,7 @@ class MathLayoutManager {
               }
             }
           } else {
-            nativeProbes.push({ entry, availWidth });
+            nativeProbes.push({ entry, availWidth, padX });
           }
         } else {
           scaleTargets.push({
@@ -1340,72 +1915,63 @@ class MathLayoutManager {
           el: entry.el,
           kind: 'inline',
           availWidth,
-          padX: 0
+          padX: 0,
+          isStandaloneBlockInline: Boolean(entry.el.closest('.prereq-formula-wrap'))
         });
       }
     }
 
-    // Fast-path チェック：現在 scale === 1 で収まっている要素は DOM 書き込みなしで完了
-    const needResetTargets: ScaleTarget[] = [];
-    for (let i = 0; i < scaleTargets.length; i += 1) {
-      const target = scaleTargets[i];
-      if (getCurrentScale(target.el) === 1) {
-        const width = measureTargetOverflowWidth(target);
-        if (width <= target.availWidth + 0.5) {
-          continue;
-        }
-        finalScaleWrites.push({
-          el: target.el,
-          scale: computeAdaptiveScale(target, width)
-        });
-      } else {
-        needResetTargets.push(target);
-      }
-    }
-
-    // Phase 2: 縮小中だった要素と nativeProbe のスケールを一括リセット
-    for (let i = 0; i < nativeProbes.length; i += 1) {
-      const el = nativeProbes[i].entry.scrollEl;
-      if (getCurrentScale(el) !== 1) {
-        el.style.setProperty('--math-scale', '1');
-      }
-    }
-    for (let i = 0; i < needResetTargets.length; i += 1) {
-      needResetTargets[i].el.style.setProperty('--math-scale', '1');
-    }
-
-    // Phase 3: 単一リフロー内で本来の未縮小幅を一括計測
+    // Phase 2: 読み取りフェーズ（拡大・縮小せず自然な折返しを優先し、分割不能要素の溢れのみ縮小で救済）
     for (let i = 0; i < nativeProbes.length; i += 1) {
       const probe = nativeProbes[i];
-      const intrinsicWidth = measureMaxBaseWidth(probe.entry.scrollEl);
+      const curScale = getCurrentScale(probe.entry.scrollEl);
+      const metrics = measureFormulaMetrics(probe.entry.scrollEl, curScale);
+      const intrinsicWidth =
+        metrics.unwrappedWidth > 0
+          ? metrics.unwrappedWidth
+          : (probe.entry.scrollEl.scrollWidth - probe.padX) / curScale;
       probe.entry.cachedNativeWidth = intrinsicWidth;
       probe.entry.cachedFontGen = this.fontGeneration;
-      if (intrinsicWidth > probe.availWidth + 1) {
-        stateTransitions.push(() => probe.entry.setResponsive(true));
-      } else {
+
+      if (intrinsicWidth <= probe.availWidth + 1) {
         finalScaleWrites.push({ el: probe.entry.scrollEl, scale: 1 });
+      } else {
+        stateTransitions.push(() => probe.entry.setResponsive(true));
       }
     }
 
-    for (let i = 0; i < needResetTargets.length; i += 1) {
-      const target = needResetTargets[i];
-      const nextAvail =
-        target.kind === 'inline'
-          ? getAvailableWidthForInline(target.el)
-          : getContentBoxWidth(target.el).availWidth;
-      if (nextAvail < 24) {
-        finalScaleWrites.push({ el: target.el, scale: 1 });
-        continue;
+    for (let i = 0; i < scaleTargets.length; i += 1) {
+      const target = scaleTargets[i];
+      const curScale = getCurrentScale(target.el);
+      const metrics = measureFormulaMetrics(target.el, curScale);
+
+      if (target.kind === 'block') {
+        const maxBase =
+          metrics.maxBaseWidth > 0
+            ? metrics.maxBaseWidth
+            : (target.el.scrollWidth - target.padX) / curScale;
+        const scale =
+          maxBase <= target.availWidth + 1 ? 1 : computeAdaptiveScale(target, maxBase);
+        finalScaleWrites.push({ el: target.el, scale });
+      } else {
+        const unwrapped =
+          metrics.unwrappedWidth > 0
+            ? metrics.unwrappedWidth
+            : target.el.getBoundingClientRect().width / curScale;
+        const maxBase = metrics.maxBaseWidth > 0 ? metrics.maxBaseWidth : unwrapped;
+        const needForceWrap = unwrapped > target.availWidth + 1;
+        wrapClassWrites.push({ el: target.el, cls: 'is-force-wrap', add: needForceWrap });
+        const scale =
+          maxBase <= target.availWidth + 1 ? 1 : computeAdaptiveScale(target, maxBase);
+        finalScaleWrites.push({ el: target.el, scale });
       }
-      target.availWidth = nextAvail;
-      const width = measureTargetOverflowWidth(target);
-      finalScaleWrites.push({
-        el: target.el,
-        scale: computeAdaptiveScale(target, width)
-      });
     }
 
-    // Phase 4: 最終スケールと段別モード切替を一括適用
+    // Phase 3: 最終クラス・スケール・段別モード切替を一括適用
+    for (let i = 0; i < wrapClassWrites.length; i += 1) {
+      const w = wrapClassWrites[i];
+      w.el.classList.toggle(w.cls, w.add);
+    }
     for (let i = 0; i < finalScaleWrites.length; i += 1) {
       applyScale(finalScaleWrites[i].el, finalScaleWrites[i].scale);
     }
@@ -1417,8 +1983,17 @@ class MathLayoutManager {
 
 const mathLayoutManager = new MathLayoutManager();
 
+function isCompactInlineTex(tex: string): boolean {
+  return (
+    !tex.includes('\\begin{') &&
+    !tex.includes('\\quad') &&
+    !tex.includes('\\qquad') &&
+    estimatePlainLen(tex) <= 15
+  );
+}
+
 function shouldObserveInline(tex: string): boolean {
-  return tex.length >= 14 || WIDE_INLINE_CMD_RE.test(tex);
+  return tex.length >= 8 || WIDE_INLINE_CMD_RE.test(tex);
 }
 
 // ============================================================================
@@ -1433,6 +2008,7 @@ export function MathInline({ tex }: MathInlineProps) {
   const spanRef = useRef<HTMLSpanElement>(null);
 
   const html = useMemo(() => renderKatexSafe(tex, false, true), [tex]);
+  const isCompact = useMemo(() => isCompactInlineTex(tex), [tex]);
   const mayOverflow = useMemo(() => shouldObserveInline(tex), [tex]);
 
   useLayoutEffect(() => {
@@ -1441,6 +2017,7 @@ export function MathInline({ tex }: MathInlineProps) {
 
     const needsObserve = mayOverflow || Boolean(el.closest('.prereq-formula-wrap'));
     if (!needsObserve) {
+      el.classList.remove('is-force-wrap');
       applyScale(el, 1);
       return;
     }
@@ -1455,6 +2032,7 @@ export function MathInline({ tex }: MathInlineProps) {
 
     return () => {
       mathLayoutManager.unregister(entry);
+      el.classList.remove('is-force-wrap');
       applyScale(el, 1);
     };
   }, [tex, mayOverflow]);
@@ -1462,7 +2040,7 @@ export function MathInline({ tex }: MathInlineProps) {
   return (
     <span
       ref={spanRef}
-      className="math-inline-wrap"
+      className={`math-inline-wrap${isCompact ? ' is-nowrap' : ''}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

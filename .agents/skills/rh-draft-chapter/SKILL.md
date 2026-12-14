@@ -21,8 +21,8 @@ description: リーマン予想教科書の章の新規執筆・続き・先行�
 - 新規は最新 `main` 基点で `draft/NN-章ID` を作成し、同章の既存 `draft/*` があれば上書きせず再開する。**別章の未コミット変更を持ち越して別ブランチへ切り替えず**、査読引き渡し済みの同章へ並行追記しない。
 
 ## 3. 書式・根拠・前章参照チェック
-- **見本**：[第2章本文](../../../chapters/ch02-zeta-and-euler-product.md)、[第2章演習](../../../exercises/ex02.md)。
-- **命名と変数**：`chapters/chNN-<stem>.md`・`exercises/exNN.md`、`# 第<!--chnum:holomorphic-->3<!--/chnum-->章 ...`（第3章での例）。章・定理・演習参照は開始/閉じタグを含む形式で書く（第2章本文内での例：`<!--ch:zeta-euler-->[第2章](./ch02-zeta-and-euler-product.md)<!--/ch-->`、`<!--ref:zeta-euler#thm-2-3|定理 {n}.3-->[定理 2.3](#thm-2-3)<!--/ref-->`、`<!--ex:zeta-euler#exr-2-1|問題 {n}.1-->[問題 2.1](../exercises/ex02.md#exr-2-1)<!--/ex-->`）。
+- **見本**：[第2章本文](../../../chapters/ch02-chebyshev-and-prime-error.md)、[第2章演習](../../../exercises/ex02.md)。
+- **命名と変数**：`chapters/chNN-<stem>.md`・`exercises/exNN.md`、`# 第<!--chnum:zeta-euler-->3<!--/chnum-->章 ...`（第3章での例）。章・定理・演習参照は開始/閉じタグを含む形式で書く（第2章本文内での例：`<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->`、`<!--ref:prime-map#thm-2-3|定理 {n}.3-->[定理 2.3](#thm-2-3)<!--/ref-->`、`<!--ex:prime-map#exr-2-1|問題 {n}.1-->[問題 2.1](../exercises/ex02.md#exr-2-1)<!--/ex-->`）。
 - **アンカーと枠**：`<a id="sec-N-1"></a>`・`def-N-1`・`lem-N-1`・`thm-N-1`・`exr-N-1`・`fig-NN-01`・`col-NN-01`。節直後に `::: prereq`（本書で既解説の事項のみ）、本文 `<!--mn:mn-N-1-->` 直後に `::: margin mn-N-1 | 分類 | 本文からの直接引用見出し`（カギ括弧なし）、演習は `::: details ヒント` と `::: details 解答`、章末に `::: info 章末余白コラム：...`。
 - **未公開の前章参照**：別章を作業ツリーへ混ぜず、未公開前章の**固定版（確定コミット SHA）**を `git show <固定SHA>:chapters/chNN-<stem>.md` 等で読み、正確な記号・証明済み前提・定理番号・アンカーを確認して参照した固定 SHA・仮参照・未確定点を申し送る。
 - **品質・参考文献・図解**：[AGENTS.md](../../../AGENTS.md) §2.4（18項目）・§3・§4 と [NOTATION.md](../../../NOTATION.md) を満たす。一次資料・論文は [参考文献](../../../references/bibliography.md) の `#bib-...` へリンクし、未確認事項は捏造せず「要確認」とする。対話図形は [interactive/README.md](../../../interactive/README.md) に従い、先行執筆では章専用の仕様・補助データ（`interactive/fig-NN-MM-<slug>/spec.md` 等）と本文側の `::: figure fig-NN-01 ...` 配置案までを作成して未実装なら「（未実装）」と明記し、React / TypeScript 等の共有 UI 組込・共通設定・他章本文の変更は行わない（共有 UI 組込は査読時の `【Codex経由】` 実装で担当）。
