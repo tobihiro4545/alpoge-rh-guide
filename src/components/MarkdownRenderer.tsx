@@ -11,6 +11,7 @@ import { isPublicStatus } from '../utils/pageStatus';
 import { AbelFigure, PrimeRaceFigure } from './ChapterOneFigures';
 import { EulerProductFigure, ZetaFigure } from './ChapterTwoFigures';
 import { ComplexPowerFigure } from './ComplexPowerFigure';
+import { ContourDeformationFigure } from './ContourDeformationFigure';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
 import { LogIntegralFigure } from './LogIntegralFigure';
@@ -529,6 +530,8 @@ export function MarkdownRenderer({
                   <ZetaFigure />
                 ) : blk.figureId === 'fig-05-01' ? (
                   <ComplexPowerFigure />
+                ) : blk.figureId === 'fig-06-01' ? (
+                  <ContourDeformationFigure />
                 ) : (
                   <CalloutNote
                     title={
