@@ -1660,7 +1660,7 @@ export function PrimeRaceFigure() {
       <p className="ch1-disclaimer">
         ※ この図解は <MathInline tex="10 \le x \le 100{,}000" /> の有限範囲における数値計算の例であり、素数定理{' '}
         <MathInline tex="\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = 1" />{' '}
-        や誤差評価の証明ではありません（定理 2.2 の上下界は本章で証明済みですが、比が極限 1 へ収束することの証明は複素解析を用いる後半の章で行います）。
+        や誤差評価の証明ではありません（定理 2.2 の上下界は本章で証明済みですが、比が極限 1 へ収束することの証明は複素解析を用いる後半の章で行います）。なお、<MathInline tex="x > 120" /> の範囲の線は代表点を結んで描画しており、選択位置では実際の素数個数 <MathInline tex="\pi(x)" /> を用いています。
       </p>
     </section>
   );
