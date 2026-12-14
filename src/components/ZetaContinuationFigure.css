@@ -288,13 +288,17 @@
 }
 
 /* 2パネル（左：s平面マップ / 右：値プロファイル） */
-.zcf-panels-grid {
+.zcf-panels-grid,
+.zcf-bottom-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 14px;
+  min-width: 0;
+}
+
+.zcf-panels-grid {
   margin-bottom: 14px;
   align-items: stretch;
-  min-width: 0;
 }
 
 .zcf-plot-card {
@@ -513,11 +517,7 @@
 
 /* 下部：コントロール & 数値読み取り */
 .zcf-bottom-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: 14px;
   align-items: start;
-  min-width: 0;
 }
 
 .zcf-card {
