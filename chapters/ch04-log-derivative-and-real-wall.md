@@ -221,7 +221,7 @@ $$
 
 と抑えられます。$s - \frac{1}{2} - \varepsilon > 0$なので、べき関数の広義積分$\int_1^\infty x^{-1 - (s - 1/2 - \varepsilon)}\,dx < \infty$との比較から、右辺の積分はすべての実数$s > \frac{1}{2}$で絶対収束します。
 
-ここから先は複素平面へ進んだ後（<!--ch:complex-powers..continuation-->[第5章](../outline.md#ch-complex-powers)〜[第11章](../outline.md#ch-continuation)<!--/ch-->および<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->）の予告です。変数$s = \sigma + it$を複素数に広げても$\lvert x^{-s-1}\rvert = x^{-\sigma - 1}$であるため同じべき比較が成り立ち、右辺の積分は半平面$\operatorname{Re}(s) > \frac{1}{2}$上で局所一様に収束して正則関数を定めます。一方、左辺の$-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1}$は複素平面へ有理型に接続でき、$s = 1$の極は両項の差で打ち消されます。したがって実数$s > 1$での一致だけで有理型関数に対する複素解析の**一致の定理**が適用でき、左辺は$\operatorname{Re}(s) > \frac{1}{2}$に極を持てません。もし仮に$\beta = \operatorname{Re}(\rho) > \frac{1}{2}$を満たす非自明零点$\rho = \beta + i\gamma$が存在すると、左辺は$s = \rho$で極を生じて矛盾します。
+ここから先は複素平面へ進んだ後（<!--ch:complex-powers..continuation-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->および<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->）の予告です。変数$s = \sigma + it$を複素数に広げても$\lvert x^{-s-1}\rvert = x^{-\sigma - 1}$であるため同じべき比較が成り立ち、右辺の積分は半平面$\operatorname{Re}(s) > \frac{1}{2}$上で局所一様に収束して正則関数を定めます。一方、左辺の$-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1}$は複素平面へ有理型に接続でき、$s = 1$の極は両項の差で打ち消されます。したがって実数$s > 1$での一致だけで有理型関数に対する複素解析の**一致の定理**が適用でき、左辺は$\operatorname{Re}(s) > \frac{1}{2}$に極を持てません。もし仮に$\beta = \operatorname{Re}(\rho) > \frac{1}{2}$を満たす非自明零点$\rho = \beta + i\gamma$が存在すると、左辺は$s = \rho$で極を生じて矛盾します。
 
 つまり「任意の$\varepsilon > 0$に対して誤差$\psi(x) - x$が$O_\varepsilon(x^{1/2 + \varepsilon})\ (x \ge 1)$に収まる」ことは、非自明零点の実部の上限$\Theta := \sup_\rho \operatorname{Re}(\rho)$が$\frac{1}{2}$以下であることを含意します（さらに後の関数等式による$\rho$と$1 - \rho$の対称性と合わせることで、すべての非自明零点の実部が$\frac{1}{2}$であるというリーマン予想が従います）。なお、積分の絶対収束域と解析接続できる限界は一般には同一ではないため、逆向きに「$\Theta$から誤差$\psi(x) - x$の上界を導く」段階には単なる積分の収束判定では足りず、本書では<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の**明示公式**を用います。
 :::
@@ -508,12 +508,12 @@ $$
 ::: margin mn-4-3 | 実解析との対比 | 実関数としての滑らかさ（$C^\infty$級であること）だけを課したのでは延長の一意性は保証されない
 たとえば$s < 1$で$e^{-1/(1-s)^2}$、$s \ge 1$で$0$と定義した実関数は、$s < 1$側の各階導関数が$\frac{1}{1 - s}$の多項式と$e^{-1/(1-s)^2}$の積となり$s \to 1-$ですべて$0$に収束するため、継ぎ目$s = 1$でも滑らかに繋がり、実数全体で何度でも微分可能（$C^\infty$級）でありながら$s \ge 1$では恒等的に$0$です。もし主部$\frac{1}{s - 1}$を引いた残りを$s = 1$で値$\gamma_{\mathrm{E}}$として$s > 0$上へ滑らかに延長できたとしても、この関数を足せば$s > 1$側を少しも変えずに$s < 1$側だけを滑らかに書き換えることができます（各点でべき級数展開できる実解析的関数に制限すればこうした書き換えは防げますが、$C^\infty$級という条件だけでは防げません）。
 
-ところが複素解析（<!--ch:complex-powers..identity-continuation-->[第5章](../outline.md#ch-complex-powers)〜[第7章](../outline.md#ch-identity-continuation)<!--/ch-->）に進むと、連結な開集合の**すべての点**で複素微分可能（正則）であることを課すだけで自動的に局所べき級数展開が可能になり、このような勝手な貼り合わせは一切不可能になります。
+ところが複素解析（<!--ch:complex-powers..identity-continuation-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第7章](../outline.md#ch-identity-continuation)<!--/ch-->）に進むと、連結な開集合の**すべての点**で複素微分可能（正則）であることを課すだけで自動的に局所べき級数展開が可能になり、このような勝手な貼り合わせは一切不可能になります。
 :::
 
 しかし、変数$s$を実軸から**複素数$s = \sigma + it\ (\sigma, t \in \mathbb{R})$の2次元平面**へ解き放った瞬間、これら2つの壁を鮮やかに乗り越える道が開ける。
 
-- **壁を迂回し、延長先をただ1通りに定める（<!--ch:complex-powers..continuation-->[第5章](../outline.md#ch-complex-powers)〜[第11章](../outline.md#ch-continuation)<!--/ch-->）**
+- **壁を迂回し、延長先をただ1通りに定める（<!--ch:complex-powers..continuation-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第11章](../outline.md#ch-continuation)<!--/ch-->）**
 
   2次元の複素平面では、$s = 1$は領域を分断する壁ではなく「ぐるりと回り込んで反対側へ渡れるたった1つの点」であり、$\mathbb{C} \setminus \{1\}$は連結な開集合になる。そして連結な開集合の全点で複素微分可能な関数（正則関数）には、小さな領域で値が決まれば延長先が存在する限りただ1通りにしか定まらないという驚異の剛性（**一致の定理**）が備わっている。<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->では、まずハンケル積分表示によって$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への正則な延長（$s = 1$では$1$位の極）を具体的に構成してその**存在**を示し、一致の定理によってその**一意性**を保証する。こうして定まった大域的な$\zeta(s)$の上に、**完璧な鏡像対称性（関数等式）**が姿を現す。
 - **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-1859-->[第13章](../outline.md#ch-zeros)〜[第19章](../outline.md#ch-riemann-1859)<!--/ch-->）**
@@ -530,7 +530,7 @@ $$
 
   のように虚部$t$が**対数軸上の回転（波）**を生み出す。この振動する波の重みを備えた複素変数$s = \sigma + it$の上で複素積分（フーリエ・メリン解析）を用いることで、$\psi(x)$の階段から零点に対応する固有振動のスペクトルを明示的に切り出せるようになるのである。そして<!--ref:zeta-wall#thm-4-3|定理 {n}.3-->[定理 4.3](#thm-4-3)<!--/ref--> (3)で確かめた「実軸の$(0, 1)$には$\zeta(s)$の零点が1つもない」という事実は、素数の秘密を握る非自明零点たちがすべて**実軸から離れた虚数の海**に浮かんでいることを、すでに静かに予告している。
 
-さあ、第I部の準備は整った。<!--ch:complex-powers-->[第5章](../outline.md#ch-complex-powers)<!--/ch-->から始まる第II部では、この旅に欠かせない複素解析という船を自分たちの手で一から組み上げ、虚数の次元へと漕ぎ出していこう。
+さあ、第I部の準備は整った。<!--ch:complex-powers-->[第5章](./ch05-holomorphic-and-complex-powers.md)<!--/ch-->から始まる第II部では、この旅に欠かせない複素解析という船を自分たちの手で一から組み上げ、虚数の次元へと漕ぎ出していこう。
 
 
 ---

@@ -38,6 +38,7 @@
 | $z$ | 一般の複素変数 | 複素解析の基礎議論等で用いる |
 | $D(z_0, r), \overline{D(z_0, r)}, C(z_0, r)$ | 開円板 $\{z\in\mathbb{C} : \lvert z - z_0\rvert < r\}$、閉円板、および正の向きの円周 | 複素積分・べき級数・コーシーの積分公式で使用 |
 | $\operatorname{Arg} z, \operatorname{Log} z$ | 偏角の主値（$(-\pi, \pi)$）および複素対数の主値 $\log\lvert z\rvert + i\operatorname{Arg} z$ | スリット平面 $\mathbb{C}\setminus(-\infty, 0]$ 上で定義 |
+| $z^s$ | 複素べき乗（正の実数$a>0$では実対数による$a^s = e^{s\log a}$、一般の複素底では選んだ対数枝$\ell(z)$による$e^{s\ell(z)}$） | 主値はスリット平面$\mathbb{C}\setminus(-\infty, 0]$上で$e^{s\operatorname{Log} z}$（$\operatorname{Arg} z \in (-\pi, \pi)$）とする。複素数同士の積では$(z_1 z_2)^s = z_1^s z_2^s$の指数法則は一般に成り立たない |
 | $L(\gamma)$ | 区分的$C^1$級曲線$\gamma$の弧長 $\int_a^b \lvert\gamma'(t)\rvert\,dt$ | 複素線積分のML評価で使用 |
 | $\tau$ | 上半平面 $\mathbb{H} = \{\tau\in\mathbb{C} : \operatorname{Im}(\tau) > 0\}$ の変数 | 保型形式・テータ関数の議論で使用 |
 | $e(x)$ | 標準指数関数 $e^{2\pi i x}$ | |
@@ -48,6 +49,8 @@
 | $B_{\mathrm{M}}$ | メルテンス定数 $\lim_{x\to\infty}\bigl(\sum_{p\le x}\frac{1}{p} - \log\log x\bigr)$ | ベルヌーイ数$B_n$との衝突を避けるため添字$\mathrm{M}$を付ける |
 | $\lim_{n\to\infty} a_n = L$ | 数列の極限 | $a_n \to L\ (n\to\infty)$ も併用 |
 | $S_N$ | 無限級数の第$N$部分和 $\sum_{n=1}^N a_n$ | 第0項から始める場合は $S_N = \sum_{n=0}^N a_n$ と明記する |
+| $D_N(s)$ | $\zeta(s)$のディリクレ級数の第$N$部分和$\sum_{n=1}^N n^{-s}$ | 有限和として$S_N(s)$とも記す |
+| $\Delta u$ | 平面のラプラシアン$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ | 調和関数（$\Delta u = 0$）の議論で使用。幾何の三角形$\Delta$とは区別する |
 
 ---
 

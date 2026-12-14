@@ -10,6 +10,7 @@ import {
 import { isPublicStatus } from '../utils/pageStatus';
 import { AbelFigure, PrimeRaceFigure } from './ChapterOneFigures';
 import { EulerProductFigure, ZetaFigure } from './ChapterTwoFigures';
+import { ComplexPowerFigure } from './ComplexPowerFigure';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
 import { LogIntegralFigure } from './LogIntegralFigure';
@@ -526,6 +527,8 @@ export function MarkdownRenderer({
                   <EulerProductFigure />
                 ) : blk.figureId === 'fig-04-01' ? (
                   <ZetaFigure />
+                ) : blk.figureId === 'fig-05-01' ? (
+                  <ComplexPowerFigure />
                 ) : (
                   <CalloutNote
                     title={
