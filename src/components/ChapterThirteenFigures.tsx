@@ -1621,54 +1621,6 @@ export function ZeroCountingStaircaseFigure() {
                     />
                   );
                 })}
-
-                {/* 各零点での縦跳び点線と中点規約マーカー */}
-                {FIRST_TEN_ZEROS.map((g, idx) => {
-                  const px = mainGeom.mapX(g);
-                  const pyLow = mainGeom.mapY(idx);
-                  const pyMid = mainGeom.mapY(idx + 0.5);
-                  const pyHigh = mainGeom.mapY(idx + 1);
-                  const isSelected = data.matchedZeroIndex === idx;
-                  return (
-                    <g key={`jmp-${idx}`}>
-                      <line
-                        x1={px}
-                        y1={pyLow}
-                        x2={px}
-                        y2={pyHigh}
-                        stroke="var(--ch13-primary)"
-                        strokeWidth={1}
-                        strokeDasharray="2 2"
-                        opacity={0.55}
-                      />
-                      <circle
-                        cx={px}
-                        cy={pyLow}
-                        r={2.5}
-                        fill="var(--bg-main)"
-                        stroke="var(--ch13-primary)"
-                        strokeWidth={1.3}
-                      />
-                      <circle
-                        cx={px}
-                        cy={pyHigh}
-                        r={2.5}
-                        fill="var(--bg-main)"
-                        stroke="var(--ch13-primary)"
-                        strokeWidth={1.3}
-                      />
-                      <circle
-                        cx={px}
-                        cy={pyMid}
-                        r={isSelected ? 4.8 : 2.9}
-                        fill={isSelected ? 'var(--ch13-amber)' : 'var(--ch13-primary)'}
-                        stroke="var(--bg-main)"
-                        strokeWidth={isSelected ? 1.5 : 0.8}
-                      />
-                    </g>
-                  );
-                })}
-
               </g>
 
               <rect
@@ -1679,6 +1631,54 @@ export function ZeroCountingStaircaseFigure() {
                 fill="none"
                 stroke="var(--border)"
               />
+
+              {/* 各零点での縦跳び点線と中点規約マーカー */}
+              {/* γ10 の白丸や中点も右枠で欠けないよう枠の後に描く */}
+              {FIRST_TEN_ZEROS.map((g, idx) => {
+                const px = mainGeom.mapX(g);
+                const pyLow = mainGeom.mapY(idx);
+                const pyMid = mainGeom.mapY(idx + 0.5);
+                const pyHigh = mainGeom.mapY(idx + 1);
+                const isSelected = data.matchedZeroIndex === idx;
+                return (
+                  <g key={`jmp-${idx}`}>
+                    <line
+                      x1={px}
+                      y1={pyLow}
+                      x2={px}
+                      y2={pyHigh}
+                      stroke="var(--ch13-primary)"
+                      strokeWidth={1}
+                      strokeDasharray="2 2"
+                      opacity={0.55}
+                    />
+                    <circle
+                      cx={px}
+                      cy={pyLow}
+                      r={2.5}
+                      fill="var(--bg-main)"
+                      stroke="var(--ch13-primary)"
+                      strokeWidth={1.3}
+                    />
+                    <circle
+                      cx={px}
+                      cy={pyHigh}
+                      r={2.5}
+                      fill="var(--bg-main)"
+                      stroke="var(--ch13-primary)"
+                      strokeWidth={1.3}
+                    />
+                    <circle
+                      cx={px}
+                      cy={pyMid}
+                      r={isSelected ? 4.8 : 2.9}
+                      fill={isSelected ? 'var(--ch13-amber)' : 'var(--ch13-primary)'}
+                      stroke="var(--bg-main)"
+                      strokeWidth={isSelected ? 1.5 : 0.8}
+                    />
+                  </g>
+                );
+              })}
 
               {/* T = 0 の右極限を示す白丸（T = 0 は未定義） */}
               <circle
@@ -1851,26 +1851,6 @@ export function ZeroCountingStaircaseFigure() {
                     strokeWidth={2}
                   />
                 ))}
-
-                {FIRST_TEN_ZEROS.map((g, idx) => {
-                  const mVal = computeSmoothMainN(g);
-                  if (mVal === null) return null;
-                  const px = resGeom.mapX(g);
-                  const pyMid = resGeom.mapY(idx + 0.5 - mVal);
-                  const isSelected = data.matchedZeroIndex === idx;
-                  return (
-                    <circle
-                      key={`rmid-${idx}`}
-                      cx={px}
-                      cy={pyMid}
-                      r={isSelected ? 4.8 : 2.6}
-                      fill={isSelected ? 'var(--ch13-amber)' : 'var(--ch13-rose)'}
-                      stroke="var(--bg-main)"
-                      strokeWidth={isSelected ? 1.4 : 0.8}
-                    />
-                  );
-                })}
-
               </g>
 
               <rect
@@ -1881,6 +1861,26 @@ export function ZeroCountingStaircaseFigure() {
                 fill="none"
                 stroke="var(--border)"
               />
+
+              {/* γ10 の中点も右枠で欠けないよう枠の後に描く */}
+              {FIRST_TEN_ZEROS.map((g, idx) => {
+                const mVal = computeSmoothMainN(g);
+                if (mVal === null) return null;
+                const px = resGeom.mapX(g);
+                const pyMid = resGeom.mapY(idx + 0.5 - mVal);
+                const isSelected = data.matchedZeroIndex === idx;
+                return (
+                  <circle
+                    key={`rmid-${idx}`}
+                    cx={px}
+                    cy={pyMid}
+                    r={isSelected ? 4.8 : 2.6}
+                    fill={isSelected ? 'var(--ch13-amber)' : 'var(--ch13-rose)'}
+                    stroke="var(--bg-main)"
+                    strokeWidth={isSelected ? 1.4 : 0.8}
+                  />
+                );
+              })}
 
               {/* T = 0 の右極限（差 → −7/8）を示す白丸（T = 0 は未定義） */}
               <circle
