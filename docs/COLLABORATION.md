@@ -19,7 +19,15 @@ Geminiへの編集限定依頼ではシェル・Gitを使わない。直接依�
 
 ## Codexから編集を依頼するとき
 
-教材のルートで、対象、根拠、変更範囲、完了条件を指定する。
+教材のルートで、対象、根拠、変更範囲、完了条件を指定する。**本文の執筆・改稿を含む依頼**は、査読後の差し戻しも毎回[本文用スクリプト](../.agents/skills/rh-draft-chapter/scripts/write.js)で起動する。
+
+```text
+node .agents/skills/rh-draft-chapter/scripts/write.js -p "【Codex経由】<依頼内容>。内蔵の閲覧・編集のみ。シェル・Git・ビルド・コミット・公開は禁止。"
+```
+
+`agy` の Orchestrator（`gemini-pro-orchestrator`）を使い、`--settings` で Planner に `Gemini 4 Carbon (High)` を指定する。Executor は CLI の保存値、未設定なら既定値を使う。指定構成を利用できない場合は代替モデルで続けず報告する。
+
+**本文の執筆・改稿を含まない依頼**（図・UI 単独など）は従来どおり起動する。
 
 ```text
 agy --model gemini-4-neon-high --mode accept-edits -p "【Codex経由】<依頼内容>。内蔵の閲覧・編集のみ。シェル・Git・ビルド・コミット・公開は禁止。"

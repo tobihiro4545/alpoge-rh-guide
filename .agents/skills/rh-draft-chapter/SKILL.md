@@ -5,7 +5,7 @@ description: リーマン予想教材の「次の章を書いて」、章指定�
 
 # 章の執筆・改稿
 
-[起動モード](../../../GEMINI.md)を先に判別する。Codexは[協業手順](../../../docs/COLLABORATION.md)でGeminiへ依頼する。`【Codex経由】`のGeminiは下記の「原稿」だけを指定範囲に適用し、Gitやシェルを使わない。
+[起動モード](../../../GEMINI.md)を先に判別する。Codexは[協業手順](../../../docs/COLLABORATION.md#codexから編集を依頼するとき)に従い、本文の執筆・改稿を含む依頼は毎回[本文用スクリプト](scripts/write.js)でGeminiへ渡す。`【Codex経由】`のGeminiは下記の「原稿」だけを指定範囲に適用し、Gitやシェルを使わない。
 
 ## 単体執筆の準備
 
