@@ -2,7 +2,7 @@
 
 本ディレクトリには、教科書本編（序文・第1章〜第45章・終章）および巻末補遺の Markdown 原稿を格納する。執筆方針は[章の構成と分量](../.agents/skills/rh-draft-chapter/references/chapter.md)、記号規則は[記号表](../NOTATION.md)、各章のシラバスは[構成表](../outline.md)を正本とする。
 
-先行執筆を始める前に、[chapters.json](../macros/chapters.json) の並び順・`stem`・`status`、実ファイル、および既存の `draft/`・`chapter/` ブランチを確認し、作業手順は [協業手順](../docs/COLLABORATION.md) に従うこと。なお、`"writing"` は未公開（査読前）を表す公開ステータスであり、初稿作成後も査読通過までは `"writing"` のままとなるため、未執筆（ファイル未作成）とは同義ではない。
+先行執筆は[執筆前の確認](../.agents/skills/rh-draft-chapter/SKILL.md#単体執筆の準備)に従う。[章台帳](../macros/chapters.json)の`writing`には初稿のある章も含まれる。
 
 ## 章構成と予定ファイル一覧
 

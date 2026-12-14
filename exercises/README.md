@@ -2,7 +2,7 @@
 
 本ディレクトリには、各章に対応する演習問題（ヒントおよび完全な解答を含む）を格納する。
 
-先行執筆を始める前に、最新のリポジトリをプルして同期したうえで、[chapters.json](../macros/chapters.json) の並び順・`stem`・`status`、実ファイル、および既存の `draft/`・`chapter/` ブランチを確認し、作業手順は [協業手順](../docs/COLLABORATION.md) に従うこと。なお、`"writing"` は未公開（査読前）を表す公開ステータスであり、初稿作成後も査読通過までは `"writing"` のままとなるため、未執筆（ファイル未作成）とは同義ではない。
+先行執筆は[執筆前の確認](../.agents/skills/rh-draft-chapter/SKILL.md#単体執筆の準備)に従う。[章台帳](../macros/chapters.json)の`writing`には初稿のある章も含まれる。
 
 ## 予定ファイル一覧
 
