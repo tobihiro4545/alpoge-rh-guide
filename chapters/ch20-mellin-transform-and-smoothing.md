@@ -2,7 +2,11 @@
 
 <!--ch:fourier..poisson-theta-->[第18章](./ch18-fourier-transform-and-inversion.md)〜[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->を通じて、私たちは加法群$(\mathbb{R}, +)$上の関数を「純粋な波$e^{2\pi i x y}$」へと分解し、また復元する**フーリエ変換**・**フーリエ反転公式**・**ポアソン和公式**を完成させた。
 
-ところが、素数分布の主役であるディリクレ級数やオイラー積が住んでいるのは、足し算ではなく**掛け算の世界**（乗法群$(\mathbb{R}_{>0}, \times)$）である。素数冪$n = p^k$の寄与が複素変数$s$のもとで$n^{-s}$というべき乗を伴って現れ、積分核にも$x^{s-1}\,dx = x^s\,\frac{dx}{x}$が現れるのは、すべて掛け算に対して不変な測度$\frac{dx}{x}$が背後で働いているからにほかならない。
+ところが、素数分布の主役であるディリクレ級数やオイラー積が住んでいるのは、足し算ではなく**掛け算の世界**（乗法群$(\mathbb{R}_{>0}, \times)$）である。素数冪$n = p^k$の寄与が複素変数$s$のもとで$n^{-s}$というべき乗を伴って現れ、積分核にも$x^{s-1}\,dx = x^s\,\frac{dx}{x}$が現れるのは、すべて掛け算に対して不変な測度$\frac{dx}{x}$が背後で働いているからにほかならない<!--mn:mn-20-1-->。
+
+::: margin mn-20-1 | 掛け算を足し算に翻訳する | 掛け算に対して不変な測度$\frac{dx}{x}$
+微分積分学において$\frac{d}{du} = x\frac{d}{dx}$であり、$dx/x = du$です。したがって正の実軸$(0, \infty)$上でスケール変換$x \mapsto ax$（$a > 0$）を行うことは、対数座標$u = \log x$の上で平行移動$u \mapsto u + \log a$を行うことと完全に等価です。
+:::
 
 では、足し算のレンズであるフーリエ変換に、対数による座標変換$x = e^u$（$u = \log x$）を施して「掛け算の世界」へ持ち込むと何が起きるだろうか。それこそが、正の実軸$(0, \infty)$上の関数を複素右半平面・帯領域の正則関数へ翻訳する**メリン変換**（Mellin transform）
 
@@ -10,11 +14,7 @@ $$
 \widetilde{f}(s) := \int_0^\infty f(x) x^{s-1}\,dx
 $$
 
-である<!--mn:mn-20-1-->。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
-
-::: margin mn-20-1 | 掛け算を足し算に翻訳する | 対数による座標変換$x = e^u$（$u = \log x$）
-微分積分学において$\frac{d}{du} = x\frac{d}{dx}$であり、$dx/x = du$です。したがって正の実軸$(0, \infty)$上でスケール変換$x \mapsto ax$（$a > 0$）を行うことは、対数座標$u = \log x$の上で平行移動$u \mapsto u + \log a$を行うことと完全に等価です。
-:::
+である。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
 
 しかし本章が目指すもう一つの、そして現代解析的整数論および本書後半（<!--ch:distributions-weil-->[第21章](../outline.md#ch-distributions-weil)<!--/ch-->、<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->、<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）へ直結する決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
 
@@ -269,7 +269,7 @@ $$
 
 まずは、有限な区間の外では恒等的に$0$であるにもかかわらず、実数全体で$C^\infty$級（無限回微分可能）という不思議な関数、すなわち**バンプ関数**（bump function）と**軟化子**（mollifier）を、一点の曖昧さもなく手で構成して$C^\infty$性を完全証明しよう<!--mn:mn-20-3-->。
 
-::: margin mn-20-3 | なぜ非解析関数が必要なのか | 無限回微分可能（$C^\infty$級）
+::: margin mn-20-3 | なぜ非解析関数が必要なのか | $C^\infty$級（無限回微分可能）
 各点の近傍で収束する局所べき級数で表される実解析関数$f$が区間$(-1, 0)$上で恒等的に$0$なら、すべての導関数が$0$となる集合$\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$の連結性から$f$は$\mathbb{R}$全体で$0$になってしまいます（複素正則関数の一致の定理<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->と同じ原理です）。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な$C^\infty$級関数**でなければならず、その典型が$t = 0$で各階微分がすべて$0$になる$e^{-1/t}$なのです。
 :::
 
@@ -404,7 +404,11 @@ F_\varepsilon(x)
 \end{aligned}
 $$
 
-まず任意のコンパクト区間$[a, b] \subset (0, \infty)$を固定すると、$x \in [a, b]$に対して$\log x - v \in [-\varepsilon, \varepsilon]$の外では$\rho_\varepsilon(\log x - v) \equiv 0$となるため、積分範囲は固定された有界閉区間$J := [\log a - \varepsilon, \log b + \varepsilon]$に完全に収まる。$v \in J$上で$v \mapsto F(e^v)$は区分的連続ゆえ有界（$M := \sup_{v \in J}\lvert F(e^v)\rvert < \infty$）である。
+まず任意のコンパクト区間$[a, b] \subset (0, \infty)$を固定すると、$x \in [a, b]$に対して$\log x - v \in [-\varepsilon, \varepsilon]$の外では$\rho_\varepsilon(\log x - v) \equiv 0$となるため、積分範囲は固定された有界閉区間$J := [\log a - \varepsilon, \log b + \varepsilon]$に完全に収まる。$v \in J$上で$v \mapsto F(e^v)$は区分的連続ゆえ有界（$M := \sup_{v \in J}\lvert F(e^v)\rvert < \infty$）である<!--mn:mn-20-4-->。
+
+::: margin mn-20-4 | 一様テイラー余項の威力 | 積分範囲は固定された有界閉区間$J := [\log a - \varepsilon, \log b + \varepsilon]$に完全に収まる
+ここでは区間$J$が有限閉区間であり、かつ軟化子$\rho_\varepsilon$の2階導関数が有界（$\sup\lvert\rho_\varepsilon''\rvert < \infty$）であるため、広義積分でもルベーグ優収束定理も使わずに、初等的な不等式だけで差分商の極限と積分の交換が一撃で正当化されます。
+:::
 
 ここで$G_\varepsilon(w) := F_\varepsilon(e^w) = \int_{-\infty}^\infty F(e^v)\rho_\varepsilon(w - v)\,dv$（$w \in \mathbb{R}$）とおくと、$w \in (\log a, \log b)$では$G_\varepsilon(w) = \int_J F(e^v)\rho_\varepsilon(w - v)\,dv$と表せる。任意の$w_0 \in (\log a, \log b)$と$w_0 + h \in (\log a, \log b)$（$h \ne 0$）に対する差分商を考えると、$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$より平均値の定理から
 
@@ -415,7 +419,7 @@ $$
 \end{aligned}
 $$
 
-が$v \in J$に関して一様に成り立つ<!--mn:mn-20-4-->。したがって
+が$v \in J$に関して一様に成り立つ。したがって
 
 $$
 \begin{aligned}
@@ -433,10 +437,6 @@ $$
 $$
 
 を得る（$u = \log x - v$へ戻し、$t = e^v$で書き直せば第2の等式にもなる）。さらに$0 < x < 2 e^{-\varepsilon}$かつ$u \in [-\varepsilon, \varepsilon]$のとき$0 < x e^{-u} < 2 e^{-\varepsilon} e^{\varepsilon} = 2$ゆえ、$0 < t < 2$で$F(t) = 0$なら$0 < x < 2 e^{-\varepsilon}$で$F_\varepsilon(x) = 0$である。
-
-::: margin mn-20-4 | 一様テイラー余項の威力 | $\rho_\varepsilon \in C_c^\infty(\mathbb{R})$より平均値の定理から
-ここでは区間$J$が有限閉区間であり、かつ軟化子$\rho_\varepsilon$の2階導関数が有界（$\sup\lvert\rho_\varepsilon''\rvert < \infty$）であるため、広義積分でもルベーグ優収束定理も使わずに、初等的な不等式だけで差分商の極限と積分の交換が一撃で正当化されます。
-:::
 
 **(2)** $[a, b] \subset I$を固定する。$I$は開区間なので$\delta_0 > 0$を十分小さく選べば、閉区間$K := [a e^{-\delta_0}, b e^{\delta_0}] \subset I$とできる。$F$はコンパクト区間$K$上で連続ゆえ一様連続である。よって任意の$\eta > 0$に対し、まずある$\gamma > 0$が存在して、$t_1, t_2 \in K$が$\lvert t_1 - t_2\rvert < \gamma$を満たせば$\lvert F(t_1) - F(t_2)\rvert < \eta$となる。次に$\delta \in (0, \delta_0]$を$b(e^\delta - 1) < \gamma$となるように選ぶ。任意の$x \in [a, b]$と$\lvert u\rvert \le \delta$に対して$x,\, x e^{-u} \in K$かつ$\lvert x e^{-u} - x\rvert \le b\max(e^\delta - 1,\, 1 - e^{-\delta}) = b(e^\delta - 1) < \gamma$が成り立つため、$\lvert F(x e^{-u}) - F(x)\rvert < \eta$がすべての$x \in [a, b]$と$\lvert u\rvert \le \delta$で成り立つ。このとき$0 < \varepsilon \le \delta$に対し、$\rho_\varepsilon \ge 0$かつ$\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)\,du = 1$を用いれば、すべての$x \in [a, b]$で
 
@@ -599,7 +599,7 @@ $$
 \end{aligned}
 $$
 
-となる。また各項$u_n(t) := \frac{1}{2\pi} a_n \widetilde{w}(c + it) x^{c+it} n^{-c-it}$は$\mathbb{R}$上連続であり、$\sup_{t\in\mathbb{R}}\lvert\widetilde{w}(c+it)\rvert =: M_w < \infty$ゆえ任意の有界閉区間$[-R, R] \subset \mathbb{R}$上で$\sum_{n=1}^\infty \sup_{t\in[-R, R]}\lvert u_n(t)\rvert \le \frac{M_w x^c}{2\pi}\sum_{n=1}^\infty \frac{\lvert a_n\rvert}{n^c} < \infty$が成り立つ（ワイエルシュトラスのM判定法より各コンパクト区間上で一様収束し、和関数も連続である）。よって級数と広義リーマン積分の項別積分交換定理（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）の2条件がともに満たされ<!--mn:mn-20-5-->、
+となる。また各項$u_n(t) := \frac{1}{2\pi} a_n \widetilde{w}(c + it) x^{c+it} n^{-c-it}$は$\mathbb{R}$上連続であり、$\sup_{t\in\mathbb{R}}\lvert\widetilde{w}(c+it)\rvert =: M_w < \infty$ゆえ任意の有界閉区間$[-R, R] \subset \mathbb{R}$上で$\sum_{n=1}^\infty \sup_{t\in[-R, R]}\lvert u_n(t)\rvert \le \frac{M_w x^c}{2\pi}\sum_{n=1}^\infty \frac{\lvert a_n\rvert}{n^c} < \infty$が成り立つ（ワイエルシュトラスのM判定法より各コンパクト区間上で一様収束し、和関数も連続である）。よって級数と広義リーマン積分の項別積分交換定理（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）の2条件がともに満たされ、
 
 $$
 \begin{aligned}
@@ -609,9 +609,9 @@ $$
 \end{aligned}
 $$
 
-が得られる。なお$c > \sigma_a$上で$\lvert F(c + it)\rvert \le \sum_{n=1}^\infty \lvert a_n\rvert n^{-c}$と一様有界なので、右辺の積分も絶対収束する。
+が得られる。なお$c > \sigma_a$上で$\lvert F(c + it)\rvert \le \sum_{n=1}^\infty \lvert a_n\rvert n^{-c}$と一様有界なので、右辺の積分も絶対収束する<!--mn:mn-20-5-->。
 
-::: margin mn-20-5 | 項別積分交換の完全正当化 | 級数と広義リーマン積分の項別積分交換定理
+::: margin mn-20-5 | 項別積分交換の完全正当化 | 右辺の積分も絶対収束する
 通常のディリクレ級数の教科書では「絶対収束するので和と積分を交換する」と一行で済ませがちですが、本書では<!--ch:improper-schwartz-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)<!--/ch-->で広義リーマン積分に対する優収束・項別交換定理を基礎から完全証明してあるため、この和と積分の交換にも一点の論理的ギャップがありません。
 :::
 

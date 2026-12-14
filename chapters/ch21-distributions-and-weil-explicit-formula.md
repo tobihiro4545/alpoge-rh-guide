@@ -188,7 +188,7 @@ $\mathcal{D}'(\mathbb{R})$は非常に広い空間だが、フーリエ変換は
 >
 >    と定める。さらにすべての整数点に重み$1$のデルタ関数を並べた**ディラックの櫛**（Dirac comb）を$\Delta_{\mathbb{Z}} := \sum_{n \in \mathbb{Z}} \delta_n$（すなわち$\langle \Delta_{\mathbb{Z}}, \varphi\rangle := \sum_{n \in \mathbb{Z}} \varphi(n)$）で定義する。
 
-定義 21.2で述べた2つの基礎事実（重み付き半ノルム$p_{m, k}$の同値性と制限写像$\mathcal{S}'(\mathbb{R}) \hookrightarrow \mathcal{D}'(\mathbb{R})$の単射性）をここで確かめておこう。
+<!--ref:distributions-weil#def-21-2|定義 {n}.2-->[定義 21.2](#def-21-2)<!--/ref-->で述べた2つの基礎事実（重み付き半ノルム$p_{m, k}$の同値性と制限写像$\mathcal{S}'(\mathbb{R}) \hookrightarrow \mathcal{D}'(\mathbb{R})$の単射性）をここで確かめておこう。
 
 まず任意の$m, k \in \mathbb{Z}_{\ge 0}$と$\varphi \in \mathcal{S}(\mathbb{R})$に対して、$\lvert x\rvert^m \le (1 + \lvert x\rvert)^m$より$\|\varphi\|_{m, k} \le p_{m, k}(\varphi)$である。逆に二項定理$(1 + \lvert x\rvert)^m = \sum_{r = 0}^{m}\binom{m}{r}\lvert x\rvert^r$を適用すれば
 
@@ -647,7 +647,7 @@ $$
 
 #### 2. ヴェイユの1952年論文と数論の「統一場理論」
 
-シュワルツの理論が数学界に広まった直後の1952年、**アンドレ・ヴェイユ**（André Weil）は論文 *Sur les « formules explicites » de la théorie des nombres premiers*（André Weil, Sur les « formules explicites » de la théorie des nombres premiers, Communications du Séminaire mathématique de l'Université de Lund, tome supplémentaire (1952), 252–265）を発表した。ヴェイユは、それまでディリクレ指標やデデキント・ゼータ関数ごとに個別のペロン積分と収束の苦労を繰り返していた「明示公式」を、イデール類群の視点のもとで超関数と試験関数$h$の言葉に統一的に書き換えたのである。
+シュワルツの理論が数学界に広まった直後の1952年、**アンドレ・ヴェイユ**（André Weil）は論文 *Sur les « formules explicites » de la théorie des nombres premiers*（Communications du Séminaire mathématique de l'Université de Lund, tome supplémentaire (1952), 252–265）を発表した。ヴェイユは、それまでディリクレ指標やデデキント・ゼータ関数ごとに個別のペロン積分と収束の苦労を繰り返していた「明示公式」を、イデール類群の視点のもとで超関数と試験関数$h$の言葉に統一的に書き換えたのである。
 
 それにより、素数冪の和（有限素点$p$）とガンマ因子$\Gamma'/\Gamma$の積分（無限素点$\infty$）がまったく対等な足し算の相棒として並び、さらに畳み込み試験関数$h = g \star \widetilde{g}$に対する超関数汎関数の正値性がリーマン予想と同値になるという視点（本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向のみを示し、逆向きも含めた同値性はヴェイユの1952年論文の結果として紹介にとどめる）から、後の第V部で学ぶテータリフトをはじめとする現代の解析的・保型表現論的アプローチへの扉が開かれたのである（[`[IK04]`](../references/bibliography.md#bib-ik04), [`[MV06]`](../references/bibliography.md#bib-mv06) 参照）。
 :::
