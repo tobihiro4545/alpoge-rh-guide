@@ -1,0 +1,897 @@
+/* 第12章 対話型図解 12.1（JensenFigure：イェンセンの公式と零点密度・増大度の釣り合い） */
+
+.jf-fig {
+  --jf-primary: #1E4E8C;
+  --jf-primary-soft: rgba(30, 78, 140, 0.1);
+  --jf-secondary: #0F766E;
+  --jf-secondary-soft: rgba(15, 118, 110, 0.14);
+  --jf-rose: #9D174D;
+  --jf-amber: #B45309;
+  --jf-amber-soft: rgba(180, 83, 9, 0.13);
+  --jf-warn: #B91C1C;
+  --jf-warn-soft: rgba(185, 28, 28, 0.14);
+  --jf-muted: #64748B;
+  --jf-grid: rgba(87, 96, 106, 0.17);
+  --jf-axis: rgba(87, 96, 106, 0.56);
+  --jf-badge-ok-bg: #E6F4F1;
+  --jf-badge-ok-text: #0F766E;
+  --jf-badge-ok-border: #A7DBD4;
+  --jf-badge-warn-bg: #FEF2F2;
+  --jf-badge-warn-text: #991B1B;
+  --jf-badge-warn-border: #FECACA;
+  --jf-badge-amber-bg: #FEF3C7;
+  --jf-badge-amber-text: #92400E;
+  --jf-badge-amber-border: #FCD34D;
+  --jf-badge-info-bg: #EBF2FA;
+  --jf-badge-info-text: #1E4E8C;
+  --jf-badge-info-border: #C2D7F2;
+  --jf-math-font: "KaTeX_Main", "STIX Two Text", "Cambria Math", "Times New Roman", Georgia, serif;
+
+  container-type: inline-size;
+  container-name: jf-root;
+  margin: 28px 0;
+  padding: 18px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+[data-theme='dark'] .jf-fig {
+  --jf-primary: #6EA8FE;
+  --jf-primary-soft: rgba(110, 168, 254, 0.14);
+  --jf-secondary: #2DD4BF;
+  --jf-secondary-soft: rgba(45, 212, 191, 0.18);
+  --jf-rose: #F472B6;
+  --jf-amber: #FBBF24;
+  --jf-amber-soft: rgba(251, 191, 36, 0.16);
+  --jf-warn: #F87171;
+  --jf-warn-soft: rgba(248, 113, 113, 0.2);
+  --jf-muted: #94A3B8;
+  --jf-grid: rgba(155, 163, 174, 0.18);
+  --jf-axis: rgba(155, 163, 174, 0.56);
+  --jf-badge-ok-bg: #13302A;
+  --jf-badge-ok-text: #6EE7B7;
+  --jf-badge-ok-border: #1F5B4F;
+  --jf-badge-warn-bg: #3A1A1E;
+  --jf-badge-warn-text: #FCA5A5;
+  --jf-badge-warn-border: #7F1D1D;
+  --jf-badge-amber-bg: #362814;
+  --jf-badge-amber-text: #FCD34D;
+  --jf-badge-amber-border: #6B4F1D;
+  --jf-badge-info-bg: #1B293D;
+  --jf-badge-info-text: #93C5FD;
+  --jf-badge-info-border: #2E4A73;
+}
+
+.jf-head {
+  margin-bottom: 12px;
+}
+
+.jf-title {
+  margin: 0 0 6px;
+  font-size: calc(var(--font-size-body) * 0.96);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.jf-sub {
+  margin: 0;
+  font-size: calc(var(--font-size-wb) * 0.92);
+  line-height: 1.68;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+/* 上部ツールバー */
+.jf-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.jf-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.jf-toolbar-label {
+  font-size: calc(var(--font-size-wb) * 0.82);
+  font-weight: 700;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+.jf-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: calc(var(--font-size-wb) * 0.8);
+  font-weight: 700;
+  line-height: 1.38;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jf-status-pill.is-ok {
+  background-color: var(--jf-badge-ok-bg);
+  color: var(--jf-badge-ok-text);
+  border: 1px solid var(--jf-badge-ok-border);
+}
+
+.jf-status-pill.is-warn {
+  background-color: var(--jf-badge-warn-bg);
+  color: var(--jf-badge-warn-text);
+  border: 1px solid var(--jf-badge-warn-border);
+}
+
+.jf-status-pill.is-amber {
+  background-color: var(--jf-badge-amber-bg);
+  color: var(--jf-badge-amber-text);
+  border: 1px solid var(--jf-badge-amber-border);
+}
+
+.jf-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jf-chip-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  min-height: 32px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: calc(var(--font-size-wb) * 0.8);
+  font-weight: 600;
+  line-height: 1.32;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: center;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.jf-chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jf-chip-btn.is-active {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.jf-chip-btn.is-boundary {
+  border-style: dashed;
+}
+
+.jf-chip-btn.is-boundary.is-active {
+  border-style: solid;
+  border-color: var(--jf-warn);
+  background-color: var(--jf-badge-warn-bg);
+  color: var(--jf-badge-warn-text);
+}
+
+.jf-chip-btn.is-sm {
+  padding: 4px 8px;
+  min-height: 29px;
+  font-size: calc(var(--font-size-wb) * 0.77);
+}
+
+.jf-chip-btn.is-reset {
+  background-color: var(--bg-main);
+}
+
+.jf-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jf-segmented-btn {
+  padding: 4px 9px;
+  min-height: 30px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-sub);
+  font-size: calc(var(--font-size-wb) * 0.78);
+  font-weight: 600;
+  line-height: 1.32;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.jf-segmented-btn:hover {
+  color: var(--text-main);
+  background-color: var(--bg-main);
+}
+
+.jf-segmented-btn.is-active {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .jf-segmented-btn.is-active {
+  color: #0D1117;
+}
+
+.jf-chip-btn:focus-visible,
+.jf-segmented-btn:focus-visible,
+.jf-slider:focus-visible,
+.jf-svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 上段 2 パネル */
+.jf-panels-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.jf-plot-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 13px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jf-plot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.jf-plot-heading {
+  font-size: calc(var(--font-size-wb) * 0.87);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.42;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jf-plot-note {
+  font-size: calc(var(--font-size-wb) * 0.76);
+  color: var(--text-sub);
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jf-svg-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.jf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+  user-select: none;
+  border-radius: 4px;
+}
+
+.jf-svg.is-interactive {
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jf-svg-math {
+  font-family: var(--jf-math-font);
+}
+
+.jf-mini-hint {
+  margin: 7px 0 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background-color: var(--jf-badge-amber-bg);
+  border: 1px solid var(--jf-badge-amber-border);
+  color: var(--jf-badge-amber-text);
+  font-size: calc(var(--font-size-wb) * 0.77);
+  line-height: 1.5;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jf-mini-hint.is-warn {
+  background-color: var(--jf-badge-warn-bg);
+  border-color: var(--jf-badge-warn-border);
+  color: var(--jf-badge-warn-text);
+}
+
+.jf-mini-hint.is-info {
+  background-color: var(--jf-badge-info-bg);
+  border-color: var(--jf-badge-info-border);
+  color: var(--jf-badge-info-text);
+}
+
+/* 凡例 */
+.jf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 11px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: calc(var(--font-size-wb) * 0.77);
+  line-height: 1.44;
+  color: var(--text-sub);
+  min-width: 0;
+}
+
+.jf-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jf-swatch-line {
+  display: inline-block;
+  width: 15px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.jf-swatch-dashed {
+  display: inline-block;
+  width: 15px;
+  height: 0;
+  border-top: 2.2px dashed currentColor;
+  flex-shrink: 0;
+}
+
+.jf-swatch-dotted {
+  display: inline-block;
+  width: 15px;
+  height: 0;
+  border-top: 2.2px dotted currentColor;
+  flex-shrink: 0;
+}
+
+.jf-swatch-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.jf-swatch-ring {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background-color: var(--bg-main);
+  flex-shrink: 0;
+}
+
+.jf-swatch-double {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  box-shadow: inset 0 0 0 2px var(--bg-main), inset 0 0 0 5px currentColor;
+  flex-shrink: 0;
+}
+
+.jf-swatch-diamond {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.jf-swatch-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  font-weight: 800;
+  color: var(--jf-warn);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.jf-swatch-tri {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* 下段 2 カラム */
+.jf-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.jf-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  min-width: 0;
+}
+
+.jf-card-title {
+  margin: 0 0 10px;
+  font-size: calc(var(--font-size-wb) * 0.88);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.jf-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.jf-control-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  font-size: calc(var(--font-size-wb) * 0.83);
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.42;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jf-slider {
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 対象多項式ボックスと各零点行 */
+.jf-poly-box {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.jf-poly-label {
+  font-size: calc(var(--font-size-wb) * 0.75);
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.jf-poly-formula {
+  font-size: calc(var(--font-size-wb) * 0.84);
+  line-height: 1.65;
+  color: var(--text-main);
+  overflow-x: auto;
+}
+
+.jf-zero-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jf-zero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  min-width: 0;
+}
+
+.jf-zero-row.is-inside {
+  border-color: var(--jf-badge-ok-border);
+}
+
+.jf-zero-row.is-warn {
+  border-color: var(--jf-badge-warn-border);
+  background-color: var(--jf-badge-warn-bg);
+}
+
+.jf-zero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.jf-zero-name {
+  font-size: calc(var(--font-size-wb) * 0.82);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.jf-zero-sub {
+  font-size: calc(var(--font-size-wb) * 0.74);
+  color: var(--text-sub);
+}
+
+.jf-zero-contrib {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: calc(var(--font-size-wb) * 0.8);
+  color: var(--text-main);
+}
+
+/* 読み取りリスト */
+.jf-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 12px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: calc(var(--font-size-wb) * 0.83);
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 0;
+}
+
+.jf-subhead:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.jf-kind-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: calc(var(--font-size-wb) * 0.72);
+  font-weight: 700;
+  line-height: 1.45;
+  flex-shrink: 0;
+}
+
+.jf-kind-tag.is-exact {
+  background-color: var(--jf-badge-ok-bg);
+  color: var(--jf-badge-ok-text);
+  border: 1px solid var(--jf-badge-ok-border);
+}
+
+.jf-kind-tag.is-approx {
+  background-color: var(--jf-badge-info-bg);
+  color: var(--jf-badge-info-text);
+  border: 1px solid var(--jf-badge-info-border);
+}
+
+.jf-kind-tag.is-warn {
+  background-color: var(--jf-badge-warn-bg);
+  color: var(--jf-badge-warn-text);
+  border: 1px solid var(--jf-badge-warn-border);
+}
+
+.jf-kind-tag.is-amber {
+  background-color: var(--jf-badge-amber-bg);
+  color: var(--jf-badge-amber-text);
+  border: 1px solid var(--jf-badge-amber-border);
+}
+
+.jf-kind-tag.is-muted {
+  background-color: var(--bg-main);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+}
+
+.jf-readout-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jf-readout-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.jf-readout-row:first-child {
+  padding-top: 2px;
+}
+
+.jf-readout-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.jf-readout-row.is-highlight {
+  background-color: var(--bg-sub);
+  margin: 2px -6px;
+  padding: 6px 6px;
+  border-radius: var(--radius-sm);
+  border-bottom: none;
+}
+
+.jf-readout-key {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: calc(var(--font-size-wb) * 0.81);
+  color: var(--text-sub);
+  line-height: 1.48;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jf-readout-val {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: calc(var(--font-size-wb) * 0.82);
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.48;
+  text-align: right;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jf-readout-sub {
+  margin: 0;
+  width: 100%;
+  font-size: calc(var(--font-size-wb) * 0.74);
+  color: var(--text-sub);
+  line-height: 1.48;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.jf-readout-val.is-primary {
+  color: var(--jf-primary);
+}
+
+.jf-readout-val.is-secondary {
+  color: var(--jf-secondary);
+}
+
+.jf-readout-val.is-rose {
+  color: var(--jf-rose);
+}
+
+.jf-readout-val.is-amber {
+  color: var(--jf-amber);
+}
+
+.jf-readout-val.is-warn {
+  color: var(--jf-warn);
+}
+
+.jf-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.93em;
+}
+
+/* 動的解説・観察の問い・注記 */
+.jf-insight-box {
+  margin-top: 11px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  font-size: calc(var(--font-size-wb) * 0.81);
+  line-height: 1.62;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.jf-insight-box strong {
+  color: var(--text-main);
+}
+
+.jf-insight-box.is-warn {
+  background-color: var(--jf-badge-warn-bg);
+  border-color: var(--jf-badge-warn-border);
+  color: var(--jf-badge-warn-text);
+}
+
+.jf-insight-box.is-warn strong {
+  color: var(--jf-badge-warn-text);
+}
+
+.jf-insight-box.is-amber {
+  background-color: var(--jf-badge-amber-bg);
+  border-color: var(--jf-badge-amber-border);
+  color: var(--jf-badge-amber-text);
+}
+
+.jf-insight-box.is-amber strong {
+  color: var(--jf-badge-amber-text);
+}
+
+.jf-questions-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  font-size: calc(var(--font-size-wb) * 0.82);
+  line-height: 1.64;
+  color: var(--text-sub);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jf-questions-title {
+  margin: 0 0 6px;
+  font-size: calc(var(--font-size-wb) * 0.85);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.jf-questions-list {
+  margin: 0;
+  padding-left: 1.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jf-disclaimer {
+  margin: 12px 0 0;
+  font-size: calc(var(--font-size-wb) * 0.79);
+  line-height: 1.62;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+/* 狭幅・320px実画面対応 */
+@container jf-root (max-width: 680px) {
+  .jf-panels-grid,
+  .jf-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container jf-root (max-width: 440px) {
+  .jf-toolbar {
+    padding: 8px 9px;
+  }
+
+  .jf-plot-card {
+    padding: 9px 7px 11px;
+  }
+
+  .jf-card {
+    padding: 11px 10px;
+  }
+
+  .jf-readout-val,
+  .jf-readout-sub {
+    text-align: left;
+  }
+}
+
+@media (max-width: 820px) {
+  .jf-panels-grid,
+  .jf-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .jf-fig {
+    padding: 12px 8px;
+    margin: 22px 0;
+  }
+
+  .jf-plot-card {
+    padding: 9px 7px 10px;
+  }
+
+  .jf-card {
+    padding: 10px 9px;
+  }
+
+  .jf-readout-val,
+  .jf-readout-sub {
+    text-align: left;
+  }
+}

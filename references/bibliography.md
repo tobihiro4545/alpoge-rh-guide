@@ -42,27 +42,31 @@
     - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。解析接続・関数等式・明示公式の主要参考文献。
 17. <a id="bib-mer1874"></a>**`[Mer1874]`** **フランツ・メルテンス**（Franz Mertens）, *"Ein Beitrag zur analytischen Zahlentheorie"*, *Journal für die reine und angewandte Mathematik* **78** (1874), pp. 46–62.
     - 素数定理に先立ち、初等的手法と部分和分によって$\sum_{p\le x}\frac{\log p}{p} = \log x + O(1)$および$\sum_{p\le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$等を証明した原論文。
-18. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
+18. <a id="bib-had1892"></a>**`[Had1892]`** **ジャック・アダマール**（Jacques Hadamard）, *« Essai sur l'étude des fonctions données par leur développement de Taylor »*, *Journal de Mathématiques Pures et Appliquées*, série 4, t. **8** (1892), pp. 101–186（https://www.numdam.org/item/JMPA_1892_4_8__101_0/）.
+    - アダマールの博士学位論文（1892年）。テイラー展開によって与えられる関数の特異点・収束性・係数の増大度を研究した一次資料であり、1893年の整関数・零点積に関する論文（`[Had1893]`）とは区別される。学位取得年の伝記的裏付けとして MacTutor History of Mathematics Archive（https://mathshistory.st-andrews.ac.uk/Biographies/Hadamard/）を参照。
+19. <a id="bib-had1893"></a>**`[Had1893]`** **ジャック・アダマール**（Jacques Hadamard）, *« Étude sur les propriétés des fonctions entières et en particulier d'une fonction considérée par Riemann »*, *Journal de Mathématiques Pures et Appliquées*, série 4, t. **9** (1893), pp. 171–215（https://www.numdam.org/item/JMPA_1893_4_9__171_0/）.
+    - 有限位数の整関数の増大度・種数と無限積表示（アダマール分解定理）を確立し、リーマンが1859年論文（`[Rie1859]`）で用いた完備化関数$\xi(s)$の積表示へ厳密な基礎を与えた原論文（1892年の学位論文`[Had1892]`とは別の論文である）。
+20. <a id="bib-had1896"></a>**`[Had1896]`** **ジャック・アダマール**（Jacques Hadamard）, *"Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques"*, *Bulletin de la Société Mathématique de France* **24** (1896), pp. 199–220.
     - 直線$\operatorname{Re}(s) = 1$上の無零点性を通じて素数定理を独立に証明した原論文。
-19. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
+21. <a id="bib-dlvp1896"></a>**`[dlVP1896]`** **シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）, *"Recherches analytiques sur la théorie des nombres premiers"*, *Annales de la Société Scientifique de Bruxelles* **20** (1896), pp. 183–256.
     - アダマールと独立に素数定理を証明した原論文。
-20. <a id="bib-gou1900"></a>**`[Gou1900]`** **エドゥアール・グルサ**（Édouard Goursat）, *"Sur la définition générale des fonctions analytiques, d'après Cauchy"*, *Transactions of the American Mathematical Society* **1** (1900), no. 1, pp. 14–16（https://www.jstor.org/stable/1986398）.
+22. <a id="bib-gou1900"></a>**`[Gou1900]`** **エドゥアール・グルサ**（Édouard Goursat）, *"Sur la définition générale des fonctions analytiques, d'après Cauchy"*, *Transactions of the American Mathematical Society* **1** (1900), no. 1, pp. 14–16（https://www.jstor.org/stable/1986398）.
     - コーシーの積分定理において「導関数$f'(z)$の連続性」という余分な仮定を除去し、複素微分可能性のみから定理が成り立つことを証明した論文。
-21. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
+23. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
     - 主値積分$\operatorname{li}(x) = \lim_{\varepsilon \to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t} + \int_{1+\varepsilon}^x \frac{dt}{\log t}\bigr)$に対して$\pi(x) - \operatorname{li}(x) = \Omega_{\pm}\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$（$x \to \infty$）を示し、差$\pi(x) - \operatorname{li}(x)$および定数$\operatorname{li}(2)$だけ異なる$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文（最初の逆転位置の具体的な数値上界は与えていない）。
-22. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
+24. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
     - 素数分布の揺らぎに関する発見的な確率模型（$n \ge 3$の各整数が独立に確率$1/\log n$で選ばれるベルヌーイ試行）を導入し、素数間隔や誤差の確率論的予想を論じた論文。
-23. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
+25. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
     - リーマンゼータ関数の低位零点の厳密計算とLehmanの方法の改良により、主値積分$\operatorname{li}(x)$に対して$e^{727.9513\dots} \approx 1.397 \times 10^{316}$付近に$\pi(x) - \operatorname{li}(x) > 0$となる領域が存在すること（$x \ge 2$で初めて$\pi(x) > \operatorname{li}(x)$となるスキューズ数の無条件上界）を証明した原論文。
-24. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
+26. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
     - チェビシェフ関数$\psi(x)$の誤差評価に対する解析的手法により、$2 \le x \le 10^{19}$のすべての実数$x$において厳密に$\pi(x) < \operatorname{li}(x)$が成り立つことを無条件に検証した原論文。
-25. <a id="bib-stul1836"></a>**`[StuL1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）および**ジョゼフ・リウヴィル**（Joseph Liouville）, *« Démonstration d'un Théorème de M. Cauchy, relatif aux racines imaginaires des Équations »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 278–289（https://www.numdam.org/item/JMPA_1836_1_1__278_0/）.
+27. <a id="bib-stul1836"></a>**`[StuL1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）および**ジョゼフ・リウヴィル**（Joseph Liouville）, *« Démonstration d'un Théorème de M. Cauchy, relatif aux racines imaginaires des Équations »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 278–289（https://www.numdam.org/item/JMPA_1836_1_1__278_0/）.
     - 方程式の複素根の個数に関するコーシーの定理に対して、閉曲線に沿う偏角変化の観点から証明を与えた共著論文（定理そのものがコーシーに帰されることが表題にも明記されている）。
-26. <a id="bib-stu1836"></a>**`[Stu1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）, *« Autres démonstrations du même Théorème »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 290–308（https://www.numdam.org/item/JMPA_1836_1_1__290_0/）.
+28. <a id="bib-stu1836"></a>**`[Stu1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）, *« Autres démonstrations du même Théorème »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 290–308（https://www.numdam.org/item/JMPA_1836_1_1__290_0/）.
     - 同じコーシーの定理に対して、多項式の因数分解を用いる別証などを展開したシュトゥルム単独の続報論文。
-27. <a id="bib-eul1729"></a>**`[Eul1729]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt"* (Eneström E19), 1729年執筆・1738年刊行, *Commentarii academiae scientiarum Petropolitanae* **5**, pp. 36–57（https://scholarlycommons.pacific.edu/euler-works/19/）.
+29. <a id="bib-eul1729"></a>**`[Eul1729]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt"* (Eneström E19), 1729年執筆・1738年刊行, *Commentarii academiae scientiarum Petropolitanae* **5**, pp. 36–57（https://scholarlycommons.pacific.edu/euler-works/19/）.
     - 正の整数に対する階乗を非整数へ補間する問題に取り組み、現在の記法で$\Gamma(x + 1)$にあたる関数を無限積および積分の形で導入した原典論文。
-28. <a id="bib-eul1749"></a>**`[Eul1749]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques"* (Eneström E352), 1749年執筆・1768年刊行（https://scholarlycommons.pacific.edu/euler-works/352/）.
+30. <a id="bib-eul1749"></a>**`[Eul1749]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques"* (Eneström E352), 1749年執筆・1768年刊行（https://scholarlycommons.pacific.edu/euler-works/352/）.
     - 発散級数の形式的な操作を通じて、正のべきと負のべきの級数（現在の記法で交代ゼータ関数や$\zeta(s)$と$\zeta(1 - s)$に対応する関係）の間の対称性を予見した一次資料。
 
 ---

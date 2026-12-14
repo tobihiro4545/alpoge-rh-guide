@@ -479,7 +479,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：$1/\Gamma(s)$の積と$\Gamma'(s)/\Gamma(s)$の展開
-<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
+<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
 :::
 
 ---

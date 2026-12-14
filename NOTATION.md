@@ -63,6 +63,11 @@
 | $\prod_{n=1}^\infty a_n$ | 複素数の無限積（ある$N_0$以降の尾部部分積$\prod_{n=N_0}^N a_n$が$0$でない有限値へ収束する規約） | 関数列$\prod_{n=1}^\infty (1 + f_n(z))$の部分積は$P_N(z) := \prod_{n=1}^N (1 + f_n(z))$と記す |
 | $\cot z$ | 複素余接関数$\frac{\cos z}{\sin z}$（定義域$\mathbb{C} \setminus \pi\mathbb{Z}$） | $\pi\cot(\pi z)$は$\mathbb{C} \setminus \mathbb{Z}$上で正則、各$n \in \mathbb{Z}$に留数$1$の単純極を持つ |
 | 鍵穴の枝 | 正の実軸切断$\mathbb{C}\setminus[0, \infty)$上で偏角を$(0, 2\pi)$にとる対数枝$\ell(z) = \log\lvert z\rvert + i\arg z$（$\arg z \in (0, 2\pi)$）および複素べき$e^{s\ell(z)}$ | 主値$\operatorname{Log} z$（切断$(-\infty, 0]$、$\operatorname{Arg} z \in (-\pi, \pi)$）とは切断と偏角の範囲が異なる。$\mathbb{C}\setminus[0, \infty)$上で$\ell(z) = \operatorname{Log}(-z) + i\pi$に一致し、正の実軸上岸で$\arg z \to 0+$、下岸で$\arg z \to 2\pi-$となる |
+| $\widetilde{B}_1(x), \widetilde{B}_2(x)$ | 周期$1$ののこぎり波関数$\widetilde{B}_1(x) := \{x\} - \frac{1}{2}$および連続な周期$1$関数$\widetilde{B}_2(x) := \frac{1}{2}\{x\}(\{x\} - 1)$（各開区間$(k, k+1)$での$\widetilde{B}_1$の原始関数） | オイラー＝マクローリンの和公式とスターリング公式で使用。ベルヌーイ数$B_n$とはチルダで区別する。$\widetilde{B}_2$は整数点で左右微分が$\frac{1}{2}, -\frac{1}{2}$と異なり微分可能でないため大域の原始関数ではない。標準の第$2$ベルヌーイ多項式$u^2 - u + \frac{1}{6}$の周期化とは係数$\frac{1}{2}$と定数項調整が異なり、すべての$k \in \mathbb{Z}$で$\widetilde{B}_2(k) = 0$を満たす |
+| $E_1(w)$ | ワイエルシュトラスの1次標準因子$(1 - w)e^w$ | 位数$1$以下の整関数のアダマール積で使用 |
+| $M_f(r), A_f(r)$ | 円周$\lvert z\rvert = r$上の最大絶対値$\max_{\lvert z\rvert = r}\lvert f(z)\rvert$および実部の最大値$\max_{\lvert z\rvert = r}\operatorname{Re} f(z)$ | ボレル＝カラテオドリの補題および整関数の増大度評価で使用 |
+| $n_f(r)$ | 閉円板$\overline{D(0, r)}$内の正則関数$f$の零点個数（重複度込み） | イェンセンの公式・アダマール分解で使用。文脈が明らかな場合は$n(r)$と略記する |
+| $\kappa(f)$ | 整関数$f$の位数$\inf\{\alpha \ge 0 : \exists C > 0,\ \forall r \ge 1,\ M_f(r) \le C\exp(r^\alpha)\}$ | 非自明零点$\rho = \beta + i\gamma$との衝突を避けるため$\kappa(f)$を用いる |
 
 ---
 
@@ -125,6 +130,7 @@
 | $\xi(s)$ | リーマンのクシー関数 $\frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ | 完備化ゼータとして $\Lambda(s)$ は使わない |
 | $\Xi(t)$ | 臨界線上のクシー関数 $\xi(\frac{1}{2}+it)$ | |
 | $\Gamma(s)$ | ガンマ関数（$\operatorname{Re}(s)>0$ で $\int_0^\infty e^{-t}t^{s-1}\,dt$） | |
+| $\operatorname{Log}\Gamma(s)$ | スリット平面$\mathbb{C} \setminus (-\infty, 0]$上の$\Gamma(s)$の正則対数（正の実軸$x > 0$で実対数$\log\Gamma(x)$に一致） | $\exp\bigl(\operatorname{Log}\Gamma(s)\bigr) = \Gamma(s)$を満たす。値$\Gamma(s)$へ主値対数$\operatorname{Log}$を直接合成した$\operatorname{Log}(\Gamma(s))$とは異なる |
 | $\Gamma'(s)/\Gamma(s)$ | ガンマ関数の対数微分（ディガンマ関数） | **チェビシェフ関数との衝突を避け、$\psi(s)$ は使わない** |
 | $Z(t)$ | ハーディの $Z$ 関数 $e^{i\vartheta_{\mathrm{RS}}(t)}\zeta(\frac{1}{2}+it)$ | |
 | $\vartheta_{\mathrm{RS}}(t)$ | リーマン・ジーゲルのテータ関数 $\arg\Gamma(\frac{1}{4}+\frac{it}{2}) - \frac{t}{2}\log\pi$ | 第1チェビシェフ関数 $\vartheta(x)$ と区別 |
