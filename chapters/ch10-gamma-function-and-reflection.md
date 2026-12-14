@@ -240,7 +240,7 @@ $\sum_{n=1}^\infty n^{-2} < \infty$の収束性。
 $\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上の正則性、漸化式$\Gamma(s + 1) = s\Gamma(s)$、極と留数。
 :::
 
-実軸$\mathbb{R} \setminus \mathbb{Z}_{\le 0}$上では$\Gamma(x) \ne 0$と分かった。「では複素平面全体でも$\Gamma(s)$は零点を持たないか」という問いは、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->で$\zeta(s)$を$\xi(s)$へ完備化し、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->で$\xi(s)$の零点と$\zeta(s)$の非自明零点を1対1に対応づけて分類するうえで欠かせない要石である。
+実軸$\mathbb{R} \setminus \mathbb{Z}_{\le 0}$上では$\Gamma(x) \ne 0$と分かった。「では複素平面全体でも$\Gamma(s)$は零点を持たないか」という問いは、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->で$\zeta(s)$を$\xi(s)$へ完備化し、<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->で$\xi(s)$の零点と$\zeta(s)$の非自明零点を1対1に対応づけて分類するうえで欠かせない要石である。
 
 **$\mathbb{Z}_{\le 0}$に単純零点を持つ整関数の無限積$W(s)$を独立に構成し、$\Gamma(s)W(s) = 1$を直接示せば**、$\Gamma(s)$の無零点性も$1/\Gamma(s)$の無限積表示も一度に手に入る。その鍵は、オイラー積分の$e^{-t}$を多項式$\left(1 - \frac{t}{N}\right)^N$に替えた近似積分である。
 
@@ -479,7 +479,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：$1/\Gamma(s)$の積と$\Gamma'(s)/\Gamma(s)$の展開
-<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
+<!--ref:gamma-function#thm-10-2|定理 {n}.2-->[定理 10.2](#thm-10-2)<!--/ref--> (2)の$\Gamma(s)$の無零点性により、<!--ch:continuation-->[第11章](./ch11-analytic-continuation-and-functional-equation.md)<!--/ch-->の完備化関数$\xi(s)$には$\Gamma(s/2)$からの余計な零点が混入しません。また同定理(2)の無限積は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の見本であり、同定理(3)の$\Gamma'(s)/\Gamma(s)$は<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のスターリング評価や<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の零点個数公式$N(T)$で直接活躍します。
 :::
 
 ---

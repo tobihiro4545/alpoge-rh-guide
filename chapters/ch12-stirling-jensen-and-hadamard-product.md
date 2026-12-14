@@ -257,7 +257,7 @@ $$
 以上で証明が終わる。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：スターリング公式が$\xi(s)$の位数と$N(T)$の主項を決める
-<!--ref:hadamard-product#thm-12-1|定理 {n}.1-->[定理 12.1](#thm-12-1)<!--/ref-->は<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->で2度使います。第1に$\operatorname{Re}(s) \ge \frac{1}{2}$かつ$|s| \ge 2$で$|\Gamma(s/2)| \le \exp(C|s|\log|s|)$を抑え、$\xi(s)$の位数が$1$以下であることを示します。第2に垂直線上の$\operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4} + \frac{iT}{2})\bigr)$から零点個数公式$N(T)$の主要項$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$と偏角の主要挙動が導かれます（階乗と垂直帯評価は<!--ex:hadamard-product#exr-12-1|問題 {n}.1-->[問題 12.1](../exercises/ex12.md#exr-12-1)<!--/ex-->）。
+<!--ref:hadamard-product#thm-12-1|定理 {n}.1-->[定理 12.1](#thm-12-1)<!--/ref-->は<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->で2度使います。第1に$\operatorname{Re}(s) \ge \frac{1}{2}$かつ$|s| \ge 2$で$|\Gamma(s/2)| \le \exp(C|s|\log|s|)$を抑え、$\xi(s)$の位数が$1$以下であることを示します。第2に垂直線上の$\operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4} + \frac{iT}{2})\bigr)$から零点個数公式$N(T)$の主要項$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$と偏角の主要挙動が導かれます（階乗と垂直帯評価は<!--ex:hadamard-product#exr-12-1|問題 {n}.1-->[問題 12.1](../exercises/ex12.md#exr-12-1)<!--/ex-->）。
 :::
 
 ---
@@ -496,7 +496,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：2つの道具が次節と次章を支える
-<!--ref:hadamard-product#thm-12-2|定理 {n}.2-->[定理 12.2](#thm-12-2)<!--/ref-->（イェンセンの公式）は増大度から零点個数を縛り、<!--ref:hadamard-product#prop-12-1|命題 {n}.1-->[命題 12.1](#prop-12-1)<!--/ref-->（ボレル＝カラテオドリの補題）は実部の上界だけから高階導関数を縛ります。両者は次節のアダマール分解に加え、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の零点個数評価や<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->の無零点領域でも再び活躍します。
+<!--ref:hadamard-product#thm-12-2|定理 {n}.2-->[定理 12.2](#thm-12-2)<!--/ref-->（イェンセンの公式）は増大度から零点個数を縛り、<!--ref:hadamard-product#prop-12-1|命題 {n}.1-->[命題 12.1](#prop-12-1)<!--/ref-->（ボレル＝カラテオドリの補題）は実部の上界だけから高階導関数を縛ります。両者は次節のアダマール分解に加え、<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の零点個数評価や<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->の無零点領域でも再び活躍します。
 :::
 
 ---
@@ -746,7 +746,7 @@ $R \to \infty$（$r \ge R \to \infty$）で右辺は$0$へ収束するため$g^{
 なお**位数$1$以下の仮定を外すと定理の結論は保てない**。位数$2$の$e^{z^2}$は零点を持たないのに$e^{A + Bz}$の形に書けない。また位数$2$の$\sin(\pi z^2)$は非零零点が$\pm\sqrt{n}, \pm i\sqrt{n}$（$n \in \mathbb{N}$）で$\sum |a_k|^{-2} = 4\sum_{n=1}^\infty \frac{1}{n}$が発散する。このとき$w \to 0$で$E_1(w) - 1 = -\frac{w^2}{2} + O(|w|^3)$なので、固定した$z \ne 0$に対し$w = z/a_k$で$\sum_k |E_1(z/a_k) - 1| = \infty$となり、$1$次標準積は**絶対収束しない**（一方、各$n$の$4$個の$E_1$を組にすると$\prod_{\varepsilon \in \{\pm 1, \pm i\}} E_1\bigl(\frac{z}{\varepsilon\sqrt{n}}\bigr) = 1 - \frac{z^4}{n^2}$となり、この順に群にすれば収束する）。すなわち位数$2$では逆数$2$乗和の収束（標準積の絶対収束）や指数多項式が$1$次以下となる保証が失われる（<!--ex:hadamard-product#exr-12-4|問題 {n}.4-->[問題 12.4](../exercises/ex12.md#exr-12-4)<!--/ex-->）。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$\xi(s)$のアダマール積と明示公式への橋渡し
-<!--ref:hadamard-product#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref-->は、1859年のリーマン原論文で対称な零点を組にした積表示が詳しい証明なしに用いられた箇所へ現代的な裏付けを与えます。次章（<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->）では<!--ref:hadamard-product#thm-12-1|定理 {n}.1-->[定理 12.1](#thm-12-1)<!--/ref-->から$\xi(s)$の位数が$1$であることを示し、$\xi(s) = e^{A + Bs}\prod_\rho\bigl(1 - \frac{s}{\rho}\bigr)e^{s/\rho}$と$-\frac{\zeta'(s)}{\zeta(s)}$の零点展開を導きます。この展開が<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式と<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->の素数定理の出発点になります。
+<!--ref:hadamard-product#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref-->は、1859年のリーマン原論文で対称な零点を組にした積表示が詳しい証明なしに用いられた箇所へ現代的な裏付けを与えます。次章（<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）では<!--ref:hadamard-product#thm-12-1|定理 {n}.1-->[定理 12.1](#thm-12-1)<!--/ref-->から$\xi(s)$の位数が$1$であることを示し、$\xi(s) = e^{A + Bs}\prod_\rho\bigl(1 - \frac{s}{\rho}\bigr)e^{s/\rho}$と$-\frac{\zeta'(s)}{\zeta(s)}$の零点展開を導きます。この展開が<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式と<!--ch:pnt-->[第20章](../outline.md#ch-pnt)<!--/ch-->の素数定理の出発点になります。
 :::
 
 ---

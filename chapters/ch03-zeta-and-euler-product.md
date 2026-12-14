@@ -541,7 +541,7 @@ $$
 > 2. **ユークリッドの定理（素数の無限性）の解析的別証**：素数の集合$\mathcal{P}$は無限集合である。
 > 3. **素数の逆数和の発散（オイラーによる別証）**：$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$が成り立つ。
 
-**証明.** **(1)** $\zeta(s) = 1 + \sum_{n=2}^\infty n^{-s} > 1$は級数の定義からも直ちに分かるが、実は後に複素数$s = \sigma + it$へ進んだとき、**各項の絶対値比較だけでは$\zeta(s) \ne 0$と言えなくなる一方で、オイラー積（と絶対収束積の非零性）は複素半平面$\operatorname{Re}(s) > 1$全体で$\zeta(s) \ne 0$を保証する最強の武器になる**（<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->・<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の伏線）。
+**証明.** **(1)** $\zeta(s) = 1 + \sum_{n=2}^\infty n^{-s} > 1$は級数の定義からも直ちに分かるが、実は後に複素数$s = \sigma + it$へ進んだとき、**各項の絶対値比較だけでは$\zeta(s) \ne 0$と言えなくなる一方で、オイラー積（と絶対収束積の非零性）は複素半平面$\operatorname{Re}(s) > 1$全体で$\zeta(s) \ne 0$を保証する最強の武器になる**（<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->・<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の伏線）。
 
 **(2)** 仮に素数全体の集合$\mathcal{P}$が有限集合であったとする。このとき<!--ref:zeta-euler#thm-3-3|定理 {n}.3-->[定理 3.3](#thm-3-3)<!--/ref-->の右辺は有限個の因子の積であるから、$s \to 1+$の極限をとると
 
@@ -739,9 +739,9 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：有限多項式からの「無限積」と「特殊値」の2本の伏線
 本節の<!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->と<!--ref:zeta-euler#cor-3-2|系 {n}.2-->[系 3.2](#cor-3-2)<!--/ref-->には、本書の後半を貫く**2本の巨大な伏線**が仕込まれています。
 
-1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:argument-products,hadamard-product,zeros-->[第9章](./ch09-argument-principle-and-infinite-products.md)・[第12章](./ch12-stirling-jensen-and-hadamard-product.md)・[第13章](../outline.md#ch-zeros)<!--/ch-->）**
+1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:argument-products,hadamard-product,zeros-->[第9章](./ch09-argument-principle-and-infinite-products.md)・[第12章](./ch12-stirling-jensen-and-hadamard-product.md)・[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）**
 
-   <!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)〜[第13章](../outline.md#ch-zeros)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
+   <!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)〜[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
 2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:arithmetic-lower-bound..main-inequality-->[第33章](../outline.md#ch-arithmetic-lower-bound)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->）**
 
    $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:arithmetic-lower-bound..main-inequality-->[第33章](../outline.md#ch-arithmetic-lower-bound)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。

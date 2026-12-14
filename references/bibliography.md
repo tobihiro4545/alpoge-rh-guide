@@ -68,6 +68,10 @@
     - 正の整数に対する階乗を非整数へ補間する問題に取り組み、現在の記法で$\Gamma(x + 1)$にあたる関数を無限積および積分の形で導入した原典論文。
 30. <a id="bib-eul1749"></a>**`[Eul1749]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Remarques sur un beau rapport entre les séries des puissances tant directes que réciproques"* (Eneström E352), 1749年執筆・1768年刊行（https://scholarlycommons.pacific.edu/euler-works/352/）.
     - 発散級数の形式的な操作を通じて、正のべきと負のべきの級数（現在の記法で交代ゼータ関数や$\zeta(s)$と$\zeta(1 - s)$に対応する関係）の間の対称性を予見した一次資料。
+31. <a id="bib-man1905"></a>**`[Man1905]`** **ハンス・フォン・マンゴルト**（Hans von Mangoldt）, *"Zur Verteilung der Nullstellen der Riemannschen Funktion $\xi(t)$"*, *Mathematische Annalen* **60** (1905), pp. 1–19（書誌情報は https://geodesic.mathdoc.fr/item/MAN_1905__60_158173/ ）.
+    - リーマンが1859年論文（`[Rie1859]`）で示唆した非自明零点の計数に、$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T)$という誤差評価を伴う厳密な証明を与えた原論文。
+32. <a id="bib-sie1932"></a>**`[Sie1932]`** **カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）, *"Über Riemanns Nachlaß zur analytischen Zahlentheorie"*, *Quellen und Studien zur Geschichte der Mathematik, Astronomie und Physik*, Abt. B, Bd. **2** (1932), pp. 45–80（1966年の論文集収録版に基づく英訳草稿、Eric Barkan・David Sklar、2018年、https://arxiv.org/abs/1810.05198 ）.
+    - ゲッティンゲン大学図書館所蔵のリーマンの遺稿・計算草稿を精査し、リーマンが臨界線上の初期零点を数値的に手計算していた手法（後にリーマン・ジーゲル公式として知られる漸近展開）を復元・解析した研究論文。
 
 ---
 
@@ -92,6 +96,8 @@
    - <a id="bib-ahl79"></a>**`[Ahl79]`** Lars V. Ahlfors, *Complex Analysis* (3rd ed., 1979)
 7. <a id="bib-dlmf5"></a>**`[DLMF5]`** **NIST Digital Library of Mathematical Functions (DLMF)**, Chapter 5 (*Gamma Function*), §5.2(ii) (*Euler's Constant*, https://dlmf.nist.gov/5.2#ii、式 5.2.3), §5.5 (*Functional Relations*, https://dlmf.nist.gov/5.5、反射公式 5.5.3・倍数公式 5.5.5), および §5.8 (*Infinite Products*, https://dlmf.nist.gov/5.8、ガウスの極限 5.8.1・逆数の無限積 5.8.2).
    - ガンマ関数のオイラー・マスケローニ定数、相補公式・倍数公式、ガウスの極限公式、および$1/\Gamma(s)$の無限積表示に関する現代的な標準リファレンス。
+8. <a id="bib-lmfdb-zeta"></a>**`[LMFDB]`** **The LMFDB Collaboration**, *Zeros of the Riemann zeta function*（https://www.lmfdb.org/zeros/zeta/ ）.
+   - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
 
 ---
 

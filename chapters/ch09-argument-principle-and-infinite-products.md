@@ -12,9 +12,9 @@ $$
 $$
 \sin(\pi z) = \pi z \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)
 $$
-と厳密に表せるのか。<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->§3.4で触れた1735年のオイラーの着想（[`[Eul1735]`](../references/bibliography.md#bib-eul1735)）を複素解析で正当化するには、同じ零点を持つ関数同士の無零点因子$e^{g(z)}$の自由度を封じる必要がある。
+と厳密に表せるのか。<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch--><!--ref:zeta-euler#sec-3-4|§{n}.4-->[§3.4](./ch03-zeta-and-euler-product.md#sec-3-4)<!--/ref-->で触れた1735年のオイラーの着想（[`[Eul1735]`](../references/bibliography.md#bib-eul1735)）を複素解析で正当化するには、同じ零点を持つ関数同士の無零点因子$e^{g(z)}$の自由度を封じる必要がある。
 
-本章では§9.1で有理型関数と**偏角の原理**（argument principle）、§9.2で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く§9.3で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、§9.4で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の$N(T)$へ直結する柱である。
+本章では<!--ref:argument-products#sec-9-1|§{n}.1-->[§9.1](#sec-9-1)<!--/ref-->で有理型関数と**偏角の原理**（argument principle）、<!--ref:argument-products#sec-9-2|§{n}.2-->[§9.2](#sec-9-2)<!--/ref-->で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く<!--ref:argument-products#sec-9-3|§{n}.3-->[§9.3](#sec-9-3)<!--/ref-->で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、<!--ref:argument-products#sec-9-4|§{n}.4-->[§9.4](#sec-9-4)<!--/ref-->で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の$N(T)$へ直結する柱である。
 
 ---
 
@@ -76,9 +76,9 @@ $$
 $$
 とおくと、$\widetilde{U}, \widetilde{V}$は交わらない空でない開集合で$\widetilde{U} \cup \widetilde{V} = \Omega$となり、$\Omega$の連結性に矛盾する。よって$\Omega \setminus P$は連結（領域）である。
 
-次に$Z_f$が$\Omega$内に集積点$a \in \Omega$を持つと仮定する（$z_n \in Z_f \setminus \{a\},\ z_n \to a$）。$a \in \Omega \setminus P$なら領域$\Omega \setminus P$上の<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->より$f \equiv 0$で矛盾、$a \in P$なら定理 8.2(2)より$\lim_{z \to a}|f(z)| = +\infty$で$f(z_n) = 0$に矛盾する。よって$Z_f$と$S = Z_f \cup P$は$\Omega$内に集積点を持たない。
+次に$Z_f$が$\Omega$内に集積点$a \in \Omega$を持つと仮定する（$z_n \in Z_f \setminus \{a\},\ z_n \to a$）。$a \in \Omega \setminus P$なら領域$\Omega \setminus P$上の<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->より$f \equiv 0$で矛盾、$a \in P$なら<!--ref:residues#thm-8-2|定理 {n}.2-->[定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->(2)より$\lim_{z \to a}|f(z)| = +\infty$で$f(z_n) = 0$に矛盾する。よって$Z_f$と$S = Z_f \cup P$は$\Omega$内に集積点を持たない。
 
-局所因数分解は、$a \notin S$なら$k = 0,\ h = f$、$a \in Z_f$なら定理 7.1の証明の因数分解、$a \in P$なら定理 8.2(2)による。$h(a) \ne 0$と連続性から十分小さい$r > 0$で$D(a, r)$上$h \ne 0$かつ$D^*(a, r) \subset \Omega \setminus S$。別表示$f(z) = (z - a)^{k_1}\widetilde{h}(z)$（$\widetilde{h}(a) \ne 0$）があれば$(z - a)^{k - k_1} = \widetilde{h}(z)/h(z)$が$z \to a$で非零有限極限を持つゆえ$k = k_1$と一意である。さらにコンパクト集合$K \subset \Omega$で$K \cap S$が無限ならボルツァーノ＝ワイエルシュトラスの定理から$K \subset \Omega$内に$S$の集積点が生じて矛盾ゆえ、$K \cap S$は有限集合である。
+局所因数分解は、$a \notin S$なら$k = 0,\ h = f$、$a \in Z_f$なら<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->の証明の因数分解、$a \in P$なら<!--ref:residues#thm-8-2|定理 {n}.2-->[定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->(2)による。$h(a) \ne 0$と連続性から十分小さい$r > 0$で$D(a, r)$上$h \ne 0$かつ$D^*(a, r) \subset \Omega \setminus S$。別表示$f(z) = (z - a)^{k_1}\widetilde{h}(z)$（$\widetilde{h}(a) \ne 0$）があれば$(z - a)^{k - k_1} = \widetilde{h}(z)/h(z)$が$z \to a$で非零有限極限を持つゆえ$k = k_1$と一意である。さらにコンパクト集合$K \subset \Omega$で$K \cap S$が無限ならボルツァーノ＝ワイエルシュトラスの定理から$K \subset \Omega$内に$S$の集積点が生じて矛盾ゆえ、$K \cap S$は有限集合である。
 
 **(2)** $\Omega \setminus S$上で$f$は正則かつ非零ゆえ$f'/f$は正則。各$a \in \Omega$の$D^*(a, r)$で(1)の$f(z) = (z - a)^k h(z)$（$k = \operatorname{ord}_a(f)$）を微分して割ると、
 $$
@@ -90,7 +90,7 @@ $$
 
 <a id="thm-9-1"></a>
 > **定理 9.1（偏角の原理）**
-> 単連結領域$\Omega \subset \mathbb{C}$上の**恒等的に零でない**有理型関数$f$に対し、$S := Z_f \cup P$が**有限集合**であるとする（より広い領域$\widetilde{\Omega}$上の有理型関数でも、$\overline{\Omega} \subset \widetilde{\Omega}$なる有界単連結領域$\Omega$へ制限すれば補題 9.1(1)から自動成立する）。
+> 単連結領域$\Omega \subset \mathbb{C}$上の**恒等的に零でない**有理型関数$f$に対し、$S := Z_f \cup P$が**有限集合**であるとする（より広い領域$\widetilde{\Omega}$上の有理型関数でも、$\overline{\Omega} \subset \widetilde{\Omega}$なる有界単連結領域$\Omega$へ制限すれば<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(1)から自動成立する）。
 >
 > 区分的$C^1$級閉曲線$\gamma\colon [t_0, t_1] \to \Omega \setminus S$に対して、次が成り立つ：
 >
@@ -120,7 +120,7 @@ $$
 >    \end{aligned}
 >    $$
 
-**証明.** **(1)** 補題 9.1(2)より$f'/f$は$\Omega \setminus S$上正則、各$c \in S$の留数は$\operatorname{ord}_c(f)$である。<!--ref:residues#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->（留数定理）を適用し$2\pi i$で割れば、$S = Z_f \cup P$（互いに素）から(1)を得る。
+**証明.** **(1)** <!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(2)より$f'/f$は$\Omega \setminus S$上正則、各$c \in S$の留数は$\operatorname{ord}_c(f)$である。<!--ref:residues#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->（留数定理）を適用し$2\pi i$で割れば、$S = Z_f \cup P$（互いに素）から(1)を得る。
 
 **(2)** $\gamma$の各$C^1$小区間上で$f$は正則（<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (1)より$f'$は連続）ゆえ、<!--ref:cauchy-integral#lem-6-1|第{n}章 補題 {n}.1-->[第6章 補題 6.1](./ch06-cauchy-integral-and-analyticity.md#lem-6-1)<!--/ref-->の連鎖律により$\Gamma = f \circ \gamma$は区分的$C^1$級で$\Gamma'(t) = f'(\gamma(t))\gamma'(t)$、さらに$\Gamma(t) \ne 0$、$\Gamma(t_0) = \Gamma(t_1)$である。線積分と巻き数の定義（<!--ref:residues#def-8-3|第{n}章 定義 {n}.3-->[第8章 定義 8.3](./ch08-laurent-series-and-residues.md#def-8-3)<!--/ref-->）より、
 $$
@@ -152,7 +152,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：偏角の原理が$\zeta(s)$の非自明零点を数える
-定理 9.1は<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の**リーマン＝フォン・マンゴルトの零点個数公式**$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$の心臓部です。臨界帯を囲む長方形に沿う$\xi(s)$の偏角変化から内部の零点総数が決まり、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式における$-\frac{\zeta'(s)}{\zeta(s)}$の留数和も補題 9.1の直接の延長にあります。
+<!--ref:argument-products#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref-->は<!--ch:zeros-->[第13章](./ch13-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の**リーマン＝フォン・マンゴルトの零点個数公式**$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$の心臓部です。臨界帯を囲む長方形に沿う$\xi(s)$の偏角変化から内部の零点総数が決まり、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式における$-\frac{\zeta'(s)}{\zeta(s)}$の留数和も<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->の直接の延長にあります。
 :::
 
 ---
@@ -188,7 +188,7 @@ $$
 > 単連結領域$\Omega \subset \mathbb{C}$上で正則な2関数$f, g$と$\Omega$内の区分的$C^1$級閉曲線$\gamma\colon [t_0, t_1] \to \Omega$（像$\gamma^* := \gamma([t_0, t_1])$）が次を満たすとする：
 >
 > 1. **境界上の支配条件**：すべての$z \in \gamma^*$に対し$|g(z)| < |f(z)|$。
-> 2. **零点の有限性**：$\Omega$における零点集合$Z_f$と$Z_{f+g}$がともに有限集合である（開集合$U$上で正則な$f, g$を$\overline{\Omega} \subset U$なる有界単連結領域$\Omega$へ制限すれば、条件(1)より$f, f + g \not\equiv 0$ゆえ補題 9.1(1)から自動成立する）。
+> 2. **零点の有限性**：$\Omega$における零点集合$Z_f$と$Z_{f+g}$がともに有限集合である（開集合$U$上で正則な$f, g$を$\overline{\Omega} \subset U$なる有界単連結領域$\Omega$へ制限すれば、条件(1)より$f, f + g \not\equiv 0$ゆえ<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(1)から自動成立する）。
 >
 > このとき$f$も$f + g$も$\gamma^*$上に零点を持たず、
 >
@@ -229,7 +229,7 @@ $$
 $$
 となるから、$I\colon [0, 1] \to \mathbb{Z}$は連結区間$[0, 1]$上の連続な整数値関数ゆえ定数であり、$I(0) = I(1)$である。
 
-**両端への適用.** $f$と$f + g$へ条件(2)のもとで定理 9.1(1)を適用すれば、$I(0) = I(1)$から主張の等式を得る。閉円板$\overline{D(z_0, r)} \subset U$（または閉長方形$R \subset U$）では、少し広げた有界単連結領域$\Omega$（$\overline{\Omega} \subset U$）をとれば条件(2)が自動成立し、内部で巻き数$1$・外部で$0$より零点個数が一致する。$\blacksquare$
+**両端への適用.** $f$と$f + g$へ条件(2)のもとで<!--ref:argument-products#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref-->(1)を適用すれば、$I(0) = I(1)$から主張の等式を得る。閉円板$\overline{D(z_0, r)} \subset U$（または閉長方形$R \subset U$）では、少し広げた有界単連結領域$\Omega$（$\overline{\Omega} \subset U$）をとれば条件(2)が自動成立し、内部で巻き数$1$・外部で$0$より零点個数が一致する。$\blacksquare$
 
 境界の通過条件に関する2つの反例と、2つの応用を押さえておこう。
 - **等号の破綻**：$C(0, 1)$上で$f(z) = z,\ g(z) = -1$は$|g| = |f| = 1$だが、$f$は$D(0, 1)$内に零点$1$個、$f + g = z - 1$は境界$z = 1$に零点があり内部に$0$個である。
@@ -247,20 +247,20 @@ $$
 > 2. **有理型関数の一致の定理**：$\Omega$上の有理型関数$f, g$に対し、$E := \{z \in \Omega \setminus (P_f \cup P_g) : f(z) = g(z)\}$が$\Omega$の内部に集積点$a \in \Omega$を持つならば（$a \in P_f \cup P_g$でもよい）、$P_f = P_g$かつすべての$z \in \Omega \setminus P_f$で$f(z) = g(z)$。
 > 3. **恒等式の伝播**：$f_1, \dots, f_m$を$\Omega$上の有理型関数（極集合$P_j$、$P := \bigcup_{j=1}^m P_j$）、係数$c_\alpha(z)$が$\Omega$上正則な有限和の多項式$Q(z, w_1, \dots, w_m) := \sum_\alpha c_\alpha(z) w_1^{\alpha_1}\cdots w_m^{\alpha_m}$に対し$F(z) := Q(z, f_1(z), \dots, f_m(z))$とおく。$\{z \in \Omega \setminus P : F(z) = 0\}$が$\Omega$内に集積点を持てば（とくに空でない開集合や実軸の開区間上で$F = 0$なら）、すべての$z \in \Omega \setminus P$で$F(z) = 0$である。
 
-**証明.** **(1)** $P := P_f \cup P_g$は$\Omega$内に集積点を持たず、$f \pm g,\ fg$は$\Omega \setminus P$上正則。各$a \in P$の穿孔近傍で<!--ref:residues#thm-8-2|定理 {n}.2-->[定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (2)より十分大きい$m \in \mathbb{N}$に対し$(z - a)^m f,\ (z - a)^m g$が正則に延びるため、$(z - a)^m(f \pm g)$と$(z - a)^{2m}fg$も正則に延び、$a$は除去可能特異点か極に限る。商$f/g$（$g \not\equiv 0$）は$f \equiv 0$なら自明、$f \not\equiv 0$なら$S := P_f \cup Z_g \cup P_g$の各点$a$の穿孔近傍で補題 9.1(1)の局所表示$f(z) = (z - a)^k h_1(z),\ g(z) = (z - a)^\ell h_2(z)$（$h_1(a), h_2(a) \ne 0$）を割って
+**証明.** **(1)** $P := P_f \cup P_g$は$\Omega$内に集積点を持たず、$f \pm g,\ fg$は$\Omega \setminus P$上正則。各$a \in P$の穿孔近傍で<!--ref:residues#thm-8-2|定理 {n}.2-->[定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (2)より十分大きい$m \in \mathbb{N}$に対し$(z - a)^m f,\ (z - a)^m g$が正則に延びるため、$(z - a)^m(f \pm g)$と$(z - a)^{2m}fg$も正則に延び、$a$は除去可能特異点か極に限る。商$f/g$（$g \not\equiv 0$）は$f \equiv 0$なら自明、$f \not\equiv 0$なら$S := P_f \cup Z_g \cup P_g$の各点$a$の穿孔近傍で<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(1)の局所表示$f(z) = (z - a)^k h_1(z),\ g(z) = (z - a)^\ell h_2(z)$（$h_1(a), h_2(a) \ne 0$）を割って
 $$
 \frac{f(z)}{g(z)} = (z - a)^{k - \ell}\frac{h_1(z)}{h_2(z)}
 $$
 を得る。$k - \ell \ge 0$なら除去可能、$k - \ell < 0$なら$(\ell - k)$位の極であり、$a \in P_g \setminus P_f$では$k \ge 0,\ \ell < 0$より$k - \ell > 0$ゆえ極にならない。よって極集合は$P_f \cup Z_g$に含まれる。
 
-**(2)** (1)より差$h := f - g$（除去可能特異点を補完）は$\Omega$上の有理型関数で極集合$P_h \subset P := P_f \cup P_g$を持つ。もし$h \not\equiv 0$ならば、補題 9.1(1)より$h$の零点集合$Z_h$は$\Omega$内に集積点を持たない。ところが$E \subset Z_h$が$\Omega$内に集積点$a \in \Omega$を持つため矛盾する（$a \in P$であっても同様）。ゆえに$h \equiv 0$、すなわち$P_h = \emptyset$かつ$\Omega \setminus P$全体で$f = g$となる。任意の$b \in P_f$の穿孔近傍$D^*(b, r) \subset \Omega \setminus P$上で$g = f$ゆえ$\lim_{z \to b}|g(z)| = +\infty$から$b \in P_g$、対称に$P_g \subset P_f$ゆえ$P_f = P_g$である。
+**(2)** (1)より差$h := f - g$（除去可能特異点を補完）は$\Omega$上の有理型関数で極集合$P_h \subset P := P_f \cup P_g$を持つ。もし$h \not\equiv 0$ならば、<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(1)より$h$の零点集合$Z_h$は$\Omega$内に集積点を持たない。ところが$E \subset Z_h$が$\Omega$内に集積点$a \in \Omega$を持つため矛盾する（$a \in P$であっても同様）。ゆえに$h \equiv 0$、すなわち$P_h = \emptyset$かつ$\Omega \setminus P$全体で$f = g$となる。任意の$b \in P_f$の穿孔近傍$D^*(b, r) \subset \Omega \setminus P$上で$g = f$ゆえ$\lim_{z \to b}|g(z)| = +\infty$から$b \in P_g$、対称に$P_g \subset P_f$ゆえ$P_f = P_g$である。
 
 **(3)** (1)を反復すると$F$は極集合$P_F \subset P$を持つ$\Omega$上の有理型関数ゆえ、(2)を$g \equiv 0$へ適用して$P_F = \emptyset$かつ$\Omega \setminus P$全体で$F = 0$を得る。$\blacksquare$
 
 たとえば実区間$(0, \frac{\pi}{2})$上の倍角公式$2\cot(2z)\sin z\cos z - (\cos^2 z - \sin^2 z) = 0$は、<!--ref:argument-products#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref--> (3)により$\mathbb{C} \setminus \frac{\pi}{2}\mathbb{Z}$全域の$2\cot(2z) = \cot z - \tan z$へ伝播する<!--mn:mn-9-4-->。一方、非連結な開集合（$\mathbb{C} \setminus \mathbb{R}$で上側$0$・下側$1/z$）や集積点が境界にある場合（$\mathbb{C} \setminus \{0\}$上の$\sin(\pi/z)$と$z_n = 1/n \to 0$）には成り立たない。
 
 ::: margin mn-9-4 | 一次変換を含む関数等式 | $\mathbb{C} \setminus \frac{\pi}{2}\mathbb{Z}$全域の$2\cot(2z) = \cot z - \tan z$
-有理型関数$f$に正則な一次変換$z \mapsto az + b$（$a \ne 0$）を合成しても有理型関数になるため、<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式$\Gamma(s)\Gamma(1 - s) = \frac{\pi}{\sin(\pi s)}$にも命題 9.1がそのまま適用できます。
+有理型関数$f$に正則な一次変換$z \mapsto az + b$（$a \ne 0$）を合成しても有理型関数になるため、<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式$\Gamma(s)\Gamma(1 - s) = \frac{\pi}{\sin(\pi s)}$にも<!--ref:argument-products#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref-->がそのまま適用できます。
 :::
 
 ---
@@ -362,7 +362,7 @@ $$
 
 仮定より$M_n := \sup_{w \in K_\delta}|f_n(w)|$は$\sum_{n=1}^\infty M_n < \infty$ゆえ、ある$N_0 \in \mathbb{N}$が存在し$n \ge N_0$で$M_n \le \frac{1}{2}$となる。すると$K_\delta$上で$g_n(w) := \operatorname{Log}(1 + f_n(w))$（$n \ge N_0$）が定まり、開近傍$U_\delta$上で正則かつ$K_\delta$上で<!--ref:argument-products#lem-9-2|補題 {n}.2-->[補題 9.2](#lem-9-2)<!--/ref-->より$|g_n(w)| \le \frac{3}{2}M_n$を満たす。<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref--> (1)（M判定法）より$G_N := \sum_{n=N_0}^N g_n$は$K_\delta$上で絶対・一様に極限$G$へ収束し、<!--ref:identity-continuation#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref--> (2)より$G$は$U_\delta$上正則である。
 
-$R := 1 + \frac{3}{2}\sum_{n=N_0}^\infty M_n > 0$とおけば$K_\delta$上で$|G_N|, |G| \le R$であり、指数写像$\zeta \mapsto e^\zeta$はコンパクトな閉円板$\overline{D(0, R)}$上で一様連続である。よって尾部部分積$Q_N(w) := \prod_{n=N_0}^N (1 + f_n(w)) = e^{G_N(w)}$（<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref--> (1)）は$K$上で$e^{G(w)}$へ一様収束する。ここで$N_0 = 1$のときは空積として$P_0 \equiv 1$と規約する。$e^{G(z)} \ne 0$ゆえ各$z \in K$で数値積は定義 9.2 の意味で$P_{N_0 - 1}(z)e^{G(z)}$へ収束する。さらに前半の有限積$P_{N_0 - 1}$は連続ゆえ$K$上有界であり、$P_N = P_{N_0 - 1}Q_N$も$K$上で$F := P_{N_0 - 1}e^G$へ一様収束し、$K$の任意性と定理 7.3(2)から$F$は$\Omega$上正則である。
+$R := 1 + \frac{3}{2}\sum_{n=N_0}^\infty M_n > 0$とおけば$K_\delta$上で$|G_N|, |G| \le R$であり、指数写像$\zeta \mapsto e^\zeta$はコンパクトな閉円板$\overline{D(0, R)}$上で一様連続である。よって尾部部分積$Q_N(w) := \prod_{n=N_0}^N (1 + f_n(w)) = e^{G_N(w)}$（<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref--> (1)）は$K$上で$e^{G(w)}$へ一様収束する。ここで$N_0 = 1$のときは空積として$P_0 \equiv 1$と規約する。$e^{G(z)} \ne 0$ゆえ各$z \in K$で数値積は<!--ref:argument-products#def-9-2|定義 {n}.2-->[定義 9.2](#def-9-2)<!--/ref--> の意味で$P_{N_0 - 1}(z)e^{G(z)}$へ収束する。さらに前半の有限積$P_{N_0 - 1}$は連続ゆえ$K$上有界であり、$P_N = P_{N_0 - 1}Q_N$も$K$上で$F := P_{N_0 - 1}e^G$へ一様収束し、$K$の任意性と<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->(2)から$F$は$\Omega$上正則である。
 
 **(2)** $K = \{z_0\}$へ(1)を適用すると、ある$D(z_0, r) \subset U_\delta$上で$n \ge N_0$のとき$1 + f_n \ne 0$かつ$F(z) = P_{N_0 - 1}(z)e^{G(z)}$である。$e^{G(z)} \ne 0$ゆえ$F(z_0) = 0 \iff \exists n < N_0,\ 1 + f_n(z_0) = 0$。$\Omega_0$上で各$1 + f_n \not\equiv 0$なら、$1 \le n < N_0$の有限個の各因子は$\Omega_0$上で恒等的に零でないため、零点の孤立性（<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）より十分小さい共通の穿孔円板$D^*(z_0, r') \subset D(z_0, r) \cap \Omega_0$上ですべて非零となり、$F = P_{N_0 - 1}e^G$も$D^*(z_0, r')$上で非零ゆえ$\Omega_0$上で$F \not\equiv 0$である。各$n < N_0$の局所表示$1 + f_n(z) = (z - z_0)^{m_n}h_n(z)$（$m_n = \operatorname{ord}_{z_0}(1 + f_n),\ h_n(z_0) \ne 0$）を掛けて
 $$
@@ -377,7 +377,7 @@ $$
 $$
 \frac{F'(z)}{F(z)} = \sum_{n=1}^{N_0 - 1}\frac{f_n'(z)}{1 + f_n(z)} + G'(z).
 $$
-定理 7.3(2)より$G'(z) = \sum_{n=N_0}^\infty g_n'(z) = \sum_{n=N_0}^\infty \frac{f_n'(z)}{1 + f_n(z)}$が$U_\delta$上広義一様収束する。各$z \in K$で$\overline{D(z, \delta/2)} \subset D(z, \delta) \subset U_\delta$ゆえ、半径$\delta/2$のコーシーの評価式（<!--ref:cauchy-integral#thm-6-5|定理 {n}.5-->[定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)）から$n \ge N_0$に対し
+<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->(2)より$G'(z) = \sum_{n=N_0}^\infty g_n'(z) = \sum_{n=N_0}^\infty \frac{f_n'(z)}{1 + f_n(z)}$が$U_\delta$上広義一様収束する。各$z \in K$で$\overline{D(z, \delta/2)} \subset D(z, \delta) \subset U_\delta$ゆえ、半径$\delta/2$のコーシーの評価式（<!--ref:cauchy-integral#thm-6-5|定理 {n}.5-->[定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)）から$n \ge N_0$に対し
 $$
 \begin{aligned}
 \sup_{z \in K}\left|\frac{f_n'(z)}{1 + f_n(z)}\right|
@@ -388,7 +388,7 @@ $$
 $$
 となり、M判定法より$K$上で絶対・一様収束する。$\blacksquare$
 
-続いて次節の正弦積表示の鍵となる、余接関数$\pi\cot(\pi z)$の部分分数展開を留数定理で証明する。まず命題 5.2(2)の指数表示から
+続いて次節の正弦積表示の鍵となる、余接関数$\pi\cot(\pi z)$の部分分数展開を留数定理で証明する。まず<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->(2)の指数表示から
 $$
 \begin{aligned}
 \sin(\pi w) &= \frac{e^{i\pi w} - e^{-i\pi w}}{2i} \\
@@ -403,7 +403,7 @@ $$
 > **補題 9.3（半整数辺の正方形周回路上における$\cot(\pi w)$の一様有界性）**
 > 任意の$N \in \mathbb{N}$と$\Gamma_N$上のすべての点$w \in \Gamma_N$に対し、$|\cot(\pi w)| \le 2$が成り立つ（定数$2$は$N, w$に依存しない）。
 
-**証明.** $w = x + iy \in \Gamma_N$（整数でないため$\sin(\pi w) \ne 0$）に対し、命題 5.2(2)より$\cot(\pi w) = i\frac{e^{2\pi i w} + 1}{e^{2\pi i w} - 1}$かつ$|e^{2\pi i w}| = e^{-2\pi y}$である。
+**証明.** $w = x + iy \in \Gamma_N$（整数でないため$\sin(\pi w) \ne 0$）に対し、<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->(2)より$\cot(\pi w) = i\frac{e^{2\pi i w} + 1}{e^{2\pi i w} - 1}$かつ$|e^{2\pi i w}| = e^{-2\pi y}$である。
 - **水平辺（$y = \pm R_N$）**：上辺$y = R_N \ge \frac{3}{2}$では$e^{2\pi R_N} \ge e^{3\pi} > 1 + 3\pi > 3$より$e^{-2\pi R_N} < \frac{1}{3}$ゆえ、
   $$
   \begin{aligned}
@@ -484,7 +484,7 @@ $$
 $$
 よって$N \to \infty$で第1式を得る。さらに$\left(\frac{1}{z - n} + \frac{1}{n}\right) + \left(\frac{1}{z + n} - \frac{1}{n}\right) = \frac{2z}{z^2 - n^2}$ゆえ第2式も従う。
 
-最後に任意の非空コンパクト集合$K \subset \mathbb{C} \setminus (\mathbb{Z} \setminus \{0\})$上で$M := \max_{z \in K}|z|$とおくと、$n > \sqrt{2}M$で$|z^2 - n^2| \ge n^2 - M^2 \ge \frac{n^2}{2}$ゆえ$\left|\frac{2z}{z^2 - n^2}\right| \le \frac{4M}{n^2}$。$\sum \frac{1}{n^2} < \infty$（<!--ref:zeta-euler#lem-3-1|補題 {n}.1-->[補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->）とM判定法より尾部級数（および有限項を加えた全級数）は$K$上絶対・一様収束し、定理 7.3(2)から$\mathbb{C} \setminus (\mathbb{Z} \setminus \{0\})$上で正則な関数を定める。$\blacksquare$
+最後に任意の非空コンパクト集合$K \subset \mathbb{C} \setminus (\mathbb{Z} \setminus \{0\})$上で$M := \max_{z \in K}|z|$とおくと、$n > \sqrt{2}M$で$|z^2 - n^2| \ge n^2 - M^2 \ge \frac{n^2}{2}$ゆえ$\left|\frac{2z}{z^2 - n^2}\right| \le \frac{4M}{n^2}$。$\sum \frac{1}{n^2} < \infty$（<!--ref:zeta-euler#lem-3-1|補題 {n}.1-->[補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->）とM判定法より尾部級数（および有限項を加えた全級数）は$K$上絶対・一様収束し、<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->(2)から$\mathbb{C} \setminus (\mathbb{Z} \setminus \{0\})$上で正則な関数を定める。$\blacksquare$
 
 ---
 
@@ -520,9 +520,9 @@ $\mathbb{C} \setminus \mathbb{Z}$上での$\pi\cot(\pi z) = \frac{1}{z} + \sum_{
 >
 > が成り立ち、部分積$P_N(z) := \pi z \prod_{n=1}^N \left(1 - \frac{z^2}{n^2}\right)$は$\mathbb{C}$上で$\sin(\pi z)$に広義一様収束する。
 
-**証明.** $f_n(z) := -\frac{z^2}{n^2}$は任意の非空コンパクト集合$K \subset \mathbb{C}$（$M := \max_{z \in K}|z|$）上で$\sum_{n=1}^\infty \sup_{z \in K}|f_n(z)| = M^2\sum_{n=1}^\infty \frac{1}{n^2} < \infty$を満たす。よって定理 9.3(1), (2)より$H(z) := \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)$は$\mathbb{C}$上で広義一様収束する整関数で零点は$\mathbb{Z} \setminus \{0\}$に限られ、$G(z) := \pi z H(z)$は$P_N \to G$（広義一様収束）を満たす整関数で零点集合は$Z_G = \mathbb{Z}$である。
+**証明.** $f_n(z) := -\frac{z^2}{n^2}$は任意の非空コンパクト集合$K \subset \mathbb{C}$（$M := \max_{z \in K}|z|$）上で$\sum_{n=1}^\infty \sup_{z \in K}|f_n(z)| = M^2\sum_{n=1}^\infty \frac{1}{n^2} < \infty$を満たす。よって<!--ref:argument-products#thm-9-3|定理 {n}.3-->[定理 9.3](#thm-9-3)<!--/ref-->(1), (2)より$H(z) := \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)$は$\mathbb{C}$上で広義一様収束する整関数で零点は$\mathbb{Z} \setminus \{0\}$に限られ、$G(z) := \pi z H(z)$は$P_N \to G$（広義一様収束）を満たす整関数で零点集合は$Z_G = \mathbb{Z}$である。
 
-同定理(3)と命題 9.2より、すべての$z \in \mathbb{C} \setminus \mathbb{Z}$で
+同定理(3)と<!--ref:argument-products#prop-9-2|命題 {n}.2-->[命題 9.2](#prop-9-2)<!--/ref-->より、すべての$z \in \mathbb{C} \setminus \mathbb{Z}$で
 $$
 \begin{aligned}
 \frac{G'(z)}{G(z)}
@@ -532,7 +532,7 @@ $$
 &= \frac{(\sin\pi z)'}{\sin(\pi z)}.
 \end{aligned}
 $$
-連結領域$\mathbb{C} \setminus \mathbb{Z}$（補題 9.1(1)）上で正則な商$q(z) := \frac{\sin(\pi z)}{G(z)}$は
+連結領域$\mathbb{C} \setminus \mathbb{Z}$（<!--ref:argument-products#lem-9-1|補題 {n}.1-->[補題 9.1](#lem-9-1)<!--/ref-->(1)）上で正則な商$q(z) := \frac{\sin(\pi z)}{G(z)}$は
 $$
 \begin{aligned}
 q'(z) &= q(z)\left(\frac{(\sin\pi z)'}{\sin(\pi z)} - \frac{G'(z)}{G(z)}\right) \\
@@ -547,7 +547,7 @@ C = \lim_{z \to 0}\frac{\sin(\pi z)}{\pi z H(z)} = 1.
 $$
 $z \in \mathbb{Z}$では両辺とも$0$ゆえ、すべての$z \in \mathbb{C}$で$\sin(\pi z) = G(z)$である。$\blacksquare$
 
-<!--ref:argument-products#thm-9-4|定理 {n}.4-->[定理 9.4](#thm-9-4)<!--/ref-->と命題 9.2から、**ジョン・ウォリス**（John Wallis）の積公式とバーゼル問題（<!--ref:zeta-euler#thm-3-4|第{n}章 定理 {n}.4-->[第3章 定理 3.4](./ch03-zeta-and-euler-product.md#thm-3-4)<!--/ref-->）の厳密別証が直ちに得られる。
+<!--ref:argument-products#thm-9-4|定理 {n}.4-->[定理 9.4](#thm-9-4)<!--/ref-->と<!--ref:argument-products#prop-9-2|命題 {n}.2-->[命題 9.2](#prop-9-2)<!--/ref-->から、**ジョン・ウォリス**（John Wallis）の積公式とバーゼル問題（<!--ref:zeta-euler#thm-3-4|第{n}章 定理 {n}.4-->[第3章 定理 3.4](./ch03-zeta-and-euler-product.md#thm-3-4)<!--/ref-->）の厳密別証が直ちに得られる。
 
 <a id="cor-9-1"></a>
 > **系 9.1（ウォリスの積公式とバーゼル問題の厳密別証）**
@@ -563,7 +563,7 @@ $z \in \mathbb{Z}$では両辺とも$0$ゆえ、すべての$z \in \mathbb{C}$�
 >
 > 2. **バーゼル問題の厳密別証**：$\zeta(2) = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$。
 
-**証明.** **(1)** 定理 9.4に$z = \frac{1}{2}$を代入すると$1 = \frac{\pi}{2}\prod_{n=1}^\infty \frac{4n^2 - 1}{4n^2}$。部分積$A_N := \prod_{n=1}^N \frac{4n^2 - 1}{4n^2}$は非零極限$\frac{2}{\pi}$へ収束するから、逆数部分積$A_N^{-1}$も$\frac{\pi}{2} \ne 0$へ収束し(1)を得る。
+**証明.** **(1)** <!--ref:argument-products#thm-9-4|定理 {n}.4-->[定理 9.4](#thm-9-4)<!--/ref-->に$z = \frac{1}{2}$を代入すると$1 = \frac{\pi}{2}\prod_{n=1}^\infty \frac{4n^2 - 1}{4n^2}$。部分積$A_N := \prod_{n=1}^N \frac{4n^2 - 1}{4n^2}$は非零極限$\frac{2}{\pi}$へ収束するから、逆数部分積$A_N^{-1}$も$\frac{\pi}{2} \ne 0$へ収束し(1)を得る。
 
 **(2)** $u(z) := \sum_{n=1}^\infty \frac{2z}{z^2 - n^2}$は$D(0, 1)$上正則（$u(0) = 0$）かつ$D^*(0, 1)$上で$\pi\cot(\pi z) - \frac{1}{z}$に一致する。<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref--> (2)の項別微分から$u'(z) = \sum_{n=1}^\infty \frac{-2(z^2 + n^2)}{(z^2 - n^2)^2}$ゆえ$u'(0) = -2\zeta(2)$。他方$s_0(z) := \frac{\sin(\pi z)}{\pi z} = 1 - \frac{\pi^2}{6}z^2 + O(z^4)$と$\cos(\pi z) = 1 - \frac{\pi^2}{2}z^2 + O(z^4)$（$z \to 0$）より
 $$
@@ -589,7 +589,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：対の組み方と収束因子
-定理 9.4の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の原型です。
+<!--ref:argument-products#thm-9-4|定理 {n}.4-->[定理 9.4](#thm-9-4)<!--/ref-->の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の原型です。
 :::
 
 ---
