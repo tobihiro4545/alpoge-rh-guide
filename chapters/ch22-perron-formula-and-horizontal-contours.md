@@ -15,7 +15,7 @@ $$
 \end{cases}
 $$
 
-は美しい不連続階段を切り出すが、$\lvert s\rvert^{-1} = (c^2 + t^2)^{-1/2}$は縦方向に**絶対可積分ではない**（$\int_{-\infty}^\infty \frac{dt}{\sqrt{c^2 + t^2}} = \infty$）。そのため無限積分$\int_{c - i\infty}^{c + i\infty}$のまま絶対収束（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）によって無条件にディリクレ級数と項別積分を交換することはできない。そこで本章では、高さ$T$で有限に打ち切った積分$\int_{c - iT}^{c + iT}$に対する定量的誤差評価——**打ち切りペロン公式**（truncated Perron formula）——から出発する道を選ぶ。
+は美しい不連続階段を切り出すが、$\lvert s\rvert^{-1} = (c^2 + t^2)^{-1/2}$は縦方向に**絶対可積分ではない**（$\int_{-\infty}^\infty \frac{dt}{\sqrt{c^2 + t^2}} = \infty$）。そのため無限積分$\int_{c - i\infty}^{c + i\infty}$のまま絶対収束（<!--ref:improper-schwartz#cor-17-1|第{n}章 系 {n}.1-->[第17章 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->）によって無条件にディリクレ級数と項別積分を交換することはできない。そこで本章では、高さ$T$で有限に打ち切った積分$\int_{c - iT}^{c + iT}$に対する定量的誤差評価、すなわち**打ち切りペロン公式**（truncated Perron formula）から出発する道を選ぶ。
 
 さらに打ち切った長方形の積分路を左へ動かすとき、核$\frac{1}{s}$には<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->の$\widetilde{w}(s)$のような急減衰がないため、非自明零点の近くを横切る上下の水平辺$\operatorname{Im}(s) = \pm T_*$の寄与を定量的に抑える必要がある。そこで<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->と同じ局所評価を任意の実数$T \ge 2$と$x$依存性まで精密化して活用し、**打ち切りペロン公式**・**ランダウの局所部分分数表示による水平路評価**・**左半平面評価**を一歩も飛ばさずに組み上げて、次章のフォン・マンゴルトの明示公式と素数定理へ直結する**打ち切り明示公式**を完成させる。
 
@@ -116,8 +116,8 @@ $$
 \begin{aligned}
 \bigl\lvert I(y; c, T) - 1\bigr\rvert
 &\le \frac{1}{2\pi}\int_{\theta_0}^{2\pi - \theta_0} y^c\,d\theta \\
-&= \frac{2\pi - 2\theta_0}{2\pi}\,y^c
-\le y^c.
+&= \frac{2\pi - 2\theta_0}{2\pi}\,y^c \\
+&\le y^c.
 \end{aligned}
 $$
 
@@ -211,9 +211,9 @@ $$
 
    $$
    \begin{aligned}
-   \sum_{\substack{n \le x/2 \\ \text{or } n \ge 2x}} \frac{\Lambda(n)}{\pi T\log 2}\left(\frac{x}{n}\right)^c
-   &\le \frac{e\,x}{\pi T\log 2}\sum_{n = 2}^{\infty} \frac{\Lambda(n)}{n^c} \\
-   &\ll \frac{x\log x}{T}.
+   &\sum_{\substack{n \le x/2 \\ \text{or } n \ge 2x}} \frac{\Lambda(n)}{\pi T\log 2}\left(\frac{x}{n}\right)^c \\
+   &\qquad \le \frac{e\,x}{\pi T\log 2}\sum_{n = 2}^{\infty} \frac{\Lambda(n)}{n^c} \\
+   &\qquad \ll \frac{x\log x}{T}.
    \end{aligned}
    $$
 
@@ -221,9 +221,11 @@ $$
    この範囲の任意の整数$n$に対して$\lvert\log(x/n)\rvert \ge \frac{\lvert x - n\rvert}{2x}$が成り立つ（実際、$n < x$では$u := \frac{x - n}{x} \in (0, \frac{1}{2})$に対し$\log(x/n) = -\log(1 - u) \ge u = \frac{x - n}{x}$であり、$n > x$では$v := \frac{n - x}{x} \in (0, 1)$に対し$\log(n/x) = \log(1 + v) = \int_0^v \frac{dt}{1 + t} \ge \frac{v}{2} = \frac{n - x}{2x}$である）。また$c \le 1 + \frac{1}{\log 2}$と$n < 2x$より、この範囲のすべての$n$で
 
    $$
+   \begin{aligned}
    \Lambda(n)\left(\frac{x}{n}\right)^c
-   \le 2^{1 + 1/\log 2}\log(2x)
-   \ll \log x
+   &\le 2^{1 + 1/\log 2}\log(2x) \\
+   &\ll \log x
+   \end{aligned}
    $$
 
    が成り立つ。
@@ -240,9 +242,9 @@ $$
 
    $$
    \begin{aligned}
-   \sum_{\substack{x/2 < n < 2x \\ n \ne x, n_0}} \Lambda(n)\left(\frac{x}{n}\right)^c \frac{1}{\pi T\lvert\log(x/n)\rvert}
-   &\ll \frac{x\log x}{T}\sum_{1 \le r \le \lceil x\rceil} \frac{1}{r} \\
-   &\ll \frac{x(\log x)^2}{T}
+   &\sum_{\substack{x/2 < n < 2x \\ n \ne x, n_0}} \Lambda(n)\left(\frac{x}{n}\right)^c \frac{1}{\pi T\lvert\log(x/n)\rvert} \\
+   &\qquad \ll \frac{x\log x}{T}\sum_{1 \le r \le \lceil x\rceil} \frac{1}{r} \\
+   &\qquad \ll \frac{x(\log x)^2}{T}
    \end{aligned}
    $$
 
@@ -277,9 +279,9 @@ $$
 が成り立つ。$\blacksquare$
 
 <a id="fig-22-01"></a>
-::: figure fig-22-01 対話型図解 22.1：打ち切りペロン積分の高さ$T$による振動とギブズ現象（未実装）
-1. テスト値$x$（例：$x = 12.5$の連続点と$x = 13.0$の素数ジャンプ点）と打ち切り高さ$T \in [5, 250]$を変化させ、複素線積分$\frac{1}{2\pi i}\int_{c - iT}^{c + iT}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr)\frac{x^s}{s}\,ds$の値が$T \to \infty$で$\psi_0(x)$へ近づく様子と、その誤差が単調減衰ではなく振動しながら小さくなることを確認しよう。
-2. 特に$x = 13$のすぐ前後で曲線がオーバーシュート（ギブズ現象）を起こしながら、跳びの点$x = 13$ではちょうど中点$\psi_0(13) = \psi(13-) + \frac{1}{2}\log 13$へ収束していく姿を比較しよう。
+::: figure fig-22-01 対話型図解 22.1：打ち切りペロン積分の高さ$T$による振動とギブズ現象
+1. 打ち切り高さ$T \in [5, 250]$と積分路の横座標$c \in [1.05, 2.50]$を自由に動かし（$c$可変で<!--ref:perron-distributions#lem-22-1|補題 {n}.1-->[補題 22.1](#lem-22-1)<!--/ref-->・<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (1)を直接観察する構成であり、<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (2)の$c(x) = 1 + \frac{1}{\log x}$固定とは区別される）、左パネルで直接数値求積した複素線積分$P_T(x) = \frac{1}{2\pi i}\int_{c - iT}^{c + iT}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr)\frac{x^s}{s}\,ds$が素数冪$2, 3, 4, 5, 7, 8, 9, 11, 13, 16$の前後でギブズ振動（オーバーシュート）を起こしつつ、跳び点$x = 13$では中点$\psi_0(13) = \psi(13-) + \frac{1}{2}\log 13$へ近づく様子と理論誤差包絡線$\psi_0(x) \pm E_\Lambda(x, T)$を比較しよう。
+2. 右パネル（線形・対数軸切替）で$x = 12.5$（連続・半整数点）、$x = 13.0$（素数跳び点・中点規約）、$x = 13.02$（跳び直近点）における実誤差$\lvert P_T(x) - \psi_0(x)\rvert$の$T$依存性を比べよう。$3$曲線はいずれも単調減少ではなく振動しながら変化し、$x = 13.02$では理論上界の減衰目安となる尺度$1/\lvert\log(13.02/13)\rvert \approx 650.5$が描画範囲$T \le 250$の外にあることも数値読み取りと併せて確認できる（描画範囲の傾向や上界の尺度だけで実誤差が一律に大きいとは断定できず、数値実験は厳密な証明に代わらない）。
 :::
 
 ---
@@ -323,15 +325,19 @@ $-\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開と、閉区間$[T, T + 1]$内
 >    - $x \ge 2,\ T \ge 2$で$c = 1 + \frac{1}{\log x}$ととるとき（$c \le 2$となる範囲、すなわち$x \ge e$の範囲では常に$-1 \le \sigma \le c \le 2$であり、$2 \le x < e$でも$-\frac{\zeta'}{\zeta}$は$\sigma \in [2, c]$上有界ゆえ同様に成立）、
 >
 >      $$
->      \left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert
->      \ll \frac{x(\log T)^2}{T\log x}.
+>      \begin{aligned}
+>      &\left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert \\
+>      &\qquad \ll \frac{x(\log T)^2}{T\log x}.
+>      \end{aligned}
 >      $$
 >
 >    - 任意の固定された$c \in (1, 2]$とコンパクト区間$[a, b] \subset (1, \infty)$に対しては、すべての$x \in [a, b]$と$T \ge 2$で一様に
 >
 >      $$
->      \left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert
->      \ll_{a, b, c} \frac{(\log T)^2}{T}
+>      \begin{aligned}
+>      &\left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert \\
+>      &\qquad \ll_{a, b, c} \frac{(\log T)^2}{T}
+>      \end{aligned}
 >      $$
 >
 >      が成り立つ。
@@ -349,7 +355,7 @@ $$
 
 右辺第$1$項から第$3$項までは<!--ref:distributions-weil#lem-21-1|第{n}章 補題 {n}.1-->[第21章 補題 21.1](./ch21-distributions-and-weil-explicit-formula.md#lem-21-1)<!--/ref--> (1)とまったく同じく$O(\log t)$で抑えられる（$\lvert\zeta'(2+it)/\zeta(2+it)\rvert = O(1),\ \lvert s-1\rvert \ge t \ge 2,\ \operatorname{Re}(\frac{s}{2}+1) \ge \frac{1}{2}$より<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)で$O(\log t)$）。
 
-ここで任意の単位閉区間$[u, u + 1]$（$u \in \mathbb{R}$）に含まれる非自明零点の重複度込み個数を確認しておく。$u \ge 2$では<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (3)より$O(\log u)$個であり、負の高さ側$u + 1 \le -2$でも共役対称性（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (3)）から同じ上界$O(\log\lvert u + 1\rvert)$に従う。さらに残る低い区間$[-2, 2]$（すなわちコンパクト閉長方形$[0, 1] \times [-2, 2]$）内の零点は有限個（<!--ref:zeros#def-16-1|第{n}章 定義 {n}.1-->[第16章 定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref--> (2)）ゆえ、すべての実数$u \in \mathbb{R}$に対し閉区間$[u, u + 1]$内の非自明零点個数は一様に$O(\log(\lvert u\rvert + 2))$個以下である。
+ここで任意の単位閉区間$[u, u + 1]$（$u \in \mathbb{R}$）に含まれる非自明零点の重複度込み個数を確認しておく。$u \ge 2$では<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (3)より$O(\log u)$個であり、負の高さ側$u \le -3$（すなわち$u + 1 \le -2$）でも共役対称性（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (3)）から同じ上界$O(\log\lvert u + 1\rvert)$に従う。さらに残る低い区間$-3 < u < 2$では$[u, u + 1] \subset [-3, 3]$であり、閉長方形$[0, 1] \times [-3, 3]$のコンパクト性と恒等的に零でない整関数$\xi$の零点の孤立性（<!--ref:zeros#def-16-1|第{n}章 定義 {n}.1-->[第16章 定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref--> (2)）から$[0, 1] \times [-3, 3]$内の非自明零点は重複度込みで有限個しかない。したがって、すべての実数$u \in \mathbb{R}$に対し閉区間$[u, u + 1]$内の非自明零点個数は一様に$O(\log(\lvert u\rvert + 2))$個以下である。
 
 第$4$項の零点和を$\lvert t - \gamma\rvert \le 1$と$\lvert t - \gamma\rvert > 1$に分ける。<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)よりすべての非自明零点は$0 \le \beta \le 1$を満たすから、$2 - \beta \ge 1$である。まず$\lvert t - \gamma\rvert > 1$の部分では$\lvert s - s_0\rvert = 2 - \sigma \le 3$、$\lvert s - \rho\rvert \ge \lvert t - \gamma\rvert$、$\lvert s_0 - \rho\rvert \ge \max(2 - \beta, \lvert t - \gamma\rvert) \ge \lvert t - \gamma\rvert$ゆえ$\lvert\frac{1}{s-\rho} - \frac{1}{s_0-\rho}\rvert \le \frac{3}{(t - \gamma)^2}$となり、各$k \in \mathbb{N}$に対する$k \le \lvert t - \gamma\rvert < k + 1$の個数上界$O(\log(t + k + 2))$と$\sum_{k=1}^\infty \frac{\log(t + k + 2)}{k^2} \ll \log t$により$O(\log t)$で抑えられる。一方$\lvert t - \gamma\rvert \le 1$の部分では$\lvert s_0 - \rho\rvert \ge 2 - \beta \ge 1$であり、区間$[t - 1, t + 1]$の零点個数が高々$O(\log t)$個ゆえ$\sum_{\lvert t - \gamma\rvert \le 1} \frac{1}{\lvert s_0 - \rho\rvert} \ll \log t$となる。したがって$\sum_{\lvert t - \gamma\rvert \le 1} \frac{1}{s - \rho}$だけを残して他はすべて$O(\log t)$に吸収される！
 
@@ -371,10 +377,10 @@ $$
 
 $$
 \begin{aligned}
-\left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert
-&\ll \frac{(\log T)^2}{T}\int_{-1}^{c} x^\sigma\,d\sigma \\
-&= \frac{(\log T)^2}{T}\frac{x^c - x^{-1}}{\log x} \\
-&\ll \frac{x(\log T)^2}{T\log x}
+&\left\lvert \frac{1}{2\pi i}\int_{-1 \pm i T_*}^{c \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert \\
+&\qquad \ll \frac{(\log T)^2}{T}\int_{-1}^{c} x^\sigma\,d\sigma \\
+&\qquad = \frac{(\log T)^2}{T}\frac{x^c - x^{-1}}{\log x} \\
+&\qquad \ll \frac{x(\log T)^2}{T\log x}
 \end{aligned}
 $$
 
@@ -401,7 +407,10 @@ $\psi_0(x)$の打ち切りペロン積分表示と良い高さ$T_* \in (T, T + 1
 > 1. **左垂直辺の消滅**
 >
 >    $$
->    \lim_{K \to \infty} \frac{1}{2\pi i}\int_{-(2K + 1) - i T_*}^{-(2K + 1) + i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds = 0.
+>    \begin{aligned}
+>    &\lim_{K \to \infty} \frac{1}{2\pi i}\int_{-(2K + 1) - i T_*}^{-(2K + 1) + i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \\
+>    &\qquad = 0.
+>    \end{aligned}
 >    $$
 >
 > 2. **左水平区間の定量的上界**
@@ -409,13 +418,13 @@ $\psi_0(x)$の打ち切りペロン積分表示と良い高さ$T_* \in (T, T + 1
 >
 >    $$
 >    \begin{aligned}
->    \left\lvert \frac{1}{2\pi i}\int_{-(2K + 1) \pm i T_*}^{-1 \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert
->    &\ll \frac{\log T}{x\,T\log x} + \frac{1}{x\,T(\log x)^2} \\
->    &\ll \frac{\log T}{x\,T},
+>    &\left\lvert \frac{1}{2\pi i}\int_{-(2K + 1) \pm i T_*}^{-1 \pm i T_*} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\frac{x^s}{s}\,ds \right\rvert \\
+>    &\qquad \ll \frac{\log T}{x\,T\log x} + \frac{1}{x\,T(\log x)^2} \\
+>    &\qquad \ll \frac{\log T}{x\,T}
 >    \end{aligned}
 >    $$
 >
->    また任意の有界閉区間$[a, b] \subset (1, \infty)$上では$x \in [a, b]$と$K$に関して一様に$O_a\!\left(\frac{\log T}{T}\right)$が成り立つ。
+>    が成り立つ。また固定した$x > 1$に対しては$K$に依らず$O_x\!\left(\frac{\log T}{T}\right)$、任意の有界閉区間$[a, b] \subset (1, \infty)$上では$x \in [a, b]$と$K$に関して一様に$O_a\!\left(\frac{\log T}{T}\right)$が成り立つ。
 
 **証明.** <!--ref:distributions-weil#lem-21-1|第{n}章 補題 {n}.1-->[第21章 補題 21.1](./ch21-distributions-and-weil-explicit-formula.md#lem-21-1)<!--/ref--> (2)と同じ計算（<!--ref:functional-equation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref-->の対数微分と$T_* > 2$での$\lvert\cot(\frac{\pi s}{2})\rvert \le \coth\pi < 2$、$\sigma = -(2K + 1)$での$\lvert\cot(\frac{\pi s}{2})\rvert \le 1$）により、左垂直辺$\sigma = -(2K + 1)$上および左水平辺$[-(2K + 1), -1] \pm i T_*$上で一様に
 
@@ -437,7 +446,7 @@ $$
 \end{aligned}
 $$
 
-ここで$u \ge 1,\ T \ge 2$に対して$T + 3 + u \le 3T(u + 1)$より$\log(T + 3 + u) \le \log(3T) + u$を用いると、部分積分$\int_1^\infty x^{-u}\,du = \frac{1}{x\log x}$および$\int_1^\infty u x^{-u}\,du = \frac{1}{x\log x} + \frac{1}{x(\log x)^2}$より、$x \ge 2$では$\log x \ge \log 2$ゆえ$\ll \frac{\log T}{x T\log x} + \frac{1}{x T(\log x)^2} \ll \frac{\log T}{x T}$、また$x \in [a, b] \subset (1, \infty)$では$x^{-u} \le a^{-u}$と$\log a > 0$より$O_a\!\left(\frac{\log T}{T}\right)$を得る。$\blacksquare$
+ここで$u \ge 1,\ T \ge 2$に対して$T + 3 + u \le 3T(u + 1)$より$\log(T + 3 + u) \le \log(3T) + u$を用いると、部分積分$\int_1^\infty x^{-u}\,du = \frac{1}{x\log x}$および$\int_1^\infty u x^{-u}\,du = \frac{1}{x\log x} + \frac{1}{x(\log x)^2}$より、任意の$x > 1$に対して上界は$\ll \frac{\log T}{x\,T\log x} + \frac{1}{x\,T(\log x)^2}$となる。よって$x \ge 2$では$\log x \ge \log 2$ゆえ一様に$\ll \frac{\log T}{x\,T}$が得られ、固定した$x > 1$に対しては$O_x\!\left(\frac{\log T}{T}\right)$、またコンパクト区間$[a, b] \subset (1, \infty)$上では$x^{-u} \le a^{-u}$と$\log a > 0$より$x \in [a, b]$と$K$に関し一様に$O_a\!\left(\frac{\log T}{T}\right)$を得る。$\blacksquare$
 
 いま、打ち切りペロン公式（<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref-->）、水平路評価（<!--ref:perron-distributions#thm-22-2|定理 {n}.2-->[定理 22.2](#thm-22-2)<!--/ref-->）、左半平面評価（<!--ref:perron-distributions#lem-22-2|補題 {n}.2-->[補題 22.2](#lem-22-2)<!--/ref-->）のすべてが$1$つの大定理へ合流する。特に注目すべきは、**「良い高さ$T_*$」から元の任意の実数$T \ge 2$へ戻すときの誤差も$O\!\left(\frac{x\log T}{T}\right)$に過ぎず、全領域の主誤差$O\!\left(\frac{x(\log(xT))^2}{T}\right)$の中に跡形もなく吸収される**という美しい事実である！
 
@@ -482,7 +491,7 @@ $$
 
 ここで任意の自然数$K \in \mathbb{N}$をとり、右辺$c$、左辺$-(2K + 1)$、上下$\pm i T_*$で囲まれた長方形$\Gamma_{K, T_*}$を考える。境界上には極が存在せず、内部の$1$位の極とその留数はそれぞれ次の通りである：
 - $s = 1$：$\zeta'/\zeta$の主要部$-\frac{1}{s - 1}$より留数$+\frac{x^1}{1} = x$。
-- 非自明零点$\rho = \beta + i\gamma$（$\lvert\gamma\rvert < T_*$）：重複度込みで留数$-\frac{x^\rho}{\rho}$。
+- 非自明零点$\rho = \beta + i\gamma$（$\lvert\gamma\rvert < T_*$）：重複度を$m_\rho := \operatorname{ord}_\rho(\zeta) \ge 1$とすると$-\frac{\zeta'(s)}{\zeta(s)} = -\frac{m_\rho}{s - \rho} + O(1)$より留数は厳密には$-m_\rho\frac{x^\rho}{\rho}$であり、以下の和$\sum_{\lvert\gamma\rvert < T_*} \frac{x^\rho}{\rho}$では同じ零点$\rho$を重複度$m_\rho$回ずつ数える規約により$-\sum_{\lvert\gamma\rvert < T_*} \frac{x^\rho}{\rho}$とまとめる。
 - $s = 0$：$\frac{x^s}{s}$の$1$位の極と、<!--ref:continuation#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref--> (1)の$\zeta(0) = -\frac{1}{2} \ne 0$による正則値$-\frac{\zeta'(0)}{\zeta(0)}$から留数$-\frac{\zeta'(0)}{\zeta(0)}$。
 - 自明零点$s = -2k$（$1 \le k \le K$）：<!--ref:functional-equation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref-->より単純零点ゆえ$-\frac{\zeta'(s)}{\zeta(s)} = -\frac{1}{s + 2k} + O(1)$であり、留数は$-\frac{x^{-2k}}{-2k} = +\frac{x^{-2k}}{2k}$<!--mn:mn-22-3-->。
 
@@ -544,7 +553,7 @@ $$
 3. **問題 22.3（証明・応用｜★★☆）**
    メビウス関数の和$M_0(x) := \sum_{n \le x}' \mu(n)$に対して、$1/\zeta(s) = \sum_{n=1}^\infty \mu(n)n^{-s}$（$\operatorname{Re}(s) > 1$）から一般の$x \ge 2$に対する打ち切りペロン公式（誤差$O\!\left(\frac{x\log x}{T} + \min\!\left(1,\, \frac{x}{T\langle x\rangle}\right)\right)$）および半整数点での$O\!\left(\frac{x\log x}{T}\right)$評価を証明せよ（<!--ex:perron-distributions#exr-22-3|問題 {n}.3-->[問題 22.3](../exercises/ex22.md#exr-22-3)<!--/ex-->）。
 4. **問題 22.4（証明｜★★★）**
-   <!--ref:perron-distributions#thm-22-2|定理 {n}.2-->[定理 22.2](#thm-22-2)<!--/ref-->のランダウの局所部分分数展開を使って、すべての零点の虚部$\gamma$から$\lvert T - \gamma\rvert \ge d$（$0 < d \le 1$）だけ離れた高さ$T \ge 2$では$-1 \le \sigma \le 2$上で一様に$\lvert\zeta'(\sigma \pm i T)/\zeta(\sigma \pm i T)\rvert \le C\frac{\log T}{d}$となること、さらに区間$[T, T + 1]$の少なくとも$99\%$の長さの集合上で同時に$\lvert T_* - \gamma\rvert \ge \frac{c_1}{\log T}$かつ$\lvert\zeta'(\sigma \pm i T_*)/\zeta(\sigma \pm i T_*)\rvert \ll (\log T)^2$が成り立つことを証明せよ（<!--ex:perron-distributions#exr-22-4|問題 {n}.4-->[問題 22.4](../exercises/ex22.md#exr-22-4)<!--/ex-->）。
+   <!--ref:perron-distributions#thm-22-2|定理 {n}.2-->[定理 22.2](#thm-22-2)<!--/ref-->のランダウの局所部分分数展開を使って、すべての零点の虚部$\gamma$から$\lvert T - \gamma\rvert \ge d$（$0 < d \le 1$）だけ離れた高さ$T \ge 2$では$-1 \le \sigma \le 2$上で一様に$\lvert\zeta'(\sigma \pm i T)/\zeta(\sigma \pm i T)\rvert \le C\frac{\log T}{d}$となること、さらに区間$[T, T + 1]$の少なくとも99%の長さの集合上で同時に$\lvert T_* - \gamma\rvert \ge \frac{c_1}{\log T}$かつ$\lvert\zeta'(\sigma \pm i T_*)/\zeta(\sigma \pm i T_*)\rvert \ll (\log T)^2$が成り立つことを証明せよ（<!--ex:perron-distributions#exr-22-4|問題 {n}.4-->[問題 22.4](../exercises/ex22.md#exr-22-4)<!--/ex-->）。
 
 ---
 
