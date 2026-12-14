@@ -87,7 +87,8 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-31-01': ['LandauFigures', 'LandauTaylorDiskFigure'],
   'fig-31-02': ['LandauFigures', 'LandauZeroModelFigure'],
   'fig-32-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
-  'fig-33-01': ['DirichletDensityFigure', 'DirichletDensityFigure']
+  'fig-33-01': ['DirichletDensityFigure', 'DirichletDensityFigure'],
+  'fig-34-01': ['GaussSumFigure', 'GaussSumFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
