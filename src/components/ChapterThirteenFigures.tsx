@@ -175,9 +175,9 @@ function useElementWidth(
 }
 
 /* ============================================================================
- * 対話型図解 13.1：非自明零点の4つ組対称性と臨界線への退化
+ * 対話型図解 16.1：非自明零点の4つ組対称性と臨界線への退化
  *   仮想の零点候補 ρ = β + iγ (0 ≤ β ≤ 1, 1 ≤ γ ≤ 20) に対する
- *   {ρ, 1 − ρ̄, ρ̄, 1 − ρ} の対称配置と β = 1/2 での2点対退化（thm-13-1）。
+ *   {ρ, 1 − ρ̄, ρ̄, 1 − ρ} の対称配置と β = 1/2 での2点対退化（thm-16-1）。
  * ============================================================================ */
 
 const QUAD_BETA_MIN = 0.0;
@@ -389,11 +389,11 @@ export function ZeroQuadrupletSymmetryFigure() {
   return (
     <section
       className="ch13-fig"
-      aria-label="対話型図解 13.1：非自明零点の4つ組対称性と臨界線への退化"
+      aria-label="対話型図解 16.1：非自明零点の4つ組対称性と臨界線への退化"
     >
       <div className="ch13-head">
         <h4 className="ch13-title">
-          対話型図解 13.1：非自明零点の4つ組対称性と臨界線への退化
+          対話型図解 16.1：非自明零点の4つ組対称性と臨界線への退化
         </h4>
         <p className="ch13-sub">
           関数等式 <MathInline tex="\xi(s) = \xi(1 - s)" /> と共役対称性{' '}
@@ -1082,9 +1082,9 @@ export function ZeroQuadrupletSymmetryFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 13.2：零点個数 N(T) の階段と理論主部
+ * 対話型図解 16.2：零点個数 N(T) の階段と理論主部
  *   0 < T ≤ 50 で実測 N(T)（中点規約）と滑らかな主部
- *   M(T) = (T / 2π) log(T / 2π) − T / (2π) + 7/8 の比較（thm-13-3）。
+ *   M(T) = (T / 2π) log(T / 2π) − T / (2π) + 7/8 の比較（thm-16-3）。
  * ============================================================================ */
 
 const COUNT_T_MIN = 0.5;
@@ -1425,11 +1425,11 @@ export function ZeroCountingStaircaseFigure() {
   return (
     <section
       className="ch13-fig"
-      aria-label="対話型図解 13.2：零点個数 N(T) の階段と理論主部"
+      aria-label="対話型図解 16.2：零点個数 N(T) の階段と理論主部"
     >
       <div className="ch13-head">
         <h4 className="ch13-title">
-          対話型図解 13.2：零点個数 <MathInline tex="N(T)" /> の階段と理論主部
+          対話型図解 16.2：零点個数 <MathInline tex="N(T)" /> の階段と理論主部
         </h4>
         <p className="ch13-sub">
           <MathInline tex="0 < T \le 50" /> における実測の階段関数 <MathInline tex="N(T)" /> と、リーマン＝フォン・マンゴルトの公式の滑らかな主部{' '}
@@ -2133,7 +2133,7 @@ export function ZeroCountingStaircaseFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 13.3：ハーディの Z(t) 関数のグラフと臨界線上の符号変化
+ * 対話型図解 16.3：ハーディの Z(t) 関数のグラフと臨界線上の符号変化
  *   0 ≤ t ≤ 35 で Z(t) = e^{i ϑ_RS(t)} ζ(1/2 + it) を評価。
  *   ϑ_RS(t) = Im Log Γ(1/4 + it/2) − (t/2) log π は正の実軸で実数に正規化した連続な枝を
  *   漸化式シフト（M = 12）とスターリング展開（6 項）で直接評価する。
@@ -2528,11 +2528,11 @@ export function HardyZFunctionFigure() {
   return (
     <section
       className="ch13-fig"
-      aria-label="対話型図解 13.3：ハーディの Z(t) 関数のグラフと臨界線上の符号変化"
+      aria-label="対話型図解 16.3：ハーディの Z(t) 関数のグラフと臨界線上の符号変化"
     >
       <div className="ch13-head">
         <h4 className="ch13-title">
-          対話型図解 13.3：ハーディの <MathInline tex="Z(t)" /> 関数のグラフと臨界線上の符号変化
+          対話型図解 16.3：ハーディの <MathInline tex="Z(t)" /> 関数のグラフと臨界線上の符号変化
         </h4>
         <p className="ch13-sub">
           <MathInline tex="0 \le t \le 35" /> における連続な実数値関数{' '}

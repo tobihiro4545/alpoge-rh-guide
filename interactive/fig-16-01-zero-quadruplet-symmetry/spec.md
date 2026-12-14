@@ -1,18 +1,18 @@
-# fig-13-01：非自明零点の4つ組対称性と臨界線への退化
+# fig-16-01：非自明零点の4つ組対称性と臨界線への退化
 
 ## 1. 図解 ID・タイトル・実装ファイル
 
-- **図解 ID**：`fig-13-01`
-- **タイトル**：対話型図解 13.1：非自明零点の4つ組対称性と臨界線への退化
-- **配置先**：第13章 §13.1（`chapters/ch13-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-13-01`）
+- **図解 ID**：`fig-16-01`
+- **タイトル**：対話型図解 16.1：非自明零点の4つ組対称性と臨界線への退化
+- **配置先**：第16章 §16.1（`chapters/ch16-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-16-01`）
 - **実装ファイル**：
   - `src/components/ChapterThirteenFigures.tsx`（エクスポート：`ZeroQuadrupletSymmetryFigure`）
   - `src/components/ChapterThirteenFigures.css`
-  - `vite.config.mts`（`FIGURE_IMPORTS['fig-13-01']`）
+  - `vite.config.mts`（`FIGURE_IMPORTS['fig-16-01']`）
 
 ## 2. 目的
 
-リーマンのクシー関数$\xi(s)$の関数等式$\xi(s) = \xi(1 - s)$および共役対称性$\xi(\overline{s}) = \overline{\xi(s)}$が非自明零点の配置に課す幾何学的制約（`thm-13-1`）を、仮想の零点候補$\rho = \beta + i\gamma$を動かしながら確認する思考実験である。
+リーマンのクシー関数$\xi(s)$の関数等式$\xi(s) = \xi(1 - s)$および共役対称性$\xi(\overline{s}) = \overline{\xi(s)}$が非自明零点の配置に課す幾何学的制約（`thm-16-1`）を、仮想の零点候補$\rho = \beta + i\gamma$を動かしながら確認する思考実験である。
 
 1. **4つ組の必然性**：もし$\beta \ne \frac{1}{2}$に非自明零点$\rho = \beta + i\gamma$が存在すると仮定すれば、$\{\rho,\ 1 - \overline{\rho},\ \overline{\rho},\ 1 - \rho\}$の4点が中心$s = \frac{1}{2}$、臨界線$\operatorname{Re}(s) = \frac{1}{2}$、実軸$\operatorname{Im}(s) = 0$に関して対称な長方形（横幅$\lvert 1 - 2\beta\rvert$、高さ$2\gamma$）の頂点をなすことを視覚化する。
 2. **臨界線上での2点対退化**：$\beta = \frac{1}{2}$のとき$1 - \overline{\rho} = \rho$かつ$1 - \rho = \overline{\rho}$となり、4つ組が2点対$\{\frac{1}{2} + i\gamma,\ \frac{1}{2} - i\gamma\}$へ退化することを示す。対称変換は零点の重複度を保つが、臨界線上で4点が2点に合流しても二重零点になるという意味ではないことも明示する。
@@ -38,8 +38,8 @@
 
 ## 5. 対応する定理・定義 ID
 
-- `thm-13-1`（定理 13.1：非自明零点の閉帯$0 \le \operatorname{Re}(\rho) \le 1$への閉じ込めと4つ組対称性$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$）
-- `def-13-3`（定義 13.3：リーマン予想（RH）と非自明零点実部の上限$\Theta$——すべての非自明零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$上にあるという主張との対比）
+- `thm-16-1`（定理 16.1：非自明零点の閉帯$0 \le \operatorname{Re}(\rho) \le 1$への閉じ込めと4つ組対称性$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$）
+- `def-16-3`（定義 16.3：リーマン予想（RH）と非自明零点実部の上限$\Theta$——すべての非自明零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$上にあるという主張との対比）
 
 ## 6. アルゴリズム・誤差と証明との区別
 

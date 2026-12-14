@@ -2,6 +2,7 @@ const MAX_PRECOMPUTED = 100000;
 
 let cachedIsPrime: Uint8Array | null = null;
 let cachedPi: Int32Array | null = null;
+let cachedLongestDesert: LongestPrimeDesertRecord | null = null;
 
 function ensurePrimeTables(): { isPrime: Uint8Array; pi: Int32Array } {
   if (cachedIsPrime && cachedPi) {
@@ -104,6 +105,83 @@ export function approxXOverLogX(x: number): number {
   return x / Math.log(x);
 }
 
+export interface LongestPrimeDesertRecord {
+  rangeStart: number;
+  rangeEnd: number;
+  start: number;
+  end: number;
+  length: number;
+  prevPrime: number | null;
+  nextPrime: number | null;
+  primeGap: number | null;
+}
+
+function findLongestCompositeRun(
+  isPrime: Uint8Array,
+  rangeStart: number,
+  rangeEnd: number
+): { start: number; end: number; length: number } {
+  let curRun = 0;
+  let curStart = rangeStart;
+  let maxLen = 0;
+  let maxStart = rangeStart;
+  let maxEnd = rangeStart - 1;
+
+  for (let n = rangeStart; n <= rangeEnd; n += 1) {
+    if (isPrime[n] === 0) {
+      if (curRun === 0) curStart = n;
+      curRun += 1;
+      if (curRun > maxLen) {
+        maxLen = curRun;
+        maxStart = curStart;
+        maxEnd = n;
+      }
+    } else {
+      curRun = 0;
+    }
+  }
+
+  return {
+    start: maxStart,
+    end: maxEnd,
+    length: maxLen
+  };
+}
+
+export function getLongestPrimeDesert(): LongestPrimeDesertRecord {
+  if (cachedLongestDesert) {
+    return cachedLongestDesert;
+  }
+
+  const { isPrime } = ensurePrimeTables();
+  const rangeStart = 2;
+  const rangeEnd = MAX_PRECOMPUTED;
+  const run = findLongestCompositeRun(isPrime, rangeStart, rangeEnd);
+
+  const prevPrime =
+    run.length > 0 && run.start - 1 >= rangeStart && isPrime[run.start - 1] === 1
+      ? run.start - 1
+      : null;
+  const nextPrime =
+    run.length > 0 && run.end + 1 <= rangeEnd && isPrime[run.end + 1] === 1
+      ? run.end + 1
+      : null;
+  const primeGap =
+    prevPrime !== null && nextPrime !== null ? nextPrime - prevPrime : null;
+
+  cachedLongestDesert = {
+    rangeStart,
+    rangeEnd,
+    start: run.start,
+    end: run.end,
+    length: run.length,
+    prevPrime,
+    nextPrime,
+    primeGap
+  };
+  return cachedLongestDesert;
+}
+
 export interface PrimeWindowStats {
   start: number;
   end: number;
@@ -118,7 +196,7 @@ export interface PrimeWindowStats {
 
 export function inspectPrimeWindow(start: number, length = 200): PrimeWindowStats {
   const { isPrime } = ensurePrimeTables();
-  const s = Math.max(2, Math.min(MAX_PRECOMPUTED - length, Math.floor(start)));
+  const s = Math.max(2, Math.min(MAX_PRECOMPUTED - length + 1, Math.floor(start)));
   const e = s + length - 1;
 
   const primes: number[] = [];
@@ -133,25 +211,7 @@ export function inspectPrimeWindow(start: number, length = 200): PrimeWindowStat
     }
   }
 
-  let curRun = 0;
-  let curStart = s;
-  let maxDesertLen = 0;
-  let maxDesertStart = s;
-  let maxDesertEnd = s - 1;
-
-  for (let n = s; n <= e; n += 1) {
-    if (isPrime[n] === 0) {
-      if (curRun === 0) curStart = n;
-      curRun += 1;
-      if (curRun > maxDesertLen) {
-        maxDesertLen = curRun;
-        maxDesertStart = curStart;
-        maxDesertEnd = n;
-      }
-    } else {
-      curRun = 0;
-    }
-  }
+  const maxDesert = findLongestCompositeRun(isPrime, s, e);
 
   const mid = s + length / 2;
   return {
@@ -159,9 +219,9 @@ export function inspectPrimeWindow(start: number, length = 200): PrimeWindowStat
     end: e,
     primes,
     twinPrimeSet,
-    maxDesertStart,
-    maxDesertEnd,
-    maxDesertLen,
+    maxDesertStart: maxDesert.start,
+    maxDesertEnd: maxDesert.end,
+    maxDesertLen: maxDesert.length,
     expectedByLog: integrateRecipLog(s, e + 1),
     meanGapTheoretical: Math.log(mid)
   };

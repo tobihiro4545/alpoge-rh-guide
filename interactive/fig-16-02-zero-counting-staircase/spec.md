@@ -1,18 +1,18 @@
-# fig-13-02：零点個数 N(T) の階段と理論主部
+# fig-16-02：零点個数 N(T) の階段と理論主部
 
 ## 1. 図解 ID・タイトル・実装ファイル
 
-- **図解 ID**：`fig-13-02`
-- **タイトル**：対話型図解 13.2：零点個数 $N(T)$ の階段と理論主部
-- **配置先**：第13章 §13.3（`chapters/ch13-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-13-02`）
+- **図解 ID**：`fig-16-02`
+- **タイトル**：対話型図解 16.2：零点個数 $N(T)$ の階段と理論主部
+- **配置先**：第16章 §16.3（`chapters/ch16-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-16-02`）
 - **実装ファイル**：
   - `src/components/ChapterThirteenFigures.tsx`（エクスポート：`ZeroCountingStaircaseFigure`、`FIRST_TEN_ZEROS`、`computeSmoothMainN`、`evaluateZeroCounting`）
   - `src/components/ChapterThirteenFigures.css`
-  - `vite.config.mts`（`FIGURE_IMPORTS['fig-13-02']`）
+  - `vite.config.mts`（`FIGURE_IMPORTS['fig-16-02']`）
 
 ## 2. 目的
 
-リーマン＝フォン・マンゴルトの零点個数公式（`thm-13-3`）
+リーマン＝フォン・マンゴルトの零点個数公式（`thm-16-3`）
 $$
 N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + \frac{7}{8} + S(T) + O(T^{-1})
 $$
@@ -40,8 +40,8 @@ $$
 
 ## 5. 対応する定理・定義 ID
 
-- `def-13-1`（定義 13.1：零点計数関数$N(T)$と偏角変動項$S(T)$の中点規約）
-- `thm-13-3`（定理 13.3：リーマン＝フォン・マンゴルトの零点個数公式$N(T)$と局所密度$O(\log T)$）
+- `def-16-1`（定義 16.1：零点計数関数$N(T)$と偏角変動項$S(T)$の中点規約）
+- `thm-16-3`（定理 16.3：リーマン＝フォン・マンゴルトの零点個数公式$N(T)$と局所密度$O(\log T)$）
 
 ## 6. データ出典・数値アルゴリズム・誤差と証明との区別
 
@@ -58,4 +58,4 @@ $$
   - $\gamma_{10} \approx 49.77383247767230218$
   - （参考：$\gamma_{11} \approx 52.97032147771446 > 50$）
 - **丸め・近似の注記**：上記の掲載値は有限桁の数値計算結果をJavaScriptの倍精度浮動小数点数として保持した近似値であり、厳密な記号値ではない。理論主部と残差も倍精度演算による数値評価である。
-- **証明との区別**：$0 < T \le 50$の有限区間での階段と主部の近接は数値確認であり、$T \to \infty$における漸近公式（`thm-13-3`）の証明を代替しない。
+- **証明との区別**：$0 < T \le 50$の有限区間での階段と主部の近接は数値確認であり、$T \to \infty$における漸近公式（`thm-16-3`）の証明を代替しない。

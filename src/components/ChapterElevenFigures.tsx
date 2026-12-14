@@ -358,9 +358,9 @@ function useElementWidth(ref: RefObject<HTMLElement>, fallbackWidth: number): nu
 }
 
 /* ============================================================================
- * 対話型図解 11.1：ハンケル路の変形と極 ±2πin の拾い上げ
+ * 対話型図解 12.1：ハンケル路の変形と極 ±2πin の拾い上げ
  *
- * 規約（第6章・第11章本文に厳密準拠）：
+ * 規約（第6章・第12章本文に厳密準拠）：
  *   F(z) = (-z)^{s-1} / (e^z - 1)   （切断 [0, +∞), Arg(-z) ∈ (-π, π)）
  *   上岸：内向き (Arg(-z) = -π)、小円 C_r^+：反時計回り、下岸：外向き (Arg(-z) = +π)
  *   H_R(s) := -(2πi)^{-1} ∫_{H_{r,R}} F(z) dz
@@ -974,11 +974,11 @@ export function HankelContourPolesFigure() {
   return (
     <section
       className="ch11-fig"
-      aria-label="対話型図解 11.1：ハンケル路の変形と極 ±2πin の拾い上げ"
+      aria-label="対話型図解 12.1：ハンケル路の変形と極 ±2πin の拾い上げ"
     >
       <div className="ch11-head">
         <h4 className="ch11-title">
-          対話型図解 11.1：ハンケル路の変形と極 <MathInline tex="\pm 2\pi i n" /> の拾い上げ
+          対話型図解 12.1：ハンケル路の変形と極 <MathInline tex="\pm 2\pi i n" /> の拾い上げ
         </h4>
         <p className="ch11-sub">
           正の実軸 <MathInline tex="[0, +\infty)" /> に切断を入れた領域で、被積分関数{' '}
@@ -1943,7 +1943,7 @@ export function HankelContourPolesFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 11.2：ξ(s) = ξ(1 - s) の鏡像対称性マップ
+ * 対話型図解 13.1：ξ(s) = ξ(1 - s) の鏡像対称性マップ
  *
  * 規約（NOTATION.md 準拠）：
  *   ξ(s) = (1/2) s (s - 1) π^{-s/2} Γ(s/2) ζ(s)
@@ -2376,11 +2376,11 @@ export function XiSymmetryMapFigure() {
   return (
     <section
       className="ch11-fig"
-      aria-label="対話型図解 11.2：ξ(s) = ξ(1 − s) の鏡像対称性マップ"
+      aria-label="対話型図解 13.1：ξ(s) = ξ(1 − s) の鏡像対称性マップ"
     >
       <div className="ch11-head">
         <h4 className="ch11-title">
-          対話型図解 11.2：<MathInline tex="\xi(s) = \xi(1 - s)" /> の鏡像対称性マップ
+          対話型図解 13.1：<MathInline tex="\xi(s) = \xi(1 - s)" /> の鏡像対称性マップ
         </h4>
         <p className="ch11-sub">
           複素平面上の点 <MathInline tex="s = \sigma + it" /> を動かして、中心{' '}

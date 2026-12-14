@@ -2325,7 +2325,7 @@ export function ArgumentPrincipleFigure() {
         </div>
       </div>
 
-      {/* 本文 §9.1 に対応する観察の問い */}
+      {/* 本文 §9.2 に対応する観察の問い */}
       <div className="ch9-questions-box">
         <p className="ch9-questions-title">観察の問い（定理 9.1 との照合）</p>
         <ol className="ch9-questions-list">
@@ -2354,14 +2354,14 @@ export function ArgumentPrincipleFigure() {
 
       <p className="ch9-disclaimer">
         ※ 像曲線の描画は極・零点近傍を細分化した有限サンプル点の折れ線近似であり、数値表示は倍精度浮動小数点による丸め値です。
-        偏角の原理（定理 9.1）の厳密な成立は、数値実験や図の観察ではなく本文 §9.1 の留数定理と偏角持ち上げによる証明に基づきます。
+        偏角の原理（定理 9.1）の厳密な成立は、数値実験や図の観察ではなく本文 §9.2 の留数定理と偏角持ち上げによる証明に基づきます。
       </p>
     </section>
   );
 }
 
 /* ============================================================================
- * 対話型図解 9.2：正弦関数と有限積の実軸上の比較と零点
+ * 対話型図解 10.1：正弦関数と有限積の実軸上の比較と零点
  *   sin(πx) vs P_N(x) = πx Π_{n=1}^N (1 - x^2 / n^2)
  * ============================================================================ */
 
@@ -2783,11 +2783,11 @@ export function SineInfiniteProductFigure() {
   return (
     <section
       className="ch9-fig"
-      aria-label="対話型図解 9.2：正弦関数と有限積の実軸上の比較と零点"
+      aria-label="対話型図解 10.1：正弦関数と有限積の実軸上の比較と零点"
     >
       <div className="ch9-fig-head">
         <h4 className="ch9-fig-title">
-          対話型図解 9.2：正弦関数と有限積の実軸上の比較と零点
+          対話型図解 10.1：正弦関数と有限積の実軸上の比較と零点
         </h4>
         <p className="ch9-fig-sub">
           実軸の区間 <MathInline tex="[-R, R]" /> と固定した縦軸範囲{' '}
@@ -3451,9 +3451,9 @@ export function SineInfiniteProductFigure() {
         </div>
       </div>
 
-      {/* 本文 §9.4 に対応する観察の問い */}
+      {/* 本文 §10.3 に対応する観察の問い */}
       <div className="ch9-questions-box">
-        <p className="ch9-questions-title">観察の問い（定理 9.4・系 9.1 との照合）</p>
+        <p className="ch9-questions-title">観察の問い（定理 10.2・系 10.1 との照合）</p>
         <ol className="ch9-questions-list">
           <li>
             表示幅を <MathInline tex="R = 3" /> に固定し、<MathInline tex="N = 1, 2, 3, 4, 8, 12" /> と増やしてみよう。
@@ -3471,7 +3471,7 @@ export function SineInfiniteProductFigure() {
           </li>
           <li>
             <MathInline tex="x_0 = 0.5" /> を選び <MathInline tex="N" /> を増やすと、
-            <MathInline tex="P_N(1/2) \to \sin(\pi/2) = 1" /> となる様子がウォリスの積公式（系 9.1 (1)）に対応していることを確かめよう。
+            <MathInline tex="P_N(1/2) \to \sin(\pi/2) = 1" /> となる様子がウォリスの積公式（系 10.1 (1)）に対応していることを確かめよう。
           </li>
         </ol>
       </div>
@@ -3479,7 +3479,7 @@ export function SineInfiniteProductFigure() {
       <p className="ch9-disclaimer">
         ※ グラフ曲線および区間標本最大誤差は有限個の離散標本点上の倍精度浮動小数点計算による数値実験であり、
         有限打ち切り <MathInline tex="P_N(x)" /> の振る舞いを視覚化したものです。
-        無限積表示 <MathInline tex="\sin(\pi z) = \pi z \prod_{n=1}^{\infty}(1 - z^2/n^2)" /> の広義一様収束の厳密な証明は本文 §9.4（定理 9.4）によります。
+        無限積表示 <MathInline tex="\sin(\pi z) = \pi z \prod_{n=1}^{\infty}(1 - z^2/n^2)" /> の広義一様収束の厳密な証明は本文 §10.3（定理 10.2）によります。
       </p>
     </section>
   );

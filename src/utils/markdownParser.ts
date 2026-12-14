@@ -1,3 +1,4 @@
+import chaptersJson from '../../macros/chapters.json';
 import type { MarginNoteItem, MarginSlotItem, PrerequisiteItem } from '../types/content';
 
 export type InlineToken =
@@ -89,46 +90,34 @@ export interface ParseOptions {
   refSectionPrefix?: 'roadmap' | 'notation' | 'bib';
 }
 
-const DAG_NODE_TO_ID: Record<string, string> = {
-  C0: 'preface',
-  C1: 'arithmetic-abel',
-  C2: 'prime-map',
-  C3: 'zeta-euler',
-  C4: 'zeta-wall',
-  C5: 'complex-powers',
-  C6: 'cauchy-integral',
-  C7: 'identity-continuation',
-  C8: 'residues',
-  C9: 'argument-products',
-  C10: 'gamma-function',
-  C11: 'continuation',
-  C12: 'hadamard-product',
-  C13: 'zeros',
-  C14: 'fourier',
-  C15: 'poisson-theta',
-  C16: 'mellin',
-  C17: 'perron-distributions',
-  C18: 'explicit-formula',
-  C19: 'riemann-1859',
-  C20: 'pnt',
-  C21: 'finite-fields',
-  C22: 'congruence-zeta',
-  C23: 'hasse-derivatives',
-  C24: 'stepanov',
-  C25: 'smoothed-reduction',
-  C26: 'dirichlet-characters',
-  C27: 'dirichlet-grh',
-  C28: 'number-fields',
-  C29: 'dedekind-hecke',
-  C30: 'hermitian-lattices',
-  C31: 'cm-theta-behrend',
-  C32: 'theta-lifts',
-  C33: 'arithmetic-lower-bound',
-  C34: 'main-inequality',
-  C35: 'lean-verification',
-  C36: 'epilogue',
-  CA: 'appendix'
-};
+interface ChapterCatalogEntry {
+  readonly id: string;
+  readonly kind: string;
+  readonly code?: string;
+}
+
+function buildDagNodeToId(entries: readonly ChapterCatalogEntry[]): Record<string, string> {
+  const map: Record<string, string> = {};
+  const totalChapters = entries.filter((entry) => entry.kind === 'chapter').length;
+  let chapterNum = 0;
+
+  for (const entry of entries) {
+    if (entry.kind === 'preface') {
+      map.C0 = entry.id;
+    } else if (entry.kind === 'chapter') {
+      chapterNum += 1;
+      map[`C${chapterNum}`] = entry.id;
+    } else if (entry.kind === 'epilogue') {
+      map[`C${totalChapters + 1}`] = entry.id;
+    } else if (entry.kind === 'appendix') {
+      map[`C${entry.code || 'A'}`] = entry.id;
+    }
+  }
+
+  return map;
+}
+
+const DAG_NODE_TO_ID: Record<string, string> = buildDagNodeToId(chaptersJson);
 
 function stripSyncComments(input: string): string {
   return input

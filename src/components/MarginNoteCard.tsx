@@ -1,4 +1,5 @@
 import type { MarginNoteItem } from '../types/content';
+import { parseInlineTokens } from '../utils/markdownParser';
 import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
 
 interface MarginNoteCardProps {
@@ -21,7 +22,9 @@ function MarginNoteBody({
     <>
       <div className="margin-note-header">
         <span className="margin-note-num">注 {note.markerNumber}</span>
-        <span className="margin-note-cat">{note.categoryLabel}</span>
+        <span className="margin-note-cat">
+          {renderInlineTokens(parseInlineTokens(note.categoryLabel), currentPageId, onNavigate)}
+        </span>
       </div>
       <h4 className="margin-note-title">
         {renderInlineTokens(note.quoteTokens, currentPageId, onNavigate)}
@@ -43,7 +46,7 @@ export function MarginNoteCard({
         <summary className="margin-note-summary">
           <span className="margin-note-num">注 {note.markerNumber}</span>
           <span>
-            {note.categoryLabel}：
+            {renderInlineTokens(parseInlineTokens(note.categoryLabel), currentPageId, onNavigate)}：
             {renderInlineTokens(note.quoteTokens, currentPageId, onNavigate)}
           </span>
         </summary>

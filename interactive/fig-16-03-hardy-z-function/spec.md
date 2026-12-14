@@ -1,19 +1,19 @@
-# fig-13-03：ハーディの Z(t) 関数のグラフと臨界線上の符号変化
+# fig-16-03：ハーディの Z(t) 関数のグラフと臨界線上の符号変化
 
 ## 1. 図解 ID・タイトル・実装ファイル
 
-- **図解 ID**：`fig-13-03`
-- **タイトル**：対話型図解 13.3：ハーディの $Z(t)$ 関数のグラフと臨界線上の符号変化
-- **配置先**：第13章 §13.4（`chapters/ch13-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-13-03`）
+- **図解 ID**：`fig-16-03`
+- **タイトル**：対話型図解 16.3：ハーディの $Z(t)$ 関数のグラフと臨界線上の符号変化
+- **配置先**：第16章 §16.4（`chapters/ch16-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-16-03`）
 - **実装ファイル**：
   - `src/components/ChapterThirteenFigures.tsx`（エクスポート：`HardyZFunctionFigure`、`computeRiemannSiegelTheta`、`evaluateHardyZ`）
   - `src/components/ChapterThirteenFigures.css`
   - `src/utils/complexZeta.ts`（既存の`complexZeta`を利用）
-  - `vite.config.mts`（`FIGURE_IMPORTS['fig-13-03']`）
+  - `vite.config.mts`（`FIGURE_IMPORTS['fig-16-03']`）
 
 ## 2. 目的
 
-実数値関数であるハーディの$Z(t)$関数（`def-13-2`・`thm-13-4`）
+実数値関数であるハーディの$Z(t)$関数（`def-16-2`・`thm-16-4`）
 $$
 Z(t) := e^{i\vartheta_{\mathrm{RS}}(t)}\zeta\!\left(\frac{1}{2} + it\right), \qquad \vartheta_{\mathrm{RS}}(t) := \operatorname{Im}\operatorname{Log}\Gamma\!\left(\frac{1}{4} + \frac{it}{2}\right) - \frac{t}{2}\log\pi
 $$
@@ -42,11 +42,11 @@ $$
 
 ## 5. 対応する定理・定義 ID
 
-- `def-13-1`（定義 13.1：連続位相$\vartheta_{\mathrm{RS}}(t)$＝リーマン・ジーゲルのテータ関数）
-- `def-13-2`（定義 13.2：ハーディの$Z$関数$Z(t) = e^{i\vartheta_{\mathrm{RS}}(t)}\zeta(\frac{1}{2} + it)$）
-- `thm-13-4`（定理 13.4：ハーディの$Z$関数の実数値性・臨界線上の零点との対応・重複度の偶奇と符号反転）
-- `def-13-3`（定義 13.3：リーマン予想（RH）の厳密な定式化——有限範囲の符号変化との区別）
-- `thm-12-1`（定理 12.1：複素領域のスターリング漸近公式——$\operatorname{Log}\Gamma$評価の背景）
+- `def-16-1`（定義 16.1：連続位相$\vartheta_{\mathrm{RS}}(t)$＝リーマン・ジーゲルのテータ関数）
+- `def-16-2`（定義 16.2：ハーディの$Z$関数$Z(t) = e^{i\vartheta_{\mathrm{RS}}(t)}\zeta(\frac{1}{2} + it)$）
+- `thm-16-4`（定理 16.4：ハーディの$Z$関数の実数値性・臨界線上の零点との対応・重複度の偶奇と符号反転）
+- `def-16-3`（定義 16.3：リーマン予想（RH）の厳密な定式化——有限範囲の符号変化との区別）
+- `thm-14-1`（定理 14.1：複素領域のスターリング漸近公式——$\operatorname{Log}\Gamma$評価の背景）
 
 ## 6. 数値アルゴリズム・誤差と証明との区別
 

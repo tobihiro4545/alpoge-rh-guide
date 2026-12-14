@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FontSizeScale, ThemeMode } from '../types/content';
+import type { BookPageNavItem, FontSizeScale, SectionNavItem, ThemeMode } from '../types/content';
 import { ShareMenu } from './ShareMenu';
 
 interface HeaderProps {
   siteTitle: string;
   chapterLabel: string;
   sectionTitle?: string;
+  activePage: BookPageNavItem;
+  activeSection?: SectionNavItem;
   theme: ThemeMode;
   fontSize: FontSizeScale;
   onToggleTheme: () => void;
@@ -24,6 +26,8 @@ export function Header({
   siteTitle,
   chapterLabel,
   sectionTitle,
+  activePage,
+  activeSection,
   theme,
   fontSize,
   onToggleTheme,
@@ -96,7 +100,7 @@ export function Header({
       </div>
 
       <div className="header-right">
-        <ShareMenu />
+        <ShareMenu activePage={activePage} activeSection={activeSection} />
 
         <div className="desktop-display-controls">
           <div className="font-size-group" role="group" aria-label="文字サイズ切替">

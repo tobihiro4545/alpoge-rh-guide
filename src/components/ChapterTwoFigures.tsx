@@ -416,20 +416,7 @@ export function EulerProductFigure() {
     const eulerPts: Point2D[] = [{ x: 1, y: 1 }];
     const sumPts: Point2D[] = [{ x: 1, y: 1 }];
 
-    // 1 Pass で Kahan 加算しつつサンプル点を生成
-    const denseMode = maxX <= 220;
-    const sampleGridSet = new Set<number>([1, limitP, limitN]);
-    if (!denseMode) {
-      for (let n = 2; n <= 24 && n <= maxX; n += 1) {
-        sampleGridSet.add(n);
-      }
-      const steps = 160;
-      for (let i = 1; i <= steps; i += 1) {
-        const val = Math.round(Math.exp((logMaxX * i) / steps));
-        if (val >= 2 && val <= maxX) sampleGridSet.add(val);
-      }
-    }
-
+    // 1 Pass で Kahan 加算しつつ全整数・全素数の段差点を生成
     let sAcc = 1;
     let sComp = 0;
     let logEAcc = 0;
@@ -442,9 +429,7 @@ export function EulerProductFigure() {
         const t = sAcc + y;
         sComp = t - sAcc - y;
         sAcc = t;
-        if (denseMode || sampleGridSet.has(n)) {
-          sumPts.push({ x: n, y: sAcc });
-        }
+        sumPts.push({ x: n, y: sAcc });
       }
 
       if (n <= limitP) {
@@ -454,10 +439,8 @@ export function EulerProductFigure() {
           const t = logEAcc + y;
           logEComp = t - logEAcc - y;
           logEAcc = t;
-          if (denseMode || sampleGridSet.has(n)) {
-            eulerPts.push({ x: n, y: Math.exp(logEAcc) });
-          }
-        } else if (n === limitP || (!denseMode && sampleGridSet.has(n))) {
+          eulerPts.push({ x: n, y: Math.exp(logEAcc) });
+        } else if (n === limitP) {
           eulerPts.push({ x: n, y: Math.exp(logEAcc) });
         }
       }
@@ -478,8 +461,8 @@ export function EulerProductFigure() {
     const mapX = (x: number) => dims.padL + (Math.log(Math.max(1, x)) / logMaxX) * plotW;
     const mapY = (y: number) => dims.padT + (1 - (y - yMin) / (yMax - yMin)) * plotH;
 
-    const eulerVertices = denseMode ? expandStepVertices(eulerPts) : eulerPts;
-    const sumVertices = denseMode ? expandStepVertices(sumPts) : sumPts;
+    const eulerVertices = expandStepVertices(eulerPts);
+    const sumVertices = expandStepVertices(sumPts);
 
     const eulerPath = buildLineSvgPath(eulerVertices, mapX, mapY);
     const sumPath = buildLineSvgPath(sumVertices, mapX, mapY);
@@ -558,7 +541,8 @@ export function EulerProductFigure() {
     const sGridSing: number[] = [];
     for (let sv = 1.005; sv < 1.05; sv += 0.003) sGridSing.push(sv);
     for (let sv = 1.05; sv < 1.25; sv += 0.01) sGridSing.push(sv);
-    for (let sv = 1.25; sv <= 3.0001; sv += 0.03) sGridSing.push(Math.min(3, sv));
+    for (let sv = 1.25; sv < 3 - 1e-9; sv += 0.03) sGridSing.push(sv);
+    sGridSing.push(3);
 
     const zetaCurve = sGridSing.map((sv) => ({ x: sv, y: zetaReal(sv) }));
     const poleCurve = sGridSing.map((sv) => ({ x: sv, y: 1 / (sv - 1) }));
@@ -1294,8 +1278,8 @@ export function EulerProductFigure() {
                 <strong>観察ポイント：</strong>
                 <MathInline tex="s = 1" /> でも有限の打ち切り <MathInline tex="E_P(1)" /> や{' '}
                 <MathInline tex="S_N(1)" /> 自体は有限値ですが、上限を大きくすると際限なく増え続けます。メルテンスの積の漸近式{' '}
-                <MathInline tex="e^{\gamma_{\mathrm{E}}}\log P" /> は参考の比較曲線（ここでは証明しません）であり、
-                <MathInline tex="\log N + \gamma_{\mathrm{E}}" /> とあわせて増え方の目安を見比べられます。
+                <MathInline tex="e^{\gamma_{\mathrm{E}}}\log P" /> は上の読み取り欄の参考値（ここでは証明しません）であり、上限 <MathInline tex="P, N" /> を動かしながら{' '}
+                <MathInline tex="\log N + \gamma_{\mathrm{E}}" /> とあわせて増え方の目安を照合できます。
               </>
             ) : Math.abs(s - 2) < 1e-6 ? (
               <>
@@ -1332,7 +1316,7 @@ export function EulerProductFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 4.1：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値
+ * 対話型図解 4.1：区間 (0, 1) での ζ(s) の負値と ζ(s) − 1/(s−1) の連続性
  * ============================================================================ */
 
 const ZETA_S_PRESETS = [
@@ -1404,11 +1388,12 @@ export function ZetaFigure() {
     for (let sv = 0.85; sv < 0.98; sv += 0.004) leftS.push(sv);
     for (let sv = 0.98; sv <= 0.999; sv += 0.001) leftS.push(sv);
 
-    // 右枝 (1, 3)：s = 1 付近を高密度にサンプリングし、極をまたがない独立配列にする
+    // 右枝 (1, 3]：s = 1 付近を高密度にサンプリングし、極をまたがない独立配列にする
     const rightS: number[] = [];
     for (let sv = 1.001; sv < 1.02; sv += 0.001) rightS.push(sv);
     for (let sv = 1.02; sv < 1.15; sv += 0.004) rightS.push(sv);
-    for (let sv = 1.15; sv <= 3.0001; sv += 0.015) rightS.push(Math.min(3, sv));
+    for (let sv = 1.15; sv < 3 - 1e-9; sv += 0.015) rightS.push(sv);
+    rightS.push(3);
 
     // 差 g(s) = ζ(s) - 1/(s - 1) は (0, 3) 全体で滑らかに繋がる（s = 1 を明示的に含む）
     const diffS: number[] = [0.002];
@@ -1467,21 +1452,23 @@ export function ZetaFigure() {
   return (
     <section
       className="ch2-fig"
-      aria-label="対話型図解 4.1：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値"
+      aria-label="対話型図解 4.1：区間 (0, 1) での ζ(s) の負値と ζ(s) − 1/(s−1) の連続性"
     >
       <div className="ch2-fig-head">
         <h4 className="ch2-fig-title">
-          対話型図解 4.1：<MathInline tex="\zeta(s) - \frac{1}{s-1}" /> の滑らかな接続と区間{' '}
-          <MathInline tex="(0, 1)" /> での負値
+          対話型図解 4.1：区間 <MathInline tex="(0, 1)" /> での <MathInline tex="\zeta(s)" /> の負値と{' '}
+          <MathInline tex="\zeta(s) - \frac{1}{s-1}" /> の連続性
         </h4>
         <p className="ch2-fig-sub">
           実軸 <MathInline tex="0 < s < 3" /> 上で <MathInline tex="\zeta(s)" />、特異項{' '}
           <MathInline tex="\frac{1}{s-1}" />、および両者の差{' '}
           <MathInline tex="\zeta(s) - \frac{1}{s-1}" /> を同時に描きます。
-          <MathInline tex="s = 1" /> では <MathInline tex="\zeta(s)" /> と{' '}
-          <MathInline tex="\frac{1}{s-1}" /> がともに <MathInline tex="\mp\infty" /> へ分断されますが、
-          差をとると発散が打ち消し合い <MathInline tex="(1, \gamma_{\mathrm{E}})" />（
-          <MathInline tex="\gamma_{\mathrm{E}} \approx 0.5772" />）を通って滑らかに繋がります。
+          <MathInline tex="\zeta(s)" /> と <MathInline tex="\frac{1}{s-1}" /> は極{' '}
+          <MathInline tex="s = 1" /> で値を持たず、<MathInline tex="s \to 1^-" /> でともに{' '}
+          <MathInline tex="-\infty" />、<MathInline tex="s \to 1^+" /> でともに{' '}
+          <MathInline tex="+\infty" /> へ発散しますが、差は発散が打ち消し合って点{' '}
+          <MathInline tex="(1, \gamma_{\mathrm{E}})" />（
+          <MathInline tex="\gamma_{\mathrm{E}} \approx 0.5772" />）で連続に延長できます。
           また <MathInline tex="0 < s < 1" /> では常に <MathInline tex="\zeta(s) < 0" /> です。
         </p>
       </div>

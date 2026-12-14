@@ -18,6 +18,10 @@ import type {
   PrerequisiteSourceRef
 } from './types/content';
 import { isPublicStatus } from './utils/pageStatus';
+import {
+  clearShareQueryParams,
+  parseInitialShareTarget
+} from './utils/shareLink';
 
 interface ReturnLocationState {
   pageId: string;
@@ -27,9 +31,37 @@ interface ReturnLocationState {
 }
 
 type PendingScrollAction =
-  | { kind: 'top'; pageId: string }
-  | { kind: 'anchor'; pageId: string; anchorId: string }
+  | { kind: 'top'; pageId: string; instant?: boolean }
+  | { kind: 'anchor'; pageId: string; anchorId: string; instant?: boolean }
   | { kind: 'scrollY'; pageId: string; scrollY: number };
+
+function getFixedHeaderOffset(): number {
+  const headerEl = document.querySelector<HTMLElement>('.site-header');
+  const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
+  return Math.round(headerHeight) + 24;
+}
+
+function scrollWindowTo(top: number, instant: boolean): void {
+  const clampedTop = Math.max(0, Math.round(top));
+  if (!instant) {
+    window.scrollTo({ top: clampedTop, behavior: 'smooth' });
+    return;
+  }
+  const root = document.documentElement;
+  const prevBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo(0, clampedTop);
+  root.style.scrollBehavior = prevBehavior;
+}
+
+function scrollToAnchorElement(target: HTMLElement, instant: boolean): void {
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+  }
+  const offset = getFixedHeaderOffset();
+  const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+  scrollWindowTo(targetTop, instant);
+}
 
 function getInitialFontSize(): FontSizeScale {
   if (typeof window === 'undefined') return 'md';
@@ -53,19 +85,34 @@ function getInitialTocCollapsed(): boolean {
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const [activePageId, setActivePageId] = useState<string>('preface');
+  const [initialShareTarget] = useState(() =>
+    parseInitialShareTarget(typeof window !== 'undefined' ? window.location.search : '')
+  );
+  const [activePageId, setActivePageId] = useState<string>(initialShareTarget.pageId);
   const [fontSize, setFontSize] = useState<FontSizeScale>(getInitialFontSize);
   const [tocCollapsed, setTocCollapsed] = useState<boolean>(getInitialTocCollapsed);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [returnLocation, setReturnLocation] = useState<ReturnLocationState | null>(null);
   const [reloadToken, setReloadToken] = useState<number>(0);
-  const [pendingScroll, setPendingScroll] = useState<PendingScrollAction | null>(null);
+  const [pendingScroll, setPendingScroll] = useState<PendingScrollAction | null>(() =>
+    initialShareTarget.sectionId
+      ? {
+          kind: 'anchor',
+          pageId: initialShareTarget.pageId,
+          anchorId: initialShareTarget.sectionId,
+          instant: true
+        }
+      : null
+  );
   const [loadStatus, setLoadStatus] = useState<{ pageId: string; error: boolean } | null>(null);
 
   const proseRef = useRef<HTMLElement>(null);
 
   const activePage = useMemo(
-    () => BOOK_PAGE_MAP[activePageId] ?? BOOK_PAGES[0],
+    () =>
+      Object.prototype.hasOwnProperty.call(BOOK_PAGE_MAP, activePageId)
+        ? BOOK_PAGE_MAP[activePageId]
+        : BOOK_PAGES[0],
     [activePageId]
   );
   const isActivePagePublic = isPublicStatus(activePage.status);
@@ -133,6 +180,28 @@ export function App() {
     isPageContentReady && activePage.sections.length > 0
   );
 
+  const resolvedActiveSectionId = useMemo(() => {
+    if (
+      pendingScroll?.kind === 'anchor' &&
+      pendingScroll.pageId === activePage.id &&
+      activePage.sections.some((s) => s.id === pendingScroll.anchorId)
+    ) {
+      return pendingScroll.anchorId;
+    }
+    if (activePage.sections.some((s) => s.id === activeSectionId)) {
+      return activeSectionId;
+    }
+    return isActivePagePublic ? (activePage.sections[0]?.id ?? '') : '';
+  }, [activePage, activeSectionId, isActivePagePublic, pendingScroll]);
+
+  const activeSection = useMemo(
+    () =>
+      isActivePagePublic
+        ? activePage.sections.find((s) => s.id === resolvedActiveSectionId)
+        : undefined,
+    [activePage.sections, isActivePagePublic, resolvedActiveSectionId]
+  );
+
   useEffect(() => {
     document.documentElement.setAttribute('data-font-size', fontSize);
     try {
@@ -159,30 +228,123 @@ export function App() {
     if (!isPageContentReady) return;
 
     if (pendingScroll.kind === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollWindowTo(0, Boolean(pendingScroll.instant));
       setPendingScroll(null);
       return;
     }
 
+    let cancelled = false;
+    let userInteracted = false;
     let raf1 = 0;
     let raf2 = 0;
+    let raf3 = 0;
     let timer = 0;
+    let fontTimeout = 0;
+    let removeInteractionListeners: (() => void) | undefined;
+
+    const finish = () => {
+      if (cancelled) return;
+      removeInteractionListeners?.();
+      removeInteractionListeners = undefined;
+      setPendingScroll(null);
+    };
+
+    if (pendingScroll.kind === 'anchor' && pendingScroll.instant) {
+      const { anchorId } = pendingScroll;
+
+      const onUserInteract = () => {
+        userInteracted = true;
+        finish();
+      };
+
+      const attachInteractionListeners = () => {
+        const events: Array<keyof WindowEventMap> = [
+          'wheel',
+          'touchstart',
+          'pointerdown',
+          'keydown'
+        ];
+        for (const ev of events) {
+          window.addEventListener(ev, onUserInteract, { passive: true });
+        }
+        removeInteractionListeners = () => {
+          for (const ev of events) {
+            window.removeEventListener(ev, onUserInteract);
+          }
+        };
+      };
+
+      raf1 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        raf2 = window.requestAnimationFrame(() => {
+          if (cancelled) return;
+          const target = document.getElementById(anchorId);
+          if (!target) {
+            scrollWindowTo(0, true);
+            finish();
+            return;
+          }
+
+          scrollToAnchorElement(target, true);
+          attachInteractionListeners();
+
+          const settleAfterFonts = () => {
+            if (cancelled || userInteracted) return;
+            raf3 = window.requestAnimationFrame(() => {
+              if (cancelled || userInteracted) return;
+              const freshTarget = document.getElementById(anchorId);
+              if (freshTarget) {
+                const drift = Math.abs(
+                  freshTarget.getBoundingClientRect().top - getFixedHeaderOffset()
+                );
+                if (drift > 4) {
+                  scrollToAnchorElement(freshTarget, true);
+                }
+              }
+              finish();
+            });
+          };
+
+          if (typeof document.fonts?.ready?.then === 'function') {
+            let settled = false;
+            const doneOnce = () => {
+              if (settled) return;
+              settled = true;
+              window.clearTimeout(fontTimeout);
+              settleAfterFonts();
+            };
+            fontTimeout = window.setTimeout(doneOnce, 800);
+            document.fonts.ready.then(doneOnce, doneOnce);
+          } else {
+            timer = window.setTimeout(settleAfterFonts, 80);
+          }
+        });
+      });
+
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+        window.cancelAnimationFrame(raf3);
+        window.clearTimeout(timer);
+        window.clearTimeout(fontTimeout);
+        removeInteractionListeners?.();
+      };
+    }
 
     raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
         timer = window.setTimeout(() => {
+          if (cancelled) return;
           if (pendingScroll.kind === 'anchor') {
             const target = document.getElementById(pendingScroll.anchorId);
             if (target) {
-              if (target instanceof HTMLDetailsElement) {
-                target.open = true;
-              }
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              scrollToAnchorElement(target, false);
             } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              scrollWindowTo(0, false);
             }
           } else {
-            window.scrollTo({ top: pendingScroll.scrollY, behavior: 'smooth' });
+            scrollWindowTo(pendingScroll.scrollY, false);
           }
           setPendingScroll(null);
         }, 40);
@@ -190,9 +352,13 @@ export function App() {
     });
 
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
+      window.cancelAnimationFrame(raf3);
       window.clearTimeout(timer);
+      window.clearTimeout(fontTimeout);
+      removeInteractionListeners?.();
     };
   }, [pendingScroll, activePage.id, isPageContentReady]);
 
@@ -203,11 +369,15 @@ export function App() {
       recordReturn = false,
       targetDesc?: string
     ) => {
-      const targetPage = BOOK_PAGE_MAP[pageId] ?? BOOK_PAGES[0];
+      const targetPage = Object.prototype.hasOwnProperty.call(BOOK_PAGE_MAP, pageId)
+        ? BOOK_PAGE_MAP[pageId]
+        : BOOK_PAGES[0];
       const nextPageId = targetPage.id;
 
+      clearShareQueryParams();
+
       if (recordReturn && (nextPageId !== activePage.id || anchorId || window.scrollY > 120)) {
-        const activeSec = activePage.sections.find((s) => s.id === activeSectionId);
+        const activeSec = activePage.sections.find((s) => s.id === resolvedActiveSectionId);
         const fromLabel = activeSec
           ? /^[0-9]+\.[0-9]+$/.test(activeSec.label)
             ? `${activePage.label} §${activeSec.label}`
@@ -235,10 +405,11 @@ export function App() {
           : { kind: 'top', pageId: nextPageId }
       );
     },
-    [activePage, activeSectionId]
+    [activePage, resolvedActiveSectionId]
   );
 
   const handleSelectSection = useCallback((pageId: string, sectionId: string) => {
+    clearShareQueryParams();
     setPendingScroll({ kind: 'anchor', pageId, anchorId: sectionId });
   }, []);
 
@@ -253,6 +424,7 @@ export function App() {
     if (!returnLocation) return;
     const saved = returnLocation;
     setReturnLocation(null);
+    clearShareQueryParams();
 
     if (saved.pageId !== activePage.id) {
       setLoadStatus((prev) => (prev?.error ? null : prev));
@@ -271,7 +443,7 @@ export function App() {
     setReloadToken((prev) => prev + 1);
   }, []);
 
-  const currentSectionTitle = sectionTitlesMap[activeSectionId];
+  const currentSectionTitle = sectionTitlesMap[resolvedActiveSectionId];
 
   const headerChapterLabel = useMemo(() => {
     const plainTitle = activePage.title.replace(/\$([^$]+)\$/g, '$1');
@@ -284,6 +456,8 @@ export function App() {
         siteTitle={siteConfig.siteTitle}
         chapterLabel={headerChapterLabel}
         sectionTitle={currentSectionTitle}
+        activePage={activePage}
+        activeSection={activeSection}
         theme={theme}
         fontSize={fontSize}
         onToggleTheme={toggleTheme}
@@ -296,7 +470,7 @@ export function App() {
         <LeftTocSidebar
           pages={BOOK_PAGES}
           activePageId={activePage.id}
-          activeSectionId={activeSectionId}
+          activeSectionId={resolvedActiveSectionId}
           collapsed={tocCollapsed}
           mobileDrawerOpen={mobileDrawerOpen}
           onSelectPage={(id) => handleNavigatePage(id)}
