@@ -246,7 +246,7 @@ $$
 3. **数の世界が奏でる固有スペクトルとしての零点**（<!--ch:explicit-formula..riemann-1859-->[第23章](./ch23-explicit-formula-and-spectrum.md)〜[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）
 
    リーマンと**ハンス・フォン・マンゴルト**（Hans von Mangoldt）の明示公式により、ゼータ関数の零点$\rho=\beta+i\gamma$は、素数の揺らぎを合成する波の「振幅を決める指数（$\beta$）と周波数（$\gamma$）」そのものであることが判明する。
-4. **幾何・合同式・数体を貫く共通言語**（<!--ch:congruence-zeta,dirichlet-characters,dedekind-hecke,theta-lifts..main-inequality-->[第28章](../outline.md#ch-congruence-zeta)・[第32章](../outline.md#ch-dirichlet-characters)・[第36章](../outline.md#ch-dedekind-hecke)・[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->）
+4. **幾何・合同式・数体を貫く共通言語**（<!--ch:congruence-zeta,dirichlet-characters,dedekind-hecke,theta-lifts..main-inequality-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)・[第32章](../outline.md#ch-dirichlet-characters)・[第36章](../outline.md#ch-dedekind-hecke)・[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->）
 
    ゼータ関数は、対象の世界を広げるにつれて、**アンドレ・ヴェイユ**（André Weil）が証明し**セルゲイ・ステパノフ**（Sergei Stepanov）が初等化した有限体上の曲線の「合同ゼータ関数」、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）が導入した合同式の「ディリクレ$L$関数」、**リヒャルト・デデキント**（Richard Dedekind）や**エーリッヒ・ヘッケ**（Erich Hecke）が築いた数体の「デデキントゼータ・ヘッケ$L$関数」へと自在に姿を変える。そして最後には、こうして広がったゼータの仲間（ヘッケ$L$関数）の値の評価が、本家$\zeta(s)$のリーマン予想の証明そのものを支えることになる。
 
