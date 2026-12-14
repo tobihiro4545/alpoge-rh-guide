@@ -70,7 +70,14 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-17-01': ['FourierFigures', 'SchwartzSmoothnessDecayFigure'],
   'fig-18-01': ['FourierFigures', 'GaussianUncertaintyInversionFigure'],
   'fig-19-01': ['FourierFigures', 'GibbsMidpointConvergenceFigure'],
-  'fig-19-02': ['FourierFigures', 'PoissonThetaDualityFigure']
+  'fig-19-02': ['FourierFigures', 'PoissonThetaDualityFigure'],
+  'fig-20-01': ['MellinFigure', 'MellinFigure'],
+  'fig-21-01': ['WeilFigure', 'WeilFigure'],
+  'fig-22-01': ['PerronFigure', 'PerronFigure'],
+  'fig-23-01': ['ZeroWavesFigure', 'ZeroWavesFigure'],
+  'fig-24-01': ['PrimeEstimateFigures', 'RiemannRFigure'],
+  'fig-25-01': ['PrimeEstimateFigures', 'CosineZeroFreeFigure'],
+  'fig-25-02': ['PrimeEstimateFigures', 'PrimeErrorFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
