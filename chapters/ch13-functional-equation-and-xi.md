@@ -1,4 +1,4 @@
-# 第<!--chnum:functional-equation-->13<!--/chnum-->章 鏡像対称性の発見――リーマンの関数等式と完備化関数$\xi(s)$
+# 第<!--chnum:functional-equation-->13<!--/chnum-->章 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密
 
 <!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分$H(s)$によってゼータ関数$\zeta(s)$を$\mathbb{C} \setminus \{1\}$へ一意に解析接続し、負の整数値$\zeta(-n) = (-1)^n \frac{B_{n+1}}{n+1}$と自明な零点$\zeta(-2k) = 0$を手に入れた。
 
@@ -29,7 +29,7 @@ $\operatorname{Re}(s) > 1$における$\zeta(s) = \sum_{n=1}^\infty n^{-s} \ne 0
 ### 留数定理と巻き数の横断計算法 | <!--ref:residues#thm-8-3|第{n}章 §{n}.3 定理 {n}.3-->[第8章 §8.3 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->
 単純極の商公式（<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref-->）、半直線横断法による巻き数計算（<!--ref:residues#prop-8-2|命題 {n}.2-->[命題 8.2](./ch08-laurent-series-and-residues.md#prop-8-2)<!--/ref-->）、および単連結領域上の留数定理。
 
-### 有理型関数の一致の定理 | <!--ref:argument-products#prop-9-1|第{n}章 §{n}.2 命題 {n}.1-->[第9章 §9.2 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
+### 有理型関数の一致の定理 | <!--ref:argument-products#prop-9-1|第{n}章 §{n}.1 命題 {n}.1-->[第9章 §9.1 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
 有理型関数の積の有理型性と一致の定理。
 
 ### ハンケル積分表示と自明な零点 | <!--ref:continuation#thm-12-2|第{n}章 §{n}.3 定理 {n}.2-->[第12章 §12.3 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref-->
@@ -82,7 +82,7 @@ $3$つの場合を合わせれば主張が成り立つ。$\blacksquare$
 こうして非対称形関数等式が得られ、左半平面の零点が完全に分類される。
 
 ::: margin mn-13-1 | なぜ$\operatorname{Re}(s) < 0$で極限をとるのか | 二重の奇跡
-$\operatorname{Re}(s) < 0$では外円評価$2e^{\pi|\tau|}R_N^{\operatorname{Re}(s)}$が$0$へ落ちるのと同時に、$\operatorname{Re}(1 - s) > 1$となって留数和の級数$\sum_{k=1}^\infty k^{-(1 - s)}$も絶対収束します。こうして左開半平面$\{\operatorname{Re}(s) < 0\}$で等式を確定させてしまえば、あとは有理型関数の一致の定理が自動的に$\mathbb{C}$全域へ延長してくれます。
+$\tau := \operatorname{Im}(s)$とおくと、$\operatorname{Re}(s) < 0$では外円評価$2e^{\pi|\tau|}R_N^{\operatorname{Re}(s)}$が$0$へ落ちるのと同時に、$\operatorname{Re}(1 - s) > 1$となって留数和の級数$\sum_{k=1}^\infty k^{-(1 - s)}$も絶対収束します。こうして左開半平面$\{\operatorname{Re}(s) < 0\}$で等式を確定させてしまえば、あとは有理型関数の一致の定理が自動的に$\mathbb{C}$全域へ延長してくれます。
 :::
 
 <a id="thm-13-1"></a>
@@ -201,14 +201,14 @@ $$
 $$
 となり、各$s = -2k$は重複度$1$の単純零点である。$\blacksquare$
 
-<!--ref:functional-equation#thm-13-1|定理 {n}.1-->[定理 13.1](#thm-13-1)<!--/ref-->の威力は、直ちに$2$つの方向へ放たれる。$1$つは**正偶数におけるゼータ特殊値$\zeta(2k)$の解明**である<!--mn:mn-13-2-->：$s = 1 - 2k$を代入すると左辺は<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のベルヌーイ数$-B_{2k}/(2k)$であり、右辺には$(2\pi)^{1-2k}(2k-1)!\zeta(2k)$が現れるため、**オイラーの正偶数公式**
+<!--ref:functional-equation#thm-13-1|定理 {n}.1-->[定理 13.1](#thm-13-1)<!--/ref-->の威力は、直ちに$2$つの方向へ放たれる。$1$つは**正偶数におけるゼータ特殊値$\zeta(2k)$の解明**である<!--mn:mn-13-2-->：$s = 1 - 2k$を代入すると左辺は<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のベルヌーイ数$-B_{2k}/(2k)$であり、右辺には$(-1)^k\frac{2(2k - 1)!}{(2\pi)^{2k}}\zeta(2k)$が現れるため、**オイラーの正偶数公式**
 $$
 \zeta(2k) = (-1)^{k - 1}\frac{(2\pi)^{2k} B_{2k}}{2(2k)!}
 $$
-がただの$2$行で導かれる（<!--ex:functional-equation#exr-13-1|問題 {n}.1-->[問題 13.1](../exercises/ex13.md#exr-13-1)<!--/ex-->）。これにより、奇数のゼータ$\zeta(2k + 1)$の神秘的な非有理性とは対照的に、すべての正偶数の$\zeta(2k)$が$\pi^{2k} \times \text{有理数}$になる理由が完全に理解できる。もう$1$つは、臨界帯の左右のバランスを取り戻す**完備化関数$\xi(s)$**の構成である。
+がただの$2$行で導かれる（<!--ex:functional-equation#exr-13-1|問題 {n}.1-->[問題 13.1](../exercises/ex13.md#exr-13-1)<!--/ex-->）。これにより、ベルヌーイ数$B_{2k}$の有理性から、すべての正の偶数$2k$に対して$\zeta(2k)/\pi^{2k}$が有理数となる（すなわち$\zeta(2k)$が$\pi^{2k}$の有理数倍で表される）理由が完全に理解できる。もう$1$つは、臨界帯の左右のバランスを取り戻す**完備化関数$\xi(s)$**の構成である。
 
 ::: margin mn-13-2 | 正の偶数$\zeta(2k)$と負の奇数$\zeta(1 - 2k)$を結ぶ橋 | オイラーの正偶数公式
-<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->では$\zeta(2) = \frac{\pi^2}{6}$を$\sin(\pi z)$の無限積の係数比較から導きました。関数等式を手に入れた今、$\zeta(2k)$の公式はベルヌーイ数$B_{2k}$と$\zeta(1 - 2k)$の鏡像にほかならず、このことから$B_{2k}$が$k$ごとに符号を変えながら$2(2k)!/(2\pi)^{2k}$の速さで増大することまで直ちに読めます。
+<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->では$\zeta(2) = \frac{\pi^2}{6}$を$\sin(\pi z)$の無限積の係数比較から導きました。関数等式を手に入れた今、$\zeta(2k)$の公式はベルヌーイ数$B_{2k}$と$\zeta(1 - 2k)$の鏡像にほかならず、$\zeta(2k) > 0$と$k \to \infty$での$\zeta(2k) \to 1$を合わせれば、$B_{2k}$が$k$ごとに符号を変えながら$|B_{2k}| \sim \frac{2(2k)!}{(2\pi)^{2k}}$の速さで増大することまで直ちに読めます（<!--ex:functional-equation#exr-13-1|問題 {n}.1-->[問題 13.1](../exercises/ex13.md#exr-13-1)<!--/ex-->）。
 :::
 
 ---
@@ -229,7 +229,7 @@ $\Gamma(s)$の極の留数と共役対称性（<!--ref:gamma-function#thm-11-1|�
 
 非対称形関数等式$\zeta(s) = 2^s \pi^{s - 1}\sin(\frac{\pi s}{2})\Gamma(1 - s)\zeta(1 - s)$は左右の値を結びつけたが、右辺の係数が複雑で見通しが悪い。ここに<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->の**ルジャンドルの倍数公式**と**オイラーの相補公式**を当てはめてみよう。
 
-$2^s \Gamma(1 - s)$を倍数公式で$\Gamma\bigl(\frac{1 - s}{2}\bigr)\Gamma\bigl(1 - \frac{s}{2}\bigr)$に割り、現れた$\Gamma\bigl(1 - \frac{s}{2}\bigr)$を$\sin\bigl(\frac{\pi s}{2}\bigr)$と組にして相補公式で$\frac{\pi}{\Gamma(s/2)}$に置き換えると、なんと$2$のべきも$\sin$も跡形もなく消えて
+$s \in \mathbb{C} \setminus \mathbb{Z}$に対して、倍数公式により$2^s \Gamma(1 - s)$を$\frac{1}{\sqrt{\pi}}\Gamma\bigl(\frac{1 - s}{2}\bigr)\Gamma\bigl(1 - \frac{s}{2}\bigr)$に書き換え、現れた$\Gamma\bigl(1 - \frac{s}{2}\bigr)$を$\sin\bigl(\frac{\pi s}{2}\bigr)$と組にして相補公式で$\frac{\pi}{\Gamma(s/2)}$に置き換えると、なんと$2$のべきも$\sin$も跡形もなく消えて
 $$
 \pi^{-s/2}\Gamma\left(\frac{s}{2}\right)\zeta(s)
 = \pi^{-(1 - s)/2}\Gamma\left(\frac{1 - s}{2}\right)\zeta(1 - s)
@@ -240,7 +240,7 @@ $$
 - 負の偶数$s = -2k$（$k \in \mathbb{N}$）では、$\zeta(s)$の$1$位の自明な零点と$\Gamma(s/2)$の$1$位の極が**$1$対$1$にぶつかって互いに相殺し**、正則で$0$でない有限値へ変わる。
 - 残る極は$\zeta(s)$の$s = 1$（単純極）と$\Gamma(s/2)$の$s = 0$（単純極）の$2$個だけだが、対称多項式$\frac{1}{2}s(s - 1)$を掛けさえすればその$2$個の極もきれいに包み込まれて、**$\mathbb{C}$全体の整関数**$\xi(s)$が完成する！
 
-::: margin mn-13-3 | $\Gamma(s/2)$の極と自明な零点の1対1相殺 | 完備化関数$\xi(s)$
+::: margin mn-13-3 | $\Gamma(s/2)$の極と自明な零点の1対1相殺 | 極と自明な零点の整理
 $s = 1$では$\zeta(s)$が単純極を持つため$(s - 1)\zeta(s) \to 1$と打消し、$s = 0$では$\Gamma(s/2)$が単純極を持つため$s\Gamma(s/2) = 2\Gamma(s/2 + 1) \to 2$と打消します（残りの$\frac{1}{2}$や$\zeta(0) = -\frac{1}{2}$と掛かって$\xi(0) = \xi(1) = \frac{1}{2}$）。さらに$s = -2k$の自明な零点も$\Gamma(s/2)$の極と相殺するため、$\xi(s)$の零点は「非自明零点」だけになります。
 :::
 
@@ -340,26 +340,28 @@ $$
 <a id="sec-13-3"></a>
 ## §13.3 有限素数と「無限素点」の調和――なぜ$\pi^{-s/2}\Gamma(s/2)$が現れるのか
 
-ここで<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で掲げた疑問に立ち返ろう。なぜ素数の和・積である$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$の対称性を取り出すのに、素数とは一見無関係な$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$という超越関数が必要になるのだろうか。
+ここで<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で掲げた疑問に立ち返ろう。なぜ$\operatorname{Re}(s) > 1$で素数の積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$として与えられるゼータ関数の対称性を取り出すのに、素数とは一見無関係な$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$という超越関数が必要になるのだろうか。
 
-ヒントは「$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$そのものをメリン積分で書き下してみる」と浮かび上がる。$\Gamma\bigl(\frac{s}{2}\bigr) = \int_0^\infty e^{-u} u^{s/2 - 1}\,du$において$u = \pi x^2$（$du = 2\pi x\,dx$）と置換すると、$\operatorname{Re}(s) > 0$で
+ヒントは「$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$そのものをメリン積分で書き下してみる」と浮かび上がる。$\operatorname{Re}(s) > 0$のとき、積分表示$\Gamma\bigl(\frac{s}{2}\bigr) = \int_0^\infty e^{-u} u^{s/2 - 1}\,du$において$u = \pi x^2$（$du = 2\pi x\,dx$）と置換すると、
 $$
+\begin{aligned}
 \pi^{-s/2}\Gamma\left(\frac{s}{2}\right)
-= 2\int_0^\infty e^{-\pi x^2} x^{s - 1}\,dx
-= \int_{-\infty}^\infty e^{-\pi x^2} |x|^{s - 1}\,dx
+&= 2\int_0^\infty e^{-\pi x^2} x^{s - 1}\,dx \\
+&= \int_{-\infty}^\infty e^{-\pi x^2} |x|^{s - 1}\,dx
+\end{aligned}
 $$
-となる！ すなわち、$\Gamma_\mathbb{R}(s) := \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$は**実数直線$\mathbb{R}$上のガウス関数$e^{-\pi x^2}$のメリン変換**にほかならない。
+となる！ すなわち、$\Gamma_\mathbb{R}(s) := \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$は$\operatorname{Re}(s) > 0$において**実数直線$\mathbb{R}$上のガウス関数$e^{-\pi x^2}$のメリン変換**として表される。
 
-**ジョン・テイト**（John Tate）の論文や大域体の保型論に代表される現代の数論の視点で見ると、有理数体$\mathbb{Q}$の「大きさの測り方（絶対値）」は、素数$p = 2, 3, 5, \dots$ごとに定まる$p$進絶対値（**有限素点**）と、通常の実数としての実絶対値$|x|$（**無限素点**）が対等に並んでいる。
-- 各素数$p$の局所因子$(1 - p^{-s})^{-1}$だけを掛け合わせたものが$\zeta(s)$であり、実数方向の「無限素点」の因子が抜けた片手落ちの積である。だからこそ左半平面に自明な零点$-2, -4, \dots$が生じて対称性が崩れる。
-- そこに実数の無限素点を代表するガウス関数$e^{-\pi x^2}$（フーリエ変換しても自分自身$e^{-\pi \xi^2}$に戻る自己双対関数！）から生まれる局所因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$を添えて**完備化**すると、$\Gamma_\mathbb{R}(s)$の極$-2k$が$\zeta(s)$の自明な零点をぴったり塞ぎ、すべての素点（有限＋無限）を束ねた大域対象$\xi(s)$が$s \leftrightarrow 1 - s$の鏡像対称性を回復するのである。
+**ジョン・テイト**（John Tate）の1950年学位論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）や大域体の保型論に代表される現代の数論の視点で見ると、有理数体$\mathbb{Q}$の「大きさの測り方（絶対値）」は、素数$p = 2, 3, 5, \dots$ごとに定まる$p$進絶対値（**有限素点**）と、通常の実数としての実絶対値$|x|$（**無限素点**）が対等に並んでいる。
+- $\operatorname{Re}(s) > 1$におけるオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は各有限素点の局所因子だけを掛け合わせたものであり、実数方向の「無限素点」の因子を含まない。そこに無限素点を代表するガウス関数$e^{-\pi x^2}$（フーリエ変換しても自分自身に戻る自己双対性を持つ；厳密な証明は<!--ch:fourier-->[第18章](../outline.md#ch-fourier)<!--/ch-->の先取りである）のメリン変換$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$を添えて**完備化**した積$\Gamma_\mathbb{R}(s)\zeta(s)$は、$s \leftrightarrow 1 - s$の鏡像対称性を持ち、$s = 0, 1$にのみ単純極を持つ（逆に、$\Gamma_\mathbb{R}(s)\zeta(s)$が$s = -2k$で正則かつ非零である一方で$\Gamma_\mathbb{R}(s)$が$s = -2k$に単純極を持つため、$\Gamma_\mathbb{R}(s)$を欠く$\zeta(s)$には自明な零点$-2, -4, \dots$が現れて左右非対称になる）。
+- さらに、$\Gamma_\mathbb{R}(s)\zeta(s)$に残る$s = 0, 1$の$2$つの単純極を対称多項式$\frac{1}{2}s(s - 1)$で取り除いたものが整関数$\xi(s) = \frac{1}{2}s(s - 1)\Gamma_\mathbb{R}(s)\zeta(s)$であり、極も自明な零点もすべて除かれたうえで対称性$\xi(s) = \xi(1 - s)$を保つ大域対象となるのである。
 
-さらに<!--ref:functional-equation#thm-13-2|定理 {n}.2-->[定理 13.2](#thm-13-2)<!--/ref-->と$\operatorname{Re}(s) > 1$のオイラー積による無零点性を合わせれば、整関数$\xi(s)$の零点（すなわち$\zeta(s)$の自明でない零点、<!--ex:functional-equation#exr-13-3|問題 {n}.3-->[問題 13.3](../exercises/ex13.md#exr-13-3)<!--/ex-->）はすべて**閉帯$0 \le \operatorname{Re}(s) \le 1$**に閉じ込められる。変換$s \mapsto 1 - s$は中心$s = \frac{1}{2}$に関する**点対称**、$s \mapsto \overline{s}$は実軸に関する**鏡映**、両者の合成$s \mapsto 1 - \overline{s}$は臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関する**鏡映**を与えるため、非自明零点は$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$の対称な$4$つ組をなす（$\operatorname{Re}(\rho) = \frac{1}{2}$の臨界線上では$2$点組へ退化する）。左右の境界$\operatorname{Re}(s) = 0, 1$上に零点がないことは第III部（素数定理）で証明する（開帯$0 < \operatorname{Re}(s) < 1$を**臨界帯**、中央の鏡$\operatorname{Re}(s) = \frac{1}{2}$を**臨界線**と呼び、閉帯と区別する）。
+さらに<!--ref:functional-equation#thm-13-2|定理 {n}.2-->[定理 13.2](#thm-13-2)<!--/ref-->と$\operatorname{Re}(s) > 1$のオイラー積による無零点性を合わせれば、整関数$\xi(s)$の零点（すなわち$\zeta(s)$の自明でない零点、<!--ex:functional-equation#exr-13-3|問題 {n}.3-->[問題 13.3](../exercises/ex13.md#exr-13-3)<!--/ex-->）はすべて**閉帯$0 \le \operatorname{Re}(s) \le 1$**に閉じ込められる。変換$s \mapsto 1 - s$は中心$s = \frac{1}{2}$に関する**点対称**、$s \mapsto \overline{s}$は実軸に関する**鏡映**、両者の合成$s \mapsto 1 - \overline{s}$は臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関する**鏡映**を与える。さらに<!--ex:functional-equation#exr-13-3|問題 {n}.3-->[問題 13.3](../exercises/ex13.md#exr-13-3)<!--/ex--> (3)で示すように実軸上ではすべての$x \in \mathbb{R}$で$\xi(x) > 0$となって零点が存在しない（すなわち$\operatorname{Im}(\rho) \ne 0$）ため、非自明零点は臨界線外では相異なる$4$点組$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$をなし、臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$上では$1 - \rho = \overline{\rho} \ne \rho$となって相異なる$2$点組$\{\rho, \overline{\rho}\}$へ退化する。左右の境界$\operatorname{Re}(s) = 0, 1$上に零点がないことは第III部（素数定理）で証明する（開帯$0 < \operatorname{Re}(s) < 1$を**臨界帯**、中央の鏡$\operatorname{Re}(s) = \frac{1}{2}$を**臨界線**と呼び、閉帯と区別する）。
 
 ::: tip ここを覚えておこう（後の章への伏線）：整関数$\xi(s)$から零点積・明示公式・リーマン予想へ
 本章で完成した整関数$\xi(s)$と関数等式は、ここから本書全体を貫く背骨になります：
 1. <!--ch:stirling-jensen-->[第14章](./ch14-stirling-formula-and-jensen.md)<!--/ch-->〜<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では、$\xi(s)$にスターリング公式とアダマール分解定理を適用してすべての非自明零点の無限積$\xi(s) = e^{A + Bs}\prod_\rho(1 - s/\rho)e^{s/\rho}$と零点個数公式$N(T)$を導き、リーマン予想を定式化します。
-2. 第III部（<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->・<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）では、いま直感に触れたガウス関数$e^{-\pi x^2}$とヤコビのテータ関数$\theta(x) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 x}$の反転公式から$\xi(s) = \xi(1 - s)$を導く**リーマンの第$2$証明**を厳密に読み解きます。
+2. 第III部（<!--ch:poisson-theta-->[第19章](../outline.md#ch-poisson-theta)<!--/ch-->・<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->）では、いま直感に触れたガウス関数$e^{-\pi x^2}$とヤコビのテータ関数$\theta(x) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 x}$の反転公式から$\xi(s) = \xi(1 - s)$を導く**リーマンの第$2$証明**（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）を厳密に読み解きます。
 :::
 
 ---

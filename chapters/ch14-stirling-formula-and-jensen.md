@@ -1,4 +1,4 @@
-# 第<!--chnum:stirling-jensen-->14<!--/chnum-->章 増大度と零点密度の法則――複素スターリング公式とイェンセンの公式
+# 第<!--chnum:stirling-jensen-->14<!--/chnum-->章 ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界
 
 <!--ch:continuation..functional-equation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)〜[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->で、リーマンゼータ関数$\zeta(s)$は$\mathbb{C}$全体へ有理型接続され、完備化関数
 $$
@@ -8,9 +8,9 @@ $$
 
 では次に何をしたいのか。目標は、$\xi(s)$をすべての非自明零点$\rho$の無限積へ分解し、零点たちが複素平面のどこにどれだけの密度で並んでいるかを制御することである。しかし、零点の情報だけから整関数を組み立てるには、すぐ次の**$2$つの定量的な橋渡し**が欠かせない。
 
-第$1$は、$\xi(s)$の部品である**$\Gamma(s/2)$の大きさ・位相の精密な評価**である。$\xi(s)$が無限遠でどれくらいの速さで増大するか（整関数の位数）、また高い虚部$T$まで昇ったとき$\Gamma(\frac{1}{4} + \frac{iT}{2})$の偏角がどれだけ速く回転するかが分からなければ、非自明零点の総数を数え上げることができない。これを担うのが、実軸上の階乗近似$n! \sim \sqrt{2\pi n}\,(n/e)^n$を負の実軸を除く複素平面の角領域へ広げる**複素スターリング公式**である。
+第$1$は、$\xi(s)$の部品である**$\Gamma(s/2)$の大きさ・位相の精密な評価**である。$\Gamma(s/2)$の大きさの漸近は$\xi(s)$の整関数としての位数の見通しを与え、他方で高い虚部$T$まで昇ったときの$\Gamma(\frac{1}{4} + \frac{iT}{2})$の位相の回転は$\pi^{-s/2}$の寄与と合わせた偏角増分として、それとは別の役割で非自明零点の個数$N(T)$の主部を決定する。こうした精密な漸近評価を与えるのが、実軸上の階乗近似$n! \sim \sqrt{2\pi n}\,(n/e)^n$を負の実軸を除く複素平面の角領域へ広げる**複素スターリング公式**である。
 
-第$2$は、**関数の「外側での増大度」と「内側にある零点の個数」を結びつける等式**である。零でない多項式なら、根を$1$個増やすごとに次数が$1$増え、大きな円周上の増大度と円内の零点個数がぴったり釣り合う。一般の正則関数でも、原点での値と円周上の対数平均$\frac{1}{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,d\theta$を測れば、円内にある零点の重み付き個数が正確に読める。これが**イェンセンの公式**である。
+第$2$は、**関数の「外側での増大度」と「内側にある零点の個数」を結びつける等式**である。零でない多項式なら、根を$1$個増やすごとに次数が$1$増え、大きな円周上の増大度と円内の零点個数がぴったり釣り合う。一般の関数$f$でも、半径$R > 0$の閉円板$\overline{D(0, R)}$を含む開近傍上で正則かつ$f(0) \ne 0$であれば、原点での値$|f(0)|$と円周上の対数平均$\frac{1}{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,d\theta$を測ることで、円内にある零点の重み付き個数が正確に読める。これが**イェンセンの公式**である。
 
 本章は、この$2$つの定量ツールを揃えて次章の**アダマール分解定理**と<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の**零点個数公式$N(T)$**へつなぐ要となる。<!--ref:stirling-jensen#sec-14-1|§{n}.1-->[§14.1](#sec-14-1)<!--/ref-->で対数ガンマ関数$L(s) = \operatorname{Log}\Gamma(s)$と**オイラー＝マクローリンの和公式**を整え、<!--ref:stirling-jensen#sec-14-2|§{n}.2-->[§14.2](#sec-14-2)<!--/ref-->で複素スターリング公式と$\Gamma'/\Gamma$の漸近展開を証明し、<!--ref:stirling-jensen#sec-14-3|§{n}.3-->[§14.3](#sec-14-3)<!--/ref-->で**ブラシュケ因子**による零点抜き取りからイェンセンの公式と零点個数上界を完全証明する。
 
@@ -114,10 +114,10 @@ L(s)
 $$
 となり主張を得る。$\blacksquare$
 
-定義 14.1 (2) の右辺には離散和$\sum_{n=0}^N \operatorname{Log}(s + n) - \sum_{n=1}^N \log n$が現れた。この離散和を連続積分へ移して主部を取り出す装置が、**レオンハルト・オイラー**（Leonhard Euler）と**コリン・マクローリン**（Colin Maclaurin）の和公式である。ここで、正の向きに傾き$1$で上がり整数点で$-1$跳ぶ周期$1$の**のこぎり波関数**$\widetilde{B}_1(t) := \{t\} - \frac{1}{2}$と、それを積分した連続な周期$1$関数$\widetilde{B}_2(t) := \frac{1}{2}\{t\}(\{t\} - 1)$を用意する。$\widetilde{B}_2$はすべての$k \in \mathbb{Z}$で$\widetilde{B}_2(k) = 0$をとり、$-\frac{1}{8} \le \widetilde{B}_2(t) \le 0$を満たし、各開区間$(k, k + 1)$では$\widetilde{B}_2'(t) = \widetilde{B}_1(t)$なる原始関数になる<!--mn:mn-14-2-->。
+定義 14.1 (2) の右辺には離散和の差$\sum_{n=1}^N \log n - \sum_{n=0}^N \operatorname{Log}(s + n)$が現れた。この離散和を連続積分へ移して主部を取り出す装置が、**レオンハルト・オイラー**（Leonhard Euler）と**コリン・マクローリン**（Colin Maclaurin）の和公式である。ここで、正の向きに傾き$1$で上がり整数点で$-1$跳ぶ周期$1$の**のこぎり波関数**$\widetilde{B}_1(t) := \{t\} - \frac{1}{2}$と、それを積分した連続な周期$1$関数$\widetilde{B}_2(t) := \frac{1}{2}\{t\}(\{t\} - 1)$を用意する。$\widetilde{B}_2$はすべての$k \in \mathbb{Z}$で$\widetilde{B}_2(k) = 0$をとり、$-\frac{1}{8} \le \widetilde{B}_2(t) \le 0$を満たし、各開区間$(k, k + 1)$では$\widetilde{B}_2'(t) = \widetilde{B}_1(t)$なる原始関数になる<!--mn:mn-14-2-->。
 
-::: margin mn-14-2 | 2回の部分積分が誤差を$O(|s|^{-1})$へ鎮める | のこぎり波関数
-$1$回だけの部分積分では$\widetilde{B}_1(t)/(s+t)$が残り、$t \to \infty$で積分が絶対収束しません。しかし整数点でゼロになる$\widetilde{B}_2(t)$を使ってもう$1$回部分積分すると境界項がすべて消えて分母が$(s+t)^2$に上がるため、$t \to \infty$まで絶対収束する小さな剰余$R(s) = O(|s|^{-1})$が得られます。
+::: margin mn-14-2 | 2回の部分積分が誤差を$O_\delta(|s|^{-1})$へ鎮める | のこぎり波関数
+$1$回だけの部分積分では$\widetilde{B}_1(t)/(s + t)$が残ります。各区間$[k, k + \frac{1}{4}]$（$k \in \mathbb{Z}_{\ge 0}$）上では$|\widetilde{B}_1(t)| \ge \frac{1}{4}$かつ$|s + t| \le |s| + k + 1$となるため、絶対値の積分は$\sum_{k=0}^\infty \frac{1}{16(|s| + k + 1)} = +\infty$で下から抑えられ絶対収束しません。しかし整数点でゼロになる$\widetilde{B}_2(t)$を使ってもう$1$回部分積分すると境界項がすべて消えて分母が$(s + t)^2$に上がるため、$t \to \infty$まで絶対収束する剰余$R(s)$が得られ、負の実軸を避けた角領域$S_\delta$上で$|s|$が大きいとき$R(s) = O_\delta(|s|^{-1})$と小さく抑えられます。
 :::
 
 <a id="lem-14-1"></a>
@@ -203,7 +203,7 @@ $N \to \infty$で$H_N - \log N - \gamma_{\mathrm{E}} \to 0$より主張を得る
 ## §14.2 複素スターリング公式と$\Gamma'/\Gamma$の漸近評価
 
 ::: prereq
-### 一致の定理とパラメータ付き広義積分 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->
+### パラメータ付き広義積分の正則性と微分 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->
 優関数によって一様支配されるパラメータ付き広義積分の正則性と積分の下の微分。
 
 ### 主値対数の線形近似評価 | <!--ref:infinite-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-infinite-products-and-sine.md#lem-10-1)<!--/ref-->
@@ -219,13 +219,13 @@ $L(s) = \operatorname{Log}\Gamma(s) = \bigl(s - \frac{1}{2}\bigr)\operatorname{L
 <!--ref:stirling-jensen#lem-14-1|補題 {n}.1-->[補題 14.1](#lem-14-1)<!--/ref-->によって$L(s)$の主要部は姿を見せたが、まだ$2$つの仕事が残っている。$1$つは定数$C = 1 + \int_1^\infty \frac{\widetilde{B}_2(t)}{t^2}\,dt$の正確な値$\frac{1}{2}\log(2\pi)$を決定すること、もう$1$つは剰余$R(s) = -\int_0^\infty \frac{\widetilde{B}_2(t)}{(s + t)^2}\,dt$が負の実軸から角度$\delta > 0$だけ離れた角領域$S_\delta$上で一様に$O_\delta(|s|^{-1})$へ収まることを証明することである<!--mn:mn-14-3-->。
 
 ::: margin mn-14-3 | なぜ負の実軸から角度$\delta$だけ離すのか | 角領域$S_\delta$上で一様に$O_\delta(|s|^{-1})$
-$s$が負の実数$-r$（$r > 0$）へ近づくと$t = r$付近で分母$s + t$が$0$に近づき、積分$R(s)$が膨らみます。負の実軸そのものは半整数以外は$\Gamma$の極ではないものの、積分表示の分母$s + t$が負の実軸全体で消えるため、角度$\delta > 0$の楔を外した領域$S_\delta$をとることで$\sin(\delta/2) > 0$が分母を支えます。
+$\Gamma(s)$の極は非正の整数$0, -1, -2, \dots$だけですが、$s$が負の実数$-r$（$r > 0$）へ近づくと$t = r$付近で分母$s + t$が$0$に近づくため、絶対値による積分評価$\int_0^\infty |\widetilde{B}_2(t)|\,|s + t|^{-2}\,dt$が悪化して一様上界が得られなくなります（非整数の負実数に近づくときに$R(s)$自体が発散するとは限りません）。そこで負の実軸から角度$\delta > 0$の楔を外した角領域$S_\delta$をとることで、$|s + t| \ge (|s| + t)\sin(\delta/2)$という一様下界が分母を支えます。
 :::
 
-定数$C$の決定には、<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で示したルジャンドルの倍数公式$\Gamma(x)\Gamma(x + \frac{1}{2}) = 2^{1 - 2x}\sqrt{\pi}\,\Gamma(2x)$が鮮やかに働く<!--mn:mn-14-4-->。左辺は$C$を$2$個足して$1$個引くため$2C - C = C$がちょうど$1$個だけ残り、右辺の$\sqrt{\pi}$と$2^{1 - 2x}$の対数と釣り合って$C = \frac{1}{2}\log(2\pi)$がひとりでに浮かび上がる。こうして**ジェームズ・スターリング**（James Stirling）の複素公式と、その微分による$\Gamma'(s)/\Gamma(s)$の漸近評価が同時に得られる。
+定数$C$の決定には、<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で示したルジャンドルの倍数公式$\Gamma(x)\Gamma(x + \frac{1}{2}) = 2^{1 - 2x}\sqrt{\pi}\,\Gamma(2x)$が鮮やかに働く<!--mn:mn-14-4-->。両辺の対数をとって$\log\Gamma(2x)$を左辺へ移したあと<!--ref:stirling-jensen#lem-14-1|補題 {n}.1-->[補題 14.1](#lem-14-1)<!--/ref--> (2)を代入すると、左辺は$C$を$2$個足して$1$個引くため$2C - C = C$がちょうど$1$個だけ残り、右辺の$\sqrt{\pi}$と$2^{1 - 2x}$の対数と釣り合って$C = \frac{1}{2}\log(2\pi)$がひとりでに浮かび上がる。こうして**ジェームズ・スターリング**（James Stirling）の複素公式と、その微分による$\Gamma'(s)/\Gamma(s)$の漸近評価が同時に得られる。
 
 ::: margin mn-14-4 | ルジャンドルの倍数公式が定数$\sqrt{2\pi}$を決める理由 | ルジャンドルの倍数公式
-ウォリスの積から$\sqrt{2\pi}$を求める方法もありますが、すでに手元にある倍数公式の両辺に対数表示を代入して$x \to +\infty$とするだけで、$C$に関する方程式$C = \frac{1}{2}\log(2\pi)$が代数的に解けます。これは倍数公式の$\sqrt{\pi}$が本質的に$\Gamma(1/2) = \sqrt{\pi}$、すなわちガウス積分から来ているからです。
+ウォリスの積から$\sqrt{2\pi}$を求める方法もありますが、すでに手元にある倍数公式の両辺に対数表示を代入して$x \to +\infty$とするだけで、$C$に関する方程式$C = \frac{1}{2}\log(2\pi)$が代数的に解けます。倍数公式の$\sqrt{\pi}$は$\Gamma(1/2) = \sqrt{\pi}$から来ており、本書の順序ではこの値は<!--ref:gamma-function#thm-11-3|第{n}章 定理 {n}.3-->[第11章 定理 11.3](./ch11-gamma-function-and-reflection.md#thm-11-3)<!--/ref-->で相補公式と正の実軸上の正値性から定まり、ガウス積分$\int_{-\infty}^\infty e^{-x^2}\,dx$もこの値に等しいことが続いて導かれます。
 :::
 
 <a id="thm-14-1"></a>
@@ -312,10 +312,15 @@ $$
 $$
 以上で証明が終わる。$\blacksquare$
 
-この定理が垂直線$s = \sigma + it$上で何を引き起こすかを味わっておこう。$\operatorname{Log}(\sigma + it) = \log|s| + i\operatorname{Arg}(\sigma + it)$で$t \to +\infty$のとき$\operatorname{Arg}(\sigma + it) \to \frac{\pi}{2}$だから、$L(\sigma + it)$の実部は$-\frac{\pi}{2}t + (\sigma - \frac{1}{2})\log t + \dots$となり、**$|\Gamma(\sigma + it)|$は$e^{-\frac{\pi}{2}|t|}$の速さで急激に減衰する**（<!--ex:stirling-jensen#exr-14-1|問題 {n}.1-->[問題 14.1](../exercises/ex14.md#exr-14-1)<!--/ex-->）。一方で$L(\sigma + it)$の虚部（すなわち位相）は$t\log t - t$のように増え続け、対数微分$\Gamma'/\Gamma(\sigma + it) \sim \log|t| + i\frac{\pi}{2}\operatorname{sgn}(t)$の虚部が$\pm\frac{\pi}{2}$に張り付く（<!--ex:stirling-jensen#exr-14-2|問題 {n}.2-->[問題 14.2](../exercises/ex14.md#exr-14-2)<!--/ex-->）。
+この定理が実部$\sigma \in \mathbb{R}$を固定した垂直線$s = \sigma + it$上で$|t| \ge 1$が大きいときに何を引き起こすかを味わっておこう。$\operatorname{Log}(\sigma + it) = \log|s| + i\operatorname{Arg}(\sigma + it)$で$\operatorname{Arg}(\sigma + it) = \frac{\pi}{2}\operatorname{sgn}(t) - \frac{\sigma}{t} + O_\sigma(|t|^{-3})$だから、$L(\sigma + it)$の実部は$-\frac{\pi}{2}|t| + \bigl(\sigma - \frac{1}{2}\bigr)\log|t| + \frac{1}{2}\log(2\pi) + O_\sigma(|t|^{-1})$となり、**$|\Gamma(\sigma + it)|$はべき因子$|t|^{\sigma - 1/2}$を伴いつつ$e^{-\frac{\pi}{2}|t|}$の速さで急激に減衰する**（<!--ex:stirling-jensen#exr-14-1|問題 {n}.1-->[問題 14.1](../exercises/ex14.md#exr-14-1)<!--/ex-->）。一方で$L(\sigma + it)$の虚部（すなわち位相）は$t\log|t| - t + \frac{\pi}{2}\bigl(\sigma - \frac{1}{2}\bigr)\operatorname{sgn}(t) + O_\sigma(|t|^{-1})$と展開され、$t \to +\infty$では$+\infty$へ増加する一方、$t \to -\infty$では逆向きに$-\infty$へ減少する。さらに、対数微分は$|t| \ge 1$で
+$$
+\frac{\Gamma'(\sigma + it)}{\Gamma(\sigma + it)}
+= \log|t| + i\frac{\pi}{2}\operatorname{sgn}(t) + O_\sigma\left(\frac{1}{|t|}\right)
+$$
+を満たし、その虚部が$\pm\frac{\pi}{2}$へ$O_\sigma\bigl(\frac{1}{|t|}\bigr)$の誤差で張り付く（<!--ex:stirling-jensen#exr-14-2|問題 {n}.2-->[問題 14.2](../exercises/ex14.md#exr-14-2)<!--/ex-->）。
 
-::: tip ここを覚えておこう（後の章への伏線）：スターリング公式が$\xi(s)$の位数と$N(T)$の主項を決める
-<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->は<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->で$2$つの決定的な場面を動かします。第$1$に、$\operatorname{Re}(s) \ge \frac{1}{2}$かつ$|s| \ge 2$で$|\Gamma(s/2)| \le \exp(C|s|\log|s|)$を抑え、$\xi(s)$の位数が$1$以下であることを示します。第$2$に、垂直線上の$\operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4} + \frac{iT}{2})\bigr)$から零点個数公式$N(T)$の主項$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$がそのまま導かれます。
+::: tip ここを覚えておこう（後の章への伏線）：スターリング公式による増大の見通しと$N(T)$の主部
+<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->は<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の$2$つの話題にそれぞれ異なる形で関わります。第$1$に、正の実軸上での$\Gamma(x/2)$の漸近挙動は$\xi(s)$の増大度と位数$1$の明確な見通しを与えます（なお、<!--ref:zeros#lem-16-1|第{n}章 補題 {n}.1-->[第16章 補題 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#lem-16-1)<!--/ref-->の実際の証明では複素スターリング公式は使わず、オイラー積分による$\Gamma$の初等的な上下評価、$\zeta$の評価、関数等式$\xi(s) = \xi(1 - s)$の対称性などを組み合わせて位数$1$を証明します）。第$2$に、複素スターリング公式が直接使われるのが<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref-->であり、$\Gamma$の偏角に因子$\pi^{-s/2}$の寄与を合わせた$\vartheta_{\mathrm{RS}}(T) := \operatorname{Im} L\bigl(\frac{1}{4} + \frac{iT}{2}\bigr) - \frac{T}{2}\log\pi$を評価することで、零点個数公式$N(T)$の主部$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$が導かれます（$\log\pi$の項は$\Gamma$単体の偏角からではなく、$-\frac{T}{2}\log\pi$の項と合わさって現れます）。
 :::
 
 ---
@@ -349,13 +354,13 @@ $$
 $$
 B_{a, R}(z) := \frac{R(z - a)}{R^2 - \overline{a}z}
 $$
-である<!--mn:mn-14-5-->。単純因子$z - a$で直接割ると円周$|z| = R$上の大きさが変わってしまうが、分母に$R^2 - \overline{a}z$を添えることで、$|z| = R$上のすべての点で$|B_{a, R}(z)| = 1$が保たれる！ その代わり原点では$|B_{a, R}(0)| = |a|/R < 1$だから、$f(z)$を$B_{a, R}(z)$で割った関数は円周上の大きさを$1$ミリも変えないまま原点での値が$\frac{R}{|a|}$倍に持ち上がる。この持ち上げ量$\log\frac{R}{|a|}$をすべての円内零点について足し合わせたものが、まさに円周対数平均と$\log|f(0)|$の差に一致する――これが**ヨハン・イェンセン**（Johan Jensen）の公式の幾何学的な仕組みである。
+である<!--mn:mn-14-5-->。単純因子$z - a$で直接割ると円周$|z| = R$上の大きさが変わってしまうが、分母に$R^2 - \overline{a}z$を添えることで、$|z| = R$上のすべての点で$|B_{a, R}(z)| = 1$が保たれる！ その代わり$0 < |a| < R$（とくに$a \ne 0$）に対して原点では$|B_{a, R}(0)| = |a|/R \in (0, 1)$だから、$f(z)$を$B_{a, R}(z)$で割った関数は円周上の大きさを$1$ミリも変えないまま原点での絶対値が$\frac{R}{|a|}$倍に持ち上がる。この持ち上げ量$\log\frac{R}{|a|}$をすべての円内零点（重複度込み）について足し合わせたものが、まさに円周対数平均と$\log|f(0)|$の差に一致する――これが**ヨハン・イェンセン**（Johan Jensen）の公式の幾何学的な仕組みである。
 
 ::: margin mn-14-5 | 単位円板のメビウス変換としての正体 | ブラシュケ因子
-$w = z/R$と$\alpha = a/R$（$|\alpha| < 1$）に正規化すると、$B_{a,R}(z) = \frac{w - \alpha}{1 - \overline{\alpha}w}$は単位円板を単位円板自身へ移し単位円周を単位円周へ移すメビウス自己同型（正則な「非ユークリッド平行移動」）にほかなりません。零点$\alpha$を原点へ引き戻すのではなく、零点だけを取り除く「重さ$1$の光学レンズ」として働きます。
+$w = z/R$と$\alpha = a/R$（$|\alpha| < 1$）に正規化すると、$B(w) := B_{a, R}(Rw) = \frac{w - \alpha}{1 - \overline{\alpha}w}$は$1 - |B(w)|^2 = \frac{(1 - |\alpha|^2)(1 - |w|^2)}{|1 - \overline{\alpha}w|^2}$を満たし、逆写像$u \mapsto \frac{u + \alpha}{1 + \overline{\alpha}u}$を持つため、単位円板を単位円板自身へ、単位円周を単位円周へ写すメビウス自己同型です。写像$B$自身は点$\alpha$を$0$へ写し、したがって$f(z)$を$B_{a, R}(z)$で割る操作は境界$|z| = R$上の絶対値を変えずに$f$の零点$a$を重複度$1$つ分だけ取り除きます。
 :::
 
-さらに境界$|z| = R$上に零点$b = Re^{i\phi}$が乗っていても、$\theta = \phi$の周りで$|1 - e^{i(\theta - \phi)}| = 2|\sin\frac{\theta - \phi}{2}|$は対数的な谷$\log|\theta - \phi|$しか作らないため広義積分として絶対収束して寄与がちょうど$0$になり、公式は境界零点込みでそのまま成立する<!--mn:mn-14-6-->。
+さらに境界$|z| = R$上に零点$b = Re^{i\phi}$が乗っていても、$\theta = \phi$の周りで$|1 - e^{i(\theta - \phi)}| = 2|\sin\frac{\theta - \phi}{2}|$が作るのは対数的な特異性$\log|\theta - \phi|$にとどまるため、広義リーマン積分$\int_0^{2\pi} \log|1 - e^{i(\theta - \phi)}|\,d\theta$は絶対収束する。しかも絶対可積分性とは別に、倍角公式を用いた置換計算によってこの積分値がちょうど$0$になることも証明でき（下の<!--ref:stirling-jensen#lem-14-2|補題 {n}.2-->[補題 14.2](#lem-14-2)<!--/ref--> (3)）、公式は境界零点込みでそのまま成立する<!--mn:mn-14-6-->。
 
 ::: margin mn-14-6 | 境界に零点があるときの広義積分 | 境界零点
 円周$|z| = R$上に零点があると、$\log|f(Re^{i\theta})|$はその偏角で$-\infty$へ発散します。しかし$\int_0^1 |\log t|\,dt = 1 < \infty$と同じく対数の特異性は十分弱く、広義リーマン積分は絶対収束して、しかも$\log(R/|b|) = \log 1 = 0$と釣り合います。
@@ -493,10 +498,10 @@ $$
 $$
 n_f(r) \le \frac{1}{\log 2}\log\frac{M_f(2r)}{|f(0)|}
 $$
-は驚くほど強力である。「半径$2r$の円周上の最大値$M_f(2r)$が$\exp(r^\alpha)$のように抑えられるなら、半径$r$内の零点個数$n_f(r)$は$r^\alpha$を超えることができない」と即座に言い切れるからである。たとえば次章では、これによって位数$1$以下の整関数の零点が密に詰まりすぎないことを保証し、さらに<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では垂直線$2 + iT$付近の円板へイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点回数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
+は驚くほど強力である。$f(0) \ne 0$かつ$\alpha > 0$のとき、半径$2r$の円周上の最大値について$M_f(2r) \le C\exp(A r^\alpha)$（$r \ge 1$）が成り立つならば、半径$r$内の零点個数は$n_f(r) = O_{f, C, A}(r^\alpha)$に抑えられることが即座に従うからである（<!--ex:stirling-jensen#exr-14-4|問題 {n}.4-->[問題 14.4](../exercises/ex14.md#exr-14-4)<!--/ex--> (1)）。たとえば次章では、これによって位数$1$以下の整関数の零点が密に詰まりすぎないことを保証し、さらに<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では垂直線$2 + iT$付近の円板へイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点回数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
 
 ::: tip ここを覚えておこう（後の章への伏線）：2つの定量的道具の合流先
-<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->（複素スターリング公式）と<!--ref:stirling-jensen#thm-14-2|定理 {n}.2-->[定理 14.2](#thm-14-2)<!--/ref-->（イェンセンの公式）は、次章（<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）で**アダマール分解定理**を組み立てる直接の土台になると同時に、<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では前者が$N(T)$の主部$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$、後者が誤差$S(T) = O(\log T)$を生み出します（$S(T)$の定量的評価の雛形は<!--ex:stirling-jensen#exr-14-4|問題 {n}.4-->[問題 14.4](../exercises/ex14.md#exr-14-4)<!--/ex-->）。
+<!--ref:stirling-jensen#thm-14-2|定理 {n}.2-->[定理 14.2](#thm-14-2)<!--/ref-->（イェンセンの公式）は、次章（<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）で**アダマール分解定理**を証明する際の直接の土台となります。続く<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では、$\xi(s)$の位数$1$自体はオイラー積分による$\Gamma$の初等的な上下評価・$\zeta$の評価・$\xi$の対称性を組み合わせて証明され、複素スターリング公式は正の実軸での増大の見通しを与える役割にとどまります（<!--ref:zeros#lem-16-1|補題 {n}.1-->[補題 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#lem-16-1)<!--/ref-->）。一方、<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->（複素スターリング公式）は<!--ref:zeros#thm-16-3|定理 {n}.3-->[定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref-->で$\vartheta_{\mathrm{RS}}(T) = \operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4} + \frac{iT}{2})\bigr) - \frac{T}{2}\log\pi$を評価して$N(T)$の主部$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$を導くために用いられ（$\log\pi$の項は$\Gamma$単体の偏角からではなく$-\frac{T}{2}\log\pi$と合わせて現れます）、イェンセンの公式が誤差$S(T) = O(\log T)$を生み出します（$S(T)$の定量的評価の雛形は<!--ex:stirling-jensen#exr-14-4|問題 {n}.4-->[問題 14.4](../exercises/ex14.md#exr-14-4)<!--/ex-->）。
 :::
 
 ---
@@ -510,13 +515,15 @@ $$
 
 <a id="col-14-01"></a>
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ド・モアブルとスターリング、そしてイェンセンの「対数と零点の平衡式」
-#### 1. 階乗の巨大な壁に挑んだド・モアブルとスターリング（1730年）
+#### 1. 階乗の近似をめぐるド・モアブルとスターリング（1730年）
 
-大きな$n$に対して$n!$を見積もる問題は、18世紀初頭の確率論（二項係数の中心項$\binom{2n}{n}4^{-n} \sim \frac{1}{\sqrt{\pi n}}$）から生まれた。1730年、**アブラハム・ド・モアブル**（Abraham de Moivre）は二項分布の極限（正規分布の先駆け）を調べる中で$n! \sim B\, n^{n + 1/2} e^{-n}$という形と定数$B$の級数表現を突き止め、同年の**ジェームズ・スターリング**（James Stirling）の著書『Methodus Differentialis』ではウォリスの積との比較を通じて定数$B = \sqrt{2\pi}$が明快に同定された（定数$\sqrt{2\pi}$の発見ではド・モアブルの貢献も大きかったが、今日この公式はスターリングの名で呼ばれる）。
+大きな$n$に対して階乗$n!$や二項係数の中心項を見積もる問題は、18世紀前半の確率論と解析学の交点から発展した。1730年には**アブラハム・ド・モアブル**（Abraham de Moivre）の著書『Miscellanea Analytica』およびその補遺（*Supplementum*）と、スターリングの著書『Methodus Differentialis』が相次いで刊行されており、両者は書簡や研究成果の交流を通じて今日スターリングの公式と呼ばれる漸近表示の確立に深く関わった（両者の研究・交流および補遺の関係の歴史的経緯については[`[StirHist]`](../references/bibliography.md#bib-stirhist)を参照）。
 
-複素領域の角領域$S_\delta$上で誤差評価まで含む形へ整備されたのは19世紀後半〜20世紀初頭であり、<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->は**トーマス・ヤン・スティルチェス**（Thomas Jan Stieltjes, 1889年）や**エルンスト・リンデレーフ**（Ernst Lindelöf）らの仕事を踏まえた古典的な複素解析の標準証明（[`[Tit86]`](../references/bibliography.md#bib-tit86)、[`[Dav00]`](../references/bibliography.md#bib-dav00)等）に沿っている。
+その後、対数ガンマ関数の複素変数への漸近展開と剰余項の評価は、**トーマス・ヤン・スティルチェス**（Thomas Jan Stieltjes）の1889年論文（[`[Sti1889]`](../references/bibliography.md#bib-sti1889)）などを通じて精密に研究された。本章の<!--ref:stirling-jensen#thm-14-1|定理 {n}.1-->[定理 14.1](#thm-14-1)<!--/ref-->で採用した、星形領域$U_0$上の正則対数$\operatorname{Log}\Gamma(s)$・周期関数$\widetilde{B}_2(t)$によるオイラー＝マクローリン表示・ルジャンドルの倍数公式を組み合わせた証明は、古典的成果を踏まえた現代的な再構成（[`[Tit86]`](../references/bibliography.md#bib-tit86)、[`[Dav00]`](../references/bibliography.md#bib-dav00)等）である。
 
-#### 2. イェンセンの1899年短報――たった2ページの衝撃
+#### 2. イェンセンの1899年論文（全6ページ）と現代の再構成
 
-**ヨハン・ルートヴィヒ・ウィルヘルム・ヴァルデマール・イェンセン**（Johan Ludwig Wilhelm Valdemar Jensen、デンマークの電信技術者兼数学者）が今日「イェンセンの公式」と呼ばれる等式を発表したのは**1899年**の短い論文（Acta Mathematica 22巻）である。実はイェンセン自身は、この公式を使えばリーマン予想に関わる困難がそのまま解けるのではないかという野心的な動機を抱いていたとされる。リーマン予想そのものには届かなかったものの、彼の等式は「整関数の増大度と零点密度を結ぶ最も簡潔で万能な定規」として、**ジャック・アダマール**（Jacques Hadamard）の1893年論文の議論を驚くほど短く見通しよく書き直す鍵となり、以後すべての解析的整数論の教科書に必ず登場する基本定理となった。
+イェンセンが今日「イェンセンの公式」と呼ばれる等式を発表したのは、*Acta Mathematica* 第22巻（1899年）pp. 359–364 の全6ページの論文（[`[Jen1899]`](../references/bibliography.md#bib-jen1899)）である。
+
+年代順に注意しておくと、**ジャック・アダマール**（Jacques Hadamard）が整関数の無限積分解を確立した1893年論文（[`[Had1893]`](../references/bibliography.md#bib-had1893)）は、イェンセンの1899年論文より6年早い。したがってアダマール自身の原論文はイェンセンの公式に依拠していない。一方、現代の教科書や本書の<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->では、増大度から零点個数を簡潔に制御できるイェンセンの公式を先に準備してアダマール分解定理を組み立てるという、歴史的順序とは別の現代的な再構成をとっている。
 :::
