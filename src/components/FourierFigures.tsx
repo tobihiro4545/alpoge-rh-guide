@@ -147,15 +147,28 @@ function evalFig17Space(preset: Fig17PresetId, a: number, x: number): number {
 }
 
 /**
+ * 正規化 sinc(u) = sin(πu)/(πu)。
+ * 非零の整数引数では浮動小数点 sin(nπ) の桁落ち誤差を避けるため厳密 0 として扱う。
+ */
+function exactZeroSinc(u: number): number {
+  const nearest = Math.round(u);
+  if (nearest !== 0 && Math.abs(u - nearest) < 1e-12) {
+    return 0;
+  }
+  return normalizedSinc(u);
+}
+
+/**
  * 周波数側のプロット対象実数値：
  * rect / tri / gauss は実関数 f̂(y)、hermite1 は純虚部 Im f̂(y) = −2πy a^{-3/2} e^{−πy²/a}。
+ * rect / tri の y = 0 では連続補完値 2a, a をとる。
  */
 function evalFig17FreqSigned(preset: Fig17PresetId, a: number, y: number): number {
   if (preset === 'rect') {
-    return 2 * a * normalizedSinc(2 * a * y);
+    return 2 * a * exactZeroSinc(2 * a * y);
   }
   if (preset === 'tri') {
-    const s = normalizedSinc(a * y);
+    const s = exactZeroSinc(a * y);
     return a * s * s;
   }
   if (preset === 'gauss') {
@@ -204,7 +217,10 @@ function evalFig17SpaceDerivativeSup(
   if (preset === 'tri') {
     if (k === 0) return { value: 1, note: '連続（x = 0, ±a に折れ目）' };
     if (k === 1) {
-      return { value: null, note: `折れ目で C¹ でない（開区間上 |f'| = ${(1 / a).toFixed(3)}）` };
+      return {
+        value: null,
+        note: `折れ目 x = 0, ±a で C¹ でない（0 < |x| < a で |f'| = ${(1 / a).toFixed(3)}、|x| > a で 0）`
+      };
     }
     return { value: null, note: '2 階以上の導関数が存在しない' };
   }
@@ -335,7 +351,7 @@ export function SchwartzSmoothnessDecayFigure() {
 
     const supExact = evalFig17FreqSupYPower(preset, a, powerK);
     const isUnbounded = !Number.isFinite(supExact);
-    // 発散する |y|^k |f̂(y)| で本体波形が潰れないよう上限を制御する
+    // 非有界な |y|^k |f̂(y)| で本体波形が潰れないよう上限を制御する
     const capHi = isUnbounded
       ? niceCeiling(Math.max(peakMain * 2.2, 3.2), 1.5)
       : niceCeiling(Math.max(maxMain, showWeightedTail ? peakWeighted12 : 0) * 1.15, 1);
@@ -519,6 +535,16 @@ export function SchwartzSmoothnessDecayFigure() {
           純虚部 <MathInline tex="\operatorname{Im}\widehat{f}(y)" />（
           <MathInline tex="\operatorname{Re}\widehat{f}\equiv 0" />）
         </>
+      ) : preset === 'rect' ? (
+        <>
+          <MathInline tex="\widehat{f}(y)" />（<MathInline tex="y=0" /> は連続補完値{' '}
+          <MathInline tex="2a" />）
+        </>
+      ) : preset === 'tri' ? (
+        <>
+          <MathInline tex="\widehat{f}(y)" />（<MathInline tex="y=0" /> は連続補完値{' '}
+          <MathInline tex="a" />）
+        </>
       ) : (
         <MathInline tex="\widehat{f}(y)" />
       )
@@ -532,7 +558,7 @@ export function SchwartzSmoothnessDecayFigure() {
             label: (
               <>
                 <MathInline tex={`|y|^{${powerK}}|\\widehat{f}(y)|`} />（
-                {freqData.isUnbounded ? '非有界発散' : '有界'}）
+                {freqData.isUnbounded ? '非有界' : '有界'}）
               </>
             )
           }
@@ -626,7 +652,9 @@ export function SchwartzSmoothnessDecayFigure() {
         <>
           <strong>矩形窓・三角窓・ガウス関数</strong>を順に切り替え、
           <MathInline tex="k = 2" /> や <MathInline tex="k = 3" /> で{' '}
-          <MathInline tex="|y|^k|\widehat{f}(y)|" /> が有界に留まるか発散するかを比べましょう。
+          <MathInline tex="|y|^k|\widehat{f}(y)|" /> が有界に留まるか非有界になるか（矩形窓は{' '}
+          <MathInline tex="k \ge 2" />、三角窓は <MathInline tex="k \ge 3" /> で山の列が際限なく増大する一方、零点列もあるため{' '}
+          <MathInline tex="+\infty" /> への極限ではないこと）を比べましょう。
         </>,
         <>
           <strong>1次エルミート×ガウス</strong>（
@@ -636,14 +664,17 @@ export function SchwartzSmoothnessDecayFigure() {
           <MathInline tex="\mathcal{S}(\mathbb{R})" /> に留まることを確かめましょう。
         </>,
         <>
-          <strong>対数減衰プロット</strong>に切り替え、矩形窓の傾き −1、三角窓の傾き −2、ガウス系の放物線的急落（あらゆる直線{' '}
+          <strong>対数減衰プロット</strong>に切り替え、矩形窓の傾き −1、三角窓の傾き −2、およびガウス系の急落（両対数表示では横軸{' '}
+          <MathInline tex="u=\log|y|" /> に対する放物線ではなく{' '}
+          <MathInline tex="-(\pi/a)e^{2u}" /> に従う指数関数的急降下となり、あらゆる直線{' '}
           <MathInline tex="-k\log|y|" /> より下へ落ちる様子）を観察しましょう。
         </>
       ]}
       disclaimer={
         <>
           <strong>証明との区別：</strong>
-          本図解は有限区間 <MathInline tex="[-12, 12]" /> 上で閉形式のフーリエ像を数値描画し、滑らかさと高周波減衰の双対性を直感的に確認するための実験です。全実軸上の無限積分に対する定理 17.3（微分と多項式乗算の交換則・
+          本図解は有限区間 <MathInline tex="[-12, 12]" /> 上で閉形式のフーリエ像を数値描画し、滑らかさと高周波減衰の双対性を直感的に確認するための実験です（矩形窓・三角窓の周波数式は{' '}
+          <MathInline tex="y=0" /> でそれぞれ連続補完値 <MathInline tex="2a,\ a" /> をとります）。全実軸上の無限積分に対する定理 17.3（微分と多項式乗算の交換則・
           <MathInline tex="\mathcal{S}(\mathbb{R})" /> の不変性）の厳密な証明を代替するものではありません。
         </>
       }
@@ -695,7 +726,7 @@ export function SchwartzSmoothnessDecayFigure() {
             }
             note={
               freqData.clippedOutOfFrame
-                ? `|y|^${powerK}|f̂(y)| は y→±∞ で枠外へ発散`
+                ? `|y|^${powerK}|f̂(y)| は非有界（極大の列が枠外へ増大；零点列あり）`
                 : '描画区間 y ∈ [−12, 12]'
             }
             legend={freqLegend}
@@ -886,25 +917,53 @@ export function SchwartzSmoothnessDecayFigure() {
               <>
                 <strong>多項式乗算と微分の交換則：</strong>
                 <MathInline tex="f(x) = 2\pi x e^{-\pi a x^2} = -\frac{1}{a}g_a'(x)" /> のフーリエ像は純虚関数{' '}
-                <MathInline tex="(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}" /> であり、空間側の{' '}
-                <MathInline tex="x" /> 乗算と周波数側の微分・<MathInline tex="y" /> 乗算が鏡像的に入れ替わりながら{' '}
+                <MathInline tex="(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}" /> です。定理 17.3 の交換則では、空間側の{' '}
+                <MathInline tex="x" /> 乗算が周波数側の微分（
+                <MathInline tex="i\,\frac{d}{dy}\widehat{g_a}(y)" />）に、空間側の{' '}
+                <MathInline tex="x" /> 微分が周波数側の <MathInline tex="y" /> 乗算（
+                <MathInline tex="2\pi i y\,\widehat{g_a}(y)" />）に対応し、いずれも同じ像を与えながら{' '}
                 <MathInline tex="\mathcal{S}(\mathbb{R})" /> に留まります。
               </>
             ) : freqData.isUnbounded ? (
-              <>
-                <strong>滑らかさ不足による発散：</strong>
-                空間側が <MathInline tex={`C^{${powerK}}`} /> 級でないため、
-                <MathInline tex={`|y|^{${powerK}}|\\widehat{f}(y)|`} /> は{' '}
-                <MathInline tex="|y|\to\infty" /> で有界に保てません（定理 17.3 の対偶的確認）。
-              </>
+              preset === 'rect' ? (
+                <>
+                  <strong>非有界性の確認（矩形窓）：</strong>
+                  <MathInline tex="|\sin(2\pi a y)| = 1" /> となる列に沿うと{' '}
+                  <MathInline
+                    tex={`|y|^{${powerK}}|\\widehat{f}(y)| = \\frac{${powerK - 1 === 1 ? '|y|' : `|y|^{${powerK - 1}}`}}{\\pi}`}
+                  />{' '}
+                  となるため <MathInline tex="k \ge 2" /> で非有界です。一方、
+                  <MathInline tex="\sin(2\pi a y) = 0" /> となる零点列もあるため{' '}
+                  <MathInline tex="|y|\to\infty" /> で <MathInline tex="+\infty" /> に収束する極限ではありません。
+                </>
+              ) : (
+                <>
+                  <strong>非有界性の確認（三角窓）：</strong>
+                  <MathInline tex="\sin^2(\pi a y) = 1" /> となる列に沿うと{' '}
+                  <MathInline
+                    tex={`|y|^{${powerK}}|\\widehat{f}(y)| = \\frac{${powerK - 2 === 1 ? '|y|' : `|y|^{${powerK - 2}}`}}{\\pi^2 a}`}
+                  />{' '}
+                  となるため <MathInline tex="k \ge 3" /> で非有界です。一方、
+                  <MathInline tex="\sin(\pi a y) = 0" /> となる零点列もあるため{' '}
+                  <MathInline tex="|y|\to\infty" /> で <MathInline tex="+\infty" /> に収束する極限ではありません。
+                </>
+              )
             ) : (
               <>
                 <strong>減衰の成立：</strong>
                 現在の <MathInline tex={`k = ${powerK}`} /> では{' '}
                 <MathInline tex={`|y|^{${powerK}}|\\widehat{f}(y)|`} /> は全実軸上で有界です。
-                {!meta.inSchwartz ? (
+                {preset === 'rect' ? (
                   <>
-                    さらに <MathInline tex="k" /> を上げると有限回の微分可能性の限界を超え発散します。
+                    ただし <MathInline tex="k \ge 2" /> では <MathInline tex="|\sin(2\pi a y)| = 1" /> となる列に沿って{' '}
+                    <MathInline tex="|y|^{k-1}/\pi" /> となり非有界になります（零点列もあるため{' '}
+                    <MathInline tex="+\infty" /> への極限ではありません）。
+                  </>
+                ) : preset === 'tri' ? (
+                  <>
+                    ただし <MathInline tex="k \ge 3" /> では <MathInline tex="\sin^2(\pi a y) = 1" /> となる列に沿って{' '}
+                    <MathInline tex="|y|^{k-2}/(\pi^2 a)" /> となり非有界になります（零点列もあるため{' '}
+                    <MathInline tex="+\infty" /> への極限ではありません）。
                   </>
                 ) : (
                   <>
@@ -1146,21 +1205,16 @@ function computeFig18Metrics(preset: Fig18PresetId, a: number, eps: number): Fig
     };
   }
 
-  // rect：周波数分散 ∫ y² |f̂(y)|² dy = ∫ sin²(2πay)/π² dy = +∞
+  // rect：∫ |y| |f̂(y)|² dy = +∞ のため通常の平均が存在せず、対称中心 0 まわりの二次モーメント ∫ y² |f̂(y)|² dy = +∞
   const energyExact = 2 * a;
   const deltaX = a / Math.sqrt(3);
-  const lim = a + 5 * eps;
-  const Nq = 400;
-  const h = (2 * lim) / Nq;
-  let sum = 0;
-  for (let i = 0; i < Nq; i += 1) {
-    const x = -lim + (i + 0.5) * h;
-    const v = evalFig18InversionComplex('rect', a, eps, x).re;
-    sum += v * v;
-  }
+  const regArg = (Math.sqrt(TWO_PI) * a) / eps;
+  const energyReg =
+    2 * a * erfApprox(regArg) -
+    ((Math.SQRT2 * eps) / Math.PI) * (1 - Math.exp(-regArg * regArg));
   return {
     energyExact,
-    energyReg: sum * h,
+    energyReg,
     muX: 0,
     muY: 0,
     deltaX,
@@ -1519,7 +1573,8 @@ export function GaussianUncertaintyInversionFigure() {
           ガウス関数の自己双対性 <MathInline tex="\widehat{e^{-\pi a x^2}}(y)=a^{-1/2}e^{-\pi y^2/a}" />（定理 18.1）、
           ガウス近似単位元 <MathInline tex="K_\varepsilon(x)=\varepsilon^{-1}e^{-\pi x^2/\varepsilon^2}" /> による反転復元{' '}
           <MathInline tex="I_\varepsilon = f \star K_\varepsilon" />（補題 18.2・定理 18.2）、およびプランシュレル等式{' '}
-          <MathInline tex="\|f\|_2^2 = \|\widehat{f}\|_2^2" />（定理 18.3）を同時に確認します。
+          <MathInline tex="\|f\|_2^2 = \|\widehat{f}\|_2^2" />（定理 18.3）を同時に確認します（定理 18.3・問題 18.4 は{' '}
+          <MathInline tex="\mathcal{S}(\mathbb{R})" /> の関数に対する命題であり、三角窓・矩形窓は別途の計算例として並置しています）。
         </>
       }
       toolbar={
@@ -1540,7 +1595,7 @@ export function GaussianUncertaintyInversionFigure() {
                   ? '不確定性下界 1/(4π) を厳密達成'
                   : Number.isFinite(metrics.product)
                     ? 'Δx·Δy > 1/(4π)（有限・非最小）'
-                    : '周波数分散 Δy = ∞（不連続窓）'}
+                    : '0 まわり二次モーメント = ∞（不連続窓）'}
               </span>
               <button type="button" className="p3-chip-btn is-reset" onClick={handleReset}>
                 初期値へ戻す
@@ -1577,15 +1632,18 @@ export function GaussianUncertaintyInversionFigure() {
         </>,
         <>
           <strong>矩形窓</strong>で反転復元モードに切り替え、<MathInline tex="\varepsilon \to 0.04" /> で跳びの点{' '}
-          <MathInline tex="x = \pm a" /> が中点 <MathInline tex="1/2" /> へ収束する一方、周波数側の標準偏差は{' '}
-          <MathInline tex="\Delta y = \infty" /> に発散する理由を確かめましょう。
+          <MathInline tex="x = \pm a" /> が中点 <MathInline tex="1/2" /> へ収束する一方、周波数側では{' '}
+          <MathInline tex="\int |y|\,|\widehat{f}(y)|^2\,dy = \infty" /> のため通常の平均が存在せず、対称中心 0 まわりの二次モーメントも{' '}
+          <MathInline tex="\int y^2|\widehat{f}(y)|^2\,dy = \infty" /> と発散する理由を確かめましょう。
         </>
       ]}
       disclaimer={
         <>
           <strong>証明との区別：</strong>
-          本図解のグラフとエネルギーゲージは不確定性関係・反転復元・プランシュレル等式の直感を掴むための数値確認であり、定理 18.1〜18.3 および問題 18.4 の解析的証明を代替するものではありません。不連続窓の畳み込みには誤差関数{' '}
-          <MathInline tex="\operatorname{erf}" /> の高精度有理近似を用いています。
+          本図解のグラフとエネルギーゲージは不確定性関係・反転復元・プランシュレル等式の直感を掴むための数値確認であり、定理 18.1〜18.3 および問題 18.4 の解析的証明を代替するものではありません。定理 18.3・問題 18.4 は{' '}
+          <MathInline tex="\mathcal{S}(\mathbb{R})" /> の関数に対する命題であり、三角窓・矩形窓は別途の計算例です。エネルギーの棒は空間側・周波数側とも解析式による同一の値を表示しており、正則化像{' '}
+          <MathInline tex="\|I_\varepsilon\|_2^2" /> は矩形窓では誤差関数{' '}
+          <MathInline tex="\operatorname{erf}" /> の有理近似を用いた解析式による近似値、三角窓では 400 点中点則による近似値です。
         </>
       }
     >
@@ -1643,7 +1701,7 @@ export function GaussianUncertaintyInversionFigure() {
             mode === 'uncertainty'
               ? Number.isFinite(metrics.deltaY)
                 ? `標準偏差 Δy = ${formatSigned(metrics.deltaY, 4)}`
-                : 'Δy = ∞（y²|f̂(y)|² が非可積分）'
+                : '0 まわり二次モーメント = ∞（|y||f̂|² も発散）'
               : `重み幅 1/ε = ${(1 / eps).toFixed(2)}`
           }
           legend={freqLegend}
@@ -1758,15 +1816,18 @@ export function GaussianUncertaintyInversionFigure() {
           <h5 className="p3-card-title">エネルギー保存・不確定性積の読み取り</h5>
 
           <div className="p3-subhead">
-            <span>プランシュレル等式（定理 18.3）</span>
-            <span className="p3-kind-tag is-exact">厳密一致</span>
+            <span>
+              プランシュレル等式（定理 18.3
+              {preset === 'tri' || preset === 'rect' ? '・窓は別途計算例' : ''}）
+            </span>
+            <span className="p3-kind-tag is-exact">解析式一致</span>
           </div>
 
           <div className="p3-meter-stack" aria-label="プランシュレル等式エネルギー比較ゲージ">
             <div className="p3-meter-item">
               <div className="p3-meter-head">
                 <span>
-                  空間側 <MathInline tex="\|f\|_2^2 = \int |f(x)|^2\,dx" />
+                  空間側 <MathInline tex="\|f\|_2^2 = \int |f(x)|^2\,dx" />（解析式）
                 </span>
                 <span className="p3-mono">{formatSigned(metrics.energyExact, 5)}</span>
               </div>
@@ -1781,6 +1842,7 @@ export function GaussianUncertaintyInversionFigure() {
               <div className="p3-meter-head">
                 <span>
                   周波数側 <MathInline tex="\|\widehat{f}\|_2^2 = \int |\widehat{f}(y)|^2\,dy" />
+                  （同一解析値）
                 </span>
                 <span className="p3-mono">{formatSigned(metrics.energyExact, 5)}</span>
               </div>
@@ -1795,7 +1857,13 @@ export function GaussianUncertaintyInversionFigure() {
               <div className="p3-meter-item">
                 <div className="p3-meter-head">
                   <span>
-                    正則化像 <MathInline tex="\|I_\varepsilon\|_2^2" />（保存比 {regPct.toFixed(1)}%）
+                    正則化像 <MathInline tex="\|I_\varepsilon\|_2^2" />（
+                    {preset === 'rect'
+                      ? '解析式・erf 近似値'
+                      : preset === 'tri'
+                        ? '中点則近似値'
+                        : '解析式値'}
+                    ・保存比 {regPct.toFixed(1)}%）
                   </span>
                   <span className="p3-mono">{formatSigned(metrics.energyReg, 5)}</span>
                 </div>
@@ -1810,9 +1878,15 @@ export function GaussianUncertaintyInversionFigure() {
           </div>
 
           <div className="p3-subhead">
-            <span>標準偏差と不確定性積（問題 18.4）</span>
+            <span>
+              {preset === 'rect'
+                ? '空間標準偏差と周波数二次モーメント（問題 18.4・窓は別途計算例）'
+                : preset === 'tri'
+                  ? '標準偏差と不確定性積（問題 18.4・窓は別途計算例）'
+                  : '標準偏差と不確定性積（問題 18.4）'}
+            </span>
             <span className={`p3-kind-tag ${Number.isFinite(metrics.product) ? 'is-approx' : 'is-amber'}`}>
-              {Number.isFinite(metrics.product) ? '標準偏差積' : '周波数分散発散'}
+              {Number.isFinite(metrics.product) ? '標準偏差積' : '二次モーメント発散'}
             </span>
           </div>
 
@@ -1825,20 +1899,45 @@ export function GaussianUncertaintyInversionFigure() {
             </div>
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                周波数標準偏差 <MathInline tex="\Delta y" />
-                {preset === 'modulated' ? '（中心 y₀=1.5 まわり）' : ''}
+                {Number.isFinite(metrics.deltaY) ? (
+                  <>
+                    周波数標準偏差 <MathInline tex="\Delta y" />
+                    {preset === 'modulated' ? '（中心 y₀=1.5 まわり）' : ''}
+                  </>
+                ) : (
+                  <>
+                    対称中心 0 まわりの二次モーメント{' '}
+                    <MathInline tex="\frac{1}{\|f\|_2^2}\int y^2|\widehat{f}(y)|^2\,dy" />
+                  </>
+                )}
               </dt>
               <dd
                 className={`p3-readout-val ${
                   Number.isFinite(metrics.deltaY) ? 'is-secondary' : 'is-warn'
                 }`}
               >
-                {Number.isFinite(metrics.deltaY) ? formatSigned(metrics.deltaY, 5) : '∞（分散発散）'}
+                {Number.isFinite(metrics.deltaY)
+                  ? formatSigned(metrics.deltaY, 5)
+                  : '∞（発散・通常平均なし）'}
               </dd>
+              {!Number.isFinite(metrics.deltaY) ? (
+                <dd className="p3-readout-sub">
+                  <MathInline tex="\int |y|\,|\widehat{f}(y)|^2\,dy = \infty" /> のため通常の平均が存在せず、分散・標準偏差ではなく対称中心 0 まわりの二次モーメントとして表示
+                </dd>
+              ) : null}
             </div>
             <div className="p3-readout-row is-highlight">
               <dt className="p3-readout-key">
-                不確定性積 <MathInline tex="\Delta x \cdot \Delta y" />
+                {Number.isFinite(metrics.product) ? (
+                  <>
+                    不確定性積 <MathInline tex="\Delta x \cdot \Delta y" />
+                  </>
+                ) : (
+                  <>
+                    広がりの積{' '}
+                    <MathInline tex="\Delta x \cdot \bigl(\frac{1}{\|f\|_2^2}\int y^2|\widehat{f}(y)|^2\,dy\bigr)^{1/2}" />
+                  </>
+                )}
               </dt>
               <dd
                 className={`p3-readout-val ${
@@ -1966,7 +2065,8 @@ function fracPart(x: number): number {
 function evalPeriodicExact(preset: Fig19_1PresetId, x: number): number {
   const f = fracPart(x);
   if (preset === 'sawtooth') {
-    if (f < 1e-12 || 1 - f < 1e-12) return 0;
+    // 定義 B̃₁(x) = {x} − 1/2 に従い、整数点では {x} = 0 より厳密に −1/2（S_N の中点 0 と区別）
+    if (f < 1e-12 || 1 - f < 1e-12) return -0.5;
     return f - 0.5;
   }
   if (preset === 'square') {
@@ -2145,7 +2245,14 @@ export function GibbsMidpointConvergenceFigure() {
         ? [
             { id: 'm0-mid', x: 0, y: meta.midpoint0, color: 'rose', kind: 'dot', radius: 4.2 },
             { id: 'm0-l', x: 0, y: meta.f0Minus, color: 'muted', kind: 'ring', radius: 3.4 },
-            { id: 'm0-r', x: 0, y: meta.f0Plus, color: 'muted', kind: 'ring', radius: 3.4 }
+            {
+              id: 'm0-r',
+              x: 0,
+              y: meta.f0Plus,
+              color: 'muted',
+              kind: preset === 'sawtooth' ? 'dot' : 'ring',
+              radius: 3.4
+            }
           ]
         : [];
 
@@ -2205,9 +2312,25 @@ export function GibbsMidpointConvergenceFigure() {
         }
       );
       markers.push(
-        { id: 'zm-mid', x: 0, y: meta.midpoint0, color: 'rose', kind: 'dot', radius: 4.6, label: '中点' },
+        {
+          id: 'zm-mid',
+          x: 0,
+          y: meta.midpoint0,
+          color: 'rose',
+          kind: 'dot',
+          radius: 4.6,
+          label: preset === 'sawtooth' ? 'S_N 中点 0' : '中点'
+        },
         { id: 'zm-l', x: 0, y: meta.f0Minus, color: 'muted', kind: 'ring', radius: 3.8 },
-        { id: 'zm-r', x: 0, y: meta.f0Plus, color: 'muted', kind: 'ring', radius: 3.8 }
+        {
+          id: 'zm-r',
+          x: 0,
+          y: meta.f0Plus,
+          color: 'muted',
+          kind: preset === 'sawtooth' ? 'dot' : 'ring',
+          radius: 3.8,
+          label: preset === 'sawtooth' ? 'B̃₁(0)=−1/2' : undefined
+        }
       );
     }
 
@@ -2259,36 +2382,41 @@ export function GibbsMidpointConvergenceFigure() {
   // ギブズオーバーシュートと中点収束の数値評価
   const metrics = useMemo(() => {
     const at0 = evalFourierPartialAndFejer(preset, N, 0);
+    const exactAt0 = evalPeriodicExact(preset, 0);
     if (meta.jumpHeight > 0) {
-      // x > 0 の第1振動領域を中心に精密走査
+      // ギブズ超過ピーク位置（第 1 極値）を厳密式で直接評価
+      const exactPeakX =
+        preset === 'sawtooth' ? 1 / (2 * (N + 1)) : 1 / (4 * Math.ceil(N / 2));
+      const atPeak = evalFourierPartialAndFejer(preset, N, exactPeakX);
+      const overSN =
+        preset === 'sawtooth' ? Math.max(0, -0.5 - atPeak.sn) : Math.max(0, atPeak.sn - 1);
+      const hasOvershoot = overSN > 0;
+
+      // フェイェール平均 σ_N の非負平均性による無超過も走査で確認
       const searchMax = preset === 'sawtooth' ? 0.45 : 0.25;
       const samples = Math.max(400, N * 24);
-      let worstSN = 0;
-      let worstSigma = 0;
-      let peakX = 0;
+      let worstSigma =
+        preset === 'sawtooth' ? Math.max(0, -0.5 - atPeak.sigma) : Math.max(0, atPeak.sigma - 1);
 
       for (let i = 1; i <= samples; i += 1) {
         const x = (searchMax * i) / samples;
-        const { sn, sigma } = evalFourierPartialAndFejer(preset, N, x);
-        const overSN =
-          preset === 'sawtooth' ? Math.max(0, -0.5 - sn) : Math.max(0, sn - 1);
+        const { sigma } = evalFourierPartialAndFejer(preset, N, x);
         const overSig =
           preset === 'sawtooth' ? Math.max(0, -0.5 - sigma) : Math.max(0, sigma - 1);
-        if (overSN > worstSN) {
-          worstSN = overSN;
-          peakX = x;
-        }
         if (overSig > worstSigma) worstSigma = overSig;
       }
 
       return {
+        exactAt0,
         sn0: at0.sn,
         sigma0: at0.sigma,
-        overshootSN: worstSN,
-        overshootSNPct: (worstSN / meta.jumpHeight) * 100,
+        overshootSN: overSN,
+        overshootSNPct: (overSN / meta.jumpHeight) * 100,
         overshootSigma: worstSigma,
         overshootSigmaPct: (worstSigma / meta.jumpHeight) * 100,
-        peakX,
+        peakX: exactPeakX,
+        snAtPeak: atPeak.sn,
+        hasOvershoot,
         uniformErrSN: null as number | null,
         uniformErrSigma: null as number | null
       };
@@ -2306,6 +2434,7 @@ export function GibbsMidpointConvergenceFigure() {
       errSig = Math.max(errSig, Math.abs(sigma - ex));
     }
     return {
+      exactAt0,
       sn0: at0.sn,
       sigma0: at0.sigma,
       overshootSN: 0,
@@ -2313,6 +2442,8 @@ export function GibbsMidpointConvergenceFigure() {
       overshootSigma: 0,
       overshootSigmaPct: 0,
       peakX: 0,
+      snAtPeak: at0.sn,
+      hasOvershoot: false,
       uniformErrSN: errSN,
       uniformErrSigma: errSig
     };
@@ -2339,7 +2470,17 @@ export function GibbsMidpointConvergenceFigure() {
         ]
       : []),
     ...(meta.jumpHeight > 0
-      ? [{ id: 'w-mid', kind: 'dot' as const, color: 'rose' as const, label: '中点 (F(0+)+F(0−))/2' }]
+      ? [
+          {
+            id: 'w-mid',
+            kind: 'dot' as const,
+            color: 'rose' as const,
+            label:
+              preset === 'sawtooth'
+                ? 'S_N の中点 0（関数値 B̃₁(0) = −1/2 とは別）'
+                : '中点 (F(0+)+F(0−))/2'
+          }
+        ]
       : [])
   ];
 
@@ -2413,8 +2554,10 @@ export function GibbsMidpointConvergenceFigure() {
       questions={[
         <>
           <strong>のこぎり波</strong>や<strong>矩形波</strong>で <MathInline tex="N" /> を 12 → 80 へ増やし、跳びの点{' '}
-          <MathInline tex="x = 0" /> では <MathInline tex="S_N(F;0)" /> が常に中点 0 に一致する一方、すぐ脇{' '}
-          <MathInline tex="x \approx \pm\frac{1}{2N+1}" /> に跳び幅の約 8.95% のオーバーシュートが消えずに残ることを確認しましょう。
+          <MathInline tex="x = 0" /> では <MathInline tex="S_N(F;0)" /> が常に中点 0 に一致する（のこぎり波自身の実際の値は{' '}
+          <MathInline tex="\widetilde{B}_1(0) = \{0\} - \frac{1}{2} = -\frac{1}{2}" /> であり赤点の中点 0 とは別）一方、すぐ脇（のこぎり波は{' '}
+          <MathInline tex="x = \pm\frac{1}{2(N+1)}" />、矩形波は{' '}
+          <MathInline tex="x = \pm\frac{1}{4\lceil N/2\rceil}" />）に跳び幅の約 8.95% のオーバーシュートが消えずに残ることを確認しましょう。
         </>,
         <>
           同じ <MathInline tex="N" /> で<strong>フェイェール平均</strong>{' '}
@@ -2443,11 +2586,11 @@ export function GibbsMidpointConvergenceFigure() {
                 <MathInline tex={`K_{${N}}^{\\mathrm{F}}(u)`} />
               </>
             }
-            note={`ピーク D_${N}(0) = ${kernelPlot.peakD}、最小値 min D_${N} ≈ ${formatSigned(kernelPlot.minD, 2)}`}
+            note={`ピーク D_${N}(0) = ${kernelPlot.peakD}、最小値 min D_${N} ≈ ${formatSigned(kernelPlot.minD, 2)}（標本値）`}
             legend={kernelLegend}
           >
             <CartesianPlot
-              ariaLabel={`ディリクレ核 D_${N}(u) とフェイェール核 K_${N}^F(u) の比較（u は -0.5 から 0.5）。D_${N}(0) = ${kernelPlot.peakD}、最小値 ${formatSigned(kernelPlot.minD, 2)}。`}
+              ariaLabel={`ディリクレ核 D_${N}(u) とフェイェール核 K_${N}^F(u) の比較（u は -0.5 から 0.5）。D_${N}(0) = ${kernelPlot.peakD}、標本最小値 ${formatSigned(kernelPlot.minD, 2)}。`}
               xDomain={[-0.5, 0.5]}
               yDomain={kernelPlot.yDomain}
               xTicks={[-0.5, -0.25, 0, 0.25, 0.5]}
@@ -2498,7 +2641,15 @@ export function GibbsMidpointConvergenceFigure() {
                 meta.jumpHeight > 0
                   ? [
                       { id: 'z-g', kind: 'dotted', color: 'rose', label: 'ギブズ極限 (±8.95%×跳び幅)' },
-                      { id: 'z-m', kind: 'dot', color: 'rose', label: '中点収束位置' }
+                      {
+                        id: 'z-m',
+                        kind: 'dot',
+                        color: 'rose',
+                        label:
+                          preset === 'sawtooth'
+                            ? 'S_N の中点 0（関数値 B̃₁(0)=−1/2 と区別）'
+                            : '中点収束位置'
+                      }
                     ]
                   : [{ id: 'z-c', kind: 'dashed', color: 'muted', label: '元の三角波 F(x)' }]
               }
@@ -2524,7 +2675,7 @@ export function GibbsMidpointConvergenceFigure() {
                   <MathInline tex={`K_{${N}}^{\\mathrm{F}}(u)`} />
                 </>
               }
-              note={`min D_${N} ≈ ${formatSigned(kernelPlot.minD, 2)} < 0`}
+              note={`標本最小値 min D_${N} ≈ ${formatSigned(kernelPlot.minD, 2)} < 0`}
               legend={kernelLegend}
             >
               <CartesianPlot
@@ -2694,6 +2845,17 @@ export function GibbsMidpointConvergenceFigure() {
                 中点 <MathInline tex="\frac{1}{2}(F(0+)+F(0-))" />
               </dt>
               <dd className="p3-readout-val is-rose">{formatSigned(meta.midpoint0, 4)}</dd>
+              {preset === 'sawtooth' ? (
+                <dd className="p3-readout-sub">
+                  元の関数値 <MathInline tex="\widetilde{B}_1(0) = \{0\} - \frac{1}{2}" /> ={' '}
+                  {formatSigned(metrics.exactAt0, 2)}（中点マーカー 0 とは別）
+                </dd>
+              ) : preset === 'square' ? (
+                <dd className="p3-readout-sub">
+                  元の関数値 <MathInline tex="F_{\mathrm{sq}}(0)" /> ={' '}
+                  {formatSigned(metrics.exactAt0, 2)}（中点 0 と一致）
+                </dd>
+              ) : null}
             </div>
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
@@ -2714,8 +2876,18 @@ export function GibbsMidpointConvergenceFigure() {
                     {formatSigned(metrics.overshootSN, 4)}（{metrics.overshootSNPct.toFixed(2)}%）
                   </dd>
                   <dd className="p3-readout-sub">
-                    理論極限 {(GIBBS_CONSTANT * 100).toFixed(2)}%（極値位置 x ≈ ±
-                    {metrics.peakX.toFixed(4)}）
+                    {metrics.hasOvershoot ? (
+                      <>
+                        理論極限 {(GIBBS_CONSTANT * 100).toFixed(2)}%（超過ピーク位置 x = ±
+                        {metrics.peakX.toFixed(4)}）
+                      </>
+                    ) : (
+                      <>
+                        この次数 N = {N} では超過なし（第 1 極値 x = ±{metrics.peakX.toFixed(4)} で値{' '}
+                        {formatSigned(metrics.snAtPeak, 4)}、理論極限{' '}
+                        {(GIBBS_CONSTANT * 100).toFixed(2)}%）
+                      </>
+                    )}
                   </dd>
                 </div>
                 <div className="p3-readout-row">
@@ -2740,11 +2912,15 @@ export function GibbsMidpointConvergenceFigure() {
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                核の最小値 <MathInline tex={`\\min D_{${N}}`} /> /{' '}
+                核の最小値 <MathInline tex={`\\min D_{${N}}`} />（標本値） /{' '}
                 <MathInline tex={`\\min K_{${N}}^{\\mathrm{F}}`} />
               </dt>
               <dd className="p3-readout-val">
                 {formatSigned(kernelPlot.minD, 2)} / 0.00
+              </dd>
+              <dd className="p3-readout-sub">
+                <MathInline tex={`\\min D_{${N}}`} /> は描画格子上の標本値（
+                <MathInline tex={`K_{${N}}^{\\mathrm{F}}(u) \\ge 0`} /> は理論最小値 0）
               </dd>
             </div>
           </dl>
@@ -2840,7 +3016,9 @@ export function PoissonThetaDualityFigure() {
     setN(p.N);
   }, []);
 
-  const isZeroShift = Math.abs(shiftX) < 1e-9 || Math.abs(shiftX - 1) < 1e-9;
+  const isExactZeroShift = Math.abs(shiftX) < 1e-9;
+  const isUnitShift = Math.abs(shiftX - 1) < 1e-9;
+  const isIntegerShift = isExactZeroShift || isUnitShift;
 
   // 有限打切り和（|m|, |n| ≤ N）と高精度収束値（|m|, |n| ≤ 40）を厳密に区別して算出
   const sums = useMemo(() => {
@@ -2855,7 +3033,7 @@ export function PoissonThetaDualityFigure() {
     const convDiff = Math.abs(spaceConv - dualConv);
     const truncDiff = Math.abs(spaceTrunc - dualTrunc);
 
-    // 理論的な次項（|m|, |n| = N+1）の対数オーダー（倍精度アンダーフロー対策）
+    // 空間側の次項対（m = ±(N+1)）の和と、双対側で cos(2π(N+1)x) を省いた次項対絶対値の上界（対数オーダー）
     const d1 = N + 1 - shiftX;
     const d2 = N + 1 + shiftX;
     const log10NextSpace =
@@ -2864,7 +3042,11 @@ export function PoissonThetaDualityFigure() {
     const log10NextDual =
       Math.log10(2 / Math.sqrt(t)) - ((Math.PI * (N + 1) * (N + 1)) / t) * LOG10_E;
 
-    // 定理 19.3(3) の x = 0 理論尾部上界（対数オーダー）
+    // 主項（t < 1 で 1/√t、t ≥ 1 で 1）との差の近似（第 1 尾部対）と定理 19.3(3) の理論尾部上界
+    const log10MainTailApprox =
+      t >= 1
+        ? Math.log10(2) - Math.PI * t * LOG10_E
+        : Math.log10(2 / Math.sqrt(t)) - (Math.PI / t) * LOG10_E;
     const log10ThmBound =
       t >= 1
         ? Math.log10(2.001) - Math.PI * t * LOG10_E
@@ -2882,6 +3064,7 @@ export function PoissonThetaDualityFigure() {
       truncDiff,
       log10NextSpace,
       log10NextDual,
+      log10MainTailApprox,
       log10ThmBound
     };
   }, [t, shiftX, N]);
@@ -3037,7 +3220,7 @@ export function PoissonThetaDualityFigure() {
       { id: 'th-sp', x: curU, y: curSp0, color: 'amber', kind: 'ring', radius: 4.2 },
       { id: 'th-du', x: curU, y: curDu0, color: 'secondary', kind: 'diamond', radius: 4.2 }
     ];
-    if (!isZeroShift) {
+    if (!isIntegerShift) {
       markers.push({
         id: 'th-sh',
         x: curU,
@@ -3066,7 +3249,7 @@ export function PoissonThetaDualityFigure() {
       ],
       markers
     };
-  }, [t, N, isZeroShift, sums.refConv]);
+  }, [t, N, isIntegerShift, sums.refConv]);
 
   const tSliderId = `${uid}-fig19-2-t`;
   const xSliderId = `${uid}-fig19-2-x`;
@@ -3315,7 +3498,7 @@ export function PoissonThetaDualityFigure() {
           <div className="p3-control-block">
             <label className="p3-control-label" htmlFor={xSliderId}>
               <span>
-                シフトパラメータ <MathInline tex="x" />（0 で標準 <MathInline tex="\theta(t)" />）
+                シフトパラメータ <MathInline tex="x" />（0 で標準 <MathInline tex="\theta(t)" />；x = 1 は無限和のみ一致）
               </span>
               <span className="p3-mono">x = {shiftX.toFixed(2)}</span>
             </label>
@@ -3383,8 +3566,11 @@ export function PoissonThetaDualityFigure() {
               <dd className="p3-readout-sub">
                 収束値との打切り誤差：
                 {sums.errSpace < 1e-14
-                  ? `< 10⁻¹⁴（理論次項 ≈ ${formatLog10Magnitude(sums.log10NextSpace)}）`
+                  ? `< 10⁻¹⁴（倍精度丸め目安；次項対 m = ±${N + 1} の和 ≈ ${formatLog10Magnitude(sums.log10NextSpace)}）`
                   : formatScientific(sums.errSpace, 3)}
+                {isUnitShift
+                  ? `（x = 1 では周期性より無限和は θ(t) と等しいが、有限和は m+1 ∈ [${N === 1 ? '0' : `−${N - 1}`}, ${N + 1}] となり x = 0 の有限和とは異なる）`
+                  : ''}
               </dd>
             </div>
             <div className="p3-readout-row">
@@ -3395,14 +3581,14 @@ export function PoissonThetaDualityFigure() {
               <dd className="p3-readout-sub">
                 収束値との打切り誤差：
                 {sums.errDual < 1e-14
-                  ? `< 10⁻¹⁴（理論次項 ≈ ${formatLog10Magnitude(sums.log10NextDual)}）`
+                  ? `< 10⁻¹⁴（倍精度丸め目安；cos を省いた次項対絶対値の上界の概算 ${formatLog10Magnitude(sums.log10NextDual)}）`
                   : formatScientific(sums.errDual, 3)}
               </dd>
             </div>
             <div className="p3-readout-row">
               <dt className="p3-readout-key">有限打切り同士の差 |左_N − 右_N|</dt>
               <dd className={`p3-readout-val ${sums.truncDiff > 1e-6 ? 'is-amber' : 'is-secondary'}`}>
-                {formatScientific(sums.truncDiff, 3)}
+                {sums.truncDiff < 1e-14 ? '< 10⁻¹⁴（丸め精度目安）' : formatScientific(sums.truncDiff, 3)}
               </dd>
             </div>
           </dl>
@@ -3418,7 +3604,9 @@ export function PoissonThetaDualityFigure() {
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
                 空間側 収束値{' '}
-                <MathInline tex={isZeroShift ? '\\theta(t)' : 'F_t(x)'} />
+                <MathInline
+                  tex={isExactZeroShift ? '\\theta(t)' : isUnitShift ? 'F_t(1) = \\theta(t)' : 'F_t(x)'}
+                />
               </dt>
               <dd className="p3-readout-val is-primary">{sums.spaceConv.toFixed(10)}</dd>
             </div>
@@ -3427,7 +3615,7 @@ export function PoissonThetaDualityFigure() {
                 双対側 収束値{' '}
                 <MathInline
                   tex={
-                    isZeroShift
+                    isIntegerShift
                       ? 't^{-1/2}\\theta(1/t)'
                       : 't^{-1/2}\\sum e^{-\\pi n^2/t}\\cos(2\\pi nx)'
                   }
@@ -3437,12 +3625,14 @@ export function PoissonThetaDualityFigure() {
             </div>
             <div className="p3-readout-row is-highlight">
               <dt className="p3-readout-key">両辺収束値の数値差</dt>
-              <dd className="p3-readout-val is-secondary">{formatScientific(sums.convDiff, 2)}</dd>
+              <dd className="p3-readout-val is-secondary">
+                {sums.convDiff < 1e-14 ? '< 10⁻¹⁴（丸め精度目安）' : formatScientific(sums.convDiff, 2)}
+              </dd>
               <dd className="p3-readout-sub">
-                {isZeroShift
+                {isIntegerShift
                   ? t < 1
-                    ? `主項 1/√t = ${(1 / Math.sqrt(t)).toFixed(10)}、定理 19.3(3) 尾部上界 ≤ ${formatLog10Magnitude(sums.log10ThmBound)}`
-                    : `主項 1、定理 19.3(3) 尾部上界 ≤ ${formatLog10Magnitude(sums.log10ThmBound)}`
+                    ? `主項 1/√t = ${(1 / Math.sqrt(t)).toFixed(10)}、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 19.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
+                    : `主項 1、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 19.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
                   : `シフト x = ${shiftX.toFixed(2)} のため cos(2πnx) 因子により双対和が F_t(x) に一致`}
               </dd>
             </div>
