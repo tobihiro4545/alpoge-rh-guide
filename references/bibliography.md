@@ -56,6 +56,10 @@
     - リーマンゼータ関数の低位零点の厳密計算とLehmanの方法の改良により、主値積分$\operatorname{li}(x)$に対して$e^{727.9513\dots} \approx 1.397 \times 10^{316}$付近に$\pi(x) - \operatorname{li}(x) > 0$となる領域が存在すること（$x \ge 2$で初めて$\pi(x) > \operatorname{li}(x)$となるスキューズ数の無条件上界）を証明した原論文。
 24. <a id="bib-but18"></a>**`[But18]`** **Jan Büthe**, *"An analytic method for bounding $\psi(x)$"*, *Mathematics of Computation* **87** (2018), No. 312, pp. 1991–2009.
     - チェビシェフ関数$\psi(x)$の誤差評価に対する解析的手法により、$2 \le x \le 10^{19}$のすべての実数$x$において厳密に$\pi(x) < \operatorname{li}(x)$が成り立つことを無条件に検証した原論文。
+25. <a id="bib-stul1836"></a>**`[StuL1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）および**ジョゼフ・リウヴィル**（Joseph Liouville）, *« Démonstration d'un Théorème de M. Cauchy, relatif aux racines imaginaires des Équations »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 278–289（https://www.numdam.org/item/JMPA_1836_1_1__278_0/）.
+    - 方程式の複素根の個数に関するコーシーの定理に対して、閉曲線に沿う偏角変化の観点から証明を与えた共著論文（定理そのものがコーシーに帰されることが表題にも明記されている）。
+26. <a id="bib-stu1836"></a>**`[Stu1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）, *« Autres démonstrations du même Théorème »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 290–308（https://www.numdam.org/item/JMPA_1836_1_1__290_0/）.
+    - 同じコーシーの定理に対して、多項式の因数分解を用いる別証などを展開したシュトゥルム単独の続報論文。
 
 ---
 

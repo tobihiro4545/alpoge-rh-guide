@@ -190,7 +190,7 @@ $$
 $A_1$（内半径$0$の穿孔近傍）では$c_{-1} = 1$が$z = 0$単独の寄与（次節で定める$z = 0$での留数）を表すのに対し、外の円環$A_2$での$c_{-1} = 0$は$C(0, 2)$が$z = 0$と$z = 1$の両方を囲んで寄与が打ち消し合った和であり、$z = 0$での留数と同じ意味ではない。
 
 ::: tip ここを覚えておこう（後の章への伏線）：係数$c_{-1}$だけが周回積分で生き残る理由
-<!--ref:residues#thm-8-1|定理 {n}.1-->[定理 8.1](#thm-8-1)<!--/ref--> (1)で$n = -1$とおくと$\int_{C(z_0, r)} f(w)\,dw = 2\pi i\, c_{-1}$となります。$n \ne -1$の単項$(w - z_0)^n$は円環$A$上に原始関数$\frac{(w - z_0)^{n+1}}{n+1}$を持つため一周積分で$0$になり、原始関数が一価に閉じない$(w - z_0)^{-1}$の係数$c_{-1}$だけが残ります。とくに**孤立特異点の穿孔近傍（内半径$R_1 = 0$）での展開**の$c_{-1}$が次節で定義する中心$z_0$での**留数**であり、<!--ch:argument-products-->[第9章](../outline.md#ch-argument-products)<!--/ch-->や<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の心臓部になります。
+<!--ref:residues#thm-8-1|定理 {n}.1-->[定理 8.1](#thm-8-1)<!--/ref--> (1)で$n = -1$とおくと$\int_{C(z_0, r)} f(w)\,dw = 2\pi i\, c_{-1}$となります。$n \ne -1$の単項$(w - z_0)^n$は円環$A$上に原始関数$\frac{(w - z_0)^{n+1}}{n+1}$を持つため一周積分で$0$になり、原始関数が一価に閉じない$(w - z_0)^{-1}$の係数$c_{-1}$だけが残ります。とくに**孤立特異点の穿孔近傍（内半径$R_1 = 0$）での展開**の$c_{-1}$が次節で定義する中心$z_0$での**留数**であり、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->や<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の心臓部になります。
 :::
 
 ---
@@ -563,7 +563,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：留数定理と鍵穴路が支える後半の展開
-留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](../outline.md#ch-argument-products)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->の相補公式とハンケル路（両岸の向きと枝から生じる係数$1 - e^{2\pi i s}$を取り出す仕組み）、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。
+留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->の相補公式とハンケル路（両岸の向きと枝から生じる係数$1 - e^{2\pi i s}$を取り出す仕組み）、<!--ch:explicit-formula-->[第18章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。
 :::
 
 <a id="fig-08-01"></a>
