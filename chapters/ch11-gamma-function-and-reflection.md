@@ -1,4 +1,4 @@
-# 第<!--chnum:gamma-function-->11<!--/chnum-->章 無限素数を担う関数――ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
+# 第<!--chnum:gamma-function-->11<!--/chnum-->章 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
 
 <!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で、$\operatorname{Re}(s) > 1$上のディリクレ級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$から出発したゼータ関数は、$s = 1$の壁を越えて開半平面$\operatorname{Re}(s) > 0$（$s \ne 1$）まで解析接続された。さらに左半平面$\operatorname{Re}(s) \le 0$へ進み、$\zeta(s)$の対称性を見出すにはどんな道具が要るだろうか。
 
@@ -39,7 +39,7 @@ $(s - a)^m f(s)$が$a$の近傍で正則かつ非零に延びることと$m$位�
 ### 留数の計算公式 | <!--ref:residues#prop-8-1|第{n}章 §{n}.2 命題 {n}.1-->[第8章 §8.2 命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref-->
 単純極における$\operatorname{Res}_{s=a} f(s) = \lim_{s \to a}(s - a)f(s)$。
 
-### 有理型関数と一致の定理 | <!--ref:argument-products#prop-9-1|第{n}章 §{n}.2 命題 {n}.1-->[第9章 §9.2 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
+### 有理型関数と一致の定理 | <!--ref:argument-products#prop-9-1|第{n}章 §{n}.1 命題 {n}.1-->[第9章 §9.1 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
 有理型関数の定義（<!--ref:argument-products#def-9-1|定義 {n}.1-->[定義 9.1](./ch09-argument-principle-and-rouche.md#def-9-1)<!--/ref-->）、一致の定理による一意性、恒等式の伝播。
 :::
 
@@ -101,7 +101,7 @@ $|e^{-\varepsilon}\varepsilon^s| = e^{-\varepsilon}\varepsilon^\sigma \to 0$（$
 
 **(3)** $t > 0$と$s = \sigma + i\tau \in \mathcal{H}_0$に対し、正底の複素べきの極表示から$\overline{e^{-t} t^{s - 1}} = e^{-t} t^{\sigma - 1}\bigl(\cos(\tau\log t) - i\sin(\tau\log t)\bigr) = e^{-t} t^{\overline{s} - 1}$。任意の$0 < \varepsilon < R$で積分の共役をとり極限へ移せば$\overline{\Gamma_0(s)} = \Gamma_0(\overline{s})$を得る。また$x > 0$では被積分関数が正で、$[1, 2]$上で$e^{-t} t^{x - 1} \ge e^{-2}\min(1, 2^{x - 1}) > 0$ゆえ$\Gamma_0(x) > 0$である。$\blacksquare$
 
-<!--ref:gamma-function#lem-11-1|補題 {n}.1-->[補題 11.1](#lem-11-1)<!--/ref-->の漸化式を逆向きに使い、$\mathcal{H}_0$から$1$段ずつ左へ張り合わせて全平面上の有理型関数を構成しよう。分母$s(s + 1)\cdots(s + m - 1)$のおかげで、負の整数$0, -1, -2, \dots$の場所に自動的に$1$位の極が現れる。
+<!--ref:gamma-function#lem-11-1|補題 {n}.1-->[補題 11.1](#lem-11-1)<!--/ref-->の漸化式を逆向きに使い、$\mathcal{H}_0$から$1$段ずつ左へ張り合わせて全平面上の有理型関数を構成しよう。分母$s(s + 1)\cdots(s + m - 1)$のおかげで、非正整数$0, -1, -2, \dots$の場所に自動的に$1$位の極が現れる。
 
 <a id="thm-11-1"></a>
 > **定理 11.1（$\Gamma(s)$の全平面への有理型解析接続・極と留数・共役対称性）**
@@ -211,8 +211,8 @@ $$
   $$
   $[1, c]$上では$|e^{-\varepsilon u} u^{s - 1} - u^{s - 1}| \le (1 - e^{-\varepsilon c}) u^{\sigma - 1} \le 1 - e^{-\varepsilon c} \to 0$（$\varepsilon \to 0+$）と一様収束するため右辺の積分は$A \ne 0$へ収束する一方、$|\varepsilon^s| = \varepsilon^\sigma \ge 1$である。よって$\left|\int_\varepsilon^{c\varepsilon} e^{-t} t^{s - 1}\,dt\right|$は$\varepsilon \to 0+$で$0$へ収束せず、広義積分の収束に対するコーシー条件に反する。たとえば実数$s = -\frac{1}{2}$では$\Gamma\bigl(-\frac{1}{2}\bigr) = \frac{\Gamma(1/2)}{-1/2} = -2\Gamma\bigl(\frac{1}{2}\bigr) < 0$（<!--ref:gamma-function#sec-11-3|§{n}.3-->[§11.3](#sec-11-3)<!--/ref-->で$-2\sqrt{\pi}$と確定）であり、正の被積分関数$e^{-t} t^{-3/2}$の積分では決して得られない。
 
-::: tip ここを覚えておこう（後の章への伏線）：$\Gamma(s)$の負整数極が$\zeta(s)$の「自明な零点」を生む
-<!--ref:gamma-function#thm-11-1|定理 {n}.1-->[定理 11.1](#thm-11-1)<!--/ref-->の単純極$s = 0, -1, -2, \dots$は、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の関数等式で決定的な役割を果たします。完備化関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$は整関数になるため、$s = -2k$（$k \in \mathbb{N}$）での$\Gamma(s/2)$の単純極を打ち消すべく$\zeta(-2k) = 0$（自明な零点）が強制されます。
+::: tip ここを覚えておこう（後の章への伏線）：$\Gamma(s)$の非正整数極と$\zeta(s)$の「自明な零点」
+<!--ref:gamma-function#thm-11-1|定理 {n}.1-->[定理 11.1](#thm-11-1)<!--/ref-->の単純極$s = 0, -1, -2, \dots$は、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->で決定的な役割を果たします（以下は後の章の見通しの先取りです）。実際の証明では、まず<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分表示から$\zeta(-2k) = 0$（$k \in \mathbb{N}$、自明な零点）を先に示し、続く<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->でその零点が$s = -2k$における$\Gamma(s/2)$の単純極を打ち消すことなどから、完備化関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$の整関数性を証明します。後から$\xi(s)$の整関数性を見ると、$s = -2k$での$\Gamma(s/2)$の単純極を打ち消すために$\zeta(-2k) = 0$が必要となる、という対応が鮮やかに浮かび上がります。
 :::
 
 ---
@@ -242,15 +242,15 @@ $\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上の正則性、漸化式$\Gamma(s + 
 
 実軸$\mathbb{R} \setminus \mathbb{Z}_{\le 0}$上では$\Gamma(x) \ne 0$と分かった。「では複素平面全体でも$\Gamma(s)$は零点を持たないか」という問いは、<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->で$\zeta(s)$を$\xi(s)$へ完備化し、<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->で$\xi(s)$の零点と$\zeta(s)$の非自明零点を$1$対$1$に対応づけて分類するうえで欠かせない要石である。もし$\Gamma(s)$がどこかに隠れた零点を持っていたら、$\xi(s)$の零点に「偽の非自明零点」が混ざってしまうからである！
 
-この無零点性と$1/\Gamma(s)$の無限積を一挙に掴むアイデアは驚くほど明快である。オイラー積分$\int_0^\infty e^{-t} t^{s - 1}\,dt$では無限区間の指数関数$e^{-t}$のせいで直接計算しにくい。そこで**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）は、高校でも学ぶ極限$(1 - t/N)^N \to e^{-t}$を使って**$e^{-t}$を有限区間$[0, N]$上の多項式$(1 - t/N)^N$に置き換える**<!--mn:mn-11-3-->。すると置換$u = t/N$と部分積分の繰り返しだけで、積分はなんと有理式
+この無零点性と$1/\Gamma(s)$の無限積を一挙に掴むアイデアは驚くほど明快である。オイラー積分$\int_0^\infty e^{-t} t^{s - 1}\,dt$では無限区間の指数関数$e^{-t}$のせいで直接計算しにくい。そこで**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）の名で知られる極限公式へ至る現代的な組み立てとして、極限$(1 - t/N)^N \to e^{-t}$に着目し、**$e^{-t}$を有限区間$[0, N]$上の多項式$(1 - t/N)^N$に置き換える**<!--mn:mn-11-3-->。すると置換$u = t/N$と部分積分の繰り返しだけで、積分は$N^s$と有理式の積
 $$
 \int_0^N \left(1 - \frac{t}{N}\right)^N t^{s - 1}\,dt
 = \frac{N!\, N^s}{s(s + 1)\cdots(s + N)}
 $$
-に化ける！ 積分を「有限次の多項式$s(s + 1)\cdots(s + N)$の逆数」に書き換えてしまえば、零点と極の位置が一瞬で露わになる。
+に化ける！ 分子の$N^s = e^{s\log N}$は零点を持たないため、この有限近似は零点を持たず、分母$s(s + 1)\cdots(s + N)$の零点$0, -1, \dots, -N$が極の候補として露わになる。
 
-::: margin mn-11-3 | なぜ$e^{-t}$を$(1 - t/N)^N$に替えると有理式になるのか | $e^{-t}$を有限区間$[0, N]$上の多項式$(1 - t/N)^N$に置き換える
-$u = t/N$と置換すると$(1 - u)^N$は$u = 1$で$0$になる$N$次多項式ゆえ、$u^{s - 1}$を積分して$(1 - u)^N$を微分する部分積分を$N$回繰り返すと、境界項がすべて消えて定数$N!$だけが残り、分母に$s(s + 1)\cdots(s + N)$が現れます。$N^s$は置換$t = Nu$のヤコビアンとべき乗の補正そのものです。
+::: margin mn-11-3 | なぜ$N^s$と有理式の積になるのか | $e^{-t}$を有限区間$[0, N]$上の多項式$(1 - t/N)^N$に置き換える
+$u = t/N$と置換すると$(1 - u)^N$は$u = 1$で$0$になる$N$次多項式ゆえ、$u^{s - 1}$を積分して$(1 - u)^N$を微分する部分積分を$N$回繰り返すと、境界項がすべて消えて$N!$を含む積分$\frac{N!}{s(s + 1)\cdots(s + N - 1)}\int_0^1 u^{s + N - 1}\,du$が残り、最後に$\int_0^1 u^{s + N - 1}\,du = \frac{1}{s + N}$と評価して有理式$\frac{N!}{s(s + 1)\cdots(s + N)}$になります。そこに置換$t = Nu$のヤコビアンとべき乗から生じる因子$N^s$が掛かるため、全体は$N^s$と有理式の積になります。
 :::
 
 <a id="lem-11-2"></a>
@@ -371,7 +371,7 @@ $N \to \infty$で$G_N(s + m) \to \Gamma(s + m)$および$\prod_{j=1}^m (1 + \fra
 
 この罠を鮮やかに回避するには、逆数側の関数$W(s) := s e^{\gamma_{\mathrm{E}} s} \prod_{n=1}^\infty (1 + s/n)e^{-s/n}$を**ガウスの極限とは独立に整関数として構成**してしまい、有限段階の積$G_N(s) P_N(s) = \exp\bigl((\gamma_{\mathrm{E}} - H_N + \log N)s\bigr)$で$N \to \infty$の極限をとって$\Gamma(s) W(s) = 1$を一発で確定させればよい！ すると$\Gamma(s_0) = 0$となる点は$0 \cdot W(s_0) = 1$と矛盾するため存在しえず、$\Gamma(s)$の無零点性と$1/\Gamma(s) = W(s)$が同時に証明される<!--mn:mn-11-4-->。
 
-::: margin mn-11-4 | 循環論法を断ち切る要 | すべての$s \in \mathbb{C} \setminus \mathbb{Z}_{\le 0}$で$\Gamma(s)W(s) = 1$が成り立つ
+::: margin mn-11-4 | 循環論法を断ち切る要 | $\Gamma(s)$の無零点性と$1/\Gamma(s) = W(s)$が同時に証明される
 この段階で$\Gamma(s) \ne 0$は一切使っていません。$G_N(s) \to \Gamma(s)$と$P_N(s) \to W(s)$はいずれも有限値への極限なのでそのまま掛けられ、$\Gamma(s)W(s) = 1$を先に確定させた帰結として$\Gamma(s) \ne 0$と$1/\Gamma(s) = W(s)$が導かれます。
 :::
 
@@ -515,13 +515,13 @@ $\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上の正則性、漸化式$\Gamma(s + 
 $1/\Gamma(s)$のワイエルシュトラス無限積、$\Gamma(s)$の無零点性、$\Gamma'(s)/\Gamma(s)$の部分分数展開。
 :::
 
-なぜ$1/\Gamma(s)$と$1/\Gamma(1 - s)$を掛け合わせると、$\sin(\pi s)/\pi$になるのだろうか。極と零点の位置を見比べてみよう。$W(s) = 1/\Gamma(s)$は$s = 0, -1, -2, \dots$に単純零点を持ち、反転した$W(1 - s) = 1/\Gamma(1 - s)$は$1 - s = 0, -1, -2, \dots$、すなわち**$s = 1, 2, 3, \dots$に単純零点**を持つ<!--mn:mn-11-5-->。すると$W(s)W(1 - s)$の零点集合は$0$以下の整数と正の整数がぴったり合わさった**整数全体$\mathbb{Z}$**となり、しかも有限部分積の段階ですでに指数因子$e^{\pm\gamma_{\mathrm{E}} s}$と$e^{\mp s/n}$が打ち消し合って、<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->の$\sin(\pi s)$の無限積$\pi s\prod_{n=1}^\infty (1 - s^2/n^2)$がそのまま飛び出してくる！
+なぜ$1/\Gamma(s)$と$1/\Gamma(1 - s)$を掛け合わせると、$\sin(\pi s)/\pi$になるのだろうか。極と零点の位置を見比べてみよう。$W(s) = 1/\Gamma(s)$は$s = 0, -1, -2, \dots$に単純零点を持ち、反転した$W(1 - s) = 1/\Gamma(1 - s)$は$1 - s = 0, -1, -2, \dots$、すなわち**$s = 1, 2, 3, \dots$に単純零点**を持つ<!--mn:mn-11-5-->。すると$W(s)W(1 - s)$の零点集合は$0$以下の整数と正の整数がぴったり合わさった**整数全体$\mathbb{Z}$**となる。実際の証明では、まず$W(s)$と$W(-s)$の有限部分積の積$P_N(s)P_N(-s)$をとることで指数因子$e^{\pm\gamma_{\mathrm{E}} s}$と$e^{\mp s/n}$が有限段階で直接打ち消し合い、$-s^2\prod_{n=1}^N (1 - s^2/n^2)$から<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->の正弦無限積によって$W(s)W(-s) = -\frac{s}{\pi}\sin(\pi s)$が得られる。そのうえで$s \ne 0$で漸化式から従う$W(1 - s) = -\frac{W(-s)}{s}$を組み合わせ、$s = 0$は連続性で補うことで、目的の$W(s)W(1 - s) = \frac{\sin(\pi s)}{\pi}$が鮮やかに導かれる！
 
 ::: margin mn-11-5 | 相補公式における極と零点のペアリング | $s = 1, 2, 3, \dots$に単純零点
-$\Gamma(s)$は左側の半整数以外では負の整数$0, -1, -2, \dots$に$1$位の極を持ち、$\Gamma(1 - s)$はそれを$s = \frac{1}{2}$に関して折り返した正の整数$1, 2, 3, \dots$に$1$位の極を持ちます。互いに$1$点も重ならずに整数格子$\mathbb{Z}$全体を支え合うこの配置が、右辺$\frac{\pi}{\sin(\pi s)}$の極集合$\mathbb{Z}$と一致する理由です。
+$\Gamma(s)$は非正整数$0, -1, -2, \dots$に$1$位の極を持ち、$\Gamma(1 - s)$はそれを$s = \frac{1}{2}$に関して折り返した正の整数$1, 2, 3, \dots$に$1$位の極を持ちます。互いに$1$点も重ならずに整数格子$\mathbb{Z}$全体を支え合うこの配置が、右辺$\frac{\pi}{\sin(\pi s)}$の極集合$\mathbb{Z}$と一致する理由です。
 :::
 
-そしてもう$1$つ、$s$を$2s$へ倍にする**ルジャンドルの倍数公式**（Legendre duplication formula）も不思議な規則性を持っている。$\Gamma(s)\Gamma(s + \frac{1}{2})$の極集合を見ると、$\Gamma(s)$が$0, -1, -2, \dots$に、$\Gamma(s + \frac{1}{2})$が$-\frac{1}{2}, -\frac{3}{2}, -\frac{5}{2}, \dots$に極を持つため、$2$つが噛み合って半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$（集合としては$\{0, -\frac{1}{2}, -1, -\frac{3}{2}, \dots\}$）を隙間なく埋め尽くす<!--mn:mn-11-6-->。これはまさに$\Gamma(2s)$の極集合に等しく、対数微分の級数和を比較するだけで、比$2^{2s}\Gamma(s)\Gamma(s + \frac{1}{2})/\Gamma(2s)$の対数微分が恒等的に$0$（定数$2\sqrt{\pi}$）になることが直ちに証明できる。
+そしてもう$1$つ、$s$を$2s$へ倍にする**ルジャンドルの倍数公式**（Legendre duplication formula）も不思議な規則性を持っている。$\Gamma(s)\Gamma(s + \frac{1}{2})$の極集合を見ると、$\Gamma(s)$が$0, -1, -2, \dots$に、$\Gamma(s + \frac{1}{2})$が$-\frac{1}{2}, -\frac{3}{2}, -\frac{5}{2}, \dots$に極を持つため、$2$つが噛み合って半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$（集合としては$\{0, -\frac{1}{2}, -1, -\frac{3}{2}, \dots\}$）を隙間なく埋め尽くす<!--mn:mn-11-6-->。これはまさに$\Gamma(2s)$の極集合に等しく、対数微分の級数和を比較するだけで、比$2^{2s}\Gamma(s)\Gamma(s + \frac{1}{2})/\Gamma(2s)$の対数微分（したがって導関数）が恒等的に$0$になることが分かり、その結果としてこの比自体が定数$2\sqrt{\pi}$に等しいことが直ちに証明できる。
 
 ::: margin mn-11-6 | 整数格子と半整数格子の噛み合い | 半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$
 $s = 1$では$\Gamma(1)\Gamma(3/2) = \frac{1}{2}\sqrt{\pi}$、$s = \frac{1}{2}$では$\Gamma(1/2)\Gamma(1) = \sqrt{\pi}$であり、どちらも$2^{1 - 2s}\sqrt{\pi}\,\Gamma(2s)$と一致します。実は一般の$m \in \mathbb{N}$に対するガウスの乗法公式$\prod_{j=0}^{m-1}\Gamma(s + j/m) = (2\pi)^{(m-1)/2} m^{1/2 - ms}\Gamma(ms)$の$m = 2$の場合がルジャンドルの倍数公式です。
@@ -690,15 +690,18 @@ $$
 
 自然数の階乗$1 \cdot 2 \cdots n$を整数以外の値へ滑らかに補間する問題は、18世紀初頭の解析学の古典的課題であった。オイラーは1729年執筆・1738年刊行の論文『一般項を代数的に表せない超越数列について』（[`[Eul1729]`](../references/bibliography.md#bib-eul1729)）でこの問題に取り組み、現在の記法で$\Gamma(x + 1)$にあたる関数を無限積および積分の形で表した。
 
-オイラーがまず思いついたのは、整数$n$の階乗に現れる有理積の極限
+同論文（[`[Eul1729]`](../references/bibliography.md#bib-eul1729)）では、現在の記法で$x! = \Gamma(x + 1)$にあたる補間関数が、たとえば$x > -1$に対して$N^x$と有理式の積の極限
 $$
-\lim_{N \to \infty} \frac{N!\, N^x}{(x + 1)(x + 2)\cdots(x + N)}
+\begin{aligned}
+x! &= \Gamma(x + 1) \\
+&= \lim_{N \to \infty} \frac{N!\, N^x}{(x + 1)(x + 2)\cdots(x + N)}
+\end{aligned}
 $$
-であり、その直後に$x = \frac{1}{2}$でウォリスの積から$\frac{1}{2}\sqrt{\pi}$が現れることを突き止め、さらに変数変換を通じて積分表示$\int_0^1 (-\log t)^x\,dt = \int_0^\infty e^{-u} u^x\,du$へと結びつけたのである。現代の教科書では積分表示を定義に据えてガウスの極限公式へ移る流れが一般的だが、歴史的にはむしろ離散積の補間と積分表示が両輪として同時に見出されている。
+や、積分表示$\Gamma(x + 1) = \int_0^1 (-\log t)^x\,dt = \int_0^\infty e^{-u} u^x\,du$によって表されること（とくに$x = \frac{1}{2}$で$\Gamma\bigl(\frac{3}{2}\bigr) = \frac{1}{2}\sqrt{\pi}$となること）が論じられている（なお上の極限自体は負の整数を除く実数$x$、さらには複素数へも延長される）。現代の教科書では積分表示を定義に据えて極限公式や無限積へ移る流れが一般的だが、階乗の補間は原典においてすでに積表示と積分表示の両面から扱われている。
 
-#### 2. 19世紀の複素関数論による体系化と現代の再構成との区別
+#### 2. 現代の標準体系と本書の再構成との区別
 
-その後、**アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）による$\Gamma(s)$という記号の定着や、全平面への有理型解析接続、ガウスの極限公式（1812年）、$1/\Gamma(s)$のワイエルシュトラス無限積（1856年）、相補公式、ルジャンドルの倍数公式は19世紀の複素関数論を経て標準体系へ整理された（現代の照合先として[`[DLMF5]`](../references/bibliography.md#bib-dlmf5)、[`[Ahl79]`](../references/bibliography.md#bib-ahl79)、[`[SS03-CA]`](../references/bibliography.md#bib-ss03-ca)が挙げられる）。
+その後、**アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）による$\Gamma(s)$の記法のもとで、全平面への有理型解析接続、ガウスの極限公式、$1/\Gamma(s)$のワイエルシュトラス無限積、相補公式、ルジャンドルの倍数公式が複素解析の標準体系として整理された（各公式の現代的な照合先として[`[DLMF5]`](../references/bibliography.md#bib-dlmf5)、[`[Ahl79]`](../references/bibliography.md#bib-ahl79)、[`[SS03-CA]`](../references/bibliography.md#bib-ss03-ca)が挙げられる）。
 
-本章で<!--ch:identity-continuation..infinite-products-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)〜[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->の道具を用いて$\Gamma(s)W(s) = 1$や倍数公式を導いた道筋は、歴史的原典の再現ではなく、学部生が手計算で$1$行ずつ検証できるよう組み直した**現代的な再構成**である。
+本章で<!--ch:identity-continuation..infinite-products-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)〜[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->の道具を用いて$\Gamma(s)W(s) = 1$や倍数公式を導いた道筋は、歴史的原典における着想の順序や発表経過を再現したものではなく、文献で確認できる数学的事実を学部生が手計算で$1$行ずつ検証できるよう組み直した**現代的な再構成**である。
 :::

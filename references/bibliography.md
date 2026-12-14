@@ -9,7 +9,7 @@
 
 1. <a id="bib-euclid"></a>**`[Euc]`** **ユークリッド**（Euclid）, 『原論』（*Elements*）, 第9巻命題20（紀元前300年頃；標準英訳 Thomas L. Heath, *The Thirteen Books of Euclid's Elements*, Vol. 2, Cambridge University Press, 1908 / Dover 再刊, 1956；オンライン対照版 David E. Joyce 編: https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html）.
    - 原典では、任意に与えられた有限個の素数$A, B, C$に対し、それらで割り切れる最小の数（最小公倍数$\operatorname{lcm}(A, B, C)$、相異なる素数では積$ABC$に等しい）に単位$1$を加えた数を考えることで、元のリストに含まれない新たな素数が存在することを構成的に示している。
-2. <a id="bib-eul1735"></a>**`[Eul1735]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De summis serierum reciprocarum"* (Eneström E41), サンクトペテルブルク帝国科学アカデミー発表（1735年12月5日）；*Commentarii Academiae Scientiarum Petropolitanae* **7** (1740), pp. 123–134（『オイラー全集』 *Leonhardi Euleri Opera Omnia*, Ser. 1, Vol. 14, pp. 73–86 に収録）.
+2. <a id="bib-eul1735"></a>**`[Eul1735]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De summis serierum reciprocarum"* (Eneström E41), サンクトペテルブルク帝国科学アカデミー発表（1735年12月5日）；*Commentarii Academiae Scientiarum Petropolitanae* **7** (1740), pp. 123–134（『オイラー全集』 *Leonhardi Euleri Opera Omnia*, Ser. 1, Vol. 14, pp. 73–86 に収録；オンライン公開版: https://scholarlycommons.pacific.edu/euler-works/41/ ）.
    - $\frac{\sin x}{x}$の零点からの無限乗積展開という大胆な着想によってバーゼル問題$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$（および一般の偶数での特殊値$\zeta(2k)$）を初めて決定した歴史的論文。
 3. <a id="bib-eul1737"></a>**`[Eul1737]`** **レオンハルト・オイラー**（Leonhard Euler）, *"Variae observationes circa series infinitas"* (Eneström E72), サンクトペテルブルク帝国科学アカデミー発表（1737年4月25日）；*Commentarii Academiae Scientiarum Petropolitanae* **9** (1744), pp. 160–188（*Opera Omnia*, Ser. 1, Vol. 14, pp. 217–244 に収録）.
    - 調和級数・ゼータ級数から素数の倍数を順次篩い落とす計算を通じてオイラー積$\sum_{n=1}^\infty n^{-s} = \prod_{p}(1 - p^{-s})^{-1}$（実変数では$s > 1$、複素変数では絶対収束域$\operatorname{Re}(s) > 1$で成立）を発見し、$s \to 1+$の挙動から素数の逆数和$\sum_p \frac{1}{p}$の発散を導いた解析的整数論の出発点となる論文。
@@ -72,6 +72,18 @@
     - リーマンが1859年論文（`[Rie1859]`）で示唆した非自明零点の計数に、$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T)$という誤差評価を伴う厳密な証明を与えた原論文。
 32. <a id="bib-sie1932"></a>**`[Sie1932]`** **カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）, *"Über Riemanns Nachlaß zur analytischen Zahlentheorie"*, *Quellen und Studien zur Geschichte der Mathematik, Astronomie und Physik*, Abt. B, Bd. **2** (1932), pp. 45–80（1966年の論文集収録版に基づく英訳草稿、Eric Barkan・David Sklar、2018年、https://arxiv.org/abs/1810.05198 ）.
     - ゲッティンゲン大学図書館所蔵のリーマンの遺稿・計算草稿を精査し、リーマンが臨界線上の初期零点を数値的に手計算していた手法（後にリーマン・ジーゲル公式として知られる漸近展開）を復元・解析した研究論文。
+33. <a id="bib-rou1862"></a>**`[Rou1862]`** **ウジェーヌ・ルーシェ**（Eugène Rouché）, *« Mémoire sur la série de Lagrange »*, *Journal de l’École impériale polytechnique*, tome **XXII**, cahier 39 (1862), pp. 193–224（原典: https://gallica.bnf.fr/ark:/12148/bpt6k433694t/f222.item ）.
+    - ラグランジュ級数の解析の中で、閉曲線上の不等式条件から内部の零点個数が一致することを論じた原論文であり、第9章のルーシェの定理の古典的原典に対応する。
+34. <a id="bib-han1864"></a>**`[Han1864]`** **ヘルマン・ハンケル**（Hermann Hankel）, *Die Euler’schen Integrale bei unbeschränkter Variabilität des Argumentes*（Leipzig 1863の教授資格論文、抄録 *Zeitschrift für Mathematik und Physik* **9** (1864), pp. 1–21；書誌の照合先: https://arxiv.org/pdf/1707.01883#page=42 ）.
+    - 複素変数に対するオイラー積分（ガンマ関数および逆ガンマ関数）の周回積分表示と解析接続を論じた原典資料。現代の逆ガンマ関数の周回路の公式は NIST DLMF（https://dlmf.nist.gov/5.9#E2 ）で参照できる。
+35. <a id="bib-tat1950"></a>**`[Tat1950]`** **ジョン・テイト**（John Tate）, *Fourier Analysis in Number Fields and Hecke’s Zeta-Functions*（Princeton 1950年博士論文；https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf ）.
+    - 第13章における有限・無限素点の局所因子の解説の出典となる博士論文。
+36. <a id="bib-stirhist"></a>**`[StirHist]`** **MacTutor History of Mathematics Archive**（University of St Andrews）, *"James Stirling"*（https://mathshistory.st-andrews.ac.uk/Biographies/Stirling/ ）.
+    - 1730年のスターリングとド・モアブルの交流の伝記資料。
+37. <a id="bib-sti1889"></a>**`[Sti1889]`** **T.-J. Stieltjes**, *« Sur le développement de $\log\Gamma(a)$ »*, *Journal de Mathématiques Pures et Appliquées*, série 4, t. **5** (1889), pp. 425–444（https://www.numdam.org/item/JMPA_1889_4_5__425_0/ ）.
+    - $\log\Gamma(a)$の漸近展開（スターリング展開と剰余評価）を論じた原論文。
+38. <a id="bib-jen1899"></a>**`[Jen1899]`** **J. L. W. V. Jensen**, *« Sur un nouvel et important théorème de la théorie des fonctions »*, *Acta Mathematica* **22** (1899), pp. 359–364（https://doi.org/10.1007/BF02417878 ）.
+    - 円板内の零点と円周上の絶対値の対数平均を結びつけるイェンセンの公式を導いた原論文。
 
 ---
 
