@@ -476,7 +476,7 @@ $$
 を得る。$r \to +\infty$とすれば右辺は$0$に収束するため$f'(z_0) = 0$である。$z_0 \in \mathbb{C}$は任意であり、$\mathbb{C}$は領域であるため、<!--ref:complex-powers#prop-5-1|第{n}章 命題 {n}.1-->[第5章 命題 5.1](./ch05-holomorphic-and-complex-powers.md#prop-5-1)<!--/ref--> (1)により$f$は$\mathbb{C}$上で定数関数である。$\blacksquare$
 
 
-これで正則関数の「無限回微分可能性」と「局所べき級数展開可能性」が手に入った。続く<!--ch:identity-continuation-->[第7章](../outline.md#ch-identity-continuation)<!--/ch-->では、このべき級数展開から**一致の定理**と**パラメータ付き広義積分の正則性**を導き、ついにリーマンゼータ関数$\zeta(s)$を実数$s = 1$の壁を越えて、臨界帯$0 < \operatorname{Re}(s) < 1$を含む右半平面$\operatorname{Re}(s) > 0$上へ（$s = 1$を除いて正則な関数として）ただ一通りに解析接続する。
+これで正則関数の「無限回微分可能性」と「局所べき級数展開可能性」が手に入った。続く<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->では、このべき級数展開から**一致の定理**と**パラメータ付き広義積分の正則性**を導き、ついにリーマンゼータ関数$\zeta(s)$を実数$s = 1$の壁を越えて、臨界帯$0 < \operatorname{Re}(s) < 1$を含む右半平面$\operatorname{Re}(s) > 0$上へ（$s = 1$を除いて正則な関数として）ただ一通りに解析接続する。
 
 ---
 
