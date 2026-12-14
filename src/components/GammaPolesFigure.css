@@ -214,13 +214,17 @@
 }
 
 /* 2パネル（左：Γ(x) / 右：1/Γ(x)） */
-.gpf-panels-grid {
+.gpf-panels-grid,
+.gpf-bottom-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
+}
+
+.gpf-panels-grid {
   margin-bottom: 14px;
   align-items: stretch;
-  min-width: 0;
 }
 
 .gpf-plot-card {
@@ -368,11 +372,7 @@
 
 /* 下段 2 カラム（操作カード / 読み取り・留数比較カード） */
 .gpf-bottom-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: 14px;
   align-items: start;
-  min-width: 0;
 }
 
 .gpf-card {

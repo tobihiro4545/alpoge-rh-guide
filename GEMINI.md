@@ -7,6 +7,7 @@
 - Skills（自動検出されなくても該当作業では必ず読む）：
   - 章執筆：[.agents/skills/rh-draft-chapter/SKILL.md](.agents/skills/rh-draft-chapter/SKILL.md)
   - 章査読・公開：[.agents/skills/rh-review-chapter/SKILL.md](.agents/skills/rh-review-chapter/SKILL.md)
+- 対話型図解の仕様作成・実装に着手する前に、[上下二列の列揃えと狭幅時の切替](interactive/README.md#対話型図解の共通レイアウト)を確認する。
 - 参照データ：[NOTATION.md](NOTATION.md)、[outline.md](outline.md)、[macros/chapters.json](macros/chapters.json)、[references/bibliography.md](references/bibliography.md)
 
 ## 2. 起動モードと境界

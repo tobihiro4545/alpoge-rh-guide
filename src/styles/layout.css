@@ -596,8 +596,9 @@
 }
 
 .tufte-grid {
-  width: 100%;
-  max-width: calc(var(--prose-max-width) + var(--column-gap) + var(--margin-col-width));
+  --margin-space: calc(var(--margin-col-width) + var(--column-gap));
+  width: calc((100% - var(--margin-space)) * 0.875 + var(--margin-space));
+  max-width: calc(var(--prose-max-width) + var(--margin-space));
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--margin-col-width);
   column-gap: var(--column-gap);
@@ -628,7 +629,8 @@
 /* 左右の余白を除いたワークスペース幅が 1100px 未満ならインライン表示 */
 @container workspace (width < 1100px) {
   .tufte-grid {
-    max-width: var(--prose-max-width);
+    width: 100%;
+    max-width: max(840px, 87.5%);
     grid-template-columns: minmax(0, 1fr);
   }
 

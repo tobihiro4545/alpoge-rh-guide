@@ -275,13 +275,17 @@
 }
 
 /* 上段 2 パネル */
-.ch11-panels-grid {
+.ch11-panels-grid,
+.ch11-bottom-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
+}
+
+.ch11-panels-grid {
   margin-bottom: 14px;
   align-items: stretch;
-  min-width: 0;
 }
 
 .ch11-plot-card {
@@ -481,11 +485,7 @@
 
 /* 下段 2 カラム */
 .ch11-bottom-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: 14px;
   align-items: start;
-  min-width: 0;
 }
 
 .ch11-card {

@@ -270,13 +270,16 @@
 }
 
 /* グラフパネル */
-.ch9-panels-grid {
+.ch9-panels-grid,
+.ch9-bottom-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
+}
+
+.ch9-panels-grid {
   margin-bottom: 14px;
   align-items: stretch;
-  min-width: 0;
 }
 
 .ch9-plot-card {
@@ -485,11 +488,13 @@
 
 /* 下段 2 カラム（操作パネル / 読み取り・照合カード） */
 .ch9-bottom-grid {
-  display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  gap: 14px;
   align-items: start;
-  min-width: 0;
+}
+
+.ch9-panels-grid,
+:where(.ch9-panels-grid) ~ .ch9-bottom-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .ch9-card {
