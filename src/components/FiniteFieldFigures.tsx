@@ -366,7 +366,7 @@ const FIG2601_PRESETS: readonly QuotientPreset[] = [
     irrModulus: [1, 1, 0, 1],
     redModulus: [1, 0, 0, 1],
     redFactorTex: '(T + 1)(T^2 + T + 1)',
-    redSummary: '位数 8 の可約商環（F₂ × F₄ と同型）'
+    redSummary: '位数 8 の可約な法による剰余環（F₂ × F₄ と同型）'
   },
   {
     id: 'f3-d2',
@@ -376,7 +376,7 @@ const FIG2601_PRESETS: readonly QuotientPreset[] = [
     irrModulus: [1, 0, 1],
     redModulus: [2, 0, 1],
     redFactorTex: '(T + 1)(T + 2)',
-    redSummary: '位数 9 の可約商環（F₃ × F₃ と同型）'
+    redSummary: '位数 9 の可約な法による剰余環（F₃ × F₃ と同型）'
   }
 ];
 
@@ -608,7 +608,7 @@ function RingAnalysisCard({
               </>
             ) : (
               <>
-                可約：<MathInline tex={`f(T)=${fTex}=${factorTex ?? fTex}`} />（零元 1 + 単元 {ring.unitCount} + 非零零因子 {ring.zeroDivisorCount}）
+                可約：<MathInline tex={`f(T)=${fTex}=${factorTex ?? fTex}`} />（零元1個、単元{ring.unitCount}個、非零の零因子{ring.zeroDivisorCount}個）
               </>
             )}
           </dd>
@@ -868,7 +868,7 @@ export function QuotientRingTableFigure() {
         <>
           <MathInline tex="\mathbb{F}_2: T^2+T+1" /> 対 <MathInline tex="T^2+1=(T+1)^2" /> で{' '}
           <MathInline tex="g=T" /> と <MathInline tex="g=T+1" /> を切り替え、重根型の可約法では <MathInline tex="T" /> は単元のまま{' '}
-          <MathInline tex="T+1" /> が自己零因子（冪零元）になる様子を観察しましょう。
+          <MathInline tex="T+1" /> が二乗が零になる非零元（冪零元）になる様子を観察しましょう。
         </>
       ]}
       disclaimer="注記：本図解は小規模な有限体・多項式剰余環に対する厳密計算の結果を可視化した直感補助であり、既約多項式による商環が体であることや一般の代数的証明の代わりにはなりません。"
@@ -1385,7 +1385,7 @@ export function MultiplicativeCycleFigure() {
   const fieldHeaderTex =
     fieldSpec.modulus === null
       ? `\\mathbb{F}_{${fieldSpec.q}}^{\\times}`
-      : `\\mathbb{F}_{${fieldSpec.q}}^{\\times}\\;\\bigl(\\mathbb{F}_{${fieldSpec.p}}[T]/(${formatPolyTex(fieldSpec.modulus, 'T')})\\bigr)`;
+      : `\\mathbb{F}_{${fieldSpec.q}}^{\\times} \\cong \\bigl(\\mathbb{F}_{${fieldSpec.p}}[T]/(${formatPolyTex(fieldSpec.modulus, 'T')})\\bigr)^{\\times}`;
 
   const betaSelectOptions = useMemo(() => {
     if (orderFilter === null) return data.elements;
@@ -2245,7 +2245,7 @@ export function MultiplicativeCycleFigure() {
             <strong>乗法群の境界：</strong>
             <MathInline tex="0" /> は乗法逆元を持たないため <MathInline tex={`\\mathbb{F}_{${fieldSpec.q}}^{\\times}`} />{' '}
             には含まれません。非零元はちょうど <MathInline tex={`${data.groupOrder}`} /> 個あり、各約数{' '}
-            <MathInline tex="d" /> の個数の和は{' '}
+            <MathInline tex="d" /> を位数とする元の個数を合計すると{' '}
             <MathInline
               tex={`${data.orderStats.map((s) => `\\varphi(${s.d})`).join('+')} = ${data.orderStats.map((s) => String(s.phiCount)).join('+')} = ${data.groupOrder}`}
             />{' '}

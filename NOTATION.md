@@ -209,6 +209,17 @@
 | 記号 | 意味（暫定） | 備考 |
 | :--- | :--- | :--- |
 | $(\mathbb{Z}/q\mathbb{Z})^\times$ | 法$q$の既約剰余類群 | |
+| $R^\times$ | 単位的可換環$R$の単元群（乗法逆元をもつ元全体のなす群） | 体$F$では$F^\times = F \setminus \{0\}$、剰余環では$(\mathbb{Z}/q\mathbb{Z})^\times$と整合 |
+| $\operatorname{Frac}(R)$ | 整域$R$の分数体（商体） | `\operatorname{Frac}`を用いる（例：$\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$、$\operatorname{Frac}(\mathbb{F}_q[T]) = \mathbb{F}_q(T)$） |
+| $\operatorname{char}(R)$ | 単位的可換環$R$の標数 | `\operatorname{char}`を用いる。標準準同型$\mathbb{Z} \to R$の核$n\mathbb{Z}$（$n \ge 0$）の生成元$n$ |
+| $\mathbb{F}_p$ | 素数$p$に対する位数$p$の素体$\mathbb{Z}/p\mathbb{Z}$ | 有限体$\mathbb{F}_q$（$q = p^n$）の基礎となる素体 |
+| $\mathbb{F}_q[T]$ | 有限体$\mathbb{F}_q$係数の1変数多項式環 | 素体上では$\mathbb{F}_p[T]$、剰余環は$\mathbb{F}_p[T]/(f)$と記す |
+| $\mathbb{F}_q(T)$ | $\mathbb{F}_q[T]$の分数体（有理関数体） | $\mathbb{F}_q(T) = \operatorname{Frac}(\mathbb{F}_q[T])$ |
+| $\deg 0$ | 零多項式の次数（$-\infty$と規約） | $\deg(fg) = \deg f + \deg g$と$\deg(f + g) \le \max(\deg f, \deg g)$を零多項式にも適用する規約 |
+| $\nu_P(f)$ | 非零多項式$f \in F[T] \setminus \{0\}$のモニック既約多項式$P$における指数（$P$-進付値） | $f \ne 0$に対して定義（零多項式には用いない）。素因数指数$\nu_p(n)$の多項式版 |
+| $\operatorname{ev}_\gamma$ | 代入準同型写像$f(T) \mapsto f(\gamma)$ | `\operatorname{ev}`を用いる。核$\ker(\operatorname{ev}_\gamma)$から最小多項式を定める際に使用 |
+| $\operatorname{ord}_{F^\times}(x)$ | 有限体$F$の乗法群$F^\times$における元$x$の位数（$x^m = 1$となる最小の正の整数$m$） | 有理型関数$f$の点$a$における位数$\operatorname{ord}_a(f)$（§2）と区別するため群$F^\times$を添字に付す（文脈が明らかな場合は$\operatorname{ord}(x)$と略記） |
+| $N_{F^\times}(d)$ | 乗法群$F^\times$における位数$d$の元の個数$\#\{x \in F^\times : \operatorname{ord}_{F^\times}(x) = d\}$ | 零点計数関数$N(T)$や有理点個数$N_n$と添字$F^\times$で区別する |
 | $K, \mathcal{O}_K$ | 代数体およびその整数環 | |
 | $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
 | $\mathrm{N}\mathfrak{a}$ | イデアル$\mathfrak{a}$の絶対ノルム $\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}` を使用 |
