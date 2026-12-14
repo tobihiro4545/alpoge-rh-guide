@@ -4,7 +4,7 @@
 
 しかし素朴に眺めると、チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$そのものを直接微分したらどうなるだろうか。素数冪でない場所では平らな定数ゆえ導関数は$0$であり、素数冪$n = p^k$の場所だけで階段が高さ$\Lambda(n) = \log p$だけ垂直に跳び上がる。したがって通常の微積分では「$x = p^k$で微分不可能」とお手上げになってしまう。
 
-ところが1940年代後半、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）がこの難問を一掃する驚くべき枠組み——**超関数**（distribution）の理論——を築き上げた。関数を「点ごとの値$f(x)$」として捉えるのではなく、滑らかな試験関数$\varphi$との積分$\int f(x)\varphi(x)\,dx$（いわば測定器$\varphi$を当てたときの応答）として捉え直すと、部分積分
+ところが1940年代後半、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）がこの難問を一掃する驚くべき枠組み、すなわち**超関数**（distribution）の理論を築き上げた。関数を「点ごとの値$f(x)$」として捉えるのではなく、滑らかな試験関数$\varphi$との積分$\int f(x)\varphi(x)\,dx$（いわば測定器$\varphi$を当てたときの応答）として捉え直すと、部分積分
 
 $$
 \int_{-\infty}^{\infty} f'(x)\varphi(x)\,dx = -\int_{-\infty}^{\infty} f(x)\varphi'(x)\,dx
@@ -56,10 +56,10 @@ $$
 >    - すべての階数$k \in \mathbb{Z}_{\ge 0}$に対して$\lim_{j \to \infty} \sup_{x \in \mathbb{R}} \lvert \varphi_j^{(k)}(x) - \varphi^{(k)}(x)\rvert = 0$。
 > 2. **シュワルツ超関数空間$\mathcal{D}'(\mathbb{R})$**
 >    線形汎関数$T \colon \mathcal{D}(\mathbb{R}) \to \mathbb{C}$（$\varphi \mapsto \langle T, \varphi\rangle$と記す）が連続である、すなわち$\varphi_j \xrightarrow{\mathcal{D}} \varphi$ならば必ず$\lim_{j \to \infty}\langle T, \varphi_j\rangle = \langle T, \varphi\rangle$が成り立つとき、$T$を$\mathbb{R}$上の**シュワルツ超関数**（Schwartz distribution）と呼び、その全体からなる複素ベクトル空間を$\mathcal{D}'(\mathbb{R})$と記す。また列$(T_n)_{n \ge 1} \subset \mathcal{D}'(\mathbb{R})$がすべての$\varphi \in \mathcal{D}(\mathbb{R})$に対し$\lim_{n \to \infty}\langle T_n, \varphi\rangle = \langle T, \varphi\rangle$を満たすとき、$T_n \to T$（$\mathcal{D}'(\mathbb{R})$における弱収束）という。
-> 3. **正則超関数・ディラックのデルタ・ヘヴィサイド関数**
+> 3. **正則超関数・ディラックのデルタ・ヘビサイド関数**
 >    - 各$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に対し$\langle T_f, \varphi\rangle := \int_{-\infty}^\infty f(x)\varphi(x)\,dx$で定まる$T_f \in \mathcal{D}'(\mathbb{R})$を**正則超関数**と呼ぶ（$\operatorname{supp}(\varphi) \subset [-R, R]$ゆえ積分は有限区間$[-R, R]$上のリーマン積分である。<!--ref:improper-schwartz#def-17-1|第{n}章 定義 {n}.1-->[第17章 定義 17.1](./ch17-improper-integrals-and-schwartz-space.md#def-17-1)<!--/ref--> (1)の通り有界閉区間内の有限個の点での値の変更はリーマン積分を変えないため、任意の有界区間と有限個しか交わらない孤立点の集合上で$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$の値を変更しても同じ正則超関数$T_f$を与える）。
 >    - 点$a \in \mathbb{R}$における**ディラックのデルタ**（Dirac delta）$\delta_a \in \mathcal{D}'(\mathbb{R})$を$\langle \delta_a, \varphi\rangle := \varphi(a)$で定める。
->    - **ヘヴィサイド階段関数**（Heaviside step function）を$H(x) := 1\ (x \ge 0)$、$0\ (x < 0)$で定める（$T_H \in \mathcal{D}'(\mathbb{R})$）。
+>    - **ヘビサイド階段関数**（Heaviside step function）を$H(x) := 1\ (x \ge 0)$、$0\ (x < 0)$で定める（$T_H \in \mathcal{D}'(\mathbb{R})$）。
 > 4. **超関数微分**
 >    任意の$T \in \mathcal{D}'(\mathbb{R})$と試験関数$\varphi \in \mathcal{D}(\mathbb{R})$に対し、その**超関数微分**$T'$（および$k$階導関数$T^{(k)}$）を
 >
@@ -79,7 +79,7 @@ $T_f$や$\delta_a$が本当に$\mathcal{D}'(\mathbb{R})$の連続条件を満た
 > 1. **基本超関数の連続性と微分の閉性**
 >    任意の$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$と$a \in \mathbb{R}$に対し$T_f, \delta_a \in \mathcal{D}'(\mathbb{R})$である。また$T \in \mathcal{D}'(\mathbb{R})$ならば$T' \in \mathcal{D}'(\mathbb{R})$であり、$T_n \to T$（$\mathcal{D}'(\mathbb{R})$）ならばすべての$k \ge 1$で$T_n^{(k)} \to T^{(k)}$（$\mathcal{D}'(\mathbb{R})$）が成り立つ。
 > 2. **$H' = \delta_0$と区分的$C^1$関数のジャンプ公式**
->    ヘヴィサイド関数に対して$T_H' = \delta_0$が成り立つ。より一般に、$\mathbb{R}$上の離散点集合（任意の有界区間と有限個しか交わらない点集合）$A = \{a_j\}_{j \in J}$を除いて$C^1$級であり、各例外点$a_j \in A$（跳び点だけでなく微分不可能な折れ目も含む）で有限な左右極限$f(a_j\pm)$と導関数の左右極限$f'(a_j\pm)$が存在する関数$f$を考える。通常の導関数$f'$を各$a_j \in A$で任意の有限値（たとえば$0$）で補完して$f' \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$と定めると（補完値の選び方は$T_{f'}$に影響しない）、跳び量$\Delta f(a_j) := f(a_j+) - f(a_j-)$を用いて
+>    ヘビサイド関数に対して$T_H' = \delta_0$が成り立つ。より一般に、$\mathbb{R}$上の離散点集合（任意の有界区間と有限個しか交わらない点集合）$A = \{a_j\}_{j \in J}$を除いて$C^1$級であり、各例外点$a_j \in A$（跳び点だけでなく微分不可能な折れ目も含む）で有限な左右極限$f(a_j\pm)$と導関数の左右極限$f'(a_j\pm)$が存在する関数$f$を考える。通常の導関数$f'$を各$a_j \in A$で任意の有限値（たとえば$0$）で補完して$f' \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$と定めると（補完値の選び方は$T_{f'}$に影響しない）、跳び量$\Delta f(a_j) := f(a_j+) - f(a_j-)$を用いて
 >
 >    $$
 >    T_f' = T_{f'} + \sum_{j \in J} \Delta f(a_j)\,\delta_{a_j}
@@ -107,7 +107,8 @@ $$
 &= -\int_{-\infty}^{\infty} H(x)\varphi'(x)\,dx \\
 &= -\int_0^R \varphi'(x)\,dx \\
 &= -\bigl(\varphi(R) - \varphi(0)\bigr) \\
-&= \varphi(0) = \langle \delta_0, \varphi\rangle
+&= \varphi(0) \\
+&= \langle \delta_0, \varphi\rangle
 \end{aligned}
 $$
 
@@ -117,8 +118,10 @@ $$
 \begin{aligned}
 \langle T_f', \varphi\rangle
 &= -\sum_{r = 1}^{M} \int_{b_{r - 1}}^{b_r} f(x)\varphi'(x)\,dx \\
-&= \sum_{r = 1}^{M} \Bigl(f(b_{r-1}+)\varphi(b_{r-1}) - f(b_r-)\varphi(b_r) + \int_{b_{r - 1}}^{b_r} f'(x)\varphi(x)\,dx\Bigr) \\
-&= \int_{-R}^{R} f'(x)\varphi(x)\,dx + \sum_{r = 1}^{M - 1} \bigl(f(b_r+) - f(b_r-)\bigr)\varphi(b_r) \\
+&= \sum_{r = 1}^{M} \bigl(f(b_{r-1}+)\varphi(b_{r-1}) - f(b_r-)\varphi(b_r)\bigr) \\
+&\quad + \sum_{r = 1}^{M} \int_{b_{r - 1}}^{b_r} f'(x)\varphi(x)\,dx \\
+&= \int_{-R}^{R} f'(x)\varphi(x)\,dx \\
+&\quad + \sum_{r = 1}^{M - 1} \bigl(f(b_r+) - f(b_r-)\bigr)\varphi(b_r) \\
 &= \langle T_{f'}, \varphi\rangle + \sum_{j \in J} \Delta f(a_j)\,\langle \delta_{a_j}, \varphi\rangle
 \end{aligned}
 $$
@@ -133,8 +136,8 @@ $$
 \begin{aligned}
 \bigl\lvert \langle T_{\rho_\varepsilon}, \varphi\rangle - \langle \delta_0, \varphi\rangle\bigr\rvert
 &= \left\lvert \int_{-\varepsilon}^{\varepsilon} \bigl(\varphi(x) - \varphi(0)\bigr)\rho_\varepsilon(x)\,dx\right\rvert \\
-&\le \eta \int_{-\varepsilon}^{\varepsilon} \rho_\varepsilon(x)\,dx
-= \eta
+&\le \eta \int_{-\varepsilon}^{\varepsilon} \rho_\varepsilon(x)\,dx \\
+&= \eta
 \end{aligned}
 $$
 
@@ -185,14 +188,16 @@ $\mathcal{D}'(\mathbb{R})$は非常に広い空間だが、フーリエ変換は
 >
 >    と定める。さらにすべての整数点に重み$1$のデルタ関数を並べた**ディラックの櫛**（Dirac comb）を$\Delta_{\mathbb{Z}} := \sum_{n \in \mathbb{Z}} \delta_n$（すなわち$\langle \Delta_{\mathbb{Z}}, \varphi\rangle := \sum_{n \in \mathbb{Z}} \varphi(n)$）で定義する。
 
-定義 21.2で述べた2つの基礎事実——重み付き半ノルム$p_{m, k}$の同値性と制限写像$\mathcal{S}'(\mathbb{R}) \hookrightarrow \mathcal{D}'(\mathbb{R})$の単射性——をここで確かめておこう。
+定義 21.2で述べた2つの基礎事実（重み付き半ノルム$p_{m, k}$の同値性と制限写像$\mathcal{S}'(\mathbb{R}) \hookrightarrow \mathcal{D}'(\mathbb{R})$の単射性）をここで確かめておこう。
 
 まず任意の$m, k \in \mathbb{Z}_{\ge 0}$と$\varphi \in \mathcal{S}(\mathbb{R})$に対して、$\lvert x\rvert^m \le (1 + \lvert x\rvert)^m$より$\|\varphi\|_{m, k} \le p_{m, k}(\varphi)$である。逆に二項定理$(1 + \lvert x\rvert)^m = \sum_{r = 0}^{m}\binom{m}{r}\lvert x\rvert^r$を適用すれば
 
 $$
+\begin{aligned}
 p_{m, k}(\varphi)
-= \sup_{x \in \mathbb{R}}\sum_{r = 0}^{m}\binom{m}{r}\bigl\lvert x^r\varphi^{(k)}(x)\bigr\rvert
-\le \sum_{r = 0}^{m}\binom{m}{r}\|\varphi\|_{r, k}
+&= \sup_{x \in \mathbb{R}}\sum_{r = 0}^{m}\binom{m}{r}\bigl\lvert x^r\varphi^{(k)}(x)\bigr\rvert \\
+&\le \sum_{r = 0}^{m}\binom{m}{r}\|\varphi\|_{r, k}
+\end{aligned}
 $$
 
 が成り立つ。ゆえに「すべての$m, k \in \mathbb{Z}_{\ge 0}$で$\|\varphi_j - \varphi\|_{m, k} \to 0$」と「すべての$m, k \in \mathbb{Z}_{\ge 0}$で$p_{m, k}(\varphi_j - \varphi) \to 0$」は完全に同値であり、以後の評価では扱いやすい$p_{m, k}$を自由に使える。
@@ -209,9 +214,11 @@ $$
 を構成する。$\chi \in \mathcal{D}(\mathbb{R})$は$0 \le \chi \le 1$、$\operatorname{supp}(\chi) \subset [-2, 2]$、$[-1, 1]$上で$\chi \equiv 1$を満たすため、$\chi_R \in \mathcal{D}(\mathbb{R})$は$[-R, R]$上で$1$、$\lvert x\rvert \ge 2R$で$0$であり、各$j \in \mathbb{Z}_{\ge 0}$に対し定数$M_j := \sup_{y \in \mathbb{R}}\lvert\chi^{(j)}(y)\rvert < \infty$を用いて$\lvert\chi_R^{(j)}(x)\rvert = R^{-j}\lvert\chi^{(j)}(x/R)\rvert \le M_j R^{-j}$が成り立つ。いま任意の$\varphi \in \mathcal{S}(\mathbb{R})$に対して$\varphi_R := \chi_R\varphi \in \mathcal{D}(\mathbb{R})$および$\psi_R := \varphi - \varphi_R = (1 - \chi_R)\varphi$とおく。$\lvert x\rvert \le R$上では$\psi_R$が恒等的に$0$ゆえ$\psi_R^{(k)}(x) = 0$であり、$\lvert x\rvert \ge R$上ではライプニッツ則より
 
 $$
+\begin{aligned}
 \psi_R^{(k)}(x)
-= \bigl(1 - \chi_R(x)\bigr)\varphi^{(k)}(x)
-- \sum_{j = 1}^{k}\binom{k}{j}\chi_R^{(j)}(x)\,\varphi^{(k - j)}(x)
+&= \bigl(1 - \chi_R(x)\bigr)\varphi^{(k)}(x) \\
+&\quad - \sum_{j = 1}^{k}\binom{k}{j}\chi_R^{(j)}(x)\,\varphi^{(k - j)}(x)
+\end{aligned}
 $$
 
 となる。$\lvert x\rvert \ge R \ge 1$では$\lvert 1 - \chi_R(x)\rvert \le 1 \le \frac{\lvert x\rvert}{R}$かつ$R^{-j} \le R^{-1}$（$j \ge 1$）が成り立つため、次数が$1$高い半ノルム$\|\varphi\|_{m + 1, k}$を用いて
@@ -219,8 +226,8 @@ $$
 $$
 \begin{aligned}
 \bigl\lvert x^m\psi_R^{(k)}(x)\bigr\rvert
-&\le \frac{1}{R}\bigl\lvert x^{m + 1}\varphi^{(k)}(x)\bigr\rvert
-+ \sum_{j = 1}^{k}\binom{k}{j}\frac{M_j}{R^j}\bigl\lvert x^m\varphi^{(k - j)}(x)\bigr\rvert \\
+&\le \frac{1}{R}\bigl\lvert x^{m + 1}\varphi^{(k)}(x)\bigr\rvert \\
+&\quad + \sum_{j = 1}^{k}\binom{k}{j}\frac{M_j}{R^j}\bigl\lvert x^m\varphi^{(k - j)}(x)\bigr\rvert \\
 &\le \frac{1}{R}\left(\|\varphi\|_{m + 1, k} + \sum_{j = 1}^{k}\binom{k}{j}M_j\|\varphi\|_{m, k - j}\right)
 \end{aligned}
 $$
@@ -256,8 +263,8 @@ $$
 \begin{aligned}
 \langle \mathcal{F}^{-1}\widehat{T}, \varphi\rangle
 &= \langle \widehat{T}, \mathcal{F}^{-1}\varphi\rangle \\
-&= \langle T, \mathcal{F}\mathcal{F}^{-1}\varphi\rangle
-= \langle T, \varphi\rangle
+&= \langle T, \mathcal{F}\mathcal{F}^{-1}\varphi\rangle \\
+&= \langle T, \varphi\rangle
 \end{aligned}
 $$
 
@@ -269,8 +276,8 @@ $$
 &= \langle T', \widehat{\varphi}\rangle \\
 &= -\langle T, (\widehat{\varphi})'\rangle \\
 &= \langle T, \mathcal{F}(2\pi i y\,\varphi)\rangle \\
-&= \langle \widehat{T}, 2\pi i y\,\varphi\rangle
-= \langle 2\pi i y\,\widehat{T}, \varphi\rangle
+&= \langle \widehat{T}, 2\pi i y\,\varphi\rangle \\
+&= \langle 2\pi i y\,\widehat{T}, \varphi\rangle
 \end{aligned}
 $$
 
@@ -287,18 +294,22 @@ $$
 とおく。$\operatorname{supp}(\varphi_j) = [j - 1, j + 1]$上では$\lvert u\rvert \le j + 1$ゆえ、任意の$m, k \in \mathbb{Z}_{\ge 0}$に対し
 
 $$
+\begin{aligned}
 \|\varphi_j\|_{m, k}
-\le (j + 1)^m e^{-j}\sup_{v \in [-1, 1]}\bigl\lvert\rho^{(k)}(v)\bigr\rvert
-\xrightarrow{j \to \infty} 0
+&\le (j + 1)^m e^{-j}\sup_{v \in [-1, 1]}\bigl\lvert\rho^{(k)}(v)\bigr\rvert \\
+&\xrightarrow{j \to \infty} 0
+\end{aligned}
 $$
 
 となり、列$(\varphi_j)_{j \ge 2}$は$\mathcal{S}(\mathbb{R})$において$0$に収束する。他方、$u \in [j - 1, j + 1]$（$j \ge 2$）では$e^u \ge e^{j - 1} \ge e > 2$ゆえ、<!--ref:prime-map#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-chebyshev-and-prime-error.md#thm-2-2)<!--/ref-->の下界$\psi(x) \ge \frac{\log 2}{4}x$により$\psi(e^u) \ge \frac{\log 2}{4}e^u \ge \frac{\log 2}{4}e^{j - 1}$が成り立つ。したがってすべての$j \ge 2$に対し
 
 $$
+\begin{aligned}
 \langle T_{\psi(e^u)}, \varphi_j\rangle
-= \int_{j - 1}^{j + 1} \psi(e^u)\,e^{-j}\rho(u - j)\,du
-\ge \frac{\log 2}{4e}\int_{-1}^{1}\rho(v)\,dv
-= \frac{\log 2}{4e} > 0
+&= \int_{j - 1}^{j + 1} \psi(e^u)\,e^{-j}\rho(u - j)\,du \\
+&\ge \frac{\log 2}{4e}\int_{-1}^{1}\rho(v)\,dv \\
+&= \frac{\log 2}{4e} > 0
+\end{aligned}
 $$
 
 となる。もし$T_{\psi(e^u)}$が$\mathcal{S}'(\mathbb{R})$に属するならば$\varphi_j \xrightarrow{\mathcal{S}} 0$より$\langle T_{\psi(e^u)}, \varphi_j\rangle \to 0$でなければならず矛盾である。ゆえに対数座標では$T_{\psi(e^u)} \notin \mathcal{S}'(\mathbb{R})$であり、次節のようにコンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や、指数増大を抑え込む強い減衰を持つ試験関数（たとえばガウス型試験関数）を用いる必要がある。
@@ -310,8 +321,8 @@ $$
 \langle \widehat{\Delta_{\mathbb{Z}}}, \varphi\rangle
 &= \langle \Delta_{\mathbb{Z}}, \widehat{\varphi}\rangle \\
 &= \sum_{n \in \mathbb{Z}} \widehat{\varphi}(n) \\
-&= \sum_{n \in \mathbb{Z}} \varphi(n)
-= \langle \Delta_{\mathbb{Z}}, \varphi\rangle
+&= \sum_{n \in \mathbb{Z}} \varphi(n) \\
+&= \langle \Delta_{\mathbb{Z}}, \varphi\rangle
 \end{aligned}
 $$
 
@@ -333,7 +344,7 @@ $$
 コンパクト台滑らか窓の$\widetilde{w}(\sigma + it) \ll (1 + \lvert t\rvert)^{-N}$急減衰と平滑化ペロン表示。
 :::
 
-いよいよ、素数冪の和とゼータ零点のスペクトル和を結ぶ最初の決定版定理——**ヴェイユ型平滑化明示公式**——を証明する。核心は<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->の絶対収束表示
+いよいよ、素数冪の和とゼータ零点のスペクトル和を結ぶ最初の決定版定理である**ヴェイユ型平滑化明示公式**を証明する。核心は<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->の絶対収束表示
 
 $$
 \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
@@ -383,17 +394,21 @@ $$
 - 零点和を$\lvert T_m - \gamma\rvert \le 1$と$\lvert T_m - \gamma\rvert > 1$に分ける。<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)よりすべての非自明零点は$0 \le \beta \le 1$を満たすから、$\lvert s_0 - \rho\rvert \ge 2 - \beta \ge 1$である。近傍$\lvert T_m - \gamma\rvert \le 1$（すなわち$[T_m - 1, T_m] \cup [T_m, T_m + 1]$、ただし$T_m - 1 > 2$）内の零点は多くとも$2A\log(T_m + 2)$個しかなく、各々で$\lvert s - \rho\rvert \ge \lvert T_m - \gamma\rvert \ge \frac{c_0}{\log m} \gg (\log T_m)^{-1}$かつ$\lvert s_0 - \rho\rvert \ge 1$ゆえ、その寄与の和は$O\bigl((\log T_m)^2\bigr)$である。一方、遠方$\lvert T_m - \gamma\rvert > 1$では$\lvert s - s_0\rvert = 2 - \sigma \le 3$より
 
 $$
+\begin{aligned}
 \left\lvert\frac{1}{s - \rho} - \frac{1}{s_0 - \rho}\right\rvert
-= \frac{\lvert s - s_0\rvert}{\lvert s - \rho\rvert\,\lvert s_0 - \rho\rvert}
-\le \frac{3}{(T_m - \gamma)^2}.
+&= \frac{\lvert s - s_0\rvert}{\lvert s - \rho\rvert\,\lvert s_0 - \rho\rvert} \\
+&\le \frac{3}{(T_m - \gamma)^2}.
+\end{aligned}
 $$
 
 ここで任意の実数$u \in \mathbb{R}$に対する単位区間$[u, u + 1]$内の重複度込み零点個数を一括で抑えておこう：$u \ge 2$では<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (3)より高々$A\log(\lvert u\rvert + 2)$個、$u \le -3$では$-(u + 1) \ge 2$ゆえ共役対称性$\rho \leftrightarrow \bar{\rho}$（<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (3)）により$[-(u + 1), -u]$へ折り返して高々$A\log(\lvert u\rvert + 2)$個、また低い範囲$-3 < u < 2$では$[u, u + 1] \subset [-3, 3]$であり、有界閉領域$[0, 1] \times [-3, 3]$内の$\xi$の零点総数は有限個（$N_0 < \infty$）ゆえ高々$\frac{N_0}{\log 2}\log(\lvert u\rvert + 2)$個である。よって絶対定数$A' := \max\bigl(A, \frac{N_0}{\log 2}\bigr)$をとれば、すべての$u \in \mathbb{R}$に対して$[u, u + 1]$内の零点個数は高々$A'\log(\lvert u\rvert + 2)$個である。各$k \in \mathbb{N}$に対し$k \le \lvert T_m - \gamma\rvert < k + 1$は2つの単位区間$[T_m + k, T_m + k + 1]$と$[T_m - k - 1, T_m - k]$に覆われるから、その中の零点個数は高々$2A'\log(T_m + k + 3) \ll \log T_m + \log(k + 1)$であり、
 
 $$
+\begin{aligned}
 \sum_{\lvert T_m - \gamma\rvert > 1} \frac{3}{(T_m - \gamma)^2}
-\ll \sum_{k = 1}^{\infty} \frac{\log T_m + \log(k + 1)}{k^2}
-\ll \log T_m.
+&\ll \sum_{k = 1}^{\infty} \frac{\log T_m + \log(k + 1)}{k^2} \\
+&\ll \log T_m.
+\end{aligned}
 $$
 
 すべて合算すれば$\lvert\zeta'(s)/\zeta(s)\rvert \le C_1(\log T_m)^2$が得られる。
@@ -401,8 +416,11 @@ $$
 **(2)** <!--ref:functional-equation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref-->の関数等式$\zeta(s) = 2^s \pi^{s - 1}\sin(\frac{\pi s}{2})\Gamma(1 - s)\zeta(1 - s)$を正則・非零な共通領域上で対数微分（<!--ref:complex-powers#thm-5-1|第{n}章 定理 {n}.1-->[第5章 定理 5.1](./ch05-holomorphic-and-complex-powers.md#thm-5-1)<!--/ref-->または一様収束級数と恒等式）すると、
 
 $$
+\begin{aligned}
 \frac{\zeta'(s)}{\zeta(s)}
-= \log(2\pi) + \frac{\pi}{2}\cot\!\left(\frac{\pi s}{2}\right) - \frac{\Gamma'(1 - s)}{\Gamma(1 - s)} - \frac{\zeta'(1 - s)}{\zeta(1 - s)}
+&= \log(2\pi) + \frac{\pi}{2}\cot\!\left(\frac{\pi s}{2}\right) \\
+&\quad - \frac{\Gamma'(1 - s)}{\Gamma(1 - s)} - \frac{\zeta'(1 - s)}{\zeta(1 - s)}
+\end{aligned}
 $$
 
 が成り立つ。$\operatorname{Re}(s) \le -1$では$\operatorname{Re}(1 - s) \ge 2$であるから、第4項は$\lvert\zeta'(1 - s)/\zeta(1 - s)\rvert \le -\frac{\zeta'(2)}{\zeta(2)} = O(1)$、第3項も$\lvert\arg(1 - s)\rvert < \frac{\pi}{2}$ゆえ<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)より$O(\log(\lvert s\rvert + 2))$となる。
@@ -417,18 +435,24 @@ $$
 >    任意の滑らかな窓関数$w \in C_c^\infty((0, \infty))$（台$\operatorname{supp}(w) \subset [a, b] \subset (0, \infty)$）と任意の実数$x > 0$に対して、非自明零点の和$\sum_\rho \widetilde{w}(\rho) x^\rho$は絶対収束し、まず無条件に
 >
 >    $$
+>    \begin{aligned}
 >    \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
->    = \widetilde{w}(1)\,x - \sum_{\rho} \widetilde{w}(\rho)\,x^\rho + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,x^s\,ds
+>    &= \widetilde{w}(1)\,x - \sum_{\rho} \widetilde{w}(\rho)\,x^\rho \\
+>    &\quad + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,x^s\,ds
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。さらに十分条件$ax > 1$（すなわち台の下端が$x^{-1}$を超えるスケール）のもとでは、自明零点の和$\sum_{k=1}^\infty \widetilde{w}(-2k) x^{-2k}$も絶対収束して完全な展開式
 >
 >    $$
+>    \begin{aligned}
 >    \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
->    = \widetilde{w}(1)\,x - \sum_{\rho} \widetilde{w}(\rho)\,x^\rho - \sum_{k = 1}^{\infty} \widetilde{w}(-2k)\,x^{-2k}
+>    &= \widetilde{w}(1)\,x - \sum_{\rho} \widetilde{w}(\rho)\,x^\rho \\
+>    &\quad - \sum_{k = 1}^{\infty} \widetilde{w}(-2k)\,x^{-2k}
+>    \end{aligned}
 >    $$
 >
->    が得られる（$\zeta(0) = -\frac{1}{2} \ne 0$かつ$\widetilde{w}(s)$は整関数であるため被積分関数は$s = 0$で正則であり、$s = 0$の留数は現れない。これは積分核に$\frac{1}{s}$の極を持つ<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の打ち切り明示公式などで$-\frac{\zeta'(0)}{\zeta(0)} = -\log(2\pi)$が現れる場合と明確に区別される）。
+>    が得られる（$\zeta(0) = -\frac{1}{2} \ne 0$かつ$\widetilde{w}(s)$は整関数であるため被積分関数は$s = 0$で正則であり、$s = 0$の留数は現れない。これは積分核に$\frac{1}{s}$の極を持つ<!--ref:perron-distributions#thm-22-3|第{n}章 定理 {n}.3-->[第22章 定理 22.3](./ch22-perron-formula-and-horizontal-contours.md#thm-22-3)<!--/ref-->の打ち切り明示公式やその極限である<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式などで$-\frac{\zeta'(0)}{\zeta(0)} = -\log(2\pi)$が現れる場合と明確に区別される）。
 > 2. **対称フーリエ形（ヴェイユの明示公式）**
 >    任意の試験関数$h \in \mathcal{D}(\mathbb{R}) = C_c^\infty(\mathbb{R})$に対し、すべての$s \in \mathbb{C}$でその双対変換（対数メリン変換）を
 >
@@ -457,7 +481,7 @@ $$
 
 $\operatorname{supp}(w) \subset [a, b] \subset (0, \infty)$とおき、まず非自明零点和の収束性を確かめる。<!--ref:mellin#thm-20-3|第{n}章 定理 {n}.3-->[第20章 定理 20.3](./ch20-mellin-transform-and-smoothing.md#thm-20-3)<!--/ref--> (1)（$N = 3$）より閉帯領域$-\frac{1}{2} \le \operatorname{Re}(s) \le \frac{3}{2}$内で$\lvert\widetilde{w}(\sigma + it)\rvert \le C_{w, 3}(1 + \lvert t\rvert)^{-3}$であり、<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)よりすべての非自明零点$\rho = \beta + i\gamma$は$0 \le \beta \le 1$を満たすため、$\sum_\rho \lvert\widetilde{w}(\rho)x^\rho\rvert \le \max(1, x) \sum_\rho \lvert\widetilde{w}(\rho)\rvert \ll_w \max(1, x) \sum_\rho (1 + \lvert\gamma\rvert)^{-3} < \infty$（<!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref--> (1)による）。
 
-他方、$s = -2k$での値には変数変換$v = xu$（$u = v/x,\ du = dv/x$）を施した表示$\widetilde{w}(s)x^s = \int_{ax}^{bx} w(v/x) v^{s-1}\,dv$が有効となる<!--mn:mn-21-3-->。もし$ax > 1$ならば、区間$[ax, bx]$上で$v \ge ax > 1$ゆえ$\lvert\widetilde{w}(-2k) x^{-2k}\rvert \le (ax)^{-2k}\int_a^b \frac{\lvert w(u)\rvert}{u}\,du$と幾何級数的に減衰し、$\sum_{k=1}^\infty \lvert\widetilde{w}(-2k) x^{-2k}\rvert < \infty$が保証される（なお$ax > 1$はあくまで十分条件である。実際$ax = 1$でも後述の2回の部分積分から$\lvert\widetilde{w}(-2k) x^{-2k}\rvert \ll_w k^{-2}$となって自明零点級数は絶対収束し、$ax < 1$でも$w$の実際の台次第では収束し得るため、$ax \le 1$だからといって発散するとは限らない。ただし一般の$x > 0$に対して簡明かつ無条件に成立させるには、左端を$\operatorname{Re}(s) = -\frac{1}{2}$に留めるのが自然である）。
+他方、$s = -2k$での値には変数変換$v = xu$（$u = v/x,\ du = dv/x$）を施した表示$\widetilde{w}(s)x^s = \int_{ax}^{bx} w(v/x) v^{s-1}\,dv$が有効となる<!--mn:mn-21-3-->。もし$ax > 1$ならば、区間$[ax, bx]$上で$v \ge ax > 1$ゆえ$\lvert\widetilde{w}(-2k) x^{-2k}\rvert \le (ax)^{-2k}\int_a^b \frac{\lvert w(u)\rvert}{u}\,du$と幾何級数的に減衰し、$\sum_{k=1}^\infty \lvert\widetilde{w}(-2k) x^{-2k}\rvert < \infty$が保証される（なお$ax > 1$はあくまで十分条件である。実際、後述の2回の部分積分の評価は$ax = 1$でもそのまま成り立ち、$\lvert\widetilde{w}(-2k) x^{-2k}\rvert \ll_w k^{-2}$となって自明零点級数は絶対収束する。また$ax < 1$でも$w$の実際の台次第では収束し得るため、$ax \le 1$だからといって発散するとは限らない。ただし一般の$x > 0$に対して簡明かつ無条件に成立させるには、左端を$\operatorname{Re}(s) = -\frac{1}{2}$に留めるのが自然である）。
 
 ::: margin mn-21-3 | 台の下端と自明零点和の収束域 | 変数変換$v = xu$（$u = v/x,\ du = dv/x$）を施した表示
 $\widetilde{w}(-2k)x^{-2k} = \int_{ax}^{bx} w(v/x)v^{-2k - 1}\,dv$であるため、台$[ax, bx]$が$1$より真に右（$ax > 1$）にあれば$v^{-2k}$は$(ax)^{-2k}$として幾何級数的に$0$へ潰れます。なお$ax = 1$でも部分積分2回で$O(k^{-2})$となり自明零点級数は収束し、$ax < 1$でも$w$の実際の台の取り方に依存するため一概に発散とは言えません。一方、積分路を$\operatorname{Re}(s) = -\frac{1}{2}$で折り返す(2)の形は、台の条件を一切置かずあらゆる$h \in \mathcal{D}(\mathbb{R})$に対して無条件に成り立ちます。
@@ -477,8 +501,11 @@ $$
 上下の水平辺$I_m^\pm := \frac{1}{2\pi i}\int_{-1/2 \pm iT_m}^{3/2 \pm iT_m} F(s)\,ds$を評価する。<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref--> (1)と<!--ref:mellin#thm-20-3|第{n}章 定理 {n}.3-->[第20章 定理 20.3](./ch20-mellin-transform-and-smoothing.md#thm-20-3)<!--/ref--> (1)（$N = 2$）より、水平辺長$2$上で$\lvert F(\sigma \pm iT_m)\rvert \ll_w \max(x^{-1/2}, x^{3/2}) (\log T_m)^2 (1 + T_m)^{-2} \xrightarrow{m \to \infty} 0$。また右垂直辺$\sigma = \frac{3}{2}$上では$\lvert\zeta'(\frac{3}{2}+it)/\zeta(\frac{3}{2}+it)\rvert = O(1)$、左垂直辺$s = -\frac{1}{2} + it$（$t \in \mathbb{R}$）上でも<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref--> (2)の証明で導いた関数等式の対数微分を用いると、$\operatorname{Re}(1 - s) = \frac{3}{2}$より$\lvert\zeta'(1 - s)/\zeta(1 - s)\rvert \le -\frac{\zeta'(3/2)}{\zeta(3/2)} = O(1)$、<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)より$\lvert\Gamma'(1 - s)/\Gamma(1 - s)\rvert \ll \log(\lvert t\rvert + 2)$、さらに$e^{i\pi s} = e^{-i\pi/2}e^{-\pi t} = -i e^{-\pi t}$より$\bigl\lvert\cot\bigl(\frac{\pi s}{2}\bigr)\bigr\rvert = \bigl\lvert\frac{1 - ie^{-\pi t}}{-1 - ie^{-\pi t}}\bigr\rvert = 1$と一様有界であるため、すべての$t \in \mathbb{R}$で$\bigl\lvert\zeta'(-\frac{1}{2} + it)/\zeta(-\frac{1}{2} + it)\bigr\rvert \ll \log(\lvert t\rvert + 2)$が成り立つ。これと$\lvert\widetilde{w}(\sigma + it)\rvert \ll_w (1 + \lvert t\rvert)^{-3}$により両垂直辺上の$F$は絶対可積分であり、$m \to \infty$でそれぞれの全無限垂線積分へ収束する。したがってすべての$x > 0$で
 
 $$
+\begin{aligned}
 \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
-= \widetilde{w}(1)x - \sum_{\rho} \widetilde{w}(\rho)x^\rho + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)x^s\,ds
+&= \widetilde{w}(1)x - \sum_{\rho} \widetilde{w}(\rho)x^\rho \\
+&\quad + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)x^s\,ds
+\end{aligned}
 $$
 
 が成立する。
@@ -496,9 +523,11 @@ $$
 が得られる（ただし$C_w := 4\int_a^b \lvert(\theta_u^2 w)(u)\rvert u^{-1}\,du$）。いま$K \in \mathbb{N}$を固定し、右辺$-\frac{1}{2}$、左辺$-(2K + 1)$、上下$\pm iT_m$からなる長方形の正向き境界に留数定理を適用する。水平辺$[-(2K + 1), -\frac{1}{2}] \pm iT_m$は$[-(2K + 1), -1] \pm iT_m$と$[-1, -\frac{1}{2}] \pm iT_m$に分けて評価する：前者では<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref--> (2)より$\lvert\zeta'(s)/\zeta(s)\rvert \le C_2\log(2K + T_m + 3)$、後者では<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref--> (1)より$\lvert\zeta'(s)/\zeta(s)\rvert \le C_1(\log T_m)^2$が成り立ち、さらに$(ax)^\sigma \le (ax)^{-1/2}$と$(1 + T_m^2)^{-1}$ゆえ、固定した$K$に対し水平辺積分はいずれも$m \to \infty$で$0$に消える。一方、$\zeta(0) = -\frac{1}{2} \ne 0$かつ$\widetilde{w}(s)$は整関数ゆえ$F(s)$は$s = 0$で正則であり、長方形内部$-(2K + 1) < \operatorname{Re}(s) < -\frac{1}{2}$に新たに拾われる極の候補は自明零点$s = -2k$（$1 \le k \le K$、留数$-\widetilde{w}(-2k)x^{-2k}$、ただし$\widetilde{w}(-2k) = 0$なら相殺されて$0$）のみである。したがってまず$K$を固定して$m \to \infty$をとると、
 
 $$
+\begin{aligned}
 \frac{1}{2\pi i}\int_{(-1/2)} F(s)\,ds
-= -\sum_{k = 1}^{K} \widetilde{w}(-2k)\,x^{-2k}
-+ \frac{1}{2\pi i}\int_{(-(2K + 1))} F(s)\,ds
+&= -\sum_{k = 1}^{K} \widetilde{w}(-2k)\,x^{-2k} \\
+&\quad + \frac{1}{2\pi i}\int_{(-(2K + 1))} F(s)\,ds
+\end{aligned}
 $$
 
 を得る。最後に$K \to \infty$をとる。垂直線$s = -(2K + 1) + it$上では$\lvert s\rvert + 2 \le (2K + 3)(1 + \lvert t\rvert)$より$\log(\lvert s\rvert + 2) \le \log(2K + 3) + \log(1 + \lvert t\rvert)$ゆえ、<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref--> (2)より左垂直辺の積分は
@@ -525,8 +554,11 @@ $$
 となる。$x = 1$で(1)の途中まで（$\operatorname{Re}(s) = -\frac{1}{2}$へ移す等式）を$w_+$へ適用すると、
 
 $$
+\begin{aligned}
 \sum_{n = 2}^{\infty} \frac{\Lambda(n)}{\sqrt{n}}\,h(\log n)
-= \Phi(1) - \sum_{\rho} \Phi(\rho) + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\Phi(s)\,ds.
+&= \Phi(1) - \sum_{\rho} \Phi(\rho) \\
+&\quad + \frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\Phi(s)\,ds.
+\end{aligned}
 $$
 
 また$w_-$には出発点（<!--ref:mellin#thm-20-3|第{n}章 定理 {n}.3-->[第20章 定理 20.3](./ch20-mellin-transform-and-smoothing.md#thm-20-3)<!--/ref--> (3)）そのものを$c = \frac{3}{2},\ x = 1$で適用すると、
@@ -539,8 +571,10 @@ $$
 ここで第1式の$\int_{(-1/2)}$において$s = 1 - w$（すなわち$w = 1 - s$）と変数変換する。$s = -\frac{1}{2} + it$のとき$w = \frac{3}{2} - it$であり、虚部$u = -t$で下から上（$u \colon -\infty \to +\infty$）へ積分し直すと向きが反転して元の向きと一致し、
 
 $$
-\frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\Phi(s)\,ds
-= \frac{1}{2\pi i}\int_{(3/2)} \left(-\frac{\zeta'(1 - w)}{\zeta(1 - w)}\right)\Phi(1 - w)\,dw
+\begin{aligned}
+&\frac{1}{2\pi i}\int_{(-1/2)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\Phi(s)\,ds \\
+&\quad = \frac{1}{2\pi i}\int_{(3/2)} \left(-\frac{\zeta'(1 - w)}{\zeta(1 - w)}\right)\Phi(1 - w)\,dw
+\end{aligned}
 $$
 
 となる！ すると2つの$\int_{(3/2)}$の被積分関数はどちらも$\Phi(1 - w)$を共通因子に持つため、素直に足し合わせることができる：
@@ -552,34 +586,37 @@ $$
 これを計算するために<!--ref:functional-equation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref-->の対称形関数等式$\xi(w) = \xi(1 - w)$（ただし$\xi(w) = \frac{1}{2}w(w - 1)\pi^{-w/2}\Gamma(\frac{w}{2})\zeta(w)$）を対数微分して足し合わせよう。$\xi'(w)/\xi(w) + \xi'(1 - w)/\xi(1 - w) = 0$であり、かつ$\frac{1}{w} + \frac{1}{w - 1} + \frac{1}{1 - w} + \frac{1}{-w} = 0$とちょうど打ち消し合うため、すべての正則点$w$で
 
 $$
+\begin{aligned}
 -\frac{\zeta'(1 - w)}{\zeta(1 - w)} - \frac{\zeta'(w)}{\zeta(w)}
-= \frac{1}{2}\frac{\Gamma'\!\left(\frac{w}{2}\right)}{\Gamma\!\left(\frac{w}{2}\right)}
-+ \frac{1}{2}\frac{\Gamma'\!\left(\frac{1 - w}{2}\right)}{\Gamma\!\left(\frac{1 - w}{2}\right)}
-- \log\pi
+&= \frac{1}{2}\frac{\Gamma'\!\left(\frac{w}{2}\right)}{\Gamma\!\left(\frac{w}{2}\right)} \\
+&\quad + \frac{1}{2}\frac{\Gamma'\!\left(\frac{1 - w}{2}\right)}{\Gamma\!\left(\frac{1 - w}{2}\right)} - \log\pi
+\end{aligned}
 $$
 
 という驚くほど簡潔な恒等式が成り立つ！
 
-最後に、この$\operatorname{Re}(w) = \frac{3}{2}$上の線積分を臨界線$\operatorname{Re}(w) = \frac{1}{2}$へ左へ移す。帯領域$\frac{1}{2} \le \operatorname{Re}(w) \le \frac{3}{2}$内にある極の候補は$\Gamma(\frac{1 - w}{2})$の$\frac{1 - w}{2} = 0 \iff w = 1$のみである！ $w \to 1$で$\frac{1}{2}\frac{\Gamma'(\frac{1 - w}{2})}{\Gamma(\frac{1 - w}{2})} = \frac{1}{w - 1} + O(1)$ゆえ、この点における留数は$+\Phi(1 - 1) = +\Phi(0)$である（$\Phi(0) = 0$なら相殺されて$0$）。さらに上下の水平辺$[\frac{1}{2}, \frac{3}{2}] \pm iT$上では<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)より$\frac{\Gamma'}{\Gamma} \ll \log T$かつ$\Phi(1 - w) \ll_h (1 + T)^{-2}$ゆえ$T \to \infty$で$0$に消える。
+最後に、この$\operatorname{Re}(w) = \frac{3}{2}$上の線積分を臨界線$\operatorname{Re}(w) = \frac{1}{2}$へ左へ移す。帯領域$\frac{1}{2} \le \operatorname{Re}(w) \le \frac{3}{2}$内にある極の候補は$\Gamma(\frac{1 - w}{2})$の$\frac{1 - w}{2} = 0 \iff w = 1$のみである！$w \to 1$で$\frac{1}{2}\frac{\Gamma'(\frac{1 - w}{2})}{\Gamma(\frac{1 - w}{2})} = \frac{1}{w - 1} + O(1)$ゆえ、この点における留数は$+\Phi(1 - 1) = +\Phi(0)$である（$\Phi(0) = 0$なら相殺されて$0$）。さらに上下の水平辺$[\frac{1}{2}, \frac{3}{2}] \pm iT$上では<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)より$\frac{\Gamma'}{\Gamma} \ll \log T$かつ$\Phi(1 - w) \ll_h (1 + T)^{-2}$ゆえ$T \to \infty$で$0$に消える。
 
 したがって$\operatorname{Re}(w) = \frac{1}{2}$上で$w = \frac{1}{2} + it$（$dw = i\,dt$）とおけば、$\Gamma(\bar{z}) = \overline{\Gamma(z)}$より$\frac{\Gamma'}{\Gamma}(\frac{1}{4} - \frac{it}{2}) = \overline{\frac{\Gamma'}{\Gamma}(\frac{1}{4} + \frac{it}{2})}$であるから、
 
 $$
-\frac{1}{2}\frac{\Gamma'\!\left(\frac{1}{4} + \frac{it}{2}\right)}{\Gamma\!\left(\frac{1}{4} + \frac{it}{2}\right)}
-+ \frac{1}{2}\frac{\Gamma'\!\left(\frac{1}{4} - \frac{it}{2}\right)}{\Gamma\!\left(\frac{1}{4} - \frac{it}{2}\right)} - \log\pi
-= \operatorname{Re}\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) - \log\pi
+\begin{aligned}
+&\frac{1}{2}\frac{\Gamma'\!\left(\frac{1}{4} + \frac{it}{2}\right)}{\Gamma\!\left(\frac{1}{4} + \frac{it}{2}\right)}
++ \frac{1}{2}\frac{\Gamma'\!\left(\frac{1}{4} - \frac{it}{2}\right)}{\Gamma\!\left(\frac{1}{4} - \frac{it}{2}\right)} - \log\pi \\
+&\quad = \operatorname{Re}\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) - \log\pi
+\end{aligned}
 $$
 
-となり、求めるヴェイユの明示公式（$\Phi(1)$、$\Phi(0)$、$-\sum_\rho \Phi(\rho)$、およびガンマ積分項）が一点の曇りもなく導かれた！ $\blacksquare$
+となり、求めるヴェイユの明示公式（$\Phi(1)$、$\Phi(0)$、$-\sum_\rho \Phi(\rho)$、およびガンマ積分項）が一点の曇りもなく導かれた！なお、このガンマ積分項の被積分関数は有界区間（頭部）では連続ゆえ有界であり、尾部（$\lvert t\rvert \to \infty$）でも$\Phi\!\left(\frac{1}{2} - it\right) \ll_h (1 + \lvert t\rvert)^{-2}$と$\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) \ll \log(\lvert t\rvert + 2)$（<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)）により積分可能であるため、右辺の積分も絶対収束する。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線：ヴェイユの正値性判定法）
-<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)はなぜ**一般化リーマン予想（GRH）と現代数論**で特別な地位を占めるのでしょうか？ 関数$g \in \mathcal{D}(\mathbb{R})$に対して畳み込み$h(u) := (g \star \widetilde{g})(u) = \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を入れると（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）、臨界線$s = \frac{1}{2} + it$上では$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$と**非負**になります！ 本章の演習では「リーマン予想$\implies$この種の試験関数$h = g \star \widetilde{g}$すべてに対して零点和$\sum_\rho \Phi(\rho)$が非負」であることを証明しますが、実はヴェイユの1952年論文では逆向きも成り立ち、この正値性がリーマン予想と同値であることが示されています（ここでは紹介にとどめます）。第V部でレヴェント・アルポゲが総定値ユニタリ群上のテータリフトのグラム行列（正定値内積）から非負性を引き出す思想も、まさにこのスペクトル双対性の延長線上にあります。
+<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)はなぜ**一般化リーマン予想（GRH）と現代数論**で特別な地位を占めるのでしょうか？ 関数$g \in \mathcal{D}(\mathbb{R})$に対して畳み込み$h(u) := (g \star \widetilde{g})(u) = \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を入れると（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）、臨界線$s = \frac{1}{2} + it$上では$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$と**非負**になります！ 本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向（「リーマン予想$\implies$この種の試験関数$h = g \star \widetilde{g}$すべてに対して零点和$\sum_\rho \Phi(\rho)$が非負」）のみを証明しますが、逆向きも含めた同値性（ヴェイユの正値性判定法）はヴェイユの1952年論文（書誌は章末コラム参照）で示されていることを紹介にとどめます。後の第V部では、本章までの平滑化と解析の道具を土台として、保型形式とテータリフトによる現代的なアプローチへと進んでいきます。
 :::
 
 <a id="fig-21-01"></a>
-::: figure fig-21-01 対話型図解 21.1：ヴェイユ型平滑化明示公式の両辺数値一致とスペクトル収束（未実装）
-1. $C_c^\infty$バンプ窓（左辺が有限素数冪和）またはガウス窓（左辺の無限素数冪和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}(h(\log n) + h(-\log n))$を十分大きい範囲で数値打切り）の中心位置$u_0 = \log x$と幅$\sigma$を操作し、右辺で上半平面の非自明零点の高さ$\gamma_1, \dots, \gamma_K$に対応する$K$対の共役零点$\frac{1}{2} \pm i\gamma_k$の和をとったとき、両辺が急速に一致する様子を確認しよう。
-2. 零点対の個数$K = 5, 20, 100$を増やしたとき、個々の$K$で誤差が必ずしも単調に減るとは限らないものの、平滑化のおかげで打ち切り残余項の上界が$1/\lvert\gamma_K\rvert^N$級（ガウス窓ではガウス減衰）で崩壊し、<!--ch:perron-distributions-->[第22章](../outline.md#ch-perron-distributions)<!--/ch-->の生の階段$\psi_0(x)$の激しいギブズ振動とは別次元の収束を見せることを体感しよう。
+::: figure fig-21-01 対話型図解 21.1：ヴェイユ型平滑化明示公式の両辺数値一致とスペクトル収束
+1. ガウス窓$h(u) = e^{-a(u - u_0)^2}$（幅パラメータ$w$に統一して$a = 1/w^2$、左辺の無限素数冪和を$n \le \lfloor e^{\lvert u_0\rvert + 6w}\rfloor$で有限打切り）またはコンパクト台$C_c^\infty$バンプ窓$h(u) = \beta((u - u_0)/w)$（左辺が有限素数冪和）の中心位置$u_0 = \log x$と窓幅$w$を動かし、右辺で上半平面の最初の$K$個の非自明零点$\frac{1}{2} + i\gamma_k$と各々の共役$\frac{1}{2} - i\gamma_k$からなる$K$対（$0 \le K \le 100$、計$2K$個）の和をとったとき、両辺の値がどのように近づくかを確認しよう。
+2. 零点対の個数$K$（プリセット$0, 5, 20, 50, 100$を含む）や窓幅$w$を変え、さらに各項の内訳棒グラフ比較や生の階段$\psi_0(x) - x$の打切り誤差との対比表示（$u_0 > 0$）を切り替えて観察しよう。有限個の零点対では打切り誤差と浮動小数点丸め誤差が残るため両辺が厳密に一致するわけではなく、誤差は個々の$K$で単調に減るとも限らない。また窓幅$w$を小さくすると周波数側の減衰が遅くなるため常に少ない$K$で高速に収束するとは言えないが、適切な幅の滑らかな窓では高周波成分が急減衰し、<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->の生の階段$\psi_0(x)$のギブズ振動と対照的な収束挙動を観察できる（数値計算は直感的確認であり、証明の代わりにはならない）。
 :::
 
 ---
@@ -590,9 +627,9 @@ $$
 超関数の微分・緩増加空間でのフーリエ変換・そしてヴェイユ型明示公式の美しい対称性を自分の手で確かめよう。各問のヒントと解答は、以下の各問リンク先の折りたたみ欄を参照せよ。
 
 1. **問題 21.1（計算・証明｜★★☆）**
-   区分的滑らかな関数$E(x) := \frac{1}{2}e^{-\lvert x\rvert}$の超関数微分を2階まで計算し、$T_E'' - T_E = -\delta_0$（修正ヘルムホルツ方程式の基本解＝グリーン関数）が$\mathcal{D}'(\mathbb{R})$で成り立つことを示せ（<!--ex:distributions-weil#exr-21-1|問題 21.1-->[問題 21.1](../exercises/ex21.md#exr-21-1)<!--/ex-->）。
+   区分的滑らかな関数$E(x) := \frac{1}{2}e^{-\lvert x\rvert}$の超関数微分を2階まで計算し、$T_E'' - T_E = -\delta_0$（すなわち$\bigl(1 - \frac{d^2}{dx^2}\bigr)T_E = \delta_0$であり、作用素$1 - \frac{d^2}{dx^2}$の基本解となること）が$\mathcal{D}'(\mathbb{R})$で成り立つこと、およびその符号関係から$u(x) := -\int_{-\infty}^\infty E(x - y)g(y)\,dy$が$u'' - u = g$を満たすことを示せ（<!--ex:distributions-weil#exr-21-1|問題 21.1-->[問題 21.1](../exercises/ex21.md#exr-21-1)<!--/ex-->）。
 2. **問題 21.2（計算｜★★☆）**
-   $\mathcal{S}'(\mathbb{R})$における超関数フーリエ変換を用いて、多項式$x^k$のフーリエ像$\widehat{T_{x^k}} = (-2\pi i)^{-k}\delta_0^{(k)}$、およびヘヴィサイド階段$T_H \in \mathcal{S}'(\mathbb{R})$に対する関係式$2\pi i y\,\widehat{T_H} = T_1$を導け（<!--ex:distributions-weil#exr-21-2|問題 21.2-->[問題 21.2](../exercises/ex21.md#exr-21-2)<!--/ex-->）。
+   $\mathcal{S}'(\mathbb{R})$における超関数フーリエ変換を用いて、多項式$x^k$のフーリエ像$\widehat{T_{x^k}} = (-2\pi i)^{-k}\delta_0^{(k)}$、およびヘビサイド階段$T_H \in \mathcal{S}'(\mathbb{R})$に対する関係式$2\pi i y\,\widehat{T_H} = T_1$を導け（<!--ex:distributions-weil#exr-21-2|問題 21.2-->[問題 21.2](../exercises/ex21.md#exr-21-2)<!--/ex-->）。
 3. **問題 21.3（証明・応用｜★★☆）**
    $a > 0$と中心シフト$u_0 \in \mathbb{R}$を固定したシフト付きガウス試験関数$h(u) := e^{-a(u - u_0)^2}$について、双対変換$\Phi(s)$が整関数であり平方完成で陽に表されること、さらに任意の帯領域で垂直方向にガウス急減衰することを用いて、$C_c^\infty(\mathbb{R})$でないこの$h$に対してもヴェイユ型明示公式（<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)）が成り立つことを証明せよ（<!--ex:distributions-weil#exr-21-3|問題 21.3-->[問題 21.3](../exercises/ex21.md#exr-21-3)<!--/ex-->）。
 4. **問題 21.4（証明｜★★★）**
@@ -602,15 +639,15 @@ $$
 
 <a id="col-21-01"></a>
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ローラン・シュワルツの超関数とアンドレ・ヴェイユの1952年論文
-#### 1. 「ディラックのデルタ関数」に厳密な市民権を与えた夜（1944–1950年）
+#### 1. 「ディラックのデルタ関数」に厳密な市民権を与えた超関数論
 
 物理学者**ポール・ディラック**（Paul Dirac）は1920年代の量子力学の計算で「原点で無限大、それ以外で$0$、全積分で$1$」という奇妙な「関数」$\delta(x)$を自由自在に使いこなしていたが、当時の数学者にとってそれは厳密には存在しない幻であった。これを**試験関数との双対の組（線形汎関数）**というただ一つの発想の転換で完全に正当化したのが、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）である。
 
-1944年末、数日間で超関数の基礎アイディアを一気に掴んだというシュワルツは、1945年に短い報文を発表し、1950–1951年に記念碑的大著『超関数の理論』（*Théorie des distributions*）を刊行、この業績によって1950年のフィールズ賞を受賞した。
+1940年代半ばに超関数の基礎構想をまとめたシュワルツは、1945年に短い報文を発表し、1950–1951年に記念碑的大著『超関数の理論』（*Théorie des distributions*）を刊行、この業績によって1950年のフィールズ賞を受賞した。
 
 #### 2. ヴェイユの1952年論文と数論の「統一場理論」
 
-シュワルツの理論が数学界に広まった直後の1952年、**アンドレ・ヴェイユ**（André Weil）は論文 *Sur les «formules explicites» de la théorie des nombres premiers* を発表した。ヴェイユは、それまでディリクレ指標やデデキント・ゼータ関数ごとに個別のペロン積分と収束の苦労を繰り返していた「明示公式」を、イデール類群の視点のもとで超関数と試験関数$h$の言葉に統一的に書き換えたのである。
+シュワルツの理論が数学界に広まった直後の1952年、**アンドレ・ヴェイユ**（André Weil）は論文 *Sur les « formules explicites » de la théorie des nombres premiers*（André Weil, Sur les « formules explicites » de la théorie des nombres premiers, Communications du Séminaire mathématique de l'Université de Lund, tome supplémentaire (1952), 252–265）を発表した。ヴェイユは、それまでディリクレ指標やデデキント・ゼータ関数ごとに個別のペロン積分と収束の苦労を繰り返していた「明示公式」を、イデール類群の視点のもとで超関数と試験関数$h$の言葉に統一的に書き換えたのである。
 
-それにより、素数冪の和（有限素点$p$）とガンマ因子$\Gamma'/\Gamma$の積分（無限素点$\infty$）がまったく対等な足し算の相棒として並び、さらに畳み込み試験関数$h = g \star \widetilde{g}$に対する超関数汎関数の正値性がリーマン予想と同値になるという視点（逆向きも含めた同値性の証明はヴェイユの1952年論文に譲り、ここではその概要の紹介にとどめる）——現代の幾何学的・保型表現論的アプローチ（<!--ch:main-inequality-->[第44章](../outline.md#ch-main-inequality)<!--/ch-->のグラム行列式の正値性にも響き合う視点）——への扉が開かれたのである（[`[IK04]`](../references/bibliography.md#bib-ik04), [`[MV06]`](../references/bibliography.md#bib-mv06) 参照）。
+それにより、素数冪の和（有限素点$p$）とガンマ因子$\Gamma'/\Gamma$の積分（無限素点$\infty$）がまったく対等な足し算の相棒として並び、さらに畳み込み試験関数$h = g \star \widetilde{g}$に対する超関数汎関数の正値性がリーマン予想と同値になるという視点（本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向のみを示し、逆向きも含めた同値性はヴェイユの1952年論文の結果として紹介にとどめる）から、後の第V部で学ぶテータリフトをはじめとする現代の解析的・保型表現論的アプローチへの扉が開かれたのである（[`[IK04]`](../references/bibliography.md#bib-ik04), [`[MV06]`](../references/bibliography.md#bib-mv06) 参照）。
 :::
