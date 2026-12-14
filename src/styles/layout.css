@@ -584,23 +584,22 @@
   margin: 0;
 }
 
-/* メイン領域：広い中央本文（最大840px）＋ 右寄せ補足カラム（300px） */
+/* メイン領域：本文と、対応する箇所に並べる右注釈 */
 .main-workspace {
   flex: 1;
   min-width: 0;
   container-type: inline-size;
   container-name: workspace;
-  padding: 40px clamp(24px, 2.8vw, 44px) 104px;
+  padding: 40px 24px 104px;
   display: flex;
   justify-content: center;
 }
 
 .tufte-grid {
   width: 100%;
-  max-width: 1260px;
+  max-width: calc(var(--prose-max-width) + var(--column-gap) + var(--margin-col-width));
   display: grid;
-  grid-template-columns: minmax(0, var(--prose-max-width)) var(--margin-col-width);
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col-width);
   column-gap: var(--column-gap);
   align-items: start;
 }
@@ -613,21 +612,21 @@
 .margin-column {
   position: relative;
   min-height: 100%;
+  overflow-wrap: anywhere;
 }
 
 .margin-item-positioned {
   position: absolute;
   left: 0;
   right: 0;
-  transition: top 0.15s ease-out;
 }
 
 .inline-margin-only {
   display: none;
 }
 
-/* ワークスペース幅が 1100px 未満はインライン表示へ */
-@container workspace (max-width: 1099px) {
+/* 左右の余白を除いたワークスペース幅が 1100px 未満ならインライン表示 */
+@container workspace (width < 1100px) {
   .tufte-grid {
     max-width: var(--prose-max-width);
     grid-template-columns: minmax(0, 1fr);
@@ -649,8 +648,8 @@
   }
 }
 
-/* レスポンシブ：900px未満（左目次をスライドイン・ドロワーへ） */
-@media (max-width: 899px) {
+/* 1880px 未満では本文幅を保つため左目次をドロワーにする */
+@media (width < 1880px) {
   .mobile-menu-btn {
     display: inline-flex;
   }
@@ -664,10 +663,11 @@
     top: var(--header-height);
     left: 0;
     bottom: 0;
-    width: min(308px, 86vw);
+    width: min(var(--toc-width), 86vw);
     height: calc(100vh - var(--header-height));
+    visibility: hidden;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
     box-shadow: var(--shadow-lg);
   }
 
@@ -676,7 +676,9 @@
   }
 
   .toc-sidebar.drawer-open {
+    visibility: visible;
     transform: translateX(0);
+    transition-delay: 0s;
   }
 
   .toc-drawer-backdrop {
@@ -686,7 +688,9 @@
     background-color: rgba(15, 23, 42, 0.45);
     z-index: 25;
   }
+}
 
+@media (width < 900px) {
   .main-workspace {
     padding: 26px 16px 76px;
   }

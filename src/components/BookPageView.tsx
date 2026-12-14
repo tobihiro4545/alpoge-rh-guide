@@ -345,7 +345,10 @@ export function BookPageView({
               key={slot.id}
               data-margin-card={slot.id}
               className="margin-item-positioned"
-              style={{ top: positions[slot.id] ?? 0 }}
+              style={{
+                top: positions[slot.id],
+                visibility: positions[slot.id] === undefined ? 'hidden' : undefined
+              }}
             >
               {slot.kind === 'prereq' ? (
                 <PrerequisitesBox

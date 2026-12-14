@@ -300,3 +300,34 @@
     width: 100%;
   }
 }
+
+/* 広幅用の候補は折り返さない実寸を測り、本文幅に収まる間だけ使う。 */
+.math-display-scroll .math-compact {
+  display: inline-block;
+  width: max-content;
+  vertical-align: top;
+}
+
+.math-display-scroll .math-compact .katex-display > .katex > .katex-html {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .math-display-row > .math-display-scroll,
+  .prereq-formula-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .math-display-scroll > .math-native,
+  .prereq-formula-wrap > .math-inline-wrap {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .math-display-scroll > .math-native .katex-display > .katex > .katex-html,
+  .prereq-formula-wrap > .math-inline-wrap .katex-html {
+    white-space: nowrap;
+  }
+}
