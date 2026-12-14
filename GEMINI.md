@@ -21,6 +21,7 @@
 - **単体追加禁止**：無断 `git push`/PR、`main`・`gh-pages`・査読用作業場所の操作、共通 UI 組込・設定変更、査読中同章への追記、別章未コミットを抱えたブランチ切替。
 
 ## 3. 単体執筆の最低限ルール
-- 専用執筆フォルダ（`git worktree list` で確認）で作業し、最新 `main` の章状態は `git show main:macros/chapters.json` 等で確認する（空の `draft` だけで次章へ飛ばさない）。
+- **作業開始前の最新プル**：直接依頼での作業開始前（質問回答・構成確認・執筆・校正等、シェル・Git 禁止である `【Codex経由】` を除く）は、`git status` 確認後に必ずリモートから最新を取得・プル（`git fetch origin --prune`／可能な場合は `main` で `git pull --ff-only origin main`、追跡中作業ブランチ再開時は `git pull --ff-only`）して最新状態に同期し、最新 `main`（`origin/main`）の `macros/chapters.json` 等を確認してから着手する。
+- 専用執筆フォルダ（`git worktree list` で確認）で作業し、同期済みの最新 `main` の章状態は `git show main:macros/chapters.json` 等で確認する（空の `draft` だけで次章へ飛ばさない）。
 - 新規原稿は `"status": "writing"` を維持し（目次に区分は出さない）、書き込み版同期は実行しない。
 - コミット本文に章・検証結果・未決や仮参照・図実装状況等の申し送りを残し、事後の完了報告に完全 SHA 等を記す。詳細は [docs/COLLABORATION.md](docs/COLLABORATION.md) と該当 `SKILL.md` を参照する。

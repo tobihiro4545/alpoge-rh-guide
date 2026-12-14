@@ -2,7 +2,7 @@
 
 本ドキュメントは、リーマン予想の証明を理解するための教科書プロジェクトにおいて、AIエージェントおよび編集者が守るべきコア方針を定める。
 
-> 作業開始前に協業手順の正本 [docs/COLLABORATION.md](docs/COLLABORATION.md)（Gemini 単体起動時は [GEMINI.md](GEMINI.md) も）を確認すること。章執筆時は [.agents/skills/rh-draft-chapter/SKILL.md](.agents/skills/rh-draft-chapter/SKILL.md)、章査読・公開時は [.agents/skills/rh-review-chapter/SKILL.md](.agents/skills/rh-review-chapter/SKILL.md) を、自動検出されなくても必ず読むこと。
+> 作業開始前に最新のリポジトリをプル（リモート同期）し、協業手順の正本 [docs/COLLABORATION.md](docs/COLLABORATION.md)（Gemini 単体起動時は [GEMINI.md](GEMINI.md) も）を確認すること。章執筆時は [.agents/skills/rh-draft-chapter/SKILL.md](.agents/skills/rh-draft-chapter/SKILL.md)、章査読・公開時は [.agents/skills/rh-review-chapter/SKILL.md](.agents/skills/rh-review-chapter/SKILL.md) を、自動検出されなくても必ず読むこと。
 
 ---
 
@@ -23,6 +23,8 @@
 
 ### 0.3 バージョン管理と外部公開・査読運用ルール
 詳細な協業・Git・引き継ぎ手順は [docs/COLLABORATION.md](docs/COLLABORATION.md)、Gemini 起動入口は [GEMINI.md](GEMINI.md)、作業別手順は冒頭の各 `SKILL.md`（自動検出されなくても該当作業時に必ず読む）を正本とする。
+
+- **作業開始前の最新プル**：ユーザー直接依頼での作業開始前（質問回答・構成確認・執筆・査読・校正等、シェル・Git 禁止である `【Codex経由】` の編集限定呼び出し時を除く）は、必ずリモートから最新リポジトリをプル（`git fetch origin --prune`／`git pull --ff-only` 等、詳細は [docs/COLLABORATION.md](docs/COLLABORATION.md) §3）して最新状態に同期してから着手する。
 
 - **役割分担**：執筆・実装・修正（本文・演習・図形・UI 等）は Gemini、査読・検証・差し戻し・Git・公開管理は Codex が担当する。数学的査読・再査読・最終合否はメインの **Astra** が行い、定型検証・表示確認は **Luna**（`gpt-6-luna`）、複雑な表示調査は **Sol**（`gpt-6.2-sol`）へ `model` 明示指定で委譲する（継承・無指定・Astra のサブエージェント利用は禁止、読み取り・検証・報告のみ）。
 - **起動モードと作業境界**：明示的な `【Codex経由】`／Codex からの編集限定依頼（内蔵ツール編集のみ・コミットしない）とユーザー直接依頼（専用執筆 worktree で対象章の先行執筆・ローカルコミットまで、共通 UI 組込・設定変更は不可）を区別する。ユーザーの「シェル禁止」「説明のみ」等で Codex 経由と誤判定せず、編集禁止・計画限定・説明のみ・校正（§0.5）等の明示制約はどのモードでも最優先する。

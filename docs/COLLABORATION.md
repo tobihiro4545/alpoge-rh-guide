@@ -42,7 +42,7 @@
 | Codex（査読・公開管理） | 査読用作業場所（専用執筆フォルダとは別） | `chapter/NN-章ID` | 最新 `main` |
 
 - **作業場所と権限不足**：`main`・`gh-pages`・査読中作業場所で Gemini 単体による編集や切替をしない。別フォルダへアクセス不可時は専用フォルダで開き直すか Codex へ確認依頼する。Git / シェル権限がない環境は割り当て済み下書きのみ編集し「未検証・未コミット」と明記する。
-- **最新ローカル `main` で確認**：現在の `draft` は古い `main` 起点のことがあるため、最新の章ステータスや `stem` は `git show main:macros/chapters.json` 等で確認し、ブランチ名だけで判断しない。
+- **作業開始前の最新プルと最新 `main` での確認**：ユーザー直接依頼での作業開始前（質問回答・構成確認・章執筆・査読・校正開始時。ただしシェル・Git 禁止である `【Codex経由】` の内蔵編集限定呼び出し時を除く）は、まず `git status` で未コミット変更の有無を確認したうえで、**必ずリモートから最新を取得・プルしてリポジトリを最新状態に同期してから着手する**。具体的には、`main` ブランチを使用できる場合は `git checkout main` のうえ `git pull --ff-only origin main`（追跡中作業ブランチを再開する場合はそのブランチでも `git pull --ff-only`）を実行し、別 worktree が `main` をチェックアウト中で切り替えられない場合は `git fetch origin --prune`（可能な場合は `git fetch origin main:main`、再開ブランチの `git pull --ff-only`）を実行する。現在の `draft` は古い `main` 起点のことがあるため、最新の章ステータスや `stem` は同期済みの最新 `main`（または `origin/main`）の `macros/chapters.json`（例：`git show main:macros/chapters.json` / `git show origin/main:macros/chapters.json`）で確認し、古いローカル状態やブランチ名だけで判断しない。
 - **空の準備済み `draft` で飛ばさない**：空の `draft`（例：`draft/03-zeta-euler` に原稿差分がない）があるだけで「次の章」を第4章に飛ばさない。既存原稿・未コミット変更・査読引き渡し/公開済み・コミット済みの対象ファイルを識別して決める。曖昧なら着工前に確認し、依頼なく自走しない。
 - **並行追記・持ち越し・順次処理**：同章の査読中は追記しない。現在編集中の別章の変更を持ち越して別ブランチへ切替えない。既存 `draft` 再開時は上書きしない。**同じ査読用 worktree で別章を作業中なら、切替・上書きせず順次扱う**。
 - **連続章と最新 `main` とのズレ**：明示された連続章は確定後に同じ執筆用 worktree 内で次の `draft/NN-章ID` を最新 `main` から作成する（1章依頼はその章で停止）。先行原稿が最新 `main` とズレた場合は Codex の統合時に確認する。
@@ -63,7 +63,7 @@
 ---
 
 ## 5. Gemini 単体による先行執筆手順
-1. **確認とブランチ準備**：§3 に従い `git worktree list`・`git status`・`git show main:macros/chapters.json`・既存 `draft/*`/`chapter/*` を確認し、`draft/NN-章ID` を作成または再開する（前章の査読完了は待たない）。
+1. **確認とブランチ準備**：§3 に従い作業開始前に必ずリモートから最新を取得・プル（`git fetch origin --prune`／可能な場合は `main` で `git pull --ff-only origin main`、再開ブランチで `git pull --ff-only`）して同期したうえで、`git worktree list`・`git status`・最新 `main`（`origin/main`）の `macros/chapters.json`・既存 `draft/*`/`chapter/*` を確認し、`draft/NN-章ID` を作成または再開する（前章の査読完了は待たない）。
 2. **根拠と未公開前章参照**：正本と既刊見本を読む。未公開の前章は確定コミット SHA で固定した版（`git show <固定SHA>:<ファイル>`）を参照して作業ツリーへ混ぜず、参照した固定 SHA・仮参照・未確定点を申し送る。
 3. **執筆・図・範囲**：`stem`（巻末補遺等は `file`/`exFile`）に従い `chapters/chNN-<stem>.md`・`exercises/exNN.md`・章専用の図仕様/補助データ（[interactive/README.md](../interactive/README.md) 参照）を揃える。未実装図は「（未実装）」と明記し、指定外本文・共通 UI 組込・設定変更は行わない。
 4. **区分維持と検証**：`"status": "writing"` のまま `node macros/sync-chapters.js --check` のみ実行し、**対象章内の誤りは修正する**一方、既刊章・`outline.md` 等への同期差分は書き込み版を実行せず申し送る。未検証・失敗を成功扱いしない。
@@ -76,8 +76,8 @@
 最初に依頼範囲を確認する。通常の「第3章をレビューして」等は査読・修正から公開確認まで進める一方、**査読結果のみ**の明示依頼では既存原稿を読み取りだけで査読・報告して停止し（差戻し修正・書換・公開区分変更・公開はしない）、**非公開で修正**を依頼された場合は修正と再査読のみ行い公開区分変更・公開はしない。
 
 ### 6.1 先行下書き（`draft/*`）の受け取りと取り込み
-1. 査読用 worktree の状態、該当 `draft/NN-章ID`・`HEAD`・対象差分、進行中 `chapter/NN-章ID`/プロセス/PR を確認する（査読用 worktree での順次処理・未着/空/未完/対象章の未確定編集・別章の執筆中変更の扱いは §3 に従う）。進行中の査読があれば再開を優先し、再執筆させない。
-2. コミット本文を `git log` / `git show` 等で読んで確定 SHA を固定し、最新 `main` から `chapter/NN-章ID` を作成して**対象章のファイル限定**で取り込む（空・未完・未確定編集の捏造や他章混入・上書きは禁止）。
+1. 査読開始前に §3 に従いリモートから最新を取得・プル（`git fetch origin --prune` および可能な場合は `main` で `git pull --ff-only origin main`）して同期したうえで、査読用 worktree の状態、該当 `draft/NN-章ID`・`HEAD`・対象差分、進行中 `chapter/NN-章ID`/プロセス/PR を確認する（査読用 worktree での順次処理・未着/空/未完/対象章の未確定編集・別章の執筆中変更の扱いは §3 に従う）。進行中の査読があれば再開を優先し、再執筆させない。
+2. コミット本文を `git log` / `git show` 等で読んで確定 SHA を固定し、プルして最新化した `main` から `chapter/NN-章ID` を作成して**対象章のファイル限定**で取り込む（空・未完・未確定編集の捏造や他章混入・上書きは禁止）。
 3. 依存する前章の確定・公開内容および最新 `main` とのズレを確認し、査読用作業場所で `node macros/sync-chapters.js` による既刊章や `outline.md` 等への必要な機械同期差分を確認して対象章の変更と区別する。
 
 ### 6.2 1章単位の直接連携フロー（公開確認まで）

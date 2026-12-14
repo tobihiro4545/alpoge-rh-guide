@@ -16,7 +16,8 @@ description: リーマン予想教科書の章の新規執筆・続き・先行�
 - **誤判定防止と共通禁止**：ユーザーからの「シェル禁止」「説明のみ」等だけで Codex 経由と誤判定せず、どのモードでも編集禁止・計画限定・説明のみ・校正（[AGENTS.md](../../../AGENTS.md) §0.5）等の明示制約を最優先する。両モード共通で `chapters.json` の `"status"` 変更・査読通過宣言・マージ・デプロイを禁止し、単体モードでは無断 `git push`・PR 作成・公開・共有 UI 組込・共通設定変更も禁止する。
 
 ## 2. 対象章の特定とブランチ準備（単体時）
-- 現在の作業ツリーが古い `main` 起点のことがあるため、最新ローカル `main` の台帳（`git show main:macros/chapters.json` 等）の順序・`id`・`stem`（補遺は `file`/`exFile`）・`status`、[outline.md](../../../outline.md)、既存ブランチ（`draft/*`, `chapter/*`）、実ファイルから対象章を特定する。
+- **作業開始前の最新プル**：着手前に必ず `git status` で作業ツリーを確認したうえで、リモートから最新を取得・プル（`git fetch origin --prune`、可能な場合は `main` で `git pull --ff-only origin main`、既存 `draft/*` 再開時はそのブランチでも `git pull --ff-only`。別 worktree が `main` を使用中で切替不可時は `git fetch origin main:main` 等）して同期する。
+- 現在の作業ツリーが古い `main` 起点のことがあるため、同期済みの最新 `main`（または `origin/main`）の台帳（`git show main:macros/chapters.json` 等）の順序・`id`・`stem`（補遺は `file`/`exFile`）・`status`、[outline.md](../../../outline.md)、既存ブランチ（`draft/*`, `chapter/*`）、実ファイルから対象章を特定する。
 - 「次の章」は公開済み・既存下書き・査読中を除いた未着手の最初の章を選ぶ。**空の準備済み `draft`（原稿差分がないもの）は未着手と扱い飛ばさない**。曖昧なら着工前に確認し、前章の査読完了待ちは不要。
 - 新規は最新 `main` 基点で `draft/NN-章ID` を作成し、同章の既存 `draft/*` があれば上書きせず再開する。**別章の未コミット変更を持ち越して別ブランチへ切り替えず**、査読引き渡し済みの同章へ並行追記しない。
 
