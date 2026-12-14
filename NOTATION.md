@@ -56,6 +56,10 @@
 | $c_n$ | 円環領域$r_1 < \lvert z - a\rvert < r_2$上のローラン展開$f(z) = \sum_{n=-\infty}^\infty c_n(z - a)^n$におけるローラン係数 | $c_n = \frac{1}{2\pi i}\int_{C(a, r)} \frac{f(w)}{(w - a)^{n+1}}\,dw$（$n \in \mathbb{Z},\ r_1 < r < r_2$）。負べきの和$\sum_{n=1}^\infty c_{-n}(z - a)^{-n}$を主要部という |
 | $\operatorname{Res}_{z=a} f(z)$ | 孤立特異点$a$における$f$の留数（$a$の周りのローラン係数$c_{-1}$） | `\operatorname{Res}`を用いる。文脈が明らかな場合は$\operatorname{Res}(f; a)$とも記す |
 | $\operatorname{Ind}(\gamma, a)$ | 区分的$C^1$級閉曲線$\gamma$の点$a \notin \gamma^*$の周りの巻き数$\frac{1}{2\pi i}\int_\gamma \frac{dz}{z - a} \in \mathbb{Z}$ | `\operatorname{Ind}`を用いる。$\gamma^*$は曲線$\gamma$の像を表し、正の向きの円周では$\operatorname{Ind}(C(a, r), a) = 1$ |
+| $\operatorname{ord}_a(f)$ | 恒等的に零でない有理型関数$f$の点$a$における位数（$m$位の零点で$+m$、$m$位の極で$-m$、非零の正則点で$0$） | `\operatorname{ord}`を用いる。恒等的に零の関数には用いない |
+| $\Delta_\gamma \arg f$ | $f$の零点・極を通らない区分的$C^1$級閉曲線$\gamma\colon [t_0, t_1] \to \mathbb{C}$に沿う連続偏角の増分$\theta(t_1) - \theta(t_0)$ | $f(\gamma(t)) = \lvert f(\gamma(t))\rvert e^{i\theta(t)}$の持ち上げによる。$\frac{1}{2\pi}\Delta_\gamma\arg f = \operatorname{Ind}(f\circ\gamma, 0) \in \mathbb{Z}$。ラプラシアン$\Delta u$や三角形$\Delta$とは添字$\gamma$と$\arg$で区別する |
+| $\prod_{n=1}^\infty a_n$ | 複素数の無限積（ある$N_0$以降の尾部部分積$\prod_{n=N_0}^N a_n$が$0$でない有限値へ収束する規約） | 関数列$\prod_{n=1}^\infty (1 + f_n(z))$の部分積は$P_N(z) := \prod_{n=1}^N (1 + f_n(z))$と記す |
+| $\cot z$ | 複素余接関数$\frac{\cos z}{\sin z}$（定義域$\mathbb{C} \setminus \pi\mathbb{Z}$） | $\pi\cot(\pi z)$は$\mathbb{C} \setminus \mathbb{Z}$上で正則、各$n \in \mathbb{Z}$に留数$1$の単純極を持つ |
 | 鍵穴の枝 | 正の実軸切断$\mathbb{C}\setminus[0, \infty)$上で偏角を$(0, 2\pi)$にとる対数枝$\ell(z) = \log\lvert z\rvert + i\arg z$（$\arg z \in (0, 2\pi)$）および複素べき$e^{s\ell(z)}$ | 主値$\operatorname{Log} z$（切断$(-\infty, 0]$、$\operatorname{Arg} z \in (-\pi, \pi)$）とは切断と偏角の範囲が異なる。$\mathbb{C}\setminus[0, \infty)$上で$\ell(z) = \operatorname{Log}(-z) + i\pi$に一致し、正の実軸上岸で$\arg z \to 0+$、下岸で$\arg z \to 2\pi-$となる |
 
 ---
@@ -254,6 +258,7 @@
 | 証明支援系 | proof assistant | |
 | カーネル | kernel | 証明検証器の中核 |
 | 公理監査 | axiom audit | |
+| リウヴィル | Liouville | 人名はジョゼフ・リウヴィル。リウヴィル関数、リウヴィルの定理。 |
 
 ---
 

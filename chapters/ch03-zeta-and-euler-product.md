@@ -739,9 +739,9 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：有限多項式からの「無限積」と「特殊値」の2本の伏線
 本節の<!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->と<!--ref:zeta-euler#cor-3-2|系 {n}.2-->[系 3.2](#cor-3-2)<!--/ref-->には、本書の後半を貫く**2本の巨大な伏線**が仕込まれています。
 
-1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:argument-products,hadamard-product,zeros-->[第9章](../outline.md#ch-argument-products)・[第12章](../outline.md#ch-hadamard-product)・[第13章](../outline.md#ch-zeros)<!--/ch-->）**
+1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:argument-products,hadamard-product,zeros-->[第9章](./ch09-argument-principle-and-infinite-products.md)・[第12章](../outline.md#ch-hadamard-product)・[第13章](../outline.md#ch-zeros)<!--/ch-->）**
 
-   <!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:argument-products-->[第9章](../outline.md#ch-argument-products)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第12章](../outline.md#ch-hadamard-product)〜[第13章](../outline.md#ch-zeros)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
+   <!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第12章](../outline.md#ch-hadamard-product)〜[第13章](../outline.md#ch-zeros)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
 2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:arithmetic-lower-bound..main-inequality-->[第33章](../outline.md#ch-arithmetic-lower-bound)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->）**
 
    $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:arithmetic-lower-bound..main-inequality-->[第33章](../outline.md#ch-arithmetic-lower-bound)〜[第34章](../outline.md#ch-main-inequality)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
@@ -795,7 +795,7 @@ $$
 -\frac{1}{6} = -\sum_{n=1}^\infty \frac{1}{n^2\pi^2} \implies \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}
 $$
 
-が一瞬で現れる。もっとも、現代の解析学の視点から見れば、有限次多項式の因数分解をそのまま無限次のべき級数へ適用する段階には大きな論理的ギャップがある。たとえば関数$e^x\frac{\sin x}{x}$は$\frac{\sin x}{x}$とまったく同じ実零点を持つように、零点を持たない因子が掛かっている可能性を排除しなければならず、さらに複素数の範囲に他の零点が存在しないことや、無限積の収束と展開の正当化も別途証明する必要がある。実際、オイラー自身ものちに別の厳密な証明を与えている。本書の§3.4では、こうした無限積のギャップを回避して有限次多項式$P_m(X)$だけを用いる初等証明を与え、無限積$\frac{\sin\pi z}{\pi z} = \prod_{n=1}^\infty (1 - z^2/n^2)$そのものは<!--ch:argument-products-->[第9章](../outline.md#ch-argument-products)<!--/ch-->で複素解析の主役として厳密に証明する。
+が一瞬で現れる。もっとも、現代の解析学の視点から見れば、有限次多項式の因数分解をそのまま無限次のべき級数へ適用する段階には大きな論理的ギャップがある。たとえば関数$e^x\frac{\sin x}{x}$は$\frac{\sin x}{x}$とまったく同じ実零点を持つように、零点を持たない因子が掛かっている可能性を排除しなければならず、さらに複素数の範囲に他の零点が存在しないことや、無限積の収束と展開の正当化も別途証明する必要がある。実際、オイラー自身ものちに別の厳密な証明を与えている。本書の§3.4では、こうした無限積のギャップを回避して有限次多項式$P_m(X)$だけを用いる初等証明を与え、無限積$\frac{\sin\pi z}{\pi z} = \prod_{n=1}^\infty (1 - z^2/n^2)$そのものは<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->で複素解析の主役として厳密に証明する。
 
 #### 3. 1737年、級数に「エラトステネスの篩」を掛ける——オイラー積の誕生
 

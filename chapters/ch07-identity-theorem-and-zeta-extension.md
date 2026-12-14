@@ -397,7 +397,7 @@ $$
 $$
 \left\lvert \frac{1}{1 - p^{-s}} - 1\right\rvert = \frac{\lvert p^{-s}\rvert}{\lvert 1 - p^{-s}\rvert} \le \frac{p^{-\sigma}}{1 - 2^{-\sigma}}
 $$
-であり、$\sum_{p \in \mathcal{P}} p^{-\sigma} \le \sum_{n=1}^\infty n^{-\sigma} < \infty$から$\sum_{p \in \mathcal{P}} \lvert (1 - p^{-s})^{-1} - 1\rvert < \infty$となって無限積は絶対収束する（一般論は<!--ch:argument-products-->[第9章](../outline.md#ch-argument-products)<!--/ch-->）。
+であり、$\sum_{p \in \mathcal{P}} p^{-\sigma} \le \sum_{n=1}^\infty n^{-\sigma} < \infty$から$\sum_{p \in \mathcal{P}} \lvert (1 - p^{-s})^{-1} - 1\rvert < \infty$となって無限積は絶対収束する（一般論は<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->）。
 
 **(3)** $\Omega := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\}$上で$I(s) := \int_1^\infty \{x\} x^{-s-1}\,dx$の正則性を示すため、$f(s, x) := \{x\} x^{-s-1}$と$I = (1, \infty)$に<!--ref:identity-continuation#thm-7-4|定理 {n}.4-->[定理 7.4](#thm-7-4)<!--/ref-->を適用する。
 
@@ -420,7 +420,7 @@ $$
 
 ついに私たちは実数$s = 1$の壁を越え、**臨界帯$0 < \operatorname{Re}(s) < 1$の内部までゼータ関数をただ一通りに延ばすこと**に成功した！ 実軸上ではあれほど越えがたく見えた$s = 1$の無限大は、2次元の複素平面へ漕ぎ出した途端、回り込んで反対側へ渡れるたった1つの穴（孤立特異点である単純極）へと姿を変えたのである。
 
-さらに<!--ch:residues..argument-products-->[第8章](./ch08-laurent-series-and-residues.md)〜[第9章](../outline.md#ch-argument-products)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
+さらに<!--ch:residues..argument-products-->[第8章](./ch08-laurent-series-and-residues.md)〜[第9章](./ch09-argument-principle-and-infinite-products.md)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
 
 
 <a id="fig-07-01"></a>
