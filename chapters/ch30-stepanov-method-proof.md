@@ -812,7 +812,7 @@ $$
 本章で完結したステパノフ法は、続く第IV部後半および第V部への道標です。
 
 1. **次章での帰着**
-   まず<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->では、平滑化素数冪和の残差$G(x)$について、十分大きいすべての$x$で上界が成り立つ場合にランダウの定理を使います。長い区間が飛び飛びに現れる場合には、高階微分による積分の集中を用います。後者の論法により、「各$\frac{1}{2} < \theta < 1$に対して定数$C_\theta > 0$が存在し、任意に大きな$Y$について区間$[Y, Y^{3/2}]$内のすべての$x$で平滑化素数冪和の残差$G(x) \le C_\theta x^\theta$が成り立てば、リーマン予想が従う」ことを証明します（なお短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では別の量$R_q(x)$を各$d$について十分大きいすべての$x$で評価します）。
+   まず<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、平滑化素数冪和の残差$G(x)$について、十分大きいすべての$x$で上界が成り立つ場合にランダウの定理を使います。長い区間が飛び飛びに現れる場合には、高階微分による積分の集中を用います。後者の論法により、「各$\frac{1}{2} < \theta < 1$に対して定数$C_\theta > 0$が存在し、任意に大きな$Y$について区間$[Y, Y^{3/2}]$内のすべての$x$で平滑化素数冪和の残差$G(x) \le C_\theta x^\theta$が成り立てば、リーマン予想が従う」ことを証明します（なお短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では別の量$R_q(x)$を各$d$について十分大きいすべての$x$で評価します）。
 2. **第V部の予告（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）**
    <!--ch:number-fields..main-inequality-->[第35章](../outline.md#ch-number-fields)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->で扱う2026年の証明では、有限体の補助多項式の代わりに、**(A) 短い整形式が張る格子の指数の上界**、**(B) 平行移動像からの独立列の確保**、および **(C) 算術的な整除性を通じたグラム行列式の下界**の3つを組み合わせて片側上界を導きます。
 :::

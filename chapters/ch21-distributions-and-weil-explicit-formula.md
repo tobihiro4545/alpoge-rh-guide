@@ -28,7 +28,7 @@ $$
 \end{aligned}
 $$
 
-が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、後の<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->や第V部（<!--ch:main-inequality-->[第44章](../outline.md#ch-main-inequality)<!--/ch-->）の直接の武器となる。
+が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、後の<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->や第V部（<!--ch:main-inequality-->[第44章](../outline.md#ch-main-inequality)<!--/ch-->）の直接の武器となる。
 
 ---
 

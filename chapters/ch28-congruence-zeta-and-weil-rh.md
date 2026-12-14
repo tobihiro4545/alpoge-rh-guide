@@ -985,7 +985,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：「粗い定数$C_0$」を「鋭い定数$2g$」へ圧縮する仕組み
 <!--ref:congruence-zeta#thm-28-2|定理 {n}.2-->[定理 28.2](#thm-28-2)<!--/ref-->の核心は、**(3)$\implies$(1)$\implies$(2)**の連鎖にあります。曲線版リーマン予想の直接証明では、最初から係数$2g$の鋭い境界$\lvert N_1 - (q + 1)\rvert \le 2g\sqrt{q}$を一度で示す必要はありません。
 
-$n$に依存しない定数$C_0$（たとえば$100 d^2$のような粗い値）で、**すべての拡大体$\mathbb{F}_{q^n}$**に対して$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$を示せれば、定理 28.2 によって曲線版リーマン予想と係数$2g$の鋭い境界（ハッセ＝ヴェイユ境界）まで同時に従います。この仕組みが、<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->のハッセ微分と<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->のステパノフ法で奇標数の二重被覆に対する証明を仕上げる鍵になります。また「同一の底に束ねた係数が非零であるため母関数の極が消えない」という考え方は、<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->で扱う**ランダウの定理**とも通じています。
+$n$に依存しない定数$C_0$（たとえば$100 d^2$のような粗い値）で、**すべての拡大体$\mathbb{F}_{q^n}$**に対して$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$を示せれば、定理 28.2 によって曲線版リーマン予想と係数$2g$の鋭い境界（ハッセ＝ヴェイユ境界）まで同時に従います。この仕組みが、<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->のハッセ微分と<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->のステパノフ法で奇標数の二重被覆に対する証明を仕上げる鍵になります。また「同一の底に束ねた係数が非零であるため母関数の極が消えない」という考え方は、<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱う**ランダウの定理**とも通じています。
 :::
 
 最後に、具体的な楕円曲線の有理点配置、正規化誤差とハッセ境界、および逆根の共役対を対話的に確かめられる図解を置く。
