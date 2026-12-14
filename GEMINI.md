@@ -1,26 +1,10 @@
-# Gemini / Antigravity 起動ガイド（GEMINI.md）
+# Gemini の起動
 
-チャット履歴のない Gemini が安全に着手するための起動入口である。
+[作業索引](AGENTS.md)から依頼に該当する手順だけを開く。指示書の編集は[編集方針](AGENTS.md#編集方針)に従い、役割・禁止事項・指定値を保つ。作業記録を索引に追記しない。
 
-## 1. 必読ドキュメントと Skills
-- 正本：[AGENTS.md](AGENTS.md)（執筆方針・数学品質・記法）、[docs/COLLABORATION.md](docs/COLLABORATION.md)（協業・Git・公開運用）
-- Skills（自動検出されなくても該当作業では必ず読む）：
-  - 章執筆：[.agents/skills/rh-draft-chapter/SKILL.md](.agents/skills/rh-draft-chapter/SKILL.md)
-  - 章査読・公開：[.agents/skills/rh-review-chapter/SKILL.md](.agents/skills/rh-review-chapter/SKILL.md)
-- 対話型図解の仕様作成・実装に着手する前に、[上下二列の列揃えと狭幅時の切替](interactive/README.md#対話型図解の共通レイアウト)を確認する。
-- 参照データ：[NOTATION.md](NOTATION.md)、[outline.md](outline.md)、[macros/chapters.json](macros/chapters.json)、[references/bibliography.md](references/bibliography.md)
+- **`【Codex経由】` または Codex からの明確な編集限定依頼**
+  現在のブランチで指定ファイルだけを内蔵の閲覧・編集ツールで扱う。シェル、Git（取得・切替・コミットを含む）、ビルド、公開操作は禁止。対象が曖昧なら編集前に確認する。変更点と未検証事項を報告して止める。
+- **ユーザーからの直接依頼**
+  [協業・Git](docs/COLLABORATION.md)を確認し、[先行執筆](.agents/skills/rh-draft-chapter/SKILL.md)は専用 worktree で対象章のローカルコミットまで。査読用作業場所や`main`・`gh-pages`を操作せず、共通UIの組み込み・設定変更、無断のpush・PR作成は行わない。
 
-## 2. 起動モードと境界
-| モード | 判別基準 | 許可範囲 |
-| --- | --- | --- |
-| **Codex 経由** | 明示的な `【Codex経由】`、または Codex からの編集限定依頼 | 現在ブランチで指定ファイルのみ内蔵ツールで閲覧・編集。シェル・Git・ビルド・コミット・公開操作は一切禁止（コミットしない）。 |
-| **Gemini 単体** | ユーザーからの直接依頼（「第3章を書いて」「次の章を書いて」等） | 専用執筆 worktree（`gemini-writing/alpoge-rh-guide`）内で対象章の執筆・`sync-chapters.js --check`・対象章のみのローカルコミットまで許可（校正中除く）。 |
-
-- **誤判定防止と最優先制約**：ユーザーが「シェル禁止」「説明のみ」と言っただけで Codex 経由と誤判定しない。編集禁止・計画限定・説明のみ・校正（[AGENTS.md](AGENTS.md) §0.5）等の明示制約はどのモードでも最優先する。
-- **共通禁止**：公開区分（`"status"`）変更、査読通過宣言、マージ、デプロイ、`main`/`gh-pages` 直接 push、破壊的 Git 操作、他変更の削除・混入。
-- **単体追加禁止**：無断 `git push`/PR、`main`・`gh-pages`・査読用作業場所の操作、共通 UI 組込・設定変更、査読中同章への追記、別章未コミットを抱えたブランチ切替。
-
-## 3. 単体執筆の最低限ルール
-- 専用執筆フォルダ（`git worktree list` で確認）で作業し、最新 `main` の章状態は `git show main:macros/chapters.json` 等で確認する（空の `draft` だけで次章へ飛ばさない）。
-- 新規原稿は `"status": "writing"` を維持し（目次に区分は出さない）、書き込み版同期は実行しない。
-- コミット本文に章・検証結果・未決や仮参照・図実装状況等の申し送りを残し、事後の完了報告に完全 SHA 等を記す。詳細は [docs/COLLABORATION.md](docs/COLLABORATION.md) と該当 `SKILL.md` を参照する。
+「シェル禁止」「説明のみ」だけで経由依頼と判断しない。どちらでも[校正](.agents/skills/rh-proofread/SKILL.md)などの明示制約を守り、公開区分の変更、査読通過の宣言、マージ、デプロイは行わない。図解は[共通レイアウト](interactive/README.md#対話型図解の共通レイアウト)を先に確認する。
