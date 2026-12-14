@@ -5,19 +5,25 @@
 しかし整数論の本質は、連続な実数直線の中にある**離散的な整数点$n \in \mathbb{Z}$**の和（$\sum_{n=1}^\infty n^{-s}$や$\sum_{n\in\mathbb{Z}} e^{-\pi n^2 t}$）にある。連続のフーリエ解析をどうやって整数点の上の離散和へ降ろせばよいのだろうか。その架け橋となる魔法の操作が**周期化**（periodization）である。
 
 関数$f \in \mathcal{S}(\mathbb{R})$を整数だけ平行移動して足し合わせた関数
+
 $$
 F(x) := \sum_{m \in \mathbb{Z}} f(x + m)
 $$
-を作ってみよう。$f \in \mathcal{S}(\mathbb{R})$は導関数まで急減少するため、この和は$F(x + 1) = F(x)$を満たす周期$1$の滑らかな関数になる！ 周期$1$の関数は整数周波数$n \in \mathbb{Z}$だけのフーリエ級数$F(x) = \sum_{n\in\mathbb{Z}} c_n(F)e^{2\pi i n x}$に展開でき、しかもその係数$c_n(F) = \int_0^1 F(x)e^{-2\pi i n x}\,dx$を計算すると、$[0, 1]$上の積分が$\mathbb{R}$全体の積分にぴったり貼り合わさって**$c_n(F) = \widehat{f}(n)$**に一致する！ そこに$x = 0$を代入すれば、空間側の整数点和と周波数側の整数点和が等号で結ばれる**ポアソン和公式**（Poisson summation formula）
+
+を作ってみよう。$f \in \mathcal{S}(\mathbb{R})$は導関数まで急減少するため、この和は$F(x + 1) = F(x)$を満たす周期$1$の滑らかな関数になる！ この滑らかな周期関数$F$は整数周波数$n \in \mathbb{Z}$だけのフーリエ級数$F(x) = \sum_{n\in\mathbb{Z}} c_n(F)e^{2\pi i n x}$に展開でき、しかもその係数$c_n(F) = \int_0^1 F(x)e^{-2\pi i n x}\,dx$を計算すると、$[0, 1]$上の積分が$\mathbb{R}$全体の積分にぴったり貼り合わさって**$c_n(F) = \widehat{f}(n)$**に一致する！ そこに$x = 0$を代入すれば、空間側の整数点和と周波数側の整数点和が等号で結ばれる**ポアソン和公式**（Poisson summation formula）
+
 $$
 \sum_{n \in \mathbb{Z}} f(n) = \sum_{n \in \mathbb{Z}} \widehat{f}(n)
 $$
+
 が立ち現れる。
 
 さらにこのポアソン和公式に、<!--ch:fourier-->[第18章](./ch18-fourier-transform-and-inversion.md)<!--/ch-->で証明したばかりのガウス関数$f(x) = e^{-\pi t x^2}$を放り込むと、空間側の指数$-t$が周波数側の指数$-1/t$へと反転する**ヤコビのテータ変換公式**
+
 $$
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 $$
+
 （ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->のディリクレ$L$関数の対称性を支え、さらには第V部（<!--ch:lattice-theta-poincare-->[第38章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを駆動する**黄金の反転対称性**にほかならない。
 
 まず<!--ref:poisson-theta#sec-19-1|§{n}.1-->[§19.1](#sec-19-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-19-3|§{n}.3-->[§19.3](#sec-19-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**および$t \to 0+,\ t \to \infty$の精密な漸近評価を確立しよう。
@@ -36,17 +42,23 @@ M判定法による関数項級数の絶対一様収束と、極限の連続性�
 :::
 
 実数直線$\mathbb{R}$上で周期$1$を持つ関数$F(x + 1) = F(x)$を、基本波$e^{2\pi i n x}$（$n \in \mathbb{Z}$）の重ね合わせとして表すことを考えよう。このとき基底関数$e_n(x) := e^{2\pi i n x}$たちは区間$[0, 1]$（あるいは任意の長さ$1$の区間$[a, a + 1]$）上で見事な**正規直交関係**
+
 $$
+\begin{aligned}
 \int_0^1 e^{2\pi i n x} \overline{e^{2\pi i m x}}\,dx
-= \int_0^1 e^{2\pi i (n - m)x}\,dx
-= \begin{cases} 1 & (n = m), \\ 0 & (n \ne m) \end{cases}
+&= \int_0^1 e^{2\pi i (n - m)x}\,dx \\
+&= \begin{cases} 1 & (n = m), \\ 0 & (n \ne m) \end{cases}
+\end{aligned}
 $$
+
 を満たす。したがって、もし$F(x) = \sum_{n \in \mathbb{Z}} c_n e^{2\pi i n x}$が項別積分を許すなら、両辺に$e^{-2\pi i m x}$を掛けて$[0, 1]$で積分した瞬間に$n = m$以外の項がすべて$0$となって消え、係数$c_m$は$c_m = \int_0^1 F(x)e^{-2\pi i m x}\,dx$とただ一通りに決定されるはずである。
 
 では逆に、区分的連続な周期関数$F$からこの式で**フーリエ係数**$c_n(F)$を定義し、対称部分和
+
 $$
 S_N(F; x) := \sum_{n = -N}^{N} c_n(F) e^{2\pi i n x}
 $$
+
 を作ったとき、$N \to \infty$で$S_N(F; x)$は元の$F(x)$に本当に収束するのだろうか。もし$F(x)$が滑らかでなく、ある点$x$で段差（跳び）を持っている場合、連続関数の有限和である$S_N(F; x)$は一体どの値に近づくのか。
 
 その答えは、部分和$S_N(F; x)$を**ディリクレ核**（Dirichlet kernel）との畳み込み積分として書き換えるとくっきりと浮かび上がる。
@@ -55,26 +67,35 @@ $$
 > **定義 19.1（周期$1$関数のフーリエ係数・部分和・ディリクレ核）**
 > 1. **フーリエ係数とフーリエ級数の部分和**
 >    周期$1$を持つ区分的連続関数$F \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$（すなわちすべての$x \in \mathbb{R}$で$F(x + 1) = F(x)$かつ$F|_{[0, 1]} \in \mathrm{PC}([0, 1])$）に対して、各$n \in \mathbb{Z}$における**フーリエ係数**（Fourier coefficient）を
+>
 >    $$
 >    c_n(F) := \int_0^1 F(t) e^{-2\pi i n t}\,dt
 >    $$
+>
 >    と定め、第$N$対称部分和（$N \in \mathbb{Z}_{\ge 0}$）を
+>
 >    $$
 >    S_N(F; x) := \sum_{n = -N}^{N} c_n(F) e^{2\pi i n x}
 >    $$
+>
 >    と定義する（$F$の周期性より、任意の$a \in \mathbb{R}$に対して$\int_a^{a+1} F(t)e^{-2\pi i n t}\,dt = c_n(F)$である）。
 > 2. **ディリクレ核**
 >    各$N \in \mathbb{Z}_{\ge 0}$に対して、**ディリクレ核**（Dirichlet kernel）$D_N\colon \mathbb{R} \to \mathbb{R}$を
+>
 >    $$
 >    D_N(u) := \sum_{n = -N}^{N} e^{2\pi i n u}
 >    $$
+>
 >    と定める。$D_N$は周期$1$の偶関数であり、$\int_{-1/2}^{1/2} D_N(u)\,du = 1$、かつ$u \notin \mathbb{Z}$で閉形式
+>
 >    $$
 >    D_N(u) = \frac{\sin\bigl((2N + 1)\pi u\bigr)}{\sin(\pi u)}
 >    $$
+>
 >    を満たす（$u \in \mathbb{Z}$では$D_N(u) = 2N + 1$）。
 
 ディリクレ核の閉形式は、等比級数に$e^{\pi i u} - e^{-\pi i u} = 2i\sin(\pi u)$を掛けて
+
 $$
 \begin{aligned}
 \bigl(e^{\pi i u} - e^{-\pi i u}\bigr) D_N(u)
@@ -83,7 +104,9 @@ $$
 &= 2i\sin\bigl((2N + 1)\pi u\bigr)
 \end{aligned}
 $$
+
 と望遠鏡和で相殺させれば1行で確認できる。さらに$c_n(F)$の積分を$S_N(F; x)$の和の中へ入れて有限和と積分を交換すると、変数変換$u = x - t$および$D_N(-u) = D_N(u)$・周期$1$性より
+
 $$
 \begin{aligned}
 S_N(F; x)
@@ -92,6 +115,7 @@ S_N(F; x)
 &= \int_0^{1/2} \bigl(F(x + u) + F(x - u)\bigr) D_N(u)\,du
 \end{aligned}
 $$
+
 という美しい積分表示が得られる！
 
 この積分表示において、$u = 0$の近傍以外の寄与が$N \to \infty$で消滅することを保証するのが、次に証明する**リーマン＝ルベーグの補題**（Riemann–Lebesgue lemma）の区分的連続版である<!--mn:mn-19-1-->。
@@ -103,18 +127,23 @@ $\sin(\lambda u)$や$e^{i\lambda u}$のように周波数$\lambda \to \infty$で
 <a id="lem-19-1"></a>
 > **補題 19.1（区分的連続関数に対するリーマン＝ルベーグの補題）**
 > 有界閉区間$[a, b]$（$a < b$）上の任意の区分的連続関数$\psi \in \mathrm{PC}([a, b])$に対して、実数パラメータ$\lambda \to \pm\infty$のとき
+>
 > $$
 > \lim_{\lvert\lambda\rvert \to \infty} \int_a^b \psi(u) e^{i\lambda u}\,du = 0
 > $$
+>
 > が成り立つ。したがってとくに$\int_a^b \psi(u)\sin(\lambda u)\,du \to 0$および$\int_a^b \psi(u)\cos(\lambda u)\,du \to 0$（$\lvert\lambda\rvert \to \infty$）が成立する。
 
 **証明.** まず$\psi$が$[a, b]$上で連続な場合を示す（$\psi \in \mathrm{PC}([a, b])$のときは有限個の分割点$[t_{j-1}, t_j]$ごとに連続関数へ延長して和をとればただちに従う）。
 
 任意の$\varepsilon > 0$を固定する。$\psi$はコンパクト区間$[a, b]$上連続ゆえ一様連続であるから、ある$\delta > 0$が存在して、$\lvert u - v\rvert \le \delta$（$u, v \in [a, b]$）ならば$\lvert\psi(u) - \psi(v)\rvert < \frac{\varepsilon}{2(b - a)}$が成り立つ。そこで$[a, b]$の等分割幅$h := \frac{b - a}{M} < \delta$となる自然数$M \in \mathbb{N}$をとり、分点$u_k := a + k h$（$k = 0, 1, \dots, M$）を結ぶ**折れ線関数**（区分的$C^1$級連続関数）$\ell(u)$を各$[u_{k-1}, u_k]$上で
+
 $$
 \ell(u) := \psi(u_{k-1}) + \frac{\psi(u_k) - \psi(u_{k-1})}{h}(u - u_{k-1})
 $$
+
 と定める。任意の$u \in [u_{k-1}, u_k]$では$\ell(u)$が$\psi(u_{k-1})$と$\psi(u_k)$の凸結合ゆえ、
+
 $$
 \begin{aligned}
 \lvert \psi(u) - \ell(u)\rvert
@@ -123,48 +152,64 @@ $$
 &< \frac{\varepsilon}{2(b - a)}
 \end{aligned}
 $$
+
 が$[a, b]$全体で成り立つ。一方$\ell$は各小閉区間$[u_{k-1}, u_k]$上$C^1$級かつ導関数が定数$\ell_k' := \frac{\psi(u_k) - \psi(u_{k-1})}{h}$であるから、$\lambda \ne 0$に対して部分積分を行うと
+
 $$
 \begin{aligned}
 \int_a^b \ell(u) e^{i\lambda u}\,du
-&= \sum_{k=1}^M \left(\left[\ell(u)\frac{e^{i\lambda u}}{i\lambda}\right]_{u_{k-1}}^{u_k} - \frac{1}{i\lambda}\int_{u_{k-1}}^{u_k} \ell_k' e^{i\lambda u}\,du\right) \\
-&= \frac{\psi(b)e^{i\lambda b} - \psi(a)e^{i\lambda a}}{i\lambda} - \frac{1}{i\lambda}\int_a^b \ell'(u)e^{i\lambda u}\,du
+&= \sum_{k=1}^M \Biggl(\left[\ell(u)\frac{e^{i\lambda u}}{i\lambda}\right]_{u_{k-1}}^{u_k} \\
+&\qquad\quad - \frac{1}{i\lambda}\int_{u_{k-1}}^{u_k} \ell_k' e^{i\lambda u}\,du\Biggr) \\
+&= \frac{\psi(b)e^{i\lambda b} - \psi(a)e^{i\lambda a}}{i\lambda} \\
+&\quad - \frac{1}{i\lambda}\int_a^b \ell'(u)e^{i\lambda u}\,du
 \end{aligned}
 $$
+
 となる（連続性より内点$u_1, \dots, u_{M-1}$の境界項は望遠鏡和で相殺する）。ここで$\lvert\ell'(u)\rvert \le C_\varepsilon := \max_{1\le k\le M}\lvert\ell_k'\rvert$より
+
 $$
 \left\lvert \int_a^b \ell(u)e^{i\lambda u}\,du\right\rvert
 \le \frac{\lvert\psi(a)\rvert + \lvert\psi(b)\rvert + (b - a)C_\varepsilon}{\lvert\lambda\rvert}.
 $$
+
 よって$\lvert\lambda\rvert > \frac{2(\lvert\psi(a)\rvert + \lvert\psi(b)\rvert + (b - a)C_\varepsilon)}{\varepsilon}$と選べばこの項は$\frac{\varepsilon}{2}$未満になり、三角不等式から
+
 $$
 \begin{aligned}
 \left\lvert \int_a^b \psi(u)e^{i\lambda u}\,du\right\rvert
-&\le \int_a^b \lvert\psi(u) - \ell(u)\rvert\,du + \left\lvert \int_a^b \ell(u)e^{i\lambda u}\,du\right\rvert \\
-&< (b - a)\frac{\varepsilon}{2(b - a)} + \frac{\varepsilon}{2} = \varepsilon
+&\le \int_a^b \lvert\psi(u) - \ell(u)\rvert\,du \\
+&\quad + \left\lvert \int_a^b \ell(u)e^{i\lambda u}\,du\right\rvert \\
+&< (b - a)\frac{\varepsilon}{2(b - a)} + \frac{\varepsilon}{2} \\
+&= \varepsilon
 \end{aligned}
 $$
+
 を得る。後半の$\sin(\lambda u),\ \cos(\lambda u)$はオイラーの公式$e^{\pm i\lambda u}$の線形結合より従う。$\blacksquare$
 
-ここで1つ繊細な注意をしておこう。連続性だけを考えても、実はフーリエ級数がある点で発散する連続周期関数の存在が知られている。すべての点での収束を確実に保証する代表的な十分条件が、**区分的$C^1$級**（piecewise $C^1$）という条件——各連続区間$(t_{j-1}, t_j)$の内部で$C^1$級であり、$F$自身とその導関数$F'$が両端で有限の片側極限を持つこと（したがって跳びの点でも、左右それぞれの側を片側極限で連続延長した関数は片側導関数$F'(x+), F'(x-)$を持つこと）——である。一般のディリクレ＝ジョルダンの定理はより広い有界変動関数に対して成り立つが、本書では以下の区分的$C^1$級版で十分に事足りる。この条件のもとで、跳びの点では**左右極限の平均値（中点）**に必ず収束するという美しい定理が成り立つ！
+ここで1つ繊細な注意をしておこう。連続性だけを考えても、実はフーリエ級数がある点で発散する連続周期関数の存在が知られている。すべての点での収束を確実に保証する代表的な十分条件が、**区分的$C^1$級**（piecewise $C^1$）という条件、すなわち各連続区間$(t_{j-1}, t_j)$の内部で$C^1$級であり、$F$自身とその導関数$F'$が両端で有限の片側極限を持つこと（したがって跳びの点でも、左右それぞれの側を片側極限で連続延長した関数は片側導関数$F'(x+), F'(x-)$を持つこと）である。一般のディリクレ＝ジョルダンの定理はより広い有界変動関数に対して成り立つが、本書では以下の区分的$C^1$級版で十分に事足りる。この条件のもとで、跳びの点では**左右極限の平均値（中点）**に必ず収束するという美しい定理が成り立つ！
 
 <a id="thm-19-1"></a>
 > **定理 19.1（ディリクレ＝ジョルダンの定理と滑らかな周期関数の収束）**
 > 1. **ディリクレ＝ジョルダンの中点収束定理**
 >    $F\colon \mathbb{R} \to \mathbb{C}$を周期$1$の**区分的$C^1$級関数**とする（すなわち$[0, 1]$の有限分割$0 = t_0 < t_1 < \cdots < t_m = 1$が存在し、各開区間$(t_{j-1}, t_j)$上で$F$は$C^1$級であって、$F(t_{j-1}+),\ F(t_j-),\ F'(t_{j-1}+),\ F'(t_j-)$がすべて有限値として存在する）。このとき、すべての$x \in \mathbb{R}$においてフーリエ級数の対称部分和$S_N(F; x)$は左右極限の中点へ収束する：
+>
 >    $$
 >    \lim_{N \to \infty} \sum_{n = -N}^{N} c_n(F) e^{2\pi i n x}
 >    = \frac{F(x+) + F(x-)}{2}.
 >    $$
+>
 >    とくに$F$が連続な点では極限は$F(x)$に一致する。
 > 2. **$C^2$級周期関数の一様絶対収束**
 >    もし$F \in C^2(\mathbb{R})$かつ$F(x + 1) = F(x)$ならば、すべての$n \in \mathbb{Z} \setminus \{0\}$に対して
+>
 >    $$
 >    \lvert c_n(F)\rvert \le \frac{\sup_{t\in[0,1]}\lvert F''(t)\rvert}{4\pi^2 n^2}
 >    $$
+>
 >    が成り立つ。したがって級数$\sum_{n\in\mathbb{Z}} c_n(F)e^{2\pi i n x}$は$\mathbb{R}$上で**絶対かつ一様収束**し、すべての$x \in \mathbb{R}$で$F(x)$に等しい。
 
 **証明.** **(1)** 任意の$x \in \mathbb{R}$を固定し、$A(x) := \frac{F(x+) + F(x-)}{2}$とおく。定義 19.1 直後の積分表示と$\int_0^{1/2} 2 D_N(u)\,du = \int_{-1/2}^{1/2} D_N(u)\,du = 1$を用いると、誤差は
+
 $$
 \begin{aligned}
 S_N(F; x) - A(x)
@@ -172,40 +217,53 @@ S_N(F; x) - A(x)
 &= \int_0^{1/2} \varphi_x(u) \sin\bigl((2N + 1)\pi u\bigr)\,du
 \end{aligned}
 $$
+
 と書ける。ただし$u \in (0, \frac{1}{2}]$に対して補助関数$\varphi_x(u)$を
+
 $$
 \varphi_x(u)
 := \frac{\bigl(F(x + u) - F(x+)\bigr) + \bigl(F(x - u) - F(x-)\bigr)}{\sin(\pi u)}
 $$
+
 と定めた。もし$\varphi_x(u)$が$u \to 0+$で有限極限を持ち$\varphi_x \in \mathrm{PC}([0, \frac{1}{2}])$に属するなら、直ちに<!--ref:poisson-theta#lem-19-1|補題 {n}.1-->[補題 19.1](#lem-19-1)<!--/ref-->（$\lambda = (2N + 1)\pi \to \infty$）によって右辺が$0$へ収束することが従う！
 
 実際、$F$は周期$1$かつ区分的$C^1$級であるから、$(0, \frac{1}{2}]$上で$\sin(\pi u) > 0$ゆえ$\varphi_x$は有限個の点を除き連続で、各不連続点（$x \pm u$が分割点$t_j + \mathbb{Z}$を跨ぐ点）でも左右極限を有限に持つ。さらに$u \to 0+$の極限を確かめると、十分小さい$u > 0$に対して$(x, x + u)$および$(x - u, x)$の内部には$F$の特異点が存在せず、$F(x + u) - F(x+) = \int_0^u F'(x + s)\,ds$および$F(x - u) - F(x-) = -\int_0^u F'(x - s)\,ds$より
+
 $$
 \begin{aligned}
 \lim_{u \to 0+} \frac{F(x + u) - F(x+)}{u} &= F'(x+), \\
 \lim_{u \to 0+} \frac{F(x - u) - F(x-)}{u} &= -F'(x-)
 \end{aligned}
 $$
+
 がともに有限値として存在する（片側連続延長の導関数の存在<!--mn:mn-19-2-->）。よって$\lim_{u \to 0+}\frac{\pi u}{\sin(\pi u)} = 1$と合わせて
+
 $$
 \lim_{u \to 0+} \varphi_x(u) = \frac{F'(x+) - F'(x-)}{\pi}
 $$
+
 が有限に存在するため、$u = 0$での値をこの極限値で補えば$\varphi_x \in \mathrm{PC}([0, \frac{1}{2}])$である。したがって<!--ref:poisson-theta#lem-19-1|補題 {n}.1-->[補題 19.1](#lem-19-1)<!--/ref-->より$\lim_{N\to\infty}(S_N(F; x) - A(x)) = 0$、すなわち(1)が証明された。
 
 ::: margin mn-19-2 | 左右極限と片側連続延長の導関数が働く仕組み | 片側連続延長の導関数の存在
-跳びの点$x$では$F$が不連続なため通常の片側微分係数$\lim_{u\to 0+}\frac{F(x+u)-F(x)}{u}$は存在せず、$F(x + u) - F(x)$を使うと$O(1)$の段差が消えず$\frac{1}{\sin(\pi u)}$で発散してしまいます。しかし$F(x + u) - F(x+)$と$F(x - u) - F(x-)$のように左右それぞれの片側極限で連続延長した関数の差分をとれば、分母の$u$と片側連続延長の導関数$F'(x+), F'(x-)$でちょうど打ち消し合い、$0$近傍でも有界な関数$\varphi_x(u)$になります。
+跳びの点$x$では$F(x+) \ne F(x-)$のため、$F(x)$と片側極限が異なる側（跳びの点なら少なくとも一方の側）では通常の片側微分係数$\lim_{u\to 0+}\frac{F(x+u)-F(x)}{u}$または$\lim_{u\to 0+}\frac{F(x)-F(x-u)}{u}$は存在しません（たとえば$F(x) = F(x+)$なら右側は存在し得ますが、左側では存在しません）。そのためその側で$F(x \pm u) - F(x)$を使うと$O(1)$の段差が消えず$\frac{1}{\sin(\pi u)}$で発散してしまいます。しかし$F(x + u) - F(x+)$と$F(x - u) - F(x-)$のように左右それぞれの片側極限で連続延長した関数の差分をとれば、分母の$u$と片側連続延長の導関数$F'(x+), F'(x-)$でちょうど打ち消し合い、$0$近傍でも有界な関数$\varphi_x(u)$になります。
 :::
 
 **(2)** $F \in C^2(\mathbb{R})$かつ$F(t + 1) = F(t)$であるから、$F'(t + 1) = F'(t)$および$F''(t + 1) = F''(t)$も成り立つ。$n \ne 0$に対して部分積分を2回実行すると、周期性から境界項$\bigl[F(t)\frac{e^{-2\pi i n t}}{-2\pi i n}\bigr]_0^1 = 0$および$\bigl[F'(t)\frac{e^{-2\pi i n t}}{(-2\pi i n)^2}\bigr]_0^1 = 0$がすべて消えるため、
+
 $$
-c_n(F) = \frac{1}{(2\pi i n)^2} \int_0^1 F''(t) e^{-2\pi i n t}\,dt = -\frac{1}{4\pi^2 n^2} \int_0^1 F''(t) e^{-2\pi i n t}\,dt.
+\begin{aligned}
+c_n(F)
+&= \frac{1}{(2\pi i n)^2} \int_0^1 F''(t) e^{-2\pi i n t}\,dt \\
+&= -\frac{1}{4\pi^2 n^2} \int_0^1 F''(t) e^{-2\pi i n t}\,dt.
+\end{aligned}
 $$
+
 よって$\lvert c_n(F)\rvert \le \frac{\sup_{t\in[0,1]}\lvert F''(t)\rvert}{4\pi^2 n^2}$。$\sum_{n\ne 0} \frac{1}{n^2} < \infty$と$\lvert c_n(F)e^{2\pi i n x}\rvert = \lvert c_n(F)\rvert$より、ワイエルシュトラスのM判定法（<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref--> (1)）により$\sum_{n\in\mathbb{Z}} c_n(F)e^{2\pi i n x}$は$\mathbb{R}$上で絶対かつ一様収束する。一方$F$は$C^2 \subset C^1$かつ連続ゆえ(1)より各点極限は$F(x)$に一致する。$\blacksquare$
 
 <a id="fig-19-01"></a>
-::: figure fig-19-01 対話型図解 19.1：フーリエ部分和のギブズ現象と不連続点における中点収束（未実装）
-1. のこぎり波や矩形波に対して打ち切り次数$N$を大きくし、跳びの点では部分和$S_N(F; x)$が左右極限の中点$\frac{1}{2}(F(x+)+F(x-))$へ収束する一方、跳びのすぐ両脇に約$9\%$のオーバーシュート（ギブズ現象）が生き残る様子を確認しよう。
-2. ディリクレ核部分和$S_N$とチェザロ（フェイェール）平均$\sigma_N$を切り替え、非負核の平準化でオーバーシュートが消滅する対比を観察しよう。
+::: figure fig-19-01 対話型図解 19.1：フーリエ部分和のギブズ現象と不連続点における中点収束
+1. のこぎり波$\widetilde{B}_1(x) = \{x\} - \frac{1}{2}$や矩形波に対して打ち切り次数$N$を大きくし、跳びの点では部分和$S_N(F; x)$が元の関数値（たとえばのこぎり波では$x \in \mathbb{Z}$で$-\frac{1}{2}$）ではなく左右極限の中点$\frac{1}{2}(F(x+)+F(x-))$（$x = 0$では$0$）へ収束する一方、跳びのすぐ両脇に跳び幅に対する極限の割合として約$9\%$（約$8.95\%$）のオーバーシュート（ギブズ現象）が生き残る様子を確認しよう。
+2. ディリクレ核部分和$S_N$とチェザロ（フェイェール）平均$\sigma_N$を重ね合わせ・切り替え、さらにディリクレ核$D_N(u)$と非負のフェイェール核$K_N^{\mathrm{F}}(u)$を比較して、非負核の平準化でオーバーシュートが消滅する対比を観察しよう。
 :::
 
 ---
@@ -225,26 +283,33 @@ $C^2$級周期$1$関数のフーリエ級数が元の関数へ絶対一様収束
 :::
 
 いよいよ本題の**ポアソン和公式**を証明しよう。発想は驚くほどシンプルである。まずシュワルツ関数$f \in \mathcal{S}(\mathbb{R})$を想定して、整数平行移動の総和
+
 $$
 F(x) := \sum_{m \in \mathbb{Z}} f(x + m)
 $$
-を考える。$f$とその各階導関数は無限遠で急減少するため和は項別微分できて滑らかであり、さらに$x$を$x + 1$に変えても和の添字$m$を$m - 1$にずらすだけで同じ値に戻るため、$F$は**周期$1$の滑らかな関数**になる。この周期化$F(x)$のフーリエ係数$c_n(F)$を計算してみよう。もし$[0, 1]$上で積分と和の順序を交換してよければ、
+
+を考える。$f$とその各階導関数は無限遠で急減少するため和は項別微分できて滑らかであり、さらに$x$を$x + 1$に変えても和の添字を$k = m + 1$と置換するだけで同じ値に戻るため、$F$は**周期$1$の滑らかな関数**になる。この周期化$F(x)$のフーリエ係数$c_n(F)$を計算してみよう。もし$[0, 1]$上で積分と和の順序を交換してよければ、
+
 $$
 \begin{aligned}
 c_n(F)
 &= \int_0^1 \left(\sum_{m \in \mathbb{Z}} f(x + m)\right) e^{-2\pi i n x}\,dx \\
 &= \sum_{m \in \mathbb{Z}} \int_0^1 f(x + m) e^{-2\pi i n(x + m)}\,dx \\
 &= \sum_{m \in \mathbb{Z}} \int_m^{m + 1} f(u) e^{-2\pi i n u}\,du \\
-&= \int_{-\infty}^{\infty} f(u) e^{-2\pi i n u}\,du = \widehat{f}(n)
+&= \int_{-\infty}^{\infty} f(u) e^{-2\pi i n u}\,du \\
+&= \widehat{f}(n)
 \end{aligned}
 $$
+
 となり、長さ$1$の区間$[m, m + 1]$たちがぴったり数直線$(-\infty, \infty)$を埋め尽くして**$\widehat{f}(n)$**に一致する<!--mn:mn-19-3-->！ あとは<!--ref:poisson-theta#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref--> (2) により$F(x) = \sum_{n\in\mathbb{Z}} c_n(F)e^{2\pi i n x}$と展開できるので、
+
 $$
 \sum_{m \in \mathbb{Z}} f(x + m) = \sum_{n \in \mathbb{Z}} \widehat{f}(n) e^{2\pi i n x}
 $$
+
 がすべての$x \in \mathbb{R}$で成り立ち、$x = 0$とおけばポアソン和公式が得られる！
 
-::: margin mn-19-3 | 周期化で指数因子$e^{-2\pi i n m} = 1$が消える奇跡 | $\widehat{f}(n)$に一致する
+::: margin mn-19-3 | 周期化で指数因子$e^{-2\pi i n m} = 1$が消える奇跡 | $\widehat{f}(n)$
 $m, n \in \mathbb{Z}$なので、任意の整数$m$に対して$e^{-2\pi i n m} = 1$となります。これのおかげで、$[0, 1]$上の$e^{-2\pi i n x}$がそのまま各区間$[m, m + 1]$上の$e^{-2\pi i n(x + m)}$になり、足し合わせると実軸全体のフーリエ変換$\widehat{f}(n)$にぴったり戻ります。
 :::
 
@@ -253,39 +318,53 @@ $m, n \in \mathbb{Z}$なので、任意の整数$m$に対して$e^{-2\pi i n m} 
 <a id="thm-19-2"></a>
 > **定理 19.2（ポアソン和公式と周期化展開）**
 > 関数$f \in C^2(\mathbb{R})$が、ある定数$C > 0$と$\delta > 0$に対してすべての$x \in \mathbb{R}$および$k \in \{0, 1, 2\}$で
+>
 > $$
 > \bigl\lvert f^{(k)}(x)\bigr\rvert \le \frac{C}{(1 + x^2)^{1/2 + \delta}}
 > $$
+>
 > を満たすと仮定する（**とくに任意のシュワルツ関数$f \in \mathcal{S}(\mathbb{R})$は$\delta = \frac{1}{2}$としてこの仮定を満たす**）。このとき次が成り立つ：
 >
 > 1. **周期化関数の滑らかさとフーリエ係数**
 >    無限級数$F(x) := \sum_{m \in \mathbb{Z}} f(x + m)$は$\mathbb{R}$上で絶対かつ広義一様収束して$C^2(\mathbb{R})$に属する周期$1$の関数を定め（$f \in \mathcal{S}(\mathbb{R})$なら$F \in C^\infty(\mathbb{R})$）、すべての$n \in \mathbb{Z}$に対するフーリエ係数は$c_n(F) = \widehat{f}(n)$である。
 > 2. **シフト付きポアソン和公式（周期化展開）**
 >    左辺は$\mathbb{R}$上で絶対かつコンパクト集合上一様（広義一様）収束し、右辺は$\mathbb{R}$全体で絶対かつ一様収束して、すべての$x \in \mathbb{R}$に対し次が成り立つ：
+>
 >    $$
 >    \sum_{m \in \mathbb{Z}} f(x + m) = \sum_{n \in \mathbb{Z}} \widehat{f}(n) e^{2\pi i n x}.
 >    $$
+>
 > 3. **ポアソン和公式**
 >    とくに$x = 0$とおくと、
+>
 >    $$
 >    \sum_{n \in \mathbb{Z}} f(n) = \sum_{n \in \mathbb{Z}} \widehat{f}(n).
 >    $$
+>
 > 4. **スケーリング・シフト・変調付きポアソン和公式**
 >    任意の実数$a > 0$および$u, v \in \mathbb{R}$に対し、
+>
 >    $$
->    \sum_{m \in \mathbb{Z}} f\bigl(a(m + u)\bigr) e^{2\pi i m v}
->    = \frac{1}{a} \sum_{n \in \mathbb{Z}} \widehat{f}\!\left(\frac{n - v}{a}\right) e^{2\pi i u(n - v)}.
+>    \begin{aligned}
+>    &\sum_{m \in \mathbb{Z}} f\bigl(a(m + u)\bigr) e^{2\pi i m v} \\
+>    &\quad = \frac{1}{a} \sum_{n \in \mathbb{Z}} \widehat{f}\!\left(\frac{n - v}{a}\right) e^{2\pi i u(n - v)}.
+>    \end{aligned}
 >    $$
 
 **証明.** **(1)** 仮定の減衰条件は$\alpha := 1 + 2\delta > 1$とおくと$\lvert f^{(k)}(x)\rvert \le C(1 + x^2)^{-\alpha/2}$である。任意の有界閉区間$[-R, R]$（$R \ge 1$）をとる。$\lvert m\rvert \ge 2R$かつ$x \in [-R, R]$のとき$\lvert x + m\rvert \ge \frac{1}{2}\lvert m\rvert$であるから、$k \in \{0, 1, 2\}$に対して
+
 $$
+\begin{aligned}
 \sup_{x \in [-R, R]} \bigl\lvert f^{(k)}(x + m)\bigr\rvert
-\le \frac{C}{\bigl(1 + \frac{1}{4}m^2\bigr)^{\alpha/2}}
-\le \frac{2^\alpha C}{\lvert m\rvert^\alpha}.
+&\le \frac{C}{\bigl(1 + \frac{1}{4}m^2\bigr)^{\alpha/2}} \\
+&\le \frac{2^\alpha C}{\lvert m\rvert^\alpha}.
+\end{aligned}
 $$
+
 $\alpha = 1 + 2\delta > 1$より$\sum_{\lvert m\rvert \ge 2R} \lvert m\rvert^{-\alpha} < \infty$（<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->）であるから、残る有限個の$\lvert m\rvert < 2R$を合わせても各$k \in \{0, 1, 2\}$の級数$\sum_{m\in\mathbb{Z}} f^{(k)}(x + m)$は$[-R, R]$上で絶対かつ一様収束する。ワイエルシュトラスの項別微分の定理（<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref--> (3)）を$k = 0, 1, 2$に適用すれば、$F(x) = \sum_{m\in\mathbb{Z}} f(x + m)$は$C^2(\mathbb{R})$に属し、$F'(x) = \sum_{m\in\mathbb{Z}} f'(x + m),\ F''(x) = \sum_{m\in\mathbb{Z}} f''(x + m)$となる（$f \in \mathcal{S}(\mathbb{R})$のときは任意の$k \in \mathbb{Z}_{\ge 0}$で同じ評価が成り立つため$F \in C^\infty(\mathbb{R})$）。さらに絶対収束ゆえ和の順序変更が自由であり、$F(x + 1) = \sum_{m\in\mathbb{Z}} f(x + m + 1) = \sum_{m'\in\mathbb{Z}} f(x + m') = F(x)$から周期$1$性を持つ。
 
 次にフーリエ係数$c_n(F)$を計算する。$[0, 1]$上で$\sum_{m\in\mathbb{Z}} f(x + m)e^{-2\pi i n x}$は絶対かつ一様収束するから（<!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref--> (2)）、積分の線形性と項別積分を適用でき、さらに$m \in \mathbb{Z}$に対し$e^{-2\pi i n m} = 1$および$u = x + m$を用いて
+
 $$
 \begin{aligned}
 c_n(F)
@@ -296,11 +375,13 @@ c_n(F)
 &= \widehat{f}(n)
 \end{aligned}
 $$
+
 を得る（ここで$\lvert f(u)\rvert \le C(1 + u^2)^{-\alpha/2}$は$\mathbb{R}$上で絶対可積分であるため、広義積分$\widehat{f}(n)$は存在し$M \to \infty$の極限と一致する）。
 
 **(2), (3)** (1) より左辺$\sum_{m\in\mathbb{Z}} f(x + m)$は$\mathbb{R}$上で絶対かつコンパクト集合上一様収束して$F \in C^2(\mathbb{R})$（周期$1$）を定め、さらに$c_n(F) = \widehat{f}(n)$であるから、<!--ref:poisson-theta#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref--> (2) をそのまま適用すると、右辺$\sum_{n\in\mathbb{Z}} \widehat{f}(n)e^{2\pi i n x}$は$\mathbb{R}$全体で絶対かつ一様収束して$F(x)$に一致する（なお左辺は一般に$\mathbb{R}$全体では一様収束しない。たとえばガウス関数$f(x) = e^{-\pi x^2}$であっても、各$m \in \mathbb{Z}$に対し$x = -m$をとれば第$m$項は$f(0) = 1$となるため$\sup_{x\in\mathbb{R}}\lvert f(x + m)\rvert = 1 \not\to 0$である）。$x = 0$とおけば(3)を得る。
 
 **(4)** $h(x) := f\bigl(a(x + u)\bigr) e^{2\pi i x v}$とおくと、$h \in C^2(\mathbb{R})$でありライプニッツ則から$h$も定理の減衰仮定を満たす。$h$のフーリエ変換を$w = a(x + u)$（$dw = a\,dx$）と変数変換して計算すると、
+
 $$
 \begin{aligned}
 \widehat{h}(n)
@@ -309,6 +390,7 @@ $$
 &= \frac{1}{a} e^{2\pi i u(n - v)} \widehat{f}\!\left(\frac{n - v}{a}\right).
 \end{aligned}
 $$
+
 したがって(3)を$h$に適用すれば(4)が得られる。$\blacksquare$
 
 なお、仮定「$f \in C^2(\mathbb{R})$」を緩めて「$f \in C(\mathbb{R})$かつ$f$と$\widehat{f}$が適切な減衰を持つ区分的$C^1$級関数」にしても、同様の議論（またはガウス核での畳み込み）からポアソン和公式が成り立つ場合がある（たとえば<!--ex:fourier#exr-18-1|第{n}章 問題 {n}.1-->[第18章 問題 18.1](../exercises/ex18.md#exr-18-1)<!--/ex-->の両側指数減衰$e^{-2\pi a\lvert x\rvert}$とコーシー核$\frac{a/\pi}{a^2+y^2}$）。しかし実際の応用では、$f \in \mathcal{S}(\mathbb{R})$または上記の$C^2$級減衰条件だけで驚くほど広い公式がカバーでき、証明も一点の曇りもない。
@@ -331,9 +413,14 @@ $f \in \mathcal{S}(\mathbb{R})$に対する$\sum_{m\in\mathbb{Z}} f(x + m) = \su
 <a id="def-19-2"></a>
 > **定義 19.2（ヤコビのテータ関数）**
 > 正の実数$t > 0$（より一般に複素右半平面$\operatorname{Re}(t) > 0$、あるいは上半平面$\tau \in \mathbb{H}$上の$\sum_{n\in\mathbb{Z}} e^{\pi i n^2 \tau}$に対応）に対して、**ヤコビのテータ関数**（Jacobi theta function）を
+>
 > $$
-> \theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t} = 1 + 2\sum_{n = 1}^{\infty} e^{-\pi n^2 t}
+> \begin{aligned}
+> \theta(t) &:= \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t} \\
+> &= 1 + 2\sum_{n = 1}^{\infty} e^{-\pi n^2 t}
+> \end{aligned}
 > $$
+>
 > と定義する（<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->で読む1859年のリーマン原論文における$\sum_{n=1}^\infty e^{-\pi n^2 x}$は、この記号を用いて$\frac{1}{2}(\theta(x) - 1)$と表される）。
 
 なぜ$\theta(t)$が数論においてこれほど決定的な関数なのか。まず$t \to +\infty$では、$n \ne 0$の項が$e^{-\pi t}, e^{-4\pi t}, e^{-9\pi t}, \dots$と$t$に関して指数的に消えていくため、$\theta(t)$はほぼ$1$であり、その差$\theta(t) - 1 = O(e^{-\pi t})$はどんな$t^k$を掛けても積分が収束するほど速く落ちる。
@@ -344,25 +431,34 @@ $f \in \mathcal{S}(\mathbb{R})$に対する$\sum_{m\in\mathbb{Z}} f(x + m) = \su
 > **定理 19.3（ヤコビのテータ反転公式と$t \to 0+, t \to \infty$の精密評価）**
 > 1. **シフト付きテータ変換公式**
 >    すべての$t > 0$と$x \in \mathbb{R}$に対して、
+>
 >    $$
 >    \sum_{m \in \mathbb{Z}} e^{-\pi t(x + m)^2}
 >    = \frac{1}{\sqrt{t}} \sum_{n \in \mathbb{Z}} e^{-\pi n^2 / t} e^{2\pi i n x}.
 >    $$
+>
 > 2. **ヤコビのテータ反転公式**
 >    とくに$x = 0$とおくと、すべての$t > 0$に対して（$\operatorname{Re}(t) > 0$上正則関数として解析接続されても一致の定理により）
+>
 >    $$
 >    \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 >    $$
+>
 >    が成り立つ。
 > 3. **両端$t \to \infty$および$t \to 0+$での指数的漸近評価**
 >    すべての$t \ge 1$に対して
+>
 >    $$
+>    \begin{aligned}
 >    2 e^{-\pi t}
->    < \theta(t) - 1
->    \le \frac{2 e^{-\pi t}}{1 - e^{-3\pi t}}
->    < \frac{2001}{1000} e^{-\pi t}
+>    &< \theta(t) - 1 \\
+>    &\le \frac{2 e^{-\pi t}}{1 - e^{-3\pi t}} \\
+>    &< \frac{2001}{1000} e^{-\pi t}
+>    \end{aligned}
 >    $$
+>
 >    が成り立つ（またすべての$t > 0$で$0 < \theta(t) - 1 \le \frac{2 e^{-\pi t}}{1 - e^{-\pi t}}$）。さらに反転公式により、すべての$0 < t \le 1$に対して
+>
 >    $$
 >    \begin{aligned}
 >    \theta(t)
@@ -372,10 +468,12 @@ $f \in \mathcal{S}(\mathbb{R})$に対する$\sum_{m\in\mathbb{Z}} f(x + m) = \su
 >    $$
 
 **証明.** **(1)** $t > 0$を固定し、ガウス関数$g_t(u) := e^{-\pi t u^2} \in \mathcal{S}(\mathbb{R})$を考える。<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2) より$\widehat{g_t}(y) = \frac{1}{\sqrt{t}}e^{-\pi y^2 / t}$であるから、シフト付きポアソン和公式（<!--ref:poisson-theta#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref--> (2)）を$f = g_t$に適用すれば、すべての$x \in \mathbb{R}$に対して
+
 $$
 \sum_{m \in \mathbb{Z}} e^{-\pi t(x + m)^2}
 = \sum_{n \in \mathbb{Z}} \frac{1}{\sqrt{t}} e^{-\pi n^2 / t} e^{2\pi i n x}
 $$
+
 がただちに得られる。
 
 **(2)** (1) において$x = 0$とおくと、$\theta(t) = \frac{1}{\sqrt{t}}\theta(1/t)$、すなわち$\theta(1/t) = \sqrt{t}\,\theta(t)$がすべての$t > 0$で成立する（なお、複素変数$w$で$\operatorname{Re}(w) > 0$を考えるとき、$\lvert e^{-\pi n^2 w}\rvert = e^{-\pi n^2 \operatorname{Re}(w)}$ゆえ$\theta(w)$は右半平面$\operatorname{Re}(w) > 0$上で広義一様収束する正則関数であり、主値平方根$\sqrt{w}$も$\operatorname{Re}(w) > 0$上正則ゆえ、一致の定理<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->より$\operatorname{Re}(w) > 0$全域で$\theta(1/w) = \sqrt{w}\,\theta(w)$が成り立つ<!--mn:mn-19-4-->）。
@@ -385,6 +483,7 @@ $\operatorname{Re}(w) > 0$のとき$\operatorname{Re}(1/w) = \frac{\operatorname
 :::
 
 **(3)** 任意の$t > 0$に対し、$n \ge 1$では$n^2 \ge 1 + 3(n - 1)$が成り立つ（実際$n^2 - 1 - 3(n - 1) = (n - 1)(n - 2) \ge 0$）。したがって
+
 $$
 \begin{aligned}
 2 e^{-\pi t}
@@ -394,18 +493,25 @@ $$
 &= \frac{2 e^{-\pi t}}{1 - e^{-3\pi t}}.
 \end{aligned}
 $$
+
 とくに$t \ge 1$では$e^{-3\pi t} \le e^{-3\pi} < e^{-9} < \frac{1}{8000}$ゆえ$\frac{2}{1 - e^{-3\pi t}} < \frac{2001}{1000}$である（また$n^2 \ge n$よりすべての$t > 0$で$\theta(t) - 1 \le \frac{2e^{-\pi t}}{1 - e^{-\pi t}}$も明らか）。
 
 最後に$0 < t \le 1$のとき、$1/t \ge 1$ゆえ上の不等式を$1/t$に適用すると、
+
 $$
 0 < \theta\!\left(\frac{1}{t}\right) - 1 \le \frac{2001}{1000} e^{-\pi / t}.
 $$
+
 これに(2) の関係$\theta(t) = t^{-1/2}\theta(1/t)$を代入すれば、
+
 $$
+\begin{aligned}
 0 < \theta(t) - \frac{1}{\sqrt{t}}
-= \frac{1}{\sqrt{t}}\left(\theta\!\left(\frac{1}{t}\right) - 1\right)
-\le \frac{2001}{1000\sqrt{t}} e^{-\pi / t}
+&= \frac{1}{\sqrt{t}}\left(\theta\!\left(\frac{1}{t}\right) - 1\right) \\
+&\le \frac{2001}{1000\sqrt{t}} e^{-\pi / t}
+\end{aligned}
 $$
+
 がすべての$0 < t \le 1$で成り立つ。$\blacksquare$
 
 定理 19.3 の(3)にある評価$\theta(t) = \frac{1}{\sqrt{t}} + O\bigl(t^{-1/2}e^{-\pi/t}\bigr)$が、いかに恐ろしい破壊力を持っているかを味わってみよう。
@@ -413,9 +519,9 @@ $$
 もし$t = 0.1$のとき$\theta(0.1)$を直接計算しようとすれば、十数個の項を足さなければ精度が出ない。しかし反転公式$\theta(0.1) = \sqrt{10}\,\theta(10)$を使えば、$e^{-10\pi} \approx 2.27 \times 10^{-14}$であるため、なんと**たった1項だけ**計算した主項$\sqrt{10} \approx 3.16227766016838$と$\theta(0.1)$との差$2\sqrt{10}e^{-10\pi} + \cdots$はすでに約$1.44 \times 10^{-13}$にまで収まっているのである！ しかもこの$\frac{1}{\sqrt{t}}$という主部こそが、リーマンが1859年論文で$\int_0^1 \frac{\theta(t)-1}{2}t^{s/2 - 1}\,dt$を計算したときに「極項$\frac{1}{s - 1}$と$-\frac{1}{s}$」を吐き出す正体なのである。
 
 <a id="fig-19-02"></a>
-::: figure fig-19-02 対話型図解 19.2：ポアソン和公式の双対格子和とヤコビのテータ反転（未実装）
-1. パラメータ$t$を$0.05$〜$5.0$で動かし、空間側のガウス格子和$\theta(t) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 t}$と双対側の格子和$\frac{1}{\sqrt{t}}\theta(1/t)$の数値が常に一致する様子を確認しよう。
-2. $t \to 0+$の領域で、空間側の和が鈍く多くの項を要する一方、反転側では第$0$項$t^{-1/2}$だけで驚くべき高精度に達する「収束速度の交換」を体験しよう。
+::: figure fig-19-02 対話型図解 19.2：ポアソン和公式の双対格子和とヤコビのテータ反転
+1. パラメータ$t$を$0.05$〜$5.0$で動かし、$x = 0$での空間側ガウス格子和$\theta(t) = \sum_{m\in\mathbb{Z}} e^{-\pi m^2 t}$と双対側格子和$\frac{1}{\sqrt{t}}\theta(1/t)$の極限（高精度の近似値）が常に一致する一方、同じ打ち切り半径$N$の有限打切り和同士は一般に異なり、$t \to 0+$では反転側が第$0$項$t^{-1/2}$だけで驚くべき高精度に達する「収束速度の交換」を体験しよう。
+2. シフト$x \in [0, 1]$を動かして、$x \ne 0$では双対側に$\cos(2\pi n x)$因子が現れて正負の項が打ち消し合いながら周期和$F_t(x) = \sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2}$の極限に一致する様子と、$t$が小さいほど$F_t(x)$が定数$1/\sqrt{t}$へ平坦化する挙動を観察しよう。
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第V部まで3度主役になる
