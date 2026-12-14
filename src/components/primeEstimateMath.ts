@@ -219,7 +219,7 @@ export function getPrimesInHalfOpen(lo: number, hi: number): number[] {
  * ============================================================================ */
 
 /**
- * 対数積分 li(x)（コーシー主値）をラマヌジャン・テイラー級数 45 項で評価する（x > 1）。
+ * 対数積分 li(x)（コーシー主値）を指数積分 Ei(log x) の級数展開 45 項で評価する（x > 1）。
  * li(x) = γ_E + log(log x) + Σ_{k=1}^{45} (log x)^k / (k · k!)
  */
 export function liPrincipalValue(x: number): number {

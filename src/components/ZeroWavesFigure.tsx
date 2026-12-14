@@ -567,11 +567,11 @@ export function ZeroWavesFigure() {
       color: 'primary',
       label: normalized ? (
         <>
-          <MathInline tex={`(\\psi_{${K}}(x)-x)/\\sqrt{x}`} />（{K} 対）
+          <MathInline tex={`(S_{${K}}(x)-x)/\\sqrt{x}`} />（{K} 対）
         </>
       ) : (
         <>
-          <MathInline tex={`\\psi_{${K}}(x)`} />（{K} 対の和）
+          <MathInline tex={`S_{${K}}(x)`} />（{K === 0 ? '0 対：主項・定数・自明零点項' : `${K} 対の和`}）
         </>
       )
     },
@@ -583,11 +583,11 @@ export function ZeroWavesFigure() {
             color: 'amber' as const,
             label: normalized ? (
               <>
-                仮想1対追加 <MathInline tex="(\psi_K+W_{\rho_*}-x)/\sqrt{x}" />
+                仮想1対追加 <MathInline tex="(S_K+W_{\rho_*}-x)/\sqrt{x}" />
               </>
             ) : (
               <>
-                仮想1対追加 <MathInline tex="\psi_K(x)+W_{\rho_*}(x)" />
+                仮想1対追加 <MathInline tex="S_K(x)+W_{\rho_*}(x)" />
               </>
             )
           }
@@ -817,8 +817,10 @@ export function ZeroWavesFigure() {
       disclaimer={
         <>
           <strong>数値計算・仮想模型と証明の区別：</strong>
-          本図解は LMFDB 準拠の最初の 50 対の非自明零点虚部（<MathInline tex="\gamma_1,\dots,\gamma_{50}" />
-          ）を用いた有限和の可視化です。仮想異常零点のトグルは単一波形 <MathInline tex="W_{\rho_*}(x)" />{' '}
+          本図解は LMFDB 準拠の上半平面で虚部の小さい順に最初の 50 個の非自明零点{' '}
+          <MathInline tex="\rho_k = \frac{1}{2} + i\gamma_k" />（<MathInline tex="\gamma_1,\dots,\gamma_{50}" />
+          ）と各々の共役からなる最大 50 対を用いた有限近似 <MathInline tex="S_K(x)" />（
+          <MathInline tex="0 \le K \le 50" />；<MathInline tex="K=0" /> でも主項・定数項・自明零点項を含む）の可視化です。仮想異常零点のトグルは単一波形 <MathInline tex="W_{\rho_*}(x)" />{' '}
           だけを追加する教育用の簡易模型であり、実際の <MathInline tex="\zeta(s)" /> の対称な 4 つ組{' '}
           <MathInline tex="\{\rho_*, \overline{\rho_*}, 1-\rho_*, 1-\overline{\rho_*}\}" />{' '}
           を構成するものではありません。また離散標本上の数値誤差は直感的確認のための指標であり、定理 23.1・命題 23.1 やリーマン予想の厳密な証明を代替しません。
@@ -831,11 +833,13 @@ export function ZeroWavesFigure() {
           heading={
             normalized ? (
               <>
-                空間領域：正規化誤差 <MathInline tex="(\psi_0(x)-x)/\sqrt{x}" /> 対 {K} 項和
+                空間領域：正規化誤差 <MathInline tex="(\psi_0(x)-x)/\sqrt{x}" /> 対{' '}
+                <MathInline tex={`(S_{${K}}(x)-x)/\\sqrt{x}`} />
               </>
             ) : (
               <>
-                空間領域：階段関数 <MathInline tex="\psi_0(x)" /> 対 {K} 項和 <MathInline tex="\psi_K(x)" />
+                空間領域：階段関数 <MathInline tex="\psi_0(x)" /> 対 有限近似{' '}
+                <MathInline tex={`S_{${K}}(x)`} />
               </>
             )
           }
@@ -847,7 +851,7 @@ export function ZeroWavesFigure() {
           legend={leftLegend}
         >
           <CartesianPlot
-            ariaLabel={`${normalized ? '正規化誤差 (ψ₀(x)−x)/√x' : 'チェビシェフ階段関数 ψ₀(x)'} と ${K} 対の零点波の重ね合わせの比較（区間 x ∈ [${precomp.xMin}, ${precomp.xMax}]、${enableAnomaly ? `仮想1対波あり β* = ${betaStar.toFixed(2)}, γ* = ${gammaStar.toFixed(2)}` : '仮想波なし'}）。`}
+            ariaLabel={`${normalized ? `正規化誤差 (ψ₀(x)−x)/√x と有限近似 (S_${K}(x)−x)/√x` : `チェビシェフ階段関数 ψ₀(x) と有限近似 S_${K}(x)`}（${K} 対の零点波の重ね合わせ）の比較（区間 x ∈ [${precomp.xMin}, ${precomp.xMax}]、${enableAnomaly ? `仮想1対波あり β* = ${betaStar.toFixed(2)}, γ* = ${gammaStar.toFixed(2)}` : '仮想波なし'}）。`}
             xDomain={xDomain}
             yDomain={computed.leftYDomain}
             xTicks={xTicks}
