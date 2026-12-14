@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { MathInline } from './Math';
 import {
   PartThreeColumns,
@@ -303,7 +303,7 @@ function StepSlider({
 }
 
 /* ============================================================================
- * 上段左 SVG：F_p² 上のアフィン有理点（同縮尺）＋ 無限遠点 O 別枠
+ * 上段左 SVG：F_p × F_p 上のアフィン有理点（同縮尺）＋ 無限遠点 O 別枠
  * ============================================================================ */
 
 function AffinePointsSvg({
@@ -316,6 +316,7 @@ function AffinePointsSvg({
   readonly onSelectX: (x: number) => void;
 }) {
   const { p, affinePoints, slices, singularXs } = model;
+  const colRefs = useRef<Array<SVGGElement | null>>([]);
   const W = 400;
   const H = 398;
   const plotX = 54;
@@ -330,12 +331,18 @@ function AffinePointsSvg({
   const singularSet = useMemo(() => new Set(singularXs), [singularXs]);
   const fpLabel = `F${toSubscript(p)}`;
 
+  const selectAndFocusX = (nextX: number) => {
+    const clamped = clamp(nextX, 0, p - 1);
+    onSelectX(clamped);
+    colRefs.current[clamped]?.focus();
+  };
+
   const handleColKey = (e: KeyboardEvent<SVGGElement>, x: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); onSelectX((x + 1) % p); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); onSelectX((x - 1 + p) % p); }
-    else if (e.key === 'Home') { e.preventDefault(); onSelectX(0); }
-    else if (e.key === 'End') { e.preventDefault(); onSelectX(p - 1); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectX(x); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); selectAndFocusX((x + 1) % p); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); selectAndFocusX((x - 1 + p) % p); }
+    else if (e.key === 'Home') { e.preventDefault(); selectAndFocusX(0); }
+    else if (e.key === 'End') { e.preventDefault(); selectAndFocusX(p - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAndFocusX(x); }
   };
 
   const selCx = mapX(selectedSlice.x);
@@ -349,7 +356,7 @@ function AffinePointsSvg({
         role="group"
         aria-label={`素体 ${fpLabel} 上の ${formatWeierstrass(model.a, model.b, false)} のアフィン有理点 ${model.nAff} 個と無限遠点 O`}
       >
-        {/* 無限遠点 O の別枠（F_p² アフィン平面の外） */}
+        {/* 無限遠点 O の別枠（F_p × F_p アフィン平面の外） */}
         <g aria-label="無限遠点 O（射影閉包の +1 点）">
           <rect
             x={plotX} y={8} width={plotSize} height={32} rx={6}
@@ -359,8 +366,8 @@ function AffinePointsSvg({
             points={`${plotX + 18},17 ${plotX + 25},24 ${plotX + 18},31 ${plotX + 11},24`}
             fill="var(--p3-violet)" stroke="var(--bg-main)" strokeWidth={1.3}
           />
-          <text x={plotX + 33} y={28} fontSize={11} fontWeight={700} fill="var(--text-main)">
-            無限遠点 O（{fpLabel}² 外：+1 点）
+          <text x={plotX + 33} y={28} fontSize={10.8} fontWeight={700} fill="var(--text-main)">
+            無限遠点 O（{fpLabel}×{fpLabel} 外：+1）
           </text>
           <text
             x={plotX + plotSize - 9} y={28} textAnchor="end"
@@ -370,7 +377,7 @@ function AffinePointsSvg({
           </text>
         </g>
 
-        {/* 正方形アフィン平面 F_p² */}
+        {/* 正方形アフィン平面 F_p × F_p */}
         <rect x={plotX} y={plotY} width={plotSize} height={plotSize} fill="var(--bg-sub)" />
         {Array.from({ length: p }, (_, k) => {
           const px = mapX(k);
@@ -433,12 +440,13 @@ function AffinePointsSvg({
           return (
             <g
               key={`hit-${sl.x}`}
+              ref={(el) => { colRefs.current[sl.x] = el; }}
               className="ec-svg-hit"
               role="button"
               tabIndex={isCur ? 0 : -1}
-              aria-label={`x = ${sl.x}、右辺 ${sl.rhs} mod ${p}、解 y は ${sl.ys.length} 個`}
+              aria-label={`x = ${sl.x}、右辺 ${sl.rhs} mod ${p}、解 y は ${sl.ys.length} 個${sl.isSingularX ? `、特異点 (${sl.x}, 0)` : ''}`}
               aria-pressed={isCur}
-              onClick={() => onSelectX(sl.x)}
+              onClick={() => selectAndFocusX(sl.x)}
               onKeyDown={(e) => handleColKey(e, sl.x)}
             >
               <rect x={colLeft} y={plotY} width={step} height={plotSize} fill="transparent" />
@@ -495,6 +503,7 @@ function HasseErrorSvg({
   readonly selectedN: number;
   readonly onSelectN: (n: number) => void;
 }) {
+  const pointRefs = useRef<Record<number, SVGGElement | null>>({});
   const W = 400;
   const H = 398;
   const padL = 48;
@@ -510,13 +519,23 @@ function HasseErrorSvg({
   const zeroY = mapY(0);
   const topBoundY = mapY(2);
   const botBoundY = mapY(-2);
+  const topLabelY = 48;
+  const botLabelY = 347;
+
+  const selectAndFocusN = (nextN: number) => {
+    if (!model.isSmooth) return;
+    const clamped = clamp(nextN, 1, MAX_N);
+    onSelectN(clamped);
+    pointRefs.current[clamped]?.focus();
+  };
 
   const handlePointKey = (e: KeyboardEvent<SVGGElement>, n: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); onSelectN(n === MAX_N ? 1 : n + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); onSelectN(n === 1 ? MAX_N : n - 1); }
-    else if (e.key === 'Home') { e.preventDefault(); onSelectN(1); }
-    else if (e.key === 'End') { e.preventDefault(); onSelectN(MAX_N); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectN(n); }
+    if (!model.isSmooth) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); selectAndFocusN(n === MAX_N ? 1 : n + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); selectAndFocusN(n === 1 ? MAX_N : n - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); selectAndFocusN(1); }
+    else if (e.key === 'End') { e.preventDefault(); selectAndFocusN(MAX_N); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAndFocusN(n); }
   };
 
   const polyPoints = model.isSmooth
@@ -535,8 +554,8 @@ function HasseErrorSvg({
             : `特異曲線（Δ ≡ 0 mod ${model.p}）のためハッセ境界と楕円曲線のゼータは適用外`
         }
       >
-        <text x={padL} y={21} fontSize={10.8} fontWeight={600} fill="var(--text-sub)" className="p3-svg-math">
-          正規化誤差 (Nₙ − (pⁿ + 1)) / √(pⁿ) = −sₙ / √(pⁿ)
+        <text x={padL} y={21} fontSize={11} fontWeight={600} fill="var(--text-sub)" className="p3-svg-math">
+          正規化誤差 (Nₙ − (pⁿ + 1)) / √(pⁿ)
         </text>
         <rect x={padL} y={padT} width={plotW} height={plotH} fill="var(--bg-sub)" />
 
@@ -556,16 +575,20 @@ function HasseErrorSvg({
           );
         })}
 
-        {/* 縦グリッドと X 目盛り（n = 1..8） */}
+        {/* 縦ガイド（−2〜+2 の範囲に限定）と X 目盛り（n = 1..8） */}
         {Array.from({ length: MAX_N }, (_, i) => i + 1).map((n) => {
           const px = mapX(n);
           const isSel = model.isSmooth && n === selectedN;
           return (
             <g key={`hx-${n}`}>
               <line
-                x1={px} y1={padT} x2={px} y2={padT + plotH}
+                x1={px} y1={topBoundY} x2={px} y2={botBoundY}
                 stroke={isSel ? 'var(--p3-amber)' : 'var(--p3-grid)'}
-                strokeWidth={isSel ? 1.3 : 0.9} strokeDasharray={isSel ? '3 3' : undefined}
+                strokeWidth={isSel ? 1.4 : 0.9} strokeDasharray={isSel ? '3 3' : undefined}
+              />
+              <line
+                x1={px} y1={padT + plotH} x2={px} y2={padT + plotH + 4}
+                stroke={isSel ? 'var(--p3-amber)' : 'var(--border)'} strokeWidth={isSel ? 1.4 : 1}
               />
               <text
                 x={px} y={padT + plotH + 19} textAnchor="middle" fontSize={10.8}
@@ -579,15 +602,15 @@ function HasseErrorSvg({
 
         {model.isSmooth ? (
           <>
-            {/* ハッセ許容帯 [−2, +2] と外側余白の境界ラベル（点との衝突ゼロ） */}
+            {/* ハッセ許容帯 [−2, +2] と外側余白の短い境界ラベル（縦ガイド非貫通） */}
             <rect x={padL} y={topBoundY} width={plotW} height={botBoundY - topBoundY} fill="var(--p3-secondary-soft)" opacity={0.48} />
             <line x1={padL} y1={topBoundY} x2={padL + plotW} y2={topBoundY} stroke="var(--p3-secondary)" strokeWidth={1.6} strokeDasharray="6 3" />
             <line x1={padL} y1={botBoundY} x2={padL + plotW} y2={botBoundY} stroke="var(--p3-secondary)" strokeWidth={1.6} strokeDasharray="6 3" />
-            <text x={padL + plotW - 6} y={topBoundY - 8} textAnchor="end" fontSize={10.2} fontWeight={700} fill="var(--p3-secondary)">
-              +2：ハッセ上界（+2√pⁿ）
+            <text x={padL + plotW - 8} y={topLabelY} textAnchor="end" fontSize={11} fontWeight={700} fill="var(--p3-secondary)">
+              ハッセ上界 +2
             </text>
-            <text x={padL + plotW - 6} y={botBoundY + 15} textAnchor="end" fontSize={10.2} fontWeight={700} fill="var(--p3-secondary)">
-              −2：ハッセ下界（−2√pⁿ）
+            <text x={padL + plotW - 8} y={botLabelY} textAnchor="end" fontSize={11} fontWeight={700} fill="var(--p3-secondary)">
+              ハッセ下界 −2
             </text>
 
             <polyline points={polyPoints} fill="none" stroke="var(--p3-muted)" strokeWidth={1.3} strokeDasharray="3 3" opacity={0.75} />
@@ -606,12 +629,13 @@ function HasseErrorSvg({
               return (
                 <g
                   key={`ext-${ext.n}`}
+                  ref={(el) => { pointRefs.current[ext.n] = el; }}
                   className="ec-svg-hit"
                   role="button"
                   tabIndex={isSel ? 0 : -1}
                   aria-label={`拡大次数 n=${ext.n}、正規化誤差 ${formatSigned(ext.normErr, 3)}、N${toSubscript(ext.n)}=${formatBigInt(ext.nRecurrence)}`}
                   aria-pressed={isSel}
-                  onClick={() => onSelectN(ext.n)}
+                  onClick={() => selectAndFocusN(ext.n)}
                   onKeyDown={(e) => handlePointKey(e, ext.n)}
                 >
                   <rect x={cx - plotW / (MAX_N * 2)} y={padT} width={plotW / MAX_N} height={plotH} fill="transparent" />
@@ -657,6 +681,88 @@ function HasseErrorSvg({
 }
 
 /* ============================================================================
+ * 下段右ミニ SVG：複素平面上の半径 √p の円と逆根の共役対（同縮尺・非特異時のみ）
+ * ============================================================================ */
+
+function InverseRootsMiniSvg({
+  p,
+  t,
+  rootRe,
+  rootIm
+}: {
+  readonly p: PrimeP;
+  readonly t: number;
+  readonly rootRe: number;
+  readonly rootIm: number;
+}) {
+  const W = 144;
+  const H = 132;
+  const cx = 72;
+  const cy = 66;
+  const circleR = 38;
+  const sqrtP = Math.sqrt(p);
+  const px = cx + (rootRe / sqrtP) * circleR;
+  const dy = (rootIm / sqrtP) * circleR;
+  const pyTop = cy - dy;
+  const pyBot = cy + dy;
+
+  const side = t < 0 ? -1 : 1;
+  const labelX = t === 0 ? cx + 9 : px + side * 8;
+  const labelAnchor = side < 0 ? 'end' : 'start';
+  const topLabelY = pyTop - 4;
+  const botLabelY = pyBot + 11;
+  const barX1 = side < 0 ? labelX - 6.5 : labelX;
+  const barX2 = side < 0 ? labelX : labelX + 6.5;
+
+  return (
+    <svg
+      className="ec-roots-svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`複素平面上の半径 √${p} の円と逆根の共役対 (${formatSigned(rootRe, 3)}, ±${rootIm.toFixed(3)})`}
+    >
+      {/* 実軸・虚軸 */}
+      <line x1={18} y1={cy} x2={124} y2={cy} stroke="var(--p3-axis)" strokeWidth={1} />
+      <line x1={cx} y1={18} x2={cx} y2={116} stroke="var(--p3-axis)" strokeWidth={1} />
+      <text x={127} y={cy + 3.5} textAnchor="start" fontSize={9.5} fill="var(--text-sub)" className="p3-svg-math-it">
+        Re
+      </text>
+      <text x={cx} y={12} textAnchor="middle" fontSize={9.5} fill="var(--text-sub)" className="p3-svg-math-it">
+        Im
+      </text>
+
+      {/* 半径 √p の円（X・Y 同縮尺） */}
+      <circle
+        cx={cx} cy={cy} r={circleR}
+        fill="var(--p3-secondary-soft)" fillOpacity={0.34}
+        stroke="var(--p3-secondary)" strokeWidth={1.4} strokeDasharray="3 2"
+      />
+
+      {/* 原点〜α の半径線と共役対の垂線 */}
+      <line x1={cx} y1={cy} x2={px} y2={pyTop} stroke="var(--p3-secondary)" strokeWidth={0.95} opacity={0.5} />
+      <line x1={px} y1={pyTop} x2={px} y2={pyBot} stroke="var(--p3-primary)" strokeWidth={1} strokeDasharray="2 2" opacity={0.68} />
+      <line x1={px} y1={cy - 3} x2={px} y2={cy + 3} stroke="var(--p3-primary)" strokeWidth={1.2} />
+      <circle cx={cx} cy={cy} r={1.8} fill="var(--p3-axis)" />
+
+      {/* 共役対 2 点：(t/2, ±√(4p−t²)/2) */}
+      <circle cx={px} cy={pyTop} r={3.8} fill="var(--p3-primary)" stroke="var(--bg-main)" strokeWidth={1.2} />
+      <circle cx={px} cy={pyBot} r={3.8} fill="var(--p3-primary)" stroke="var(--bg-main)" strokeWidth={1.2} />
+
+      {/* 重なりを避けた最小直接ラベル（座標詳細は欄外テキスト） */}
+      <text x={labelX} y={topLabelY} textAnchor={labelAnchor} fontSize={10.5} fontWeight={700} fill="var(--p3-primary)" className="p3-svg-math-it">
+        α
+      </text>
+      <g>
+        <text x={labelX} y={botLabelY} textAnchor={labelAnchor} fontSize={10.5} fontWeight={700} fill="var(--p3-primary)" className="p3-svg-math-it">
+          α
+        </text>
+        <line x1={barX1} y1={botLabelY - 8.2} x2={barX2} y2={botLabelY - 8.2} stroke="var(--p3-primary)" strokeWidth={1} />
+      </g>
+    </svg>
+  );
+}
+
+/* ============================================================================
  * メイン図解コンポーネント（fig-28-01）
  * ============================================================================ */
 
@@ -664,6 +770,7 @@ export function EllipticCurveFigure() {
   const sliderAId = useId();
   const sliderBId = useId();
   const sliderXId = useId();
+  const rowBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
 
   const [prime, setPrime] = useState<PrimeP>(DEFAULT_P);
   const [coeffA, setCoeffA] = useState<number>(DEFAULT_A);
@@ -696,6 +803,21 @@ export function EllipticCurveFigure() {
     setSelectedN(DEFAULT_N);
   };
 
+  const selectAndFocusRowN = (nextN: number) => {
+    if (!model.isSmooth) return;
+    const clamped = clamp(nextN, 1, MAX_N);
+    setSelectedN(clamped);
+    rowBtnRefs.current[clamped]?.focus();
+  };
+
+  const handleRowKey = (e: KeyboardEvent<HTMLButtonElement>, n: number) => {
+    if (!model.isSmooth) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectAndFocusRowN(n === MAX_N ? 1 : n + 1); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectAndFocusRowN(n === 1 ? MAX_N : n - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); selectAndFocusRowN(1); }
+    else if (e.key === 'End') { e.preventDefault(); selectAndFocusRowN(MAX_N); }
+  };
+
   const eqTex = formatWeierstrass(safeA, safeB, true);
   const radicand = model.t !== null ? Math.max(0, 4 * prime - model.t * model.t) : 0;
   const rootsExactTex =
@@ -709,7 +831,7 @@ export function EllipticCurveFigure() {
     { id: 'pt', kind: 'dot', color: 'primary', label: 'アフィン有理点 (x, y)' },
     { id: 'sel', kind: 'dot', color: 'amber', label: `選択 x = ${safeX} 上の解` },
     { id: 'inf', kind: 'dot', color: 'violet', label: '無限遠点 O（◆ 別枠 +1）' },
-    ...(model.isSmooth ? [] : [{ id: 'sing', kind: 'ring' as const, color: 'warn' as const, label: '特異点 (f=f′=0)' }])
+    ...(model.isSmooth ? [] : [{ id: 'sing', kind: 'ring' as const, color: 'warn' as const, label: '特異点 (x, 0)（f=f′=0）' }])
   ];
 
   const rightLegend: readonly LegendItem[] = [
@@ -724,8 +846,8 @@ export function EllipticCurveFigure() {
       ? '平方非剰余 → 解 y は 0 個'
       : xSlice.ys.length === 1
         ? xSlice.isSingularX
-          ? '右辺 0 かつ f′(x)≡0 → 特異重根 y = 0（1 個）'
-          : '右辺 0 → 重根 y = 0（1 個）'
+          ? `右辺 0 かつ f′(x) ≡ 0 → 特異点 (${xSlice.x}, 0)（解は y = 0 の1個）`
+          : '右辺 0 → 解は y = 0 の1個'
         : `平方剰余 → 対称対 y ∈ {${xSlice.ys[0]}, ${xSlice.ys[1]}}（2 個、和 = ${prime}）`;
 
   return (
@@ -738,7 +860,7 @@ export function EllipticCurveFigure() {
       }
       subtitle={
         <>
-          <MathInline tex={`E: ${eqTex}`} /> の <MathInline tex={`\\mathbb{F}_{${prime}}^2`} /> アフィン点と無限遠点{' '}
+          <MathInline tex={`E: ${eqTex}`} /> の <MathInline tex={`\\mathbb{F}_{${prime}} \\times \\mathbb{F}_{${prime}}`} /> アフィン点と無限遠点{' '}
           <MathInline tex="\mathcal{O}" /> を直接数え、非特異時に拡大次数 <MathInline tex="n = 1 \dots 8" /> の正規化誤差とハッセ境界{' '}
           <MathInline tex="\pm 2p^{n/2}" /> を連動観察します。
         </>
@@ -760,14 +882,14 @@ export function EllipticCurveFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図で扱う素体 p ∈ {5, 7, 11, 13, 17, 19, 23}・拡大次数 n ≤ 8 の小さな計算例の確認は、定理 28.1・定理 28.2 や曲線版リーマン予想の厳密な証明の代替にはなりません。"
+      disclaimer="注意：本図で扱う素数 p ∈ {5, 7, 11, 13, 17, 19, 23}・拡大次数 n ≤ 8 の小さな計算例の確認は、定理 28.1・定理 28.2 や曲線版リーマン予想の厳密な証明の代替にはなりません。"
     >
       {/* 上段：共有 1:1 グリッド（gap: 14px、狭幅時は上下同時一列化） */}
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard
           heading={
             <>
-              <MathInline tex={`\\mathbb{F}_{${prime}}^2`} /> のアフィン有理点と無限遠点 <MathInline tex="\mathcal{O}" />
+              <MathInline tex={`\\mathbb{F}_{${prime}} \\times \\mathbb{F}_{${prime}}`} /> のアフィン有理点と無限遠点 <MathInline tex="\mathcal{O}" />
             </>
           }
           note={`N_aff = ${model.nAff}、N₁ = ${model.n1}`}
@@ -776,7 +898,8 @@ export function EllipticCurveFigure() {
           <AffinePointsSvg model={model} selectedX={safeX} onSelectX={setSelectedX} />
           <div className="ec-inspect-bar" aria-live="polite">
             <span>
-              <MathInline tex={`x = ${xSlice.x} \\implies y^2 \\equiv ${xSlice.rhs} \\pmod{${prime}}`} />
+              <MathInline tex={`x = ${xSlice.x}`} />{' '}
+              <MathInline tex={`\\implies y^2 \\equiv ${xSlice.rhs} \\pmod{${prime}}`} />
             </span>
             <span className="ec-inspect-detail">{xMeaning}</span>
           </div>
@@ -788,14 +911,16 @@ export function EllipticCurveFigure() {
               拡大次数 <MathInline tex="n = 1 \dots 8" /> の正規化誤差とハッセ境界
             </>
           }
-          note={model.isSmooth ? (model.allHasseOk ? '全 n で sₙ² ≤ 4pⁿ（整数判定）' : '境界外あり') : '特異曲線のため適用外'}
+          note={model.isSmooth ? (model.allHasseOk ? 'n=1〜8 で sₙ² ≤ 4pⁿ（整数判定）' : '境界外あり') : '特異曲線のため適用外'}
           legend={rightLegend}
         >
           <HasseErrorSvg model={model} selectedN={safeN} onSelectN={setSelectedN} />
           {model.isSmooth && extSelected ? (
             <div className="ec-inspect-bar" aria-live="polite">
               <span>
-                <MathInline tex={`n = ${extSelected.n}:\\; N_{${extSelected.n}} = ${formatBigIntTex(extSelected.nRecurrence)}`} />
+                <MathInline tex={`n = ${extSelected.n}`} />：
+                <MathInline tex={`N_{${extSelected.n}}`} />{' '}
+                <MathInline tex={`= ${formatBigIntTex(extSelected.nRecurrence)}`} />
               </span>
               <span className="ec-inspect-detail">
                 誤差 {formatSignedBigInt(extSelected.errFromMain)}（正規化 {formatSigned(extSelected.normErr, 3)}）
@@ -814,7 +939,7 @@ export function EllipticCurveFigure() {
       <PartThreeColumns placement="bottom" ratio="1:1">
         <div className="p3-card">
           <h5 className="p3-card-title">
-            操作：素体 <MathInline tex="p" />・係数 <MathInline tex="a, b" />・座標 <MathInline tex="x" />・拡大次数 <MathInline tex="n" />
+            操作：素数 <MathInline tex="p" />・係数 <MathInline tex="a, b" />・座標 <MathInline tex="x" />・拡大次数 <MathInline tex="n" />
           </h5>
 
           <div className="p3-control-block">
@@ -822,7 +947,7 @@ export function EllipticCurveFigure() {
               <span>素体 <MathInline tex="\mathbb{F}_p" /> の標数 <MathInline tex="p" /></span>
               <span className="p3-mono">p = {prime}</span>
             </div>
-            <div className="p3-btn-row" role="group" aria-label="素体 p の選択">
+            <div className="p3-btn-row" role="group" aria-label="素体の標数 p の選択">
               {PRIMES.map((pVal) => (
                 <button
                   key={pVal}
@@ -901,6 +1026,19 @@ export function EllipticCurveFigure() {
               >
                 特異例を確認（a=0, b=0）
               </button>
+              <button
+                type="button"
+                className="p3-chip-btn is-sm"
+                onClick={() => {
+                  setPrime(7);
+                  setCoeffA(6);
+                  setCoeffB(0);
+                  setSelectedX(0);
+                  setSelectedN(2);
+                }}
+              >
+                問題28.2（p=7, a=6, b=0）
+              </button>
             </div>
             <p className="p3-help-note">
               左図の縦列・右図の各点・右表の行はクリックとキーボード矢印で操作できます。
@@ -921,23 +1059,36 @@ export function EllipticCurveFigure() {
             <div className="p3-readout-row">
               <dt className="p3-readout-key">判別式 <MathInline tex="\Delta = -16(4a^3 + 27b^2)" /></dt>
               <dd className={`p3-readout-val ${model.isSmooth ? 'is-secondary' : 'is-warn'}`}>
-                <MathInline tex={`\\Delta \\equiv ${model.discModP} \\pmod{${prime}}`} />
+                <MathInline tex="\Delta" />{' '}
+                <MathInline tex={`\\equiv ${model.discModP} \\pmod{${prime}}`} />
               </dd>
               <dd className="p3-readout-sub">
                 整数値 {formatBigInt(BigInt(model.rawDisc))} →{' '}
                 {model.isSmooth
                   ? '非零のため非特異（楕円曲線）'
-                  : `0 (mod ${prime}) のため特異（特異点 x = ${model.singularXs.join(', ')}, y = 0）`}
+                  : `0 (mod ${prime}) のため特異（特異点 ${model.singularXs.map((sx) => `(${sx}, 0)`).join(', ')}）`}
               </dd>
             </div>
 
             <div className="p3-readout-row is-highlight">
               <dt className="p3-readout-key"><MathInline tex="\mathbb{F}_p" /> 直接計数（アフィン / 射影）</dt>
               <dd className="p3-readout-val is-primary">
-                <MathInline tex={`N_{\\mathrm{aff}} = ${model.nAff},\\; N_1 = ${model.n1}`} />
+                <span className="ec-eq-group">
+                  <span className="ec-eq-item">
+                    <MathInline tex="N_{\mathrm{aff}}" />{' '}
+                    <MathInline tex={`= ${model.nAff}`} />
+                  </span>
+                  <span className="ec-eq-item">
+                    <MathInline tex="N_1" />{' '}
+                    <MathInline tex={`= ${model.n1}`} />
+                  </span>
+                </span>
               </dd>
               <dd className="p3-readout-sub">
-                <MathInline tex={`N_1 = N_{\\mathrm{aff}} + 1 = ${model.nAff} + 1 = ${model.n1}`} />
+                <MathInline tex="N_1" />{' '}
+                <MathInline tex="= N_{\mathrm{aff}} + 1" />{' '}
+                <MathInline tex={`= ${model.nAff} + 1`} />{' '}
+                <MathInline tex={`= ${model.n1}`} />
                 （無限遠点 <MathInline tex="\mathcal{O}" /> の +1 を明示区別）
               </dd>
             </div>
@@ -949,10 +1100,13 @@ export function EllipticCurveFigure() {
                     トレース <MathInline tex="t = p + 1 - N_1" />・<MathInline tex="P(u)" />
                   </dt>
                   <dd className="p3-readout-val is-primary">
-                    <MathInline tex={`t = ${model.t}`} />
+                    <MathInline tex="t" />{' '}
+                    <MathInline tex={`= ${model.t}`} />
                   </dd>
                   <dd className="p3-readout-sub">
-                    <MathInline tex={`P(u) = 1 - tu + pu^2 = ${formatZetaPolyTex(model.t, prime)}`} />
+                    <MathInline tex="P(u)" />{' '}
+                    <MathInline tex="= 1 - tu + pu^2" />{' '}
+                    <MathInline tex={`= ${formatZetaPolyTex(model.t, prime)}`} />
                   </dd>
                 </div>
 
@@ -961,25 +1115,46 @@ export function EllipticCurveFigure() {
                     逆根 <MathInline tex="\alpha, \bar{\alpha}" />（<MathInline tex="P(u)=(1-\alpha u)(1-\bar{\alpha}u)" />）
                   </dt>
                   <dd className="p3-readout-val is-secondary">
-                    <MathInline tex={`\\alpha,\\bar{\\alpha} = ${rootsExactTex}`} />
+                    <MathInline tex="\alpha,\bar{\alpha}" />{' '}
+                    <MathInline tex={`= ${rootsExactTex}`} />
                   </dd>
-                  <dd className="p3-readout-sub">
-                    近似 {formatSigned(model.rootRe, 3)} ± {model.rootIm.toFixed(3)}i、
-                    <MathInline tex={`|\\alpha| = \\sqrt{${prime}} \\approx ${Math.sqrt(prime).toFixed(4)}`} />
-                    （<MathInline tex="P(u)" /> の零点は <MathInline tex="|u| = p^{-1/2}" />）
+                  <dd className="p3-readout-sub ec-roots-box">
+                    <InverseRootsMiniSvg
+                      p={prime}
+                      t={model.t}
+                      rootRe={model.rootRe}
+                      rootIm={model.rootIm}
+                    />
+                    <div className="ec-roots-meta">
+                      <div>
+                        半径 <MathInline tex={`\\sqrt{${prime}}`} />{' '}
+                        <MathInline tex={`\\approx ${Math.sqrt(prime).toFixed(4)}`} /> の円上（同縮尺）
+                      </div>
+                      <div>
+                        共役対 <MathInline tex="\left(\tfrac{t}{2},\,\pm\tfrac{\sqrt{4p-t^2}}{2}\right)" />：
+                        <span className="p3-mono">{formatSigned(model.rootRe, 3)} ± {model.rootIm.toFixed(3)}i</span>
+                      </div>
+                      <div>
+                        <MathInline tex="P(u)" /> の零点は <MathInline tex="|u| = p^{-1/2}" />
+                      </div>
+                    </div>
                   </dd>
                 </div>
 
                 {extN2 && model.n2Direct !== null ? (
                   <div className="p3-readout-row">
-                    <dt className="p3-readout-key"><MathInline tex="\mathbb{F}_{p^2}" /> 直接計数と漸化式の照合</dt>
+                    <dt className="p3-readout-key">二次拡大体 <MathInline tex="\mathbb{F}_{p^2}" /> 直接計数と漸化式の照合</dt>
                     <dd className="p3-readout-val is-secondary">
-                      直接 <MathInline tex={`N_2 = ${model.n2Direct}`} />（{model.n2DirectMatches ? '一致' : '不一致'}）
+                      直接 <MathInline tex="N_2" />{' '}
+                      <MathInline tex={`= ${model.n2Direct}`} />（{model.n2DirectMatches ? '一致' : '不一致'}）
                     </dd>
                     <dd className="p3-readout-sub">
-                      <MathInline tex={`\\mathbb{F}_{p^2} = \\mathbb{F}_{${prime}}[w]/(w^2 - ${model.nonSquareD})`} />
-                      （最小正非平方 <MathInline tex={`d = ${model.nonSquareD}`} />）の全 {prime * prime} 点探索 → 漸化式{' '}
-                      <MathInline tex={`p^2 + 1 - s_2 = ${formatBigIntTex(extN2.nRecurrence)}`} /> と照合済
+                      <MathInline tex="\mathbb{F}_{p^2}" />{' '}
+                      <MathInline tex={`= \\mathbb{F}_{${prime}}[w]/(w^2 - ${model.nonSquareD})`} />
+                      （最小正非平方 <MathInline tex={`d = ${model.nonSquareD}`} />）の全 {prime * prime} 個の{' '}
+                      <MathInline tex="x" /> を走査 → 漸化式{' '}
+                      <MathInline tex="p^2 + 1 - s_2" />{' '}
+                      <MathInline tex={`= ${formatBigIntTex(extN2.nRecurrence)}`} /> と照合済
                     </dd>
                   </div>
                 ) : null}
@@ -993,9 +1168,20 @@ export function EllipticCurveFigure() {
                       {extSelected.hasseOk ? '成立（境界内）' : '不成立'}
                     </dd>
                     <dd className="p3-readout-sub">
-                      <MathInline
-                        tex={`p^{${extSelected.n}} + 1 = ${formatBigIntTex(extSelected.mainTerm)},\\; s_{${extSelected.n}} = ${formatBigIntTex(extSelected.sN)},\\; N_{${extSelected.n}} = ${formatBigIntTex(extSelected.nRecurrence)}`}
-                      />
+                      <span className="ec-eq-group">
+                        <span className="ec-eq-item">
+                          <MathInline tex={`p^{${extSelected.n}} + 1`} />{' '}
+                          <MathInline tex={`= ${formatBigIntTex(extSelected.mainTerm)}`} />
+                        </span>
+                        <span className="ec-eq-item">
+                          <MathInline tex={`s_{${extSelected.n}}`} />{' '}
+                          <MathInline tex={`= ${formatBigIntTex(extSelected.sN)}`} />
+                        </span>
+                        <span className="ec-eq-item">
+                          <MathInline tex={`N_{${extSelected.n}}`} />{' '}
+                          <MathInline tex={`= ${formatBigIntTex(extSelected.nRecurrence)}`} />
+                        </span>
+                      </span>
                       <br />
                       整数比較：{formatBigInt(extSelected.sNSq)} ≤ {formatBigInt(extSelected.boundSq)}（4×{prime}
                       {toSuperscript(extSelected.n)}）
@@ -1042,14 +1228,17 @@ export function EllipticCurveFigure() {
                       const originClass =
                         ext.origin === 'direct-1' ? 'is-direct1' : ext.origin === 'direct-2' ? 'is-direct2' : '';
                       return (
-                        <tr key={ext.n} className={isSel ? 'is-selected' : undefined} onClick={() => setSelectedN(ext.n)}>
+                        <tr key={ext.n} className={isSel ? 'is-selected' : undefined} onClick={() => selectAndFocusRowN(ext.n)}>
                           <td>
                             <button
+                              ref={(el) => { rowBtnRefs.current[ext.n] = el; }}
                               type="button"
                               className="ec-row-btn"
+                              tabIndex={isSel ? 0 : -1}
                               aria-label={`拡大次数 n = ${ext.n} を選択`}
                               aria-pressed={isSel}
-                              onClick={(e) => { e.stopPropagation(); setSelectedN(ext.n); }}
+                              onClick={(e) => { e.stopPropagation(); selectAndFocusRowN(ext.n); }}
+                              onKeyDown={(e) => handleRowKey(e, ext.n)}
                             >
                               {ext.n}
                             </button>

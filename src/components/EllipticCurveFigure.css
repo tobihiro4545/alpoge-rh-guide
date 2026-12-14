@@ -164,3 +164,65 @@
   color: var(--p3-badge-ok-text);
   border-color: var(--p3-badge-ok-border);
 }
+
+/* 等号での折返しを許可する読取値グループ */
+.ec-eq-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 2px 10px;
+  max-width: 100%;
+}
+
+.ec-eq-item {
+  display: inline;
+  max-width: 100%;
+}
+
+/* 下段右：逆根の複素平面ミニ図＋欄外テキスト */
+.ec-roots-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 12px;
+  margin-top: 6px;
+  text-align: left;
+}
+
+.ec-roots-svg {
+  width: 118px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+}
+
+.ec-roots-meta {
+  flex: 1 1 155px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: calc(var(--font-size-wb) * 0.74);
+  line-height: 1.48;
+  color: var(--text-sub);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@container p3-root (max-width: 440px) {
+  .ec-eq-group {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .ec-eq-group {
+    justify-content: flex-start;
+  }
+}
