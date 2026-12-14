@@ -69,7 +69,7 @@ $$
 
 しかし$r \ge 2$のとき、$\varphi_p$と$\mathrm{Frob}_q$の振る舞いは大きく異なる。$\mathbb{F}_4$上で基礎体$\mathbb{F}_4$の元$c = \omega$と$x = 1$をとると、$\varphi_2(\omega \cdot 1) = \omega^2 = \omega + 1 \ne \omega = \omega\,\varphi_2(1)$となり、$\varphi_2$は$\mathbb{F}_4$を動かしてしまい$\mathbb{F}_4$-線形ではない。一方、$q = 4$乗の$\mathrm{Frob}_4(x) = x^4$は<!--ref:finite-fields#prop-26-2|第{n}章 命題 {n}.2-->[第26章 命題 26.2](./ch26-polynomial-rings-and-finite-fields.md#prop-26-2)<!--/ref--> (3)によってすべての$c \in \mathbb{F}_4$で$c^4 = c$を満たすため、$\mathbb{F}_{4^n}$上で$\mathrm{Frob}_4(cx) = c^4 x^4 = c\,\mathrm{Frob}_4(x)$となって$\mathbb{F}_4$-線形になる。$\varphi_p$は常に素体$\mathbb{F}_p$を固定し、$\mathrm{Frob}_q$は基礎体$\mathbb{F}_q$を固定するのである。
 
-さらに重要な問いを立てよう。体準同型$\varphi_p\colon K \to K$には**逆写像が存在するだろうか**。言い換えれば、標数$p$の体では任意の元$y \in K$が$p$乗根$y = x^p$を持つだろうか。実は、有限体では必ず逆写像が存在するのに対し、無限体になると一般には存在しない。この違いが有限体の剛性を生む。さらに標数$p$では通常の微分で$p$乗の情報が消えるため、後の章（<!--ch:hasse-derivatives-->[第29章](../outline.md#ch-hasse-derivatives)<!--/ch-->）では微分に細工が要ることになる。
+さらに重要な問いを立てよう。体準同型$\varphi_p\colon K \to K$には**逆写像が存在するだろうか**。言い換えれば、標数$p$の体では任意の元$y \in K$が$p$乗根$y = x^p$を持つだろうか。実は、有限体では必ず逆写像が存在するのに対し、無限体になると一般には存在しない。この違いが有限体の剛性を生む。さらに標数$p$では通常の微分で$p$乗の情報が消えるため、後の章（<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->）では微分に細工が要ることになる。
 
 <a id="prop-27-1"></a>
 > **命題 27.1（フロベニウス準同型の単射性・有限体での可逆性と無限体$\mathbb{F}_p(T)$での反例）**

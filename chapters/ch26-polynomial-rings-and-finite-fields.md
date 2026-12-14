@@ -819,7 +819,7 @@ $$
 として形式微分のライプニッツ則が得られる<!--mn:mn-26-12-->。
 
 ::: margin mn-26-12 | 標数$p$での注意点 | 形式微分のライプニッツ則
-極限や連続性を一切使わず、純代数的な係数操作だけで微分法則$(fg)' = f'g + fg'$が任意の体（もちろん有限体上でも）で成り立ちます。ただし標数$p$の体では$(X^p)' = p X^{p-1} = 0$のように、定数でない多項式の形式微分が恒等的に$0$になる現象が起きます。この「通常の微分が標数$p$で消えてしまう」壁を乗り越えるために、後に<!--ch:hasse-derivatives-->[第29章](../outline.md#ch-hasse-derivatives)<!--/ch-->で**ハッセ微分作用素**$D^{(k)}$を導入することになります。
+極限や連続性を一切使わず、純代数的な係数操作だけで微分法則$(fg)' = f'g + fg'$が任意の体（もちろん有限体上でも）で成り立ちます。ただし標数$p$の体では$(X^p)' = p X^{p-1} = 0$のように、定数でない多項式の形式微分が恒等的に$0$になる現象が起きます。この「通常の微分が標数$p$で消えてしまう」壁を乗り越えるために、後に<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->で**ハッセ微分作用素**$D^{(k)}$を導入することになります。
 :::
 
 次に$\alpha \in L$に対して$(X - \alpha)^2 \mid f(X) \iff f(\alpha) = f'(\alpha) = 0$を確かめる。因数定理（$f(\alpha) = 0 \iff (X - \alpha) \mid f(X)$）より、どちらの主張にも$f(X) = (X - \alpha)q_0(X)$（$q_0 \in L[X]$）という分解が含まれる。この式にライプニッツ則を適用すると、$(X - \alpha)' = 1_L$ゆえ
@@ -1146,7 +1146,7 @@ $\mathbb{F}_4, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_8, \mathbb{F}_9$（既定�
 2. **標数$p$の$p$乗公式（<!--ref:finite-fields#lem-26-3|補題 {n}.3-->[補題 26.3](#lem-26-3)<!--/ref--> (3)）**
    $(x + y)^p = x^p + y^p$は、<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->で**フロベニウス自己準同型**$\mathrm{Frob}_p(x) := x^p$として定式化され、数体$\mathbb{Q}$には存在しない「関数体特有の対称性」となって<!--ch:congruence-zeta..stepanov-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->の曲線版リーマン予想の証明を駆動します。
 3. **乗法群$\mathbb{F}_q^\times$の巡回性（<!--ref:finite-fields#thm-26-2|定理 {n}.2-->[定理 26.2](#thm-26-2)<!--/ref--> (2)）**
-   奇素数べき$q$の$\mathbb{F}_q^\times$が巡回群であることから、$x \mapsto x^{(q - 1)/2} \in \{\pm 1\}$が平方元を見分ける**二次指標**$\chi_2$となり、<!--ch:hasse-derivatives..stepanov-->[第29章](../outline.md#ch-hasse-derivatives)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->で曲線$y^2 = f(x)$の有理点個数を数える直接の道具になります（また<!--ch:dirichlet-characters-->[第32章](../outline.md#ch-dirichlet-characters)<!--/ch-->の指標理論とも合流します）。
+   奇素数べき$q$の$\mathbb{F}_q^\times$が巡回群であることから、$x \mapsto x^{(q - 1)/2} \in \{\pm 1\}$が平方元を見分ける**二次指標**$\chi_2$となり、<!--ch:hasse-derivatives..stepanov-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->で曲線$y^2 = f(x)$の有理点個数を数える直接の道具になります（また<!--ch:dirichlet-characters-->[第32章](../outline.md#ch-dirichlet-characters)<!--/ch-->の指標理論とも合流します）。
 4. **既約法と可約法の分岐（<!--ref:finite-fields#fig-26-01|対話型図解 {n}.1-->[対話型図解 26.1](#fig-26-01)<!--/ref-->）**
    多項式$f(T)$を法とする商環$\mathbb{F}_p[T]/(f(T))$が「体」として残る（不活性）か、異なる既約因子の積により直積へ分解する（分解）か、あるいは重複因子によって零でない冪零元を生じる（分岐）かという現象は、<!--ch:number-fields-->[第35章](../outline.md#ch-number-fields)<!--/ch-->で素数$p$が数体の整数環$\mathcal{O}_K$において不活性・分解・分岐する現象の鏡像です。
 :::
