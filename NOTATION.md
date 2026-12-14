@@ -156,15 +156,17 @@
 
 | 記号 | 定義・意味 | 備考 |
 | :--- | :--- | :--- |
-| $\chi \bmod q$ | 法$q$のディリクレ指標 | |
+| $\chi \bmod q$ | 法$q$のディリクレ指標 | 単元群$U_q := (\mathbb{Z}/q\mathbb{Z})^\times$上の準同型を単元外（$\gcd(n,q) > 1$）で$0$として$\mathbb{Z}$へ拡張。法$q = 1$では常に$1$をとる自明指標のみ |
 | $\chi_0$ | 法$q$の主指標（$\gcd(n,q)=1$ で $1$、それ以外で $0$） | |
-| 原始指標・導手 | $\chi$を誘導する最小の法を導手（conductor）といい、導手と法が一致するとき原始的（primitive）という | |
+| 原始指標・導手 | $\chi$を誘導する最小の法を導手（conductor）といい、導手と法が一致するとき原始的（primitive）という | 導手を$f$（$f \mid q$）と記す。整数列$\{\chi(n)\}_{n\in\mathbb{Z}}$の最小正周期は$\operatorname{lcm}(f, \operatorname{rad}(q))$（$\operatorname{rad}(q) := \prod_{p \mid q} p$、$\operatorname{rad}(1) := 1$） |
 | $G(\chi)$ | ガウス和 $\sum_{a=1}^q \chi(a)e(a/q)$ | $\tau\in\mathbb{H}$ との混同を避け、$\tau(\chi)$ ではなく $G(\chi)$ を用いる |
+| $\varepsilon(\chi)$ | 原始指標$\chi \bmod q$の根数 $i^{-\mathfrak{a}} G(\chi)/\sqrt{q}$（$\chi(-1) = (-1)^{\mathfrak{a}},\ \mathfrak{a}\in\{0,1\}$） | $\lvert\varepsilon(\chi)\rvert = 1$。関数等式$\xi(s,\chi) = \varepsilon(\chi)\xi(1-s,\overline{\chi})$に現れる |
 | $L(s,\chi)$ | ディリクレ $L$ 関数（$\operatorname{Re}(s)>1$ で $\sum_{n=1}^\infty \chi(n)n^{-s}$） | |
-| $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | |
+| $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | $\chi(-1) = (-1)^{\mathfrak{a}}$により偶指標で$\mathfrak{a}=0$、奇指標で$\mathfrak{a}=1$ |
 | $\psi(x,\chi)$ | 指標で重み付けられたチェビシェフ関数 $\sum_{n\le x}\chi(n)\Lambda(n)$ | |
 | $\psi(x; q, a)$ | 算術級数に対するチェビシェフ関数 $\sum_{\substack{n\le x \\ n\equiv a\pmod q}}\Lambda(n)$ | |
-| $\chi_d$ | 基本判別式$d$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用 |
+| $\chi_d$ | 基本判別式$d$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用。とくに$d \equiv 7 \pmod 8$の素数に対する基本判別式$\Delta = -d$では、ルジャンドル記号により$\chi_{-d}(n) = \left(\frac{n}{d}\right)$ |
+| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | 第34・44章の片側帰着で使用（$q = 1$も用いる）。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
 
 ---
 
