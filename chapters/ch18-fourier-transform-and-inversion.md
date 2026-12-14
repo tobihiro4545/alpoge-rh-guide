@@ -122,7 +122,7 @@ $$
 
 であるから、$t \to \infty$の極限をとれば$\bigl(\int_0^\infty e^{-u^2}\,du\bigr)^2 = \frac{\pi}{4}$を得る。被積分関数は正ゆえ$\int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}$、すなわち$\int_{-\infty}^\infty e^{-\pi x^2}\,dx = 1$である。$\blacksquare$
 
-なお、補題 18.1 を複素平面の水平直線へ広げ、複素定数$w$についての「シフト不変性」を組み込んだものが、次の**ガウス関数の自己双対性定理**である。
+なお、<!--ref:fourier#lem-18-1|補題 {n}.1-->[補題 18.1](#lem-18-1)<!--/ref-->を複素平面の水平直線へ広げ、複素定数$w$についての「シフト不変性」を組み込んだものが、次の**ガウス関数の自己双対性定理**である。
 
 <a id="thm-18-1"></a>
 > **定理 18.1（ガウス関数$e^{-\pi x^2}$のフーリエ自己双対性とスケール変換）**
@@ -234,7 +234,7 @@ $$
 
 を得る。$\blacksquare$
 
-定理 18.1 のスケール変換の式$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$をじっくり眺めてみよう。もし$a$を大きくして$g_a(x)$を原点付近の狭い幅に**ぎゅっと押し縮める**と、$\widehat{g_a}(y)$の指数は$-\pi y^2/a$と緩やかになって周波数側では**横に大きく広がる**。逆に$a = \varepsilon^2$（$\varepsilon \to 0+$）を周波数側に置いた関数$h_\varepsilon(y) = e^{-\pi\varepsilon^2 y^2}$のフーリエ変換をとると、空間側では面積$1$を保ったまま幅$\varepsilon$に急峻に尖る関数
+<!--ref:fourier#thm-18-1|定理 {n}.1-->[定理 18.1](#thm-18-1)<!--/ref-->のスケール変換の式$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$をじっくり眺めてみよう。もし$a$を大きくして$g_a(x)$を原点付近の狭い幅に**ぎゅっと押し縮める**と、$\widehat{g_a}(y)$の指数は$-\pi y^2/a$と緩やかになって周波数側では**横に大きく広がる**。逆に$a = \varepsilon^2$（$\varepsilon \to 0+$）を周波数側に置いた関数$h_\varepsilon(y) = e^{-\pi\varepsilon^2 y^2}$のフーリエ変換をとると、空間側では面積$1$を保ったまま幅$\varepsilon$に急峻に尖る関数
 
 $$
 K_\varepsilon(x) := \frac{1}{\varepsilon}e^{-\pi x^2 / \varepsilon^2}
@@ -340,7 +340,13 @@ $$
 
 **証明.** **(1)** 変数変換$u = x - t$により$\int f(t)g(x-t)\,dt = \int f(x-u)g(u)\,du$ゆえ$f \star g = g \star f$である。また$f, g \in \mathcal{S}(\mathbb{R})$より任意の$k \in \mathbb{Z}_{\ge 0}$と固定した$t$に対し$x \mapsto f(t)g^{(k)}(x - t)$の絶対値は$\lvert f(t)\rvert \lVert g\rVert_{0, k}$という$x$に依らない可積分優関数で抑えられるから、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2) を繰り返し適用して$f \star g \in C^\infty(\mathbb{R})$かつ$(f \star g)^{(k)} = f \star g^{(k)}$（$g \star f$から$= f^{(k)} \star g$）が成り立つ。
 
-さらに$f \star g \in \mathcal{S}(\mathbb{R})$を確かめるため、任意の$m, k \in \mathbb{Z}_{\ge 0}$をとる。$\lvert x\rvert^m = \lvert t + (x - t)\rvert^m \le 2^m(\lvert t\rvert^m + \lvert x - t\rvert^m)$を用いると<!--mn:mn-18-3-->、
+さらに$f \star g \in \mathcal{S}(\mathbb{R})$を確かめるため、任意の$m, k \in \mathbb{Z}_{\ge 0}$をとる。ここでは三角不等式に基づく評価$\lvert x\rvert^m = \lvert t + (x - t)\rvert^m \le 2^m(\lvert t\rvert^m + \lvert x - t\rvert^m)$を用いる<!--mn:mn-18-3-->。
+
+::: margin mn-18-3 | 三角不等式と$m$乗の分離 | $\lvert x\rvert^m = \lvert t + (x - t)\rvert^m \le 2^m(\lvert t\rvert^m + \lvert x - t\rvert^m)$
+$a, b \ge 0$に対して$\max(a, b) \le a + b$かつ$a + b \le 2\max(a, b)$ゆえ、$(a + b)^m \le 2^m \max(a, b)^m \le 2^m(a^m + b^m)$がすべての$m \in \mathbb{Z}_{\ge 0}$で成り立ちます。これにより畳み込みの重み$x^m$を$f$側の変数$t$と$g$側の変数$x - t$へきれいに分離できます。
+:::
+
+これより次を得る。
 
 $$
 \begin{aligned}
@@ -353,10 +359,6 @@ $$
 $$
 
 よって$\lVert f \star g\rVert_{m, k} < \infty$、すなわち$f \star g \in \mathcal{S}(\mathbb{R})$である。
-
-::: margin mn-18-3 | 三角不等式と$m$乗の分離 | $\lvert x\rvert^m = \lvert t + (x - t)\rvert^m \le 2^m(\lvert t\rvert^m + \lvert x - t\rvert^m)$
-$a, b \ge 0$に対して$\max(a, b) \le a + b$かつ$a + b \le 2\max(a, b)$ゆえ、$(a + b)^m \le 2^m \max(a, b)^m \le 2^m(a^m + b^m)$がすべての$m \in \mathbb{Z}_{\ge 0}$で成り立ちます。これにより畳み込みの重み$x^m$を$f$側の変数$t$と$g$側の変数$x - t$へきれいに分離できます。
-:::
 
 次にフーリエ変換$\widehat{f \star g}(y)$を計算しよう。2変数関数$\Phi(x, t) := f(t)g(x - t)e^{-2\pi i x y}$は$\mathbb{R} \times \mathbb{R}$上連続であり、任意の有界閉区間$K_1 = [-R, R]$上の$x$に対し$\lvert \Phi(x, t)\rvert \le \lVert g\rVert_{0,0}\lvert f(t)\rvert$（$\int \lvert f\rvert < \infty$）を満たす。また$g \in \mathcal{S}(\mathbb{R})$ゆえある定数$C > 0$で$\lVert f\rVert_{0,0}\lvert g(u)\rvert \le \frac{C}{1 + u^2}$が成り立つから、任意の$K_2 = [-R, R]$上の$t$（$\lvert t\rvert \le R$）に対し$\lvert x - t\rvert \ge \max(0, \lvert x\rvert - R)$を用いて$\lvert \Phi(x, t)\rvert \le \frac{C}{1 + \max(0, \lvert x\rvert - R)^2}$と$t$に依らない可積分優関数で抑えられ、かつ反復絶対積分も
 
