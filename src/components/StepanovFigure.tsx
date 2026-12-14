@@ -562,7 +562,7 @@ export function StepanovFigure() {
                   </dd>
                   <dd className="p3-readout-sub">
                     {current.exceedsTrivial
-                      ? `選択中の組で B = ${formatInt(current.B)} > q = ${formatInt(q)}（自明界超え）。m を √q 付近に寄せ、成立最小に近い b を選ぶと上界が縮みます。`
+                      ? `選択中の組で B = ${formatInt(current.B)} > q = ${formatInt(q)}（自明界超え）。m を固定すると、条件を満たす最小の b で B が最小になります。それでも q を超える場合があります。`
                       : `選択中の組で |S| = ${formatInt(charSum.absSum)} ≤ B = ${formatInt(current.B)} ≤ q = ${formatInt(q)}（自明界 q 以下）。`}
                   </dd>
                 </>
