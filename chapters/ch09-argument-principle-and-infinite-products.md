@@ -14,7 +14,7 @@ $$
 $$
 と厳密に表せるのか。<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->§3.4で触れた1735年のオイラーの着想（[`[Eul1735]`](../references/bibliography.md#bib-eul1735)）を複素解析で正当化するには、同じ零点を持つ関数同士の無零点因子$e^{g(z)}$の自由度を封じる必要がある。
 
-本章では§9.1で有理型関数と**偏角の原理**（argument principle）、§9.2で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く§9.3で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、§9.4で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の$N(T)$へ直結する柱である。
+本章では§9.1で有理型関数と**偏角の原理**（argument principle）、§9.2で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く§9.3で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、§9.4で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の$N(T)$へ直結する柱である。
 
 ---
 
@@ -589,7 +589,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：対の組み方と収束因子
-定理 9.4の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の原型です。
+定理 9.4の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](./ch12-stirling-jensen-and-hadamard-product.md)<!--/ch-->のアダマール積の原型です。
 :::
 
 ---
