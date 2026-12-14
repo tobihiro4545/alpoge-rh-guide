@@ -794,7 +794,7 @@ export function ZeroWavesFigure() {
           区間 <MathInline tex="x \in [2, 35]" /> で <MathInline tex="K" /> を{' '}
           <MathInline tex="0 \to 1 \to 5 \to 15 \to 50" /> と増やし、素数{' '}
           <MathInline tex="2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31" /> や素数冪{' '}
-          <MathInline tex="4, 8, 9, 16, 25, 27, 32" /> の位置にだけ急な立ち上がりと中点通過が現れる様子を観察しましょう。
+          <MathInline tex="4, 8, 9, 16, 25, 27, 32" /> の付近での立ち上がりと中点への近づき方を比較しましょう。
         </>,
         <>
           <strong>
@@ -811,7 +811,7 @@ export function ZeroWavesFigure() {
           をオンにし、
           <MathInline tex="\beta_*" /> を <MathInline tex="0.50" /> から <MathInline tex="0.80" />{' '}
           へ上げると単一波の包絡線 <MathInline tex="\pm 2x^{\beta_*-1/2}/|\rho_*|" /> が増大する一方、
-          <MathInline tex="\gamma_*" /> は振動の細かさ（角周波数）と振幅係数 <MathInline tex="1/|\rho_*|" /> を変えることを確認しましょう。
+          <MathInline tex="\gamma_*" /> は振動の細かさ（角周波数）と単一対の振幅係数 <MathInline tex="2/|\rho_*|" /> を変えることを確認しましょう。
         </>
       ]}
       disclaimer={

@@ -461,7 +461,17 @@ export function WeilFigure() {
       }
     ];
 
-    const hasNoPrimeInBump = kind === 'bump' && weil.prime === 0;
+    let hasPrimeInBumpNonzero = false;
+    if (kind === 'bump') {
+      for (let i = 0; i < weil.spikes.length; i += 1) {
+        const u = Math.log(weil.spikes[i].n);
+        if (Math.abs(u - u0) < w || Math.abs(-u - u0) < w) {
+          hasPrimeInBumpNonzero = true;
+          break;
+        }
+      }
+    }
+    const hasNoPrimeInBump = kind === 'bump' && !hasPrimeInBumpNonzero;
     const truncatedOutsideView = weil.cutoff > Math.floor(Math.exp(SPIKE_VIEW_MAX_U));
 
     return {
@@ -841,7 +851,8 @@ export function WeilFigure() {
         <>
           試験窓関数 <MathInline tex="h" /> を用いたヴェイユ型明示公式（定理 21.3 (2)・問題 21.3）
           <MathInline tex="\sum_{n\ge 2}\frac{\Lambda(n)}{\sqrt{n}}(h(\log n)+h(-\log n)) = \Phi(1)+\Phi(0)-\sum_{\rho}\Phi(\rho)+I_\Gamma(h)" />{' '}
-          の両辺を独立に計算し、上半平面の最初の <MathInline tex="K" /> 対の非自明零点{' '}
+          の両辺を独立に計算し、上半平面の最初の <MathInline tex="K" /> 個とその共役からなる{' '}
+          <MathInline tex="K" /> 対の非自明零点{' '}
           <MathInline tex="\frac{1}{2}\pm i\gamma_k" /> の和が急速に素数側の和へ収束する様子を観察します。
         </>
       }
@@ -894,9 +905,9 @@ export function WeilFigure() {
           <MathInline tex="K" /> が増える不確定性関係を観察しましょう。
         </>,
         <>
-          <strong>生の階段と平滑化誤差の対比表示</strong>をオンにし、同じ零点対数{' '}
+          <strong>生の階段と平滑化誤差の対比表示</strong>をオンにし、両者は対象と尺度の異なる 2 量である点に留意しつつ、同じ零点対数{' '}
           <MathInline tex="K" /> でヴェイユ平滑化の絶対誤差と生の階段{' '}
-          <MathInline tex="\psi_0(x)-x" /> の打切り誤差（ギブズ振動が残る緩慢な収束）の桁の違いを比べましょう。
+          <MathInline tex="\psi_0(x)-x" /> の打切り誤差（ギブズ振動が残る緩慢な収束）の桁の減衰傾向を比べましょう。
         </>,
         <>
           バンプ窓で <MathInline tex="u_0 = 0.0,\; w = 0.15" /> のように台に素数冪が 1 つも含まれない設定（左辺{' '}
@@ -907,9 +918,12 @@ export function WeilFigure() {
       disclaimer={
         <>
           <strong>数値計算と証明の区別：</strong>
-          本図解は LMFDB 準拠の最初の 100 対の零点虚部（<MathInline tex="\gamma_1,\dots,\gamma_{100}" />
-          ）と有限桁の数値求積・打切り和を用いた探索的実験です。ガウス窓の左辺は無限素数冪和を{' '}
-          <MathInline tex="n \le \lfloor e^{|u_0|+6w}\rfloor" /> で打ち切った近似であり、部分和の誤差は{' '}
+          本図解は LMFDB 準拠の上半平面の最初の 100 個の非自明零点虚部（<MathInline tex="\gamma_1,\dots,\gamma_{100}" />
+          ）とその共役からなる 100 対と、有限桁の数値求積・打切り和を用いた探索的実験です。ガウス窓では左辺の無限素数冪和を{' '}
+          <MathInline tex="n \le \lfloor e^{|u_0|+6w}\rfloor" /> で打ち切り、ガンマ項{' '}
+          <MathInline tex="I_\Gamma(h)" /> を 32 点 Gauss-Legendre 求積等の数値積分で近似しています（バンプ窓では{' '}
+          <MathInline tex="\Phi" /> も複合 Gauss-Legendre 求積で近似）。また生の階段{' '}
+          <MathInline tex="\psi_0(x)-x" /> との対比は対象関数・尺度の異なる 2 量の絶対誤差を並べた参考比較であり、部分和の誤差は{' '}
           <MathInline tex="K" /> に対して必ずしも単調に減少しません。数値の一致は直感的理解のための確認であり、定理 21.3 の厳密な証明や精度保証を代替するものではありません。
         </>
       }
@@ -924,15 +938,15 @@ export function WeilFigure() {
           }
           note={
             primePanelData.hasNoPrimeInBump
-              ? '窓の台に素数冪なし（左辺 = 0）'
+              ? '窓の非零域に素数冪なし（左辺 = 0）'
               : primePanelData.truncatedOutsideView
                 ? `描画 u ∈ [0, 6]（和の打切り n ≤ ${weil.cutoff.toLocaleString()}）`
-                : `描画 u ∈ [0, 6]（有効スパイク ${primePanelData.activeSpikeCount} 個）`
+                : `描画 u ∈ [0, 6]（積 > 10⁻⁶ のスパイク ${primePanelData.activeSpikeCount} 本）`
           }
           legend={primeLegend}
         >
           <CartesianPlot
-            ariaLabel={`素数冪スパイク Λ(n)/√n と対称窓 h(u)+h(-u) の配置（u0 = ${u0.toFixed(2)}, w = ${w.toFixed(2)}）。窓内の有効素数冪は ${primePanelData.activeSpikeCount} 個、左辺合計は ${formatSigned(weil.prime, 4)}。`}
+            ariaLabel={`素数冪スパイク Λ(n)/√n と対称窓 h(u)+h(-u) の配置（u0 = ${u0.toFixed(2)}, w = ${w.toFixed(2)}）。積が 10⁻⁶ を超えるスパイクは ${primePanelData.activeSpikeCount} 本、左辺合計は ${formatSigned(weil.prime, 4)}。`}
             xDomain={[0, SPIKE_VIEW_MAX_U]}
             yDomain={primePanelData.yDomain}
             xTicks={[0, 1, 2, 3, 4, 5, 6]}
@@ -999,7 +1013,7 @@ export function WeilFigure() {
               note={
                 rawComparisonData.isOutOfDomain
                   ? 'x = e^{u₀} = 1 は生公式対象外'
-                  : `同一の ${K} 対の零点波で x = e^{u₀} ≈ ${xCenter.toFixed(2)} を比較`
+                  : `同一の ${K} 対で尺度の異なる2量の誤差減衰を対比（x = e^{u₀} ≈ ${xCenter.toFixed(2)}）`
               }
               legend={rawCompLegend}
             >
@@ -1096,7 +1110,7 @@ export function WeilFigure() {
             <p className="p3-help-note">
               {kind === 'gaussian'
                 ? 'ガウス窓では h(u) = exp(−((u−u₀)/w)²) を用い、w が大きいほど Φ(1/2+iγ) の縦方向減衰が急峻になります。'
-                : 'コンパクト台バンプ窓では |u−u₀| < w の内部のみで非零（β(v) = exp(−1/(1−v²))）となり、左辺は厳密な有限和です。'}
+                : 'コンパクト台バンプ窓では |u−u₀| < w の内部のみで非零（β(v) = exp(−1/(1−v²))）となり、左辺は理論上有限和です（数値計算は倍精度）。'}
             </p>
           </div>
 
@@ -1113,7 +1127,7 @@ export function WeilFigure() {
               id={kSliderId}
               type="range"
               className="p3-slider"
-              aria-label="上半平面の非自明零点対の個数 K"
+              aria-label="上半平面の最初の K 個とその共役からなる共役零点対の個数 K"
               min={0}
               max={MAX_K}
               step={1}
@@ -1199,9 +1213,11 @@ export function WeilFigure() {
               <dd className="p3-readout-sub">
                 {kind === 'gaussian'
                   ? `無限和の数値打切り上限：n ≤ ${weil.cutoff.toLocaleString()}（⌊e^(|u₀|+6w)⌋）`
-                  : weil.prime === 0
-                    ? `台内上限 n ≤ ${weil.cutoff.toLocaleString()}（台内に素数冪なし・厳密に 0）`
-                    : `有限台の上限：n ≤ ${weil.cutoff.toLocaleString()}（厳密有限和）`}
+                  : primePanelData.hasNoPrimeInBump
+                    ? `台内上限 n ≤ ${weil.cutoff.toLocaleString()}（窓の非零域に素数冪なし・左辺 = 0）`
+                    : weil.prime === 0
+                      ? `有限台の上限：n ≤ ${weil.cutoff.toLocaleString()}（非零域端付近で倍精度アンダーフロー）`
+                      : `有限台の上限：n ≤ ${weil.cutoff.toLocaleString()}（有限台の素数冪和）`}
               </dd>
             </div>
 
@@ -1225,7 +1241,7 @@ export function WeilFigure() {
               <dd className="p3-readout-sub">
                 {metrics.relError !== null
                   ? `参考・相対誤差：${formatScientific(metrics.relError, 2)}`
-                  : '左辺が 0 のため相対誤差は非表示'}
+                  : '左辺の絶対値が 10⁻¹² 以下のため相対誤差は非表示'}
                 {metrics.nextWaveMag !== null
                   ? ` ／ 次項 |−2 Re Φ(ρ_${K + 1})| ≈ ${formatScientific(metrics.nextWaveMag, 2)}`
                   : ''}
@@ -1294,8 +1310,8 @@ export function WeilFigure() {
                       {formatScientific(rawComparisonData.rawAbsErrorK, 3)}
                     </dd>
                     <dd className="p3-readout-sub">
-                      打切り値：{formatSigned(rawComparisonData.rawApproxK, 5)}（平滑化誤差は{' '}
-                      {formatScientific(metrics.absError, 2)}）
+                      打切り値：{formatSigned(rawComparisonData.rawApproxK, 5)}（平滑化誤差{' '}
+                      {formatScientific(metrics.absError, 2)} とは対象・尺度が異なる参考対比）
                     </dd>
                   </div>
                 </dl>
