@@ -5,7 +5,7 @@
   { "id": "zeta-euler", "kind": "chapter", "stem": "zeta-and-euler-product", "status": "ai-reviewed", "title": "ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか" },
   { "id": "zeta-wall", "kind": "chapter", "stem": "log-derivative-and-real-wall", "status": "ai-reviewed", "title": "対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ" },
   { "id": "complex-powers", "kind": "chapter", "stem": "holomorphic-and-complex-powers", "status": "ai-reviewed", "title": "虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$" },
-  { "id": "cauchy-integral", "kind": "chapter", "stem": "cauchy-integral-and-analyticity", "status": "writing", "title": "複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす" },
+  { "id": "cauchy-integral", "kind": "chapter", "stem": "cauchy-integral-and-analyticity", "status": "ai-reviewed", "title": "複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす" },
   { "id": "identity-continuation", "kind": "chapter", "stem": "identity-theorem-and-zeta-extension", "status": "writing", "title": "一致の定理とパラメータ積分——局所が全体を縛り上げ、$\\zeta(s)$が壁を越える" },
   { "id": "residues", "kind": "chapter", "stem": "laurent-series-and-residues", "status": "writing", "title": "特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算" },
   { "id": "argument-products", "kind": "chapter", "stem": "argument-principle-and-infinite-products", "status": "writing", "title": "境界を歩いて零点を数える——偏角の原理・無限積と$\\sin\\pi z$の分解" },
