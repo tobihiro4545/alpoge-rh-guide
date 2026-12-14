@@ -23,8 +23,8 @@
    - 二項級数の収束領域の厳密な解析を通じて、部分和の差から級数の収束を導く部分和分法（アーベルの補題・アーベルの定理）を確立した古典的論文。
 8. <a id="bib-mob1832"></a>**`[Mob1832]`** **アウグスト・フェルディナント・メビウス**（August Ferdinand Möbius）, *"Über eine besondere Art von Umkehrung der Reihen"*, *Journal für die reine und angewandte Mathematik* **9** (1832), pp. 105–123.
    - ベキ級数および算術的積の反転公式を通じて、後にメビウス関数$\mu(n)$と呼ばれる係数とメビウスの反転公式を導入した原論文。
-9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81.
-   - ディリクレ指標と$L$級数を導入し、実変数$s \to 1+$の極限挙動と$L(1,\chi) \ne 0$から算術級数中の素数の無限性を証明した解析的整数論の記念碑的論文。
+9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81（Ralf Stephan 英訳 arXiv:0808.1408v2: https://arxiv.org/pdf/0808.1408v2#page=19 ）.
+   - §10で1の冪根の和により合同類を取り出す。一般の法における実非主指標の $L(1,\chi)\ne 0$ については、§11で発表時の証明を省き二次形式の類数との関係を説明し、別の研究を参照している。続く1838〜1839年の二部作は[DirHist](#bib-dirhist) p.2を参照。
 10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
     - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から素数の頻度に関心を持ち、対数表・素数表を用いて$100$万までは長さ$1000$の区間ごとに集計し、のちに$300$万まで調べた経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料（集計表の解説: https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 ）。
 11. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
@@ -135,12 +135,13 @@
     - 第30章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
 65. <a id="bib-bom1973"></a>**`[Bom1973]`** **エンリコ・ボンビエリ**（Enrico Bombieri）, *"Counting points on curves over finite fields"*, *Séminaire Bourbaki* 1972/73, exposé 430（1974年刊；https://www.numdam.org/item/SB_1972-1973__15__234_0/ ）.
     - 第30章のステパノフ法と有限体上の曲線への展開について、ブルバキ・セミナー講演録の書誌と原文を確認できる。
-66. <a id="bib-lan1905"></a>**`[Lan1905]`** **エドムント・ランダウ**（Edmund Landau）, *"Über einen Satz von Tschebyschef"*, *Math. Ann.* **61** (1905), pp. 527–550.
-    - 第31章で証明するランダウの正値性定理および第33章の実二次指標に対する$L(1,\chi)\ne 0$への応用について、原典となる1905年論文の書誌を確認できる。
+66. <a id="bib-lan1905"></a>**`[Lan1905]`** **エドムント・ランダウ**（Edmund Landau）, *"Über einen Satz von Tschebyschef"*, *Math. Ann.* **61** (1905), pp. 527–550（Göttingen 原典: https://www.digizeitschriften.de/download/pdf/235181684_0061/log53.pdf#page=1 ）.
+    - 非負係数のディリクレ級数の収束軸上の実点についての出典。第31章では積分の形に広げ、第33章では実非主指標に応用する。
 67. <a id="bib-dirhist"></a>**`[DirHist]`** **Dictionary of Scientific Biography**, ディリクレ伝（https://mathshistory.st-andrews.ac.uk/DSB/Dirichlet.pdf ）.
     - 第32章・第33章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
-68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811).
+68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811)（原典: https://gdz.sub.uni-goettingen.de/id/PPN602151724 ）.
     - 第34章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
+    - 符号決定の年次と初期史の参照として、Samuel James Patterson, *Gauß Sums*, Oberwolfach Report No. 26/2001, p. 8（ https://publications.mfo.de/bitstream/handle/mfo/2662/Report_01_26.pdf?isAllowed=y&sequence=1#page=8 ）を併記する。
 69. <a id="bib-moore1896"></a>**`[Moore1896]`** **E. H. Moore**, *"A doubly-infinite system of simple groups"*, *Mathematical Papers Read at the International Mathematical Congress (Chicago, 1893)*, Macmillan, 1896, pp. 208–242.
     - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
 
@@ -202,6 +203,9 @@
 4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
    - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
    - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
+   - 重みと余り項の定義: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L43-L66
+   - 二次ひねりの同時非消滅: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L800
+   - 片側上界からの帰着: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L31-L42
 
 ### C-3. 独立した計算機検証・公式声明
 
