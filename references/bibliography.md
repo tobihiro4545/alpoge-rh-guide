@@ -122,6 +122,24 @@
     - RHから素数分布の誤差評価を導く論文。
 59. <a id="bib-mty24"></a>**`[MTY24]`** **Michael J. Mossinghoff, Timothy S. Trudgian & Andrew Yang**, *"Explicit zero-free regions for the Riemann zeta-function"*, *Research in Number Theory* **10**, article 11 (2024)（https://doi.org/10.1007/s40993-023-00498-y ）.
     - ヴィノグラードフ＝コロボフ型の無零点領域の現代的な定量評価。
+60. <a id="bib-gal1830"></a>**`[Gal1830]`** **エヴァリスト・ガロア**（Évariste Galois）, *"Sur la théorie des nombres"*, *Bulletin de Férussac* **XIII**（1830年6月）, p. 428以下（再録: https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31 ）.
+    - 第26章で扱う有限体$\mathbb{F}_q$の構成とその歴史的背景について、ガロアの1830年論文の書誌と再録を確認できる。
+61. <a id="bib-art1924"></a>**`[Art1924]`** **エミール・アルティン**（Emil Artin）, *"Quadratische Körper im Gebiete der höheren Kongruenzen, I, II"*, *Mathematische Zeitschrift* **19** (1924), pp. 153–206, 207–246.
+    - 第27章で扱う関数体$\mathbb{F}_q(T)$と数体$\mathbb{Q}$の対応および2次関数体のゼータの歴史的出典として、アルティンの1924年論文の書誌を確認できる。
+62. <a id="bib-weil1940"></a>**`[Weil1940]`** **アンドレ・ヴェイユ**（André Weil）, シモーヌ・ヴェイユ（Simone Weil）宛書簡（1940年3月・ルーアン）；英訳 *"A 1940 Letter of André Weil on Analogy in Mathematics"*, *Notices of the AMS* **52**, no. 3 (2005)（https://wstein.org/129-05/refs/Weil-Letter_on_Analogy.pdf ）.
+    - 第28章で述べる数体と関数体の類比および合同ゼータ関数の背景について、1940年3月にルーアンから送られた書簡の英訳を確認できる。
+63. <a id="bib-has1936"></a>**`[Has1936]`** **ヘルムート・ハッセ**（Helmut Hasse）, *"Theorie der höheren Differentiale in einem algebraischen Funktionenkörper mit vollkommenem Konstantenkörper bei beliebiger Charakteristik"*, pp. 50–54；**オスヴァルト・タイヒミュラー**（Oswald Teichmüller）, *"Differentialrechnung bei Charakteristik p"*, pp. 89–99（別論文としていずれも *J. reine angew. Math.* **175** (1936) に収録；https://www.degruyterbrill.com/journal/key/crll/1936/175/html ）.
+    - 第29章で導入する標数$p$の高階微分（ハッセ微分作用素）の原典として、同一巻に収められた両者の別論文の書誌を確認できる。
+64. <a id="bib-ste1969"></a>**`[Ste1969]`** **S. A. Stepanov**, *"On the number of points of a hyperelliptic curve over a finite prime field"*, *Math. USSR-Izv.* **3** (1969), pp. 1103–1114（https://doi.org/10.1070/IM1969v003n05ABEH000834 ）.
+    - 第30章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
+65. <a id="bib-bom1973"></a>**`[Bom1973]`** **エンリコ・ボンビエリ**（Enrico Bombieri）, *"Counting points on curves over finite fields"*, *Séminaire Bourbaki* 1972/73, exposé 430（1974年刊；https://www.numdam.org/item/SB_1972-1973__15__234_0/ ）.
+    - 第30章のステパノフ法と有限体上の曲線への展開について、ブルバキ・セミナー講演録の書誌と原文を確認できる。
+66. <a id="bib-lan1905"></a>**`[Lan1905]`** **エドムント・ランダウ**（Edmund Landau）, *"Über einen Satz von Tschebyschef"*, *Math. Ann.* **61** (1905), pp. 527–550.
+    - 第31章で証明するランダウの正値性定理および第33章の実二次指標に対する$L(1,\chi)\ne 0$への応用について、原典となる1905年論文の書誌を確認できる。
+67. <a id="bib-dirhist"></a>**`[DirHist]`** **Dictionary of Scientific Biography**, ディリクレ伝（https://mathshistory.st-andrews.ac.uk/DSB/Dirichlet.pdf ）.
+    - 第32章・第33章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
+68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811).
+    - 第34章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
 
 ---
 
@@ -148,6 +166,8 @@
    - ガンマ関数のオイラー・マスケローニ定数、相補公式・倍数公式、ガウスの極限公式、および$1/\Gamma(s)$の無限積表示に関する現代的な標準リファレンス。
 8. <a id="bib-lmfdb-zeta"></a>**`[LMFDB]`** **The LMFDB Collaboration**, *Zeros of the Riemann zeta function*（https://www.lmfdb.org/zeros/zeta/ ）.
    - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
+9. <a id="bib-han96"></a>**`[Han96]`** **Søren Have Hansen**, *Rational Points on Curves over Finite Fields*, 1996, Thm. 2.4（https://gkorpal.github.io/files/hansen_curves-over-finite-fields.pdf#page=16 ）.
+   - 第28章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
 
 ---
 
