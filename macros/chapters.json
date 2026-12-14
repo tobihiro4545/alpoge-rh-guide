@@ -12,7 +12,7 @@
   { "id": "infinite-products", "kind": "chapter", "stem": "infinite-products-and-sine", "status": "ai-reviewed", "title": "無限個の零点から関数を組む——無限積の収束理論と$\\sin\\pi z$の分解" },
   { "id": "gamma-function", "kind": "chapter", "stem": "gamma-function-and-reflection", "status": "ai-reviewed", "title": "無限素数を担う関数——ガンマ関数$\\Gamma(s)$の解析接続・無限積・相補公式" },
   { "id": "continuation", "kind": "chapter", "stem": "hankel-continuation-and-trivial-zeros", "status": "ai-reviewed", "title": "壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点" },
-  { "id": "functional-equation", "kind": "chapter", "stem": "functional-equation-and-xi", "status": "writing", "title": "臨界線を映す鏡——リーマンの関数等式と「無限素数」$\\Gamma$因子の秘密" },
+  { "id": "functional-equation", "kind": "chapter", "stem": "functional-equation-and-xi", "status": "ai-reviewed", "title": "臨界線を映す鏡——リーマンの関数等式と「無限素数」$\\Gamma$因子の秘密" },
   { "id": "stirling-jensen", "kind": "chapter", "stem": "stirling-formula-and-jensen", "status": "writing", "title": "ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界" },
   { "id": "hadamard-product", "kind": "chapter", "stem": "borel-caratheodory-and-hadamard-product", "status": "ai-reviewed", "title": "整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理" },
   { "id": "zeros", "kind": "chapter", "stem": "critical-strip-zeros-and-riemann-hypothesis", "status": "ai-reviewed", "title": "臨界帯の幾何学とリーマン予想——$\\xi(s)$の零点展開と個数公式$N(T)$" },
