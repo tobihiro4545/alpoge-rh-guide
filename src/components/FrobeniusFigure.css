@@ -1,0 +1,414 @@
+/* 第27章 フロベニウス写像の対話型図解（FrobeniusFigure.tsx）専用スタイル */
+
+/* 上下二列の共有グリッド（1:1、gap: 14px、実幅 720px 未満で上下同時一列） */
+.frob-grid {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.frob-grid.is-top {
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+.frob-grid.is-bottom {
+  align-items: start;
+}
+
+@container p3-root (max-width: 719.98px) {
+  .frob-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 760px) {
+    .frob-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* セレクト・ボタン補助 */
+.frob-select {
+  appearance: auto;
+  width: 100%;
+  min-height: 34px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-size-wb) * 0.8);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.frob-select:hover {
+  border-color: var(--accent);
+}
+
+.frob-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.p3-fig .p3-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* SVG 内のキーボードフォーカス可能な要素 */
+.frob-svg-interactive {
+  cursor: pointer;
+}
+
+.frob-svg-interactive:focus-visible {
+  outline: none;
+}
+
+.frob-svg-focus-ring {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frob-svg-interactive:focus-visible .frob-svg-focus-ring {
+  opacity: 1;
+}
+
+/* 右パネル内の小見出し・帯グラフ凡例・既約因子一覧 */
+.frob-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 10px 0 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: calc(var(--font-size-wb) * 0.78);
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 0;
+}
+
+.frob-section-head:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.frob-section-sub {
+  font-size: calc(var(--font-size-wb) * 0.73);
+  font-weight: 500;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.frob-band-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.frob-band-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-wb) * 0.74);
+  color: var(--text-main);
+  line-height: 1.38;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.frob-band-chip.is-current {
+  border-color: var(--p3-secondary);
+  background-color: var(--p3-secondary-soft);
+  font-weight: 700;
+}
+
+.frob-factor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.frob-factor-btn {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 8px;
+  min-height: 30px;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  font-size: calc(var(--font-size-wb) * 0.78);
+  line-height: 1.35;
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.frob-factor-btn:hover {
+  border-color: var(--accent);
+}
+
+.frob-factor-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frob-factor-btn.is-fixed {
+  border-style: dashed;
+  border-color: var(--p3-amber);
+}
+
+.frob-factor-btn.is-active {
+  border-style: solid;
+  border-color: var(--p3-secondary);
+  background-color: var(--p3-secondary-soft);
+  box-shadow: inset 0 0 0 1px var(--p3-secondary);
+  font-weight: 700;
+}
+
+.frob-deg-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: calc(var(--font-size-wb) * 0.68);
+  font-weight: 700;
+  line-height: 1.45;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+.frob-factor-btn.is-active .frob-deg-tag {
+  border-color: var(--p3-secondary);
+  color: var(--p3-secondary);
+}
+
+/* 軌道列・因子分解の折返し表示 */
+.frob-orbit-seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.frob-orbit-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-wb) * 0.78);
+  color: var(--text-main);
+  line-height: 1.38;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.frob-orbit-chip.is-current {
+  border-color: var(--p3-secondary);
+  background-color: var(--p3-secondary-soft);
+  font-weight: 700;
+}
+
+.frob-orbit-chip.is-next {
+  border-color: var(--p3-rose);
+  background-color: var(--p3-rose-soft);
+}
+
+.frob-orbit-arrow {
+  font-size: calc(var(--font-size-wb) * 0.76);
+  color: var(--text-sub);
+  user-select: none;
+}
+
+/* 最小多項式・共役根展開・個数恒等式の折返し表示 */
+.frob-poly-val {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  row-gap: 2px;
+  column-gap: 0;
+}
+
+.frob-poly-val > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container p3-root (max-width: 440px) {
+  .frob-poly-val {
+    justify-content: flex-start;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 480px) {
+    .frob-poly-val {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.frob-root-expand {
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-expand-label {
+  margin-bottom: 2px;
+}
+
+.frob-root-expand-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0.35em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-product > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-root-minpoly {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0.35em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-sum-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-eq-op {
+  flex-shrink: 0;
+  line-height: 1.45;
+}
+
+.frob-poly-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 2px;
+  column-gap: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-poly-terms > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-factor-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 4px;
+  margin-top: 5px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-wb) * 0.8);
+  line-height: 1.55;
+  color: var(--text-main);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.frob-factor-term {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 1px;
+  column-gap: 0;
+  padding: 0 3px;
+  border-radius: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-factor-term > .math-inline-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frob-factor-term.is-active {
+  background-color: var(--p3-secondary-soft);
+  box-shadow: inset 0 0 0 1px var(--p3-secondary);
+}

@@ -209,6 +209,27 @@
 | 記号 | 意味（暫定） | 備考 |
 | :--- | :--- | :--- |
 | $(\mathbb{Z}/q\mathbb{Z})^\times$ | 法$q$の既約剰余類群 | |
+| $R^\times$ | 単位的可換環$R$の単元群（乗法逆元をもつ元全体のなす群） | 体$F$では$F^\times = F \setminus \{0\}$、剰余環では$(\mathbb{Z}/q\mathbb{Z})^\times$と整合 |
+| $\operatorname{Frac}(R)$ | 整域$R$の分数体（商体） | `\operatorname{Frac}`を用いる（例：$\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$、$\operatorname{Frac}(\mathbb{F}_q[T]) = \mathbb{F}_q(T)$） |
+| $\operatorname{char}(R)$ | 単位的可換環$R$の標数 | `\operatorname{char}`を用いる。標準準同型$\mathbb{Z} \to R$の核$n\mathbb{Z}$（$n \ge 0$）の生成元$n$ |
+| $\mathbb{F}_p$ | 素数$p$に対する位数$p$の素体$\mathbb{Z}/p\mathbb{Z}$ | 有限体$\mathbb{F}_q$（$q = p^n$）の基礎となる素体 |
+| $\mathbb{F}_q[T]$ | 有限体$\mathbb{F}_q$係数の1変数多項式環 | 素体上では$\mathbb{F}_p[T]$、剰余環は$\mathbb{F}_p[T]/(f)$と記す |
+| $\mathbb{F}_q(T)$ | $\mathbb{F}_q[T]$の分数体（有理関数体） | $\mathbb{F}_q(T) = \operatorname{Frac}(\mathbb{F}_q[T])$ |
+| $\deg 0$ | 零多項式の次数（$-\infty$と規約） | $\deg(fg) = \deg f + \deg g$と$\deg(f + g) \le \max(\deg f, \deg g)$を零多項式にも適用する規約 |
+| $\nu_P(f)$ | 非零多項式$f \in F[T] \setminus \{0\}$のモニック既約多項式$P$における指数（$P$-進付値） | $f \ne 0$に対して定義（零多項式には用いない）。素因数指数$\nu_p(n)$の多項式版 |
+| $\operatorname{ev}_\gamma$ | 代入準同型写像$f(T) \mapsto f(\gamma)$ | `\operatorname{ev}`を用いる。核$\ker(\operatorname{ev}_\gamma)$から最小多項式を定める際に使用 |
+| $\operatorname{ord}_{F^\times}(x)$ | 有限体$F$の乗法群$F^\times$における元$x$の位数（$x^m = 1$となる最小の正の整数$m$） | 有理型関数$f$の点$a$における位数$\operatorname{ord}_a(f)$（§2）と区別するため群$F^\times$を添字に付す（文脈が明らかな場合は$\operatorname{ord}(x)$と略記） |
+| $N_{F^\times}(d)$ | 乗法群$F^\times$における位数$d$の元の個数$\#\{x \in F^\times : \operatorname{ord}_{F^\times}(x) = d\}$ | 零点計数関数$N(T)$や有理点個数$N_n$と添字$F^\times$で区別する |
+| $\varphi_p, \mathrm{Frob}_q$ | 標数$p$の体における$p$乗写像$\varphi_p(x) := x^p$とその$r$回反復（$q = p^r$）である$q$乗写像（フロベニウス写像）$\mathrm{Frob}_q(x) := x^q = \varphi_p^r(x)$ | オイラーのトーシェント関数$\varphi(n)$（§4）とは添字$p$で区別する |
+| $\operatorname{Fix}_E(\sigma^m)$ | 拡大体$E$上の自己同型$\sigma$の$m$回反復による固定体$\{x \in E : \sigma^m(x) = x\}$ | 主に$\sigma = \mathrm{Frob}_q$に適用する |
+| $\mathcal{O}_q(\alpha), d(\alpha)$ | $\alpha$の$\mathrm{Frob}_q$軌道$\mathcal{O}_q(\alpha) := \{\alpha, \alpha^q, \alpha^{q^2}, \dots\}$および軌道長$d(\alpha) := \#\mathcal{O}_q(\alpha)$ | 漸近記号$O(\cdot)$（§3）・約数個数関数$d(n)$（§4）とは添字・引数で区別する |
+| $\mathcal{M}_q, \mathcal{I}_q, I_q(d)$ | $\mathbb{F}_q[T]$のモニック多項式全体$\mathcal{M}_q$、モニック既約多項式全体$\mathcal{I}_q$、それぞれの次数$d$の部分集合$\mathcal{M}_q(d), \mathcal{I}_q(d)$、および既約個数$I_q(d) := \#\mathcal{I}_q(d)$ | 花文字$\mathcal{M}_q(d), \mathcal{I}_q(d)$は集合、通常文字$I_q(d)$は個数として区別する |
+| $\mathrm{N}(f)$ | 非零多項式$f \in \mathbb{F}_q[T] \setminus \{0\}$のノルム$q^{\deg f} = \#(\mathbb{F}_q[T]/(f))$ | イデアルノルム$\mathrm{N}\mathfrak{a}$の多項式版。零点計数関数$N(T)$（§5）とは引数で区別する |
+| $\Lambda_q(f)$ | $\mathbb{F}_q[T]$のフォン・マンゴルト関数（$f = P^k\ (P \in \mathcal{I}_q,\ k \ge 1)$のとき$\deg P$、それ以外の$f \in \mathcal{M}_q$では$0$） | 整数版$\Lambda(n)$（§4）の多項式版 |
+| $\psi_q(n)$ | 次数ちょうど$n$のモニック多項式にわたる和$\sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f)$（$n \in \mathbb{N}$） | 累積和の整数版$\psi(x)$とは異なり次数$n$のみの和（$\psi_q(n) = \sum_{d \mid n} d\,I_q(d) = q^n$） |
+| $Z_{\mathbb{F}_q[T]}(u), \zeta_{\mathbb{F}_q[T]}(s)$ | 多項式環$\mathbb{F}_q[T]$のゼータ関数$Z_{\mathbb{F}_q[T]}(u) := \sum_{f \in \mathcal{M}_q} u^{\deg f} = \frac{1}{1 - qu}$（$\lvert u\rvert < q^{-1}$）および$\zeta_{\mathbb{F}_q[T]}(s) := \sum_{f \in \mathcal{M}_q} \mathrm{N}(f)^{-s} = Z_{\mathbb{F}_q[T]}(q^{-s})$（$\operatorname{Re}(s) > 1$） | それぞれ有理関数・全平面上の有理型関数へ接続される |
+| $Z_{\mathbb{P}^1}(u), \widehat{\zeta}_{\mathbb{F}_q(T)}(s), \xi_{\mathbb{F}_q(T)}(s)$ | 無限遠点の局所因子$(1 - u)^{-1}$（$u = q^{-s}$で$(1 - q^{-s})^{-1}$）を含めたゼータ関数$Z_{\mathbb{P}^1}(u) := (1 - u)^{-1}Z_{\mathbb{F}_q[T]}(u)$、$\widehat{\zeta}_{\mathbb{F}_q(T)}(s) := (1 - q^{-s})^{-1}\zeta_{\mathbb{F}_q[T]}(s) = Z_{\mathbb{P}^1}(q^{-s})$、および完備化$\xi_{\mathbb{F}_q(T)}(s) := q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$ | $\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$を満たす。フーリエ変換$\widehat{f}$とは文脈で区別する |
+| $\nu_P(R), \nu_\infty(R)$ | 非零有理関数$R = f/g \in \mathbb{F}_q(T)^\times$（$f, g \in \mathbb{F}_q[T] \setminus \{0\}$）に対する有限素点$P \in \mathcal{I}_q$の付値$\nu_P(R) := \nu_P(f) - \nu_P(g)$および無限遠付値$\nu_\infty(R) := \deg g - \deg f$ | 上記$\nu_P(f)$を有理関数体へ拡張した定義 |
 | $K, \mathcal{O}_K$ | 代数体およびその整数環 | |
 | $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
 | $\mathrm{N}\mathfrak{a}$ | イデアル$\mathfrak{a}$の絶対ノルム $\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}` を使用 |
@@ -217,11 +238,21 @@
 | $L(s, \psi_{\mathrm{H}})$ | ヘッケ$L$関数 | 虚二次体・CM体上のヘッケ指標$\psi_{\mathrm{H}}$に付随 |
 | $e(1/m)$ | $1$の原始$m$乗根 $e^{2\pi i/m}$ | ゼータ関数との衝突を避け **$\zeta_m$ は使わない** |
 | $\boldsymbol{\mu}_m$ | $1$の$m$乗根全体のなす巡回群 | 太字 `\boldsymbol{\mu}_m` |
-| $C/\mathbb{F}_q$ | 有限体$\mathbb{F}_q$上の曲線 | |
-| $N_n$ | 拡大体$\mathbb{F}_{q^n}$上の有理点の個数 $\#C(\mathbb{F}_{q^n})$ | |
-| $g$ | 曲線の種数 | |
-| $Z(C, u)$ | 合同ゼータ関数 $\exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ | |
-| $D^{(k)}$ | ハッセ（Hasse）微分作用素 | ステパノフ法で使用 |
+| $C/\mathbb{F}_q$ | 有限体$\mathbb{F}_q$上の滑らかな射影曲線 | とくに奇標数で無平方非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル |
+| $N_n$ | 滑らかな射影曲線$C$の拡大体$\mathbb{F}_{q^n}$上の有理点の個数 $\#C(\mathbb{F}_{q^n})$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$（$n \in \mathbb{N}$）。零点計数関数$N(T)$や$N_{F^\times}(d)$とは添字$n$で区別する |
+| $N_n^{\mathrm{aff}}, N_n^\infty$ | アフィン曲線$y^2 = f(x)$上の$\mathbb{F}_{q^n}$-有理点個数$N_n^{\mathrm{aff}}$および滑らかな射影モデル$C$の$\mathbb{F}_{q^n}$-有理な無限遠点の個数$N_n^\infty$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$としてアフィン部と無限遠点を分離して扱う |
+| $g$ | 滑らかな射影曲線$C$の種数 | 奇標数における無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$ |
+| $Z(C, u), \zeta_C(s)$ | 滑らかな射影曲線$C/\mathbb{F}_q$の合同ゼータ関数 $Z(C, u) := \exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ および $\zeta_C(s) := Z(C, q^{-s})$ | $u = q^{-s}$により$\operatorname{Re}(s) = \frac{1}{2}$が$\lvert u\rvert = q^{-1/2}$に対応する |
+| $P(u), \alpha_1, \dots, \alpha_{2g}$ | 滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$の$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$における分子多項式$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u) \in \mathbb{Z}[u]$（$\deg P = 2g,\ P(0) = 1$）および逆根$\alpha_1, \dots, \alpha_{2g} \in \mathbb{C}$ | $N_n = q^n + 1 - \sum_{j=1}^{2g}\alpha_j^n$を満たし、曲線版RHはすべての$j$で$\lvert\alpha_j\rvert = \sqrt{q}$ |
+| $\chi_2, \chi_{2,n}$ | 奇素数冪$q$に対する$\mathbb{F}_q, \mathbb{F}_{q^n}$の整数値二次指標（$0$では$0$、非零平方元で$1$、非平方元で$-1$） | $\chi_{2,1} = \chi_2$。ディリクレ2次指標$\chi_d$（§6）とは文脈で区別する |
+| $S_n(f)$ | 二次指標和 $\sum_{x \in \mathbb{F}_{q^n}} \chi_{2,n}(f(x))$ | $N_n^{\mathrm{aff}} = q^n + S_n(f)$（とくに$N_1^{\mathrm{aff}} = q + S_1(f)$）。部分和$S_N$（§2）とは引数で区別する |
+| $R_0, R_+, R_-$ | 基礎体$\mathbb{F}_q$上で$\chi_2(f(x))$がそれぞれ$0, +1, -1$となる$x \in \mathbb{F}_q$の個数 | $R_0 + R_+ + R_- = q$、$S_1(f) = R_+ - R_-$ |
+| $D^{(k)}$ | ハッセ（Hasse）微分作用素 $D^{(k)}F(X) := [T^k]F(X + T)$ | $k \ge p$でも非零になり得る。ステパノフ法で使用 |
+| $U_k(X), e$ | 奇素数冪$q$に対する$e := (q - 1)/2$および非定数多項式$f \in \mathbb{F}_q[X]$に対する$U_k(X) := f^k D^{(k)}(f^e)/f^e$ | ハッセ微分の次数評価およびステパノフ法で使用 |
+| $m, a, b$ | ステパノフ法の補助多項式パラメータ（重複度$m$および$X, X^q$の次数上限パラメータ$a, b$） | 第30章内限定。$q \ge 9$での推奨選択は$m = \lfloor\sqrt{q}\rfloor,\ a = e = (q - 1)/2,\ b = \lceil m/2\rceil + 2d + 2$ |
+| $U, E$ | 補助多項式構成の未知数の個数$U = 2ab$および線形方程式数の上限$E = m(a + b - 1) + (d - 1)m(m - 1)/2$ | 第30章内限定。多項式$U_k(X)$とは添字・引数で区別する |
+| $N_+, N_-, Z$ | $N_\pm := R_\pm,\ Z := R_0$（$\chi_2(f(x))$が$\pm 1, 0$となる$x \in \mathbb{F}_q$の個数） | 第30章内限定。有理点個数$N_n$や合同ゼータ関数$Z(C, u)$とは添字・引数の有無で区別する |
+| $D, B$ | 補助多項式の次数上界$D := a - 1 + q(b - 1) + ed$および$U > E$の場合の指標和の上界$B := 2\lfloor D/m\rfloor - q + d$ | 第30章内限定。ベルヌーイ数$B_n$・メルテンス定数$B_{\mathrm{M}}$・ハッセ微分$D^{(k)}$と区別する |
 
 ---
 

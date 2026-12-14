@@ -1,0 +1,330 @@
+/* 第26章 有限体の対話型図解（FiniteFieldFigures.tsx）専用スタイル */
+
+/* 上下二列の共有グリッド（実幅 720px 未満で上下同時に一列へ切り替え） */
+.ff-grid {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ff-grid.is-top {
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+.ff-grid.is-bottom {
+  align-items: start;
+}
+
+.ff-grid.is-ratio-1-1 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ff-grid.is-ratio-115-85 {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+@container p3-root (max-width: 719.98px) {
+  .ff-grid.is-ratio-1-1,
+  .ff-grid.is-ratio-115-85 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 760px) {
+    .ff-grid.is-ratio-1-1,
+    .ff-grid.is-ratio-115-85 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* セレクト・インライン操作群 */
+.ff-select-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.ff-select {
+  appearance: auto;
+  min-height: 34px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-size-wb) * 0.82);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.ff-select:hover {
+  border-color: var(--accent);
+}
+
+.ff-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.p3-fig .p3-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ff-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+/* 演算表（表内のみ横スクロール） */
+.ff-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  min-width: 0;
+}
+
+.ff-cayley {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  table-layout: auto;
+}
+
+.ff-cayley th,
+.ff-cayley td {
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ff-cayley-corner {
+  min-width: 34px;
+  height: 30px;
+  font-size: calc(var(--font-size-wb) * 0.78);
+  font-weight: 700;
+  color: var(--text-sub);
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.ff-cayley-head-btn,
+.ff-cayley-cell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-size-wb) * 0.73);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.ff-cayley.is-dense .ff-cayley-corner,
+.ff-cayley.is-dense .ff-cayley-head-btn,
+.ff-cayley.is-dense .ff-cayley-cell-btn {
+  min-width: 30px;
+  min-height: 27px;
+  padding: 2px 3px;
+  font-size: calc(var(--font-size-wb) * 0.66);
+}
+
+.ff-cayley-head-btn {
+  background-color: var(--bg-sub);
+  border-color: var(--border);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.ff-cayley-head-btn:hover,
+.ff-cayley-cell-btn:hover {
+  border-color: var(--accent);
+}
+
+.ff-cayley-head-btn.is-selected {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .ff-cayley-head-btn.is-selected {
+  color: #0D1117;
+}
+
+.ff-cayley-cell-btn.is-line-hit {
+  background-color: var(--p3-primary-soft);
+  border-color: var(--p3-primary);
+}
+
+.ff-cayley-cell-btn.is-cross-hit {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  font-weight: 700;
+}
+
+.ff-cayley-cell-btn.is-unit-one {
+  background-color: var(--p3-badge-ok-bg);
+  border: 1.5px solid var(--p3-secondary);
+  color: var(--p3-badge-ok-text);
+  font-weight: 700;
+}
+
+.ff-cayley-cell-btn.is-zero-div {
+  background-color: var(--p3-badge-warn-bg);
+  border: 1.5px dashed var(--p3-warn);
+  color: var(--p3-badge-warn-text);
+  font-weight: 700;
+}
+
+.ff-cayley-cell-btn.is-add-zero {
+  background-color: var(--p3-badge-info-bg);
+  border: 1.5px solid var(--p3-primary);
+  color: var(--p3-badge-info-text);
+  font-weight: 700;
+}
+
+.ff-cayley-cell-btn.is-zero-trivial {
+  color: var(--text-sub);
+  background-color: var(--bg-sub);
+}
+
+.ff-cayley-cell-btn.is-line-hit.is-unit-one,
+.ff-cayley-cell-btn.is-line-hit.is-zero-div,
+.ff-cayley-cell-btn.is-line-hit.is-add-zero {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.ff-cayley-head-btn:focus-visible,
+.ff-cayley-cell-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+/* 拡張互除法の式リスト */
+.ff-euclid-list {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: calc(var(--font-size-wb) * 0.79);
+  line-height: 1.5;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.ff-euclid-step {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.ff-step-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  font-size: calc(var(--font-size-wb) * 0.7);
+  font-weight: 700;
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+/* べき乗列のコンパクトなバッジ並び */
+.ff-power-seq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  min-width: 0;
+}
+
+.ff-power-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-size-wb) * 0.75);
+  color: var(--text-main);
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ff-power-chip.is-current {
+  border-color: var(--p3-rose);
+  background-color: var(--p3-rose-soft);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.ff-power-chip.is-cycle-end {
+  border-color: var(--p3-secondary);
+  background-color: var(--p3-badge-ok-bg);
+  color: var(--p3-badge-ok-text);
+}
+
+/* SVG 内のキーボードフォーカス可能な頂点・棒 */
+.ff-svg-interactive {
+  cursor: pointer;
+}
+
+.ff-svg-interactive:focus-visible {
+  outline: none;
+}
+
+.ff-svg-interactive:focus-visible .ff-svg-focus-ring {
+  opacity: 1;
+}
+
+.ff-svg-focus-ring {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@container p3-root (max-width: 440px) {
+  .ff-cayley.is-dense .ff-cayley-corner,
+  .ff-cayley.is-dense .ff-cayley-head-btn,
+  .ff-cayley.is-dense .ff-cayley-cell-btn {
+    min-width: 28px;
+    min-height: 25px;
+    font-size: calc(var(--font-size-wb) * 0.64);
+  }
+}

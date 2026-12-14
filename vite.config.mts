@@ -77,7 +77,18 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-23-01': ['ZeroWavesFigure', 'ZeroWavesFigure'],
   'fig-24-01': ['PrimeEstimateFigures', 'RiemannRFigure'],
   'fig-25-01': ['PrimeEstimateFigures', 'CosineZeroFreeFigure'],
-  'fig-25-02': ['PrimeEstimateFigures', 'PrimeErrorFigure']
+  'fig-25-02': ['PrimeEstimateFigures', 'PrimeErrorFigure'],
+  'fig-26-01': ['FiniteFieldFigures', 'QuotientRingTableFigure'],
+  'fig-26-02': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
+  'fig-27-01': ['FrobeniusFigure', 'FrobeniusFigure'],
+  'fig-28-01': ['EllipticCurveFigure', 'EllipticCurveFigure'],
+  'fig-29-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure'],
+  'fig-30-01': ['StepanovFigure', 'StepanovFigure'],
+  'fig-31-01': ['LandauFigures', 'LandauTaylorDiskFigure'],
+  'fig-31-02': ['LandauFigures', 'LandauZeroModelFigure'],
+  'fig-32-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
+  'fig-33-01': ['DirichletDensityFigure', 'DirichletDensityFigure'],
+  'fig-34-01': ['GaussSumFigure', 'GaussSumFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {

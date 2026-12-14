@@ -23,8 +23,8 @@
    - 二項級数の収束領域の厳密な解析を通じて、部分和の差から級数の収束を導く部分和分法（アーベルの補題・アーベルの定理）を確立した古典的論文。
 8. <a id="bib-mob1832"></a>**`[Mob1832]`** **アウグスト・フェルディナント・メビウス**（August Ferdinand Möbius）, *"Über eine besondere Art von Umkehrung der Reihen"*, *Journal für die reine und angewandte Mathematik* **9** (1832), pp. 105–123.
    - ベキ級数および算術的積の反転公式を通じて、後にメビウス関数$\mu(n)$と呼ばれる係数とメビウスの反転公式を導入した原論文。
-9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81.
-   - ディリクレ指標と$L$級数を導入し、実変数$s \to 1+$の極限挙動と$L(1,\chi) \ne 0$から算術級数中の素数の無限性を証明した解析的整数論の記念碑的論文。
+9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81（Ralf Stephan 英訳 arXiv:0808.1408v2: https://arxiv.org/pdf/0808.1408v2#page=19 ）.
+   - §10で1の冪根の和により合同類を取り出す。一般の法における実非主指標の $L(1,\chi)\ne 0$ については、§11で発表時の証明を省き二次形式の類数との関係を説明し、別の研究を参照している。続く1838〜1839年の二部作は[DirHist](#bib-dirhist) p.2を参照。
 10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
     - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から素数の頻度に関心を持ち、対数表・素数表を用いて$100$万までは長さ$1000$の区間ごとに集計し、のちに$300$万まで調べた経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料（集計表の解説: https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 ）。
 11. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
@@ -122,6 +122,28 @@
     - RHから素数分布の誤差評価を導く論文。
 59. <a id="bib-mty24"></a>**`[MTY24]`** **Michael J. Mossinghoff, Timothy S. Trudgian & Andrew Yang**, *"Explicit zero-free regions for the Riemann zeta-function"*, *Research in Number Theory* **10**, article 11 (2024)（https://doi.org/10.1007/s40993-023-00498-y ）.
     - ヴィノグラードフ＝コロボフ型の無零点領域の現代的な定量評価。
+60. <a id="bib-gal1830"></a>**`[Gal1830]`** **エヴァリスト・ガロア**（Évariste Galois）, *"Sur la théorie des nombres"*, *Bulletin de Férussac* **XIII**（1830年6月）, p. 428以下（再録: https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31 ）.
+    - 第26章で扱う有限体$\mathbb{F}_q$の構成とその歴史的背景について、ガロアの1830年論文の書誌と再録を確認できる。
+61. <a id="bib-art1924"></a>**`[Art1924]`** **エミール・アルティン**（Emil Artin）, *"Quadratische Körper im Gebiete der höheren Kongruenzen, I, II"*, *Mathematische Zeitschrift* **19** (1924), pp. 153–206, 207–246.
+    - 第27章で扱う関数体$\mathbb{F}_q(T)$と数体$\mathbb{Q}$の対応および2次関数体のゼータの歴史的出典として、アルティンの1924年論文の書誌を確認できる。
+62. <a id="bib-weil1940"></a>**`[Weil1940]`** **アンドレ・ヴェイユ**（André Weil）, シモーヌ・ヴェイユ（Simone Weil）宛書簡（1940年3月・ルーアン）；英訳 *"A 1940 Letter of André Weil on Analogy in Mathematics"*, *Notices of the AMS* **52**, no. 3 (2005)（https://wstein.org/129-05/refs/Weil-Letter_on_Analogy.pdf ）.
+    - 第28章で述べる数体と関数体の類比および合同ゼータ関数の背景について、1940年3月にルーアンから送られた書簡の英訳を確認できる。
+63. <a id="bib-has1936"></a>**`[Has1936]`** **ヘルムート・ハッセ**（Helmut Hasse）, *"Theorie der höheren Differentiale in einem algebraischen Funktionenkörper mit vollkommenem Konstantenkörper bei beliebiger Charakteristik"*, pp. 50–54；**オスヴァルト・タイヒミュラー**（Oswald Teichmüller）, *"Differentialrechnung bei Charakteristik p"*, pp. 89–99（別論文としていずれも *J. reine angew. Math.* **175** (1936) に収録；https://www.degruyterbrill.com/journal/key/crll/1936/175/html ）.
+    - 第29章で導入する標数$p$の高階微分（ハッセ微分作用素）の原典として、同一巻に収められた両者の別論文の書誌を確認できる。
+    - 背景史の参照として、Peter Roquette, *The Riemann hypothesis in characteristic p, its origin and development, Part 3. The elliptic case* (2006年9月18日版), p.10『1936 Higher differentials』（ https://www.mathi.uni-heidelberg.de/~roquette/rv3.pdf#page=10 ）を併記する。
+64. <a id="bib-ste1969"></a>**`[Ste1969]`** **S. A. Stepanov**, *"On the number of points of a hyperelliptic curve over a finite prime field"*, *Math. USSR-Izv.* **3** (1969), pp. 1103–1114（https://doi.org/10.1070/IM1969v003n05ABEH000834 ）.
+    - 第30章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
+65. <a id="bib-bom1973"></a>**`[Bom1973]`** **エンリコ・ボンビエリ**（Enrico Bombieri）, *"Counting points on curves over finite fields"*, *Séminaire Bourbaki* 1972/73, exposé 430（1974年刊；https://www.numdam.org/item/SB_1972-1973__15__234_0/ ）.
+    - 第30章のステパノフ法と有限体上の曲線への展開について、ブルバキ・セミナー講演録の書誌と原文を確認できる。
+66. <a id="bib-lan1905"></a>**`[Lan1905]`** **エドムント・ランダウ**（Edmund Landau）, *"Über einen Satz von Tschebyschef"*, *Math. Ann.* **61** (1905), pp. 527–550（Göttingen 原典: https://www.digizeitschriften.de/download/pdf/235181684_0061/log53.pdf#page=1 ）.
+    - 非負係数のディリクレ級数の収束軸上の実点についての出典。第31章では積分の形に広げ、第33章では実非主指標に応用する。
+67. <a id="bib-dirhist"></a>**`[DirHist]`** **Dictionary of Scientific Biography**, ディリクレ伝（https://mathshistory.st-andrews.ac.uk/DSB/Dirichlet.pdf ）.
+    - 第32章・第33章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
+68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811)（原典: https://gdz.sub.uni-goettingen.de/id/PPN602151724 ）.
+    - 第34章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
+    - 符号決定の年次と初期史の参照として、Samuel James Patterson, *Gauß Sums*, Oberwolfach Report No. 26/2001, p. 8（ https://publications.mfo.de/bitstream/handle/mfo/2662/Report_01_26.pdf?isAllowed=y&sequence=1#page=8 ）を併記する。
+69. <a id="bib-moore1896"></a>**`[Moore1896]`** **E. H. Moore**, *"A doubly-infinite system of simple groups"*, *Mathematical Papers Read at the International Mathematical Congress (Chicago, 1893)*, Macmillan, 1896, pp. 208–242.
+    - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
 
 ---
 
@@ -148,6 +170,12 @@
    - ガンマ関数のオイラー・マスケローニ定数、相補公式・倍数公式、ガウスの極限公式、および$1/\Gamma(s)$の無限積表示に関する現代的な標準リファレンス。
 8. <a id="bib-lmfdb-zeta"></a>**`[LMFDB]`** **The LMFDB Collaboration**, *Zeros of the Riemann zeta function*（https://www.lmfdb.org/zeros/zeta/ ）.
    - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
+9. <a id="bib-han96"></a>**`[Han96]`** **Søren Have Hansen**, *Rational Points on Curves over Finite Fields*, 1996, Thm. 2.4（https://gkorpal.github.io/files/hansen_curves-over-finite-fields.pdf#page=16 ）.
+   - 第28章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
+10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ；アルティンの非自明零点の検算例を扱う著者公開稿 §3.1: https://www.mathi.uni-heidelberg.de/~roquette/2017rv_with_pictures.pdf#page=38 ）.
+    - 第27章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
+11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://www-math.mit.edu/~poonen/papers/curves.pdf ）.
+    - 第28章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
 
 ---
 
@@ -160,10 +188,9 @@
 ### C-1. 一次発表・アルポゲ本人の資料
 
 1. <a id="bib-alp26"></a>**`[Alp26]`** **レヴェント・アルポゲ**（Levent Alpöge, Anthropic）, 発表日: **2026年11月20日**
-   - 概説ノート: `remark.pdf`（`alpo.ge` にて公開: https://alpo.ge/remark.pdf ）
-   - 形式証明アーカイブ: `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）
-   - 内容: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計で約1,740万行、175,000以上のファイル/モジュール）と報告されている。
-   - `remark.pdf` で示された高水準の戦略（初期調査時点で確認できた範囲）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想（細部は第V部の該当章執筆時に一次資料を精査するまで**要確認**）。
+   - 出典（一次資料）: 概説ノート `remark.pdf`（`alpo.ge` にて公開: https://alpo.ge/remark.pdf ）および形式証明アーカイブ `lean.tar.gz.part01` 〜 `part14`（`alpo.ge` にて公開）。
+   - 概要（対象と規模の報告）: 内部版 Claude との共同作業により作成された、リーマン予想（RH）およびディリクレ$L$関数に対する一般化リーマン予想（GRH）の **Lean 4 形式証明**。規模は約1,700万行（ミラー集計・独立検算報告で約1,740万行、175,000以上のファイル/モジュール）と報告されている（検算ログの詳細は `[Sut26]` を参照）。
+   - 概要（`remark.pdf` で示された高水準の戦略）: 有限体上の関数体で用いられるステパノフ法（高い重複度を持つ補助構成）の整数版代替として、ユニタリ群間の **テータリフトを連鎖（chained theta lifts）** させるフーリエ解析的手法を用い、長さ$X$のフォン・マンゴルト和に対して鎖の長さおよそ$\sqrt{X}$で必要な評価を達成する構想。
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
@@ -173,23 +200,29 @@
    - Lean コミュニティにより公開された検証・整理用リポジトリ。
 3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
-4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開）
+4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
    - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
+   - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
+   - 重みと余り項の定義: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L43-L66
+   - 二次ひねりの同時非消滅: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L800
+   - 片側上界からの帰着: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L31-L42
 
 ### C-3. 独立した計算機検証・公式声明
 
 1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/）
    - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
-   - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証。
+   - MIT の独立検算ログ: 原版 https://math.mit.edu/~drew/grh/ （Lean v4.33.1、175,187ファイル、総17,374,215行）、短縮版 https://math.mit.edu/~drew/shortgrh/ （readable は `src` 配下803ファイル、総477,124行うち空白・コメント除外299,902行、compact は794ファイル、総112,827行うち空白・コメント除外76,149行）。いずれも同ログの報告による。
+   - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
    - **ミレニアム懸賞問題の公式規定**（Rules）では、受賞審査に進むための要件として、世界的な評価を持つ所定の査読付き出版媒体（または CMI が定める基準を満たす媒体）での出版、出版後最低2年間の経過、およびその間に国際的な数学界で広範な受容が得られることを定めている。2026年12月14日現在、ミレニアム懸賞問題の正式な解決認定および賞金授与は行われていない。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
-1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**（解説資料ポータル: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/）
+1. <a id="bib-rub26"></a>**`[Rub26]`** **Michael Rubinstein（University of Waterloo）**（解説資料ポータル: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ ）
    - 独立した Lean 検証に加え、人間が読める形への書き直し・解説ノート・作業ドラフト（*"The Alpöge–Claude proof of the hypothesis explained for the Riemann zeta function"* 等）を公開・更新中。
+   - 原版ゼータ専用解説 v2（2026年12月9日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf ）は (M) を H0〜H12 へ帰着し、短縮版解説 v1.5.15（2026年12月11日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf ）は3定理の証明を Lean に依拠する。
 2. <a id="bib-ask26"></a>**`[Ask26]`** **Leonidas Askianakis（Stanford University）**, *"Recombining earlier mathematics in an AI-assisted proof: The Alpöge–Claude Lean proof of the Riemann hypothesis"*, **arXiv:2612.00887**（2026年12月1日公開）
    - 形式証明の主要ステップを逆向きに辿って58個の鍵ステップを監査した論文。Behrend の1946年の球面構成の算術的変奏による岩澤塔（Iwasawa tower）の選択など、既存手法の再結合構造を分析。一方で人間の数学的理解・総合的な査読整理は継続課題であることも指摘。
 3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: `ArtificialZeng/riemann-hypothesis-auditing`（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
@@ -198,4 +231,4 @@
 
 ## 本書における細部精査の立場について
 
-本一覧に記録した2026年の証明関連資料については、現時点では公開日・検証区分・公開資料で報告されている大まかな証明戦略の把握に留めており、`remark.pdf`、`lsernau/grh-lean`、解説ドラフトおよび形式証明コードの細部解読は、第V部の各章を執筆する段階で一次資料を直接精査した上で本文へ反映する。
+本一覧に記録した2026年の証明関連資料を参照するにあたっては、アルポゲらの原版（`[Alp26]`）と Sernau による短縮・再構成版（`[Ser26]`）を区別し、本文内で証明を与える箇所と、各形式化および外部定理・解説資料から引用する箇所を明示する。また、公開されている検証ログの参照と、自分での Lean 再実行や人間による全証明の査読とを混同せず、検証区分に沿って扱う。
