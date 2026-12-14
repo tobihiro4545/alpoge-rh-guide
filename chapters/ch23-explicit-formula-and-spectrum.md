@@ -142,7 +142,7 @@ $$
 閉帯$0 \le \beta \le 1$、$\gamma \ne 0$、共役対称性、$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$、および単位閉区間内の零点総数$O(\log T)$。
 :::
 
-ついに、1895年に**ハンス・フォン・マンゴルト**（Hans von Mangoldt）が証明した$\psi$の明示公式を確立する瞬間がやってきた。この定理において特に注意してほしいのは、非自明零点にわたる無限和では**高さについて対称な極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$**を採用すること、そしてこの級数は絶対収束しないため**項を無条件に並べ替えることはできない**ことである。その「絶対収束しないこと」自体も、零点個数公式から厳密に証明しよう。
+ついに、1895年に**ハンス・フォン・マンゴルト**（Hans von Mangoldt）が証明した$\psi$の明示公式を確立する瞬間がやってきた（[`[Man1895]`](../references/bibliography.md#bib-man1895)）。この定理において特に注意してほしいのは、非自明零点にわたる無限和では**高さについて対称な極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$**を採用すること、そしてこの級数は絶対収束しないため**項を無条件に並べ替えることはできない**ことである。その「絶対収束しないこと」自体も、零点個数公式から厳密に証明しよう。
 
 <a id="thm-23-1"></a>
 > **定理 23.1（フォン・マンゴルトの明示公式と条件収束性）**
@@ -393,11 +393,11 @@ $$
 
 1859年のリーマンの原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)；次章<!--ch:riemann-1859-->[第24章](../outline.md#ch-riemann-1859)<!--/ch-->で詳しく読む）には、素数冪$p^k$に重み$\frac{1}{k}$を付けた計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$を非自明零点に由来する項で表す明示公式が提示されていた。しかし原論文の記述はきわめて簡潔であり、$\xi(s)$の無限積表示や零点にわたる無限和の収束、対数積分項の扱いなど、完全な正当化は後の世代の課題として残された（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
 
-このうち明示公式の厳密化に決定的な突破口を開き、1895年に$\psi$の明示公式を証明したのが、ドイツの数学者ハンス・フォン・マンゴルトの論文 *Zu Riemanns Abhandlung "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*（*Journal für die reine und angewandte Mathematik* 第114巻；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)参照）である。
+このうち明示公式の厳密化に決定的な突破口を開き、1895年に$\psi$の明示公式を証明したのが、ドイツの数学者ハンス・フォン・マンゴルトの論文 *Zu Riemanns Abhandlung "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*（*Journal für die reine und angewandte Mathematik* 第114巻、[`[Man1895]`](../references/bibliography.md#bib-man1895)；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)参照）である。
 
 #### 2. 主役を$\Pi_0(x)$から$\psi_0(x)$へ移した着眼
 
 フォン・マンゴルトの重要な転回は、素数冪$p^k$に重み$\frac{1}{k}$を付けた$\Pi_0(x)$と多価になり得る$\log\zeta(s)$を直接扱う代わりに、チェビシェフの階段関数$\psi_0(x)$と対数微分$-\frac{\zeta'(s)}{\zeta(s)}$を**主役**に据えたことにあった。対数$\log\zeta(s)$が零点で分岐点を持つのに対し、対数微分$-\frac{\zeta'(s)}{\zeta(s)}$は$\mathbb{C}$上の一価有理型関数であり、$\zeta(s)$の重複度$m$の零点はすべて1位の極（留数$-m$）として現れる。
 
-1893年に**ジャック・アダマール**（Jacques Hadamard）が整関数の因数分解理論を確立した（[`[Had1893]`](../references/bibliography.md#bib-had1893)、<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）ことを受け、フォン・マンゴルトは1895年論文で$-\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開を用いて$\psi_0(x)$の明示公式を証明し、そこからリーマンの$\Pi_0(x)$に対する公式へも厳密な基礎を与えた（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。なお、非自明零点の個数公式$N(T)$に対する誤差評価$O(\log T)$の厳密証明は、その10年後の1905年論文（[`[Man1905]`](../references/bibliography.md#bib-man1905)）で与えられている。また1896年には、アダマール（[`[Had1896]`](../references/bibliography.md#bib-had1896)）とド・ラ・ヴァレ・プーサン（[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）がそれぞれ独立に直線$\operatorname{Re}(s) = 1$上の無零点性を示して素数定理を証明した。
+1893年に**ジャック・アダマール**（Jacques Hadamard）が整関数の因数分解理論を確立した（[`[Had1893]`](../references/bibliography.md#bib-had1893)、<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）ことを受け、フォン・マンゴルトは1895年論文（[`[Man1895]`](../references/bibliography.md#bib-man1895)）で$-\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開を用いて$\psi_0(x)$の明示公式を証明し、そこからリーマンの$\Pi_0(x)$に対する公式へも厳密な基礎を与えた（[`[Edw74]`](../references/bibliography.md#bib-edw74)）。なお、非自明零点の個数公式$N(T)$に対する誤差評価$O(\log T)$の厳密証明は、その10年後の1905年論文（[`[Man1905]`](../references/bibliography.md#bib-man1905)）で与えられている。また1896年には、アダマール（[`[Had1896]`](../references/bibliography.md#bib-had1896)）とド・ラ・ヴァレ・プーサン（[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）がそれぞれ独立に直線$\operatorname{Re}(s) = 1$上の無零点性を示して素数定理を証明した。
 :::

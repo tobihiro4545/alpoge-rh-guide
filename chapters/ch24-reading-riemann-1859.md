@@ -21,7 +21,7 @@ $\zeta(s)$の全平面有理型接続、$\xi(s)$の定義と$\Xi(t) = \xi(\frac{
 1859年のリーマン原論文を読み始める際に最大の障壁となるのは、**当時の記号法が現代の記号法と大きく食い違っている**点である。とくにリーマンはチェビシェフの意味の$\psi(x)$ではなくテータ和を$\psi(x)$と書き<!--mn:mn-24-1-->、逆に素数冪の階段関数$\Pi_0(x)$を$f(x)$、$\pi_0(x)$を$F(x)$、そして完備化関数$\Xi(t)$を$\xi(t)$と呼んでいた。
 
 ::: margin mn-24-1 | 記号の食い違いに注意 | テータ和を$\psi(x)$と書き
-後のランダウや現代数論が$\xi(s)$を複素変数$s$の整関数に割り当て、リーマンの複素変数関数（$s = \frac{1}{2} + it$で定義され、実軸$t \in \mathbb{R}$上で実数値をとる整関数）を$\Xi(t) := \xi(\frac{1}{2} + it)$と書き改めたため、原論文を直接開くときには「リーマンの$\xi(t)$は現代の$\Xi(t)$（$t$は複素変数）」「リーマンの$\psi(x)$は現代の$\frac{1}{2}(\theta(x) - 1)$」という読み替えが必須になります。
+本書では現代の標準記法に合わせ、$\xi(s)$を複素変数$s$の整関数に割り当て、リーマンの複素変数関数（$s = \frac{1}{2} + it$で定義され、実軸$t \in \mathbb{R}$上で実数値をとる整関数）を$\Xi(t) := \xi(\frac{1}{2} + it)$と書き分けているため、原論文を直接開くときには「リーマンの$\xi(t)$は現代の$\Xi(t)$（$t$は複素変数）」「リーマンの$\psi(x)$は現代の$\frac{1}{2}(\theta(x) - 1)$」という読み替えが必須になります。
 :::
 
 ここで本節の基準として、実数$x > 0$に対する右連続な素数冪重み和$\Pi(x)$と、跳び点で左右極限の平均をとる中点規約の階段関数$\pi_0(x),\ \Pi_0(x)$を明示的に定義しておく：
@@ -346,7 +346,7 @@ $\rho = \beta + i\gamma$（$\gamma \ne 0$）に対して$\operatorname{Li}(x^\rh
 >    \end{aligned}
 >    $$
 >
->    （注：リーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)・英訳[`[Wilk]`](../references/bibliography.md#bib-wilk) p. 8が最終式に記した定数項は原論文の記号で$+\log\xi(0)$、すなわち現代記号の$\log\Xi(0) = \log\xi(\frac{1}{2})$にあたり、本書の定数項$-\log 2$（$= \log\lvert\zeta(0)\rvert$、現代の完備化関数では$\log\xi(0) = \log\frac{1}{2}$）とは異なるため混同してはならない。後世の厳密化としては、フォン・マンゴルトが1895年に$\psi_0(x)$の明示公式を証明し、1905年に零点個数公式$N(T)$の誤差評価を確立した（[`[Man1905]`](../references/bibliography.md#bib-man1905), [`[Edw74]`](../references/bibliography.md#bib-edw74)）。）
+>    注：リーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)・英訳[`[Wilk]`](../references/bibliography.md#bib-wilk) p. 8が最終式に記した定数項は原論文の記号で$+\log\xi(0)$、すなわち現代記号の$\log\Xi(0) = \log\xi(\frac{1}{2})$にあたり、本書の定数項$-\log 2$（$= \log\lvert\zeta(0)\rvert$、現代の完備化関数では$\log\xi(0) = \log\frac{1}{2}$）とは異なるため混同してはならない。後世の厳密化としては、フォン・マンゴルトが1895年に$\psi_0(x)$の明示公式を証明し、1905年に零点個数公式$N(T)$の誤差評価を確立した（それぞれ[`[Man1895]`](../references/bibliography.md#bib-man1895), [`[Man1905]`](../references/bibliography.md#bib-man1905)；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
 > 3. **リーマンのグラム級数$R(x)$の収束と滑らかさ**
 >    **グラム級数**（Gram series）と呼ばれるべき級数
 >
@@ -357,13 +357,13 @@ $\rho = \beta + i\gamma$（$\gamma \ne 0$）に対して$\operatorname{Li}(x^\rh
 >
 >    はすべての$x > 0$に対して絶対収束し（任意のコンパクト区間$[a, b] \subset (0, \infty)$上で絶対かつ一様収束し）、$(0, \infty)$上の$C^\infty$級関数を定める。
 >
->    （注：有限和のメビウス反転（<!--ref:riemann-1859#lem-24-1|補題 {n}.1-->[補題 24.1](#lem-24-1)<!--/ref--> (1)）において$\Pi_0(t)$を主要項$\operatorname{li}(t)$に置き換え、$x > 1$に対して上限$m = \lfloor\log_2 x\rfloor$まで足した**有限和近似**
+>    注：有限和のメビウス反転（<!--ref:riemann-1859#lem-24-1|補題 {n}.1-->[補題 24.1](#lem-24-1)<!--/ref--> (1)）において$\Pi_0(t)$を主要項$\operatorname{li}(t)$に置き換え、$x > 1$に対して上限$m = \lfloor\log_2 x\rfloor$まで足した**有限和近似**
 >
 >    $$
 >    \sum_{m = 1}^{\lfloor\log_2 x\rfloor} \frac{\mu(m)}{m}\,\operatorname{li}(x^{1/m})
 >    $$
 >
->    （$1 < x < 2$では空和$= 0$であり、$x \ge 2$で第1項$\operatorname{li}(x)$、$x \ge 4$で第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$、$x \ge 8$で第3項$-\frac{1}{3}\operatorname{li}(x^{1/3})$が現れる）は$R(x)$とは別の関数である。無限和$\lim_{M \to \infty}\sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$が2つの条件収束級数恒等式のもとで$R(x)$と結びつく仕組みは<!--ex:riemann-1859#exr-24-3|問題 24.3-->[問題 24.3](../exercises/ex24.md#exr-24-3)<!--/ex-->で調べる。）
+>    （$1 < x < 2$では空和$= 0$であり、$x \ge 2$で第1項$\operatorname{li}(x)$、$x \ge 4$で第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$、$x \ge 8$で第3項$-\frac{1}{3}\operatorname{li}(x^{1/3})$が現れる）は$R(x)$とは別の関数である。無限和$\lim_{M \to \infty}\sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$が2つの条件収束級数恒等式のもとで$R(x)$と結びつく仕組みは<!--ex:riemann-1859#exr-24-3|問題 24.3-->[問題 24.3](../exercises/ex24.md#exr-24-3)<!--/ex-->で調べる。
 
 **証明.** **(1)** $\tau \le u$上で$\lvert\frac{e^{\tau + iv}}{\tau + iv}\rvert \le \frac{e^\tau}{\lvert v\rvert}$ゆえ広義積分は絶対収束する。部分積分を$[A, u]$（$A < u$）上で実行し$A \to -\infty$とすると、
 
@@ -638,7 +638,7 @@ $$
 <a id="fig-24-01"></a>
 ::: figure fig-24-01 対話型図解 24.1：$\pi(x)$、$\operatorname{li}(x)$（主値）、およびリーマンの近似関数$R(x)$の比較
 1. 比較区間を小規模$[10, 1000]$（$\pi(x)$は篩による右連続の厳密階段、誤差は素数位置で跳ぶ折れ線近似）、中規模$[10^2, 10^5]$（等間隔201標本）、対数スケール$[10^2, 10^6]$（既定・対数等間隔201標本）で切り替え、実際の素数個数$\pi(x)$に対して、実主値$\operatorname{li}(x)$、2項近似$\operatorname{li}_2(x) = \operatorname{li}(x) - \frac{1}{2}\operatorname{li}(\sqrt{x})$、およびリーマンのグラム級数$R(x)$（いずれも45項打切り近似）がこの有限範囲でどのように追尾するかを比較しよう。
-2. 座標軸モードを「絶対値グラフ（左：個数 / 右：誤差）」と「誤差プロット（左：全体 / 右：ゼロ近傍拡大、または2項近似と$R(x)$非表示時は$\operatorname{li}(x)$の相対誤差（%））」で切り替え、すべて$\text{近似}(x) - \pi(x)$の符号で統一した差と$\pi(x)$で割った相対誤差を調査点$x_0$で読み取ろう。観察範囲での$-\frac{1}{2}\operatorname{li}(\sqrt{x})$水準の偏りと$R(x) - \pi(x)$のゼロ軸近傍の振動を確認できるが、有限範囲と45項近似による数値実験であり、すべての$x$での改善や偏りの継続を保証するものではない（厳密な証明の代わりにはならない）。
+2. 座標軸モードを「絶対値グラフ（左：個数 / 右：誤差）」と「誤差プロット（左：全体 / 右：ゼロ近傍拡大、または2項近似と$R(x)$非表示時は$\operatorname{li}(x)$の相対誤差を百分率で表示）」で切り替え、すべて$\text{近似}(x) - \pi(x)$の符号で統一した差と$\pi(x)$で割った相対誤差を調査点$x_0$で読み取ろう。観察範囲での$-\frac{1}{2}\operatorname{li}(\sqrt{x})$水準の偏りと$R(x) - \pi(x)$のゼロ軸近傍の振動を確認できるが、有限範囲と45項近似による数値実験であり、すべての$x$での改善や偏りの継続を保証するものではない（厳密な証明の代わりにはならない）。
 :::
 
 ---
@@ -652,10 +652,10 @@ $$
    ハンケル路による$\zeta(s)$の全平面有理型接続、テータ変換による$\xi(s) = \xi(1 - s)$および整関数対称表示の導出（現代の証明の収束・積分交換の補足を踏まえた定式化が<!--ref:riemann-1859#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref-->）、および$\frac{\log\zeta(s)}{s}$と$\Pi_0(x)$の接続式。
 2. **リーマンが洞察・宣言し、後世の数学者が厳密に埋めたこと（1893–1932年）**
    - $\xi(s)$のアダマール因数分解（<!--ch:hadamard-product-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）：1893年、**ジャック・アダマール**（[`[Had1893]`](../references/bibliography.md#bib-had1893)）が整関数の位数理論で完全証明。
-   - 零点個数公式$N(T)$（<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）と明示公式（<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->・本章<!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref-->）：**ハンス・フォン・マンゴルト**（[`[Man1905]`](../references/bibliography.md#bib-man1905), [`[Edw74]`](../references/bibliography.md#bib-edw74)）が1895年に$\psi_0(x)$の明示公式を証明し、1905年に$N(T)$の誤差評価を確立した（なお本章の$\Pi_0(x)$明示公式の定数項$-\log 2$は原論文の$+\log\xi(0) = \log\Xi(0)$とは異なるため混同しないよう注意を要する）。
+   - 零点個数公式$N(T)$（<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）と明示公式（<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->・本章<!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref-->）：**ハンス・フォン・マンゴルト**（1895年[`[Man1895]`](../references/bibliography.md#bib-man1895), 1905年[`[Man1905]`](../references/bibliography.md#bib-man1905)；解説[`[Edw74]`](../references/bibliography.md#bib-edw74)）が1895年に$\psi_0(x)$の明示公式を証明し、1905年に$N(T)$の誤差評価を確立した（なお本章の$\Pi_0(x)$明示公式の定数項$-\log 2$は原論文の$+\log\xi(0) = \log\Xi(0)$とは異なるため混同しないよう注意を要する）。
    - 数値計算の舞台裏（リーマン＝ジーゲル公式）：1932年、**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）がゲッティンゲン大学のリーマン遺稿（*Nachlass*）から鞍点法に基づく漸近計算公式を復元・証明（[`[Sie1932]`](../references/bibliography.md#bib-sie1932)）。
 3. **167年間残されたただ一つの核心：リーマン予想（1859年〜2026年）**
-   「$\xi(\frac{1}{2} + it)$の零点がすべて実数である（$\operatorname{Re}(\rho) = \frac{1}{2}$）」というリーマンの予想（*sehr wahrscheinlich*）は、1896年の素数定理の証明（次章<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->）をもってしても未解決のまま167年間残り続けた。そして**2026年11月20日**に**レヴェント・アルポゲ**（Levent Alpöge）らがリーマン予想およびディリクレ$L$関数の一般化リーマン予想に対するLean 4形式証明と概説ノートを公表し（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、コミュニティの整理リポジトリ（[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）やLean FRO & Mathlib Initiativeの共同声明（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）、さらには独立した証明チェッカーによる機械検証が報告された。一方で、クレイ数学研究所（CMI）の2026年12月4日の公式声明およびミレニアム懸賞問題の公式規定（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）が明示する通り、形式証明の公開とLean 4カーネル・独立チェッカーによる機械検証の報告は、人間の数学者による深い数学的理解・書き直し、査読付き学術誌での出版と査読、ならびにCMIによるミレニアム懸賞問題の正式認定とは厳密に区別される段階にある。
+   「$\xi(\frac{1}{2} + it)$の零点がすべて実数である（$\operatorname{Re}(\rho) = \frac{1}{2}$）」というリーマンの予想（*sehr wahrscheinlich*）は、1896年の素数定理の証明（次章<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->）をもってしても未解決のまま167年間残り続けた。そして**2026年11月20日**に**レヴェント・アルポゲ**（Levent Alpöge）らがリーマン予想およびディリクレ$L$関数の一般化リーマン予想に対するLean 4形式証明と概説ノートを公表し（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、コミュニティの整理リポジトリ（[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）やLean FRO & Mathlib Initiativeの共同声明（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）、さらには独立した証明チェッカーによる機械検証（[`[Sut26]`](../references/bibliography.md#bib-sut26)）が報告された。一方で、クレイ数学研究所（CMI）の2026年12月4日の公式声明およびミレニアム懸賞問題の公式規定（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）が明示する通り、形式証明の公開とLean 4カーネル・独立チェッカーによる機械検証の報告は、人間の数学者による深い数学的理解・書き直し、査読付き学術誌での出版と査読、ならびにCMIによるミレニアム懸賞問題の正式認定とは厳密に区別される段階にある。
 
 ---
 
