@@ -25,7 +25,7 @@
 
 1. **段階1：足し算の世界と掛け算の世界を結ぶ「ロゼッタ・ストーン」（<!--ch:zeta-euler..zeta-wall-->[第3章](./chapters/ch03-zeta-and-euler-product.md)〜[第4章](./chapters/ch04-log-derivative-and-real-wall.md)<!--/ch-->）**
    - オイラー積$\sum_{n=1}^\infty n^{-s} = \prod_p (1-p^{-s})^{-1}$は、左辺の「連続・解析・足し算」と右辺の「離散・素数・掛け算」を1本の等号で直結する。さらに$\zeta(2)=\frac{\pi^2}{6}$を証明することで、「素数だけの無限積から円周率$\pi$が湧き出す」衝撃を体験し、対数微分$-\zeta'(s)/\zeta(s)$を通じて素数階段$\psi(x)$と直結する。
-2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..continuation-->[第10章](#ch-gamma-function)〜[第11章](#ch-continuation)<!--/ch-->）**
+2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..continuation-->[第10章](./chapters/ch10-gamma-function-and-reflection.md)〜[第11章](#ch-continuation)<!--/ch-->）**
    - なぜ$\zeta(s)$単体ではなく$\pi^{-s/2}\Gamma(s/2)$を掛けて$\xi(s)$を作ると、完璧な鏡像対称性$\xi(s)=\xi(1-s)$が現れるのか。すべての素数$p$の局所因子$(1-p^{-s})^{-1}$に実数（無限素数$\infty$）を担う$\Gamma$因子が合流した瞬間、初めて全体が対称性を結ぶという数論の真理を見る。
 3. **段階3：数の世界が奏でる「固有スペクトル」としての零点（<!--ch:explicit-formula..riemann-1859-->[第18章](#ch-explicit-formula)〜[第19章](#ch-riemann-1859)<!--/ch-->）**
    - 明示公式によって、ゼータの零点$\rho=\beta+i\gamma$は素数分布の揺らぎを支配する固有振動（実部$\beta$が振幅の成長スケール$x^\beta$、虚部$\gamma$が対数軸の周波数）であることが判明する。リーマン予想は「数の世界に異常な共鳴がなく、最も調和の取れた平方根の揺らぎに収まっているか」という根本命題になる。
@@ -341,7 +341,7 @@ flowchart TD
 - **動機（段階2前半）**: $\zeta(s)$の関数等式に不可欠なパートナーである$\Gamma(s)$の解析的理論をゼロから完成させる。
 - **節構成**:
   - **§10.1 $\Gamma(s)$の有理型解析接続と極の留数**：オイラー積分と$\Gamma(s+1)=s\Gamma(s)$による$\mathbb{C}\setminus\{0,-1,-2,\dots\}$への有理型接続と留数$\frac{(-1)^n}{n!}$（`thm-10-1`）。
-  - **§10.2 $1/\Gamma(s)$のワイエルシュトラス無限積と無零点性**：ガウスの極限公式と$1/\Gamma(s)=se^{\gamma_{\mathrm{E}}s}\prod_{n=1}^\infty(1+s/n)e^{-s/n}$（`thm-10-2`）、無零点性の証明、`fig-10-01`（$\Gamma(s)$の極と$1/\Gamma(s)$の零点構造・未実装）。
+  - **§10.2 $1/\Gamma(s)$のワイエルシュトラス無限積と$\Gamma(s)$の無零点性**：ガウスの極限公式と$1/\Gamma(s)=se^{\gamma_{\mathrm{E}}s}\prod_{n=1}^\infty(1+s/n)e^{-s/n}$（`thm-10-2`）、$\Gamma(s)$の無零点性の証明、`fig-10-01`（$\Gamma(s)$の極と$1/\Gamma(s)$の零点構造）。
   - **§10.3 相補公式$\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s}$とルジャンドルの倍数公式**：$\sin\pi s$の無限積または鍵穴積分からの相補公式と倍数公式$\Gamma(s)\Gamma(s+\frac{1}{2})=2^{1-2s}\sqrt{\pi}\Gamma(2s)$（`thm-10-3`）の完全証明。
   - **§10.4 演習問題**＋**章末余白コラム（`col-10-01`）**：オイラー（1729年）による階乗の補間からガウス・ワイエルシュトラスの積表示へ。
 

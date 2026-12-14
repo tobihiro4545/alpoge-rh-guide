@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | $\mathbb{N}$ | 正の整数全体の集合 $\{1, 2, 3, \dots\}$ | $0$を含める場合は $\mathbb{Z}_{\ge 0}$ と明記する |
 | $\mathbb{Z}_{\ge 0}$ | 非負整数全体の集合 $\{0, 1, 2, \dots\}$ | |
+| $\mathbb{Z}_{\le 0}$ | 非正整数全体の集合 $\{0, -1, -2, \dots\}$ | $\Gamma(s)$の極集合・$1/\Gamma(s)$の零点集合で使用 |
 | $\mathbb{Z}$ | 整数全体の集合 | |
 | $\mathbb{Q}$ | 有理数全体の集合 | |
 | $\mathbb{R}$ | 実数全体の集合 | |
@@ -46,6 +47,7 @@
 | $\lvert z\rvert$, $\overline{z}$ | 絶対値および複素共役 | 表の中では必ず `\lvert z\rvert` を用いる |
 | $\log x$ | 自然対数（底$e$） | 正の実数$x>0$上での標準対数。複素対数の枝は使用時に明記する（例：$\operatorname{Re}(s)>1$での $\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n} n^{-s}$） |
 | $\gamma_{\mathrm{E}}$ | オイラー・マスケローニ定数 $\lim_{N\to\infty}(\sum_{n=1}^N \frac{1}{n} - \log N)$ | 零点の虚部 $\gamma$ との衝突を避けるため、必ず添字付き $\gamma_{\mathrm{E}}$ と書く |
+| $H_N$ | 第$N$調和数 $\sum_{n=1}^N \frac{1}{n}$（$N \in \mathbb{N}$、$H_0 := 0$と規約） | 調和和と$\gamma_{\mathrm{E}} = \lim_{N\to\infty}(H_N - \log N)$の議論で使用 |
 | $B_{\mathrm{M}}$ | メルテンス定数 $\lim_{x\to\infty}\bigl(\sum_{p\le x}\frac{1}{p} - \log\log x\bigr)$ | ベルヌーイ数$B_n$との衝突を避けるため添字$\mathrm{M}$を付ける |
 | $\lim_{n\to\infty} a_n = L$ | 数列の極限 | $a_n \to L\ (n\to\infty)$ も併用 |
 | $S_N$ | 無限級数の第$N$部分和 $\sum_{n=1}^N a_n$ | 第0項から始める場合は $S_N = \sum_{n=0}^N a_n$ と明記する |
