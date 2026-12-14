@@ -1,6 +1,6 @@
 # `chapters/` ― 教科書本編・補遺の格納ディレクトリ
 
-本ディレクトリには、教科書本編（序文・第1章〜第45章・終章）および巻末補遺の Markdown 原稿を格納する。執筆方針（1節1主要定理・つなぎの章を含む定理の意味づけと直観的噛み砕き・注釈除外の目安分量・本編自己完結原則）は [AGENTS.md](../AGENTS.md)、記号規則は [NOTATION.md](../NOTATION.md)、各章のシラバスは [outline.md](../outline.md) を正本とする。
+本ディレクトリには、教科書本編（序文・第1章〜第45章・終章）および巻末補遺の Markdown 原稿を格納する。執筆方針は[章の構成と分量](../.agents/skills/rh-draft-chapter/references/chapter.md)、記号規則は[記号表](../NOTATION.md)、各章のシラバスは[構成表](../outline.md)を正本とする。
 
 先行執筆を始める前に、[chapters.json](../macros/chapters.json) の並び順・`stem`・`status`、実ファイル、および既存の `draft/`・`chapter/` ブランチを確認し、作業手順は [協業手順](../docs/COLLABORATION.md) に従うこと。なお、`"writing"` は未公開（査読前）を表す公開ステータスであり、初稿作成後も査読通過までは `"writing"` のままとなるため、未執筆（ファイル未作成）とは同義ではない。
 

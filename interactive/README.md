@@ -1,6 +1,6 @@
 # `interactive/` ― インタラクティブ図解の仕様・実装ディレクトリ
 
-本ディレクトリには、教科書本編の直感的理解を補助するインタラクティブ図解の設計仕様書および補助データ等を格納する。現行の Web 画面向け実装は React / TypeScript 版のコンポーネント（`src/components/ChapterTwoFigures.tsx` 等）として `src/components/` に配置する。執筆・配置ルールは [AGENTS.md](../AGENTS.md) §3 および [協業手順](../docs/COLLABORATION.md) に従う。
+本ディレクトリには、教科書本編の直感的理解を補助するインタラクティブ図解の設計仕様書および補助データ等を格納する。現行の Web 画面向け実装は React / TypeScript 版のコンポーネント（`src/components/ChapterTwoFigures.tsx` 等）として `src/components/` に配置する。執筆・配置ルールは [章の標準構成](../.agents/skills/rh-draft-chapter/references/chapter.md) および [協業手順](../docs/COLLABORATION.md) に従う。
 
 ## ディレクトリ構成規則
 
