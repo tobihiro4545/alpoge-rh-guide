@@ -4,7 +4,7 @@
 
 - **図解 ID**：`fig-09-01`
 - **タイトル**：対話型図解 9.1：偏角の原理の巻き数カウンタ
-- **配置先**：第9章 §9.1（`chapters/ch09-argument-principle-and-infinite-products.md` `#fig-09-01`）
+- **配置先**：第9章 §9.2（`chapters/ch09-argument-principle-and-rouche.md` `#fig-09-01`）
 - **実装ファイル**：
   - `src/components/ChapterNineFigures.tsx`（エクスポート：`ArgumentPrincipleFigure`）
   - `src/components/ChapterNineFigures.css`

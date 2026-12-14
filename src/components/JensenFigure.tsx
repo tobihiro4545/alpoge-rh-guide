@@ -114,7 +114,7 @@ const TWO_PI = 2 * Math.PI;
 
 /** 厳密に零点半径と一致するとみなす閾値 */
 const EXACT_ZERO_RADIUS_EPS = 1e-12;
-/** 零点半径の近傍で通常の数値積分のみを休止する距離閾値（定理 12.2 基本形(1)は有効） */
+/** 零点半径の近傍で通常の数値積分のみを休止する距離閾値（定理 14.2 基本形(1)は有効） */
 const NEAR_ZERO_PAUSE_EPS = 0.015;
 /** 円周対数平均の等間隔台形則分割数 */
 const QUAD_POINTS = 4096;
@@ -660,7 +660,7 @@ function useElementWidth(ref: RefObject<HTMLElement>, fallbackWidth: number): nu
 }
 
 /* ============================================================================
- * メインコンポーネント：対話型図解 12.1
+ * メインコンポーネント：対話型図解 14.1
  * ============================================================================ */
 
 export function JensenFigure() {
@@ -934,17 +934,17 @@ export function JensenFigure() {
   return (
     <section
       className="jf-fig"
-      aria-label="対話型図解 12.1：イェンセンの公式と零点密度・増大度の釣り合い"
+      aria-label="対話型図解 14.1：イェンセンの公式と零点密度・増大度の釣り合い"
     >
       <div className="jf-head">
         <h4 className="jf-title">
-          対話型図解 12.1：イェンセンの公式と零点密度・増大度の釣り合い
+          対話型図解 14.1：イェンセンの公式と零点密度・増大度の釣り合い
         </h4>
         <p className="jf-sub">
           重複度を変更できる零点 <MathInline tex="a_2" /> を持つ多項式 <MathInline tex="f = f_m" />（
-          <MathInline tex="f_m(0) = 2 \ne 0" />）で、円周 <MathInline tex="\lvert z\rvert = R" /> を広げながらイェンセンの公式（定理 12.2）と上界{' '}
+          <MathInline tex="f_m(0) = 2 \ne 0" />）で、円周 <MathInline tex="\lvert z\rvert = R" /> を広げながらイェンセンの公式（定理 14.2）と上界{' '}
           <MathInline tex="\log M(R) - \log\lvert f(0)\rvert" />（
-          <MathInline tex="M(R) = \max_{\lvert z\rvert = R}\lvert f_m(z)\rvert" />）を観察します。この図では定理 12.2 の式を移項し、左辺を（円周対数平均）<MathInline tex="-\log\lvert f(0)\rvert" />、右辺を円内の零点（重複度込み）の対数和{' '}
+          <MathInline tex="M(R) = \max_{\lvert z\rvert = R}\lvert f_m(z)\rvert" />）を観察します。この図では定理 14.2 の式を移項し、左辺を（円周対数平均）<MathInline tex="-\log\lvert f(0)\rvert" />、右辺を円内の零点（重複度込み）の対数和{' '}
           <MathInline tex="\sum_{\lvert a_k\rvert < R}\log(R/\lvert a_k\rvert)" /> とします。
         </p>
       </div>
@@ -1279,7 +1279,7 @@ export function JensenFigure() {
               <>
                 零点 <MathInline tex={data.nearZeroPause.symbolTex} />（
                 <MathInline tex={`\\lvert ${data.nearZeroPause.symbolTex}\\rvert = ${data.nearZeroPause.abs.toFixed(2)}`} />
-                ）に近接（差 <MathInline tex={data.distToNearestZeroRadius.toFixed(2)} />）しているため、誤差を避けて通常の数値積分のみを休止しています。境界上ではないため定理 12.2 の基本形(1)はそのまま有効です。
+                ）に近接（差 <MathInline tex={data.distToNearestZeroRadius.toFixed(2)} />）しているため、誤差を避けて通常の数値積分のみを休止しています。境界上ではないため定理 14.2 の基本形(1)はそのまま有効です。
               </>
             ) : (
               <>
@@ -2193,7 +2193,7 @@ export function JensenFigure() {
             ) : data.nearZeroPause !== null ? (
               <>
                 <strong>零点近傍での数値積分休止：</strong>
-                半径 <MathInline tex={`R = ${data.R.toFixed(2)}`} /> は境界上ではないため定理 12.2 の基本形(1)はそのまま有効であり、右辺の対数和と理論対数平均も確定しています。被積分関数の鋭い負の谷による誤差を避けるため、通常の数値積分のみを休止しています。
+                半径 <MathInline tex={`R = ${data.R.toFixed(2)}`} /> は境界上ではないため定理 14.2 の基本形(1)はそのまま有効であり、右辺の対数和と理論対数平均も確定しています。被積分関数の鋭い負の谷による誤差を避けるため、通常の数値積分のみを休止しています。
               </>
             ) : data.R < 0.8 ? (
               <>
@@ -2253,7 +2253,7 @@ export function JensenFigure() {
 
       {/* 数値実験と証明の区別 */}
       <p className="jf-disclaimer">
-        ※ 本図解では <MathInline tex="f = f_m" />、<MathInline tex="M(R) = \max_{\lvert z\rvert = R}\lvert f_m(z)\rvert" /> とおき、定理 12.2 の式を移項して左辺を（円周対数平均）<MathInline tex="-\log\lvert f(0)\rvert" />、右辺を零点（重複度込み）の対数和としています。円周対数平均（通常時の 4096 点等間隔台形則、境界上・零点近傍では通常の数値積分を行わない）および最大値による対数和の上界の近似（グラフ曲線は 360 点、読み取り欄は 720 点の標本最大値）は、有限個の評価点と倍精度浮動小数点演算による<strong>数値実験</strong>であり、零点から厳密に計算する右辺の対数和（解析式）とは区別しています。標本最大値は真の最大値 <MathInline tex="M(R)" /> を下回り得るため、表示値は保証された上界そのものではありません。特定多項式での数値的な一致は直感的理解のための確認であり、一般の正則関数に対するイェンセンの公式（定理 12.2）やアダマール分解定理（定理 12.3）の厳密な証明を代替するものではありません。
+        ※ 本図解では <MathInline tex="f = f_m" />、<MathInline tex="M(R) = \max_{\lvert z\rvert = R}\lvert f_m(z)\rvert" /> とおき、定理 14.2 の式を移項して左辺を（円周対数平均）<MathInline tex="-\log\lvert f(0)\rvert" />、右辺を零点（重複度込み）の対数和としています。円周対数平均（通常時の 4096 点等間隔台形則、境界上・零点近傍では通常の数値積分を行わない）および最大値による対数和の上界の近似（グラフ曲線は 360 点、読み取り欄は 720 点の標本最大値）は、有限個の評価点と倍精度浮動小数点演算による<strong>数値実験</strong>であり、零点から厳密に計算する右辺の対数和（解析式）とは区別しています。標本最大値は真の最大値 <MathInline tex="M(R)" /> を下回り得るため、表示値は保証された上界そのものではありません。特定多項式での数値的な一致は直感的理解のための確認であり、一般の正則関数に対するイェンセンの公式（定理 14.2）やアダマール分解定理（第15章 定理 15.1）の厳密な証明を代替するものではありません。
       </p>
     </section>
   );

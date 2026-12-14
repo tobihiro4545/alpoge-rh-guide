@@ -58,14 +58,14 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-07-01': ['ZetaContinuationFigure'],
   'fig-08-01': ['KeyholeResidueFigure'],
   'fig-09-01': ['ChapterNineFigures', 'ArgumentPrincipleFigure'],
-  'fig-09-02': ['ChapterNineFigures', 'SineInfiniteProductFigure'],
-  'fig-10-01': ['GammaPolesFigure'],
-  'fig-11-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
-  'fig-11-02': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
-  'fig-12-01': ['JensenFigure'],
-  'fig-13-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
-  'fig-13-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
-  'fig-13-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure']
+  'fig-10-01': ['ChapterNineFigures', 'SineInfiniteProductFigure'],
+  'fig-11-01': ['GammaPolesFigure'],
+  'fig-12-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
+  'fig-13-01': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
+  'fig-14-01': ['JensenFigure'],
+  'fig-16-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
+  'fig-16-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
+  'fig-16-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
