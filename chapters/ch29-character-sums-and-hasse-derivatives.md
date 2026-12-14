@@ -440,7 +440,7 @@ $$
 F^{(k)}(X) = k!\,\bigl(D^{(k)}F\bigr)(X)
 $$
 
-が成り立つ。標数$0$の体では$k! \ne 0$なので$D^{(k)}F = \frac{1}{k!}F^{(k)}$にほかならないが、正標数では$k \ge p$で右辺が$0$となるため通常微分から$D^{(k)}F$を復元できない。
+が成り立つ。標数$0$の体では$k! \ne 0$なので$D^{(k)}F = \frac{1}{k!}F^{(k)}$にほかならないが、標数$p > 0$で$k \ge p$なら階乗$k!$が体$K$内で$0$となり、$F^{(k)} = 0$から$D^{(k)}F$を復元できない。
 
 なお、ハッセ微分$D^{(k)}$を使っても$k \ge p$で常に非零になるとは限らない点に注意しよう。たとえば$F(X) = X^p \in \mathbb{F}_p[X]$では
 
@@ -758,11 +758,11 @@ $$
 
 さらに$\mathcal{O}_a$が**局所環**であることも確かめよう。定数多項式$c \in K \subset \mathcal{O}_a$に対して$\mathrm{ev}_a(c) = c$ゆえ$\mathrm{ev}_a$は全射であり、<!--ref:finite-fields#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-polynomial-rings-and-finite-fields.md#prop-26-1)<!--/ref--> (1)と<!--ref:finite-fields#lem-26-1|補題 {n}.1-->[補題 26.1](./ch26-polynomial-rings-and-finite-fields.md#lem-26-1)<!--/ref--> (2)より$\mathcal{O}_a / \ker(\mathrm{ev}_a) \cong K$（体）であるから、核$\mathfrak{m}_a := \ker(\mathrm{ev}_a) = \{R \in \mathcal{O}_a : R(a) = 0\}$は$\mathcal{O}_a$の極大イデアルである。他方、核外の元$R = P/Q \in \mathcal{O}_a \setminus \mathfrak{m}_a$（$Q(a) \ne 0$）は$P(a) \ne 0$ゆえ逆元$1/R = Q/P$が$\mathcal{O}_a$内にあり単元となる。逆に単元$U \in \mathcal{O}_a^\times$は$U(a)(U^{-1})(a) = 1_K \ne 0_K$より$\mathfrak{m}_a$に属さない。したがって$\mathcal{O}_a$の非単元全体はちょうど核$\mathfrak{m}_a$に一致し、真のイデアルは単元を含まない（<!--ref:finite-fields#def-26-2|第{n}章 定義 {n}.2-->[第26章 定義 26.2](./ch26-polynomial-rings-and-finite-fields.md#def-26-2)<!--/ref-->）ためすべての真イデアルが$\mathfrak{m}_a$に含まれ、$\mathfrak{m}_a$は$\mathcal{O}_a$の唯一の極大イデアルとなる<!--mn:mn-29-6-->。
 
-最後に、定義 29.3 (3)における最大の$m \in \mathbb{Z}_{\ge 0}$の存在を確認しておく。非零多項式$F \in K[X] \setminus \{0\}$に対しては、$(X - a)^m \mid F(X)$から<!--ref:finite-fields#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-polynomial-rings-and-finite-fields.md#lem-26-2)<!--/ref--> (1)の次数評価$m \le \deg F$が従うため、最大の$m$が必ず存在する。また非零有理関数$R \in \mathcal{O}_a \setminus \{0\}$に対する最大の$m$の存在は、次節の<!--ref:hasse-derivatives#thm-29-3|定理 {n}.3-->[定理 29.3](#thm-29-3)<!--/ref--> (2)の証明の中で確認する。
-
 ::: margin mn-29-6 | 記号の補足 | 唯一の極大イデアルとなる
 代数学では$\mathcal{O}_a$を多項式環$K[X]$の極大イデアル$(X - a)$における局所化環と呼びます。ここでは専門用語を前提とせず、単に「分母が点$a$で消えない表示を持つ有理関数」の環と覚えておけば十分です。なお$R = 0$に対してはすべての$m \ge 0$で$(X - a)^m \mid 0$が成り立つため、$\operatorname{ord}_a(0)$は有限値として定義しません。
 :::
+
+最後に、定義 29.3 (3)における最大の$m \in \mathbb{Z}_{\ge 0}$の存在を確認しておく。非零多項式$F \in K[X] \setminus \{0\}$に対しては、$(X - a)^m \mid F(X)$から<!--ref:finite-fields#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-polynomial-rings-and-finite-fields.md#lem-26-2)<!--/ref--> (1)の次数評価$m \le \deg F$が従うため、最大の$m$が必ず存在する。また非零有理関数$R \in \mathcal{O}_a \setminus \{0\}$に対する最大の$m$の存在は、次節の<!--ref:hasse-derivatives#thm-29-3|定理 {n}.3-->[定理 29.3](#thm-29-3)<!--/ref--> (2)の証明の中で確認する。
 
 <a id="prop-29-1"></a>
 > **命題 29.1（有理関数上のハッセ微分の演算規則と点評価の整合性）**
@@ -1119,7 +1119,7 @@ $$
 
 と整理できる。ここで注意すべき点は、多項式環$\mathbb{F}_q[X]$では$X^q \ne X$であり、$x^q = x$や$f(x)^e = 1_{\mathbb{F}_q}$（$x \in \mathcal{R}_+(f)$）は点$x \in \mathbb{F}_q$での**評価によって初めて成り立つ等式**だということである。したがって微分$D^{(k)}$を施すより前に$X^q = X$などを代入してはならず、まず多項式として$D^{(k)}P(X)$を計算したあとに点$x \in \mathcal{R}_+(f)$を代入して評価する。
 
-また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（非零性・次数評価との類比）を与えて同様の障壁を越える。
+また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
 :::
 
 ---
@@ -1159,5 +1159,5 @@ $$
 
 それから約30年後、1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）は**有限素体$\mathbb{F}_p$上**の超楕円曲線を対象として、各点で少なくとも$m$の重複度を持つ補助多項式の次数評価から有理点個数を評価する初等的方法を打ち出した（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。その後、この補助多項式法は**エンリコ・ボンビエリ**（Enrico Bombieri）による一般の有限体上の曲線への展開（[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）や標準的な教科書（[`[IK04]`](../references/bibliography.md#bib-ik04) Ch. 11 等）で発展・整理された。本章と次章（<!--ch:stepanov-->[第30章](../outline.md#ch-stepanov)<!--/ch-->）の論証はそれらを踏まえつつ、**一般の奇素数冪$q = p^r$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$**に合わせて本書で初等的に再構成したものである。
 
-なお次章で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際には<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->で外部入力として引用した合同ゼータ関数の有理性と関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）を用いている。また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)）ではハッセ微分とは別の議論によって、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->のグラム行列式の算術的下界を組み合わせる構造的な類比として登場する。
+なお次章で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際には<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->で外部入力として引用した合同ゼータ関数の有理性と関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）を用いている。また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）ではハッセ微分とは別の議論によって、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->のグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を組み合わせる構造的な類比として登場する。
 :::
