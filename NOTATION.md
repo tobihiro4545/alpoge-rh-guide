@@ -53,6 +53,10 @@
 | $\Delta u$ | 平面のラプラシアン$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ | 調和関数（$\Delta u = 0$）の議論で使用。幾何の三角形$\Delta$とは区別する |
 | $\Omega_+$ | 穿孔右半平面$\{s \in \mathbb{C} : \operatorname{Re}(s) > 0\} \setminus \{1\}$ | 開半平面$\operatorname{Re}(s) > 0$から$s = 1$を除いた領域。$\zeta(s)$の$\operatorname{Re}(s) > 0$への解析接続で使用 |
 | $\eta(s)$ | ディリクレの交代ゼータ関数$\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^s}$（$\operatorname{Re}(s) > 0$） | $\Omega_+$上で$\eta(s) = (1 - 2^{1-s})\zeta(s)$を満たす。商表示$\zeta(s) = \frac{\eta(s)}{1 - 2^{1-s}}$は分母非零の点（$1 - 2^{1-s} \ne 0$、すなわち任意の$k \in \mathbb{Z}$に対し$s \ne 1 + \frac{2\pi i k}{\log 2}$）でのみ用いる |
+| $c_n$ | 円環領域$r_1 < \lvert z - a\rvert < r_2$上のローラン展開$f(z) = \sum_{n=-\infty}^\infty c_n(z - a)^n$におけるローラン係数 | $c_n = \frac{1}{2\pi i}\int_{C(a, r)} \frac{f(w)}{(w - a)^{n+1}}\,dw$（$n \in \mathbb{Z},\ r_1 < r < r_2$）。負べきの和$\sum_{n=1}^\infty c_{-n}(z - a)^{-n}$を主要部という |
+| $\operatorname{Res}_{z=a} f(z)$ | 孤立特異点$a$における$f$の留数（$a$の周りのローラン係数$c_{-1}$） | `\operatorname{Res}`を用いる。文脈が明らかな場合は$\operatorname{Res}(f; a)$とも記す |
+| $\operatorname{Ind}(\gamma, a)$ | 区分的$C^1$級閉曲線$\gamma$の点$a \notin \gamma^*$の周りの巻き数$\frac{1}{2\pi i}\int_\gamma \frac{dz}{z - a} \in \mathbb{Z}$ | `\operatorname{Ind}`を用いる。$\gamma^*$は曲線$\gamma$の像を表し、正の向きの円周では$\operatorname{Ind}(C(a, r), a) = 1$ |
+| 鍵穴の枝 | 正の実軸切断$\mathbb{C}\setminus[0, \infty)$上で偏角を$(0, 2\pi)$にとる対数枝$\ell(z) = \log\lvert z\rvert + i\arg z$（$\arg z \in (0, 2\pi)$）および複素べき$e^{s\ell(z)}$ | 主値$\operatorname{Log} z$（切断$(-\infty, 0]$、$\operatorname{Arg} z \in (-\pi, \pi)$）とは切断と偏角の範囲が異なる。$\mathbb{C}\setminus[0, \infty)$上で$\ell(z) = \operatorname{Log}(-z) + i\pi$に一致し、正の実軸上岸で$\arg z \to 0+$、下岸で$\arg z \to 2\pi-$となる |
 
 ---
 

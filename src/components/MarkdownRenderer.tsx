@@ -14,6 +14,7 @@ import { ComplexPowerFigure } from './ComplexPowerFigure';
 import { ContourDeformationFigure } from './ContourDeformationFigure';
 import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
 import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
+import { KeyholeResidueFigure } from './KeyholeResidueFigure';
 import { LogIntegralFigure } from './LogIntegralFigure';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
@@ -535,6 +536,8 @@ export function MarkdownRenderer({
                   <ContourDeformationFigure />
                 ) : blk.figureId === 'fig-07-01' ? (
                   <ZetaContinuationFigure />
+                ) : blk.figureId === 'fig-08-01' ? (
+                  <KeyholeResidueFigure />
                 ) : (
                   <CalloutNote
                     title={

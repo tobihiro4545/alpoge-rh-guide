@@ -414,13 +414,13 @@ $$
 $$
 が成り立つ。以上により<!--ref:identity-continuation#thm-7-4|定理 {n}.4-->[定理 7.4](#thm-7-4)<!--/ref-->から、$I(s)$は$\Omega$全体で正則である。
 
-これより$\zeta_+(s) := \frac{s}{s - 1} - s I(s)$は$\Omega_+ = \Omega \setminus \{1\}$で正則である。また$s \in \Omega_+$で$(s - 1)\zeta_+(s) = s - s(s - 1)I(s)$であり、右辺は$I(s)$の正則性から$\Omega$全体へ正則に延長され、$s = 1$での値は$1 - 0 = 1 \ne 0$となる。よって$\lim_{s \to 1}(s - 1)\zeta_+(s) = 1$であり、$s = 1$は単純極である（極と留数の一般論は<!--ch:residues-->[第8章](../outline.md#ch-residues)<!--/ch-->）。
+これより$\zeta_+(s) := \frac{s}{s - 1} - s I(s)$は$\Omega_+ = \Omega \setminus \{1\}$で正則である。また$s \in \Omega_+$で$(s - 1)\zeta_+(s) = s - s(s - 1)I(s)$であり、右辺は$I(s)$の正則性から$\Omega$全体へ正則に延長され、$s = 1$での値は$1 - 0 = 1 \ne 0$となる。よって$\lim_{s \to 1}(s - 1)\zeta_+(s) = 1$であり、$s = 1$は単純極である（極と留数の一般論は<!--ch:residues-->[第8章](./ch08-laurent-series-and-residues.md)<!--/ch-->）。
 
 一方、<!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref--> (1)より$(1, \infty)$上で$\zeta_+(s) = \sum_{n=1}^\infty n^{-s}$が成り立ち、一致の定理から$\operatorname{Re}(s) > 1$全体でも一致する。さらに$\Omega_+ = \Omega \setminus \{1\}$は開集合かつ連結である：任意の2点$z_1, z_2 \in \Omega_+$は、線分$[z_1, z_2]$が$1$を通らなければそのまま、通るなら$\varepsilon \in \bigl(0, \min(1, \lvert z_1 - 1\rvert, \lvert z_2 - 1\rvert)\bigr)$をとり$D(1, \varepsilon)$内の部分を半径$\varepsilon$の小半円で迂回する連続曲線で$\Omega_+$内に結べる（弧状連結な開集合が2つの交わらない非空開集合に分割されると、曲線による引き戻しが$[0, 1]$の連結性に反するため、$\Omega_+$は連結である）。よって一致の定理により、$\Omega_+$上の正則関数として$(1, \infty)$（または$\operatorname{Re}(s) > 1$）上で$\sum_{n=1}^\infty n^{-s}$と一致するものは$\zeta_+(s)$に限られる。$\blacksquare$
 
 ついに私たちは実数$s = 1$の壁を越え、**臨界帯$0 < \operatorname{Re}(s) < 1$の内部までゼータ関数をただ一通りに延ばすこと**に成功した！ 実軸上ではあれほど越えがたく見えた$s = 1$の無限大は、2次元の複素平面へ漕ぎ出した途端、回り込んで反対側へ渡れるたった1つの穴（孤立特異点である単純極）へと姿を変えたのである。
 
-さらに<!--ch:residues..argument-products-->[第8章](../outline.md#ch-residues)〜[第9章](../outline.md#ch-argument-products)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
+さらに<!--ch:residues..argument-products-->[第8章](./ch08-laurent-series-and-residues.md)〜[第9章](../outline.md#ch-argument-products)<!--/ch-->では、特異点$s = 1$の周りを回って留数を拾い上げる留数定理を確立し、境界上に零点も極もない場合に境界一周の積分だけで内部の（重複度を込めた）零点と極の個数差を数える**偏角原理**（内部で正則なら零点の個数そのもの）と、零点から関数を組み立てる**無限積**の理論を手に入れる。それらが揃えば、<!--ch:gamma-function..continuation-->[第10章](../outline.md#ch-gamma-function)〜[第11章](../outline.md#ch-continuation)<!--/ch-->で$\zeta(s)$は、$s = 1$に単純極をもちそれ以外では正則な全平面$\mathbb{C}$上の有理型関数へと解き放たれる。
 
 
 <a id="fig-07-01"></a>
