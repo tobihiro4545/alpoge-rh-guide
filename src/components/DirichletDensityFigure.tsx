@@ -457,8 +457,8 @@ export function DirichletDensityFigure() {
               <MathInline tex={`N=${formatIntTex(safeN)}`} />
             </span>
             <div className="p3-toolbar-actions">
-              <span className="p3-status-pill is-info">素の L̃(s,χ₀) ≈ {formatFixed(currentL.lChi0Approx, 4)}</span>
-              <span className="p3-status-pill is-amber">R₋ = {formatFixed(currentW.ratioMinus, 4)} / R₊ = {formatFixed(currentW.ratioPlus, 4)}</span>
+              <span className="p3-status-pill is-info">(s−1) を掛ける前の L̃(s,χ₀) ≈ {formatFixed(currentL.lChi0Approx, 4)}</span>
+              <span className="p3-status-pill is-amber">R₋ ≈ {formatFixed(currentW.ratioMinus, 4)} / R₊ ≈ {formatFixed(currentW.ratioPlus, 4)}</span>
             </div>
           </div>
         </div>
@@ -486,7 +486,7 @@ export function DirichletDensityFigure() {
             hLines={leftHLines} vLines={sharedVLines} series={leftSeries} markers={leftMarkers}
           />
           <div className="dd-inspect-bar" aria-live="polite">
-            <span className="p3-mono">S(s,χ) ≈ {formatFixed(currentL.partialSum, 6)}</span>
+            <span className="p3-mono">部分和 S(s,χ) ≈ {formatFixed(currentL.partialSum, 6)}</span>
             <span className="dd-inspect-detail is-secondary">(s−1)L̃(s,χ₀) ≈ {formatFixed(currentL.scaledLChi0Approx, 6)}</span>
           </div>
         </PartThreePlotCard>
@@ -505,7 +505,7 @@ export function DirichletDensityFigure() {
             hLines={rightHLines} vLines={sharedVLines} series={rightSeries} markers={rightMarkers}
           />
           <div className="dd-inspect-bar" aria-live="polite">
-            <span className="p3-mono">R₋={formatFixed(currentW.ratioMinus, 6)} / R₊={formatFixed(currentW.ratioPlus, 6)}</span>
+            <span className="p3-mono">R₋ ≈ {formatFixed(currentW.ratioMinus, 6)} / R₊ ≈ {formatFixed(currentW.ratioPlus, 6)}</span>
             <span className="dd-inspect-detail is-amber">有限 N 固定の s↓1 は 1/2 を保証しない</span>
           </div>
         </PartThreePlotCard>
@@ -565,10 +565,15 @@ export function DirichletDensityFigure() {
 
           <div className="p3-insight-box is-amber">
             <strong>極限の順序に注意：</strong>
-            真のディリクレ密度は <MathInline tex="\lim_{s\to 1^+}\lim_{N\to\infty} R_\pm(s;N)=1/2" />（
-            <strong><MathInline tex="N\to\infty" /> が先、<MathInline tex="s\to 1^+" /> が後</strong>）。
-            有限 <MathInline tex="N" /> を固定して <MathInline tex="s\downarrow 1" /> としても有限和{' '}
-            <MathInline tex="\sum_{p\le N} p^{-1}" /> に留まり <MathInline tex="1/2" /> への収束は保証されません。
+            <MathInline tex="W_\pm(s;N)" />{' '}
+            <MathInline tex="=\sum_{\substack{p\le N\\ p\equiv\pm 1\,(\mathrm{mod}\,q)}} p^{-s}" />（素数だけを合計）、
+            <MathInline tex="R_\pm" />{' '}
+            <MathInline tex="=W_\pm/(W_-+W_+)" /> とします。定理 33.2 は{' '}
+            <strong><MathInline tex="N\to\infty" /> を先にとり <MathInline tex="s\downarrow 1" /></strong> で比率の極限が{' '}
+            <MathInline tex="1/2" />（<MathInline tex="\lim_{s\downarrow 1}\lim_{N\to\infty} R_\pm(s;N)" />{' '}
+            <MathInline tex="=1/2" />）となることを示します。有限 <MathInline tex="N" /> を固定して{' '}
+            <MathInline tex="s\downarrow 1" /> とした比率の極限は <MathInline tex="R_\pm(1;N)" /> であり、
+            <MathInline tex="1/2" /> とは限りません。
           </div>
 
           <div className="p3-subhead">
@@ -579,7 +584,7 @@ export function DirichletDensityFigure() {
             <table className="dd-table">
               <thead>
                 <tr>
-                  <th scope="col">N</th><th scope="col">素数数</th><th scope="col">W₋</th><th scope="col">W₊</th><th scope="col">R₋</th><th scope="col">R₊</th>
+                  <th scope="col">N</th><th scope="col">素数の個数</th><th scope="col">W₋</th><th scope="col">W₊</th><th scope="col">R₋</th><th scope="col">R₊</th>
                 </tr>
               </thead>
               <tbody>
@@ -623,14 +628,17 @@ export function DirichletDensityFigure() {
               </dd>
               <dd className="p3-readout-sub">
                 <MathInline tex={`p_0=${theory.excludedPrime}\\mid ${q}`} /> は{' '}
-                <MathInline tex={`\\chi(${theory.excludedPrime})=\\chi_0(${theory.excludedPrime})=0`} /> のため{' '}
-                <MathInline tex={`1-${theory.excludedPrime}^{-s}`} /> で除き、右図の素数和からも除外。
+                <MathInline tex={`\\chi(${theory.excludedPrime})=\\chi_0(${theory.excludedPrime})=0`} />。
+                主指標のオイラー積では <MathInline tex="\zeta(s)" /> に{' '}
+                <MathInline tex={`1-${theory.excludedPrime}^{-s}`} /> を掛けて主指標の{' '}
+                <MathInline tex="L(s,\chi_0)" /> を得ます（右図では{' '}
+                <MathInline tex={`p_0=${theory.excludedPrime}`} /> は分母・分子のいずれにも入りません）。
               </dd>
             </div>
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                非主 <MathInline tex="L(s,\chi)" />（<MathInline tex={`n=1\\dots ${formatIntTex(currentL.termUpperN)}`} />・交代級数評価）
+                非主 <MathInline tex="L(s,\chi)" /> の部分和 <MathInline tex="S_{qK}" />（<MathInline tex={`n=1\\dots ${formatIntTex(currentL.termUpperN)}`} />・交代級数評価）
               </dt>
               <dd className="dd-math-flow is-primary">
                 <MathInline tex={`S_{${formatIntTex(currentL.termUpperN)}}(s,\\chi)`} />
@@ -643,12 +651,16 @@ export function DirichletDensityFigure() {
               </dd>
               <dd className="dd-math-flow">
                 <MathInline tex={`L(1,\\chi)=${theory.l1ChiLimitTex}`} />
-                <MathInline tex={`\\approx ${formatFixedTex(theory.l1ChiLimit, 6)},`} />
+                <MathInline tex={`\\approx ${formatFixedTex(theory.l1ChiLimit, 6)}`} />
+              </dd>
+              <dd className="dd-math-flow">
+                <span>部分和との差：</span>
                 <MathInline tex="S_{qK}-L(1,\chi)" />
                 <MathInline tex={`\\approx ${formatSignedDiffTex(lChiDiff, 6)}`} />
               </dd>
               <dd className="p3-readout-sub">
-                非零項を交代に並べて評価（<MathInline tex="K=1{,}000" /> 周期）。上界 {formatScientific(currentL.errorBound, 2)} 未満の桁は真値に対して未確定。
+                非零項を交代に並べた部分和（<MathInline tex="K=1{,}000" /> 周期）。<MathInline tex="S_{qK}" /> はあくまで部分和であり{' '}
+                <MathInline tex="L(s,\chi)" /> そのものではありません。誤差上界（約 {formatScientific(currentL.errorBound, 2)}）より小さな差（符号を含む）を真値の差とは判定しません。
               </dd>
             </div>
 
@@ -662,7 +674,8 @@ export function DirichletDensityFigure() {
               </dd>
               <dd className="dd-math-flow">
                 <MathInline tex="|(s-1)(\tilde{L}_M-L)|" />
-                <MathInline tex={`\\le (s-1)(1-${theory.excludedPrime}^{-s})M^{-s}`} />
+                <MathInline tex={`\\le (s-1)(1-${theory.excludedPrime}^{-s})`} />
+                <MathInline tex="M^{-s}" />
                 <MathInline tex={`\\approx ${formatSciTex(currentL.scaledLChi0ErrorBound, 2)}`} />
               </dd>
               <dd className="dd-math-flow">
@@ -673,7 +686,9 @@ export function DirichletDensityFigure() {
             </div>
 
             <div className="p3-readout-row is-highlight">
-              <dt className="p3-readout-key">素の主指標 <MathInline tex="L(s,\chi_0)" /> と <MathInline tex="\zeta(s)" />（別掲）</dt>
+              <dt className="p3-readout-key">
+                <MathInline tex="(s-1)" /> を掛ける前の主指標の <MathInline tex="L" /> 関数 <MathInline tex="L(s,\chi_0)" /> と <MathInline tex="\zeta(s)" />（別掲）
+              </dt>
               <dd className="dd-math-flow">
                 <MathInline tex="\tilde{\zeta}_M(s)" />
                 <MathInline tex="=\sum_{n=1}^{M}n^{-s}" />
@@ -686,8 +701,12 @@ export function DirichletDensityFigure() {
                 <MathInline tex={`\\approx ${formatFixedTex(currentL.lChi0Approx, 5)}`} />
               </dd>
               <dd className="p3-readout-sub">
-                誤差上界：<MathInline tex="|\tilde{\zeta}_M-\zeta|\le M^{-s}" /> ≈ {formatScientific(currentL.zetaErrorBound, 2)}、
-                <MathInline tex="|\tilde{L}_M-L|\le (1-p_0^{-s})M^{-s}" /> ≈ {formatScientific(currentL.lChi0ErrorBound, 2)}（<MathInline tex={`1-${theory.excludedPrime}^{-s}\\approx ${formatFixedTex(currentL.eulerFactor, 6)}`} />）。
+                誤差上界：<MathInline tex="|\tilde{\zeta}_M-\zeta|" />{' '}
+                <MathInline tex="\le M^{-s}" /> ≈ {formatScientific(currentL.zetaErrorBound, 2)}、
+                <MathInline tex="|\tilde{L}_M-L|" />{' '}
+                <MathInline tex="\le (1-p_0^{-s})M^{-s}" /> ≈ {formatScientific(currentL.lChi0ErrorBound, 2)}（
+                <MathInline tex={`1-${theory.excludedPrime}^{-s}`} />{' '}
+                <MathInline tex={`\\approx ${formatFixedTex(currentL.eulerFactor, 6)}`} />）。
               </dd>
             </div>
 
@@ -696,7 +715,10 @@ export function DirichletDensityFigure() {
               <dd className="dd-math-flow is-primary">
                 <MathInline tex="R_{-}(s;N)" />
                 <MathInline tex="=\frac{W_-}{W_-+W_+}" />
-                <MathInline tex={`\\approx ${formatFixedTex(currentW.ratioMinus, 6)},`} />
+                <MathInline tex={`\\approx ${formatFixedTex(currentW.ratioMinus, 6)}`} />
+              </dd>
+              <dd className="dd-math-flow is-primary">
+                <span>比率と <MathInline tex="1/2" /> との差：</span>
                 <MathInline tex="R_{-}-\tfrac{1}{2}" />
                 <MathInline tex={`\\approx ${formatSignedDiffTex(ratioMinusDiff, 6)}`} />
               </dd>
@@ -710,7 +732,8 @@ export function DirichletDensityFigure() {
                 <MathInline tex={`W_-\\approx ${formatFixedTex(currentW.weightMinus, 6)}`} />）／
                 <MathInline tex="p\equiv 1" />：{formatInt(currentW.countPlus)} 個（
                 <MathInline tex={`W_+\\approx ${formatFixedTex(currentW.weightPlus, 6)}`} />）・除外 {currentW.excludedPrimeCount} 個（
-                <MathInline tex={`p=${theory.excludedPrime}`} />）。差 {formatSignedDiff(ratioMinusDiff, 6)} は表示範囲の有限和の値。
+                <MathInline tex={`p_0=${theory.excludedPrime}`} />）。比率と <MathInline tex="1/2" /> との差（
+                <MathInline tex="R_{-}-\tfrac{1}{2}" /> ≈ {formatSignedDiff(ratioMinusDiff, 6)}）は表示範囲の有限和の値。
               </dd>
             </div>
           </dl>
@@ -718,7 +741,7 @@ export function DirichletDensityFigure() {
           <div className="p3-insight-box is-info">
             <strong>精度の扱い：</strong>
             表示桁は差の比較が丸めで等号に見えないよう確保していますが、真値への保証は打切り・積分誤差上界（
-            <MathInline tex="(qK+1)^{-s}" />・<MathInline tex="M^{-s}" />）までで、それを超える有効桁は断言しません（倍精度浮動小数点の丸め誤差は別途生じます）。
+            <MathInline tex="(qK+1)^{-s}" />・<MathInline tex="M^{-s}" />）までで、誤差上界より小さな差を真値の差とは判定しません（倍精度浮動小数点の丸め誤差は別途生じます）。
           </div>
         </div>
       </PartThreeColumns>
