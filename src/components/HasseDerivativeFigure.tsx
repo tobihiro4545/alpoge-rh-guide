@@ -375,6 +375,7 @@ function DerivativeBarSvg({
 
 export function HasseDerivativeFigure() {
   const sliderMId = useId(), sliderAId = useId(), sliderCId = useId(), sliderKId = useId();
+  const rowBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [prime, setPrime] = useState<PrimeP>(DEFAULT_P);
   const [preset, setPreset] = useState<PresetId>(DEFAULT_PRESET);
   const [paramA, setParamA] = useState<number>(DEFAULT_A);
@@ -415,6 +416,19 @@ export function HasseDerivativeFigure() {
   const handleReset = () => {
     setPrime(DEFAULT_P); setPreset(DEFAULT_PRESET); setParamA(DEFAULT_A);
     setParamM(DEFAULT_M); setPointC(DEFAULT_C); setOrderK(DEFAULT_K);
+  };
+
+  const moveRowFocusTo = (nextJ: number) => {
+    const clamped = clamp(nextJ, 0, model.deg);
+    setOrderK(clamped);
+    rowBtnRefs.current[clamped]?.focus();
+  };
+
+  const handleRowKey = (e: KeyboardEvent<HTMLButtonElement>, j: number) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); moveRowFocusTo(j === model.deg ? 0 : j + 1); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); moveRowFocusTo(j === 0 ? model.deg : j - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); moveRowFocusTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); moveRowFocusTo(model.deg); }
   };
 
   const isRoot = model.multiplicity >= 1;
@@ -650,7 +664,15 @@ export function HasseDerivativeFigure() {
                   return (
                     <tr key={row.j} className={isSel ? 'is-selected' : undefined} onClick={() => setOrderK(row.j)}>
                       <td>
-                        <button type="button" className="hd-row-btn" aria-label={`微分次数 k = ${row.j} を選択`} aria-pressed={isSel} onClick={(e) => { e.stopPropagation(); setOrderK(row.j); }}>
+                        <button
+                          ref={(el) => { rowBtnRefs.current[row.j] = el; }}
+                          type="button"
+                          className="hd-row-btn"
+                          aria-label={`微分次数 k = ${row.j} を選択`}
+                          aria-pressed={isSel}
+                          onClick={(e) => { e.stopPropagation(); setOrderK(row.j); }}
+                          onKeyDown={(e) => handleRowKey(e, row.j)}
+                        >
                           {row.j}
                         </button>
                       </td>
