@@ -66,7 +66,11 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-15-01': ['HadamardFigure'],
   'fig-16-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
   'fig-16-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
-  'fig-16-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure']
+  'fig-16-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure'],
+  'fig-17-01': ['FourierFigures', 'SchwartzSmoothnessDecayFigure'],
+  'fig-18-01': ['FourierFigures', 'GaussianUncertaintyInversionFigure'],
+  'fig-19-01': ['FourierFigures', 'GibbsMidpointConvergenceFigure'],
+  'fig-19-02': ['FourierFigures', 'PoissonThetaDualityFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
