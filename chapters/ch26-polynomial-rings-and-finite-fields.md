@@ -4,7 +4,7 @@
 
 ここで素数の世界を一歩離れ、まったく別の方向からこの壁を見つめ直してみよう。実は数学の世界には、整数の環$\mathbb{Z}$とそっくりの構造をもちながら、**すでにリーマン予想の類似物が完全に証明されている「平行世界」**が存在する。それが、有限個の元からなる四則演算の世界――**有限体**$\mathbb{F}_q$と、その上の多項式環$\mathbb{F}_q[T]$および代数曲線の世界である。
 
-続く<!--ch:frobenius-function-field..stepanov-->[第27章](../outline.md#ch-frobenius-function-field)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->では、有限体上の多項式や曲線に付随するゼータ関数を築く。その際、一般の代数曲線に対する合同ゼータ関数の有理性や関数等式などは外部定理として引用したうえで、**奇標数の有限体$\mathbb{F}_q$上で平方因子を持たない非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める超楕円曲線$y^2 = f(x)$の滑らかな射影モデル**については、有理点個数の誤差が平方根スケール$\sqrt{q}$に収まること（超楕円曲線版のリーマン予想）を**ステパノフ法**（[`[Ste1969]`](../references/bibliography.md#bib-ste1969), [`[Bom1973]`](../references/bibliography.md#bib-bom1973), [`[IK04]`](../references/bibliography.md#bib-ik04)）によって初等的に完全証明する予定である。そしてそれだけにとどまらない。<!--ch:cm-theta-behrend..main-inequality-->[第39章](../outline.md#ch-cm-theta-behrend)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の仕事（[`[Alp26]`](../references/bibliography.md#bib-alp26)）――現在も人間が読める形への書き直しと数学的検証が進められている、リーマン予想およびディリクレ$L$関数の一般化リーマン予想のLean 4形式証明――は、この有限体上のステパノフ法で鍛えられた「高い重複度を持つ補助構成と上界の衝突」という設計図を、総定値ユニタリ群上の連鎖テータリフトを通じて整数$\mathbb{Z}$の舞台へ移し替えることで古典の壁を突破している。
+続く<!--ch:frobenius-function-field..stepanov-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->では、有限体上の多項式や曲線に付随するゼータ関数を築く。その際、一般の代数曲線に対する合同ゼータ関数の有理性や関数等式などは外部定理として引用したうえで、**奇標数の有限体$\mathbb{F}_q$上で平方因子を持たない非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める超楕円曲線$y^2 = f(x)$の滑らかな射影モデル**については、有理点個数の誤差が平方根スケール$\sqrt{q}$に収まること（超楕円曲線版のリーマン予想）を**ステパノフ法**（[`[Ste1969]`](../references/bibliography.md#bib-ste1969), [`[Bom1973]`](../references/bibliography.md#bib-bom1973), [`[IK04]`](../references/bibliography.md#bib-ik04)）によって初等的に完全証明する予定である。そしてそれだけにとどまらない。<!--ch:cm-theta-behrend..main-inequality-->[第39章](../outline.md#ch-cm-theta-behrend)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の仕事（[`[Alp26]`](../references/bibliography.md#bib-alp26)）――現在も人間が読める形への書き直しと数学的検証が進められている、リーマン予想およびディリクレ$L$関数の一般化リーマン予想のLean 4形式証明――は、この有限体上のステパノフ法で鍛えられた「高い重複度を持つ補助構成と上界の衝突」という設計図を、総定値ユニタリ群上の連鎖テータリフトを通じて整数$\mathbb{Z}$の舞台へ移し替えることで古典の壁を突破している。
 
 では、その平行世界の出発点である**有限体**とは、そもそもどうやって作るのだろうか。素数$p$を法とする時計の算数$\mathbb{Z}/p\mathbb{Z}$を作れば、要素数$2, 3, 5, 7, \dots$の足し算・引き算・掛け算・割り算が閉じた世界が得られることは初等整数論でお馴染みである。ところが、「$4$個の元からなる四則演算の世界」を作ろうとして$4$で割った余り$\mathbb{Z}/4\mathbb{Z}$を考えると、$\overline{2} \cdot \overline{2} = \overline{0}$となってしまい、$0$以外の数$\overline{2}$で割ることができなくなる。要素数$4$や$8$や$9$の有限体は本当に存在するのか、もし存在するならどのように構成され、同じ要素数に対して本質的に何種類あるのだろうか。
 
@@ -697,7 +697,7 @@ $\mathbb{F}_2$上の$T^2 + T + 1$対$T^2 + T$（既定）・$T^2 + 1$、$\mathbb
 
 ここで**論理の順序に細心の注意**を払わなければならない。もし前節の方法――「次数$r$の既約多項式$P(T) \in \mathbb{F}_p[T]$を$1$つ見つけて$\mathbb{F}_p[T]/(P(T))$を作る」――で存在を示そうとすると、「任意の$p$と$r$に対して次数$r$の既約多項式が$\mathbb{F}_p[T]$に**必ず存在すること**」を先に証明しなければならなくなる。ところが、既約多項式の個数や存在を直接手計算で全次数にわたって示すのは容易ではない。逆に「有限体$\mathbb{F}_{p^r}$が先にあれば、その乗法群の生成元の最小多項式として次数$r$の既約多項式が自動的に見つかる」のだから、迂闊に両者を混ぜると**循環論法**に陥ってしまう！
 
-そこで<!--ref:finite-fields#sec-26-5|§{n}.5-->[§26.5](#sec-26-5)<!--/ref-->から<!--ref:finite-fields#sec-26-7|§{n}.7-->[§26.7](#sec-26-7)<!--/ref-->までの$3$節をかけ、<!--ch:frobenius-function-field-->[第27章](../outline.md#ch-frobenius-function-field)<!--/ch-->で学ぶフロベニウス写像の理論を一切先取りせず、次の**循環ゼロの$4$段階**で有限体の基本定理を一本道で証明し切る：
+そこで<!--ref:finite-fields#sec-26-5|§{n}.5-->[§26.5](#sec-26-5)<!--/ref-->から<!--ref:finite-fields#sec-26-7|§{n}.7-->[§26.7](#sec-26-7)<!--/ref-->までの$3$節をかけ、<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->で学ぶフロベニウス写像の理論を一切先取りせず、次の**循環ゼロの$4$段階**で有限体の基本定理を一本道で証明し切る：
 
 1. **必要条件（<!--ref:finite-fields#sec-26-5|§{n}.5-->[§26.5](#sec-26-5)<!--/ref--> 命題 26.2）**：任意の有限体$F$は素数標数$p$と素数べき位数$q = p^r$を持ち、$X^q - X = \prod_{a \in F}(X - a)$が成り立つ。
 2. **代数的な準備（<!--ref:finite-fields#sec-26-5|§{n}.5-->[§26.5](#sec-26-5)<!--/ref--> 補題 26.3）**：多項式の分解体の逐次構成・形式微分による単純根判定・素数標数の二項べき公式を用意する。
@@ -755,7 +755,7 @@ $$
 
 命題 26.2 により、有限体が存在し得る位数は素数べき$q = p^r$に限られること、さらに存在するなら$X^q - X$の根ちょうど$q$個からできていることがわかった。そこで発想を逆転させよう！ **$\mathbb{F}_p$の上で多項式$X^{p^r} - X$の根をすべて含む大きな体$L$をまず作ってしまい、その$L$の中で$x^{p^r} - x = 0$を満たす元だけを集めた集合$E := \{x \in L : x^{p^r} = x\}$が、ちょうど$p^r$個の元からなる部分体になることを証明する**のである。
 
-この構成を$1$行の飛躍もなくやり切るために必要な$3$つの道具――①多項式を完全に$1$次式の積に分解する体（**分解体**）の逐次構成、②根が重複しないことを保証する**形式微分**、③素数標数で$p$乗が和を保つための二項係数可除性――を、次の補題 26.3 にまとめよう。なお繰り返しになるが、(3)で扱うのは二項定理からの純粋な恒等式$(x + y)^{p^m} = x^{p^m} + y^{p^m}$だけであり、これを「フロベニウス自己準同型」という写像の理論として扱うのは次章（<!--ch:frobenius-function-field-->[第27章](../outline.md#ch-frobenius-function-field)<!--/ch-->）の仕事である。
+この構成を$1$行の飛躍もなくやり切るために必要な$3$つの道具――①多項式を完全に$1$次式の積に分解する体（**分解体**）の逐次構成、②根が重複しないことを保証する**形式微分**、③素数標数で$p$乗が和を保つための二項係数可除性――を、次の補題 26.3 にまとめよう。なお繰り返しになるが、(3)で扱うのは二項定理からの純粋な恒等式$(x + y)^{p^m} = x^{p^m} + y^{p^m}$だけであり、これを「フロベニウス自己準同型」という写像の理論として扱うのは次章（<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->）の仕事である。
 
 <a id="lem-26-3"></a>
 > **補題 26.3（分解体の逐次構成・形式微分による単純根判定・素数標数の二項べき公式）**
@@ -1130,7 +1130,7 @@ $$
 となり、$\gamma^4 = 2 \ne 1$かつ$\gamma^8 = 1$ゆえ$\operatorname{ord}(\gamma) = 8$（原始元）である！ この原始元$\gamma$が満たす最小多項式は$\gamma^2 + \gamma + 2 = (2\omega) + (1 + \omega) + 2 = 3 + 3\omega = 0$ゆえ$P_2(T) = T^2 + T + 2 \in \mathbb{F}_3[T]$であり、定理 26.2 (2)の証明通り$\mathbb{F}_3[T]/(T^2 + T + 2) \xrightarrow{\sim} \mathbb{F}_3[T]/(T^2 + 1)$（$T \mapsto 1 + \omega$、あるいは別の根$1 + 2\omega$へ送る写像）という体同型を与える<!--mn:mn-26-17-->。すなわち定理 26.2 (3)の「同型を除き一意」とは、「体としての構造が$1$通り」という意味であって、「$\mathbb{F}_p$上の次数$r$既約多項式が$1$個しかない」とか「同型写像が$1$通りしかない」という意味ではない点にも注意しよう（演習<!--ex:finite-fields#exr-26-3|問題 {n}.3-->[問題 26.3](../exercises/ex26.md#exr-26-3)<!--/ex-->で$\mathbb{F}_9^\times$の$\varphi(8) = 4$個の原始元をすべて求める）。
 
 ::: margin mn-26-17 | 落とし穴の整理 | 同型を除き一意
-$\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\mathbb{F}_3[T]$に$3$個（$T^2 + 1$, $T^2 + T + 2$, $T^2 + 2T + 2$）存在します。どれを法として選んでも得られる体はすべて$\mathbb{F}_9$に同型になりますが、$T^2 + 1$の根は乗法位数$4$であるのに対し、$T^2 + T + 2$や$T^2 + 2T + 2$の根は乗法位数$8$の原始元になります。また$\mathbb{F}_9$から$\mathbb{F}_9$自身への体同型も恒等写像だけでなく$\omega \mapsto -\omega$が存在します（こうした体の対称性の構造こそが<!--ch:frobenius-function-field-->[第27章](../outline.md#ch-frobenius-function-field)<!--/ch-->のフロベニウス写像によって統一的に解明されます）。
+$\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\mathbb{F}_3[T]$に$3$個（$T^2 + 1$, $T^2 + T + 2$, $T^2 + 2T + 2$）存在します。どれを法として選んでも得られる体はすべて$\mathbb{F}_9$に同型になりますが、$T^2 + 1$の根は乗法位数$4$であるのに対し、$T^2 + T + 2$や$T^2 + 2T + 2$の根は乗法位数$8$の原始元になります。また$\mathbb{F}_9$から$\mathbb{F}_9$自身への体同型も恒等写像だけでなく$\omega \mapsto -\omega$が存在します（こうした体の対称性の構造こそが<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->のフロベニウス写像によって統一的に解明されます）。
 :::
 
 <a id="fig-26-02"></a>
@@ -1142,9 +1142,9 @@ $\mathbb{F}_4, \mathbb{F}_5, \mathbb{F}_7, \mathbb{F}_8, \mathbb{F}_9$（既定�
 本章で手に入れた$4$つの事実が、そのまま第IV部・第V部のエンジンになります。
 
 1. **$\mathbb{F}_q[T]$の一意分解（<!--ref:finite-fields#thm-26-1|定理 {n}.1-->[定理 26.1](#thm-26-1)<!--/ref-->）**
-   整数$\mathbb{Z}$の算術の基本定理が<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->のオイラー積（<!--ref:zeta-euler#thm-3-3|定理 {n}.3-->[定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->）を生んだのとまったく同じ仕組みで、<!--ch:frobenius-function-field-->[第27章](../outline.md#ch-frobenius-function-field)<!--/ch-->では$\mathbb{F}_q[T]$のモニック多項式に対するゼータ関数をオイラー積に分解し、次数$d$の既約多項式の個数公式を一撃で導きます。
+   整数$\mathbb{Z}$の算術の基本定理が<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->のオイラー積（<!--ref:zeta-euler#thm-3-3|定理 {n}.3-->[定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->）を生んだのとまったく同じ仕組みで、<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->では$\mathbb{F}_q[T]$のモニック多項式に対するゼータ関数をオイラー積に分解し、次数$d$の既約多項式の個数公式を一撃で導きます。
 2. **標数$p$の$p$乗公式（<!--ref:finite-fields#lem-26-3|補題 {n}.3-->[補題 26.3](#lem-26-3)<!--/ref--> (3)）**
-   $(x + y)^p = x^p + y^p$は、<!--ch:frobenius-function-field-->[第27章](../outline.md#ch-frobenius-function-field)<!--/ch-->で**フロベニウス自己準同型**$\mathrm{Frob}_p(x) := x^p$として定式化され、数体$\mathbb{Q}$には存在しない「関数体特有の対称性」となって<!--ch:congruence-zeta..stepanov-->[第28章](../outline.md#ch-congruence-zeta)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->の曲線版リーマン予想の証明を駆動します。
+   $(x + y)^p = x^p + y^p$は、<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->で**フロベニウス自己準同型**$\mathrm{Frob}_p(x) := x^p$として定式化され、数体$\mathbb{Q}$には存在しない「関数体特有の対称性」となって<!--ch:congruence-zeta..stepanov-->[第28章](../outline.md#ch-congruence-zeta)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->の曲線版リーマン予想の証明を駆動します。
 3. **乗法群$\mathbb{F}_q^\times$の巡回性（<!--ref:finite-fields#thm-26-2|定理 {n}.2-->[定理 26.2](#thm-26-2)<!--/ref--> (2)）**
    奇素数べき$q$の$\mathbb{F}_q^\times$が巡回群であることから、$x \mapsto x^{(q - 1)/2} \in \{\pm 1\}$が平方元を見分ける**二次指標**$\chi_2$となり、<!--ch:hasse-derivatives..stepanov-->[第29章](../outline.md#ch-hasse-derivatives)〜[第30章](../outline.md#ch-stepanov)<!--/ch-->で曲線$y^2 = f(x)$の有理点個数を数える直接の道具になります（また<!--ch:dirichlet-characters-->[第32章](../outline.md#ch-dirichlet-characters)<!--/ch-->の指標理論とも合流します）。
 4. **既約法と可約法の分岐（<!--ref:finite-fields#fig-26-01|対話型図解 {n}.1-->[対話型図解 26.1](#fig-26-01)<!--/ref-->）**
