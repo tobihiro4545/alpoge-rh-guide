@@ -40,7 +40,11 @@ $s > 1$に対するオイラー積表示、乗法的関数のオイラー積（<
 **(1)** すべての$n \in \mathbb{N}$に対して$\lvert \mu(n)\rvert \le 1$であるから、$\sum_{n=1}^\infty \frac{\lvert \mu(n)\rvert}{n^s} \le \sum_{n=1}^\infty \frac{1}{n^s} = \zeta(s) < \infty$となり絶対収束する。<!--ref:zeta-euler#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-zeta-and-euler-product.md#thm-3-2)<!--/ref--> (2)と<!--ref:arithmetic-abel#prop-1-1|第{n}章 命題 {n}.1-->[第1章 命題 1.1](./ch01-arithmetic-and-abel-summation.md#prop-1-1)<!--/ref--> (2)（$\mu * \mathbf{1} = \delta_1$）を適用すると、
 
 $$
-\left(\sum_{n=1}^\infty \frac{\mu(n)}{n^s}\right)\zeta(s) = \left(\sum_{n=1}^\infty \frac{\mu(n)}{n^s}\right)\left(\sum_{n=1}^\infty \frac{\mathbf{1}(n)}{n^s}\right) = \sum_{n=1}^\infty \frac{(\mu * \mathbf{1})(n)}{n^s} = \sum_{n=1}^\infty \frac{\delta_1(n)}{n^s} = 1
+\begin{aligned}
+\left(\sum_{n=1}^\infty \frac{\mu(n)}{n^s}\right)\zeta(s)
+&= \left(\sum_{n=1}^\infty \frac{\mu(n)}{n^s}\right)\left(\sum_{n=1}^\infty \frac{\mathbf{1}(n)}{n^s}\right) \\
+&= \sum_{n=1}^\infty \frac{(\mu * \mathbf{1})(n)}{n^s} = \sum_{n=1}^\infty \frac{\delta_1(n)}{n^s} = 1
+\end{aligned}
 $$
 
 となる。$\zeta(s) > 0$（<!--ref:zeta-euler#cor-3-1|第{n}章 系 {n}.1-->[第3章 系 3.1](./ch03-zeta-and-euler-product.md#cor-3-1)<!--/ref--> (1)）で割れば第1の等号を得る。また$\mu$は乗法的関数であり、$\mu(p) = -1$、$k \ge 2$で$\mu(p^k) = 0$であるから、<!--ref:zeta-euler#prop-3-1|第{n}章 命題 {n}.1-->[第3章 命題 3.1](./ch03-zeta-and-euler-product.md#prop-3-1)<!--/ref--> (1)により$\sum_{n=1}^\infty \mu(n)n^{-s} = \prod_{p \in \mathcal{P}} (1 - p^{-s})$が直ちに従う（<!--ref:zeta-euler#thm-3-3|第{n}章 定理 {n}.3-->[第3章 定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->の有限積の逆数の$P \to \infty$における極限とも一致する）。
@@ -48,7 +52,11 @@ $$
 **(2)** フォン・マンゴルト関数は常に$0 \le \Lambda(n) \le \log n$を満たすため、<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref--> (2)より$\sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}$は絶対収束する。再び<!--ref:zeta-euler#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-zeta-and-euler-product.md#thm-3-2)<!--/ref--> (1), (2)と<!--ref:arithmetic-abel#thm-1-2|第{n}章 定理 {n}.2-->[第1章 定理 1.2](./ch01-arithmetic-and-abel-summation.md#thm-1-2)<!--/ref--> (2)（$\mathbf{1} * \Lambda = \log$）を用いれば、
 
 $$
-\zeta(s)\sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} = \sum_{n=1}^\infty \frac{(\mathbf{1} * \Lambda)(n)}{n^s} = \sum_{n=1}^\infty \frac{\log n}{n^s} = -\zeta'(s)
+\begin{aligned}
+\zeta(s)\sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}
+&= \sum_{n=1}^\infty \frac{(\mathbf{1} * \Lambda)(n)}{n^s} \\
+&= \sum_{n=1}^\infty \frac{\log n}{n^s} = -\zeta'(s)
+\end{aligned}
 $$
 
 となる。両辺を$\zeta(s) > 0$で割ることで$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}$が証明された<!--mn:mn-4-1-->。
@@ -68,7 +76,11 @@ $$
 **(3)** 関数$L(s) := \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n}\cdot\frac{1}{n^s}\ (s > 1)$を考える。$n \ge 2$で$0 \le \frac{\Lambda(n)}{\log n} \le 1$であるから、級数$L(s)$は$s > 1$で絶対収束し、<!--ref:zeta-euler#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-zeta-and-euler-product.md#thm-3-2)<!--/ref--> (1)によって$(1, \infty)$上で微分可能かつ項別微分できて、
 
 $$
-L'(s) = -\sum_{n=2}^\infty \Lambda(n)\frac{\log n}{\log n}\cdot\frac{1}{n^s} = -\sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} = \frac{\zeta'(s)}{\zeta(s)} = \bigl(\log\zeta(s)\bigr)' \qquad (\forall s > 1)
+\begin{aligned}
+L'(s)
+&= -\sum_{n=2}^\infty \Lambda(n)\frac{\log n}{\log n}\cdot\frac{1}{n^s} \\
+&= -\sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} = \frac{\zeta'(s)}{\zeta(s)} = \bigl(\log\zeta(s)\bigr)' \qquad (\forall s > 1)
+\end{aligned}
 $$
 
 が成り立つ（$\Lambda(1) = 0$であり、$\zeta(s) > 1$より$\log\zeta(s)$は微分可能）。したがって関数$\log\zeta(s) - L(s)$は区間$(1, \infty)$上で導関数が恒等的に$0$であるため、ある定数$C \in \mathbb{R}$に等しい。
@@ -123,7 +135,11 @@ $$
 >    を満たすと仮定する。このとき、**すべての実数$s > \sigma$に対して**ディリクレ級数$\sum_{n=1}^\infty \frac{a_n}{n^s}$と広義積分$\int_1^\infty \frac{A(x)}{x^{s+1}}\,dx$はともに収束し（後者は絶対収束する）、次の積分表示が成り立つ：
 >
 >    $$
->    \sum_{n=1}^\infty \frac{a_n}{n^s} = \lim_{X \to \infty} \int_{0+}^X x^{-s}\,dA(x) = s \int_1^\infty \frac{A(x)}{x^{s+1}}\,dx \qquad (s > \sigma)
+>    \begin{aligned}
+>    \sum_{n=1}^\infty \frac{a_n}{n^s}
+>    &= \lim_{X \to \infty} \int_{0+}^X x^{-s}\,dA(x) \\
+>    &= s \int_1^\infty \frac{A(x)}{x^{s+1}}\,dx \qquad (s > \sigma)
+>    \end{aligned}
 >    $$
 >
 >    （ただし$\int_{0+}^X x^{-s}\,dA(x)$は<!--ref:arithmetic-abel#def-1-5|第{n}章 定義 {n}.5-->[第1章 定義 1.5](./ch01-arithmetic-and-abel-summation.md#def-1-5)<!--/ref-->の記法に従い、和に現れない$x = 0$での値は便宜上任意に補うものとする）。
@@ -253,7 +269,11 @@ $A(x) = O(x^\sigma)$のもとで$\sum_{n=1}^\infty a_n n^{-s} = s\int_1^\infty \
 **証明.** **(1)** $a_n = 1\ (n \in \mathbb{N})$とおくと$A(x) = \lfloor x\rfloor = O(x)$であるから、<!--ref:zeta-wall#thm-4-2|定理 {n}.2-->[定理 4.2](#thm-4-2)<!--/ref--> (1)（$\sigma = 1$）より、すべての$s > 1$に対して
 
 $$
-\zeta(s) = s \int_1^\infty \frac{\lfloor x\rfloor}{x^{s+1}}\,dx = s \int_1^\infty \frac{x - \{x\}}{x^{s+1}}\,dx = \frac{s}{s - 1} - s \int_1^\infty \frac{\{x\}}{x^{s+1}}\,dx
+\begin{aligned}
+\zeta(s)
+&= s \int_1^\infty \frac{\lfloor x\rfloor}{x^{s+1}}\,dx = s \int_1^\infty \frac{x - \{x\}}{x^{s+1}}\,dx \\
+&= \frac{s}{s - 1} - s \int_1^\infty \frac{\{x\}}{x^{s+1}}\,dx
+\end{aligned}
 $$
 
 が成り立つ。ここで任意の$s > 0$に対して、$0 \le \{x\} < 1$より$0 \le \frac{\{x\}}{x^{s+1}} < \frac{1}{x^{s+1}}$であり、
@@ -267,7 +287,11 @@ $$
 **(2)** まず$\gamma_{\mathrm{E}}$の存在を確かめる（<!--ex:arithmetic-abel#exr-1-2|第{n}章 問題 {n}.2-->[第1章 問題 1.2](../exercises/ex01.md#exr-1-2)<!--/ex-->と同じ計算である）。$N \in \mathbb{N}$に対して$a_n = 1,\ f(x) = \frac{1}{x} \in C^1([1, N])$として<!--ref:arithmetic-abel#thm-1-3|第{n}章 定理 {n}.3-->[第1章 定理 1.3](./ch01-arithmetic-and-abel-summation.md#thm-1-3)<!--/ref--> (2)を適用すると、
 
 $$
-\sum_{n=1}^N \frac{1}{n} = \frac{\lfloor N\rfloor}{N} + \int_1^N \frac{\lfloor x\rfloor}{x^2}\,dx = 1 + \int_1^N \frac{x - \{x\}}{x^2}\,dx = 1 + \log N - \int_1^N \frac{\{x\}}{x^2}\,dx
+\begin{aligned}
+\sum_{n=1}^N \frac{1}{n}
+&= \frac{\lfloor N\rfloor}{N} + \int_1^N \frac{\lfloor x\rfloor}{x^2}\,dx \\
+&= 1 + \int_1^N \frac{x - \{x\}}{x^2}\,dx = 1 + \log N - \int_1^N \frac{\{x\}}{x^2}\,dx
+\end{aligned}
 $$
 
 となる。両辺から$\log N$を引くと
@@ -279,7 +303,10 @@ $$
 であるから、$N \to \infty$の極限をとれば右辺は$1 - I(1)$に収束し、極限$\gamma_{\mathrm{E}} := \lim_{N \to \infty}\left(\sum_{n=1}^N \frac{1}{n} - \log N\right) = 1 - I(1)$が存在する。さらに(1)で$s = 1$とおくと$I(1) \le 1$であり、区間$(1, 2)$上では$\{x\} = x - 1$ゆえ
 
 $$
-I(1) > \int_1^2 \frac{x - 1}{x^2}\,dx = \log 2 - \frac{1}{2} > 0, \qquad \int_2^\infty \frac{\{x\}}{x^2}\,dx < \int_2^\infty \frac{dx}{x^2} = \frac{1}{2}, \qquad \int_1^2 \frac{\{x\}}{x^2}\,dx < \frac{1}{2}
+\begin{aligned}
+I(1) &> \int_1^2 \frac{x - 1}{x^2}\,dx = \log 2 - \frac{1}{2} > 0, \\
+\int_2^\infty \frac{\{x\}}{x^2}\,dx &< \int_2^\infty \frac{dx}{x^2} = \frac{1}{2}, \qquad \int_1^2 \frac{\{x\}}{x^2}\,dx < \frac{1}{2}
+\end{aligned}
 $$
 
 が成り立つため、$0 < I(1) < 1$、すなわち$\gamma_{\mathrm{E}} = 1 - I(1) \in (0, 1)$である。
@@ -347,14 +374,20 @@ $-\zeta'(s) = \sum_{n=1}^\infty \frac{\log n}{n^s}$、$-\frac{\zeta'(s)}{\zeta(s
 > 1. $s \to 1+$のとき、
 >
 >    $$
->    -\zeta'(s) = \frac{1}{(s - 1)^2} + O(1), \qquad \lim_{s \to 1+}(s - 1)\left(-\frac{\zeta'(s)}{\zeta(s)}\right) = 1
+>    \begin{aligned}
+>    -\zeta'(s) &= \frac{1}{(s - 1)^2} + O(1), \\
+>    \lim_{s \to 1+}(s - 1)\left(-\frac{\zeta'(s)}{\zeta(s)}\right) &= 1
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。
 > 2. 無条件に次の不等式が成り立つ（[`[Che1850]`](../references/bibliography.md#bib-che1850)の結果の現代的再構成）：
 >
 >    $$
->    \liminf_{x \to \infty} \frac{\psi(x)}{x} \le 1 \le \limsup_{x \to \infty} \frac{\psi(x)}{x}, \qquad \liminf_{x \to \infty} \frac{\pi(x)}{x / \log x} \le 1 \le \limsup_{x \to \infty} \frac{\pi(x)}{x / \log x}.
+>    \begin{aligned}
+>    \liminf_{x \to \infty} \frac{\psi(x)}{x} &\le 1 \le \limsup_{x \to \infty} \frac{\psi(x)}{x}, \\
+>    \liminf_{x \to \infty} \frac{\pi(x)}{x / \log x} &\le 1 \le \limsup_{x \to \infty} \frac{\pi(x)}{x / \log x}.
+>    \end{aligned}
 >    $$
 >
 >    とくに、もし比$\frac{\pi(x)}{x / \log x}$（または$\frac{\psi(x)}{x}$）が$x \to \infty$で極限を持つならば、その極限値は必ず$1$である。
@@ -368,25 +401,41 @@ $$
 を満たす定数$C_0 > 0$が存在する（$1 \le x < 2$では$L_1(x) = 0$なので有限区間上で抑えられる）。任意の$\delta > 0$と実数$x \ge 1$に対し、<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref--> (2)の証明と同じ不等式$\log u < u\ (u \ge 1)$に$u = x^\delta$を代入すれば$\log x < \frac{1}{\delta} x^\delta$であり、さらに$x \ge 1$より$\log(x + 1) \le \log(2x) = \log 2 + \log x \le \bigl(\log 2 + \frac{1}{\delta}\bigr)x^\delta$を得る。よって任意の$\sigma > 1$に対し$\delta := \sigma - 1 > 0$とおけば$L_1(x) = O_\sigma(x^\sigma)$（暗黙定数は$\sigma$に依存する）が成り立つ。そこで実数$s > 1$を固定するごとに$\sigma := \frac{s + 1}{2} \in (1, s)$を選んで<!--ref:zeta-wall#thm-4-2|定理 {n}.2-->[定理 4.2](#thm-4-2)<!--/ref--> (1)を適用すると（右辺の各項の広義積分も$s > 1$と上の対数のべき評価から個別に絶対収束するため分割できる）、
 
 $$
--\zeta'(s) = s \int_1^\infty \frac{x\log x - x + R(x)}{x^{s+1}}\,dx = s\int_1^\infty \frac{\log x}{x^s}\,dx - s\int_1^\infty \frac{dx}{x^s} + s\int_1^\infty \frac{R(x)}{x^{s+1}}\,dx
+\begin{aligned}
+-\zeta'(s)
+&= s \int_1^\infty \frac{x\log x - x + R(x)}{x^{s+1}}\,dx \\
+&= s\int_1^\infty \frac{\log x}{x^s}\,dx - s\int_1^\infty \frac{dx}{x^s} + s\int_1^\infty \frac{R(x)}{x^{s+1}}\,dx
+\end{aligned}
 $$
 
 を得る。ここで部分積分（$\bigl(\frac{x^{1-s}}{1-s}\bigr)' = x^{-s}$）により
 
 $$
-\int_1^\infty \frac{\log x}{x^s}\,dx = \lim_{X \to \infty}\left[\frac{\log x}{(1 - s)x^{s-1}}\right]_1^X - \frac{1}{1 - s}\int_1^\infty \frac{dx}{x^s} = \frac{1}{(s - 1)^2}
+\begin{aligned}
+\int_1^\infty \frac{\log x}{x^s}\,dx
+&= \lim_{X \to \infty}\left[\frac{\log x}{(1 - s)x^{s-1}}\right]_1^X - \frac{1}{1 - s}\int_1^\infty \frac{dx}{x^s} \\
+&= \frac{1}{(s - 1)^2}
+\end{aligned}
 $$
 
 が成り立つから、最初の2項の和は
 
 $$
-\frac{s}{(s - 1)^2} - \frac{s}{s - 1} = \frac{s - s(s - 1)}{(s - 1)^2} = \frac{2s - s^2}{(s - 1)^2} = \frac{1 - (s - 1)^2}{(s - 1)^2} = \frac{1}{(s - 1)^2} - 1
+\begin{aligned}
+\frac{s}{(s - 1)^2} - \frac{s}{s - 1}
+&= \frac{s - s(s - 1)}{(s - 1)^2} = \frac{2s - s^2}{(s - 1)^2} \\
+&= \frac{1 - (s - 1)^2}{(s - 1)^2} = \frac{1}{(s - 1)^2} - 1
+\end{aligned}
 $$
 
 となる。また$1 < s \le 2$では、第3項は$\left\lvert s\int_1^\infty \frac{R(x)}{x^{s+1}}\,dx\right\rvert \le 2 C_0 \int_1^\infty \frac{\log(x+1)}{x^2}\,dx < \infty$と$s$に依らない定数で抑えられるため、$s \to 1+$で$-\zeta'(s) = \frac{1}{(s-1)^2} + O(1)$が示された。これと<!--ref:zeta-wall#thm-4-3|定理 {n}.3-->[定理 4.3](#thm-4-3)<!--/ref--> (2)の$(s - 1)\zeta(s) = 1 + \gamma_{\mathrm{E}}(s - 1) + O\bigl((s - 1)^2\bigr) \xrightarrow{s \to 1+} 1$を合わせれば、
 
 $$
-\lim_{s \to 1+}(s - 1)\left(-\frac{\zeta'(s)}{\zeta(s)}\right) = \lim_{s \to 1+} \frac{(s - 1)^2\bigl(-\zeta'(s)\bigr)}{(s - 1)\zeta(s)} = \frac{1}{1} = 1
+\begin{aligned}
+\lim_{s \to 1+}(s - 1)\left(-\frac{\zeta'(s)}{\zeta(s)}\right)
+&= \lim_{s \to 1+} \frac{(s - 1)^2\bigl(-\zeta'(s)\bigr)}{(s - 1)\zeta(s)} \\
+&= \frac{1}{1} = 1
+\end{aligned}
 $$
 
 を得る。
@@ -396,7 +445,8 @@ $$
 $$
 \begin{aligned}
 (s - 1)\left(-\frac{\zeta'(s)}{\zeta(s)}\right)
-&= s(s - 1)\int_1^{X_0} \frac{\psi(x)}{x^{s+1}}\,dx + s(s - 1)\int_{X_0}^\infty \frac{\psi(x)}{x^{s+1}}\,dx \\
+&= s(s - 1)\int_1^{X_0} \frac{\psi(x)}{x^{s+1}}\,dx \\
+&\qquad + s(s - 1)\int_{X_0}^\infty \frac{\psi(x)}{x^{s+1}}\,dx \\
 &\le s(s - 1)\int_1^{X_0} \psi(x)\,dx + M s(s - 1)\int_{X_0}^\infty \frac{dx}{x^s} \\
 &= s(s - 1)\int_1^{X_0} \psi(x)\,dx + M s X_0^{1-s}
 \end{aligned}
@@ -419,9 +469,11 @@ $$
 である。<!--ref:prime-map#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-chebyshev-and-prime-error.md#thm-2-2)<!--/ref-->より、ある定数$C_1 > 0$が存在してすべての$t \ge 2$で$\pi(t) \le C_1\frac{t}{\log t}$が成り立つ。$x \ge 4$（よって$2 \le \sqrt{x} \le x$）とし、積分を$[2, \sqrt{x}]$と$[\sqrt{x}, x]$に分けると、
 
 $$
+\begin{aligned}
 0 \le \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt
-\le \frac{1}{x}\int_2^{\sqrt{x}} \frac{C_1}{\log 2}\,dt + \frac{1}{x}\int_{\sqrt{x}}^x \frac{C_1}{\log\sqrt{x}}\,dt
-\le \frac{C_1}{(\log 2)\sqrt{x}} + \frac{2C_1}{\log x}
+&\le \frac{1}{x}\int_2^{\sqrt{x}} \frac{C_1}{\log 2}\,dt + \frac{1}{x}\int_{\sqrt{x}}^x \frac{C_1}{\log\sqrt{x}}\,dt \\
+&\le \frac{C_1}{(\log 2)\sqrt{x}} + \frac{2C_1}{\log x}
+\end{aligned}
 $$
 
 が得られる（第1項では$t \ge 2$より$\log t \ge \log 2$かつ区間長$\sqrt{x} - 2 \le \sqrt{x}$を、第2項では$t \ge \sqrt{x}$より$\log t \ge \frac{1}{2}\log x$かつ区間長$x - \sqrt{x} \le x$を用いた）。右辺は$x \to \infty$で$0$に収束するため$\lim_{x\to\infty}\frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt = 0$である。また<!--ref:prime-map#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-chebyshev-and-prime-error.md#lem-2-1)<!--/ref--> (2)より$0 \le \frac{\psi(x) - \vartheta(x)}{x} \le \frac{\log x}{\sqrt{x}} \xrightarrow{x \to \infty} 0$である。よって$\lim_{x\to\infty}\left(\frac{\psi(x)}{x} - \frac{\pi(x)}{x/\log x}\right) = 0$が成り立ち、$\frac{\pi(x)}{x/\log x}$の上極限と下極限は$\frac{\psi(x)}{x}$のそれらに一致する。$\blacksquare$
@@ -451,7 +503,11 @@ $$
   $s = \sigma + it$に対して$n^{-s}$を計算すると、
 
   $$
-  n^{-s} = n^{-\sigma - it} = n^{-\sigma} e^{-it\log n} = n^{-\sigma}\bigl(\cos(t\log n) - i\sin(t\log n)\bigr)
+  \begin{aligned}
+  n^{-s} = n^{-\sigma - it}
+  &= n^{-\sigma} e^{-it\log n} \\
+  &= n^{-\sigma}\bigl(\cos(t\log n) - i\sin(t\log n)\bigr)
+  \end{aligned}
   $$
 
   のように虚部$t$が**対数軸上の回転（波）**を生み出す。この振動する波の重みを備えた複素変数$s = \sigma + it$の上で複素積分（フーリエ・メリン解析）を用いることで、$\psi(x)$の階段から零点に対応する固有振動のスペクトルを明示的に切り出せるようになるのである。そして<!--ref:zeta-wall#thm-4-3|定理 {n}.3-->[定理 4.3](#thm-4-3)<!--/ref--> (3)で確かめた「実軸の$(0, 1)$には$\zeta(s)$の零点が1つもない」という事実は、素数の秘密を握る非自明零点たちがすべて**実軸から離れた虚数の海**に浮かんでいることを、すでに静かに予告している。

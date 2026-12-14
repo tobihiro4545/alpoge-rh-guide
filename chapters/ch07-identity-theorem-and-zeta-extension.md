@@ -69,7 +69,11 @@
 
 **証明.** 局所最大値をとる点$z_0 \in \Omega$と$D(z_0, \delta) \subset \Omega$をとる。任意の$r \in (0, \delta)$に対して<!--ref:cauchy-integral#thm-6-4|第{n}章 定理 {n}.4-->[第6章 定理 6.4](./ch06-cauchy-integral-and-analyticity.md#thm-6-4)<!--/ref-->の平均値の性質を用いると、
 $$
-\lvert f(z_0)\rvert = \left\lvert \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + re^{i\theta})\,d\theta\right\rvert \le \frac{1}{2\pi}\int_0^{2\pi} \lvert f(z_0 + re^{i\theta})\rvert\,d\theta \le \lvert f(z_0)\rvert
+\begin{aligned}
+\lvert f(z_0)\rvert
+&= \left\lvert \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + re^{i\theta})\,d\theta\right\rvert \\
+&\le \frac{1}{2\pi}\int_0^{2\pi} \lvert f(z_0 + re^{i\theta})\rvert\,d\theta \le \lvert f(z_0)\rvert
+\end{aligned}
 $$
 となる。したがって$\int_0^{2\pi} \bigl(\lvert f(z_0)\rvert - \lvert f(z_0 + re^{i\theta})\rvert\bigr)\,d\theta = 0$である。被積分関数は連続かつ非負であるから、すべての$\theta \in [0, 2\pi]$で$\lvert f(z_0 + re^{i\theta})\rvert = \lvert f(z_0)\rvert$が成り立つ。$r \in (0, \delta)$は任意ゆえ開円板$D(z_0, \delta)$全体で$\lvert f(z)\rvert = \lvert f(z_0)\rvert$（定数）となり、<!--ref:complex-powers#prop-5-1|第{n}章 命題 {n}.1-->[第5章 命題 5.1](./ch05-holomorphic-and-complex-powers.md#prop-5-1)<!--/ref--> (2)により$f$は$D(z_0, \delta)$上で定数関数$c := f(z_0)$である。よって$f$と定数関数$c$は領域$\Omega$内の開円板$D(z_0, \delta)$上で一致し、<!--ref:identity-continuation#thm-7-1|定理 {n}.1-->[定理 7.1](#thm-7-1)<!--/ref-->（一致の定理）により$f$は$\Omega$全体で定数$c$に等しい。$\blacksquare$
 
@@ -102,7 +106,11 @@ $$
 
 次に任意のコンパクト集合$K \subset \Omega$と階数$k \in \mathbb{N}$に対して$\sup_{z \in K}\lvert f_n^{(k)}(z) - f^{(k)}(z)\rvert \to 0$を示す。$K$の各点$z \in K$に対し$\overline{D(z, 2r_z)} \subset \Omega$となる半径$r_z > 0$をとると、開被覆$\{D(z, r_z)\}_{z \in K}$から有限部分被覆$D(z_1, r_1), \dots, D(z_m, r_m)$（$r_j := r_{z_j}$）を選べる。そこで$r_{\min} := \min_{1 \le j \le m} r_j > 0$とおき、合併集合$K' := \bigcup_{j=1}^m \overline{D(z_j, 2r_j)} \subset \Omega$を考えると、$K'$は有限個の閉円板の和集合ゆえコンパクト集合である。しかも任意の$z \in K$に対してある$j$が存在して$z \in D(z_j, r_j)$であり、したがって$\overline{D(z, r_{\min})} \subset \overline{D(z_j, 2r_j)} \subset K'$が成り立つ。$f_n - f$に$D(z, r_{\min})$上で<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)（コーシーの評価式）を適用すると、
 $$
-\sup_{z \in K} \lvert f_n^{(k)}(z) - f^{(k)}(z)\rvert \le \frac{k!}{r_{\min}^k} \sup_{w \in K'} \lvert f_n(w) - f(w)\rvert \xrightarrow{n \to \infty} 0
+\begin{aligned}
+\sup_{z \in K} \lvert f_n^{(k)}(z) - f^{(k)}(z)\rvert
+&\le \frac{k!}{r_{\min}^k} \sup_{w \in K'} \lvert f_n(w) - f(w)\rvert \\
+&\xrightarrow{n \to \infty} 0
+\end{aligned}
 $$
 となる。よって$f_n^{(k)}$は$\Omega$上で$f^{(k)}$に広義一様収束する。$\blacksquare$
 
@@ -167,25 +175,42 @@ $n$を固定する。条件(2)により$[c_n, d_n]$を有限個の部分閉区�
 
 まず任意のコンパクト集合$K \subset \Omega$上で$g$は一様連続であるから、$s' \to s$のとき$\sup_{t \in [\alpha, \beta]}\lvert g(s', t) - g(s, t)\rvert \to 0$となり、$F_n$は$\Omega$上で連続である。次に$\Omega$内の任意の閉三角形$\Delta \subset \Omega$をとると、境界$\partial\Delta$のパラメータ曲線$\gamma\colon [0, 1] \to \Omega$上で関数$(u, t) \mapsto g(\gamma(u), t)\gamma'(u)$は各小区間で連続であるから、リーマン積分のフビニの定理（有界閉長方形上の連続関数の反復積分順序交換、実部・虚部ごとに適用）と仮定(1)（<!--ref:cauchy-integral#thm-6-1|第{n}章 定理 {n}.1-->[第6章 定理 6.1](./ch06-cauchy-integral-and-analyticity.md#thm-6-1)<!--/ref--> (1)）により、
 $$
-\int_{\partial\Delta} F_n(s)\,ds = \int_{\partial\Delta}\left(\int_\alpha^\beta g(s, t)\,dt\right)ds = \int_\alpha^\beta \left(\int_{\partial\Delta} g(s, t)\,ds\right)dt = \int_\alpha^\beta 0\,dt = 0
+\begin{aligned}
+\int_{\partial\Delta} F_n(s)\,ds
+&= \int_{\partial\Delta}\left(\int_\alpha^\beta g(s, t)\,dt\right)ds \\
+&= \int_\alpha^\beta \left(\int_{\partial\Delta} g(s, t)\,ds\right)dt = \int_\alpha^\beta 0\,dt = 0
+\end{aligned}
 $$
 が成り立つ。よって<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](#thm-7-3)<!--/ref--> (1)（モレラの定理）により$F_n$は$\Omega$上で正則である。さらに任意の$s_0 \in \Omega$と$D(s_0, R) \subset \Omega$（$0 < r < R$）に対し、上と同様に$C(s_0, r) \times [\alpha, \beta]$上で積分順序を交換して<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (2)を適用すれば、
 $$
-F_n^{(k)}(s_0) = \frac{k!}{2\pi i}\int_{C(s_0, r)}\frac{F_n(s)}{(s - s_0)^{k+1}}\,ds = \int_\alpha^\beta \left(\frac{k!}{2\pi i}\int_{C(s_0, r)}\frac{g(s, t)}{(s - s_0)^{k+1}}\,ds\right)dt = \int_\alpha^\beta \frac{\partial^k g}{\partial s^k}(s_0, t)\,dt
+\begin{aligned}
+F_n^{(k)}(s_0)
+&= \frac{k!}{2\pi i}\int_{C(s_0, r)}\frac{F_n(s)}{(s - s_0)^{k+1}}\,ds \\
+&= \int_\alpha^\beta \left(\frac{k!}{2\pi i}\int_{C(s_0, r)}\frac{g(s, t)}{(s - s_0)^{k+1}}\,ds\right)dt \\
+&= \int_\alpha^\beta \frac{\partial^k g}{\partial s^k}(s_0, t)\,dt
+\end{aligned}
 $$
 が成り立ち、元に戻して$F_n^{(k)}(s) = \int_{c_n}^{d_n} \frac{\partial^k f}{\partial s^k}(s, t)\,dt$が得られる。
 
 **ステップ2：$F_n(s)$が広義一様収束し、$F$が正則であること。**
 任意のコンパクト集合$K \subset \Omega$をとると、条件(3)の優関数$M_K(t)$により任意の$s \in K$と$c \in (a, c_n],\ d \in [d_n, b)$に対して
 $$
-\left\lvert \int_c^d f(s, t)\,dt - \int_{c_n}^{d_n} f(s, t)\,dt\right\rvert \le \int_c^{c_n} M_K(t)\,dt + \int_{d_n}^d M_K(t)\,dt \xrightarrow{n \to \infty} 0
+\begin{aligned}
+\left\lvert \int_c^d f(s, t)\,dt - \int_{c_n}^{d_n} f(s, t)\,dt\right\rvert
+&\le \int_c^{c_n} M_K(t)\,dt + \int_{d_n}^d M_K(t)\,dt \\
+&\xrightarrow{n \to \infty} 0
+\end{aligned}
 $$
 が成り立つ（$\int_a^b M_K(t)\,dt < \infty$ゆえ広義積分のコーシー判定条件が$s \in K$に依らず一様に成り立つ）。したがって$F(s) = \int_a^b f(s, t)\,dt$は各点で絶対収束し、かつ$F_n(s)$は$K$上で$F(s)$に一様収束する。<!--ref:identity-continuation#thm-7-3|定理 {n}.3-->[定理 7.3](#thm-7-3)<!--/ref--> (2)（ワイエルシュトラスの収束定理）により、$F$は$\Omega$上で正則であり、任意の$k \in \mathbb{N}$に対して$F_n^{(k)}$も$\Omega$上で$F^{(k)}$に広義一様収束する。
 
 **ステップ3：$\frac{\partial^k f}{\partial s^k}(s, t)$に対する広義積分の収束と一致。**
 任意の点$s_0 \in \Omega$を固定し、$\overline{D(s_0, r)} \subset \Omega$（$r > 0$）をとる。$K_r := \overline{D(s_0, r)}$は$\Omega$のコンパクト部分集合であるから、条件(3)より可積分優関数$M_{K_r}(t)$が存在する。任意の$t \in I$について$s \mapsto f(s, t)$は$\Omega$上で正則ゆえ、<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)（コーシーの評価式）から
 $$
-\left\lvert \frac{\partial^k f}{\partial s^k}(s_0, t)\right\rvert \le \frac{k!}{r^k}\sup_{w \in C(s_0, r)} \lvert f(w, t)\rvert \le \frac{k!}{r^k} M_{K_r}(t) \qquad (\forall t \in I)
+\begin{aligned}
+\left\lvert \frac{\partial^k f}{\partial s^k}(s_0, t)\right\rvert
+&\le \frac{k!}{r^k}\sup_{w \in C(s_0, r)} \lvert f(w, t)\rvert \\
+&\le \frac{k!}{r^k} M_{K_r}(t) \qquad (\forall t \in I)
+\end{aligned}
 $$
 が得られる。右辺は$(a, b)$上で可積分であるから、広義積分$\int_a^b \frac{\partial^k f}{\partial s^k}(s_0, t)\,dt$は絶対収束し、したがって$n \to \infty$における極限$\lim_{n\to\infty}\int_{c_n}^{d_n} \frac{\partial^k f}{\partial s^k}(s_0, t)\,dt = \lim_{n\to\infty} F_n^{(k)}(s_0) = F^{(k)}(s_0)$に一致する。$\blacksquare$
 
@@ -214,7 +239,10 @@ $s \mapsto n^{-s}$の整関数性、項別微分則、および$\lvert n^{-s}\rv
 > 2. **$\operatorname{Re}(s) > 1$における複素ゼータ関数・オイラー積・無零点性**：$\zeta(s) = \sum_{n=1}^\infty \frac{1}{n^s}$は開半平面$\operatorname{Re}(s) > 1$上で正則であり、そこでは実変数の場合と全く同様に、絶対収束する積・級数表示
 >
 >    $$
->    \zeta(s) = \prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-s}}, \qquad \frac{1}{\zeta(s)} = \sum_{n=1}^\infty \frac{\mu(n)}{n^s}, \qquad -\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}
+>    \begin{aligned}
+>    \zeta(s) &= \prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-s}}, \\
+>    \frac{1}{\zeta(s)} &= \sum_{n=1}^\infty \frac{\mu(n)}{n^s}, \qquad -\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。とくに$\operatorname{Re}(s) > 1$上には$\zeta(s)$の零点は1つも存在しない（$\zeta(s) \ne 0$）。
@@ -246,7 +274,10 @@ $$
 
 **(3)** 開半平面$\Omega := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\}$上で$I(s) := \int_1^\infty \{x\} x^{-s-1}\,dx$の正則性を示すため、<!--ref:identity-continuation#thm-7-4|定理 {n}.4-->[定理 7.4](#thm-7-4)<!--/ref-->（$I = (1, \infty)$、被積分関数$f(s, x) := \{x\} x^{-s-1}$）の3条件を確認しよう。第1に、各固定した$x > 1$に対し$s \mapsto \{x\}x^{-s-1}$は整関数ゆえ$\Omega$上で正則である。第2に、$\{x\} = x - \lfloor x\rfloor$は整数点$x = n \in \mathbb{N}$でのみ跳びを持ち、各開区間$(n, n+1)$上で$\Omega \times (n, n+1)$上連続、かつ片側極限$\lim_{x \to n+} \{x\}x^{-s-1} = 0$および$\lim_{x \to (n+1)-} \{x\}x^{-s-1} = (n+1)^{-s-1}$が$\Omega$の任意のコンパクト集合上で一様に存在する。第3に、$\Omega$内の任意のコンパクト集合$K \subset \Omega$は閉集合かつ有界ゆえ実部の最小値$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 0$をとる。したがってすべての$(s, x) \in K \times (1, \infty)$に対し
 $$
-\lvert \{x\} x^{-s-1}\rvert \le x^{-\operatorname{Re}(s)-1} \le x^{-\sigma_0 - 1} =: M_K(x), \qquad \int_1^\infty M_K(x)\,dx = \frac{1}{\sigma_0} < \infty
+\begin{aligned}
+\lvert \{x\} x^{-s-1}\rvert &\le x^{-\operatorname{Re}(s)-1} \le x^{-\sigma_0 - 1} =: M_K(x), \\
+\int_1^\infty M_K(x)\,dx &= \frac{1}{\sigma_0} < \infty
+\end{aligned}
 $$
 が成り立つ。よって<!--ref:identity-continuation#thm-7-4|定理 {n}.4-->[定理 7.4](#thm-7-4)<!--/ref-->により、$I(s)$は開半平面$\operatorname{Re}(s) > 0$上で正則である。
 

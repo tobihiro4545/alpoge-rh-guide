@@ -106,7 +106,10 @@ $n/p$が$n-1$よりずっと小さくなる素因数分解の証明ではこの�
 次に$n \ge 2$に対する一意性を強い帰納法で示す。もし
 
 $$
-n = p_1 p_2 \cdots p_k = q_1 q_2 \cdots q_l \qquad (k, l \ge 1,\ p_1 \le \dots \le p_k,\ q_1 \le \dots \le q_l,\ p_i, q_j \in \mathcal{P})
+\begin{aligned}
+&n = p_1 p_2 \cdots p_k = q_1 q_2 \cdots q_l \\
+&\qquad (k, l \ge 1,\ p_1 \le \dots \le p_k,\ q_1 \le \dots \le q_l,\ p_i, q_j \in \mathcal{P})
+\end{aligned}
 $$
 
 と2通りに表せたとする。$p_1$は左辺を割り切るので$p_1 \mid q_1 q_2 \cdots q_l$である。<!--ref:arithmetic-abel#lem-1-1|補題 {n}.1-->[補題 1.1](#lem-1-1)<!--/ref--> (2)より、ある$j$に対して$p_1 \mid q_j$となる。$q_j$は素数で$p_1 \ge 2$なので$p_1 = q_j \ge q_1$が成り立つ。全く同様に$q_1 \mid p_1 \cdots p_k$から$q_1 \ge p_1$を得る。よって$p_1 = q_1$である。
@@ -210,7 +213,11 @@ $2$以上の自然数$n$は素数の冪の積として順序を除きただ1通�
 **証明.** 1. $(f * g)(n) = \sum_{ab=n} f(a)g(b) = \sum_{ba=n} g(b)f(a) = (g * f)(n)$より交換律が成り立つ。また
 
 $$
-\bigl((f * g) * h\bigr)(n) = \sum_{mc=n}\left(\sum_{ab=m} f(a)g(b)\right)h(c) = \sum_{abc=n} f(a)g(b)h(c) = \bigl(f * (g * h)\bigr)(n)
+\begin{aligned}
+\bigl((f * g) * h\bigr)(n)
+&= \sum_{mc=n}\left(\sum_{ab=m} f(a)g(b)\right)h(c) \\
+&= \sum_{abc=n} f(a)g(b)h(c) = \bigl(f * (g * h)\bigr)(n)
+\end{aligned}
 $$
 
 より結合律が成り立つ。さらに$(f * \delta_1)(n) = \sum_{d \mid n} f(d)\delta_1(n/d)$では、因子$\delta_1(n/d)$は$n/d = 1$すなわち$d = n$のときのみ$1$（それ以外で$0$）となり、残る項全体は$f(n)$に等しい。
@@ -257,7 +264,12 @@ $$
 2. $n = 1$では$\log 1 = 0 = \Lambda(1)$で成り立つ。$n \ge 2$とし、$n$を割り切る素数$p$（$\nu_p(n) \ge 1$）ごとに$p$の冪$d = p^k\ (1 \le k \le \nu_p(n))$をまとめると、それ以外の約数$d$では$\Lambda(d) = 0$であるから、
 
 $$
-\sum_{d \mid n} \Lambda(d) = \sum_{p \mid n} \sum_{k=1}^{\nu_p(n)} \Lambda(p^k) = \sum_{p \mid n} \sum_{k=1}^{\nu_p(n)} \log p = \sum_{p \mid n} \nu_p(n)\log p = \log\left(\prod_{p \mid n} p^{\nu_p(n)}\right) = \log n.
+\begin{aligned}
+\sum_{d \mid n} \Lambda(d)
+&= \sum_{p \mid n} \sum_{k=1}^{\nu_p(n)} \Lambda(p^k) = \sum_{p \mid n} \sum_{k=1}^{\nu_p(n)} \log p \\
+&= \sum_{p \mid n} \nu_p(n)\log p \\
+&= \log\left(\prod_{p \mid n} p^{\nu_p(n)}\right) = \log n.
+\end{aligned}
 $$
 
 よって$\log = \mathbf{1} * \Lambda$である。これに(1)の反転公式を適用すれば$\Lambda = \mu * \log$、すなわち$\Lambda(n) = \sum_{d \mid n}\mu(d)\log(n/d)$を得る。最後に$\log(n/d) = \log n - \log d$より
@@ -379,7 +391,11 @@ $$
 まず$M = N$の場合を考える。このとき$y < n \le x$を満たす整数$n$は存在せず、左辺の和は空和$0$である。一方、区間$[y, x] \subset [M, M+1)$上で$A(t)$は常に定数$A(M)$（$= A(y) = A(x)$）に等しいから、右辺は
 
 $$
-A(M)\bigl(f(x) - f(y)\bigr) - A(M)\int_y^x f'(t)\,dt = A(M)\bigl(f(x) - f(y)\bigr) - A(M)\bigl(f(x) - f(y)\bigr) = 0
+\begin{aligned}
+&A(M)\bigl(f(x) - f(y)\bigr) - A(M)\int_y^x f'(t)\,dt \\
+&\qquad = A(M)\bigl(f(x) - f(y)\bigr) - A(M)\bigl(f(x) - f(y)\bigr) \\
+&\qquad = 0
+\end{aligned}
 $$
 
 となり一致する。
@@ -399,9 +415,14 @@ $$
 
 $$
 \begin{aligned}
-A(N)f(N) &= A(x)f(x) - A(x)\bigl(f(x) - f(N)\bigr) = A(x)f(x) - \int_N^x A(t)f'(t)\,dt, \\
--A(M)f(M+1) &= -A(y)f(y) - A(y)\bigl(f(M+1) - f(y)\bigr) = -A(y)f(y) - \int_y^{M+1} A(t)f'(t)\,dt, \\
--A(n)\bigl(f(n+1) - f(n)\bigr) &= -\int_n^{n+1} A(t)f'(t)\,dt \qquad (M+1 \le n \le N-1)
+A(N)f(N)
+&= A(x)f(x) - A(x)\bigl(f(x) - f(N)\bigr) \\
+&= A(x)f(x) - \int_N^x A(t)f'(t)\,dt, \\
+-A(M)f(M+1)
+&= -A(y)f(y) - A(y)\bigl(f(M+1) - f(y)\bigr) \\
+&= -A(y)f(y) - \int_y^{M+1} A(t)f'(t)\,dt, \\
+-A(n)\bigl(f(n+1) - f(n)\bigr)
+&= -\int_n^{n+1} A(t)f'(t)\,dt \qquad (M+1 \le n \le N-1)
 \end{aligned}
 $$
 

@@ -102,7 +102,11 @@ $$
 となる。一方、左側の不等式を$n = N, N+1, \dots, M-1$（すなわち$n+1 = N+1, \dots, M$）について足し合わせると、
 
 $$
-\sum_{n=N+1}^M \frac{1}{n^s} \le \int_N^M \frac{dt}{t^s} = \left[\frac{t^{1-s}}{1-s}\right]_N^M = \frac{1}{s-1}\left(\frac{1}{N^{s-1}} - \frac{1}{M^{s-1}}\right) < \frac{1}{(s-1)N^{s-1}}
+\begin{aligned}
+\sum_{n=N+1}^M \frac{1}{n^s}
+&\le \int_N^M \frac{dt}{t^s} = \left[\frac{t^{1-s}}{1-s}\right]_N^M \\
+&= \frac{1}{s-1}\left(\frac{1}{N^{s-1}} - \frac{1}{M^{s-1}}\right) < \frac{1}{(s-1)N^{s-1}}
+\end{aligned}
 $$
 
 を得る。これに初項$N^{-s}$を加えた部分和$\sum_{n=N}^M n^{-s}$は$M$に関して単調非減少かつ上に有界であるため、$M \to \infty$で有限値へ収束する。さらに$M \to \infty$では$M^{1-s} \to 0$（$s > 1$）であるから、上の2つの不等式の極限をとることで
@@ -116,7 +120,11 @@ $$
 一方$s \le 1$のときは、すべての$n \in \mathbb{N}$に対して$n^{-s} \ge n^{-1}$であり、各$[n, n+1]$上で$t^{-1} \le n^{-1}$が成り立つから、任意の$M \in \mathbb{N}$について
 
 $$
-\sum_{n=1}^M \frac{1}{n^s} \ge \sum_{n=1}^M \frac{1}{n} \ge \sum_{n=1}^M \int_n^{n+1} \frac{dt}{t} = \int_1^{M+1} \frac{dt}{t} = \log(M + 1) \xrightarrow{M \to \infty} +\infty
+\begin{aligned}
+\sum_{n=1}^M \frac{1}{n^s}
+&\ge \sum_{n=1}^M \frac{1}{n} \ge \sum_{n=1}^M \int_n^{n+1} \frac{dt}{t} \\
+&= \int_1^{M+1} \frac{dt}{t} = \log(M + 1) \xrightarrow{M \to \infty} +\infty
+\end{aligned}
 $$
 
 となり、級数は発散する。
@@ -130,7 +138,11 @@ $$
 を得る。両辺とも非負なので$k$乗すれば$(\log n)^k \le \left(\frac{k}{\delta}\right)^k n^\delta$となる。ここで$\sigma_0 > 1$に対し$\delta := \frac{\sigma_0 - 1}{2} > 0$とおくと$\sigma_0 - \delta = \frac{\sigma_0 + 1}{2} > 1$であるから、(1)より
 
 $$
-\sum_{n=1}^\infty \frac{(\log n)^k}{n^{\sigma_0}} \le \left(\frac{k}{\delta}\right)^k \sum_{n=1}^\infty \frac{1}{n^{\sigma_0 - \delta}} = \left(\frac{k}{\delta}\right)^k \zeta\left(\frac{\sigma_0 + 1}{2}\right) < \infty
+\begin{aligned}
+\sum_{n=1}^\infty \frac{(\log n)^k}{n^{\sigma_0}}
+&\le \left(\frac{k}{\delta}\right)^k \sum_{n=1}^\infty \frac{1}{n^{\sigma_0 - \delta}} \\
+&= \left(\frac{k}{\delta}\right)^k \zeta\left(\frac{\sigma_0 + 1}{2}\right) < \infty
+\end{aligned}
 $$
 
 となり、級数は収束する。$\blacksquare$
@@ -172,7 +184,11 @@ $$
 **証明.** **(1)** 各$s \in I$について$\sum_{n=1}^\infty \lvert u_n(s)\rvert \le \sum_{n=1}^\infty M_n < \infty$であるから、級数は各点で絶対収束する（よって和$S(s) = \sum_{n=1}^\infty u_n(s)$が各点で存在する<!--mn:mn-3-3-->）。さらに任意の$N \in \mathbb{N}$と$s \in I$について
 
 $$
-\lvert S(s) - S_N(s)\rvert = \left\lvert \sum_{n=N+1}^\infty u_n(s)\right\rvert \le \sum_{n=N+1}^\infty \lvert u_n(s)\rvert \le \sum_{n=N+1}^\infty M_n
+\begin{aligned}
+\lvert S(s) - S_N(s)\rvert
+&= \left\lvert \sum_{n=N+1}^\infty u_n(s)\right\rvert \\
+&\le \sum_{n=N+1}^\infty \lvert u_n(s)\rvert \le \sum_{n=N+1}^\infty M_n
+\end{aligned}
 $$
 
 が成り立つ。右辺は$s \in I$に依存せず、$\sum_{n=1}^\infty M_n$が収束することから$N \to \infty$で$0$へ収束する。よって$\sup_{s \in I}\lvert S(s) - S_N(s)\rvert \le \sum_{n=N+1}^\infty M_n \to 0$となり、一様収束が示された。
@@ -186,7 +202,11 @@ $$
 **(2)** まず連続性を示す。$s_0 \in I$と$\varepsilon > 0$を任意にとる。一様収束性より、ある$N \in \mathbb{N}$が存在して、すべての$s \in I$で$\lvert S(s) - S_N(s)\rvert < \frac{\varepsilon}{3}$となる。有限和$S_N = \sum_{n=1}^N u_n$は$I$上で連続であるから、ある$\delta > 0$が存在して、$s \in I$かつ$\lvert s - s_0\rvert < \delta$ならば$\lvert S_N(s) - S_N(s_0)\rvert < \frac{\varepsilon}{3}$となる。このとき三角不等式から
 
 $$
-\lvert S(s) - S(s_0)\rvert \le \lvert S(s) - S_N(s)\rvert + \lvert S_N(s) - S_N(s_0)\rvert + \lvert S_N(s_0) - S(s_0)\rvert < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon
+\begin{aligned}
+\lvert S(s) - S(s_0)\rvert
+&\le \lvert S(s) - S_N(s)\rvert + \lvert S_N(s) - S_N(s_0)\rvert + \lvert S_N(s_0) - S(s_0)\rvert \\
+&< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon
+\end{aligned}
 $$
 
 となり、$S$は$s_0$で連続である。
@@ -194,7 +214,11 @@ $$
 次に$[a, b] \subset I$上の積分を考える。$S$も$S_N$も連続ゆえリーマン積分可能であり、積分の線形性より$\int_a^b S_N(s)\,ds = \sum_{n=1}^N \int_a^b u_n(s)\,ds$が成り立つ。したがって
 
 $$
-\left\lvert \int_a^b S(s)\,ds - \sum_{n=1}^N \int_a^b u_n(s)\,ds\right\rvert = \left\lvert \int_a^b \bigl(S(s) - S_N(s)\bigr)\,ds\right\rvert \le (b - a)\sup_{s \in [a, b]}\lvert S(s) - S_N(s)\rvert \xrightarrow{N \to \infty} 0
+\begin{aligned}
+\left\lvert \int_a^b S(s)\,ds - \sum_{n=1}^N \int_a^b u_n(s)\,ds\right\rvert
+&= \left\lvert \int_a^b \bigl(S(s) - S_N(s)\bigr)\,ds\right\rvert \\
+&\le (b - a)\sup_{s \in [a, b]}\lvert S(s) - S_N(s)\rvert \xrightarrow{N \to \infty} 0
+\end{aligned}
 $$
 
 となるため、項別積分が成り立つ。
@@ -202,10 +226,24 @@ $$
 **(3)** 導関数の部分和を$T_N(s) := \sum_{n=1}^N u_n'(s)$とおく。仮定より$T_N$は$[a, b]$上で$T$に一様収束し、各$u_n'$は連続であるから、(2)によって$T$も$[a, b]$上で連続である。さらに任意の$s \in [a, b]$に対して微積分学の基本定理と(2)の項別積分（複素数値関数には実部・虚部ごとに適用する）を適用すると、
 
 $$
-\int_a^s T(u)\,du = \sum_{n=1}^\infty \int_a^s u_n'(u)\,du = \lim_{N \to \infty} \sum_{n=1}^N \bigl(u_n(s) - u_n(a)\bigr) = \lim_{N \to \infty} \bigl(S_N(s) - S_N(a)\bigr) = S(s) - S(a)
+\begin{aligned}
+\int_a^s T(u)\,du
+&= \sum_{n=1}^\infty \int_a^s u_n'(u)\,du = \lim_{N \to \infty} \sum_{n=1}^N \bigl(u_n(s) - u_n(a)\bigr) \\
+&= \lim_{N \to \infty} \bigl(S_N(s) - S_N(a)\bigr) = S(s) - S(a)
+\end{aligned}
 $$
 
-が得られる。すなわち$S(s) = S(a) + \int_a^s T(u)\,du$である。$T$は$[a, b]$上で連続であるから、再び微積分学の基本定理より右辺は$[a, b]$上で微分可能でその導関数は$T(s)$に等しく、しかも$T$が連続ゆえ$S \in C^1([a, b])$かつ$S'(s) = T(s)$が成り立つ。さらに$S(s) - S_N(s) = S(a) - S_N(a) + \int_a^s (T(u) - T_N(u))\,du$より$\sup_{s\in [a,b]}\lvert S(s) - S_N(s)\rvert \le \lvert S(a) - S_N(a)\rvert + (b-a)\sup_{u\in [a,b]}\lvert T(u) - T_N(u)\rvert \to 0$となるので、$\sum u_n$の一様収束も従う。$\blacksquare$
+が得られる。すなわち$S(s) = S(a) + \int_a^s T(u)\,du$である。$T$は$[a, b]$上で連続であるから、再び微積分学の基本定理より右辺は$[a, b]$上で微分可能でその導関数は$T(s)$に等しく、しかも$T$が連続ゆえ$S \in C^1([a, b])$かつ$S'(s) = T(s)$が成り立つ。さらに$S(s) - S_N(s) = S(a) - S_N(a) + \int_a^s \bigl(T(u) - T_N(u)\bigr)\,du$より
+
+$$
+\begin{aligned}
+\sup_{s \in [a, b]}\lvert S(s) - S_N(s)\rvert
+&\le \lvert S(a) - S_N(a)\rvert \\
+&\qquad + (b - a)\sup_{u \in [a, b]}\lvert T(u) - T_N(u)\rvert \xrightarrow{N \to \infty} 0
+\end{aligned}
+$$
+
+となるので、$\sum u_n$の一様収束も従う。$\blacksquare$
 
 
 ---
@@ -235,7 +273,11 @@ M判定法による絶対・一様収束の判定、極限関数の連続性、�
 > 2. 2つのディリクレ級数$F(s) = \sum_{a=1}^\infty \frac{f(a)}{a^s}$と$G(s) = \sum_{b=1}^\infty \frac{g(b)}{b^s}$が、ある実数$s \in \mathbb{R}$においてともに絶対収束すると仮定する。このときディリクレ畳み込み$f * g$に付随するディリクレ級数$\sum_{n=1}^\infty \frac{(f * g)(n)}{n^s}$もその点$s$で絶対収束し、積の公式
 >
 >    $$
->    F(s) G(s) = \left(\sum_{a=1}^\infty \frac{f(a)}{a^s}\right)\left(\sum_{b=1}^\infty \frac{g(b)}{b^s}\right) = \sum_{n=1}^\infty \frac{(f * g)(n)}{n^s}
+>    \begin{aligned}
+>    F(s) G(s)
+>    &= \left(\sum_{a=1}^\infty \frac{f(a)}{a^s}\right)\left(\sum_{b=1}^\infty \frac{g(b)}{b^s}\right) \\
+>    &= \sum_{n=1}^\infty \frac{(f * g)(n)}{n^s}
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。
@@ -251,7 +293,11 @@ $$
 次に任意の有界閉区間$[a, b] \subset (\sigma_1, \infty)$を固定する。$a > \sigma_1$なので$\delta := a - \sigma_1 > 0$とおける。任意の$k \in \mathbb{Z}_{\ge 0}$と$s \in [a, b]$に対して$s \ge a = \sigma_1 + \delta$であり、<!--ref:zeta-euler#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref--> (2)より$(\log n)^k \le (k/\delta)^k n^\delta$が成り立つから、
 
 $$
-\left\lvert (-1)^k \frac{f(n)(\log n)^k}{n^s}\right\rvert \le \frac{\lvert f(n)\rvert (\log n)^k}{n^{\sigma_1 + \delta}} \le \left(\frac{k}{\delta}\right)^k \frac{\lvert f(n)\rvert}{n^{\sigma_1}} =: M_n^{(k)}
+\begin{aligned}
+\left\lvert (-1)^k \frac{f(n)(\log n)^k}{n^s}\right\rvert
+&\le \frac{\lvert f(n)\rvert (\log n)^k}{n^{\sigma_1 + \delta}} \\
+&\le \left(\frac{k}{\delta}\right)^k \frac{\lvert f(n)\rvert}{n^{\sigma_1}} =: M_n^{(k)}
+\end{aligned}
 $$
 
 となる。$\sum_{n=1}^\infty M_n^{(k)} = (k/\delta)^k \sum_{n=1}^\infty \lvert f(n)\rvert n^{-\sigma_1} < \infty$ゆえ、<!--ref:zeta-euler#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref--> (1)により級数$(-1)^k \sum_{n=1}^\infty \frac{f(n)(\log n)^k}{n^s}$はすべての$k \in \mathbb{Z}_{\ge 0}$に対して$[a, b]$上で絶対かつ一様に収束する。ここで各項$u_n(s) = f(n)n^{-s} = f(n)e^{-s\log n}$の$s$に関する$k$次導関数は$(-1)^k f(n)(\log n)^k n^{-s}$であり$[a, b]$上で連続であるから、<!--ref:zeta-euler#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref--> (3)を$k = 1, 2, \dots$へと帰納的に適用すれば、$F$は$[a, b]$上で任意の回数微分可能であり$F^{(k)}(s) = (-1)^k \sum_{n=1}^\infty \frac{f(n)(\log n)^k}{n^s}$が成り立つ。$[a, b] \subset (\sigma_1, \infty)$は任意なので、これはすべての$s > \sigma_1$で成立する。$\zeta(s)$については<!--ref:zeta-euler#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref--> (1)により任意の$\sigma_1 > 1$で絶対収束するから、任意の$s > 1$について$\sigma_1 = \frac{1+s}{2} \in (1, s)$を選べば結論を得る。
@@ -259,10 +305,11 @@ $$
 **(2)** $A := \sum_{a=1}^\infty \frac{\lvert f(a)\rvert}{a^s} < \infty$、$B := \sum_{b=1}^\infty \frac{\lvert g(b)\rvert}{b^s} < \infty$とおく。まず$\sum_{n=1}^\infty \frac{\lvert (f * g)(n)\rvert}{n^s}$が収束することを示そう。任意の$N \in \mathbb{N}$に対して三角不等式を適用すると、
 
 $$
+\begin{aligned}
 \sum_{n=1}^N \frac{\lvert (f * g)(n)\rvert}{n^s}
-\le \sum_{n=1}^N \sum_{ab = n} \frac{\lvert f(a)\rvert}{a^s} \frac{\lvert g(b)\rvert}{b^s}
-= \sum_{\substack{a, b \in \mathbb{N} \\ ab \le N}} \frac{\lvert f(a)\rvert}{a^s} \frac{\lvert g(b)\rvert}{b^s}
-\le \left(\sum_{a=1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b=1}^N \frac{\lvert g(b)\rvert}{b^s}\right) \le AB
+&\le \sum_{n=1}^N \sum_{ab = n} \frac{\lvert f(a)\rvert}{a^s} \frac{\lvert g(b)\rvert}{b^s} = \sum_{\substack{a, b \in \mathbb{N} \\ ab \le N}} \frac{\lvert f(a)\rvert}{a^s} \frac{\lvert g(b)\rvert}{b^s} \\
+&\le \left(\sum_{a=1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b=1}^N \frac{\lvert g(b)\rvert}{b^s}\right) \le AB
+\end{aligned}
 $$
 
 となる（$ab \le N$を満たす自然数対はすべて$1 \le a \le N$かつ$1 \le b \le N$に含まれる）。正項級数の部分和が$AB$で上から抑えられるため、$\sum_{n=1}^\infty \frac{\lvert (f * g)(n)\rvert}{n^s} < \infty$、すなわち絶対収束する。
@@ -270,7 +317,11 @@ $$
 次に和の極限が$F(s)G(s)$に一致することを示す。$F_N(s) := \sum_{a=1}^N \frac{f(a)}{a^s}$、$G_N(s) := \sum_{b=1}^N \frac{g(b)}{b^s}$、および$H_N(s) := \sum_{n=1}^N \frac{(f * g)(n)}{n^s}$とおく。定義より
 
 $$
-F_N(s) G_N(s) - H_N(s) = \sum_{1 \le a, b \le N} \frac{f(a)g(b)}{(ab)^s} - \sum_{\substack{a, b \in \mathbb{N} \\ ab \le N}} \frac{f(a)g(b)}{(ab)^s} = \sum_{\substack{1 \le a, b \le N \\ ab > N}} \frac{f(a)g(b)}{(ab)^s}
+\begin{aligned}
+F_N(s) G_N(s) - H_N(s)
+&= \sum_{1 \le a, b \le N} \frac{f(a)g(b)}{(ab)^s} - \sum_{\substack{a, b \in \mathbb{N} \\ ab \le N}} \frac{f(a)g(b)}{(ab)^s} \\
+&= \sum_{\substack{1 \le a, b \le N \\ ab > N}} \frac{f(a)g(b)}{(ab)^s}
+\end{aligned}
 $$
 
 である。ここで$M := \lfloor \sqrt{N}\rfloor$とおくと、もし$1 \le a \le M$かつ$1 \le b \le M$ならば$ab \le M^2 \le N$となる。対偶をとれば、条件「$1 \le a, b \le N$かつ$ab > N$」を満たす組$(a, b)$は、必ず「$M < a \le N$」または「$M < b \le N$」の少なくとも一方を満たす<!--mn:mn-3-4-->。したがって
@@ -279,7 +330,8 @@ $$
 \begin{aligned}
 \lvert F_N(s) G_N(s) - H_N(s)\rvert
 &\le \sum_{\substack{1 \le a, b \le N \\ ab > N}} \frac{\lvert f(a)\rvert}{a^s} \frac{\lvert g(b)\rvert}{b^s} \\
-&\le \left(\sum_{a = M+1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b=1}^N \frac{\lvert g(b)\rvert}{b^s}\right) + \left(\sum_{a=1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b = M+1}^N \frac{\lvert g(b)\rvert}{b^s}\right) \\
+&\le \left(\sum_{a = M+1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b=1}^N \frac{\lvert g(b)\rvert}{b^s}\right) \\
+&\qquad + \left(\sum_{a=1}^N \frac{\lvert f(a)\rvert}{a^s}\right)\left(\sum_{b = M+1}^N \frac{\lvert g(b)\rvert}{b^s}\right) \\
 &\le B \sum_{a = M+1}^\infty \frac{\lvert f(a)\rvert}{a^s} + A \sum_{b = M+1}^\infty \frac{\lvert g(b)\rvert}{b^s}
 \end{aligned}
 $$
@@ -323,7 +375,10 @@ $$
 を用意し、最初の2つの素数$p = 2, 3$の分だけ形式的に掛け合わせてみよう：
 
 $$
-\left(1 + \frac{1}{2^s} + \frac{1}{2^{2s}} + \cdots\right)\left(1 + \frac{1}{3^s} + \frac{1}{3^{2s}} + \cdots\right) = \sum_{k_1 = 0}^\infty \sum_{k_2 = 0}^\infty \frac{1}{(2^{k_1} 3^{k_2})^s}.
+\begin{aligned}
+&\left(1 + \frac{1}{2^s} + \frac{1}{2^{2s}} + \cdots\right)\left(1 + \frac{1}{3^s} + \frac{1}{3^{2s}} + \cdots\right) \\
+&\qquad = \sum_{k_1 = 0}^\infty \sum_{k_2 = 0}^\infty \frac{1}{(2^{k_1} 3^{k_2})^s}.
+\end{aligned}
 $$
 
 右辺には、$1, 2, 3, 4, 6, 8, 9, 12, \dots$という「$2$と$3$の素因数だけからなる自然数」が**1つも漏れなく、しかも重複なくちょうど1回ずつ**登場する。なぜなら「すべての自然数が素数の冪の積で書けること（分解の存在）」が「漏れがないこと」を、「その表示がただ1通りであること（分解の一意性）」が「重複がないこと」を保証するからである。
@@ -335,7 +390,11 @@ $$
 > すべての実数$s > 1$に対して、**オイラー積**（Euler product）と呼ばれる次の等式が成り立つ（[`[Eul1737]`](../references/bibliography.md#bib-eul1737)）：
 >
 > $$
-> \zeta(s) = \sum_{n=1}^\infty \frac{1}{n^s} = \prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-s}} := \lim_{P \to \infty} \prod_{\substack{p \in \mathcal{P} \\ p \le P}} \frac{1}{1 - p^{-s}}.
+> \begin{aligned}
+> \zeta(s)
+> &= \sum_{n=1}^\infty \frac{1}{n^s} = \prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-s}} \\
+> &:= \lim_{P \to \infty} \prod_{\substack{p \in \mathcal{P} \\ p \le P}} \frac{1}{1 - p^{-s}}.
+> \end{aligned}
 > $$
 
 **証明.** 実数$s > 1$を固定する。まず任意の実数$P \ge 2$を固定し、$P$以下の素数を小さい順に$p_1 < p_2 < \dots < p_r$と並べる。$P$以下の素因数しか持たない自然数全体の集合を
@@ -356,7 +415,10 @@ $$
 各$j \in \{1, \dots, r\}$についての有限和$\sum_{k=0}^K p_j^{-ks}$を掛け合わせて分配法則で展開すると、
 
 $$
-\prod_{j=1}^r \left(\sum_{k=0}^K \frac{1}{p_j^{ks}}\right) = \sum_{k_1 = 0}^K \sum_{k_2 = 0}^K \cdots \sum_{k_r = 0}^K \frac{1}{\bigl(p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}\bigr)^s}
+\begin{aligned}
+\prod_{j=1}^r \left(\sum_{k=0}^K \frac{1}{p_j^{ks}}\right)
+&= \sum_{k_1 = 0}^K \sum_{k_2 = 0}^K \cdots \sum_{k_r = 0}^K \frac{1}{\bigl(p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}\bigr)^s}
+\end{aligned}
 $$
 
 となる。ここで<!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->（算術の基本定理）により、指数の組$(k_1, \dots, k_r) \in \{0, 1, \dots, K\}^r$を自然数$n = p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}$へ送る写像は、$\{0, 1, \dots, K\}^r$から$\mathcal{N}_{P, K}$への**全単射**（1対1対応）である。したがって
@@ -377,7 +439,11 @@ $$
 に収束する。一方、$\mathcal{N}_P$上の和$\sum_{n \in \mathcal{N}_P} n^{-s} := \lim_{M \to \infty} \sum_{\substack{n \in \mathcal{N}_P \\ n \le M}} n^{-s}$は、すべての部分和が収束級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$で上から抑えられる単調非減少列ゆえ収束し、その値は$\sum_{n \in \mathcal{N}_{P, K}} n^{-s}$以上である。しかも$n \in \mathcal{N}_P \setminus \mathcal{N}_{P, K}$を満たす自然数$n$は少なくとも$1$つの素数$p_j \ge 2$に対して$\nu_{p_j}(n) \ge K + 1$を満たすため、必ず$n \ge p_j^{K+1} \ge 2^{K+1}$である。よって
 
 $$
-0 \le \sum_{n \in \mathcal{N}_P} \frac{1}{n^s} - \sum_{n \in \mathcal{N}_{P, K}} \frac{1}{n^s} = \sum_{n \in \mathcal{N}_P \setminus \mathcal{N}_{P, K}} \frac{1}{n^s} \le \sum_{n = 2^{K+1}}^\infty \frac{1}{n^s} \xrightarrow{K \to \infty} 0
+\begin{aligned}
+0 \le \sum_{n \in \mathcal{N}_P} \frac{1}{n^s} - \sum_{n \in \mathcal{N}_{P, K}} \frac{1}{n^s}
+&= \sum_{n \in \mathcal{N}_P \setminus \mathcal{N}_{P, K}} \frac{1}{n^s} \\
+&\le \sum_{n = 2^{K+1}}^\infty \frac{1}{n^s} \xrightarrow{K \to \infty} 0
+\end{aligned}
 $$
 
 となる（最後の極限は$\sum_{n=1}^\infty n^{-s}$の収束による）。したがって$K \to \infty$の極限を比較すれば、任意の$P \ge 2$に対して
@@ -432,7 +498,11 @@ $$
 > 1. もし$f$が乗法的関数であるならば、
 >
 >    $$
->    \sum_{n=1}^\infty \frac{f(n)}{n^s} = \prod_{p \in \mathcal{P}} \left(1 + \frac{f(p)}{p^s} + \frac{f(p^2)}{p^{2s}} + \cdots\right) = \prod_{p \in \mathcal{P}} \left(\sum_{k=0}^\infty \frac{f(p^k)}{p^{ks}}\right)
+>    \begin{aligned}
+>    \sum_{n=1}^\infty \frac{f(n)}{n^s}
+>    &= \prod_{p \in \mathcal{P}} \left(1 + \frac{f(p)}{p^s} + \frac{f(p^2)}{p^{2s}} + \cdots\right) \\
+>    &= \prod_{p \in \mathcal{P}} \left(\sum_{k=0}^\infty \frac{f(p^k)}{p^{ks}}\right)
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ（右辺の無限積は$P \to \infty$における$\prod_{p \le P}$の極限を意味する）。
@@ -453,13 +523,20 @@ $$
 となる。また$\sum_{k=0}^\infty \lvert f(p_j^k)\rvert p_j^{-ks} \le \sum_{n=1}^\infty \lvert f(n)\rvert n^{-s} < \infty$より各素数$p_j$の級数は絶対収束（よって収束）し、さらに
 
 $$
-\left\lvert \sum_{n \in \mathcal{N}_P} \frac{f(n)}{n^s} - \sum_{n \in \mathcal{N}_{P, K}} \frac{f(n)}{n^s}\right\rvert \le \sum_{n = 2^{K+1}}^\infty \frac{\lvert f(n)\rvert}{n^s} \xrightarrow{K \to \infty} 0
+\begin{aligned}
+\left\lvert \sum_{n \in \mathcal{N}_P} \frac{f(n)}{n^s} - \sum_{n \in \mathcal{N}_{P, K}} \frac{f(n)}{n^s}\right\rvert
+&\le \sum_{n = 2^{K+1}}^\infty \frac{\lvert f(n)\rvert}{n^s} \xrightarrow{K \to \infty} 0
+\end{aligned}
 $$
 
 が成り立つため、$P$を固定して$K \to \infty$とすれば$\prod_{p \le P}\left(\sum_{k=0}^\infty \frac{f(p^k)}{p^{ks}}\right) = \sum_{n \in \mathcal{N}_P} \frac{f(n)}{n^s}$を得る。次に$\{1, \dots, \lfloor P\rfloor\} \subseteq \mathcal{N}_P$より、全体の和との差は
 
 $$
-\left\lvert \sum_{n=1}^\infty \frac{f(n)}{n^s} - \prod_{p \le P}\left(\sum_{k=0}^\infty \frac{f(p^k)}{p^{ks}}\right)\right\rvert = \left\lvert \sum_{n \in \mathbb{N} \setminus \mathcal{N}_P} \frac{f(n)}{n^s}\right\rvert \le \sum_{n > P} \frac{\lvert f(n)\rvert}{n^s} \xrightarrow{P \to \infty} 0
+\begin{aligned}
+\left\lvert \sum_{n=1}^\infty \frac{f(n)}{n^s} - \prod_{p \le P}\left(\sum_{k=0}^\infty \frac{f(p^k)}{p^{ks}}\right)\right\rvert
+&= \left\lvert \sum_{n \in \mathbb{N} \setminus \mathcal{N}_P} \frac{f(n)}{n^s}\right\rvert \\
+&\le \sum_{n > P} \frac{\lvert f(n)\rvert}{n^s} \xrightarrow{P \to \infty} 0
+\end{aligned}
 $$
 
 と抑えられるため、$P \to \infty$で(1)の等式が従う。
@@ -487,13 +564,21 @@ $$
 **(3)** <!--ref:prime-map#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-chebyshev-and-prime-error.md#thm-2-3)<!--/ref-->（メルテンスの定理）とは全く別の、オイラー積だけを使う短い証明を与えよう。背理法により$\sum_{p \in \mathcal{P}} \frac{1}{p} < \infty$と仮定する。まず$0 < u \le \frac{1}{2}$のとき、積分表示によって
 
 $$
-\log\frac{1}{1 - u} = \int_0^u \frac{dt}{1 - t} = \int_0^u \left(1 + \frac{t}{1 - t}\right)dt = u + \int_0^u \frac{t}{1 - t}\,dt \le u + \int_0^u 2t\,dt = u + u^2
+\begin{aligned}
+\log\frac{1}{1 - u}
+&= \int_0^u \frac{dt}{1 - t} = \int_0^u \left(1 + \frac{t}{1 - t}\right)dt \\
+&= u + \int_0^u \frac{t}{1 - t}\,dt \le u + \int_0^u 2t\,dt = u + u^2
+\end{aligned}
 $$
 
 が成り立つ（$0 \le t \le \frac{1}{2}$で$\frac{1}{1-t} \le 2$）。$s > 1$かつ任意の素数$p \ge 2$に対して$u = p^{-s} < \frac{1}{2}$であり、さらに仮定より$\sum_{p \in \mathcal{P}} \frac{1}{p^s} \le \sum_{p \in \mathcal{P}} \frac{1}{p} < \infty$である。したがって任意の実数$P \ge 2$について
 
 $$
-\log \left(\prod_{p \le P} \frac{1}{1 - p^{-s}}\right) = \sum_{p \le P} \log\frac{1}{1 - p^{-s}} \le \sum_{p \le P} \frac{1}{p^s} + \sum_{p \le P} \frac{1}{p^{2s}} \le \sum_{p \in \mathcal{P}} \frac{1}{p^s} + \sum_{n=2}^\infty \frac{1}{n^2}
+\begin{aligned}
+\log \left(\prod_{p \le P} \frac{1}{1 - p^{-s}}\right)
+&= \sum_{p \le P} \log\frac{1}{1 - p^{-s}} \\
+&\le \sum_{p \le P} \frac{1}{p^s} + \sum_{p \le P} \frac{1}{p^{2s}} \le \sum_{p \in \mathcal{P}} \frac{1}{p^s} + \sum_{n=2}^\infty \frac{1}{n^2}
+\end{aligned}
 $$
 
 が成り立つ。ここで<!--ref:zeta-euler#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref--> (1)より$\zeta(2) \le \frac{2}{2 - 1} = 2$なので$\sum_{n=2}^\infty \frac{1}{n^2} = \zeta(2) - 1 \le 1$である。よってすべての$P \ge 2$に対して
@@ -535,7 +620,11 @@ $$
 であり、右辺は素数だけが登場する無限積
 
 $$
-\prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-2}} = \frac{1}{1 - 2^{-2}}\cdot\frac{1}{1 - 3^{-2}}\cdot\frac{1}{1 - 5^{-2}}\cdot\frac{1}{1 - 7^{-2}}\cdots = \frac{4}{3}\cdot\frac{9}{8}\cdot\frac{25}{24}\cdot\frac{49}{48}\cdots
+\begin{aligned}
+\prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-2}}
+&= \frac{1}{1 - 2^{-2}}\cdot\frac{1}{1 - 3^{-2}}\cdot\frac{1}{1 - 5^{-2}}\cdot\frac{1}{1 - 7^{-2}}\cdots \\
+&= \frac{4}{3}\cdot\frac{9}{8}\cdot\frac{25}{24}\cdot\frac{49}{48}\cdots
+\end{aligned}
 $$
 
 である。
@@ -555,19 +644,29 @@ $$
 任意の正の整数$m \in \mathbb{N}$と実数$\theta \in \left(0, \frac{\pi}{2}\right)$をとる。**アブラーム・ド・モアブル**（Abraham de Moivre）の公式と二項定理より、
 
 $$
-\cos\bigl((2m + 1)\theta\bigr) + i\sin\bigl((2m + 1)\theta\bigr) = (\cos\theta + i\sin\theta)^{2m+1} = \sum_{r=0}^{2m+1} \binom{2m + 1}{r} (\cos\theta)^{2m+1-r} (i\sin\theta)^r
+\begin{aligned}
+\cos\bigl((2m + 1)\theta\bigr) + i\sin\bigl((2m + 1)\theta\bigr)
+&= (\cos\theta + i\sin\theta)^{2m+1} \\
+&= \sum_{r=0}^{2m+1} \binom{2m + 1}{r} (\cos\theta)^{2m+1-r} (i\sin\theta)^r
+\end{aligned}
 $$
 
 が成り立つ。ここで$r$が偶数の項は実数、$r = 2j + 1\ (0 \le j \le m)$の項は$i^{2j+1} = (-1)^j i$となって純虚数になるから、両辺の虚部を比較すると
 
 $$
-\sin\bigl((2m + 1)\theta\bigr) = \sum_{j=0}^m (-1)^j \binom{2m + 1}{2j + 1} (\cos\theta)^{2(m-j)} (\sin\theta)^{2j+1}
+\begin{aligned}
+\sin\bigl((2m + 1)\theta\bigr)
+&= \sum_{j=0}^m (-1)^j \binom{2m + 1}{2j + 1} (\cos\theta)^{2(m-j)} (\sin\theta)^{2j+1}
+\end{aligned}
 $$
 
 が得られる。$\theta \in (0, \frac{\pi}{2})$では$\sin\theta > 0$であるため、右辺から$(\sin\theta)^{2m+1}$を括り出すことができ、$\cot\theta = \frac{\cos\theta}{\sin\theta}$を用いれば
 
 $$
-\frac{\sin\bigl((2m + 1)\theta\bigr)}{(\sin\theta)^{2m+1}} = \sum_{j=0}^m (-1)^j \binom{2m + 1}{2j + 1} (\cot^2\theta)^{m-j}
+\begin{aligned}
+\frac{\sin\bigl((2m + 1)\theta\bigr)}{(\sin\theta)^{2m+1}}
+&= \sum_{j=0}^m (-1)^j \binom{2m + 1}{2j + 1} (\cot^2\theta)^{m-j}
+\end{aligned}
 $$
 
 となる。そこで$m$次多項式$P_m(X)$を
@@ -620,13 +719,20 @@ $$
 が成り立つ。逆数をとって2乗すると$\cot^2\theta < \frac{1}{\theta^2} < \frac{1}{\sin^2\theta}$が得られる。これを$\theta = \theta_k = \frac{k\pi}{2m + 1}\ (k = 1, \dots, m)$に適用して和をとれば、
 
 $$
-\sum_{k=1}^m \cot^2\left(\frac{k\pi}{2m + 1}\right) < \frac{(2m + 1)^2}{\pi^2} \sum_{k=1}^m \frac{1}{k^2} < \sum_{k=1}^m \frac{1}{\sin^2\left(\frac{k\pi}{2m + 1}\right)}
+\begin{aligned}
+\sum_{k=1}^m \cot^2\left(\frac{k\pi}{2m + 1}\right)
+&< \frac{(2m + 1)^2}{\pi^2} \sum_{k=1}^m \frac{1}{k^2} \\
+&< \sum_{k=1}^m \frac{1}{\sin^2\left(\frac{k\pi}{2m + 1}\right)}
+\end{aligned}
 $$
 
 となる。ステップ1で求めた2つの厳密値を代入し、両辺に$\frac{\pi^2}{(2m+1)^2}$を掛けると、すべての$m \in \mathbb{N}$に対して
 
 $$
-\frac{\pi^2}{6}\cdot\frac{2m(2m - 1)}{(2m + 1)^2} < \sum_{k=1}^m \frac{1}{k^2} < \frac{\pi^2}{6}\cdot\frac{2m(2m + 2)}{(2m + 1)^2}
+\begin{aligned}
+\frac{\pi^2}{6}\cdot\frac{2m(2m - 1)}{(2m + 1)^2}
+&< \sum_{k=1}^m \frac{1}{k^2} < \frac{\pi^2}{6}\cdot\frac{2m(2m + 2)}{(2m + 1)^2}
+\end{aligned}
 $$
 
 が成り立つ。$m \to \infty$のとき$\frac{2m(2m-1)}{(2m+1)^2} \to 1$かつ$\frac{2m(2m+2)}{(2m+1)^2} \to 1$であるから、はさみうちの原理によって

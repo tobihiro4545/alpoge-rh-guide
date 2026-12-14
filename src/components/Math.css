@@ -20,6 +20,17 @@
   white-space: normal;
 }
 
+/* 短いインライン数式は行末での不自然な分断を防ぎ、枠を超える場合のみ改行を許可 */
+.math-inline-wrap.is-nowrap:not(.is-force-wrap) .katex,
+.math-inline-wrap.is-nowrap:not(.is-force-wrap) .katex-html {
+  white-space: nowrap;
+}
+
+.math-inline-wrap.is-force-wrap .katex,
+.math-inline-wrap.is-force-wrap .katex-html {
+  white-space: normal;
+}
+
 /* KaTeX の .base は最小の原子単位として内部での分断を防ぎつつ、.base 間の折返しを許可 */
 .math-inline-wrap .katex .base,
 .math-display-scroll .katex .base {
@@ -50,7 +61,7 @@
   padding-block: 0.12em;
 }
 
-/* ディスプレイ数式：.base 単位の折返しを優先し、横スクロールや切り捨てを発生させない */
+/* ディスプレイ数式：100%サイズを保ったまま、論理セグメント単位で自然に折返す */
 .math-display-scroll {
   min-width: 0;
   max-width: 100%;

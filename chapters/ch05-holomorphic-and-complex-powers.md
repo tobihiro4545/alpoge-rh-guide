@@ -25,7 +25,10 @@
 > 1. 中心$z_0 \in \mathbb{C}$、半径$r > 0$の**開円板**（open disk）および**閉円板**（closed disk）をそれぞれ
 >
 >    $$
->    D(z_0, r) := \{z \in \mathbb{C} : \lvert z - z_0\rvert < r\}, \qquad \overline{D(z_0, r)} := \{z \in \mathbb{C} : \lvert z - z_0\rvert \le r\}
+>    \begin{aligned}
+>    D(z_0, r) &:= \{z \in \mathbb{C} : \lvert z - z_0\rvert < r\}, \\
+>    \overline{D(z_0, r)} &:= \{z \in \mathbb{C} : \lvert z - z_0\rvert \le r\}
+>    \end{aligned}
 >    $$
 >
 >    と定める。
@@ -87,14 +90,21 @@ $z_0, w$は円板$D(z_0, r)$に属するので、$t \in [0, 1]$に対し$\lvert 
 
 定義から直ちに分かる基本性質を確認しておこう。$f$が$z_0$で複素微分可能であることは、ある複素数$c = f'(z_0) \in \mathbb{C}$と$\lim_{h \to 0}\eta(h) = 0$を満たす関数$\eta$が存在して、$z_0$の十分小さな近傍で
 $$
-f(z_0 + h) = f(z_0) + c h + \eta(h) h \qquad \bigl(\text{すなわち } f(z_0 + h) = f(z_0) + c h + o(\lvert h\rvert)\bigr)
+\begin{aligned}
+f(z_0 + h) &= f(z_0) + c h + \eta(h) h \\
+&\qquad \bigl(\text{すなわち } f(z_0 + h) = f(z_0) + c h + o(\lvert h\rvert)\bigr)
+\end{aligned}
 $$
 が成り立つことと同値である。この式で$h \to 0$とすれば$f(z_0 + h) \to f(z_0)$となるから、**複素微分可能な関数は必ず連続である**。さらに実微分と全く同じ代数計算により、次の微分法則が成り立つ（詳細確認は読者に委ねられる程度に標準的だが、合成関数だけは$\eta$の扱いに小さな注意がいるので簡潔に確かめておこう）：
 
 - **線形性・積・商の微分法則**：$f, g$が$z_0$で複素微分可能ならば、$\alpha f + \beta g\ (\alpha, \beta \in \mathbb{C})$および$fg$も$z_0$で複素微分可能であり、$(\alpha f + \beta g)'(z_0) = \alpha f'(z_0) + \beta g'(z_0)$、$(fg)'(z_0) = f'(z_0)g(z_0) + f(z_0)g'(z_0)$が成り立つ。さらに$g(z_0) \ne 0$ならば$f/g$も$z_0$の近傍で定義されて$z_0$で複素微分可能であり、$(f/g)'(z_0) = \frac{f'(z_0)g(z_0) - f(z_0)g'(z_0)}{g(z_0)^2}$を満たす。とくにすべての多項式は整関数、すべての有理関数は分母の零点を除いた開集合上で正則である。
 - **合成関数の微分法則（連鎖律）**：$f\colon \Omega \to \mathbb{C}$が$z_0 \in \Omega$で複素微分可能、$g\colon U \to \mathbb{C}$が$f(\Omega) \subset U$を満たし$w_0 = f(z_0)$で複素微分可能ならば、合成関数$g \circ f$は$z_0$で複素微分可能で$(g \circ f)'(z_0) = g'\bigl(f(z_0)\bigr)f'(z_0)$を満たす。実際、$k(h) := f(z_0 + h) - f(z_0)$とおくと$\lim_{h\to 0}k(h) = 0$であり、$g(w_0 + k) - g(w_0) = \bigl(g'(w_0) + \eta_g(k)\bigr)k$（$\eta_g(0) := 0$と定めれば$\lim_{k\to 0}\eta_g(k) = 0$）が$k = 0$の場合も含めて成立するため、$h \ne 0$に対して
   $$
-  \frac{g(f(z_0 + h)) - g(f(z_0))}{h} = \bigl(g'(w_0) + \eta_g(k(h))\bigr)\frac{f(z_0 + h) - f(z_0)}{h} \xrightarrow{h \to 0} g'(w_0)f'(z_0)
+  \begin{aligned}
+  \frac{g(f(z_0 + h)) - g(f(z_0))}{h}
+  &= \bigl(g'(w_0) + \eta_g(k(h))\bigr)\frac{f(z_0 + h) - f(z_0)}{h} \\
+  &\xrightarrow{h \to 0} g'(w_0)f'(z_0)
+  \end{aligned}
   $$
   となる（$k(h) = 0$となり得る点でも$0/h$の議論を割らずに回避できる）。
 
@@ -129,13 +139,20 @@ $$
 > 1. **複素微分可能性の必要十分条件**：$f$が$z_0$で複素微分可能であるための必要十分条件は、実2変数関数$u, v$がともに$(x_0, y_0)$で$\mathbb{R}^2$の意味で**全微分可能**（totally differentiable）であり、かつ**コーシー＝リーマンの方程式**（Cauchy–Riemann equations）
 >
 >    $$
->    \frac{\partial u}{\partial x}(x_0, y_0) = \frac{\partial v}{\partial y}(x_0, y_0), \qquad \frac{\partial u}{\partial y}(x_0, y_0) = -\frac{\partial v}{\partial x}(x_0, y_0)
+>    \begin{aligned}
+>    \frac{\partial u}{\partial x}(x_0, y_0) &= \frac{\partial v}{\partial y}(x_0, y_0), \\
+>    \frac{\partial u}{\partial y}(x_0, y_0) &= -\frac{\partial v}{\partial x}(x_0, y_0)
+>    \end{aligned}
 >    $$
 >
 >    を満たすことである。このとき微分係数は
 >
 >    $$
->    f'(z_0) = \frac{\partial u}{\partial x}(x_0, y_0) + i\frac{\partial v}{\partial x}(x_0, y_0) = \frac{\partial v}{\partial y}(x_0, y_0) - i\frac{\partial u}{\partial y}(x_0, y_0)
+>    \begin{aligned}
+>    f'(z_0)
+>    &= \frac{\partial u}{\partial x}(x_0, y_0) + i\frac{\partial v}{\partial x}(x_0, y_0) \\
+>    &= \frac{\partial v}{\partial y}(x_0, y_0) - i\frac{\partial u}{\partial y}(x_0, y_0)
+>    \end{aligned}
 >    $$
 >
 >    で与えられる。
@@ -154,8 +171,10 @@ $$
 である。複素微分可能性の定義より、$z_0 + h \in \Omega$に対して$f(z_0 + h) - f(z_0) - f'(z_0)h = o(\lvert h\rvert)\ (h \to 0)$が成り立つ。これの実部と虚部を取り出すと、$\lvert h\rvert = \sqrt{(\Delta x)^2 + (\Delta y)^2}$に対して
 $$
 \begin{aligned}
-u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) - (a\Delta x - b\Delta y) &= o\bigl(\sqrt{(\Delta x)^2 + (\Delta y)^2}\bigr), \\
-v(x_0 + \Delta x, y_0 + \Delta y) - v(x_0, y_0) - (b\Delta x + a\Delta y) &= o\bigl(\sqrt{(\Delta x)^2 + (\Delta y)^2}\bigr)
+u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) - (a\Delta x - b\Delta y)
+&= o\bigl(\sqrt{(\Delta x)^2 + (\Delta y)^2}\bigr), \\
+v(x_0 + \Delta x, y_0 + \Delta y) - v(x_0, y_0) - (b\Delta x + a\Delta y)
+&= o\bigl(\sqrt{(\Delta x)^2 + (\Delta y)^2}\bigr)
 \end{aligned}
 $$
 が得られる。これはまさに$u, v$が$(x_0, y_0)$で全微分可能であり、偏微分係数が$\frac{\partial u}{\partial x}(x_0, y_0) = a$, $\frac{\partial u}{\partial y}(x_0, y_0) = -b$, $\frac{\partial v}{\partial x}(x_0, y_0) = b$, $\frac{\partial v}{\partial y}(x_0, y_0) = a$であることを示している。したがって$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$、$\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$、および$f'(z_0) = a + ib = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x}$が成り立つ。
@@ -169,7 +188,11 @@ v(x_0 + \Delta x, y_0 + \Delta y) - v(x_0, y_0) &= b\Delta x + a\Delta y + o\big
 $$
 が成り立つ。第2式に$i$を掛けて第1式に加えると、
 $$
-f(z_0 + h) - f(z_0) = (a + ib)(\Delta x + i\Delta y) + o(\lvert h\rvert) = (a + ib)h + o(\lvert h\rvert) \qquad (h \to 0)
+\begin{aligned}
+f(z_0 + h) - f(z_0)
+&= (a + ib)(\Delta x + i\Delta y) + o(\lvert h\rvert) \\
+&= (a + ib)h + o(\lvert h\rvert) \qquad (h \to 0)
+\end{aligned}
 $$
 となるから、$h \ne 0$で割って$h \to 0$とすれば$f'(z_0) = a + ib$が存在する。
 
@@ -177,13 +200,17 @@ $$
 $$
 \begin{aligned}
 u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0)
-&= \bigl(u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0 + \Delta y)\bigr) + \bigl(u(x_0, y_0 + \Delta y) - u(x_0, y_0)\bigr) \\
+&= \bigl(u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0 + \Delta y)\bigr) \\
+&\qquad + \bigl(u(x_0, y_0 + \Delta y) - u(x_0, y_0)\bigr) \\
 &= \frac{\partial u}{\partial x}(\xi, y_0 + \Delta y)\Delta x + \frac{\partial u}{\partial y}(x_0, \eta)\Delta y
 \end{aligned}
 $$
 が成り立つ。ここで$a := \frac{\partial u}{\partial x}(x_0, y_0)$、$c := \frac{\partial u}{\partial y}(x_0, y_0)$とおき、$\lvert \Delta x\rvert \le \lvert h\rvert$、$\lvert \Delta y\rvert \le \lvert h\rvert$を用いると、
 $$
-\left\lvert u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) - (a\Delta x + c\Delta y)\right\rvert \le \left(\left\lvert \frac{\partial u}{\partial x}(\xi, y_0 + \Delta y) - a\right\rvert + \left\lvert \frac{\partial u}{\partial y}(x_0, \eta) - c\right\rvert\right)\lvert h\rvert
+\begin{aligned}
+&\left\lvert u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) - (a\Delta x + c\Delta y)\right\rvert \\
+&\qquad \le \left(\left\lvert \frac{\partial u}{\partial x}(\xi, y_0 + \Delta y) - a\right\rvert + \left\lvert \frac{\partial u}{\partial y}(x_0, \eta) - c\right\rvert\right)\lvert h\rvert
+\end{aligned}
 $$
 となる。偏導関数の$(x_0, y_0)$での連続性により括弧内は$h \to 0$で$0$へ収束するから、$u$は$(x_0, y_0)$で全微分可能である。$v$も全く同様に全微分可能となり、(1)より$f$は$z_0$で複素微分可能である。$\blacksquare$
 
@@ -280,7 +307,11 @@ $$
 
 **(1)** 任意の$n \ge 2$について$n^{1/n} = 1 + \delta_n\ (\delta_n > 0)$とおくと、二項定理より$n = (1 + \delta_n)^n \ge \binom{n}{2}\delta_n^2 = \frac{n(n-1)}{2}\delta_n^2$、ゆえに$0 < \delta_n \le \sqrt{\frac{2}{n-1}} \xrightarrow{n \to \infty} 0$である。したがって$\lim_{n \to \infty} n^{1/n} = 1$が成り立つ。$g(z) = \sum_{m=0}^\infty (m+1)c_{m+1}z^m$の収束半径を決める上極限を計算すると、$(m+1)^{1/m} = \bigl((m+1)^{1/(m+1)}\bigr)^{(m+1)/m} \to 1$と$\lvert z\rvert^{1/m}$の計算と同様に
 $$
-\limsup_{n \to \infty} \lvert n c_n\rvert^{1/(n-1)} = \limsup_{n \to \infty} \bigl(n^{1/n}\lvert c_n\rvert^{1/n}\bigr)^{\frac{n}{n-1}} = \limsup_{n \to \infty} \lvert c_n\rvert^{1/n}
+\begin{aligned}
+\limsup_{n \to \infty} \lvert n c_n\rvert^{1/(n-1)}
+&= \limsup_{n \to \infty} \bigl(n^{1/n}\lvert c_n\rvert^{1/n}\bigr)^{\frac{n}{n-1}} \\
+&= \limsup_{n \to \infty} \lvert c_n\rvert^{1/n}
+\end{aligned}
 $$
 となるから、$g(z)$の収束半径も$R$である<!--mn:mn-5-5-->。
 
@@ -292,7 +323,12 @@ $$
 
 **(2)** 任意の点$a \in D(0, R)$を固定し、$\lvert a\rvert < r < R$となる半径$r$を選ぶ。$b \in D(0, r) \setminus \{a\}$をとると、$n \ge 2$に対して次の代数恒等式が成り立つ：
 $$
-\frac{b^n - a^n}{b - a} - n a^{n-1} = \sum_{j=0}^{n-1} b^j a^{n-1-j} - \sum_{j=0}^{n-1} a^{n-1} = \sum_{j=1}^{n-1} a^{n-1-j}(b^j - a^j) = (b - a)\sum_{j=1}^{n-1} a^{n-1-j}\sum_{l=0}^{j-1} b^l a^{j-1-l}.
+\begin{aligned}
+\frac{b^n - a^n}{b - a} - n a^{n-1}
+&= \sum_{j=0}^{n-1} b^j a^{n-1-j} - \sum_{j=0}^{n-1} a^{n-1} \\
+&= \sum_{j=1}^{n-1} a^{n-1-j}(b^j - a^j) \\
+&= (b - a)\sum_{j=1}^{n-1} a^{n-1-j}\sum_{l=0}^{j-1} b^l a^{j-1-l}.
+\end{aligned}
 $$
 ここで$\lvert a\rvert \le r$かつ$\lvert b\rvert \le r$であるから、内側の和の各項は$\lvert a^{n-1-j} b^l a^{j-1-l}\rvert \le r^{n-2}$で抑えられ、項の総数は$\sum_{j=1}^{n-1} j = \frac{n(n-1)}{2}$である。よって
 $$
@@ -300,7 +336,11 @@ $$
 $$
 が成り立つ（$n = 0, 1$では左辺は$0$である）。したがって
 $$
-\left\lvert \frac{f(b) - f(a)}{b - a} - g(a)\right\rvert = \left\lvert \sum_{n=2}^\infty c_n\left(\frac{b^n - a^n}{b - a} - n a^{n-1}\right)\right\rvert \le \lvert b - a\rvert \sum_{n=2}^\infty \frac{n(n-1)}{2}\lvert c_n\rvert r^{n-2}
+\begin{aligned}
+\left\lvert \frac{f(b) - f(a)}{b - a} - g(a)\right\rvert
+&= \left\lvert \sum_{n=2}^\infty c_n\left(\frac{b^n - a^n}{b - a} - n a^{n-1}\right)\right\rvert \\
+&\le \lvert b - a\rvert \sum_{n=2}^\infty \frac{n(n-1)}{2}\lvert c_n\rvert r^{n-2}
+\end{aligned}
 $$
 を得る。(1)を2回適用すれば$\sum_{n=2}^\infty n(n-1)c_n z^{n-2}$の収束半径も$R > r$であるから、右辺の級数$S := \sum_{n=2}^\infty \frac{n(n-1)}{2}\lvert c_n\rvert r^{n-2}$は有限値に収束する。ゆえに$b \to a$のとき右辺は$S\lvert b - a\rvert \to 0$となり、$f'(a) = g(a)$が証明された。
 
@@ -317,14 +357,21 @@ $$
 > すべての複素数$z \in \mathbb{C}$に対して収束半径が$+\infty$であるべき級数として、**複素指数関数**（complex exponential function）、**複素余弦関数**（complex cosine）、**複素正弦関数**（complex sine）をそれぞれ次のように定める：
 >
 > $$
-> \exp(z) := \sum_{n=0}^\infty \frac{z^n}{n!}, \qquad \cos z := \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}z^{2n}, \qquad \sin z := \sum_{n=0}^\infty \frac{(-1)^n}{(2n + 1)!}z^{2n+1}.
+> \begin{aligned}
+> \exp(z) &:= \sum_{n=0}^\infty \frac{z^n}{n!}, \\
+> \cos z &:= \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}z^{2n}, \\
+> \sin z &:= \sum_{n=0}^\infty \frac{(-1)^n}{(2n + 1)!}z^{2n+1}.
+> \end{aligned}
 > $$
 >
 > （$e^z := \exp(z)$とも書く。実数$x \in \mathbb{R}$に対しては微積分学で学んだ通常の実関数$e^x, \cos x, \sin x$のテイラー展開に一致する。）
 
 これらのべき級数が実際に収束半径$+\infty$を持つことは、次のように初等的に確かめられる。任意の自然数$K \in \mathbb{N}$と$n \ge K$に対して$n! \ge K!\,K^{n-K} \ge K^{n-K}$ゆえ$\left(\frac{1}{n!}\right)^{1/n} \le K^{K/n - 1} \xrightarrow{n \to \infty} \frac{1}{K}$が成り立つ。したがって$\limsup_{n\to\infty}\left(\frac{1}{n!}\right)^{1/n} \le \frac{1}{K}$であり、$K \to \infty$とすれば上極限が$0$となり、<!--ref:complex-powers#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref-->より収束半径$R = +\infty$を得る（$\cos z, \sin z$も各係数の絶対値が$\frac{1}{n!}$以下なので同様である）。よって<!--ref:complex-powers#thm-5-3|定理 {n}.3-->[定理 5.3](#thm-5-3)<!--/ref-->により$\exp(z), \cos z, \sin z$はいずれも**整関数**であり、項別微分によって
 $$
-\frac{d}{dz}\exp(z) = \exp(z), \qquad \frac{d}{dz}\cos z = -\sin z, \qquad \frac{d}{dz}\sin z = \cos z
+\begin{aligned}
+\frac{d}{dz}\exp(z) &= \exp(z), \\
+\frac{d}{dz}\cos z &= -\sin z, \qquad \frac{d}{dz}\sin z = \cos z
+\end{aligned}
 $$
 を満たす。ここから<!--ref:complex-powers#prop-5-1|命題 {n}.1-->[命題 5.1](#prop-5-1)<!--/ref-->を使うと、複素指数関数の最も重要な性質である加法定理と無零点性が驚くほど鮮やかに証明できる。
 
@@ -349,7 +396,11 @@ $$
 
 **(2)** $\exp(iz)$のべき級数は$\mathbb{C}$全域で絶対収束するので、偶数番目の項と奇数番目の項に分けることができる。$i^{2n} = (-1)^n$、$i^{2n+1} = i(-1)^n$であるから、
 $$
-\exp(iz) = \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}z^{2n} + i\sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!}z^{2n+1} = \cos z + i\sin z
+\begin{aligned}
+\exp(iz)
+&= \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}z^{2n} + i\sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!}z^{2n+1} \\
+&= \cos z + i\sin z
+\end{aligned}
 $$
 がすべての$z \in \mathbb{C}$で成り立つ。$z$を$-z$に置き換えて$\cos(-z) = \cos z$、$\sin(-z) = -\sin z$を用いれば$\exp(-iz) = \cos z - i\sin z$となり、辺々を足し引きして$\cos z = \frac{e^{iz} + e^{-iz}}{2}$、$\sin z = \frac{e^{iz} - e^{-iz}}{2i}$を得る。また$z = x + iy\ (x, y \in \mathbb{R})$では(1)より$e^{x+iy} = e^x e^{iy} = e^x(\cos y + i\sin y)$であり、$e^x > 0$と$\cos^2 y + \sin^2 y = 1$から$\lvert e^{x+iy}\rvert = e^x$である。
 
@@ -405,7 +456,11 @@ $$
 
 **証明.** **(2)** 先に一般性質(2)を示す。$g$は$U$上で連続かつ$\exp(g(z)) = z$を満たす。任意の$z_0 \in U$を固定し、$z \in U \setminus \{z_0\}$をとって$k := g(z) - g(z_0)$とおくと、$g$の連続性より$z \to z_0$で$k \to 0$である。またもし$k = 0$なら$\exp(g(z)) = \exp(g(z_0))$より$z = z_0$となって反するため、$z \ne z_0$では常に$k \ne 0$である。さらに
 $$
-\frac{z - z_0}{g(z) - g(z_0)} = \frac{\exp\bigl(g(z_0) + k\bigr) - \exp\bigl(g(z_0)\bigr)}{k} \xrightarrow{z \to z_0} \exp'\bigl(g(z_0)\bigr) = \exp\bigl(g(z_0)\bigr) = z_0 \ne 0
+\begin{aligned}
+\frac{z - z_0}{g(z) - g(z_0)}
+&= \frac{\exp\bigl(g(z_0) + k\bigr) - \exp\bigl(g(z_0)\bigr)}{k} \\
+&\xrightarrow{z \to z_0} \exp'\bigl(g(z_0)\bigr) = \exp\bigl(g(z_0)\bigr) = z_0 \ne 0
+\end{aligned}
 $$
 が成り立つ（$\exp$の微分可能性と$k \to 0$の合成）。両辺の逆数をとれば$\lim_{z \to z_0}\frac{g(z) - g(z_0)}{z - z_0} = \frac{1}{z_0}$が存在する。よって$g$は$U$上で正則で$g'(z) = \frac{1}{z}$である。
 
@@ -455,13 +510,27 @@ $$
 **(2)** <!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](#prop-5-2)<!--/ref--> (1)より、
 $$
 \begin{aligned}
-a^{s_1 + s_2} &= \exp\bigl((s_1 + s_2)\log a\bigr) = \exp(s_1\log a + s_2\log a) = \exp(s_1\log a)\exp(s_2\log a) = a^{s_1}a^{s_2}, \\
-(ab)^s &= \exp\bigl(s\log(ab)\bigr) = \exp(s\log a + s\log b) = \exp(s\log a)\exp(s\log b) = a^s b^s
+a^{s_1 + s_2}
+&= \exp\bigl((s_1 + s_2)\log a\bigr) = \exp(s_1\log a + s_2\log a) \\
+&= \exp(s_1\log a)\exp(s_2\log a) = a^{s_1}a^{s_2}, \\
+(ab)^s
+&= \exp\bigl(s\log(ab)\bigr) = \exp(s\log a + s\log b) \\
+&= \exp(s\log a)\exp(s\log b) = a^s b^s
 \end{aligned}
 $$
 が成り立つ。$s_1 = s,\ s_2 = -s$とおけば$a^{-s} = \frac{1}{a^s}$である。さらに$r \in \mathbb{R}$なら$a^r = \exp(r\log a) > 0$ゆえ実対数$\log(a^r) = r\log a$がそのまま使え、$(a^r)^s = \exp(s\log(a^r)) = \exp(rs\log a) = a^{rs}$となる（一般の複素底$z_1, z_2$に対する主値では、$\operatorname{Log}(z_1 z_2) - \operatorname{Log} z_1 - \operatorname{Log} z_2$が$\pm 2\pi i$だけずれ得るため$(z_1 z_2)^s = z_1^s z_2^s$が破れることがある。具体例は<!--ex:complex-powers#exr-5-2|問題 {n}.2-->[問題 5.2](../exercises/ex05.md#exr-5-2)<!--/ex-->で調べる）。
 
-**(3)** $s = \sigma + it$に対して$a^s = \exp(\sigma\log a + it\log a) = e^{\sigma\log a}e^{it\log a} = a^\sigma\bigl(\cos(t\log a) + i\sin(t\log a)\bigr)$であり、<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](#prop-5-2)<!--/ref--> (2)より$\lvert a^s\rvert = e^{\sigma\log a} = a^\sigma$を得る。$a = n$、$s$を$-s = -\sigma - it$に置き換えれば$n^{-s} = n^{-\sigma}e^{-it\log n}$および$\lvert n^{-s}\rvert = n^{-\sigma}$が得られる。$\blacksquare$
+**(3)** $s = \sigma + it$に対して
+
+$$
+\begin{aligned}
+a^s
+&= \exp(\sigma\log a + it\log a) = e^{\sigma\log a}e^{it\log a} \\
+&= a^\sigma\bigl(\cos(t\log a) + i\sin(t\log a)\bigr)
+\end{aligned}
+$$
+
+であり、<!--ref:complex-powers#prop-5-2|命題 {n}.2-->[命題 5.2](#prop-5-2)<!--/ref--> (2)より$\lvert a^s\rvert = e^{\sigma\log a} = a^\sigma$を得る。$a = n$、$s$を$-s = -\sigma - it$に置き換えれば$n^{-s} = n^{-\sigma}e^{-it\log n}$および$\lvert n^{-s}\rvert = n^{-\sigma}$が得られる。$\blacksquare$
 
 ここで立ち止まって、この式$n^{-s} = n^{-\sigma}e^{-it\log n}$の美しさを味わっておこう。実部$\sigma$は$n^{-\sigma}$という「ベクトルの長さ（減衰の強さ）」だけを決め、虚部$t$は$e^{-it\log n}$という「長さ$1$の回転角（対数軸上の波の位相）」だけを決める。$n = 1, 2, 3, \dots$と足し合わせる操作は、複素平面上で長さが縮みながらくるくると向きを変える矢印を次々に繋いでいく作業にほかならない。
 

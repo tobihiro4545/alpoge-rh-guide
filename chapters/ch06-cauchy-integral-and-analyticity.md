@@ -27,7 +27,11 @@ $$
 $$
 念のため1行で確かめておこう。$I := \int_a^b \phi(t)\,dt$とおくとき、$I = 0$なら自明であり、$I \ne 0$なら偏角を揃える単位複素数$\alpha := \frac{\overline{I}}{\lvert I\rvert}$（$\lvert \alpha\rvert = 1$かつ$\alpha I = \lvert I\rvert \in \mathbb{R}$）を掛けて実部をとると、
 $$
-\left\lvert \int_a^b \phi(t)\,dt\right\rvert = \alpha \int_a^b \phi(t)\,dt = \operatorname{Re}\int_a^b \alpha\phi(t)\,dt = \int_a^b \operatorname{Re}\bigl(\alpha\phi(t)\bigr)\,dt \le \int_a^b \lvert \alpha\phi(t)\rvert\,dt = \int_a^b \lvert \phi(t)\rvert\,dt
+\begin{aligned}
+\left\lvert \int_a^b \phi(t)\,dt\right\rvert
+&= \alpha \int_a^b \phi(t)\,dt = \operatorname{Re}\int_a^b \alpha\phi(t)\,dt \\
+&= \int_a^b \operatorname{Re}\bigl(\alpha\phi(t)\bigr)\,dt \le \int_a^b \lvert \alpha\phi(t)\rvert\,dt = \int_a^b \lvert \phi(t)\rvert\,dt
+\end{aligned}
 $$
 となる。この「偏角を回転させて実部へ落とす」技巧は複素解析で頻繁に使うので覚えておくとよい。
 
@@ -43,7 +47,11 @@ $$
 > 2. 曲線$\gamma\colon [a, b] \to \mathbb{C}$の像（集合$\gamma([a, b])$）を含む集合上で定義された連続関数$f$に対して、$\gamma$に沿う$f$の**複素線積分**（complex line integral）を
 >
 >    $$
->    \int_\gamma f(z)\,dz := \int_a^b f\bigl(\gamma(t)\bigr)\gamma'(t)\,dt = \sum_{j=1}^m \int_{t_{j-1}}^{t_j} f\bigl(\gamma(t)\bigr)\gamma'(t)\,dt
+>    \begin{aligned}
+>    \int_\gamma f(z)\,dz
+>    &:= \int_a^b f\bigl(\gamma(t)\bigr)\gamma'(t)\,dt \\
+>    &= \sum_{j=1}^m \int_{t_{j-1}}^{t_j} f\bigl(\gamma(t)\bigr)\gamma'(t)\,dt
+>    \end{aligned}
 >    $$
 >
 >    と定義する。
@@ -93,7 +101,12 @@ $$
 
 **(4)** 上で証明した複素積分の三角不等式を各小区間$[t_{j-1}, t_j]$に適用すると、
 $$
-\left\lvert \int_\gamma f(z)\,dz\right\rvert \le \sum_{j=1}^m \left\lvert \int_{t_{j-1}}^{t_j} f(\gamma(t))\gamma'(t)\,dt\right\rvert \le \sum_{j=1}^m \int_{t_{j-1}}^{t_j} \lvert f(\gamma(t))\rvert\lvert \gamma'(t)\rvert\,dt \le M\sum_{j=1}^m \int_{t_{j-1}}^{t_j} \lvert \gamma'(t)\rvert\,dt = M L(\gamma)
+\begin{aligned}
+\left\lvert \int_\gamma f(z)\,dz\right\rvert
+&\le \sum_{j=1}^m \left\lvert \int_{t_{j-1}}^{t_j} f(\gamma(t))\gamma'(t)\,dt\right\rvert \\
+&\le \sum_{j=1}^m \int_{t_{j-1}}^{t_j} \lvert f(\gamma(t))\rvert\lvert \gamma'(t)\rvert\,dt \\
+&\le M\sum_{j=1}^m \int_{t_{j-1}}^{t_j} \lvert \gamma'(t)\rvert\,dt = M L(\gamma)
+\end{aligned}
 $$
 を得る。また$\varepsilon_n := \sup_{z \in \gamma([a, b])}\lvert f_n(z) - f(z)\rvert \to 0$ならば$\left\lvert \int_\gamma f_n\,dz - \int_\gamma f\,dz\right\rvert \le \varepsilon_n L(\gamma) \to 0$となる。$\blacksquare$
 
@@ -118,7 +131,10 @@ I_0 = \sum_{j=1}^4 \int_{\partial\Delta_0^{(j)}} f(z)\,dz
 $$
 が成り立つ。よって三角不等式から、4つの小三角形の中に少なくとも1つ、$\left\lvert \int_{\partial\Delta_0^{(j)}} f(z)\,dz\right\rvert \ge \frac{\lvert I_0\rvert}{4}$を満たすものが存在する。これを$\Delta_1$と名づける。この操作を帰納的に繰り返すと、減少列$\Delta_0 \supset \Delta_1 \supset \Delta_2 \supset \cdots$であって、各$n \ge 0$に対し
 $$
-L(\partial\Delta_n) = \frac{L_0}{2^n}, \qquad \operatorname{diam}(\Delta_n) = \frac{\operatorname{diam}(\Delta_0)}{2^n}, \qquad \left\lvert \int_{\partial\Delta_n} f(z)\,dz\right\rvert \ge \frac{\lvert I_0\rvert}{4^n}
+\begin{aligned}
+L(\partial\Delta_n) &= \frac{L_0}{2^n}, \qquad \operatorname{diam}(\Delta_n) = \frac{\operatorname{diam}(\Delta_0)}{2^n}, \\
+\left\lvert \int_{\partial\Delta_n} f(z)\,dz\right\rvert &\ge \frac{\lvert I_0\rvert}{4^n}
+\end{aligned}
 $$
 を満たすものが得られる（$\operatorname{diam}(\Delta_n) := \sup_{z, w \in \Delta_n}\lvert z - w\rvert$は最大辺の長さである）。
 
@@ -132,7 +148,11 @@ $$
 
 ここで定数関数$1$と1次関数$z$の原始関数はそれぞれ$z$と$\frac{z^2}{2}$であるため、<!--ref:cauchy-integral#lem-6-1|補題 {n}.1-->[補題 6.1](#lem-6-1)<!--/ref--> (2)より$\int_{\partial\Delta_n} f(z_*)\,dz = 0$および$\int_{\partial\Delta_n} f'(z_*)(z - z_*)\,dz = 0$である。したがって誤差項のみが残り、<!--ref:cauchy-integral#lem-6-1|補題 {n}.1-->[補題 6.1](#lem-6-1)<!--/ref--> (4)のML評価から
 $$
-\frac{\lvert I_0\rvert}{4^n} \le \left\lvert \int_{\partial\Delta_n} f(z)\,dz\right\rvert = \left\lvert \int_{\partial\Delta_n} \eta(z)(z - z_*)\,dz\right\rvert \le \varepsilon \cdot \operatorname{diam}(\Delta_n) \cdot L(\partial\Delta_n) = \varepsilon \cdot \frac{\operatorname{diam}(\Delta_0) L_0}{4^n}
+\begin{aligned}
+\frac{\lvert I_0\rvert}{4^n}
+&\le \left\lvert \int_{\partial\Delta_n} f(z)\,dz\right\rvert = \left\lvert \int_{\partial\Delta_n} \eta(z)(z - z_*)\,dz\right\rvert \\
+&\le \varepsilon \cdot \operatorname{diam}(\Delta_n) \cdot L(\partial\Delta_n) = \varepsilon \cdot \frac{\operatorname{diam}(\Delta_0) L_0}{4^n}
+\end{aligned}
 $$
 を得る。両辺に$4^n$を掛けると$\lvert I_0\rvert \le \varepsilon\,\operatorname{diam}(\Delta_0)L_0$となるが、$\varepsilon > 0$は任意であるため$I_0 = 0$が証明された。
 
@@ -192,7 +212,11 @@ F(z) - F(z_0) = \int_{[c, z]} f(w)\,dw - \int_{[c, z_0]} f(w)\,dw = \int_{[z_0, 
 $$
 が得られる。$z \ne z_0$として両辺から$f(z_0)(z - z_0) = \int_{[z_0, z]} f(z_0)\,dw$を引き、$z - z_0$で割って<!--ref:cauchy-integral#lem-6-1|補題 {n}.1-->[補題 6.1](#lem-6-1)<!--/ref--> (4)のML評価を適用すると、
 $$
-\left\lvert \frac{F(z) - F(z_0)}{z - z_0} - f(z_0)\right\rvert = \frac{1}{\lvert z - z_0\rvert}\left\lvert \int_{[z_0, z]} \bigl(f(w) - f(z_0)\bigr)\,dw\right\rvert \le \sup_{w \in [z_0, z]} \lvert f(w) - f(z_0)\rvert
+\begin{aligned}
+\left\lvert \frac{F(z) - F(z_0)}{z - z_0} - f(z_0)\right\rvert
+&= \frac{1}{\lvert z - z_0\rvert}\left\lvert \int_{[z_0, z]} \bigl(f(w) - f(z_0)\bigr)\,dw\right\rvert \\
+&\le \sup_{w \in [z_0, z]} \lvert f(w) - f(z_0)\rvert
+\end{aligned}
 $$
 となる。$f$は$z_0$で連続であるため、右辺は$z \to z_0$で$0$に収束する。よって$F'(z_0) = f(z_0)$がすべての$z_0 \in \Omega$で成り立つ。
 
@@ -234,7 +258,10 @@ $H$はコンパクト集合$[0, 1]^2$上で連続ゆえ一様連続であるか�
 - $P_{k-1}$と$P_k$の比較：各$1 \le k \le N$、$1 \le j \le N$に対し、4頂点$z_{j-1, k-1}, z_{j, k-1}, z_{j, k}, z_{j-1, k}$を結ぶ閉折れ線$\square_{j, k}$は$D_{j, k} \subset \Omega$に含まれるので、<!--ref:cauchy-integral#thm-6-2|定理 {n}.2-->[定理 6.2](#thm-6-2)<!--/ref--> (2)より$\int_{\square_{j, k}} f\,dz = 0$である。ここで$j = 1, \dots, N$について$\sum_{j=1}^N \int_{\square_{j, k}} f\,dz = 0$を足し合わせると、隣り合う正方形の内側の縦線分$[z_{j, k-1}, z_{j, k}]\ (1 \le j \le N-1)$は逆向きに相殺し、
 
   $$
-  \int_{P_{k-1}} f\,dz - \int_{P_k} f\,dz + \int_{[z_{N, k-1}, z_{N, k}]} f\,dz - \int_{[z_{0, k-1}, z_{0, k}]} f\,dz = 0
+  \begin{aligned}
+  \int_{P_{k-1}} f\,dz - \int_{P_k} f\,dz
+  + \int_{[z_{N, k-1}, z_{N, k}]} f\,dz - \int_{[z_{0, k-1}, z_{0, k}]} f\,dz = 0
+  \end{aligned}
   $$
 
   を得る。ここで(1)の閉曲線ホモトピーでは$z_{0, s} = z_{N, s}$ゆえ両端の縦線分$[z_{N, k-1}, z_{N, k}]$と$[z_{0, k-1}, z_{0, k}]$が一致して相殺し、(2)の端点固定ホモトピーでは$z_{0, k-1} = z_{0, k} = z_0$かつ$z_{N, k-1} = z_{N, k} = z_1$ゆえ両端の縦線分は長さ$0$で積分が$0$になる。いずれの場合も$\int_{P_{k-1}} f\,dz = \int_{P_k} f\,dz$がすべての$1 \le k \le N$で成り立つ。
@@ -257,7 +284,11 @@ $H$はコンパクト集合$[0, 1]^2$上で連続ゆえ一様連続であるか�
 
 **証明.** 関数$f(w) := \frac{1}{w}$は$\Omega \subset \mathbb{C} \setminus \{0\}$上で正則であるから、<!--ref:cauchy-integral#thm-6-3|定理 {n}.3-->[定理 6.3](#thm-6-3)<!--/ref--> (3)によって$g(z) := w_0 + \int_{z_0}^z \frac{dw}{w}$は経路に依らずに定まり、$\Omega$上で正則で$g'(z) = \frac{1}{z}$および$g(z_0) = w_0$を満たす。ここで関数$h(z) := z \exp\bigl(-g(z)\bigr)$を微分すると、
 $$
-h'(z) = \exp\bigl(-g(z)\bigr) + z\bigl(-g'(z)\bigr)\exp\bigl(-g(z)\bigr) = \exp\bigl(-g(z)\bigr)\left(1 - z\cdot\frac{1}{z}\right) = 0
+\begin{aligned}
+h'(z)
+&= \exp\bigl(-g(z)\bigr) + z\bigl(-g'(z)\bigr)\exp\bigl(-g(z)\bigr) \\
+&= \exp\bigl(-g(z)\bigr)\left(1 - z\cdot\frac{1}{z}\right) = 0
+\end{aligned}
 $$
 となる。<!--ref:complex-powers#prop-5-1|第{n}章 命題 {n}.1-->[第5章 命題 5.1](./ch05-holomorphic-and-complex-powers.md#prop-5-1)<!--/ref--> (1)より$h$は$\Omega$上で定数であり、$h(z) = h(z_0) = z_0 e^{-w_0} = 1$、すなわち$\exp(g(z)) = z$がすべての$z \in \Omega$で成り立つ。一意性は<!--ref:complex-powers#thm-5-4|第{n}章 定理 {n}.4-->[第5章 定理 5.4](./ch05-holomorphic-and-complex-powers.md#thm-5-4)<!--/ref--> (2)と$g(z_0) = w_0$から従う。$\blacksquare$
 
@@ -319,7 +350,10 @@ $$
 
 開円板$D(z_0, R)$は星形領域であるから、1点例外版グルサの補題に基づく<!--ref:cauchy-integral#thm-6-2|定理 {n}.2-->[定理 6.2](#thm-6-2)<!--/ref--> (2)を$D(z_0, R)$上の$g$と閉曲線$C(z_0, r) \subset D(z_0, R)$に適用すると、
 $$
-0 = \int_{C(z_0, r)} g(w)\,dw = \int_{C(z_0, r)} \frac{f(w)}{w - z}\,dw - f(z)\int_{C(z_0, r)} \frac{dw}{w - z}
+\begin{aligned}
+0 = \int_{C(z_0, r)} g(w)\,dw
+&= \int_{C(z_0, r)} \frac{f(w)}{w - z}\,dw - f(z)\int_{C(z_0, r)} \frac{dw}{w - z}
+\end{aligned}
 $$
 を得る。ここで$\int_{C(z_0, r)} \frac{dw}{w - z}$を計算しよう。$z \in D(z_0, r)$なので、$\lvert w - z_0\rvert = r$上では$\left\lvert \frac{z - z_0}{w - z_0}\right\rvert = \frac{\lvert z - z_0\rvert}{r} < 1$ゆえ等比級数
 $$
@@ -373,11 +407,19 @@ $$
 
 **証明.** **(1)および(2)** まず任意の$r \in (0, R)$をとると$\overline{D(z_0, r)} \subset D(z_0, R) \subset \Omega$である。点$z \in D(z_0, r)$を固定し、$\rho := \lvert z - z_0\rvert < r$とおく。円周$w \in C(z_0, r)$上の点に対しては$\left\lvert \frac{z - z_0}{w - z_0}\right\rvert = \frac{\rho}{r} < 1$であり、また連続関数$f$はコンパクト集合$C(z_0, r)$上で有界ゆえ$M(r) := \sup_{\lvert w - z_0\rvert = r}\lvert f(w)\rvert < \infty$である。したがって
 $$
-\frac{f(w)}{w - z} = \frac{f(w)}{w - z_0}\cdot\frac{1}{1 - \frac{z - z_0}{w - z_0}} = \sum_{n=0}^\infty \frac{f(w)}{(w - z_0)^{n+1}}(z - z_0)^n
+\begin{aligned}
+\frac{f(w)}{w - z}
+&= \frac{f(w)}{w - z_0}\cdot\frac{1}{1 - \frac{z - z_0}{w - z_0}} \\
+&= \sum_{n=0}^\infty \frac{f(w)}{(w - z_0)^{n+1}}(z - z_0)^n
+\end{aligned}
 $$
 の各項の大きさは$\frac{M(r)}{r}\left(\frac{\rho}{r}\right)^n$で抑えられ、この右辺の和は$\frac{\rho}{r} < 1$より収束するから、上の級数は$w \in C(z_0, r)$に関して一様に収束する。よって<!--ref:cauchy-integral#thm-6-4|定理 {n}.4-->[定理 6.4](#thm-6-4)<!--/ref-->（コーシーの積分公式）と<!--ref:cauchy-integral#lem-6-1|補題 {n}.1-->[補題 6.1](#lem-6-1)<!--/ref--> (4)の項別積分により、
 $$
-f(z) = \frac{1}{2\pi i}\int_{C(z_0, r)} \frac{f(w)}{w - z}\,dw = \sum_{n=0}^\infty \left(\frac{1}{2\pi i}\int_{C(z_0, r)} \frac{f(w)}{(w - z_0)^{n+1}}\,dw\right)(z - z_0)^n
+\begin{aligned}
+f(z)
+&= \frac{1}{2\pi i}\int_{C(z_0, r)} \frac{f(w)}{w - z}\,dw \\
+&= \sum_{n=0}^\infty \left(\frac{1}{2\pi i}\int_{C(z_0, r)} \frac{f(w)}{(w - z_0)^{n+1}}\,dw\right)(z - z_0)^n
+\end{aligned}
 $$
 を得る。ここで括弧内の係数$c_n(r) := \frac{1}{2\pi i}\int_{C(z_0, r)} \frac{f(w)}{(w - z_0)^{n+1}}\,dw$は$z$に依存しない。しかも<!--ref:complex-powers#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-holomorphic-and-complex-powers.md#thm-5-3)<!--/ref--> (3)によってこのべき級数の係数は$c_n(r) = \frac{f^{(n)}(z_0)}{n!}$に一致し、実は$r$の選び方にも依存しないことが直ちに分かる（したがってこのべき級数は$0 < r < R$の和集合である$D(z_0, R)$全体で収束して$f(z)$に一致する）。
 

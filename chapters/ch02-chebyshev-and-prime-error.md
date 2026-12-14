@@ -34,13 +34,19 @@ $O(\cdot)$、$\ll$、$\asymp$、および$\sim$の定義と、添字なしの暗
 > 実数$x \ge 0$に対して、**第1チェビシェフ関数**（first Chebyshev function）$\vartheta(x)$と**第2チェビシェフ関数**（second Chebyshev function）$\psi(x)$を次のように定義する：
 >
 > $$
-> \vartheta(x) := \sum_{p \le x} \log p, \qquad \psi(x) := \sum_{n \le x} \Lambda(n) = \sum_{\substack{p \in \mathcal{P},\ k \in \mathbb{N} \\ p^k \le x}} \log p.
+> \begin{aligned}
+> \vartheta(x) &:= \sum_{p \le x} \log p, \\
+> \psi(x) &:= \sum_{n \le x} \Lambda(n) = \sum_{\substack{p \in \mathcal{P},\ k \in \mathbb{N} \\ p^k \le x}} \log p.
+> \end{aligned}
 > $$
 
 $x < 2$では$\vartheta(x) = \psi(x) = 0$であり、たとえば$x = 10$では$2, 3, 5, 7$のほかに$2^2 = 4$, $2^3 = 8$, $3^2 = 9$が跳びに加わるため、
 
 $$
-\vartheta(10) = \log(2 \cdot 3 \cdot 5 \cdot 7) = \log 210, \qquad \psi(10) = \log(2^3 \cdot 3^2 \cdot 5 \cdot 7) = \log 2520
+\begin{aligned}
+\vartheta(10) &= \log(2 \cdot 3 \cdot 5 \cdot 7) = \log 210, \\
+\psi(10) &= \log(2^3 \cdot 3^2 \cdot 5 \cdot 7) = \log 2520
+\end{aligned}
 $$
 
 となる。なお、$x \ge 1$に対しては$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-2-1-->。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
@@ -61,13 +67,21 @@ $\operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$の素因数分解におい�
 **証明.** 1. $p^k \le x$は$k\log p \le \log x$すなわち$p \le x^{1/k}$と同値であり、$p \ge 2$より$k > \frac{\log x}{\log 2}$ならば$p^k \ge 2^k > x$となる。したがって、和を指数$k$で切れば
 
 $$
-\psi(x) = \sum_{1 \le k \le \frac{\log x}{\log 2}} \sum_{p \le x^{1/k}} \log p = \sum_{1 \le k \le \frac{\log x}{\log 2}} \vartheta(x^{1/k})
+\begin{aligned}
+\psi(x)
+&= \sum_{1 \le k \le \frac{\log x}{\log 2}} \sum_{p \le x^{1/k}} \log p \\
+&= \sum_{1 \le k \le \frac{\log x}{\log 2}} \vartheta(x^{1/k})
+\end{aligned}
 $$
 
 であり、逆に素数$p \le x$ごとに可能な$k$の個数を数えれば$1 \le k \le \left\lfloor \frac{\log x}{\log p}\right\rfloor$となるため
 
 $$
-\psi(x) = \sum_{p \le x} \left\lfloor \frac{\log x}{\log p}\right\rfloor \log p \le \sum_{p \le x} \frac{\log x}{\log p}\log p = \pi(x)\log x
+\begin{aligned}
+\psi(x)
+&= \sum_{p \le x} \left\lfloor \frac{\log x}{\log p}\right\rfloor \log p \\
+&\le \sum_{p \le x} \frac{\log x}{\log p}\log p = \pi(x)\log x
+\end{aligned}
 $$
 
 が得られる。
@@ -93,7 +107,10 @@ $\pi(x)$と$\vartheta(x)$の間はアーベルの部分和分でいつでも往�
 > 1. すべての実数$x \ge 2$に対して、次の2つの積分公式が成り立つ：
 >
 >    $$
->    \vartheta(x) = \pi(x)\log x - \int_2^x \frac{\pi(t)}{t}\,dt, \qquad \pi(x) = \frac{\vartheta(x)}{\log x} + \int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt.
+>    \begin{aligned}
+>    \vartheta(x) &= \pi(x)\log x - \int_2^x \frac{\pi(t)}{t}\,dt, \\
+>    \pi(x) &= \frac{\vartheta(x)}{\log x} + \int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt.
+>    \end{aligned}
 >    $$
 >
 > 2. $x \to \infty$のとき、次の3つの条件は互いに同値である：
@@ -121,7 +138,11 @@ $$
 次に$\vartheta(x) \sim x \implies \pi(x) \sim \frac{x}{\log x}$を示す。$\vartheta(x) \sim x$ならば$\vartheta(t)/t$は$[2, \infty)$上で有界であるから、ある定数$C > 0$が存在してすべての$t \ge 2$で$\vartheta(t) \le Ct$が成り立つ。$x > 4$とし、積分を$[2, \sqrt{x}]$と$[\sqrt{x}, x]$に分けて評価すると、
 
 $$
-\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt \le \int_2^{\sqrt{x}} \frac{C}{(\log 2)^2}\,dt + \int_{\sqrt{x}}^x \frac{C}{(\log\sqrt{x})^2}\,dt \le \frac{C\sqrt{x}}{(\log 2)^2} + \frac{4Cx}{(\log x)^2}.
+\begin{aligned}
+\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt
+&\le \int_2^{\sqrt{x}} \frac{C}{(\log 2)^2}\,dt + \int_{\sqrt{x}}^x \frac{C}{(\log\sqrt{x})^2}\,dt \\
+&\le \frac{C\sqrt{x}}{(\log 2)^2} + \frac{4Cx}{(\log x)^2}.
+\end{aligned}
 $$
 
 (1)の第2式の両辺に$\frac{\log x}{x}$を掛けると、
@@ -130,12 +151,22 @@ $$
 \frac{\pi(x)}{x/\log x} = \frac{\vartheta(x)}{x} + \frac{\log x}{x}\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt
 $$
 
-となり、第2項は$0 \le \frac{\log x}{x}\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt \le \frac{C\log x}{(\log 2)^2\sqrt{x}} + \frac{4C}{\log x} \to 0\ (x \to \infty)$と挟まれるため$0$に収束する。よって$\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = \lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$を得る。
+となり、第2項は次のように$0$へ収束する：
+
+$$
+0 \le \frac{\log x}{x}\int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt \le \frac{C\log x}{(\log 2)^2\sqrt{x}} + \frac{4C}{\log x} \xrightarrow{x \to \infty} 0.
+$$
+
+よって$\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = \lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$を得る。
 
 逆に$\pi(x) \sim \frac{x}{\log x} \implies \vartheta(x) \sim x$を示す。仮定より定数$C' > 0$が存在してすべての$t \ge 2$で$\pi(t) \le C'\frac{t}{\log t}$が成り立つ。$x > 4$で積分を同様に2分割すると、
 
 $$
-\int_2^x \frac{\pi(t)}{t}\,dt \le \int_2^{\sqrt{x}} \frac{C'}{\log 2}\,dt + \int_{\sqrt{x}}^x \frac{C'}{\log\sqrt{x}}\,dt \le \frac{C'\sqrt{x}}{\log 2} + \frac{2C'x}{\log x}.
+\begin{aligned}
+\int_2^x \frac{\pi(t)}{t}\,dt
+&\le \int_2^{\sqrt{x}} \frac{C'}{\log 2}\,dt + \int_{\sqrt{x}}^x \frac{C'}{\log\sqrt{x}}\,dt \\
+&\le \frac{C'\sqrt{x}}{\log 2} + \frac{2C'x}{\log x}.
+\end{aligned}
 $$
 
 したがって(1)の第1式を$x$で割ると$\frac{\vartheta(x)}{x} = \frac{\pi(x)}{x/\log x} - \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt$となり、誤差の積分項は$0 \le \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt \le \frac{C'}{(\log 2)\sqrt{x}} + \frac{2C'}{\log x} \to 0\ (x \to \infty)$と挟まれるため$0$に収束する。ゆえに$\lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$が成り立つ。$\blacksquare$
@@ -178,13 +209,21 @@ $\psi(x) = \sum_{p \le x} \lfloor \log x / \log p \rfloor \log p \le \pi(x)\log 
 **証明.** <!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->より$\nu_p(n!) = \sum_{j=1}^n \nu_p(j)$である。各$j \in \{1, \dots, n\}$について、$\nu_p(j)$は$p^k \mid j$を満たす正の整数$k \in \mathbb{N}$の個数に等しい。和の順序を入れ替えると、
 
 $$
-\nu_p(n!) = \sum_{j=1}^n \sum_{\substack{k \ge 1 \\ p^k \mid j}} 1 = \sum_{k=1}^\infty \#\bigl\{1 \le j \le n : p^k \mid j\bigr\} = \sum_{k=1}^\infty \left\lfloor \frac{n}{p^k}\right\rfloor
+\begin{aligned}
+\nu_p(n!)
+&= \sum_{j=1}^n \sum_{\substack{k \ge 1 \\ p^k \mid j}} 1 \\
+&= \sum_{k=1}^\infty \#\bigl\{1 \le j \le n : p^k \mid j\bigr\} = \sum_{k=1}^\infty \left\lfloor \frac{n}{p^k}\right\rfloor
+\end{aligned}
 $$
 
 となる（$1 \le j \le n$の中の$p^k$の倍数は$p^k, 2p^k, \dots, \lfloor n/p^k\rfloor p^k$である）。ゆえに
 
 $$
-\log(n!) = \sum_{p \in \mathcal{P}} \nu_p(n!)\log p = \sum_{p \in \mathcal{P}} \sum_{k=1}^\infty \left\lfloor \frac{n}{p^k}\right\rfloor \log p = \sum_{d=1}^n \Lambda(d)\left\lfloor \frac{n}{d}\right\rfloor
+\begin{aligned}
+\log(n!)
+&= \sum_{p \in \mathcal{P}} \nu_p(n!)\log p \\
+&= \sum_{p \in \mathcal{P}} \sum_{k=1}^\infty \left\lfloor \frac{n}{p^k}\right\rfloor \log p = \sum_{d=1}^n \Lambda(d)\left\lfloor \frac{n}{d}\right\rfloor
+\end{aligned}
 $$
 
 が成り立つ。$\blacksquare$
@@ -202,7 +241,10 @@ $\binom{2m}{m} = \frac{2m(2m-1)\cdots(m+1)}{m!}$の形から分かる通り、$m
 > すべての実数$x \ge 2$に対して、次の明示的な上下界が成り立つ（[`[Che1852]`](../references/bibliography.md#bib-che1852)）：
 >
 > $$
-> \frac{\log 2}{4}x \le \psi(x) \le (4\log 2 + 2)x, \qquad \frac{\log 2}{4}\frac{x}{\log x} \le \pi(x) \le (8\log 2 + 2)\frac{x}{\log x}.
+> \begin{aligned}
+> \frac{\log 2}{4}x &\le \psi(x) \le (4\log 2 + 2)x, \\
+> \frac{\log 2}{4}\frac{x}{\log x} &\le \pi(x) \le (8\log 2 + 2)\frac{x}{\log x}.
+> \end{aligned}
 > $$
 >
 > とくに$\psi(x) \asymp x$および$\pi(x) \asymp \frac{x}{\log x}$である。
@@ -224,7 +266,11 @@ $$
 任意の実数$u$を$u = \lfloor u\rfloor + \{u\}$と書くと、$\lfloor 2u\rfloor - 2\lfloor u\rfloor = \lfloor 2\{u\}\rfloor$であり、$0 \le 2\{u\} < 2$ゆえこの差は$0$または$1$しかとらない。さらに$p^k > 2m$の項は$0$であるため、和の非零項の個数は最大でも$\left\lfloor \frac{\log(2m)}{\log p}\right\rfloor$個である。よって$\nu_p\binom{2m}{m} \le \left\lfloor \frac{\log(2m)}{\log p}\right\rfloor$となり、<!--ref:prime-map#lem-2-1|補題 {n}.1-->[補題 2.1](#lem-2-1)<!--/ref--> (1)を合わせれば
 
 $$
-m\log 2 \le \log\binom{2m}{m} = \sum_{p \le 2m} \nu_p\binom{2m}{m}\log p \le \sum_{p \le 2m}\left\lfloor \frac{\log(2m)}{\log p}\right\rfloor \log p = \psi(2m)
+\begin{aligned}
+m\log 2 \le \log\binom{2m}{m}
+&= \sum_{p \le 2m} \nu_p\binom{2m}{m}\log p \\
+&\le \sum_{p \le 2m}\left\lfloor \frac{\log(2m)}{\log p}\right\rfloor \log p = \psi(2m)
+\end{aligned}
 $$
 
 を得る。任意の実数$x \ge 2$に対し$m := \lfloor x/2 \rfloor \ge 1$とおけば、$2m \le x$かつ$m + 1 > x/2$より$m \ge \frac{m+1}{2} > \frac{x}{4}$であるから、
@@ -245,13 +291,21 @@ $$
 - $n \ge 3$が偶数$n = 2m\ (m \ge 2)$のとき、帰納法の仮定を$m$に適用して
 
   $$
-  \vartheta(2m) = \vartheta(m) + \bigl(\vartheta(2m) - \vartheta(m)\bigr) \le (4\log 2)m + (2\log 2)m = (6\log 2)m < (4\log 2)(2m).
+  \begin{aligned}
+  \vartheta(2m)
+  &= \vartheta(m) + \bigl(\vartheta(2m) - \vartheta(m)\bigr) \\
+  &\le (4\log 2)m + (2\log 2)m = (6\log 2)m < (4\log 2)(2m).
+  \end{aligned}
   $$
 
 - $n \ge 3$が奇数$n = 2m + 1\ (m \ge 1)$のとき、$m + 1 < 2m + 1$に帰納法の仮定を適用し、上の評価を$m + 1$に使えば、$6(m+1) = 6m + 6 \le 8m + 4 = 4(2m+1)$（$m \ge 1$より成立）であるから、
 
   $$
-  \vartheta(2m + 1) \le \vartheta(2m + 2) \le (4\log 2)(m+1) + (2\log 2)(m+1) = (6\log 2)(m+1) \le (4\log 2)(2m + 1).
+  \begin{aligned}
+  \vartheta(2m + 1) \le \vartheta(2m + 2)
+  &\le (4\log 2)(m+1) + (2\log 2)(m+1) \\
+  &= (6\log 2)(m+1) \le (4\log 2)(2m + 1).
+  \end{aligned}
   $$
 
 これで任意の$x \ge 2$に対し$\vartheta(x) = \vartheta(\lfloor x \rfloor) \le (4\log 2)\lfloor x \rfloor \le (4\log 2)x$が示された。
@@ -277,7 +331,11 @@ $$
 これを$\pi(x)$について解き、ステップ2の$\vartheta(x) \le (4\log 2)x$と先ほどの$\sqrt{x} < \frac{2x}{\log x}$を用いると、
 
 $$
-\pi(x) \le \frac{2\vartheta(x)}{\log x} + \pi(\sqrt{x}) \le (8\log 2)\frac{x}{\log x} + \sqrt{x} \le (8\log 2 + 2)\frac{x}{\log x}
+\begin{aligned}
+\pi(x)
+&\le \frac{2\vartheta(x)}{\log x} + \pi(\sqrt{x}) \\
+&\le (8\log 2)\frac{x}{\log x} + \sqrt{x} \le (8\log 2 + 2)\frac{x}{\log x}
+\end{aligned}
 $$
 
 が得られる。$\blacksquare$
@@ -322,7 +380,11 @@ $\log(n!) = \sum_{d=1}^n \Lambda(d)\lfloor n/d \rfloor$、およびすべての$
 **証明.** 1. $N := \lfloor x \rfloor \ge 2$とおく。<!--ref:prime-map#lem-2-2|補題 {n}.2-->[補題 2.2](#lem-2-2)<!--/ref-->において$\lfloor N/d\rfloor = \frac{N}{d} - \{N/d\}$を用いると、
 
 $$
-\log(N!) = \sum_{d=1}^N \Lambda(d)\left(\frac{N}{d} - \left\{\frac{N}{d}\right\}\right) = N\sum_{d=1}^N \frac{\Lambda(d)}{d} - \sum_{d=1}^N \Lambda(d)\left\{\frac{N}{d}\right\}.
+\begin{aligned}
+\log(N!)
+&= \sum_{d=1}^N \Lambda(d)\left(\frac{N}{d} - \left\{\frac{N}{d}\right\}\right) \\
+&= N\sum_{d=1}^N \frac{\Lambda(d)}{d} - \sum_{d=1}^N \Lambda(d)\left\{\frac{N}{d}\right\}.
+\end{aligned}
 $$
 
 $0 \le \{N/d\} < 1$と<!--ref:prime-map#thm-2-2|定理 {n}.2-->[定理 2.2](#thm-2-2)<!--/ref-->の$\psi(N) = O(N)$より、第2項は$0 \le \sum_{d=1}^N \Lambda(d)\{N/d\} \le \psi(N) = O(N)$である。一方、<!--ref:arithmetic-abel#prop-1-2|第{n}章 命題 {n}.2-->[第1章 命題 1.2](./ch01-arithmetic-and-abel-summation.md#prop-1-2)<!--/ref-->より$\log(N!) = N\log N - N + O(\log N) = N\log N + O(N)$であるから、両辺を$N$で割ると
@@ -336,7 +398,11 @@ $$
 ここで素数の項（$d = p$）と素数冪の項（$d = p^k,\ k \ge 2$）の差を評価する：
 
 $$
-0 \le \sum_{d \le x} \frac{\Lambda(d)}{d} - \sum_{p \le x} \frac{\log p}{p} = \sum_{p \le \sqrt{x}} \sum_{2 \le k \le \frac{\log x}{\log p}} \frac{\log p}{p^k} \le \sum_{p \in \mathcal{P}} \sum_{k=2}^\infty \frac{\log p}{p^k} = \sum_{p \in \mathcal{P}} \frac{\log p}{p(p - 1)}.
+\begin{aligned}
+0 \le \sum_{d \le x} \frac{\Lambda(d)}{d} - \sum_{p \le x} \frac{\log p}{p}
+&= \sum_{p \le \sqrt{x}} \sum_{2 \le k \le \frac{\log x}{\log p}} \frac{\log p}{p^k} \\
+&\le \sum_{p \in \mathcal{P}} \sum_{k=2}^\infty \frac{\log p}{p^k} = \sum_{p \in \mathcal{P}} \frac{\log p}{p(p - 1)}.
+\end{aligned}
 $$
 
 $n \ge 4$のとき、<!--ref:prime-map#thm-2-2|定理 {n}.2-->[定理 2.2](#thm-2-2)<!--/ref-->の証明で示した不等式$\log u < u$を$u = n^{1/4}$に適用すると$\log n = 4\log(n^{1/4}) < 4n^{1/4}$であり、また$n - 1 \ge \frac{n}{2}$であるから$\frac{\log n}{n(n-1)} < \frac{8}{n^{7/4}}$となる。積分比較$\sum_{n=4}^\infty n^{-7/4} \le \int_3^\infty t^{-7/4}\,dt < \infty$より無限和$\sum_{p \in \mathcal{P}} \frac{\log p}{p(p-1)}$は収束し、$x$に依存しない定数$O(1)$に収まる。したがって$\sum_{p \le x} \frac{\log p}{p} = \log x + O(1)$である。
@@ -373,7 +439,11 @@ $$
 となる。右辺の絶対値は
 
 $$
-\left\lvert \frac{R_1(x)}{\log x} - \int_x^\infty \frac{R_1(t)}{t(\log t)^2}\,dt\right\rvert \le \frac{M}{\log x} + M\int_x^\infty \frac{dt}{t(\log t)^2} = \frac{M}{\log x} + \frac{M}{\log x} = \frac{2M}{\log x}
+\begin{aligned}
+\left\lvert \frac{R_1(x)}{\log x} - \int_x^\infty \frac{R_1(t)}{t(\log t)^2}\,dt\right\rvert
+&\le \frac{M}{\log x} + M\int_x^\infty \frac{dt}{t(\log t)^2} \\
+&= \frac{M}{\log x} + \frac{M}{\log x} = \frac{2M}{\log x}
+\end{aligned}
 $$
 
 で抑えられるため、$\sum_{p \le x} \frac{1}{p} = \log\log x + B_{\mathrm{M}} + O\left(\frac{1}{\log x}\right)$が証明された。$x \to \infty$で$\log\log x \to +\infty$であるから、素数の逆数和は無限大に発散する。$\blacksquare$
@@ -429,7 +499,11 @@ $$
 である。ここで$x > 4$に対し積分を$[2, \sqrt{x}]$と$[\sqrt{x}, x]$に分けると、
 
 $$
-\int_2^x \frac{dt}{(\log t)^3} \le \int_2^{\sqrt{x}} \frac{dt}{(\log 2)^3} + \int_{\sqrt{x}}^x \frac{dt}{(\log\sqrt{x})^3} \le \frac{\sqrt{x}}{(\log 2)^3} + \frac{8x}{(\log x)^3}.
+\begin{aligned}
+\int_2^x \frac{dt}{(\log t)^3}
+&\le \int_2^{\sqrt{x}} \frac{dt}{(\log 2)^3} + \int_{\sqrt{x}}^x \frac{dt}{(\log\sqrt{x})^3} \\
+&\le \frac{\sqrt{x}}{(\log 2)^3} + \frac{8x}{(\log x)^3}.
+\end{aligned}
 $$
 
 先ほど確認した$\log u < u$を$u = x^{1/6}$に適用すると$\log x = 6\log(x^{1/6}) < 6x^{1/6}$すなわち$(\log x)^3 < 216\sqrt{x}$であるから、$\sqrt{x} < \frac{216 x}{(\log x)^3}$となる。さらに$2 \le x \le 4$では両辺の項がすべて有界なので、定数項も含めて誤差は$O\left(\frac{x}{(\log x)^3}\right)$に収まる。両辺を$\frac{x}{\log x}$で割れば$\frac{\operatorname{Li}(x)}{x/\log x} = 1 + \frac{1}{\log x} + O\left(\frac{1}{(\log x)^2}\right) \to 1\ (x \to \infty)$を得る。$\blacksquare$
