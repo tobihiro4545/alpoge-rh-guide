@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { BookPageNavItem, SectionNavItem } from '../types/content';
-import { buildShareOptions, type ShareScope } from '../utils/shareLink';
+import { buildShareOptions, type ShareOption, type ShareScope } from '../utils/shareLink';
 
 interface ShareMenuProps {
   activePage: BookPageNavItem;
@@ -116,6 +116,32 @@ function buildSnsTargets(shareUrl: string, shareText: string): SnsTarget[] {
   ];
 }
 
+function resolveAutoScope(
+  options: ShareOption[],
+  activePage: BookPageNavItem,
+  activeSection?: SectionNavItem
+): ShareScope {
+  const defaultScope = options[0].scope;
+  if (
+    defaultScope === 'section' &&
+    activeSection &&
+    activeSection.id === activePage.sections[0]?.id &&
+    typeof document !== 'undefined' &&
+    typeof window !== 'undefined'
+  ) {
+    const firstHeadingEl = document.getElementById(activeSection.id);
+    const threshold = Math.max(140, Math.round(window.innerHeight * 0.28));
+    if (firstHeadingEl && firstHeadingEl.getBoundingClientRect().top > threshold) {
+      return (
+        options.find((opt) => opt.scope === 'page')?.scope ??
+        options.find((opt) => opt.scope === 'top')?.scope ??
+        defaultScope
+      );
+    }
+  }
+  return defaultScope;
+}
+
 export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
   const options = useMemo(
     () => buildShareOptions(activePage, activeSection),
@@ -124,8 +150,14 @@ export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
   const defaultScope = options[0].scope;
 
   const [open, setOpen] = useState(false);
-  const [selectedScope, setSelectedScope] = useState<ShareScope>(defaultScope);
+  const [manualScope, setManualScope] = useState<ShareScope | null>(null);
+  const [autoScope, setAutoScope] = useState<ShareScope>(defaultScope);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+
+  const selectedScope = manualScope ?? autoScope;
+  const selectedOption =
+    options.find((opt) => opt.scope === selectedScope) ?? options[0];
+  const selectedUrl = selectedOption.url;
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -133,6 +165,7 @@ export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
   const manualCopyInputRef = useRef<HTMLInputElement>(null);
   const copyTimerRef = useRef<number | null>(null);
   const copyRequestIdRef = useRef(0);
+  const prevSelectedUrlRef = useRef(selectedUrl);
 
   const resetCopyStatus = useCallback(() => {
     copyRequestIdRef.current += 1;
@@ -160,13 +193,48 @@ export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
   }, [copyStatus, open]);
 
   useEffect(() => {
-    setSelectedScope(defaultScope);
+    setManualScope(null);
     resetCopyStatus();
-  }, [activePage.id, activeSection?.id, defaultScope, resetCopyStatus]);
+  }, [activePage.id, resetCopyStatus]);
+
+  useEffect(() => {
+    if (!open || manualScope !== null) {
+      return;
+    }
+
+    const syncAutoScope = () => {
+      setAutoScope(resolveAutoScope(options, activePage, activeSection));
+    };
+
+    syncAutoScope();
+
+    const shouldWatchScroll =
+      defaultScope === 'section' &&
+      Boolean(activeSection && activeSection.id === activePage.sections[0]?.id);
+
+    if (!shouldWatchScroll) {
+      return;
+    }
+
+    window.addEventListener('scroll', syncAutoScope, { passive: true });
+    window.addEventListener('resize', syncAutoScope, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncAutoScope);
+      window.removeEventListener('resize', syncAutoScope);
+    };
+  }, [open, manualScope, defaultScope, options, activePage, activeSection]);
+
+  useEffect(() => {
+    if (prevSelectedUrlRef.current !== selectedUrl) {
+      prevSelectedUrlRef.current = selectedUrl;
+      resetCopyStatus();
+    }
+  }, [selectedUrl, resetCopyStatus]);
 
   const closeMenu = useCallback(
     (restoreFocus = false) => {
       resetCopyStatus();
+      setManualScope(null);
       setOpen(false);
       if (restoreFocus) {
         triggerRef.current?.focus();
@@ -180,29 +248,17 @@ export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
       closeMenu(false);
       return;
     }
-    let initialScope: ShareScope = defaultScope;
-    if (
-      defaultScope === 'section' &&
-      activeSection &&
-      activeSection.id === activePage.sections[0]?.id
-    ) {
-      const firstHeadingEl = document.getElementById(activeSection.id);
-      const threshold = Math.max(140, Math.round(window.innerHeight * 0.28));
-      if (firstHeadingEl && firstHeadingEl.getBoundingClientRect().top > threshold) {
-        initialScope =
-          options.find((opt) => opt.scope === 'page')?.scope ??
-          options.find((opt) => opt.scope === 'top')?.scope ??
-          defaultScope;
-      }
-    }
-    setSelectedScope(initialScope);
+    setManualScope(null);
+    setAutoScope(resolveAutoScope(options, activePage, activeSection));
     resetCopyStatus();
     setOpen(true);
   };
 
   const handleSelectScope = (scope: ShareScope) => {
-    setSelectedScope(scope);
-    resetCopyStatus();
+    setManualScope(scope);
+    if (scope !== selectedOption.scope) {
+      resetCopyStatus();
+    }
   };
 
   const handleScopeKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -225,9 +281,6 @@ export function ShareMenu({ activePage, activeSection }: ShareMenuProps) {
       scopeBtnRefs.current[nextIndex]?.focus();
     }
   };
-
-  const selectedOption =
-    options.find((opt) => opt.scope === selectedScope) ?? options[0];
 
   const snsTargets = useMemo(
     () => buildSnsTargets(selectedOption.url, selectedOption.text),
