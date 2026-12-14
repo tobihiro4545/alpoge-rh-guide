@@ -168,3 +168,21 @@
 .gs-svg-hit {
   cursor: pointer;
 }
+
+.gs-svg-label {
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke fill;
+  stroke: var(--bg-sub);
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gs-legend-note {
+  margin: 5px 0 0;
+  font-size: calc(var(--font-size-wb) * 0.72);
+  line-height: 1.45;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}

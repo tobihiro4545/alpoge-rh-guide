@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { MathInline } from './Math';
 import {
   PartThreeColumns, PartThreeFigure, PartThreePlotCard,
@@ -206,6 +206,14 @@ export function computeGaussSumData(qInput: number, jInput: number, tInput: numb
  * ============================================================================ */
 
 interface LabelBox { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; }
+interface ObstacleCircle { readonly cx: number; readonly cy: number; readonly r: number; }
+interface ObstacleRing { readonly cx: number; readonly cy: number; readonly r: number; readonly tol: number; }
+interface ObstacleSeg { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number; }
+interface LabelObstacles {
+  readonly points: readonly ObstacleCircle[];
+  readonly rings: readonly ObstacleRing[];
+  readonly segments: readonly ObstacleSeg[];
+}
 interface PlacedLabel {
   readonly id: string; readonly x: number; readonly y: number;
   readonly anchor: 'start' | 'middle' | 'end'; readonly text: string; readonly color: string; readonly bold?: boolean;
@@ -231,30 +239,96 @@ function makePlaneGeom(isCompact: boolean, pxPerUnit: number, originX: number): 
   };
 }
 
+function estimateTextWidth(text: string, fontSize: number, bold: boolean): number {
+  let units = 0;
+  for (const ch of text) {
+    if (ch === ' ') units += 0.34;
+    else if (ch === 'i' || ch === 'l' || ch === '1' || ch === '|' || ch === ',' || ch === '.') units += 0.44;
+    else if (ch === '×' || ch === '=' || ch === '√' || ch === 'χ') units += 0.72;
+    else if (ch >= '\u2080' && ch <= '\u2089') units += 0.56;
+    else if (ch >= 'A' && ch <= 'Z') units += 0.76;
+    else units += 0.64;
+  }
+  return units * fontSize * (bold ? 1.08 : 1.0) + 8;
+}
+
+function segmentHitsBox(ax: number, ay: number, bx: number, by: number, b: LabelBox, pad = 2.5): boolean {
+  const x0 = b.x0 - pad;
+  const y0 = b.y0 - pad;
+  const x1 = b.x1 + pad;
+  const y1 = b.y1 + pad;
+  const dx = bx - ax;
+  const dy = by - ay;
+  let t0 = 0;
+  let t1 = 1;
+  const checks: readonly (readonly [number, number])[] = [
+    [-dx, ax - x0],
+    [dx, x1 - ax],
+    [-dy, ay - y0],
+    [dy, y1 - ay]
+  ];
+  for (const [p, q] of checks) {
+    if (Math.abs(p) < 1e-9) {
+      if (q < 0) return false;
+    } else {
+      const r = q / p;
+      if (p < 0) {
+        if (r > t1) return false;
+        if (r > t0) t0 = r;
+      } else {
+        if (r < t0) return false;
+        if (r < t1) t1 = r;
+      }
+    }
+  }
+  return t0 <= t1;
+}
+
+function circleFillHitsBox(cx: number, cy: number, r: number, b: LabelBox): boolean {
+  const nx = clamp(cx, b.x0, b.x1);
+  const ny = clamp(cy, b.y0, b.y1);
+  const dx = cx - nx;
+  const dy = cy - ny;
+  return dx * dx + dy * dy <= r * r;
+}
+
+function circleStrokeHitsBox(cx: number, cy: number, r: number, tol: number, b: LabelBox): boolean {
+  const nx = clamp(cx, b.x0, b.x1);
+  const ny = clamp(cy, b.y0, b.y1);
+  const minD = Math.hypot(cx - nx, cy - ny);
+  if (minD > r + tol) return false;
+  const maxD = Math.max(
+    Math.hypot(cx - b.x0, cy - b.y0),
+    Math.hypot(cx - b.x1, cy - b.y0),
+    Math.hypot(cx - b.x0, cy - b.y1),
+    Math.hypot(cx - b.x1, cy - b.y1)
+  );
+  return maxD >= Math.max(0, r - tol);
+}
+
 function tryPlaceLabel(
-  candX: number, candY: number, text: string, fontSize: number,
-  anchor: 'start' | 'middle' | 'end', placed: LabelBox[], bounds: LabelBox, allowClamp = true
+  candX: number, candY: number, text: string, fontSize: number, bold: boolean,
+  anchor: 'start' | 'middle' | 'end', placed: LabelBox[], bounds: LabelBox, obstacles: LabelObstacles
 ): { readonly x: number; readonly y: number; readonly anchor: 'start' | 'middle' | 'end' } | null {
-  const estW = text.length * fontSize * 0.62 + 6;
+  const estW = estimateTextWidth(text, fontSize, bold);
   const estH = fontSize + 4;
-  let x = candX;
-  let y = candY;
-  const boxOf = (px: number, py: number): LabelBox => {
-    const x0 = anchor === 'start' ? px : anchor === 'end' ? px - estW : px - estW / 2;
-    return { x0, y0: py - estH * 0.78, x1: x0 + estW, y1: py + estH * 0.28 };
-  };
-  let b = boxOf(x, y);
-  if (!allowClamp && (b.x0 < bounds.x0 || b.x1 > bounds.x1 || b.y0 < bounds.y0 || b.y1 > bounds.y1)) return null;
-  if (b.x0 < bounds.x0) x += bounds.x0 - b.x0;
-  if (b.x1 > bounds.x1) x -= b.x1 - bounds.x1;
-  if (b.y0 < bounds.y0) y += bounds.y0 - b.y0;
-  if (b.y1 > bounds.y1) y -= b.y1 - bounds.y1;
-  b = boxOf(x, y);
+  const x0 = anchor === 'start' ? candX : anchor === 'end' ? candX - estW : candX - estW / 2;
+  const b: LabelBox = { x0, y0: candY - estH * 0.78, x1: x0 + estW, y1: candY + estH * 0.28 };
+  if (b.x0 < bounds.x0 || b.x1 > bounds.x1 || b.y0 < bounds.y0 || b.y1 > bounds.y1) return null;
   for (const prev of placed) {
-    if (b.x0 < prev.x1 + 2 && b.x1 > prev.x0 - 2 && b.y0 < prev.y1 + 2 && b.y1 > prev.y0 - 2) return null;
+    if (b.x0 < prev.x1 + 2.5 && b.x1 > prev.x0 - 2.5 && b.y0 < prev.y1 + 2.5 && b.y1 > prev.y0 - 2.5) return null;
+  }
+  for (const pt of obstacles.points) {
+    if (circleFillHitsBox(pt.cx, pt.cy, pt.r, b)) return null;
+  }
+  for (const ring of obstacles.rings) {
+    if (circleStrokeHitsBox(ring.cx, ring.cy, ring.r, ring.tol, b)) return null;
+  }
+  for (const seg of obstacles.segments) {
+    if (segmentHitsBox(seg.x1, seg.y1, seg.x2, seg.y2, b)) return null;
   }
   placed.push(b);
-  return { x, y, anchor };
+  return { x: candX, y: candY, anchor };
 }
 
 function buildNiceAxisTicks(lo: number, hi: number, maxTicks: number): number[] {
@@ -267,13 +341,14 @@ function buildNiceAxisTicks(lo: number, hi: number, maxTicks: number): number[] 
   return ticks;
 }
 
-function ComplexPlaneFrame({ ariaLabel, geom, xTicks, yTicks, children }: {
+function ComplexPlaneFrame({ ariaLabel, geom, xTicks, yTicks, onSvgClick, children }: {
   readonly ariaLabel: string; readonly geom: PlaneGeom;
-  readonly xTicks: readonly number[]; readonly yTicks: readonly number[]; readonly children: ReactNode;
+  readonly xTicks: readonly number[]; readonly yTicks: readonly number[];
+  readonly onSvgClick?: (e: MouseEvent<SVGSVGElement>) => void; readonly children: ReactNode;
 }) {
   const clipId = `${useId()}-clip`;
   return (
-    <svg className="p3-svg" viewBox={`0 0 ${geom.W} ${geom.H}`} role="img" aria-label={ariaLabel}>
+    <svg className="p3-svg" viewBox={`0 0 ${geom.W} ${geom.H}`} role="img" aria-label={ariaLabel} onClick={onSvgClick}>
       <defs><clipPath id={clipId}><rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} /></clipPath></defs>
       <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--bg-sub)" />
       {xTicks.map((xv, i) => {
@@ -332,11 +407,16 @@ interface UnitCluster {
   readonly hasSelected: boolean; readonly hasIncluded: boolean;
 }
 
-function groupUnitClusters(rows: readonly GaussTermRow[], getPos: (r: GaussTermRow) => Complex, M: number): UnitCluster[] {
+function groupUnitClusters(
+  rows: readonly GaussTermRow[],
+  getPos: (r: GaussTermRow) => Complex,
+  getExactKey: (r: GaussTermRow) => string,
+  M: number
+): UnitCluster[] {
   const map = new Map<string, { pos: Complex; items: GaussTermRow[] }>();
   for (const r of rows) {
     const p = getPos(r);
-    const key = `${Math.round(p.re * 1e4)}:${Math.round(p.im * 1e4)}`;
+    const key = getExactKey(r);
     const entry = map.get(key);
     if (entry) entry.items.push(r); else map.set(key, { pos: p, items: [r] });
   }
@@ -356,48 +436,133 @@ function UnitCircleComparisonSvg({ data, onSelectM }: { readonly data: GaussSumD
     return makePlaneGeom(isCompact, Math.min(plotH, plotW) / (2 * 1.48), padL + plotW / 2);
   }, [isCompact]);
 
-  const chiClusters = useMemo(() => groupUnitClusters(data.rows, (r) => r.chi, data.M), [data.rows, data.M]);
-  const termClusters = useMemo(() => groupUnitClusters(data.rows, (r) => r.term, data.M), [data.rows, data.M]);
+  const phi = data.q - 1;
+  const den = phi * data.q;
+  const chiClusters = useMemo(
+    () => groupUnitClusters(data.rows, (r) => r.chi, (r) => String((((data.j * r.k) % phi) + phi) % phi), data.M),
+    [data.rows, data.j, phi, data.M]
+  );
+  const termClusters = useMemo(
+    () => groupUnitClusters(
+      data.rows,
+      (r) => r.term,
+      (r) => String((((data.j * r.k * data.q + r.a * data.t * phi) % den) + den) % den),
+      data.M
+    ),
+    [data.rows, data.j, data.q, data.t, phi, den, data.M]
+  );
   const sel = data.selectedRow;
+
+  const orderedChiClusters = useMemo(
+    () => [...chiClusters.filter((c) => !c.hasSelected), ...chiClusters.filter((c) => c.hasSelected)],
+    [chiClusters]
+  );
+  const orderedTermClusters = useMemo(
+    () => [...termClusters.filter((c) => !c.hasSelected), ...termClusters.filter((c) => c.hasSelected)],
+    [termClusters]
+  );
+
+  const handleSvgClick = (e: MouseEvent<SVGSVGElement>) => {
+    const svg = e.currentTarget;
+    let svgX: number;
+    let svgY: number;
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      try {
+        const inv = ctm.inverse();
+        svgX = inv.a * e.clientX + inv.c * e.clientY + inv.e;
+        svgY = inv.b * e.clientX + inv.d * e.clientY + inv.f;
+      } catch {
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        svgX = ((e.clientX - rect.left) / rect.width) * geom.W;
+        svgY = ((e.clientY - rect.top) / rect.height) * geom.H;
+      }
+    } else {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      svgX = ((e.clientX - rect.left) / rect.width) * geom.W;
+      svgY = ((e.clientY - rect.top) / rect.height) * geom.H;
+    }
+
+    let bestCluster: UnitCluster | null = null;
+    let bestDist = 18;
+    for (const c of termClusters) {
+      const d = Math.hypot(svgX - geom.mapX(c.pos.re), svgY - geom.mapY(c.pos.im));
+      if (d < bestDist) {
+        bestDist = d;
+        bestCluster = c;
+      }
+    }
+    if (!bestCluster) return;
+    if (bestCluster.items.length === 1) {
+      onSelectM(bestCluster.items[0].a);
+      return;
+    }
+    const curIdx = bestCluster.items.findIndex((r) => r.a === data.M);
+    const nextItem = bestCluster.items[curIdx >= 0 ? (curIdx + 1) % bestCluster.items.length : 0];
+    onSelectM(nextItem.a);
+  };
 
   const labels = useMemo(() => {
     const out: PlacedLabel[] = [];
     const placed: LabelBox[] = [];
     const bounds: LabelBox = { x0: geom.padL + 3, y0: geom.padT + 3, x1: geom.padL + geom.plotW - 3, y1: geom.padT + geom.plotH - 3 };
-    const samePos = sel !== null && cAbs(cSub(sel.chi, sel.term)) < 1e-4;
+    const obstacles: LabelObstacles = {
+      points: [
+        ...termClusters.map((c) => ({ cx: geom.mapX(c.pos.re), cy: geom.mapY(c.pos.im), r: c.hasSelected ? 12.5 : 7.5 })),
+        ...chiClusters.map((c) => ({ cx: geom.mapX(c.pos.re), cy: geom.mapY(c.pos.im), r: c.hasSelected ? 10.5 : 8 }))
+      ],
+      rings: [{ cx: geom.originX, cy: geom.originY, r: geom.pxPerUnit, tol: 3.5 }],
+      segments: sel
+        ? [
+            { x1: geom.originX, y1: geom.originY, x2: geom.mapX(sel.term.re), y2: geom.mapY(sel.term.im) },
+            { x1: geom.originX, y1: geom.originY, x2: geom.mapX(sel.chi.re), y2: geom.mapY(sel.chi.im) }
+          ]
+        : []
+    };
 
-    const placeRadial = (id: string, pos: Complex, tries: readonly (readonly [number, number])[], text: string, color: string, bold = false) => {
+    const placeOuter = (id: string, pos: Complex, text: string, color: string, bold = false) => {
       const baseAng = Math.atan2(pos.im, pos.re);
-      for (const [rad, dAng] of tries) {
+      const radialTries: readonly (readonly [number, number])[] = [
+        [1.22, 0], [1.29, 0], [1.36, 0],
+        [1.24, 0.24], [1.24, -0.24],
+        [1.31, 0.38], [1.31, -0.38],
+        [1.34, 0.56], [1.34, -0.56]
+      ];
+      for (const [rad, dAng] of radialTries) {
         const ang = baseAng + dAng;
         const anc: 'start' | 'middle' | 'end' = Math.cos(ang) > 0.35 ? 'start' : Math.cos(ang) < -0.35 ? 'end' : 'middle';
         const hit = tryPlaceLabel(
           geom.originX + Math.cos(ang) * rad * geom.pxPerUnit,
-          geom.originY - Math.sin(ang) * rad * geom.pxPerUnit + 3.5,
-          text, geom.fs, anc, placed, bounds, dAng !== 0
+          geom.originY - Math.sin(ang) * rad * geom.pxPerUnit + (geom.fs + 4) * 0.25,
+          text, geom.fs, bold, anc, placed, bounds, obstacles
         );
         if (hit) { out.push({ id, ...hit, text, color, bold }); return; }
       }
+      if (Math.abs(pos.re) > 0.55) {
+        const edgeX = pos.re > 0 ? bounds.x1 - 2 : bounds.x0 + 2;
+        const edgeAnc: 'start' | 'end' = pos.re > 0 ? 'end' : 'start';
+        const py = geom.mapY(pos.im);
+        for (const dy of [-28, -38, -46, 28, 38, 46]) {
+          const hit = tryPlaceLabel(edgeX, py + dy, text, geom.fs, bold, edgeAnc, placed, bounds, obstacles);
+          if (hit) { out.push({ id, ...hit, text, color, bold }); return; }
+        }
+      }
     };
-
-    const outerTries: readonly (readonly [number, number])[] = [[1.21, 0], [1.26, 0.32], [1.26, -0.32], [1.33, 0.15]];
-    const innerTries: readonly (readonly [number, number])[] = [[0.64, 0], [0.54, 0], [0.72, 0.28]];
 
     if (sel) {
       const cnt = termClusters.find((c) => c.hasSelected)?.items.length ?? 1;
-      const selText = cnt > 1 ? `a=${sel.a} (×${cnt})` : samePos ? `a=${sel.a} (χ=z)` : `a=${sel.a}`;
-      placeRadial('sel-z', sel.term, outerTries, selText, 'var(--p3-amber)', true);
-      if (!samePos) placeRadial('sel-chi', sel.chi, innerTries, `χ(${sel.a})`, 'var(--p3-secondary)', true);
+      const selText = cnt > 1 ? `a=${sel.a} (×${cnt})` : `a=${sel.a}`;
+      placeOuter('sel-z', sel.term, selText, 'var(--p3-amber)', true);
     }
     for (const c of termClusters) {
-      if (c.hasSelected) continue;
-      const text = c.items.length === 1 ? `${c.items[0].a}` : c.items.length === 2 ? `${c.items[0].a},${c.items[1].a}` : `×${c.items.length}`;
-      placeRadial(`z-${c.key}`, c.pos, [[1.21, 0], [1.26, 0.26], [1.26, -0.26]], text, c.hasIncluded ? 'var(--p3-primary)' : 'var(--p3-muted)');
+      if (c.hasSelected || c.items.length <= 1) continue;
+      placeOuter(`z-${c.key}`, c.pos, `×${c.items.length}`, c.hasIncluded ? 'var(--p3-primary)' : 'var(--p3-muted)');
     }
-    if (chiClusters.length <= 4) {
-      for (const c of chiClusters) {
-        if (c.items.length > 1) placeRadial(`chi-${c.key}`, c.pos, [[0.68, 0], [0.56, 0]], `χ×${c.items.length}`, 'var(--p3-secondary)');
-      }
+    for (const c of termClusters) {
+      if (c.hasSelected || c.items.length > 1) continue;
+      placeOuter(`z-${c.key}`, c.pos, `${c.items[0].a}`, c.hasIncluded ? 'var(--p3-primary)' : 'var(--p3-muted)');
     }
     return out;
   }, [geom, sel, termClusters, chiClusters]);
@@ -414,33 +579,35 @@ function UnitCircleComparisonSvg({ data, onSelectM }: { readonly data: GaussSumD
 
   return (
     <div ref={wrapRef} className="p3-svg-wrap">
-      <ComplexPlaneFrame ariaLabel={`法 ${data.q}、j=${data.j}、t=${data.t} の単位円上の χ_j(a) と χ_j(a)e(at/q) の比較図`} geom={geom} xTicks={[-1, 0, 1]} yTicks={[-1, 0, 1]}>
-        <circle cx={geom.originX} cy={geom.originY} r={geom.pxPerUnit} fill="none" stroke="var(--p3-axis)" strokeWidth={1.15} strokeDasharray="4 3" />
+      <ComplexPlaneFrame ariaLabel={`法 ${data.q}、j=${data.j}、t=${data.t} の単位円上の χ_j(a) と χ_j(a)e(at/q) の比較図`} geom={geom} xTicks={[-1, 0, 1]} yTicks={[-1, 0, 1]} onSvgClick={handleSvgClick}>
+        <circle cx={geom.originX} cy={geom.originY} r={geom.pxPerUnit} fill="none" stroke="var(--p3-axis)" strokeWidth={1.15} strokeDasharray="4 3" pointerEvents="none" />
         {sel ? (
-          <>
+          <g pointerEvents="none">
             <line x1={geom.originX} y1={geom.originY} x2={geom.mapX(sel.chi.re)} y2={geom.mapY(sel.chi.im)} stroke="var(--p3-secondary)" strokeWidth={1.35} strokeDasharray="3 3" opacity={0.78} />
             {twistArcPath ? <path d={twistArcPath} fill="none" stroke="var(--p3-amber)" strokeWidth={1.55} opacity={0.85} /> : null}
             <line x1={geom.originX} y1={geom.originY} x2={geom.mapX(sel.term.re)} y2={geom.mapY(sel.term.im)} stroke="var(--p3-amber)" strokeWidth={2.2} />
-          </>
+          </g>
         ) : null}
-        {chiClusters.map((c) => (
-          <circle key={`cr-${c.key}`} cx={geom.mapX(c.pos.re)} cy={geom.mapY(c.pos.im)} r={c.hasSelected ? 7.2 : c.items.length > 1 ? 6.2 : 5.4} fill="none" stroke="var(--p3-secondary)" strokeWidth={c.hasSelected ? 2.4 : 1.65} />
+        {orderedChiClusters.map((c) => (
+          <circle key={`cr-${c.key}`} cx={geom.mapX(c.pos.re)} cy={geom.mapY(c.pos.im)} r={c.hasSelected ? 7.2 : c.items.length > 1 ? 6.2 : 5.4} fill="none" stroke="var(--p3-secondary)" strokeWidth={c.hasSelected ? 2.4 : 1.65} pointerEvents="none" />
         ))}
-        {termClusters.map((c) => {
+        {orderedTermClusters.map((c) => {
           const px = geom.mapX(c.pos.re);
           const py = geom.mapY(c.pos.im);
-          const targetA = c.items[c.items.length - 1].a;
           const fill = c.hasSelected ? 'var(--p3-amber)' : c.hasIncluded ? 'var(--p3-primary)' : 'var(--p3-muted)';
+          const titleText = c.items.length > 1
+            ? `a=${c.items.map((r) => r.a).join(',')}（×${c.items.length}・クリックで巡回選択）`
+            : `a=${c.items[0].a}（クリックで M=${c.items[0].a}）`;
           return (
-            <g key={`td-${c.key}`} className="gs-svg-hit" onClick={() => onSelectM(targetA)}>
-              <title>{`a=${c.items.map((r) => r.a).join(',')}（クリックで M=${targetA}）`}</title>
+            <g key={`td-${c.key}`} className="gs-svg-hit">
+              <title>{titleText}</title>
               {c.hasSelected ? <circle cx={px} cy={py} r={8.6} fill="none" stroke="var(--p3-amber)" strokeWidth={1.5} opacity={0.75} /> : null}
               <circle cx={px} cy={py} r={c.hasSelected ? 4.8 : c.hasIncluded ? 3.8 : 3.2} fill={fill} stroke="var(--bg-main)" strokeWidth={1.3} opacity={c.hasSelected || c.hasIncluded ? 1 : 0.65} />
             </g>
           );
         })}
         {labels.map((lb) => (
-          <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.fs} fontWeight={lb.bold ? 700 : 600} fill={lb.color}>{lb.text}</text>
+          <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.fs} fontWeight={lb.bold ? 700 : 600} fill={lb.color} className="gs-svg-label" pointerEvents="none">{lb.text}</text>
         ))}
       </ComplexPlaneFrame>
     </div>
@@ -503,6 +670,8 @@ function PartialSumPathSvg({ data }: { readonly data: GaussSumData }) {
   }, [data.partialSums, data.M, geom]);
 
   const showG1Marker = !data.isPrincipal && data.t >= 2;
+  const g1CoincidesWithGt = showG1Marker && data.tCheck?.chiTExactTex === '1';
+  const g1CoincidesWithSm = showG1Marker && cAbs(cSub(data.g1, data.currentPartial)) <= 1e-4;
   const isAtFull = data.M === data.q - 1;
   const subM = toSubscript(data.M);
   const subT = toSubscript(data.t);
@@ -511,35 +680,109 @@ function PartialSumPathSvg({ data }: { readonly data: GaussSumData }) {
     const out: PlacedLabel[] = [];
     const placed: LabelBox[] = [];
     const bounds: LabelBox = { x0: geom.padL + 4, y0: geom.padT + 4, x1: geom.padL + geom.plotW - 4, y1: geom.padT + geom.plotH - 4 };
-    const placeNear = (id: string, z: Complex, text: string, color: string, bold = false) => {
+
+    const pointObstacles: ObstacleCircle[] = [
+      { cx: geom.originX, cy: geom.originY, r: 7 },
+      ...data.partialSums.slice(1, data.M).map((pt) => ({ cx: geom.mapX(pt.re), cy: geom.mapY(pt.im), r: 6 })),
+      { cx: geom.mapX(data.currentPartial.re), cy: geom.mapY(data.currentPartial.im), r: isAtFull ? 13 : 10 }
+    ];
+    if (!isAtFull) pointObstacles.push({ cx: geom.mapX(data.fullSum.re), cy: geom.mapY(data.fullSum.im), r: 10 });
+    if (showG1Marker) {
+      pointObstacles.push({
+        cx: geom.mapX(data.g1.re),
+        cy: geom.mapY(data.g1.im),
+        r: g1CoincidesWithGt || g1CoincidesWithSm ? 13 : 9
+      });
+    }
+
+    const segmentObstacles: ObstacleSeg[] = [];
+    for (let i = 0; i < data.partialSums.length - 1; i += 1) {
+      const a = data.partialSums[i];
+      const b = data.partialSums[i + 1];
+      segmentObstacles.push({ x1: geom.mapX(a.re), y1: geom.mapY(a.im), x2: geom.mapX(b.re), y2: geom.mapY(b.im) });
+    }
+    if (showG1Marker) {
+      segmentObstacles.push({ x1: geom.originX, y1: geom.originY, x2: geom.mapX(data.g1.re), y2: geom.mapY(data.g1.im) });
+    }
+
+    const obstacles: LabelObstacles = {
+      points: pointObstacles,
+      rings: data.sqrtCircleApplies ? [{ cx: geom.originX, cy: geom.originY, r: data.sqrtQ * geom.pxPerUnit, tol: 3.5 }] : [],
+      segments: segmentObstacles
+    };
+
+    const placeNear = (id: string, z: Complex, textCandidates: readonly string[], color: string, bold = false) => {
       const px = geom.mapX(z.re);
       const py = geom.mapY(z.im);
-      const dx = z.re >= 0 ? 10 : -10;
-      const dy = z.im >= 0 ? -10 : 12;
-      for (const [ox, oy, anc] of [[dx, dy, dx > 0 ? 'start' : 'end'], [dx, -dy, dx > 0 ? 'start' : 'end'], [-dx, dy, dx > 0 ? 'end' : 'start'], [-dx, -dy, dx > 0 ? 'end' : 'start']] as const) {
-        const hit = tryPlaceLabel(px + ox, py + oy, text, geom.fs, anc, placed, bounds);
-        if (hit) { out.push({ id, ...hit, text, color, bold }); return; }
+      const estH = geom.fs + 4;
+      const sx = z.re >= 0 ? 1 : -1;
+      const sy = z.im >= 0 ? -1 : 1;
+      const dirs: readonly (readonly [number, number, 'start' | 'middle' | 'end'])[] = [
+        [sx, sy, sx > 0 ? 'start' : 'end'],
+        [sx, -sy, sx > 0 ? 'start' : 'end'],
+        [0, 1, 'middle'],
+        [0, -1, 'middle'],
+        [-sx, sy, sx > 0 ? 'end' : 'start'],
+        [-sx, -sy, sx > 0 ? 'end' : 'start'],
+        [sx, 0, sx > 0 ? 'start' : 'end'],
+        [-sx, 0, sx > 0 ? 'end' : 'start']
+      ];
+      for (const text of textCandidates) {
+        for (const gap of [14, 20, 26]) {
+          for (const [ux, uy, anc] of dirs) {
+            const cx = ux === 0 ? px : px + ux * gap;
+            const cy = uy === 0
+              ? py + estH * 0.25
+              : uy > 0
+                ? py + gap + estH * 0.78
+                : py - gap - estH * 0.28;
+            const hit = tryPlaceLabel(cx, cy, text, geom.fs, bold, anc, placed, bounds, obstacles);
+            if (hit) { out.push({ id, ...hit, text, color, bold }); return; }
+          }
+        }
       }
     };
 
     const sameAsFull = cAbs(cSub(data.fullSum, data.currentPartial)) <= 1e-4;
-    const smLabel = data.M === 0 ? (sameAsFull ? `S₀=G${subT}=0` : 'S₀=0') : isAtFull ? `S${subM}=G${subT}` : `S${subM}`;
-    placeNear('sm', data.currentPartial, smLabel, data.M === 0 ? 'var(--p3-muted)' : 'var(--p3-amber)', true);
-    if (!isAtFull && !sameAsFull) placeNear('gt', data.fullSum, `G${subT}`, 'var(--p3-rose)', true);
-    if (showG1Marker && cAbs(cSub(data.g1, data.fullSum)) > 1e-4) placeNear('g1', data.g1, 'G₁', 'var(--p3-violet)');
+    const smTexts = data.M === 0
+      ? (sameAsFull ? [`S₀=G${subT}=0`, 'S₀=0'] : ['S₀=0'])
+      : isAtFull
+        ? (g1CoincidesWithGt ? [`S${subM}=G${subT}=G₁`, `S${subM}=G${subT}`] : [`S${subM}=G${subT}`])
+        : [`S${subM}`];
+    placeNear('sm', data.currentPartial, smTexts, data.M === 0 ? 'var(--p3-muted)' : 'var(--p3-amber)', true);
+    if (!isAtFull && !sameAsFull) {
+      placeNear('gt', data.fullSum, g1CoincidesWithGt ? [`G${subT}=G₁`, `G${subT}`] : [`G${subT}`], 'var(--p3-rose)', true);
+    }
+    if (showG1Marker && !g1CoincidesWithGt && !g1CoincidesWithSm) {
+      placeNear('g1', data.g1, ['G₁'], 'var(--p3-violet)');
+    }
 
     if (data.sqrtCircleApplies) {
-      const r = data.sqrtQ;
-      for (const [rx, ry] of [[0.72 * r, 0.72 * r], [-0.72 * r, 0.72 * r], [0.72 * r, -0.72 * r], [-0.72 * r, -0.72 * r]] as const) {
-        const hit = tryPlaceLabel(geom.mapX(rx) + (rx >= 0 ? 6 : -6), geom.mapY(ry) + (ry >= 0 ? -4 : 12), `|z|=√${data.q}`, geom.fs - 0.3, rx >= 0 ? 'start' : 'end', placed, bounds);
-        if (hit) { out.push({ id: 'sqrt-r', ...hit, text: `|z|=√${data.q}`, color: 'var(--p3-secondary)', bold: true }); break; }
+      const rPx = data.sqrtQ * geom.pxPerUnit;
+      const fsCircle = geom.fs - 0.3;
+      const estH = fsCircle + 4;
+      const text = `|z|=√${data.q}`;
+      const angles = [Math.PI / 4, (3 * Math.PI) / 4, -Math.PI / 4, (-3 * Math.PI) / 4, 0.35, Math.PI - 0.35, -0.35, -Math.PI + 0.35];
+      let done = false;
+      for (const pad of [10, 16]) {
+        if (done) break;
+        for (const ang of angles) {
+          const ux = Math.cos(ang);
+          const uy = -Math.sin(ang);
+          const anc: 'start' | 'middle' | 'end' = ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle';
+          const cx = geom.originX + ux * (rPx + pad);
+          const cy = geom.originY + uy * (rPx + pad) + (uy > 0 ? estH * 0.72 : uy < 0 ? -estH * 0.22 : estH * 0.25);
+          const hit = tryPlaceLabel(cx, cy, text, fsCircle, true, anc, placed, bounds, obstacles);
+          if (hit) { out.push({ id: 'sqrt-r', ...hit, text, color: 'var(--p3-secondary)', bold: true }); done = true; break; }
+        }
       }
     }
     return out;
-  }, [geom, data.M, data.q, data.currentPartial, data.fullSum, data.g1, data.sqrtCircleApplies, data.sqrtQ, isAtFull, showG1Marker, subM, subT]);
+  }, [geom, data.M, data.q, data.partialSums, data.currentPartial, data.fullSum, data.g1, data.sqrtCircleApplies, data.sqrtQ, isAtFull, showG1Marker, g1CoincidesWithGt, g1CoincidesWithSm, subM, subT]);
 
   const g1x = geom.mapX(data.g1.re);
   const g1y = geom.mapY(data.g1.im);
+  const sharedDiamondR = isAtFull || g1CoincidesWithSm ? 10.6 : 8.6;
 
   return (
     <div ref={wrapRef} className="p3-svg-wrap">
@@ -548,7 +791,9 @@ function PartialSumPathSvg({ data }: { readonly data: GaussSumData }) {
         {showG1Marker ? (
           <>
             <line x1={geom.originX} y1={geom.originY} x2={g1x} y2={g1y} stroke="var(--p3-violet)" strokeWidth={1.15} strokeDasharray="2.5 3" opacity={0.75} />
-            <polygon points={`${g1x},${g1y - 4.8} ${g1x + 4.8},${g1y} ${g1x},${g1y + 4.8} ${g1x - 4.8},${g1y}`} fill="var(--p3-violet)" stroke="var(--bg-main)" strokeWidth={1.2} />
+            {!g1CoincidesWithGt && !g1CoincidesWithSm ? (
+              <polygon points={`${g1x},${g1y - 4.8} ${g1x + 4.8},${g1y} ${g1x},${g1y + 4.8} ${g1x - 4.8},${g1y}`} fill="var(--p3-violet)" stroke="var(--bg-main)" strokeWidth={1.2} />
+            ) : null}
           </>
         ) : null}
         {remainPoly ? <path d={remainPoly} fill="none" stroke="var(--p3-muted)" strokeWidth={1.45} strokeDasharray="4 3" opacity={0.58} /> : null}
@@ -566,8 +811,11 @@ function PartialSumPathSvg({ data }: { readonly data: GaussSumData }) {
         {!isAtFull ? <circle cx={geom.mapX(data.fullSum.re)} cy={geom.mapY(data.fullSum.im)} r={5.2} fill="var(--bg-main)" stroke="var(--p3-rose)" strokeWidth={2} /> : null}
         {isAtFull ? <circle cx={geom.mapX(data.currentPartial.re)} cy={geom.mapY(data.currentPartial.im)} r={7.8} fill="none" stroke="var(--p3-rose)" strokeWidth={1.7} /> : null}
         <circle cx={geom.mapX(data.currentPartial.re)} cy={geom.mapY(data.currentPartial.im)} r={5} fill={data.M === 0 ? 'var(--p3-muted)' : 'var(--p3-amber)'} stroke="var(--bg-main)" strokeWidth={1.5} />
+        {showG1Marker && (g1CoincidesWithGt || g1CoincidesWithSm) ? (
+          <polygon points={`${g1x},${g1y - sharedDiamondR} ${g1x + sharedDiamondR},${g1y} ${g1x},${g1y + sharedDiamondR} ${g1x - sharedDiamondR},${g1y}`} fill="none" stroke="var(--p3-violet)" strokeWidth={1.85} pointerEvents="none" />
+        ) : null}
         {labels.map((lb) => (
-          <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.fs} fontWeight={lb.bold ? 700 : 600} fill={lb.color}>{lb.text}</text>
+          <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.fs} fontWeight={lb.bold ? 700 : 600} fill={lb.color} className="gs-svg-label" pointerEvents="none">{lb.text}</text>
         ))}
       </ComplexPlaneFrame>
     </div>
@@ -589,6 +837,17 @@ export function GaussSumFigure() {
   const isAtFull = data.M === data.q - 1;
   const subM = toSubscript(data.M);
   const subT = toSubscript(data.t);
+  const isSelectedChiExact = data.selectedRow !== null && exactCardinalTex(data.j * data.selectedRow.k, data.q - 1) !== null;
+  const selectedChiRel = isSelectedChiExact ? '=' : '≈';
+  const g1CoincidesWithGt = !data.isPrincipal && data.t >= 2 && data.tCheck?.chiTExactTex === '1';
+  const selectedSamePosCount = useMemo(() => {
+    if (!data.selectedRow) return 0;
+    const phi = data.q - 1;
+    const den = phi * data.q;
+    const keyOf = (r: GaussTermRow) => (((data.j * r.k * data.q + r.a * data.t * phi) % den) + den) % den;
+    const target = keyOf(data.selectedRow);
+    return data.rows.filter((r) => keyOf(r) === target).length;
+  }, [data.selectedRow, data.rows, data.j, data.q, data.t]);
 
   const handleSelectQ = (nextQ: GaussModulus) => {
     setQ(nextQ);
@@ -619,7 +878,16 @@ export function GaussSumFigure() {
     { id: 'step', kind: 'line', color: 'amber', label: data.M === 0 ? <>空和 <MathInline tex="S_0=0" /></> : <>最終項 <MathInline tex={`z_{${data.M}}`} /></> },
     { id: 'full', kind: 'ring', color: 'rose', label: <>全和 <MathInline tex={`G_{${data.t}}`} /></> },
     ...(data.sqrtCircleApplies ? [{ id: 'sqrt', kind: 'dashed' as const, color: 'secondary' as const, label: <>半径 <MathInline tex={`\\sqrt{${data.q}}`} /> 円</> }] : []),
-    ...(!data.isPrincipal && data.t >= 2 ? [{ id: 'g1', kind: 'dot' as const, color: 'violet' as const, label: <>基準 <MathInline tex="G_1" /></> }] : [])
+    ...(!data.isPrincipal && data.t >= 2
+      ? [{
+          id: 'g1',
+          kind: 'dot' as const,
+          color: 'violet' as const,
+          label: g1CoincidesWithGt
+            ? <>基準 <MathInline tex="G_1" />（<MathInline tex={`\\chi_{${data.j}}(${data.t})=1`} /> のため <MathInline tex={`G_{${data.t}}`} /> と共通点）</>
+            : <>基準 <MathInline tex="G_1" /></>
+        }]
+      : [])
   ];
 
   return (
@@ -656,14 +924,17 @@ export function GaussSumFigure() {
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard
           heading={<>単位円上の <MathInline tex="\chi_j(a)" /> と <MathInline tex="\chi_j(a)e(at/q)" /></>}
-          note={data.M === 0 ? 'M=0：項未選択' : `選択 a=${data.M}（${data.g}${toSuperscript(data.selectedRow?.k ?? 0)} ≡ ${data.M}）`}
+          note={data.M === 0 ? 'M=0：項未選択' : `選択 a=${data.M}（${data.g}${toSuperscript(data.selectedRow?.k ?? 0)} ≡ ${data.M} (mod ${data.q})）`}
           legend={leftLegend}
         >
           <UnitCircleComparisonSvg data={data} onSelectM={setM} />
           <div className="gs-inspect-bar" aria-live="polite">
             {data.selectedRow ? (
               <>
-                <span className="p3-mono">a={data.selectedRow.a} ({data.g}{toSuperscript(data.selectedRow.k)}): χ={data.selectedRow.chiShortPlain}</span>
+                <span className="p3-mono">
+                  a={data.selectedRow.a} ≡ {data.g}{toSuperscript(data.selectedRow.k)} (mod {data.q}): χ {selectedChiRel} {data.selectedRow.chiShortPlain}
+                  {selectedSamePosCount > 1 ? `（×${selectedSamePosCount}）` : ''}
+                </span>
                 <span className="gs-inspect-detail is-amber">z{toSubscript(data.selectedRow.a)} ≈ {fmtComplex(data.selectedRow.term, 4, false)}</span>
               </>
             ) : (
@@ -673,6 +944,7 @@ export function GaussSumFigure() {
               </>
             )}
           </div>
+          <p className="gs-legend-note">同位置の複数項は ×個数 表示（クリックで巡回選択）。密集時は選択項を優先し、全項は下の表で確認できます。</p>
         </PartThreePlotCard>
 
         <PartThreePlotCard
@@ -684,7 +956,11 @@ export function GaussSumFigure() {
           <div className="gs-inspect-bar" aria-live="polite">
             <span className="p3-mono">{data.M === 0 ? 'S₀ = 0' : `S${subM} ≈ ${fmtComplex(data.currentPartial, 4, false)}`}</span>
             <span className={`gs-inspect-detail ${isAtFull ? 'is-secondary' : 'is-rose'}`}>
-              {isAtFull ? `|G${subT}| ≈ ${fmtReal(data.fullSumAbs, 5, false)}` : `|S${subM}| ≈ ${fmtReal(data.currentPartialAbs, 4, false)}（全和 G${subT} と別）`}
+              {isAtFull
+                ? `|G${subT}| ≈ ${fmtReal(data.fullSumAbs, 5, false)}${g1CoincidesWithGt ? `（G${subT}=G₁）` : ''}`
+                : data.M === 0
+                  ? '|S₀| = 0（空和）'
+                  : `|S${subM}| ≈ ${fmtReal(data.currentPartialAbs, 4, false)}・途中（${data.M}項）`}
             </span>
           </div>
         </PartThreePlotCard>
@@ -721,7 +997,7 @@ export function GaussSumFigure() {
 
           <IntSliderBlock
             label={<>周波数 <MathInline tex={`t\\in\\{0,\\dots,${data.q - 1}\\}`} /></>}
-            valueText={`t = ${data.t}${data.tCheck ? `（${data.g}${toSuperscript(data.tCheck.kt)} ≡ ${data.t}）` : '（零周波数）'}`}
+            valueText={`t = ${data.t}${data.tCheck ? `（${data.g}${toSuperscript(data.tCheck.kt)} ≡ ${data.t} (mod ${data.q})）` : '（零周波数）'}`}
             min={0} max={data.q - 1} value={data.t} decLabel="t を 1 減らす" incLabel="t を 1 増やす" groupLabel="周波数 t の切替" onChange={setT}
             extraButtons={
               <>
@@ -750,7 +1026,7 @@ export function GaussSumFigure() {
           </div>
           <div className="gs-table-wrap" role="region" aria-label={`法 ${data.q}、j=${data.j}、t=${data.t} における各項と部分和の一覧表`}>
             <table className="gs-table">
-              <thead><tr><th scope="col">a</th><th scope="col">{data.g}ᵏ</th><th scope="col">χⱼ(a)</th><th scope="col">χⱼ(a)e(at/q)</th><th scope="col">Sₐ</th></tr></thead>
+              <thead><tr><th scope="col">a</th><th scope="col">{data.g}ᵏ (mod {data.q})</th><th scope="col">χⱼ(a)</th><th scope="col">χⱼ(a)e(at/q)</th><th scope="col">Sₐ</th></tr></thead>
               <tbody>
                 {data.rows.map((row) => (
                   <tr key={row.a} className={row.a === data.M ? 'is-active' : row.a > data.M ? 'is-after' : undefined}>
@@ -800,8 +1076,8 @@ export function GaussSumFigure() {
               )}
               <dd className="p3-readout-sub">
                 {data.selectedRow
-                  ? `選択項 a=${data.selectedRow.a} (${data.g}${toSuperscript(data.selectedRow.k)}): χⱼ(${data.selectedRow.a})=${data.selectedRow.chiShortPlain}、z${toSubscript(data.selectedRow.a)} ≈ ${fmtComplex(data.selectedRow.term, 4, false)}。`
-                  : 'M=0 のため各項は未選択。全和 Gₜ は a=1..q−1 すべての和です。'}
+                  ? `選択項 a=${data.selectedRow.a} ≡ ${data.g}${toSuperscript(data.selectedRow.k)} (mod ${data.q})（指数 k=${data.selectedRow.k}）: χⱼ(${data.selectedRow.a}) ${selectedChiRel} ${data.selectedRow.chiShortPlain}、z${toSubscript(data.selectedRow.a)} ≈ ${fmtComplex(data.selectedRow.term, 4, false)}。`
+                  : 'M=0（空和）のため各項は未選択。全和 Gₜ は a=1..q−1 すべての和です。'}
               </dd>
             </div>
 
@@ -832,12 +1108,17 @@ export function GaussSumFigure() {
               <dd className="p3-readout-sub">
                 {isAtFull
                   ? 'M=q−1 のため部分和終点と全和が一致（理論値は =、倍精度の丸め値は ≈ で表記）。'
-                  : `途中部分和 S${subM} は全和 G${subT} と異なります。定理 34.1 は全和（M=${data.q - 1}）の性質です。`}
+                  : data.M === 0
+                    ? 'M=0（空和）で M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理34.1は全和の性質です。'
+                    : 'M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理34.1は全和の性質です。'}
+                {data.sqrtCircleApplies
+                  ? ' |Gₜ|−√q などの残差は数学上厳密に 0 であり、約 10⁻¹⁵ などは計算機の丸め誤差です。'
+                  : ' 理論値との残差は数学上厳密に 0 であり、約 10⁻¹⁵ などは計算機の丸め誤差です。'}
               </dd>
             </div>
 
             <div className="p3-readout-row">
-              <dt className="p3-readout-key">共役変換 <MathInline tex="G_t=\overline{\chi_j(t)}\,G_1" /> と符号照合</dt>
+              <dt className="p3-readout-key">共役変換 <MathInline tex="G_t=\overline{\chi_j(t)}\,G_1" />（<MathInline tex="t\neq 0" />）と符号照合</dt>
               {data.tCheck ? (
                 <>
                   <dd className="gs-math-flow">
@@ -855,12 +1136,13 @@ export function GaussSumFigure() {
                   </dd>
                   <dd className="p3-readout-sub">
                     {data.tCheck.chiTIsReal
-                      ? `χⱼ(${data.t}) は実数値（符号 ${data.tCheck.chiT.re > 0 ? '+1' : '−1'}）のため共役も同値。反対符号では差 ${fmtReal(data.tCheck.altResidual, 4, false)}。`
-                      : `虚部の符号が反転した共役 χ̄ⱼ(${data.t}) が一致（非共役 χⱼ(${data.t})G₁ とは差 ${fmtReal(data.tCheck.altResidual, 4, false)}）。`}
+                      ? `χⱼ(${data.t}) は実数値（${data.tCheck.chiT.re > 0 ? '+1' : '−1'}）のため非共役 χⱼ(${data.t})G₁ も共役 χ̄ⱼ(${data.t})G₁ と同じ。別比較として反対符号 (−χⱼ(${data.t}))G₁ とは差 ${fmtReal(data.tCheck.altResidual, 4, false)}。`
+                      : `虚部の符号が反転した共役 χ̄ⱼ(${data.t}) が一致（誤った非共役 χⱼ(${data.t})G₁ とは差 ${fmtReal(data.tCheck.altResidual, 4, false)}）。`}
+                    {' Gₜ−χ̄ⱼ(t)G₁ の残差は数学上厳密に 0 であり、約 10⁻¹⁵ などは計算機の丸め誤差です。'}
                   </dd>
                 </>
               ) : (
-                <dd className="p3-readout-sub">t = 0（χⱼ(0)=0）のため Gₜ = χ̄ⱼ(t)G₁ の適用外。主指標では G₀ = q−1、非主指標では直交性より G₀ = 0。</dd>
+                <dd className="p3-readout-sub">非主指標では G₀=0=χ̄ⱼ(0)G₁ も成立（直交性）。主指標では G₀=q−1 となり、この等式は成立しない。</dd>
               )}
             </div>
           </dl>
