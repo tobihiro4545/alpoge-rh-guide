@@ -1,13 +1,10 @@
 # fig-26-02：有限体 $\mathbb{F}_q$ の乗法群 $\mathbb{F}_q^\times$ の巡回構造——元の位数・べき乗軌道と原始元
 
-> [!NOTE]
-> 本仕様書は先行執筆段階の設計であり、対応する React / TypeScript コンポーネントは**未実装**である。共通 UI への組込および表示検証は後続工程で実施する。
-
 ## 1. 図解 ID とタイトル
 
 - **図解 ID**: `fig-26-02`
 - **タイトル**: `fig-26-02：有限体 F_q の乗法群 F_q^× の巡回構造——元の位数・べき乗軌道と原始元`
-- **配置先**: 第26章 §26.3（`<a id="fig-26-02"></a>`、本文では「（未実装）」を明記）
+- **配置先**: 第26章 §26.7（`<a id="fig-26-02"></a>`、`src/components/FiniteFieldFigures.tsx` の `MultiplicativeCycleFigure` として実装済み）
 
 ## 2. 目的
 
@@ -21,19 +18,19 @@
 
 ## 3. 操作（UI コントロール）
 
-1. **有限体 $q$ の選択（ボタン／セレクト）**
+1. **有限体 $q$ の選択（ボタン＋`初期値へ戻す` ボタン）**
    - $\mathbb{F}_4$（$q = 2^2,\ P(T) = T^2 + T + 1,\ \#\mathbb{F}_4^\times = 3$）
    - $\mathbb{F}_5$（$q = 5^1,\ \mathbb{Z}/5\mathbb{Z},\ \#\mathbb{F}_5^\times = 4$）
    - $\mathbb{F}_7$（$q = 7^1,\ \mathbb{Z}/7\mathbb{Z},\ \#\mathbb{F}_7^\times = 6$）
    - $\mathbb{F}_8$（$q = 2^3,\ P(T) = T^3 + T + 1,\ \#\mathbb{F}_8^\times = 7$）
-   - $\mathbb{F}_9$（$q = 3^2,\ P(T) = T^2 + 1,\ \#\mathbb{F}_9^\times = 8$、既定で「原始元でない生成根 $\omega$」と「原始元 $1 + \omega$」の対比が可能）
+   - $\mathbb{F}_9$（既定：$q = 3^2,\ P(T) = T^2 + 1,\ \#\mathbb{F}_9^\times = 8$）
 2. **検査元 $\beta \in \mathbb{F}_q^\times$ の選択**
-   - 円周図上の頂点クリック、またはプルダウンから選択。
-   - クイック選択ボタン（$\mathbb{F}_9$ 選択時など：「生成根 $\omega$（位数4）」「原始元 $1 + \omega$（位数8）」）。
+   - 円周図上の頂点クリック、またはプルダウン `元 β ∈ F_q^× を選ぶ` から選択。
+   - クイック比較ボタン（$\mathbb{F}_9$ 選択時：`ω = T（位数 4）` と `1 + ω = 1 + T（位数 8・原始元）`）。
 3. **べき乗ステップスライダー $k \in [0, q - 1]$**
-   - $\beta^0 = 1, \beta^1, \dots, \beta^k$ までの矢印とハイライトを段階的に進める（既定は全周期表示 $k = \operatorname{ord}(\beta)$）。
+   - スライダーおよび `k - 1`、`k + 1`、`一周期（k = ...）` ボタンにより $\beta^0 = 1, \beta^1, \dots, \beta^k$ までの矢印とハイライトを進められる（既定は一周期表示 $k = \operatorname{ord}(\beta)$、2周目以降の重複辺は破線で描画）。
 4. **位数フィルタ $d \mid (q - 1)$**
-   - 任意の約数 $d$ を選ぶと、円周上で $\operatorname{ord}(x) = d$ を満たす元（$X^d - 1 = 0$ の原始根）のみを強調表示する。
+   - `すべて` または各約数 `d = ...` ボタン（あるいはバーチャートの棒クリック）により、円周上で $\operatorname{ord}(x) = d$ を満たす元のみを強調表示する。
 
 ## 4. 表示内容および共通レイアウト仕様
 
@@ -46,21 +43,20 @@
 ### 上段表示内容
 
 - **上段左列（`1.15fr`）：乗法群 $\mathbb{F}_q^\times$ の巡回軌道図（SVG）**
-  - あらかじめ選んだ固定原始元 $g_0 \in \mathbb{F}_q^\times$ のべき乗順 $g_0^0, g_0^1, \dots, g_0^{q-2}$ に $q - 1$ 個の頂点を正 $(q - 1)$ 角形として円周上に等間隔配置する（零元 $0$ は中心の外に別枠注記し、乗法群の元ではないことを明確にする）。
-  - 選択元 $\beta \in \mathbb{F}_q^\times$ に対し、有向辺 $\beta^0 \to \beta^1 \to \cdots \to \beta^{\min(k, \operatorname{ord}(\beta))}$ を矢印付き弧で描画する。
+  - あらかじめ選んだ基準原始元 $g_0 \in \mathbb{F}_q^\times$ のべき乗順 $g_0^0, g_0^1, \dots, g_0^{q-2}$ に $q - 1$ 個の頂点を時計回りの正 $(q - 1)$ 角形として円周上に等間隔配置する（零元 $0$ は `0 ∉ F_q^×` バッジとして枠外注記し、乗法群の元ではないことを明確にする）。
+  - 選択元 $\beta \in \mathbb{F}_q^\times$ に対し、有向辺 $\beta^0 \to \beta^1 \to \cdots \to \beta^k$ を矢印付き弧で描画し、周期を超えた2周目以降の重複辺は破線で区別する。
   - $\operatorname{ord}(\beta) = q - 1$（原始元）のとき巡回閉路が全頂点を通過する色調で強調し、$\operatorname{ord}(\beta) < q - 1$ のときは閉じた部分多角形（部分群 $\langle\beta\rangle$）として可視化する。
 - **上段右列（`0.85fr`）：位数 $d \mid (q - 1)$ ごとの元個数分布バーチャート（SVG）**
-  - 横軸（または行）に $q - 1$ のすべての正の約数 $d$ を昇順で並べ、実際の要素数 $N_{\mathbb{F}_q^\times}(d)$ と理論値 $\varphi(d)$ を並べて棒グラフ表示する（常に一致する）。
-  - 合計 $\sum_{d \mid (q - 1)} N_{\mathbb{F}_q^\times}(d) = q - 1$ および素数べきの位数（例：$\mathbb{F}_8^\times$ の位数 $7$ は $\varphi(7) = 6$ 個の原始元）を数値表示する。
+  - $q - 1$ のすべての正の約数 $d$ を昇順で並べ、実個数 $N_{\mathbb{F}_q^\times}(d)$ と理論値 $\varphi(d)$ を並べて棒グラフ表示し（各バーのクリックで位数フィルタ切替可）、合計が $q - 1$ に一致することを数値表示する。
 
 ### 下段表示内容
 
-- **下段左列（`1.15fr`）：UI コントロールとべき乗軌道の多項式基底表**
+- **下段左列（`1.15fr`）：UI コントロールとべき乗軌道の計算チップ列**
   - 有限体 $q$・検査元 $\beta$・ステップ $k$・位数フィルタのコントロール群。
-  - 選択元 $\beta$ のべき乗 $\beta^0, \beta^1, \dots, \beta^{\operatorname{ord}(\beta)}$ の多項式基底表示（例：$\mathbb{F}_4$ なら $1, \alpha, \alpha + 1, 1$）のリスト表。
+  - 選択元 $\beta$ のべき乗 $\beta^0, \beta^1, \dots, \beta^k$ の多項式基底表示（例：$\mathbb{F}_4$ なら $1, \alpha, \alpha + 1, 1$）を各ステップのチップとして表示する。
 - **下段右列（`0.85fr`）：選択元 $\beta$ の構造サマリーカード**
-  - 乗法位数 $\operatorname{ord}_{\mathbb{F}_q^\times}(\beta)$ と $q - 1$ の比、原始元判定（`原始元（生成元）` / `真の部分群の元`）。
-  - 代入準同型 $\mathrm{ev}_\beta\colon \mathbb{F}_p[T] \to \mathbb{F}_q$ の核のモニック生成元である**最小多項式** $m_\beta(T) \in \mathbb{F}_p[T]$（例：$\mathbb{F}_9$ で $\beta = \omega$ なら $T^2 + 1$、$\beta = 1 + \omega$ なら $T^2 + T + 2$、$\beta = 2$ なら $T + 1$）。
+  - 乗法位数 $\operatorname{ord}_{\mathbb{F}_q^\times}(\beta)$、現在位置 $\beta^k$、原始元判定（`原始元（生成元）` / `真の部分群の元`）。
+  - 代入準同型 $\mathrm{ev}_\beta\colon \mathbb{F}_p[T] \to \mathbb{F}_q$ の核のモニック生成元である**最小多項式** $m_\beta(X) \in \mathbb{F}_p[X]$（例：$\mathbb{F}_9$ で $\beta = \omega$ なら $X^2 + 1$、$\beta = 1 + \omega$ なら $X^2 + X + 2$、$\beta = 2$ なら $X + 1$）。
   - 注意枠：※ 本図解は小位数の有限体における具体的な構造確認用であり、補題 26.4 および定理 26.2 の一般証明を代替するものではありません。
 
 ## 5. 対応する定理・定義 ID
@@ -80,5 +76,5 @@
 - **数値アルゴリズム**:
   1. すべての元を $\mathbb{F}_p$ 上の長さ $r$ 係数ベクトルとして保持し、$P(T)$ による剰余乗算を厳密整数演算で定義する。
   2. 各 $\beta \in \mathbb{F}_q^\times$ について $\beta^1, \beta^2, \dots$ を順に計算し、最初に単位元 $1$ に一致した最小の指数 $d \ge 1$ を $\operatorname{ord}(\beta)$ とする（有限体ゆえ高々 $q - 1$ ステップで厳密停止）。
-  3. $\beta$ の $\mathbb{F}_p$ 上の最小多項式は、$1, \beta, \dots, \beta^r$ の $\mathbb{F}_p$-線形従属関係をガウスの消去法（$\mathbb{F}_p$ 上の厳密有理整数演算）またはモニック多項式探索により厳密に決定する。
-  4. SVG の頂点座標 $(cx + R\cos\theta_j,\ cy + R\sin\theta_j)$（$\theta_j = -\frac{\pi}{2} + \frac{2\pi j}{q - 1}$）の計算のみ JavaScript の倍精度浮動小数点 `Math.cos` / `Math.sin` を用いるが、代数的判定（乗算・位数・最小多項式）には一切浮動小数点を使用しないため、代数計算の誤差はゼロである。
+  3. $\beta$ の $\mathbb{F}_p$ 上の最小多項式 $m_\beta(X)$ は、フロベニウス共役列 $\beta, \beta^p, \beta^{p^2}, \dots$ が最初に $\beta$ に戻るまでの相異なる共役元 $\beta_0, \dots, \beta_{d-1}$ を用いて共役積 $\prod_{j=0}^{d-1}(X - \beta_j)$ を多項式乗算で厳密に展開して決定する。
+  4. 代数的判定（乗算・位数・最小多項式）は JavaScript の安全な整数の範囲で四則演算と剰余を行うため代数計算の誤差はゼロであり、`Math.cos` / `Math.sin` による三角関数の近似値は SVG の頂点座標 $(cx + R\cos\theta_j,\ cy + R\sin\theta_j)$（$\theta_j = -\frac{\pi}{2} + \frac{2\pi j}{q - 1}$）の描画のみに使う。
