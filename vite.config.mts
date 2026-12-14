@@ -80,7 +80,8 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-25-02': ['PrimeEstimateFigures', 'PrimeErrorFigure'],
   'fig-26-01': ['FiniteFieldFigures', 'QuotientRingTableFigure'],
   'fig-26-02': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
-  'fig-27-01': ['FrobeniusFigure', 'FrobeniusFigure']
+  'fig-27-01': ['FrobeniusFigure', 'FrobeniusFigure'],
+  'fig-28-01': ['EllipticCurveFigure', 'EllipticCurveFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
