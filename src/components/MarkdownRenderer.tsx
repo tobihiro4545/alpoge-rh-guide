@@ -1,6 +1,10 @@
-import { Fragment, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, type ReactNode } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
-import type { MarginNoteItem, PrerequisiteSourceRef } from '../types/content';
+import type {
+  FigureComponentMap,
+  MarginNoteItem,
+  PrerequisiteSourceRef
+} from '../types/content';
 import {
   inlineTokensToPlainText,
   type InlineToken,
@@ -8,20 +12,28 @@ import {
   type MarkdownBlock
 } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
-import { AbelFigure, PrimeRaceFigure } from './ChapterOneFigures';
-import { EulerProductFigure, ZetaFigure } from './ChapterTwoFigures';
-import { ComplexPowerFigure } from './ComplexPowerFigure';
-import { ContourDeformationFigure } from './ContourDeformationFigure';
-import { InteractivePrimeBarcode } from './InteractivePrimeBarcode';
-import { InteractivePrimeStaircase } from './InteractivePrimeStaircase';
-import { KeyholeResidueFigure } from './KeyholeResidueFigure';
-import { LogIntegralFigure } from './LogIntegralFigure';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
 import { CalculationAccordion, CalloutNote, MathCard, ProofBlock } from './MathBlocks';
 import { PrerequisitesBox } from './PrerequisitesBox';
-import { ZetaContinuationFigure } from './ZetaContinuationFigure';
 import '../styles/md-table.css';
+
+const EMPTY_FIGURES: FigureComponentMap = {};
+const PageFiguresContext = createContext<FigureComponentMap>(EMPTY_FIGURES);
+
+export function PageFiguresProvider({
+  figures,
+  children
+}: {
+  figures?: FigureComponentMap;
+  children: ReactNode;
+}) {
+  return (
+    <PageFiguresContext.Provider value={figures ?? EMPTY_FIGURES}>
+      {children}
+    </PageFiguresContext.Provider>
+  );
+}
 
 interface MarkdownRendererProps {
   blocks: MarkdownBlock[];
@@ -239,6 +251,8 @@ export function MarkdownRenderer({
   onNavigateSourceRef,
   groupExercises = false
 }: MarkdownRendererProps) {
+  const pageFigures = useContext(PageFiguresContext);
+
   const renderListItems = (items: ListItemAst[], ordered: boolean, start?: number) => {
     const listItems = items.map((item, idx) => (
       <li key={idx}>
@@ -516,28 +530,13 @@ export function MarkdownRenderer({
 
           case 'figureWidget': {
             const hasTitle = blk.titleTokens.length > 0;
+            const FigureComponent = Object.prototype.hasOwnProperty.call(pageFigures, blk.figureId)
+              ? pageFigures[blk.figureId]
+              : undefined;
             return (
               <div key={idx} id={blk.id}>
-                {blk.figureId === 'fig-00-02' ? (
-                  <InteractivePrimeBarcode />
-                ) : blk.figureId === 'fig-00-01' ? (
-                  <InteractivePrimeStaircase />
-                ) : blk.figureId === 'fig-01-01' ? (
-                  <AbelFigure />
-                ) : blk.figureId === 'fig-02-01' ? (
-                  <PrimeRaceFigure />
-                ) : blk.figureId === 'fig-03-01' ? (
-                  <EulerProductFigure />
-                ) : blk.figureId === 'fig-04-01' ? (
-                  <ZetaFigure />
-                ) : blk.figureId === 'fig-05-01' ? (
-                  <ComplexPowerFigure />
-                ) : blk.figureId === 'fig-06-01' ? (
-                  <ContourDeformationFigure />
-                ) : blk.figureId === 'fig-07-01' ? (
-                  <ZetaContinuationFigure />
-                ) : blk.figureId === 'fig-08-01' ? (
-                  <KeyholeResidueFigure />
+                {FigureComponent ? (
+                  <FigureComponent />
                 ) : (
                   <CalloutNote
                     title={
@@ -569,8 +568,15 @@ export function MarkdownRenderer({
             );
           }
 
-          case 'svgFigure':
-            return <LogIntegralFigure key={idx} />;
+          case 'svgFigure': {
+            const SvgFigureComponent = Object.prototype.hasOwnProperty.call(
+              pageFigures,
+              blk.figureKey
+            )
+              ? pageFigures[blk.figureKey]
+              : undefined;
+            return SvgFigureComponent ? <SvgFigureComponent key={idx} /> : null;
+          }
 
           case 'blockquote':
             return (

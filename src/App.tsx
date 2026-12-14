@@ -2,11 +2,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookPageView } from './components/BookPageView';
 import { Header } from './components/Header';
 import { LeftTocSidebar } from './components/LeftTocSidebar';
+import { PageFiguresProvider } from './components/MarkdownRenderer';
 import { siteConfig } from './config/siteConfig';
-import { BOOK_PAGES, BOOK_PAGE_MAP } from './data/bookCatalog';
+import {
+  BOOK_PAGES,
+  BOOK_PAGE_MAP,
+  getLoadedBookPageContent,
+  loadBookPageContent
+} from './data/bookCatalog';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { useTheme } from './hooks/useTheme';
-import type { FontSizeScale, PrerequisiteSourceRef } from './types/content';
+import type {
+  BookPageNavItem,
+  FontSizeScale,
+  PrerequisiteSourceRef
+} from './types/content';
+import { isPublicStatus } from './utils/pageStatus';
 
 interface ReturnLocationState {
   pageId: string;
@@ -14,6 +25,11 @@ interface ReturnLocationState {
   scrollY: number;
   targetLabel: string;
 }
+
+type PendingScrollAction =
+  | { kind: 'top'; pageId: string }
+  | { kind: 'anchor'; pageId: string; anchorId: string }
+  | { kind: 'scrollY'; pageId: string; scrollY: number };
 
 function getInitialFontSize(): FontSizeScale {
   if (typeof window === 'undefined') return 'md';
@@ -42,6 +58,9 @@ export function App() {
   const [tocCollapsed, setTocCollapsed] = useState<boolean>(getInitialTocCollapsed);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [returnLocation, setReturnLocation] = useState<ReturnLocationState | null>(null);
+  const [reloadToken, setReloadToken] = useState<number>(0);
+  const [pendingScroll, setPendingScroll] = useState<PendingScrollAction | null>(null);
+  const [loadStatus, setLoadStatus] = useState<{ pageId: string; error: boolean } | null>(null);
 
   const proseRef = useRef<HTMLElement>(null);
 
@@ -49,6 +68,51 @@ export function App() {
     () => BOOK_PAGE_MAP[activePageId] ?? BOOK_PAGES[0],
     [activePageId]
   );
+  const isActivePagePublic = isPublicStatus(activePage.status);
+
+  const resolvedContent = isActivePagePublic ? getLoadedBookPageContent(activePage.id) : undefined;
+  const isActivePageError =
+    isActivePagePublic &&
+    !resolvedContent &&
+    loadStatus?.pageId === activePage.id &&
+    loadStatus.error;
+  const isPageContentReady = !isActivePagePublic || Boolean(resolvedContent);
+
+  useEffect(() => {
+    const targetPageId = activePage.id;
+    if (!isActivePagePublic || getLoadedBookPageContent(targetPageId)) {
+      return;
+    }
+
+    let cancelled = false;
+    setLoadStatus((prev) => (prev?.pageId === targetPageId && prev.error ? null : prev));
+
+    loadBookPageContent(targetPageId).then(
+      () => {
+        if (!cancelled) {
+          setLoadStatus({ pageId: targetPageId, error: false });
+        }
+      },
+      () => {
+        if (!cancelled) {
+          setLoadStatus({ pageId: targetPageId, error: true });
+        }
+      }
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activePage.id, isActivePagePublic, reloadToken]);
+
+  const hydratedActivePage = useMemo<BookPageNavItem>(() => {
+    if (!isActivePagePublic || !resolvedContent) return activePage;
+    return {
+      ...activePage,
+      rawMarkdown: resolvedContent.rawMarkdown,
+      rawExerciseMarkdown: resolvedContent.rawExerciseMarkdown
+    };
+  }, [activePage, isActivePagePublic, resolvedContent]);
 
   const sectionIds = useMemo(
     () => activePage.sections.map((s) => s.id),
@@ -64,7 +128,10 @@ export function App() {
     return map;
   }, [activePage]);
 
-  const activeSectionId = useScrollSpy(sectionIds, activePage.sections.length > 0);
+  const activeSectionId = useScrollSpy(
+    sectionIds,
+    isPageContentReady && activePage.sections.length > 0
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-font-size', fontSize);
@@ -83,23 +150,51 @@ export function App() {
     }
   }, [tocCollapsed]);
 
-  const scrollToAnchorAfterRender = useCallback((anchorId?: string) => {
-    if (!anchorId) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  useEffect(() => {
+    if (!pendingScroll) return;
+    if (pendingScroll.pageId !== activePage.id) {
+      setPendingScroll(null);
       return;
     }
-    window.setTimeout(() => {
-      const target = document.getElementById(anchorId);
-      if (target) {
-        if (target instanceof HTMLDetailsElement) {
-          target.open = true;
-        }
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }, 60);
-  }, []);
+    if (!isPageContentReady) return;
+
+    if (pendingScroll.kind === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setPendingScroll(null);
+      return;
+    }
+
+    let raf1 = 0;
+    let raf2 = 0;
+    let timer = 0;
+
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        timer = window.setTimeout(() => {
+          if (pendingScroll.kind === 'anchor') {
+            const target = document.getElementById(pendingScroll.anchorId);
+            if (target) {
+              if (target instanceof HTMLDetailsElement) {
+                target.open = true;
+              }
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else {
+            window.scrollTo({ top: pendingScroll.scrollY, behavior: 'smooth' });
+          }
+          setPendingScroll(null);
+        }, 40);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
+    };
+  }, [pendingScroll, activePage.id, isPageContentReady]);
 
   const handleNavigatePage = useCallback(
     (
@@ -108,7 +203,10 @@ export function App() {
       recordReturn = false,
       targetDesc?: string
     ) => {
-      if (recordReturn && (pageId !== activePageId || anchorId || window.scrollY > 120)) {
+      const targetPage = BOOK_PAGE_MAP[pageId] ?? BOOK_PAGES[0];
+      const nextPageId = targetPage.id;
+
+      if (recordReturn && (nextPageId !== activePage.id || anchorId || window.scrollY > 120)) {
         const activeSec = activePage.sections.find((s) => s.id === activeSectionId);
         const fromLabel = activeSec
           ? /^[0-9]+\.[0-9]+$/.test(activeSec.label)
@@ -117,22 +215,32 @@ export function App() {
           : activePage.label;
 
         setReturnLocation({
-          pageId: activePageId,
+          pageId: activePage.id,
           label: fromLabel,
           scrollY: window.scrollY,
-          targetLabel: targetDesc ?? (BOOK_PAGE_MAP[pageId]?.label || pageId)
+          targetLabel: targetDesc ?? targetPage.label
         });
       } else if (!recordReturn) {
         setReturnLocation(null);
       }
 
-      if (pageId !== activePageId) {
-        setActivePageId(pageId);
+      if (nextPageId !== activePage.id) {
+        setLoadStatus((prev) => (prev?.error ? null : prev));
+        setActivePageId(nextPageId);
       }
-      scrollToAnchorAfterRender(anchorId);
+
+      setPendingScroll(
+        anchorId
+          ? { kind: 'anchor', pageId: nextPageId, anchorId }
+          : { kind: 'top', pageId: nextPageId }
+      );
     },
-    [activePage, activePageId, activeSectionId, scrollToAnchorAfterRender]
+    [activePage, activeSectionId]
   );
+
+  const handleSelectSection = useCallback((pageId: string, sectionId: string) => {
+    setPendingScroll({ kind: 'anchor', pageId, anchorId: sectionId });
+  }, []);
 
   const handleNavigateSource = useCallback(
     (ref: PrerequisiteSourceRef) => {
@@ -146,16 +254,22 @@ export function App() {
     const saved = returnLocation;
     setReturnLocation(null);
 
-    if (saved.pageId !== activePageId) {
+    if (saved.pageId !== activePage.id) {
+      setLoadStatus((prev) => (prev?.error ? null : prev));
       setActivePageId(saved.pageId);
-      window.setTimeout(() => {
-        window.scrollTo({ top: saved.scrollY, behavior: 'smooth' });
-      }, 80);
-      return;
     }
 
-    window.scrollTo({ top: saved.scrollY, behavior: 'smooth' });
-  }, [activePageId, returnLocation]);
+    setPendingScroll({
+      kind: 'scrollY',
+      pageId: saved.pageId,
+      scrollY: saved.scrollY
+    });
+  }, [activePage.id, returnLocation]);
+
+  const handleRetryLoad = useCallback(() => {
+    setLoadStatus(null);
+    setReloadToken((prev) => prev + 1);
+  }, []);
 
   const currentSectionTitle = sectionTitlesMap[activeSectionId];
 
@@ -181,22 +295,54 @@ export function App() {
       <div className={`app-shell${tocCollapsed ? ' toc-collapsed' : ''}`}>
         <LeftTocSidebar
           pages={BOOK_PAGES}
-          activePageId={activePageId}
+          activePageId={activePage.id}
           activeSectionId={activeSectionId}
           collapsed={tocCollapsed}
           mobileDrawerOpen={mobileDrawerOpen}
           onSelectPage={(id) => handleNavigatePage(id)}
+          onSelectSection={handleSelectSection}
           onToggleCollapse={() => setTocCollapsed((prev) => !prev)}
           onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
         />
 
         <main className="main-workspace">
-          <BookPageView
-            page={activePage}
-            proseRef={proseRef}
-            onNavigatePage={handleNavigatePage}
-            onNavigateSource={handleNavigateSource}
-          />
+          {isPageContentReady ? (
+            <PageFiguresProvider figures={resolvedContent?.figures}>
+              <BookPageView
+                page={hydratedActivePage}
+                proseRef={proseRef}
+                onNavigatePage={handleNavigatePage}
+                onNavigateSource={handleNavigateSource}
+              />
+            </PageFiguresProvider>
+          ) : (
+            <div className="tufte-grid">
+              <div className="prose-column">
+                <div
+                  className="draft-chapter-card"
+                  role={isActivePageError ? 'alert' : 'status'}
+                  aria-live="polite"
+                >
+                  <p style={{ marginTop: 0, fontWeight: 700, marginBottom: isActivePageError ? 12 : 0 }}>
+                    {isActivePageError
+                      ? `${activePage.label}の読み込みに失敗しました。`
+                      : `${activePage.label}を読み込んでいます…`}
+                  </p>
+                  {isActivePageError && (
+                    <>
+                      <p style={{ color: 'var(--text-sub)', marginTop: 0, marginBottom: 16 }}>
+                        通信状況をご確認のうえ、再読み込みしてください。
+                      </p>
+                      <button type="button" className="btn-primary" onClick={handleRetryLoad}>
+                        再読み込み
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+              <aside className="margin-column" aria-hidden="true" />
+            </div>
+          )}
         </main>
       </div>
 

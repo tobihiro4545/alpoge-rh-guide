@@ -58,6 +58,7 @@ interface LeftTocSidebarProps {
   collapsed: boolean;
   mobileDrawerOpen: boolean;
   onSelectPage: (pageId: string) => void;
+  onSelectSection: (pageId: string, sectionId: string) => void;
   onToggleCollapse: () => void;
   onCloseMobileDrawer: () => void;
 }
@@ -76,6 +77,7 @@ export function LeftTocSidebar({
   collapsed,
   mobileDrawerOpen,
   onSelectPage,
+  onSelectSection,
   onToggleCollapse,
   onCloseMobileDrawer
 }: LeftTocSidebarProps) {
@@ -200,10 +202,8 @@ export function LeftTocSidebar({
                                     aria-current={isCurrent ? 'location' : undefined}
                                     onClick={(e) => {
                                       e.preventDefault();
+                                      onSelectSection(page.id, sec.id);
                                       onCloseMobileDrawer();
-                                      document
-                                        .getElementById(sec.id)
-                                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                     }}
                                   >
                                     <span className="toc-sec-num">{sec.label}</span>

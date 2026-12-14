@@ -1,4 +1,13 @@
+import type { ComponentType } from 'react';
 import type { InlineToken, MarkdownBlock } from '../utils/markdownParser';
+
+export type FigureComponentMap = Record<string, ComponentType>;
+
+export interface LoadedBookPageContent {
+  rawMarkdown: string;
+  rawExerciseMarkdown?: string;
+  figures: FigureComponentMap;
+}
 
 export type ThemeMode = 'light' | 'dark';
 
