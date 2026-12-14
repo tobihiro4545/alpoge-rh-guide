@@ -474,11 +474,11 @@ export function CartesianPlot({
 
   const geom = useMemo(() => {
     const W = isCompact ? 310 : 450;
-    const H = isCompact ? Math.round(height * 0.92) : height;
+    const H = (isCompact ? Math.round(height * 0.92) : height) + 6;
     const padL = isCompact ? 42 : 48;
     const padR = isCompact ? 14 : 18;
     const padT = 18;
-    const padB = xLabel ? 38 : 28;
+    const padB = xLabel ? 44 : 34;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const [xMin, xMax] = xDomain;
@@ -782,7 +782,7 @@ export function CartesianPlot({
             <text
               key={`xl-${i}`}
               x={px}
-              y={geom.padT + geom.plotH + 15}
+              y={geom.padT + geom.plotH + 21}
               textAnchor="middle"
               fontSize={geom.tickFs}
               fill="var(--text-sub)"
@@ -861,11 +861,11 @@ export function DiscreteBarPlot({
 
   const geom = useMemo(() => {
     const W = isCompact ? 310 : 450;
-    const H = isCompact ? Math.round(height * 0.92) : height;
+    const H = (isCompact ? Math.round(height * 0.92) : height) + 6;
     const padL = isCompact ? 42 : 48;
     const padR = isCompact ? 14 : 18;
     const padT = 18;
-    const padB = xLabel ? 38 : 28;
+    const padB = xLabel ? 44 : 34;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const minIdx = bars.length > 0 ? bars[0].index : -10;
@@ -1058,7 +1058,7 @@ export function DiscreteBarPlot({
             <text
               key={`xl-${k}`}
               x={px}
-              y={geom.padT + geom.plotH + 15}
+              y={geom.padT + geom.plotH + 21}
               textAnchor="middle"
               fontSize={geom.tickFs}
               fill="var(--text-sub)"
