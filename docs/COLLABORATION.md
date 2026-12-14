@@ -43,4 +43,6 @@ agy --model gemini-4-neon-high --mode accept-edits -p "【Codex経由】<依頼�
 - `ai-reviewed`（AIによる執筆）はCodexの査読通過後、原稿と別のコミットで公開対象にする。
 - `verified`（確認済）はユーザー自身の校正と明示指示がある場合のみ。公開対象。
 
-`main`・`gh-pages`への直接pushとローカルデプロイは禁止。章の公開は[査読後の手順](../.agents/skills/rh-review-chapter/references/publish.md)に従う。
+Codexは依頼された作業と必要な検証を一通り終え、送信する変更が依頼範囲内であることを確認したら、`main`を含む作業ブランチを追加確認なしで`origin`にpushしてよい。
+
+章の公開は[査読後の手順](../.agents/skills/rh-review-chapter/references/publish.md)に従い、査読ブランチからPRを経由する。`gh-pages`への直接pushとローカルデプロイは禁止。
