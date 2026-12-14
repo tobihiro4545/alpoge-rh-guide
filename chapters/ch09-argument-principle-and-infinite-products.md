@@ -14,7 +14,7 @@ $$
 $$
 と厳密に表せるのか。<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->§3.4で触れた1735年のオイラーの着想（[`[Eul1735]`](../references/bibliography.md#bib-eul1735)）を複素解析で正当化するには、同じ零点を持つ関数同士の無零点因子$e^{g(z)}$の自由度を封じる必要がある。
 
-本章では§9.1で有理型関数と**偏角の原理**（argument principle）、§9.2で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く§9.3で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、§9.4で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](../outline.md#ch-gamma-function)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の$N(T)$へ直結する柱である。
+本章では§9.1で有理型関数と**偏角の原理**（argument principle）、§9.2で**ルーシェの定理**と有理型恒等式の伝播を証明する。続く§9.3で**無限積**（infinite product）の収束理論と$\pi\cot(\pi z)$の部分分数展開を導き、§9.4で正弦関数の無限積表示を完成させる。これらは<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s)$、<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積、<!--ch:zeros-->[第13章](../outline.md#ch-zeros)<!--/ch-->の$N(T)$へ直結する柱である。
 
 ---
 
@@ -237,7 +237,7 @@ $$
 - **多項式の根分布**：冒頭の$P(z) = z^5 + 3z^2 + 1$は$|z| = 1$で$|z^5 + 1| \le 2 < 3 = |3z^2|$ゆえ$D(0, 1)$内に$2$個、$|z| = 2$で$|3z^2 + 1| \le 13 < 32 = |z^5|$ゆえ$D(0, 2)$内に$5$個の零点を持つ。したがって円環$1 < |z| < 2$にはちょうど$3$個ある。
 - **代数学の基本定理の別証**：$n \ge 1$次多項式$P(z) = a_n z^n + \sum_{k=0}^{n-1} a_k z^k$（$a_n \ne 0$）に対し$M := \sum_{k=0}^{n-1}|a_k|$とし、$R > \max\bigl(1, \frac{M}{|a_n|}\bigr)$をとれば、$C(0, R)$上で$|P(z) - a_n z^n| \le MR^{n-1} < |a_n|R^n$。<!--ref:argument-products#thm-9-2|定理 {n}.2-->[定理 9.2](#thm-9-2)<!--/ref-->より$P$は$D(0, R)$内に重複度込みでちょうど$n$個の零点を持つ。
 
-次に、解析接続した有理型関数同士の関係式が領域全体へそのまま伝播することを証明しよう。<!--ch:gamma-function-->[第10章](../outline.md#ch-gamma-function)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->の関数等式を全平面へ広げる根拠である。
+次に、解析接続した有理型関数同士の関係式が領域全体へそのまま伝播することを証明しよう。<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式、<!--ch:continuation-->[第11章](../outline.md#ch-continuation)<!--/ch-->の関数等式を全平面へ広げる根拠である。
 
 <a id="prop-9-1"></a>
 > **命題 9.1（有理型関数の演算・一致の定理と恒等式の伝播）**
@@ -260,7 +260,7 @@ $$
 たとえば実区間$(0, \frac{\pi}{2})$上の倍角公式$2\cot(2z)\sin z\cos z - (\cos^2 z - \sin^2 z) = 0$は、<!--ref:argument-products#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref--> (3)により$\mathbb{C} \setminus \frac{\pi}{2}\mathbb{Z}$全域の$2\cot(2z) = \cot z - \tan z$へ伝播する<!--mn:mn-9-4-->。一方、非連結な開集合（$\mathbb{C} \setminus \mathbb{R}$で上側$0$・下側$1/z$）や集積点が境界にある場合（$\mathbb{C} \setminus \{0\}$上の$\sin(\pi/z)$と$z_n = 1/n \to 0$）には成り立たない。
 
 ::: margin mn-9-4 | 一次変換を含む関数等式 | $\mathbb{C} \setminus \frac{\pi}{2}\mathbb{Z}$全域の$2\cot(2z) = \cot z - \tan z$
-有理型関数$f$に正則な一次変換$z \mapsto az + b$（$a \ne 0$）を合成しても有理型関数になるため、<!--ch:gamma-function-->[第10章](../outline.md#ch-gamma-function)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式$\Gamma(s)\Gamma(1 - s) = \frac{\pi}{\sin(\pi s)}$にも命題 9.1がそのまま適用できます。
+有理型関数$f$に正則な一次変換$z \mapsto az + b$（$a \ne 0$）を合成しても有理型関数になるため、<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$\Gamma(s + 1) = s\Gamma(s)$や相補公式$\Gamma(s)\Gamma(1 - s) = \frac{\pi}{\sin(\pi s)}$にも命題 9.1がそのまま適用できます。
 :::
 
 ---
@@ -589,7 +589,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：対の組み方と収束因子
-定理 9.4の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](../outline.md#ch-gamma-function)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の原型です。
+定理 9.4の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる一つの方法は、指数因子$e^{-z/n}$を添えて$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（任意のコンパクト集合$K \subset \mathbb{C}$上、<!--ex:argument-products#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->）とすることです。これが<!--ch:gamma-function-->[第10章](./ch10-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第12章](../outline.md#ch-hadamard-product)<!--/ch-->のアダマール積の原型です。
 :::
 
 ---

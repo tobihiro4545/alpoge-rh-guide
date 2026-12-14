@@ -60,6 +60,8 @@
     - 方程式の複素根の個数に関するコーシーの定理に対して、閉曲線に沿う偏角変化の観点から証明を与えた共著論文（定理そのものがコーシーに帰されることが表題にも明記されている）。
 26. <a id="bib-stu1836"></a>**`[Stu1836]`** **シャルル・フランソワ・シュトゥルム**（Charles François Sturm）, *« Autres démonstrations du même Théorème »*, *Journal de Mathématiques Pures et Appliquées*, série 1, t. **1** (1836), pp. 290–308（https://www.numdam.org/item/JMPA_1836_1_1__290_0/）.
     - 同じコーシーの定理に対して、多項式の因数分解を用いる別証などを展開したシュトゥルム単独の続報論文。
+27. <a id="bib-eul1729"></a>**`[Eul1729]`** **レオンハルト・オイラー**（Leonhard Euler）, *"De progressionibus transcendentibus seu quarum termini generales algebraice dari nequeunt"* (Eneström E19), 1729年執筆・1738年刊行, *Commentarii academiae scientiarum Petropolitanae* **5**, pp. 36–57（https://scholarlycommons.pacific.edu/euler-works/19/）.
+    - 正の整数に対する階乗を非整数へ補間する問題に取り組み、現在の記法で$\Gamma(x + 1)$にあたる関数を無限積および積分の形で導入した原典論文。
 
 ---
 
@@ -82,6 +84,8 @@
    - <a id="bib-ss03-fa"></a>**`[SS03-FA]`** Elias M. Stein & Rami Shakarchi, *Fourier Analysis: An Introduction* (Princeton Lectures in Analysis I, 2003)
    - <a id="bib-ss03-ca"></a>**`[SS03-CA]`** Elias M. Stein & Rami Shakarchi, *Complex Analysis* (Princeton Lectures in Analysis II, 2003)
    - <a id="bib-ahl79"></a>**`[Ahl79]`** Lars V. Ahlfors, *Complex Analysis* (3rd ed., 1979)
+7. <a id="bib-dlmf5"></a>**`[DLMF5]`** **NIST Digital Library of Mathematical Functions (DLMF)**, Chapter 5 (*Gamma Function*), §5.2(ii) (*Euler's Constant*, https://dlmf.nist.gov/5.2#ii、式 5.2.3), §5.5 (*Functional Relations*, https://dlmf.nist.gov/5.5、反射公式 5.5.3・倍数公式 5.5.5), および §5.8 (*Infinite Products*, https://dlmf.nist.gov/5.8、ガウスの極限 5.8.1・逆数の無限積 5.8.2).
+   - ガンマ関数のオイラー・マスケローニ定数、相補公式・倍数公式、ガウスの極限公式、および$1/\Gamma(s)$の無限積表示に関する現代的な標準リファレンス。
 
 ---
 
