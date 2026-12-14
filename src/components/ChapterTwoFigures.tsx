@@ -3,7 +3,7 @@ import { MathInline } from './Math';
 import './ChapterTwoFigures.css';
 
 /* ============================================================================
- * 数値計算ユーティリティ（第2章 対話型図解用）
+ * 数値計算ユーティリティ（第3章・第4章 対話型図解用）
  * ============================================================================ */
 
 const EULER_MASCHERONI = 0.5772156649015329;
@@ -341,7 +341,7 @@ function useCompactSvg(containerRef: RefObject<HTMLDivElement>): boolean {
 }
 
 /* ============================================================================
- * 対話型図解 2.1：オイラー積の部分積と ζ(s) の収束・s = 1 での破綻
+ * 対話型図解 3.1：オイラー積の部分積と ζ(s) の収束・s = 1 での破綻
  * ============================================================================ */
 
 type EulerViewMode = 'cutoff' | 'exponent';
@@ -587,11 +587,11 @@ export function EulerProductFigure() {
   return (
     <section
       className="ch2-fig"
-      aria-label="対話型図解 2.1：オイラー積の部分積とゼータ関数の収束・s = 1 での破綻"
+      aria-label="対話型図解 3.1：オイラー積の部分積とゼータ関数の収束・s = 1 での破綻"
     >
       <div className="ch2-fig-head">
         <h4 className="ch2-fig-title">
-          対話型図解 2.1：オイラー積の部分積と <MathInline tex="\zeta(s)" /> の収束・
+          対話型図解 3.1：オイラー積の部分積と <MathInline tex="\zeta(s)" /> の収束・
           <MathInline tex="s = 1" /> での破綻
         </h4>
         <p className="ch2-fig-sub">
@@ -1314,7 +1314,7 @@ export function EulerProductFigure() {
             ) : (
               <>
                 <strong>観察ポイント：</strong>
-                <MathInline tex="N = P" /> では定理 2.2 の証明どおり{' '}
+                <MathInline tex="N = P" /> では定理 3.3 の証明どおり{' '}
                 <MathInline tex="S_P(s) \le E_P(s) \le \zeta(s)" /> が保たれます。
                 <MathInline tex="N" /> の連動を外すと、同じ精度に達するために有限和がどれだけ多くの項を要するかも確認できます。
               </>
@@ -1325,14 +1325,14 @@ export function EulerProductFigure() {
 
       <p className="ch2-disclaimer">
         ※ 本図の数値例は対数領域での補償加算（<MathInline tex="\operatorname{log1p}" /> と Kahan 加算）およびオイラー・マクローリン公式による高精度数値計算であり、直感を得るための実験です。
-        <MathInline tex="s > 1" /> におけるオイラー積の等式は本文の定理 2.2 に拠ります。また <MathInline tex="s = 1" /> での有限積 <MathInline tex="E_P(1)" /> の発散は、固定した <MathInline tex="P" /> に対して定理 2.2 の証明中の有限和と有限積の不等式 <MathInline tex="S_P(s) \le E_P(s)" />（<MathInline tex="s > 1" />）に <MathInline tex="s \to 1^+" /> を適用すると、両辺が有限かつ連続であることから <MathInline tex="S_P(1) \le E_P(1)" /> が得られ、補題 2.1 により調和和 <MathInline tex="S_P(1)" /> が発散することから従います。
+        <MathInline tex="s > 1" /> におけるオイラー積の等式は本文の定理 3.3 に拠ります。また <MathInline tex="s = 1" /> での有限積 <MathInline tex="E_P(1)" /> の発散は、固定した <MathInline tex="P" /> に対して定理 3.3 の証明中の有限和と有限積の不等式 <MathInline tex="S_P(s) \le E_P(s)" />（<MathInline tex="s > 1" />）に <MathInline tex="s \to 1^+" /> を適用すると、両辺が有限かつ連続であることから <MathInline tex="S_P(1) \le E_P(1)" /> が得られ、補題 3.1 により調和和 <MathInline tex="S_P(1)" /> が発散することから従います。
       </p>
     </section>
   );
 }
 
 /* ============================================================================
- * 対話型図解 2.2：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値
+ * 対話型図解 4.1：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値
  * ============================================================================ */
 
 const ZETA_S_PRESETS = [
@@ -1371,7 +1371,7 @@ export function ZetaFigure() {
     const diffVal = isPole ? EULER_MASCHERONI : zetaRegularPart(s);
     const poleVal = isPole ? null : 1 / (s - 1);
     const zetaVal = isPole || poleVal === null ? null : diffVal + poleVal;
-    const sIntegralTerm = 1 - diffVal; // 定理 2.6: ζ(s) - 1/(s-1) = 1 - s I(s)
+    const sIntegralTerm = 1 - diffVal; // 定理 4.3: ζ(s) - 1/(s-1) = 1 - s I(s)
     const devFromGamma = Math.abs(diffVal - EULER_MASCHERONI);
     return {
       zetaVal,
@@ -1467,11 +1467,11 @@ export function ZetaFigure() {
   return (
     <section
       className="ch2-fig"
-      aria-label="対話型図解 2.2：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値"
+      aria-label="対話型図解 4.1：ζ(s) - 1/(s - 1) の滑らかな接続と区間 (0, 1) での負値"
     >
       <div className="ch2-fig-head">
         <h4 className="ch2-fig-title">
-          対話型図解 2.2：<MathInline tex="\zeta(s) - \frac{1}{s-1}" /> の滑らかな接続と区間{' '}
+          対話型図解 4.1：<MathInline tex="\zeta(s) - \frac{1}{s-1}" /> の滑らかな接続と区間{' '}
           <MathInline tex="(0, 1)" /> での負値
         </h4>
         <p className="ch2-fig-sub">
@@ -2082,7 +2082,7 @@ export function ZetaFigure() {
       </div>
 
       <p className="ch2-disclaimer">
-        ※ 本図の曲線と読み取り値は、正則部 <MathInline tex="\zeta(s) - \frac{1}{s-1}" /> をオイラー・マクローリン公式（<MathInline tex="M = 16" />、ベルヌーイ数 <MathInline tex="B_2" />〜<MathInline tex="B_{14}" />）で直接計算して桁落ちを防いだ数値例です。数値グラフは視覚的な理解を助けるものであり、定理 2.6 の厳密な証明の代わりにはなりません。
+        ※ 本図の曲線と読み取り値は、正則部 <MathInline tex="\zeta(s) - \frac{1}{s-1}" /> をオイラー・マクローリン公式（<MathInline tex="M = 16" />、ベルヌーイ数 <MathInline tex="B_2" />〜<MathInline tex="B_{14}" />）で直接計算して桁落ちを防いだ数値例です。数値グラフは視覚的な理解を助けるものであり、定理 4.3 の厳密な証明の代わりにはなりません。
       </p>
     </section>
   );

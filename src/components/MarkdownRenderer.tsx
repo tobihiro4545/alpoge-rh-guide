@@ -518,13 +518,13 @@ export function MarkdownRenderer({
                   <InteractivePrimeBarcode />
                 ) : blk.figureId === 'fig-00-01' ? (
                   <InteractivePrimeStaircase />
-                ) : blk.figureId === 'fig-01-02' ? (
-                  <AbelFigure />
                 ) : blk.figureId === 'fig-01-01' ? (
-                  <PrimeRaceFigure />
+                  <AbelFigure />
                 ) : blk.figureId === 'fig-02-01' ? (
+                  <PrimeRaceFigure />
+                ) : blk.figureId === 'fig-03-01' ? (
                   <EulerProductFigure />
-                ) : blk.figureId === 'fig-02-02' ? (
+                ) : blk.figureId === 'fig-04-01' ? (
                   <ZetaFigure />
                 ) : (
                   <CalloutNote
