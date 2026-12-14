@@ -561,13 +561,13 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ペロン（1908年）の積分公式とランダウ（1909年）の教科書、そして現代の標準証明
 #### 1. オスカー・ペロン（1908年）の著作と現代的な打ち切りペロン公式
 
-「ディリクレ級数$\sum a_n n^{-s}$の係数和$\sum_{n \le x} a_n$を複素線積分で取り出す」という発想自体は、1859年のリーマン（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）をはじめ19世紀末の数論的積分表示（カーエンやフォン・マンゴルトの論考など）にすでに現れていた。ドイツの数学者**オスカー・ペロン**（Oskar Perron、連分数論やペロン＝フロベニウスの定理でも知られる）は1908年の論文*Zur Theorie der Dirichletschen Reihen*において一般ディリクレ級数の係数和に関する積分表示を論じ、この種の逆変換公式がのちにペロン公式と呼ばれるようになった。
+「ディリクレ級数$\sum a_n n^{-s}$の係数和$\sum_{n \le x} a_n$を複素線積分で取り出す」という発想自体は、1859年のリーマン（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）をはじめ、カーエン（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）やフォン・マンゴルト（[`[Man1895]`](../references/bibliography.md#bib-man1895)）の論考など19世紀末の数論的積分表示にすでに現れていた。ドイツの数学者**オスカー・ペロン**（Oskar Perron、連分数論やペロン＝フロベニウスの定理でも知られる）は1908年の論文*Zur Theorie der Dirichletschen Reihen*（[`[Per1908]`](../references/bibliography.md#bib-per1908)）において一般ディリクレ級数の係数和に関する積分表示を論じ、この種の逆変換公式がのちにペロン公式と呼ばれるようになった。
 
 もっとも、本章<!--ref:perron-distributions#lem-22-1|補題 {n}.1-->[補題 22.1](#lem-22-1)<!--/ref-->・<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref-->で採用した、長方形と円弧を組み合わせて$\min\!\left(1,\, \frac{1}{\pi T\lvert\log y\rvert}\right)$の定量的誤差評価を引き出す定式化は、現代の標準教科書（[`[Dav00]`](../references/bibliography.md#bib-dav00), [`[MV06]`](../references/bibliography.md#bib-mv06), [`[Tit86]`](../references/bibliography.md#bib-tit86)）で整理された構成であり、1908年論文そのものの証明手順や細部の歴史的優先権とは区別して理解する必要がある。
 
 #### 2. エドムント・ランダウ（1909年）の教科書と水平路評価の現代的整理
 
-一方、臨界帯を横切る水平積分路を非自明零点から離して評価し、素数分布論の解析的道具立てを体系化した代表的な古典が、ドイツの数学者**エドムント・ランダウ**（Edmund Landau）による1909年の大著*Handbuch der Lehre von der Verteilung der Primzahlen*である。
+一方、臨界帯を横切る水平積分路を非自明零点から離して評価し、素数分布論の解析的道具立てを体系化した代表的な古典が、ドイツの数学者**エドムント・ランダウ**（Edmund Landau）による1909年の大著*Handbuch der Lehre von der Verteilung der Primzahlen*（[`[Lan1909]`](../references/bibliography.md#bib-lan1909)）である。
 
 本章<!--ref:perron-distributions#sec-22-2|§{n}.2-->[§22.2](#sec-22-2)<!--/ref-->〜<!--ref:perron-distributions#sec-22-3|§{n}.3-->[§22.3](#sec-22-3)<!--/ref-->で組んだ「単位区間の零点個数評価$O(\log T)$と鳩の巣原理による良い高さ$T_*$の選択、局所部分分数展開$\sum_{\lvert t - \gamma\rvert \le 1} \frac{1}{s - \rho} + O(\log\lvert t\rvert)$、そして定量誤差$O\!\left(\frac{x(\log(xT))^2}{T}\right)$を伴う打ち切り明示公式」もまた、ランダウ以来の伝統を現代の教科書（[`[Dav00]`](../references/bibliography.md#bib-dav00), [`[Tit86]`](../references/bibliography.md#bib-tit86), [`[MV06]`](../references/bibliography.md#bib-mv06)）が簡明に再構成した標準証明である。このただ$1$本の定理（<!--ref:perron-distributions#thm-22-3|定理 {n}.3-->[定理 22.3](#thm-22-3)<!--/ref-->）を土台として、次の<!--ch:explicit-formula-->[第23章](../outline.md#ch-explicit-formula)<!--/ch-->の明示公式も<!--ch:pnt-->[第25章](../outline.md#ch-pnt)<!--/ch-->の素数定理も一気に導き出されるのである。
 :::
