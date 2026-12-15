@@ -52,7 +52,7 @@ $$
 
 となる。
 
-一方、$20$以下の高次素数冪（$p^k,\ k \ge 2$）は$4, 8, 9, 16$であり、そのうち$2$の冪（$4, 8, 16$）は$4$と互いに素でないため既約剰余類から除かれる。残る高次素数冪は$9 = 3^2 \equiv 1 \pmod 4$だけであるため、素数の平方が別の剰余類へ入り込む<!--mn:mn-61-1-->ことで
+一方、$20$以下の高次素数冪（$p^k,\ k \ge 2$）は$4, 8, 9, 16$であり、そのうち$2$の冪（$4, 8, 16$）は$4$と互いに素でないため既約剰余類から除かれる。残る高次素数冪は$9 = 3^2 \equiv 1 \pmod 4$だけであるため、
 
 $$
 \begin{aligned}
@@ -61,7 +61,7 @@ $$
 \end{aligned}
 $$
 
-と差がつく。
+と差がつく。$3 \equiv 3 \pmod 4$から$3^2 \equiv 1 \pmod 4$が生じるように、素数の平方が別の剰余類へ入り込む<!--mn:mn-61-1-->ことで$4k + 1$型の$\psi$だけに$\log 3$が加わる。
 
 ::: margin mn-61-1 | 高次素数冪と合同類の行き来 | 素数の平方が別の剰余類へ入り込む
 $p \equiv 3 \pmod 4$であっても平方すると$p^2 \equiv 1 \pmod 4$へ移ります。そのため$\psi(x; 4, 1)$には奇素数の平方$p^2 \le x$の寄与が積み上がり、有限の$x$では$\pi(x; 4, a)$と$\psi(x; 4, a)$の大小が食い違う一因になります。
@@ -80,7 +80,7 @@ $$
 
 歴史を振り返ると、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は1837年の論文[`[Dir1837]`](../references/bibliography.md#bib-dir1837)で、現代の書き方でいう非主指標の$L(1, \chi) \ne 0$にあたる非消滅を用いて算術級数の素数の無限性を確立した。続く1896年に**ジャック・アダマール**（Jacques Hadamard）[`[Had1896]`](../references/bibliography.md#bib-had1896)と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)がすべての実数$t \ne 0$に対する$\zeta(1 + it) \ne 0$から素数定理を証明し、さらにド・ラ・ヴァレ・プーサンは1899年の論文[`[dlVP1899]`](../references/bibliography.md#bib-dlvp1899)で無零点領域と誤差評価を定量的に精密化した。1901年には**ヘルゲ・フォン・コッホ**（Helge von Koch）[`[Koc1901]`](../references/bibliography.md#bib-koc1901)がRHのもとでの平方根誤差を導いた。
 
-ここからは<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->で得られたRHとディリクレGRHを起点に、まず主指標$\chi_0$の素数和の評価と非主指標の$\operatorname{Re}(s) > 0$における零点位置を確認しよう。閉半平面$\operatorname{Re}(s) \ge 1$における非主指標$L(s, \chi)$の無零点性はすでに<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (2)に含まれている（そこでは$\operatorname{Re}(s) = 1,\ t \ne 0$に<!--ex:primes-in-progressions#exr-39-2|第{n}章 問題 {n}.2-->[第39章 問題 39.2](../exercises/ex39.md#exr-39-2)<!--/ex-->を用いた）が、ここでは関数等式を使わず$\operatorname{Re}(s) > 0$への解析接続と非負三角多項式から本文中で直接の別証も与えておく。
+ここからは<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->で得られたRHとディリクレGRHを起点に、まず主指標$\chi_0$の素数和の評価と非主指標の$\operatorname{Re}(s) > 0$における零点位置を確認しよう。閉半平面$\operatorname{Re}(s) \ge 1$における非主指標$L(s, \chi)$の無零点性はすでに<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (2)に含まれている（そこでは$\operatorname{Re}(s) = 1,\ t \ne 0$に<!--ex:primes-in-progressions#exr-39-2|第{n}章 問題 {n}.2-->[第39章 問題 39.2](../exercises/ex39.md#exr-39-2)<!--/ex-->を用いた）が、ここでも関数等式を経由せず$\operatorname{Re}(s) > 0$への解析接続と同じ非負三角多項式によるその証明を本文中で直接たどっておく。
 
 <a id="prop-61-1"></a>
 > **命題 61.1（主指標の$\psi(x, \chi_0)$評価と非主指標の$\operatorname{Re}(s) > 0$の零点位置）**
@@ -302,16 +302,16 @@ $$
 ### 打ち切りペロン公式と$L'/L$のディリクレ級数 | <!--ref:perron-distributions#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-perron-formula-and-horizontal-contours.md#thm-22-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->
 一般ディリクレ級数の打ち切りペロン積分表示と、$\operatorname{Re}(s) > 1$における$-\frac{L'(s, \chi)}{L(s, \chi)}$の級数表示。
 
-### 非原始指標の虚軸上の零点と局所対数微分評価 | <!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->・<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->・<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref-->・<!--ref:unconditional-consequences#lem-61-1|§{n}.2 補題 {n}.1-->[§61.2 補題 61.1](#lem-61-1)<!--/ref-->
-非原始指標の有限因子が生む虚軸上の零点、非主指標の$\operatorname{Re}(s) > 0$の零点位置、および$\overline{D(s_0, 1.85)}$内の零点個数と$\operatorname{Re}(s) = \frac{1}{4}$上の対数微分評価。
+### 誘導指標の虚軸上の零点と局所対数微分評価 | <!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->・<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->・<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref-->・<!--ref:unconditional-consequences#lem-61-1|§{n}.2 補題 {n}.1-->[§61.2 補題 61.1](#lem-61-1)<!--/ref-->
+$p \mid q,\ p \nmid f$なる素因数がある場合に有限因子が虚軸上にもつ零点、非主指標の$\operatorname{Re}(s) > 0$の零点位置、および$\overline{D(s_0, 1.85)}$内の零点個数と$\operatorname{Re}(s) = \frac{1}{4}$上の対数微分評価。
 :::
 
 <!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->では$\zeta(s)$の明示公式を導くために積分路を左半平面$\operatorname{Re}(s) < 0$の奥まで押し出したが、平方根誤差$O_q\bigl(\sqrt{x}(\log x)^2\bigr)$を得るだけならそこまで進む必要はない。左端を$\sigma = \frac{1}{4}$で止めても左垂直辺の因子$X^{1/4}$は$\sqrt{x}$より真に小さく、誤差へ吸収されるからである。
 
-さらに左端を$\sigma = \frac{1}{4} > 0$にとどめることには、原点の極と虚軸上の零点を同時に避ける<!--mn:mn-61-3-->という大きな利点がある。長方形が$s = 0$を越さなければ、被積分関数$\bigl(-\frac{L'}{L}(s, \chi)\bigr)\frac{X^s}{s}$の極である原点$s = 0$（$\frac{1}{s}$の極であり、$L(0, \chi) = 0$のときは$\frac{L'}{L}$自体の極とも重なり得る）を囲わずに済む。加えて、非原始指標の有限因子$1 - \chi^*(p)p^{-s}$が虚軸$\operatorname{Re}(s) = 0$上に生む無限個の零点（<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (2)）、すなわち$\frac{L'}{L}(s, \chi)$の単純極にも一切触れずに済むため、非原始指標に対しても関数等式なしで証明が閉じる。
+さらに左端を$\sigma = \frac{1}{4} > 0$にとどめることには、原点と虚軸を同時に避ける<!--mn:mn-61-3-->という大きな利点がある。長方形が$s = 0$を囲わなければ、被積分関数$\bigl(-\frac{L'}{L}(s, \chi)\bigr)\frac{X^s}{s}$について原点$s = 0$における$\frac{1}{s}$の極と$\frac{L'}{L}$由来の極の有無・次数を調べずに済む。加えて、法$q$が導手$f$にない素因数$p$（$p \mid q,\ p \nmid f$）をもつ非原始指標では、有限因子$1 - \chi^*(p)p^{-s}$が虚軸$\operatorname{Re}(s) = 0$上にもつ無限個の零点（<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (2)）が$\frac{L'}{L}(s, \chi)$の極になるが、これらにも一切触れずに済むため、非原始指標に対しても関数等式なしで証明が閉じる。
 
-::: margin mn-61-3 | 虚軸の手前で積分路を止める利点 | 原点の極と虚軸上の零点を同時に避ける
-被積分関数の原点$s = 0$には$1/s$の極があり、偶原始指標や$\chi^*(p) = 1$なる誘導因子によって$L(0, \chi) = 0$となるときは$L'/L$の極とも重なり得ます。さらに非原始指標では虚軸上に有限因子由来の零点が無限個並びますが、$\operatorname{Re}(s) = \frac{1}{4}$で折り返せばこれらの留数を数える手間が不要になります。
+::: margin mn-61-3 | 虚軸の手前で積分路を止める利点 | 原点と虚軸を同時に避ける
+原点$s = 0$では$\frac{1}{s}$単独には$1$位の極があるものの、$L(0, \chi) = 0$なら$\frac{L'}{L}$の極と重なり、逆に$L(0, \chi) \ne 0$かつ$L'(0, \chi) = 0$なら相殺し得ます。また非原始指標でも、導手$4$の$\chi^* = \chi_{-4}$を法$8$へ誘導した場合は$2 \mid 4$ゆえ追加因子が空積で$L(s, \chi) = L(s, \chi_{-4})$のままですが、$p \mid q,\ p \nmid f$なる素数$p$がある場合には虚軸上で零点の重複度が増えます（新たな零点が無限個現れ、$s = 0$では既存の零点と重なる場合もあります）。$\operatorname{Re}(s) = \frac{1}{4}$で止めれば、そのどちらの留数解析も不要になります。
 :::
 
 前節の<!--ref:unconditional-consequences#lem-61-1|§{n}.2 補題 {n}.1-->[§61.2 補題 61.1](#lem-61-1)<!--/ref-->を打ち切りペロン公式と結び、法$q$の依存まで見通せる形で非主指標の$\psi(x, \chi)$を評価しよう。
@@ -400,7 +400,7 @@ $$
 
   となり、$\frac{X^c}{T} = \frac{e X}{T} \le e$からこの範囲も$O\bigl((\log X)^2\bigr)$に収まる。
 
-**ステップ4（長方形での留数定理と各辺の評価）.** 長方形$[\frac{1}{4}, c] \times [-T, T]$の正の向き（反時計回り）の境界に留数定理（<!--ref:residues#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->）を適用する。左端$\sigma = \frac{1}{4} > 0$のため$s = 0$の極は長方形の外にあり、境界上に零点はなく、内部の極は$\lvert\gamma\rvert < T$を満たす零点$\rho = \frac{1}{2} + i\gamma$のみである。
+**ステップ4（長方形での留数定理と各辺の評価）.** 長方形$[\frac{1}{4}, c] \times [-T, T]$の正の向き（反時計回り）の境界に留数定理（<!--ref:residues#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-laurent-series-and-residues.md#thm-8-3)<!--/ref-->）を適用する。左端$\sigma = \frac{1}{4} > 0$のため$s = 0$は長方形の外にあり、境界上に零点はなく、内部の極は$\lvert\gamma\rvert < T$を満たす零点$\rho = \frac{1}{2} + i\gamma$のみである。
 
 <!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref--> (2)より重複度$m_\rho$の零点における$\frac{L'}{L}$の留数は$+m_\rho$であるから、**負号付きの**$-\frac{L'(s, \chi)}{L(s, \chi)}\frac{X^s}{s}$の留数は重複度$m_\rho$を含めて$-m_\rho\frac{X^\rho}{\rho}$となる。また、正の向きの長方形境界の残り$3$辺（上辺$c + iT \to \frac{1}{4} + iT$、下辺$\frac{1}{4} - iT \to c - iT$、左辺$\frac{1}{4} + iT \to \frac{1}{4} - iT$）上の被積分関数$-\frac{L'(s, \chi)}{L(s, \chi)}\frac{X^s}{s}$の線積分に**それぞれ$-\frac{1}{2\pi i}$を掛けたもの**を$I_{\mathrm{top}}, I_{\mathrm{bot}}, I_{\mathrm{left}}$と定義すると、右垂直辺の積分と合わせて重複度込みの和で
 
@@ -522,27 +522,42 @@ $$
 
 で抑えられる。これらを合算すれば第$3$式(61.3)が証明される。$\blacksquare$
 
-冒頭の数値例へ戻ろう。$\operatorname{Li}(100000) = \int_2^{100000}\frac{dt}{\log t}$は、変数変換$t = e^u$により$\int_{\log 2}^{\log 100000}\frac{e^u}{u}\,du$となり、有界閉区間上で$\frac{e^u}{u} = \frac{1}{u} + \sum_{k=1}^\infty \frac{u^{k-1}}{k!}$を項別積分すれば値を追える。この半分は$4814.38191863534\dots$、すなわち約$4814.38$であり、$x = 100000,\ q = 4$では$\frac{x}{\varphi(4)} = 50000$、$\pi(100000; 4, 1) = 4783$、$\pi(100000; 4, 3) = 4808$、$\psi(100000; 4, 1) \approx 50071.5130$、$\psi(100000; 4, 3) \approx 49968.9607$と共通主項の周りに収まっている。なお$q = 1$の具体的な数値定数としては、<!--ref:verification-stages#sec-60-5|第{n}章 §{n}.5-->[第60章 §60.5](./ch60-verification-stages.md#sec-60-5)<!--/ref-->で紹介した**ローウェル・シェーンフェルト**（Lowell Schoenfeld）の条件付き評価$\lvert\psi(x) - x\rvert < \frac{\sqrt{x}(\log x)^2}{8\pi}$（$x \ge 73.2$）がこの位置にある。
+冒頭の数値例（$x = 100000,\ q = 4,\ \varphi(4) = 2$）へ戻ろう。素数の個数$\pi(100000; 4, a)$の共通主項$\frac{\operatorname{Li}(100000)}{\varphi(4)}$について、$\operatorname{Li}(100000) = \int_2^{100000}\frac{dt}{\log t}$は変数変換$t = e^u$により$\int_{\log 2}^{\log 100000}\frac{e^u}{u}\,du$となり、有界閉区間上で$\frac{e^u}{u} = \frac{1}{u} + \sum_{k=1}^\infty \frac{u^{k-1}}{k!}$を項別積分すれば値を追える。この半分は$\frac{\operatorname{Li}(100000)}{2} = 4814.38191863534\dots$、すなわち約$4814.38$であり、観測値$\pi(100000; 4, 1) = 4783$と$\pi(100000; 4, 3) = 4808$はこの共通主項約$4814.38$の周りに収まっている。
+
+対して、重み$\Lambda(n)$を付けたチェビシェフ和$\psi(100000; 4, a)$の共通主項は$\frac{100000}{\varphi(4)} = 50000$であり、観測値$\psi(100000; 4, 1) \approx 50071.5130$と$\psi(100000; 4, 3) \approx 49968.9607$はこちらの共通主項$50000$の周りに収まっている。なお$q = 1$の具体的な数値定数としては、<!--ref:verification-stages#sec-60-5|第{n}章 §{n}.5-->[第60章 §60.5](./ch60-verification-stages.md#sec-60-5)<!--/ref-->で紹介した**ローウェル・シェーンフェルト**（Lowell Schoenfeld）の条件付き評価$\lvert\psi(x) - x\rvert < \frac{\sqrt{x}(\log x)^2}{8\pi}$（$x \ge 73.2$）がこの位置にある。
 
 ここで$2$つの点を見落とさないようにしたい。第$1$に、<!--ref:unconditional-consequences#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->が与えるのは漸近的な上界であり、有限の$x$における$a = 1$と$a = 3$の優劣や誤差の符号を決めるものではない（また$\psi(x; 4, 1)$には奇素数の平方$p^2 \equiv 1 \pmod 4$による$\approx \sqrt{x}$の偏りが乗る。詳細は<!--ex:unconditional-consequences#exr-61-1|問題 {n}.1-->[問題 61.1](../exercises/ex61.md#exr-61-1)<!--/ex-->で扱う）。
 
-第$2$に、法$q$を動かして<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (1)と<!--ref:unconditional-consequences#thm-61-1|§{n}.3 定理 {n}.1-->[§61.3 定理 61.1](#thm-61-1)<!--/ref-->の式(61.2)を直交分解$\psi(x; q, a) = \frac{\psi(x, \chi_0)}{\varphi(q)} + \frac{1}{\varphi(q)}\sum_{\chi \ne \chi_0}\overline{\chi(a)}\psi(x, \chi)$へ項別絶対値のまま代入した段階では、主指標の誤差は$O\bigl(\frac{\sqrt{x}(\log x)^2 + \omega(q)\log x}{\varphi(q)}\bigr)$、非主指標$\varphi(q) - 1$個からの誤差上界は$2$項全体に$\frac{\varphi(q) - 1}{\varphi(q)}$を掛けた
+第$2$に、法$q$を動かしたときの誤差の依存性を整理しておこう。直交分解
+
+$$
+\psi(x; q, a)
+= \frac{\psi(x, \chi_0)}{\varphi(q)} + \frac{1}{\varphi(q)}\sum_{\substack{\chi \bmod q \\ \chi \ne \chi_0}} \overline{\chi(a)}\,\psi(x, \chi)
+$$
+
+へ<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (1)と<!--ref:unconditional-consequences#thm-61-1|§{n}.3 定理 {n}.1-->[§61.3 定理 61.1](#thm-61-1)<!--/ref-->の式(61.2)を項別絶対値のまま代入した段階では、次の$2$種類の誤差が現れる（暗黙定数は絶対定数）。まず主指標$\chi_0$からの誤差は
+
+$$
+O\!\left(\frac{\sqrt{x}(\log x)^2 + \omega(q)\log x}{\varphi(q)}\right)
+$$
+
+である。次に非主指標$\varphi(q) - 1$個からの誤差上界は、式(61.2)の$2$項全体に$\frac{\varphi(q) - 1}{\varphi(q)}$を掛けた
 
 $$
 O\!\left(\frac{\varphi(q) - 1}{\varphi(q)}\Bigl(\sqrt{x}\,\log x\,\log\bigl(q(x + 3)\bigr) + \bigl(\log\bigl(q(x + 3)\bigr)\bigr)^2\Bigr)\right)
 $$
 
-となる（暗黙定数は絶対定数）。
+となる。
 
-ここで$L := \log\bigl(q(x + 3)\bigr)$とおくと、別評価を併用すれば第$2$項$L^2$は$1$項にまとめられる。実際、$x \ge 2$で$L \le \sqrt{x}\log x$ならば$L^2 \le \sqrt{x}(\log x)L$であり、逆に$L > \sqrt{x}\log x$ならば自明評価$\lvert\psi(x, \chi)\rvert \le \psi(x) \le x\log x$と$\sqrt{x} < \frac{L}{\log x} \le \frac{L}{\log 2}$から
+ここで非主指標$\chi \ne \chi_0 \bmod q$に対し$L := \log\bigl(q(x + 3)\bigr)$とおくと、自明評価を併用すれば式(61.2)の第$2$項$L^2$は$1$項にまとめられる。実際、$x \ge 2$で$L \le \sqrt{x}\log x$ならば$L^2 \le \sqrt{x}(\log x)L$ゆえ式(61.2)から$\psi(x, \chi) \ll \sqrt{x}(\log x)L$が従い、逆に$L > \sqrt{x}\log x$ならば自明評価$\lvert\psi(x, \chi)\rvert \le \psi(x) \le x\log x$と$\sqrt{x} < \frac{L}{\log x} \le \frac{L}{\log 2}$から
 
 $$
 \lvert\psi(x, \chi)\rvert \le x\log x \le \frac{1}{\log 2}\sqrt{x}(\log x)L
 $$
 
-が成り立つため、一様に$\psi(x, \chi) \ll \sqrt{x}(\log x)L$となり、非主指標全体の上界も$O\bigl(\frac{\varphi(q) - 1}{\varphi(q)}\sqrt{x}\log x\log(q(x + 3))\bigr)$と$1$項で表せる。
+が成り立つため、すべての非主指標$\chi \ne \chi_0 \bmod q$と$x \ge 2$に対して一様に$\psi(x, \chi) \ll \sqrt{x}(\log x)L$となり、非主指標全体の上界も$O\bigl(\frac{\varphi(q) - 1}{\varphi(q)}\sqrt{x}\log x\log(q(x + 3))\bigr)$と$1$項で表せる。
 
-それでもなお、たとえば大きな素数$q$に対して$x = A(\log q)^2$（$A > 0$は固定）をとると、主項$\frac{x}{q - 1} = \frac{A(\log q)^2}{q - 1}$は$q \to \infty$で$0$へ縮む一方、上の誤差の上界は$\asymp_A (\log q)^2\log\log q$となって主項を上回るため、この評価だけでは$\psi(x; q, a) > 0$を保証できない。その際、三角不等式から得た**誤差の上界**と**実際の誤差**を混同しないこと、また**$1$個の指標$\psi(x, \chi)$の評価**と**指標級数の平均**の評価を区別することが大切である。次章（<!--ch:least-nonresidue-primality-->[第62章](../outline.md#ch-least-nonresidue-primality)<!--/ch-->）の最小平方非剰余では単一の原始指標和を扱い、鋭い階段のペロン積分ではなく導手に一様な平滑化明示公式へ切り替えることで$x = O\bigl((\log q)^2\bigr)$の領域へ踏み込む。
+それでもなお、たとえば大きな素数$q$に対して$x = A(\log q)^2$（$A > 0$は固定）をとると、主項$\frac{x}{q - 1} = \frac{A(\log q)^2}{q - 1}$は$q \to \infty$で$0$へ縮む一方、上の誤差の上界は$\asymp_A (\log q)^2\log\log q$となって主項を上回るため、この評価だけでは$\psi(x; q, a) > 0$を保証できない。その際、三角不等式から得た**誤差の上界**と**実際の誤差**を混同しないこと、また**$1$個の指標に対する和$\psi(x, \chi)$の評価**と**指標級数の平均**の評価を区別することが大切である。次章（<!--ch:least-nonresidue-primality-->[第62章](../outline.md#ch-least-nonresidue-primality)<!--/ch-->）の最小平方非剰余では単一の原始指標和を扱い、鋭い階段のペロン積分ではなく導手に一様な平滑化明示公式へ切り替えることで$x = O\bigl((\log q)^2\bigr)$の領域へ踏み込む。
 
 ---
 
@@ -551,10 +566,10 @@ $$
 
 ::: prereq
 ### 一致の定理・$\zeta(s)$のオイラー積と有理型関数の位数 | <!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->・<!--ref:identity-continuation#thm-7-5|定理 {n}.5-->[定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->・<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->・<!--ref:argument-products#prop-9-1|命題 {n}.1-->[命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
-一致の定理、$\operatorname{Re}(s) > 1$における$\zeta(s)$のオイラー積と非零性、および有理型関数の位数$\operatorname{ord}_s$の性質。
+一致の定理、$\operatorname{Re}(s) > 1$における$\zeta(s)$のオイラー積・非零性・対数微分、および有理型関数の位数$\operatorname{ord}_s$の性質。
 
-### $\zeta(1 + it) \ne 0$と原始指標・誘導因子・整関数性 | <!--ref:pnt#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-pnt-and-classical-wall.md#thm-25-1)<!--/ref-->・<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->
-直線$\operatorname{Re}(s) = 1$での$\zeta(s)$の非零性、導手$f \mid q$・原始指標$\chi^*$の一意性、有限因子関係、および非主原始$L(s, \chi^*)$の整関数性。
+### $\zeta(1 + it) \ne 0$（$t \ne 0$）と原始指標・誘導因子・整関数性 | <!--ref:pnt#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-pnt-and-classical-wall.md#thm-25-1)<!--/ref-->・<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->
+直線$\operatorname{Re}(s) = 1$（$s = 1 + it,\ t \ne 0$）での$\zeta(s)$の非零性、導手$f \mid q$・原始指標$\chi^*$の一意性、有限因子関係と$L'/L$の級数表示、および非主原始$L(s, \chi^*)$の整関数性。
 
 ### $2$次体と円分体の素数分解およびデデキントゼータ関数 | <!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->・<!--ref:dedekind-hecke#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-2)<!--/ref-->・<!--ref:dedekind-hecke#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref-->
 $2$次体と円分体の素数分解法則、$\chi_\Delta$の原始性、および$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$。
@@ -593,17 +608,32 @@ $$
 \end{aligned}
 $$
 
-が成り立つ（第$2$等号は$2\psi(x; 4, 1) = \psi(x, \chi_0) + \psi(x, \chi_{-4})$と$\psi(x) - \psi(x, \chi_0) = \lfloor\frac{\log x}{\log 2}\rfloor\log 2$による）。これは$\operatorname{Re}(s) > 1$における対数微分和$\sum \frac{\log\mathrm{N}\mathfrak{p}}{(\mathrm{N}\mathfrak{p})^{ks}} = -\frac{\zeta'_{\mathbb{Q}(i)}(s)}{\zeta_{\mathbb{Q}(i)}(s)} = -\frac{\zeta'(s)}{\zeta(s)} - \frac{L'(s, \chi_{-4})}{L(s, \chi_{-4})}$に対応し、<!--ref:dedekind-hecke#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref-->の積分解$\zeta_{\mathbb{Q}(i)}(s) = \zeta(s)L(s, \chi_{-4})$と直結している。一般の$2$次体$K = \mathbb{Q}(\sqrt{D})$（$D \in \mathbb{Z} \setminus \{0, 1\}$は無平方、基本判別式$\Delta$）でも同じ分解$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$が成り立つため、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->から$2$次体のデデキントゼータ関数のRHが従う。
+が成り立つ（第$2$等号は$2\psi(x; 4, 1) = \psi(x, \chi_0) + \psi(x, \chi_{-4})$と$\psi(x) - \psi(x, \chi_0) = \lfloor\frac{\log x}{\log 2}\rfloor\log 2$による）。各整数$n \ge 2$で$x = n$と$x = n - 1$の差をとれば（$n = 1$でも$\mathrm{N}\mathfrak{p} \ge 2,\ \Lambda(1) = 0$より両辺$0$）、$(\mathrm{N}\mathfrak{p})^k = n$を満たす非零素イデアル$\mathfrak{p}$と$k \ge 1$にわたる$\log\mathrm{N}\mathfrak{p}$の有限和は$\bigl(1 + \chi_{-4}(n)\bigr)\Lambda(n)$に一致する。$\sigma := \operatorname{Re}(s) > 1$では非負項の級数$\sum_{n=1}^\infty \frac{(1 + \chi_{-4}(n))\Lambda(n)}{n^\sigma} \le 2\sum_{n=1}^\infty \frac{\Lambda(n)}{n^\sigma} < \infty$が収束するため、$\mathfrak{p}$と$k \ge 1$にわたる二重級数は絶対収束し、$n = (\mathrm{N}\mathfrak{p})^k$ごとに束ねて<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (2)・<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (3)および<!--ref:dedekind-hecke#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref--> (1)の積分解$\zeta_{\mathbb{Q}(i)}(s) = \zeta(s)L(s, \chi_{-4})$（$\operatorname{Re}(s) > 1$で両因子とも非零）の対数微分と合わせることで、$\operatorname{Re}(s) > 1$において
+
+$$
+\begin{aligned}
+\sum_{\mathfrak{p}}\sum_{k=1}^\infty \frac{\log\mathrm{N}\mathfrak{p}}{(\mathrm{N}\mathfrak{p})^{ks}}
+&= \sum_{n=1}^\infty \frac{\bigl(1 + \chi_{-4}(n)\bigr)\Lambda(n)}{n^s} \\
+&= -\frac{\zeta'(s)}{\zeta(s)} - \frac{L'(s, \chi_{-4})}{L(s, \chi_{-4})} \\
+&= -\frac{\zeta'_{\mathbb{Q}(i)}(s)}{\zeta_{\mathbb{Q}(i)}(s)}
+\end{aligned}
+$$
+
+が得られる。一般の$2$次体$K = \mathbb{Q}(\sqrt{D})$（$D \in \mathbb{Z} \setminus \{0, 1\}$は無平方、基本判別式$\Delta$）でも同じ分解$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$が成り立つため、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->から$2$次体のデデキントゼータ関数のRHが従う。
 
 ### 有限アーベル拡大とサザーランド講義録の二定理
 
-では、この$2$次体の結果をどこまで高次の代数体へ広げられるだろうか。次数$n = [K : \mathbb{Q}]$の代数体$K$に対し、体自己同型群$\operatorname{Aut}(K)$の元（$1$を保つ環自己同型）はすべて$\mathbb{Q}$を各点固定する。<!--ref:cm-fields-inert-primes#sec-43-3|第{n}章 §{n}.3-->[第43章 §43.3](./ch43-cm-fields-and-inert-primes.md#sec-43-3)<!--/ref-->で構成した$n$個の複素埋め込み$K \hookrightarrow \mathbb{C}$のうち$1$つの埋め込み$\iota_0\colon K \hookrightarrow \mathbb{C}$を固定し、各$\tau \in \operatorname{Aut}(K)$へ合成$\iota_0 \circ \tau$を対応させると、$\iota_0$の単射性から$n$個の埋め込みの集合への単射が得られるため$\#\operatorname{Aut}(K) \le n$が成り立つ。等号$\#\operatorname{Aut}(K) = [K : \mathbb{Q}]$が成り立つとき、$K/\mathbb{Q}$を**有限ガロア拡大**（Galois extension）といい、$\operatorname{Gal}(K/\mathbb{Q}) := \operatorname{Aut}(K)$をガロア群と呼ぶ。さらに$\operatorname{Gal}(K/\mathbb{Q})$が可換群（アーベル群）であるとき、$K/\mathbb{Q}$を**有限アーベル拡大**（abelian extension）という。
+では、この$2$次体の結果をどこまで高次の代数体へ広げられるだろうか。次数$n = [K : \mathbb{Q}]$の代数体$K$に対し、体自己同型群$\operatorname{Aut}(K)$の元（$1$を保つ環自己同型）はすべて$\mathbb{Q}$を各点固定する。<!--ref:cm-fields-inert-primes#sec-43-3|第{n}章 §{n}.3-->[第43章 §43.3](./ch43-cm-fields-and-inert-primes.md#sec-43-3)<!--/ref-->で構成した$n$個の複素埋め込み$K \hookrightarrow \mathbb{C}$のうち$1$つの埋め込み$\iota_0\colon K \hookrightarrow \mathbb{C}$を固定し、各$\tau \in \operatorname{Aut}(K)$へ合成$\iota_0 \circ \tau$を対応させると、$\iota_0$の単射性から$n$個の埋め込みの集合への単射が得られるため$\#\operatorname{Aut}(K) \le n$が成り立つ。
+
+等号$\#\operatorname{Aut}(K) = [K : \mathbb{Q}]$が成り立つとき、$K/\mathbb{Q}$を**有限ガロア拡大**（Galois extension）といい、$\operatorname{Gal}(K/\mathbb{Q}) := \operatorname{Aut}(K)$をガロア群と呼ぶ。さらに$\operatorname{Gal}(K/\mathbb{Q})$が可換群（アーベル群）であるとき、$K/\mathbb{Q}$を**有限アーベル拡大**（abelian extension）という。
 
 たとえば<!--ref:cm-fields-inert-primes#sec-43-4|第{n}章 §{n}.4-->[第43章 §43.4](./ch43-cm-fields-and-inert-primes.md#sec-43-4)<!--/ref-->で扱った円分体$K_m := \mathbb{Q}(e(1/m))$では、各$a \in U_m = (\mathbb{Z}/m\mathbb{Z})^\times$に対して$e(1/m) \mapsto e(a/m)$が$[K_m : \mathbb{Q}] = \varphi(m)$個の相異なる自己同型を与え、$\operatorname{Gal}(K_m/\mathbb{Q}) \cong U_m$が可換群となるため有限アーベル拡大の代表例である。
 
 一般の有限アーベル拡大$K/\mathbb{Q}$をディリクレ$L$関数の積へ結びつけるため、本書では証明せずに**アンドリュー・V・サザーランド**（Andrew V. Sutherland）の2017年MIT講義録[`[Sut17]`](../references/bibliography.md#bib-sut17)から次の$2$つの標準定理を適用する。第$1$はクロネッカー＝ウェーバーの定理（[`[Sut17]`](../references/bibliography.md#bib-sut17) Lecture 20, Theorem 20.1）であり、$\mathbb{Q}$上の任意の有限アーベル拡大$K/\mathbb{Q}$は、ある正整数$m \in \mathbb{N}$に対する円分体$K_m = \mathbb{Q}(e(1/m))$の部分体$K \subseteq K_m$として実現される。
 
-第$2$は円分体の部分体のデデキントゼータ分解定理（[`[Sut17]`](../references/bibliography.md#bib-sut17) Lecture 19, Theorem 19.15）である。部分体$K \subseteq K_m$に対し、$\operatorname{Gal}(K_m/K) := \{\sigma \in \operatorname{Aut}(K_m) : \sigma|_K = \operatorname{id}_K\}$は$K$を各点固定する自己同型からなる部分群であり、同型$\operatorname{Gal}(K_m/\mathbb{Q}) \cong U_m$のもとで$\operatorname{Gal}(K_m/K)$上で自明となる法$m$のディリクレ指標の部分群を$X_K \le \widehat{U_m}$とおくと$\#X_K = [K : \mathbb{Q}]$となる。[`[Sut17]`](../references/bibliography.md#bib-sut17)はディリクレ指標を導手となる最小の法で代表する規約を採っており、各$\chi \in X_K$（$\bmod\,m$）を<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)による導手$f_\chi \mid m$の原始代表$\chi^* \bmod f_\chi$へ対応させれば、$\operatorname{Re}(s) > 1$上で次の積表示が成り立つ。
+第$2$は円分体の部分体のデデキントゼータ分解定理（[`[Sut17]`](../references/bibliography.md#bib-sut17) Lecture 19, Theorem 19.15）である。部分体$K \subseteq K_m$に対し、$\operatorname{Gal}(K_m/K) := \{\sigma \in \operatorname{Aut}(K_m) : \sigma|_K = \operatorname{id}_K\}$は$K$を各点固定する自己同型からなる部分群であり、同型$\operatorname{Gal}(K_m/\mathbb{Q}) \cong U_m$のもとで$\operatorname{Gal}(K_m/K)$上で自明となる法$m$のディリクレ指標の部分群を$X_K \le \widehat{U_m}$とおくと$\#X_K = [K : \mathbb{Q}]$となる。
+
+[`[Sut17]`](../references/bibliography.md#bib-sut17)はディリクレ指標を導手となる最小の法で代表する規約を採っており、各$\chi \in X_K$（$\bmod\,m$）を<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)による導手$f_\chi \mid m$の原始代表$\chi^* \bmod f_\chi$へ対応させれば、$\operatorname{Re}(s) > 1$上で次の積表示が成り立つ。
 
 $$
 \zeta_K(s) = \prod_{\chi \in X_K} L(s, \chi^*)
@@ -643,7 +673,9 @@ $$
 
 は$\mathbb{C} \setminus \{1\}$上で正則であり、$\operatorname{Re}(s) > 1$で$\zeta_K(s)$に一致する。したがって右辺$P_K(s)$によって$\zeta_K(s)$の$\mathbb{C} \setminus \{1\}$全体への正則な解析接続が定義され、その一意性が一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->・<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref--> (2)）から従う。
 
-$s = 1$では<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (2)よりすべての$\chi \in X_K \setminus \{\chi_{0, m}\}$で$L(1, \chi^*) \ne 0$であるため、$\operatorname{Res}_{s=1}\zeta_K(s) = \prod_{\chi \in X_K \setminus \{\chi_{0, m}\}} L(1, \chi^*) \ne 0$となり$s = 1$は単純極である。また$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$上ではすべての因子が極を持たず正則であるため、局所因数分解の位数加法性から$\operatorname{ord}_s(\zeta_K) = \sum_{\chi \in X_K}\operatorname{ord}_s\bigl(L(\cdot, \chi^*)\bigr)$（各項$\ge 0$）が成り立つ。$\chi = \chi_{0, m}$の因子$\zeta(s)$はオイラー積（<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (2)）と<!--ref:pnt#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-pnt-and-classical-wall.md#thm-25-1)<!--/ref--> (1)より、各$\chi \in X_K \setminus \{\chi_{0, m}\}$の因子$L(s, \chi^*)$は<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (2)より$\operatorname{Re}(s) \ge 1\ (s \ne 1)$に零点を持たず、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->により$\operatorname{Re}(s) > 0$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$上にある。$\blacksquare$
+$s = 1$では<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (2)よりすべての$\chi \in X_K \setminus \{\chi_{0, m}\}$で$L(1, \chi^*) \ne 0$であるため、$\operatorname{Res}_{s=1}\zeta_K(s) = \prod_{\chi \in X_K \setminus \{\chi_{0, m}\}} L(1, \chi^*) \ne 0$となり$s = 1$は単純極である。
+
+また$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$上ではすべての因子が極を持たず正則であるため、局所因数分解の位数加法性から$\operatorname{ord}_s(\zeta_K) = \sum_{\chi \in X_K}\operatorname{ord}_s\bigl(L(\cdot, \chi^*)\bigr)$（各項$\ge 0$）が成り立つ。$\chi = \chi_{0, m}$の因子$\zeta(s)$はオイラー積（<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (2)）と<!--ref:pnt#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-pnt-and-classical-wall.md#thm-25-1)<!--/ref--> (1)より、各$\chi \in X_K \setminus \{\chi_{0, m}\}$の因子$L(s, \chi^*)$は<!--ref:unconditional-consequences#prop-61-1|§{n}.1 命題 {n}.1-->[§61.1 命題 61.1](#prop-61-1)<!--/ref--> (2)より$\operatorname{Re}(s) \ge 1\ (s \ne 1)$に零点を持たず、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->により$\operatorname{Re}(s) > 0$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$上にある。$\blacksquare$
 
 ### 円分体$K_8$の具体例と射程の正確な境界
 
@@ -653,7 +685,7 @@ $$
 \zeta_{K_8}(s) = \zeta(s)L(s, \chi_{-4})L(s, \chi_8)L(s, \chi_{-8})
 $$
 
-が得られる。ここで原始代表へ戻さずに法$8$の指標のまま$\prod_{\chi \bmod 8} L(s, \chi)$を作るとどうなるだろうか。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (2)より主指標$\chi_{0, 8}$に因子$(1 - 2^{-s})$が掛かるため（$\chi_{-4}$は$2 \mid 4$ゆえ差が出ない）、法$8$へ統一した積は$(1 - 2^{-s})\zeta_{K_8}(s)$となり、<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (2)の$2\mathcal{O}_{K_8} = \mathfrak{p}_2^4$（$\mathrm{N}(\mathfrak{p}_2) = 2$）から生じる素イデアル因子$(1 - 2^{-s})^{-1}$を消して虚軸上に余分な零点を生んでしまう（直接の検算は<!--ex:unconditional-consequences#exr-61-3|問題 {n}.3-->[問題 61.3](../exercises/ex61.md#exr-61-3)<!--/ex-->）。
+が得られる。ここで原始代表へ戻さずに法$8$の指標のまま$\prod_{\chi \bmod 8} L(s, \chi)$を作るとどうなるだろうか。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (2)より主指標$\chi_{0, 8}$に因子$(1 - 2^{-s})$が掛かるため（$\chi_{-4}$は$2 \mid 4$ゆえ差が出ない）、法$8$へ統一した積は$(1 - 2^{-s})\zeta_{K_8}(s)$となり、<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (2)の$2\mathcal{O}_{K_8} = \mathfrak{p}_2^4$（$\mathrm{N}(\mathfrak{p}_2) = 2$）から生じる素イデアル因子$(1 - 2^{-s})^{-1}$を消して虚軸上で零点の重複度を増やしてしまう（新たな零点も含む。直接の検算は<!--ex:unconditional-consequences#exr-61-3|問題 {n}.3-->[問題 61.3](../exercises/ex61.md#exr-61-3)<!--/ex-->）。
 
 最後に<!--ref:unconditional-consequences#thm-61-3|定理 {n}.3-->[定理 61.3](#thm-61-3)<!--/ref-->の射程を正確に区切っておこう。$K_8$（$4$次）や一般の円分体$K_m$（$\varphi(m)$次）がいずれも有限アーベル拡大であるように、「高次拡大$=$非アーベル拡大」とするのは誤りである。
 
@@ -665,8 +697,8 @@ $$
 ## §61.6 短区間の素数とルジャンドル予想の壁
 
 ::: prereq
-### チェビシェフ関数と$\psi(x) - \vartheta(x)$および零点個数公式 | <!--ref:prime-map#def-2-1|第{n}章 定義 {n}.1-->[第2章 定義 2.1](./ch02-chebyshev-and-prime-error.md#def-2-1)<!--/ref-->・<!--ref:prime-map#lem-2-1|補題 {n}.1-->[補題 2.1](./ch02-chebyshev-and-prime-error.md#lem-2-1)<!--/ref-->・<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref-->
-素数計数関数$\vartheta(x), \psi(x)$の定義、$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$、および$N(T) = O(T\log T)$。
+### チェビシェフ関数と$\psi(x) - \vartheta(x)$および零点個数公式 | <!--ref:prime-map#def-2-1|第{n}章 定義 {n}.1-->[第2章 定義 2.1](./ch02-chebyshev-and-prime-error.md#def-2-1)<!--/ref-->・<!--ref:prime-map#lem-2-1|補題 {n}.1-->[補題 2.1](./ch02-chebyshev-and-prime-error.md#lem-2-1)<!--/ref-->・<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref-->・<!--ref:zeros#def-16-1|定義 {n}.1-->[定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref-->・<!--ref:zeros#thm-16-3|定理 {n}.3-->[定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref-->
+素数計数関数$\vartheta(x), \psi(x)$の定義、$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$、非自明零点の共役対称性と中点規約の零点計数関数$N(T)$、および$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$。
 
 ### リーマン予想と平方根誤差の同値性・帰着定理 | <!--ref:pnt#thm-25-3|第{n}章 定理 {n}.3-->[第25章 定理 25.3](./ch25-pnt-and-classical-wall.md#thm-25-3)<!--/ref-->・<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->
 RHと$\psi(x) = x + O\bigl(\sqrt{x}(\log x)^2\bigr)$の同値性、および$\zeta(s)$のRH。
@@ -715,12 +747,14 @@ $$
 
 ### ドゥデク・グレニエ・モルテニの定理と片側区間への移行
 
-<!--ref:unconditional-consequences#prop-61-2|命題 {n}.2-->[命題 61.2](#prop-61-2)<!--/ref-->では幅$h$に$(\log x)^2$が付いたが、これは$x + h$と$x$の明示公式を別々に三角不等式で評価して低い零点における$(x + h)^\rho - x^\rho$の差分相殺を捨てたためである。短区間に局在させた滑らかな重み付き明示公式を用いると、高い零点の寄与を抑えて対数因子を$1$つ節約することができる。
+<!--ref:unconditional-consequences#prop-61-2|命題 {n}.2-->[命題 61.2](#prop-61-2)<!--/ref-->では$2$点$x + h$と$x$の大域誤差評価をそのまま差し引いたため、区間外からの寄与の相殺が使えず幅$h$に$(\log x)^2$が残った。これに対し、短区間に局在させた滑らかな重みを明示公式へ入れる手法では、高い零点の寄与を速く減衰させて対数因子を$1$つ節約することができる。
 
-これに基づき、RHの仮定のもとで全実数$u \ge 2$に対する明示的な短区間評価を与えたのが、**エイドリアン・W・ドゥデク**（Adrian W. Dudek）、**ロイック・グレニエ**（Loïc Grenié）、**ジュゼッペ・モルテニ**（Giuseppe Molteni）の2015年の論文[`[DGM15]`](../references/bibliography.md#bib-dgm15)（arXiv:1503.05403v2）Theorem 1.1 である。本書では[`[DGM15]`](../references/bibliography.md#bib-dgm15) Theorem 1.1 の証明は行わず、その結論（RH仮定下ですべての実数$u \ge 2$に対し開区間$\lvert p - u\rvert < \bigl(\frac{1}{2} + \frac{2}{\log u}\bigr)\sqrt{u}\log u$に素数$p$が存在する）を適用する。そこから片側区間$(x, x + h)$へ移す際、中点$u = x + \frac{h}{2}$をとると区間の中点からの距離である半幅<!--mn:mn-61-5-->は全幅$h$の半分$\frac{h}{2}$になる点に注意すれば、任意の固定した定数$C > 1$で十分大きい全$x$に対する開区間$(x, x + C\sqrt{x}\log x)$の素数存在を本書で証明できる。
+**エイドリアン・W・ドゥデク**（Adrian W. Dudek）、**ロイック・グレニエ**（Loïc Grenié）、**ジュゼッペ・モルテニ**（Giuseppe Molteni）の2015年の論文[`[DGM15]`](../references/bibliography.md#bib-dgm15)（arXiv:1503.05403v2）Theorem 1.1 は、RHの仮定のもとですべての実数$u \ge 2$に対し、開区間$\lvert p - u\rvert < \bigl(\frac{1}{2} + \frac{2}{\log u}\bigr)\sqrt{u}\log u$に素数$p$が存在することを明示定数付きで与えている。本書では[`[DGM15]`](../references/bibliography.md#bib-dgm15) Theorem 1.1 の証明は行わず、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->で得られた$\zeta(s)$のRHと組み合わせて同定理の結論を適用する。
+
+一方、中心付きの開区間$\lvert p - u\rvert < R(u)$から片側開区間$(x, x + h)$へ移す段階は、中心$u$を区間の中点$u = x + \frac{h}{2}$へ置き換えることで本書内で直接証明する。その際、区間の中点からの距離である半幅<!--mn:mn-61-5-->が全幅$h$の半分$\frac{h}{2}$になる点に注意すれば、任意の固定した定数$C > 1$と十分大きいすべての実数$x$に対する開区間$(x, x + C\sqrt{x}\log x)$内の素数存在が従う。
 
 ::: margin mn-61-5 | 開区間の半幅と全幅の対応 | 区間の中点からの距離である半幅
-不等式$\lvert p - u\rvert < R(u)$は中心$u$・半幅$R(u)$（全幅$2R(u)$）の開区間を表します。片側区間$(x, x + h)$では中点$u = x + \frac{h}{2}$からの半幅が$\frac{h}{2} = \frac{C}{2}\sqrt{x}\log x$である一方、$R(u) \sim \frac{1}{2}\sqrt{x}\log x$となるため、中点からの保証区間を$(x, x + h)$に含めるには$\frac{C}{2} > \frac{1}{2}$すなわち$C > 1$をとる必要があります。
+不等式$\lvert p - u\rvert < R(u)$は中心$u$・半幅$R(u)$（全幅$2R(u)$）の開区間を表します。片側区間$(x, x + h)$（$h = C\sqrt{x}\log x$）の中点$u = x + \frac{h}{2} > x \ge 2$からの半幅は$\frac{h}{2} = \frac{C}{2}\sqrt{x}\log x$です。一方、$R(u) \sim \frac{1}{2}\sqrt{x}\log x$であるうえ、$u > x \ge 2$では常に$R(u) > \frac{1}{2}\sqrt{u}\log u > \frac{1}{2}\sqrt{x}\log x$となるため$C = 1$でも$R(u) \le \frac{h}{2}$は成り立たず、中点からの保証区間を$(x, x + h)$に含めるには$\frac{C}{2} > \frac{1}{2}$すなわち$C > 1$をとる必要があります。
 :::
 
 <a id="thm-61-4"></a>
@@ -793,9 +827,15 @@ $$
 \end{aligned}
 $$
 
-という上界が得られる（$x = n^2,\ h \asymp n$では$\frac{h}{\sqrt{x}} \asymp 1$）。一方、<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (2)により$0 < \lvert\gamma\rvert \le n$を満たす非自明零点の個数は$2N(n) = O(n\log n)$個である。
+という上界が得られる（$x = n^2,\ h \asymp n$では$\frac{h}{\sqrt{x}} = \frac{h}{n} \asymp 1$）。一方、$0 < \lvert\gamma\rvert \le n$を満たす$\zeta(s)$の非自明零点の重複度込み総数を$M(n)$とおく。<!--ref:zeros#def-16-1|第{n}章 定義 {n}.1-->[第16章 定義 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-1)<!--/ref--> (2)の$N(T)$は境界高さ$\gamma = T$上の零点を重み$\frac{1}{2}$で数える中点規約を採るため$M(n) = 2N(n)$とは等置できないが、<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (1)・(3)の共役対称性と中点規約からすべての整数$n \ge 1$で$2N(n) \le M(n) \le 2N(n + 1)$が成り立ち、<!--ref:zeros#thm-16-3|第{n}章 定理 {n}.3-->[第16章 定理 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-3)<!--/ref--> (2)により$n \to \infty$で
 
-したがって、$\operatorname{Re}(\rho) = \frac{1}{2}$のもとで個々の項の上界$\frac{h}{\sqrt{x}}$を高さ$n$以下の零点にわたって単純に足し合わせるだけでも、和の上界は$2N(n)\frac{h}{\sqrt{x}} = O(n\log n)$となり、区間幅$2n + 1 \asymp n$を$\log n$倍だけ上回ってしまう。なお、これは項別絶対値を用いる方法の上界が$O(n\log n)$へ膨らむ仕組みの例示であり、全零点の和や実際の誤差の下界を証明するものではない。
+$$
+M(n) \sim \frac{n}{\pi}\log n
+$$
+
+が従う。
+
+したがって、$\operatorname{Re}(\rho) = \frac{1}{2}$のもとで個々の項の上界$\frac{h}{\sqrt{x}}$を$0 < \lvert\gamma\rvert \le n$の零点にわたって単純に足し合わせるだけでも、得られる上界$M(n)\frac{h}{\sqrt{x}} = \frac{M(n)}{n}h$は$n \to \infty$で$\sim \frac{\log n}{\pi}h$となり、区間幅$h$（ルジャンドル区間では$h = 2n + 1 \asymp n$）に比べて約$\frac{\log n}{\pi}$倍になってしまう。なお、これは項別絶対値を用いる方法の上界が$\asymp h\log n$（$h \asymp n$では$\asymp n\log n$）へ膨らむ仕組みの例示であり、全零点の和や実際の誤差の下界を証明するものではない。
 
 こうして本章では、<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->を出発点として、固定法における算術級数の平方根誤差（<!--ref:unconditional-consequences#thm-61-2|§{n}.4 定理 {n}.2-->[§61.4 定理 61.2](#thm-61-2)<!--/ref-->）、$2$次体と[`[Sut17]`](../references/bibliography.md#bib-sut17)を併用した有限アーベル拡大のデデキントゼータ関数のRH（<!--ref:unconditional-consequences#thm-61-3|§{n}.5 定理 {n}.3-->[§61.5 定理 61.3](#thm-61-3)<!--/ref-->）、および[`[DGM15]`](../references/bibliography.md#bib-dgm15)を併用した固定$C > 1$・十分大きい$x$の短区間$(x, x + C\sqrt{x}\log x)$における素数存在（<!--ref:unconditional-consequences#thm-61-4|定理 {n}.4-->[定理 61.4](#thm-61-4)<!--/ref-->）を確立した。一方で、有限点における剰余類間の順位や符号、法$q$に対して小さい$x = O\bigl((\log q)^2\bigr)$の領域（<!--ch:least-nonresidue-primality-->[第62章](../outline.md#ch-least-nonresidue-primality)<!--/ch-->）、および幅$2n + 1$のルジャンドル区間は、これらの漸近評価の範囲には収まらない問いとして残る。
 
@@ -820,9 +860,9 @@ $$
 \end{aligned}
 $$
 
-が得られる。指数部に$O_A(1)$が残るため$P_0(x, h)$と$x^{-A}$の漸近同値（$\sim$）が従うわけではないものの、$x^{-A}$と同程度の冪で減衰するという規模の直観から、最大素数間隔が$O\bigl((\log p_n)^2\bigr)$程度に収まるのではないかという期待（およびルジャンドル予想の区間幅$2n + 1$が$(\log(n^2))^2$よりはるかに広いという直観）が生じる。
+が得られる。指数部に$O_A(1)$が残るため$P_0(x, h)$と$x^{-A}$の漸近同値（$\sim$）が従うわけではないものの、$P_0(x, h) \asymp_A x^{-A}$と同程度の冪で減衰する。そこで大きな実数$X$に対し、区間$[X, 2X]$内の整数の始点$x$が$1$個でも空区間$\bigl(x,\, x + A(\log x)^2\bigr]$をもつ確率を模型上で見積もると、始点ごとの確率の和で抑えても$O_A(X \cdot X^{-A}) = O_A(X^{1 - A})$となり、$A > 1$ならば$X \to \infty$で$0$に近づく。もちろんこの計算から実際の素数について何かを結論することはできないが、最大素数間隔が$O\bigl((\log p_n)^2\bigr)$程度に収まるのではないかという直観（およびルジャンドル予想の区間幅$2n + 1$が$(\log(n^2))^2$よりはるかに広いという見立て）の背景になっている。
 
-しかし独立試行による確率模型は、決定論的な素数の振る舞いとは大きく異なる。たとえば独立試行では$n$と$n + 1$が同時に選ばれる事象や偶数・$3$の倍数が選ばれる事象にも正の確率が割り当てられるが、実際の素数は小さな素数による整除制約を厳格に受ける。
+しかし独立試行による確率模型は、決定論的な素数の振る舞いとは大きく異なる。たとえば独立試行では隣り合う整数$n$と$n + 1$が同時に選ばれる事象や、偶数・$3$の倍数など小さな素数の倍数が選ばれる事象にも正の確率が割り当てられるが、実際の素数は小さな素数による整除制約を厳格に受ける。
 
-さらに数学の証明という観点からは、発見的模型的期待と定理による保証を厳密に区別しなければならない。<!--ref:verification-stages#sec-60-5|第{n}章 §{n}.5-->[第60章 §60.5](./ch60-verification-stages.md#sec-60-5)<!--/ref-->で整理した検証段階のもとでのRH（<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->）と[`[DGM15]`](../references/bibliography.md#bib-dgm15)から証明される<!--ref:unconditional-consequences#thm-61-4|定理 {n}.4-->[定理 61.4](#thm-61-4)<!--/ref-->の短区間幅$\asymp \sqrt{x}\log x$と比べると、幅の比はルジャンドル予想の区間幅$2n + 1$（$x = n^2$）に対して$\log n$倍程度、クラメール模型の尺度$(\log x)^2$に対して$\frac{\sqrt{x}}{\log x}$倍程度である。このように、本章で確立した定理からはルジャンドル予想や$O\bigl((\log p_n)^2\bigr)$の素数間隔評価は従わず、一般の研究状況としてもこれらの短区間問題はなお未解決の問題として残っている。
+さらに数学の証明という観点からは、確率模型が示唆する見通しと、定理として証明された保証を厳密に区別しなければならない。<!--ref:verification-stages#sec-60-5|第{n}章 §{n}.5-->[第60章 §60.5](./ch60-verification-stages.md#sec-60-5)<!--/ref-->で整理した検証段階のもとでのRH（<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->）と[`[DGM15]`](../references/bibliography.md#bib-dgm15)から証明される<!--ref:unconditional-consequences#thm-61-4|定理 {n}.4-->[定理 61.4](#thm-61-4)<!--/ref-->の短区間幅$\asymp \sqrt{x}\log x$と比べると、幅の比はルジャンドル予想の区間幅$2n + 1$（$x = n^2$）に対して$\log n$倍程度、クラメール模型の尺度$(\log x)^2$に対して$\frac{\sqrt{x}}{\log x}$倍程度である。このように、本章で確立した定理からはルジャンドル予想や$O\bigl((\log p_n)^2\bigr)$の素数間隔評価は従わない。対照的に、次章（<!--ch:least-nonresidue-primality-->[第62章](../outline.md#ch-least-nonresidue-primality)<!--/ch-->）で扱う最小平方非剰余や素数判定の小さな証人の問題では、動く導手に一様な平滑化明示公式へ切り替えることで、ディリクレGRHから実際に対数の$2$乗尺度の上界を定理として導くことができる。
 :::
