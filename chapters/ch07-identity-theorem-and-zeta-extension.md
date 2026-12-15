@@ -189,9 +189,9 @@ $$
 >    \end{aligned}
 >    $$
 >
->    が成り立つ<!--mn:mn-7-1-->。
+>    が成り立つ。
 >
-> このとき広義リーマン積分
+> このとき広義リーマン積分<!--mn:mn-7-1-->
 >
 > $$
 > F(s) := \int_a^b f(s, t)\,dt = \lim_{\substack{c \to a+ \\ d \to b-}} \int_c^d f(s, t)\,dt
