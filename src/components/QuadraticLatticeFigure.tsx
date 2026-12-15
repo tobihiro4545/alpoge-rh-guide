@@ -8,8 +8,8 @@ import './QuadraticLatticeFigure.css';
  * ============================================================================ */
 
 export const QUADRATIC_LATTICE_EXTENT = 2.8;
-export const QUADRATIC_DISCRIMINANTS = [-1, -3, -5] as const;
-export type QuadraticD = (typeof QUADRATIC_DISCRIMINANTS)[number];
+export const QUADRATIC_RADICANDS = [-1, -3, -5] as const;
+export type QuadraticD = (typeof QUADRATIC_RADICANDS)[number];
 
 export interface ComplexPoint {
   readonly re: number;
@@ -218,7 +218,7 @@ const PAD_L = 34;
 const PAD_R = 16;
 const PAD_T = 20;
 const PAD_B = 30;
-const PLOT_SIZE = 230; // SVG_W - PAD_L - PAD_R = SVG_H - PAD_T - PAD_B = 230（厳密な 1:1 等縮尺）
+const PLOT_SIZE = Math.min(SVG_W - PAD_L - PAD_R, SVG_H - PAD_T - PAD_B); // 230（厳密な 1:1 等縮尺）
 const ORIGIN_X = PAD_L + PLOT_SIZE / 2;
 const ORIGIN_Y = PAD_T + PLOT_SIZE / 2;
 const AXIS_TICKS = [-2, -1, 1, 2] as const;
@@ -283,7 +283,7 @@ function QuadraticLatticePanel({ data }: { readonly data: QuadraticLatticePanelD
     data.spec.D === -1
       ? 'D = −1 の虚2次体の整数環 Z[i] の正方格子（表示範囲 ±2.8、25点）'
       : data.spec.D === -3
-        ? 'D = −3 の虚2次体の整数環 Z[ω] の正三角格子（偶数行と半整数奇数行が交互にずれる、表示範囲 ±2.8、39点）'
+        ? 'D = −3 の虚2次体の整数環 Z[ω] の正三角格子（点の実部が整数の行と半整数の行が交互にずれる、表示範囲 ±2.8、39点）'
         : 'D = −5 の虚2次体の整数環 Z[√−5] の長方形格子とノルム 2, 3, 6 の円（表示範囲 ±2.8、15点）';
 
   return (
@@ -382,7 +382,7 @@ function QuadraticLatticePanel({ data }: { readonly data: QuadraticLatticePanelD
           />
 
           <g clipPath={`url(#${clipId})`}>
-            {/* D = -3：偶数行（整数実部）と奇数行（半整数実部）の水平補助線・1/2 ずれガイド */}
+            {/* D = -3：点の実部が整数の行（偶数行）と半整数の行（奇数行）の水平補助線・1/2 ずれガイド */}
             {data.spec.hasHalfIntegerRows ? (
               <g>
                 {data.horizontalRows.map((row) => {
@@ -686,7 +686,7 @@ function QuadraticLatticePanel({ data }: { readonly data: QuadraticLatticePanelD
 
 export function QuadraticLatticeFigure() {
   const panels = useMemo(
-    () => QUADRATIC_DISCRIMINANTS.map((D) => computeQuadraticLatticePanelData(D, QUADRATIC_LATTICE_EXTENT)),
+    () => QUADRATIC_RADICANDS.map((D) => computeQuadraticLatticePanelData(D, QUADRATIC_LATTICE_EXTENT)),
     []
   );
 
@@ -696,15 +696,14 @@ export function QuadraticLatticeFigure() {
       title={<>静止図 42.1　虚2次体の整数環を格子で見る（<MathInline tex="D=-1,-3,-5" />）</>}
       subtitle={
         <>
-          虚2次体 <MathInline tex="K=\mathbb{Q}(\sqrt{D})" /> の整数環{' '}
-          <MathInline tex="\mathcal{O}_K=\mathbb{Z}\oplus\mathbb{Z}\omega" /> を、同一の単位長・等縮尺の複素平面（表示範囲{' '}
-          <MathInline tex="[-2.8,2.8]^2" />）で並べた静止図です。
+          <MathInline tex="K=\mathbb{Q}(\sqrt{D})" /> の格子を並べて比べます。隣の行で点が半目盛りずれるのはどの格子でしょうか。
         </>
       }
       disclaimer={
         <>
-          注記：本図は <MathInline tex="D=-1,-3,-5" /> の有限範囲を座標計算で描いた視覚補助であり、数学的証明の代わりにはなりません。整基底 <MathInline tex="(1,\omega)" /> の導出は本文 §42.2 を、<MathInline tex="D=-5" /> でノルム <MathInline tex="2,3" /> の元がないことから{' '}
-          <MathInline tex="6=2\cdot 3=(1+\sqrt{-5})(1-\sqrt{-5})" /> の両分解が実際に異なる既約分解となる証明は本文 §42.3 を参照してください。
+          三つの格子は同じ縮尺です。整基底を本文 §42.3 で求め、§42.4 で、図から予想した{' '}
+          <MathInline tex="6=2\cdot 3=(1+\sqrt{-5})(1-\sqrt{-5})" />{' '}
+          が本当に二通りの既約分解になることを証明します。
         </>
       }
     >
@@ -726,13 +725,13 @@ export function QuadraticLatticeFigure() {
           <svg className="ql-swatch-svg" viewBox="0 0 16 14" aria-hidden="true">
             <circle cx="8" cy="7" r="3.6" fill="var(--p3-primary)" />
           </svg>
-          <span>格子点（<MathInline tex="D=-3" /> は整数行）</span>
+          <span>格子点（<MathInline tex="D=-3" /> では点の実部が整数の行）</span>
         </span>
         <span className="ql-legend-item">
           <svg className="ql-swatch-svg" viewBox="0 0 16 14" aria-hidden="true">
             <polygon points="8,2.6 12.4,7 8,11.4 3.6,7" fill="var(--p3-amber)" />
           </svg>
-          <span><MathInline tex="D=-3" /> の半整数行（<MathInline tex="\frac{1}{2}" /> ずれ）</span>
+          <span><MathInline tex="D=-3" /> で点の実部が半整数の行（<MathInline tex="\frac{1}{2}" /> ずれ）</span>
         </span>
         <span className="ql-legend-item">
           <svg className="ql-swatch-svg" viewBox="0 0 16 14" aria-hidden="true">
