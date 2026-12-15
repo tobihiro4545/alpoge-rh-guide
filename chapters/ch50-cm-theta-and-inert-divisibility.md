@@ -202,7 +202,7 @@ $$
 
 たとえば<!--ex:cm-theta-behrend#exr-50-1|問題 {n}.1-->[問題 50.1](../exercises/ex50.md#exr-50-1)<!--/ex--> (2)では$u_1 = 2 + \frac{1 + \sqrt{-9239}}{2} \in \mathcal{O}_K$で$M = 2316$、$\lvert\iota_K(u_1)J\rvert^2 = \frac{2316}{\Omega}$となる。
 
-このように解析側と付値側の双方で同じ尺度$J$を置くことで、付値側では次節以降の原点微分の$p$進整性評価（命題 50.2）とCM正規形（命題 50.3）が使え、解析側では$\lvert\iota_K(u)J\rvert^2 = M/\Omega$が<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->のグラム行列式上界に現れる（さらに$\Omega$内の$\gamma_{\mathrm{E}} - \operatorname{Re}\bigl(L'(1, \chi_{-d})/L(1, \chi_{-d})\bigr)$が<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->の定数$c_1$と結びつく）<!--mn:mn-50-2-->。
+このように解析側と付値側の双方で同じ尺度$J$を置くことで、付値側では次節以降の原点微分の$p$進整性評価（命題 50.2）とCM正規形（命題 50.3）が使え、解析側では$\lvert\iota_K(u)J\rvert^2 = M/\Omega$が<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->のグラム行列式上界に現れる（さらに$\Omega$内の$\gamma_{\mathrm{E}} - \operatorname{Re}\bigl(L'(1, \chi_{-d})/L(1, \chi_{-d})\bigr)$が<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->の定数$c_1$と結びつく）<!--mn:mn-50-2-->。
 
 ::: margin mn-50-2 | 二つの評価を結ぶ尺度 | 解析側と付値側の双方で同じ尺度$J$を置く
 付値側では$J$を入れた級数展開に対して次節の$p$進評価を適用し、解析側では$\lvert J\rvert^2 = 1/\Omega$を通じてグラム行列式のサイズと$c_1$の項へ接続します。
@@ -235,7 +235,7 @@ $$
 \lvert a\rvert \ge p^{\nu_p(\lvert a\rvert)} = \lvert a\rvert_p^{-1} \ge p^k
 $$
 
-と下から抑えられる（たとえば$p = 19,\ k = 2$で$\lvert a\rvert_{19} \le 19^{-2}$なら$\lvert a\rvert \ge 361$）。ただし$a = 0$では$\nu_p(0) = +\infty$でも$\lvert 0\rvert = 0$となるため、非零性・線形独立性の保証（<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->）と、一般の代数的数へ拡張する積公式（<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）が不可欠になる。
+と下から抑えられる（たとえば$p = 19,\ k = 2$で$\lvert a\rvert_{19} \le 19^{-2}$なら$\lvert a\rvert \ge 361$）。ただし$a = 0$では$\nu_p(0) = +\infty$でも$\lvert 0\rvert = 0$となるため、非零性・線形独立性の保証（<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->）と、一般の代数的数へ拡張する積公式（<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->）が不可欠になる。
 
 <!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#lem-48-1)<!--/ref-->の$\mathbb{Z}_p, \mathbb{Q}_p$を代数閉包の完備化$\mathbb{C}_p$へ延長し、さらに$\mathbb{C}$からの埋め込みを固定するには、[`[Ser26]`](../references/bibliography.md#bib-ser26)の$p$進素点設定`PadicPlace`（付値の延長と固定埋め込みの枠組み）を用いる。
 
@@ -422,7 +422,7 @@ $\mathbb{C}_p$上の原点微分公式`(50.1)`とスケーリング則、およ�
 
 ### 非分解素数におけるCM正規形
 
-前節の命題 50.2 (2)の上界は、$\delta = 1,\ p \ne d,\ \lvert\iota_p(c)\rvert_p = 1$のとき値が$1$となり、この式だけでは付値$v_p \ge 0$しか保証されない（微分の階数$l$を大きくしても付値が$0$にとどまる余地が残る）。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
+前節の命題 50.2 (2)の上界は、$\delta = 1,\ p \ne d,\ \lvert\iota_p(c)\rvert_p = 1$のとき値が$1$となり、この式だけでは付値$v_p \ge 0$しか保証されない（微分の階数$l$を大きくしても付値が$0$にとどまる余地が残る）。<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
 
 その構造を与えるのが、$K = \mathbb{Q}(\sqrt{-d})$で分解しない素数$p$（$\chi_{-d}(p) \ne +1$）における形式べき級数$F(z) = F_{f, cJ}(z)$の**CM正規形**（normal form）である。[`[Ser26]`](../references/bibliography.md#bib-ser26)は正規形条件`HasNormalForm`を定式化し、定理`exists_hasNormalForm_jetSeries`によって次の存在を証明している（これを受けて以下の補題 50.1 と定理 50.2 は本書で証明する）。
 
@@ -834,5 +834,5 @@ $$
 
 チョウラとセルバーグが$s = 1$で結んだCM周期$\Omega_0$と対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$（<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->の非消滅によって定義が支えられる）の関係こそ、<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->で用いた周期尺度$J$の絶対値公式$\lvert J\rvert^2 = 1/\Omega$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`norm_jetScale_sq`）の源流である。
 
-なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。虚数乗法論の周期とチョウラ＝セルバーグの公式が与えた尺度$J$（$\lvert J\rvert^2 = 1/\Omega$）を土台として、本章では$J$で正規化したCMテータ関数の原点における高階偏微分から不活性素数上の高い$p$進付値下界を引き出した。この周期尺度と$p$進可除性の結合が、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式へと繋がっていく。
+なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。虚数乗法論の周期とチョウラ＝セルバーグの公式が与えた尺度$J$（$\lvert J\rvert^2 = 1/\Omega$）を土台として、本章では$J$で正規化したCMテータ関数の原点における高階偏微分から不活性素数上の高い$p$進付値下界を引き出した。この周期尺度と$p$進可除性の結合が、<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->の積公式へと繋がっていく。
 :::

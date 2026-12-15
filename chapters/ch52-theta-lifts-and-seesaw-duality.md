@@ -6,7 +6,7 @@ $$
 \langle g, Lf\rangle_\nu = \langle L^* g, f\rangle_\mu = \frac{3(1 - i)}{16}.
 $$
 
-なぜ一本の写像ではなく、二本のテータリフトの鎖を用意するのか。総定値なユニタリ群上の鎖では、リフトが有限類集合上の重み付き和になるため、各段でテータ関数の原点微分の大きさと不活性素数での可除性（<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->）を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できる（<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->）。
+なぜ一本の写像ではなく、二本のテータリフトの鎖を用意するのか。総定値なユニタリ群上の鎖では、リフトが有限類集合上の重み付き和になるため、各段でテータ関数の原点微分の大きさと不活性素数での可除性（<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->）を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できる（<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->）。
 
 本章の目標は、両者の長所を終点の同じ空間に効かせるための等式——**保型シーソー恒等式**——を明確に据えることである。<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->で選んだ衝突回数を制御する許容データのもとで、有限和の随伴と分岐射影・定数吸収を本書で証明し、保型積分側の恒等式を適用して「下の鎖と上の鎖の一斉等式」を確立する。
 
@@ -716,7 +716,7 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 
 ### 捻り指標と二本のテータリフト鎖
 
-左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。まず後の章（<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->・<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）で用いる**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って正確に押さえよう。
+左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。まず後の章（<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->・<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->）で用いる**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って正確に押さえよう。
 
 データ$D$に許容される**捻り指標**（`Twist`）とは、$\mathrm{U}(1)$保型指標$\xi$、$E$の有限素点の有限集合$Q$、および$Q$の各素点$w \in Q$に指定された局所剰余指標の族からなる組であって、次の$3$条件を満たすものをいう：
 
@@ -816,7 +816,7 @@ $$
 これで定理 52.3 の等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$により、$Y_0$側の出発ベクトル$z_\varphi$を下段の終点像$\iota_\xi(z_\varphi)$として送った結果と、上段の制限込み終点像$B_{\xi, \Psi_\xi}\varphi$が同じ$\mathcal{A}(Y_m)$内のベクトルとして結ばれた。
 
 ::: tip ここを覚えておこう（後の章への伏線）：一斉等式(52.9)から主要不等式への道筋
-<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->では$Y_0$側でポアンカレ像に平行移動と射影を施し、二次モーメント評価によって多数の線形独立な形式を抽出します。続く<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->〜<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->では、等式(52.9)を土台に平行移動との整合やCMテータ微分の可除性、ラリス内積公式と積公式を順に積み上げ、グラム行列式の解析的上界と算術的下界を比較します。
+<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では$Y_0$側でポアンカレ像に平行移動と射影を施し、二次モーメント評価によって多数の線形独立な形式を抽出します。続く<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->〜<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->では、等式(52.9)を土台に平行移動との整合やCMテータ微分の可除性、ラリス内積公式と積公式を順に積み上げ、グラム行列式の解析的上界と算術的下界を比較します。
 :::
 
 ---
