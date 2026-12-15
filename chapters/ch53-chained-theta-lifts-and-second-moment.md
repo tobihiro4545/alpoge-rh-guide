@@ -571,7 +571,7 @@ $$
 
 $h_3 = 3$では$2$列のうち$1$列が既知空間$W_2$に落ちたにもかかわらず、残り$1$列が新しい次元を持ち込むため、和空間は目標次元$5$に達する。
 
-さて、もし$1$回の平行移動で増える次元が単に「少なくとも$1$次元以上」としか言えなかったとしたら、$d_T$次元の目標空間を埋めるのに最大で$d_T$回の平行移動が必要になり、$(\#I)\,d_X$の上界は$d_X d_T$の規模になる。すると次節の分岐制限で失われる次元の上界や、<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->の解析的上界で使う上界として十分ではなくなる。
+さて、もし$1$回の平行移動で増える次元が単に「少なくとも$1$次元以上」としか言えなかったとしたら、$d_T$次元の目標空間を埋めるのに最大で$d_T$回の平行移動が必要になり、$(\#I)\,d_X$の上界は$d_X d_T$の規模になる。すると次節の分岐制限で失われる次元の上界や、<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の解析的上界で使う上界として十分ではなくなる。
 
 ところが<!--ref:theta-lifts#thm-53-3|§{n}.4 定理 {n}.3-->[§53.4 定理 53.3](#thm-53-3)<!--/ref-->の式`(53.3)`と補題 53.2 の式`(53.4)`を結合すると、残り割合$\delta := 1 - \alpha = \frac{d_T - \dim_{\mathbb{C}} W}{d_T}$が$16\varepsilon$より大きい限り、$1$回の更新で増える次元は少なくとも$\frac{2}{5}\delta d_X$となる。このため残り割合$\delta$が$1$回ごとに公比$1 - \frac{2 d_X}{5 d_T}$以下で幾何級数的に減衰し、積$(\#I)\,d_X$が$5\,d_T\log(1 + 2 b^2)$以下に収まる。
 
@@ -775,13 +775,13 @@ $$
 
 が成り立つ。これと$\bar{\kappa} \ge 1$を式`(51.7)`の$\log N_-$の定義および直後の区間$\log N \in [\log N_-, \log N_- + \sqrt{\log b}]$に合わせると$\log N \ge \log N_- \ge (19 - \frac{15}{2})\log b = 11.5\log b$、すなわち$N \ge N_- \ge b^{11.5} > b^9 + 1$となり、$\frac{f}{N - 1} \le b^{-8}$が従う。
 
-ここで次章以降との接続のため、`[Ser26]`の`Reduction/ShortAndEnough`における正規化ポアンカレ写像`normalizedPoincare`を導入する。<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->で得られた、選んだ同じ組$(t_0, g)$に付随する単一の非零定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$（平行移動$h \in G$ごとに取り直すものではない）と、<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で像の長さと分母を揃えるために定まる正の有理数定数$c_B \in \mathbb{Q}_{>0}$（`invGainFactor`）を用い、各$h \in G$に対して制限写像
+ここで次章以降との接続のため、`[Ser26]`の`Reduction/ShortAndEnough`における正規化ポアンカレ写像`normalizedPoincare`を導入する。<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->で得られた、選んだ同じ組$(t_0, g)$に付随する単一の非零定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$（平行移動$h \in G$ごとに取り直すものではない）と、<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で像の長さと分母を揃えるために定まる正の有理数定数$c_B \in \mathbb{Q}_{>0}$（`invGainFactor`）を用い、各$h \in G$に対して制限写像
 
 $$
 \mathfrak{p}_h := c_B c_{\mathrm{ss}}^{-1} (F_h|_S) \colon S \to \mathcal{H}_0
 $$
 
-を定める（定数$c_B \in \mathbb{Q}_{>0}$の具体的な定義は<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->に委ねるが、非零の定数倍$c_B c_{\mathrm{ss}}^{-1} \ne 0$は線形部分空間$\mathfrak{p}_h(S) = F_h(S) \subseteq \mathcal{H}_0$を変えない）。
+を定める（定数$c_B \in \mathbb{Q}_{>0}$の具体的な定義は<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->に委ねるが、非零の定数倍$c_B c_{\mathrm{ss}}^{-1} \ne 0$は線形部分空間$\mathfrak{p}_h(S) = F_h(S) \subseteq \mathcal{H}_0$を変えない）。
 
 以上を組み合わせることで、本章の主定理である**定理B**（[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`）が完成する。
 
@@ -843,11 +843,11 @@ $r_I \in \mathbb{Z}$が$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr)d_T$を満たすた
 
 ここで章冒頭の問いに立ち返ろう。冒頭の模型では最小で$3$回の平行移動で$5$次元を張り切った。一般の場合でも、個数と出発次元の積$(\#I)\,d_X$の上界`(53.8)`と張る次元の下界`(53.9)`を同時に制御できたことで、定義域を$V$から$S$に制限するときの余次元損失$b^{-8} d_X$の$(\#I)$倍が$\frac{2}{b^2} d_T$以下に収まり、目標空間の$1 - \frac{4}{b^2}$倍以上を張る独立列が取り出せた。
 
-同時に、定理Bの射程を明確に区切っておこう。定理 53.5 が保証するのは目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$内における$y_1, \dots, y_{r_I}$の一次独立性までであり、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->で定めた下段の$m$段合成テータリフト$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を標的空間$\mathcal{H}_0$へ制限した写像（このあとの<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->以降で$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$、とくに自明な捻り$\xi = 1$に対して$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す）で送った像の一次独立性まではこの段階では言えない。また$S$の任意の正規直交基底を選んでも送った像の大きさや分母の上界は保証されないため、定理 53.5 (3)は$S$の任意の有限生成系に対して定式化してある。
+同時に、定理Bの射程を明確に区切っておこう。定理 53.5 が保証するのは目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$内における$y_1, \dots, y_{r_I}$の一次独立性までであり、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->で定めた下段の$m$段合成テータリフト$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を標的空間$\mathcal{H}_0$へ制限した写像（このあとの<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->以降で$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$、とくに自明な捻り$\xi = 1$に対して$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す）で送った像の一次独立性まではこの段階では言えない。また$S$の任意の正規直交基底を選んでも送った像の大きさや分母の上界は保証されないため、定理 53.5 (3)は$S$の任意の有限生成系に対して定式化してある。
 
 ::: tip ここを覚えておこう（後の章への伏線）：定理Bから定理A・定理Cの結合へ
-本章で確立した定理 53.5（定理B）は、このあとの<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->と<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->に直結します。
-1. <!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->では、像の長さと分母が小さい特別な生成系（定理A）を定理 53.5 (3)へ適用して$r_I$本の一次独立列を選び、グラム行列式の解析的上界を導きます。とくに各素数・各埋め込みで許容捻りすべてを同時に整化する行列の行列式付値（同時整化指数）の上界には平行移動の個数$\#I$が因子として現れるため、式`(53.8)`の制御がなければこの上界が足りなくなります。
+本章で確立した定理 53.5（定理B）は、このあとの<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->と<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->に直結します。
+1. <!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->では、像の長さと分母が小さい特別な生成系（定理A）を定理 53.5 (3)へ適用して$r_I$本の一次独立列を選び、グラム行列式の解析的上界を導きます。とくに各素数・各埋め込みで許容捻りすべてを同時に整化する行列の行列式付値（同時整化指数）の上界には平行移動の個数$\#I$が因子として現れるため、式`(53.8)`の制御がなければこの上界が足りなくなります。
 2. <!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では、不足次元$d_T - r_I \le \lfloor \frac{4}{b^2} d_T \rfloor$本の補充列を加えて$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式と積公式を通じて定理Cの算術的下界を得たのち、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で定理A・定理B・定理Cを主要不等式$(\star)$へ合流させます。
 :::
 

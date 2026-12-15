@@ -4,7 +4,7 @@
 
 角度が直角に近づく$t = \frac{\pi}{2}$では$\det G$は最大値$1$をとる一方、$t \to 0+$で向きが揃うにつれて平行四辺形は潰れ、$\det G$はいくらでも$0$に近づく。各ベクトルの長さが$1$であるという情報だけでは、体積$\sqrt{\det G}$の上界が$1$であることは言えても、体積が$0$へ潰れないという下界は決して出てこないのである。
 
-<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->（定理B）は、少数の平行移動の集合$I$を選べば、分岐出発形式の像から$n \ge (1 - 4/b^2)d_{\mathrm{T}}$本の線形独立列を抜き出せることを保証した。しかし、ただ「像の次元が大きい」というだけでは、選んだベクトルの長さも、座標に現れる分母の大きさも制御されていない。
+<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->（定理B）は、少数の平行移動の集合$I$を選べば、分岐出発形式の像から$n \ge (1 - 4/b^2)d_{\mathrm{T}}$本の線形独立列を抜き出せることを保証した。しかし、ただ「像の次元が大きい」というだけでは、選んだベクトルの長さも、座標に現れる分母の大きさも制御されていない。
 
 同じ平行移動の集合$I$を保ったまま、すべての体自己同型のもとでの長さと全素数での分母を同時に抑えた短い生成系へと選び直すことで、グラム行列式の解析的な上界を得られるだろうか。本章ではサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理A（ルビンスタインによる短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26) §12 定理12.1）と初等線形代数を結び、独立列のグラム行列式と同時整化指数の双方を定量的に制御する。
 
@@ -17,7 +17,7 @@
 ### 実正定値対称形式と格子の体積 | <!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#prop-45-1|命題 {n}.1-->[命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->
 実内積空間上のフルランク格子、グラム行列式$\det G$、および格子の余体積$\operatorname{vol}(L) = \sqrt{\det G}$の基底不変性。
 
-### 第1変数共役線形のエルミート内積 | <!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 第1変数共役線形のエルミート内積 | <!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->
 第$1$変数共役線形・第$2$変数線形な複素エルミート内積の規約と正定値性、および随伴写像の定義。
 
 ### 整数の除算と素因数分解 | <!--ref:arithmetic-abel#lem-1-1|第{n}章 補題 {n}.1-->[第1章 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->
@@ -226,18 +226,18 @@ $$
 ### 総定値ユニタリ群上の質量重み付き内積 | <!--ref:algebraic-automorphic-forms#thm-49-2|第{n}章 定理 {n}.2-->[第49章 定理 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-3|定理 {n}.3-->[定理 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-3)<!--/ref-->
 有限二重剰余類集合上の代数的保型形式の座標分解と、安定化群の位数逆数による質量重み付き内積。
 
-### 二本のテータリフト鎖と分岐出発形式 | <!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 二本のテータリフト鎖と分岐出発形式 | <!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-3)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->
 総定値な上段鎖$X_j$・下段鎖$Y_j$、分岐出発形式$\mathcal{A}_0^{\mathrm{ram}}(X_0)$、ポアンカレ写像$\Pi$、および許容される捻り$\xi$に対するリフト鎖$\Theta_\xi$の役割。
 
 ### グラム行列式と外積版コーシー＝シュワルツの不等式 | <!--ref:gram-upper-bound#thm-54-1|§{n}.1 定理 {n}.1-->[§54.1 定理 54.1](#thm-54-1)<!--/ref-->・<!--ref:gram-upper-bound#prop-54-1|命題 {n}.1-->[命題 54.1](#prop-54-1)<!--/ref-->
 複素グラム行列式と混合グラム行列式の外積版コーシー＝シュワルツの不等式(54.2)。
 :::
 
-なぜ<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->では固定された複素内積空間$\mathcal{H}_0$上の長さだけを扱っていたのに、ここで突然**連続とは限らない複素数体の全自己同型$\sigma\colon \mathbb{C} \to \mathbb{C}$**を持ち出すのだろうか。その理由は、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式を用いてグラム行列式の下界を引き出す場面にある。代数的数$\alpha \ne 0$について積公式を使うと、ある埋め込みでの$\lvert\alpha\rvert$を下から押さえるために、すべての無限素点（ガロア共役）での絶対値を上から抑えることが必要になる。座標が具体的にどの有限次代数体に属するかを毎回追跡する代わりに、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`New.Data.targetLattice`, `New.TwistedLattice.normSqAt`, `New.TwistedLattice.CovolumeLe`）は$\mathbb{C}$のすべての体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$で座標を捻ったグラム行列式を最初から一斉に抑えておく。
+なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では固定された複素内積空間$\mathcal{H}_0$上の長さだけを扱っていたのに、ここで突然**連続とは限らない複素数体の全自己同型$\sigma\colon \mathbb{C} \to \mathbb{C}$**を持ち出すのだろうか。その理由は、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式を用いてグラム行列式の下界を引き出す場面にある。代数的数$\alpha \ne 0$について積公式を使うと、ある埋め込みでの$\lvert\alpha\rvert$を下から押さえるために、すべての無限素点（ガロア共役）での絶対値を上から抑えることが必要になる。座標が具体的にどの有限次代数体に属するかを毎回追跡する代わりに、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`New.Data.targetLattice`, `New.TwistedLattice.normSqAt`, `New.TwistedLattice.CovolumeLe`）は$\mathbb{C}$のすべての体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$で座標を捻ったグラム行列式を最初から一斉に抑えておく。
 
 <a id="def-54-2"></a>
 > **定義 54.2（$\sigma$-捻りグラム行列と余体積上界$\operatorname{CovolumeLe}$）**
-> <!--ch:behrend-iwasawa-tower..theta-lifts-->[第51章](../outline.md#ch-behrend-iwasawa-tower)〜[第53章](../outline.md#ch-theta-lifts)<!--/ch-->で構成した全仮定（各尺度が十分大きいこと、指定された$X_0, Y_0$、レベル、$M, N$、分岐条件、および同じ正規化射影$\mathfrak{p}_h\colon S \to \mathcal{H}_0$）を満たすデータ$D$を固定する。ただし$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$は分岐出発形式空間、$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$は標的空間（$d_{\mathrm{T}} := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）とする。
+> <!--ch:behrend-iwasawa-tower..theta-lifts-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)〜[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->で構成した全仮定（各尺度が十分大きいこと、指定された$X_0, Y_0$、レベル、$M, N$、分岐条件、および同じ正規化射影$\mathfrak{p}_h\colon S \to \mathcal{H}_0$）を満たすデータ$D$を固定する。ただし$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$は分岐出発形式空間、$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$は標的空間（$d_{\mathrm{T}} := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）とする。
 >
 > 1. **自明な捻りの最終座標と重み行列$H$**
 >    各$y \in \mathcal{H}_0$に対し、自明な捻りによる$m$段目の最終空間へのリフト$\Theta_1 y$が最終二重剰余類上の各類でとる座標値を並べた列ベクトルを$z(y) := \operatorname{coord}(\Theta_1 y) \in \mathbb{C}^K$（$K \in \mathbb{N}$）とおき、最終座標空間上の質量重み付きエルミート内積を与える正定値有理対称行列を$H \in M_K(\mathbb{Q})$（$H^{\mathsf{T}} = H$かつ全$w \in \mathbb{C}^K \setminus \{\mathbf{0}\}$で$w^* H w > 0$）とする。
@@ -377,18 +377,18 @@ $$
 ### 素数$d \equiv 7 \pmod 8$の虚$2$次体での分解法則 | <!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->
 $K = \mathbb{Q}(\sqrt{-d})$における$\chi_{-d}(p) = \left(\frac{p}{d}\right)$（$p \notin \{2, d\}$）による分解（$+1$）・不活性（$-1$）・分岐（$0$）の判定と$18480 \mid q_0$の条件。
 
-### CM周期と原点微分の付値下界 | <!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->
+### CM周期と原点微分の付値下界 | <!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->
 CM周期因子$\Omega$による正規化、および不活性素数・分岐素数でのCMテータ原点微分の$p$進付値下界の構造。
 
-### 補助データと球面シフトの尺度配置 | <!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->
+### 補助データと球面シフトの尺度配置 | <!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->
 データ$D$におけるCM型$\Phi$・疎集合$T \subseteq \Phi_-$・各尺度$x, x_1, b, a$および補助レベル素数$N$の非干渉配置。
 :::
 
-なぜ<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->でポアンカレ写像$\Pi$をそのまま使わず、正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化した写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ってきたのだろうか。<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->で得たCMテータ原点微分の高い可除性は、そのままでは像のノルムを測る上界式に「余計な正の素数和」を乗せてしまう。ここで有理因子$c_{\mathrm{B}}$を掛けることで、その素数和の正の利得を正確に相殺し、同時に最終的な上界に単一の$R_{q_0}(x)$ではなく**合計残差$R$**だけを残すことができる。まずデータ$D$に含まれる諸量を正確に揃えよう。
+なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->でポアンカレ写像$\Pi$をそのまま使わず、正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化した写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ってきたのだろうか。<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で得たCMテータ原点微分の高い可除性は、そのままでは像のノルムを測る上界式に「余計な正の素数和」を乗せてしまう。ここで有理因子$c_{\mathrm{B}}$を掛けることで、その素数和の正の利得を正確に相殺し、同時に最終的な上界に単一の$R_{q_0}(x)$ではなく**合計残差$R$**だけを残すことができる。まずデータ$D$に含まれる諸量を正確に揃えよう。
 
 <a id="def-54-4"></a>
 > **定義 54.4（ジェット量・有限素数和・主項および合計残差）**
-> 定義 54.2のデータ$D$において、<!--ch:cm-theta-behrend..behrend-iwasawa-tower-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->で構成された以下の不変量を用いる（$(z)_+ := \max(z, 0)$）。
+> 定義 54.2のデータ$D$において、<!--ch:cm-theta-behrend..behrend-iwasawa-tower-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)〜[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で構成された以下の不変量を用いる（$(z)_+ := \max(z, 0)$）。
 >
 > 1. **CM型・重み$\kappa$および尺度パラメータ**
 >    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$、$18480 \mid q_0$、二次指標$\chi_K = \chi_{-d}$）、CM体$E$（拡大次数$n_E := [E : \mathbb{Q}] = 2f$、体の判別式$d_E$）、CM型$\Phi$（$f := \#\Phi \in \mathbb{N}$）、合同条件$\tau \equiv 1 \pmod{q_0}$の全体$\Phi_a := \Phi_+ \subseteq \Phi$、および疎部分集合$\Phi_b := T \subseteq \Phi_-$（$\Phi_a \cap T = \varnothing$）が定まっている。また整数尺度$1 \le x \le x_1 \le b$（$a := xb$、$a/x_1 \in \mathbb{N}$、$x^{99} \le b$、$\log b \ge 5$）、鎖長$m \in \mathbb{N}$、ユニタリ空間階数$r$、$k := r + 1 - m \in \mathbb{N}$、レベル$M \in \mathbb{N}$と補助素数$N > x_1$が定まり、重み写像$\kappa\colon \Phi \to \mathbb{N}$は
@@ -444,7 +444,7 @@ $$
 
 と定め、さらに補助レベル素数$N$（$N > x_1$ゆえ$N \notin P$）では$g_N := 0$と規約する。
 
-この先で正規化因子$c_{\mathrm{B}}$の上界を評価するには、[`[Ser26]`](../references/bibliography.md#bib-ser26)が<!--ch:cm-theta-behrend..behrend-iwasawa-tower-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->の構成から与える次の$2$つの解析的準備を用いる（両評価の証明自体は`[Ser26]`の局所整除性および小素数和の章による）。第$1$に、実際に得られる$p$進付値には損失があり（`divisibilityError`）、各$\ell \in P \cup \{N\}$に対し非負実数$\varepsilon_\ell \ge 0$が存在して$\sum_{\ell \in P \cup \{N\}} \varepsilon_\ell \log \ell \le \mathcal{E}_0$が成り立つ。第$2$に、宣言`New.Data.sum_log_smallNonsplitPrimes_union_le`により、素数対数和の上界$\sum_{\ell \in P \cup \{N\}} \log \ell \le b$が成り立つ。これらのもとで、`invGainFactor`と呼ばれる有理正規化因子を
+この先で正規化因子$c_{\mathrm{B}}$の上界を評価するには、[`[Ser26]`](../references/bibliography.md#bib-ser26)が<!--ch:cm-theta-behrend..behrend-iwasawa-tower-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)〜[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->の構成から与える次の$2$つの解析的準備を用いる（両評価の証明自体は`[Ser26]`の局所整除性および小素数和の章による）。第$1$に、実際に得られる$p$進付値には損失があり（`divisibilityError`）、各$\ell \in P \cup \{N\}$に対し非負実数$\varepsilon_\ell \ge 0$が存在して$\sum_{\ell \in P \cup \{N\}} \varepsilon_\ell \log \ell \le \mathcal{E}_0$が成り立つ。第$2$に、宣言`New.Data.sum_log_smallNonsplitPrimes_union_le`により、素数対数和の上界$\sum_{\ell \in P \cup \{N\}} \log \ell \le b$が成り立つ。これらのもとで、`invGainFactor`と呼ばれる有理正規化因子を
 
 $$
 c_{\mathrm{B}} := \prod_{\ell \in P \cup \{N\}} \ell^{-\lfloor g_\ell - \varepsilon_\ell\rfloor} \in \mathbb{Q}_{>0}
@@ -587,7 +587,7 @@ $$
 \le \exp\!\left(x^{99} + 2\mathcal{E}_0 + m\,\#\Phi_a\,s_{\mathrm{main}} + m k \sum_{\tau \in \Phi} s_\infty\bigl(\kappa(\tau)\bigr)\right)
 $$
 
-（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`の証明中の段階`h_target`）そのものは、<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->のシーソー恒等式と<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータ原点微分の解析評価を用いる保型的部分であり、本節では証明を[`[Ser26]`](../references/bibliography.md#bib-ser26)に依拠する。また尺度条件で$x^{99}$が$b$に抑えられるため$x^{99} + 4\mathcal{E}_0 + 2b \le \mathcal{E}$が成り立つのであり、$x_1$は$x^{99}$より大きく設定される中間尺度であって$x_1^{99}$を$b$で抑えるのではない点にも注意しよう。
+（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`の証明中の段階`h_target`）そのものは、<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->のシーソー恒等式と<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->のCMテータ原点微分の解析評価を用いる保型的部分であり、本節では証明を[`[Ser26]`](../references/bibliography.md#bib-ser26)に依拠する。また尺度条件で$x^{99}$が$b$に抑えられるため$x^{99} + 4\mathcal{E}_0 + 2b \le \mathcal{E}$が成り立つのであり、$x_1$は$x^{99}$より大きく設定される中間尺度であって$x_1^{99}$を$b$で抑えるのではない点にも注意しよう。
 
 ---
 
@@ -595,7 +595,7 @@ $$
 ## §54.4 短い整形式への張り直しとグラム上界
 
 ::: prereq
-### 和空間の生成系からの独立列抽出と定理B | <!--ref:theta-lifts#lem-53-3|第{n}章 補題 {n}.3-->[第53章 補題 53.3](../outline.md#ch-theta-lifts)<!--/ref-->・<!--ref:theta-lifts#thm-53-5|定理 {n}.5-->[定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->
+### 和空間の生成系からの独立列抽出と定理B | <!--ref:theta-lifts#lem-53-3|第{n}章 補題 {n}.3-->[第53章 補題 53.3](./ch53-chained-theta-lifts-and-second-moment.md#lem-53-3)<!--/ref-->・<!--ref:theta-lifts#thm-53-5|定理 {n}.5-->[定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->
 有限集合の張る空間からの線形独立列抽出、および平行移動集合$I \subseteq G$による$(\#I)\dim_{\mathbb{C}} S \le 5d_{\mathrm{T}}\log(1 + 2b^2)$・次元下界$(1 - 4/b^2)d_{\mathrm{T}}$（定理B）。
 
 ### アダマールの不等式 | <!--ref:gram-upper-bound#thm-54-1|§{n}.1 定理 {n}.1-->[§54.1 定理 54.1](#thm-54-1)<!--/ref-->
@@ -638,13 +638,13 @@ $\operatorname{CovolumeLe}(y, c)$、出発側整形式$S_{\mathbb{Z}}$、およ�
 
 第$2$に、(2)の$\operatorname{IndexLe}$上界$2(\#I)(\dim_{\mathbb{C}} S)\mathcal{E}_0$は、列$y_1, \dots, y_n$が線形独立であることも、$\varphi_i$が$\mathcal{F}_{\mathrm{short}}$に属することも仮定せず成立する。また上限に本数$n$が現れないため、$I$に含まれる同じ$h \in I$を何度使っても総指数上界が膨らまない。
 
-ここで**定理Bで抽出した独立列をそのまま使わず、平行移動の集合$I$を残して生成系から張り直す**ことの意味を$2$次元模型で実感しよう。$S = \mathbb{C}^2$（$S_{\mathbb{Z}} = \mathbb{Z}^2$）、$\mathcal{H}_0 = \mathbb{C}^2$（標準内積、$\Theta_1 = \operatorname{id}$）、$I = \{h_1, h_2\}$（$\mathfrak{p}_{h_1}(z_1, z_2) = (z_1, 0)$、$\mathfrak{p}_{h_2}(z_1, z_2) = (z_1, z_2)$）とおく。定理B（<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->）は「任意の生成系の像から独立列をとれる」ことしか保証しないため、もし歪んだ整基底$\psi_1 = (1, 0),\ \psi_2 = (1000, 1) \in S_{\mathbb{Z}}$から$y_1' = \mathfrak{p}_{h_1}\psi_1 = (1, 0),\ y_2' = \mathfrak{p}_{h_2}\psi_2 = (1000, 1001)$を選ぶと、実際は張る空間が同じ$\mathbb{C}^2$（$\det G = 1$）なのに、アダマールの不等式による上界$\lVert y_1'\rVert^2 \lVert y_2'\rVert^2 = 1 \cdot 2002001$は$200$万倍以上に膨れ上がってしまう。
+ここで**定理Bで抽出した独立列をそのまま使わず、平行移動の集合$I$を残して生成系から張り直す**ことの意味を$2$次元模型で実感しよう。$S = \mathbb{C}^2$（$S_{\mathbb{Z}} = \mathbb{Z}^2$）、$\mathcal{H}_0 = \mathbb{C}^2$（標準内積、$\Theta_1 = \operatorname{id}$）、$I = \{h_1, h_2\}$（$\mathfrak{p}_{h_1}(z_1, z_2) = (z_1, 0)$、$\mathfrak{p}_{h_2}(z_1, z_2) = (z_1, z_2)$）とおく。定理B（<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->）は「任意の生成系の像から独立列をとれる」ことしか保証しないため、もし歪んだ整基底$\psi_1 = (1, 0),\ \psi_2 = (1000, 1) \in S_{\mathbb{Z}}$から$y_1' = \mathfrak{p}_{h_1}\psi_1 = (1, 0),\ y_2' = \mathfrak{p}_{h_2}\psi_2 = (1000, 1001)$を選ぶと、実際は張る空間が同じ$\mathbb{C}^2$（$\det G = 1$）なのに、アダマールの不等式による上界$\lVert y_1'\rVert^2 \lVert y_2'\rVert^2 = 1 \cdot 2002001$は$200$万倍以上に膨れ上がってしまう。
 
 そこで**集合$I = \{h_1, h_2\}$自体は捨てずに保ったまま**、和空間$W_I := \sum_{h \in I} \mathfrak{p}_h(S)$を定理 54.3 (1)の短い生成系$\mathcal{F}_{\mathrm{short}} \ni (1, 0), (0, 1)$の像で張り直そう。すると$\{\mathfrak{p}_{h_1}(1, 0) = (1, 0),\ \mathfrak{p}_{h_2}(0, 1) = (0, 1)\}$を基底として抜き直すことができ、各ベクトルのノルム上界も$1$に締まってアダマール上界が$\det G \le 1 \cdot 1 = 1$へと回復する。この張り直しを一般次元で実行するのが次の主定理である。
 
 <a id="thm-54-4"></a>
 > **定理 54.4（短い線形独立列の抽出とグラム行列式の解析的上界）**
-> 定義 54.2および定義 54.4のデータ$D$（とくに$d_{\mathrm{T}} = \dim_{\mathbb{C}} \mathcal{H}_0 > 0,\ \log b \ge 5$）において、<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->（定理B）と定理 54.3（定理A）を用いれば、整数$n \in \mathbb{N}$と$\mathcal{H}_0$内の$\mathbb{C}$-線形独立な$n$組$y = (y_1, \dots, y_n) \in \mathcal{H}_0^n$が存在して次の$3$条件をすべて満たす。
+> 定義 54.2および定義 54.4のデータ$D$（とくに$d_{\mathrm{T}} = \dim_{\mathbb{C}} \mathcal{H}_0 > 0,\ \log b \ge 5$）において、<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->（定理B）と定理 54.3（定理A）を用いれば、整数$n \in \mathbb{N}$と$\mathcal{H}_0$内の$\mathbb{C}$-線形独立な$n$組$y = (y_1, \dots, y_n) \in \mathcal{H}_0^n$が存在して次の$3$条件をすべて満たす。
 >
 > 1. **次元下界・上界**：$\left(1 - \dfrac{4}{b^2}\right)d_{\mathrm{T}} \le n \le d_{\mathrm{T}}$。
 > 2. **捻り余体積上界**：$c := n(h_{\mathrm{main}} - m R + \mathcal{E})$とおくとき$\operatorname{CovolumeLe}(y, c)$が成り立つ。とくに補題 54.1より、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して
@@ -657,7 +657,7 @@ $\operatorname{CovolumeLe}(y, c)$、出発側整形式$S_{\mathbb{Z}}$、およ�
 > 3. **同時整化指数上界**：$\delta := 10 d_{\mathrm{T}}\log(1 + 2b^2)\,\mathcal{E}_0$とおくとき$\operatorname{IndexLe}(y, \delta)$が成り立つ。
 
 **証明.**
-<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->（定理B）を適用し、有限部分集合$I \subseteq G$であって
+<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->（定理B）を適用し、有限部分集合$I \subseteq G$であって
 - $(\#I)\dim_{\mathbb{C}} S \le 5 d_{\mathrm{T}}\log(1 + 2b^2)$、かつ
 - 和部分空間$W_I := \sum_{h \in I}\mathfrak{p}_h(S) \subseteq \mathcal{H}_0$の次元$n := \dim_{\mathbb{C}} W_I$が$n \ge \bigl(1 - \frac{4}{b^2}\bigr)d_{\mathrm{T}}$を満たす
 
@@ -671,7 +671,7 @@ $$
 
 が従い、$\operatorname{span}_{\mathbb{C}}(\mathcal{Y}_I) = W_I$となる。
 
-ここで<!--ref:theta-lifts#lem-53-3|第{n}章 補題 {n}.3-->[第53章 補題 53.3](../outline.md#ch-theta-lifts)<!--/ref-->を有限次元空間$W_I$（$\dim_{\mathbb{C}} W_I = n$）とその生成集合$\mathcal{Y}_I$へ適用すると、$\mathcal{Y}_I$の中から$W_I$の基底をなす$\mathbb{C}$-線形独立な$n$組$y = (y_1, \dots, y_n)$を選ぶことができる。各成分は$y_i = \mathfrak{p}_{h_i}\varphi_i$（$h_i \in I,\ \varphi_i \in \mathcal{F}_{\mathrm{short}} \subseteq S_{\mathbb{Z}}$）の形である。
+ここで<!--ref:theta-lifts#lem-53-3|第{n}章 補題 {n}.3-->[第53章 補題 53.3](./ch53-chained-theta-lifts-and-second-moment.md#lem-53-3)<!--/ref-->を有限次元空間$W_I$（$\dim_{\mathbb{C}} W_I = n$）とその生成集合$\mathcal{Y}_I$へ適用すると、$\mathcal{Y}_I$の中から$W_I$の基底をなす$\mathbb{C}$-線形独立な$n$組$y = (y_1, \dots, y_n)$を選ぶことができる。各成分は$y_i = \mathfrak{p}_{h_i}\varphi_i$（$h_i \in I,\ \varphi_i \in \mathcal{F}_{\mathrm{short}} \subseteq S_{\mathbb{Z}}$）の形である。
 
 **(2)**
 任意の体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$を$1$つとる。$\mathbb{C}^K$に正定値エルミート内積$\langle u, w\rangle_H := u^* H w$を入れたうえで、$n$組$z_\sigma(y) = \bigl(z_\sigma(y_1), \dots, z_\sigma(y_n)\bigr)$に定理 54.1 (3)のアダマールの不等式(54.3)を適用し、さらに各$\varphi_i \in \mathcal{F}_{\mathrm{short}}$が満たす定理 54.3 (1)の二乗ノルム上界を代入すると、

@@ -202,7 +202,7 @@ $$
 
 たとえば<!--ex:cm-theta-behrend#exr-50-1|問題 {n}.1-->[問題 50.1](../exercises/ex50.md#exr-50-1)<!--/ex--> (2)では$u_1 = 2 + \frac{1 + \sqrt{-9239}}{2} \in \mathcal{O}_K$で$M = 2316$、$\lvert\iota_K(u_1)J\rvert^2 = \frac{2316}{\Omega}$となる。
 
-このように解析側と付値側の双方で同じ尺度$J$を置くことで、付値側では次節以降の原点微分の$p$進整性評価（命題 50.2）とCM正規形（命題 50.3）が使え、解析側では$\lvert\iota_K(u)J\rvert^2 = M/\Omega$が<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->のグラム行列式上界に現れる（さらに$\Omega$内の$\gamma_{\mathrm{E}} - \operatorname{Re}\bigl(L'(1, \chi_{-d})/L(1, \chi_{-d})\bigr)$が<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->の定数$c_1$と結びつく）<!--mn:mn-50-2-->。
+このように解析側と付値側の双方で同じ尺度$J$を置くことで、付値側では次節以降の原点微分の$p$進整性評価（命題 50.2）とCM正規形（命題 50.3）が使え、解析側では$\lvert\iota_K(u)J\rvert^2 = M/\Omega$が<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->のグラム行列式上界に現れる（さらに$\Omega$内の$\gamma_{\mathrm{E}} - \operatorname{Re}\bigl(L'(1, \chi_{-d})/L(1, \chi_{-d})\bigr)$が<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->の定数$c_1$と結びつく）<!--mn:mn-50-2-->。
 
 ::: margin mn-50-2 | 二つの評価を結ぶ尺度 | 解析側と付値側の双方で同じ尺度$J$を置く
 付値側では$J$を入れた級数展開に対して次節の$p$進評価を適用し、解析側では$\lvert J\rvert^2 = 1/\Omega$を通じてグラム行列式のサイズと$c_1$の項へ接続します。

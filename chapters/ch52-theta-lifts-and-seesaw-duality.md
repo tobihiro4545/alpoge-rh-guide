@@ -816,7 +816,7 @@ $$
 これで定理 52.3 の等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$により、$Y_0$側の出発ベクトル$z_\varphi$を下段の終点像$\iota_\xi(z_\varphi)$として送った結果と、上段の制限込み終点像$B_{\xi, \Psi_\xi}\varphi$が同じ$\mathcal{A}(Y_m)$内のベクトルとして結ばれた。
 
 ::: tip ここを覚えておこう（後の章への伏線）：一斉等式(52.9)から主要不等式への道筋
-<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では$Y_0$側でポアンカレ像に平行移動と射影を施し、二次モーメント評価によって多数の線形独立な形式を抽出します。続く<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->〜<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->では、等式(52.9)を土台に平行移動との整合やCMテータ微分の可除性、ラリス内積公式と積公式を順に積み上げ、グラム行列式の解析的上界と算術的下界を比較します。
+<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では$Y_0$側でポアンカレ像に平行移動と射影を施し、二次モーメント評価によって多数の線形独立な形式を抽出します。続く<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->〜<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->では、等式(52.9)を土台に平行移動との整合やCMテータ微分の可除性、ラリス内積公式と積公式を順に積み上げ、グラム行列式の解析的上界と算術的下界を比較します。
 :::
 
 ---
