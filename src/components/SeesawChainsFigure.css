@@ -1,0 +1,266 @@
+/* 第52章 静止図 52.1 二本のテータリフト鎖と終点での比較（SeesawChainsFigure.tsx）専用スタイル */
+
+.ssc-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-panel {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+  user-select: none;
+  border-radius: 6px;
+}
+
+.ssc-svg-text {
+  font-family: "Noto Sans JP", "BIZ UDPGothic", "Yu Gothic UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.ssc-svg-math {
+  font-family: "KaTeX_Main", "STIX Two Text", "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: normal;
+}
+
+.ssc-svg-math-it {
+  font-family: "KaTeX_Math", "KaTeX_Main", "STIX Two Text", "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+}
+
+.ssc-svg-halo {
+  paint-order: stroke fill;
+  stroke: var(--bg-sub);
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* 下段 2 列カード（列比率 1:1、列間 14px、上段図版の左右端に揃える） */
+.ssc-bottom-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-card-title {
+  margin: 0;
+  font-size: calc(var(--font-size-wb) * 0.85);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.ssc-legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: calc(var(--font-size-wb) * 0.8);
+  line-height: 1.56;
+  color: var(--text-sub);
+  min-width: 0;
+}
+
+.ssc-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ssc-swatch-svg {
+  width: 28px;
+  height: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ssc-legend-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ssc-legend-strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* 定理 52.2 の比較式カード */
+.ssc-compare-box {
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--p3-rose);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-compare-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 8px;
+  font-size: calc(var(--font-size-wb) * 0.96);
+  line-height: 1.55;
+  color: var(--text-main);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ssc-eq-term {
+  display: inline-flex;
+  align-items: baseline;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ssc-eq-term.is-lower {
+  border-bottom-color: var(--p3-amber);
+  border-bottom-style: dashed;
+}
+
+.ssc-eq-term.is-upper {
+  border-bottom-color: var(--p3-primary);
+  border-bottom-style: solid;
+}
+
+.ssc-eq-op {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.ssc-compare-cond {
+  margin: 0;
+  text-align: center;
+  font-size: calc(var(--font-size-wb) * 0.78);
+  line-height: 1.5;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.ssc-compare-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: calc(var(--font-size-wb) * 0.79);
+  line-height: 1.56;
+  color: var(--text-sub);
+  min-width: 0;
+}
+
+.ssc-compare-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ssc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.ssc-dot.is-lower {
+  background-color: var(--p3-amber);
+}
+
+.ssc-dot.is-upper {
+  background-color: var(--p3-primary);
+}
+
+.ssc-dot.is-end {
+  background-color: var(--p3-rose);
+}
+
+/* 実表示幅 640px 未満で下段カードを 1 列へ切替 */
+@container p3-root (max-width: 640px) {
+  .ssc-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container p3-root (max-width: 360px) {
+  .ssc-panel {
+    padding: 8px 6px;
+  }
+
+  .ssc-card {
+    padding: 10px 10px;
+  }
+
+  .ssc-compare-box {
+    padding: 8px 9px;
+  }
+
+  .ssc-compare-eq {
+    font-size: calc(var(--font-size-wb) * 0.88);
+    gap: 3px 6px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ssc-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ssc-panel {
+    padding: 8px 6px;
+  }
+
+  .ssc-card {
+    padding: 10px 10px;
+  }
+
+  .ssc-bottom-grid {
+    gap: 10px;
+  }
+}
