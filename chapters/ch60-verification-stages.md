@@ -1,6 +1,6 @@
 # 第<!--chnum:verification-stages-->60<!--/chnum-->章 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋
 
-<!--ch:lean-verification-->[第59章](../outline.md#ch-lean-verification)<!--/ch-->で私たちは、**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、2026年11月25日公開）にある命題定義ファイル`grh/src/Statements.lean`と最終定理ファイル`grh/src/Main.lean`を読み解き、そこに書かれた`RiemannHypothesis`やディリクレ$L$関数の無零点命題の型が、本書の<!--ref:zeros#def-16-3|第{n}章 §{n}.4 定義 {n}.3-->[第16章 §16.4 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->および<!--ref:dirichlet-grh#thm-41-1|第{n}章 §{n}.1 定理 {n}.1-->[第41章 §41.1 定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->の命題と整合することを確かめた。ところが同じ配布ツリーの$1$つ上の階層にある課題ファイル`grh/Challenge.lean`を開くと、同じ`riemannHypothesis`をはじめとする$5$個の定理すべてに、証明を省略する`by sorry`が置かれているのに出会う。
+<!--ch:lean-verification-->[第59章](./ch59-lean-formal-verification.md)<!--/ch-->で私たちは、**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、2026年11月25日公開）にある命題定義ファイル`grh/src/Statements.lean`と最終定理ファイル`grh/src/Main.lean`を読み解き、そこに書かれた`RiemannHypothesis`やディリクレ$L$関数の無零点命題の型が、本書の<!--ref:zeros#def-16-3|第{n}章 §{n}.4 定義 {n}.3-->[第16章 §16.4 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->および<!--ref:dirichlet-grh#thm-41-1|第{n}章 §{n}.1 定理 {n}.1-->[第41章 §41.1 定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->の命題と整合することを確かめた。ところが同じ配布ツリーの$1$つ上の階層にある課題ファイル`grh/Challenge.lean`を開くと、同じ`riemannHypothesis`をはじめとする$5$個の定理すべてに、証明を省略する`by sorry`が置かれているのに出会う。
 
 「証明を機械で検査したのなら、どうして配布ファイルには`sorry`が五つもあるのか」。この自然な疑問に答えるには、まず**証明検査**（ある環境$\Gamma$の中で証明項$T$が型$P$をもつという推論$\Gamma \vdash T : P$を確かめること）と、**命題照合および公理制限**（その$P$が外部に固定された目標命題$P_0$と定義上一致し、許された標準公理だけから導かれていると確かめること）を切り分ける必要がある。なぜなら型検査器だけでは「どのファイルが何を仮定しているか」「同じ名前の定理に弱い中身が差し替えられていないか」を見分けられないからである。
 
@@ -12,22 +12,22 @@
 ## §60.1 五つの未証明宣言の謎——証明検査と命題照合の分離
 
 ::: prereq
-### 素数無限性の定式化 | <!--ref:preface#thm-0-1|{label} §{n}.1 定理 {n}.1-->[序文 §0.1 定理 0.1](./ch00-preface.md#thm-0-1)<!--/ref-->・<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](../outline.md#ch-lean-verification)<!--/ref-->
+### 素数無限性の定式化 | <!--ref:preface#thm-0-1|{label} §{n}.1 定理 {n}.1-->[序文 §0.1 定理 0.1](./ch00-preface.md#thm-0-1)<!--/ref-->・<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lean-formal-verification.md#prop-59-1)<!--/ref-->
 素数が無数に存在することの数学的定式化と、Leanにおける$2$通りの表現。
 
-### リーマン予想と形式定義の同値性 | <!--ref:zeros#def-16-3|第{n}章 §{n}.4 定義 {n}.3-->[第16章 §16.4 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->・<!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](../outline.md#ch-lean-verification)<!--/ref-->
+### リーマン予想と形式定義の同値性 | <!--ref:zeros#def-16-3|第{n}章 §{n}.4 定義 {n}.3-->[第16章 §16.4 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->・<!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lean-formal-verification.md#thm-59-1)<!--/ref-->
 非自明零点が$\operatorname{Re}(\rho) = \frac{1}{2}$上にあるという定義と、Mathlibの`RiemannHypothesis`との同値性。
 
-### ディリクレ$L$関数の全域接続との一致 | <!--ref:dirichlet-grh#prop-41-1|第{n}章 §{n}.1 命題 {n}.1-->[第41章 §41.1 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->・<!--ref:lean-verification#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](../outline.md#ch-lean-verification)<!--/ref-->
+### ディリクレ$L$関数の全域接続との一致 | <!--ref:dirichlet-grh#prop-41-1|第{n}章 §{n}.1 命題 {n}.1-->[第41章 §41.1 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref-->・<!--ref:lean-verification#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lean-formal-verification.md#thm-59-2)<!--/ref-->
 一般のディリクレ指標に対する$L(s, \chi)$の解析接続および零点配置と、Mathlibの`LFunction`との一致。
 
-### ディリクレGRHの同値表現 | <!--ref:dirichlet-grh#thm-41-1|第{n}章 §{n}.1 定理 {n}.1-->[第41章 §41.1 定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->・<!--ref:lean-verification#thm-59-3|第{n}章 定理 {n}.3-->[第59章 定理 59.3](../outline.md#ch-lean-verification)<!--/ref-->
+### ディリクレGRHの同値表現 | <!--ref:dirichlet-grh#thm-41-1|第{n}章 §{n}.1 定理 {n}.1-->[第41章 §41.1 定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->・<!--ref:lean-verification#thm-59-3|第{n}章 定理 {n}.3-->[第59章 定理 59.3](./ch59-lean-formal-verification.md#thm-59-3)<!--/ref-->
 ディリクレGRHの$3$つの表現の同値性と、法$1$の場合としてリーマン予想が含まれること。
 :::
 
 ### 課題モジュールと解答モジュールの実際の構造
 
-まず、サーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、コミット`72fead10`、2026年11月25日公開）におけるファイル配置の事実を確かめよう。命題の型定義を収めた`grh/src/Statements.lean`は`import Mathlib`のみを先頭に持ち、前章（<!--ch:lean-verification-->[第59章](../outline.md#ch-lean-verification)<!--/ch-->）で照合した$4$つの補助命題など、問題文となる定義を標準ライブラリの上だけに置く。
+まず、サーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、コミット`72fead10`、2026年11月25日公開）におけるファイル配置の事実を確かめよう。命題の型定義を収めた`grh/src/Statements.lean`は`import Mathlib`のみを先頭に持ち、前章（<!--ch:lean-verification-->[第59章](./ch59-lean-formal-verification.md)<!--/ch-->）で照合した$4$つの補助命題など、問題文となる定義を標準ライブラリの上だけに置く。
 
 その`Statements`だけを取り込む`grh/Challenge.lean`では、最終目標となる$5$個の定理すべての本体が意図的に`by sorry`で書かれている。以下は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`grh/Challenge.lean`からの抜粋であり、比較すべき定理の型だけを提示するための宣言である。
 
@@ -70,7 +70,7 @@ import Main
 
 ### 抜け道を作る三つの反例と定義上の一致の限界
 
-第$1$に、定理名の文字列だけを合わせて**命題の型を緩めた反例**を考える。<!--ref:preface#thm-0-1|{label} 定理 {n}.1-->[序文 定理 0.1](./ch00-preface.md#thm-0-1)<!--/ref-->の素数の無限性は、<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](../outline.md#ch-lean-verification)<!--/ref-->の通り、自然数の上の有界性の否定として
+第$1$に、定理名の文字列だけを合わせて**命題の型を緩めた反例**を考える。<!--ref:preface#thm-0-1|{label} 定理 {n}.1-->[序文 定理 0.1](./ch00-preface.md#thm-0-1)<!--/ref-->の素数の無限性は、<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lean-formal-verification.md#prop-59-1)<!--/ref-->の通り、自然数の上の有界性の否定として
 
 $$
 P_0 :\equiv \bigl(\forall n \in \mathbb{N},\ \exists p \in \mathbb{N},\ p \ge n \land \operatorname{Prime}(p)\bigr)
@@ -90,7 +90,7 @@ $$
 
 第$3$に、機械的な命題照合が何を行い、**何を行わないか**を区別しよう。比較ツールが確かめるのは、共通の依存定義（たとえば`Statements`と`Mathlib`）のもとで略記を展開し計算規則で簡約したときに、課題側の型$P_0$と解答側の型$P$が**定義上等しい**（definitionally equal）ことである。
 
-たとえば$\operatorname{Prime}(p)$を略記$\operatorname{IsPrime}(p) := \operatorname{Prime}(p)$で包んでも、定義を展開すれば$\operatorname{IsPrime}(p)$と$\operatorname{Prime}(p)$は定義上一致する。これに対して、同じ素数の無限性を述べる「任意の上界$n$より大きい素数が存在する」という表現と「素数全体が有限集合でない」という表現（<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](../outline.md#ch-lean-verification)<!--/ref-->）や、Mathlibの`RiemannHypothesis`と本書の<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->との一致（<!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](../outline.md#ch-lean-verification)<!--/ref-->）は、定義を展開するだけでは同じ式にならず、背理法や解析接続の性質を使う**数学的同値性**である。機械的な命題照合は一般の数学的同値性を自動判定するものではなく、「目標の型$P_0$が意図した数学的命題を表しているか」を読む作業は<!--ch:lean-verification-->[第59章](../outline.md#ch-lean-verification)<!--/ch-->で終えておかなければならない。
+たとえば$\operatorname{Prime}(p)$を略記$\operatorname{IsPrime}(p) := \operatorname{Prime}(p)$で包んでも、定義を展開すれば$\operatorname{IsPrime}(p)$と$\operatorname{Prime}(p)$は定義上一致する。これに対して、同じ素数の無限性を述べる「任意の上界$n$より大きい素数が存在する」という表現と「素数全体が有限集合でない」という表現（<!--ref:lean-verification#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lean-formal-verification.md#prop-59-1)<!--/ref-->）や、Mathlibの`RiemannHypothesis`と本書の<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->との一致（<!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lean-formal-verification.md#thm-59-1)<!--/ref-->）は、定義を展開するだけでは同じ式にならず、背理法や解析接続の性質を使う**数学的同値性**である。機械的な命題照合は一般の数学的同値性を自動判定するものではなく、「目標の型$P_0$が意図した数学的命題を表しているか」を読む作業は<!--ch:lean-verification-->[第59章](./ch59-lean-formal-verification.md)<!--/ch-->で終えておかなければならない。
 
 ### 証明検査・公理制限・命題照合の抽象モデル
 
@@ -269,10 +269,10 @@ $$
 ## §60.3 独立検査器と二版の検算記録
 
 ::: prereq
-### 二つの帰着経路と証明全体の骨格 | <!--ch:main-inequality,long-window-comparison-->[第57章](../outline.md#ch-main-inequality)・[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->
+### 二つの帰着経路と証明全体の骨格 | <!--ch:main-inequality,long-window-comparison-->[第57章](./ch57-main-inequality-and-completion.md)・[第58章](./ch58-long-window-comparison.md)<!--/ch-->
 短縮版が辿る主要不等式$(\star)$の経路と、原版が辿る主要不等式$(M)$の経路、および全体依存構造の総括。
 
-### 最終定理と命題定義の照合 | <!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](../outline.md#ch-lean-verification)<!--/ref-->・<!--ref:lean-verification#thm-59-3|定理 {n}.3-->[定理 59.3](../outline.md#ch-lean-verification)<!--/ref-->
+### 最終定理と命題定義の照合 | <!--ref:lean-verification#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lean-formal-verification.md#thm-59-1)<!--/ref-->・<!--ref:lean-verification#thm-59-3|定理 {n}.3-->[定理 59.3](./ch59-lean-formal-verification.md#thm-59-3)<!--/ref-->
 Mathlibの`RiemannHypothesis`およびディリクレGRHを表す`Main.lean`・`Statements.lean`の型監査。
 
 ### 命題照合条件と依存公理集合 | <!--ref:verification-stages#prop-60-1|§{n}.1 命題 {n}.1-->[§60.1 命題 60.1](#prop-60-1)<!--/ref-->・<!--ref:verification-stages#thm-60-1|§{n}.2 定理 {n}.1-->[§60.2 定理 60.1](#thm-60-1)<!--/ref-->
@@ -349,7 +349,7 @@ Mathlibの`RiemannHypothesis`およびディリクレGRHを表す`Main.lean`・`
 ### リーマン予想と素数誤差の漸近的同値性 | <!--ref:pnt#thm-25-3|第{n}章 §{n}.3 定理 {n}.3-->[第25章 §25.3 定理 25.3](./ch25-pnt-and-classical-wall.md#thm-25-3)<!--/ref-->
 フォン・コッホの定理の現代的定式化：$\psi(x) = x + O\bigl(\sqrt{x}(\log x)^2\bigr)$がリーマン予想と同値であること。
 
-### 主要不等式からの帰着と両経路の比較 | <!--ch:main-inequality,long-window-comparison-->[第57章](../outline.md#ch-main-inequality)・[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->
+### 主要不等式からの帰着と両経路の比較 | <!--ch:main-inequality,long-window-comparison-->[第57章](./ch57-main-inequality-and-completion.md)・[第58章](./ch58-long-window-comparison.md)<!--/ch-->
 ディリクレGRHとRHへの帰着構造、および原版と短縮版の違い。
 
 ### 命題照合と独立検査器の健全性 | <!--ref:verification-stages#prop-60-1|§{n}.1 命題 {n}.1-->[§60.1 命題 60.1](#prop-60-1)<!--/ref-->・<!--ref:verification-stages#prop-60-3|§{n}.3 命題 {n}.3-->[§60.3 命題 60.3](#prop-60-3)<!--/ref-->
