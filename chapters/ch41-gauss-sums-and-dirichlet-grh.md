@@ -6,7 +6,7 @@
 
 本書の主軸である**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（および**マイケル・ルビンスタイン**による短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)）は、すべてのディリクレ$L$関数に対する**一般化リーマン予想**（GRH）を素数冪和の片側評価へ帰着させる。そのためには、<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単体の長い窓$[Y, Y^{3/2}]$とは別の仕掛けが必要になる。合同条件$n \equiv 1 \pmod q$による絞り込みと、素数$d \equiv 7 \pmod 8$の原始実奇指標$\chi_{-d}$による重み$(1 - \chi_{-d}(n))$を組み合わせた**二重フィルタ付き残差$R_q(x)$**がそれである。
 
-本章は$4$つの節で帰着定理を組み立てる。<!--ref:dirichlet-grh#sec-41-1|§{n}.1-->[§41.1](#sec-41-1)<!--/ref-->で一般の法$q'$の零点配置を整理してディリクレGRHを定式化し、<!--ref:dirichlet-grh#sec-41-2|§{n}.2-->[§41.2](#sec-41-2)<!--/ref-->で素数冪重み$\lambda(n)$・整関数$L^*_\chi(s)$・残差$R_q(x)$を導入する。続く<!--ref:dirichlet-grh#sec-41-3|§{n}.3-->[§41.3](#sec-41-3)<!--/ref-->でメリン型積分表示と留数公式を導いて留数の符号を調べ、<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->で二次ひねり族の同時非消滅定理を【引用】して十分大きなすべての実数$x$における片側帰着を証明する。実際に$R_{q_0}(x)$の上界を示す過程は<!--ch:number-fields..main-inequality-->[第42章](../outline.md#ch-number-fields)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->（後続章で【引用】する結果を含む）で担うが、本章で零点から素数和の片側評価への橋渡しを整える。
+本章は$4$つの節で帰着定理を組み立てる。<!--ref:dirichlet-grh#sec-41-1|§{n}.1-->[§41.1](#sec-41-1)<!--/ref-->で一般の法$q'$の零点配置を整理してディリクレGRHを定式化し、<!--ref:dirichlet-grh#sec-41-2|§{n}.2-->[§41.2](#sec-41-2)<!--/ref-->で素数冪重み$\lambda(n)$・整関数$L^*_\chi(s)$・残差$R_q(x)$を導入する。続く<!--ref:dirichlet-grh#sec-41-3|§{n}.3-->[§41.3](#sec-41-3)<!--/ref-->でメリン型積分表示と留数公式を導いて留数の符号を調べ、<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->で二次ひねり族の同時非消滅定理を用いて十分大きなすべての実数$x$における片側帰着を証明する。実際に$R_{q_0}(x)$の上界を示す過程は<!--ch:number-fields..main-inequality-->[第42章](../outline.md#ch-number-fields)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->で担うが、本章で零点から素数和の片側評価への橋渡しを整える。
 
 ---
 
@@ -515,10 +515,10 @@ $$
 非負の尾部をもつ広義積分は、収束軸へ右から近づくとき$+\infty$へ発散することはあっても、有限区間の有限な寄与を合わせた値が$-\infty$へ発散することは起こり得ません。この発散方向の非対称性が実極を退ける決め手になります。
 :::
 
-この同時非消滅$N_{\mathrm{tw}}(s) = 0$を満たす素数$d$の存在は、二次ひねり族の零点密度評価（<!--ref:dirichlet-grh#col-41-01|章末余白コラム-->[章末余白コラム](#col-41-01)<!--/ref-->参照）から保証される。本書では次の形で**【引用】**する。
+ディリクレの算術級数定理の証明で私たち自身が得たより強い素数逆数和の発散は、こんどは同じ剰余類の中から悪い素数を除いても同時非消滅$N_{\mathrm{tw}}(s) = 0$を満たす良い素数$d$を選べる理由になる。もっとも今回の帰着やその鍵となる二次ひねり族の零点密度評価はディリクレの原論文ではなく現代の解析的手法に属し、零点密度評価から悪い素数側の逆数和の収束を導く議論が別に必要となる（<!--ref:dirichlet-grh#col-41-01|章末余白コラム-->[章末余白コラム](#col-41-01)<!--/ref-->参照）。そこで同時非消滅定理そのものの証明はここで行わず、まずその主張を述べよう。
 
 <a id="thm-41-2"></a>
-> **定理 41.2（二次ひねり族の同時非消滅【引用】）**
+> **定理 41.2（二次ひねり族の同時非消滅）**
 > 正整数$N \in \mathbb{N}$と、$\gcd(a, N) = 1$を満たす剰余類の代表元$a \in \mathbb{Z}$であって「$d \equiv a \pmod N$を満たすすべての素数$d \in \mathcal{P}$が$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$を満たす」ものをとる。さらに実数$\beta > \frac{1}{2}$および$H_0 \ge 0$を任意に与える。
 >
 > このとき、$d \equiv a \pmod N$を満たす素数$d \in \mathcal{P}$が存在して、法$N$のすべてのディリクレ指標$\psi \bmod N$と、$\operatorname{Re}(s) \ge \beta$かつ$\lvert\operatorname{Im}(s)\rvert \le H_0$を満たすすべての複素数$s \in \mathbb{C}$に対して
@@ -528,10 +528,8 @@ $$
 > $$
 >
 > が成り立つ（<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->より各$\psi\chi_{-d}$は法$Nd$の非主指標なので、これは$L(s, \psi\chi_{-d}) \ne 0$と同値である）。
->
-> **出典（【引用】）**：[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`exists_entireL_quadTwist_ne_zero`（直接の根拠とし、$H_0 \ge 0$に限定した引用；[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15も参照）。
 
-これを用いて、[`[Ser26]`](../references/bibliography.md#bib-ser26)の帰着の核心である次の定理（宣言`New.LFunction_ne_zero_of_primeRemainder_le`の内容）を証明しよう。適用条件の順序、とくに固定した$(q_0, d_0, \beta)$のもとで**素数$d$ごとに閾値$X_d$が定まる**点に注意したい。
+ここではサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`exists_entireL_quadTwist_ne_zero`を$H_0 \ge 0$の場合に限って用いる（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15も参照）。本書で証明するのは、ここから従う次の<!--ref:dirichlet-grh#thm-41-3|定理 {n}.3-->[定理 41.3](#thm-41-3)<!--/ref-->の帰着（[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.LFunction_ne_zero_of_primeRemainder_le`の内容）である。適用条件の順序、とくに固定した$(q_0, d_0, \beta)$のもとで**素数$d$ごとに閾値$X_d$が定まる**点に注意したい。
 
 <a id="thm-41-3"></a>
 > **定理 41.3（二次ひねり残差$R_{q_0}(x)$の片側上界による無零点帰着）**
@@ -543,13 +541,13 @@ $$
 > \forall x \ge X_d, \qquad R_{q_0}(x) \le x^{\beta - 1}
 > $$
 >
-> が成り立つと仮定する（$R_{q_0}(x)$と$X_d$はともに素数$d$に依存する）。このとき、法$q_0$のすべてのディリクレ指標$\psi \bmod q_0$と、$\operatorname{Re}(\rho) > \beta$かつ$\rho \ne 1$を満たすすべての複素数$\rho \in \mathbb{C}$に対して
+> が成り立つと仮定する（$R_{q_0}(x)$と$X_d$はともに素数$d$に依存する）。このとき<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->を用いると、法$q_0$のすべてのディリクレ指標$\psi \bmod q_0$と、$\operatorname{Re}(\rho) > \beta$かつ$\rho \ne 1$を満たすすべての複素数$\rho \in \mathbb{C}$に対して
 >
 > $$
 > L(\rho, \psi) \ne 0
 > $$
 >
-> が成り立つ（<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】の下での帰着定理）。
+> が成り立つ。
 
 **証明.**
 
@@ -557,7 +555,7 @@ $\operatorname{Re}(\rho) > \beta$かつ$\rho \ne 1$を満たす複素数$\rho \i
 
 **ステップ1（良い素数$d$の選択）**
 
-$8 \mid q_0$ゆえ、$d \equiv d_0 \pmod{q_0}$を満たす任意の素数$d$は$d \equiv d_0 \equiv 7 \pmod 8$かつ$\gcd(q_0, d) = \gcd(q_0, d_0) = 1$を満たす。そこで$N := q_0,\ a := d_0,\ \beta > \frac{1}{2},\ H_0 := \lvert\operatorname{Im}(\rho)\rvert \ge 0$に対して<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】を適用する。すると$d \equiv d_0 \pmod{q_0}$なる素数$d \in \mathcal{P}$が存在して、$\operatorname{Re}(s) \ge \beta$かつ$\lvert\operatorname{Im}(s)\rvert \le H_0$を満たすすべての$s \in \mathbb{C}$および全$\psi \bmod q_0$に対し$L(s, \psi\chi_{-d}) \ne 0$、すなわち
+$8 \mid q_0$ゆえ、$d \equiv d_0 \pmod{q_0}$を満たす任意の素数$d$は$d \equiv d_0 \equiv 7 \pmod 8$かつ$\gcd(q_0, d) = \gcd(q_0, d_0) = 1$を満たす。そこで$N := q_0,\ a := d_0,\ \beta > \frac{1}{2},\ H_0 := \lvert\operatorname{Im}(\rho)\rvert \ge 0$に対して<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->を適用する。すると$d \equiv d_0 \pmod{q_0}$なる素数$d \in \mathcal{P}$が存在して、$\operatorname{Re}(s) \ge \beta$かつ$\lvert\operatorname{Im}(s)\rvert \le H_0$を満たすすべての$s \in \mathbb{C}$および全$\psi \bmod q_0$に対し$L(s, \psi\chi_{-d}) \ne 0$、すなわち
 
 $$
 N_{\mathrm{tw}}(s) = \sum_{\psi \bmod q_0} \operatorname{ord}_s\bigl(L(\cdot, \psi\chi_{-d})\bigr) = 0
@@ -644,7 +642,7 @@ $$
 >
 > とおくと、$8 \mid q_0$、$d_0 \equiv 7 \pmod 8$、$\gcd(d_0, q_0) = 1$、および$q' \mid q_0$が成り立つ。
 >
-> すべての対象法$q' \in \mathbb{N}$とすべての$\beta \in (\frac{1}{2}, 1)$に対し、上記$(q_0, d_0)$の下で$d \equiv d_0 \pmod{q_0}$を満たす各素数$d \in \mathcal{P}$ごとに、ある閾値$X_d \ge 1$（$q', \beta, d$に依存してよい）が存在して、すべての$x \ge X_d$で片側上界$R_{q_0}(x) \le x^{\beta - 1}$が成り立つと仮定する。そのとき、<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】の下でディリクレ$L$関数の一般化リーマン予想（<!--ref:dirichlet-grh#def-41-1|定義 {n}.1-->[定義 41.1](#def-41-1)<!--/ref-->、とくに$q' = 1,\ q_0 = 18480,\ d_0 = 9239$としてリーマンゼータ関数$\zeta(s)$のリーマン予想）が従う。
+> すべての対象法$q' \in \mathbb{N}$とすべての$\beta \in (\frac{1}{2}, 1)$に対し、上記$(q_0, d_0)$の下で$d \equiv d_0 \pmod{q_0}$を満たす各素数$d \in \mathcal{P}$ごとに、ある閾値$X_d \ge 1$（$q', \beta, d$に依存してよい）が存在して、すべての$x \ge X_d$で片側上界$R_{q_0}(x) \le x^{\beta - 1}$が成り立つと仮定する。そのとき<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->を用いると、ディリクレ$L$関数の一般化リーマン予想（<!--ref:dirichlet-grh#def-41-1|定義 {n}.1-->[定義 41.1](#def-41-1)<!--/ref-->、とくに$q' = 1,\ q_0 = 18480,\ d_0 = 9239$としてリーマンゼータ関数$\zeta(s)$のリーマン予想）が従う。
 
 **証明.**
 
@@ -660,7 +658,7 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 1. **虚$2$次体$\mathbb{Q}(\sqrt{-d})$の分解法則と不活性素数（<!--ch:number-fields..dedekind-hecke-->[第42章](../outline.md#ch-number-fields)〜[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->）**
    $d \equiv 7 \pmod 8$の素数は虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の基本判別式$\Delta = -d$を定め、因子$1 - \chi_{-d}(p)$の値は$\chi_{-d}(p) = +1$の分解素数で$0$、$\chi_{-d}(p) = -1$の**不活性素数**で$2$、例外素数$p = d$（$\chi_{-d}(d) = 0$）の**分岐素数**で$1$となります（$\lambda(p)$ではさらに$(\log p)\mathbf{1}_{p \equiv 1 \pmod{q_0}}$を掛けます）。なお<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->の$q_0 = 18480 q'$と$d \equiv d_0 = \frac{q_0}{2} - 1 \pmod{q_0}$では、$q_0 > 4$より$d \not\equiv 1 \pmod{q_0}$です。一方、$4 \mid q_0$なので$d^2 \equiv \bigl(\frac{q_0}{2} - 1\bigr)^2 \equiv 1 \pmod{q_0}$となります。したがって$\lambda(d) = 0$である一方、$\lambda(d^2) = \log d$となります。$1 - \chi_{-d}(p) = 2$となる不活性素数（$p \equiv 1 \pmod{q_0}$で$\lambda(p) = 2\log p$）が<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で高い可除性を生み出す主役です。
 2. **補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$と主要不等式$(\star)$（<!--ch:behrend-iwasawa-tower..main-inequality-->[第48章](../outline.md#ch-behrend-iwasawa-tower)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
-   $18480 \mid q_0$と$d_0 = q_0/2 - 1 \equiv 7 \pmod 8$は、連鎖テータリフトにおいて符号条件や局所レベル条件が干渉しないよう整えます。本章の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】および後続章で【引用】する結果も含めたうえで、<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式$(\star)$から各$d$ごとに$R_{q_0}(x) \le x^{\beta - 1}$（$x \ge X_d$）が得られ、<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->へ接続してGRHとリーマン予想の帰着が閉じます。
+   $18480 \mid q_0$と$d_0 = q_0/2 - 1 \equiv 7 \pmod 8$は、連鎖テータリフトにおいて符号条件や局所レベル条件が干渉しないよう整えます。まず<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式$(\star)$から、$d \equiv d_0 \pmod{q_0}$を満たす各素数$d$ごとに片側上界$R_{q_0}(x) \le x^{\beta - 1}$（$x \ge X_d$）が得られます。その上界が得られれば、良い素数$d$を選ぶ<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->を用いる本章の<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->から、ディリクレGRHとリーマン予想が結論されます。
 :::
 
 ---
@@ -672,7 +670,7 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 
 <a id="col-41-01"></a>
 ::: info 章末余白コラム：二次ひねり族の零点密度評価と算術級数の級数比較
-#### 1. 悪い素数$d$を数える零点密度評価（【引用】）
+#### 1. 悪い素数$d$を数える零点密度評価
 
 <!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->は、固定した$N \in \mathbb{N}$、$\gcd(a, N) = 1$なる剰余類の代表元$a \in \mathbb{Z}$（$d \equiv a \pmod N$の素数はすべて$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$）、$\beta > \frac{1}{2}$、$H_0 \ge 0$に対し、集合
 
@@ -682,7 +680,7 @@ $$
 
 のすべての点ですべての$\psi \bmod N$の二次ひねり$L^*(s, \psi\chi_{-d})$が同時に零点をもたない素数$d \equiv a \pmod N$の存在を用いた。$\beta \ge 1$では<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->と<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (2)より対象剰余類$d \equiv a \pmod N$内のすべての素数$d$で成立し、$H_0 = 0$は$\mathcal{B}(\beta, 0) \subset \mathcal{B}(\beta, 1)$より$H_0 = 1$へ帰着できるため、本質的なのは$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）かつ$H_0 > 0$の場合である。
 
-$\mathcal{P}(N, a) := \{d \in \mathcal{P} : d \equiv a \pmod N\}$の中で、少なくとも$1$つの$\psi \bmod N$に対し$L^*(s, \psi\chi_{-d})$が$\mathcal{B}(\beta, H_0)$上に零点をもつような**悪い素数**の集合を$\mathcal{E} \subseteq \mathcal{P}(N, a)$とおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`zero_density_quadTwist`（短縮版Leanコード内に形式証明があり、本書では証明せず**【引用】**とする）によれば、$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）と$H_0 > 0$のもとで、整数$M \in \mathbb{N}$（$M \to \infty$）に対し悪い素数の個数は
+$\mathcal{P}(N, a) := \{d \in \mathcal{P} : d \equiv a \pmod N\}$の中で、少なくとも$1$つの$\psi \bmod N$に対し$L^*(s, \psi\chi_{-d})$が$\mathcal{B}(\beta, H_0)$上に零点をもつような**悪い素数**の集合を$\mathcal{E} \subseteq \mathcal{P}(N, a)$とおく。悪い素数の個数を抑える零点密度評価はサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の短縮版Leanコード内に定理`zero_density_quadTwist`として形式証明されており、本書ではその評価を証明せずに用いる。同定理によれば、$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）と$H_0 > 0$のもとで、整数$M \in \mathbb{N}$（$M \to \infty$）に対し悪い素数の個数は
 
 $$
 \#\{d \in \mathcal{E} : d \le M\} = O_{N, a, H_0, \delta}\!\left(M^{1 - \delta/2}\right)

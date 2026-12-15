@@ -1,8 +1,8 @@
 # 第<!--chnum:fourier-->18<!--/chnum-->章 波を分解するレンズ——ガウスの自己双対性とフーリエ反転公式
 
-<!--ch:improper-schwartz-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)<!--/ch-->で私たちは、ルベーグ積分を仮定せず大学初年次の微積分学だけで無限積分の極限交換と順序交換を保証する2本の定理（<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref-->・<!--ref:improper-schwartz#thm-17-2|定理 {n}.2-->[定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->）を確立し、フーリエ変換$\widehat{f}(y)$が自分自身をぴったり保つ理想の舞台**シュワルツ空間$\mathcal{S}(\mathbb{R})$**を手に入れた。
+<!--ch:improper-schwartz-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)<!--/ch-->で私たちは、ルベーグ積分を仮定せず大学初年次の微積分学だけで無限積分の極限交換と順序交換を保証する2本の定理（<!--ref:improper-schwartz#thm-17-1|定理 {n}.1-->[定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref-->・<!--ref:improper-schwartz#thm-17-2|定理 {n}.2-->[定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->）を確立し、シュワルツ関数のフーリエ変換$\widehat{f}$が再びシュワルツ関数になる舞台**シュワルツ空間$\mathcal{S}(\mathbb{R})$**を手に入れた。
 
-では次に何をすべきだろうか。関数$f(x)$を周波数スペクトル$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$へ分解しただけで満足するなら、それは光をプリズムに通して虹色の成分を眺めるだけの片道切符にすぎない。私たちが本当に欲しいのは、そのスペクトルの側から逆に足し上げて**元の関数$f(x)$を間違いなく復元できる往復切符**、すなわち
+関数$f(x)$を周波数成分$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$へ分解したとき、波の積分から元の$f(x)$を復元できるだろうか。無限に長い棒の熱の広がりを扱ったフーリエも1822年刊行の著書（[`[Fou1822]`](../references/bibliography.md#bib-fou1822)）で初期の温度分布を波から復元する問題に直面したが、収束の厳密な基礎はまだなかった。シュワルツ関数に対するガウス近似によって本書で証明するのは、その復元を表す等式、すなわち
 
 $$
 f(x) = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy

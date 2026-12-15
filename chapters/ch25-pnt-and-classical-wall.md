@@ -1,8 +1,8 @@
 # 第<!--chnum:pnt-->25<!--/chnum-->章 素数定理の証明と「古典的手法の壁」
 
-<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->で私たちは、素数の階段$\pi(x)$のおおまかな大きさ（チェビシェフの不等式）を手に入れたあと、「$\pi(x) \sim \operatorname{li}(x)$（すなわち$\psi(x) \sim x$）という**素数定理**の証明は、リーマン・ゼータ関数の複素平面上の挙動が完全に明かされる第III部末尾まで預けよう」と約束した。いま、いよいよその長い旅の総決算を迎える。
+<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->で私たちは、素数の階段$\pi(x)$を定数倍の上限と下限の間に挟むチェビシェフの不等式を手に入れたあと、比の極限が$1$になる$\pi(x) \sim \operatorname{li}(x)$（すなわち$\psi(x) \sim x$）という**素数定理**の証明を第III部末尾まで預けた。本章では**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が1896年にそれぞれ到達した直線$\operatorname{Re}(s) = 1$上の非消滅と素数定理（[`[Had1896]`](../references/bibliography.md#bib-had1896), [`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）を、非消滅の段階では**フランツ・メルテンス**（Franz Mertens）による1898年の非負三角多項式（[`[Mer1898]`](../references/bibliography.md#bib-mer1898)）に沿って自分でも証明する。
 
-<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->からの宿題を果たす鍵は、直線$\operatorname{Re}(s) = 1$の上にゼータ関数の零点がただの1つも存在しないこと（$t = 0$は極であり、すべての$t \in \mathbb{R} \setminus \{0\}$に対して**$\zeta(1 + it) \ne 0$**）、さらには少しだけ臨界帯の内側へ食い込む**古典的無零点領域**（classical zero-free region）
+<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->からの宿題を果たし、さらに1896年当初の素数定理より先の誤差評価まで進む鍵は、直線$\operatorname{Re}(s) = 1$の上にゼータ関数の零点がただの1つも存在しないこと（$t = 0$は極であり、すべての$t \in \mathbb{R} \setminus \{0\}$に対して**$\zeta(1 + it) \ne 0$**）にとどまらず、その後の発展である定量的な**古典的無零点領域**（classical zero-free region）
 
 $$
 \operatorname{Re}(s) \ge 1 - \frac{c_0}{\log(\lvert t\rvert + 2)}

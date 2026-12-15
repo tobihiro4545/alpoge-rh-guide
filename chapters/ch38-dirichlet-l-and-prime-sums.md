@@ -554,7 +554,11 @@ $$
 -\frac{L'(s, \chi)}{L(s, \chi)} = -\frac{m_\chi}{s - 1} + O_{q, \chi}(1)
 $$
 
-となり、対数形式でも$\operatorname{Re}\log L(s, \chi) = -m_\chi\log\frac{1}{s - 1} + O_{q, \chi}(1)$となる。たとえば$q = 4,\ a = 1$のとき$\overline{\chi_0(1)} = \overline{\chi_4(1)} = 1$なので、万一$L(1, \chi_4) = 0$かつ$m_{\chi_4} = 1$であったとすれば、主指標の$+\frac{1}{s - 1}$と$\chi_4$の$-\frac{1}{s - 1}$がちょうど打ち消し合い、<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](#prop-38-2)<!--/ref--> (2)の右辺は$O(1)$に潰れて素数和の発散を導けなくなる。これが、次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）をかけてすべての非主指標で無条件に$L(1, \chi) \ne 0$を証明しなければならない理由である。
+となり、対数形式でも$\operatorname{Re}\log L(s, \chi) = -m_\chi\log\frac{1}{s - 1} + O_{q, \chi}(1)$となる。
+
+たとえば$q = 4,\ a = 1$では$\overline{\chi_0(1)} = \overline{\chi_4(1)} = 1$である。もし仮に$L(1, \chi_4) = 0$かつ$m_{\chi_4} = 1$（$1$位の零点）であったなら、対数微分では主指標の$+\frac{1}{s - 1}$と$\chi_4$の$-\frac{1}{s - 1}$がちょうど打ち消し合い、<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](#prop-38-2)<!--/ref--> (2)の右辺は$O(1)$に留まって素数和の発散を導けなくなる。実際の$\chi_4$では、本章で収束を示した$s = 1$の級数$1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots$を隣り合う$2$項ずつ組にすると$L(1, \chi_4) \ge \frac{2}{3} > 0$となり、このような相殺は起こらない。
+
+しかし一般の法$q$では符号の並びが単純な交代級数にならず、級数の収束を示しただけでは総和が$0$でないとは分からない。しかも指標平均のなかに$L(1, \chi) = 0$となる実非主指標が$1$つでもあれば、主指標の発散が打ち消され得る。ディリクレが1837年の論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §11）で一般の実非主指標の非消滅を別途論じなければならなかったのはそのためである。次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）では、すべての非主指標に対して無条件に$L(1, \chi) \ne 0$を証明する。
 
 ---
 
