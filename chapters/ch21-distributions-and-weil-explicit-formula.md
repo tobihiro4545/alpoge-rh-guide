@@ -28,7 +28,7 @@ $$
 \end{aligned}
 $$
 
-が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、この公式そのものを後半の最終証明で直接使うわけではないものの、第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の平滑化による片側帰着や第VIII部（<!--ch:seesaw-theta-chains..long-window-comparison-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）の議論を見通すための重要な前提となる。
+が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、この公式そのものを後半の最終証明で直接使うわけではないものの、第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の平滑化による片側帰着や第VIII部（<!--ch:seesaw-theta-chains..long-window-comparison-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）の議論を見通すための重要な前提となる。
 
 ---
 

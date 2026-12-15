@@ -849,7 +849,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：有限集合上の保型形式から第VIII部の連鎖テータリフトへ
-本節の$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、同じ属上の代数的保型形式を格子テータ級数と重ねて上半平面の反転対称性をもつ正則関数へ移す$1$変数の原型です。第VIII部では<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->でCMテータ関数の原点高階微分による不活性素数での可除性を確立したのち、<!--ch:seesaw-theta-chains..arithmetic-lower-bound-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で$2$変数テータ核を用いてユニタリ群どうしの間で保型形式を移す連鎖テータリフトを組みます。そのとき総定値側の空間を支えるのが、本章で確立した固定空間への直和分解（定理 49.2）と質量重み付き内積のレベル精密化不変性（定理 49.3）です。
+本節の$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、同じ属上の代数的保型形式を格子テータ級数と重ねて上半平面の反転対称性をもつ正則関数へ移す$1$変数の原型です。第VIII部では<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点高階微分による不活性素数での可除性を確立したのち、<!--ch:seesaw-theta-chains..arithmetic-lower-bound-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で$2$変数テータ核を用いてユニタリ群どうしの間で保型形式を移す連鎖テータリフトを組みます。そのとき総定値側の空間を支えるのが、本章で確立した固定空間への直和分解（定理 49.2）と質量重み付き内積のレベル精密化不変性（定理 49.3）です。
 :::
 
 ---
