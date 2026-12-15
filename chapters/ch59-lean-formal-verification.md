@@ -12,13 +12,15 @@ $$
 
 この和は正の無限大へ発散するから、発散級数に$0$を割り当てる関数では$s = \frac{3}{4}$が零点になってしまう。ところが<!--ref:zeros#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref--> (2)が示す通り、解析接続されたリーマンゼータ関数は区間$(0, 1)$上で負であり、$\zeta(\frac{3}{4}) < 0$であって零点ではない。
 
-したがって、コンピュータ上でどれほど長大な証明コードがエラーなく通ったとしても、**その最終定理が本当に解析接続された本物の$\zeta(s)$とディリクレ$L$関数についてのリーマン予想（RH）・一般化リーマン予想（GRH）を述べているのか**を、読者自身の目で定義まで遡って確かめなければ意味がない。
+したがって、コンピュータ上で証明コードがエラーなく通ったとしても、**その最終定理が解析接続された$\zeta(s)$とディリクレ$L$関数についてのリーマン予想（RH）・一般化リーマン予想（GRH）を述べているか**を、定義まで遡って確かめる必要がある。
 
 <!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-main-inequality-and-completion.md#thm-57-1)<!--/ref-->〜<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->の短縮版経路では、<!--ref:main-inequality#lem-57-1|補題 {n}.1-->[補題 57.1](./ch57-main-inequality-and-completion.md#lem-57-1)<!--/ref-->とグラム行列式の比較から主要不等式$mR \le f\,a(\log b)^5$を導き、合計残差$R$の二尺度分解を経て、補助法$q_0 = 18480 q'$と$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の各素数$d$に対する片側評価$R_{q_0}(u) \le u^{\beta - 1}$から、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の帰着によってすべてのディリクレ指標のGRHとRHへ到達した。一方、<!--ref:long-window-comparison#thm-58-1|第{n}章 定理 {n}.1-->[第58章 定理 58.1](./ch58-long-window-comparison.md#thm-58-1)<!--/ref-->〜<!--ref:long-window-comparison#thm-58-2|定理 {n}.2-->[定理 58.2](./ch58-long-window-comparison.md#thm-58-2)<!--/ref-->では、<!--ref:long-window-comparison#def-58-1|定義 {n}.1-->[定義 58.1](./ch58-long-window-comparison.md#def-58-1)<!--/ref-->・<!--ref:long-window-comparison#def-58-2|定義 {n}.2-->[定義 58.2](./ch58-long-window-comparison.md#def-58-2)<!--/ref-->のセル重み付き和を介して原版の主要不等式$(M)$と窓データ仮定$(\mathrm{H12})$による長い窓経路を対比し、前章までで証明全体の数学的依存関係を総括した。
 
-第IX部では、この数学的成果が証明支援系**Lean 4**の上でどのように記述され検証されているかを読み解く。本章で精査する対象は、**ルーク・サーナウ**（Luke Sernau）による短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)の読みやすい版（readable edition、`grh/`ディレクトリ、コミット`72fead102f663d5c7a407964a13dc0cf9d977207`；**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)と照合）である。同版の`grh/lean-toolchain`は`leanprover/lean4:v4.35.0`を指定し、`grh/lake-manifest.json`が参照する数学ライブラリ[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)はコミット`56a005855ea17e0b0958f73ec801ae140b0a1679`に固定されており、本章で記すファイルパス・宣言名・行番号はすべてこの固定版の読みやすい版とMathlibに対応する（**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)、ルビンスタインの原版ゼータ解説v2、および短縮版のcompact版とは区別して扱う）。
+第IX部では、この数学的成果が証明支援系**Lean 4**の上でどのように記述され検証されているかを読み解く。本章で精査する対象は、**ルーク・サーナウ**（Luke Sernau）による短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)のうち、`grh/`ディレクトリに置かれた読みやすい版（readable edition）である。解説としては**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)を参照し、**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)、ルビンスタインの原版ゼータ解説v2、および短縮版のcompact版とは区別して扱う。
 
-なお本章で行うのは、①最小限の依存型理論の文法をもとに[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)および[`[Ser26]`](../references/bibliography.md#bib-ser26)のコードの定義と宣言された定理の成立を照合する**定義監査**、②それらが本書の数学的命題と同値であることの**紙の上での証明**、および③公開されている検証記録の整理であり、著者らが公開した巨大証明全体をローカル環境で再コンパイルして実行確認した報告ではない。コードの**宣言の抜粋**では前置きの変数宣言・周囲の名前空間・属性・証明本体などを省略しており、読解説明のために本書で自作した小例や数式とは明確に区別して扱う。最小限の型理論から出発し、全関数化の落とし穴を見抜いたうえで、短縮版の最終定理5本が本物のRHとディリクレGRHを表現していることを自分の手で確かめよう。
+精査に用いる[`[Ser26]`](../references/bibliography.md#bib-ser26)はコミット`72fead102f663d5c7a407964a13dc0cf9d977207`に固定されている。同版の`grh/lean-toolchain`は`leanprover/lean4:v4.35.0`を指定し、`grh/lake-manifest.json`が参照する数学ライブラリ[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)はコミット`56a005855ea17e0b0958f73ec801ae140b0a1679`に固定されている。本章で記すファイルパス・宣言名・行番号は、すべてこの固定版の`grh/`とMathlibに対応する。
+
+なお本章で行うのは、①最小限の依存型理論の文法をもとに[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)および[`[Ser26]`](../references/bibliography.md#bib-ser26)のコード中の定義と定理の文面を照合する**定義監査**、②それらが本書の数学的命題と同値であることの**紙の上での証明**、および③公開されている検証記録の整理であり、著者らが公開した証明全体をローカル環境で再コンパイルして実行確認した報告ではない。コードの**宣言の抜粋**では前置きの変数宣言・周囲の名前空間・属性・証明本体などを省略しており、読解説明のために本書で自作した小例や数式とは明確に区別して扱う。
 
 ---
 
@@ -76,7 +78,7 @@ theorem example_const (P Q : Prop) : P → Q → P :=
 - **暗黙引数`{...}`と項の並置適用**
   `{α : Type}`のように波括弧で囲まれた引数は、後続の引数の型から型推論器が自動で補う。関数の適用は空白区切りの並置`f x`で書き、`f x y`は`(f x) y`と左結合に解釈される。
 - **型クラス引数`[...]`**
-  `[Field K]`や`[NeZero N]`のように角括弧で囲まれた引数は、型`K`や自然数`N`が体構造や非零性をもつという証拠をライブラリが自動探索して補う仕掛けである。Mathlib（[`[Mathlib20]`](../references/bibliography.md#bib-mathlib20)）ではこの型クラス階層を用いて群・環・体・位相空間などの抽象構造を編成し、抽象定理を同じ記法で共有できるようにしている。
+  角括弧で囲まれた引数は、型クラスの**インスタンス**を自動探索して補う仕掛けであり、`[Field K]`では型`K`そのものに演算や公理の証明を含む体構造、`[NeZero N]`では`N`が零でないことの証拠がそれぞれ探索される。このように型クラスは性質の証明だけでなく演算などのデータを含む構造も担い、Mathlib（[`[Mathlib20]`](../references/bibliography.md#bib-mathlib20)）ではこの階層を用いて群・環・体・位相空間などの抽象構造を編成し、抽象定理を同じ記法で共有できるようにしている。
 - **名前空間（namespace）**
   `namespace Nat`の内部で定義された定理`exists_infinite_primes`は、外部からは`Nat.exists_infinite_primes`として参照される。
 - **タクティク（`by ...`）とカーネル**
@@ -231,7 +233,7 @@ def RiemannHypothesis : Prop :=
 3. **数値の型強制と`1 / 2`**
    `-2 * (n + 1)`において`n : ℕ`は左辺`s : ℂ`との比較のために自動的に複素数`ℂ`へ型強制（coercion）される。また右辺の`1 / 2`は、左辺`s.re`の型が実数`ℝ`であるため実数の$\frac{1}{2}$として解釈される（もし自然数`ℕ`どうしの除算`1 / 2`であれば切り捨てで$0$になってしまう点に注意する）。
 
-では、`[Mathlib435]`の`riemannZeta`および`RiemannHypothesis`が本書の<!--ref:continuation#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->と<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->と同値であることを、紙の上で証明しよう。
+では、`[Mathlib435]`の`riemannZeta`が本書の<!--ref:continuation#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->で得た関数$\zeta(s)$と$s \ne 1$で一致し、命題`RiemannHypothesis`が<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->のリーマン予想と同値であることを、紙の上で証明しよう。
 
 <a id="thm-59-1"></a>
 > **定理 59.1（Mathlibのゼータ定義と本書のリーマン予想との同値性）**
@@ -310,7 +312,7 @@ $$
 - **L233, L245 `conductor`**：`FactorsThrough d`を満たす正の約数$d$全体の集合の最小元（下限`sInf`）として`χ.conductor`を定める。`d = N`自身で`FactorsThrough N`が成り立つため集合は空でなく、整列性から最小元が存在する。しかも<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)で証明した通り本書の導手$f$はすべての候補$d$を割り切る（よって通常の数の大小でも最小になる）ため、`χ.conductor`は本書の導手$f$と一致する。
 - **L291 `IsPrimitive`**：`χ.conductor = N`で定義される。
 
-たとえば法$N = 4$では、主指標`1`（$\chi_{0, 4}$）は`FactorsThrough 1`（および$2, 4$）を満たすから導手は$1$で非原始、$\chi_4(1) = 1,\ \chi_4(3) = -1$（偶数で$0$）は導手$4$で`IsPrimitive`である。法$N = 6$では$(\mathbb{Z}/6\mathbb{Z})^\times = \{1, 5\}$ゆえ指標は$2$つしかなく、導手$1$の主指標$\chi_{0, 6}$（`FactorsThrough 1`等を満たす）と、法$3$の非主指標$\chi_3$から誘導された導手$3$の非主指標（`FactorsThrough 3, 6`を満たす）の$2$つだけであるため、法$6$には`IsPrimitive`な指標が存在しない点も<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->と一致する。
+たとえば法$N = 4$では、主指標`1`（$\chi_{0, 4}$）は`FactorsThrough 1`（および$2, 4$）を満たすから導手は$1$で非原始、$\chi_4(1) = 1,\ \chi_4(3) = -1$（偶数で$0$）は導手$4$で`IsPrimitive`である。法$N = 6$では$(\mathbb{Z}/6\mathbb{Z})^\times = \{1, 5\}$ゆえ指標は$2$つしかなく、導手$1$の主指標$\chi_{0, 6}$（`FactorsThrough 1`等を満たす）と、法$3$の非主指標$\chi_3$から誘導された導手$3$の非主指標（`FactorsThrough 3`と`FactorsThrough 6`を満たす）の$2$つだけであるため、法$6$には`IsPrimitive`な指標が存在しない点も<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->と一致する。
 
 ### フルヴィッツゼータによる解析接続の検算
 
@@ -436,7 +438,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 まず`Main.lean`の5つの定理がどのように噛み合っているかを自分の目で検算しよう。
 
 1. **第1定理と第2定理**：第1定理`riemannHypothesis`の右辺は変換補題を適用した`New.zeta_zeros_on_line New.grh`であり、第2定理`riemannZeta_eq_zero_re`の右辺だけが`riemannHypothesis`である。これは`RiemannHypothesis`（<!--ref:lean-verification#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->）と`RiemannZetaZerosOnLine`が、定義を展開すると量化記号`∀`と暗黙・明示の仮定を含め型として一致する（定義的同値である）ため、第2定理では変換補題を挟まず`riemannHypothesis`をそのまま証明項として渡せるからである。
-2. **第3定理`LFunction_ne_zero_of_half_lt_re`**：この定理の証明項は`New.grh`そのものであり、これこそが<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->（補助法$q_0 = 18480 q'$と<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の片側帰着）によって得られた**右半平面$\operatorname{Re}(s) > \frac{1}{2}$の非消滅定理**（ただし主指標$\chi = 1$のときだけ極$s = 1$を除外し、非主指標$\chi \ne 1$では$s = 1$の非消滅も含む形）である。
+2. **第3定理`LFunction_ne_zero_of_half_lt_re`**：この定理の証明項は`New.grh`そのものであり、**右半平面$\operatorname{Re}(s) > \frac{1}{2}$の非消滅定理**（ただし主指標$\chi = 1$のときだけ極$s = 1$を除外し、非主指標$\chi \ne 1$では$s = 1$の非消滅も含む形）を与える。本書では文献の諸結果を用いて<!--ref:main-inequality#thm-57-4|第{n}章 定理 {n}.4-->[第57章 定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->で臨界帯内の零点に関するディリクレGRHを導いたが、これを`DirichletLNonvanishingRightOfHalf`の右半平面非消滅へ読み替えるには、<!--ref:dirichlet-grh#thm-41-1|第{n}章 定理 {n}.1-->[第41章 定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref--> (3)と、非主指標の$s = 1$における<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->も併せて用いる。
 3. **第4定理と第5定理**：`LFunction_eq_zero_re`は非原始指標を含む**すべての**法$N \ge 1$と**すべての**ディリクレ指標`χ`に対して、臨界帯$0 < \operatorname{Re}(s) < 1$の零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあることを主張する。すると第5定理`LFunction_eq_zero_re_of_isPrimitive`の証明項`fun N _ χ _ ↦ LFunction_eq_zero_re N χ`の意味が明快になる。
 
    無名関数の引数のうち先の`_`は型クラス引数`[NeZero N]`（`LFunction_eq_zero_re N χ`への適用時に型クラス推論で自動補完される）を受け取り、後の`_`は原始性の仮定`χ.IsPrimitive`を受け取る。つまり原始性の仮定を使わず捨てて第4定理をそのまま適用している<!--mn:mn-59-6-->だけである。原始指標だけの主張が一般の指標の主張の特別な場合に含まれるから、余分な仮定を捨てて直ちに証明が完了する。
@@ -457,7 +459,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 
   続いて反射公式`completedRiemannZeta_one_sub`によって`completedRiemannZeta (1 - s) = 0`となり、`s ≠ 1`より`1 - s ≠ 0`であるから再び`riemannZeta_def_of_ne_zero`で定義式に戻せる。ここで全関数除算では**$0$を何で割っても$0$（`0 / x = 0`）**になるため、反射先での`Gammaℝ (1 - s) ≠ 0`の仮定や$\operatorname{Re}(s) < \frac{1}{2}$の仮定すら不要なまま直ちに`riemannZeta (1 - s) = 0`が従う（L57–59）。最後に`LFunction_modOne_eq`で法$N = 1$の`LFunction 1`へ書き換え、`s ≠ 1`および`1 - s ≠ 1`（`s ≠ 0`より）のもとで仮定`h`を$(1, 1, s)$と$(1, 1, 1 - s)$に**2回**適用して、$\operatorname{Re}(s) \le \frac{1}{2}$と$\operatorname{Re}(1 - s) \le \frac{1}{2}$から$\operatorname{Re}(s) = \frac{1}{2}$を結論する。
 
-注目すべきは、`New.grh`が与えるのは**「$\operatorname{Re}(w) > \frac{1}{2}$に零点がない」という片側（右半平面）の非消滅だけ**であり、それを受け取った`New.zeros_on_line`と`New.zeta_zeros_on_line`が、関数等式によって左側$\operatorname{Re}(s) < \frac{1}{2}$の零点をも右側へ折り返して排除している点である。少なくともこの2つの変換補題および`Main.lean`における`New.grh`からの導出部分については、結論を仮定に混ぜ込む循環論法は存在しない。
+注目すべきは、変換補題の仮定`h : DirichletLNonvanishingRightOfHalf`（`Main.lean`で`New.grh`が渡される）が表しているのが**「主指標$\chi = 1$での$w = 1$を除けば$\operatorname{Re}(w) > \frac{1}{2}$に零点がない」という片側（右半平面）の非消滅だけ**であり、それを受け取った`New.zeros_on_line`と`New.zeta_zeros_on_line`が、関数等式によって左側$\operatorname{Re}(s) < \frac{1}{2}$の零点をも右側へ折り返して排除している点である。少なくともこの2つの変換補題の使い方および`Main.lean`における`New.grh`からの導出部分については、結論を仮定に混ぜ込む循環論法は存在しない。
 
 以上の照合を、紙の上の定理としてまとめておこう。
 
@@ -488,7 +490,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 
 <!--ref:lean-verification#thm-59-1|定理 {n}.1-->[定理 59.1](#thm-59-1)<!--/ref-->・<!--ref:lean-verification#thm-59-2|定理 {n}.2-->[定理 59.2](#thm-59-2)<!--/ref-->のもとで法$N = 1$の指標$\chi_{0, 1}$に対する$L(w, \chi_{0, 1}) = \zeta(w)$（$w \ne 1$）を適用すると、$s \ne 1$に対する仮定から$\operatorname{Re}(s) \le \frac{1}{2}$、また$1 - s \ne 1$に対する仮定から$\operatorname{Re}(1 - s) \le \frac{1}{2}$すなわち$\operatorname{Re}(s) \ge \frac{1}{2}$が得られ、$\operatorname{Re}(s) = \frac{1}{2}$（`RiemannZetaZerosOnLine`）が従う。$\blacksquare$
 
-本章で成し遂げた監査を正確に仕分けよう。私たちは`Main.lean`の5定理と`Statements.lean`の4命題が、全関数化の規約のもとでもすり替えのない**本物のリーマン予想（法$N = 1$）およびディリクレGRH（3つの同値表現）**を述べていることを、Mathlibの定義と周辺定理群の要所を照合して証明した。
+以上により、全関数化の規約のもとでもMathlibの`riemannZeta`と`DirichletCharacter.LFunction`がそれぞれの正則領域上で本書の$\zeta(s)$・$L(s, \chi)$と一致し、`Statements.lean`の4命題と`Main.lean`の5定理の文面が本書のリーマン予想（法$N = 1$）およびディリクレGRHと同値であること、さらに`New.grh`から他の最終定理が循環なく導かれることを紙の上で確かめた。
 
 しかし、**命題の型（看板）が正しいことと、その内部の証明`New.grh`が本当に無条件で通っていることの検査は別問題**である。たとえば証明の途中に未証明の仮定`sorry`が紛れ込んでいないか、標準外の公理が追加されていないか、さらに型検査器自身のバグがないかを確かめるにはどうすればよいか。次章（<!--ch:verification-stages-->[第60章](../outline.md#ch-verification-stages)<!--/ch-->）では、信頼計算基盤（TCB）の切り分け、公理監査`#print axioms`、独立チェッカーによる再検算、そして公開検証の6段階へと踏み込む。
 
