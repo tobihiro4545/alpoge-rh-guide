@@ -165,6 +165,8 @@
 | $\chi_0$ | 法$q$の主指標（$\gcd(n,q)=1$ で $1$、それ以外で $0$） | |
 | 原始指標・導手 | $\chi$を誘導する最小の法を導手（conductor）といい、導手と法が一致するとき原始的（primitive）という | 導手を$f$（$f \mid q$）と記す。整数列$\{\chi(n)\}_{n\in\mathbb{Z}}$の最小正周期は$\operatorname{lcm}(f, \operatorname{rad}(q))$（$\operatorname{rad}(q) := \prod_{p \mid q} p$、$\operatorname{rad}(1) := 1$） |
 | $G(\chi)$ | ガウス和 $\sum_{a=1}^q \chi(a)e(a/q)$ | $\tau\in\mathbb{H}$ との混同を避け、$\tau(\chi)$ ではなく $G(\chi)$ を用いる |
+| $G(t,\chi)$ | 整数$t \in \mathbb{Z}$に対するガウス和 $\sum_{a=1}^q \chi(a)e(at/q)$ | <!--ch:gauss-sums-functional-eq-->[第40章](./chapters/ch40-gauss-sums-and-functional-equation.md)<!--/ch-->で使用。文脈が明らかなときは$G_t$とも書き、$G(\chi) = G(1,\chi)$。$\chi$が原始指標ならば任意の$t \in \mathbb{Z}$に対し$G(t,\chi) = \overline{\chi(t)}\,G(\chi)$が成り立つ |
+| $\theta(t,\chi)$ | 指標付きテータ関数 $\sum_{n\in\mathbb{Z}} n^{\mathfrak{a}}\chi(n)\exp(-\pi n^2 t/q)$（$t > 0$、$\chi(-1) = (-1)^{\mathfrak{a}}$、$\mathfrak{a} \in \{0, 1\}$、規約$0^0 = 1$） | <!--ch:gauss-sums-functional-eq-->[第40章](./chapters/ch40-gauss-sums-and-functional-equation.md)<!--/ch-->で使用。法$q = 1$の自明指標$\chi_0$（$\mathfrak{a} = 0$）では$n = 0$の定数項$1$を持ちヤコビのテータ関数$\theta(t)$（§7）に一致する一方、$q > 1$では$\chi(0) = 0$のため定数項を持たない |
 | $\varepsilon(\chi)$ | 原始指標$\chi \bmod q$の根数 $i^{-\mathfrak{a}} G(\chi)/\sqrt{q}$（$\chi(-1) = (-1)^{\mathfrak{a}},\ \mathfrak{a}\in\{0,1\}$） | $\lvert\varepsilon(\chi)\rvert = 1$。関数等式$\xi(s,\chi) = \varepsilon(\chi)\xi(1-s,\overline{\chi})$に現れる |
 | $L(s,\chi)$ | ディリクレ $L$ 関数（$\operatorname{Re}(s)>1$ で $\sum_{n=1}^\infty \chi(n)n^{-s}$） | |
 | $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | $\chi(-1) = (-1)^{\mathfrak{a}}$により偶指標で$\mathfrak{a}=0$、奇指標で$\mathfrak{a}=1$ |
