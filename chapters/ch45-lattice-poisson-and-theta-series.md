@@ -2,7 +2,7 @@
 
 <!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では、$\mathbb{Z}[i]$の素イデアル一意分解から$x^2 + y^2 = n$の整数解の個数（<!--ref:dedekind-hecke#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref--> (3)）を求め、$\mathbb{Z}[\omega]$で$x^2 + xy + y^2 = n$の解を数えた（<!--ex:dedekind-hecke#exr-44-1|第{n}章 問題 {n}.1-->[第44章 問題 44.1](../exercises/ex44.md#exr-44-1)<!--/ex--> (1)）。これらはいずれも$2$次元平面上の格子で、原点から同じ距離にある格子点の個数を数える問題であった。
 
-では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、それを達成する点はちょうど$240$本存在する。より一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。まず本章で最短ベクトル$240$本を数えて変換則を導き、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の先頭係数による一意性を経て、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->ですべての$n$に対する殻の個数を決定する。
+では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、その長さのベクトルはちょうど$240$本ある。より一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。まず本章で最短ベクトル$240$本を数えて変換則を導き、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の先頭係数による一意性を経て、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->ですべての$n$に対する殻の個数を決定する。
 
 いまの私たちには、$E_8$の長さの二乗$\sum_{j=1}^8 x_j^2$をガウス整数$\mathbb{Z}[i]$のノルムのように乗法的に分解して数える手段はまだない。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数に迫るのが第VII部の立場である。
 
@@ -251,9 +251,11 @@ $e(-x_k y_k)$を積分して$y_k$で割る向きに部分積分すると、$y_k 
 >
 >    は$\mathcal{S}(\mathbb{R}^r)$に属する。とくに$\widehat{f} = (\mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f) \in \mathcal{S}(\mathbb{R}^r)$である。
 
-**証明.** **(1)** $\int_{-\infty}^\infty (1 + \lvert t\rvert)^{-2}\,dt = 2$を用いる。第$k$変数を除く残りの変数を$x' \in \mathbb{R}^{r-1}$と書き、$G(x') := \int_{-\infty}^\infty g(x)\,dx_k$とおく。任意の収束列$x'^{(m)} \to x'^{(0)}$（ある有界閉箱$[-B, B]^{r-1}$に含まれる）と任意の$[c, d] \subset \mathbb{R}$に対し、コンパクト箱$[-B, B]^{r-1} \times [c, d]$上での$g$の一様連続性から$x_k \mapsto g(x'^{(m)}, x_k)$は$[c, d]$上で$g(x'^{(0)}, x_k)$に一様収束し、かつ共通の可積分優関数$C(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (1)より$G(x'^{(m)}) \to G(x'^{(0)})$となる。よって$G$は$\mathbb{R}^{r-1}$上同時連続で$\lvert G(x')\rvert \le 2C\prod_{j \ne k}(1 + \lvert x_j\rvert)^{-2}$を満たす。
+**証明.** **(1)** $\int_{-\infty}^\infty (1 + \lvert t\rvert)^{-2}\,dt = 2$を用いる。第$k$変数を除く残りの変数を$x' \in \mathbb{R}^{r-1}$と書き、$G(x') := \int_{-\infty}^\infty g(x)\,dx_k$とおく。任意の収束列$x'^{(m)} \to x'^{(0)}$（ある有界閉箱$[-B, B]^{r-1}$に含まれる）と任意の$[c, d] \subset \mathbb{R}$に対し、コンパクト箱$[-B, B]^{r-1} \times [c, d]$上での$g$の一様連続性から$x_k \mapsto g(x'^{(m)}, x_k)$は$[c, d]$上で$g(x'^{(0)}, x_k)$に一様収束する。
 
-反復積分の各段階の後もこの同時連続性と積型上界が保たれるため、隣接する任意の$2$変数の積分において残りの変数を固定すれば、両方向の局所一様優関数と反復絶対可積分性$4C\prod_{j \ne a, b}(1 + \lvert x_j\rvert)^{-2}$が満たされる。したがって<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->より隣接する$2$変数の積分順序が交換でき、隣接互換の積から全順序の一致を得る。
+また$x_k \mapsto g(x'^{(m)}, x_k)$は共通の可積分優関数$C(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (1)より$G(x'^{(m)}) \to G(x'^{(0)})$となる。よって$G$は$\mathbb{R}^{r-1}$上同時連続で$\lvert G(x')\rvert \le 2C\prod_{j \ne k}(1 + \lvert x_j\rvert)^{-2}$を満たす。
+
+反復積分の途中で残っている添字の集合を$J \subseteq \{1, \dots, r\}$（$\lvert J\rvert \ge 2$）とすると、この段階の被積分関数も$\mathbb{R}^J$上同時連続で、$C_J := 2^{r - \lvert J\rvert}C$により積型上界$C_J\prod_{j \in J}(1 + \lvert x_j\rvert)^{-2}$を満たす。残りの変数を固定すれば、隣接する$2$変数$x_a, x_b$（$a, b \in J,\ a \ne b$）について両方向の局所一様優関数をもち、反復絶対積分もどちらの順でも$4C_J\prod_{j \in J \setminus \{a, b\}}(1 + \lvert x_j\rvert)^{-2}$以下となるから、<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->より積分順序を交換でき、隣接互換の積から全順序の一致を得る。
 
 **(2)** 多変数の連鎖律と$x = A^{-1}z$（$z := Ax$）の各成分の線形表示より、$x^\alpha \partial^\beta(f \circ A)(x)$は$z^\delta(\partial^\gamma f)(z)$（$\lvert\delta\rvert_1 \le \lvert\alpha\rvert_1,\ \lvert\gamma\rvert_1 \le \lvert\beta\rvert_1$）の有限定数係数一次結合ゆえ$f \circ A \in \mathcal{S}(\mathbb{R}^r)$である。次に$A \in \mathrm{GL}_r(\mathbb{R})$を$3$種の基本行列の積に分解して$1$回ずつ示せばよい。
 
@@ -381,7 +383,7 @@ $$
 \end{aligned}
 $$
 
-となる（$6 e^{-8\pi/3}$までの部分和は約$1.011202$であり、$12 e^{-14\pi/3}/\sqrt{3} \approx 0.000003$を加えると$1.011205$で揃う）。第$1$項の体積逆数$1/\sqrt{3} \approx 0.577350$に双対格子の初項群$6e^{-2\pi/3}/\sqrt{3} \approx 0.426586$が加わって左右が一致することが分かる。
+となる（$6 e^{-8\pi/3}$までの部分和は約$1.011202$であり、$12 e^{-14\pi/3}/\sqrt{3} \approx 0.000003$を加えると$1.011205$で揃う）。第$1$項の体積逆数$1/\sqrt{3} \approx 0.577350$に、双対格子の初項群$6e^{-2\pi/3}/\sqrt{3} \approx 0.426586$のほかに残りの殻の寄与も合わさって左右が一致することが分かる。
 
 ---
 
@@ -398,8 +400,8 @@ $$
 ### パラメータ付き広義積分の正則性とガウス自己双対性 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->・<!--ref:fourier#thm-18-1|第{n}章 §{n}.1 定理 {n}.1-->[第18章 §18.1 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref-->
 優関数のもとでの積分の正則性と、スケール付きガウス関数のフーリエ変換。
 
-### ヤコビの$1$次元テータ反転と多変数ポアソン和公式 | <!--ref:poisson-theta#def-19-2|第{n}章 §{n}.3 定義 {n}.2-->[第19章 §19.3 定義 19.2](./ch19-fourier-series-poisson-and-theta.md#def-19-2)<!--/ref-->・<!--ref:poisson-theta#thm-19-3|定理 {n}.3-->[定理 19.3](./ch19-fourier-series-poisson-and-theta.md#thm-19-3)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-2|§{n}.2 定理 {n}.2-->[§45.2 定理 45.2](#thm-45-2)<!--/ref-->
-$1$次元テータ関数$\theta(t)$の定義、反転公式$\theta(1/t) = \sqrt{t}\,\theta(t)$、および一般格子$L$のポアソン和公式。
+### ヤコビの$1$次元テータ反転と多変数ポアソン和公式 | <!--ref:poisson-theta#thm-19-3|第{n}章 §{n}.3 定理 {n}.3-->[第19章 §19.3 定理 19.3](./ch19-fourier-series-poisson-and-theta.md#thm-19-3)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-2|§{n}.2 定理 {n}.2-->[§45.2 定理 45.2](#thm-45-2)<!--/ref-->
+$1$次元テータ関数$\theta(t)$の反転公式$\theta(1/t) = \sqrt{t}\,\theta(t)$、および一般格子$L$のポアソン和公式。
 
 ### 格子の最短ベクトル評価と双対格子 | <!--ref:lattice-poisson-theta#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref-->
 $Q(v)$の下界評価および$\operatorname{vol}(L)$と$L^\vee$の関係。
@@ -600,7 +602,7 @@ $$
 
 ここで$r = 8$とし、$v := (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^8$を用いて$E_8 := D_8 \cup (v + D_8)$を定める（[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12直後の例）。半整数シフトによって体積が半分になり、各$y \in D_8$に対して$B(v, y) \in \mathbb{Z}$かつ$B(v, v) = 2$が偶数であるため偶性まで保たれる<!--mn:mn-45-5-->。
 
-::: margin mn-45-5 | 次元$r = 8$で偶性が生き残る理由 | $B(v, v) = 2$が偶数であるため偶性まで保たれる
+::: margin mn-45-5 | 次元$r = 8$で偶性が生き残る理由 | が偶数であるため偶性まで保たれる
 半整数シフト$v = (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^r$では、各$y \in D_r$に対し$B(v, y) = \frac{1}{2}\sum_{j=1}^r y_j \in \mathbb{Z}$ゆえ$2B(v, y)$は常に偶数であり、$B(v, v) = \frac{r}{4}$すなわち$Q(v) = \frac{r}{8}$となります。したがって$r = 8$では$B(v, v) = 2$となって偶性が保たれますが、$r = 4$では$B(v, v) = 1$すなわち$Q(v) = \frac{1}{2}$となり奇自己双対格子に変わります（<!--ex:lattice-poisson-theta#exr-45-1|問題 {n}.1-->[問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->）。
 :::
 
@@ -649,7 +651,7 @@ $$
 冒頭の問いの前半——「$E_8$の長さの二乗$2$の最短ベクトルはなぜ$240$本なのか」——はこうして手計算で解けた。次の殻$r_{E_8}(2) = 2160$も直接数えられ（<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->）、変換則$(45.4)$をモジュラー形式の空間へ載せると一般の$n \in \mathbb{N}$に対する$r_{E_8}(n)$の公式も定まる。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
-式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元格子の各殻の点数が「$n$の正の約数の立方和の$240$倍」として一挙に決まる事実は、テータ級数とモジュラー形式を結ぶ最初の驚きです。
+式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
 
 さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築します。続く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータの原点微分や<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の二本のテータリフト鎖から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へと進みます。
 :::
@@ -665,13 +667,17 @@ $$
 ::: info 章末余白コラム：格子点とテータ関数
 #### 1. 四平方和からテータ級数の恒等式へ
 
-「すべての正の整数は$4$個の平方数の和で表せるか」という問いに対し、**レオンハルト・オイラー**（Leonhard Euler）は1750年のゴールドバッハ宛書簡などで、変数$u$を用いた母関数$(1 + u + u^4 + u^9 + \cdots)^4$の全係数が正であればよいという見通しを論じた（ピーパー[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。与えられた正の整数$n$を$0$も使ってよい$4$個の整数の平方和として表せるかだけを問うなら、符号の区別は不要で非負整数の平方だけを並べてよく、$u^2$の係数は$1 + 1 + 0 + 0$の並べ替えで$\binom{4}{2} = 6$になる。**ジョゼフ＝ルイ・ラグランジュ**（Joseph-Louis Lagrange）は1770年に無限降下法に基づく別の道で四平方和定理を証明し、存在の問題に決着をつけた。
+「すべての正の整数は$4$個の平方数の和で表せるか」という問いに対し、オイラーは1750年のゴールドバッハ宛書簡などで、変数$u$を用いた母関数$(1 + u + u^4 + u^9 + \cdots)^4$の全係数が正であればよいという見通しを論じた（ピーパー[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。与えられた正の整数$n$を$0$も使ってよい$4$個の整数の平方和として表せるかだけを問うなら、符号の区別は不要で非負整数の平方だけを並べてよく、$u^2$の係数は$1 + 1 + 0 + 0$の並べ替えで$\binom{4}{2} = 6$になる。**ジョゼフ＝ルイ・ラグランジュ**（Joseph-Louis Lagrange）は1770年に無限降下法に基づく別の道で四平方和定理を証明し、存在の問題に決着をつけた。
 
-これに対し**カール・グスタフ・ヤコブ・ヤコビ**（Carl Gustav Jacob Jacobi）は、負の整数や符号の区別も入れたテータ級数$(1 + 2u + 2u^4 + 2u^9 + \cdots)^4$（$u^2$の係数は$\binom{4}{2} \times 4 = 24$通り）を調べ、まず四平方和の通り数の公式を証明なしで発表し、次の短報でこのテータ級数の$4$乗の恒等式を述べ、1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)でその恒等式を証明した（[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。これにより「平方和で表せるか」という存在の問いは、「何通りの表し方があるか」を母関数の係数から読み解く理論へ進んだ。<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->では、ヤコビの$3$つの$1$次元テータ級数を$8$乗して$E_8$格子の点数$r_{E_8}(1) = 240,\ r_{E_8}(2) = 2160$を手計算で辿り直すことができる。
+これに対しヤコビは、負の整数や符号の区別も入れた$1$変数のテータ級数$1 + 2u + 2u^4 + 2u^9 + \cdots$の$4$乗（$u^2$の係数は$\binom{4}{2} \times 4 = 24$通り）を調べ、まず四平方和の通り数の公式を証明なしで発表し、次の短報でこの$4$乗に関する恒等式を述べ、1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)でその恒等式を証明した（[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。これにより「平方和で表せるか」という存在の問いは、「何通りの表し方があるか」を母関数の係数から読み解く理論へ進んだ。
+
+<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->では、ヤコビの$3$つの$1$次元テータ級数を$8$乗して$E_8$格子の点数$r_{E_8}(1) = 240,\ r_{E_8}(2) = 2160$を手計算で辿り直すことができる。
 
 #### 2. ジーゲルの二次形式論からヴェイユの1964年論文へ
 
-<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で見たとおり、リーマンは1859年論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)で$1$次元のテータ反転公式を用いて$\zeta(s)$の関数等式を導いた。では、格子テータ級数でも成り立つこのような変換則を背後で支える対称性は何か。**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の二次形式の解析的理論[`[Sie1935]`](../references/bibliography.md#bib-sie1935)を受け、**アンドレ・ヴェイユ**（André Weil）は1964年の論文[`[Weil1964]`](../references/bibliography.md#bib-weil1964)冒頭で、テータ級数とジーゲルの二次形式研究になぜシンプレクティック群が現れるのかを問うている。
+<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で見たとおり、リーマンは1859年論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)で$1$次元のテータ反転公式を用いて$\zeta(s)$の関数等式を導いた。では、格子テータ級数でも成り立つこのような変換則を背後で支える対称性は何か。**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の二次形式の解析的理論[`[Sie1935]`](../references/bibliography.md#bib-sie1935)を受け、ヴェイユは1964年の論文[`[Weil1964]`](../references/bibliography.md#bib-weil1964)冒頭で、テータ級数とジーゲルの二次形式研究になぜシンプレクティック群が現れるのかを問うている。
 
-同論文でヴェイユは、フーリエ変換と二次式の指数による乗算作用素に注目し、それらの背後にある対称性をシンプレクティック群の中心拡大のユニタリ表現（後のヴェイユ表現）として定式化した。実際、[`[Weil1964]`](../references/bibliography.md#bib-weil1964)ではTheorem 4とTheorem 5の間で、Theorem 4の特別な場合が古典的なポアソン和公式に帰着することが明記されている。第VIII部で扱うテータリフトや後の保型対応のすべてが1964年の時点で完成していたわけではなく、その後の双対対やリフトの理論（[`[How79]`](../references/bibliography.md#bib-how79)、[`[Ral84]`](../references/bibliography.md#bib-ral84)）を経て発展したものであり、本章で用いた多変数シュワルツ空間の$1$座標ずつの証明も現代的な初等的再構成である。
+同論文でヴェイユは、フーリエ変換と二次式の指数による乗算作用素に注目し、それらの背後にある対称性をシンプレクティック群の中心拡大のユニタリ表現（後のヴェイユ表現）として定式化した。
+
+実際、[`[Weil1964]`](../references/bibliography.md#bib-weil1964)ではTheorem 4とTheorem 5の間で、Theorem 4の特別な場合が古典的なポアソン和公式に帰着することが明記されている。第VIII部で扱うテータリフトや後の保型対応のすべてが1964年の時点で完成していたわけではなく、その後の双対対やリフトの理論（[`[How79]`](../references/bibliography.md#bib-how79)、[`[Ral84]`](../references/bibliography.md#bib-ral84)）を経て発展したものであり、本章で用いた多変数シュワルツ空間の$1$座標ずつの証明も現代的な初等的再構成である。
 :::
