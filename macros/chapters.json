@@ -45,7 +45,7 @@
   { "id": "cm-fields-inert-primes", "kind": "chapter", "stem": "cm-fields-and-inert-primes", "status": "ai-reviewed", "title": "素数の分解法則とCM体——「不活性素数」の誕生" },
   { "id": "dedekind-hecke", "kind": "chapter", "stem": "dedekind-zeta-and-hecke-l-functions", "status": "ai-reviewed", "title": "数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数" },
   { "id": "lattice-poisson-theta", "kind": "chapter", "stem": "lattice-poisson-and-theta-series", "status": "ai-reviewed", "title": "格子とポアソン和——テータ級数の反転と$E_8$の240本" },
-  { "id": "modular-forms-theta", "kind": "chapter", "stem": "lattice-theta-and-modular-forms", "status": "writing", "title": "モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る" },
+  { "id": "modular-forms-theta", "kind": "chapter", "stem": "lattice-theta-and-modular-forms", "status": "ai-reviewed", "title": "モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る" },
   { "id": "lattice-theta-poincare", "kind": "chapter", "stem": "lattice-theta-and-poincare-series", "status": "writing", "title": "アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数" },
   { "id": "hermitian-lattices", "kind": "chapter", "stem": "hermitian-lattices-and-definite-unitary", "status": "writing", "title": "CM体上のエルミート格子——二つの双対と類数の有限性" },
   { "id": "algebraic-automorphic-forms", "kind": "chapter", "stem": "definite-unitary-and-algebraic-modular-forms", "status": "writing", "title": "総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積" },
