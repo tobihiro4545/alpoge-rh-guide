@@ -1,5 +1,13 @@
 # 第<!--chnum:smoothed-reduction-->36<!--/chnum-->章 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化
 
+<!--ch:landau-positivity-->[第35章](./ch35-landau-positivity-and-oscillation.md)<!--/ch-->では、**第V部「片側帰着とディリクレ$L$関数」**（<!--ch:landau-positivity..dirichlet-grh-->[第35章](./ch35-landau-positivity-and-oscillation.md)〜[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の出発点として、ランダウの正値性定理（<!--ref:landau-positivity#thm-35-1|第{n}章 §{n}.1 定理 {n}.1-->[第35章 §35.1 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1), (2)）と有理型積分の無極性判定（<!--ref:landau-positivity#cor-35-1|§{n}.2 系 {n}.1-->[§35.2 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->）を確立し、**十分大きなすべての実数$x \ge X_0$**で階段誤差$\psi(x) - x$を片側から抑えられれば無零点性が従うこと（<!--ref:landau-positivity#thm-35-2|§{n}.3 定理 {n}.2-->[§35.3 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->）を示した。しかし不連続な階段関数$\psi(x)$のメリン核$1/s$は垂直線上の減衰が遅く、複素平面上に零点をもたない滑らかな重みで平滑化した残差$G(x)$へ移ったとき、もし片側上界$G(x) \le C x^\theta$が半直線$[X_0, \infty)$全体ではなく、任意に大きい実数スケール$Y$に対する**長い窓区間$[Y, Y^{3/2}]$**の内部だけでしか得られないとしたら、それでも半平面$\{\operatorname{Re}(s) > \theta\}$の無零点性を導けるだろうか。
+
+窓の外で$C x^\theta - G(x)$の非負性が仮定されない以上、<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->を直接使うことはできない。本章では$x$軸上の残差$G(x)$（全実数$x \ge 1$で定義）、窓の規模を決める実数$Y$、および対数座標$u = \log x$の窓左端$U := \log Y$を明確に区別しながら、メリン変換の**高階微分による局所化**でこの壁を突破する。まず<!--ref:smoothed-reduction#sec-36-1|§{n}.1-->[§36.1](#sec-36-1)<!--/ref-->で平滑化残差$G(x)$とメリン変換$F(s)$を定めて$s = 1$の極消去と全実数版帰着（<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->）を証明し、<!--ref:smoothed-reduction#sec-36-2|§{n}.2-->[§36.2](#sec-36-2)<!--/ref-->で高階導関数積分$A_j(s)$が対数窓$[U, \frac{3}{2}U]$の外側を指数的に抑える尾部評価（<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref-->）を導く。最後に<!--ref:smoothed-reduction#sec-36-3|§{n}.3-->[§36.3](#sec-36-3)<!--/ref-->で中心移動とコーシーの評価式を結合して長い窓区間の無零点帰着（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->）を完結させる。
+
+本章で証明するのはあくまで「片側上界が仮定されれば無零点性が従う」という帰着定理であり、実際に片側上界を導く仕事や、次章（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）以降で整えるディリクレ指標を用いた短縮版の帰着（<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）および第VII部の主要不等式（<!--ch:theta-lifts..long-window-comparison-->[第49章](../outline.md#ch-theta-lifts)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）は後の章への予告として区別する。
+
+---
+
 <a id="sec-36-1"></a>
 ## §36.1 平滑化素数冪和と片側上界
 
@@ -7,23 +15,23 @@
 ### アーベルの部分和分・チェビシェフ評価とオイラー定数$\gamma_{\mathrm{E}}$ | <!--ref:arithmetic-abel#thm-1-3|第{n}章 §{n}.3 定理 {n}.3-->[第1章 §1.3 定理 1.3](./ch01-arithmetic-and-abel-summation.md#thm-1-3)<!--/ref-->・<!--ref:prime-map#thm-2-2|第{n}章 §{n}.2 定理 {n}.2-->[第2章 §2.2 定理 2.2](./ch02-chebyshev-and-prime-error.md#thm-2-2)<!--/ref-->・<!--ref:zeta-wall#thm-4-3|第{n}章 §{n}.3 定理 {n}.3-->[第4章 §4.3 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref-->
 部分和分公式、$\psi(t) = O(t)$、および$0 < \gamma_{\mathrm{E}} < 1$。
 
-### パラメータ付き広義積分と$-\zeta'(s)/\zeta(s)$のディリクレ級数 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->・<!--ref:identity-continuation#thm-7-5|§{n}.4 定理 {n}.5-->[§7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->
-広義積分の正則性・高階微分、および$\operatorname{Re}(s) > 1$における$-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n)n^{-s}$の絶対収束。
+### パラメータ付き広義積分と$\zeta(s)$・$-\zeta'(s)/\zeta(s)$の性質 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->・<!--ref:identity-continuation#thm-7-5|§{n}.4 定理 {n}.5-->[§7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->
+広義積分の正則性・高階微分、$\operatorname{Re}(s) > 1$における$-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n)n^{-s}$の絶対収束、および$(s - 1)\zeta(s)$の$\{\operatorname{Re}(s) > 0\}$上への正則延長（$s = 1$での値$1$）。
 
-### 除去可能特異点と留数公式・対数微分の留数 | <!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->・<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref-->・<!--ref:argument-products#lem-9-1|第{n}章 §{n}.1 補題 {n}.1-->[第9章 §9.1 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->
-除去可能特異点の補完、単純極の留数公式、および$-\zeta'(s)/\zeta(s)$の極と留数。
+### 除去可能特異点・留数公式・有理型一致の定理 | <!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->・<!--ref:residues#prop-8-1|命題 {n}.1-->[命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref-->・<!--ref:argument-products#lem-9-1|第{n}章 §{n}.1 補題 {n}.1-->[第9章 §9.1 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->・<!--ref:argument-products#prop-9-1|命題 {n}.1-->[命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->
+除去可能特異点の補完、単純極の留数公式、有理型関数の演算と一致の定理、および$-\zeta'(s)/\zeta(s)$の極と留数。
 
-### $\zeta(s)$の特殊値・零点と素数定理 | <!--ref:continuation#thm-12-2|第{n}章 §{n}.3 定理 {n}.2-->[第12章 §12.3 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref-->・<!--ref:functional-equation#thm-13-1|第{n}章 §{n}.1 定理 {n}.1-->[第13章 §13.1 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref-->・<!--ref:zeros#thm-16-1|第{n}章 §{n}.1 定理 {n}.1-->[第16章 §16.1 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref-->・<!--ref:explicit-formula#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-explicit-formula-and-spectrum.md#lem-23-1)<!--/ref-->・<!--ref:pnt#thm-25-2|第{n}章 §{n}.2 定理 {n}.2-->[第25章 §25.2 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->
-$\zeta(0) = -\frac{1}{2}$、負の偶数$-2k$の単純零点性、$(0, 1)$の$\zeta(\sigma) < 0$、$\zeta'(0)/\zeta(0) = \log(2\pi)$、および誤差項付き素数定理。
+### $\zeta(s)$の全域接続・特殊値・零点と素数定理 | <!--ref:continuation#thm-12-1|第{n}章 §{n}.2 定理 {n}.1-->[第12章 §12.2 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->・<!--ref:continuation#thm-12-2|§{n}.3 定理 {n}.2-->[§12.3 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref-->・<!--ref:functional-equation#thm-13-1|第{n}章 §{n}.1 定理 {n}.1-->[第13章 §13.1 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref-->・<!--ref:zeros#thm-16-1|第{n}章 §{n}.1 定理 {n}.1-->[第16章 §16.1 定理 16.1](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-1)<!--/ref-->・<!--ref:explicit-formula#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-explicit-formula-and-spectrum.md#lem-23-1)<!--/ref-->・<!--ref:pnt#thm-25-2|第{n}章 §{n}.2 定理 {n}.2-->[第25章 §25.2 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->
+$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への一意的解析接続、$\zeta(0) = -\frac{1}{2}$、負の偶数$-2k$の単純零点性、$(0, 1)$の$\zeta(\sigma) < 0$、$\zeta'(0)/\zeta(0) = \log(2\pi)$、および誤差項付き素数定理。
 
 ### 級数と広義積分の項別交換・メリン変換 | <!--ref:improper-schwartz#cor-17-1|第{n}章 §{n}.2 系 {n}.1-->[第17章 §17.2 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->・<!--ref:mellin#def-20-1|第{n}章 §{n}.1 定義 {n}.1-->[第20章 §20.1 定義 20.1](./ch20-mellin-transform-and-smoothing.md#def-20-1)<!--/ref-->
 絶対収束級数と広義リーマン積分の交換、およびメリン変換。
 
-### 片側上界の無極性判定と$s = 1$まわりの展開 | <!--ref:landau-positivity#cor-35-1|§{n}.1 系 {n}.1-->[§35.1 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-2|§{n}.2 定理 {n}.2-->[§35.2 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->
+### 片側上界の無極性判定と$s = 1$まわりの展開 | <!--ref:landau-positivity#cor-35-1|第{n}章 §{n}.2 系 {n}.1-->[第35章 §35.2 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-2|§{n}.3 定理 {n}.2-->[§35.3 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->
 十分大きな$x$での片側上界から有理型積分の無極性を導く判定法、および$-\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1)$（$s \to 1$）。
 :::
 
-<!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
+<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
 
 $$
 S_1(x) := \sum_{n = 1}^{\infty} \Lambda(n)\left(\frac{x}{n} - 1\right)_+
@@ -115,7 +123,7 @@ $$
 >
 >    とくに$\theta > 0$のとき、$\{\operatorname{Re}(s) > \theta\}$における$F(s)$の極は$\operatorname{Re}(\rho) > \theta$を満たす非自明零点$\rho \in Z_\xi$のみである。
 
-**証明.** **(1)** 任意の$[1, X]$上では$n > X$の項が$0$ゆえ$S_1(x)$は有限和であり、$G$は$[1, \infty)$上連続である。すべての$n \ge 2$で$0 \le \Lambda(n) \le \log n < n$ゆえ、$x \ge 1$で
+**証明.** **(1) 連続性と初等的上界.** 任意の$[1, X]$上では$n > X$の項が$0$ゆえ$S_1(x)$は有限和であり、$G$は$[1, \infty)$上連続である。すべての$n \ge 2$で$0 \le \Lambda(n) \le \log n < n$ゆえ、$x \ge 1$で
 
 $$
 \begin{aligned}
@@ -127,7 +135,9 @@ $$
 
 が成り立つ。$x \ge 1$で$0 \le x\log x < x^2$、また$0 < \gamma_{\mathrm{E}} < 1$（<!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref--> (2)）より$0 < (1 + \gamma_{\mathrm{E}})x < 2x^2$ゆえ、$\lvert G(x)\rvert \le 4x^2$すなわち$\lvert g(u)\rvert \le 4e^{2u}$を得る。
 
-**(2)** $\sigma := \operatorname{Re}(s) > 1$をとる。各$n \ge 2$で$(x/n - 1)_+$は$x \le n$で$0$ゆえ、
+**(2) メリン変換と高階導関数表示.** 続いて$\{\operatorname{Re}(s) > 1\}$における積分表示と微分を3段階で確認する。
+
+**各項のメリン積分と項別交換.** $\sigma := \operatorname{Re}(s) > 1$をとる。各$n \ge 2$で$(x/n - 1)_+$は$x \le n$で$0$ゆえ、
 
 $$
 \begin{aligned}
@@ -146,7 +156,7 @@ $$
 
 を得る。
 
-主項側は部分積分により
+**主項の積分と対数座標変換.** 主項側は部分積分により
 
 $$
 \begin{aligned}
@@ -159,7 +169,7 @@ $$
 
 となるから、足し合わせて置換$x = e^u$（$dx/x = du$）を行えば$F(s) = \int_1^\infty G(x)x^{-s - 1}\,dx = \int_0^\infty g(u)e^{-su}\,du$を得る。
 
-さらにチェビシェフ評価$\psi(t) = O(t)$と$S_1(x) = x\int_1^x \psi(t)t^{-2}\,dt$から$S_1(x) = O(x\log x + x)$、ゆえに$\lvert g(u)\rvert \le C_0(1 + u)e^u$（$u \ge 0$）が成り立つ。$\{\operatorname{Re}(s) > 1\}$内の任意の非空コンパクト集合$K$に対し$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 1$とおくと、すべての$s \in K$（とくに$\operatorname{Re}(s) \ge \sigma_0 > 1$）と$j \in \mathbb{Z}_{\ge 0}$で
+**チェビシェフ評価と積分記号下の高階微分.** さらにチェビシェフ評価$\psi(t) = O(t)$と$S_1(x) = x\int_1^x \psi(t)t^{-2}\,dt$から$S_1(x) = O(x\log x + x)$、ゆえに$\lvert g(u)\rvert \le C_0(1 + u)e^u$（$u \ge 0$）が成り立つ。$\{\operatorname{Re}(s) > 1\}$内の任意の非空コンパクト集合$K$に対し$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 1$とおくと、すべての$s \in K$（とくに$\operatorname{Re}(s) \ge \sigma_0 > 1$）と$j \in \mathbb{Z}_{\ge 0}$で
 
 $$
 \left\lvert g(u)\frac{u^j e^{-su}}{j!}\right\rvert
@@ -168,30 +178,34 @@ $$
 
 が$[0, \infty)$上で可積分である。よって<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->より、任意の$j \in \mathbb{Z}_{\ge 0}$と$\operatorname{Re}(s) > 1$で積分記号下微分により$A_j(s)$の表示が絶対収束積分として成り立つ。
 
-**(3)** <!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->の証明で導いた$s = 1$まわりの展開
+**(3) $s = 1$の極相殺と全平面の極・留数構造.** ここで$s = 1$の特異点が消える根拠と他の全極の性質を順に確定する。
+
+**有理型性と$s = 1$まわりのローラン主要部.** <!--ref:continuation#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->より$\zeta(s)$は$\mathbb{C} \setminus \{1\}$上正則・$s = 1$に単純極をもつ有理型関数ゆえ、<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref--> (1)から$F(s)$も$\mathbb{C}$上の有理型関数である。まず<!--ref:identity-continuation#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (3)より、$I(s) := \int_1^\infty \{x\}x^{-s - 1}\,dx$は$\{\operatorname{Re}(s) > 0\}$上正則であり、$h(s) := (s - 1)\zeta(s) = s - s(s - 1)I(s)$は$\{\operatorname{Re}(s) > 0\}$上正則かつ$h(1) = 1 \ne 0$を満たす。積の微分と<!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref--> (2)の$\gamma_{\mathrm{E}} = 1 - I(1)$から$h'(1) = 1 - I(1) = \gamma_{\mathrm{E}}$であるため、$h(s) \ne 0$かつ$s \ne 0$なる$s = 1$の穿孔近傍で$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \frac{h'(s)}{h(s)} = \frac{1}{s - 1} - \gamma_{\mathrm{E}} + O(s - 1)$が成り立つ。これに$\frac{1}{s} = 1 - (s - 1) + O\bigl((s - 1)^2\bigr)$を掛ければ、<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->で用いた展開
 
 $$
 -\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1) \qquad (s \to 1)
 $$
 
-を$s - 1$で割ると、$s = 1$の穿孔近傍で
+が再現され、両辺を$s - 1$で割ることで$s = 1$の穿孔近傍における2位の極の主要部
 
 $$
 -\frac{\zeta'(s)}{\zeta(s)\,s(s - 1)}
 = \frac{1}{(s - 1)^2} - \frac{1 + \gamma_{\mathrm{E}}}{s - 1} + O(1) \qquad (s \to 1)
 $$
 
-となり主要部が確定する。<!--ref:smoothed-reduction#def-36-1|定義 {n}.1-->[定義 36.1](#def-36-1)<!--/ref-->の第2・第3項により**主部の2次と1次の項がそれぞれ消える**<!--mn:mn-36-2-->ため、$F(s) = O(1)$（$s \to 1$）となり、<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)より$s = 1$は除去可能特異点となる。
+が確定する。
+
+**2次・1次主要部の相殺と除去可能性.** <!--ref:smoothed-reduction#def-36-1|定義 {n}.1-->[定義 36.1](#def-36-1)<!--/ref-->の第2・第3項により**主部の2次と1次の項がそれぞれ消える**<!--mn:mn-36-2-->ため、$F(s) = O(1)$（$s \to 1$）となり、<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)より$s = 1$は除去可能特異点となる。
 
 ::: margin mn-36-2 | 主部の相殺の仕組み | 主部の2次と1次の項がそれぞれ消える
 核に$1/(s - 1)$があるために$-\zeta'(s)/(s\zeta(s))$の単純極が$s = 1$で2位の極になり、主要部に$(s - 1)^{-2}$の項と$(s - 1)^{-1}$の項が現れます。主部の2次の項を消す$-1/(s - 1)^2$が$G(x)$の$-x\log x$に対応し、1次の項を消す$+\frac{1 + \gamma_{\mathrm{E}}}{s - 1}$が$+(1 + \gamma_{\mathrm{E}})x$に対応しています。
 :::
 
-他の極候補を点検する。正の実軸$\sigma \in (0, \infty) \setminus \{1\}$では$\zeta(\sigma) \ne 0$かつ正則で$s(s - 1) \ne 0$ゆえ極はない。原点$s = 0$では$\zeta(0) = -\frac{1}{2} \ne 0$（<!--ref:continuation#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref--> (1)）と$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi) > 0$（<!--ref:explicit-formula#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-explicit-formula-and-spectrum.md#lem-23-1)<!--/ref--> (1)）より単純極で、<!--ref:residues#prop-8-1|第{n}章 命題 {n}.1-->[第8章 命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref--> (2)から$\operatorname{Res}_{s = 0} F(s) = \frac{\zeta'(0)}{\zeta(0)} = \log(2\pi) > 0$である。
+**正の実軸の無極性と他の全単純極の留数.** 他の極候補を点検する。正の実軸$\sigma \in (0, \infty) \setminus \{1\}$では$\zeta(\sigma) \ne 0$かつ正則で$s(s - 1) \ne 0$ゆえ極はない。原点$s = 0$では$\zeta(0) = -\frac{1}{2} \ne 0$（<!--ref:continuation#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-2)<!--/ref--> (1)）と$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi) > 0$（<!--ref:explicit-formula#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-explicit-formula-and-spectrum.md#lem-23-1)<!--/ref--> (1)）より単純極で、<!--ref:residues#prop-8-1|第{n}章 命題 {n}.1-->[第8章 命題 8.1](./ch08-laurent-series-and-residues.md#prop-8-1)<!--/ref--> (2)から$\operatorname{Res}_{s = 0} F(s) = \frac{\zeta'(0)}{\zeta(0)} = \log(2\pi) > 0$である。
 
 負の偶数$s = -2k$（$k \in \mathbb{N}$）は<!--ref:functional-equation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref--> (2)より$\zeta$の単純零点ゆえ$F$の単純極で、留数は$\frac{-1}{(-2k)(-2k - 1)} = -\frac{1}{2k(2k + 1)} \ne 0$となる。各非自明零点$\rho \in Z_\xi$（$\rho \notin \{0, 1\}$）も同様に単純極で、留数は$-\frac{m_\rho}{\rho(\rho - 1)} = \frac{m_\rho}{\rho(1 - \rho)} \ne 0$である。それ以外の点では$F$は正則である。$\blacksquare$
 
-<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref-->と<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)を合わせると、十分大きなすべての$x$における$G(x)$の片側上界から無零点性が直ちに従う。
+<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref-->と<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)を合わせると、十分大きなすべての$x$における$G(x)$の片側上界から無零点性が直ちに従う。
 
 <a id="prop-36-1"></a>
 > **命題 36.1（十分大きなすべての$x$における$G(x)$の片側上界からの無零点帰着）**
@@ -203,11 +217,11 @@ $$
 >
 > が成り立つならば、$\zeta(s)$は開半平面$\{\operatorname{Re}(s) > \theta\}$に零点をもたない（$\Theta \le \theta$）。とくに$\theta = \frac{1}{2}$で成り立つか、または任意の$\theta \in (\frac{1}{2}, 1)$ごとに（定数$C = C_\theta > 0$および$X_0 = X_{0,\theta} \ge 1$は$\theta$に応じて変わってよい）成り立てば、リーマン予想（$\Theta = \frac{1}{2}$）が従う。
 
-**証明.** <!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)〜(3)より、実数値関数$G \in \mathrm{PC}_{\mathrm{loc}}([1, \infty))$のメリン型積分$F(s)$は$\{\operatorname{Re}(s) > 1\}$で絶対収束し、$\{\operatorname{Re}(s) > \theta\}$上の有理型関数へ解析接続され、実軸$(0, \infty)$とくに$(\theta, \infty)$上に極をもたない。よって<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)により$F(s)$は$\{\operatorname{Re}(s) > \theta\}$に極をもたず、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)と合わせて$\{\operatorname{Re}(s) > \theta\}$に$\zeta(s)$の零点は存在しない。$\blacksquare$
+**証明.** <!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)〜(3)より、実数値関数$G \in \mathrm{PC}_{\mathrm{loc}}([1, \infty))$のメリン型積分$F(s)$は$\{\operatorname{Re}(s) > 1\}$で絶対収束し、$\{\operatorname{Re}(s) > \theta\}$上の有理型関数へ解析接続され、実軸$(0, \infty)$とくに$(\theta, \infty)$上に極をもたない。よって<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)により$F(s)$は$\{\operatorname{Re}(s) > \theta\}$に極をもたず、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)と合わせて$\{\operatorname{Re}(s) > \theta\}$に$\zeta(s)$の零点は存在しない。$\blacksquare$
 
-ここで2026年の証明に関する2系統の違いを区別する。ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1で扱われる原版の枠組みでは、無零点性を導く入力として全区間$[X_0, \infty)$での評価までは要求せず、任意に大きい$Y$に対する**長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$**での片側上界を示せば十分であるという帰着をとる。この帰着の仮定では窓の外における$C x^\theta - G(x)$の非負性を仮定しないため、<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->を直接使うことはできず、次節以降の高階微分法が必要になる。
+なお、<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->および<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->で予告した「コンパクト台の滑らかな重み$w \in C_c^\infty((0, \infty))$全体にわたる両側誤差評価$O_{w, \varepsilon}(x^{1/2 + \varepsilon})$とリーマン予想の同値性」ならびに「固定した非負重み$w$での片側帰着における条件$\widetilde{w}(\rho) \ne 0$の役割と一般の台へのスケール変換」は、<!--ex:smoothed-reduction#exr-36-1|問題 {n}.1-->[問題 36.1](../exercises/ex36.md#exr-36-1)<!--/ex--> (2)で回収して証明する。
 
-これに対し、**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->で扱う）は十分大きなすべての$x$で片側上界を用いるものの、対象は$G(x)$と異なる残差$R_q(x)$であり、レベル$q = 18480 q'$の指標和に対する実二次指標・零点密度・実極の処理を伴う別の議論をとる。<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->は正値性を使う原理の類似を示す基本形にすぎず、これだけで短縮版GRHの証明が閉じるわけではない。
+ここで2026年の証明に関する2系統の違いを区別しておく。ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1で扱われる原版の枠組みでは、全区間$[X_0, \infty)$での評価までは要求せず、任意に大きい$Y$に対する**長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$**での片側上界から無零点性を導く。窓外での非負性を仮定しないため<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->は直接使えず、次節以降の高階微分法が必要になる。他方、**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->）は十分大きなすべての実数$x$で片側上界を用いるものの、対象は$G(x)$と異なる実重み残差$R_q(x)$であり、レベル$q = 18480 q'$の指標和に対する実二次指標・零点密度・実極の処理を伴う別の議論をとる（詳細は<!--ref:smoothed-reduction#col-36-01|章末余白コラム-->[章末余白コラム](#col-36-01)<!--/ref-->および<!--ch:long-window-comparison-->[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->で扱う）。<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->は正値性を用いる原理の基本形にすぎず、これだけで短縮版GRHの証明が閉じるわけではない。
 
 ---
 
@@ -222,10 +236,10 @@ $a > 0,\ j \in \mathbb{Z}_{\ge 0}$に対する置換$t = au$による積分値$\
 $g(u) = G(e^u)$に対する$\lvert g(u)\rvert \le 4e^{2u}$、および$A_j(s) = \int_0^\infty g(u)\frac{u^j e^{-su}}{j!}\,du$（$\operatorname{Re}(s) > 1$）。
 :::
 
-「ある発散点列$x_k \to \infty$上で$G(x_k) \le C x_k^\theta$」という条件と、「任意に大きい$Y$に対する長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$で$G(x) \le C x^\theta$」という条件を厳密に区別しよう。単一波モデルで見れば分かるように、$\operatorname{Re}(\rho) > \theta$で大きく振動していても、波が負の谷を向く点列$x_k$だけを選べば点列上の上界は満たされてしまう。したがって窓区間全体の上界は**ある発散点列上での上界とはまったく別物である**<!--mn:mn-36-3-->。
+「ある発散点列$x_k \to \infty$上で$G(x_k) \le C x_k^\theta$」という条件と、「任意に大きい実数スケール$Y$に対する長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$で$G(x) \le C x^\theta$」という条件を厳密に区別しよう。単一波モデルで見れば分かるように、$\operatorname{Re}(\rho) > \theta$で大きく振動していても、波が負の谷を向く点列$x_k$だけを選べば点列上の上界は満たされてしまう。したがって窓区間全体の上界は**ある発散点列上での上界とはまったく別物である**<!--mn:mn-36-3-->。
 
 ::: margin mn-36-3 | 窓区間と離散点列の差 | ある発散点列上での上界とはまったく別物である
-対数座標$u = \log x$で見ると、閉区間$[Y, Y^{3/2}]$は$[U, \frac{3}{2}U]$（$U = \log Y$）に対応し、長さ$\frac{1}{2}U$は$Y \to \infty$とともに無限大へ広がります。これに対し定数比窓$[Y, 2Y]$は対数幅$\log 2$が一定のままなので、今回の高階微分の証明はそのままでは通りません。
+全実数$x \ge 1$上の関数$G(x)$に対する$x$軸の窓区間$[Y, Y^{3/2}]$を対数座標$u = \log x$で見ると、左端$U := \log Y$の対数窓$[U, \frac{3}{2}U]$に対応し、長さ$\frac{1}{2}U$は$Y \to \infty$とともに無限大へ広がります。これに対し定数比窓$[Y, 2Y]$は対数幅$\log 2$が一定のままなので、今回の高階微分の証明はそのままでは通りません。
 :::
 
 直観を確かめるため、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)に現れた単純零点$\rho$での$F(s)$の単純極の留数$\frac{1}{\rho(1 - \rho)}$に着目した単一共役対モデルを見よう。$\rho = \beta + i\tau$と共役$\overline{\rho}$の1対だけを取り出して寄与を$x^{1/2}$で割り、対数座標$u = \log x$で表すと（$\beta \ge \frac{1}{2}$、臨界線上$\beta = \frac{1}{2}$も比較用に許す；$\tau > 0$は教材用の仮値であり、実際の零点の存在を主張しない）
@@ -242,7 +256,7 @@ $$
 
 <a id="fig-36-01"></a>
 ::: figure fig-36-01 対話型図解 36.1：仮想の零点と片側上界
-スライダーやプリセットで仮想零点の実部$\beta \in [0.50, 0.90]$（比較用の$\beta = 0.50$を含む）、教材用仮値の虚部$\tau \in [1.0, 6.0]$、対数窓左端$U \in [6, 40]$を操作する。左図では$u \in [0, 60]$上の振幅包絡線$\log_{10} A(u)$と窓帯$[U, 3U/2]$を示し、右図では線形表示域$[-1.25, 1.5]$上で基準化波$\cos(\tau u - \phi)$と閾値$1/A(u)$（$1.5$を超える区間は上端外の帯で明示）を比べ、窓内の最後の位相の山$u^*$を読み取る（1対モデルの実験であり、$G(x)$本体の主張や<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->の証明の代替ではない）。
+既定の$\beta = 0.75$と「臨界線上（$\beta = 0.50$）」を切り替え、$\beta > \frac{1}{2}$では窓左端$U$を広げるほど振幅$A(u)$が増えて閾値$1/A(u)$が下がり、窓内の位相の山$u^*$で基準化波$\cos(\tau u - \phi)$が閾値を超えやすくなる様子を確かめよう。「山なし窓」や「山で 1 以下」のプリセットでも見られる通り、単一の窓や単一対だけでは超過や無零点性を結論できないため、厳密な証明は続く<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref-->と<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->の高階微分法で行う。
 :::
 
 高階微分$A_j(s) = \int_0^\infty g(u)\frac{u^j e^{-su}}{j!}\,du$（$\operatorname{Re}(s) = \sigma > 2$）はどのように長い窓$[U, \frac{3}{2}U]$を切り出すのか。粗い上界$\lvert g(u)\rvert \le 4e^{2u}$（<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)）を当てた優関数の被積分因子$u \mapsto \frac{u^j e^{-(\sigma - 2)u}}{j!}$は$u_* = \frac{j}{\sigma - 2}$で最大となる。そこで階数$j$を$\frac{5}{4}(\sigma - 2)U$に最も近い整数にとれば、この粗い優関数に対するピーク$u_* \approx \frac{5}{4}U$が窓の中央に据わり、全区間$[0, \infty)$の積分値$(\sigma - 2)^{-(j + 1)}$に対する窓外積分の比が$j$に関して指数的に小さく抑えられる。
@@ -349,11 +363,11 @@ $$
 
 が成り立つ。
 
-**ステップ2（実中心$\sigma > 2$の固定と窓$Y$からの階数$j$の選択）.** <!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)の絶対定数$c > 0$に対し$e^c(\sigma - 2) > \sigma - \theta$、すなわち$\sigma > 2 + \frac{2 - \theta}{e^c - 1}$を満たす実数$\sigma > 2$を1つ選んで**以後固定**する。
+**ステップ2（実中心$\sigma > 2$の固定と窓$Y$からの階数$j$の選択）.** まず実中心と窓スケールを決め、上の右辺を窓内外に分けて評価する。
 
-次に仮定より、$\sigma$に応じて$Y \ge \exp\!\bigl(\frac{12}{\sigma - 2}\bigr)$を満たす窓区間$[Y, Y^{3/2}]$（$U := \log Y$）を任意にとり、その窓から決まる<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)の整数$j$（$\frac{5}{4}(\sigma - 2)U$に最も近い整数）を選ぶ。ステップ1の右辺を窓内$[U, \frac{3}{2}U]$と窓外$E_U = [0, U) \cup (\frac{3}{2}U, \infty)$に分けて評価しよう。
+**実中心の固定と階数の選択.** <!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)の絶対定数$c > 0$に対し$e^c(\sigma - 2) > \sigma - \theta$、すなわち$\sigma > 2 + \frac{2 - \theta}{e^c - 1}$を満たす実数$\sigma > 2$を1つ選んで**以後固定**する。次に仮定より、$\sigma$に応じて$Y \ge \exp\!\bigl(\frac{12}{\sigma - 2}\bigr)$を満たす窓区間$[Y, Y^{3/2}]$（$U := \log Y$）を任意にとり、その窓から決まる<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)の整数$j$（$\frac{5}{4}(\sigma - 2)U$に最も近い整数）を選ぶ。
 
-窓内$u \in [U, \frac{3}{2}U]$（$x = e^u \in [Y, Y^{3/2}]$）では、仮定より$0 \le g_+(u) \le C e^{\theta u}$であるため、$\sigma - \theta > 2 - \theta > 1$と<!--ref:gamma-function#lem-11-1|第{n}章 補題 {n}.1-->[第11章 補題 11.1](./ch11-gamma-function-and-reflection.md#lem-11-1)<!--/ref-->から
+**窓内$[U, \frac{3}{2}U]$の評価.** 窓内$u \in [U, \frac{3}{2}U]$（$x = e^u \in [Y, Y^{3/2}]$）では、仮定より$0 \le g_+(u) \le C e^{\theta u}$であるため、$\sigma - \theta > 2 - \theta > 1$と<!--ref:gamma-function#lem-11-1|第{n}章 補題 {n}.1-->[第11章 補題 11.1](./ch11-gamma-function-and-reflection.md#lem-11-1)<!--/ref-->から
 
 $$
 \begin{aligned}
@@ -363,7 +377,9 @@ $$
 \end{aligned}
 $$
 
-を得る。一方、窓外$E_U$は小さい$u$の区間$[0, U)$（$1 \le x < Y$）と大きい$u$の区間$(\frac{3}{2}U, \infty)$の双方を含むが、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)よりすべての$u \ge 0$で$0 \le g_+(u) \le \lvert g(u)\rvert \le 4e^{2u}$が成り立つ。よって<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)と$e^c(\sigma - 2) > \sigma - \theta$から
+を得る。
+
+**窓外$E_U$の評価と統合.** 一方、窓外$E_U = [0, U) \cup (\frac{3}{2}U, \infty)$は小さい$u$の区間$[0, U)$（$1 \le x < Y$）と大きい$u$の区間$(\frac{3}{2}U, \infty)$の双方を含むが、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)よりすべての$u \ge 0$で$0 \le g_+(u) \le \lvert g(u)\rvert \le 4e^{2u}$が成り立つ。よって<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref--> (2)と$e^c(\sigma - 2) > \sigma - \theta$から
 
 $$
 \begin{aligned}
@@ -380,9 +396,11 @@ $$
 \lvert A_j(\sigma + it)\rvert + A_j(\sigma) \le C_1(\sigma - \theta)^{-j} \qquad (\forall t \in \mathbb{R})
 $$
 
-が成り立つ。しかも仮定の$Y$は任意に大きくとれるため、この評価を保ったまま$j \to \infty$と発散させられる。
+が成り立つ。しかも仮定の$Y$は任意に大きくとれるため、窓外の粗い上界$4e^{2u}$も窓内と同じ底$(\sigma - \theta)^{-j}$に抑え込まれたまま$j \to \infty$と発散させられる。
 
-**ステップ3（背理法と垂直線上の中心移動による一意最近極の構成）.** 背理法により、$\operatorname{Re}(\rho_1) > \theta$を満たす零点$\rho_1 = \beta_1 + i\gamma_1 \in Z_\xi \subset P_F$（$\gamma_1 \ne 0$）が存在すると仮定する。実中心$\sigma > 2$から極集合$P_F$までの距離$\operatorname{dist}(\sigma, P_F) := \inf_{z \in P_F}\lvert\sigma - z\rvert \ge \sigma - 1 > 1$を用い、本証明全体を通じて
+**ステップ3（背理法と垂直線上の中心移動による一意最近極の構成）.** 続いて複素平面で矛盾を起こすための中心点を4段階で用意する。
+
+**背理法の仮定と基準半径$R$.** 背理法により、$\operatorname{Re}(\rho_1) > \theta$を満たす零点$\rho_1 = \beta_1 + i\gamma_1 \in Z_\xi \subset P_F$（$\gamma_1 \ne 0$）が存在すると仮定する。実中心$\sigma > 2$から極集合$P_F$までの距離$\operatorname{dist}(\sigma, P_F) := \inf_{z \in P_F}\lvert\sigma - z\rvert \ge \sigma - 1 > 1$を用い、本証明全体を通じて
 
 $$
 R := \min\bigl(\sigma - \theta,\, \operatorname{dist}(\sigma, P_F)\bigr) > 0
@@ -390,7 +408,7 @@ $$
 
 とおく。
 
-ステップ4では実中心$\sigma$の無極円板$D(\sigma, R)$と移動中心$s_0$の円板の双方で共通の半径$r \in (d, R)$を使うため、$\operatorname{dist}(s_1, P_F) < R$を満たす点$s_1 = \sigma + it_1$（$t_1 \ne 0$）を選ぶ必要がある。単に$s_1 = \sigma + i\gamma_1$とおくだけでは$\operatorname{dist}(\sigma, P_F) < \sigma - \beta_1$のときに$\operatorname{dist}(s_1, P_F) < R$が保証されないため、$\operatorname{dist}(\sigma, P_F)$と$\sigma - \theta$の大小（等号の場合を含む）で2つに区分して近い極を選ぶ：
+**距離$R$未満の初期中心$s_1$の選択.** ステップ4では実中心$\sigma$の無極円板$D(\sigma, R)$と移動中心$s_0$の円板の双方で共通の半径$r \in (d, R)$を使うため、$\operatorname{dist}(s_1, P_F) < R$を満たす点$s_1 = \sigma + it_1$（$t_1 \ne 0$）を選ぶ必要がある。単に$s_1 = \sigma + i\gamma_1$とおくだけでは$\operatorname{dist}(\sigma, P_F) < \sigma - \beta_1$のときに$\operatorname{dist}(s_1, P_F) < R$が保証されないため、$\operatorname{dist}(\sigma, P_F)$と$\sigma - \theta$の大小（等号の場合を含む）で2つに区分して近い極を選ぶ：
 
 - **$\operatorname{dist}(\sigma, P_F) \ge \sigma - \theta$（よって$R = \sigma - \theta$）の場合**
   $t_1 := \gamma_1 \ne 0,\ s_1 := \sigma + it_1$とおけば$\operatorname{dist}(s_1, P_F) \le \lvert s_1 - \rho_1\rvert = \sigma - \beta_1 < \sigma - \theta = R$である。
@@ -407,11 +425,11 @@ $$
 
   より$\operatorname{dist}(s_1, P_F) < R$が満たされる。
 
-以下、空集合の下限は$+\infty$（$\min(a, +\infty) := a$）と規約する。$P_F$の元はすべて実部$1$以下、$\operatorname{Re}(s_1) = \sigma > 2$ゆえ任意の$z \in P_F$で$\lvert s_1 - z\rvert \ge \sigma - 1 > 1$であり、$\operatorname{dist}(s_1, P_F) < R$と$P_F$の局所有限性から$d_1 := \operatorname{dist}(s_1, P_F) \in (1, R)$が達成され、$S_{\min} := \{z \in P_F : \lvert s_1 - z\rvert = d_1\}$は非空な有限集合となる。
+**最近極集合$S_{\min}$における虚部の相異性.** 以下、空集合の下限は$+\infty$（$\min(a, +\infty) := a$）と規約する。$P_F$の元はすべて実部$1$以下、$\operatorname{Re}(s_1) = \sigma > 2$ゆえ任意の$z \in P_F$で$\lvert s_1 - z\rvert \ge \sigma - 1 > 1$であり、$\operatorname{dist}(s_1, P_F) < R$と$P_F$の局所有限性から$d_1 := \operatorname{dist}(s_1, P_F) \in (1, R)$が達成され、$S_{\min} := \{z \in P_F : \lvert s_1 - z\rvert = d_1\}$は非空な有限集合となる。
 
 注意として、$P_F$全体では虚部が相異なるとは言えない（例えば負の偶数$-2k$はすべて虚部$0$である）。しかし**$s_1$から等距離$d_1$にある$S_{\min}$の元だけに限れば**、$z' = \beta' + i\gamma',\ z'' = \beta'' + i\gamma'' \in S_{\min}$で$\gamma' = \gamma''$ならば$(\sigma - \beta')^2 = (\sigma - \beta'')^2$かつ$\beta', \beta'' \le 1 < \sigma$より$\beta' = \beta''$となるため、$S_{\min}$の相異なる元の虚部はすべて相異なる。
 
-そこで$S_{\min}$の中で虚部が最大のただ1つの極を$z_* = \beta_* + i\gamma_*$とし、$d_2 := \inf_{z \in P_F \setminus S_{\min}}\lvert s_1 - z\rvert$とおく（空なら$+\infty$、非空なら局所有限性から最小値が達成され$d_2 > d_1$）。$\delta := \frac{1}{3}\min(R - d_1,\, d_2 - d_1) > 0$を選び、中心を垂直線に沿って上へずらした点$s_0 := s_1 + i\delta = \sigma + it_0$（$t_0 := t_1 + \delta$）をとる。この移動によって最近距離$d := \lvert s_0 - z_*\rvert$が$d_1$より縮むとは限らないが、$d < R$を保ったまま$z_*$が唯一の最近極になる：
+**上方への微調整$s_0 = s_1 + i\delta$と最近極の一意化.** そこで$S_{\min}$の中で虚部が最大のただ1つの極を$z_* = \beta_* + i\gamma_*$とし、$d_2 := \inf_{z \in P_F \setminus S_{\min}}\lvert s_1 - z\rvert$とおく（空なら$+\infty$、非空なら局所有限性から最小値が達成され$d_2 > d_1$）。$\delta := \frac{1}{3}\min(R - d_1,\, d_2 - d_1) > 0$を選び、中心を垂直線に沿って上へずらした点$s_0 := s_1 + i\delta = \sigma + it_0$（$t_0 := t_1 + \delta$）をとる。この移動によって最近距離$d := \lvert s_0 - z_*\rvert$が$d_1$より縮むとは限らないが、$d < R$を保ったまま$z_*$が唯一の最近極になる：
 
 1. $0 < \sigma - 1 \le d := \lvert s_0 - z_*\rvert \le d_1 + \delta < R \le \sigma - \theta$。
 2. 任意の$z = \beta + i\gamma \in S_{\min} \setminus \{z_*\}$では$\delta > 0,\ \gamma < \gamma_*$ゆえ$\lvert s_0 - z\rvert^2 - \lvert s_0 - z_*\rvert^2 = 2\delta(\gamma_* - \gamma) > 0$、すなわち$\lvert s_0 - z\rvert > d$。
@@ -423,9 +441,9 @@ $$
 もし$s_1$から等距離に複数の極があると、主部を1つ差し引いても同じ円周上に別の極が残ってしまいます。$s_1$から等距離にある極どうしは虚部がすべて異なるため、中心を垂直線$\operatorname{Re}(s) = \sigma$上で上へ$\delta > 0$だけ動かすと、最近距離が$d_1$より縮むとは限りませんが$R$未満を保ったまま、虚部最大の極$z_*$だけが唯一の最近極になります。
 :::
 
-**ステップ4（コーシーの評価式による矛盾）.** 半径$r$を$d < r < \min(R, d')$（とくに$d < r < R \le \sigma - \theta$）と固定する。
+**ステップ4（コーシーの評価式による矛盾）.** 半径$r$を$d < r < \min(R, d')$（とくに$d < r < R \le \sigma - \theta$）と固定し、2つの円板上でコーシーの評価式を比べる。
 
-実中心$\sigma$の周りでは$D(\sigma, R)$内に$F$の極がないため、$F$は$\overline{D(\sigma, r)}$上で正則である。コーシーの評価式（<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)）より$M_1 := \max_{\lvert w - \sigma\rvert = r}\lvert F(w)\rvert < \infty$に対し$\lvert A_j(\sigma)\rvert \le M_1 r^{-j}$となる。ステップ2の結果（$t = t_0$）と$(\sigma - \theta)^{-j} < r^{-j}$より
+**実中心$\sigma$でのコーシー評価.** 実中心$\sigma$の周りでは$D(\sigma, R)$内に$F$の極がないため、$F$は$\overline{D(\sigma, r)}$上で正則である。コーシーの評価式（<!--ref:cauchy-integral#thm-6-5|第{n}章 定理 {n}.5-->[第6章 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (3)）より$M_1 := \max_{\lvert w - \sigma\rvert = r}\lvert F(w)\rvert < \infty$に対し$\lvert A_j(\sigma)\rvert \le M_1 r^{-j}$となる。ステップ2の結果（$t = t_0$）と$(\sigma - \theta)^{-j} < r^{-j}$より
 
 $$
 \begin{aligned}
@@ -438,9 +456,9 @@ $$
 
 を得る。
 
-移動中心$s_0$の周りでは、$D(s_0, \min(R, d'))$内の$F$の極は単純極$z_*$のみであり、$\kappa_* := \operatorname{Res}_{s = z_*} F(s) \ne 0$（<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)）をとれば$H_*(s) := F(s) - \frac{\kappa_*}{s - z_*}$は$z_*$の穿孔近傍で有界なので<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)より$\overline{D(s_0, r)}$上で正則に延びる。再びコーシーの評価式より$M_2 := \max_{\lvert w - s_0\rvert = r}\lvert H_*(w)\rvert < \infty$に対し$\bigl\lvert \frac{(-1)^j H_*^{(j)}(s_0)}{j!}\bigr\rvert \le M_2 r^{-j}$が成り立つ。
+**移動中心$s_0$での主部分離とコーシー評価.** 移動中心$s_0$の周りでは、$D(s_0, \min(R, d'))$内の$F$の極は単純極$z_*$のみであり、$\kappa_* := \operatorname{Res}_{s = z_*} F(s) \ne 0$（<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)）をとれば$H_*(s) := F(s) - \frac{\kappa_*}{s - z_*}$は$z_*$の穿孔近傍で有界なので<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)より$\overline{D(s_0, r)}$上で正則に延びる。再びコーシーの評価式より$M_2 := \max_{\lvert w - s_0\rvert = r}\lvert H_*(w)\rvert < \infty$に対し$\bigl\lvert \frac{(-1)^j H_*^{(j)}(s_0)}{j!}\bigr\rvert \le M_2 r^{-j}$が成り立つ。
 
-一方$\frac{(-1)^j}{j!}\frac{d^j}{ds^j}\bigl(\frac{\kappa_*}{s - z_*}\bigr)\big|_{s = s_0} = \frac{\kappa_*}{(s_0 - z_*)^{j + 1}}$かつ$\lvert s_0 - z_*\rvert = d$であるため、
+**主部下界との比較と$j \to \infty$による発散.** 一方$\frac{(-1)^j}{j!}\frac{d^j}{ds^j}\bigl(\frac{\kappa_*}{s - z_*}\bigr)\big|_{s = s_0} = \frac{\kappa_*}{(s_0 - z_*)^{j + 1}}$かつ$\lvert s_0 - z_*\rvert = d$であるため、
 
 $$
 \begin{aligned}
@@ -461,12 +479,12 @@ $$
 
 リーマン予想の成立下（$\Theta = \frac{1}{2} = \theta$）でこの背理法がどこで止まるかを確認すると、すべての非自明零点が$\operatorname{Re}(\rho) = \frac{1}{2}$上にあり$\operatorname{Im}(\rho) \ne 0$かつ$(0, \infty)$に極がないため$R = \sigma - \frac{1}{2}$となる。すると垂直線$\operatorname{Re}(s) = \sigma$上のどの点$s_1$からも極までの距離は$\sigma - \frac{1}{2} = R$以上になり、ステップ3の$d < R$を満たす中心が作れない仕組みになっている。
 
-::: tip ここを覚えておこう（後の章への伏線）：2つの帰着定理の先の活躍
-本章で築いた帰着の枠組みは、第IV部後半と第V部へ次のように接続されます。
-1. **<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->のディリクレ算術級数定理**
-   実二次指標$\chi$に対して$L(1, \chi) \ne 0$を証明する場面で、非負係数ディリクレ級数と<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->を直接適用します。
-2. **<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の片側帰着と2026年の証明**
-   ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1・§4.3の枠組みでは、原版の主要不等式（M）から任意に大きい$Y$に対する窓区間$[Y, Y^{3/2}]$全体での$G(x)$の片側上界を引き出し、<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->によってリーマン予想へ結びつけます。一方、<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->で扱う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、$G(x)$とは異なる関数$R_q(x)$（レベル$q = 18480 q'$の指標和に関する短縮版の主要不等式、および実二次指標・零点密度・実極の処理）に対する別の帰着定理を用います。
+::: tip ここを覚えておこう（後の章への伏線）：長い窓帰着からディリクレ指標・第VII部への接続
+本章で築いた長い窓区間の片側帰着は、続く第V部後半および第VII部へ次のように接続されます。
+1. **第V部後半（<!--ch:dirichlet-characters..dirichlet-grh-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）へ進む理由**
+   本章は$\zeta(s)$単体の残差$G(x)$に対する帰着を確立しましたが、本書が主軸とする短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の経路では、素数を特定の合同類と虚2次体の不活性素数へ絞り込むフィルタが必要になります。その言語である**ディリクレ指標**と**ディリクレ$L$関数**を<!--ch:dirichlet-characters..gauss-sums-functional-eq-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->で基礎から整え、途中<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)による$L(1, \chi) \ne 0$の証明を経たうえで、<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->で二次ひねり付き実重み残差$R_q(x)$に対する十分大きな全実数$x$での片側帰着定理を確立します。
+2. **第VII部（<!--ch:theta-lifts..long-window-comparison-->[第49章](../outline.md#ch-theta-lifts)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）における2つの帰着の活躍**
+   <!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->では連鎖テータリフトから主要不等式$(\star)$を導いて$R_q(x)$の片側上界を示し、一般化リーマン予想と本家リーマン予想を完結させます。続く<!--ch:long-window-comparison-->[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->では、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §4.3の主要不等式$(M)$が任意に大きい$Y$の長い窓$[Y, Y^{3/2}]$上で$G(x)$を抑えて本章の<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->へ直結する経路を、短縮版経路と厳密に比較します。
 :::
 
 ---
@@ -474,9 +492,15 @@ $$
 <a id="sec-36-4"></a>
 ## §36.4 演習問題
 
-本章の内容を具体例と証明によって定着させるため、以下の演習問題を用意した。ヒントと完全な解答は<!--ex:smoothed-reduction|演習問題ページ-->[演習問題ページ](../exercises/ex36.md)<!--/ex-->を参照せよ。
+---
 
-1. **問題 36.1（計算・証明｜★★★）**
-   $\int_1^\infty \frac{\psi(t) - t}{t^2}\,dt = -(1 + \gamma_{\mathrm{E}})$を用いた$G(x)$の無条件評価、および一般の試験関数$w \in C_c^\infty((0, \infty))$における条件$\widetilde{w}(\rho) \ne 0$の役割（<!--ex:smoothed-reduction#exr-36-1|問題 {n}.1-->[問題 36.1](../exercises/ex36.md#exr-36-1)<!--/ex-->）。
-2. **問題 36.2（証明・拡張｜★★★）**
-   一般べき乗窓$[Y, Y^{1 + \alpha}]$（$\alpha > 0$）への<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->の拡張、および定数比窓$[Y, 2Y]$における本証明の尾部評価の限界と単一波モデルの反例（<!--ex:smoothed-reduction#exr-36-2|問題 {n}.2-->[問題 36.2](../exercises/ex36.md#exr-36-2)<!--/ex-->）。
+<a id="col-36-01"></a>
+::: info 章末余白コラム：2026年の解説ノートにおける原版と短縮版
+#### 1. 高階微分による局所化と原版解説の長い窓帰着
+
+レヴェント・アルポゲらの2026年のLean 4形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)に関する人間向け解説資料のうち、ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版は、Part II §1において本章<!--ref:smoothed-reduction#sec-36-1|§{n}.1-->[§36.1](#sec-36-1)<!--/ref-->〜<!--ref:smoothed-reduction#sec-36-3|§{n}.3-->[§36.3](#sec-36-3)<!--/ref-->で証明した$\zeta(s)$単体の平滑化残差$G(x)$と長い窓区間$[Y, Y^{3/2}]$による帰着（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->）を提示し、Part II §4.3において原版の主要不等式$(M)$から任意に大きな実数$Y$に対する長い窓$[Y, Y^{3/2}]$全体での$G(x)$の片側上界を導いている。全半直線$[X_0, \infty)$での非負性が仮定されない代わりに、メリン変換の高階微分$A_j(s)$の階数$j$を対数窓$[U, \frac{3}{2}U]$（$U = \log Y$）の中央に合わせて窓外の粗い上界を指数減衰で切り落とす**高階微分による局所化**が、この帰着の解析的な核となっている。
+
+#### 2. 短縮版における全実数評価・二次ひねり枠組みとの区別
+
+これに対し、サーナウによる短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（本書では<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->で扱う）は、飛び飛びの長い窓ではなく**十分大きなすべての実数$x$**に対する片側上界を用いるものの、対象は$\zeta(s)$単体の$G(x)$とは異なる別の実重み残差$R_q(x)$である。そこではディリクレ指標による合同類条件と実二次指標（二次ひねり）のフィルタを組み込み、実極の留数処理、例外的な素数を避けるための二次ひねり族の零点密度評価、およびレベル$q = 18480 q'$（<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->）における指標和の主要不等式$(\star)$を伴う別枠組みをとる。両経路の定式化と論理依存の厳密な比較は<!--ch:long-window-comparison-->[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->で行う。また公開検証の6段階の区分については<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->、<!--ch:verification-stages-->[第55章](../outline.md#ch-verification-stages)<!--/ch-->、および[参考文献一覧 §C](../references/bibliography.md#sec-bib-c)に従う。
+:::
