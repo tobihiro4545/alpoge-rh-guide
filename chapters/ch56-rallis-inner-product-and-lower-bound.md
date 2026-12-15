@@ -1,6 +1,6 @@
 # 第<!--chnum:arithmetic-lower-bound-->56<!--/chnum-->章 高さと積公式——グラム行列式の算術的下界（定理C）
 
-標準エルミート内積を入れた複素ベクトル空間$\mathbb{C}^2$（有理部分空間$\mathbb{Q}^2$の標準格子は$\mathbb{Z}^2$）で、写像$\Theta_1 = I_2$と捻り写像$\Theta_\xi = \operatorname{diag}(1, 1/3)$を比べる。$\Theta_\xi$自身の行列式は$\frac{1}{3}$であり、随伴との合成で測る空間全体の行列式$Z(\eta) := \det(\Theta_\eta^*\Theta_\eta)$は$Z(1) = 1$から$Z(\xi) = \frac{1}{9}$へ縮んで比$Z(1)/Z(\xi) = 9$を与える。ところがベクトル$y_1 = (1/2, 0)^{\mathsf{T}}$の像の長さの二乗だけを計ると、$\Theta_1 y_1$でも$\Theta_\xi y_1$でも$\frac{1}{4}$のままで比は$1$にとどまり、第$2$座標方向の縮小率$\frac{1}{9}$が計算から消えてしまう。
+標準エルミート内積を入れた複素ベクトル空間$\mathbb{C}^2$（有理部分空間$\mathbb{Q}^2$の標準格子は$\mathbb{Z}^2$）で、写像$\Theta_1 = I_2$と捻り写像$\Theta_\xi = \operatorname{diag}(1, 1/3)$を比べる。$\Theta_\xi$自身の行列式は$\frac{1}{3}$であり、随伴との合成で測る空間全体の行列式$Z(\eta) := \det(\Theta_\eta^*\Theta_\eta)$は$Z(1) = 1$から$Z(\xi) = \frac{1}{9}$へ縮んで比$Z(1)/Z(\xi) = 9$を与える。ところがベクトル$y_1 = (1/2, 0)^{\mathsf{T}}$の像の長さの二乗だけを計ると、$\Theta_1 y_1$でも$\Theta_\xi y_1$でも$\frac{1}{4}$のままで比は$1$にとどまり、第$2$座標方向の長さの二乗の縮小率$\frac{1}{9}$が計算から消えてしまう。
 
 <!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で解析的に上から押さえたのは、$d_T$次元空間$\mathcal{H}_0$の中で一次独立に選んだ$n$本の像のグラム行列式である。一方、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式が部分ヘッケ$L$値の比と結びつけるのは、空間全体の$d_T$次行列式$Z(\xi)$の比にほかならない。欠けた次元$n' = d_T - n$があるとき、部分系の上界と空間全体の行列式比をどうやって橋渡しできるだろうか。
 
@@ -32,7 +32,7 @@
 冒頭の$\mathbb{C}^2$の小模型（標準内積$\langle u, v\rangle := \overline{u_1}v_1 + \overline{u_2}v_2$）では、随伴との合成が$\Theta_1^*\Theta_1 = I_2$および$\Theta_\xi^*\Theta_\xi = \operatorname{diag}(1, 1/9)$となる。$Z(\xi) = \det(\Theta_\xi^*\Theta_\xi)$はこの固有値の積$1 \cdot \frac{1}{9}$を測るのに対し、$y_1 = (1/2, 0)^{\mathsf{T}}$の$1$本だけのグラム行列式（いずれも$\frac{1}{4}$）では直交方向の固有値縮小率が抜け落ちる<!--mn:mn-56-1-->。
 
 ::: margin mn-56-1 | 部分系と全基底の差異 | 直交方向の固有値縮小率が抜け落ちる
-異なる空間への線形写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{H}_\xi'$には行列式が直接定まりませんが、自己随伴作用素$\Theta_\xi^*\Theta_\xi \in \operatorname{End}_{\mathbb{C}}(\mathcal{H}_0)$の行列式$Z(\xi)$は固有値の積に一致します。部分空間上で$\Theta_\xi$が等長でも、直交補空間側の縮小率が全体の比$Z(1)/Z(\xi)$に寄与します。
+異なる空間への線形写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{H}_\xi'$には行列式が直接定まりませんが、自己随伴作用素$\Theta_\xi^*\Theta_\xi \in \operatorname{End}_{\mathbb{C}}(\mathcal{H}_0)$の行列式$Z(\xi)$は固有値の積に一致します。一般には直交補空間の像が部分空間の像に直交するとは限りませんが、この対角例では部分空間上で$\Theta_\xi$が等長でも、直交補空間側の長さの二乗の縮小率が全体の比$Z(1)/Z(\xi)$に寄与します。
 :::
 
 そこで欠けた$n' = 2 - 1 = 1$本を補うため、$y_1$と一次独立なベクトル$z_1 := (1, 1)^{\mathsf{T}}$を選んで基底$w := (y_1, z_1)$を組む。像$\Theta_1 w$と$\Theta_\xi w$は
@@ -317,21 +317,19 @@ $\ell$進整数環$\mathbb{Z}_\ell$の定義、分数体$\mathbb{Q}_\ell$、お�
 
 ### 超越基底と同型の延長
 
-補題 56.1 (2)に現れた代数体$K \subset \mathbb{C}$の各埋め込みを、$\mathbb{C}$の自己同型や体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$全体へ延長する手順を明確にしておこう。この延長の存在には本書で証明を与えず、**ジェームズ・ミルン**（James S. Milne）の講義録 *Fields and Galois Theory*（[`[MilneFT22]`](../references/bibliography.md#bib-milneft22)）が与える任意の体拡大に対する標準結果、すなわち Theorem 6.6（p. 90、代数閉包への埋め込みと同型の延長）、Theorem 9.13（p. 116、超越基底の存在）、ならびに Proposition 9.16 および Remarks 9.17–9.18（p. 117、超越次数が等しい代数閉体間の体同型と$\mathbb{C}$の自己同型の存在）を用いる。
+補題 56.1 (2)の代数体$K \subset \mathbb{C}$の各埋め込みを$\operatorname{Aut}(\mathbb{C})$や体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$へ延長するため、**ジェームズ・ミルン**（James S. Milne）の講義録 *Fields and Galois Theory*（[`[MilneFT22]`](../references/bibliography.md#bib-milneft22)）から任意の体拡大に対する Theorem 6.6（p. 90、代数閉包への同型の延長）と Theorem 9.13（p. 116、超越基底の存在）を証明せず用いる。
 
-まず体$\mathbb{C}$と$\overline{\mathbb{Q}_\ell}$の濃度、および超越基底の濃度を連続体仮説を用いずに決定しよう。任意の無限体$F$上の非零の$1$変数多項式$f \in F[X] \setminus \{0\}$は係数の有限列で定まるため、その全体の濃度は$\sum_{d=0}^\infty \lvert F\rvert^{d+1} = \aleph_0 \cdot \lvert F\rvert = \lvert F\rvert$である。代数閉包$\overline{F}$の各元はいずれかの非零多項式の根であり、各々の根は有限個で$F \subseteq \overline{F}$だから、$\lvert\overline{F}\rvert = \lvert F\rvert$が成り立つ。
+まず連続体仮説を用いずに超越基底の濃度を定める。任意の無限体$F$上の非零多項式$f \in F[X] \setminus \{0\}$は係数の有限列で定まるため全体の濃度は$\sum_{d=0}^\infty \lvert F\rvert^{d+1} = \aleph_0 \cdot \lvert F\rvert = \lvert F\rvert$であり、各多項式の根は有限個かつ$F \subseteq \overline{F}$ゆえ$\lvert\overline{F}\rvert = \lvert F\rvert$となる。
 
-<!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-3)<!--/ref-->の$\ell$進整数環$\mathbb{Z}_\ell$の元$(x_m)_{m=1}^\infty$は$\ell$進数字列$(d_0, d_1, \dots) \in \{0, \dots, \ell - 1\}^{\mathbb{Z}_{\ge 0}}$（$x_m \equiv \sum_{j=0}^{m-1} d_j \ell^j \pmod{\ell^m}$）と$1$対$1$に対応するため、$\lvert\mathbb{Z}_\ell\rvert = \ell^{\aleph_0} = 2^{\aleph_0}$であり、分数体$\mathbb{Q}_\ell = \bigcup_{k=0}^\infty \ell^{-k}\mathbb{Z}_\ell$の濃度も$2^{\aleph_0}$になる。これを無限体$F = \mathbb{Q}_\ell$に適用すると、その代数閉包の濃度は$\lvert\overline{\mathbb{Q}_\ell}\rvert = \lvert\mathbb{Q}_\ell\rvert = 2^{\aleph_0} = \lvert\mathbb{C}\rvert$となる。
+<!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-3)<!--/ref-->の$\mathbb{Z}_\ell$の元$(x_m)_{m=1}^\infty$は$\ell$進数字列$(d_0, d_1, \dots) \in \{0, \dots, \ell - 1\}^{\mathbb{Z}_{\ge 0}}$（$x_m \equiv \sum_{j=0}^{m-1} d_j \ell^j \pmod{\ell^m}$）と$1$対$1$に対応するため$\lvert\mathbb{Z}_\ell\rvert = \ell^{\aleph_0} = 2^{\aleph_0}$であり、$\mathbb{Q}_\ell = \bigcup_{k=0}^\infty \ell^{-k}\mathbb{Z}_\ell$と$F = \mathbb{Q}_\ell$から$\lvert\overline{\mathbb{Q}_\ell}\rvert = \lvert\mathbb{Q}_\ell\rvert = 2^{\aleph_0} = \lvert\mathbb{C}\rvert$を得る。
 
-次に任意の可算体$K_0$（$\lvert K_0\rvert = \aleph_0$）上の純超越拡大$K_0(B)$をとる。その任意の元は$B$の有限個の変数と$K_0$の有限個の係数で書けるため$\lvert K_0(B)\rvert \le \max(\aleph_0, \lvert B\rvert)$であり、同時に$K_0(B)$は$K_0$と$B$をともに含むから$\lvert K_0(B)\rvert = \max(\aleph_0, \lvert B\rvert)$である。無限体$F = K_0(B)$に上の事実を適用すれば、その代数閉包の濃度も$\lvert\overline{K_0(B)}\rvert = \max(\aleph_0, \lvert B\rvert)$に等しい。
+また可算体$K_0$（$\lvert K_0\rvert = \aleph_0$）上の純超越拡大$K_0(B)$の各元は$B$の変数と$K_0$の係数の有限列で表され、かつ$K_0, B \subseteq K_0(B)$だから$\lvert K_0(B)\rvert = \max(\aleph_0, \lvert B\rvert)$であり、$F = K_0(B)$より$\lvert\overline{K_0(B)}\rvert = \max(\aleph_0, \lvert B\rvert)$となる。部分数体$K \subset \mathbb{C}$と埋め込み$\tau\colon K \hookrightarrow \mathbb{C}$、$\kappa\colon K \hookrightarrow \overline{\mathbb{Q}_\ell}$の像はいずれも可算ゆえ、Theorem 9.13 で$\mathbb{C}/K$の超越基底$B$と$\mathbb{C}/\tau(K)$（または$\overline{\mathbb{Q}_\ell}/\kappa(K)$）の超越基底$B'$をとれば、$2^{\aleph_0} > \aleph_0$から$\lvert B\rvert = \lvert B'\rvert = 2^{\aleph_0}$が従う。
 
-素体$\mathbb{Q}$や任意の部分数体$K \subset \mathbb{C}$、および埋め込み$\tau\colon K \hookrightarrow \mathbb{C}$、$\kappa\colon K \hookrightarrow \overline{\mathbb{Q}_\ell}$の像$\tau(K), \kappa(K)$はいずれも可算体である。Theorem 9.13 により$\mathbb{C}/K$の超越基底$B$および$\mathbb{C}/\tau(K)$または$\overline{\mathbb{Q}_\ell}/\kappa(K)$の超越基底$B'$をとると、その代数閉包$\mathbb{C}$や$\overline{\mathbb{Q}_\ell}$の濃度が$2^{\aleph_0} > \aleph_0$であることから$\max(\aleph_0, \lvert B\rvert) = 2^{\aleph_0}$、すなわち$\lvert B\rvert = 2^{\aleph_0}$および$\lvert B'\rvert = 2^{\aleph_0}$が成り立つ（$\mathbb{C}/\mathbb{Q}$と$\overline{\mathbb{Q}_\ell}/\mathbb{Q}$についても同じ）。
-
-したがって全単射$B \xrightarrow{\sim} B'$によって純超越拡大$K(B) \xrightarrow{\sim} \tau(K)(B')$（あるいは$\kappa(K)(B')$）の体同型が定まり、Proposition 9.16 および Remarks 9.17–9.18 により体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$が存在し、さらに Theorem 6.6 によって$\sigma|_K = \tau$を満たす$\sigma \in \operatorname{Aut}(\mathbb{C})$や、$\iota|_K = \kappa$を満たす体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$へ延長できる。
+よって基底の全単射$B \xrightarrow{\sim} B'$と$\tau$（または$\kappa$）が定める純超越拡大間の同型$K(B) \xrightarrow{\sim} \tau(K)(B')$（または$\kappa(K)(B')$）を Theorem 6.6 によって代数閉包間へ延長すれば、$\sigma|_K = \tau$なる$\sigma \in \operatorname{Aut}(\mathbb{C})$（または$\iota|_K = \kappa$なる体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$）が得られる（とくに$K = \mathbb{Q}$から体同型$\mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$も得られる）。
 
 ### 族の対数高さ上界と演算規則
 
-この同型延長と積公式をそのまま複素数族の上へ載せた尺度が、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.HeightLe`にあたる次の定義である。以下、添字集合$\mathcal{I}$を素数$\ell \in \mathcal{P}$と体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$の組$(\ell, \iota)$全体とする。抽象体としてはどの$\overline{\mathbb{Q}_\ell}$も$\mathbb{C}$と同型であり体の同型類だけから素数$\ell$は決まらないが、$\mathcal{I}$の元は組$(\ell, \iota)$であるため素数$\ell$を保持している。族の添字や$\iota \in \mathcal{I}$と書くときは組$(\ell, \iota) \in \mathcal{I}$を単に$\iota$と略記し、素数を取り出して明示するときに$(\ell, \iota) \in \mathcal{I}$と記す。
+この同型延長と積公式を複素数族へ載せた尺度が、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.HeightLe`にあたる次の定義である。以下、添字集合$\mathcal{I}$は素数$\ell \in \mathcal{P}$と体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$の組$(\ell, \iota)$全体とし、素数を明示しない添字では組$(\ell, \iota) \in \mathcal{I}$を単に$\iota \in \mathcal{I}$と略記する。
 
 <a id="def-56-1"></a>
 > **定義 56.1（族の対数高さ上界 $\mathrm{HeightLe}$）**
@@ -395,7 +393,7 @@ $$
 
 ### 定数族$1$の高さ非負性と結合不等式
 
-ここで本節の主定理を導こう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New/Reduction/Lattices/Heights.lean`では、定数族$1$が$\mathrm{HeightLe}(c, 1)$を満たせば$0 \le c$となる命題`New.HeightLe.nonneg_of_one`と、定数族$z \ne 0$に対する結合定理`New.HeightLe.neg_le_of_norm_map_le`が証明されている。次の定理では、補題 56.1と`[MilneFT22]`の同型延長を用いてこの$2$つの命題を証明する。
+補題 56.1と同型延長を用い、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`New/Reduction/Lattices/Heights.lean`）の`New.HeightLe.nonneg_of_one`および`New.HeightLe.neg_le_of_norm_map_le`にあたる主定理を示そう。
 
 <a id="thm-56-1"></a>
 > **定理 56.1（定数族$1$の高さ非負性と非零定数族の結合不等式）**
@@ -411,19 +409,19 @@ $$
 
 **証明.** **(1)** $\mathrm{HeightLe}(c, 1)$の証人$(H, \alpha, (h_\ell))$をとる。まず$H$が$\mathbb{Q}$上代数的であることを示す。
 
-背理法により$H$が$\mathbb{Q}$上超越的であると仮定する。[`[MilneFT22]`](../references/bibliography.md#bib-milneft22) Theorem 9.13（p. 116）を拡大$\mathbb{C}/\mathbb{Q}(H)$に適用し、超越基底$B_0$を選べば、$B := \{H\} \sqcup B_0$は$\mathbb{C}/\mathbb{Q}$の超越基底になる。ここで正整数$N \in \mathbb{N}$を$N > \lvert H\rvert + \exp(\alpha)$を満たすように選ぶと、$H + N$は$\mathbb{Q}(B_0)$上超越的であり$\mathbb{Q}(H, B_0) = \mathbb{Q}(H + N, B_0)$が成り立つ。
+背理法により$H$が$\mathbb{Q}$上超越的であると仮定する。Theorem 9.13 を拡大$\mathbb{C}/\mathbb{Q}(H)$に適用して超越基底$B_0$を選べば、$B := \{H\} \sqcup B_0$は$\mathbb{C}/\mathbb{Q}$の超越基底になる。正整数$N \in \mathbb{N}$を$N > \lvert H\rvert + \exp(\alpha)$を満たすようにとると、$H + N$は$\mathbb{Q}(B_0)$上超越的で$\mathbb{Q}(H, B_0) = \mathbb{Q}(H + N, B_0)$が成り立つ。
 
-したがって$H \mapsto H + N$とし$B_0$の各元を固定する写像は$\mathbb{Q}(B)$の自己同型を与え、[`[MilneFT22]`](../references/bibliography.md#bib-milneft22) Theorem 6.6（p. 90）により$\sigma(H) = H + N$を満たす体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$に延長される。しかし
+したがって$H \mapsto H + N$とし$B_0$の各元を固定する$\mathbb{Q}(B)$の自己同型は、Theorem 6.6 により$\sigma(H) = H + N$を満たす$\sigma \in \operatorname{Aut}(\mathbb{C})$に延長される。しかし
 
 $$
 \lvert\sigma(H)\rvert = \lvert H + N\rvert \ge N - \lvert H\rvert > \exp(\alpha)
 $$
 
-となり、定義 56.1 (1)に矛盾する。よって$H$は$\mathbb{Q}$上代数的である。なお[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/General/NumberTheory/PadicLimitsValuation.lean`（L50–64）にある`New.isAlgebraic_of_norm_complexToCp_le`は固定した任意の素数に対して証明されており、代数的数全体の集合が可算であることからその補集合の稠密性によってノルムが与えられた上界を超える超越元をとり、両側の多項式評価が一致する体同型を構成して矛盾を導いている。`New.HeightLe.nonneg_of_one`ではこれを素数$2$に適用している。
+となり定義 56.1 (1)に矛盾するから、$H$は$\mathbb{Q}$上代数的である（なお同資料`Lib/General/NumberTheory/PadicLimitsValuation.lean` L50–64 の`New.isAlgebraic_of_norm_complexToCp_le`は、固定した素数側で可算集合$\overline{\mathbb{Q}}$の補集合の稠密性から上界を超える超越元へ送る体同型を構成して示し、素数$2$で適用している）。
 
 $H \in \mathbb{C}^\times$が$\mathbb{Q}$上代数的であるため、$K := \mathbb{Q}(H) \subset \mathbb{C}$は拡大次数$s := [K : \mathbb{Q}] \ge 1$の代数体になる。ノルム$q := \mathrm{N}_{K/\mathbb{Q}}(H) \in \mathbb{Q}^\times$をとり、補題 56.1 (2)で用いた$K$の$s$個の複素埋め込み$\tau_1, \dots, \tau_s\colon K \hookrightarrow \mathbb{C}$および各素数$\ell \in \mathcal{P}$上の$s$個の埋め込み$\kappa_{\ell, 1}, \dots, \kappa_{\ell, s}\colon K \hookrightarrow \overline{\mathbb{Q}_\ell}$を考える。
 
-前項で述べた延長手続きにより、各$\tau_u$は$\sigma_u|_K = \tau_u$なる$\sigma_u \in \operatorname{Aut}(\mathbb{C})$へ、各$\kappa_{\ell, u}$は$\iota_{\ell, u}|_K = \kappa_{\ell, u}$なる体同型$\iota_{\ell, u}\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$へ延長できる。したがって$\lvert\tau_u(H)\rvert = \lvert\sigma_u(H)\rvert \le \exp(\alpha)$および$\lvert\kappa_{\ell, u}(H)\rvert_\ell = \lvert\iota_{\ell, u}(H)\rvert_\ell \le \ell^{h_\ell}$が成り立ち、$u = 1, \dots, s$について掛け合わせれば
+前項の同型延長により$\sigma_u|_K = \tau_u$なる$\sigma_u \in \operatorname{Aut}(\mathbb{C})$と$\iota_{\ell, u}|_K = \kappa_{\ell, u}$なる体同型$\iota_{\ell, u}\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$がとれるから、$\lvert\tau_u(H)\rvert = \lvert\sigma_u(H)\rvert \le \exp(\alpha)$および$\lvert\kappa_{\ell, u}(H)\rvert_\ell = \lvert\iota_{\ell, u}(H)\rvert_\ell \le \ell^{h_\ell}$が成り立ち、$u = 1, \dots, s$について掛け合わせれば
 
 $$
 \begin{aligned}
@@ -449,9 +447,9 @@ $$
 
 **(2)** 補題 56.2 (4)により定数族$1/z$は$\mathrm{HeightLe}(A, 1/z)$を満たす。これと仮定$\mathrm{HeightLe}(c, z)$に補題 56.2 (3)を適用すれば定数族$1 = z \cdot (1/z)$が$\mathrm{HeightLe}(A + c, 1)$を満たすことが従い、(1)より$0 \le A + c$を得る。$\blacksquare$
 
-式`(56.2)`の仮定において「$1$つの通常絶対値$\lvert z\rvert \le \exp(A)$」ではなく「すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\lvert\sigma(z)\rvert \le \exp(A)$」を課す意味を、代数的整数$z_n := (1 - \sqrt{2})^n$（$n \ge 1$）で確かめよう。モニック整数係数多項式$X^d + \sum_{j=0}^{d-1} c_j X^j \in \mathbb{Z}[X]$（$d \ge 1$）の任意の根$z$は、すべての$(\ell, \iota) \in \mathcal{I}$で$\lvert\iota(z)\rvert_\ell \le 1$を満たす。実際、もし$x := \iota(z)$が$\lvert x\rvert_\ell > 1$ならば、$\lvert c_j\rvert_\ell \le 1$と超距離の三角不等式より下位項の和は$\lvert\sum_{j=0}^{d-1} c_j x^j\rvert_\ell \le \lvert x\rvert_\ell^{d-1} < \lvert x^d\rvert_\ell$となり、$x^d + \sum_{j=0}^{d-1} c_j x^j = 0$に矛盾するからである。
+式`(56.2)`で全$\sigma \in \operatorname{Aut}(\mathbb{C})$にわたる一様上界$\lvert\sigma(z)\rvert \le \exp(A)$を課す理由を、$z_n := (1 - \sqrt{2})^n$（$n \ge 1$）で確かめよう。モニック多項式$X^d + \sum_{j=0}^{d-1} c_j X^j \in \mathbb{Z}[X]$（$d \ge 1$）の根$z$は、もし$x := \iota(z)$が$\lvert x\rvert_\ell > 1$なら超距離の三角不等式より$\lvert\sum_{j=0}^{d-1} c_j x^j\rvert_\ell \le \lvert x\rvert_\ell^{d-1} < \lvert x^d\rvert_\ell$となって$x^d + \sum_{j=0}^{d-1} c_j x^j = 0$に矛盾するため、全$(\ell, \iota) \in \mathcal{I}$で$\lvert\iota(z)\rvert_\ell \le 1$を満たす。
 
-よって$z_n \in \mathbb{Z}[\sqrt{2}]$（$(X - (1 - \sqrt{2}))(X - (1 + \sqrt{2})) = X^2 - 2X - 1$からその冪$z_n$も代数的整数）は$H = 1, \alpha = 0, h_\ell = 0$として$\mathrm{HeightLe}(0, z_n)$を満たす。もし恒等埋め込みでの絶対値$\lvert z_n\rvert = (\sqrt{2} - 1)^n$だけで$A_n = n\log(\sqrt{2} - 1) < 0$をとれるなら$A_n + 0 < 0$となって式`(56.2)`に反する。しかし$\sqrt{2} \mapsto -\sqrt{2}$を含む自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$に対しては$\lvert\sigma(z_n)\rvert = (1 + \sqrt{2})^n > 1$となるため、全$\sigma$に一様な上界は$A_n = n\log(1 + \sqrt{2}) > 0$となり、$A_n + c \ge 0$が正しく保たれるのである。
+とくに$X^2 - 2X - 1 = 0$の根の冪$z_n$も$\lvert\iota(z_n)\rvert_\ell = \lvert\iota(1 - \sqrt{2})\rvert_\ell^n \le 1$ゆえ、$(H, \alpha, h_\ell) = (1, 0, 0)$で$\mathrm{HeightLe}(0, z_n)$が成り立つ。恒等埋め込みの$\lvert z_n\rvert = (\sqrt{2} - 1)^n$だけで$A_n = n\log(\sqrt{2} - 1) < 0$とおけば$A_n + 0 < 0$となり式`(56.2)`に反するが、$\sqrt{2} \mapsto -\sqrt{2}$を延長した$\sigma \in \operatorname{Aut}(\mathbb{C})$では$\lvert\sigma(z_n)\rvert = (1 + \sqrt{2})^n > 1$となるため、全$\sigma$一様な上界は$A_n \ge n\log(1 + \sqrt{2}) > 0$となって式`(56.2)`と整合する。
 
 ---
 
@@ -499,21 +497,21 @@ $$
 
 となる。$2 \pm i$は$X^2 - 4X + 5 = 0$の根ゆえともに$5$進絶対値が$1$以下である一方、両者の差$(2 + i) - (2 - i) = 2i$は$(2i)^4 = 16$より$\lvert\iota(2i)\rvert_5 = 1$の単元である。したがって超距離の三角不等式から$2 + i$と$2 - i$の双方が非単元（絶対値$< 1$）にはなれず、一方だけが絶対値$\frac{1}{5}$の非単元、他方は絶対値$1$の単元になる。
 
-このように$(\ell, \iota)$と$(\ell, \iota')$で$\ell$進整性の条件が異なり得るが、<!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$は、各素数$\ell$に共通の非負実数$e_\ell \ge 0$（任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$）のもとで各組ごとに以下の同時整化行列が存在することを主張している。したがって同じ素数$\ell$の上にある$2$つの組$(\ell, \iota)$と$(\ell, \iota')$に対して、行結合を別々に選んでよい<!--mn:mn-56-3-->。
+このように$(\ell, \iota)$と$(\ell, \iota')$では$\ell$進整性が異なり得るが、<!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$は素数$\ell$のみに依存する$e_\ell \ge 0$（任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$）のもとで各組ごとに同時整化行列を与えるから、$(\ell, \iota)$と$(\ell, \iota')$で行結合を別々に選んでよい<!--mn:mn-56-3-->。
 
 ::: margin mn-56-3 | 二つの埋め込みの行結合 | 行結合を別々に選んでよい
 $u$と$u'$が偶然一致する場合も妨げられませんが、一般に一致を要請することはできません。第$2$変数側を$\iota$で整にする行結合$u$と、第$1$変数側を$\iota'$で整にする行結合$u'$を、それぞれ$(\ell, \iota)$と$(\ell, \iota')$で別々に選べます。
 :::
 
-具体的には、$\mathrm{IndexLe}(y, \delta)$により、$(\ell, \iota)$に対しては$\mathcal{O}_\iota := \{a \in \mathbb{C} : \lvert\iota(a)\rvert_\ell \le 1\}$上の行列$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$で$\lvert\iota(\det u)\rvert_\ell \ge \ell^{-e_\ell}$を満たすものが存在し、$\ell \nmid q(\tilde{\xi})$なる**すべての**許容捻り$\tilde{\xi}$について行結合$\sum_{b=1}^n u_{jb}\Theta_{\tilde{\xi}} y_b$が$\iota$-整になる。同様に$(\ell, \iota')$に対しては、$\mathcal{O}_{\iota'} := \{a \in \mathbb{C} : \lvert\iota'(a)\rvert_\ell \le 1\}$上の行列$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$で$\lvert\iota'(\det u')\rvert_\ell \ge \ell^{-e_\ell}$を満たすものが存在し、$\ell \nmid q(\tilde{\xi})$なる**すべての**許容捻り$\tilde{\xi}$について行結合$\sum_{a=1}^n u'_{ia}\Theta_{\tilde{\xi}} y_a$が$\iota'$-整になる。
+すなわち各$\tilde{\iota} \in \{\iota, \iota'\}$の局所整環$\mathcal{O}_{\tilde{\iota}} := \{a \in \mathbb{C} : \lvert\tilde{\iota}(a)\rvert_\ell \le 1\}$上の可逆行列$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$、$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$で$\lvert\iota(\det u)\rvert_\ell \ge \ell^{-e_\ell}$かつ$\lvert\iota'(\det u')\rvert_\ell \ge \ell^{-e_\ell}$を満たすものがとれ、$\ell \nmid q(\tilde{\xi})$なる**すべての**許容捻り$\tilde{\xi}$に対して同時に$\sum_{b=1}^n u_{jb}\Theta_{\tilde{\xi}} y_b$を$\iota$-整、$\sum_{a=1}^n u'_{ia}\Theta_{\tilde{\xi}} y_a$を$\iota'$-整にできる。
 
-ここで肝心なのは、$\iota'$用の$u'$であっても$(\ell, \iota')$が同じ素数$\ell$の上にあるため条件$\ell \nmid q(\xi_\iota)$を共有し、**両側の変数に同じ許容捻り$\xi := \xi_\iota$**を同時に適用して、単一の内積空間$\mathcal{H}_{\xi_\iota}'$の上で対にできる点である。
+しかも$(\ell, \iota)$と$(\ell, \iota')$は同じ素数$\ell$を共有するため、$\ell \nmid q(\xi_\iota)$なる**固定した$1$つの許容捻り$\xi := \xi_\iota$**を両方に適用し、単一の内積空間$\mathcal{H}_{\xi_\iota}'$上で対にできる。
 
-そして標的空間の格子の内積が整性を保つ根拠として、本書では[`[Ser26]`](../references/bibliography.md#bib-ser26)の抽象構造`New.TwistedLattice`が課す要件`norm_inner_le_one`を標的空間に対して証明した宣言`New.Data.targetLattice`（同資料`New/Reduction/IntegralTargetForms.lean` L64–78）の結果を用いる。これは、終点空間の類和内積で最終レベルの安定化群の位数が$1$であることから、$\ell \nmid q(\xi)$を満たす許容捻り$\xi$と$(\ell, \iota) \in \mathcal{I}$において、第$1$引数$\phi' \in \mathcal{H}_\xi'$が$\iota'$-整かつ第$2$引数$\phi \in \mathcal{H}_\xi'$が$\iota$-整ならば、内積$\langle \phi', \phi \rangle_{\mathcal{H}_\xi'} \in \mathbb{C}$が$\lvert\iota(\langle \phi', \phi \rangle_{\mathcal{H}_\xi'})\rvert_\ell \le 1$を満たすという定理である。
+さらに内積の局所整性には、[`[Ser26]`](../references/bibliography.md#bib-ser26)の抽象構造`New.TwistedLattice`の要件`norm_inner_le_one`を検証した`New.Data.targetLattice`（`New/Reduction/IntegralTargetForms.lean` L64–78）を用いる。終点空間の類和内積では最終レベルの安定化群の位数が$1$であるため、$\ell \nmid q(\xi)$なる許容捻り$\xi$と$(\ell, \iota) \in \mathcal{I}$に対し、$\phi' \in \mathcal{H}_\xi'$が$\iota'$-整かつ$\phi \in \mathcal{H}_\xi'$が$\iota$-整ならば$\lvert\iota(\langle \phi', \phi \rangle_{\mathcal{H}_\xi'})\rvert_\ell \le 1$が成り立つ。
 
 ### 抽象下界不等式の導出
 
-上記の`New.Data.targetLattice`（`norm_inner_le_one`）の結果を前提とし、それ以外のすべての段階を本節で証明して、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.TwistedLattice.covolume_add_index_nonneg`にあたる次の結合定理を導く。
+この内積評価のみを前提とし、残る段階をすべて証明して[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.TwistedLattice.covolume_add_index_nonneg`にあたる結合定理を導く。
 
 <a id="thm-56-2"></a>
 > **定理 56.2（同時整化と補充列・鎖の比からの抽象下界不等式）**
@@ -530,10 +528,10 @@ $u$と$u'$が偶然一致する場合も妨げられませんが、一般に一�
 > \tag{56.3}
 > $$
 
-**証明.** 境界の場合、$n = 0$（$n' = d_T,\ w = z$、$y$が空）のときは$0 \times 0$空行列の行列式により$\det u = \det u' = 1$かつ$\det G_\tau(y) = 1 \le \exp(c)$であり、$n' = 0$（$n = d_T,\ w = y$、補充列$z$が空）のときは補充列側の$0 \times 0$ブロックの行列式・空積・$0$乗の空冪をすべて$1$と規約すれば、以下の議論がそのまま通る。
+**証明.** 境界の場合、$n = 0$（$n' = d_T,\ w = z$、$y$が空）のときは$0 \times 0$空行列の行列式により$\det u = \det u' = 1$かつ$\det G_\tau(y) = 1 \le \exp(c)$であり、$n' = 0$（$n = d_T,\ w = y$、補充列$z$が空）のときは補充列側の$0 \times 0$ブロックの行列式・空積・$0$乗をすべて$1$と規約すれば、以下の議論がそのまま通る。
 
 **段階1（非アルキメデス側と$\lvert\gamma(\xi_\iota)\rvert^{2n'} G(\xi_\iota)$の高さ上界）**
-任意の$(\ell, \iota) \in \mathcal{I}$を固定し、$\xi := \xi_\iota$、$\gamma := \gamma(\xi) \in \mathbb{C}^\times$とおく。$\mathrm{IndexLe}(y, \delta)$により素数$\ell$にのみ依存する非負実数$e_\ell \ge 0$（全有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$）が存在し、$(\ell, \iota)$に対して$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$、$(\ell, \iota')$（$\iota'(a) = \iota(\overline{a})$）に対して$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$をとれて、
+任意の$(\ell, \iota) \in \mathcal{I}$を固定し、$\xi := \xi_\iota$（$\ell \nmid q(\xi)$）、$\gamma := \gamma(\xi) \in \mathbb{C}^\times$とおく。前項のとおり$\mathrm{IndexLe}(y, \delta)$から、素数$\ell$ごとの$e_\ell \ge 0$（任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$）に対し$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$と$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$をとれて、
 
 $$
 \begin{aligned}
@@ -542,20 +540,20 @@ $$
 \end{aligned}
 $$
 
-を満たす。これらに$\gamma I_{n'}$を並べてブロック対角行列$v := \operatorname{diag}(u, \gamma I_{n'})$および$v' := \operatorname{diag}(u', \gamma I_{n'})$を作り、変換後のベクトル列$f = (f_1, \dots, f_{d_T})$と$f' = (f'_1, \dots, f'_{d_T})$を次で定める。
+を満たす。ブロック対角行列$v := \operatorname{diag}(u, \gamma I_{n'})$および$v' := \operatorname{diag}(u', \gamma I_{n'})$により、変換後の組$f = (f_1, \dots, f_{d_T})$と$f' = (f'_1, \dots, f'_{d_T})$を
 
 $$
 \begin{aligned}
 f_i &:= \sum_{b=1}^n u_{ib}\,\Theta_\xi y_b && (1 \le i \le n), \\
 f_{n+k} &:= \gamma\,\Theta_\xi z_k && (1 \le k \le n'), \\
 f'_i &:= \sum_{a=1}^n u'_{ia}\,\Theta_\xi y_a && (1 \le i \le n), \\
-f'_{n+k} &:= \gamma\,\Theta_\xi z_k && (1 \le k \le n').
+f'_{n+k} &:= \gamma\,\Theta_\xi z_k && (1 \le k \le n')
 \end{aligned}
 $$
 
-$\ell \nmid q(\xi)$が成り立つため、$\mathrm{IndexLe}(y, \delta)$から各$f_i$（$1 \le i \le n$）は$\iota$-整、各$f'_i$（$1 \le i \le n$）は$\iota'$-整である。また仮定(1)を$(\ell, \iota)$と$(\ell, \iota')$の双方（同じ素数$\ell$ゆえ条件$\ell \nmid q(\xi)$が共通に成り立つ）に適用すると、$f_{n+k}$は$\iota$-整かつ$f'_{n+k}$は$\iota'$-整である。
+と定めれば、$\mathrm{IndexLe}(y, \delta)$と仮定(1)（$(\ell, \iota), (\ell, \iota')$に共通の$\ell \nmid q(\xi)$で適用）より全$1 \le j \le d_T$で$f_j$は$\iota$-整、$f'_j$は$\iota'$-整である。
 
-したがって`New.Data.targetLattice`（`norm_inner_le_one`）により、混合グラム行列$M := \bigl(\langle f'_i, f_j \rangle_{\mathcal{H}_\xi'}\bigr)_{1 \le i, j \le d_T}$のすべての成分が$\lvert\iota(M_{ij})\rvert_\ell \le 1$を満たす。行列式のライプニッツ展開$\det M = \sum_{\pi \in S_{d_T}} \operatorname{sgn}(\pi)\prod_{i=1}^{d_T} M_{i, \pi(i)}$に準同型$\iota$と非アルキメデス三角不等式を適用すると、$\lvert\iota(\det M)\rvert_\ell \le 1$が従う。
+したがって`New.Data.targetLattice`により混合グラム行列$M := \bigl(\langle f'_i, f_j \rangle_{\mathcal{H}_\xi'}\bigr)_{1 \le i, j \le d_T}$は全成分で$\lvert\iota(M_{ij})\rvert_\ell \le 1$を満たし、ライプニッツ展開$\det M = \sum_{\pi \in S_{d_T}} \operatorname{sgn}(\pi)\prod_{i=1}^{d_T} M_{i, \pi(i)}$に準同型$\iota$と非アルキメデス三角不等式を適用して$\lvert\iota(\det M)\rvert_\ell \le 1$が従う。
 
 一方、内積の半双線形性（第$1$変数共役線形・第$2$変数線形）から行列として$M = \overline{v'}\,\operatorname{Gram}(\Theta_\xi w)\,v^{\mathsf{T}}$が成り立つため、複素数体$\mathbb{C}$の内部で
 
@@ -596,15 +594,13 @@ $$
 という恒等式が得られる。右辺の第$1$因子は段階1より$\mathrm{HeightLe}(2\delta, \cdot)$、第$2$因子と第$3$因子は仮定(3)と補題 56.2 (3)よりそれぞれ$\mathrm{HeightLe}(n' B_d, \cdot)$および$\mathrm{HeightLe}(B_v, \cdot)$を満たす。したがって補題 56.2 (3)により、非零定数族$G(1) > 0$は$\mathrm{HeightLe}(2\delta + n' B_d + B_v, G(1))$を満たす。
 
 **段階3（アルキメデス側と全共役の一様上界）**
-任意の体自己同型$\tau \in \operatorname{Aut}(\mathbb{C})$に対し、$\tau$で座標を移した列ベクトル$z_\tau(w_1), \dots, z_\tau(w_{d_T}) \in \mathbb{C}^K$（<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->）のグラム行列$G_\tau(w)$を考える。まず$z_\tau(w_1), \dots, z_\tau(w_{d_T})$が$\mathbb{C}$上一次独立である理由を確かめよう。$w$は$\mathcal{H}_0$の基底で$\Theta_1$は単射ゆえ$z(w_1), \dots, z(w_{d_T}) \in \mathbb{C}^K$は一次独立であり、各$1 \le s \le d_T$に対して$K \times s$行列$Z_s := \bigl(z(w_1)\;\cdots\;z(w_s)\bigr) \in M_{K, s}(\mathbb{C})$は<!--ref:gram-upper-bound#thm-54-1|第{n}章 定理 {n}.1-->[第54章 定理 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-1)<!--/ref--> (1), (3)より
+任意の$\tau \in \operatorname{Aut}(\mathbb{C})$に対し、座標を$\tau$で移した列ベクトル$z_\tau(w_1), \dots, z_\tau(w_{d_T}) \in \mathbb{C}^K$（<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->）のグラム行列$G_\tau(w)$を考える。$w$は基底で$\Theta_1$は単射ゆえ$z(w_1), \dots, z(w_{d_T})$は一次独立であり、各$1 \le s \le d_T$で行列$Z_s := \bigl(z(w_1)\;\cdots\;z(w_s)\bigr) \in M_{K, s}(\mathbb{C})$は<!--ref:gram-upper-bound#thm-54-1|第{n}章 定理 {n}.1-->[第54章 定理 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-1)<!--/ref--> (1), (3)より
 
 $$
 \sum_{J \in \mathcal{I}_{s, K}} \lvert\det Z_{s, J}\rvert^2 = \det(Z_s^* Z_s) > 0
 $$
 
-を満たすため、ある$s \times s$小行列式$\det Z_{s, J} \ne 0$をもつ。
-
-行列式は成分の整数係数多項式であり$\tau \in \operatorname{Aut}(\mathbb{C})$は単射環準同型ゆえ、$\tau(Z_s) = \bigl(z_\tau(w_1)\;\cdots\;z_\tau(w_s)\bigr)$の同じ位置の小行列式も$\det\bigl(\tau(Z_s)_J\bigr) = \tau(\det Z_{s, J}) \ne 0$となる。よって標準内積に対する定理 54.1 (1), (3)より$\det\bigl(\tau(Z_s)^*\tau(Z_s)\bigr) \ge \lvert\tau(\det Z_{s, J})\rvert^2 > 0$となり、$z_\tau(w_1), \dots, z_\tau(w_s)$は$\mathbb{C}$上一次独立である。したがって正定値内積$\langle u, u'\rangle_H := u^* H u'$（$H \in M_K(\mathbb{Q})$は正定値）を入れた空間$(\mathbb{C}^K, \langle\cdot, \cdot\rangle_H)$でも一次独立であり、グラム行列$G_\tau(w_1, \dots, w_s)$は正定値で可逆になる。
+を満たし、ある$s \times s$小行列式$\det Z_{s, J} \ne 0$をもつ。行列式は整数係数多項式で$\tau$は体自己同型ゆえ$\det\bigl(\tau(Z_s)_J\bigr) = \tau(\det Z_{s, J}) \ne 0$となり、再び同定理より$\det\bigl(\tau(Z_s)^*\tau(Z_s)\bigr) \ge \lvert\tau(\det Z_{s, J})\rvert^2 > 0$、すなわち$z_\tau(w_1), \dots, z_\tau(w_s)$も一次独立で、正定値内積$\langle u, u'\rangle_H := u^* H u'$（$H \in M_K(\mathbb{Q})$は正定値）に関する$G_\tau(w_1, \dots, w_s)$は正定値となる。
 
 いま$1 \le s < d_T$とし、一次独立な組$x_1, \dots, x_s \in \mathbb{C}^K$（$x_j := z_\tau(w_j)$）に$1$本のベクトル$x_{s+1} := z_\tau(w_{s+1})$を追加する。空間$(\mathbb{C}^K, \langle \cdot, \cdot\rangle_H)$において、$x_{s+1}$を$U_s := \operatorname{Span}_{\mathbb{C}}(x_1, \dots, x_s)$への直交射影$p = \sum_{j=1}^s c_j x_j$と直交成分$x_{s+1}^\perp$へ$x_{s+1} = p + x_{s+1}^\perp$と分解する。
 
@@ -628,7 +624,7 @@ $$
 
 となり、基底$w$について$\mathrm{CovolumeLe}(w, c + n' B_s)$が従う（一般のブロック版であるフィッシャーの不等式は<!--ex:arithmetic-lower-bound#exr-56-3|問題 {n}.3-->[問題 56.3](../exercises/ex56.md#exr-56-3)<!--/ex--> (1)で証明する）。
 
-ここで元の実数$G(1) = \det G_{\mathrm{id}}(w)$単体を上から押さえるだけでは前節で見たように定理 56.1 (2)に適用できない。しかし<!--ref:gram-upper-bound#lem-54-1|第{n}章 補題 {n}.1-->[第54章 補題 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#lem-54-1)<!--/ref-->（$\mathrm{CovolumeLe}(w, c + n' B_s)$から混合グラム行列の外積版コーシー＝シュワルツ不等式によって全共役を評価する補題）を適用すると、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して一様に
+ここで元の実数$G(1) = \det G_{\mathrm{id}}(w)$単体の上界では前節で見たように定理 56.1 (2)に適用できないが、<!--ref:gram-upper-bound#lem-54-1|第{n}章 補題 {n}.1-->[第54章 補題 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#lem-54-1)<!--/ref-->を$\mathrm{CovolumeLe}(w, c + n' B_s)$に適用すると、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して一様に
 
 $$
 \lvert\sigma(G(1))\rvert \le \exp(c + n' B_s)
@@ -715,7 +711,7 @@ $$
 
 ### 正則捻り族と尺度条件の検証
 
-以下では、補助組$P = (q_0, d)$と$\varepsilon \in (0, \frac{1}{100})$を固定し、<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->（<!--ref:behrend-iwasawa-tower#def-51-3|定義 {n}.3-->[定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#prop-51-2|命題 {n}.2-->[命題 51.2](./ch51-behrend-sphere-and-iwasawa-tower.md#prop-51-2)<!--/ref-->）が十分大きな自然数$x$に対して与える許容データ$D$のもとで議論する。まず[`[Ser26]`](../references/bibliography.md#bib-ser26)が`New/Determinant/Twist/FitTwists.lean`（L112–116, 180–203, 214–231）および`New/Congruences/FitTwistsExist.lean`（L512–521）の定理`New.exists_isRegularFamily`で証明している**正則捻り族**（`IsRegularFamily`）$(\xi_\iota)_{\iota \in \mathcal{I}}$の存在結果を本書では証明せず用いる。その内容は、以下の$3$条件を満たす許容捻り（`MFoldTwist`）の族$(\xi_\iota)_{\iota \in \mathcal{I}}$が存在するというものである。
+以下では、補助組$P = (q_0, d)$と$\varepsilon \in (0, \frac{1}{100})$を固定し、<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->（<!--ref:behrend-iwasawa-tower#def-51-3|定義 {n}.3-->[定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#prop-51-2|命題 {n}.2-->[命題 51.2](./ch51-behrend-sphere-and-iwasawa-tower.md#prop-51-2)<!--/ref-->）が十分大きな自然数$x$に与える許容データ$D$のもとで議論する。まず[`[Ser26]`](../references/bibliography.md#bib-ser26)（`New/Determinant/Twist/FitTwists.lean` L112–116, 180–203, 214–231、`New/Congruences/FitTwistsExist.lean` L512–521）の定理`New.exists_isRegularFamily`により、次の$3$条件を満たす許容捻り（`MFoldTwist`）の族である**正則捻り族**（`IsRegularFamily`）$(\xi_\iota)_{\iota \in \mathcal{I}}$が存在する（存在証明は同資料による）。
 
 1. すべての$(\ell, \iota) \in \mathcal{I}$に対して$\ell \nmid q(\xi_\iota)$が成り立つ（各$\xi_\iota$は`MFoldTwist`ゆえ$q(\xi_\iota)$は$MN$と互いに素であり、$\xi_\iota$自身が$\pi_M$を割る素点で分岐することはない）。
 2. **分岐対に対する部分$L$値比の高さ評価**（`HasSmallRatios`）：<!--ref:doubling-rallis#sec-55-5|第{n}章 §{n}.5-->[第55章 §55.5](./ch55-doubling-method-and-rallis-formula.md#sec-55-5)<!--/ref-->で導入した`CriticalPair` $p = (\nu, z)$（指定された$\mathrm{U}(1)$保型指標$\nu$と整数$z \ge 1$の組）のうち、**捻る前の$\nu$の剰余指標が$\pi_M$を割る素点集合$S_M$のちょうどすべての素点で非自明（$S_M$外で自明）であるもの**を**分岐対**（ramified pair）という。任意の分岐対$p = (\nu, z)$、任意の$1 \le j \le m$、およびどちらの符号$s \in \{+1, -1\}$に対しても、$\eta := \xi_\iota^j$（$1 \le j \le m$ゆえ$Q(\eta) = Q(\xi_\iota),\ q(\eta) = q(\xi_\iota)$）に対する部分$L$値の比
@@ -729,7 +725,9 @@ $$
    $$
 
    （$z = 1$では右極限）の逆数の族$\bigl(p.\mathrm{ratio}(\xi_\iota^j, s)^{-1}\bigr)_{\iota \in \mathcal{I}}$が$\mathrm{HeightLe}(x_1, \cdot)$を満たす。
-3. **各段のリフト射影に対する分母上界**（`IsDenominatorBound`、`FitTwists.lean` L180–203, 218–231）：<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の$\mathcal{E}_0 = f a (\log b)^3$に対し$B := \frac{\mathcal{E}_0}{mk}$とおくとき、各段$1 \le j \le m$について実数列$(\beta_\ell)_{\ell \in \mathcal{P}} \subset \mathbb{R}$が存在して任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} \beta_\ell \le B$を満たし、さらにすべての$(\ell, \iota) \in \mathcal{I}$で冪$\xi_\iota^j$に対して`HasDenominatorsLe`が成り立つ。ここで`HasDenominatorsLe`は、リフト像への射影の分母を制御する作用素の存在（`clearsProjection`）と、主対の試験形式$2$本をリフトの直線に射影した内積の$\ell$進絶対値が$\exp(\beta_\ell)$以下であること（`mainPair`）の$2$条件からなる。本書ではこの技術的定義の内部構成を再構成せず、次項でそこから導かれる値評価として用いる。
+3. **各段のリフト射影に対する分母上界**（`IsDenominatorBound`）：<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の$\mathcal{E}_0 = f a (\log b)^3$に対し$B := \frac{\mathcal{E}_0}{mk}$とおくとき、各段$1 \le j \le m$について実数列$(\beta_\ell)_{\ell \in \mathcal{P}} \subset \mathbb{R}$が存在し、任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} \beta_\ell \le B$を満たし、かつ全$(\ell, \iota) \in \mathcal{I}$で冪$\xi_\iota^j$に`HasDenominatorsLe`が成り立つ。
+
+   ここで`HasDenominatorsLe`は、リフト像への射影の分母を払う作用素の存在（`clearsProjection`）と、主対の試験形式$2$本をリフト直線へ射影した内積の$\ell$進絶対値が$\exp(\beta_\ell)$以下であること（`mainPair`）からなる。本書ではこの内部構成には立ち入らず、次項でそこから従う定量的帰結を用いる。
 
 ここで用いる補助データ$D$の定数を整理する。<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の記法を引き継ぎ、正整数パラメータ$m, k, r, t$および尺度量$f, a, b, x_1$に対して
 
@@ -787,9 +785,9 @@ $$
 
 ### 鎖の行列式比の高さ上界 $B_v$
 
-続いて、正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$に対する[`[Ser26]`](../references/bibliography.md#bib-ser26)の$3$つの値評価（証明は同資料による）と、それらを組み合わせて$B_v$を導く本書の証明とを区別して述べる。
+続いて、正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$から導かれる[`[Ser26]`](../references/bibliography.md#bib-ser26)の$3$つの定量的帰結（証明は同資料による）と、それらを束ねて$B_v$を導く本書の証明を切り分けよう。
 
-第$1$に、各段$1 \le j \le m$の比較作用素の圧縮行列式$D_j(\eta) > 0$（<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](./ch55-doubling-method-and-rallis-formula.md#thm-55-6)<!--/ref-->）について、`New/OneLift/LiftVolumeHeight.lean`の`heightLe_liftDeterminant_ratio`内の局所評価（`h_arch`, `h_padic`）により、上の条件3（`IsDenominatorBound`）の帰結として段$j$の$(\beta_\ell)_{\ell \in \mathcal{P}}$（任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} \beta_\ell \le B$）とともに、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$およびすべての$(\ell, \iota) \in \mathcal{I}$に対して
+第$1$に、各段$1 \le j \le m$の比較作用素の圧縮行列式$D_j(\eta) > 0$（<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](./ch55-doubling-method-and-rallis-formula.md#thm-55-6)<!--/ref-->）は、`New/OneLift/LiftVolumeHeight.lean`の`heightLe_liftDeterminant_ratio`内の局所評価（`h_arch`, `h_padic`）により、条件3の数列$(\beta_\ell)$のもとで全$\sigma \in \operatorname{Aut}(\mathbb{C})$および全$(\ell, \iota) \in \mathcal{I}$に対し
 
 $$
 \begin{aligned}
