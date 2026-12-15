@@ -4,7 +4,7 @@
 
 虚$2$次体$K = \mathbb{Q}(\sqrt{-9239})$の不活性素数$p = 19$を例にとろう。後に定める座標集合から相手を含まない$1$つの座標を選び、原点で$19$回偏微分すると、$\mathbb{C}_{19}$上の$19$進付値について少なくとも$1 - \frac{19}{19^2 - 1} = \frac{341}{360} > 0$という正の下界が保証される（一般の$g \ge 1$階では$19$進各桁の和$s_{19}(g)$を用いて$\frac{19g}{360} - \frac{s_{19}(g)}{18}$以上）。ここで$\frac{341}{360}$はあくまで付値の下界であって、微分値が$0$なら付値は$+\infty$になり、また有理数としての下界$\frac{341}{360} < 1$だけから整数として$19$で割り切れると主張するものではない。
 
-ところが「相手方向」の座標も同時に微分すると衝突が生じ、保証される付値下界が悪化しうる。なぜ通常の偏微分が実解析とは逆向きに$p$進絶対値を小さくし、なぜ周期正規化と不活性素数から正の付値下界が生まれ、そしてなぜ相手方向が加わると損失が生じるのか。本章では<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->でCM正規形の舞台と周期尺度$J$を、<!--ref:cm-theta-behrend#sec-50-2|§{n}.2-->[§50.2](#sec-50-2)<!--/ref-->で原点微分の$p$進整性を、<!--ref:cm-theta-behrend#sec-50-3|§{n}.3-->[§50.3](#sec-50-3)<!--/ref-->で不活性素数における非干渉下界を確立し、<!--ref:cm-theta-behrend#sec-50-4|§{n}.4-->[§50.4](#sec-50-4)<!--/ref-->で相手を含む微分の損失構造と次章への問いを解き明かす。
+ところが「相手方向」の座標も同時に微分すると衝突が生じ、保証される付値下界が悪化しうる。偏微分で現れる階乗が$p$進ノルムを大きくしないことを起点に、本章では周期尺度$J$による正規化（<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->）と原点微分の$p$進整性（<!--ref:cm-theta-behrend#sec-50-2|§{n}.2-->[§50.2](#sec-50-2)<!--/ref-->）から不活性素数の非干渉下界（<!--ref:cm-theta-behrend#sec-50-3|§{n}.3-->[§50.3](#sec-50-3)<!--/ref-->）を導き、相手方向の衝突による損失と次章への課題（<!--ref:cm-theta-behrend#sec-50-4|§{n}.4-->[§50.4](#sec-50-4)<!--/ref-->）を明らかにする。
 
 ---
 
@@ -12,22 +12,25 @@
 ## §50.1 CM正規形と周期
 
 ::: prereq
-### ワイエルシュトラスのM判定法と正則関数列の項別微分 | <!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref-->・<!--ref:identity-continuation#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->
-一様収束を導く優級数判定法、および広義一様収束する正則関数列の正則性と項別微分定理。
+### ワイエルシュトラスのM判定法と項別微分 | <!--ref:zeta-euler#thm-3-1|第{n}章 定理 {n}.1-->[第3章 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref-->・<!--ref:identity-continuation#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->
+優級数による一様収束判定と、広義一様収束する正則関数列の正則性・項別微分。
 
-### オイラー定数$\gamma_{\mathrm{E}}$・実非主指標の非消滅と二次ひねり定数$c_q$ | <!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref-->・<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->・<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->
-$\gamma_{\mathrm{E}}$の定義、素数$d \equiv 7 \pmod 8$に対する実奇指標$\chi_{-d}$と$L(1, \chi) > 0$、および二次ひねり残差の定数$c_q$。
+### 実非主指標の非消滅と素数 $d \equiv 7 \pmod 8$ の指標 | <!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->
+実非主ディリクレ指標に対する$L(1, \chi) > 0$、および素数$d \equiv 7 \pmod 8$が定める実奇指標$\chi_{-d}$。
 
-### 2次体・円分体・CM体の構造と素イデアル分解 | <!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|系 {n}.1-->[系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->
-$2$次多項式の既約判定、$2$次体の整基底・ノルムと素イデアル一意分解、$18480 \mid q_0$の分解条件、CM体の内在的複素共役、および円分体の素数分解法則。
+### 補助法 $18480 \mid q_0$ の分解条件と円分体の素数分解 | <!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->
+$18480 \mid q_0$に対する虚$2$次体$\mathbb{Q}(\sqrt{-d})$での素数分解条件と、円分体における素イデアル分解。
 
-### 格子テータ級数とCM体上の総正定値エルミート空間 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->
+### 2次体の整基底とCM体の内在的複素共役 | <!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
+虚$2$次体の整基底・ノルム・基本平行四辺形面積、および内在的複素共役によるCM体の特徴づけ。
+
+### 格子テータ級数とCM体上のエルミート空間 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->
 上半平面上の格子テータ級数と、CM体上の総正定値エルミート空間の枠組み。
 :::
 
 ### テータ関数の平行移動座標と1変数模型
 
-<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->の格子テータ級数$\theta_L(\tau) = \sum_{v \in L} e(\tau Q(v))$では、固定された格子$L$に対して上半平面の変数$\tau \in \mathbb{H}$が各項の位相とガウス減衰の強さを動かしていた。これに対し本章で微分するのは$\tau$ではなく、平行移動に関わる複素座標$z$である。まず$1$変数模型として、複素数$z \in \mathbb{C}$に対して整級数
+<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->の格子テータ級数$\theta_L(\tau) = \sum_{v \in L} e(\tau Q(v))$では、固定された格子$L$に対して上半平面の変数$\tau \in \mathbb{H}$が各項の位相とガウス減衰の強さを動かしていた。これに対し本章で微分するのは$\tau$ではなく、平行移動に関わる複素座標$z$である。まず$1$変数模型として、複素数$z \in \mathbb{C}$に対して級数
 
 $$
 \vartheta_1(z) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2} \exp(nz)
@@ -79,7 +82,7 @@ $$
 >
 >    を満たす素数とする。$P := (q_0, d)$とおき、虚$2$次体$K := \mathbb{Q}(\sqrt{-d})$を定める（<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->より$d \equiv 7 \pmod 8$、基本判別式$-d$、$\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1 + \sqrt{-d}}{2}\bigr]$、かつ$q_0$の全素因数は$K$で分解する）。複素埋め込み$\iota_K\colon K \hookrightarrow \mathbb{C}$を$\iota_K(\sqrt{-d}) := i\sqrt{d}$で固定する。
 > 2. **スケール法 $q_1$ と円分CM体 $E$**
->    正の整数$s \in \mathbb{N}$に対し、$m := \lfloor\log_3 s\rfloor \in \mathbb{Z}_{\ge 0}$を用いて
+>    正の整数$s \in \mathbb{N}$に対し、$\lfloor\log_3 s\rfloor \in \mathbb{Z}_{\ge 0}$を用いて
 >
 >    $$
 >    \begin{aligned}
@@ -118,7 +121,7 @@ $$
 d\mathcal{O}_{K_{q_1}} = (\mathfrak{p}\mathcal{O}_{K_{q_1}})^2
 $$
 
-を満たす。$0 \ne d \in \mathfrak{p}$かつ$d \notin \mathcal{O}_{K_{q_1}}^\times$より$\mathfrak{p}\mathcal{O}_{K_{q_1}}$は非零真イデアルであるから、その素イデアル分解を$2$乗すれば$d\mathcal{O}_{K_{q_1}}$のすべての素イデアル指数が$2$以上の偶数となり、一意分解（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (1)）のもとで上の不分岐分解と矛盾する。
+を満たす。$d \ne 0$かつ$d \notin \mathcal{O}_{K_{q_1}}^\times$（$d\mathcal{O}_{K_{q_1}} \subsetneq \mathcal{O}_{K_{q_1}}$）と直前の$2$乗の等式より、$\mathfrak{p}\mathcal{O}_{K_{q_1}}$も非零真イデアルである。よってその素イデアル分解を$2$乗すれば$d\mathcal{O}_{K_{q_1}}$のすべての素イデアル指数が$2$以上の偶数となり、一意分解（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (1)）のもとで上の不分岐分解と矛盾する。
 
 したがって$K \cap K_{q_1} = \mathbb{Q}$である。とくに$\sqrt{-d} \notin K_{q_1}$ゆえ、$X^2 + d \in K_{q_1}[X]$は$K_{q_1}$に根を持たず既約である（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)）。ゆえに$E = K_{q_1}(\sqrt{-d}) \cong K_{q_1}[X]/(X^2 + d)$は$K_{q_1}$-基底$(1, \sqrt{-d})$を持ち、$[E : K_{q_1}] = 2$、$[E : \mathbb{Q}] = 2\varphi(q_1)$、$[E : K] = \varphi(q_1)$が成り立つ。
 
@@ -131,11 +134,19 @@ $$
 \end{aligned}
 $$
 
-どの埋め込みでも$\sqrt{-d} \mapsto \pm i\sqrt{d} \notin \mathbb{R}$となるため$E$は総虚体である。さらに$K_{q_1}$の内在的複素共役$\tau_{K_{q_1}}\bigl(e(1/q_1)\bigr) = e(-1/q_1)$（<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (1)）を用いて$\tau_E(x + y\sqrt{-d}) := \tau_{K_{q_1}}(x) - \tau_{K_{q_1}}(y)\sqrt{-d}$と定めれば、$\tau_E \in \operatorname{Aut}(E)$はすべての埋め込みで$\sigma_\tau \circ \tau_E = \overline{\sigma_\tau} = \widetilde{\sigma}_{-\tau}$および$\widetilde{\sigma}_\tau \circ \tau_E = \overline{\widetilde{\sigma}_\tau} = \sigma_{-\tau}$を満たすから、<!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref--> (2)により$E$はCM体である。各複素共役対$\{\sigma_\tau, \overline{\sigma_\tau}\} = \{\sigma_\tau, \widetilde{\sigma}_{-\tau}\}$のうち$K$への制限が$\iota_K$に一致するのは$\sigma_\tau$の側ちょうど$1$つであるため、$\Phi = \{\sigma_\tau : \tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times\}$は共役対の完全代表系（要素数$\#\Phi = \varphi(q_1)$のCM型）をなす。
+どの埋め込みでも$\sqrt{-d} \mapsto \pm i\sqrt{d} \notin \mathbb{R}$となるため$E$は総虚体である。さらに$K_{q_1}$の内在的複素共役$\tau_{K_{q_1}}\bigl(e(1/q_1)\bigr) = e(-1/q_1)$（<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (1)）を用いて
+
+$$
+\tau_E\bigl(x + y\sqrt{-d}\bigr) := \tau_{K_{q_1}}(x) - \tau_{K_{q_1}}(y)\,\sqrt{-d}
+$$
+
+と定めれば、$\tau_E \in \operatorname{Aut}(E)$はすべての埋め込みで$\sigma_\tau \circ \tau_E = \overline{\sigma_\tau} = \widetilde{\sigma}_{-\tau}$および$\widetilde{\sigma}_\tau \circ \tau_E = \overline{\widetilde{\sigma}_\tau} = \sigma_{-\tau}$を満たすから、<!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref--> (2)により$E$はCM体である。
+
+また各複素共役対$\{\sigma_\tau, \overline{\sigma_\tau}\} = \{\sigma_\tau, \widetilde{\sigma}_{-\tau}\}$のうち、$K$への制限が$\iota_K$に一致するのは$\sigma_\tau$の側ちょうど$1$つである。したがって$\Phi = \{\sigma_\tau : \tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times\}$は共役対の完全代表系（要素数$\#\Phi = \varphi(q_1)$のCM型）をなす。
 
 最小の補助組$q_0 = 18480,\ d = 9239$（<!--ref:cm-fields-inert-primes#sec-43-2|第{n}章 §{n}.2-->[第43章 §43.2](./ch43-cm-fields-and-inert-primes.md#sec-43-2)<!--/ref-->）で$s = 1$（$\ell_0 = 3^4 = 81$）とおくと、$q_1 = 3 \cdot 81 \cdot 2^1 \cdot 18480 = 8{,}981{,}280$となる（$s = 1$は仕組みを調べる最小例であり、<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->以降で十分大きい$x$に合わせてとる$s$とは異なる）。
 
-また[`[Ser26]`](../references/bibliography.md#bib-ser26)において、真空ベクトルの有限成分ハイゼンベルク平行移動たちが張る複素線形包を$V.\mathrm{finitePart}$と記す。テストベクトルが$f \in V.\mathrm{finitePart}$に属する場合に限り、定理`taylor_line_eq_subst_jetSeries`によって、任意の倍率$a \in \mathbb{C}$と方向$v = (v_{\tau, i}) \in \mathbb{C}^{\Phi \times \{1, \dots, n\}}$に対する$1$変数関数$t \mapsto \Theta_f(a t v)$の原点$t = 0$におけるテイラー展開は、倍率$a$込みで定まる多変数形式べき級数$V.\mathrm{jetSeries}\ a\ f$に$z_{\tau, i} = t v_{\tau, i}$を代入した級数と一致する（なお$V$の各因子および$\Theta_f$の表現論的構成の詳細は[`[Ser26]`](../references/bibliography.md#bib-ser26)による）。
+また[`[Ser26]`](../references/bibliography.md#bib-ser26)において、真空ベクトルの有限成分ハイゼンベルク平行移動たちが張る複素線形包を`V.finitePart`と記す。テストベクトル$f \in V.\mathrm{finitePart}$に対して、定理`taylor_line_eq_subst_jetSeries`により、任意の倍率$a \in \mathbb{C}$と方向$v = (v_{\tau, i}) \in \mathbb{C}^{\Phi \times \{1, \dots, n\}}$に対する$1$変数関数$t \mapsto \Theta_f(a t v)$の原点$t = 0$におけるテイラー展開は、倍率$a$込みで定まる多変数形式べき級数`V.jetSeries a f`（数式では$V.\mathrm{jetSeries}\;a\;f$）に$z_{\tau, i} = t v_{\tau, i}$を代入した級数と一致する（なお$V$の各因子および$\Theta_f$の表現論的構成の詳細は[`[Ser26]`](../references/bibliography.md#bib-ser26)による）。
 
 ---
 
@@ -155,7 +166,9 @@ $$
 
 と定める（$\Omega_0,\ J$および次の$\Omega$は数体$E$の元とは仮定しない）。
 
-この尺度$J$の通常の絶対値平方は、$E$の根判別式$\mathrm{rd}_E := \lvert d_E\rvert^{1/[E:\mathbb{Q}]} > 0$と対数微分$L'(1, \chi_{-d})/L(1, \chi_{-d})$で記述される。ここで$d \equiv 7 \pmod 8$は奇素数ゆえ、<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (1)および<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->より$\chi_{-d}(n) = \left(\frac{n}{d}\right)$は法$d$の実ディリクレ指標であり、$\gcd(-1, d) = 1$で$\chi_{-d}(-1) = -1 \ne 1 = \chi_{0, d}(-1)$を満たすから**実非主指標**である。よって実非主指標に対する<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)により$L(1, \chi_{-d}) > 0$（とくに$L(1, \chi_{-d}) \ne 0$）が保証される。これと<!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref--> (2)の$\gamma_{\mathrm{E}}$から正の実数
+この尺度$J$の通常の絶対値平方は、$E$の根判別式$\mathrm{rd}_E := \lvert d_E\rvert^{1/[E:\mathbb{Q}]} > 0$と対数微分$L'(1, \chi_{-d})/L(1, \chi_{-d})$で記述される。ここで$d \equiv 7 \pmod 8$は奇素数ゆえ、<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (1)および<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->より$\chi_{-d}(n) = \left(\frac{n}{d}\right)$は法$d$の実ディリクレ指標であり、$\gcd(-1, d) = 1$で$\chi_{-d}(-1) = -1 \ne 1 = \chi_{0, d}(-1)$を満たすから**実非主指標**である。よって実非主指標に対する<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)により$L(1, \chi_{-d}) > 0$（とくに$L(1, \chi_{-d}) \ne 0$）が保証される。
+
+これと<!--ref:zeta-wall#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-log-derivative-and-real-wall.md#thm-4-3)<!--/ref--> (2)の$\gamma_{\mathrm{E}}$から正の実数
 
 $$
 \Omega := \exp\!\left(\gamma_{\mathrm{E}} - \operatorname{Re}\frac{L'(1, \chi_{-d})}{L(1, \chi_{-d})}\right)\cdot\frac{2\pi}{\mathrm{rd}_E}
@@ -268,7 +281,7 @@ $\mathbb{C}$の通常距離と$\mathbb{C}_p$の$p$進距離はまったく両立
 
 ### 1変数と多変数の原点微分・$p$進整性定理
 
-$1$変数の形式べき級数$f(z) = \sum_{m=0}^\infty c_m z^m$（$c_m \in \mathcal{O}_{\mathbb{C}_p}$）に$h \in \mathbb{C}_p$を掛けて$f_h(z) := f(hz)$とし、原点で$l$回微分すると
+$1$変数の形式べき級数$f(z) = \sum_{m=0}^\infty c_m z^m$（$c_m \in \mathcal{O}_{\mathbb{C}_p}$）の変数$z$に$h \in \mathbb{C}_p$を掛けて$f_h(z) := f(hz)$とし、原点で$l$回微分すると
 
 $$
 f_h^{(l)}(0) = l!\,c_l\,h^l
@@ -330,29 +343,29 @@ $$
 
 ### 正規化CMテータ級数の原点微分と整性
 
-定理 50.1 をCMテータ関数の展開へ適用しよう。素数$p \in \mathcal{P}$と固定環準同型$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$に対し、$\mathbb{C}$の部分環
+続いて、定理 50.1 の形式微分の枠組みのもとで、CMテータ関数の原点微分に対する$p$進整性を導入しよう（テータ級数の原点微分の整性そのものは定理 50.1 だけから従うものではなく、[`[Ser26]`](../references/bibliography.md#bib-ser26)の算術的評価を用いる）。素数$p \in \mathcal{P}$と固定環準同型$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$をとるごとに、$\mathbb{C}$の部分環
 
 $$
 R_p := \bigl\{z \in \mathbb{C} : \lvert\iota_p(z)\rvert_p \le 1\bigr\} = \iota_p^{-1}(\mathcal{O}_{\mathbb{C}_p})
 $$
 
-をおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)では非零の整レベルパラメータ$\delta \in \mathcal{O}_K \setminus \{0\}$に対し、階数$n$の真空ベクトルに定数`vacuumScale`の$n$乗を乗じたベクトル`intVacuum`を定め、$\delta x$が**$p$の上にある有限素点$w \mid p$すべてで整**となるようなアデール点$x$による`intVacuum`の有限側ハイゼンベルク平行移動たちが生成する**$R_p$-加群（有限$R_p$-線形結合の全体）**を`standardData`（$\mathrm{standardData}(V, \delta)$）と定義している（複素ベクトル空間ではなく$R_p$-加群であり、$V.\mathrm{finitePart}$に含まれる；有限成分の平行移動作用には交換関係由来の位相因子が伴う）。
+をおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)では非零の整レベルパラメータ$\delta \in \mathcal{O}_K \setminus \{0\}$に対し、階数$n$の真空ベクトルに定数`vacuumScale`の$n$乗を乗じたベクトル`intVacuum`を定める。そして、固定した素数$p$の上にある有限素点$w \mid p$すべてで$\delta x$が整となるアデール点$x$を動かしたとき、`intVacuum`の有限側ハイゼンベルク平行移動たちが生成する**$R_p$-加群（有限$R_p$-線形結合の全体）**を`standardData`（$\mathrm{standardData}(V, \delta)$）と定義している。
 
-任意の$f \in \mathrm{standardData}(V, \delta)$と$c \in \mathbb{C}$に対し、$V.\mathrm{jetSeries}\ (cJ)\ f \in \mathbb{C}[[z]]$の係数を$\iota_p$で移した形式べき級数を
+この$\mathrm{standardData}(V, \delta)$は素数$p$と$\iota_p$ごとに定まる$R_p$-加群（複素ベクトル空間ではない）であって$V.\mathrm{finitePart}$に含まれ、有限成分の平行移動作用には交換関係由来の位相因子が伴う。任意の$f \in \mathrm{standardData}(V, \delta)$と$c \in \mathbb{C}$に対し、`V.jetSeries (cJ) f`（$\in \mathbb{C}[[z]]$）の各係数を$\iota_p$で移した形式べき級数を
 
 $$
-F_{f, cJ}(z) := \iota_p\bigl(V.\mathrm{jetSeries}\ (cJ)\ f\bigr)(z) \in \mathbb{C}_p[[z]]
+F_{f, cJ}(z) := \iota_p\bigl(V.\mathrm{jetSeries}\;(cJ)\;f\bigr)(z) \in \mathbb{C}_p[[z]]
 $$
 
-と記す。[`[Ser26]`](../references/bibliography.md#bib-ser26)は複素数係数が$R_p$に属する多項式$P \in R_p[z]$に対し、次の2定理を示している：
-1. 基準倍率$c_0 := \iota_K(\overline{\delta})\,d$（$\overline{\delta} := \tau_K(\delta) \in \mathcal{O}_K$）において、**非斉次多項式も含む**任意の$P \in R_p[z]$に対し、すべての素数$p \in \mathcal{P}$で$\bigl\lvert\bigl((\iota_p P)(\partial)F_{f, c_0 J}\bigr)(0)\bigr\rvert_p \le 1$が成り立つ（`norm_jet_jetSeries_le_one`）。
-2. 任意の$l$次**斉次多項式**$P \in R_p[z]$と任意の$c \in \mathbb{C}$に対し、$\iota_p$を介して$\bigl\lvert\bigl((\iota_p P)(\partial)F_{f, cJ}\bigr)(0)\bigr\rvert_p \le \bigl\lvert\iota_p\bigl(\frac{c}{\iota_K(\overline{\delta})\,d}\bigr)\bigr\rvert_p^l$が成り立つ（`norm_jet_jetSeries_le_pow`）。
+と記す。[`[Ser26]`](../references/bibliography.md#bib-ser26)は、任意の素数$p \in \mathcal{P}$（および固定した$\iota_p$）に対し、その素数$p$ごとに上記の$R_p$、$f \in \mathrm{standardData}(V, \delta)$、および$R_p$係数多項式$P \in R_p[z]$をとるとき、次の2定理を示している：
+1. 基準倍率$c_0 := \iota_K(\overline{\delta})\,d$（$\overline{\delta} := \tau_K(\delta) \in \mathcal{O}_K$）において、**非斉次多項式も含む**任意の$P \in R_p[z]$に対し、$\bigl\lvert\bigl((\iota_p P)(\partial)F_{f, c_0 J}\bigr)(0)\bigr\rvert_p \le 1$が成り立つ（`norm_jet_jetSeries_le_one`）。
+2. 任意の$l \in \mathbb{Z}_{\ge 0}$次**斉次多項式**$P \in R_p[z]$と任意の$c \in \mathbb{C}$に対し、$\iota_p$を介して$\bigl\lvert\bigl((\iota_p P)(\partial)F_{f, cJ}\bigr)(0)\bigr\rvert_p \le \bigl\lvert\iota_p\bigl(\frac{c}{\iota_K(\overline{\delta})\,d}\bigr)\bigr\rvert_p^l$が成り立つ（`norm_jet_jetSeries_le_pow`）。
 
 単項式への適用と強三角不等式を用いれば、これらを$\mathcal{O}_{\mathbb{C}_p}$係数の任意の多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$へ拡張できる。
 
 <a id="prop-50-2"></a>
 > **命題 50.2（正規化CMテータ級数の原点微分の $p$ 進評価）**
-> 定義 50.1 の標準エルミート空間$V$、素数$p \in \mathcal{P}$、固定環準同型$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$、および$\delta \in \mathcal{O}_K \setminus \{0\}$をとる。$f \in \mathrm{standardData}(V, \delta)$と$F_{f, cJ}(z) := \iota_p\bigl(V.\mathrm{jetSeries}\ (cJ)\ f\bigr)(z)$に対し、次が成り立つ。
+> 定義 50.1 の標準エルミート空間$V$、素数$p \in \mathcal{P}$、固定環準同型$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$、および$\delta \in \mathcal{O}_K \setminus \{0\}$をとる。$f \in \mathrm{standardData}(V, \delta)$と$F_{f, cJ}(z) := \iota_p\bigl(V.\mathrm{jetSeries}\;(cJ)\;f\bigr)(z)$に対し、次が成り立つ。
 >
 > 1. **基準スケール $c_0 = \iota_K(\overline{\delta})\,d$ での $p$ 整性**
 >    非斉次も含む任意の多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$に対し、
@@ -379,7 +392,9 @@ $$
 
 が成り立つ。よって係数$Q_\nu \in \mathcal{O}_{\mathbb{C}_p}$（$\lvert Q_\nu\rvert_p \le 1$）を持つ任意の有限和$Q(z) = \sum_\nu Q_\nu z^\nu \in \mathcal{O}_{\mathbb{C}_p}[z]$に対し、原点微分の$\mathbb{C}_p$-線形性$\bigl(Q(\partial)F\bigr)(0) = \sum_\nu Q_\nu (\partial^\nu F)(0)$と強三角不等式から(1), (2)がともに従う。$\blacksquare$
 
-ここで$3$点を明確にしておこう。第$1$に、(1)の元の定理`norm_jet_jetSeries_le_one`は分解素数も含む**すべての素数$p \in \mathcal{P}$**に対して成り立つ深い結果であり、(2)や次節の非分解素数向けの計算から逆に示せるものではない（一方、$F_{f, cJ}(z) = F_{f, c_0 J}(hz)$，$h = \iota_p(c/c_0)$という斉次スケーリングのもとで(1)から(2)の指数$l$が現れる構造は定理 50.1 (1)と対応している）。
+ここで$3$点を明確にしておこう。第$1$に、命題 50.2 の(1)と全次数$l \in \mathbb{Z}_{\ge 0}$にわたる(2)は互いに導き合える。(2)を全次数$l$で既知とすれば、$c = c_0$とおいて一般の$Q = \sum_l Q_l \in \mathcal{O}_{\mathbb{C}_p}[z]$を斉次成分$Q_l$へ分解し、強三角不等式を適用して(1)を回収できる。逆に(1)からも、$h := \iota_p(c/c_0)$に対する$F_{f, cJ}(z) = F_{f, c_0 J}(hz)$と定理 50.1 (1)のスケーリング則を単項式ごとに適用することで(2)が従う。
+
+ここでの深い内容は、分解素数も含む**すべての素数$p \in \mathcal{P}$**に対してCMテータ級数の原点微分の$p$整性そのもの（`norm_jet_jetSeries_le_one`）を確立する点にある。これは定理 50.1 の初等的な係数評価だけや、次節の特定の非分解素数での計算から自動的に得られるものではない。
 
 第$2$に、**原点微分の整性は展開係数すべての整性とは異なる**<!--mn:mn-50-4-->。たとえば$1$変数べき級数$F(z) = \frac{z^p}{p} \in \mathbb{C}_p[[z]]$は展開係数$\frac{1}{p} \notin \mathcal{O}_{\mathbb{C}_p}$を持つが、$p$階原点微分は$p!\cdot\frac{1}{p} = (p - 1)! \in \mathcal{O}_{\mathbb{C}_p}$（他階は$0$）ゆえ、任意の$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$で$\bigl\lvert(Q(\partial)F)(0)\bigr\rvert_p \le 1$となる。
 
@@ -387,7 +402,7 @@ $$
 定理 50.1 (2)は全係数$c_\nu$が$p$整なら原点微分も$p$整であることを与えますが、命題 50.2 (1)が保証するのは階乗を伴う原点微分$(Q(\partial)F)(0)$の$p$整性です。実際、次節の正規形では指数部分に$1/p$の分母が現れ、展開係数自体は$p$整とは限りません。
 :::
 
-第$3$に、分母$\iota_K(\overline{\delta})\,d$の働きを確認しよう。$\delta = 1$としたとき、$c_0 = d$が$p$進単元（$\lvert d\rvert_p = 1$）になるのは**$p \ne d$の場合に限られる**。このとき$\iota_p(c) \in \mathcal{O}_{\mathbb{C}_p}$なら(2)の右辺は$1$以下（$v_p \ge 0$）となるが、分岐素数$p = d$（$\delta = 1,\ \lvert\iota_d(c)\rvert_d = 1$）では右辺に$d^l$が残る。また分解素数$p \mid \mathrm{N}_{K/\mathbb{Q}}(\delta)$では$\iota_p(\delta)$と$\iota_p(\overline{\delta})$の付値が異なり得るため、分母には共役$\overline{\delta}$が現れる（<!--ex:cm-theta-behrend#exr-50-2|問題 {n}.2-->[問題 50.2](../exercises/ex50.md#exr-50-2)<!--/ex--> (2)で計算する）。
+第$3$に、分母$\iota_K(\overline{\delta})\,d$の働きを確認しよう。$\delta = 1$としたとき、$c_0 = d$が$p$進単元（$\lvert d\rvert_p = 1$）になるのは**$p \ne d$の場合に限られる**。このとき$\iota_p(c) \in \mathcal{O}_{\mathbb{C}_p}$なら(2)の右辺は$1$以下（$v_p \ge 0$）となるが、分岐素数$p = d$（$\delta = 1,\ \lvert\iota_d(c)\rvert_d = 1$）では右辺に$d^l$が残る。また分解素数$p \mid \mathrm{N}_{K/\mathbb{Q}}(\delta)$では$\iota_p\bigl(\iota_K(\delta)\bigr)$と$\iota_p\bigl(\iota_K(\overline{\delta})\bigr)$の付値が異なり得るため、分母には共役$\overline{\delta}$が現れる（<!--ex:cm-theta-behrend#exr-50-2|問題 {n}.2-->[問題 50.2](../exercises/ex50.md#exr-50-2)<!--/ex--> (2)で計算する）。
 
 ---
 
@@ -395,19 +410,19 @@ $$
 ## §50.3 不活性素数での付値
 
 ::: prereq
-### 2次体・円分体の素数分解と補助法$18480 \mid q_0$・CM体の複素共役 | <!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|系 {n}.1-->[系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->
-$2$次体での分解・不活性・分岐、$18480 \mid q_0$の分解条件、CM体の内在的複素共役、および円分体の素数分解法則。
+### オイラーの規準と補助法 $18480 \mid q_0$ の分解条件 | <!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->
+奇素数法における$a^{(p-1)/2}$の剰余判定と、$18480 \mid q_0$に対する虚$2$次体での分解・不活性条件。
 
-### 円分CM体$E$・CM型$\Phi$と整テータ関数$\Theta_f$ | <!--ref:cm-theta-behrend#def-50-1|§{n}.1 定義 {n}.1-->[§50.1 定義 50.1](#def-50-1)<!--/ref-->
+### 円分CM体 $E$・CM型 $\Phi$ と整テータ関数 $\Theta_f$ | <!--ref:cm-theta-behrend#def-50-1|§{n}.1 定義 {n}.1-->[§50.1 定義 50.1](#def-50-1)<!--/ref-->
 $q_1$の定義、非分解素数に対する$p \nmid q_1$、および$\Phi$の複素共役対代表。
 
-### 多変数形式べき級数の原点微分公式と正規化CMテータ級数の整性 | <!--ref:cm-theta-behrend#def-50-2|§{n}.2 定義 {n}.2-->[§50.2 定義 50.2](#def-50-2)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-1|定理 {n}.1-->[定理 50.1](#thm-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-2|命題 {n}.2-->[命題 50.2](#prop-50-2)<!--/ref-->
-$\mathbb{C}_p$の加法付値$v_p$、原点微分公式`(50.1)`、および`standardData`の原点微分整性。
+### 原点微分のスケーリング則と正規化CMテータ級数の整性 | <!--ref:cm-theta-behrend#thm-50-1|§{n}.2 定理 {n}.1-->[§50.2 定理 50.1](#thm-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-2|命題 {n}.2-->[命題 50.2](#prop-50-2)<!--/ref-->
+$\mathbb{C}_p$上の原点微分公式`(50.1)`とスケーリング則、および`standardData`に対する原点微分の$p$進評価。
 :::
 
 ### 非分解素数におけるCM正規形
 
-前節の命題 50.2 (2)で得た$\bigl\lvert(Q(\partial)F_{f, cJ})(0)\bigr\rvert_p \le 1$は$v_p \ge 0$しか保証せず、微分の階数$l$を大きくしても付値が$0$のままにとどまる余地を残している。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
+前節の命題 50.2 (2)の上界は、$\delta = 1,\ p \ne d,\ \lvert\iota_p(c)\rvert_p = 1$のとき値が$1$となり、この式だけでは付値$v_p \ge 0$しか保証されない（微分の階数$l$を大きくしても付値が$0$にとどまる余地が残る）。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
 
 その構造を与えるのが、$K = \mathbb{Q}(\sqrt{-d})$で分解しない素数$p$（$\chi_{-d}(p) \ne +1$）における形式べき級数$F(z) = F_{f, cJ}(z)$の**CM正規形**（normal form）である。[`[Ser26]`](../references/bibliography.md#bib-ser26)は正規形条件`HasNormalForm`を定式化し、定理`exists_hasNormalForm_jetSeries`によって次の存在を証明している（これを受けて以下の補題 50.1 と定理 50.2 は本書で証明する）。
 
@@ -436,21 +451,29 @@ $\mathbb{C}_p$の加法付値$v_p$、原点微分公式`(50.1)`、および`stan
 
 また、なぜ不活性素数$p$と正の奇数$e$で$\Gamma_e(z)$に相手$-p^e \tau \in \Phi$が現れるのかを、<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->の$E = K_{q_1} \oplus K_{q_1}\sqrt{-d}$の基底表示で確認しよう。$\sigma_\tau \in \Phi$に単純に複素共役をとっただけでは$\overline{\sigma_\tau} = \widetilde{\sigma}_{-\tau}$となり、$\sqrt{-d} \mapsto -i\sqrt{d}$と$K$上の埋め込み$\iota_K$を逆転させるため$\Phi$の外に出てしまう。
 
-一方、不活性素数$p$では$p \nmid q_1$ゆえ、円分体$K_{q_1}$上には$e(1/q_1) \mapsto e(p^e/q_1)$で定まる体自己同型$\mathrm{Fr}_{p^e}^0 \in \operatorname{Aut}(K_{q_1})$が存在し（円分多項式$\Phi_{q_1}$の根を根へ移す）、$K$側にも$\sqrt{-d} \mapsto -\sqrt{-d}$が存在する。正の奇数$e$に対しては$(-1)^e = -1$となるため、$E = K_{q_1} \oplus K_{q_1}\sqrt{-d}$（$X^2 + d$は$K_{q_1}$上既約）上で
+一方、不活性素数$p$は奇素数（$2 \mid q_0$は$K$で分解）かつ$\left(\frac{-d}{p}\right) = -1$であるから、オイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref--> (1)）により$p$上の剰余体で$(\sqrt{-d})^p = (-d)^{(p - 1)/2}\sqrt{-d} \equiv -\sqrt{-d}$となり、正の奇数$e$回繰り返した$p^e$乗でも同様に$\sqrt{-d}$の像は$-\sqrt{-d}$へ移る一方、円分根の像は$p^e$乗される。この作用に対応する$E$の体自己同型を代数的に書くと、$p \nmid q_1$より円分体$K_{q_1}$上には$e(1/q_1) \mapsto e(p^e/q_1)$で定まる$\mathrm{Fr}_{p^e}^0 \in \operatorname{Aut}(K_{q_1})$が存在するため（円分多項式$\Phi_{q_1}$の根を根へ移す）、$E = K_{q_1} \oplus K_{q_1}\sqrt{-d}$（$X^2 + d$は$K_{q_1}$上既約）上で
 
 $$
 \psi_{p, e}\bigl(x + y\sqrt{-d}\bigr) := \mathrm{Fr}_{p^e}^0(x) - \mathrm{Fr}_{p^e}^0(y)\,\sqrt{-d}
 $$
 
-と代数的に$E$の体自己同型を定めることができ、ここにさらに複素共役を合成すると$\overline{\sigma_\tau \circ \psi_{p, e}}$は$K$上で再び$\iota_K$に一致し、$e(1/q_1)$を$e(-p^e\tau / q_1)$へ写すため$\Phi$内の元$\sigma_{-p^e \tau}$が得られる（<!--ref:cm-fields-inert-primes#thm-43-4|第{n}章 定理 {n}.4-->[第43章 定理 43.4](./ch43-cm-fields-and-inert-primes.md#thm-43-4)<!--/ref-->は相対剰余体ノルム$\mathrm{N}\mathfrak{p}$乗の場合の定理なので直接の根拠にはしない）。また分岐素数$p = d$での$\mathcal{E}_d = \mathbb{Z}_{\ge 0}$における$-d^e\tau$は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`HasNormalForm`の定義であって、不活性素数・奇数$e$の説明を流用しない。
+と定められる。
 
-さらに、各$e$で写像$\tau \mapsto -p^e \tau \pmod{q_1}$は$\gcd(p, q_1) = 1$より$\Phi$上の全単射だが、$2$回施すと$\tau \mapsto p^{2e}\tau \pmod{q_1}$となるため**対合とは限らない**（たとえば$q_0 = 18480,\ p = 19,\ e = 1$では$19^2 = 361 \not\equiv 1 \pmod{q_1}$である）。また<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (2)より$18480 \mid q_0$の素因数$2, 3, 5, 7, 11$はすべて$K$で分解するため、$p = 2$は決して不活性でなく、非分解素数はすべて$p \ge 13$である。したがって不活性素数の指数前置因子$\frac{\varpi^{p+1}}{p}$の付値は
+これに複素共役を合成すると、$\overline{\sigma_\tau \circ \psi_{p, e}}$は$K$上で再び$\iota_K$に一致し、$e(1/q_1)$を$e(-p^e\tau / q_1)$へ写すため$\Phi$内の元$\sigma_{-p^e \tau}$が得られる（なお<!--ref:cm-fields-inert-primes#thm-43-4|第{n}章 定理 {n}.4-->[第43章 定理 43.4](./ch43-cm-fields-and-inert-primes.md#thm-43-4)<!--/ref-->は相対剰余体ノルム$\mathrm{N}\mathfrak{p}$乗の場合の定理なので直接の根拠にはしない）。また分岐素数$p = d$での$\mathcal{E}_d = \mathbb{Z}_{\ge 0}$における$-d^e\tau$は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`HasNormalForm`の定義であって、不活性素数・奇数$e$の説明を流用しない。
+
+さらに、各$e$で写像$\tau \mapsto -p^e \tau \pmod{q_1}$は$\gcd(p, q_1) = 1$より$\Phi$上の全単射だが、$2$回施すと$\tau \mapsto p^{2e}\tau \pmod{q_1}$となるため**対合とは限らない**（たとえば$q_0 = 18480,\ p = 19,\ e = 1$では$19^2 = 361 \not\equiv 1 \pmod{q_1}$である）。
+
+また<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (2)より$18480 \mid q_0$の素因数$2, 3, 5, 7, 11$はすべて$K$で分解するため、$p = 2$は決して不活性でなく、非分解素数はすべて$p \ge 13$である。したがって不活性素数の指数前置因子$\frac{\varpi^{p+1}}{p}$の付値は
 
 $$
-\frac{p + 1}{p^2 - 1} - 1 = \frac{1}{p - 1} - 1 = -\frac{p - 2}{p - 1} \le -\frac{11}{12} < 0
+\begin{aligned}
+\frac{p + 1}{p^2 - 1} - 1
+&= \frac{1}{p - 1} - 1 \\
+&= -\frac{p - 2}{p - 1} \le -\frac{11}{12} < 0
+\end{aligned}
 $$
 
-と必ず負になり、$\Gamma_e$が残る方向ではこの分母$p$が付値下界を削る要因になる。
+と必ず負になり、$\Gamma_e$が残る方向ではこの$p^{-1}$因子が付値下界を削る要因になる。
 
 ---
 
@@ -508,7 +531,11 @@ $$
 **(2)** $g \ge 1$のとき最上位桁$M \ge 0$について$p^M \le g < p^{M+1}$ゆえ$M = \lfloor\log_p g\rfloor \le \log_p g$である。$0 \le a_r \le p - 1$より桁数は$M + 1$個だから$s_p(g) \le (M + 1)(p - 1)$となり、$\frac{s_p(g)}{p - 1} \le 1 + M = 1 + \lfloor\log_p g\rfloor \le 1 + \log_p g$を得る。さらに$\frac{1}{p - 1} - \frac{1}{p^2 - 1} = \frac{p}{p^2 - 1}$と等比級数
 
 $$
-\sum_{\substack{e \ge 1 \\ e\text{ 奇数}}} \frac{1}{p^e} = \sum_{m=0}^{\infty} \frac{1}{p^{2m + 1}} = \frac{1/p}{1 - 1/p^2} = \frac{p}{p^2 - 1}
+\begin{aligned}
+\sum_{\substack{e \ge 1 \\ e\text{ 奇数}}} \frac{1}{p^e}
+&= \sum_{m=0}^{\infty} \frac{1}{p^{2m + 1}} \\
+&= \frac{1/p}{1 - 1/p^2} = \frac{p}{p^2 - 1}
+\end{aligned}
 $$
 
 から、両辺に$g$を掛けて$\frac{s_p(g)}{p - 1}$を引けば主張の等式と不等式が従う。$\blacksquare$
@@ -581,17 +608,17 @@ $$
 ## §50.4 相手のある微分と損失
 
 ::: prereq
-### ハッセ微分作用素とステパノフ法の補助多項式条件 | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-character-sums-and-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#thm-33-2|第{n}章 定理 {n}.2-->[第33章 定理 33.2](./ch33-quadratic-twists-and-auxiliary-polynomials.md#thm-33-2)<!--/ref-->・<!--ref:stepanov#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-stepanov-method-proof.md#thm-34-1)<!--/ref-->
-標数$p$のハッセ微分$D^{(k)}$、重複度込み根の個数不等式、および未知数と方程式数の条件$U > E$と次数上界$D$。
+### ハッセ微分とステパノフ法の補助多項式 | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-character-sums-and-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:stepanov#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-stepanov-method-proof.md#thm-34-1)<!--/ref-->
+標数$p$で階乗を回避するハッセ微分作用素$D^{(k)}$と、高い重複度をもつ補助多項式による評価の枠組み。
 
-### 平方剰余の相互法則と最小補助組$q_0 = 18480$の分解条件 | <!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->
+### 平方剰余の相互法則と最小補助組 $q_0 = 18480$ の分解条件 | <!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->
 ルジャンドル記号の相互法則と、$q_0 = 18480,\ d = 9239$の分解条件。
 
-### 円分CM体$E$・原点微分公式と`standardData` | <!--ref:cm-theta-behrend#def-50-1|§{n}.1 定義 {n}.1-->[§50.1 定義 50.1](#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-1|§{n}.2 定理 {n}.1-->[§50.2 定理 50.1](#thm-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-2|命題 {n}.2-->[命題 50.2](#prop-50-2)<!--/ref-->
-標準空間$V$、多重添字の原点微分式`(50.1)`、および正規化テータ級数の整性評価。
+### 円分CM体 $E$ と多変数原点微分公式 | <!--ref:cm-theta-behrend#def-50-1|§{n}.1 定義 {n}.1-->[§50.1 定義 50.1](#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-1|§{n}.2 定理 {n}.1-->[§50.2 定理 50.1](#thm-50-1)<!--/ref-->
+標準エルミート空間とCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$、および形式べき級数の原点微分公式`(50.1)`。
 
-### CM正規形・ルジャンドル公式と非干渉座標での付値下界 | <!--ref:cm-theta-behrend#prop-50-3|§{n}.3 命題 {n}.3-->[§50.3 命題 50.3](#prop-50-3)<!--/ref-->・<!--ref:cm-theta-behrend#lem-50-1|補題 {n}.1-->[補題 50.1](#lem-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](#thm-50-2)<!--/ref-->
-非分解素数における正規形$W\exp(\cdots)$、階乗の付値公式、および非干渉集合上の下界。
+### CM正規形と非干渉座標集合での付値下界 | <!--ref:cm-theta-behrend#prop-50-3|§{n}.3 命題 {n}.3-->[§50.3 命題 50.3](#prop-50-3)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](#thm-50-2)<!--/ref-->
+非分解素数における正規形$W\exp(\cdots)$と、ルジャンドル公式から導かれる非干渉集合上の付値下界。
 :::
 
 ### 具体例の手計算：$d = 9239,\ p = 19$ と $2$ 変数形式模型
@@ -637,10 +664,10 @@ $$
 \end{aligned}
 $$
 
-を得る。**指数展開の階乗がちょうど約分されて消える**一方、前置因子由来の分母$p^k$は消えずに残り、これが$w$方向を$k$回微分したときの損失$k$を生む<!--mn:mn-50-5-->。
+を得る。ここで**指数展開の階乗がちょうど約分されて消える**一方、前置因子に由来する$p^{-k}$が残り、実際に$\nu_p\bigl((a + pk)!\bigr) \ge \bigl\lfloor\frac{a + pk}{p}\bigr\rfloor \ge k$ゆえ$\frac{(a + pk)!}{p^k}$自体は整数となるものの、$k!$との約分後に$(a + pk)!$の付値から$k$を引く損失が生じる<!--mn:mn-50-5-->。
 
-::: margin mn-50-5 | 分母に残るべき乗の由来 | 指数展開の階乗がちょうど約分されて消える
-$\exp(X) = \sum X^k/k!$の$k!$は$w$方向の微分係数$k!$と打ち消し合いますが、正規形の前置因子$\varpi^{p+1}/p$から来た分母$p^k$は打ち消されずに丸ごと残ります。
+::: margin mn-50-5 | 付値から引かれる損失の由来 | 指数展開の階乗がちょうど約分されて消える
+$\exp(X) = \sum X^k/k!$の分母$k!$は$w$方向の微分で出る$k!$と約分されます。分子の$(a + pk)!$は$\nu_p\bigl((a + pk)!\bigr) \ge k$を満たすため$p^k$で割り切れますが、前置因子$\varpi^{p+1}/p$の$k$乗から来た$p^{-k}$によって付値が$\nu_p\bigl((a + pk)!\bigr)$から$k$だけ削られます。
 :::
 
 具体的に$p = 19,\ a = 20$で$k = 17$と$k = 18$を比べよう。$k = 17$では$g = 20 + 19 \cdot 17 = 343 < 19^2 = 361$より$\nu_{19}(343!) = \lfloor 343/19\rfloor = 18$であり、
@@ -649,7 +676,7 @@ $$
 v_{19}\bigl((\partial_z^{343}\partial_w^{17} F)(0, 0)\bigr) = 18 - \frac{20}{360} - 17 = \frac{17}{18}
 $$
 
-となる。$k = 18$では$g = 20 + 19 \cdot 18 = 362 > 361$と$19^2$をまたぐため$\nu_{19}(362!) = 19 + 1 = 20$と$2$増え、分母は$1$しか増えないので
+となる。$k = 18$では$g = 20 + 19 \cdot 18 = 362 > 361$と$19^2$をまたぐため$\nu_{19}(362!) = 19 + 1 = 20$と$2$増え、差し引く$k$は$1$しか増えないので
 
 $$
 v_{19}\bigl((\partial_z^{362}\partial_w^{18} F)(0, 0)\bigr) = 20 - \frac{20}{360} - 18 = \frac{35}{18}
@@ -695,7 +722,9 @@ $$
 >
 > が成り立つ。
 
-式`(50.5)`の二重和は各項で$0 \le \bigl(\frac{g_\tau}{p^e} - g_{-p^e \tau}\bigr)_+ \le \frac{g_\tau}{p^e}$を満たすから、$\tau$についての和は$\frac{B}{p^e}$以下となり、$\sum_{e \ge 1\text{ 奇}} B/p^e = \frac{p B}{p^2 - 1} < \infty$より必ず**絶対収束**する（$B = 0$のときは主和が$0$となる）。もし台$\{\tau \in \Phi : g_\tau > 0\}$が定理 50.2 の非干渉条件を満たせば、$g_{-p^e \tau} = 0$となって主和が$\frac{pB}{p^2 - 1}$に一致し、重みが相手$-p^e\tau$と重なるときだけ正部分の内部で$g_{-p^e\tau}$が引かれる。なお`predictedDivisibility`の主和は常に$e \ge 1$のみを走り、主項に$e = 0$を混ぜない（命題 50.3 で$e = 0$を含み素元付値が$\frac{1}{2}$となる分岐素数$p = d$には別の分岐補正が加わる）。
+式`(50.5)`の二重和は各項で$0 \le \bigl(\frac{g_\tau}{p^e} - g_{-p^e \tau}\bigr)_+ \le \frac{g_\tau}{p^e}$を満たすから、$\tau$についての和は$\frac{B}{p^e}$以下となり、$\sum_{e \ge 1\text{ 奇}} B/p^e = \frac{p B}{p^2 - 1} < \infty$より必ず**絶対収束**する（$B = 0$のときは主和が$0$となる）。
+
+もし台$\{\tau \in \Phi : g_\tau > 0\}$が定理 50.2 の非干渉条件を満たせば、$g_\tau > 0$なる各$\tau$に対して$g_{-p^e \tau} = 0$となり、台外の$g_\tau = 0$では$g_{-p^e \tau} \ge 0$より正部分が$\bigl(-g_{-p^e \tau}\bigr)_+ = 0$となるため、主和は$\frac{pB}{p^2 - 1}$に一致する。これに対し、台の重みが相手$-p^e\tau$と重なるときは正部分の内部で$g_{-p^e\tau}$が引かれる。なお`predictedDivisibility`の主和は常に$e \ge 1$のみを走り、主項に$e = 0$を混ぜない（命題 50.3 で$e = 0$を含み素元付値が$\frac{1}{2}$となる分岐素数$p = d$には別の分岐補正が加わる）。
 
 ---
 
@@ -710,14 +739,14 @@ $$
 | 高可除性の機構 | フロベニウス$q$乗因子の外出し（$k < q$） | 不活性素数の$\Gamma_e$構造による$\sum (g_\tau/p^e - g_{-p^e \tau})_+$ |
 | 損失・障害 | 補助多項式の非零性、$U > E$（未知数が方程式数を上回る条件）と次数上界$D$ | $p$進桁和、$(\#\Phi)N^3(1 + \log_p \max(B, 1))$、および相手方向の衝突 |
 
-最後に式`(50.5)`が次章を生む必然性を確認しよう。$q_0 = 18480,\ d = 9239,\ s = 1$では$q_1 = 8{,}981{,}280 = 2^5 \cdot 3^6 \cdot 5 \cdot 7 \cdot 11$であるから、$\#\Phi = \varphi(q_1) = 1{,}866{,}240$であり、部分集合$\Phi_0 := \{\tau \in \Phi : \tau \equiv 1 \pmod 3\}$の大きさはその半分の$\#\Phi_0 = 933{,}120$である。$\Phi_0$に一様重み$g_\tau = g \ge 1$、$\Phi \setminus \Phi_0$に$g_\tau = 0$（総次数$B = 933{,}120\,g$）を置くと、不活性素数$p = 19 \equiv 1 \pmod 3$では$-19^e \tau \equiv 2 \pmod 3$（$\notin \Phi_0$）ゆえ主和は$\frac{19B}{360} > 0$となる。
+最後に式`(50.5)`が次章を生む必然性を確認しよう。$q_0 = 18480,\ d = 9239,\ s = 1$では$q_1 = 8{,}981{,}280 = 2^5 \cdot 3^6 \cdot 5 \cdot 7 \cdot 11$であるから$\#\Phi = \varphi(q_1) = 1{,}866{,}240$であり、$3 \mid q_1$より全単射$\tau \leftrightarrow -\tau$が$\tau \equiv 1 \pmod 3$と$\tau \equiv 2 \pmod 3$を入れ替えるため、部分集合$\Phi_0 := \{\tau \in \Phi : \tau \equiv 1 \pmod 3\}$の大きさはその半分の$\#\Phi_0 = 933{,}120$である。$\Phi_0$に一様重み$g_\tau = g \ge 1$、$\Phi \setminus \Phi_0$に$g_\tau = 0$（総次数$B = 933{,}120\,g$）を置くと、不活性素数$p = 19 \equiv 1 \pmod 3$では$-19^e \tau \equiv 2 \pmod 3$（$\notin \Phi_0$）ゆえ主和は$\frac{19B}{360} > 0$となる。
 
 ところが同じ$K$の不活性素数$p = 23$（$-9239 \equiv 7 \pmod{23},\ \left(\frac{7}{23}\right) = -1$）では、$23 \equiv -1 \pmod 3$のため任意の正の奇数$e$で$-23^e \tau \equiv +1 \pmod 3$となり、同一座標ではないものの同じ$\Phi_0$内に戻って$g_{-23^e \tau} = g$と衝突し、**保証される下界の主和が$0$になる**（<!--ex:cm-theta-behrend#exr-50-4|問題 {n}.4-->[問題 50.4](../exercises/ex50.md#exr-50-4)<!--/ex-->）。
 
-次章（<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->）はすべての素数と冪で全対の衝突を禁ずる話ではない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、同じ素数$\ell \le kt$に対して時刻添字$0 < i < j < \ell_0$をとり、法$q_1$から$\ell$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-50-6-->。
+次章（<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->）はすべての素数と冪で全対の衝突を禁ずる話ではない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、次章で定める上限以下の同じ素数$\ell$に対して時刻$0, i, j$（$0 < i < j < \ell_0$）をとり、法$q_1$から$\ell$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-50-6-->。
 
-::: margin mn-50-6 | <!--chtext:behrend-iwasawa-tower-->第51章<!--/chtext-->への橋渡し | 三つの時刻が揃うことを禁ずる
-$p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ集合$\Phi_0$へ戻って下界の主和が$0$になります。次章では球面の狭義凸性を用い、法$q_1$の非$\ell$部分で$3$つの時刻が揃うのを避ける配置を選びます。
+::: margin mn-50-6 | 疎な配置の狙い | 三つの時刻が揃うことを禁ずる
+$p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ集合$\Phi_0$へ戻って下界の主和が$0$になります。次章では球面の狭義凸性を用い、法$q_1$の非$\ell$部分で時刻$0, i, j$の$3$つが揃うのを避ける配置を選びます。
 :::
 
 ---
@@ -733,19 +762,23 @@ $p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ�
 
 有理数体$\mathbb{Q}$の有限次アーベル拡大はすべて円分体$\mathbb{Q}(e(1/m))$の部分体として得られ、指数関数$e(x) = e^{2\pi i x}$の有理点における特殊値がアーベル拡大を生成する。**レオポルト・クロネッカー**（Leopold Kronecker）は、同じ役割を虚$2$次体$K$に対して楕円関数とモジュラー関数の特殊値で果たすことを構想し、これを「愛する青春の夢」（*mein liebster Jugendtraum*）と呼んだ。
 
-一般の代数体において、アーベル拡大と基礎体のイデアル類群との対応を完全に打ち立てたのが**高木貞治**（Teiji Takagi）の1920年の類体論である。しかし類体論は拡大の存在とガロア群の構造を与える一方、具体的にどの解析関数の特殊値を添加すればよいかという明示的構成（ヒルベルトの第12問題）は虚$2$次体や特別な場合を除いてなお深い問題として残った（[`[CFT20]`](../references/bibliography.md#bib-cft20), p. 176 *Explicit global class field theory*）。虚$2$次体$K$においては、$\mathcal{O}_K$による虚数乗法を持つ楕円曲線$E_0$の$j$-不変量$j(E_0)$が$K$の最大不分岐アーベル拡大（ヒルベルト類体）を生成し、さらに$E_0$の等分点の特殊値（ウェーバー関数値など）を併せて用いることで$K$のアーベル拡大が明示的に生成される。
+**高木貞治**（Teiji Takagi）の1920年の仕事は、一般の代数体の有限次アーベル拡大を、通常のイデアル類群に対応する不分岐拡大にとどまらず、法に応じて合同条件を課したイデアル類群の商で記述する類体論を築いた。しかし類体論は拡大の存在とガロア群の同型を与える一方、具体的にどの解析関数の特殊値を添加すればよいかという明示的構成（ヒルベルトの第12問題）は、有理数体や虚$2$次体などの場合を除いてなお深い問題として残った（[`[CFT20]`](../references/bibliography.md#bib-cft20), *Explicit global class field theory*）。虚$2$次体$K$においては、$\mathcal{O}_K$による虚数乗法を持つ楕円曲線$E_0$の$j$-不変量$j(E_0)$が$K$の最大不分岐アーベル拡大（ヒルベルト類体）を生成し、さらに$E_0$の等分点の特殊値（ウェーバー関数値など）を併せて用いることで$K$の一般のアーベル拡大が明示的に生成される。
 
 #### 2. チョウラとセルバーグの逸話——$L(1/2, \chi_{-163})$の符号と4倍の取り違え
 
-虚$2$次体のCM周期と$L$関数の値が解析的整数論の劇的な局面で交差した出来事が、**アトレ・セルバーグ**（Atle Selberg）と**サルヴァダマン・チョウラ**（Sarvadaman Chowla）の1967年論文[`[SC1967]`](../references/bibliography.md#bib-sc1967)と、セルバーグの回想記録（[`[Selberg対談]`](../references/bibliography.md#bib-selberg-interview), pp. 7–8）に記されている。
+虚$2$次体のCM周期と$L$関数の値をめぐる経緯については、**アトレ・セルバーグ**（Atle Selberg）自身の回想（[`[Selberg対談]`](../references/bibliography.md#bib-selberg-interview), pp. 7–8）に**サルヴァダマン・チョウラ**（Sarvadaman Chowla）との計算の逸話が語られており、そこから得られた周期公式の論文が1967年の共著[`[SC1967]`](../references/bibliography.md#bib-sc1967)である。
 
-チョウラは$K = \mathbb{Q}(\sqrt{-163})$に対応する実原始二次指標$\chi_{-163}(n) = \left(\frac{n}{163}\right)$を調べ、$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$が負の値になったように見えるがどう思うか、とセルバーグに尋ねた。なぜ$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) < 0$ならば大事件だったのかは、本書の定理だけからも即座に見える。$s > 1$ではオイラー積（<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (1)）より$L(s, \chi_{-163}) > 0$であり、さらに$s = 1$では実非主指標に対する<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)によって厳密に**$L(1, \chi_{-163}) > 0$**が成り立つ。$L(s, \chi_{-163})$は実区間$[\frac{1}{2}, 1]$上連続な実数値関数（<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)）だから、もし$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) < 0$なら中間値の定理によって$(\frac{1}{2}, 1)$に零点が生まれ、ディリクレのGRHへの反例になってしまうのである。
+ここでは$\chi_{-163}(n) := \left(\frac{n}{163}\right)$と定義する。$163 \equiv 3 \pmod 8$ゆえ<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->の$d \equiv 7 \pmod 8$の条件は使わないが、オイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref--> (1)）より$(-1)^{81} = -1$すなわち$\chi_{-163}(-1) = -1$が従い、素数法の非主指標であるため導手$163$の実原始指標である（<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)）。セルバーグの回想によれば、チョウラは$K = \mathbb{Q}(\sqrt{-163})$に関わる$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$を調べ、負の値になったように見えるがどう思うか、とセルバーグに尋ねた。
 
-セルバーグが計算を見直すと、零点が見つかったわけではなく、エプスタインゼータ関数に現れる正定値$2$元$2$次形式の表記上の**$4$倍の取り違え**があった。すなわち、偶数中央係数の形式$A x^2 + 2B xy + C y^2$で正にとる行列式$AC - B^2$と、一般整数係数の形式$A x^2 + B' xy + C y^2$で正にとる判別式$4AC - B'^2$を混同していたのである。これを正すと$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$は負ではなく**小さな正の数**であった。そしてこのときエプスタインゼータ関数の$s = 1$における極の近傍の展開を追究したことが、CM周期と$\Gamma$関数の有理点特殊値および$L'(1, \chi_{-d})/L(1, \chi_{-d})$を結ぶ**チョウラ＝セルバーグの公式**（[`[SC1967]`](../references/bibliography.md#bib-sc1967)）へと結実した。
+なぜ$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) < 0$ならば重大だったのかは、本書の定理だけからも直ちに見える。$s > 1$ではオイラー積（<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (1)）より$L(s, \chi_{-163}) > 0$であり、さらに$s = 1$では実非主指標に対する<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)によって$L(1, \chi_{-163}) > 0$が成り立つ。$L(s, \chi_{-163})$は実区間$[\frac{1}{2}, 1]$上連続な実数値関数（<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)）だから、もし$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) < 0$なら中間値の定理によって$(\frac{1}{2}, 1)$に零点が生まれ、ディリクレのGRHへの反例になってしまうのである。
+
+セルバーグが計算を見直すと、零点が見つかったわけではなく、エプスタインゼータ関数に現れる正定値$2$元$2$次形式の表記上の**$4$倍の取り違え**があった（[`[Selberg対談]`](../references/bibliography.md#bib-selberg-interview), pp. 7–8）。すなわち、偶数中央係数の形式$A x^2 + 2B xy + C y^2$で正にとる行列式$AC - B^2$と、一般整数係数の形式$A x^2 + B' xy + C y^2$で正にとる判別式$4AC - B'^2$を混同していたのである。これを正すと$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$は負ではなく小さな正の数であった。そしてエプスタインゼータ関数の$s = 1$における極の近傍の展開を追究した成果が、CM周期と$\Gamma$関数の有理点特殊値および$L'(1, \chi_{-d})/L(1, \chi_{-d})$を結ぶ**チョウラ＝セルバーグの公式**の論文[`[SC1967]`](../references/bibliography.md#bib-sc1967)としてまとめられた。
 
 #### 3. 本書独自の再計算：途中打切りの罠と $L(1/2, \chi_{-163}) > 1/24$ の証明
 
-チョウラとセルバーグが用いたエプスタインゼータ関数による急速収束表示とは別に、本書の読者として<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)の条件収束級数$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) = \sum_{n=1}^\infty \frac{\chi(n)}{\sqrt{n}}$と**整数演算だけ**から$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) > \frac{1}{24} > 0$を手計算可能な水準で確かめよう。$\chi(n) := \left(\frac{n}{163}\right)$はオイラー規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref--> (1)）により$n^{81} \bmod 163 \in \{0, 1, 162\}$を$0, +1, -1$へ写して決まる。最初の$1$周期$1 \le n \le 163$について累積和$A_n := \sum_{j=1}^n \chi(j)$、平均からの偏差累積和$B_n := \sum_{j=1}^n (A_j - 1)$、および$10^5$倍した整数床の和$T := \sum_{n=1}^{163} \chi(n)\bigl\lfloor 10^5/\sqrt{n}\bigr\rfloor$は次の短い整数のみのループで計算できる：
+チョウラとセルバーグが用いたエプスタインゼータ関数による急速収束表示とは別に、<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)の条件収束級数$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) = \sum_{n=1}^\infty \frac{\chi(n)}{\sqrt{n}}$と**整数演算だけ**から$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) > \frac{1}{24} > 0$を確かめよう。$\chi(n) := \left(\frac{n}{163}\right)$はオイラーの規準により$n^{81} \bmod 163 \in \{0, 1, 162\}$を$0, +1, -1$へ写して決まる。また非負整数$M$の非負平方根の床を$\operatorname{isqrt}(M) := \lfloor\sqrt{M}\rfloor$とおくと、任意の整数$k \ge 0$と$n \ge 1$について$k \le 10^5/\sqrt{n}$は$k^2 \le 10^{10}/n$、すなわち$k^2 \le \lfloor 10^{10}/n\rfloor$と同値であるから、$\bigl\lfloor 10^5/\sqrt{n}\bigr\rfloor = \operatorname{isqrt}\bigl(\lfloor 10^{10}/n\rfloor\bigr)$が成り立ち、小数演算は不要である。
+
+最初の$1$周期$1 \le n \le 163$について累積和$A_n := \sum_{j=1}^n \chi(j)$、平均からの偏差累積和$B_n := \sum_{j=1}^n (A_j - 1)$、および$10^5$倍した整数床の和$T := \sum_{n=1}^{163} \chi(n)\bigl\lfloor 10^5/\sqrt{n}\bigr\rfloor$は、次の整数のみのループで計算できる：
 
 ```text
 A = 0; S_A = 0; B = 0; B_min = 0; B_max = 0; T = 0
@@ -765,7 +798,7 @@ $$
 \sum_{n=1}^{163} \frac{\chi(n)}{\sqrt{n}} \in \left[\frac{-553 - 81}{10^5},\ \frac{-553 + 81}{10^5}\right] = \left[-\frac{634}{10^5},\ -\frac{472}{10^5}\right]
 $$
 
-となり、**第$1$周期を打ち切っただけの部分和は負になる**！$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$が小さい正数にすぎないため、途中の打切りだけでは符号を誤ってしまう鮮やかな実例である。
+となり、**第$1$周期を打ち切っただけの部分和は負になる**。$L\bigl(\frac{1}{2}, \chi_{-163}\bigr)$が小さい正数であるため、途中の打切りだけでは符号が反転して見える例になっている。
 
 次に$n \ge 164$の尾部を$2$度の部分和変形で下から評価する。$u_n := \frac{1}{\sqrt{n}}$、$D_n := u_n - u_{n+1}$とおく。関数$x \mapsto x^{-1/2}$への平均値の定理より、各$n \ge 1$に対しある$\xi_n \in (n, n + 1)$が存在して$D_n = \frac{1}{2\xi_n^{3/2}} > 0$となる。$\xi_n < n + 1 < \xi_{n+1}$より$D_n$は正かつ狭義単調減少（$D_n - D_{n+1} > 0$）であり、とくに$n = 164$では$\xi_{164} > 164$から
 
@@ -795,11 +828,11 @@ L\!\left(\frac{1}{2}, \chi_{-163}\right)
 \end{aligned}
 $$
 
-（$86{,}453 \times 24 = 2{,}074{,}872 > 2{,}050{,}000$）と厳密に正であることが確定する。
+（$86{,}453 \times 24 = 2{,}074{,}872 > 2{,}050{,}000$）となり、正の下界$L\bigl(\frac{1}{2}, \chi_{-163}\bigr) > \frac{1}{24} > 0$が得られる。
 
 #### 4. 周期尺度 $J$ の絶対値公式と2026年の証明路線
 
 チョウラとセルバーグが$s = 1$で結んだCM周期$\Omega_0$と対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$（<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->の非消滅によって定義が支えられる）の関係こそ、<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->で用いた周期尺度$J$の絶対値公式$\lvert J\rvert^2 = 1/\Omega$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`norm_jetScale_sq`）の源流である。
 
-なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。従来のCM論が主として$0$階の特殊値を取り出したのに対し、本章では尺度$J$で正規化したCMテータ関数を原点で高階偏微分することで不活性素数上の高い付値下界を引き出し、これが<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式へと繋がっていく。
+なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。虚数乗法論の周期とチョウラ＝セルバーグの公式が与えた尺度$J$（$\lvert J\rvert^2 = 1/\Omega$）を土台として、本章では$J$で正規化したCMテータ関数の原点における高階偏微分から不活性素数上の高い$p$進付値下界を引き出した。この周期尺度と$p$進可除性の結合が、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式へと繋がっていく。
 :::
