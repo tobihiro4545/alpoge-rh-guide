@@ -1,14 +1,14 @@
 # 第<!--chnum:polynomial-rings-->26<!--/chnum-->章 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ
 
-<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で私たちは、三角不等式$3 + 4\cos\theta + \cos 2\theta \ge 0$とゼータ関数の部分分数展開を結びつけることで、<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->以来の宿題であった**素数定理**（<!--ref:pnt#thm-25-2|第{n}章 定理 {n}.2-->[第25章 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->）を無条件で完結させた。しかし同時に、同じ枠組みのままでは無零点領域の幅が$\frac{c_0}{\log(\lvert t\rvert + 2)}$へと縮んでしまい、臨界線$\operatorname{Re}(s) = \frac{1}{2}$どころか固定幅の帯$\operatorname{Re}(s) > 1 - \varepsilon_0$にも届かないという**古典的手法の壁**（<!--ref:pnt#sec-25-3-wall|第{n}章 §{n}.3-->[第25章 §25.3](./ch25-pnt-and-classical-wall.md#sec-25-3-wall)<!--/ref-->）にも直面した。
+<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で私たちは、三角不等式$3 + 4\cos\theta + \cos 2\theta \ge 0$とゼータ関数の部分分数展開を結びつけることで、<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->以来の宿題であった**素数定理**（<!--ref:pnt#thm-25-2|第{n}章 定理 {n}.2-->[第25章 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->）を無条件で証明した。しかし同時に、同じ枠組みのままでは無零点領域の幅が$\frac{c_0}{\log(\lvert t\rvert + 2)}$へと縮んでしまい、臨界線$\operatorname{Re}(s) = \frac{1}{2}$どころか固定幅の帯$\operatorname{Re}(s) > 1 - \varepsilon_0$にも届かないという**古典的手法の壁**（<!--ref:pnt#sec-25-3-wall|第{n}章 §{n}.3-->[第25章 §25.3](./ch25-pnt-and-classical-wall.md#sec-25-3-wall)<!--/ref-->）にも直面した。
 
-ここで素数の世界を一歩離れ、まったく別の方向からこの壁を見つめ直してみよう。実は数学の世界には、整数の環$\mathbb{Z}$とそっくりの構造をもちながら、**すでにリーマン予想の類似物が完全に証明されている「平行世界」**が存在する。それが、有限個の元からなる四則演算の世界――**有限体**$\mathbb{F}_q$と、その上の多項式環$\mathbb{F}_q[T]$および代数曲線の世界である。
+ここからは**第IV部「有限体と曲線上のリーマン予想」**（<!--ch:polynomial-rings..stepanov-->[第26章](./ch26-ideals-and-polynomial-rings.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）へ入り、整数の世界を一歩離れて別の舞台からこの壁を見つめ直そう。整数の環$\mathbb{Z}$とよく似た構造を持ちながら、**リーマン予想の類似物がすでに証明されている「平行世界」**――有限個の元からなる四則演算の世界である**有限体**と、その上の多項式環および代数曲線――が存在する。
 
-続く<!--ch:frobenius-function-field..stepanov-->[第29章](./ch29-frobenius-and-polynomial-zeta.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->では、有限体上の多項式や曲線に付随するゼータ関数を築く。その際、一般の代数曲線に対する合同ゼータ関数の有理性や関数等式などは外部定理として引用したうえで、**奇標数の有限体$\mathbb{F}_q$上で平方因子を持たない非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める超楕円曲線$y^2 = f(x)$の滑らかな射影モデル**については、有理点個数の誤差が平方根スケール$\sqrt{q}$に収まること（超楕円曲線版のリーマン予想）を**ステパノフ法**（[`[Ste1969]`](../references/bibliography.md#bib-ste1969), [`[Bom1973]`](../references/bibliography.md#bib-bom1973), [`[IK04]`](../references/bibliography.md#bib-ik04)）によって初等的に完全証明する予定である。そしてそれだけにとどまらない。<!--ch:cm-theta-behrend..main-inequality-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の仕事（[`[Alp26]`](../references/bibliography.md#bib-alp26)）――現在も人間が読める形への書き直しと数学的検証が進められている、リーマン予想およびディリクレ$L$関数の一般化リーマン予想のLean 4形式証明――は、この有限体上のステパノフ法で鍛えられた「高い重複度を持つ補助構成と上界の衝突」という設計図を、総定値ユニタリ群上の連鎖テータリフトを通じて整数$\mathbb{Z}$の舞台へ移し替えることで古典の壁を突破している。
+続く<!--ch:frobenius-function-field..stepanov-->[第29章](./ch29-frobenius-and-polynomial-zeta.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->では、有限体上の多項式環や代数曲線に付随するゼータ関数を築く。第IV部の到達点である<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->では、滑らかな射影モデルおよび合同ゼータ関数の有理性・関数等式を外部定理として引用したうえで、**奇標数の有限体上で平方因子を持たない非定数多項式$f(x)$が定める曲線$y^2 = f(x)$の滑らかな射影モデル**について、有理点個数の誤差が平方根スケールに収まること（曲線版リーマン予想）を**ステパノフ法**（[`[Ste1969]`](../references/bibliography.md#bib-ste1969), [`[Bom1973]`](../references/bibliography.md#bib-bom1973), [`[IK04]`](../references/bibliography.md#bib-ik04)）によって初等的に証明する予定である。さらに第VII部（<!--ch:cm-theta-behrend..main-inequality-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の仕事（[`[Alp26]`](../references/bibliography.md#bib-alp26)――現在も人間が読める形への書き直しと数学的検証が進められている、リーマン予想およびディリクレ$L$関数の一般化リーマン予想のLean 4形式証明）は、このステパノフ法の設計図を総定値ユニタリ群上の連鎖テータリフトを通じて整数$\mathbb{Z}$の舞台へ移し替えている。
 
-では、その平行世界の出発点である**有限体**とは、そもそもどうやって作るのだろうか。素数$p$を法とする時計の算数$\mathbb{Z}/p\mathbb{Z}$を作れば、要素数$2, 3, 5, 7, \dots$の足し算・引き算・掛け算・割り算が閉じた世界が得られることは初等整数論でお馴染みである。ところが、「$4$個の元からなる四則演算の世界」を作ろうとして$4$で割った余り$\mathbb{Z}/4\mathbb{Z}$を考えると、$\overline{2} \cdot \overline{2} = \overline{0}$となってしまい、$0$以外の数$\overline{2}$で割ることができなくなる。要素数$4$や$8$や$9$の有限体は本当に存在するのか、もし存在するならどのように構成され、同じ要素数に対して本質的に何種類あるのだろうか。
+では、その平行世界の入口となる有限個の元からなる体とは、そもそもどうやって作るのだろうか。素数$p$を法とする剰余の算数$\mathbb{Z}/p\mathbb{Z}$を作れば、要素数$2, 3, 5, 7, \dots$の四則演算が閉じた世界が得られる。ところが「$4$個の元からなる四則演算の世界」を作ろうとして$4$で割った余り$\mathbb{Z}/4\mathbb{Z}$を考えると、$\overline{2} \cdot \overline{2} = \overline{0}$となって$\overline{0}$以外の数$\overline{2}$で割ることができなくなる。**$4$個の元からなる体は本当に作れるのだろうか**。
 
-実数$\mathbb{R}$では解けない方程式$X^2 + 1 = 0$の解として虚数単位$i$を付け足し複素数$\mathbb{C}$を作ったのと同じ発想で、$\mathbb{F}_2$上では解を持たない多項式$T^2 + T + 1$の根を付け足すと、要素数$4$の美しい体$\mathbb{F}_4$が誕生する。本章では抽象代数学を未習の読者を想定し、**環とイデアル**（<!--ref:polynomial-rings#sec-26-1|§{n}.1-->[§26.1](#sec-26-1)<!--/ref-->）および**準同型定理・分数体・極大イデアル**（<!--ref:polynomial-rings#sec-26-2|§{n}.2-->[§26.2](#sec-26-2)<!--/ref-->）を最小の公理から立ち上げる。続いて多項式環$\mathbb{F}[T]$の**割り算・根・ユークリッドの互除法**（<!--ref:polynomial-rings#sec-26-3|§{n}.3-->[§26.3](#sec-26-3)<!--/ref-->）から**既約性と一意分解・$4$元体**（<!--ref:polynomial-rings#sec-26-4|§{n}.4-->[§26.4](#sec-26-4)<!--/ref-->）へと進み、最後に**標数と分解体**（<!--ref:finite-fields#sec-27-1|§{n}.1-->[§27.1](./ch27-polynomial-rings-and-finite-fields.md#sec-27-1)<!--/ref-->）、**乗法群の巡回性**（<!--ref:finite-fields#sec-27-2|§{n}.2-->[§27.2](./ch27-polynomial-rings-and-finite-fields.md#sec-27-2)<!--/ref-->）、そして**有限体$\mathbb{F}_q$の存在・同型を除く一意性・任意次数の既約多項式の存在**（<!--ref:finite-fields#sec-27-3|§{n}.3-->[§27.3](./ch27-polynomial-rings-and-finite-fields.md#sec-27-3)<!--/ref-->）までを一切の循環論法なしに証明し切る。
+実数$\mathbb{R}$では解けない方程式$X^2 + 1 = 0$の解$i$を付け足して複素数$\mathbb{C}$を作ったのと同じ発想で、$\mathbb{F}_2$上で根を持たない多項式$T^2 + T + 1$の根を付け足すと、要素数$4$の体$\mathbb{F}_4$が誕生する。本章では抽象代数学を未習の読者を想定し、**環とイデアル**（<!--ref:polynomial-rings#sec-26-1|§{n}.1-->[§26.1](#sec-26-1)<!--/ref-->）および**準同型定理・分数体と極大イデアル・素体$\mathbb{F}_p$**（<!--ref:polynomial-rings#sec-26-2|§{n}.2-->[§26.2](#sec-26-2)<!--/ref-->）を最小の公理から立ち上げ、続いて多項式環$\mathbb{F}[T]$の**割り算・根・ユークリッドの互除法**（<!--ref:polynomial-rings#sec-26-3|§{n}.3-->[§26.3](#sec-26-3)<!--/ref-->）から**既約性と一意分解・$4$元体$\mathbb{F}_4$の構成**（<!--ref:polynomial-rings#sec-26-4|§{n}.4-->[§26.4](#sec-26-4)<!--/ref-->）までを証明する。素数や既約多項式から体を具体的に構成するところまでを本章でやり切り、一般の素数べき位数の有限体が存在するか、同じ位数に対して同型を除いて一意かという問いは、次章（<!--ch:finite-fields-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)<!--/ch-->）への動機とする。
 
 ---
 
@@ -16,9 +16,6 @@
 ## §26.1 環とイデアル
 
 ::: prereq
-### 素数と合成数の定義 | <!--ref:preface#def-0-1|{label} §{n}.1 定義 {n}.1-->[序文 §0.1 定義 0.1](./ch00-preface.md#def-0-1)<!--/ref-->
-$2$以上の自然数のうち$1$と自分自身以外に正の約数を持たないものを素数と呼び、素数全体の集合を$\mathcal{P}$で表す。
-
 ### 整数の整除 | <!--ref:arithmetic-abel#def-1-1|第{n}章 §{n}.1 定義 {n}.1-->[第1章 §1.1 定義 1.1](./ch01-arithmetic-and-abel-summation.md#def-1-1)<!--/ref-->
 整数$a \in \mathbb{Z}$と自然数$d \in \mathbb{N}$に対する整除$d \mid a$の定義（$a = dk$となる整数$k \in \mathbb{Z}$の存在）。
 :::
@@ -175,7 +172,7 @@ a'b' - ab &= ay + bx + xy \in I
 \end{aligned}
 $$
 
-がイデアルの定義(2)(3)から従う。よって$(a' + b') + I = (a + b) + I$かつ$a'b' + I = ab + I$であり、加法と乗法はともに代表元に依らない。結合律・交換律・分配律・単位元法則は$R$の法則からそのまま受け継がれ、自然な射影$\pi\colon R \to R/I$（$\pi(a) := a + I$）は$\pi(1_R) = 1_R + I$を満たす全射環準同型である。またイデアル$I \subseteq R$について、$1_R \in I$ならば任意の$r \in R$で$r = r\cdot 1_R \in I$となるから$I = R$である（より一般に$u \in I \cap R^\times$なら$1_R = u^{-1}u \in I \implies I = R$）。したがって
+が定義 26.2 の条件 2・3 から従う。よって$(a' + b') + I = (a + b) + I$かつ$a'b' + I = ab + I$であり、加法と乗法はともに代表元に依らない。結合律・交換律・分配律・単位元法則は$R$の法則からそのまま受け継がれ、自然な射影$\pi\colon R \to R/I$（$\pi(a) := a + I$）は$\pi(1_R) = 1_R + I$を満たす全射環準同型である。またイデアル$I \subseteq R$について、$1_R \in I$ならば任意の$r \in R$で$r = r\cdot 1_R \in I$となるから$I = R$である（より一般に$u \in I \cap R^\times$なら$1_R = u^{-1}u \in I \implies I = R$）。したがって
 
 $$
 I \ne R \iff 1_R \notin I \iff 1_R + I \ne 0_R + I
@@ -196,7 +193,7 @@ $$
 単位的可換環、単元、整域（乗法の簡約律）、体、環準同型、ならびにイデアル、剰余環$R/I$、素イデアル、極大イデアルの定義。
 :::
 
-ここで「環から別の環への写像（準同型）」の核と像を整理する**準同型定理**と、整域から分数の世界を作る**分数体**の構成をまとめて確立しよう。多項式環から有限体$\mathbb{F}_q$を作るときも、多項式環を分数にして有理関数体$\mathbb{F}_q(T)$を作るときも、この命題 26.1 がすべての計算を支える基礎になる。
+ここで「環から別の環への写像（準同型）」の核と像を整理する**準同型定理**と、整域から分数の世界を作る**分数体**の構成をまとめて確立しよう。多項式環$\mathbb{F}[T]$の商環として$4$元体$\mathbb{F}_4$などの体を作るときも、$\mathbb{F}[T]$を分数にして有理関数体$\mathbb{F}(T)$を作るときも、この命題 26.1 がすべての計算を支える基礎になる。
 
 <a id="prop-26-1"></a>
 > **命題 26.1（環の準同型定理と整域の分数体$\operatorname{Frac}(R)$の構成）**
@@ -287,8 +284,8 @@ $$
 
 ここで初学者が混同しやすい**「商環（剰余環）$R/I$」と「分数体（商体）$\operatorname{Frac}(R)$」の違い**を整理しておこう。どちらも商（quotient）に由来する名を持ち、自然な準同型写像はいずれも$R$を出発点とするが、前者は元を同一視する全射、後者は体へ埋め込む単射という異なる役割を持つ構成である。
 
-- **商環（剰余環）$R/I$**は、$I$の元をすべて$0$とみなして同値類にまとめる操作であり、自然な準同型写像$\pi\colon R \to R/I$（$a \mapsto a + I$）は**全射**である。たとえば無限環$\mathbb{Z}$を単項イデアル$(5) = 5\mathbb{Z}$で割ると、元の個数が$5$個の有限体$\mathbb{Z}/5\mathbb{Z} = \mathbb{F}_5$が得られる一方、$I = (4)$では零因子$\overline{2}$が生じて体にならない。境界例として零イデアル$I = (0_R)$をとると$R/(0_R) \cong R$となり、何も潰されない。
-- **分数体（商体）$\operatorname{Frac}(R)$**は、整域$R$をそのまま保ったまま、$0$以外の元の逆数$\frac{1}{b}$を付け加えて体へ埋め込む操作であり、自然な準同型写像$\iota\colon R \to \operatorname{Frac}(R)$（$a \mapsto \frac{a}{1_R}$）は**単射**である。たとえば$\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$であり、多項式環$\mathbb{F}_q[T]$の分数体$\operatorname{Frac}(\mathbb{F}_q[T])$は有理関数体$\mathbb{F}_q(T)$になる。なお$R$がすでに体である場合はすべての非零元が逆元を持つため$\iota\colon R \xrightarrow{\sim} \operatorname{Frac}(R)$は同型になる。
+- **商環（剰余環）$R/I$**は、$I$の元をすべて$0$とみなして同値類にまとめる操作であり、自然な準同型写像$\pi\colon R \to R/I$（$a \mapsto a + I$）は**全射**である。たとえば無限環$\mathbb{Z}$を単項イデアル$(5) = 5\mathbb{Z}$で割ると、元の個数が$5$個の体$\mathbb{Z}/5\mathbb{Z}$（直後の補題 26.1 で定める素体$\mathbb{F}_5$）が得られる一方、$I = (4)$では零因子$\overline{2}$が生じて体にならない。境界例として零イデアル$I = (0_R)$をとると$R/(0_R) \cong R$となり、何も潰されない。
+- **分数体（商体）$\operatorname{Frac}(R)$**は、整域$R$をそのまま保ったまま、$0$以外の元の逆数$\frac{1}{b}$を付け加えて体へ埋め込む操作であり、自然な準同型写像$\iota\colon R \to \operatorname{Frac}(R)$（$a \mapsto \frac{a}{1_R}$）は**単射**である。たとえば$\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$であり、体$\mathbb{F}$上の多項式環$\mathbb{F}[T]$の分数体$\operatorname{Frac}(\mathbb{F}[T])$は次節で導入する有理関数体$\mathbb{F}(T)$になる。なお$R$がすでに体である場合はすべての非零元が逆元を持つため$\iota\colon R \xrightarrow{\sim} \operatorname{Frac}(R)$は同型になる。
 
 <a id="table-26-1"></a>
 
@@ -300,9 +297,9 @@ $$
 | 境界での挙動 | $I = (0_R)$なら$R/(0_R) \cong R$ | $R$がすでに体なら$\operatorname{Frac}(R) \cong R$ |
 | 必ず体になるか | 否（$I$が極大イデアルのときに限り体になる） | 常に体になる |
 | $\mathbb{Z}$での代表例 | $\mathbb{Z}/5\mathbb{Z} = \mathbb{F}_5$（有限体）、$\mathbb{Z}/4\mathbb{Z}$（体でない） | $\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$（有理数体・無限体） |
-| $\mathbb{F}_q[T]$での例 | $\mathbb{F}_2[T]/(T^2 + T + 1) = \mathbb{F}_4$（有限体） | $\operatorname{Frac}(\mathbb{F}_q[T]) = \mathbb{F}_q(T)$（有理関数体・無限体） |
+| $\mathbb{F}[T]$での例 | $\mathbb{F}_2[T]/(T^2 + T + 1) = \mathbb{F}_4$（$4$元体） | $\operatorname{Frac}(\mathbb{F}[T]) = \mathbb{F}(T)$（有理関数体・無限体） |
 
-商環$R/I$と分数体$\operatorname{Frac}(R)$は互いに逆の操作ではない（$\pi\colon R \to R/I$と$\iota\colon R \to \operatorname{Frac}(R)$はいずれも$R$からの写像であり、一方は$I$を$0$に潰す全射、他方は逆元を補って埋め込む単射という異なる役割を担う）。この対比を頭に置いたうえで、商環$R/I$が「いつ整域になり、いつ体になるのか」をイデアル$I$の性質で特徴づける次の基本補題を証明しよう。とくに(2)の両方向（極大性 $\iff$ 体性）は、このあと多項式環の商環として$\mathbb{F}_4$や$\mathbb{F}_q$を生み出す直接のエンジンになる。
+商環$R/I$と分数体$\operatorname{Frac}(R)$は互いに逆の操作ではない（$\pi\colon R \to R/I$と$\iota\colon R \to \operatorname{Frac}(R)$はいずれも$R$からの写像であり、一方は$I$を$0$に潰す全射、他方は逆元を補って埋め込む単射という異なる役割を担う）。この対比を頭に置いたうえで、商環$R/I$が「いつ整域になり、いつ体になるのか」をイデアル$I$の性質で特徴づける次の基本補題を証明しよう。とくに(2)の両方向（極大性 $\iff$ 体性）は、このあと素体$\mathbb{F}_p$や$4$元体$\mathbb{F}_4$、さらには次章で扱う一般の有限体を生み出す直接のエンジンになる。
 
 <a id="lem-26-1"></a>
 > **補題 26.1（剰余環の整域性・体性と素イデアル・極大イデアルの同値性、および素体$\mathbb{F}_p$）**
@@ -399,22 +396,22 @@ $$
 >   - $P = fg$（$f, g \in \mathbb{F}[T]$）と分解されるならば必ず$\deg f = 0$または$\deg g = 0$が成り立つとき、$P$を$\mathbb{F}$上の**既約多項式**（irreducible polynomial）という。$\deg P \ge 1$で既約でない多項式（すなわち$\deg f \ge 1$かつ$\deg g \ge 1$となる$P = fg$が存在するもの）を**可約多項式**（reducible polynomial）という。
 >   - 任意の$f, g \in \mathbb{F}[T]$に対して$P \mid fg \implies P \mid f \text{ または } P \mid g$が成り立つとき、$P$を$\mathbb{F}[T]$の**素元**（prime element）という。
 
-多項式環を扱う際に、初学者が最初に踏む重要な落とし穴が$1$つある。それは**「形式的多項式としての等しさ」と「値を代入して得られる関数としての等しさ」の違い**である<!--mn:mn-26-7-->。実数$\mathbb{R}$や有理数$\mathbb{Q}$などの一般の無限体$\mathbb{F}$の上では、すべての$x \in \mathbb{F}$で$f(x) = g(x)$ならば係数もすべて一致する（直後に証明する<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](#lem-26-2)<!--/ref--> (2)の通り、非零多項式は有限個しか根を持たないためである）。ところが**有限体$\mathbb{F}_q$の上ではそうではない**。たとえば$\mathbb{F}_2 = \{\overline{0}, \overline{1}\}$上の多項式$f(T) = T^2 + T \in \mathbb{F}_2[T]$は$T^2$の係数が$\overline{1} \ne \overline{0}$なので多項式としては$0$ではない（$\deg f = 2$）。しかし$T = \overline{0}$を代入すると$\overline{0}^2 + \overline{0} = \overline{0}$、$T = \overline{1}$を代入しても$\overline{1}^2 + \overline{1} = \overline{2} = \overline{0}$となり、関数としては恒等的に$0$になる。だからこそ定義 26.3 では「関数」ではなく「係数列の形式和」として$\mathbb{F}[T]$を定義したのである。
+多項式環を扱う際に、初学者が最初に踏む重要な落とし穴が$1$つある。それは**「形式的多項式としての等しさ」と「値を代入して得られる関数としての等しさ」の違い**である<!--mn:mn-26-7-->。実数$\mathbb{R}$や有理数$\mathbb{Q}$などの一般の無限体$\mathbb{F}$の上では、すべての$x \in \mathbb{F}$で$f(x) = g(x)$ならば係数もすべて一致する（直後に証明する<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](#lem-26-2)<!--/ref--> (2)の通り、非零多項式は有限個しか根を持たないためである）。ところが**元が$q$個ある体$\mathbb{F}$（$\#\mathbb{F} = q < \infty$）の上ではそうではない**。たとえば$\mathbb{F}_2 = \{\overline{0}, \overline{1}\}$上の多項式$f(T) = T^2 + T \in \mathbb{F}_2[T]$は$T^2$の係数が$\overline{1} \ne \overline{0}$なので多項式としては$0$ではない（$\deg f = 2$）。しかし$T = \overline{0}$を代入すると$\overline{0}^2 + \overline{0} = \overline{0}$、$T = \overline{1}$を代入しても$\overline{1}^2 + \overline{1} = \overline{2} = \overline{0}$となり、関数としては恒等的に$0$になる。だからこそ定義 26.3 では「関数」ではなく「係数列の形式和」として$\mathbb{F}[T]$を定義したのである。
 
 ::: margin mn-26-7 | 初学者の落とし穴 | 形式的多項式としての等しさ
-多項式$f(T) = \sum_{k=0}^n a_k T^k \in R[T]$と、その係数環または拡大環$S \supseteq R$の元$x \in S$に対し、代入値$f(x) := \sum_{k=0}^n a_k x^k \in S$を対応させる写像$\mathrm{ev}_x\colon R[T] \to S$は常に環準同型（**代入準同型**）になります。$\mathbb{F}_2[T]$の$T^2 + T$は$\mathbb{F}_2$上では全点で$0$になりますが、後の$\mathbb{F}_4 := \mathbb{F}_2[T]/(T^2 + T + 1)$で$T^2 + T + 1$の根となる元$\alpha$を代入すると、$\alpha^2 + \alpha = \overline{1} \ne \overline{0}$と非零の値をとります。
+多項式$f(T) = \sum_{k=0}^n a_k T^k \in R[T]$と、その係数環または拡大環$S \supseteq R$の元$x \in S$に対し、代入値$f(x) := \sum_{k=0}^n a_k x^k \in S$を対応させる写像$\operatorname{ev}_x\colon R[T] \to S$は常に環準同型（**代入準同型**）になります。$\mathbb{F}_2[T]$の$T^2 + T$は$\mathbb{F}_2$上では全点で$0$になりますが、後の$\mathbb{F}_4 := \mathbb{F}_2[T]/(T^2 + T + 1)$で$T^2 + T + 1$の根となる元$\alpha$を代入すると、$\alpha^2 + \alpha = \overline{1} \ne \overline{0}$と非零の値をとります。
 :::
 
 なお、任意の多項式$f(T) = \sum_{k=0}^n a_k T^k \in \mathbb{F}[T]$と体拡大$L \supseteq \mathbb{F}$の元$x \in L$に対して、代入写像
 
 $$
 \begin{aligned}
-\mathrm{ev}_x\colon \mathbb{F}[T] &\to L, \\
-\mathrm{ev}_x\bigl(f(T)\bigr) &:= f(x) = \sum_{k=0}^n a_k x^k
+\operatorname{ev}_x\colon \mathbb{F}[T] &\to L, \\
+\operatorname{ev}_x\bigl(f(T)\bigr) &:= f(x) = \sum_{k=0}^n a_k x^k
 \end{aligned}
 $$
 
-が環準同型（すなわち$(f + g)(x) = f(x) + g(x)$、$(fg)(x) = f(x)g(x)$、$\mathrm{ev}_x(1) = 1_L$）になることを念のため確かめておこう。実際、$f(T) = \sum_{i=0}^n a_i T^i$と$g(T) = \sum_{j=0}^m b_j T^j$の積$(fg)(T) = \sum_{k=0}^{n+m}\bigl(\sum_{i+j=k} a_i b_j\bigr)T^k$へ$T = x$を代入すると、$L$における分配律・結合律・交換律および指数法則$x^k = x^i x^j$（$i + j = k$）によって
+が環準同型（すなわち$(f + g)(x) = f(x) + g(x)$、$(fg)(x) = f(x)g(x)$、$\operatorname{ev}_x(1) = 1_L$）になることを念のため確かめておこう。実際、$f(T) = \sum_{i=0}^n a_i T^i$と$g(T) = \sum_{j=0}^m b_j T^j$の積$(fg)(T) = \sum_{k=0}^{n+m}\bigl(\sum_{i+j=k} a_i b_j\bigr)T^k$へ$T = x$を代入すると、$L$における分配律・結合律・交換律および指数法則$x^k = x^i x^j$（$i + j = k$）によって
 
 $$
 \begin{aligned}
@@ -494,7 +491,7 @@ $g(T) = T - a$（$\deg g = 1$）に対して割り算の原理を適用すると
 これを用いて「$\deg f = d \ge 0$の非零多項式$f \in \mathbb{F}[T]$が$\mathbb{F}$内に重複度を込めて高々$d$個の根を持つ」ことを$d$に関する帰納法で示す（ここで元$a \in \mathbb{F}$が$f$の重複度$m \ge 1$の根であるとは、$(T - a)^m \mid f(T)$かつ$(T - a)^{m+1} \nmid f(T)$が成り立つことをいう）。$d = 0$のとき$f$は非零定数ゆえ根を持たず（$0 \le 0$）成立する。$d \ge 1$とし、次数$d - 1$以下で成立すると仮定する。もし$f$が$\mathbb{F}$内に根を持たなければ重複度込みの根の個数は$0 \le d$である。根$a \in \mathbb{F}$を少なくとも$1$つ持つならば、因数定理により$f(T) = (T - a)h(T)$（$\deg h = d - 1$）と書ける。任意の$b \in \mathbb{F}$について$h(T) = (T - b)^r u(T)$（$r \ge 0,\ u \in \mathbb{F}[T],\ u(b) \ne 0_{\mathbb{F}}$、すなわち$b$の$h$における重複度を$r$とする。$r = 0$なら$u = h$）とおくと、$f(T) = (T - a)(T - b)^r u(T)$となる。$b = a$のとき$f(T) = (T - a)^{r+1} u(T)$かつ$u(a) \ne 0_{\mathbb{F}}$ゆえ$a$の$f$における重複度は$r + 1$である。一方$b \ne a$のときは、$\widetilde{u}(T) := (T - a)u(T)$とおけば$\mathbb{F}$に零因子がないことから$\widetilde{u}(b) = (b - a)u(b) \ne 0_{\mathbb{F}}$となり、$f(T) = (T - b)^r \widetilde{u}(T)$かつ$(T - b) \nmid \widetilde{u}(T)$より$b$の$f$における重複度は$r$のまま不変である。したがって$f$の$\mathbb{F}$内の根の重複度込みの合計個数は、$1$に$h$の根の重複度込みの合計個数を足したものに等しく、帰納法の仮定より重複度込みの根の総数も高々$d$個に限られる<!--mn:mn-26-9-->。
 
 ::: margin mn-26-9 | 仮定を外した反例 | 重複度込みの根の総数も高々$d$個に限られる
-根が高々$d$個に限られる根拠は、係数環が整域（零因子がないこと）である点にあります。もし零因子を持つ環$(\mathbb{Z}/8\mathbb{Z})[T]$で$2$次多項式$T^2 - \overline{1}$を考えると、$\overline{1}^2 = \overline{1},\ \overline{3}^2 = \overline{9} = \overline{1},\ \overline{5}^2 = \overline{25} = \overline{1},\ \overline{7}^2 = \overline{49} = \overline{1}$と、$2$次式なのに$4$個もの根を持ってしまいます。後の<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->で有限体の乗法群が巡回群になることを証明する際、まさにこの「体の上では$X^d - 1$の根が高々$d$個しかない」という事実が切り札になります。
+根が高々$d$個に限られる根拠は、係数環が整域（零因子がないこと）である点にあります。もし零因子を持つ環$(\mathbb{Z}/8\mathbb{Z})[T]$で$2$次多項式$T^2 - \overline{1}$を考えると、$\overline{1}^2 = \overline{1},\ \overline{3}^2 = \overline{9} = \overline{1},\ \overline{5}^2 = \overline{25} = \overline{1},\ \overline{7}^2 = \overline{49} = \overline{1}$と、$2$次式なのに$4$個もの根を持ってしまいます。次章の<!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->で有限体の乗法群が巡回群になることを証明する際、まさにこの「体の上では$X^d - 1$の根が高々$d$個しかない」という事実が切り札になります。
 :::
 
 最後に$\deg f \in \{2, 3\}$のとき、もし$f$が可約で$f = gh$（$\deg g \ge 1,\ \deg h \ge 1$）と分解すれば、$\deg g + \deg h = \deg f \in \{2, 3\}$より$\deg g$と$\deg h$の少なくとも一方は$1$でなければならない。次数$1$の因子$cT + d$（$c \ne 0$）は根$-dc^{-1} \in \mathbb{F}$を持つから、$f$も$\mathbb{F}$内に根を持つ。対偶をとれば、$f$が$\mathbb{F}$内に根を持たなければ$f$は既約であり、逆にもし根$a \in \mathbb{F}$を持てば$(T - a) \mid f$（$\deg(f/(T - a)) = \deg f - 1 \ge 1$）ゆえ可約である。なお$4$次以上ではこの判定法は使えない（たとえば$\mathbb{F}_2[T]$の$4$次多項式$(T^2 + T + 1)^2 = T^4 + T^2 + 1$は$\mathbb{F}_2$に根を持たないが可約である）。
@@ -636,7 +633,7 @@ $$
 \mathbb{F}_4 := \mathbb{F}_2[T]/(T^2 + T + 1)
 $$
 
-は要素数$2^2 = 4$の**体**になる！ 元$\alpha := T + (T^2 + T + 1)$とおくと、$\mathbb{F}_4$の$4$つの元は$0, 1, \alpha, \alpha + 1$とただ$1$通りに書け、$P(\alpha) = \alpha^2 + \alpha + 1 = 0$（標数$2$で$-1 = 1$ゆえ$\alpha^2 = \alpha + 1$）というたった$1$本の関係式から、すべての和と積が次のように手計算で完全に決まる（なお$\alpha(\alpha + 1) = \alpha^2 + \alpha = (\alpha + 1) + \alpha = 1$、$(\alpha + 1)^2 = \alpha^2 + 1 = (\alpha + 1) + 1 = \alpha$である）。
+は要素数$2^2 = 4$の**体**になる！ 元$\alpha := T + (T^2 + T + 1)$とおくと、$\mathbb{F}_4$の$4$つの元は$0, 1, \alpha, \alpha + 1$とただ$1$通りに書け、$P(\alpha) = \alpha^2 + \alpha + 1 = 0$（$\mathbb{F}_2$では$1 + 1 = 0$より$-1 = 1$ゆえ$\alpha^2 = \alpha + 1$）というたった$1$本の関係式から、すべての和と積が次のように手計算で完全に決まる（なお$\alpha(\alpha + 1) = \alpha^2 + \alpha = (\alpha + 1) + \alpha = 1$、$(\alpha + 1)^2 = \alpha^2 + 1 = (\alpha + 1) + 1 = \alpha$である）。
 
 <a id="table-26-2"></a>
 
@@ -674,17 +671,41 @@ $$
 
 <a id="fig-26-01"></a>
 ::: figure fig-26-01 対話型図解 26.1：既約な法と可約な法がつくる剰余環$\mathbb{F}_p[T]/(f(T))$の対比——$\mathbb{F}_4$の誕生と零因子の罠
-$\mathbb{F}_2$上の$T^2 + T + 1$対$T^2 + T$（既定）・$T^2 + 1$、$\mathbb{F}_2$上の$T^3 + T + 1$対$T^3 + 1$、および$\mathbb{F}_3$上の$T^2 + 1$対$T^2 + 2$の$4$組の比較セットを選び、左右に並んだ既約な法と可約な法の剰余環について、ボタンで「乗法表（×）」と「加法表（+）」を切り替えて比べられる。プルダウンまたは表の見出し・セルから元$g(T)$を選ぶと、両側での最大公約多項式$\gcd(g, f)$、ベズーの等式、逆元（単元の場合）または零積の相手（零因子の場合）、および拡張ユークリッド互除法の各段階を確認できる（なお本図解は小次数の具体例における演算表の確認用であり、一般の定理 26.1 の証明を代替するものではない）。
+1. 既定のプリセット`F₂: T²+T+1 対 T²+T`で元$g = T$を選び、左の乗法表（×）では$T$の行に$1$が現れて逆元$T + 1$を持つ一方、右の乗法表では$T(T + 1) = 0$の零因子ペアが生じる様子を確かめよう。「加法表（+）」へ切り替えると左右が完全に一致し、既約性と可約性の差が乗法構造だけに現れることがわかる。
+2. プリセットを`F₂: T²+T+1 対 T²+1`・`F₂: T³+T+1 対 T³+1`・`F₃: T²+1 対 T²+2`へ切り替え、表の見出し・セルまたはプルダウンから元$g(T)$を選んで下段の拡張ユークリッド互除法（$\gcd(g, f)$、ベズーの等式、モニック化、逆元または零積の相手）を見比べよう（本図解は小規模な具体例における演算表の確認用であり、一般の定理 26.1 の証明を代替するものではない）。
 :::
+
+本章で私たちが手に入れたのは、「素数$p$から素体$\mathbb{F}_p$を作り、さらに与えられた既約多項式$P(T) \in \mathbb{F}[T]$から剰余体$\mathbb{F}[T]/(P(T))$（とくに$\mathbb{F}_4$）を構成する」という具体的な製造装置である。しかしここで、次の$3$つの本質的な問いが自然に立ち現れる。第$1$に、任意の素数べき$p^r$（$r \in \mathbb{N}$）に対して位数$p^r$の体は必ず存在するのか。実際、<!--ex:polynomial-rings#exr-26-2|問題 {n}.2-->[問題 26.2](../exercises/ex26.md#exr-26-2)<!--/ex--> (3)で確かめるように、ユークリッド型の構成だけではいくらでも大きい次数の既約多項式があることは言えても、指定した次数$r$の既約多項式の存在までは保証できない。第$2$に、$6$個や$10$個のように素数べきでない有限位数の体はそもそも存在しないのか。第$3$に、同じ次数の既約多項式が複数あるとき（たとえば$\mathbb{F}_3[T]$の$2$次既約多項式$T^2 + 1$と$T^2 + T + 2$）、それらから作られる体はすべて同型になるのか。これらの問いを循環論法なしで一気に解き明かすのが、次章（<!--ch:finite-fields-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)<!--/ch-->）の課題である。
 
 ---
 
 <a id="sec-26-5"></a>
 ## §26.5 演習問題
 
-本章の内容を具体例と証明によって定着させるため、以下の演習問題を用意した。ヒントと完全な解答は<!--ex:polynomial-rings|演習問題ページ-->[演習問題ページ](../exercises/ex26.md)<!--/ex-->を参照せよ。
+本章の環・イデアル・分数体・多項式環の理論を、具体例の手計算と証明の両面から定着させるため、以下の$4$問を用意した。ヒントと完全な解答は<!--ex:polynomial-rings|演習問題ページ-->[演習問題ページ](../exercises/ex26.md)<!--/ex-->を参照せよ。
 
 1. **問題 26.1（計算・構成｜★★☆）**
-   $\mathbb{F}_2[T]$における$1$次〜$3$次のモニック多項式$14$個（定数$1$を除く）の既約分解と$4$次多項式$T^4 + T^2 + 1$の反例を確認し、$\mathbb{F}_8 := \mathbb{F}_2[T]/(T^3 + T + 1)$のべき乗表およびユークリッドの互除法による逆元計算を実行したうえで、可約な法の商環$\mathbb{F}_2[T]/(T^3 + 1)$の単元と零因子をすべて決定せよ（<!--ex:polynomial-rings#exr-26-1|問題 26.1-->[問題 26.1](../exercises/ex26.md#exr-26-1)<!--/ex-->）。
+   $\mathbb{F}_2[T]$における$1$次〜$3$次のモニック多項式$14$個の標準分解と$4$次多項式$T^4 + T^2 + 1$の反例を確認し、$\mathbb{F}_2[T]/(T^3 + T + 1)$のべき乗表とユークリッドの互除法による逆元計算を実行したうえで、可約な法の商環$\mathbb{F}_2[T]/(T^3 + 1)$の単元と零因子をすべて決定せよ（<!--ex:polynomial-rings#exr-26-1|問題 26.1-->[問題 26.1](../exercises/ex26.md#exr-26-1)<!--/ex-->）。
 2. **問題 26.2（証明｜★★☆）**
-   有限整域は必ず体になることの純集合論的証明、$\mathbb{F}[T]$における中国剰余定理$\mathbb{F}[T]/(fg) \cong (\mathbb{F}[T]/(f)) \times (\mathbb{F}[T]/(g))$（$\gcd(f, g) = 1$）、およびユークリッド型の構成$P_1 \cdots P_k + 1$によるモニック既約多項式の無限性を証明せよ（<!--ex:polynomial-rings#exr-26-2|問題 26.2-->[問題 26.2](../exercises/ex26.md#exr-26-2)<!--/ex-->）。
+   有限整域が必ず体になることの証明、$\mathbb{F}[T]$における中国剰余定理$\mathbb{F}[T]/(fg) \cong (\mathbb{F}[T]/(f)) \times (\mathbb{F}[T]/(g))$（$\gcd(f, g) = 1$）、およびユークリッド型多項式$P_1 \cdots P_k + 1$によるモニック既約多項式の無限性と「指定次数の存在」に対する限界を示せ（<!--ex:polynomial-rings#exr-26-2|問題 26.2-->[問題 26.2](../exercises/ex26.md#exr-26-2)<!--/ex-->）。
+3. **問題 26.3（計算・確認｜★☆☆）**
+   非整域$\mathbb{Z}/6\mathbb{Z}$上で分母非零のみを課した形式分数に交差積の関係$(a, b) \sim (c, d) \iff ad = bc$を入れると、$(\overline{1}, \overline{1}), (\overline{2}, \overline{2}), (\overline{4}, \overline{1})$で推移律が破綻することを確かめ、極大イデアル$(\overline{2})$による商へ移ると何が回復するかを説明せよ（<!--ex:polynomial-rings#exr-26-3|問題 26.3-->[問題 26.3](../exercises/ex26.md#exr-26-3)<!--/ex-->）。
+4. **問題 26.4（計算｜★☆☆）**
+   $\mathbb{F}_3[T]$において$T^2 + 1$の既約性を確認し、ユークリッドの互除法と逆算を用いて$T^2 + 1$を法とする$T + 1$の逆元を求めよ（<!--ex:polynomial-rings#exr-26-4|問題 26.4-->[問題 26.4](../exercises/ex26.md#exr-26-4)<!--/ex-->）。
+
+---
+
+<a id="col-26-01"></a>
+::: info 章末余白コラム：デデキントのイデアルとシュタイニッツの抽象体論（1910年）——整数と多項式を貫く公理化
+#### 1. クンマーの理想数からデデキントのイデアルへ
+
+本章の後半で示したように、体上の$1$変数多項式環$\mathbb{F}[T]$にはユークリッドの互除法があり、任意の非零多項式はモニック既約多項式の積として一意に分解される（<!--ref:polynomial-rings#thm-26-1|定理 {n}.1-->[定理 26.1](#thm-26-1)<!--/ref-->）。しかし一般の環では、この元の一意分解が成り立たないことがある（<!--ref:polynomial-rings#thm-26-1|定理 {n}.1-->[定理 26.1](#thm-26-1)<!--/ref--> (1)の右注釈で触れた$\mathbb{Z}[\sqrt{-5}]$の$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$はその代表例である）。
+
+19世紀に円分整数の分解破綻へ直面した**エルンスト・クンマー**（Ernst Kummer）は、分解を回復するために「理想的な素因数（理想数）」を導入した。これを環の内部に実在する部分集合として再定式化したのが**リヒャルト・デデキント**（Richard Dedekind）であり、クンマーの「理想数」に由来してその部分集合を**イデアル**（Ideal）と名付けた（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。整数環$\mathbb{Z}$や多項式環$\mathbb{F}[T]$ではすべてのイデアルが$1$元で生成される単項イデアルであるが、イデアルを公理的に定義しておくことで、単項でないイデアルが現れる一般の環でも「素イデアル」「極大イデアル」「剰余環」という統一的な言語（<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](#def-26-2)<!--/ref-->）がそのまま機能するようになる。
+
+#### 2. ウェーバーの定義とシュタイニッツの1910年論文
+
+一方、「体」という概念を現代的な公理系として明確に定式化する流れは19世紀末から20世紀初頭にかけて整えられた。**ハインリヒ・ウェーバー**（Heinrich Weber）は、数体・関数体・有限体といった具体的な対象を共通に扱うために抽象的な体の定義を提示した。これに対し、ドイツの数学者**エルンスト・シュタイニッツ**（Ernst Steinitz）は1910年に『クレレ誌』へ発表した記念碑的論文 *"Algebraische Theorie der Körper"*（[`[Ste1910]`](../references/bibliography.md#bib-ste1910)）において、数の具体的な構成からいったん離れて体の公理そのものを出発点に据え、素体・標数・超越拡大と代数拡大・分離性・代数的閉包に至る**抽象体論を一般的な理論として体系化した**（ウェーバーによる公理的定義の提示とシュタイニッツによる一般理論としての展開の区別については、[`[Roq10]`](../references/bibliography.md#bib-roq10) pp. 2–3 を参照）。
+
+本書の第IV部でも、まずは本章で具体的な環・イデアル・多項式環から$\mathbb{F}_p$と$\mathbb{F}_4$を手で構成し、続く<!--ch:finite-fields-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)<!--/ch-->で抽象的な有限体の構造と一意性を証明する。具体的な構成と公理的な一般理論という両輪が揃って初めて、有限体から代数曲線・数体へと貫く後の議論が揺るぎない土台を得るのである。
+:::
