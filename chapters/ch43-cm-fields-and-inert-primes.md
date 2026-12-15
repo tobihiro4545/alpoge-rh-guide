@@ -1,10 +1,10 @@
 # 第<!--chnum:cm-fields-inert-primes-->43<!--/chnum-->章 素数の分解法則とCM体——「不活性素数」の誕生
 
-前章<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->では、代数体$K$の整数環$\mathcal{O}_K$において任意の非零真イデアルが素イデアルの積へ順序を除き一意に分解されること（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->）を確立した。
+<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->では、代数体$K$の整数環$\mathcal{O}_K$において任意の非零真イデアルが素イデアルの積へ順序を除き一意に分解されること（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->）を確立した。
 
-では、ガウス整数環$\mathbb{Z}[i]$の中に有理素数$p$を入れると何が起きるだろうか。素数$3$は素イデアルのまま残り、$5 = (2 + i)(2 - i)$は相異なる$2$つの素イデアルへ割れ、$2 = -i(1 + i)^2$は単一の素イデアルの平方になる。しかもこの違いは、合同式$T^2 + 1 \equiv 0 \pmod p$が法$p$で「根を持たない」「相異なる$2$根を持つ」「重根を持つ」という姿そのままに読み取れる。
+では、ガウス整数環$\mathbb{Z}[i]$で有理素数$p$が生成するイデアル$p\mathbb{Z}[i]$はどう振る舞うだろうか。$3\mathbb{Z}[i]$は素イデアルのまま残り、$5 = (2 + i)(2 - i)$に対する$5\mathbb{Z}[i]$は相異なる$2$つの素イデアル$(2 + i)\mathbb{Z}[i],\ (2 - i)\mathbb{Z}[i]$の積へ割れ、$2 = -i(1 + i)^2$に対する$2\mathbb{Z}[i]$は単一の素イデアル$(1 + i)\mathbb{Z}[i]$の平方になる。しかもこの違いは、合同式$T^2 + 1 \equiv 0 \pmod p$が法$p$で「根を持たない」「相異なる$2$根を持つ」「重根を持つ」という姿そのままに読み取れる。
 
-このように素数$p$の運命が$3$形態（分解・不活性・分岐）のどれかに揃うのは$2$次体（$[K : \mathbb{Q}] = 2$）の特権であり、一般の$n$次代数体（$n \ge 3$）では同じ$p$の上に異なる分岐指数や剰余次数を持つ素イデアルが共存し得る。本章ではまず<!--ref:cm-fields-inert-primes#sec-43-1|§{n}.1-->[§43.1](#sec-43-1)<!--/ref-->で分岐指数・剰余次数と単生成整数環の分解定理を証明し、<!--ref:cm-fields-inert-primes#sec-43-2|§{n}.2-->[§43.2](#sec-43-2)<!--/ref-->で$2$次体の分解法則と補助法$18480 \mid q_0$を確立する。続いて<!--ref:cm-fields-inert-primes#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->で**CM体**と内在的複素共役を、<!--ref:cm-fields-inert-primes#sec-43-4|§{n}.4-->[§43.4](#sec-43-4)<!--/ref-->で円分体の分解法則を調べ、<!--ref:cm-fields-inert-primes#sec-43-5|§{n}.5-->[§43.5](#sec-43-5)<!--/ref-->で相対不活性素イデアル上の剰余体において複素共役が$\mathrm{N}\mathfrak{p}$乗フロベニウスとして働くことを証明する。ここで育てる**不活性素数**とCM体は、第VII部（<!--ch:modular-forms-theta..algebraic-automorphic-forms-->[第45章](../outline.md#ch-modular-forms-theta)〜[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）の格子・保型形式を経て、第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->）で正規化したCMテータ微分に高い可除性をもたらす土台となる。
+$2$次体（$[K : \mathbb{Q}] = 2$）ではこの$3$通り（不活性・分解・分岐）で尽きるが、一般の$n$次代数体では素因子の個数$g$・分岐指数$e_i$・剰余次数$f_i$が基本等式$\sum_{i=1}^g e_i f_i = n$を満たす範囲で多様な分解を取り、$n \ge 3$では同じ$p$の上に異なる$(e_i, f_i)$を持つ素イデアルも共存し得る。本章ではこの一般論から$2$次体（および補助法$18480 \mid q_0$）と内在的な複素共役を備える**CM体**・円分体の分解法則を導き、「なぜ剰余体では複素共役がべき乗になるのか」という問いを相対不活性素イデアル上のフロベニウス作用として解き明かす。ここで育てる**不活性素数**とCM体は、第VII部の格子・保型形式を経て、第VIII部で正規化したCMテータ微分に高い可除性をもたらす土台となる。
 
 ---
 
@@ -18,8 +18,8 @@
 ### 多項式環の一意分解と剰余環の要素数 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->
 体上の$1$変数多項式環$\mathbb{F}[T]$のベズーの等式・一意分解、および$\mathbb{F}_p[T]/(P(T))$の要素数$p^{\deg P}$。
 
-### 有限体の素数べき位数 | <!--ref:finite-fields#prop-27-1|第{n}章 §{n}.1 命題 {n}.1-->[第27章 §27.1 命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref-->
-有限体$F$が素数標数$p$を持ち、素体$\mathbb{F}_p$上の線形空間として位数$p^r$を持つこと。
+### 有限体の素数べき位数と同型一意性 | <!--ref:finite-fields#prop-27-1|第{n}章 §{n}.1 命題 {n}.1-->[第27章 §27.1 命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref-->・<!--ref:finite-fields#thm-27-1|定理 {n}.1-->[定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->
+有限体$F$が素数標数$p$と位数$p^r$を持ち、同じ位数$p^r$の有限体がすべて互いに同型であること。
 
 ### 整基底・絶対ノルムと素イデアル分解 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
 整数環$\mathcal{O}_K$の自由$\mathbb{Z}$-基底、素イデアル一意分解、絶対ノルム$\mathrm{N}(\mathfrak{a}) = \#(\mathcal{O}_K/\mathfrak{a})$の乗法性と中国剰余定理。
@@ -68,10 +68,10 @@ $$
    \end{aligned}
    $$
 
-   となる<!--mn:mn-43-1-->。$i$の像が$t \in \mathbb{F}_5$に一致するのは、直積環$\mathbb{Z}[i]/5\mathbb{Z}[i]$全体ではなく、素イデアルごとの商体$\mathbb{Z}[i]/(5, i - t) \cong \mathbb{F}_5$においてである。
+   となる<!--mn:mn-43-1-->。$i$の像が$t \in \mathbb{F}_5$に一致するのは、直積環$\mathbb{Z}[i]/5\mathbb{Z}[i]$全体ではなく、素イデアルごとの剰余体$\mathbb{Z}[i]/(5, i - t) \cong \mathbb{F}_5$においてである。
 
-   ::: margin mn-43-1 | 符号の向きと商体の区別 | 素イデアルごとの商体
-   $p = (x_0 + iy_0)(x_0 - iy_0)$では、商体$\mathbb{Z}[i]/(x_0 - iy_0) \cong \mathbb{F}_p$で$i$の像が$x_0 y_0^{-1} \bmod p$に、商体$\mathbb{Z}[i]/(x_0 + iy_0) \cong \mathbb{F}_p$で$-x_0 y_0^{-1} \bmod p$に一致します。直積環$\mathbb{Z}[i]/p\mathbb{Z}[i]$全体では$i$がスカラー合同にはならず、各成分の剰余体での像を別々に表しています。
+   ::: margin mn-43-1 | 符号の向きと剰余体の区別 | 素イデアルごとの剰余体
+   奇素数$p$が$p = (x_0 + iy_0)(x_0 - iy_0)$と分解する場合（$x_0, y_0 \in \mathbb{Z},\ p \nmid y_0$）、剰余体$\mathbb{Z}[i]/(x_0 - iy_0) \cong \mathbb{F}_p$で$i$の像が$x_0 y_0^{-1} \bmod p$に、剰余体$\mathbb{Z}[i]/(x_0 + iy_0) \cong \mathbb{F}_p$で$-x_0 y_0^{-1} \bmod p$に一致します。直積環$\mathbb{Z}[i]/p\mathbb{Z}[i]$全体では$i$がスカラー合同にはならず、各成分の剰余体での像を別々に表しています。
    :::
 
 2. **素数 $p = 3$（不活性）**
@@ -83,10 +83,10 @@ $$
    $2 = (1 + i)(1 - i)$において$1 - i = -i(1 + i)$と単元$-i \in \mathbb{Z}[i]^\times$で結ばれるため、元としての分解は単元を伴う$2 = -i(1 + i)^2$である一方、イデアルとしては単元が吸収されて
 
    $$
-   2\mathbb{Z}[i] = \bigl((1 + i)\mathbb{Z}[i]\bigr)^2 = \mathfrak{p}_2^2
+   2\mathbb{Z}[i] = \bigl((1 + i)\mathbb{Z}[i]\bigr)^2
    $$
 
-   となる（$\mathrm{N}(\mathfrak{p}_2) = 2$）。対応して$\mathbb{F}_2[T]$で$T^2 + 1 = (T - 1)^2$は重根$t = 1$を持ち、$\mathbb{Z}[i]/2\mathbb{Z}[i] \cong \mathbb{F}_2[T]/((T - 1)^2) \cong \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$（$\varepsilon = (1 + i) + 2\mathbb{Z}[i] \ne 0,\ \varepsilon^2 = 0$）は零因子を含む。
+   となる（$\mathrm{N}\bigl((1 + i)\mathbb{Z}[i]\bigr) = 2$より$(1 + i)\mathbb{Z}[i]$は素イデアル）。対応して$\mathbb{F}_2[T]$で$T^2 + 1 = (T - 1)^2$は重根$t = 1$を持ち、$\mathbb{Z}[i]/2\mathbb{Z}[i] \cong \mathbb{F}_2[T]/((T - 1)^2) \cong \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$（$\varepsilon = (1 + i) + 2\mathbb{Z}[i] \ne 0,\ \varepsilon^2 = 0$）は零因子を含む。
 
 <a id="fig-43-01"></a>
 ::: figure fig-43-01 対話型図解 43.1：ガウス整数で素数はどう分かれるか
@@ -191,7 +191,7 @@ $$
 を得る。
 
 **(b) 素イデアル性・次数・相異性.**
-同型$\Phi$は商イデアル$\mathfrak{p}_i / p\mathcal{O}_K$を$\overline{P}_i(T) + (\overline{f}(T))$が生成するイデアルへ写すため、$\mathfrak{p}_i$は持ち上げ$P_i$に依らない。$\overline{P}_i \mid \overline{f}$より合成全射$\mathcal{O}_K \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T)) \twoheadrightarrow \mathbb{F}_p[T]/(\overline{P}_i(T))$の核は$\mathfrak{p}_i$であり、準同型定理と<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)から$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T)) \cong \mathbb{F}_{p^{d_i}}$となる。$\overline{P}_i$は既約ゆえこれは体であり、<!--ref:polynomial-rings#lem-26-1|第{n}章 補題 {n}.1-->[第26章 補題 26.1](./ch26-ideals-and-polynomial-rings.md#lem-26-1)<!--/ref--> (2)から$\mathfrak{p}_i$は極大イデアル（よって非零素イデアル）、$f_i = d_i$かつ$\mathrm{N}(\mathfrak{p}_i) = p^{d_i}$である。
+同型$\Phi$は商イデアル$\mathfrak{p}_i / p\mathcal{O}_K$を$\overline{P}_i(T) + (\overline{f}(T))$が生成するイデアルへ写すため、$\mathfrak{p}_i$は持ち上げ$P_i$に依らない。$\overline{P}_i \mid \overline{f}$より合成全射$\mathcal{O}_K \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T)) \twoheadrightarrow \mathbb{F}_p[T]/(\overline{P}_i(T))$の核は$\mathfrak{p}_i$であり、準同型定理から$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T))$を得る。$\overline{P}_i$は既約ゆえ$\mathbb{F}_p[T]/(\overline{P}_i(T))$は体（よって<!--ref:polynomial-rings#lem-26-1|第{n}章 補題 {n}.1-->[第26章 補題 26.1](./ch26-ideals-and-polynomial-rings.md#lem-26-1)<!--/ref--> (2)より$\mathfrak{p}_i$は極大イデアル、とくに非零素イデアル）であり、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)から元の個数は$\#\bigl(\mathbb{F}_p[T]/(\overline{P}_i(T))\bigr) = p^{d_i}$となる。さらに<!--ref:finite-fields#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref--> (3)の同位数有限体の一意性より$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T)) \cong \mathbb{F}_{p^{d_i}}$となり、$f_i = d_i$かつ$\mathrm{N}(\mathfrak{p}_i) = p^{d_i}$である。
 
 $i \ne j$のとき$\gcd(\overline{P}_i, \overline{P}_j) = 1$ゆえ<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (3)のベズーの等式より$\overline{A}\overline{P}_i + \overline{B}\overline{P}_j = 1$が成り立つ。$\Phi^{-1}$で$\mathcal{O}_K/p\mathcal{O}_K$へ戻して$1$の代表元を比較すれば$1 \in A(\theta)P_i(\theta) + B(\theta)P_j(\theta) + p\mathcal{O}_K \subseteq \mathfrak{p}_i + \mathfrak{p}_j$となり、$\mathfrak{p}_i + \mathfrak{p}_j = \mathcal{O}_K$とくに$\mathfrak{p}_i \ne \mathfrak{p}_j$を得る。
 
@@ -336,8 +336,8 @@ $2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathf
 
 <!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の二重フィルタで選んだ虚$2$次体$\mathbb{Q}(\sqrt{-d})$では、補助法$q_0$を割る小さな素数はすべて分解し、かつ残りの素数の中に無数の不活性素数が現れる。
 
-<a id="prop-43-2"></a>
-> **命題 43.2（素数 $d \equiv 7 \pmod 8$ の虚$2$次体と補助法 $18480 \mid q_0$ の分解条件）**
+<a id="cor-43-1"></a>
+> **系 43.1（素数 $d \equiv 7 \pmod 8$ の虚$2$次体と補助法 $18480 \mid q_0$ の分解条件）**
 >
 > 1. **素数 $d \equiv 7 \pmod 8$ での分解法則**
 >    $d \equiv 7 \pmod 8$を満たす素数$d$に対し、$K = \mathbb{Q}(\sqrt{-d})$の基本判別式は$\Delta = -d \equiv 1 \pmod 8$であり、定義 43.2 の$\chi_{-d}$は<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->の原始実奇指標$\chi_{-d}(n) = \left(\frac{n}{d}\right)$と一致する。よって$p = 2$は分解、$p = d$は分岐、奇素数$p \notin \{2, d\}$は$\left(\frac{p}{d}\right) = +1$で分解、$\left(\frac{p}{d}\right) = -1$で不活性である。
@@ -348,7 +348,7 @@ $2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathf
 
 **(2)** $16 \mid q_0$より$\frac{q_0}{2}$は$8$の倍数ゆえ$d \equiv -1 \equiv 7 \pmod 8$であり、(1)から$p = 2$は分解する。また任意の奇素数$p \mid q_0$に対し$p \mid \frac{q_0}{2}$ゆえ$d \equiv -1 \pmod p$、すなわち$-d \equiv 1 \pmod p$（$p \ne d$）となるため、$\chi_{-d}(p) = \left(\frac{-d}{p}\right) = \left(\frac{1}{p}\right) = +1$となり定理 43.2 (1)より分解する。$\blacksquare$
 
-ここで$\mathbb{Q}(\sqrt{-d})$に無数の不活性素数が存在する理由も確認しておこう。$d$は奇素数ゆえ法$d$の平方非剰余$a \in \{1, \dots, d - 1\}$（$\left(\frac{a}{d}\right) = -1$、すなわち$\gcd(a, d) = 1$）が存在する。ディリクレの算術級数定理（<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)）より$p \equiv a \pmod d$を満たす奇素数$p \notin \{2, d\}$は無数に存在し、そのすべてで$\chi_{-d}(p) = \left(\frac{p}{d}\right) = \left(\frac{a}{d}\right) = -1$（不活性）となる。
+ここで$\mathbb{Q}(\sqrt{-d})$に無数の不活性素数が存在する理由も確認しておこう。$d$は奇素数ゆえ法$d$の平方非剰余$a \in \{1, \dots, d - 1\}$（$\left(\frac{a}{d}\right) = -1$、したがって$\gcd(a, d) = 1$）が存在する。ディリクレの算術級数定理（<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)）より$p \equiv a \pmod d$を満たす奇素数$p \notin \{2, d\}$は無数に存在し、そのすべてで$\chi_{-d}(p) = \left(\frac{p}{d}\right) = \left(\frac{a}{d}\right) = -1$（不活性）となる。
 
 $q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}{2} - 1 = 9239$について、$9240 = 2^3 \cdot 3 \cdot 5 \cdot 7 \cdot 11$より$p \in \{2, 3, 5, 7, 11\}$では$9239 \equiv -1 \not\equiv 0 \pmod p$であり、$\lfloor\sqrt{9239}\rfloor = 96$以下の残り$19$素数での余りは次の通りすべて非零ゆえ$d = 9239$は素数（$9239 \equiv 7 \pmod 8$）である。
 
@@ -362,9 +362,9 @@ $q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}{2} - 1 =
 | $31$ | $1$ | $59$ | $35$ | $89$ | $72$ |
 | | | $61$ | $28$ | | |
 
-命題 43.2 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解する一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になる。
+系 43.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解する一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になる。
 
-ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-43-5-->。<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->・<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->では、補助法$q_0 = 18480 q'$は目標の法$q'$だけから定まり、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$は$q'$、$\beta \in (\frac{1}{2}, 1)$、および目標零点候補の高さに応じて<!--chtext:dirichlet-grh-->第41章<!--/chtext--> 定理 41.3 で$1$つ選んで固定する。そしてその固定した$d$ごとに、<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->が十分大きなすべての実数$x \ge X_d$に対する上界を示す（$x$に応じて動かすのは第VIII部の構成補助データであり、$d$ではない）。
+ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-43-5-->。<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->・<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->では、補助法$q_0 = 18480 q'$は目標の法$q'$だけから定まり、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$は$q'$、$\beta \in (\frac{1}{2}, 1)$、および目標零点候補の高さに応じて$1$つ選んで固定する。そしてその固定した$d$ごとに、<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->が十分大きなすべての実数$x \ge X_d$に対する上界を示す（$x$に応じて動かすのは第VIII部の構成補助データであり、$d$ではない）。
 
 ::: margin mn-43-5 | 具体例と証明構造の区別 | パラメータ依存を混同してはならない
 $d = 9239$は$q' = 1,\ q_0 = 18480$に対する最小の具体例です。一般証明では目標の$q',\ \beta$と零点高さに応じて選んだ素数$d$を先に固定し、その$d$に対して十分大きい全$x \ge X_d$での片側上界を示します。
@@ -393,13 +393,13 @@ $\mathbb{C}[T]$の任意の非定数多項式が根を持つこと、および$\
 
 $2$次体$\mathbb{Q}(\sqrt{D})$にもすでに$\sqrt{D} \mapsto \pm\sqrt{D}$という$2$個の複素埋め込みがあり、実$2$次体（$D > 0$）ではともに$\mathbb{R}$に入り、虚$2$次体（$D < 0$）では互いに複素共役で結ばれた$2$個の虚埋め込みになる。高次の代数体では埋め込みの組合せがより豊かになるため、まず代数体の拡大$E/F$における複素埋め込みの延長を確かめよう。
 
-代数体$F, E$（$\mathbb{Q} \subseteq F \subseteq E$）と$F$の複素埋め込み（単射環準同型）$\iota_0\colon F \hookrightarrow \mathbb{C}$をとる。$E$は$F$上の有限次元ベクトル空間ゆえ単拡大の鎖$F = K_0 \subset K_1 \subset \cdots \subset K_s = E$（$K_j = K_{j-1}(\alpha_j)$）で結べる。各段で代入写像$\operatorname{ev}_{\alpha_j}\colon K_{j-1}[T] \to K_j$の像$K_{j-1}[\alpha_j]$は$\mathbb{Q}$上有限次元の整域ゆえ体となり$K_j$に一致し、準同型定理（<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)）から商体表示
+代数体$F, E$（$\mathbb{Q} \subseteq F \subseteq E$）と$F$の複素埋め込み（単射環準同型）$\iota_0\colon F \hookrightarrow \mathbb{C}$をとる。$E$は$F$上の有限次元ベクトル空間ゆえ単拡大の鎖$F = K_0 \subset K_1 \subset \cdots \subset K_s = E$（$K_j = K_{j-1}(\alpha_j)$）で結べる。各段で代入写像$\operatorname{ev}_{\alpha_j}\colon K_{j-1}[T] \to K_j$の像$K_{j-1}[\alpha_j]$は$\mathbb{Q}$上有限次元の整域ゆえ体となり$K_j$に一致し、準同型定理（<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)）から多項式環の商による表示
 
 $$
 K_{j-1}[T]/\bigl(g_j(T)\bigr) \xrightarrow{\sim} K_j
 $$
 
-を得る（$g_j \in K_{j-1}[T]$はモニック既約で$\deg g_j = [K_j : K_{j-1}]$）。標数$0$より$\deg g_j' = \deg g_j - 1 \ge 0$かつ$g_j$の既約性から$\gcd(g_j, g_j') = 1$となり、ベズーの等式（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (3)）は埋め込み$\iota_{j-1}$で送った$\iota_{j-1}(g_j)(T) \in \mathbb{C}[T]$でも保たれる。代数学の基本定理（<!--ex:cauchy-integral#exr-6-3|第{n}章 問題 {n}.3-->[第6章 問題 6.3](../exercises/ex06.md#exr-6-3)<!--/ex--> (1)）と形式微分判定（<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (2)）により$\iota_{j-1}(g_j)$は$\mathbb{C}$内に相異なる$\deg g_j$個の単純根を持ち、上の商体表示を通して$\alpha_j$を各根へ送ることで$\iota_{j-1}$はちょうど$[K_j : K_{j-1}]$通りに延長される。帰納的に$\iota_0$は$E$のちょうど$[E : F]$個の複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$へ延長される（$F = \mathbb{Q}$ととれば代数体$E$の複素埋め込みは$[E : \mathbb{Q}]$個ある）。
+を得る（$g_j \in K_{j-1}[T]$はモニック既約で$\deg g_j = [K_j : K_{j-1}]$）。標数$0$より$\deg g_j' = \deg g_j - 1 \ge 0$かつ$g_j$の既約性から$\gcd(g_j, g_j') = 1$となり、ベズーの等式（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (3)）は埋め込み$\iota_{j-1}$で送った$\iota_{j-1}(g_j)(T) \in \mathbb{C}[T]$でも保たれる。代数学の基本定理（<!--ex:cauchy-integral#exr-6-3|第{n}章 問題 {n}.3-->[第6章 問題 6.3](../exercises/ex06.md#exr-6-3)<!--/ex--> (1)）と形式微分判定（<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (2)）により$\iota_{j-1}(g_j)$は$\mathbb{C}$内に相異なる$\deg g_j$個の単純根を持ち、上の多項式環の商による表示を通して$\alpha_j$を各根へ送ることで$\iota_{j-1}$はちょうど$[K_j : K_{j-1}]$通りに延長される。帰納的に$\iota_0$は$E$のちょうど$[E : F]$個の複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$へ延長される（$F = \mathbb{Q}$ととれば代数体$E$の複素埋め込みは$[E : \mathbb{Q}]$個ある）。
 
 <a id="def-43-3"></a>
 > **定義 43.3（複素埋め込み・総実体・総虚体・CM体）**
@@ -454,11 +454,11 @@ $$
 
 ここで総虚体でありながらCM体でない例を確かめよう<!--mn:mn-43-6-->。多項式$T^3 - 2 \in \mathbb{Q}[T]$は、仮に有理根$u/v$（$\gcd(u, v) = 1$）を持てば$u^3 = 2v^3$となり、素数$2$の指数を$3$で割った余りが左辺で$0$・右辺で$1$となって<!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->に反するから、<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)より$\mathbb{Q}$上既約で、実体$F_0 := \mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$は次数$3$を持つ。
 
-これに非実の$3$乗根$e(1/3) := e^{2\pi i/3}$を付加した$L := F_0(e(1/3)) = \mathbb{Q}(\sqrt[3]{2}, e(1/3))$では、$T^2 + T + 1$が実部分体$F_0 \subset \mathbb{R}$に根を持たず既約なため$[L : F_0] = 2$、よって$[L : \mathbb{Q}] = 6$である。しかも任意の埋め込み先で$e(1/3)$の像は$T^2 + T + 1 = 0$の非実根となるため$L$は総虚体である。しかし標準包含$\iota_1\colon L \hookrightarrow \mathbb{C}$（$\iota_1(\sqrt[3]{2}) = \sqrt[3]{2} \in \mathbb{R}$）と、$F_0$の埋め込み$\sqrt[3]{2} \mapsto \sqrt[3]{2}\,e(1/3)$を本節冒頭の延長によって$L$へ延ばした埋め込み$\iota_2\colon L \hookrightarrow \mathbb{C}$を比べると、内在的複素共役$\tau_L$があるなら$\iota_1$から$\tau_L(\sqrt[3]{2}) = \sqrt[3]{2}$が強制される一方、$\iota_2$では$\overline{\iota_2(\sqrt[3]{2})} = \sqrt[3]{2}\,e(-1/3) \ne \iota_2(\sqrt[3]{2})$となって矛盾する。
-
 ::: margin mn-43-6 | 総虚体とCM体の違い | 総虚体でありながらCM体でない例
 複素数としての共役は「$\mathbb{C}$への埋め込み」を固定した外側の操作です。CM体ではそれが体の内部の自己同型$\tau_E$と完全に両立して埋め込みに依りませんが、一般の総虚体では埋め込みごとに共役の相手が変わってしまいます。
 :::
+
+これに非実の$3$乗根$e(1/3) := e^{2\pi i/3}$を付加した$L := F_0(e(1/3)) = \mathbb{Q}(\sqrt[3]{2}, e(1/3))$では、$T^2 + T + 1$が実部分体$F_0 \subset \mathbb{R}$に根を持たず既約なため$[L : F_0] = 2$、よって$[L : \mathbb{Q}] = 6$である。しかも任意の埋め込み先で$e(1/3)$の像は$T^2 + T + 1 = 0$の非実根となるため$L$は総虚体である。しかし標準包含$\iota_1\colon L \hookrightarrow \mathbb{C}$（$\iota_1(\sqrt[3]{2}) = \sqrt[3]{2} \in \mathbb{R}$）と、$F_0$の埋め込み$\sqrt[3]{2} \mapsto \sqrt[3]{2}\,e(1/3)$を本節冒頭の延長によって$L$へ延ばした埋め込み$\iota_2\colon L \hookrightarrow \mathbb{C}$を比べると、内在的複素共役$\tau_L$があるなら$\iota_1$から$\tau_L(\sqrt[3]{2}) = \sqrt[3]{2}$が強制される一方、$\iota_2$では$\overline{\iota_2(\sqrt[3]{2})} = \sqrt[3]{2}\,e(-1/3) \ne \iota_2(\sqrt[3]{2})$となって矛盾する。
 
 ---
 
@@ -481,7 +481,7 @@ $\mathbb{F}_p$上の拡大体において$\varphi_p$-軌道長が最小多項式
 
 ### 円分多項式と円分体のCM構造・分解法則
 
-CM体の代表的な無限族が**円分体**（cyclotomic field）$K_m := \mathbb{Q}(e(1/m))$（$m \in \mathbb{N}$）である。<!--ref:complex-powers#prop-5-2|第{n}章 命題 {n}.2-->[第5章 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->を用いると、$z = r e^{i\theta} \in \mathbb{C}$（$r > 0,\ \theta \in \mathbb{R}$）に対して$z^m = 1 \iff r^m = 1 \text{ かつ } e^{im\theta} = 1 \iff r = 1 \text{ かつ } m\theta \in 2\pi\mathbb{Z}$となる。したがって$1$の$m$乗根全体$\boldsymbol{\mu}_m := \{z \in \mathbb{C} : z^m = 1\}$は$e(1/m) := e^{2\pi i/m}$が生成する位数$m$の巡回群$\{e(k/m) : 0 \le k \le m - 1\}$をなす。
+任意の$m \in \mathbb{N}$に対して$e(1/m) := e^{2\pi i/m}$が生成する体$K_m := \mathbb{Q}(e(1/m))$を**円分体**（cyclotomic field）といい（$m = 1, 2$では$K_1 = K_2 = \mathbb{Q}$）、$m \ge 3$の円分体$K_m$はCM体の代表的な無限族をなす。<!--ref:complex-powers#prop-5-2|第{n}章 命題 {n}.2-->[第5章 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->を用いると、$z = r e^{i\theta} \in \mathbb{C}$（$r > 0,\ \theta \in \mathbb{R}$）に対して$z^m = 1 \iff r^m = 1 \text{ かつ } e^{im\theta} = 1 \iff r = 1 \text{ かつ } m\theta \in 2\pi\mathbb{Z}$となる。したがって$1$の$m$乗根全体$\boldsymbol{\mu}_m := \{z \in \mathbb{C} : z^m = 1\}$は$e(1/m)$が生成する位数$m$の巡回群$\{e(k/m) : 0 \le k \le m - 1\}$をなす。
 
 そのうち乗法位数$m$を持つ元（$\gcd(k, m) = 1$の原始$m$乗根）だけを集めて、第$m$**円分多項式**（cyclotomic polynomial）を
 
@@ -550,7 +550,7 @@ $$
 
 次に$\gcd(p, h) = 1$のもとで$\overline{\Phi}_h(T) \in \mathbb{F}_p[T]$の既約分解を求める。$h = 1$なら$\overline{\Phi}_1(T) = T - 1$ゆえ$f = g = 1$である。$h \ge 2$とし、$G(T) := T^h - 1 \in \mathbb{F}_p[T]$の分解体$L \supseteq \mathbb{F}_p$（<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (1)）をとる。$L$は有限体であり、形式微分$G'(T) = h T^{h-1}$は$p \nmid h$かつ$G(0) = -1 \ne 0$より$G$と共通根を持たないため、同補題(2)から$T^h - 1 = \prod_{c \mid h}\overline{\Phi}_c(T)$は$L$内に$h$個の相異なる単純根を持つ。
 
-この分離性から、$\zeta \in L$に対し$\overline{\Phi}_h(\zeta) = 0 \iff \operatorname{ord}_{L^\times}(\zeta) = h$が成り立つ。実際、$\overline{\Phi}_h(\zeta) = 0$なら$\zeta^h = 1$ゆえ$d := \operatorname{ord}_{L^\times}(\zeta) \mid h$であり、もし$d < h$なら$0 = \zeta^d - 1 = \prod_{c \mid d}\overline{\Phi}_c(\zeta)$からある$c \mid d$（$c < h$）で$\overline{\Phi}_c(\zeta) = 0$となって$T^h - 1$が重根を持たないことに矛盾する。逆に$\operatorname{ord}_{L^\times}(\zeta) = h$なら$0 = \zeta^h - 1 = \prod_{c \mid h}\overline{\Phi}_c(\zeta)$からある$c \mid h$で$\overline{\Phi}_c(\zeta) = 0$となり、$\zeta^c = 1$から$h \mid c$すなわち$c = h$が確定する。
+この分離性（および$G(0) = -1 \ne 0$より$\overline{\Phi}_h(0) \ne 0$であること）から、有限体$L$の非零元$\zeta \in L^\times$に対し$\overline{\Phi}_h(\zeta) = 0 \iff \operatorname{ord}_{L^\times}(\zeta) = h$が成り立つ。実際、$\overline{\Phi}_h(\zeta) = 0$なら$\zeta^h = 1$ゆえ$d := \operatorname{ord}_{L^\times}(\zeta) \mid h$であり、もし$d < h$なら$0 = \zeta^d - 1 = \prod_{c \mid d}\overline{\Phi}_c(\zeta)$からある$c \mid d$（$c < h$）で$\overline{\Phi}_c(\zeta) = 0$となって$T^h - 1$が重根を持たないことに矛盾する。逆に$\operatorname{ord}_{L^\times}(\zeta) = h$なら$0 = \zeta^h - 1 = \prod_{c \mid h}\overline{\Phi}_c(\zeta)$からある$c \mid h$で$\overline{\Phi}_c(\zeta) = 0$となり、$\zeta^c = 1$から$h \mid c$すなわち$c = h$が確定する。
 
 <!--ref:frobenius-orbits#thm-28-1|第{n}章 定理 {n}.1-->[第28章 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref--> (3)を$\mathbb{F}_p$と$\varphi_p(x) = x^p$へ適用すると、$\overline{\Phi}_h$の任意の根$\zeta \in L$の$\varphi_p$-軌道長（最小多項式の次数）は
 
@@ -568,7 +568,7 @@ $$
 $m = 6$の円分体$K_6 = \mathbb{Q}(e(1/6)) = \mathbb{Q}(\sqrt{-3})$で$p = 2$を確かめよう<!--mn:mn-43-7-->。$6 = 2^1 \cdot 3$（$a = 1,\ h = 3$）より$e = \varphi(2) = 1$、$2^2 \equiv 1 \pmod 3$より$f = 2$、$g = \frac{\varphi(3)}{2} = 1$となり、$2 \mid 6$であっても$p = 2$は分岐せず不活性である（§43.2の結果と一致）。分岐が起きるのは$\varphi(p^a) \ge 2$、すなわち奇素数$p \mid m$または$4 \mid m$（$p = 2$）のときに限られる。
 
 ::: margin mn-43-7 | 典型的な落とし穴 | 分岐が起きるのは
-「$p \mid m$ならば必ず分岐する」という誤解に注意しましょう。$\varphi(2) = 1$のため、$m = 2h$（$h$は奇数）では$\mathbb{Q}(e(1/2h)) = \mathbb{Q}(e(1/h))$となり、$p = 2$は分岐しません。
+「$p \mid m$ならば必ず分岐する」という誤解に注意しましょう。$\varphi(2) = 1$のため、$m = 2h$（$h$は奇数）では$\mathbb{Q}(e(1/(2h))) = \mathbb{Q}(e(1/h))$となり、$p = 2$は分岐しません。
 :::
 
 次に$m = 5$の円分体$K_5 = \mathbb{Q}(e(1/5))$（$[K_5 : \mathbb{Q}] = 4$）を見る。$\zeta := e(1/5)$とおき$\alpha := \zeta + \zeta^{-1} = 2\cos\frac{2\pi}{5} > 0$をとると、$\Phi_5(\zeta) = \zeta^4 + \zeta^3 + \zeta^2 + \zeta + 1 = 0$を$\zeta^2$で割り$\zeta^2 + \zeta^{-2} = \alpha^2 - 2$を代入して$\alpha^2 + \alpha - 1 = 0$を得る。$\alpha > 0$より正の根$\alpha = \frac{-1 + \sqrt{5}}{2}$が選ばれ、$K_5^+ = \mathbb{Q}(\alpha) = \mathbb{Q}(\sqrt{5})$（$D = 5 \equiv 5 \pmod 8,\ \Delta = 5$）と確定する。$K_5/\mathbb{Q}$では$p = 2$が$f = \operatorname{ord}(2) = 4,\ e = g = 1$（不活性、$\mathrm{N}(2\mathcal{O}_{K_5}) = 16$）、$p = 5$が$e = 4$（完全分岐）、$p = 11$が$11 \equiv 1 \pmod 5$より$(e, f, g) = (1, 1, 4)$（完全分解）となる。
@@ -636,10 +636,10 @@ $$
 
 ### 相対不活性素イデアル上の $\mathrm{N}\mathfrak{p}$ 乗フロベニウス作用
 
-基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) = \mathbb{F}_p$となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$になる場合もある<!--mn:mn-43-8-->。次の定理は、標数$2$（$q = 2$や$q = 4$を含む）であっても、相対不活性素イデアル上の剰余体で$\tau_E$が素数$p$乗ではなく$\mathrm{N}\mathfrak{p} = q$乗フロベニウスとして働くことを示す。
+基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) \cong \mathbb{F}_p$（$q = p$）となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$（$r \ge 2$、すなわち$q = p^r > p$）になる場合もある<!--mn:mn-43-8-->。次の定理は、標数$2$（$q = 2$や$q = 4$を含む）であっても、相対不活性素イデアル上の剰余体で$\tau_E$が$\mathrm{N}\mathfrak{p} = q$乗フロベニウスとして働く（$q = p$なら$p$乗で、$q > p$のときは$p$乗と区別する）ことを示す。
 
 ::: margin mn-43-8 | 素体 $\mathbb{F}_p$ との区別 | 素体の真の拡大体
-$\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p})$を各点固定します。$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）を固定するフロベニウス写像は素数$p$乗ではなく$q$乗になります。
+$\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）を各点固定します。$q = p$なら$q$乗は$p$乗ですが、$q > p$のときは$p$乗写像の固定点が素体$\mathbb{F}_p$に限られて$\kappa(\mathfrak{p})$上で恒等写像にならないため、$\overline{\tau}_E$は$p$乗と区別される$q$乗写像になります。
 :::
 
 <a id="thm-43-4"></a>
@@ -704,7 +704,7 @@ $$
 1. **デデキントゼータ関数とCM体上の格子（<!--ch:dedekind-hecke..algebraic-automorphic-forms-->[第44章](../outline.md#ch-dedekind-hecke)〜[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）**
    次章<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->では定理 43.2 の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ$L$関数を定義します。さらに第VII部では、格子テータ級数とモジュラー形式（<!--ch:modular-forms-theta..lattice-theta-poincare-->[第45章](../outline.md#ch-modular-forms-theta)〜[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）に続いて、CM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms-->[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）を構築します。
 2. **不活性素数・補助法と連鎖テータリフト（<!--ch:cm-theta-behrend..main-inequality-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）**
-   虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（$d \equiv 7 \pmod 8$）の不活性素数$p$では基礎素イデアル$p\mathbb{Z}$のノルム$p$と上の素イデアル$p\mathcal{O}_K$のノルム$p^2$が異なり、共役が剰余体上で$p$乗写像として働きます（一般のCM拡大$E/F$では定理 43.4 の$\mathrm{N}\mathfrak{p}$乗）。<!--ch:cm-theta-behrend-->[第49章](../outline.md#ch-cm-theta-behrend)<!--/ch-->ではこうした非分解素数（とくに不活性素数）のもとで、周期正規化したCMテータ関数の特定の原点微分が高い素数べき可除性を帯びる仕組みを扱います。また<!--ch:behrend-iwasawa-tower-->[第50章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->では命題 43.2 で示した$p \mid q_0$の分解条件がレベル条件の非干渉を支え、連鎖テータリフトを経て<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式と片側上界へ合流します。
+   虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（$d \equiv 7 \pmod 8$）の不活性素数$p$では基礎素イデアル$p\mathbb{Z}$のノルム$p$と上の素イデアル$p\mathcal{O}_K$のノルム$p^2$が異なり、共役が剰余体上で$p$乗写像として働きます（一般のCM拡大$E/F$では定理 43.4 の$\mathrm{N}\mathfrak{p}$乗）。<!--ch:cm-theta-behrend-->[第49章](../outline.md#ch-cm-theta-behrend)<!--/ch-->ではこうした非分解素数（とくに不活性素数）のもとで、周期正規化したCMテータ関数の特定の原点微分が高い素数べき可除性を帯びる仕組みを扱います。また<!--ch:behrend-iwasawa-tower-->[第50章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->では系 43.1 で示した$p \mid q_0$の分解条件がレベル条件の非干渉を支え、連鎖テータリフトを経て<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式と片側上界へ合流します。
 :::
 
 ---
@@ -724,7 +724,7 @@ $$
 
 #### 2. 1955年の東京——ヴェイユ、志村五郎、谷山豊
 
-$1$次元の楕円曲線から、より高次元の**アーベル多様体**（高次元トーラスの代数版）へと虚数乗法の理論を広げる転機は、1955年の東京で訪れた。<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で出会ったヴェイユが1955年に東京を訪れて楕円曲線からアーベル多様体への虚数乗法の一般化について話したとき、**志村五郎**（Goro Shimura）と**谷山豊**（Yutaka Taniyama）もすでにこの問題で大きな進展を遂げていたことを知ったのである（[`[CMHist]`](../references/bibliography.md#bib-cmhist), p. 1）。
+1955年、<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で出会ったヴェイユが東京を訪れ、$1$次元の楕円曲線からより高次元の**アーベル多様体**（複素数上なら射影空間に埋め込める複素トーラス）への虚数乗法の一般化について話したとき、**志村五郎**（Goro Shimura）と**谷山豊**（Yutaka Taniyama）もすでにこの問題で大きな進展を遂げていたことを知った（[`[CMHist]`](../references/bibliography.md#bib-cmhist), p. 1）。
 
 志村と谷山はこの高次元の虚数乗法の研究を日本語の著書にまとめ、総実体$F$上の総虚$2$次拡大体$E$（本編で定義したCM体）を基礎に、一定の条件を満たすCM型アーベル多様体のゼータ関数が**ヘッケ$L$級数**によって記述される理論へと発展させた。本書ではこのアーベル多様体の高次元理論そのものを証明するわけではないが、ここで予告した**ヘッケ$L$関数**がなぜ解析的整数論と数論幾何の架け橋になるのかは、次章<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->で正面から学ぶ。また本編<!--ref:cm-fields-inert-primes#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->（<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](#prop-43-1)<!--/ref-->）で証明したCM体の内在的複素共役$\tau_E$と最大総実部分体$E^+$の剛性は、後の<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->でCM体上の正定値エルミート格子を定義する直接の足場となる。
 :::
