@@ -125,6 +125,7 @@
 | $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | $x \ge 2$で滑らかに定義され、$\operatorname{li}(2)\approx 1.04516$。複素版の$\operatorname{Li}(x^\rho)$とは定義が異なる |
 | $E_\pm(z)$ | 実軸外の複素数$z = u + iv$（$v \ne 0$）に対する水平路複素指数積分$E_{\operatorname{sgn}(v)}(z) := \int_{-\infty + iv}^{u + iv}\frac{e^w}{w}\,dw = \int_{-\infty}^u \frac{e^{\tau + iv}}{\tau + iv}\,d\tau$ | <!--ch:riemann-1859#thm-24-2-->[第24章](./chapters/ch24-reading-riemann-1859.md#thm-24-2)<!--/ch-->で定義。$E_+$は上半平面$\operatorname{Im}(z) > 0$、$E_-$は下半平面$\operatorname{Im}(z) < 0$上の正則な枝で$E_\pm'(z) = e^z/z$を満たす（$w = 0$を避ける水平路で枝を一意に確定）。1次標準因子$E_1(w)$と区別する |
 | $\operatorname{Li}(x^\rho)$ | $x > 1$と非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）に対する複素対数積分$E_{\operatorname{sgn}(\gamma)}(\rho\log x)$ | <!--ch:riemann-1859#thm-24-2-->[第24章](./chapters/ch24-reading-riemann-1859.md#thm-24-2)<!--/ch-->の$\Pi_0(x)$明示公式で使用（$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{t^{\rho - 1}}{\log t}$）。実数の主値$\operatorname{li}(x)$やオフセット付き$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$と明確に区別する |
+| $\operatorname{minFac}(n)$ | 非負整数$n$の最小の自明でない約数（$n \ge 2$では最小素因数） | <!--ch:lean-verification#sec-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-1)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.1の`Nat.exists_infinite_primes`の読解で使用 |
 
 ---
 
@@ -152,6 +153,7 @@
 | $H(s)$ | ハンケル積分$-\frac{1}{2\pi i}\int_{\mathcal{H}_r}\frac{(-z)^{s-1}}{e^z - 1}\,dz$（打ち切り版は$H_R(s)$） | <!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->内限定。調和数$H_N$・ヘビサイド関数$H(x)$とは引数・文脈で区別する |
 | $\Lambda_{\mathrm{dBN}}$ | ド・ブランジュ＝ニューマン定数 | フォン・マンゴルト関数 $\Lambda(n)$ と区別 |
 | $G(x), \int_1^\infty G(x)x^{-s-1}\,dx$ | 平滑化素数冪和$G(x) := \sum_{n\le x}\Lambda(n)(x/n - 1) - x\log x + (1 + \gamma_{\mathrm{E}})x$（$x \ge 1$）とその変換 | <!--ch:smoothed-reduction-->[第36章](./chapters/ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で使用。右半平面$\sigma = \operatorname{Re}(s) > 1$で$\int_1^\infty G(x)x^{-s-1}\,dx = \frac{1}{s(s - 1)}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr) - \frac{1}{(s - 1)^2} + \frac{1 + \gamma_{\mathrm{E}}}{s - 1}$と計算され、$s = 1$の極が消える。ガウス和$G(\chi)$（§6）とは引数・文脈で区別する |
+| $\zeta_{\mathrm{H}}(a, s)$ | フルヴィッツゼータ関数（$\operatorname{Re}(s) > 1,\ a \in (0, 1]$で$\sum_{n=0}^\infty (n + a)^{-s}$、$a = 0$では全関数規約で$n = 0$の項が$0$となり$\zeta(s)$に一致する解析接続） | <!--ch:lean-verification#sec-59-3-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-3)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.3でMathlibの`hurwitzZeta`および`DirichletCharacter.LFunction`の剰余類和表示（式(<!--chnum:lean-verification-->59<!--/chnum-->.1)）の監査に使用 |
 
 ---
 
@@ -181,6 +183,7 @@
 | $\lambda_q(\nu)$ | 法$q \in \{1, q_0\}$を添字で明示した非負の素数冪重み$\Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\mathbf{1}_{\nu \equiv 1 \pmod q}$（$\nu \in \mathbb{N}$） | <!--ch:main-inequality#sec-57-2-->[第57章](./chapters/ch57-main-inequality-and-completion.md#sec-57-2)<!--/ch-->§<!--chnum:main-inequality-->57<!--/chnum-->.2で導入。二尺度分解で法$1$と法$q_0$の重みを区別するため第<!--chnum:dirichlet-grh-->41<!--/chnum-->章の$\lambda(n)$に法$q$を添えた記法 |
 | $\chi_{0, q_0}$ | 法$q_0$を明示した主指標（$\gcd(n, q_0) = 1$で$1$、それ以外で$0$） | <!--ch:main-inequality#sec-57-5-->[第57章](./chapters/ch57-main-inequality-and-completion.md#sec-57-5)<!--/ch-->§<!--chnum:main-inequality-->57<!--/chnum-->.5で使用。とくに$q' = 1$の補助法$q_0 = 18480$では$L(s, \chi_{0, 18480}) = \zeta(s)\prod_{p \in \{2, 3, 5, 7, 11\}}(1 - p^{-s})$ |
 | $\chi_D, \eta, c_\chi, G_\chi(y), S_{q, d}(x), R_{q, d}(x)$ | 奇素数$D$のルジャンドル指標$\chi_D(n) := \left(\frac{n}{D}\right)$、相異なる奇素数$q \equiv 3 \pmod 8,\ d \equiv 7 \pmod{16},\ q \mid (d + 1)$の積指標$\eta := \chi_q\chi_d$（導手$qd$の偶原始指標）、非主原始指標の対数微分値$c_\chi := \frac{L'(1, \chi)}{L(1, \chi)}$、ひねり平滑化残差$G_\chi(y) := \sum_{r=1}^\infty \Lambda(r)\chi(r)\bigl(\frac{y}{r} - 1\bigr)_+ + c_\chi y$（$y > 0$；自明指標では$G_{\mathbf{1}}(y) := G(y)$）、および原版の二重フィルタ和$S_{q, d}(x)$と結合残差$R_{q, d}(x) = G(x) + G_{\chi_q}(x) - G_{\chi_d}(x) - G_\eta(x)$ | <!--ch:long-window-comparison#def-58-1-->[第58章](./chapters/ch58-long-window-comparison.md#def-58-1)<!--/ch-->定義<!--chnum:long-window-comparison-->58<!--/chnum-->.1・補題<!--chnum:long-window-comparison-->58<!--/chnum-->.1の規約（$d \equiv 7 \pmod{16}$では$\chi_d = \chi_{-d}$に一致）。$\eta(s)$（§2）・$\eta$（§9）・ガウス和$G(\chi)$（§6）・$c_q, R_q(x)$（§6）・$R(x)$（§4）・合計残差$R$（§9）と区別 |
+| $\chi_{0, N}, \chi^{-1}$ | 法$N$を明示した主指標$\chi_{0, N}$（Mathlibの`1 : DirichletCharacter ℂ N`、とくに$N = 1$では常に$1$）および全関数規約$0^{-1} = 0$のもとでの逆指標$\chi^{-1}(n) := (\chi(n))^{-1}$（すべての$n \in \mathbb{Z}$で共役指標$\overline{\chi}(n)$に一致） | <!--ch:lean-verification#sec-59-3-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-3)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.3〜§<!--chnum:lean-verification-->59<!--/chnum-->.4で使用（$\chi_{0, q_0}$の一般法版） |
 
 ---
 
@@ -378,7 +381,26 @@
 
 ---
 
-## 10. 結果の前提仮定の明示
+## 10. 形式検証・Lean 4の記号と全関数表記
+
+<!--ch:lean-verification-->[第59章](./chapters/ch59-lean-formal-verification.md)<!--/ch-->の宣言読解と定義監査に必要な最小限の型理論記号・全関数規約・主要識別子をまとめる。
+
+| 記号・表記 | 意味・規約 | 備考 |
+| :--- | :--- | :--- |
+| `P : Prop`, `h : P` | 命題宇宙`Sort 0`の型`P`（命題）と、型`P`をもつ項`h`（`P`の証明） | <!--ch:lean-verification#sec-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-1)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.1（カリー＝ハワード対応）。本書の集合所属$x \in A$と区別する |
+| `P → Q`, `∀ x : α, P x` | 関数型（含意・右結合）および依存関数型（全称命題） | `P → Q → R`は`P → (Q → R)`と解釈する |
+| `P ∧ Q`, `P ∨ Q`, `¬ P`, `∃ x : α, P x`, `⟨a, ha⟩` | 連言・選言・否定（`P → False`）・`Prop`上の存在命題と無名コンストラクタ | 計算データの型（直積`α × γ`・依存対`(x : α) × β x`・部分型`{x : α // P x}`）と`Prop`上の`∃`を区別する |
+| `fun x ↦ ...`, `:=`, `{...}`, `[...]`, `by ...` | 無名関数、定義・証明項の束縛（等号命題`=`と区別）、暗黙引数、型クラス引数（例：`[NeZero N]`）、タクティクブロック | カーネルが検査するのはタクティクが生成した証明項である |
+| `ℕ` | LeanおよびMathlibの自然数型（$0$を含む非負整数$\mathbb{Z}_{\ge 0}$） | 本書の$\mathbb{N} = \{1, 2, 3, \dots\}$とは始点が異なる（例：自明零点`-2 * (n + 1)`） |
+| `a / 0 = 0`, `0⁻¹ = 0` | Mathlibの`GroupWithZero`における除算・逆元の全関数化規約 | <!--ch:lean-verification#sec-59-2-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-2)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.2。$0$に乗法逆元がある意味ではなく、消去則には非零仮定を要する |
+| `∑'`, `tsum`, `LSeries` | 無条件総和`tsum`（`¬ Summable`で既定値`0`；$\mathbb{C}$では絶対収束と同値）とディリクレ級数`LSeries` | $\operatorname{Re}(s) > 1$外では発散級数へ$0$を返すため一般に解析接続と一致しない |
+| `Function.update` | 指定した$1$点の関数値のみを上書きする更新操作 | `riemannZeta`（`hurwitzZetaEven 0`）で`Gammaℝ 0 = 0`による`0`潰れを防ぎ$\zeta(0) = -\frac{1}{2}$を保つ |
+| `riemannZeta`, `RiemannHypothesis`, `DirichletCharacter.LFunction` | 固定版`[Mathlib435]`の解析接続されたゼータ関数・リーマン予想・ディリクレ$L$関数の定義 | <!--ch:lean-verification#thm-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#thm-59-1)<!--/ch-->定理<!--chnum:lean-verification-->59<!--/chnum-->.1〜<!--chnum:lean-verification-->59<!--/chnum-->.2。`DirichletCharacter ℂ N := MulChar (ZMod N) ℂ`・`FactorsThrough`・`conductor`・`IsPrimitive`を含む |
+| `RiemannZetaZerosOnLine`, `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine` | 短縮版`[Ser26]`読みやすい版の`grh/src/Statements.lean`で定義される比較・監査用4命題 | <!--ch:lean-verification#thm-59-3-->[第59章](./chapters/ch59-lean-formal-verification.md#thm-59-3)<!--/ch-->定理<!--chnum:lean-verification-->59<!--/chnum-->.3。`grh/src/Main.lean`の5最終定理の対象型（後者3命題がディリクレGRHの同値表現で法$N = 1$でRHを含意） |
+
+---
+
+## 11. 結果の前提仮定の明示
 
 定理や命題では、RHやGRHを仮定する場合はその旨と対象となる関数の族を仮定の文に書く。とくにディリクレ$L$関数についてのGRHと、他の族についての予想を区別する。
 
@@ -386,7 +408,7 @@
 
 ---
 
-## 11. 日英用語対訳表
+## 12. 日英用語対訳表
 
 | 日本語 | 英語 | 備考 |
 | :--- | :--- | :--- |
@@ -430,7 +452,7 @@
 
 ---
 
-## 12. 日本語表記・アンカー・管理ルール
+## 13. 日本語表記・アンカー・管理ルール
 
 - **句読点**：全角の「、」「。」に統一する。
 - **空白規則**：和文とインライン数式 `$...$` の間に半角スペースを入れない。

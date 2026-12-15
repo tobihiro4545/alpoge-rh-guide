@@ -1044,12 +1044,13 @@ flowchart TD
 <a id="ch-lean-verification"></a>
 #### 第59章 証明支援系Lean 4と命題定義の監査——「何を証明したか」を自分の目で確かめる
 - **ファイル**: `chapters/ch59-lean-formal-verification.md` / `exercises/ex59.md`
-- **動機**: 膨大なLean 4コードがコンパイルを通ったとしても、定義の選び方や$1/0=0$のような全関数化の規約によって意図と異なる命題になっていないかを確認する必要がある。依存型理論の最小入門から始め、Mathlibの`riemannZeta`・`RiemannHypothesis`、短縮版`[Ser26]`の最終定理を宣言する`Main.lean`、および比較用の命題定義を置く`Statements.lean`について、第16・41・57章の数式と**定義・仮定・量化範囲を照合**する技術を身につける。
+- **動機**: 膨大なLean 4コードがエラーなく通ったとしても、全関数化（$a/0=0$や発散級数の$\sum'=0$）の規約や量化の誤記によって意図と異なる命題にすり替わっていないかを自分の目で確かめる必要がある。本章ではサーナウ短縮版`[Ser26]`の読みやすい版（`grh/`、コミット`72fead102f663d5c7a407964a13dc0cf9d977207`、`leanprover/lean4:v4.35.0`；解説`[Rub26]` v1.5.15と照合）および固定版`[Mathlib435]`（コミット`56a005855ea17e0b0958f73ec801ae140b0a1679`）の定義と周辺定理の宣言を文献として参照しつつ、それらが本書の数学的命題と一致すること（命題59.1、定理59.1〜59.3）を紙の上で証明する。対象は宣言の読解と紙の上での命題同定（定義監査）および公開検証記録の整理であり、巨大証明全体のローカル再コンパイルや公式認定の報告ではない。
 - **節構成**:
-  - **§59.1 依存型理論と命題の対応**：カリー＝ハワード対応（命題$P$は`Prop`の項、証明は型$P$の項）の最小入門と、Mathlibにおけるユークリッドの素数無限性定理の最小読解。
-  - **§59.2 全関数化と定義の監査**：全関数化（$1/0=0$等）の規約のもとでの仮定・定義域の扱いと、Mathlibの`riemannZeta`・`RiemannHypothesis`の定義・量化範囲が第12・16章の命題と整合するかの確認。
-  - **§59.3 $L$関数と最終定理の照合**：Mathlibのディリクレ$L$関数、短縮版`[Ser26]`で最終定理を宣言する`Main.lean`、および比較用の命題定義`Statements.lean`の型シグネチャについて、第37〜41・57章の命題と仮定・量化範囲を照合。
-  - **§59.4 演習問題（全4問）**＋**章末余白コラム（`col-59-01`）**：証明支援系の歩み（形式数学ライブラリMathlibの設計思想と定義監査）。
+  - **§59.1 依存型理論の最小読解と素数の無限性**：カリー＝ハワード対応（`P : Prop`、`h : P`、`→`、`∀`、`∃`、暗黙引数`{...}`・型クラス引数`[...]`・タクティクとカーネル、`[TPiL4]`・`[Mathlib20]`）の最小入門と、`[Mathlib435]`の`Nat.exists_infinite_primes`（`ℕ`は$0$始まり）の読解を行い、序文定理0.1との同値性を紙の上で証明する（命題59.1）。
+  - **§59.2 全関数化の規約とリーマンゼータ関数の定義監査**：`[Mathlib435]`のゼロ除算`a / 0 = 0`（`0⁻¹ = 0`）と発散級数`tsum`（`LSeries`）の既定値$0$による落とし穴（$s=\frac{3}{4}$の反例）を確認し、`riemannZeta`（`hurwitzZetaEven 0`の$s=0$での`Function.update`）および周辺定理群（`differentiableAt_riemannZeta`、`zeta_eq_tsum_one_div_nat_cpow`等）と`RiemannHypothesis`の宣言を照合したうえで、一致の定理により第12章定理12.1の$\zeta(s)$との一致と第16章定義16.3のRHとの同値性を紙の上で証明する（定理59.1）。
+  - **§59.3 ディリクレ指標と$L$関数の定義監査**：`[Mathlib435]`の`DirichletCharacter`（`MulChar (ZMod N) ℂ`、`[NeZero N]`、主指標`1`・誘導・導手・`IsPrimitive`）およびフルヴィッツゼータ有限線形結合による`DirichletCharacter.LFunction`の定義と周辺定理群（`LFunction_eq_LSeries`、`LFunction_modOne_eq`、`differentiableAt_LFunction`）を照合し、$\operatorname{Re}(s)>1$での級数検算と一致の定理により第38・40・41章の$L(s,\chi)$との一致を紙の上で証明する（定理59.2）。
+  - **§59.4 短縮版の4命題と5つの最終定理の照合**：`[Ser26]`読みやすい版の`grh/src/Statements.lean`（4命題）と`grh/src/Main.lean`（5つの最終定理）および`grh/src/New/Main.lean`（`New.zeros_on_line`・`New.zeta_zeros_on_line`が`New.grh`から関数等式による反射で導出する手順）を照合する。そのうえで、①`RiemannZetaZerosOnLine`と`RiemannHypothesis`・第16章定義16.3のRH（法$N=1$のディリクレGRH）との同値性、②ディリクレGRHの3表現（`DirichletLNonvanishingRightOfHalf`・`DirichletLZerosOnLine`・`PrimitiveDirichletLZerosOnLine`）が互いに同値で第41章定義41.1のディリクレGRHと同値であり法$N=1$でRHを含意すること（RHとディリクレGRH自体の同値ではない点、非主指標の$s=1$非消滅は第39章命題39.1）、③`DirichletLNonvanishingRightOfHalf`からの循環なき導出構造を紙の上で証明する（定理59.3）。
+  - **§59.5 演習問題（全4問）**＋**章末余白コラム（`col-59-01`）**：統一数学ライブラリMathlibと定義監査の役割（デ・モウラによるLean開発とカルネイロ・ヘルツルによる`mathlib`分離`[Mathlib20]`、Lean 4版`[Mathlib435]`の周辺定理群による定義監査、`[Alp26]`・`[LeanFRO26]`・`[Ser26]`の`Statements.lean`・サザーランドら`[Sut26]`の位置づけ）。
 
 <a id="ch-verification-stages"></a>
 #### 第60章 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋
