@@ -631,7 +631,7 @@ $$
 こうして章冒頭の問いに答えられた。$\theta_{E_8}$の変換則から基本領域の零点計数を経て$\dim_{\mathbb{C}} M_4 = 1$が従い、$\theta_{E_8}(\rho) = 0$という具体例は§46.2で固定点での割り算を避けた理由も裏付ける。
 
 ::: tip ここを覚えておこう（後の章への伏線）：重さ$4$の$1$次元性から$E_8$の全係数と代数的保型形式へ
-次章<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、定数項$1$で重さ$4$のアイゼンシュタイン級数$E_4(\tau)$を構成します。<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](#thm-46-4)<!--/ref-->(3)より$\theta_{E_8} = E_4$が直ちに従い、$E_8$格子の長さの二乗$2n$のベクトル個数が$240\sigma_3(n)$本と確定します。さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
+次章<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、定数項$1$で重さ$4$のアイゼンシュタイン級数$E_4(\tau)$を構成します。<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](#thm-46-4)<!--/ref-->(3)より$\theta_{E_8} = E_4$が直ちに従い、$E_8$格子の長さの二乗$2n$のベクトル個数が$240\sigma_3(n)$本と確定します。さらに<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
 :::
 
 ---

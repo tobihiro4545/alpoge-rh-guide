@@ -21,7 +21,7 @@ $\mathbb{Z}[\omega]$における$x^2 + xy + y^2 = n$の整数解の計数。
 $e^{2\pi i n x}$の周期$1$性と整数での値$1$。
 :::
 
-格子を最初から$\mathbb{Z}^r$の部分格子に限ると、六角形格子$A_2$のようにどの正規直交座標でも成分が整数に収まらない格子や、<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->で同じ空間に$2$種類の双対を入れる場面を統一的に扱えない。そのため、まず正定値対称形式を備えた実ベクトル空間$(V, B)$上の格子として定義を出発させる。
+格子を最初から$\mathbb{Z}^r$の部分格子に限ると、六角形格子$A_2$のようにどの正規直交座標でも成分が整数に収まらない格子や、<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->で同じ空間に$2$種類の双対を入れる場面を統一的に扱えない。そのため、まず正定値対称形式を備えた実ベクトル空間$(V, B)$上の格子として定義を出発させる。
 
 <a id="def-45-1"></a>
 > **定義 45.1（実正定値対称形式・フルランク格子と体積）**
@@ -100,7 +100,7 @@ $\lVert v\rVert_B \le R$を満たす$v \in L$では係数$n_j \in \mathbb{Z}$が
 次にポアソン和公式の周波数側に現れる**双対格子**を定義しよう。整数格子の周波数側に逆数間隔が現れたのと同様に、一般の格子の双対格子は内積が整数値をとる点全体として定まる<!--mn:mn-45-1-->。
 
 ::: margin mn-45-1 | 双対格子の選び方と後章での使い分け | 内積が整数値をとる点全体として定まる
-実内積空間$(V, B)$上では$\mathbb{Z}$-双対格子$L^\vee$が基準になります。一方、<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->でCM体上のエルミート格子を扱う際には、エルミート形式の双対とトレース形式の$\mathbb{Z}$-双対の$2$種類を区別し、差イデアルのずれを含めて使い分けます。
+実内積空間$(V, B)$上では$\mathbb{Z}$-双対格子$L^\vee$が基準になります。一方、<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->でCM体上のエルミート格子を扱う際には、エルミート形式の双対とトレース形式の$\mathbb{Z}$-双対の$2$種類を区別し、差イデアルのずれを含めて使い分けます。
 :::
 
 <a id="def-45-2"></a>
@@ -653,7 +653,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
 式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
 
-さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築します。続く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータの原点微分や<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の二本のテータリフト鎖から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へと進みます。
+さらに<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築します。続く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータの原点微分や<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の二本のテータリフト鎖から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へと進みます。
 :::
 
 ---

@@ -1,6 +1,6 @@
 # 第<!--chnum:hermitian-lattices-->48<!--/chnum-->章 CM体上のエルミート格子——二つの双対と類数の有限性
 
-<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第45章](../outline.md#ch-lattice-poisson-theta)〜[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$という厳しさから$E_4$に一致して全殻の格子点数が決まる様子を見た。そこでは一つの対称性が一つの形式を決めていた。
+<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第45章](./ch45-lattice-poisson-and-theta-series.md)〜[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$という厳しさから$E_4$に一致して全殻の格子点数が決まる様子を見た。そこでは一つの対称性が一つの形式を決めていた。
 
 では、同じ種類の対称性と行列式をもつ別の格子を並べてみたとき、形を変えても同じ格子しか現れないのだろうか、それとも局所的にはまったく見分けがつかないのに大域的には異なる格子が共存し得るのだろうか。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つの行列が定めるエルミート形式を比べてみよう。
 
@@ -37,7 +37,7 @@ $$
 ### 複素埋め込みとCM体の内在的複素共役 | <!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
 総実体$F = E^+$、CM拡大$E/F$、および全複素埋め込み$\iota$で$\iota \circ \tau_E = \overline{\iota}$を満たす内在的複素共役$\tau_E$。
 
-### 実正定値対称形式と$\mathbb{Z}$-双対格子 | <!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 実正定値対称形式と$\mathbb{Z}$-双対格子 | <!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](./ch45-lattice-poisson-and-theta-series.md#thm-45-1)<!--/ref-->
 実正定値対称双線形形式と$\mathbb{R}^r$のフルランク格子、および双対格子の基底・体積逆数公式。
 :::
 
@@ -89,7 +89,7 @@ $$
 
 ここで$T \in \operatorname{End}_E(V)$の$\mathcal{E}$に関する表現行列を$A \in M_n(E)$とおくと、$h(Tx, y) = (A\mathbf{x})^* H \mathbf{y} = \mathbf{x}^* (A^* H) \mathbf{y}$と表される。したがって$B := H^{-1} A^* H \in M_n(E)$が定める$T^* \in \operatorname{End}_E(V)$は$H B = A^* H$を満たすため、すべての$x, y \in V$で$h(Tx, y) = h(x, T^* y)$が成立する。逆に$S \in \operatorname{End}_E(V)$も同じ等式を満たせば、すべての$x, y \in V$で$h(x, (T^* - S)y) = 0$となり、$x := (T^* - S)y$を代入して総正定値性から$(T^* - S)y = 0$、すなわち$S = T^*$と一意に定まる。
 
-とくに$g \in \mathrm{GL}_E(V)$（表現行列$A \in \mathrm{GL}_n(E)$）が$\mathrm{U}(V, h)$に属することは、すべての$x, y \in V$で$h(x, g^* g y) = h(gx, gy) = h(x, y)$、すなわち$g^* g = \operatorname{id}_V$と同値であり、行列で書けば$A^* H A = H$と同値である。なお本書を通じてエルミート形式およびピーターソン内積はすべて第1変数反線形・第2変数線形に揃えている（<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](../outline.md#ch-lattice-theta-poincare)<!--/ref-->と同様）。
+とくに$g \in \mathrm{GL}_E(V)$（表現行列$A \in \mathrm{GL}_n(E)$）が$\mathrm{U}(V, h)$に属することは、すべての$x, y \in V$で$h(x, g^* g y) = h(gx, gy) = h(x, y)$、すなわち$g^* g = \operatorname{id}_V$と同値であり、行列で書けば$A^* H A = H$と同値である。なお本書を通じてエルミート形式およびピーターソン内積はすべて第1変数反線形・第2変数線形に揃えている（<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->と同様）。
 
 ---
 
@@ -134,10 +134,10 @@ $$
 >
 >    と定める。
 
-一般のCM体では二つの双対格子が一致するとは限らない<!--mn:mn-48-1-->ため、上付き添字$H$と$\mathrm{Tr}$で厳格に区別する。実際、$B$は有理数上の対称形式であり、$\mathbb{Q}$-線形空間$V$（あるいは実化した$\mathbb{R}^r$）で見れば<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->で定めた双対格子にほかならない。
+一般のCM体では二つの双対格子が一致するとは限らない<!--mn:mn-48-1-->ため、上付き添字$H$と$\mathrm{Tr}$で厳格に区別する。実際、$B$は有理数上の対称形式であり、$\mathbb{Q}$-線形空間$V$（あるいは実化した$\mathbb{R}^r$）で見れば<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->で定めた双対格子にほかならない。
 
 ::: margin mn-48-1 | 二つの双対の記号と区別 | 二つの双対格子が一致するとは限らない
-$L^{\vee, \mathrm{Tr}}$は有理トレース形式$B$に関する$\mathbb{Z}$-双対格子であり、<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の$L^\vee$に対応します。本章では$L^{\vee, H}$との混同を避けるため略記$L^\vee$を用いず、常に上付き添字$H$と$\mathrm{Tr}$を付けます。
+$L^{\vee, \mathrm{Tr}}$は有理トレース形式$B$に関する$\mathbb{Z}$-双対格子であり、<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->の$L^\vee$に対応します。本章では$L^{\vee, H}$との混同を避けるため略記$L^\vee$を用いず、常に上付き添字$H$と$\mathrm{Tr}$を付けます。
 :::
 
 ここで一つ落とし穴に注意しよう。有理点$x \in V \setminus \{0\}$で$B(x, x) > 0$が成り立っても、$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r)$に関する表現行列$G_B \in M_r(\mathbb{Q})$を実空間$\mathbb{R}^r$へ延ばしたとき、無条件に実正定値になる保証はないだろうか。
@@ -186,7 +186,7 @@ $$
 
 が成立する。
 
-仮に${}^t\mathbf{w} G_B \mathbf{u} \ne 0$なら、$t$を${}^t\mathbf{w} G_B \mathbf{u}$と逆符号かつ十分小さい絶対値にとることで右辺が負になり矛盾するため、すべての$\mathbf{w} \in \mathbb{R}^r$で${}^t\mathbf{w} G_B \mathbf{u} = 0$が強制される。とくに$\mathbf{w} := G_B \mathbf{u}$を代入すると$\lVert G_B \mathbf{u}\rVert^2 = 0$、すなわち$G_B \mathbf{u} = \mathbf{0}$となり、$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$より$\mathbf{u} = \mathbf{0}$が従う。ゆえに$B_{\mathbb{R}}$は実正定値であり、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->（または正値固有値の積）から$\det G_B > 0$である。
+仮に${}^t\mathbf{w} G_B \mathbf{u} \ne 0$なら、$t$を${}^t\mathbf{w} G_B \mathbf{u}$と逆符号かつ十分小さい絶対値にとることで右辺が負になり矛盾するため、すべての$\mathbf{w} \in \mathbb{R}^r$で${}^t\mathbf{w} G_B \mathbf{u} = 0$が強制される。とくに$\mathbf{w} := G_B \mathbf{u}$を代入すると$\lVert G_B \mathbf{u}\rVert^2 = 0$、すなわち$G_B \mathbf{u} = \mathbf{0}$となり、$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$より$\mathbf{u} = \mathbf{0}$が従う。ゆえに$B_{\mathbb{R}}$は実正定値であり、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->（または正値固有値の積）から$\det G_B > 0$である。
 
 **(2)**
 <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)による$\mathcal{O}_E$の整基底$(\omega_1, \dots, \omega_{2d_0})$と、$L$の$\mathcal{O}_E$-生成元$y_1, \dots, y_m \in L$をとると、$L$は有限個の元$\{\omega_s y_j : 1 \le s \le 2d_0,\ 1 \le j \le m\}$により$\mathbb{Z}$上生成される。また$E \cdot L = V$ゆえ、これらの生成元の中から$V$の$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r) \subseteq L$を選べる。
@@ -253,7 +253,7 @@ $$
 ### 剰余環の単元群と中国剰余定理 | <!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->
 互いに素な法に対する中国剰余定理$\mathbb{Z}/N\mathbb{Z} \cong \prod_{p \mid N} \mathbb{Z}/p^{\nu_p(N)}\mathbb{Z}$と単元群の直積分解。
 
-### 格子テータ級数と偶格子 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-5|定義 {n}.5-->[定義 45.5](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 格子テータ級数と偶格子 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-5|定義 {n}.5-->[定義 45.5](./ch45-lattice-poisson-and-theta-series.md#def-45-5)<!--/ref-->
 $Q(x) = \frac{1}{2}B(x, x)$、格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e(\tau Q(x))$、および整格子・偶格子の定義。
 
 ### エルミート格子と有理トレース形式 | <!--ref:hermitian-lattices#def-48-2|§{n}.1 定義 {n}.2-->[§48.1 定義 48.2](#def-48-2)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref-->
@@ -495,7 +495,7 @@ $$
 $C'$は$L_2$の新しい生成基底を与える行列ではありません。$L_2$は固定基底$(f_1, f_2) = (e_1, e_2)C$で生成されたまま、$p = 3$で$\mathbb{Z}_3$上に乗るように$(L_1, \mathcal{U})$のグラム行列$H_1$と$(L_2, \mathcal{W})$のグラム行列$H_2$を結ぶ座標変換が$P_{C'}$です。
 :::
 
-一方で大域的には、冒頭で見た平方完成より$L_1$は$h(x, x) = 1$となるベクトル$(\pm 1, 0), (\pm i, 0)$を持つのに対し、$L_2$には$h(y, y) = 1$となる元が存在しないため$L_1 \not\cong L_2$である。<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の$Q(x) = \frac{1}{2}B(x, x) = h(x, x)$によるテータ級数（$u = e(\tau)$）を最初の数項まで比べると、
+一方で大域的には、冒頭で見た平方完成より$L_1$は$h(x, x) = 1$となるベクトル$(\pm 1, 0), (\pm i, 0)$を持つのに対し、$L_2$には$h(y, y) = 1$となる元が存在しないため$L_1 \not\cong L_2$である。<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->の$Q(x) = \frac{1}{2}B(x, x) = h(x, x)$によるテータ級数（$u = e(\tau)$）を最初の数項まで比べると、
 
 $$
 \begin{aligned}
@@ -518,7 +518,7 @@ $$
 ### 整数行列の行基本変形 | <!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
 正則整数行列に対する$\mathrm{GL}_r(\mathbb{Z})$の行基本変形（互除法による上三角化・基底延長）。
 
-### 球内格子点の有限性と線形変数変換 | <!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 球内格子点の有限性と線形変数変換 | <!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref-->
 実正定値格子における有界球内の格子点有限性、および多変数リーマン積分の線形変数変換$\lvert\det A^{-1}\rvert$。
 
 ### 格子の属・固定定数$c_0$と行列式不変性 | <!--ref:hermitian-lattices#def-48-4|§{n}.2 定義 {n}.4-->[§48.2 定義 48.4](#def-48-4)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-2|定理 {n}.2-->[定理 48.2](#thm-48-2)<!--/ref-->
@@ -539,7 +539,7 @@ $L \in \operatorname{Gen}(L_0)$に対する$G_{L, \mathcal{W}} \in M_r(\mathbb{Z
 
 $\mathbb{R}^r$の標準基底$(\mathbf{e}_1, \dots, \mathbf{e}_r)$に内積$B_S$のもとでグラム・シュミット直交正規化を施し、正規直交基底$(\mathbf{f}_1, \dots, \mathbf{f}_r)$を得る。$\mathbf{e}_j = \sum_{i=1}^r a_{ij} \mathbf{f}_i$が定める実正則行列$A = (a_{ij}) \in \mathrm{GL}_r(\mathbb{R})$について$S_{jk} = B_S(\mathbf{e}_j, \mathbf{e}_k) = ({}^t A A)_{jk}$ゆえ$S = {}^t A A$および$\lvert\det A\rvert = \sqrt{D_0}$が成り立つ。
 
-ここで$\rho := D_0^{1/(2r)} > 0$とおき閉立方体$K_\rho := [-\rho, \rho]^r \subset \mathbb{R}^r$を考える。逆像$A^{-1}(K_\rho)$は$\mathbb{R}^r$の有界閉集合ゆえ、有限個の部分集合$F_0 \subset \mathbb{Z}^r$をとれば$A^{-1}(K_\rho) \subseteq \bigcup_{\mathbf{m} \in F_0} ([0, 1]^r + \mathbf{m})$で覆われる。<!--ref:lattice-poisson-theta#lem-45-1|第{n}章 補題 {n}.1-->[第45章 補題 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の線形変数変換により、$[0, 1]^r$上の整数値関数$N(\mathbf{t}) := \sum_{\mathbf{m} \in F_0} \mathbf{1}_{A^{-1}(K_\rho)}(\mathbf{t} + \mathbf{m})$のリーマン積分は
+ここで$\rho := D_0^{1/(2r)} > 0$とおき閉立方体$K_\rho := [-\rho, \rho]^r \subset \mathbb{R}^r$を考える。逆像$A^{-1}(K_\rho)$は$\mathbb{R}^r$の有界閉集合ゆえ、有限個の部分集合$F_0 \subset \mathbb{Z}^r$をとれば$A^{-1}(K_\rho) \subseteq \bigcup_{\mathbf{m} \in F_0} ([0, 1]^r + \mathbf{m})$で覆われる。<!--ref:lattice-poisson-theta#lem-45-1|第{n}章 補題 {n}.1-->[第45章 補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref-->の線形変数変換により、$[0, 1]^r$上の整数値関数$N(\mathbf{t}) := \sum_{\mathbf{m} \in F_0} \mathbf{1}_{A^{-1}(K_\rho)}(\mathbf{t} + \mathbf{m})$のリーマン積分は
 
 $$
 \begin{aligned}
@@ -694,7 +694,7 @@ $$
 **証明.** **(1)**
 $L$の$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$を固定し、$S := G_{L, \mathcal{W}} = {}^t A A$（$c_0 h(L, L) \subseteq \mathcal{O}_E$）とおく。任意の$g \in \operatorname{Aut}(L)$はその$\mathcal{W}$に関する表現行列$U_g \in \mathrm{GL}_r(\mathbb{Z})$によって一意に定まり、$g(L) = L$かつ$B(g(w_a), g(w_b)) = B(w_a, w_b)$から${}^t U_g S U_g = S$を満たす。
 
-とくに$U_g$の第$b$列ベクトル$\mathbf{u}_b \in \mathbb{Z}^r$は${}^t\mathbf{u}_b S \mathbf{u}_b = S_{bb}$を満たし、<!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の球内格子点の有限性（あるいは命題 48.1 (1)のコーシー＝シュワルツ評価から$\lvert(U_g)_{ab}\rvert \le \sqrt{(S^{-1})_{aa}\,S_{bb}}$）により、各列$\mathbf{u}_b$の候補は有限通りしかない。よって$\operatorname{Aut}(L)$は有限群であり、部分群$\operatorname{Aut}(L, \eta) \subseteq \operatorname{Aut}(L)$も有限群である。
+とくに$U_g$の第$b$列ベクトル$\mathbf{u}_b \in \mathbb{Z}^r$は${}^t\mathbf{u}_b S \mathbf{u}_b = S_{bb}$を満たし、<!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->の球内格子点の有限性（あるいは命題 48.1 (1)のコーシー＝シュワルツ評価から$\lvert(U_g)_{ab}\rvert \le \sqrt{(S^{-1})_{aa}\,S_{bb}}$）により、各列$\mathbf{u}_b$の候補は有限通りしかない。よって$\operatorname{Aut}(L)$は有限群であり、部分群$\operatorname{Aut}(L, \eta) \subseteq \operatorname{Aut}(L)$も有限群である。
 
 **(2)**
 $L_0 \in \operatorname{Gen}(L_0)$より類数は$1$以上である。$L_0$の$\mathbb{Z}$-基底$\mathcal{U}$と定数$c_0 \in \mathbb{N}$（$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$）を固定し、$D_0 := \det G_{L_0, \mathcal{U}} \in \mathbb{N}$とおく。
