@@ -235,7 +235,7 @@ $$
 \lvert a\rvert \ge p^{\nu_p(\lvert a\rvert)} = \lvert a\rvert_p^{-1} \ge p^k
 $$
 
-と下から抑えられる（たとえば$p = 19,\ k = 2$で$\lvert a\rvert_{19} \le 19^{-2}$なら$\lvert a\rvert \ge 361$）。ただし$a = 0$では$\nu_p(0) = +\infty$でも$\lvert 0\rvert = 0$となるため、非零性・線形独立性の保証（<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->）と、一般の代数的数へ拡張する積公式（<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）が不可欠になる。
+と下から抑えられる（たとえば$p = 19,\ k = 2$で$\lvert a\rvert_{19} \le 19^{-2}$なら$\lvert a\rvert \ge 361$）。ただし$a = 0$では$\nu_p(0) = +\infty$でも$\lvert 0\rvert = 0$となるため、非零性・線形独立性の保証（<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->）と、一般の代数的数へ拡張する積公式（<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）が不可欠になる。
 
 <!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#lem-48-1)<!--/ref-->の$\mathbb{Z}_p, \mathbb{Q}_p$を代数閉包の完備化$\mathbb{C}_p$へ延長し、さらに$\mathbb{C}$からの埋め込みを固定するには、[`[Ser26]`](../references/bibliography.md#bib-ser26)の$p$進素点設定`PadicPlace`（付値の延長と固定埋め込みの枠組み）を用いる。
 

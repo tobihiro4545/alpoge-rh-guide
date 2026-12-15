@@ -8,7 +8,7 @@ $2$つしかない方向を有限群の作用で動かして、$5$次元の空�
 
 この$3$回の平行移動で並べた$6$本の列$u_0, u_1, u_2, u_3, u_3, u_4$をよく見ると、$u_3$が$2$回現れて重複しているため、候補の列がすべて一次独立になるわけではない。それでも余分な重複を抱えたまま、$3$個の平行移動から目標空間の$5$本の一次独立な列を取り出せる。
 
-本書の登山ルートでは、<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->で上段の総定値ユニタリ群$X_0$と下段の群$Y_0$をポアンカレ写像$\Pi$および二本のテータリフト鎖で結びつけた。本物の保型形式の舞台では、出発空間の次元$d_X$が目標空間の次元$d_T$よりずっと小さいまま、有限群$G$の平行移動像を足し合わせて$d_T$の大部分を張る多数の一次独立列を取り出す必要があり、その主張が**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1および**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**である。
+本書の登山ルートでは、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->で上段の総定値ユニタリ群$X_0$と下段の群$Y_0$をポアンカレ写像$\Pi$および二本のテータリフト鎖で結びつけた。本物の保型形式の舞台では、出発空間の次元$d_X$が目標空間の次元$d_T$よりずっと小さいまま、有限群$G$の平行移動像を足し合わせて$d_T$の大部分を張る多数の一次独立列を取り出す必要があり、その主張が**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1および**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**である。
 
 本章の目標は、なぜ「少ない平行移動の総数」と「目標空間の大部分を張る高い次元」を同時に満たせるのかを解き明かし、冒頭の模型で見た仕組みを定理Bとして確立することである。その際、保型形式と表現論の解析から得られる一次評価および二次モーメント上界は`[Ser26]`の結果として適用範囲と意味を明示し、それらから平均作用素・コーシー＝シュワルツの不等式・貪欲法・分岐制限の余次元評価によって定理Bを導く部分は、一般の有限次元複素内積空間の線形代数として自力で追える形で組み立てる。とくに次章で長さや分母の小さな元を束ねる場面に備え、最小基底ではなく任意の有限生成系から一次独立列を抜き出す形まで仕上げる。
 
@@ -27,7 +27,7 @@ $2$つしかない方向を有限群の作用で動かして、$5$次元の空�
 ### 総定値ユニタリ群の代数的保型形式と質量重み付き内積 | <!--ref:algebraic-automorphic-forms#thm-49-2|第{n}章 定理 {n}.2-->[第49章 定理 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-3|定理 {n}.3-->[定理 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-3)<!--/ref-->
 二重剰余類上の固定部分空間への直和分解、および安定化群位数の逆数とレベル体積による質量重み付き内積。
 
-### 有限重み付き内積の随伴とポアンカレ写像$\Pi$ | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#sec-52-3|§{n}.3-->[§52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 有限重み付き内積の随伴とポアンカレ写像$\Pi$ | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#sec-52-3|§{n}.3-->[§52.3](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-3)<!--/ref-->
 第$1$変数共役線形・第$2$変数線形の有限重み付き内積における随伴作用素、および$X_0$の形式を$Y_0$へ移すポアンカレ写像$\Pi$。
 :::
 
@@ -35,7 +35,7 @@ $2$つしかない方向を有限群の作用で動かして、$5$次元の空�
 
 ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、個々の単位ベクトルの最小値や最大値を追う作用素ノルムは部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。
 
-本書では<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->および<!--ref:seesaw-theta-chains#def-52-1|第{n}章 定義 {n}.1-->[第52章 定義 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->と一貫して、すべての有限次元複素内積空間$E$の内積$\langle \cdot, \cdot \rangle_E$を第$1$変数について共役線形、第$2$変数について線形にとる。すなわち任意の$x, y_1, y_2 \in E$と$a, b \in \mathbb{C}$に対して$\langle x, a y_1 + b y_2 \rangle_E = a\langle x, y_1 \rangle_E + b\langle x, y_2 \rangle_E$および$\langle a y_1 + b y_2, x \rangle_E = \overline{a}\langle y_1, x \rangle_E + \overline{b}\langle y_2, x \rangle_E$が成り立ち、線形写像$C\colon E_1 \to E_2$の随伴$C^*\colon E_2 \to E_1$は$\langle C^* y, x \rangle_{E_1} = \langle y, C x \rangle_{E_2}$によって一意に定まる。
+本書では<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->および<!--ref:seesaw-theta-chains#def-52-1|第{n}章 定義 {n}.1-->[第52章 定義 52.1](./ch52-theta-lifts-and-seesaw-duality.md#def-52-1)<!--/ref-->と一貫して、すべての有限次元複素内積空間$E$の内積$\langle \cdot, \cdot \rangle_E$を第$1$変数について共役線形、第$2$変数について線形にとる。すなわち任意の$x, y_1, y_2 \in E$と$a, b \in \mathbb{C}$に対して$\langle x, a y_1 + b y_2 \rangle_E = a\langle x, y_1 \rangle_E + b\langle x, y_2 \rangle_E$および$\langle a y_1 + b y_2, x \rangle_E = \overline{a}\langle y_1, x \rangle_E + \overline{b}\langle y_2, x \rangle_E$が成り立ち、線形写像$C\colon E_1 \to E_2$の随伴$C^*\colon E_2 \to E_1$は$\langle C^* y, x \rangle_{E_1} = \langle y, C x \rangle_{E_2}$によって一意に定まる。
 
 <a id="def-53-1"></a>
 > **定義 53.1（トレース・ヒルベルト＝シュミット内積と直交射影）**
@@ -162,11 +162,11 @@ $$
 
 ### 良い型への中心直交射影とポアンカレ写像の一次評価
 
-ここからは保型形式の舞台へ移り、どこまでが文献の解析的・表現論的な評価で、どこからが本書で再証明する線形代数なのかをはっきり分けて定式化する。<!--ch:behrend-iwasawa-tower..seesaw-theta-chains-->[第51章](../outline.md#ch-behrend-iwasawa-tower)〜[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->で設定した十分大きな実数スケール$x$における補助データの組（`[Ser26]`の`New.Data`）をとる。
+ここからは保型形式の舞台へ移り、どこまでが文献の解析的・表現論的な評価で、どこからが本書で再証明する線形代数なのかをはっきり分けて定式化する。<!--ch:behrend-iwasawa-tower..seesaw-theta-chains-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)〜[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->で設定した十分大きな実数スケール$x$における補助データの組（`[Ser26]`の`New.Data`）をとる。
 
 すなわち、素数積$\pi_M$の選び方から定まる$2$つの補助素数$p_0, p_1$（整数パラメータ$q_0, d, s$から決まる$q_2 := (q_0 d)^{s + 6}$に対して$p_i \equiv 1 \pmod{q_2^2}$を満たす）、それぞれの素数$p_i$の上に選ぶ$f$個ずつの素点$w$（計$2f$個の素点、剰余体$\mathbb{F}_w$は位数$p_i^r$またはその法次数に対応する有限体）、および誤差を制御する大きな正整数パラメータ$b$（以下$b^2 \ge 72$の領域で用いる）を固定する。
 
-ここで出発側の空間の取り方に注意しよう。<!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->で見たように、テータリフト鎖のシーソー恒等式が成り立つのは中心巡回作用の平均射影（<!--ref:seesaw-theta-chains#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->）で切り出された分岐出発形式の空間$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$（`[Ser26]`では`ramifiedSourceForms`）の上である。
+ここで出発側の空間の取り方に注意しよう。<!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-3)<!--/ref-->で見たように、テータリフト鎖のシーソー恒等式が成り立つのは中心巡回作用の平均射影（<!--ref:seesaw-theta-chains#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-theta-lifts-and-seesaw-duality.md#lem-52-1)<!--/ref-->）で切り出された分岐出発形式の空間$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$（`[Ser26]`では`ramifiedSourceForms`）の上である。
 
 ところが、最初から空間を$S$だけに狭めてしまうと、二重剰余類とベッセル座標からなる単純な直積構造が崩れ、開展や二次モーメントの計算が直接できなくなる。そこでまず制限前の全出発形式空間$V := \mathcal{A}_0(X_0)$（`[Ser26]`の`SourceForm`、次元を$d_X := \dim_{\mathbb{C}} V > 0$とおく）の上で平行移動像の広がりを証明し、$S \subseteq V$の余次元が極めて小さいことを用いて最後の<!--ref:theta-lifts#sec-53-4|§{n}.4-->[§53.4](#sec-53-4)<!--/ref-->で$S$へ制限を戻す道をとる。
 
@@ -201,7 +201,7 @@ $$
 >    $$
 >
 >    を良い型の**目標形式空間**（`targetForms`）という。
-> 2. **尺度付きポアンカレ写像$B$**：<!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->で定めた特別なベッセル点とベッセル形式に付随するポアンカレ写像を$\Pi\colon V \to \mathcal{H}$とし、$V$と類×ベッセル座標の標準エルミート空間$V_{\mathrm{coord}}$との等長同型$\Phi\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$、主レベルの体積因子$\operatorname{vol}(J) > 0$、およびユニポテント部分の余体積$\nu > 0$を用いて、**尺度付きポアンカレ写像**（`New.Data.scaledPoincare`）を
+> 2. **尺度付きポアンカレ写像$B$**：<!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-3)<!--/ref-->で定めた特別なベッセル点とベッセル形式に付随するポアンカレ写像を$\Pi\colon V \to \mathcal{H}$とし、$V$と類×ベッセル座標の標準エルミート空間$V_{\mathrm{coord}}$との等長同型$\Phi\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$、主レベルの体積因子$\operatorname{vol}(J) > 0$、およびユニポテント部分の余体積$\nu > 0$を用いて、**尺度付きポアンカレ写像**（`New.Data.scaledPoincare`）を
 >
 >    $$
 >    B := (\operatorname{vol}(J)\,\nu)^{-1/2}\,(\Pi \circ \Phi^{-1}) \colon V_{\mathrm{coord}} \to \mathcal{H}
@@ -243,7 +243,7 @@ $$
 ## §53.2 二次モーメントと一つの平行移動
 
 ::: prereq
-### 有限重み付き内積の随伴 | <!--ref:seesaw-theta-chains#def-52-1|第{n}章 定義 {n}.1-->[第52章 定義 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-1|定理 {n}.1-->[定理 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 有限重み付き内積の随伴 | <!--ref:seesaw-theta-chains#def-52-1|第{n}章 定義 {n}.1-->[第52章 定義 52.1](./ch52-theta-lifts-and-seesaw-duality.md#def-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-1|定理 {n}.1-->[定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->
 第$1$変数共役線形・第$2$変数線形の有限重み付き内積と、合成に対する随伴$(C_2 C_1)^* = C_1^* C_2^*$の法則。
 
 ### トレース巡回性・ヒルベルト＝シュミット内積と直交射影 | <!--ref:theta-lifts#def-53-1|§{n}.1 定義 {n}.1-->[§53.1 定義 53.1](#def-53-1)<!--/ref-->・<!--ref:theta-lifts#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref-->
@@ -631,7 +631,7 @@ $$
 ## §53.4 分岐条件を戻して定理Bへ
 
 ::: prereq
-### 分岐出発形式空間と同時選択のシーソー定数 | <!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#lem-52-1|補題 {n}.1-->[補題 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 分岐出発形式空間と同時選択のシーソー定数 | <!--ref:seesaw-theta-chains#sec-52-3|第{n}章 §{n}.3-->[第52章 §52.3](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-3)<!--/ref-->・<!--ref:seesaw-theta-chains#lem-52-1|補題 {n}.1-->[補題 52.1](./ch52-theta-lifts-and-seesaw-duality.md#lem-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->
 分岐出発形式$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の定義、およびすべての許容捻り$\xi$に対して同時に成立するシーソー定数$c_{\mathrm{ss}} \ne 0$とリフト$z_\varphi = c_{\mathrm{ss}}^{-1} \Pi\varphi$。
 
 ### 平行移動ポアンカレ写像と目標空間 | <!--ref:theta-lifts#def-53-2|§{n}.1 定義 {n}.2-->[§53.1 定義 53.2](#def-53-2)<!--/ref-->
@@ -643,7 +643,7 @@ $$
 
 ### 分岐部分空間への制限と余次元の損失評価
 
-前節の定理 53.4 までで得られたのは、制限前の出発空間$V = \mathcal{A}_0(X_0)$全体に対する平行移動像$\sum_{h \in I} F_h(V)$の次元下界である。しかし<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->で下段のテータリフト鎖と上段の制限込みリフトを結ぶ保型シーソー恒等式$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}} B_{\xi, \Psi_\xi}\varphi$が保証されるのは、分岐条件を満たす部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の元に限られる。
+前節の定理 53.4 までで得られたのは、制限前の出発空間$V = \mathcal{A}_0(X_0)$全体に対する平行移動像$\sum_{h \in I} F_h(V)$の次元下界である。しかし<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->で下段のテータリフト鎖と上段の制限込みリフトを結ぶ保型シーソー恒等式$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}} B_{\xi, \Psi_\xi}\varphi$が保証されるのは、分岐条件を満たす部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の元に限られる。
 
 そのため、各写像$F_h$（$h \in I$）の定義域を$V$から$S$へ制限したとき、和空間の次元が最大どれだけ減少し得るかを先に一般的な線形代数で押さえておこう。あわせて、次章で長さや分母の小さな元を取り出すときに「正規直交基底」ではなく任意の生成系から独立列を抜き出せることもここで証明しておく。
 
@@ -693,7 +693,7 @@ $$
 
 が成り立つという文献の結果を用いる。
 
-ここで次章以降との接続のため、`[Ser26]`の`Reduction/ShortAndEnough`における正規化ポアンカレ写像（`normalizedPoincare`）を導入する。<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->で得られた非零のシーソー定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$と、次章<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で像の長さと分母を揃えるために定まる正の有理数定数$c_B \in \mathbb{Q}_{>0}$（`[Ser26]`の`invGainFactor`）を用い、各$h \in G$に対して制限写像
+ここで次章以降との接続のため、`[Ser26]`の`Reduction/ShortAndEnough`における正規化ポアンカレ写像（`normalizedPoincare`）を導入する。<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->で得られた非零のシーソー定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$と、次章<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で像の長さと分母を揃えるために定まる正の有理数定数$c_B \in \mathbb{Q}_{>0}$（`[Ser26]`の`invGainFactor`）を用い、各$h \in G$に対して制限写像
 
 $$
 \mathfrak{p}_h := c_B c_{\mathrm{ss}}^{-1} (F_h|_S) \colon S \to \mathcal{H}_0
