@@ -196,15 +196,15 @@
 93. <a id="bib-et36"></a>**`[ET36]`** **P. Erdős and P. Turán**, *"On Some Sequences of Integers"*, *Journal of the London Mathematical Society* **s1-11**(4) (1936), pp. 261–264（[原文](https://www.renyi.hu/~p_erdos/1936-05.pdf#page=1)、[doi:10.1112/jlms/s1-11.4.261](https://doi.org/10.1112/jlms/s1-11.4.261)）.
     - 3項等差数列を含まない整数集合の最大の大きさを問う。
 94. <a id="bib-pz32"></a>**`[PZ32]`** **R. E. A. C. Paley and A. Zygmund**, *"On some series of functions, (3)"*, *Proceedings of the Cambridge Philosophical Society* **28**(2) (1932), 190–205（[doi:10.1017/S0305004100010860](https://doi.org/10.1017/S0305004100010860)）.
-    - 関数級数と二次モーメント法の歴史的背景（本書の形や行列版の定理を原文に帰さない）。
+    - 関数級数と二次モーメント法の歴史的背景。第53章では、有限確率空間と行列の場合をそれぞれ証明する。
 95. <a id="bib-haddet93"></a>**`[HadDet93]`** **Jacques Hadamard**, *«Résolution d'une question relative aux déterminants»*, *Bulletin des Sciences Mathématiques*, 2e série **17** (1893), 240–246（[英訳](https://maths.nuigalway.ie/~padraig/Docs/HadamardTranslation.pdf)）.
     - 行列式の上界。
 96. <a id="bib-min1896"></a>**`[Min1896]`** **Hermann Minkowski**, *«Sur les propriétés des nombres entiers qui sont dérivées de l'intuition de l'espace»*, *Nouvelles annales de mathématiques*, 3e série t. **15** (1896), 393–403, §§I,III（[原文](https://www.numdam.org/item/NAM_1896_3_15__393_0.pdf)）.
     - 三次元の格子点と凸体。
 97. <a id="bib-psr87"></a>**`[PSR87]`** **I. Piatetski-Shapiro and S. Rallis**, *"L-functions for the classical groups"*, *Explicit Constructions of Automorphic L-Functions*, LNM 1254 (1987), 1–52（[doi:10.1007/BFb0078126](https://doi.org/10.1007/BFb0078126)）.
-    - 古典群のL関数と二重化法。
+    - 古典群の$L$関数と二重化法。
 98. <a id="bib-ral87"></a>**`[Ral87]`** **Stephen Rallis**, *L-Functions and the Oscillator Representation*, LNM 1245 (1987)（[doi:10.1007/BFb0077894](https://doi.org/10.1007/BFb0077894)）.
-    - L関数と振動表現。
+    - $L$関数と振動表現。
 99. <a id="bib-aw45"></a>**`[AW45]`** **Emil Artin and George Whaples**, *"Axiomatic characterization of fields by the product formula for valuations"*, *Bulletin of the American Mathematical Society* **51**(7) (1945), 469–492（[doi:10.1090/S0002-9904-1945-08383-9](https://doi.org/10.1090/S0002-9904-1945-08383-9)、[本文](https://sites.math.rutgers.edu/~alexk/2023S572/Artin1943.pdf#page=1)）.
     - 付値の積公式と局所条件による体の特徴づけ、Theorem 3 および§5の Axiom 2a。
 
