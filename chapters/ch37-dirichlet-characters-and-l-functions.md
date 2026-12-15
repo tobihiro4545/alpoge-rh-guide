@@ -6,9 +6,9 @@
 
 ところが一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し$n \equiv a \pmod q$を取り出す指示関数は、一般には乗法的でない。法$q = 1, 2$は例外だが、$q = 4,\ a = 1$では互いに素な$3$と$7$でともに$0$、積$21 \equiv 1 \pmod 4$で$1$となるため、そのまま級数の係数に置いたのでは素因数分解を積へ写す乗法性が崩れてしまう。
 
-そこで既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま複素単位円上の波として合同類に重みをつけ、それらの一次結合（直交関係）をとることで目的の合同類$n \equiv a \pmod q$だけを選び出せる。
+そこで既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま、単元上では複素単位円上の値、非単元では$0$をとって合同類に重みをつけ、それらの一次結合（直交関係）をとることで目的の合同類$n \equiv a \pmod q$だけを選び出せる。
 
-本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積と$\operatorname{Re}(s) > 0$への正則延長は次章（<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
+本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積、ならびに非主指標に対する$\operatorname{Re}(s) > 0$への正則延長と主指標に対する$s = 1$に単純極を持つ有理型接続は次章（<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
 ---
 
@@ -337,11 +337,11 @@ $$
 
 実際に計算すると、法$q = 4$の$x = 1000$では$P_-(1000) = 87$、$P_+(1000) = 80$で$\Delta(1000) = +7$（除外素数$p = 2$を含め$\pi(1000) = 168$）と$4k + 3$型が先行している。しかし素数$x = 26861 \equiv 1 \pmod 4$で$P_-(26861) = 1472,\ P_+(26861) = 1473$となり、**初めて$\Delta(26861) = -1 < 0$へ逆転する**。次の合成数$x = 26862$でも$\Delta(26862) = -1$に保たれ、対をなすもう一つの素数$x = 26863 \equiv 3 \pmod 4$で$P_-(26863) = 1473,\ P_+(26863) = 1473$となって$\Delta(26863) = 0$に戻る。
 
-一方、法$q = 3$では$2 \le x \le 100000$の範囲で$\Delta(x) < 0$となる$x$は現れない。ただし有限範囲の数値観察から無限先の符号まで結論することはできない。下の対話型図解で全体像（全域視野）と右連続階段（手元視野）を切り替え、法$4$の初逆転$x = 26861$前後の局所推移や法$3$との対比を観察してみよう。
+一方、法$q = 3$では$2 \le x \le 100000$の範囲で$\Delta(x) < 0$となる$x$は現れないが、有限範囲の数値観察から無限先の符号まで結論することはできない。
 
 <a id="fig-37-01"></a>
 ::: figure fig-37-01 対話型図解 37.1：法$4$・法$3$の素数レース
-法$q \in \{4, 3\}$に対する素数計数階段$P_-(x) = \pi(x; q, q - 1)$、$P_+(x) = \pi(x; q, 1)$と符号付き差$\Delta(x) = -\sum_{p \le x}\chi(p)$を$2 \le x \le 100000$で比較する。全域視野で偏りの全体像を見たあと、初逆転点$x = 26861$付近を手元視野と近傍素数表（前後合わせて$9$件）で追うと、素数ごとの$-\chi(p)$の増分が階段をどう押し引きするかが読み取れる（有限範囲の観察であり、無限先の挙動の証明を代替しない）。
+$2 \le x \le 100000$における法$q \in \{4, 3\}$の計数階段$P_-(x), P_+(x)$と符号付き差$\Delta(x)$。全域視野での偏りの全体像と、手元視野での法$4$の初逆転$x = 26861$前後の増分$-\chi(p)$による段差を見比べられる。
 :::
 
 ---
@@ -486,7 +486,7 @@ $\chi(n) = \chi_{0, q}(n)\chi^*(n)$では、$p \mid q$かつ$p \nmid f$なる素
 
 **(2)** $h_0 := \operatorname{lcm}\bigl(f, \operatorname{rad}(q)\bigr)$は$q$の全素因子と$f$の倍数ゆえ、任意の$n \in \mathbb{Z}$で$\gcd(n + h_0, q) = 1 \iff \gcd(n, q) = 1$および$\chi^*(n + h_0) = \chi^*(n)$を満たす。よって$\chi(n + h_0) = \chi(n)$が成り立ち、$h_0$は$\chi$の正周期である。
 
-正周期（たとえば$q$や$h_0$）が存在するため、自然数の整列性より最小の正周期$h \in \mathbb{N}$が定まる。任意の正周期$T \in \mathbb{N}$を$h$で割って$T = mh + r\ (m \in \mathbb{Z}_{\ge 0},\ 0 \le r < h)$とおくと、すべての$n \in \mathbb{Z}$に対して$\chi(n + r) = \chi(n + T - mh) = \chi(n + T) = \chi(n)$が成り立つから、余り$r$も$\chi$の周期となる。$0 \le r < h$と$h$の最小性より余りは$r = 0$としかなり得ず、したがって任意の正周期$T$で$h \mid T$、とくに$h \mid q$かつ$h \mid h_0$である。もし$p \mid q$かつ$p \nmid h$なる素数$p$があれば、$\gcd(h, p) = 1$より$kh + py = -1$なる$k, y \in \mathbb{Z}$がとれ、$p \mid \gcd(1 + kh, q)$から$0 = \chi(1 + kh) = \chi(1) = 1$となり矛盾する。ゆえに$\operatorname{rad}(q) \mid h$である。
+正周期（たとえば$q$や$h_0$）が存在するため、自然数の整列性より最小の正周期$h \in \mathbb{N}$が定まる。任意の正周期$T \in \mathbb{N}$を$h$で割って$T = mh + r\ (m \in \mathbb{Z}_{\ge 0},\ 0 \le r < h)$とおくと、すべての$n \in \mathbb{Z}$に対して$\chi(n + r) = \chi(n + T - mh) = \chi(n + T) = \chi(n)$が成り立つ。もし$r > 0$なら$h$より小さい$\chi$の正周期が得られるため$h$の最小性に反し、$r = 0$が従う。したがって任意の正周期$T$で$h \mid T$、とくに$h \mid q$かつ$h \mid h_0$である。もし$p \mid q$かつ$p \nmid h$なる素数$p$があれば、$\gcd(h, p) = 1$より$kh + py = -1$なる$k, y \in \mathbb{Z}$がとれ、$p \mid \gcd(1 + kh, q)$から$0 = \chi(1 + kh) = \chi(1) = 1$となり矛盾する。ゆえに$\operatorname{rad}(q) \mid h$である。
 
 $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は一致し、$\gcd(n, q) = 1 \iff \gcd(n, h) = 1$となる。任意の$n + q\mathbb{Z} \in \ker(\pi_{q, h})$は$n = 1 + mh$と書け、$\widetilde{\chi}(n + q\mathbb{Z}) = \chi(1 + mh) = \chi(1) = 1$より$\ker(\pi_{q, h}) \subseteq \ker(\widetilde{\chi})$、よって(1)から$f \mid h$が従う。以上より$h_0 = \operatorname{lcm}(f, \operatorname{rad}(q)) \mid h$かつ$h \mid h_0$ゆえ$h = h_0$が確定する。$\blacksquare$
 
@@ -507,7 +507,7 @@ $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は�
 
 **ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は、互いに素な初項と公差を持つ算術級数に無限に多くの素数が存在することを証明した論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、書誌背景は[`[DirHist]`](../references/bibliography.md#bib-dirhist)も参照）を、**1837年7月27日**にベルリンの王立プロイセン科学アカデミーで発表した。
 
-原著（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、Ralf Stephan による英訳 `arXiv:0808.1408v2`）では実変数$s > 1$の級数の上で議論が進められ、素数冪の法ごとに原始根の指数を介して$1$の冪根を割り当てる具体的な構成がとられている。とくに原著**§10**では、$1$の冪根の冪和が自明な場合を除いて$0$に消える直交性（本章<!--ref:dirichlet-characters#thm-37-1|§{n}.2 定理 {n}.1-->[§37.2 定理 37.1](#thm-37-1)<!--/ref--> (2)の合同類検出公式に対応する計算）を用いることで、乗法的な級数の一次結合から目的の合同類だけを取り出している。
+原著（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、Ralf Stephan による英訳 `arXiv:0808.1408v2`）では実変数$s > 1$の級数の上で議論が進められる。**§7**（I, II）では単元群が巡回群にならない$2^\lambda\ (\lambda \ge 3)$を含む素数冪の法を場合分けし、奇素数冪では原始根の指数を用いる一方、法$4$では$-1$の指数$(-1)^\alpha$、法$2^\lambda\ (\lambda \ge 3)$では$-1$と$5$の$2$つの指数による$(-1)^\alpha 5^\beta$で奇数の剰余類を記述して（法$2$では奇数の剰余類は$1$つのみ）、各指数を介して$1$の冪根を割り当てている。とくに原著**§10**では、$1$の冪根の冪和が自明な場合を除いて$0$に消える直交性（本章<!--ref:dirichlet-characters#thm-37-1|§{n}.2 定理 {n}.1-->[§37.2 定理 37.1](#thm-37-1)<!--/ref--> (2)の合同類検出公式に対応する計算）を用いることで、乗法的な級数の一次結合から目的の合同類だけを取り出している。
 
 #### 2. 現代的な抽象化との違い
 
