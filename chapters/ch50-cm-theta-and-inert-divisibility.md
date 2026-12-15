@@ -1,6 +1,6 @@
 # 第<!--chnum:cm-theta-behrend-->50<!--/chnum-->章 CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性
 
-<!--ch:hasse-derivatives..stepanov-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、標数$p$で$p$乗写像が加法を保つ性質とハッセ微分作用素を組み合わせ、補助多項式に高い重複度を与えた。標数$0$の数体でも素イデアルに付随するフロベニウス元や根の重複度の考え方はあるが、$p$乗をとる写像は加法的でなく、標数$p$の多項式恒等式をそのまま移すことはできない。第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）で高い可除性を生む役割を担うのが、周期尺度$J$で変数を正規化したCMテータ関数の**原点での高階偏微分**である。
+<!--ch:hasse-derivatives..stepanov-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、標数$p$で$p$乗写像が加法を保つ性質とハッセ微分作用素を組み合わせ、補助多項式に高い重複度を与えた。標数$0$の数体でも素イデアルに付随するフロベニウス元や根の重複度の考え方はあるが、$p$乗をとる写像は加法的でなく、標数$p$の多項式恒等式をそのまま移すことはできない。第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)〜[第58章](./ch58-long-window-comparison.md)<!--/ch-->）で高い可除性を生む役割を担うのが、周期尺度$J$で変数を正規化したCMテータ関数の**原点での高階偏微分**である。
 
 虚$2$次体$K = \mathbb{Q}(\sqrt{-9239})$の不活性素数$p = 19$を例にとろう。後に定める座標集合から相手を含まない$1$つの座標を選び、原点で$19$回偏微分すると、$\mathbb{C}_{19}$上の$19$進付値について少なくとも$1 - \frac{19}{19^2 - 1} = \frac{341}{360} > 0$という正の下界が保証される（一般の$g \ge 1$階では$19$進各桁の和$s_{19}(g)$を用いて$\frac{19g}{360} - \frac{s_{19}(g)}{18}$以上）。ここで$\frac{341}{360}$はあくまで付値の下界であって、微分値が$0$なら付値は$+\infty$になり、また有理数としての下界$\frac{341}{360} < 1$だけから整数として$19$で割り切れると主張するものではない。
 

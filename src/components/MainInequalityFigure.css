@@ -1,0 +1,443 @@
+/* 第57章 静止図 57.1（MainInequalityFigure.tsx）専用スタイル */
+
+.mif-board {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: calc(var(--font-size-wb) * 0.88);
+  line-height: 1.48;
+  color: var(--text-main);
+}
+
+/* PC：左に上下界＋中央帯、中央に右向き接続、右に比較結果 */
+.mif-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-bounds-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 上段・下段ボックス */
+.mif-box {
+  background-color: var(--bg-sub);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-box.is-upper {
+  border-color: var(--p3-primary);
+  border-top-width: 3px;
+}
+
+.mif-box.is-lower {
+  border-color: var(--p3-amber);
+  border-bottom-width: 3px;
+}
+
+.mif-box-head,
+.mif-thm-line,
+.mif-lower-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-thm-line > span:last-child,
+.mif-lead,
+.mif-param-note,
+.mif-hub-label,
+.mif-sign-note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mif-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: calc(var(--font-size-wb) * 0.76);
+  font-weight: 700;
+  line-height: 1.38;
+  border: 1px solid transparent;
+}
+
+.mif-badge.is-upper {
+  background-color: var(--p3-primary-soft);
+  color: var(--p3-primary);
+  border-color: var(--p3-primary);
+}
+
+.mif-badge.is-lower {
+  background-color: var(--p3-amber-soft);
+  color: var(--p3-amber);
+  border-color: var(--p3-amber);
+}
+
+.mif-badge.is-result {
+  background-color: var(--p3-rose-soft);
+  color: var(--p3-rose);
+  border-color: var(--p3-rose);
+}
+
+/* 上段のパラメータ（内枠なし・区切り線のみ） */
+.mif-params {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mif-param-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  min-width: 0;
+}
+
+.mif-param-note {
+  font-size: calc(var(--font-size-wb) * 0.79);
+  color: var(--text-sub);
+}
+
+/* 縦矢印（上段→中央帯は下向き、下段→中央帯は上向き） */
+.mif-v-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.mif-v-arrow.is-down {
+  color: var(--p3-primary);
+}
+
+.mif-v-arrow.is-up {
+  color: var(--p3-amber);
+}
+
+.mif-v-arrow-svg {
+  width: 22px;
+  height: 24px;
+  display: block;
+}
+
+/* 中央の色帯 */
+.mif-hub {
+  background-color: var(--p3-secondary-soft);
+  border: 2px solid var(--p3-secondary);
+  border-radius: var(--radius-md);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-hub-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  min-width: 0;
+}
+
+.mif-hub-line.is-value {
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+
+.mif-hub-label {
+  font-weight: 700;
+  color: var(--p3-secondary);
+}
+
+.mif-shared-pill {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 1px 9px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-main);
+  border: 1.5px solid var(--p3-secondary);
+  color: var(--p3-secondary);
+  font-size: calc(var(--font-size-wb) * 1.0);
+  font-weight: 700;
+  line-height: 1.42;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-shared-inline {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background-color: var(--p3-secondary-soft);
+  border: 1px solid var(--p3-secondary);
+  color: var(--p3-secondary);
+  font-weight: 700;
+  line-height: 1.38;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 意味単位で折返す数式行 */
+.mif-eq-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 5px;
+  font-size: calc(var(--font-size-wb) * 0.92);
+  line-height: 1.5;
+  color: var(--text-main);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-eq-chunk {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-eq-pair {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 接続部（PC：右向き矢印／狭幅：区切り線＋下向き矢印） */
+.mif-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--p3-rose);
+  min-width: 0;
+}
+
+.mif-bridge-rule,
+.mif-bridge-icon-down {
+  display: none;
+}
+
+.mif-bridge-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.mif-bridge-icon-right {
+  display: flex;
+  align-items: center;
+}
+
+.mif-r-arrow-svg {
+  width: 32px;
+  height: 22px;
+  display: block;
+}
+
+.mif-bridge-label {
+  font-size: calc(var(--font-size-wb) * 0.78);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* 右側：比較結果 */
+.mif-result {
+  background-color: var(--bg-sub);
+  border: 1.5px solid var(--p3-rose);
+  border-left-width: 3.5px;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-lead {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mif-main-eq {
+  padding: 2px 0;
+  font-size: calc(var(--font-size-wb) * 0.94);
+}
+
+.mif-neg-term {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--p3-rose-soft);
+  border-bottom: 2px solid var(--p3-rose);
+  color: var(--text-main);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-sign-note {
+  margin: 0;
+  font-size: calc(var(--font-size-wb) * 0.84);
+  line-height: 1.52;
+  color: var(--text-sub);
+}
+
+.mif-neg-ref {
+  color: var(--p3-rose);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.mif-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--p3-rose);
+  font-size: calc(var(--font-size-wb) * 0.8);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mif-mini-arrow-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.mif-final-box {
+  background-color: var(--p3-rose-soft);
+  border: 1.5px solid var(--p3-rose);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mif-final-label {
+  font-size: calc(var(--font-size-wb) * 0.78);
+  font-weight: 700;
+  color: var(--p3-rose);
+  line-height: 1.3;
+}
+
+.mif-final-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 5px;
+  font-size: calc(var(--font-size-wb) * 0.98);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--text-main);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 狭幅時：縦積みに切り替え */
+@container p3-root (max-width: 620px) {
+  .mif-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .mif-bridge {
+    flex-direction: row;
+    gap: 8px;
+    padding: 1px 0;
+  }
+
+  .mif-bridge-rule {
+    display: block;
+    flex: 1 1 16px;
+    border-top: 1.5px dashed var(--border);
+  }
+
+  .mif-bridge-core {
+    flex-direction: row;
+    gap: 5px;
+  }
+
+  .mif-bridge-icon-right {
+    display: none;
+  }
+
+  .mif-bridge-icon-down {
+    display: flex;
+    align-items: center;
+  }
+
+  .mif-result {
+    border-left-width: 1.5px;
+    border-top-width: 3px;
+  }
+}
+
+/* 極狭幅（320px 画面）の余白調整 */
+@container p3-root (max-width: 380px) {
+  .mif-board {
+    padding: 8px;
+  }
+
+  .mif-box,
+  .mif-hub,
+  .mif-result {
+    padding: 8px 9px;
+  }
+
+  .mif-final-box {
+    padding: 7px 8px;
+  }
+
+  .mif-v-arrow-svg {
+    width: 19px;
+    height: 21px;
+  }
+}
