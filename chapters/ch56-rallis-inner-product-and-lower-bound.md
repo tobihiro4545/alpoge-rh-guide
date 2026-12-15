@@ -1002,7 +1002,7 @@ $$
 第$2$に、素数側で得た高い可除性（$\ell$進絶対値の上界）と無限素点での共役一様上界が、数体の積公式を土台とする定理 56.1の結合不等式によって向きを反転し、$c + 2\delta$に対する算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$を生み出したのである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：解析的上界と算術的下界の合流
-<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A+B）は、$(1 - 4/b^2)d_T \le n \le d_T$を満たす整数$n$と、$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$および$\delta = 10 d_T \log(1 + 2b^2)\mathcal{E}_0$の解析的上界を満たす**一次独立列$y = (y_1, \dots, y_n)$の存在**を与えていました（同じ本数条件を満たす任意の列について成り立つという主張ではありません）。次章（<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->）では、この存在が保証された組$(y, c, \delta)$に本章の定理 56.4（定理C）の下界式`(56.8)`を適用します。ここで$n < d_T$の場合には主項$n h_{\mathrm{main}}$と$d_T h_{\mathrm{main}}$がすべて相殺されるわけではなく、差$(n - d_T)h_{\mathrm{main}}$が残ります。$n \le d_T$のもとでこの残余項$(n - d_T)h_{\mathrm{main}}$の符号を確かめて抑えることが、合計残差$R$に対する主要不等式$(\star)$を導き、ディリクレ$L$関数のGRHおよびリーマン予想へ結びつける次章の鍵になります。
+<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A+B）は、$(1 - 4/b^2)d_T \le n \le d_T$を満たす整数$n$と、$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$および$\delta = 10 d_T \log(1 + 2b^2)\mathcal{E}_0$の解析的上界を満たす**一次独立列$y = (y_1, \dots, y_n)$の存在**を与えていました（同じ本数条件を満たす任意の列について成り立つという主張ではありません）。次章（<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->）では、この存在が保証された組$(y, c, \delta)$に本章の定理 56.4（定理C）の下界式`(56.8)`を適用します。ここで$n < d_T$の場合には主項$n h_{\mathrm{main}}$と$d_T h_{\mathrm{main}}$がすべて相殺されるわけではなく、差$(n - d_T)h_{\mathrm{main}}$が残ります。$n \le d_T$のもとでこの残余項$(n - d_T)h_{\mathrm{main}}$の符号を確かめて抑えることが、合計残差$R$に対する主要不等式$(\star)$を導き、ディリクレ$L$関数のGRHおよびリーマン予想へ結びつける次章の鍵になります。
 :::
 
 ---

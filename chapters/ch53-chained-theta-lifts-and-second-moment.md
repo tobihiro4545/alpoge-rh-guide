@@ -848,7 +848,7 @@ $r_I \in \mathbb{Z}$が$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr)d_T$を満たすた
 ::: tip ここを覚えておこう（後の章への伏線）：定理Bから定理A・定理Cの結合へ
 本章で確立した定理 53.5（定理B）は、このあとの<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->と<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->に直結します。
 1. <!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->では、像の長さと分母が小さい特別な生成系（定理A）を定理 53.5 (3)へ適用して$r_I$本の一次独立列を選び、グラム行列式の解析的上界を導きます。とくに各素数・各埋め込みで許容捻りすべてを同時に整化する行列の行列式付値（同時整化指数）の上界には平行移動の個数$\#I$が因子として現れるため、式`(53.8)`の制御がなければこの上界が足りなくなります。
-2. <!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->では、不足次元$d_T - r_I \le \lfloor \frac{4}{b^2} d_T \rfloor$本の補充列を加えて$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式と積公式を通じて定理Cの算術的下界を得たのち、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で定理A・定理B・定理Cを主要不等式$(\star)$へ合流させます。
+2. <!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->では、不足次元$d_T - r_I \le \lfloor \frac{4}{b^2} d_T \rfloor$本の補充列を加えて$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式と積公式を通じて定理Cの算術的下界を得たのち、<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->で定理A・定理B・定理Cを主要不等式$(\star)$へ合流させます。
 :::
 
 ---

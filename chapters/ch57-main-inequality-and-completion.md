@@ -12,20 +12,20 @@
 ## §57.1 三定理の結合と主要不等式$(\star)$
 
 ::: prereq
-### 許容データの条件と存在 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->
+### 許容データの条件と存在 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->
 補助レベル・不活性素数・拡大尺度を揃えた許容データの組と、十分大きな自然数に対する存在。
 
-### 標的空間と平行移動像の線形独立性 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->
+### 標的空間と平行移動像の線形独立性 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->
 標的空間$\mathcal{H}_0$（次元$d_T = \dim\mathcal{H}_0 > 0$）における一次独立列を抽出する定理B。
 
-### 余体積・同時整化指数と解析的上界 | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 余体積・同時整化指数と解析的上界 | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->
 余体積量$h_{\mathrm{main}}$・合計残差$R$の定義、および定理Aと定理Bを合わせた独立列の上界。
 
-### グラム行列式の算術的下界 | <!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->
+### グラム行列式の算術的下界 | <!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->
 十分な本数の一次独立列に対し、余体積と同時整化指数の和$c + 2\delta$を下から抑える定理C。
 :::
 
-<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](../outline.md#ch-theta-lifts)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の主定理は、同じ有限次元エルミート空間$\mathcal{H}_0$から抽出した$n$本の一次独立なベクトル列$y$を、一方では「テータリフト像のノルムと同時整化指数による上界」（定理B＋定理A）、他方では「ラリス内積公式と数体の積公式による下界」（定理C）という2つの方向から挟み込む準備を整えてくれた。
+<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)〜[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->の主定理は、同じ有限次元エルミート空間$\mathcal{H}_0$から抽出した$n$本の一次独立なベクトル列$y$を、一方では「テータリフト像のノルムと同時整化指数による上界」（定理B＋定理A）、他方では「ラリス内積公式と数体の積公式による下界」（定理C）という2つの方向から挟み込む準備を整えてくれた。
 
 本節の問いは明快である。この解析的上界と算術的下界を突き合わせたとき、主項$h_{\mathrm{main}}$と余次元$d_T - n$のずれはなぜ消去でき、合計残差$R$に対する片側の不等式$mR \le 128\mathcal{E}$がなぜ残るのか。
 
@@ -39,7 +39,7 @@
 
 ここで$18480 \mid q_0$を満たす正整数$q_0 \in \mathbb{N}$と、$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たす素数$d \in \mathcal{P}$を1組とり、組$P = (q_0, d)$として固定する。また後の冪の調整に用いる指数幅として、$0 < \varepsilon < \frac{1}{100}$を満たす実数$\varepsilon$を1つ固定しておく。
 
-一般の許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->）の空間全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->が供給する標準の許容データ列に限って考えるのはなぜか。理由は2つある。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるからである。第2に、この標準列が満たす具体的な尺度条件
+一般の許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->）の空間全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->が供給する標準の許容データ列に限って考えるのはなぜか。理由は2つある。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるからである。第2に、この標準列が満たす具体的な尺度条件
 
 $$
 \begin{aligned}
@@ -56,9 +56,9 @@ $$
 
 ### なぜ$h_{\mathrm{main}} \ge 0$が必要なのか——手計算の模型
 
-三定理を結合する前に、小さな具体数値の模型で$n < d_T$のずれがどう振る舞うかを計算してみよう。<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->（定理A＋B）は標的空間$\mathcal{H}_0$（$d_T = \dim\mathcal{H}_0 > 0$）の中から一次独立な$n$本の列$y$を抽出するが、保証される本数は$(1 - 4/b^2)d_T \le n \le d_T$の範囲にあり、ちょうど$n = d_T$になるとは限らない。
+三定理を結合する前に、小さな具体数値の模型で$n < d_T$のずれがどう振る舞うかを計算してみよう。<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A＋B）は標的空間$\mathcal{H}_0$（$d_T = \dim\mathcal{H}_0 > 0$）の中から一次独立な$n$本の列$y$を抽出するが、保証される本数は$(1 - 4/b^2)d_T \le n \le d_T$の範囲にあり、ちょうど$n = d_T$になるとは限らない。
 
-仮に$d_T = 100$、$n = 99$、$\mathcal{E} = 1$、$2\delta = 50$であるとし、<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->（定理C）の不等式$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le n(h_{\mathrm{main}} - mR + \mathcal{E}) + 2\delta$へ代入する。まず$h_{\mathrm{main}} = 1000 \ge 0$のとき、左辺は$100(1000 - 3) = 99700$、右辺は$99(1000 - mR + 1) + 50 = 99149 - 99mR$となるから、移項して
+仮に$d_T = 100$、$n = 99$、$\mathcal{E} = 1$、$2\delta = 50$であるとし、<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）の不等式$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le n(h_{\mathrm{main}} - mR + \mathcal{E}) + 2\delta$へ代入する。まず$h_{\mathrm{main}} = 1000 \ge 0$のとき、左辺は$100(1000 - 3) = 99700$、右辺は$99(1000 - mR + 1) + 50 = 99149 - 99mR$となるから、移項して
 
 $$
 99mR \le (99 - 100)(1000 + 1) + 100 \cdot 4 + 50 = -1001 + 450 = -551
@@ -83,7 +83,7 @@ $$
 
 <a id="lem-57-1"></a>
 > **補題 57.1（十分大きな尺度における主項$h_{\mathrm{main}}$の非負性）**
-> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき、$(P, \varepsilon)$に依存する閾値$X_0 = X_0(P, \varepsilon) \in \mathbb{N}$が存在して、すべての自然数$x \ge X_0$に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->の許容データについて、<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->の余体積主項は
+> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき、$(P, \varepsilon)$に依存する閾値$X_0 = X_0(P, \varepsilon) \in \mathbb{N}$が存在して、すべての自然数$x \ge X_0$に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->の許容データについて、<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の余体積主項は
 >
 > $$
 > h_{\mathrm{main}} \ge 0
@@ -92,9 +92,9 @@ $$
 > を満たす。
 
 **証明.**
-<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->の定義により、$h_{\mathrm{main}}$は$\tau \in \Phi_a$を走る正の正規化係数$\kappa(\tau)$ごとの差$s_\infty\bigl(\kappa(\tau)\bigr) - s_{\mathrm{fin}}\bigl(\kappa(\tau), \tau\bigr)$の重み付き平均（非負線形結合）として与えられる。したがって、すべての$\tau$について同時に$s_\infty(y) \ge s_{\mathrm{fin}}(y, \tau)$（ただし$y := \kappa(\tau) \in \mathbb{N}$）を示せば十分である。
+<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の定義により、$h_{\mathrm{main}}$は$\tau \in \Phi_a$を走る正の正規化係数$\kappa(\tau)$ごとの差$s_\infty\bigl(\kappa(\tau)\bigr) - s_{\mathrm{fin}}\bigl(\kappa(\tau), \tau\bigr)$の重み付き平均（非負線形結合）として与えられる。したがって、すべての$\tau$について同時に$s_\infty(y) \ge s_{\mathrm{fin}}(y, \tau)$（ただし$y := \kappa(\tau) \in \mathbb{N}$）を示せば十分である。
 
-まず有限側の項$s_{\mathrm{fin}}(y, \tau)$を上から抑える。許容データの条件よりすべての$\tau$で$\frac{a}{x_1} \le y = \kappa(\tau) \le a$が成り立ち、<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->の$s_{\mathrm{fin}}(y, \tau)$は$\nu > x_1$で消失するため、非零項は$1 \le \nu \le x_1$の範囲に収まり、
+まず有限側の項$s_{\mathrm{fin}}(y, \tau)$を上から抑える。許容データの条件よりすべての$\tau$で$\frac{a}{x_1} \le y = \kappa(\tau) \le a$が成り立ち、<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の$s_{\mathrm{fin}}(y, \tau)$は$\nu > x_1$で消失するため、非零項は$1 \le \nu \le x_1$の範囲に収まり、
 
 $$
 s_{\mathrm{fin}}(y, \tau) \le \sum_{1 \le \nu \le x_1} \Lambda(\nu)\bigl(1 - \chi_{-d}(\nu)\bigr)\frac{y}{\nu}
@@ -110,7 +110,7 @@ $$
 
 次に無限側の項$s_\infty(y) = \log(y!) + y\log\bigl(\frac{M}{\Omega}\bigr)$を下から評価する。$y \in \mathbb{N}$より$y! \ge 1$したがって$\log(y!) \ge 0$である。
 
-一方、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->で構成したCM周期因子$\Omega > 0$の分母は、CM体$E$の根判別式$\mathrm{rd}_E = \lvert d_E\rvert^{1/[E:\mathbb{Q}]}$を含む。体判別式$d_E$は非零整数（<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)）であるから$\lvert d_E\rvert \ge 1$、ゆえに$\mathrm{rd}_E \ge 1$が常に成り立つ。
+一方、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で構成したCM周期因子$\Omega > 0$の分母は、CM体$E$の根判別式$\mathrm{rd}_E = \lvert d_E\rvert^{1/[E:\mathbb{Q}]}$を含む。体判別式$d_E$は非零整数（<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)）であるから$\lvert d_E\rvert \ge 1$、ゆえに$\mathrm{rd}_E \ge 1$が常に成り立つ。
 
 分子に現れるガンマ関数や$\pi$の冪の因子は固定した素数$d$が定めるCM体構造のみに依存するため、$d$のみに依存する正定数$C_d \ge 1$が存在して、尺度$x$に依らず$\Omega \le C_d$が成り立つ。これに$M = p_0 p_1 \ge b^{20}$を合わせると、
 
@@ -132,13 +132,13 @@ $$
 
 ### 定理A・定理B・定理Cの結合と主要不等式$(\star)$
 
-補題 57.1 で主項の符号が押さえられたので、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->（定理C）を同じベクトル列$y$上で突き合わせる。ここで比較できるのは、**同じ格子構造・同じ質量内積・同じ$n$本の一次独立列$y$・同じ上界パラメータ$(c, \delta)$**に対して両定理を適用したからであり、また定理Cの下界は余体積パラメータ$c$単独ではなく同時整化指数の補正を加えた$c + 2\delta$に対するものである点を見落としてはならない。
+補題 57.1 で主項の符号が押さえられたので、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）を同じベクトル列$y$上で突き合わせる。ここで比較できるのは、**同じ格子構造・同じ質量内積・同じ$n$本の一次独立列$y$・同じ上界パラメータ$(c, \delta)$**に対して両定理を適用したからであり、また定理Cの下界は余体積パラメータ$c$単独ではなく同時整化指数の補正を加えた$c + 2\delta$に対するものである点を見落としてはならない。
 
 この結合から導かれるのが、[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.star_inequality`に対応する次の**主要不等式$(\star)$**である。
 
 <a id="thm-57-1"></a>
 > **定理 57.1（主要不等式$(\star)$）**
-> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき、補題 57.1 の閾値および<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->が要求する尺度の下限以上に閾値$X_0' = X_0'(P, \varepsilon) \in \mathbb{N}$をとると、すべての自然数$x \ge X_0'$に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->の許容データについて、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->および<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->を用いると、
+> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき、補題 57.1 の閾値および<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->が要求する尺度の下限以上に閾値$X_0' = X_0'(P, \varepsilon) \in \mathbb{N}$をとると、すべての自然数$x \ge X_0'$に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->の許容データについて、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->および<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->を用いると、
 >
 > $$
 > mR \le 128\mathcal{E} \le f a (\log b)^5
@@ -148,13 +148,13 @@ $$
 > が成り立つ。
 
 **証明.**
-$x \ge X_0'$に対する標準の許容データをとる。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->（定理B）と<!--ref:gram-upper-bound#thm-54-3|第{n}章 定理 {n}.3-->[第54章 定理 54.3](../outline.md#ch-gram-upper-bound)<!--/ref-->（定理A）を組み合わせた<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->により、標的空間$\mathcal{H}_0$（$d_T = \dim\mathcal{H}_0 > 0$）の中に一次独立な$n$本の列$y$が存在して、
+$x \ge X_0'$に対する標準の許容データをとる。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->（定理B）と<!--ref:gram-upper-bound#thm-54-3|第{n}章 定理 {n}.3-->[第54章 定理 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-3)<!--/ref-->（定理A）を組み合わせた<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->により、標的空間$\mathcal{H}_0$（$d_T = \dim\mathcal{H}_0 > 0$）の中に一次独立な$n$本の列$y$が存在して、
 
 $$
 \left(1 - \frac{4}{b^2}\right)d_T \le n \le d_T
 $$
 
-を満たし、かつ<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](../outline.md#ch-gram-upper-bound)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](../outline.md#ch-gram-upper-bound)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$が、
+を満たし、かつ<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$が、
 
 $$
 \begin{aligned}
@@ -165,7 +165,7 @@ $$
 
 に対して成立する。
 
-この同じ独立列$y$と同じ対$(c, \delta)$に<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](../outline.md#ch-arithmetic-lower-bound)<!--/ref-->（定理C）を適用すると、$x \ge X_0'$のもとで
+この同じ独立列$y$と同じ対$(c, \delta)$に<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）を適用すると、$x \ge X_0'$のもとで
 
 $$
 d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta = n(h_{\mathrm{main}} - mR + \mathcal{E}) + 2\delta
@@ -237,7 +237,7 @@ $$
 ### 二次ひねり残差$R_q(u)$と定数$c_q$ | <!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->・<!--ref:dirichlet-grh#prop-41-2|命題 {n}.2-->[命題 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-2)<!--/ref-->
 対数微分結合$c_q = H(1)$と、$\lambda(n)$の切り捨て和から定まる残差$R_q(u)$の定義。
 
-### 合計残差$R$と主要不等式$(\star)$ | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:main-inequality#thm-57-1|§{n}.1 定理 {n}.1-->[§57.1 定理 57.1](#thm-57-1)<!--/ref-->
+### 合計残差$R$と主要不等式$(\star)$ | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->・<!--ref:main-inequality#thm-57-1|§{n}.1 定理 {n}.1-->[§57.1 定理 57.1](#thm-57-1)<!--/ref-->
 合計残差$R = \sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau) - \#\Phi_a\,s_{\mathrm{main}}$の定義と、片側上界$mR \le f a (\log b)^5$。
 :::
 
@@ -320,7 +320,7 @@ $$
 
 <a id="lem-57-2"></a>
 > **補題 57.2（剰余類のシフト計数と非単元での重み消滅）**
-> 固定した$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$）に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->の許容データにおいて、$\Phi_a = \Phi_+ = \{\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times : \tau \equiv 1 \pmod{q_0}\}$（$D_s := \#\Phi_a$、$f = \varphi(q_1) = D_s\varphi(q_0)$）、$T = \Phi_b \subseteq \Phi_- = \{\sigma \in (\mathbb{Z}/q_1\mathbb{Z})^\times : \sigma \equiv -1 \pmod{q_0}\}$とおく。各$\nu \in \mathbb{N}$に対し集合
+> 固定した$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$）に対する<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->の許容データにおいて、$\Phi_a = \Phi_+ = \{\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times : \tau \equiv 1 \pmod{q_0}\}$（$D_s := \#\Phi_a$、$f = \varphi(q_1) = D_s\varphi(q_0)$）、$T = \Phi_b \subseteq \Phi_- = \{\sigma \in (\mathbb{Z}/q_1\mathbb{Z})^\times : \sigma \equiv -1 \pmod{q_0}\}$とおく。各$\nu \in \mathbb{N}$に対し集合
 >
 > $$
 > A_\nu := \{\tau \in \Phi_a : -\nu\tau \bmod q_1 \in T\}
@@ -348,7 +348,7 @@ $$
 **(2)**
 $\gcd(\nu, q_1) > 1$とする。$\nu$が素数冪でなければ$\Lambda(\nu) = 0$より直ちに$\lambda_1(\nu) = 0$である。よって$\nu = p^k$（$p \in \mathcal{P},\ k \in \mathbb{N}$）かつ$p \mid q_1$の場合に限って考えればよい。
 
-許容データの円分塔構成（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->）では$q_1$の素因子集合は$q_0$のそれと一致する（$\operatorname{rad}(q_1) = \operatorname{rad}(q_0)$）ため、$p \mid q_0$である。ここで$18480 \mid q_0$（とくに$16 \mid q_0$）および$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を用いる：
+許容データの円分塔構成（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->）では$q_1$の素因子集合は$q_0$のそれと一致する（$\operatorname{rad}(q_1) = \operatorname{rad}(q_0)$）ため、$p \mid q_0$である。ここで$18480 \mid q_0$（とくに$16 \mid q_0$）および$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を用いる：
 
 - **$p = 2$のとき**：$16 \mid q_0$より$8 \mid \frac{q_0}{2}$であるから$d \equiv -1 \equiv 7 \pmod 8$となり、<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->（第2補充法則）より$\chi_K(2) = \left(\frac{2}{d}\right) = 1$である。
 - **$p$が奇素数のとき**：$2 \mid q_0$かつ$p \mid q_0$より$2p \mid q_0$、すなわち$p \mid \frac{q_0}{2}$であるから、$d \equiv -1 \pmod p$すなわち$-d \equiv 1 \pmod p$となる。とくに$p \ne d$であり、<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->（相互法則）より
@@ -383,7 +383,7 @@ $\gcd(\nu, q_1) > 1$とする。$\nu$が素数冪でなければ$\Lambda(\nu) = 
 
 **証明.**
 **(1)**
-まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算する。<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->では、各$\tau \in \Phi_a$と$\nu \in \mathbb{N}$に対し、$\sigma := -\nu\tau \bmod q_1 \in T$ならば$\kappa(\sigma) = b = \frac{a}{x}$、そうでなければ基準値$\frac{a}{x_1}$を用いて切り捨て和をとる（すなわち$s_{\mathrm{fin}}(a, \tau)$の和を$\nu \le a$でとると、重みは$\tau \in A_\nu$のとき$\frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のとき$\frac{a}{x_1}$であり、非単元$\gcd(\nu, q_1) > 1$の項は補題 57.2 (2)の$\lambda_1(\nu) = 0$により消える）。
+まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算する。<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->では、各$\tau \in \Phi_a$と$\nu \in \mathbb{N}$に対し、$\sigma := -\nu\tau \bmod q_1 \in T$ならば$\kappa(\sigma) = b = \frac{a}{x}$、そうでなければ基準値$\frac{a}{x_1}$を用いて切り捨て和をとる（すなわち$s_{\mathrm{fin}}(a, \tau)$の和を$\nu \le a$でとると、重みは$\tau \in A_\nu$のとき$\frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のとき$\frac{a}{x_1}$であり、非単元$\gcd(\nu, q_1) > 1$の項は補題 57.2 (2)の$\lambda_1(\nu) = 0$により消える）。
 
 そこで各$\nu \in \{1, \dots, a\}$について、全$\tau \in \Phi_a$をいったん基準重み$\frac{a}{x_1}$で足したうえで、$-\nu\tau \bmod q_1 \in T$に当たった$\tau \in A_\nu$の分だけ基準重みの寄与を引き、本来の重み$\frac{a}{x}$の寄与を足し直す：
 
@@ -409,7 +409,7 @@ $$
 
 が得られる。
 
-一方、基準の主要項$s_{\mathrm{main}}$（<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->）は、$(\mathbb{Z}/q_1\mathbb{Z})^\times$上の重み$\kappa(\sigma)$（$\sigma \in T$で$\frac{a}{x}$、$\sigma \in (\mathbb{Z}/q_1\mathbb{Z})^\times \setminus T$で$\frac{a}{x_1}$）に対する$a(\log\frac{a}{\kappa(\sigma)} + c_1)$の平均であり、$\#(\mathbb{Z}/q_1\mathbb{Z})^\times = \varphi(q_1) = f = D_s\varphi(q_0)$と$\#\Phi_a = D_s$より、
+一方、基準の主要項$s_{\mathrm{main}}$（<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->）は、$(\mathbb{Z}/q_1\mathbb{Z})^\times$上の重み$\kappa(\sigma)$（$\sigma \in T$で$\frac{a}{x}$、$\sigma \in (\mathbb{Z}/q_1\mathbb{Z})^\times \setminus T$で$\frac{a}{x_1}$）に対する$a(\log\frac{a}{\kappa(\sigma)} + c_1)$の平均であり、$\#(\mathbb{Z}/q_1\mathbb{Z})^\times = \varphi(q_1) = f = D_s\varphi(q_0)$と$\#\Phi_a = D_s$より、
 
 $$
 \begin{aligned}
@@ -429,7 +429,7 @@ $$
 \#T\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + D_s R_1(x_1) \le \frac{f(\log b)^5}{m}
 $$
 
-となる。許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->）は$\#T\log b \ge D_s > 0$（とくに$\#T > 0$かつ$\frac{D_s}{\#T} \le \log b$）を満たすため、正数$\#T$で両辺を割り、$f = D_s\varphi(q_0)$と$\frac{D_s}{\#T} \le \log b$を用いれば、
+となる。許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->）は$\#T\log b \ge D_s > 0$（とくに$\#T > 0$かつ$\frac{D_s}{\#T} \le \log b$）を満たすため、正数$\#T$で両辺を割り、$f = D_s\varphi(q_0)$と$\frac{D_s}{\#T} \le \log b$を用いれば、
 
 $$
 \begin{aligned}
@@ -529,7 +529,7 @@ $$
 
 ここで一歩立ち止まり、命題 57.1 で証明したことと<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の帰着定理が要求している条件との間の隙間を確かめよう。同章の<!--ref:dirichlet-grh#thm-41-3|定理 {n}.3-->[定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->は、**十分大きなすべての実数$u \ge X_d$**について$R_{q_0}(u) \le u^{\beta - 1}$が成り立つことを要求している。これに対し命題 57.1 が与えたのは、**自然数$x \in \mathbb{N}$**に限った上界である。
 
-しかも注意すべき点として、許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->）は自然数のパラメータ$x \in \mathbb{N}$に対して構成されているため、離散の構成へ実数を直接代入しない<!--mn:mn-57-3-->ことが重要になる。その代わり、任意の実数$u \ge 2$のすぐ左隣にある自然数$x := \lfloor u\rfloor$との差$R_{q_0}(u) - R_{q_0}(x)$を初等計算だけで直接抑えてしまえばよい。
+しかも注意すべき点として、許容データ（<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->）は自然数のパラメータ$x \in \mathbb{N}$に対して構成されているため、離散の構成へ実数を直接代入しない<!--mn:mn-57-3-->ことが重要になる。その代わり、任意の実数$u \ge 2$のすぐ左隣にある自然数$x := \lfloor u\rfloor$との差$R_{q_0}(u) - R_{q_0}(x)$を初等計算だけで直接抑えてしまえばよい。
 
 ::: margin mn-57-3 | 離散パラメータと連続変数の分離 | 離散の構成へ実数を直接代入しない
 テータリフト鎖の許容データでは$a = xb$や合同類・素数選択が整数変数に依拠しています。そのため実数$u$をそのまま許容データへ放り込むことはせず、まず整数$x = \lfloor u\rfloor$で命題 57.1 を適用したうえで、$u$と$x$の差を$R_{q_0}$の定義式から直接補間します。
@@ -678,7 +678,7 @@ $$
 
 もし仮に下界$R_{q_0}(u) \ge -u^{\beta - 1}$しか得られていなかったなら（<!--ex:main-inequality#exr-57-4|問題 {n}.4-->[問題 57.4](../exercises/ex57.md#exr-57-4)<!--/ex--> (2)）、符号が逆転して発散方向が$+\infty$になり矛盾が起きないため、実極を排除できない。定理 57.1 で$h_{\mathrm{main}} \ge 0$と$n \le d_T$から得られた片側上界$mR \le 128\mathcal{E}$の向きは、まさにランダウ論法が必要とする向きと一致していたのである。
 
-第2に、**なぜ$\zeta(s)$を調べるのにも補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$が関わるのか**。<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->以降で構成した連鎖テータリフトの幾何学と非干渉条件は、$18480 \mid q_0$という素因子と$2$-進条件を基盤としており、それによって補助データの存在や補題 57.2 (2)の非単元消滅が保たれている。
+第2に、**なぜ$\zeta(s)$を調べるのにも補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$が関わるのか**。<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->以降で構成した連鎖テータリフトの幾何学と非干渉条件は、$18480 \mid q_0$という素因子と$2$-進条件を基盤としており、それによって補助データの存在や補題 57.2 (2)の非単元消滅が保たれている。
 
 任意の対象法$q' \in \mathbb{N}$は$q_0 = 18480 q'$を割り切るから、法$q'$の任意の指標$\chi \bmod q'$は法$q_0$の指標$\psi(n) = \chi_{0, q_0}(n)\chi(n)$へ誘導でき、同じ導手$f$と原始指標$\chi^*$を共有する。誘導によって掛けられる有限オイラー因子$\prod_{p \mid q_0,\, p \nmid f}(1 - \chi^*(p)p^{-s})$の零点はすべて$\lvert p^{-s}\rvert = 1$すなわち虚軸$\operatorname{Re}(s) = 0$上にあるため、$\operatorname{Re}(s) > 0\ (s \ne 1)$の零点を一切隠さない（<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (3)）。
 
@@ -704,7 +704,7 @@ $$
 
 <a id="thm-57-4"></a>
 > **定理 57.4（ディリクレ$L$関数の一般化リーマン予想とリーマン予想への帰着の完結）**
-> サーナウの短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説[`[Rub26]`](../references/bibliography.md#bib-rub26)）における次の文献結果——すなわち<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->（二次ひねり族の同時非消滅）、<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->（許容データの存在）、<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](../outline.md#ch-theta-lifts)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で用いた定理B・定理A・定理Cの保型および算術的入力、ならびに<!--ref:main-inequality#sec-57-3|§{n}.3-->[§57.3](#sec-57-3)<!--/ref-->で用いた無条件の誤差評価`New.eventually_abs_primeRemainder_le`——を用いると、次が成り立つ。
+> サーナウの短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説[`[Rub26]`](../references/bibliography.md#bib-rub26)）における次の文献結果——すなわち<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->（二次ひねり族の同時非消滅）、<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->（許容データの存在）、<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)〜[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で用いた定理B・定理A・定理Cの保型および算術的入力、ならびに<!--ref:main-inequality#sec-57-3|§{n}.3-->[§57.3](#sec-57-3)<!--/ref-->で用いた無条件の誤差評価`New.eventually_abs_primeRemainder_le`——を用いると、次が成り立つ。
 >
 > 1. **ディリクレ$L$関数の一般化リーマン予想（GRH）**：すべての正整数$q' \in \mathbb{N}$とすべてのディリクレ指標$\chi \bmod q'$に対し、$L(s, \chi)$のすべての非自明零点$\rho$（$0 < \operatorname{Re}(\rho) < 1$）は$\operatorname{Re}(\rho) = \frac{1}{2}$を満たす（<!--ref:dirichlet-grh#def-41-1|第{n}章 定義 {n}.1-->[第41章 定義 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-1)<!--/ref-->）。
 > 2. **リーマン予想（RH）**：とくに$q' = 1$（$L(s, \chi_{0, 1}) = \zeta(s)$）の場合として、リーマンゼータ関数$\zeta(s)$のすべての非自明零点$\rho$は$\operatorname{Re}(\rho) = \frac{1}{2}$を満たす（<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->）。
