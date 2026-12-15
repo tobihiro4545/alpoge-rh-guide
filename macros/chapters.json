@@ -51,7 +51,7 @@
   { "id": "algebraic-automorphic-forms", "kind": "chapter", "stem": "definite-unitary-and-algebraic-modular-forms", "status": "ai-reviewed", "title": "総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積" },
   { "id": "cm-theta-behrend", "kind": "chapter", "stem": "cm-theta-and-inert-divisibility", "status": "ai-reviewed", "title": "CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性" },
   { "id": "behrend-iwasawa-tower", "kind": "chapter", "stem": "behrend-sphere-and-iwasawa-tower", "status": "ai-reviewed", "title": "ベーレントの球面と補助データ——衝突する座標を半数以下に抑える" },
-  { "id": "seesaw-theta-chains", "kind": "chapter", "stem": "theta-lifts-and-seesaw-duality", "status": "writing", "title": "二本のテータリフト鎖——シーソー恒等式とポアンカレ級数" },
+  { "id": "seesaw-theta-chains", "kind": "chapter", "stem": "theta-lifts-and-seesaw-duality", "status": "ai-reviewed", "title": "二本のテータリフト鎖——シーソー恒等式とポアンカレ級数" },
   { "id": "theta-lifts", "kind": "chapter", "stem": "chained-theta-lifts-and-second-moment", "status": "writing", "title": "二次モーメントと平行移動像の線形独立性（定理B）" },
   { "id": "gram-upper-bound", "kind": "chapter", "stem": "inert-factor-extraction-and-gram-upper-bound", "status": "writing", "title": "短い像と同時整化指数——グラム行列式の解析的上界（定理A）" },
   { "id": "doubling-rallis", "kind": "chapter", "stem": "doubling-method-and-rallis-formula", "status": "writing", "title": "エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ" },
