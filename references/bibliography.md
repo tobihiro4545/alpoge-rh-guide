@@ -146,8 +146,22 @@
     - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
 70. <a id="bib-idealhist"></a>**`[IdealHist]`** **MacTutor History of Mathematics Archive**, *"Ring Theory"*（https://mathshistory.st-andrews.ac.uk/HistTopics/Ring_theory/ ）.
     - クンマーとデデキントの仕事の歴史に関する参照資料。
+    - 原論文の参照: E. E. Kummer, *"Zur Theorie der complexen Zahlen"*, *Journal für die reine und angewandte Mathematik* **35** (1847), 319–326（[doi:10.1515/crll.1847.35.319](https://doi.org/10.1515/crll.1847.35.319)；1846年の報告とは区別される）。
+    - 用語史の参照: MacTutor, [*Earliest Known Uses of Some of the Words of Mathematics (I)*](https://mathshistory.st-andrews.ac.uk/Miller/mathword/i/), “IDEAL (number theory)”（1871年の第2版、補遺X）。
 71. <a id="bib-ste1910"></a>**`[Ste1910]`** **Ernst Steinitz**, *"Algebraische Theorie der Körper"*, *Journal für die reine und angewandte Mathematik* **137** (1910), 167–309（https://geodesic.mathdoc.fr/item/JRAM_1910__137_149323/ ）.
     - 抽象体論の体系化に関する原論文の書誌。
+72. <a id="bib-heckehist"></a>**`[HeckeHist]`** **Dictionary of Scientific Biography**, [*"Erich Hecke"*](https://mathshistory.st-andrews.ac.uk/DSB/Hecke.pdf).
+    - Erich Heckeに関する伝記資料。
+73. <a id="bib-sie1935"></a>**`[Sie1935]`** **C. L. Siegel**, *"Über die analytische Theorie der quadratischen Formen"*, *Annals of Mathematics* **36** (1935), 527–606（[doi:10.2307/1968644](https://doi.org/10.2307/1968644)）.
+    - 二次形式の解析的理論に関する原論文の書誌。
+74. <a id="bib-weil1964"></a>**`[Weil1964]`** **André Weil**, *"Sur certains groupes d'opérateurs unitaires"*, *Acta Math.* **111** (1964), 143–211（[doi:10.1007/BF02391012](https://doi.org/10.1007/BF02391012)）.
+    - ユニタリ作用素の群に関する1964年の原論文の書誌。
+75. <a id="bib-cmhist"></a>**`[CMHist]`** **J. S. Milne**, [*Review of: Shimura, Collected Papers, Vols I, II, III, IV*](https://www.jmilne.org/math/xnotes/Shimura.pdf), 22 December 2003, p. 1.
+    - 虚数乗法の高次元への拡張を、1955年の東京での研究交流とともに振り返る書評。
+76. <a id="bib-weil1949"></a>**`[Weil1949]`** **André Weil**, *"Numbers of solutions of equations in finite fields"*, *Bulletin of the American Mathematical Society* **55** (1949), 497–508（[doi:10.1090/S0002-9904-1949-09219-4](https://doi.org/10.1090/S0002-9904-1949-09219-4)）.
+    - p. 507で曲線では既に成り立つことを記し、高次元へ予想を広げる。[予想の記述（p. 507）](https://math.ucr.edu/~res/math205B-2021/app2number-theory/weil-conjectures1949.pdf#page=11)。
+77. <a id="bib-del74"></a>**`[Del74]`** **Pierre Deligne**, *"La conjecture de Weil : I"*, *Publications Mathématiques de l'IHÉS* **43** (1974), 273–307.
+    - 高次元のリーマン予想にあたる固有値の絶対値の定理。[定理 (1.6)](https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=5)。
 
 ---
 
@@ -188,6 +202,12 @@
     - F.K.シュミットの関数体ゼータと因子・リーマン＝ロッホの定理との関係を確認できる。
 15. <a id="bib-baker7"></a>**`[Baker7]`** **Alan Baker**, *Transcendental Number Theory*, chapter 7, *"Rational approximations to algebraic numbers"*, Cambridge University Press（https://doi.org/10.1017/CBO9780511565977.008 ）.
     - トゥエ1909年の二変数補助多項式とジーゲル1921年の改良を扱う。
+16. <a id="bib-milne20"></a>**`[Milne20]`** **J. S. Milne**, [*Algebraic Number Theory*](https://www.jmilne.org/math/CourseNotes/ANT.pdf), version 3.08, July 19, 2020.
+    - 代数的整数論の講義録。参照箇所は Propositions 4.1, 4.2 および Theorems 3.7, 3.29, 3.34, 3.41, 4.4, 6.4。
+17. <a id="bib-rv99"></a>**`[RV99]`** **Dinakar Ramakrishnan & Robert J. Valenza**, *Fourier Analysis on Number Fields*, Springer GTM 186, 1999（[doi:10.1007/978-1-4757-3085-2](https://doi.org/10.1007/978-1-4757-3085-2)）.
+    - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
+18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[https://math.mit.edu/~poonen/papers/Qpoints.pdf](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
+    - §7.4 Theorem 7.4.1、§7.5.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化、曲線でのヴェイユの証明と高次元への発展の歴史、およびフロベニウスの跡による点数表示の出典。
 
 ---
 
@@ -217,7 +237,14 @@
    - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
    - 重みと余り項の定義: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L43-L66
    - 二次ひねりの同時非消滅: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L800
+   - 零点と積分　[二次ひねりの零点密度評価](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L728-L735)、[重みのディリクレ級数](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L260-L266)、[残差の積分表示](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L291-L295)
    - 片側上界からの帰着: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L31-L42
+   - 数体と類和　[数体と分解条件](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L98-L195)、[安定化群の重み](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L35-L40)、[内積](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L235-L257)、[レベルと体積](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Hecke/ClassSums.lean#L361-L367)
+   - 原点微分と補助データ　[正規形](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NormalForm.lean#L36-L54)、[原点微分の整性と評価](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/Divisibility.lean#L48-L261)、[球面構成](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L57-L237)、[データの存在](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L897-L913)、[尺度の順序](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L46-L55)
+   - リフトと独立性　[シーソー恒等式](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L612-L628)、[二次モーメント](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/FewTranslates.lean#L320-L326)、[部分空間への適用](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L339-L364)、[像の次元](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L405-L452)
+   - 長さと指数　[付値の和](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L146-L184)、[局所の整除性](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L482-L509)、[長さと指数の結合](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L242-L375)、[指数の定義](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L156-L164)、[グラム行列式](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L265-L276)
+   - 内積と算術的下界　[局所条件](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/RallisInner/Doubling.lean#L136-L155)、[内積公式](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/RallisInner/SharpData.lean#L252-L270)、[高さの定義](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L41-L48)、[積公式への帰着](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L467-L488)、[行列式比と下界](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L154-L247)
+   - 主要不等式と結論　[主要不等式](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L156)、[素数和への分解](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177-L188)、[片側評価と帰着](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L267)、[命題の定義](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L1-L16)、[五つの結論](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L4-L22)
 
 ### C-3. 独立した計算機検証・公式声明
 
