@@ -2,41 +2,47 @@
 
 ## 1. 図解 ID とタイトル
 - **図解 ID**: `fig-52-01`
-- **種類**: 静止図（静的 SVG 図版）
-- **タイトル**: 二本のテータリフト鎖と終点での比較
+- **種類**: 静止図（静的 SVG 図版、`src/components/SeesawChainsFigure.tsx` で実装済み）
+- **タイトル**: 静止図 52.1　二本のテータリフト鎖と終点での比較
+- **副題**: 分岐出発形式$\varphi$から二本の道をたどり、共通の終点$Y_m$で比べます（$X_j, Y_j$は対応する形式空間の略記）。
 
 ## 2. 目的
-- 本編<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->において、総定値な上段と不定値から始まる下段の二本のテータリフト鎖が両端だけで縦に結ばれ、終点$Y_m$でどのように比較されるかを一目で把握できるようにする。
-- 下段の左端$Y_0$（不定値・連続商空間上の離散系列空間$\mathcal{P}(Y_0)$）と右端$Y_m$（標準正定値・有限類集合上の代数的保型形式空間$\mathcal{A}(Y_m)$）の質的な違い、および上段経路が右端の制限`restrictToY`を含めて$B_{\xi, \Psi_\xi}$をなすこと・定数$c_{\mathrm{ss}}$の掛かる向きを明確にする。
+- 本編<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->において、総正定値な上段を進み右端で制限する「上の道$B_{\xi, \Psi_\xi}$」（実線）と、左端$\Pi = \Pi_{g, t_0}$で不定値の$Y_0$へ降りて$\iota_\xi$で進む「下の道」（破線）が両端だけで縦に結ばれ、共通の終点$Y_m$（標準正定値）の形式空間で定数$c_{\mathrm{ss}}$倍を介して一致することを一目で把握できるようにする。
+- 図版内で「$2$段ずつ組にする」貼り合わせの構造と、下段凡例で説明する「上段全体で使う係数$\Psi_\xi$」の役割を混同せず区別して示す。
 
 ## 3. 操作（UI コントロール）
 - 静止図のため、スライダー・チェックボックス・ドラッグ等の動的 UI コントロールは配置しない。
-- ライトモード／ダークモードの配色は[画面設計仕様](../../docs/DESIGN_SPEC.md)の CSS カスタムプロパティ（`--text-main`, `--text-sub`, `--accent`, `--border`, `--bg-sub`）に追従する。
+- ライトモード／ダークモードの配色は[画面設計仕様](../../docs/DESIGN_SPEC.md)の CSS カスタムプロパティ（`--bg-main`, `--bg-sub`, `--border`, `--text-main`, `--text-sub`, `--p3-primary`, `--p3-amber`, `--p3-rose`およびそれぞれの`-soft`変数）に追従する。
 
 ## 4. 表示内容と共通レイアウト仕様
-- **全体構成（上下段の配置）**：
-  - 上段に図版本体（横幅 100%、静止図 SVG）、下段に短い凡例カードと終点比較カードを 2 列（列比率 `1 : 1`、列間 `gap: 14px`）で配置する。
-  - 上段が 1 枚構成であっても下段 2 列カードの外縁（左右端）は上段図版の左右端に揃える。実表示幅が `640px` 未満の狭幅環境では、下段カードを同時に 1 列縦積みへ切り替える。
-- **図版本体（通常幅レイアウト）**：
-  - **上段の水平鎖**：`X_0 → X_1 → X_2 → … → X_m` を左から右へ配置し、すべて総正定値（代数的保型形式空間）であることを短い注記で添える。連続する $2$ 段ずつを括り、平行移動データ $\Psi_\xi$（`IsChainDatum`）を用いる上段鎖であることを示す。
-  - **下段の水平鎖**：`Y_0 → Y_1 → … → Y_m` を左から右へ配置する。水平鎖には $\iota_\xi$（`lowerChain`）を添え、$Y_0$ に「不定値・$\mathcal{P}(Y_0)$」、$Y_m$ に「標準正定値・$\mathcal{A}(Y_m)$」の短いラベルを付して両者の違いを対比させる。
-  - **両端の縦矢印のみ**：
-    - **左端（$X_0 \to Y_0$）**：ポアンカレ写像 $\Pi_{g, t_0}$（特選組で $\Pi$）を表す下向き縦矢印を $1$ 本描く。
-    - **右端（$X_m \to Y_m$）**：制限・分岐写像 `restrictToY` を表す下向き縦矢印を $1$ 本描き、上段水平鎖と合わせた経路全体を $B_{\xi, \Psi_\xi}$ として括る。
-    - 中間段（$j = 1, \dots, m - 1$）には縦矢印を一切入れない。
-  - **終点 $Y_m$ の定理比較ボックス**：$Y_m$ のそばに、次の 2 定理を読み分けられる短い比較式を配置する：
-    - 定理 52.2：$\iota_\xi(\Pi_{g, t_0}\varphi) = c_{\mathrm{ss}}\,B_{\xi, \Psi_\xi}\varphi$（$c_{\mathrm{ss}} \in \mathbb{C}^\times$は$B_{\xi, \Psi_\xi}\varphi$側に掛かる）
-    - 定理 52.3：$z_\varphi := c_{\mathrm{ss}}^{-1}\Pi\varphi$ により $\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$
-- **狭幅環境（実表示幅 `< 640px`）の可読性優先**：
-  - ラベルの重なりを防ぐため水平鎖を `X_0 → … → X_m` と `Y_0 → … → Y_m` に縮約し、両端の縦矢印（$\Pi_{g, t_0}$ と `restrictToY`／$B_{\xi, \Psi_\xi}$）、$Y_0$ と $Y_m$ の区別、および定理 52.2・定理 52.3 の 2 式の読み分けが見やすく保たれる配置にする。
+- **全体構成（縦 1 列配置）**：
+  - 上段に図版本体パネル（`.ssc-panel`、SVG 横幅 100%）、下段に **1 つのまとめカード（`.ssc-summary`）のみ**を縦に配置する（2 列カード分割は行わない）。
+  - コンテナ実表示幅が **`600px` 未満（`< 600px`）を狭幅**とし、通常幅 SVG（`viewBox="0 0 740 326"`）と狭幅 SVG（`viewBox="0 0 280 268"`）を切り替える。
+- **図版本体（通常幅レイアウト：`containerWidth >= 600`）**：
+  - **上部バッジ・ガイド**：左上に「出発 $\varphi$」ピル（$X_0$への破線ガイド付き）、右上に「上の道（総正定値）」ピルを配置する。
+  - **上段の水平鎖（実線）**：`X_0 → X_1 → X_2 → … → X_m` を左から右へ配置する。$X_0$〜$X_2$の上部に破線ブラケット弧と「2段ずつ組にする」ラベルを添え、$2$段ずつ貼り合わせる構造を示す（係数$\Psi_\xi$の注記は上段図中には置かない）。
+  - **下段の水平鎖（破線）**：`Y_0 → Y_1 → … → Y_m` を左から右へ配置し、中央に$\iota_\xi$ラベルを添える。$Y_m$は二重枠で強調し、下部に「不定値」（$Y_0$下）、「下の道」ピル、「共通の終点（標準正定値）」ピルを配置する。
+  - **両端の縦矢印のみ**（中間段 $j = 1, \dots, m - 1$ には縦矢印を入れない）：
+    - **左端（$X_0 \to Y_0$）**：破線の下向き矢印とラベル `Π`（図での $\Pi_{g, t_0}$ の略記）。
+    - **右端（$X_m \to Y_m$）**：実線の下向き矢印とラベル「制限」。
+- **狭幅環境（実表示幅 `< 600px`）のレイアウト**：
+  - 上段を `X_0 → … → X_m`（上部ラベル「総正定値・2段ずつの組」、ピル「出発 $\varphi$」「上の道」）、下段を `Y_0 → … → Y_m`（$\iota_\xi$、ピル「下の道」「共通の終点」）へ縮約し、左端の破線縦矢印 `Π` と右端の実線縦矢印「制限」の対比を保つ。
+- **下段のまとめカード（`.ssc-summary`、1 枚構成）**：
+  - **実線・破線の 2 行凡例**：
+    1. 実線矢印：**上の道 $B_{\xi, \Psi_\xi}$（実線）：** 上段を進んで右端で制限します。$\Psi_\xi$は上の鎖全体で使う係数です。
+    2. 破線矢印：**下の道（破線）：** 左端$\Pi = \Pi_{g, t_0}$で$X_0 \to Y_0$へ降り、下段を$\iota_\xi$で$Y_0 \to \dots \to Y_m$へ進みます。
+  - **終点比較ボックス（`.ssc-compare-box`）**：
+    - 定理 52.2 の比較式 $1$ つのみを表示する（左辺に破線下線、右辺に実線下線）：
+      $$\iota_\xi(\Pi_{g, t_0}\varphi) = c_{\mathrm{ss}}\,B_{\xi, \Psi_\xi}\varphi$$
+    - $c_{\mathrm{ss}}$ の条件説明：「定理 52.2：$\xi$を固定した$Y_m$の形式空間で比較し、$g, t_0$を固定すると定数$c_{\mathrm{ss}} \neq 0$は$\xi, \varphi$に依りません。」
+    - 定理 52.3 の式（$z_\varphi = c_{\mathrm{ss}}^{-1}\Pi\varphi$ や $\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$）は図にもまとめカードにも出さない。
 - **図中に詰め込まない情報（本文との重複回避）**：
-  - 各段の具体的な積分・有限和の数式、スカラー因子 $\prod_{\tau \in \Phi} \tau(\overline{\beta})^{-\mathrm{branchExponent}(\tau)}$、ポアンカレ級数表示、鎖データ $\Psi_\xi$ の分母・`integralAway`整性・$Q = \emptyset$ での係数和上界などの詳細は本文にあるため、図版および下段カードには詰め込まない。下段カードは略記の対応と定数吸収の向きだけに絞る。
+  - 各段の積分・有限和の数式、スカラー因子、ポアンカレ級数表示、$\Psi_\xi$の分母・`integralAway`整性・$Q = \emptyset$の係数和上界などは本文に委ね、図版とまとめカードには入れない。
 
 ## 5. 対応する定理・定義 ID
-- `thm-52-2`（二本の鎖の保型シーソー恒等式）
-- `thm-52-3`（定数吸収によるポアンカレ像の一斉等式）
-- 補助対応：`lem-52-1`（分岐出発形式の射影条件）、`sec-52-3`（$X_j, Y_j$の階数・符号と$\mathcal{A}_0^{\mathrm{ram}}(X_0)$）、`sec-52-4`（$\mathcal{P}(Y_0)$とポアンカレ写像$\Pi_{g, t_0},\ \Pi$）
+- 主対応：`thm-52-2`（二本の鎖の保型シーソー恒等式）
+- 補助対応：`lem-52-1`（有限位数作用の平均射影）、<!--ref:seesaw-theta-chains#sec-52-4|§{n}.4-->[§52.4](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#sec-52-4)<!--/ref-->（$X_j, Y_j$の階数・符号と$\mathcal{A}_0^{\mathrm{ram}}(X_0)$）、<!--ref:seesaw-theta-chains#sec-52-5|§{n}.5-->[§52.5](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#sec-52-5)<!--/ref-->（$\mathcal{P}(Y_0)$とポアンカレ写像$\Pi_{g, t_0},\ \Pi$）、<!--ref:seesaw-theta-chains#sec-52-6|§{n}.6-->[§52.6](../../chapters/ch52-theta-lifts-and-seesaw-duality.md#sec-52-6)<!--/ref-->（二本の鎖$\iota_\xi, B_{\xi, \Psi_\xi}$と終点比較）
 
 ## 6. データ出典と数値アルゴリズム
-- **構造出典**：[`[Ser26]`](../../references/bibliography.md#bib-ser26)（`New.Data.seesaw_identity`、`exists_lowerChain_poincare_eq`、`New.Data.SourceForm`、`ramifiedSourceForms`、`principalForms`、`inner_poincareAt`、`liftY`、`lowerChain`、`IsChainDatum`、`compositeLift`、`restrictToY`）および [`[Rub26]`](../../references/bibliography.md#bib-rub26) Step 11。
-- **数値アルゴリズム**：静的模式図のため数値計算は伴わない。図版は二本の鎖の構造と定数吸収の向きを把握するための模式図であり、厳密な数学的証明を代替しないことを短い脚注で示す。
+- **構造出典**：[`[Ser26]`](../../references/bibliography.md#bib-ser26)（`New.Data.seesaw_identity`, `New.Data.SourceForm`, `ramifiedSourceForms`, `principalForms`, `inner_poincareAt`, `liftY`, `lowerChain`, `IsChainDatum`, `compositeLift`, `restrictToY`）および [`[Rub26]`](../../references/bibliography.md#bib-rub26) Step 11。
+- **数値アルゴリズム**：静的模式図のため数値計算は伴わない。UI 上にも「二本の道の構成を比較するための模式図です。」の免責表示を出し、厳密な数学的証明を代替しないことを明記する。
