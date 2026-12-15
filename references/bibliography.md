@@ -158,6 +158,10 @@
     - ユニタリ作用素の群に関する1964年の原論文の書誌。
 75. <a id="bib-cmhist"></a>**`[CMHist]`** **J. S. Milne**, [*Review of: Shimura, Collected Papers, Vols I, II, III, IV*](https://www.jmilne.org/math/xnotes/Shimura.pdf), 22 December 2003, p. 1.
     - 虚数乗法の高次元への拡張を、1955年の東京での研究交流とともに振り返る書評。
+76. <a id="bib-weil1949"></a>**`[Weil1949]`** **André Weil**, *"Numbers of solutions of equations in finite fields"*, *Bulletin of the American Mathematical Society* **55** (1949), 497–508（[doi:10.1090/S0002-9904-1949-09219-4](https://doi.org/10.1090/S0002-9904-1949-09219-4)）.
+    - p. 507で曲線では既に成り立つことを記し、高次元へ予想を広げる。[予想の記述（p. 507）](https://math.ucr.edu/~res/math205B-2021/app2number-theory/weil-conjectures1949.pdf#page=11)。
+77. <a id="bib-del74"></a>**`[Del74]`** **Pierre Deligne**, *"La conjecture de Weil : I"*, *Publications Mathématiques de l'IHÉS* **43** (1974), 273–307.
+    - 高次元のリーマン予想にあたる固有値の絶対値の定理。[定理 (1.6)](https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=5)。
 
 ---
 
