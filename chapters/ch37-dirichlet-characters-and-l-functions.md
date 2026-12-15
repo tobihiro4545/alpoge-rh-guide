@@ -1,20 +1,14 @@
 # 第<!--chnum:dirichlet-characters-->37<!--/chnum-->章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
 
-<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、十分大きな全区間での片側評価にランダウの定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->）の実特異点を用いる全域版（<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#prop-36-1)<!--/ref-->）と、高階微分の積分集中を用いる長い窓区間$[Y, Y^{3/2}]$の帰着定理（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->）を区別して確立した。
+**第V部「片側帰着とディリクレ$L$関数」**（<!--ch:landau-positivity..dirichlet-grh-->[第35章](./ch35-landau-positivity-and-oscillation.md)〜[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の前半にあたる<!--ch:landau-positivity-->[第35章](./ch35-landau-positivity-and-oscillation.md)<!--/ch-->・<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、リーマンゼータ関数$\zeta(s)$に対し、ランダウの定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->）を用いる全域の片側帰着（<!--ref:smoothed-reduction#prop-36-1|第{n}章 命題 {n}.1-->[第36章 命題 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#prop-36-1)<!--/ref-->）と、高階微分の積分集中を用いる長い窓区間$[Y, Y^{3/2}]$の片側帰着（<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->）を確立した。
 
-そこでは$\operatorname{Re}(s) > 1$において全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を考え、素数はオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$を通じて現れていた。しかし整数論には、素数を合同類ごとに切り分けて比べる問いがある。たとえば奇素数は$4$で割った余りが$1$のものと$3$のものに分かれるが、双方に無限個の素数があるのか、個数の差はどう振る舞うのか。
+そこでは$\operatorname{Re}(s) > 1$において全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を考え、素数はオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$を通じて一括して現れていた。しかし整数論には、素数を整数の各合同類ごとに切り分けて比べる問いがある。たとえば奇素数は$4$で割った余りが$1$のものと$3$のものに分かれるが、双方に無限個の素数があるのか、個数の差はどう振る舞うのか。さらに第V部後半（<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の片側帰着でも、特定の合同類や指標で素数冪を抽出する操作が不可欠になる。
 
-一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し$n \equiv a \pmod q$を取り出す指示関数は、一般には乗法的でない（法$q = 1, 2$は例外だが、$q = 4,\ a = 1$では互いに素な$3$と$7$でともに$0$、積$21 \equiv 1 \pmod 4$で$1$となる）。そのままではオイラー積が崩れてしまう。
+ところが一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し$n \equiv a \pmod q$を取り出す指示関数は、一般には乗法的でない。法$q = 1, 2$は例外だが、$q = 4,\ a = 1$では互いに素な$3$と$7$でともに$0$、積$21 \equiv 1 \pmod 4$で$1$となるため、そのまま級数の係数に置いたのでは素因数分解を積へ写す乗法性が崩れてしまう。
 
-そこで有限アーベル群の群準同型から**ディリクレ指標**（Dirichlet character）$\chi$を作り、**ディリクレ$L$関数**（Dirichlet $L$-function）を$\operatorname{Re}(s) > 1$で
+そこで既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま複素単位円上の波として合同類に重みをつけ、それらの一次結合（直交関係）をとることで目的の合同類$n \equiv a \pmod q$だけを選び出せる。
 
-$$
-L(s, \chi) := \sum_{n=1}^\infty \frac{\chi(n)}{n^s} \qquad (\operatorname{Re}(s) > 1)
-$$
-
-と定める。各指標は乗法性を保ったまま複素単位円上の波として合同類に重みをつけ、一次結合（直交関係）をとることで目的の合同類だけを選び出せる。
-
-本章では群の構造定理に頼らない指標の延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）と直交関係・素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）を確立する。続いて導手と最小正周期の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）、オイラー積と対数微分（<!--ref:dirichlet-l-continuation#sec-38-1|§{n}.1-->[§38.1](./ch38-dirichlet-l-and-prime-sums.md#sec-38-1)<!--/ref-->）、$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-and-prime-sums.md#sec-38-2)<!--/ref-->）を証明し、<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
+本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積と$\operatorname{Re}(s) > 0$への正則延長は次章（<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
 ---
 
@@ -28,7 +22,7 @@ $$
 ### 複素指数関数と$1$の冪根 | <!--ref:complex-powers#prop-5-2|第{n}章 §{n}.3 命題 {n}.2-->[第5章 §5.3 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->
 $e^{i\theta} = \cos\theta + i\sin\theta$、指数法則、および$e^\zeta = 1 \iff \zeta \in 2\pi i\mathbb{Z}$。
 
-### 剰余環と単元群・オイラー関数 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->
+### 剰余環と単元群・オイラー関数 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->
 可換環と単元群$R^\times$、剰余環$\mathbb{Z}/q\mathbb{Z}$の構成、および乗法位数$\operatorname{ord}(x)$と$\varphi(n)$の性質。
 :::
 
@@ -94,7 +88,7 @@ $$
 >    \#G = [G : H]\,\#H
 >    $$
 >
->    が成り立つ。とくに任意の$g \in G$の位数$d := \operatorname{ord}_G(g) := \min\{k \in \mathbb{N} : g^k = 1_G\}$は$\#G$を割り切り、$g^{\#G} = 1_G$を満たす（$G = U_q$に適用すれば**オイラーの定理**$a^{\varphi(q)} \equiv 1 \pmod q$を得る）。
+>    が成り立つ。とくに任意の$g \in G$の位数$d := \operatorname{ord}_G(g) := \min\{k \in \mathbb{N} : g^k = 1_G\}$は$\#G$を割り切り、$g^{\#G} = 1_G$を満たす（$G = U_q$に適用すれば、$\gcd(a, q) = 1$を満たす任意の整数$a$に対して**オイラーの定理**$a^{\varphi(q)} \equiv 1 \pmod q$を得る）。
 > 2. **群指標の値域と双対群$\widehat{G}$の群構造**
 >    任意の$\psi \in \widehat{G}$と$g \in G$に対し、$\psi(1_G) = 1$、$\psi(g)^{\#G} = 1$（よって値域$\psi(G)$は$1$の$\#G$乗根に含まれ$\lvert\psi(g)\rvert = 1$）、および$\psi(g^{-1}) = \psi(g)^{-1} = \overline{\psi(g)}$が成り立つ。さらに$\widehat{G}$は有限集合であり、各点積・単位元$\psi_0$・逆元$\overline{\psi}(g) := \overline{\psi(g)}$により有限アーベル群をなす。
 
@@ -226,7 +220,7 @@ $q = 4$の単元群$U_4 = \{\overline{1}, \overline{3}\}$上の$2$指標は、�
 2. **整数全体での完全乗法性**
    <!--ref:arithmetic-abel#lem-1-1|第{n}章 補題 {n}.1-->[第1章 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->（ベズーの等式・ユークリッドの補題）より$\gcd(mn, q) = 1 \iff \gcd(m, q) = \gcd(n, q) = 1$である。互いに素なら$\chi(mn) = \widetilde{\chi}(mn + q\mathbb{Z}) = \chi(m)\chi(n)$、一方が互いに素でなければ両辺$0$となる。よって**すべての$m, n \in \mathbb{Z}$で$\chi(mn) = \chi(m)\chi(n)$**かつ$\chi(1) = 1$が成り立つ。
 3. **逆対応と総数**
-   逆に$f\colon \mathbb{Z} \to \mathbb{C}$が$f(1) = 1$、完全乗法性$f(mn) = f(m)f(n)$、周期$f(n + q) = f(n)$、および$\gcd(n, q) > 1 \implies f(n) = 0$を満たせば、$\widetilde{f}(n + q\mathbb{Z}) := f(n)$（$\gcd(n, q) = 1$）は良定義である。各$n$に対しベズーの等式より$nm \equiv 1 \pmod q$を満たす整数$m \in \mathbb{Z}$をとれば、$f(n)f(m) = f(nm) = f(1) = 1 \ne 0$ゆえ終域を$\mathbb{C}^\times$にとれ、$\widetilde{f} \in \widehat{U_q}$を与える。したがって法$q$のディリクレ指標はちょうど$\varphi(q)$個存在し、共役指標$\overline{\chi}(n) := \overline{\chi(n)}$も法$q$のディリクレ指標となる。
+   逆に$f\colon \mathbb{Z} \to \mathbb{C}$が$f(1) = 1$、完全乗法性$f(mn) = f(m)f(n)$、周期$f(n + q) = f(n)$、および$\gcd(n, q) > 1 \implies f(n) = 0$を満たせば、$\widetilde{f}(n + q\mathbb{Z}) := f(n)$（$\gcd(n, q) = 1$）は良定義である。$\gcd(n, q) = 1$を満たす各$n \in \mathbb{Z}$に対し、ベズーの等式より$nm \equiv 1 \pmod q$を満たす整数$m \in \mathbb{Z}$をとれば、$f(n)f(m) = f(nm) = f(1) = 1 \ne 0$ゆえ終域を$\mathbb{C}^\times$にとれ、$\widetilde{f} \in \widehat{U_q}$を与える。したがって法$q$のディリクレ指標はちょうど$\varphi(q)$個存在し、共役指標$\overline{\chi}(n) := \overline{\chi(n)}$も法$q$のディリクレ指標となる。
 
 では<!--ref:dirichlet-characters#prop-37-1|命題 {n}.1-->[命題 37.1](#prop-37-1)<!--/ref-->から**第1・第2直交関係**と合同類フィルターを証明しよう。
 
@@ -343,12 +337,11 @@ $$
 
 実際に計算すると、法$q = 4$の$x = 1000$では$P_-(1000) = 87$、$P_+(1000) = 80$で$\Delta(1000) = +7$（除外素数$p = 2$を含め$\pi(1000) = 168$）と$4k + 3$型が先行している。しかし素数$x = 26861 \equiv 1 \pmod 4$で$P_-(26861) = 1472,\ P_+(26861) = 1473$となり、**初めて$\Delta(26861) = -1 < 0$へ逆転する**。次の合成数$x = 26862$でも$\Delta(26862) = -1$に保たれ、対をなすもう一つの素数$x = 26863 \equiv 3 \pmod 4$で$P_-(26863) = 1473,\ P_+(26863) = 1473$となって$\Delta(26863) = 0$に戻る。
 
-一方、法$q = 3$では$2 \le x \le 100000$の範囲で$\Delta(x) < 0$となる$x$は現れない。ただし有限範囲の数値観察から無限先の符号まで結論することはできない。
+一方、法$q = 3$では$2 \le x \le 100000$の範囲で$\Delta(x) < 0$となる$x$は現れない。ただし有限範囲の数値観察から無限先の符号まで結論することはできない。下の対話型図解で全体像（全域視野）と右連続階段（手元視野）を切り替え、法$4$の初逆転$x = 26861$前後の局所推移や法$3$との対比を観察してみよう。
 
 <a id="fig-37-01"></a>
 ::: figure fig-37-01 対話型図解 37.1：法$4$・法$3$の素数レース
-1. 初期表示は法$q = 4$、上限整数$x = 1000$、**手元**視野（$x \pm 200$、端では幅$400$を維持）である。エラトステネスの篩による真の整数値$P_-(x) = \pi(x; q, q - 1)$、$P_+(x) = \pi(x; q, 1)$、符号付き差$\Delta(x) = -\sum_{p \le x}\chi(p)$と照合$\pi(x) = P_-(x) + P_+(x) + \mathbf{1}_{p_0 \le x}$（例外素数$p_0 \mid q$は$p_0 \le x$のときのみ加算）を読み取れる。
-2. **手元**視野では正確な右連続階段を描画し、**全域**視野（$2 \le x \le 100000$）では$400$区間の「先頭・最小・最大・末尾」を時系列順に結ぶ描画圧縮で全体像を示す（数値カードと近傍素数表は常に真の整数値を表示）。$q \in \{4, 3\}$切替、スライダー・`−1`/`+1`・直接入力・前後素数ボタン・$q = 3$でも法を$4$に変え視野を維持して$x = 26861$へ飛ぶ「$q=4$ 最初の $\Delta<0$」ボタン・近傍素数表（前後$9$件）の素数ボタンで$x = 26861, 26862, 26863$の推移を確認できる（有限範囲の観察は無限先の挙動の証明を代替しない）。
+法$q \in \{4, 3\}$に対する素数計数階段$P_-(x) = \pi(x; q, q - 1)$、$P_+(x) = \pi(x; q, 1)$と符号付き差$\Delta(x) = -\sum_{p \le x}\chi(p)$を$2 \le x \le 100000$で比較する。全域視野で偏りの全体像を見たあと、初逆転点$x = 26861$付近を手元視野と近傍素数表（前後合わせて$9$件）で追うと、素数ごとの$-\chi(p)$の増分が階段をどう押し引きするかが読み取れる（有限範囲の観察であり、無限先の挙動の証明を代替しない）。
 :::
 
 ---
@@ -364,7 +357,7 @@ $$
 環準同型$\varphi\colon R \to S$の核（$0_S$の逆像）と像に対する同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$。
 
 ### 群指標とディリクレ指標の定義 | <!--ref:dirichlet-characters#def-37-1|§{n}.1 定義 {n}.1-->[§37.1 定義 37.1](#def-37-1)<!--/ref-->・<!--ref:dirichlet-characters#def-37-2|§{n}.2 定義 {n}.2-->[§37.2 定義 37.2](#def-37-2)<!--/ref-->
-有限アーベル群$G$の群指標$\widehat{G}$と、$U_q$の指標の$0$拡張としてのディリクレ指標$\chi \bmod q$。
+有限アーベル群$G$の群指標全体$\widehat{G}$と、$U_q$の指標の$0$拡張としてのディリクレ指標$\chi \bmod q$。
 :::
 
 法$q = 12$のディリクレ指標を調べると、単元上の値を決める法の最小性と整数全体上の最小正周期との違いが見えてくる。法$3$の非主指標$\chi_3$（$n \equiv 1, 2, 0 \pmod 3$で$1, -1, 0$）から、
@@ -493,41 +486,32 @@ $\chi(n) = \chi_{0, q}(n)\chi^*(n)$では、$p \mid q$かつ$p \nmid f$なる素
 
 **(2)** $h_0 := \operatorname{lcm}\bigl(f, \operatorname{rad}(q)\bigr)$は$q$の全素因子と$f$の倍数ゆえ、任意の$n \in \mathbb{Z}$で$\gcd(n + h_0, q) = 1 \iff \gcd(n, q) = 1$および$\chi^*(n + h_0) = \chi^*(n)$を満たす。よって$\chi(n + h_0) = \chi(n)$が成り立ち、$h_0$は$\chi$の正周期である。
 
-最小正周期を$h \in \mathbb{N}$とおくと、周期の整数倍比較より任意の正周期$T$で$h \mid T$、とくに$h \mid q$かつ$h \mid h_0$である。もし$p \mid q$かつ$p \nmid h$なる素数$p$があれば、$\gcd(h, p) = 1$より$kh + py = -1$なる$k, y \in \mathbb{Z}$がとれ、$p \mid \gcd(1 + kh, q)$から$0 = \chi(1 + kh) = \chi(1) = 1$となり矛盾する。ゆえに$\operatorname{rad}(q) \mid h$である。
+正周期（たとえば$q$や$h_0$）が存在するため、自然数の整列性より最小の正周期$h \in \mathbb{N}$が定まる。任意の正周期$T \in \mathbb{N}$を$h$で割って$T = mh + r\ (m \in \mathbb{Z}_{\ge 0},\ 0 \le r < h)$とおくと、すべての$n \in \mathbb{Z}$に対して$\chi(n + r) = \chi(n + T - mh) = \chi(n + T) = \chi(n)$が成り立つから、余り$r$も$\chi$の周期となる。$0 \le r < h$と$h$の最小性より余りは$r = 0$としかなり得ず、したがって任意の正周期$T$で$h \mid T$、とくに$h \mid q$かつ$h \mid h_0$である。もし$p \mid q$かつ$p \nmid h$なる素数$p$があれば、$\gcd(h, p) = 1$より$kh + py = -1$なる$k, y \in \mathbb{Z}$がとれ、$p \mid \gcd(1 + kh, q)$から$0 = \chi(1 + kh) = \chi(1) = 1$となり矛盾する。ゆえに$\operatorname{rad}(q) \mid h$である。
 
 $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は一致し、$\gcd(n, q) = 1 \iff \gcd(n, h) = 1$となる。任意の$n + q\mathbb{Z} \in \ker(\pi_{q, h})$は$n = 1 + mh$と書け、$\widetilde{\chi}(n + q\mathbb{Z}) = \chi(1 + mh) = \chi(1) = 1$より$\ker(\pi_{q, h}) \subseteq \ker(\widetilde{\chi})$、よって(1)から$f \mid h$が従う。以上より$h_0 = \operatorname{lcm}(f, \operatorname{rad}(q)) \mid h$かつ$h \mid h_0$ゆえ$h = h_0$が確定する。$\blacksquare$
 
-冒頭の$q = 12$では$\operatorname{rad}(12) = 6$であり、$\chi_3$からの誘導（$f = 3$）では最小正周期$h = \operatorname{lcm}(3, 6) = 6$、法$4$の誘導（$f = 4$）や原始指標（$f = 12$）では$h = \operatorname{lcm}(f, 6) = 12$となって観察と一致する。
+冒頭の$q = 12$では$\operatorname{rad}(12) = 6$であり、主指標$\chi_{0, 12}$（$f = 1$）および法$3$の非主指標$\chi_3$からの誘導（$f = 3$）では最小正周期が$h = \operatorname{lcm}(f, 6) = 6$となる一方、法$4$の非主指標$\chi_4$からの誘導（$f = 4$）や原始指標（$f = 12$）では$h = \operatorname{lcm}(f, 6) = 12$となって観察と一致する。さらに$\chi_4$を法$q = 24$へ誘導すると$\operatorname{rad}(24) = 6$ゆえ、導手$f = 4$・最小正周期$h = \operatorname{lcm}(4, 6) = 12$・見かけの法$q = 24$の$3$つがすべて異なる値として分離される（<!--ex:dirichlet-characters#exr-37-4|問題 {n}.4-->[問題 37.4](../exercises/ex37.md#exr-37-4)<!--/ex-->）。
+
+この「導手$f$」と「整数列としての周期」の役割分担が、そのまま次章（<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->）の解析を支える。単元群上の本質的な法である導手$f$と原始指標$\chi^* \bmod f$への分解$\chi(n) = \chi_{0, q}(n)\chi^*(n)$（<!--ref:dirichlet-characters#thm-37-2|定理 {n}.2-->[定理 37.2](#thm-37-2)<!--/ref--> (1)）は、次章でディリクレ$L$関数のオイラー積を組んだとき、非原始指標の解析を原始指標と$p \mid q,\ p \nmid f$の有限個の局所因子へ帰着させる基盤となる（<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->の関数等式や<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->のGRHでも原始指標が基準となる）。他方、$\mathbb{Z}$上の周期性と<!--ref:dirichlet-characters#thm-37-1|定理 {n}.1-->[定理 37.1](#thm-37-1)<!--/ref--> (2)の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（$\chi \ne \chi_0$）は、非主指標の累積和を一様に有界に抑えてディリクレ$L$関数を半平面$\operatorname{Re}(s) > 0$へ正則延長する原動力となる。
 
 ---
 
 <a id="sec-37-4"></a>
 ## §37.4 演習問題
 
-本章の内容を具体例と証明によって定着させるため、以下の演習問題を用意した。ヒントと完全な解答は<!--ex:dirichlet-characters|演習問題ページ-->[演習問題ページ](../exercises/ex37.md)<!--/ex-->を参照せよ。
-
-1. **問題 37.1（計算・証明｜★★☆）**
-   法$5$（巡回群$U_5$）のディリクレ指標表と合同類検出、および法$8$（非巡回群$U_8$）の段階的延長による指標の決定（<!--ex:dirichlet-characters#exr-37-1|問題 {n}.1-->[問題 37.1](../exercises/ex37.md#exr-37-1)<!--/ex-->）。
-2. **問題 37.2（計算・証明｜★★☆）**
-   法$12$の全指標の導手$f$と最小正周期$\operatorname{lcm}(f, 6)$の決定、ならびに誘導指標の$L$関数に現れる有限因子と$s = 1$での値（<!--ex:dirichlet-characters#exr-37-2|問題 {n}.2-->[問題 37.2](../exercises/ex37.md#exr-37-2)<!--/ex-->）。
-3. **問題 37.3（証明｜★★★）**
-   奇素数法$p$の二次指標とオイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref-->の素体版）、およびディリクレ畳み込み$\mathbf{1} * \chi_p$の非負性と平方数での下界（<!--ex:dirichlet-characters#exr-37-3|問題 {n}.3-->[問題 37.3](../exercises/ex37.md#exr-37-3)<!--/ex-->）。
-
 ---
 
 <a id="col-37-01"></a>
-::: info 章末余白コラム：ディリクレの1837年論文
-#### 1. 1837年7月27日のベルリン・アカデミー発表と原著§10
+::: info 章末余白コラム：ディリクレの1837年論文§10と指標の直交性
+#### 1. 1837年論文と原著§10における$1$の冪根の直交和
 
-**ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は、互いに素な初項と公差を持つ算術級数に無限に多くの素数が存在することを証明した歴史的論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）を、**1837年7月27日**にベルリンの王立プロイセン科学アカデミーで発表した。
+**ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は、互いに素な初項と公差を持つ算術級数に無限に多くの素数が存在することを証明した論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、書誌背景は[`[DirHist]`](../references/bibliography.md#bib-dirhist)も参照）を、**1837年7月27日**にベルリンの王立プロイセン科学アカデミーで発表した。
 
-本書では現代の学部生が見通しやすいよう、有限アーベル群の群準同型（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）や複素半平面$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-and-prime-sums.md#sec-38-2)<!--/ref-->）の枠組みで整理したが、1837年の原論文に現代の抽象的な群準同型や複素変数の関数論が現れるわけではない。また、指標直交性を有限群上のフーリエ解析になぞらえる見方は本書の解説上の整理であり、ディリクレ自身の着想の動機を推測・断定するものではない。
+原著（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、Ralf Stephan による英訳 `arXiv:0808.1408v2`）では実変数$s > 1$の級数の上で議論が進められ、素数冪の法ごとに原始根の指数を介して$1$の冪根を割り当てる具体的な構成がとられている。とくに原著**§10**では、$1$の冪根の冪和が自明な場合を除いて$0$に消える直交性（本章<!--ref:dirichlet-characters#thm-37-1|§{n}.2 定理 {n}.1-->[§37.2 定理 37.1](#thm-37-1)<!--/ref--> (2)の合同類検出公式に対応する計算）を用いることで、乗法的な級数の一次結合から目的の合同類だけを取り出している。
 
-実際の原著（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、Ralf Stephan による英訳 `arXiv:0808.1408v2`）では実変数$s > 1$の級数の上で議論が進められ、とくに原著**§10**において、$1$の冪根の冪和が自明な場合を除き$0$になる直交性を用いて目的の合同類を取り出している。
+#### 2. 現代的な抽象化との違い
 
-#### 2. 原著§11と1838〜1839年の二部作
+本章では現代の学部生が見通しやすいよう、有限アーベル群の群準同型と部分群からの指標延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）、$\mathbb{Z}$全体への$0$拡張としてのディリクレ指標と第1・第2直交関係（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）、および還元写像の核による導手$f$と最小正周期$\operatorname{lcm}(f, \operatorname{rad}(q))$の特徴づけ（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）という現代代数学の枠組みで整理した。
 
-最大の難関は、一般の法$q$における実非主指標に対する$L(1) \ne 0$の検証であった。これについてディリクレ本人は、原著**§11**（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）で発表時の複雑な証明を公刊文では省き、二次形式の類数との関係を説明して別の研究に委ねた旨を記している。
-
-続く**1838〜1839年**に刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』と類数公式の展開は[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2 に整理されている。なお、次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で実非主指標の$L(1, \chi) \ne 0$を証明する際に用いる議論は、非負係数ディリクレ級数が収束軸上の実点に特異点をもつことを述べた1905年のランダウの論文（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)、<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)）の応用であり、1837年のディリクレ原論文の証明法とは異なる。
+もっとも、1837年の原論文に現代の抽象的な有限アーベル群や双対群$\widehat{G}$、あるいは導手・原始指標といった一般概念の公理的定式化が現れるわけではない（次章<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->で扱う複素変数$s$の半平面への正則接続も後世の関数論的整理である）。また、指標の直交関係を有限アーベル群上のフーリエ解析になぞらえる視点も現代から振り返った解説上の整理であり、ディリクレ自身の着想の動機や意図を推測・断定するものではない。算術級数定理の最大の関所となる$s \to 1+$での非消滅の歴史的経緯は、その証明を行う<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の余白コラムで改めて辿る。
 :::
