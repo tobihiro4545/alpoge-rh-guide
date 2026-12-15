@@ -247,6 +247,7 @@ function invalidateBookModules(server: ViteDevServer, file?: string): ModuleNode
 
 function publishedBookContentPlugin(): Plugin {
   let cachedCatalog: PublishedCatalog | null = null;
+  let isBuild = false;
 
   const getPublishedCatalog = (): PublishedCatalog => {
     if (!cachedCatalog) {
@@ -257,6 +258,9 @@ function publishedBookContentPlugin(): Plugin {
 
   return {
     name: 'published-book-content',
+    configResolved(config) {
+      isBuild = config.command === 'build';
+    },
     buildStart() {
       cachedCatalog = null;
     },
@@ -275,8 +279,11 @@ function publishedBookContentPlugin(): Plugin {
         this.addWatchFile(CHAPTERS_JSON_PATH);
 
         const catalog = getPublishedCatalog();
-        for (const dir of catalog.watchDirs) {
-          this.addWatchFile(dir);
+        // Vite 6 の開発サーバーではディレクトリの addWatchFile が import 解析対象になり失敗するため、build 監視時のみ登録する
+        if (isBuild) {
+          for (const dir of catalog.watchDirs) {
+            this.addWatchFile(dir);
+          }
         }
 
         const publishedSections: Record<string, SectionNavItem[]> = {};
@@ -321,8 +328,10 @@ function publishedBookContentPlugin(): Plugin {
         this.addWatchFile(CHAPTERS_JSON_PATH);
 
         const catalog = getPublishedCatalog();
-        for (const dir of catalog.watchDirs) {
-          this.addWatchFile(dir);
+        if (isBuild) {
+          for (const dir of catalog.watchDirs) {
+            this.addWatchFile(dir);
+          }
         }
 
         const target = catalog.byId.get(pageId);
