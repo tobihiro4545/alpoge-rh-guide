@@ -1,6 +1,6 @@
 # 第<!--chnum:doubling-rallis-->55<!--/chnum-->章 エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ
 
-個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのだろうか。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->と<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->では標的空間$\mathcal{H}_0$の次元評価、無捻りリフトの余体積上界、および許容捻り指標$\xi$に対する同時整化指数の上界を得た。これらを<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的下界へ結び付けるには、無捻りの連鎖リフトと$\xi$で捻った連鎖リフトのグラム行列式$Z(1), Z(\xi)$の比を評価する必要がある。
+個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのだろうか。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->と<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->では標的空間$\mathcal{H}_0$の次元評価、無捻りリフトの余体積上界、および許容捻り指標$\xi$に対する同時整化指数の上界を得た。これらを<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で算術的下界へ結び付けるには、無捻りの連鎖リフトと$\xi$で捻った連鎖リフトのグラム行列式$Z(1), Z(\xi)$の比を評価する必要がある。
 
 レベルと無限素点型を固定した保型形式空間は有限次元であるが、アデール群の非可換性のために個々の内積成分を直接書き下すことは難しい。この壁を迂回する道が、エルミート空間$V$に符号を反転させた$-V$を直和する**二重化法**（doubling method）である。$2$つのテータ核の積を二重化空間$V \oplus (-V)$上の単一のテータ核へ束ねて二変数の保型積分を相対位置の積分に畳み込み、比較リフトおよび比較作用素と組み合わせると、行列式の比$Z(1)/Z(\xi)$が（ノルム積$q$の冪や比較作用素の圧縮行列式比も伴う形で）部分ヘッケ$L$値の比を含む積公式へと分解される。
 
@@ -714,7 +714,7 @@ $$
 >    \tag{55.4}
 >    $$
 
-定理 55.5の正値性(1)により、各許容捻り$\xi$に対する鎖の制限写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{A}(Y_m)$が単射となり、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->で選んだ$\mathcal{H}_0$内の$n$本の線形独立列の像$\Theta_\xi y_1, \dots, \Theta_\xi y_n$も各$\xi$ごとに線形独立であることがここで初めて保証される（$n < d_T$の不足分$d_T - n$本の補充は<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で行う）。また途中の空間が同次元とは限らない鎖のグラム行列式比には単純な行列式積法則が使えないため、内積空間での展開を二重化法で組み直すことで初めて式`(55.4)`の因数分解が現れる。
+定理 55.5の正値性(1)により、各許容捻り$\xi$に対する鎖の制限写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{A}(Y_m)$が単射となり、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->で選んだ$\mathcal{H}_0$内の$n$本の線形独立列の像$\Theta_\xi y_1, \dots, \Theta_\xi y_n$も各$\xi$ごとに線形独立であることがここで初めて保証される（$n < d_T$の不足分$d_T - n$本の補充は<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で行う）。また途中の空間が同次元とは限らない鎖のグラム行列式比には単純な行列式積法則が使えないため、内積空間での展開を二重化法で組み直すことで初めて式`(55.4)`の因数分解が現れる。
 
 ---
 
@@ -839,7 +839,7 @@ $$
 | $+$ | $m$ | $+1$ | $\upsilon^{-z_+}\chi_M^{+j}$ |
 | $*$ | $(7m + k)/2$ | $+1$ | $\mu_j^0\,\upsilon^{j + (t - 11m - 1)/2}$ |
 
-<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式へ代入するのは無捻りを分子に置いた比$Z(1)/Z(\xi)$である。式`(55.4)`の逆数をとり、各$1 \le j \le m$について式`(55.5)`を$\eta = \xi^j$と$\eta = 1$（$\rho_j(1) = 1$ゆえ$Z_j(1)D_j(1) = \det U^\circ$）へ適用して$Z_j(1)/Z_j(\xi^j)$を求めると、正定値基準作用素の行列式$\det U^\circ > 0$が約分されて
+<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式へ代入するのは無捻りを分子に置いた比$Z(1)/Z(\xi)$である。式`(55.4)`の逆数をとり、各$1 \le j \le m$について式`(55.5)`を$\eta = \xi^j$と$\eta = 1$（$\rho_j(1) = 1$ゆえ$Z_j(1)D_j(1) = \det U^\circ$）へ適用して$Z_j(1)/Z_j(\xi^j)$を求めると、正定値基準作用素の行列式$\det U^\circ > 0$が約分されて
 
 $$
 \frac{Z_j(1)}{Z_j(\xi^j)} = \frac{1}{\rho_j(\xi^j)^{d_T}}\cdot\frac{D_j(\xi^j)}{D_j(1)}
@@ -856,7 +856,7 @@ $$
 
 が得られる。無捻り$Z(1)$を分子に反転させたため、右辺では$D_{ij}(\xi)$と$\rho_j(\xi^j)$が逆数で入り、圧縮行列式比は$D_j(\xi^j)/D_j(1)$の向きで残る。
 
-以上で章冒頭の問い「個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのか」への答えが揃った。二重化空間$V \oplus (-V)$の幾何学と`IsClean`によるラリス内積公式（定理 55.2）が$2$つの保型商上の内積を相対位置積分に畳み込み、安定範囲$z \ge 2$では$1$次元補助リフトの真空和のオイラー積商（定理 55.4）、絶対収束域外の境界点$z = 1$では実軸上の右極限$\lim_{\sigma \to 1+}$による部分ヘッケ$L$値比と周期評価を合わせて、比較リフトと比較作用素の積公式（定理 55.5・定理 55.6）が比$Z(1)/Z(\xi)$を式`(55.6)`の$q$冪・部分ヘッケ$L$値比・圧縮行列式比へ分解する。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では不足列の補充・同時整化指数・不活性素数での可除性をこの式`(55.6)`と結合し、数体の積公式からグラム行列式の算術的下界（定理C）を導く。
+以上で章冒頭の問い「個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのか」への答えが揃った。二重化空間$V \oplus (-V)$の幾何学と`IsClean`によるラリス内積公式（定理 55.2）が$2$つの保型商上の内積を相対位置積分に畳み込み、安定範囲$z \ge 2$では$1$次元補助リフトの真空和のオイラー積商（定理 55.4）、絶対収束域外の境界点$z = 1$では実軸上の右極限$\lim_{\sigma \to 1+}$による部分ヘッケ$L$値比と周期評価を合わせて、比較リフトと比較作用素の積公式（定理 55.5・定理 55.6）が比$Z(1)/Z(\xi)$を式`(55.6)`の$q$冪・部分ヘッケ$L$値比・圧縮行列式比へ分解する。<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->では不足列の補充・同時整化指数・不活性素数での可除性をこの式`(55.6)`と結合し、数体の積公式からグラム行列式の算術的下界（定理C）を導く。
 
 ---
 
@@ -871,5 +871,5 @@ $$
 
 1984年の論文 *Injectivity properties of liftings associated to Weil representations*（[`[Ral84]`](../references/bibliography.md#bib-ral84)）において、ラリスはシンプレクティック群$\mathrm{Sp}$と直交群$\mathrm{O}$の双対対に対し、テータリフトの像の内積を元の空間上の積分に結び付ける視点から持ち上げの非消滅条件や単射性を体系的に調べた。続いて1987年には、ピアテツキ＝シャピロとの共著論考 *L-functions for the classical groups*（[`[PSR87]`](../references/bibliography.md#bib-psr87)、LNM 1254 所収 pp. 1–52）およびラリス単著の講義録 *L-Functions and the Oscillator Representation*（[`[Ral87]`](../references/bibliography.md#bib-ral87)、LNM 1245）という異なる$2$著作において、二重化空間$V \oplus (-V)$の退化アイゼンシュタイン級数とゼータ積分を開展して内積を保型$L$関数の特殊値に結び付ける枠組みが展開された（なお、ユニタリ群上の条件`IsClean`や`IsSharp`といった2026年の証明特有の定式化は、これら1984年・1987年の著作に直接含まれるものではなく現代の再構成に属する）。
 
-それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式を連鎖テータリフトの定量評価へと接続した。古典理論でも$1$つの方向で像が非零に残ることと空間全体での単射性は一般には別問題であるが、2026年の証明ではさらに進んで、$\mathcal{H}_0$の$d_T$本の正規直交基底の像が張る体積の二乗——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻り$\xi$を掛けたときとでどう比をとるかを測った。行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせて得た式`(55.6)`は、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の$n$本（$n \le d_T$）に不足分$d_T - n$本を補った基底の上で積公式と高さ評価に結び付き、無捻りグラム行列式の算術的下界（定理C）を生む。
+それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式を連鎖テータリフトの定量評価へと接続した。古典理論でも$1$つの方向で像が非零に残ることと空間全体での単射性は一般には別問題であるが、2026年の証明ではさらに進んで、$\mathcal{H}_0$の$d_T$本の正規直交基底の像が張る体積の二乗——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻り$\xi$を掛けたときとでどう比をとるかを測った。行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせて得た式`(55.6)`は、<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の$n$本（$n \le d_T$）に不足分$d_T - n$本を補った基底の上で積公式と高さ評価に結び付き、無捻りグラム行列式の算術的下界（定理C）を生む。
 :::

@@ -2,9 +2,9 @@
 
 複素数体$\mathbb{C}^2$に標準エルミート内積と標準格子$\mathbb{Z}^2$を入れ、写像$\Theta_1 = I_2$と捻り写像$\Theta_\xi = \operatorname{diag}(1, 1/3)$を比べる。空間全体の行列式は$Z(1) = 1$から$Z(\xi) = \frac{1}{9}$へ縮み、比は$Z(1)/Z(\xi) = 9$となる。ところがベクトル$y_1 = (1/2, 0)^{\mathsf{T}}$の像の長さの二乗だけを計ると、$\Theta_1 y_1$でも$\Theta_\xi y_1$でも$\frac{1}{4}$のままで比は$1$にとどまり、第$2$座標の縮小率$\frac{1}{9}$が計算から消えてしまう。
 
-<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で解析的に上から押さえたのは、$d_T$次元空間$\mathcal{H}_0$の中で一次独立に選んだ$n$本の像のグラム行列式である。一方、<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式がヘッケ$L$値の比と結びつけるのは、空間全体の$d_T$次行列式$Z(\xi)$の比にほかならない。欠けた次元$n' = d_T - n$があるとき、部分系の上界と空間全体の行列式比をどうやって橋渡しできるだろうか。
+<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で解析的に上から押さえたのは、$d_T$次元空間$\mathcal{H}_0$の中で一次独立に選んだ$n$本の像のグラム行列式である。一方、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式がヘッケ$L$値の比と結びつけるのは、空間全体の$d_T$次行列式$Z(\xi)$の比にほかならない。欠けた次元$n' = d_T - n$があるとき、部分系の上界と空間全体の行列式比をどうやって橋渡しできるだろうか。
 
-第$2$の問いは算術の向きにある。<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->や<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で得た高い可除性とは、$\ell$進絶対値$\lvert\cdot\rvert_\ell$が小さいという上界である。これに対して求める定理Cは、余体積上界と同時整化指数を合わせた$c + 2\delta$に対する**下界**である。しかも$(1 - \sqrt{2})^{10}$が実数の通常絶対値では$0$に近づくように、$1$つの絶対値だけでは下界は導けない。素数側の上界たちとすべての共役場所の上界を数体の積公式でどう噛み合わせれば、算術的下界が立ち上がるのだろうか。
+第$2$の問いは算術の向きにある。<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->や<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で得た高い可除性とは、$\ell$進絶対値$\lvert\cdot\rvert_\ell$が小さいという上界である。これに対して求める定理Cは、余体積上界と同時整化指数を合わせた$c + 2\delta$に対する**下界**である。しかも$(1 - \sqrt{2})^{10}$が実数の通常絶対値では$0$に近づくように、$1$つの絶対値だけでは下界は導けない。素数側の上界たちとすべての共役場所の上界を数体の積公式でどう噛み合わせれば、算術的下界が立ち上がるのだろうか。
 
 ---
 
@@ -12,13 +12,13 @@
 ## §56.1 補充列と同じ基底で取る比
 
 ::: prereq
-### 標的空間と捻りテータリフトの制限 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->
+### 標的空間と捻りテータリフトの制限 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->
 有限次元の複素内積空間$\mathcal{H}_0$（$d_T = \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）と、各許容捻り$\xi$に対する線形写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{H}_\xi'$。
 
-### グラム行列と複素外積ノルム | <!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-1|定理 {n}.1-->[定理 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### グラム行列と複素外積ノルム | <!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-1|定理 {n}.1-->[定理 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-1)<!--/ref-->
 複素内積空間におけるベクトルの組のグラム行列式と、アダマールおよび外積版コーシー＝シュワルツの不等式。
 
-### 鎖の行列式の正値性と比の公式 | <!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](../outline.md#ch-doubling-rallis)<!--/ref-->
+### 鎖の行列式の正値性と比の公式 | <!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref-->
 すべての許容捻り$\xi$における行列式$Z(\xi) = \det(\Theta_\xi^*\Theta_\xi) > 0$の正値性と、鎖に沿った比の分解公式。
 :::
 
@@ -71,11 +71,11 @@ $$
 
 現実の証明の舞台へ戻ろう。以下ではサーナウらによる短縮版の読みやすい版[`[Ser26]`](../references/bibliography.md#bib-ser26)が固定する補助データ$D$（同資料で`New.Data`と表される設定）のもとで議論する。
 
-<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->が定めた有限次元の複素内積空間$\mathcal{H}_0$（次元$d_T := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）と、各許容捻り$\xi$に対する線形写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{H}_\xi'$を考える。内積はいずれも第$1$変数共役線形・第$2$変数線形とする。
+<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->が定めた有限次元の複素内積空間$\mathcal{H}_0$（次元$d_T := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）と、各許容捻り$\xi$に対する線形写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{H}_\xi'$を考える。内積はいずれも第$1$変数共役線形・第$2$変数線形とする。
 
-ここで許容捻り$\xi$は同資料で`MFoldTwist`と呼ばれ、任意の$m$個の指標の組ではなく**ただ$1$つの指標の捻り**であって、固定した補助素点集合$Q$の各元$w \in Q$と各$1 \le j \le m$に対して局所指標の冪$\psi_w^j \ne 1$を満たすものである。各許容捻り$\xi$には<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->の同時整化で除外素数の積を担う正整数$q(\xi) \in \mathbb{N}$が定まっている。
+ここで許容捻り$\xi$は同資料で`MFoldTwist`と呼ばれ、任意の$m$個の指標の組ではなく**ただ$1$つの指標の捻り**であって、固定した補助素点集合$Q$の各元$w \in Q$と各$1 \le j \le m$に対して局所指標の冪$\psi_w^j \ne 1$を満たすものである。各許容捻り$\xi$には<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の同時整化で除外素数の積を担う正整数$q(\xi) \in \mathbb{N}$が定まっている。
 
-まず写像$\Theta_\xi$の単射性を確認しよう。<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](../outline.md#ch-doubling-rallis)<!--/ref-->によりすべての許容捻り$\xi$で$Z(\xi) := \det(\Theta_\xi^*\Theta_\xi) > 0$が成り立つから、線形作用素$\Theta_\xi^*\Theta_\xi \in \operatorname{End}_{\mathbb{C}}(\mathcal{H}_0)$は可逆である。もし$v \in \mathcal{H}_0$が$\Theta_\xi v = 0$を満たせば$(\Theta_\xi^*\Theta_\xi)v = \Theta_\xi^*(\Theta_\xi v) = 0$から$v = 0$が従うため、すべての許容捻り$\xi$に対して$\Theta_\xi$は単射である。
+まず写像$\Theta_\xi$の単射性を確認しよう。<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref-->によりすべての許容捻り$\xi$で$Z(\xi) := \det(\Theta_\xi^*\Theta_\xi) > 0$が成り立つから、線形作用素$\Theta_\xi^*\Theta_\xi \in \operatorname{End}_{\mathbb{C}}(\mathcal{H}_0)$は可逆である。もし$v \in \mathcal{H}_0$が$\Theta_\xi v = 0$を満たせば$(\Theta_\xi^*\Theta_\xi)v = \Theta_\xi^*(\Theta_\xi v) = 0$から$v = 0$が従うため、すべての許容捻り$\xi$に対して$\Theta_\xi$は単射である。
 
 いま$\mathcal{H}_0$の一次独立な$n$本のベクトルの組$y = (y_1, \dots, y_n)$（$0 \le n \le d_T$）が与えられたとする。有限次元ベクトル空間の基底延長の定理により、$n' := d_T - n \ge 0$本のベクトル$z = (z_1, \dots, z_{n'})$を補って$\mathcal{H}_0$の基底
 
@@ -85,7 +85,7 @@ $$
 
 を組むことができる（$n' = 0$、すなわち$n = d_T$のときは$z$を空の組とし$w = y$とみなす）。なお本節では任意の基底延長に対して成立する線形代数の等式を示し、実際に<!--ref:arithmetic-lower-bound#sec-56-5|§{n}.5-->[§56.5](#sec-56-5)<!--/ref-->で用いる整性とノルム上界を満たす補充列$z$の存在は[`[Ser26]`](../references/bibliography.md#bib-ser26)の生成定理から後ほど導く。
 
-単射性から像$w(\xi) := (\Theta_\xi w_1, \dots, \Theta_\xi w_{d_T})$も一次独立になり、<!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->のグラム行列$\operatorname{Gram}(\Theta_\xi w) := \bigl(\langle \Theta_\xi w_i, \Theta_\xi w_j \rangle_{\mathcal{H}_\xi'}\bigr)_{1 \le i, j \le d_T}$は正定値エルミート行列である。この行列式が$G(\xi) := \det\operatorname{Gram}(\Theta_\xi w) = \det\operatorname{Gram}(w)\,Z(\xi)$と因数分解されることを、正規直交基底の行列表示で証明しよう（<!--ex:doubling-rallis#exr-55-4|第{n}章 問題 {n}.4-->[第55章 問題 55.4](../outline.md#ch-doubling-rallis)<!--/ex-->の一般形にあたる）。
+単射性から像$w(\xi) := (\Theta_\xi w_1, \dots, \Theta_\xi w_{d_T})$も一次独立になり、<!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-1)<!--/ref-->のグラム行列$\operatorname{Gram}(\Theta_\xi w) := \bigl(\langle \Theta_\xi w_i, \Theta_\xi w_j \rangle_{\mathcal{H}_\xi'}\bigr)_{1 \le i, j \le d_T}$は正定値エルミート行列である。この行列式が$G(\xi) := \det\operatorname{Gram}(\Theta_\xi w) = \det\operatorname{Gram}(w)\,Z(\xi)$と因数分解されることを、正規直交基底の行列表示で証明しよう（<!--ex:doubling-rallis#exr-55-4|第{n}章 問題 {n}.4-->[第55章 問題 55.4](../exercises/ex55.md#exr-55-4)<!--/ex-->の一般形にあたる）。
 
 <a id="prop-56-1"></a>
 > **命題 56.1（基底上のグラム行列式の因数分解と捻り間の比）**
@@ -379,10 +379,10 @@ $$
 ## §56.3 二つの整化とひとつの定数
 
 ::: prereq
-### 混合グラム行列と余体積上界 | <!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:gram-upper-bound#lem-54-1|補題 {n}.1-->[補題 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 混合グラム行列と余体積上界 | <!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->・<!--ref:gram-upper-bound#lem-54-1|補題 {n}.1-->[補題 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#lem-54-1)<!--/ref-->
 体自己同型$\sigma$で$\Theta_1 y$を移した行列$G_\sigma(y)$の条件$\mathrm{CovolumeLe}(y, c)$と、混合グラム行列による$\lvert\sigma(\det G_{\mathrm{id}}(y))\rvert \le \exp(c)$の評価。
 
-### 同時整化指数の上界 | <!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 同時整化指数の上界 | <!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->
 すべての組$(\ell, \iota) \in \mathcal{I}$で許容捻りを同時に整化する行結合行列の行列式評価$\mathrm{IndexLe}(y, \delta)$。
 
 ### 基底補充によるグラム行列式の比 | <!--ref:arithmetic-lower-bound#prop-56-1|§{n}.1 命題 {n}.1-->[§56.1 命題 56.1](#prop-56-1)<!--/ref-->
@@ -392,7 +392,7 @@ $$
 $\mathrm{HeightLe}$の演算規則と、一様上界$\lvert\sigma(z)\rvert \le \exp(A)$をもつ定数族に対する$0 \le A + c$。
 :::
 
-材料はすべて揃った。本節では、<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](../outline.md#ch-gram-upper-bound)<!--/ref-->の$\mathrm{CovolumeLe}(y, c)$および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](../outline.md#ch-gram-upper-bound)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$と、補充列の条件から定数$G(1)$の無限素点側・有限素点側の双方を抑え、定数$c + 2\delta$に対する抽象下界不等式を自力で証明する。
+材料はすべて揃った。本節では、<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->の$\mathrm{CovolumeLe}(y, c)$および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$と、補充列の条件から定数$G(1)$の無限素点側・有限素点側の双方を抑え、定数$c + 2\delta$に対する抽象下界不等式を自力で証明する。
 
 ### 共役合成$\iota'$と同時整化の噛み合わせ
 
@@ -406,7 +406,7 @@ $$
 
 が作用する。複素共役と体同型$\iota$の合成であるため、$\iota'\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$もまた同じ素数$\ell$の上の体同型であり、$(\ell, \iota') \in \mathcal{I}$をなす。
 
-よって<!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](../outline.md#ch-gram-upper-bound)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$（すなわち各素数$\ell$に共通の非負実数$e_\ell \ge 0$が存在し、任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$となる性質）を用いると、同じ素数$\ell$の上にある$2$つの埋め込み$(\ell, \iota)$と$(\ell, \iota')$に対し、互いに異なる行結合行列をとる必要がある<!--mn:mn-56-3-->。
+よって<!--ref:gram-upper-bound#def-54-3|第{n}章 定義 {n}.3-->[第54章 定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\mathrm{IndexLe}(y, \delta)$（すなわち各素数$\ell$に共通の非負実数$e_\ell \ge 0$が存在し、任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} e_\ell \log \ell \le \delta$となる性質）を用いると、同じ素数$\ell$の上にある$2$つの埋め込み$(\ell, \iota)$と$(\ell, \iota')$に対し、互いに異なる行結合行列をとる必要がある<!--mn:mn-56-3-->。
 
 ::: margin mn-56-3 | 二つの埋め込みの行結合 | 互いに異なる行結合行列をとる必要がある
 任意の体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$は複素共役と可換とは限らないため、第$2$変数側を$\iota$で整にする行結合$u$と、第$1$変数側を$\iota'$で整にする行結合$u'$を同じ素数$\ell$の上でも別々に選ぶ必要があります。
@@ -521,7 +521,7 @@ $$
 
 となり、基底$w$について$\mathrm{CovolumeLe}(w, c + n' B_s)$が従う（一般のブロック版であるフィッシャーの不等式は<!--ex:arithmetic-lower-bound#exr-56-3|問題 {n}.3-->[問題 56.3](../exercises/ex56.md#exr-56-3)<!--/ex--> (1)で証明する）。
 
-ここで元の実数$G(1) = \det G_{\mathrm{id}}(w)$単体を上から押さえるだけでは前節で見たように定理 56.1 (2)に適用できない。しかし<!--ref:gram-upper-bound#lem-54-1|第{n}章 補題 {n}.1-->[第54章 補題 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->（$\mathrm{CovolumeLe}(w, c + n' B_s)$から混合グラム行列の外積版コーシー＝シュワルツ不等式によって全共役を評価する補題）を適用すると、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して一様に
+ここで元の実数$G(1) = \det G_{\mathrm{id}}(w)$単体を上から押さえるだけでは前節で見たように定理 56.1 (2)に適用できない。しかし<!--ref:gram-upper-bound#lem-54-1|第{n}章 補題 {n}.1-->[第54章 補題 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#lem-54-1)<!--/ref-->（$\mathrm{CovolumeLe}(w, c + n' B_s)$から混合グラム行列の外積版コーシー＝シュワルツ不等式によって全共役を評価する補題）を適用すると、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して一様に
 
 $$
 \lvert\sigma(G(1))\rvert \le \exp(c + n' B_s)
@@ -552,10 +552,10 @@ $$
 ### ヘッケ量指標とヘッケ$L$関数 | <!--ref:dedekind-hecke#def-44-2|第{n}章 定義 {n}.2-->[第44章 定義 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#def-44-2)<!--/ref-->・<!--ref:dedekind-hecke#def-44-3|定義 {n}.3-->[定義 44.3](./ch44-dedekind-zeta-and-hecke-l-functions.md#def-44-3)<!--/ref-->
 数体上のユニタリなヘッケ量指標、導手、およびヘッケ$L$関数の定義。
 
-### 主項$h_{\mathrm{main}}$と誤差尺度$\mathcal{E}_0, \mathcal{E}$ | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 主項$h_{\mathrm{main}}$と誤差尺度$\mathcal{E}_0, \mathcal{E}$ | <!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->
 尺度パラメータ$b, f, a, m, k$、余体積主項$h_{\mathrm{main}}$、ならびに誤差尺度$\mathcal{E}_0 = f a (\log b)^3$と$\mathcal{E} = \mathcal{E}_0 \log b$。
 
-### 鎖の行列式比と比較作用素の圧縮行列式 | <!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](../outline.md#ch-doubling-rallis)<!--/ref-->・<!--ref:doubling-rallis#thm-55-6|定理 {n}.6-->[定理 55.6](../outline.md#ch-doubling-rallis)<!--/ref-->
+### 鎖の行列式比と比較作用素の圧縮行列式 | <!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref-->・<!--ref:doubling-rallis#thm-55-6|定理 {n}.6-->[定理 55.6](./ch55-doubling-method-and-rallis-formula.md#thm-55-6)<!--/ref-->
 $Z(\xi)/Z(1)$の鎖分解公式と、各段の行列式$Z_j(\eta)$を比較作用素の圧縮行列式$D_j(\eta)$およびヘッケ$L$値比$\rho_j(\eta)$で表す等式。
 :::
 
@@ -601,7 +601,7 @@ $$
 - 各$\xi_\iota$は**分岐対**をなす。すなわちその残余指標が$\pi_M$を割る素点でのみ分岐し、かつそれらの素点すべてで非自明である。
 - 各$1 \le j \le m$について$\xi_\iota^{\pm j}$で捻ったヘッケ$L$値比の逆数が尺度$x_1$による高さ評価（`HasSmallRatios`）を満たし、さらに各段$j$の比較用射影の分母に対する対数評価が存在する。
 
-ここで用いる補助データ$D$の定数を整理する。<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->の記法を引き継ぎ、正整数パラメータ$m, k, r, t$および尺度量$f, a, b, x_1$に対して
+ここで用いる補助データ$D$の定数を整理する。<!--ref:gram-upper-bound#def-54-4|第{n}章 定義 {n}.4-->[第54章 定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->の記法を引き継ぎ、正整数パラメータ$m, k, r, t$および尺度量$f, a, b, x_1$に対して
 
 $$
 \begin{aligned}
@@ -617,7 +617,7 @@ $$
 
 このとき正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$に対する各評価を、[`[Ser26]`](../references/bibliography.md#bib-ser26)の深い値評価から引用する部分と、本書でそれらを橋渡しする部分に分けて記述しよう。
 
-まず`[Ser26]`において、各段$1 \le j \le m$の比較作用素の圧縮行列式$D_j(\eta) \ne 0$（<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](../outline.md#ch-doubling-rallis)<!--/ref-->）に対して`heightLe_liftDeterminant_ratio`の局所評価（同資料で`h_arch`, `h_padic`と記される主張）が成立する。すなわち、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で
+まず`[Ser26]`において、各段$1 \le j \le m$の比較作用素の圧縮行列式$D_j(\eta) \ne 0$（<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](./ch55-doubling-method-and-rallis-formula.md#thm-55-6)<!--/ref-->）に対して`heightLe_liftDeterminant_ratio`の局所評価（同資料で`h_arch`, `h_padic`と記される主張）が成立する。すなわち、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で
 
 $$
 \lvert\sigma(D_j(1))\rvert \le \exp(3 d_T A)
@@ -633,7 +633,7 @@ $$
 
 を満たす。
 
-第$3$に、<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](../outline.md#ch-doubling-rallis)<!--/ref-->の鎖の交差因子$D_{ij}(\xi_\iota)$（$1 \le i < j \le m$）について、各$\xi_\iota$が分岐対であることと`HasSmallRatios`から、交差因子積の逆数$\prod_{1 \le i < j \le m} D_{ij}(\xi_\iota)^{-1}$の族は高さ上界$m^2 t x_1$をもつ（さらに$D$の十分大きい尺度条件のもとで$m^2 t x_1 \le b$および$3A + rB + 10m x_1 + 6kB \le (k \log b)B$が成り立つ）。
+第$3$に、<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref-->の鎖の交差因子$D_{ij}(\xi_\iota)$（$1 \le i < j \le m$）について、各$\xi_\iota$が分岐対であることと`HasSmallRatios`から、交差因子積の逆数$\prod_{1 \le i < j \le m} D_{ij}(\xi_\iota)^{-1}$の族は高さ上界$m^2 t x_1$をもつ（さらに$D$の十分大きい尺度条件のもとで$m^2 t x_1 \le b$および$3A + rB + 10m x_1 + 6kB \le (k \log b)B$が成り立つ）。
 
 以上の文献評価を前提として、鎖の行列式逆比の高さ上界$B_v$を本書で導出しよう。
 
@@ -648,7 +648,7 @@ $$
 >
 > について$\mathrm{HeightLe}\bigl(B_v, (Z(1)/Z(\xi_\iota))_\iota\bigr)$を満たす。
 
-**証明.** まず各段$1 \le j \le m$と各$\iota = (\ell, \iota) \in \mathcal{I}$において、$\eta := \xi_\iota^j$および$\eta = 1$に<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](../outline.md#ch-doubling-rallis)<!--/ref-->を適用する。$\rho_j(1) = \Gamma_j(1)/\Gamma_j(1) = 1$より
+**証明.** まず各段$1 \le j \le m$と各$\iota = (\ell, \iota) \in \mathcal{I}$において、$\eta := \xi_\iota^j$および$\eta = 1$に<!--ref:doubling-rallis#thm-55-6|第{n}章 定理 {n}.6-->[第55章 定理 55.6](./ch55-doubling-method-and-rallis-formula.md#thm-55-6)<!--/ref-->を適用する。$\rho_j(1) = \Gamma_j(1)/\Gamma_j(1) = 1$より
 
 $$
 \begin{aligned}
@@ -691,7 +691,7 @@ $$
 
 が成り立つ（個別の証人の具体的な書き下しは<!--ex:arithmetic-lower-bound#exr-56-4|問題 {n}.4-->[問題 56.4](../exercises/ex56.md#exr-56-4)<!--/ex--> (2)で行う）。
 
-次に<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](../outline.md#ch-doubling-rallis)<!--/ref-->の比の公式の両辺の逆数をとると、すべての$\iota \in \mathcal{I}$に対して
+次に<!--ref:doubling-rallis#thm-55-5|第{n}章 定理 {n}.5-->[第55章 定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref-->の比の公式の両辺の逆数をとると、すべての$\iota \in \mathcal{I}$に対して
 
 $$
 \frac{Z(1)}{Z(\xi_\iota)}
@@ -720,7 +720,7 @@ $$
 ## §56.5 補助形式の張る空間と定理Cの結合
 
 ::: prereq
-### 独立列の個数下界と解析的上界 | <!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 独立列の個数下界と解析的上界 | <!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->
 定理A+Bが与える一次独立列の本数条件$(1 - 4/b^2)d_T \le n \le d_T$と、その像の余体積および指数の解析的上界。
 
 ### 同時整化と補充列からの抽象下界不等式 | <!--ref:arithmetic-lower-bound#thm-56-2|§{n}.3 定理 {n}.2-->[§56.3 定理 56.2](#thm-56-2)<!--/ref-->
@@ -809,7 +809,7 @@ $$
 第$2$に、素数側で得た高い可除性（$\ell$進絶対値の上界）と無限素点での共役一様上界が、数体の積公式を土台とする定理 56.1の結合不等式によって向きを反転し、$c + 2\delta$に対する算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$を生み出したのである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：解析的上界と算術的下界の合流
-<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->（定理A+B）は、$(1 - 4/b^2)d_T \le n \le d_T$を満たす独立列に対し$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$と$\delta = 10 d_T \log(1 + 2b^2)\mathcal{E}_0$による解析的上界を与えていました。次章（<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->）では、この上界のペア$(c, \delta)$を本章の定理 56.4（定理C）の下界式(56.8)へそのまま代入します。すると$n \le d_T$と主項$d_T h_{\mathrm{main}}$の相殺が起きて、合計残差$R$に対する主要不等式$(\star)$が導かれ、そこからディリクレ$L$関数のGRHおよびリーマン予想への帰着が完結します。
+<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A+B）は、$(1 - 4/b^2)d_T \le n \le d_T$を満たす独立列に対し$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$と$\delta = 10 d_T \log(1 + 2b^2)\mathcal{E}_0$による解析的上界を与えていました。次章（<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->）では、この上界のペア$(c, \delta)$を本章の定理 56.4（定理C）の下界式(56.8)へそのまま代入します。すると$n \le d_T$と主項$d_T h_{\mathrm{main}}$の相殺が起きて、合計残差$R$に対する主要不等式$(\star)$が導かれ、そこからディリクレ$L$関数のGRHおよびリーマン予想への帰着が完結します。
 :::
 
 ---

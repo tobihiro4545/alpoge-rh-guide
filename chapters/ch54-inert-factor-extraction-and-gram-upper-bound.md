@@ -303,7 +303,7 @@ $$
 複素グラム行列式と混合グラム行列式の外積版コーシー＝シュワルツの不等式(54.2)。
 :::
 
-なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->の固定内積だけでなく、連続とは限らない複素数体の全自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$を持ち出すのだろうか。それは<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式からグラム行列式の下界を引き出す際、全無限素点（ガロア共役）での絶対値上界と全有限素点での分母制御を同時に要するためである。
+なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->の固定内積だけでなく、連続とは限らない複素数体の全自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$を持ち出すのだろうか。それは<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式からグラム行列式の下界を引き出す際、全無限素点（ガロア共役）での絶対値上界と全有限素点での分母制御を同時に要するためである。
 
 サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`New.Data.targetLattice`, `New.TwistedLattice.normSqAt`, `New.TwistedLattice.CovolumeLe`）は各数体の追跡を省くため、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で座標を捻ったグラム行列式を一斉に抑える。<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下の鎖$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$へ制限した写像
 
@@ -468,7 +468,7 @@ $$
 Y_\xi := \begin{pmatrix} 1/2 & 0 \\ 1/2 & 1/2 \end{pmatrix}
 $$
 
-（$\det Y_\xi = \frac{1}{4}$）に対し$u Y_\xi \in M_2(\mathcal{O}_\iota)$から$1 \ge 4\lvert\iota(\det u)\rvert_2$すなわち$e_2 \ge 2$が強制され、$u = 2I_2$で最小指数$e_2 = 2$になる。この「共通の$u$で同時に整化する」条件が、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で基底補充列の行列式比をヘッケ$L$値の比へ結びつける算術的な要になる。
+（$\det Y_\xi = \frac{1}{4}$）に対し$u Y_\xi \in M_2(\mathcal{O}_\iota)$から$1 \ge 4\lvert\iota(\det u)\rvert_2$すなわち$e_2 \ge 2$が強制され、$u = 2I_2$で最小指数$e_2 = 2$になる。この「共通の$u$で同時に整化する」条件が、<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で基底補充列の行列式比をヘッケ$L$値の比へ結びつける算術的な要になる。
 
 ---
 
@@ -818,14 +818,14 @@ $$
 
 となるため、$\operatorname{IndexLe}(y, \delta)$が成り立つ。$\blacksquare$
 
-ここで定理 54.4 (2)の$c = n(h_{\mathrm{main}} - m R + \mathcal{E})$において、$n \le d_{\mathrm{T}}$だからといって係数$n$を$d_{\mathrm{T}}$へ置き換えてはならない。この上界を導く段階では括弧内の符号を仮定しない<!--mn:mn-54-4-->ためである。係数$n$を保って<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の算術的下界と突き合わせ、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で左辺へ$n m R$を移した後に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$を捨てる段階で初めて$n \le d_{\mathrm{T}}$が生きる。
+ここで定理 54.4 (2)の$c = n(h_{\mathrm{main}} - m R + \mathcal{E})$において、$n \le d_{\mathrm{T}}$だからといって係数$n$を$d_{\mathrm{T}}$へ置き換えてはならない。この上界を導く段階では括弧内の符号を仮定しない<!--mn:mn-54-4-->ためである。係数$n$を保って<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->の算術的下界と突き合わせ、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で左辺へ$n m R$を移した後に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$を捨てる段階で初めて$n \le d_{\mathrm{T}}$が生きる。
 
 ::: margin mn-54-4 | 次元係数を保ったまま後続章へ渡す理由 | この上界を導く段階では括弧内の符号を仮定しない
 もし$h_{\mathrm{main}} - m R + \mathcal{E} < 0$であれば、$n$をそれより大きい$d_{\mathrm{T}}$に替えると右辺は小さくなり、上界の不等式が逆向きに壊れます。後の定理Cとの結合で左辺へ$n m R$を移し、右辺に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$をまとめた上で、$h_{\mathrm{main}} + \mathcal{E} \ge 0$と$n \le d_{\mathrm{T}}$によりこの項を$0$以下として捨てます。
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ非自明な捻りの$L$値が次章で必要になるのか
-定理 54.4で得た$n$本の線形独立列$y$と自明な捻り$\Theta_1 y$だけでは、$\det G_{\mathrm{id}}(y)$の下界までは保証されません。$\operatorname{IndexLe}(y, \delta)$で制御した行列$u$は、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての非自明な$m$重許容捻り$\xi$の像$\Theta_\xi y$をも同時に整化**します。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では$n < d_{\mathrm{T}}$なら補充して$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->の二重化法とラリス内積公式によって非自明な捻りのグラム行列式比をヘッケ$L$値の比へ移し、積公式と高さ評価から算術的下界$d_{\mathrm{T}}(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）を組み立てます。
+定理 54.4で得た$n$本の線形独立列$y$と自明な捻り$\Theta_1 y$だけでは、$\det G_{\mathrm{id}}(y)$の下界までは保証されません。$\operatorname{IndexLe}(y, \delta)$で制御した行列$u$は、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての非自明な$m$重許容捻り$\xi$の像$\Theta_\xi y$をも同時に整化**します。<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->では$n < d_{\mathrm{T}}$なら補充して$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->の二重化法とラリス内積公式によって非自明な捻りのグラム行列式比をヘッケ$L$値の比へ移し、積公式と高さ評価から算術的下界$d_{\mathrm{T}}(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）を組み立てます。
 :::
 
 ---
@@ -906,5 +906,5 @@ $$
 
 （したがって$\bigl\lvert\alpha - \frac{p}{q}\bigr\rvert < \frac{1}{qN} \le \frac{1}{q^2}$）を得る。
 
-体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第VIII部の中心にも現れる。本章でアダマールの不等式と短い整形式によって張った$n$本の独立列のグラム行列式の上界は、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](./ch55-doubling-method-and-rallis-formula.md)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式とヘッケ$L$値から導かれる算術的下界と衝突し、最終的に素数和の残差を縛る主要不等式へと結晶していく。
+体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第VIII部の中心にも現れる。本章でアダマールの不等式と短い整形式によって張った$n$本の独立列のグラム行列式の上界は、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](./ch55-doubling-method-and-rallis-formula.md)〜[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式とヘッケ$L$値から導かれる算術的下界と衝突し、最終的に素数和の残差を縛る主要不等式へと結晶していく。
 :::

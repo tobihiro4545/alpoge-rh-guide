@@ -716,7 +716,7 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 
 ### 捻り指標と二本のテータリフト鎖
 
-左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。まず後の章（<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->・<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）で用いる**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って正確に押さえよう。
+左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。まず後の章（<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->・<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->）で用いる**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って正確に押さえよう。
 
 データ$D$に許容される**捻り指標**（`Twist`）とは、$\mathrm{U}(1)$保型指標$\xi$、$E$の有限素点の有限集合$Q$、および$Q$の各素点$w \in Q$に指定された局所剰余指標の族からなる組であって、次の$3$条件を満たすものをいう：
 
