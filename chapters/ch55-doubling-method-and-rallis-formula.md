@@ -1,12 +1,8 @@
 # 第<!--chnum:doubling-rallis-->55<!--/chnum-->章 エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ
 
-個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのだろうか。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->では標的空間$\mathcal{H}_0$（次元$d_T := \dim_{\mathbb{C}}\mathcal{H}_0 > 0$）の大部分を少数の平行移動像で張るための次元評価を得た。続いて<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->では$\mathcal{H}_0$内で線形独立な$n$本（$n \le d_T$であり、$d_T$本から欠けていてよい）を選び、無捻りリフト$\Theta_1$の像を体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$で移したグラム行列式の余体積上界と、許容捻り指標$\xi$（`MFoldTwist`）に対する同時整化指数の上界を得た。
+個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのだろうか。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->と<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->では標的空間$\mathcal{H}_0$の次元評価、無捻りリフトの余体積上界、および許容捻り指標$\xi$に対する同時整化指数の上界を得た。これらを<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的下界へ結び付けるには、無捻りの連鎖リフトと$\xi$で捻った連鎖リフトのグラム行列式$Z(1), Z(\xi)$の比を評価する必要がある。
 
-ここで体自己同型$\sigma$と指標による許容捻り$\xi$はまったく別の操作であり、無捻り像$\Theta_1 y$だけに対する$\sigma$共役評価から個々の$\Theta_\xi$像の独立性が自動的に出るわけではない。また、本章の後半で扱うグラム行列式$Z(\xi)$は$\mathcal{H}_0$の$d_T$本の正規直交基底全体の像が張る外積ノルムの二乗であって、選ばれた$n$本の平行多面体の体積そのものではない。個々の$\Theta_\xi$の独立性は本章の定理 55.5で$Z(\xi) > 0$を得て初めて保証され、$n < d_T$の不足分の補充と算術的下界への結合は<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で実行される。なお、本章前半では一般のエルミート空間$V$の階数も$n \in \mathbb{N}$と記すが、<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の独立列の本数$n \le d_T$とは文脈で区別する。
-
-指定されたレベルと無限素点型を固定した保型形式空間は有限次元である（レベルを固定しない無限次元空間全体とは異なる）ものの、アデール群の非可換性のために個々の内積成分を直接書き下すことは難しい。この壁を迂回する道が、エルミート空間$V$に符号を反転させた$-V$を直和する**二重化法**（doubling method）である。二つのテータ核の積を二重化空間$V \oplus (-V)$上の単一のテータ核へ束ねて二変数の保型積分を相対位置の積分に畳み込み、比較リフトおよび比較作用素と組み合わせると、行列式の比$Z(1)/Z(\xi)$が（単純な$L$値の積だけではなく、ノルム積$q$の冪や比較作用素の圧縮行列式の比も伴う形で）部分ヘッケ$L$値の比を含む積公式へと分解される。
-
-まず<!--ref:doubling-rallis#sec-55-1|§{n}.1-->[§55.1](#sec-55-1)<!--/ref-->で二重化エルミート空間の幾何学を、<!--ref:doubling-rallis#sec-55-2|§{n}.2-->[§55.2](#sec-55-2)<!--/ref-->で有限群の相関展開と指標対角化を手計算で確かめたのち、<!--ref:doubling-rallis#sec-55-3|§{n}.3-->[§55.3](#sec-55-3)<!--/ref-->で安定範囲$u > 2n$のラリス内積公式を導入する。続いて<!--ref:doubling-rallis#sec-55-4|§{n}.4-->[§55.4](#sec-55-4)<!--/ref-->で$1$次元補助リフトの真空和が部分ヘッケ$L$値の商に落ちる仕組みを$\mathbb{Q}(i)$の具体例とともに調べ、<!--ref:doubling-rallis#sec-55-5|§{n}.5-->[§55.5](#sec-55-5)<!--/ref-->・<!--ref:doubling-rallis#sec-55-6|§{n}.6-->[§55.6](#sec-55-6)<!--/ref-->で比較リフトと比較作用素による積公式を結合して冒頭の問いに答える。
+レベルと無限素点型を固定した保型形式空間は有限次元であるが、アデール群の非可換性のために個々の内積成分を直接書き下すことは難しい。この壁を迂回する道が、エルミート空間$V$に符号を反転させた$-V$を直和する**二重化法**（doubling method）である。$2$つのテータ核の積を二重化空間$V \oplus (-V)$上の単一のテータ核へ束ねて二変数の保型積分を相対位置の積分に畳み込み、比較リフトおよび比較作用素と組み合わせると、行列式の比$Z(1)/Z(\xi)$が（ノルム積$q$の冪や比較作用素の圧縮行列式比も伴う形で）部分ヘッケ$L$値の比を含む積公式へと分解される。
 
 ---
 
@@ -23,9 +19,9 @@ CM拡大$E/F$の内在的複素共役$\tau_E$、第$1$変数反線形・第$2$�
 
 ### なぜ非退化空間と二重化空間から始めるのか
 
-<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では、実素点で常に正の値をとる**総正定値**エルミート空間だけを扱った。しかし<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖には不定値エルミート空間が現れるうえ、たとえもとの空間$(V, h)$が総正定値であっても、符号を反転させた$-V$を直和した空間$V \oplus (-V)$は必ず非零の等方ベクトル$(v, v)$をもつ。したがって二重化の幾何学を組む段階では、総正定値性を仮定せず、一般の正次元・**非退化**エルミート空間から出発する必要がある。
+<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では非退化エルミート形式の基本定義を置いたうえで、各実素点で非零ベクトルに対し常に正の値をとる**総正定値**エルミート空間を中心に扱った。しかし<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖には不定値エルミート空間が現れるうえ、たとえもとの空間$(V, h)$が総正定値であっても、符号を反転させた$-V$を直和した空間$V \oplus (-V)$は$v \in V \setminus \{0\}$に対して必ず非零の等方ベクトル$(v, v)$をもつ。したがって二重化の幾何学を組む段階では、総正定値性を仮定せず、一般の正次元・非退化エルミート空間から出発する必要がある。
 
-以下、$E/F$をCM体（$F = E^+$は総実体、$\tau_E$は内在的複素共役）とし、$V$を$E$上の正次元ベクトル空間（$n := \dim_E V \in \mathbb{N}$、すなわち$n \ge 1$）とする。$V$上のエルミート形式$h\colon V \times V \to E$は本書を通じて第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形とする。$V$の基底$\mathcal{E} = (e_1, \dots, e_n)$に関するグラム行列$H := \bigl(h(e_i, e_j)\bigr) \in M_n(E)$が$\det H \ne 0$を満たすとき、$h$は**非退化**（non-degenerate）であるという。
+以下、$E/F$をCM体（$F = E^+$は総実体、$\tau_E$は内在的複素共役）とし、$V$を$E$上の正次元ベクトル空間（$n := \dim_E V \in \mathbb{N}$、すなわち$n \ge 1$）とする。$V$上のエルミート形式$h\colon V \times V \to E$は本書を通じて第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形とし、基底$\mathcal{E} = (e_1, \dots, e_n)$に関するグラム行列$H := \bigl(h(e_i, e_j)\bigr) \in M_n(E)$が$\det H \ne 0$を満たす**非退化**（non-degenerate）形式とする。
 
 座標列ベクトル$\mathbf{x}, \mathbf{y} \in E^n$に対し$h(x, y) = \mathbf{x}^* H \mathbf{y}$（$\mathbf{x}^* := {}^t\tau_E(\mathbf{x})$）と書けるため、非退化性$\det H \ne 0$は「任意の$y \in V$について、すべての$x \in V$で$h(x, y) = 0$が成り立つならば$y = 0$である」（座標で$H\mathbf{y} = \mathbf{0} \implies \mathbf{y} = \mathbf{0}$）と同値になる。また任意の部分空間$U \subseteq V$（$U = \{0\}$を含む）に対して直交補空間を$U^\perp := \{v \in V : h(u, v) = 0\ (\forall u \in U)\}$と定めると、次元公式
 
@@ -151,7 +147,7 @@ $\Gamma_+(g)$と$\Gamma_-(-g)$は同じ部分空間であり、単に$-1 \in \ma
 
 不定値空間$(V, h)$ではどうだろうか。「不定値空間ならば必ず非グラフの極大全等方部分空間が現れる」とは限らない点に注意が必要である。たとえば$E = \mathbb{Q}(i)$、$V = E^2$上に実素点で不定値となる形式$H = \operatorname{diag}(1, -3)$（$h(x, y) = \overline{x}_1 y_1 - 3\overline{x}_2 y_2$）を入れると、実は$E$上に非零の等方ベクトルが存在しない。もし$(x_1, x_2)^t \ne (0, 0)^t$が$h(x, x) = 0$を満たせば$\overline{x}_1 x_1 = 3\overline{x}_2 x_2$より$x_2 \ne 0$であり、商$z := x_1 / x_2 \in \mathbb{Q}(i)^\times$のノルムが$\overline{z}z = 3$になる。ところが<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->より$3 \equiv 3 \pmod 4$は$\mathbb{Q}(i)$で不活性（$\mathfrak{p}_3 := 3\mathbb{Z}[i]$は素イデアル）であるため、<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->の素イデアル一意分解において$z\mathbb{Z}[i]$と$\overline{z}\mathbb{Z}[i]$の$\mathfrak{p}_3$-指数は同じ整数$e \in \mathbb{Z}$になり、$(\overline{z}z)\mathbb{Z}[i] = \mathfrak{p}_3^1$から$2e = 1$という矛盾が生じる。よってこの空間では命題 55.1 (3)の末尾がそのまま成り立ち、極大全等方部分空間はすべてグラフになる。
 
-一方、不定値空間が**$E$上に非零の等方ベクトルをもつ場合**には、どの等長写像のグラフにもならない極大全等方部分空間が実際に現れる。$E = \mathbb{Q}(i)$、$V = E^2$に形式$H = \operatorname{diag}(1, -1)$（$h(x, y) = \overline{x}_1 y_1 - \overline{x}_2 y_2$）を入れた例を手計算しよう。$v_0 := (1, 1)^t \in V \setminus \{0\}$は$h(v_0, v_0) = 1 - 1 = 0$を満たす等方ベクトルであり、$D := E v_0 \subset V$は$1$次元全等方部分空間である。二重化空間$V^{\square} = V \oplus (-V)$内の部分空間
+一方、不定値空間が**$E$上に非零の等方ベクトルをもつ場合**には、どの等長写像のグラフにもならない極大全等方部分空間が実際に現れる。一般にも等方ベクトル$v \in V \setminus \{0\}$があれば、$(v, 0)$が張る$1$次元全等方部分空間$E(v, 0) \subseteq V^{\square}$を命題 55.1 (2)の証明の手順で極大全等方部分空間$L$まで延ばすことで、$(v, 0) \in \ker(\mathrm{pr}_2|_L)$より非グラフとなる$L$が得られる。具体例として、$E = \mathbb{Q}(i)$、$V = E^2$に形式$H = \operatorname{diag}(1, -1)$（$h(x, y) = \overline{x}_1 y_1 - \overline{x}_2 y_2$）を入れた空間を手計算しよう。$v_0 := (1, 1)^t \in V \setminus \{0\}$は$h(v_0, v_0) = 1 - 1 = 0$を満たす等方ベクトルであり、$D := E v_0 \subset V$は$1$次元全等方部分空間である。二重化空間$V^{\square} = V \oplus (-V)$内の部分空間
 
 $$
 D \oplus D := \bigl\{(\alpha v_0,\ \beta v_0) : \alpha, \beta \in E\bigr\} \subset V^{\square}
@@ -179,43 +175,46 @@ $$
 
 となる。したがって$\iota^{\square}(g_1, g_2)(V^\Delta) = V^\Delta$となるための必要十分条件は$g_1 g_2^{-1} = 1$、すなわち$(g_1, g_2)$が**対角部分群**$\Delta G := \{(h, h) : h \in G\} \subset G \times G$に属することである。
 
-商集合には左剰余類$(G \times G)/\Delta G$と右剰余類$\Delta G \backslash (G \times G)$の$2$通りがあり、非可換群$G$では両者を同じ商集合の上で取り替えられない。実際、$(g_1', g_2') \in (g_1, g_2)\Delta G$は$g_1' = g_1 h,\ g_2' = g_2 h$（$\exists h \in G$）と同値で$g_1'(g_2')^{-1} = g_1 g_2^{-1}$が成り立ち、逆に$g_1'(g_2')^{-1} = g_1 g_2^{-1}$なら$h := g_1^{-1}g_1' = g_2^{-1}g_2' \in G$が$(g_1', g_2') = (g_1 h, g_2 h) \in (g_1, g_2)\Delta G$を与える。よって写像$(g_1, g_2)\Delta G \mapsto g_1 g_2^{-1}$が全単射$(G \times G)/\Delta G \xrightarrow{\sim} G$（幾何の相対位置）を定める。同様に$(g_1', g_2') \in \Delta G(g_1, g_2) \iff (g_1')^{-1}g_2' = g_1^{-1}g_2$（$h := g_1' g_1^{-1} = g_2' g_2^{-1}$）が成立し、右剰余類$\Delta G \backslash (G \times G) \xrightarrow{\sim} G$を定める写像$\Delta G(g_1, g_2) \mapsto g_1^{-1}g_2$が、次節の右移動作用素の内積計算に直接つながる。
+商集合には左剰余類$(G \times G)/\Delta G$と右剰余類$\Delta G \backslash (G \times G)$の$2$通りがあり、非可換群$G$では両者を同じ商集合の上で取り替えられない。まず左剰余類では、$(g_1', g_2') \in (g_1, g_2)\Delta G$は$g_1' = g_1 h,\ g_2' = g_2 h$（$\exists h \in G$）と同値で$g_1'(g_2')^{-1} = g_1 g_2^{-1}$を満たし、逆に$g_1'(g_2')^{-1} = g_1 g_2^{-1}$なら$h := g_1^{-1}g_1' = g_2^{-1}g_2' \in G$が$(g_1', g_2') = (g_1 h, g_2 h)$を与える。さらに任意の$g \in G$は$(g, 1)\Delta G$の像$g \cdot 1^{-1} = g$として得られるため全射でもあり、写像$(g_1, g_2)\Delta G \mapsto g_1 g_2^{-1}$が全単射$(G \times G)/\Delta G \xrightarrow{\sim} G$（幾何の相対位置）を定める。
 
-大きな群$\mathrm{U}(V^{\square}, h^{\square})$の中で$V^\Delta$の安定化群と$V^{-\Delta}$の安定化群は$\operatorname{diag}(1, -1)$による共役で移り合う別の部分群であり、以下では反対角空間の安定化群$P := \operatorname{Stab}_{\mathrm{U}(V^{\square}, h^{\square})}(V^{-\Delta})$（ジーゲル放物型部分群）に統一する。$P$がどのように長さを伸縮させるかを、$1$次元実素点（$V_{\mathbb{R}} = \mathbb{C},\ h(x, y) = \overline{x}y$）で手計算しよう。
+これに対して右剰余類では、$(g_1', g_2') \in \Delta G(g_1, g_2) \iff (g_1')^{-1}g_2' = g_1^{-1}g_2$（$h := g_1' g_1^{-1} = g_2' g_2^{-1}$）から単射性が従い、任意の$g \in G$が$\Delta G(1, g)$の像$1^{-1} \cdot g = g$となることから全射性も従う。よって写像$\Delta G(g_1, g_2) \mapsto g_1^{-1}g_2$が全単射$\Delta G \backslash (G \times G) \xrightarrow{\sim} G$を定め、次節の右移動作用素の内積計算に直接つながる。
+
+大きな群$\mathrm{U}(V^{\square}, h^{\square})$の中で$V^\Delta$の安定化群と$V^{-\Delta}$の安定化群は$\iota^{\square}(1, -1)$による共役で移り合う。以下では反対角空間の安定化群$P := \operatorname{Stab}_{\mathrm{U}(V^{\square}, h^{\square})}(V^{-\Delta})$（ジーゲル放物型部分群）に統一し、$P$の元と長さの伸縮を$1$次元実素点（$V_{\mathbb{R}} = \mathbb{C},\ h(x, y) = \overline{x}y$）で手計算しよう。
 
 直和分解$V^{\square}_{\mathbb{R}} = V^\Delta_{\mathbb{R}} \oplus V^{-\Delta}_{\mathbb{R}}$（対角、反対角の順）に沿う基底$e_+ = (1, 1) \in V^\Delta_{\mathbb{R}}$と$e_- = (1, -1) \in V^{-\Delta}_{\mathbb{R}}$をとると、命題 55.1 (1)より$h^{\square}$のグラム行列は$H^{\square} = \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix}$となる。任意の$a \in \mathbb{C}^\times$および純虚数$z \in i\mathbb{R}$（$\overline{z} = -z$）に対して行列
 
 $$
-m(a) := \begin{pmatrix} \overline{a}^{-1} & 0 \\ 0 & a \end{pmatrix}, \qquad
-N_z := \begin{pmatrix} 1 & 0 \\ z & 1 \end{pmatrix}
+\begin{aligned}
+m(a) &:= \begin{pmatrix} \overline{a}^{-1} & 0 \\ 0 & a \end{pmatrix}, \\
+N_z &:= \begin{pmatrix} 1 & 0 \\ z & 1 \end{pmatrix}
+\end{aligned}
 $$
 
-をとると、いずれも第$2$基底$e_-$の張る$V^{-\Delta}_{\mathbb{R}}$を保ち（$m(a)e_- = a e_-,\ N_z e_- = e_-$）、かつ
+をとると、いずれも第$2$基底$e_-$の張る$V^{-\Delta}_{\mathbb{R}}$を保ち（$m(a)e_- = a e_-,\ N_z e_- = e_-$）、$H^{\square}m(a) = \begin{pmatrix} 0 & 2a \\ 2\overline{a}^{-1} & 0 \end{pmatrix}$および$H^{\square}N_z = \begin{pmatrix} 2z & 2 \\ 2 & 0 \end{pmatrix}$より
 
 $$
 \begin{aligned}
 m(a)^* H^{\square} m(a)
 &= \begin{pmatrix} a^{-1} & 0 \\ 0 & \overline{a} \end{pmatrix}
-\begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix}
-\begin{pmatrix} \overline{a}^{-1} & 0 \\ 0 & a \end{pmatrix}
-= \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix} = H^{\square}, \\
+\begin{pmatrix} 0 & 2a \\ 2\overline{a}^{-1} & 0 \end{pmatrix}
+= H^{\square}, \\
 N_z^* H^{\square} N_z
 &= \begin{pmatrix} 1 & -z \\ 0 & 1 \end{pmatrix}
-\begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix}
-\begin{pmatrix} 1 & 0 \\ z & 1 \end{pmatrix}
-= \begin{pmatrix} 2z - 2z & 2 \\ 2 & 0 \end{pmatrix} = H^{\square}
+\begin{pmatrix} 2z & 2 \\ 2 & 0 \end{pmatrix}
+= H^{\square}
 \end{aligned}
 $$
 
-を満たして形式$h^{\square}$を保つから、$m(a), N_z \in P$である。さらに$m(a)$で$N_z$を共役すると
+を満たして形式$h^{\square}$を保つから、$m(a), N_z \in P$である。とくに$z \in i\mathbb{R} \setminus \{0\}$のとき$N_z e_+ = e_+ + z e_- \notin V^\Delta_{\mathbb{R}}$となって対角空間$V^\Delta_{\mathbb{R}}$を保たないため、$V^{-\Delta}$と$V^\Delta$の安定化群は実際に異なる部分群である。さらに$m(a)$で$N_z$を共役すると
 
 $$
+\begin{aligned}
 m(a)\,N_z\,m(a)^{-1}
-= \begin{pmatrix} \overline{a}^{-1} & 0 \\ 0 & a \end{pmatrix}
-\begin{pmatrix} 1 & 0 \\ z & 1 \end{pmatrix}
-\begin{pmatrix} \overline{a} & 0 \\ 0 & a^{-1} \end{pmatrix}
-= \begin{pmatrix} 1 & 0 \\ \lvert a\rvert^2 z & 1 \end{pmatrix}
+&= \begin{pmatrix} \overline{a}^{-1} & 0 \\ az & a \end{pmatrix}
+\begin{pmatrix} \overline{a} & 0 \\ 0 & a^{-1} \end{pmatrix} \\
+&= \begin{pmatrix} 1 & 0 \\ \lvert a\rvert^2 z & 1 \end{pmatrix}
 = N_{\lvert a\rvert^2 z}
+\end{aligned}
 $$
 
 となり、純虚軸$z = it$（$t \in \mathbb{R}$）上の長さ要素$dt$は$\lvert a\rvert^2$倍に伸びる。これに対して対角部分群$\Delta\mathrm{U}(1)$上では$a \in \mathrm{U}(1)$ゆえ$\lvert a\rvert = 1$となり、長さ要素の倍率は常に$1$に保たれる。
@@ -238,7 +237,7 @@ $$
 
 ### 巡回群 $C_4$ での相関と捻りによる潰れ
 
-本番の非可換アデール群に進む前に、有限群の線形代数によって「二変数の内積を相対位置の相関和に展開し、固有値の積として像の体積（グラム行列式）を読む」仕組みを手計算で確かめよう。
+本番の非可換アデール群に進む前に、有限群の線形代数によって「二変数の内積を相対位置の相関和に展開し、固有値の積として像の体積の二乗（グラム行列式）を読む」仕組みを手計算で確かめよう。
 
 巡回群$C_4 := \mathbb{Z}/4\mathbb{Z} = \{0, 1, 2, 3\}$上の複素数値関数空間$\mathcal{F}(C_4) := \mathbb{C}^{C_4}$に、平均内積（第$1$変数反線形・第$2$変数線形）と右移動作用素を
 
@@ -270,7 +269,7 @@ $$
 
 となって$L^* L$の固有値は順に$4, 2, 0, 2$である。とくに$c_2$は$L c_2 = 0$と消える一方、$2$列$(c_0, c_1)$の像のグラム行列は$\operatorname{diag}(4, 2)$となり行列式は$8$である。
 
-次に$R_1$の係数に位数$4$の係数$i$を掛けた$L' := I + i R_1$を比べよう。$(L')^* = I - i R_{-1}$より
+次に$R_1$の係数に位数$4$の$1$の冪根$i$を掛けた$L' := I + i R_1$を比べよう。$(L')^* = I - i R_{-1}$より
 
 $$
 (L')^* L' = (I - i R_{-1})(I + i R_1) = 2I + i R_1 - i R_{-1}
@@ -278,7 +277,7 @@ $$
 
 となり、$L' c_j = (1 + i^{j+1})c_j$から$(L')^* L'$の固有値は$j = 0, 1, 2, 3$の順に$2, 0, 2, 4$へずれる。その結果、先の$2$列$(c_0, c_1)$を$L'$で送った像のグラム行列は$\operatorname{diag}(2, 0)$となって体積が$0$に潰れる（他方$(c_0, c_3)$を選べば$L$でも$L'$でも行列式$8$が保たれる）。
 
-正規化の違いによる定数倍も確認しておこう。上の平均内積$\frac{1}{\#G}\sum_{x \in G}\overline{f_1(x)}f_2(x)$の代わりに$\frac{1}{\#G}$を付けない和の内積$\sum_{x \in G}\overline{f_1(x)}f_2(x)$をとる場合（$L = \sum_{h \in G} a_h R_h$はそのまま）、作用素$L$および$L^* L$の固有値は変わらないがグラム行列の各成分が$\#G$倍になるため、$d$本の列の像のグラム行列式は$(\#G)^d$倍になる。逆に平均内積を保ったまま作用素を平均化作用素$\frac{1}{\#G}L$に替えると、$L$の固有値は$(\#G)^{-1}$倍、$L^* L$の固有値と相関係数$c_L(g)$は$(\#G)^{-2}$倍、$d$本の像のグラム行列式は$(\#G)^{-2d}$倍になる。
+正規化の違いによる定数倍も確認しておこう。上の平均内積$\frac{1}{\#G}\sum_{x \in G}\overline{f_1(x)}f_2(x)$の代わりに$\frac{1}{\#G}$を付けない和の内積$\sum_{x \in G}\overline{f_1(x)}f_2(x)$をとる場合（$L = \sum_{h \in G} a_h R_h$はそのまま）、作用素$L$および$L^* L$の固有値は変わらないがグラム行列の各成分が$\#G$倍になるため、$d$本の列の像のグラム行列式は$(\#G)^d$倍になる。逆に平均内積を保ったまま作用素を平均化作用素$\frac{1}{\#G}L$に替えると、$L$の固有値は$(\#G)^{-1}$倍、$L^* L$の固有値と直後の定理 55.1 (1)で定義する相関係数$c_L(g)$は$(\#G)^{-2}$倍、$d$本の像のグラム行列式は$(\#G)^{-2d}$倍になる。
 
 ### 一般の有限群の相関展開とアーベル群の対角化
 
@@ -363,7 +362,7 @@ $$
 
 が成り立ち、$\det G(\mathbf{y}) > 0$ゆえ線形独立性の同値条件も直ちに従う。$\blacksquare$
 
-定理 55.1で見た通り、相対位置への相関展開(1)は非可換群でもそのまま成り立つのに対し、$1$次元指標の正規直交基底による対角化(2)・(3)は可換群に限られる（非可換群$S_3$での反例は<!--ex:doubling-rallis#exr-55-2|問題 {n}.2-->[問題 55.2](../exercises/ex55.md#exr-55-2)<!--/ex-->で調べる）。本番のユニタリ群は非可換な連続アデール群であり、テータリフトは異なる$2$群の保型商を結ぶ作用素であるため、$1$次元指標で空間全体を同時対角化してそのまま移すことはできない。なお<!--ref:doubling-rallis#sec-55-5|§{n}.5-->[§55.5](#sec-55-5)<!--/ref-->に現れる補助行列式$Z_j(\xi^j)$も、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の鎖の途中の矢印の行列式ではない。次節では、本物のアデール群上で二変数を相対位置へ畳み込むラリス内積公式へ進む。
+定理 55.1で見た通り、相対位置への相関展開(1)は非可換群でもそのまま成り立つのに対し、$1$次元指標の正規直交基底による対角化(2)・(3)は可換群に限られる（非可換群$S_3$での反例は<!--ex:doubling-rallis#exr-55-2|問題 {n}.2-->[問題 55.2](../exercises/ex55.md#exr-55-2)<!--/ex-->で調べる）。本番のテータリフト鎖に現れる階数$2$以上のユニタリ群は非可換な連続アデール群であり、テータリフトは異なる$2$群の保型商を結ぶ作用素であるため、$1$次元指標で空間全体を同時対角化してそのまま移すことはできない。なお<!--ref:doubling-rallis#sec-55-5|§{n}.5-->[§55.5](#sec-55-5)<!--/ref-->に現れる補助行列式$Z_j(\xi^j)$も、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の鎖の途中の矢印の行列式ではない。次節では、本物のアデール群上で二変数を相対位置へ畳み込むラリス内積公式へ進む。
 
 ---
 
@@ -387,18 +386,18 @@ $$
 
 本節では**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の名前空間`New.SiegelWeil`およびファイル`Lib/SiegelWeil/RallisInner/Doubling.lean`・`SharpData.lean`（宣言`siegel_weil`、`integral_conj_theta_mul_theta`、`inner_product_formula`、`IsSharp.petersson_lift_eq_integral`）で定式化・証明された文献結果を用いる。そこではCM体$E$と総実部分体$F = E^+$上に、分裂指標・シュワルツ＝ブリュア空間上のヴェイユ表現とテータ汎関数・正規化されたハール測度をまとめたヴェイユデータ（`WeilData`）を固定する。さらにエルミート空間$V$（階数$n$）と$W$（階数$u$）はいずれもユニモジュラーな指定データ（各無限素点での指定符号と、グラム行列を無限素点ではその符号の対角行列に、すべての有限素点では単位行列に移すアデール基点の組）をもち、階数の間に**絶対収束域（安定範囲）$u > 2n$**を仮定する。
 
-初読者向けに、ここに現れる表現論の基本用語の意味を添えておこう。不定値群では保型商$[\mathrm{U}(V)]$が非コンパクトになり得るため、無限遠の方向へ任意の負冪より速く減衰してテータ核との積が絶対可積分になる保型関数を**急減少**（rapidly decreasing）という。次に、有限アデール側では各有限素点で局所定数かつコンパクト台をもつ関数（有限個を除く素点では基準格子の指示関数という標準元＝**真空**に一致する）、無限素点側ではシュワルツ急減少関数をとり、それらの有限テンソル積の一次結合として定まる試験関数空間が**シュワルツ＝ブリュア空間**$\mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$である。とくに無限素点で標準ガウス関数に多項式を掛けたものが張る部分空間を**フォック空間**（Fock space）と呼ぶ。
+初読者向けに、ここに現れる表現論の基本用語を補足しておこう。不定値群では保型商$[\mathrm{U}(V)]$が非コンパクトになり得るため、**急減少**（rapidly decreasing）とは直観的には無限遠の方向へ任意の多項式尺度より速い減衰を要求する条件であり、そのもとでテータ核との積の可積分性が以下の各定理で保証される。次にアデール上の試験関数空間である**シュワルツ＝ブリュア空間**$\mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$の典型的な元は、実素点側の全座標をまとめたシュワルツ関数と、有限アデール側で局所定数かつコンパクト台をもつ関数（ほとんどの有限素点では基準格子の指示関数である標準**真空**にとる）を組み合わせた関数として与えられる。また無限素点側の**フォック空間**（Fock space、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/Weil/Fock/Basic.lean`）には、エルミート形式の符号に応じた座標$\zeta(x)$（正の座標を複素共役にとる）の多項式$P$に対する$P(\zeta(x))\exp(-\lvert x\rvert^2 / 2)$が属する。
 
-$2$つのテータ関数の共役積$\overline{\theta_{f'}(g', h)}\,\theta_f(g, h)$を$[\mathrm{U}(W)]$上で積分し、**体積$\operatorname{vol}([\mathrm{U}(W)])$で割った平均値**をとると（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`siegel_weil`）、絶対収束域$u > 2n$のもとで、二重化空間$V^{\square} = V \oplus (-V)$のすべての$n$次元極大全等方部分空間$L$（命題 55.1 (2)）にわたる空間和に一致する。したがって体積で割らない通常の積分には$\operatorname{vol}([\mathrm{U}(W)])$が掛かる。各$L$に対応する項は、$L$に合わせた完全分裂のシュレーディンガー模型においてベクトル$0$で試験関数を評価した**原点での評価値**（これはフーリエ展開の定数項そのものとは別の量である）を足し合わせたものであり、$u > 2n$で絶対収束する。なお、$L$の集合を反対角安定化群$P(F)$の剰余類$P(F)\backslash\mathrm{U}(V^{\square})(F)$と結ぶ場合（$\gamma \mapsto \gamma^{-1}(V^{-\Delta})$）でも、その全射性を主張するには全等方基底への双対基底を直交補正して双曲基底へ延ばす証明などが必要になるため、ここでは和の添字を直接$V^{\square}$の極大全等方部分空間全体にとる。
+$2$つのテータ関数の共役積$\overline{\theta_{f'}(g', h)}\,\theta_f(g, h)$を$[\mathrm{U}(W)]$上で積分し、**体積$\operatorname{vol}([\mathrm{U}(W)])$で割った平均値**をとると（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`siegel_weil`）、絶対収束域$u > 2n$のもとで、二重化空間$V^{\square} = V \oplus (-V)$のすべての$n$次元極大全等方部分空間$L$（命題 55.1 (2)）にわたる空間和に一致する。したがって体積で割らない通常の積分には$\operatorname{vol}([\mathrm{U}(W)])$が掛かる。各$L$に対応するのは、$L$に合わせた完全分裂のシュレーディンガー模型においてベクトル$0$で試験関数を評価した$1$つの**原点での評価値**（フーリエ展開の定数項そのものとは別の量）であり、空間和はそれらの総和として$u > 2n$で絶対収束する。なお、$L$の集合を反対角安定化群$P(F)$の剰余類$P(F)\backslash\mathrm{U}(V^{\square})(F)$と結ぶ場合（$\gamma \mapsto \gamma^{-1}(V^{-\Delta})$）でも、その全射性を主張するには全等方基底への双対基底を直交補正して双曲基底へ延ばす証明などが必要になるため、ここでは和の添字を直接$V^{\square}$の極大全等方部分空間全体にとる。
 
 歴史的な背景を補うと、**イリヤ・ピアテツキ＝シャピロ**（Ilya Piatetski-Shapiro）と**スティーヴン・ラリス**（Stephen Rallis）の1987年の共著論考[`[PSR87]`](../references/bibliography.md#bib-psr87)（LNM 1254 所収、pp. 1–52）およびラリスの別の著作[`[Ral87]`](../references/bibliography.md#bib-ral87)（LNM 1245）は、極大全等方部分空間の和に複素変数$s \in \mathbb{C}$を入れた退化アイゼンシュタイン級数$E(g, s)$と二重化ゼータ積分を論じた（ただし一般の$s$における正規化規約は文献により異なるため、以下では絶対収束域$u > 2n$に限定した[`[Ser26]`](../references/bibliography.md#bib-ser26)の定式化のみを用いる）。
 
 ### 非グラフ軌道を消す条件 `IsClean` とラリス内積公式
 
-$V^{\square}$の極大全等方部分空間$L$を$\mathrm{U}(V)(F) \times \mathrm{U}(V)(F)$の軌道に分けると、命題 55.1 (3)のグラフ軌道$\Gamma_-(\delta)$（$\delta \in \mathrm{U}(V)(F)$）のほかに、§55.1の$D \oplus D$のように$\mathrm{pr}_2|_L$が同型にならない非グラフ軌道が現れる。これら境界軌道の寄与をすべて消すための条件が、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Lib/SiegelWeil/RallisInner/Doubling.lean`）の`IsClean`である。シュワルツ＝ブリュア関数$f \in \mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$が`IsClean`を満たすとは、次のいずれかが成り立つことをいう：
+$V^{\square}$の極大全等方部分空間$L$を$\mathrm{U}(V)(F) \times \mathrm{U}(V)(F)$の軌道に分けると、命題 55.1 (3)のグラフ軌道$\Gamma_-(\delta)$（$\delta \in \mathrm{U}(V)(F)$）のほかに、§55.1の$D \oplus D$のように$\mathrm{pr}_2|_L$が同型にならない非グラフ軌道が現れることがある。そうした非グラフ軌道の寄与をすべて消すための条件が、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Lib/SiegelWeil/RallisInner/Doubling.lean`）の`IsClean`である。シュワルツ＝ブリュア関数$f \in \mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$が`IsClean`を満たすとは、次のいずれかが成り立つことをいう：
 
 - $V$のすべての無限素点とすべての基底方向にわたって、エルミート形式の対角符号が互いに等しく揃う（すなわち総正定値または総負定値である。各素点の正負の個数が素点間で同一という意味ではない）。このとき$V$は非零の等方ベクトルを持たず、命題 55.1 (3)の末尾により$V^{\square}$の極大全等方部分空間はすべてグラフになり、非グラフ軌道自体が存在しない。
-- または、自身の複素共役と交わらない有限素点の集合$A$（$A \cap \tau_E(A) = \varnothing$であり、$A$は有限素点からなる集合であって有限集合とは限らない）が存在し、$A$に関する部分シュレーディンガー模型の表現において、ある有限素点$w$（一般定義では$w \in A$と明示的には要求しない）が存在して、$f$の変換像が非零となる元では局所$u \times n$行列$y_w$が常に左逆元をもつ（階数$n$のフルランクである）。とくに$A \cap \tau_E(A) = \varnothing$を満たす有限素点の有限集合$A$とある素点$w \in A$を選び、$\Psi(y) \ne 0$ならば$y_w$が左逆元をもつ$A$上のシュワルツ＝ブリュア関数$\Psi$によって$f = \operatorname{schrodingerOp}(A, \Psi, f_0)$と表示される場合は、この`IsClean`の十分条件を与える。
+- または、自身の複素共役と交わらない有限素点の集合$A$（$A \cap \tau_E(A) = \varnothing$、有限集合に限らない）、$A$上のシュワルツ＝ブリュア条件（`IsSchwartzBruhat`）を満たす関数$\Psi$、有限素点$w$、および$f_0 \in \mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$が存在して$f = \operatorname{schrodingerOp}(A, \Psi, f_0)$と表され、かつすべての$y$について「$\Psi(y) \ne 0$ならば局所成分$y_w$（局所$u \times n$行列）が左逆元をもつ」が成り立つ（とくに$A$を有限集合にとり$w \in A$を選ぶ構成は、この十分条件の特殊な場合である）。
 
 この条件`IsClean`と$u > 2n$のもとでは、非グラフ軌道の原点評価がすべて$0$に落ち、グラフ軌道$\gamma \in \mathrm{U}(V)(F)$のみが残って[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`integral_conj_theta_mul_theta`（`Doubling.lean`）が成立する：
 
@@ -410,16 +409,20 @@ $$
 \end{aligned}
 $$
 
-ここで$g', g \in [\mathrm{U}(V)] := \mathrm{U}(V)(F)\backslash \mathrm{U}(V)(\mathbb{A}_F)$である。この等式に$\overline{y'(g')}\,y(g)$を掛けて$[\mathrm{U}(V)] \times [\mathrm{U}(V)]$上で積分しよう（絶対収束と積分・無限和の順序交換は同文献の`inner_product_formula`で保証されるものを用いる）。$(g')^{-1}\gamma g = x$とおくと$\gamma g = g' x$である。保型関数$y$は左$\mathrm{U}(V)(F)$-不変ゆえ$y(g) = y(\gamma g) = y(g' x) = (R_x y)(g')$と書き換わる。ここで$\gamma \in \mathrm{U}(V)(F)$についての和と$g \in [\mathrm{U}(V)]$上の積分を開展（<!--ref:lattice-theta-poincare#lem-47-4|第{n}章 補題 {n}.4-->[第47章 補題 47.4](./ch47-lattice-theta-and-poincare-series.md#lem-47-4)<!--/ref-->と同型の剰余類展開）すると、$\gamma g$が有理点群で割る前のアデール群$\mathrm{U}(V)(\mathbb{A}_F)$全体を覆う。ハール測度の左移動不変性から外側の積分変数は$x = (g')^{-1}\gamma g \in \mathrm{U}(V)(\mathbb{A}_F)$となり、内側の$g' \in [\mathrm{U}(V)]$に関する積分がちょうど$\langle y', R_x y \rangle_{[\mathrm{U}(V)]}$にまとまる。こうして次のラリス内積公式を得る。
+ここで$g', g \in \mathrm{U}(V)(\mathbb{A}_F)$はアデール群の元である。商$[\mathrm{U}(V)] := \mathrm{U}(V)(F)\backslash \mathrm{U}(V)(\mathbb{A}_F)$上の積分では各剰余類の代表元$g', g \in \mathrm{U}(V)(\mathbb{A}_F)$をとるが、代表元を左から有理点$\delta', \delta \in \mathrm{U}(V)(F)$倍しても$(\delta' g')^{-1}\gamma(\delta g) = (g')^{-1}\bigl((\delta')^{-1}\gamma\delta\bigr)g$は和の添字$\gamma \in \mathrm{U}(V)(F)$の置換を与えるだけであり、保型関数$y', y$も左$\mathrm{U}(V)(F)$-不変である。したがってこの等式に$\overline{y'(g')}\,y(g)$を掛けた被積分関数は代表元の選び方に依らず、$[\mathrm{U}(V)] \times [\mathrm{U}(V)]$上で積分できる（絶対収束と積分・無限和の順序交換は同文献の`inner_product_formula`で保証される）。
+
+代表元$g', g \in \mathrm{U}(V)(\mathbb{A}_F)$に対して$x := (g')^{-1}\gamma g \in \mathrm{U}(V)(\mathbb{A}_F)$とおくと$\gamma g = g' x$であり、$y$の左$\mathrm{U}(V)(F)$-不変性から$y(g) = y(\gamma g) = y(g' x) = (R_x y)(g')$となる。$\gamma \in \mathrm{U}(V)(F)$の和と$[\mathrm{U}(V)]$上の代表元$g$の積分を開展（<!--ref:lattice-theta-poincare#lem-47-4|第{n}章 補題 {n}.4-->[第47章 補題 47.4](./ch47-lattice-theta-and-poincare-series.md#lem-47-4)<!--/ref-->と同型の剰余類展開）すれば$\gamma g$がアデール群$\mathrm{U}(V)(\mathbb{A}_F)$全体を覆い、ハール測度の左移動不変性から外側の積分変数は$x \in \mathrm{U}(V)(\mathbb{A}_F)$へ移る。残る内側の$[\mathrm{U}(V)]$上の積分（代表元$g'$）がちょうど$\langle y', R_x y \rangle_{[\mathrm{U}(V)]}$にまとまり、次のラリス内積公式を得る。
 
 <a id="thm-55-2"></a>
 > **定理 55.2（安定範囲におけるラリス内積公式）**
 > CM体$E/F$上に上記ヴェイユデータとユニモジュラーな指定データをもつ階数$n$のエルミート空間$V$および階数$u$のエルミート空間$W$をとり、絶対収束域$u > 2n$を仮定する。$a, b$を$\mathrm{U}(1)$の保型指標、$f', f \in \mathcal{S}\bigl(\operatorname{Hom}_E(V, W)(\mathbb{A}_F)\bigr)$を試験関数として$f$が上記`IsClean`を満たすとし、$y', y$を保型商$[\mathrm{U}(V)]$上急減少な保型関数とする。対核`pairThetaKer V W a b`から定まるテータリフト$\Theta_{f'} y', \Theta_f y$（内積は第$1$変数反線形・第$2$変数線形）について、右辺の積分は絶対収束し、
 >
 > $$
-> \bigl\langle \Theta_{f'} y',\ \Theta_f y \bigr\rangle_{[\mathrm{U}(W)]}
-> = \operatorname{vol}\bigl([\mathrm{U}(W)]\bigr)
+> \begin{aligned}
+> &\bigl\langle \Theta_{f'} y',\ \Theta_f y \bigr\rangle_{[\mathrm{U}(W)]} \\
+> &\qquad = \operatorname{vol}\bigl([\mathrm{U}(W)]\bigr)
 > \int_{\mathrm{U}(V)(\mathbb{A}_F)} \bigl\langle f',\ \omega_{1, b}(g, 1)f \bigr\rangle\,\bigl\langle y',\ R_g y \bigr\rangle_{[\mathrm{U}(V)]}\,dg
+> \end{aligned}
 > \tag{55.1}
 > $$
 >
@@ -446,20 +449,28 @@ $$
 
    に落ちる。
 
-この第$3$条件が分離の要である。標準正規化$\operatorname{vol}(K_0) = 1$のもとで$\operatorname{vol}(J \cap K_0) = [K_0 : J \cap K_0]^{-1}$であり、$y$が右$J$-固定（よって右$(J \cap K_0)$-固定）であることから、「$S_0$の外で整」な元のなす部分群上の積分から因子$c := \frac{\langle F_0, F_0 \rangle}{[K_0 : J \cap K_0]}$が括り出される。その結果、残りの有限アデール積分は「$S_0$の外で整」な部分群で割った剰余類を添字とする離散和——$S_0$外の真空の行列係数を重みに付けた有限アデール平行移動の和である**ラリス級数**（`rallisSeries`）$\mathcal{R}y$——へ切り離される。
+この第$3$条件が分離の要である。標準正規化$\operatorname{vol}(K_0) = 1$のもとで$\operatorname{vol}(J \cap K_0) = [K_0 : J \cap K_0]^{-1}$であり、$y$が右$J$-固定（よって右$(J \cap K_0)$-固定）であることから、「$S_0$の外で整」な元のなす部分群上の積分から因子$c := \frac{\langle F_0, F_0 \rangle}{[K_0 : J \cap K_0]}$が括り出される。残りの有限アデール積分を離散和へ書き換える際、各剰余類の代表元$t$には任意の代表元ではなく、$S_0$外とその共役上に台をもつ[`[Ser26]`](../references/bibliography.md#bib-ser26)の指定代表元`cosetRep`をとる。この指定代表元$t$と真空の行列係数$\operatorname{mc}(t)$を用いて、**ラリス級数**（`rallisSeries`）$\mathcal{R}y$を
+
+$$
+(\mathcal{R}y)(g) := \sum_t \operatorname{mc}(t)\,y(gt)
+$$
+
+と定めれば、有限アデール部分が$\mathcal{R}y$として切り離される。
 
 <a id="thm-55-3"></a>
 > **定理 55.3（実積分とラリス級数への分離公式）**
 > 定理 55.2と同じ$E/F, V, W$（$u > 2n$）のもとで、$f = f' = v \otimes F_0$が上記の条件`IsSharp`を有限素点集合$S_0$とコンパクト開部分群$J \subseteq \mathrm{U}(V)(\mathbb{A}_{F, f})$に関して満たし、$a, b$は$\mathrm{U}(1)$の保型指標であって$b$が指定された無限素点重みと剰余指標条件を満たし、保型関数$y, y'$がともに$[\mathrm{U}(V)]$上急減少であって$y$が右$J$-固定であると仮定する。正規化定数を$c := \frac{\langle F_0, F_0 \rangle}{[K_0 : J \cap K_0]}$とおくと、右辺の積分は絶対収束し、
 >
 > $$
-> \bigl\langle \Theta_f y',\ \Theta_f y \bigr\rangle_{[\mathrm{U}(W)]}
-> = \operatorname{vol}\bigl([\mathrm{U}(W)]\bigr)\,c
+> \begin{aligned}
+> &\bigl\langle \Theta_f y',\ \Theta_f y \bigr\rangle_{[\mathrm{U}(W)]} \\
+> &\qquad = \operatorname{vol}\bigl([\mathrm{U}(W)]\bigr)\,c
 > \int_{\mathrm{U}(V)_\infty} \bigl\langle v,\ \Omega(x)v \bigr\rangle\,\bigl\langle y',\ R_x \mathcal{R}y \bigr\rangle_{[\mathrm{U}(V)]}\,dx
+> \end{aligned}
 > \tag{55.2}
 > $$
 >
-> が成り立つ。ここで$\Omega$は無限素点側のヴェイユ作用素であり、$\mathcal{R}y$は「$S_0$の外で整」な部分群で割った剰余類を動くラリス級数である。
+> が成り立つ。ここで$\Omega$は無限素点側のヴェイユ作用素であり、$\mathcal{R}y$は上記指定代表元`cosetRep`にわたるラリス級数である。
 
 式`(55.2)`は一般の階数$n, u$で実成分の積分と有限アデールの作用素$\mathcal{R}$を切り分ける公式であるが、一般の$n \ge 2$では群$\mathrm{U}(V)$が非可換で平行移動$R_g$の行列係数が$1$次元指標の積へ崩れないため、文字通りヘッケ$L$値の積にはなっていない。そこで次節では、$n = 1$（可換群$\mathrm{U}(1)$）から標準定値空間$W$（階数$u = 2z$）へ向かう補助リフトに絞り、真空和を部分ヘッケ$L$値のオイラー積として計算する。
 
@@ -484,9 +495,9 @@ $$
 
 ### ノルム1トーラスの指標移送と部分$L$関数
 
-$1$次元エルミート空間のユニタリ群$\mathrm{U}(1)$（ノルム$1$トーラス、有理点は$\{x \in E^\times : \tau_E(x)x = 1\}$）は可換群である。したがって$\mathrm{U}(1)$の保型指標$\nu$を入力にとると、右移動は$R_g \nu = \nu(g)\nu$とスカラー倍で働くため、前節のラリス級数$\mathcal{R}$は$\nu$自身にスカラー値——**真空和**（`vacuumSum`、通常の保型関数に働く作用素$\mathcal{R}$とは区別する）——を掛けて返す。
+$1$次元エルミート空間のユニタリ群$\mathrm{U}(1)$（ノルム$1$トーラス、有理点は$\{x \in E^\times : \tau_E(x)x = 1\}$）は可換群である。一般の$\mathrm{U}(1)$保型指標$\nu$に対して前節のラリス級数$(\mathcal{R}y)(g) = \sum_t \operatorname{mc}(t)\,y(gt)$を作用させると、$\nu(gt) = \nu(g)\nu(t)$より固有値は$\sum_t \operatorname{mc}(t)\,\nu(t)$となり、無条件に$\nu(t)$を含まない和になるわけではない。これに対し、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean`における**真空和**（`vacuumSum`）は定数関数$1$を入力にとったときの和$\sum_t \operatorname{mc}(t)$である。後述の定理 55.4では、行列係数$\operatorname{mc}(t)$を決めるヴェイユ表現側の指標$b$に分裂指標$\upsilon$でずらした$b = \nu\upsilon^z$をとり、その真空和$\sum_t \operatorname{mc}(t)$を評価することで$\nu$に付随する$L$値を取り出す。
 
-このスカラーをヘッケ$L$関数で書くため、$\mathrm{U}(1)$の保型指標$\nu$をヒルベルトの定理$90$型の移送写像（ベースチェンジ）
+この真空和をヘッケ$L$関数で表すため、$\mathrm{U}(1)$の保型指標$\nu$をヒルベルトの定理$90$型の移送写像（ベースチェンジ）
 
 $$
 \widetilde{\nu}(x) := \nu\!\left(\frac{x}{\tau_E(x)}\right) \qquad (x \in \mathbb{A}_E^\times)
@@ -494,17 +505,19 @@ $$
 
 によって$E$のイデール類指標（<!--ref:dedekind-hecke#def-44-2|第{n}章 定義 {n}.2-->[第44章 定義 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#def-44-2)<!--/ref-->および<!--ref:dedekind-hecke#sec-44-3|§{n}.3-->[§44.3](./ch44-dedekind-zeta-and-hecke-l-functions.md#sec-44-3)<!--/ref-->）へ移す。主元$\alpha \in E^\times$に対して$\alpha/\tau_E(\alpha) \in \mathrm{U}(1)(F)$ゆえ$\widetilde{\nu}$は主イデール上自明である。以下では記号$\nu$や$\widetilde{\nu}$と$L$関数の値とを区別しつつ、移送指標$\widetilde{\nu}$の$L$関数を$L(z, \nu) := L(z, \widetilde{\nu})$と記す。
 
-さらに$E$の有限素点の有限集合$S$に対して、記号$L^S(z, \nu)$は**$S$だけでなくその複素共役$\tau_E(S)$に属する素点も合わせた$S \cup \tau_E(S)$の局所因子を除いた部分$L$関数**として定義する。各有限素点$w$の完備化$E_w$における一様化元を$\varpi_w$と書くとき、**$S \cup \tau_E(S)$によって$\widetilde{\nu}$の分岐素点をすべて取り除いた場合**（すなわちすべての$w \notin S \cup \tau_E(S)$で$\widetilde{\nu}$が未分岐である場合）に限って、
+さらに$E$の有限素点の有限集合$S$に対して、記号$L^S(z, \nu)$は**$S$だけでなくその複素共役$\tau_E(S)$に属する素点も合わせた$S \cup \tau_E(S)$の局所因子を除いた部分$L$関数**として定義する<!--mn:mn-55-3-->。
+
+::: margin mn-55-3 | 共役素点を含む除外規約 | 局所因子を除いた部分$L$関数
+$w \in S$の共役$\tau_E(w)$は$\mathrm{U}(1)(F_v)$の局所構造では同じ$F$の素点$v$の上に載っています。そのため$\mathrm{U}(1)$の局所因子を1つ落とすと$E$側では$w$と$\tau_E(w)$の双方を除くことになります。
+:::
+
+各有限素点$w$の完備化$E_w$における一様化元を$\varpi_w$と書くとき、**$S \cup \tau_E(S)$によって$\widetilde{\nu}$の分岐素点をすべて取り除いた場合**（すなわちすべての$w \notin S \cup \tau_E(S)$で$\widetilde{\nu}$が未分岐である場合）に限って、
 
 $$
 L^S(z, \nu) := \prod_{w \notin S \cup \tau_E(S)} \left(1 - \frac{\widetilde{\nu}(\varpi_w)}{(\mathrm{N}w)^z}\right)^{-1} \qquad (\operatorname{Re}(z) > 1)
 $$
 
-というオイラー積表示が定まる<!--mn:mn-55-3-->（$S \cup \tau_E(S)$の外に分岐素点が残っている場合はこのオイラー積は使えない）。なお$z > 1$の実点では<!--ref:dedekind-hecke#prop-44-2|第{n}章 命題 {n}.2-->[第44章 命題 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#prop-44-2)<!--/ref--> (1)よりこの積は絶対収束して非零となる。一方、境界点$z = 1$は絶対収束域に入らないため、次節で$z = 1$の値を扱う際には使う指標に対して実軸上の右極限$\lim_{\sigma \to 1+} L^S(\sigma, \nu)$として評価する。
-
-::: margin mn-55-3 | 共役素点を含む除外規約 | 局所因子を除いた部分$L$関数
-$w \in S$の共役$\tau_E(w)$は$\mathrm{U}(1)(F_v)$の局所構造では同じ$F$の素点$v$の上に載っています。そのため$\mathrm{U}(1)$の局所因子を1つ落とすと$E$側では$w$と$\tau_E(w)$の双方を除くことになります。
-:::
+というオイラー積表示が定まる（$S \cup \tau_E(S)$の外に分岐素点が残っている場合はこのオイラー積は使えない）。なお$z > 1$の実点では<!--ref:dedekind-hecke#prop-44-2|第{n}章 命題 {n}.2-->[第44章 命題 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#prop-44-2)<!--/ref--> (1)よりこの積は絶対収束して非零となる。一方、境界点$z = 1$は絶対収束域に入らないため、次節で$z = 1$の値を扱う際には使う指標に対して実軸上の右極限$\lim_{\sigma \to 1+} L^S(\sigma, \nu)$として評価する。
 
 ### 真空和のオイラー積商公式と分岐素点の注意
 
@@ -512,7 +525,7 @@ $n = 1$の$\mathrm{U}(1)$から階数$u = 2z$の標準総正定値空間$\mathrm
 
 <a id="thm-55-4"></a>
 > **定理 55.4（$1$次元補助リフトの真空和と部分ヘッケ$L$値）**
-> 整数$z > 1$、$E$の有限素点の有限集合$S$、および$\mathrm{U}(1)$の保型指標$\nu$をとる。$\nu$が指定された無限重み条件（`HasWeight`）を満たし、剰余指標が$S$の外で自明であると仮定する（したがって$\widetilde{\nu}$は$S \cup \tau_E(S)$の外で未分岐である）。このとき[`[Ser26]`](../references/bibliography.md#bib-ser26)の分裂指標$\upsilon$を用いて指標$\nu\upsilon^z$から作る$n = 1,\ u = 2z$の補助リフトの$S \cup \tau_E(S)$外真空和（`vacuumSum`）は、
+> 整数$z > 1$、$E$の有限素点の有限集合$S$、および$\mathrm{U}(1)$の保型指標$\nu$をとる。$\nu$が指定された無限重み条件（`HasWeight`）を満たし、剰余指標が$S$の外で自明であると仮定する（したがって$\widetilde{\nu}$は$S \cup \tau_E(S)$の外で未分岐である）。このとき[`[Ser26]`](../references/bibliography.md#bib-ser26)の分裂指標$\upsilon$を用いて指標$b = \nu\upsilon^z$から作る$n = 1,\ u = 2z$の補助リフトの$S \cup \tau_E(S)$外真空和（`vacuumSum`）は、
 >
 > $$
 > \frac{L^S(z, \nu^{-1})}{\displaystyle\prod_{w \notin S \cup \tau_E(S)} \bigl(1 - s_w (\mathrm{N}w)^{-z}\bigr)^{-1}}
@@ -622,7 +635,9 @@ $$
 Z(\xi) := \det(\Theta_\xi^* \Theta_\xi)
 $$
 
-とおく（比$Z(\xi)/Z(1)$をとれば任意の基底に対するグラム行列式の比に一致することを<!--ex:doubling-rallis#exr-55-4|問題 {n}.4-->[問題 55.4](../exercises/ex55.md#exr-55-4)<!--/ex-->で確かめる）。ここで終域$\mathcal{A}(Y_m)$や総正定値な比較リフトの終域における内積の規約を明確にしておこう。<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/Adelic/AutomorphicForms/PAdicGauge.lean`、`New/Reduction/IntegralTargetForms.lean`）と同様に、ここでのペアリングは各レベルごとの標準類和（安定化群の位数の逆数重み、最終レベルでは安定化群が自明）であり、固定した同じ値の内積である<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->の式`(49.1)`と比べると体積因子$\operatorname{vol}(U)$を掛けない。また<!--ref:doubling-rallis#sec-55-3|§{n}.3-->[§55.3](#sec-55-3)<!--/ref-->のラリス内積公式`(55.1)`における商積分や体積因子とも別規約であるため、$Z(\xi)$や次の$Z_j(\eta)$にレベル依存因子を勝手に同一視して混ぜてはならない。
+とおく（比$Z(\xi)/Z(1)$が$\mathcal{H}_0$の任意の基底に対するグラム行列式比に一致することは<!--ex:doubling-rallis#exr-55-4|問題 {n}.4-->[問題 55.4](../exercises/ex55.md#exr-55-4)<!--/ex-->で確かめる）。ここで$Z(\xi)$は$\mathcal{H}_0$の$d_T$本全体の像が定める量であり、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->で選んだ独立列$n$本（$n \le d_T$、前半のエルミート空間の階数$n$とは別）のグラム行列式とは異なる。また同定理で無捻り像$\Theta_1 y$に作用させた体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$と指標捻り$\xi$は別の操作であるため、各$\Theta_\xi$の単射性は後述の定理 55.5で$Z(\xi) > 0$を得て初めて保証される。
+
+終域$\mathcal{A}(Y_m)$や次段の比較リフト終域の内積は、<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/Adelic/AutomorphicForms/PAdicGauge.lean`、`New/Reduction/IntegralTargetForms.lean`）と同じ各レベルの標準類和（安定化群の位数の逆数重み）である。<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->の式`(49.1)`と異なり体積因子$\operatorname{vol}(U)$を掛けず、<!--ref:doubling-rallis#sec-55-3|§{n}.3-->[§55.3](#sec-55-3)<!--/ref-->の式`(55.1)`の商積分とも別規約であるため区別する。
 
 <!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖は階数$r,\ r + t,\ r + 2t,\ \dots,\ r + mt$（$t = 5r$）の空間を順に渡っていくが、途中の保型形式空間どうしに同じ次元や正方行列でつなぐ前提はないため、$Z(\xi)$に正方行列の積公式$\det(AB) = \det A\det B$をそのまま適用して「鎖の途中の矢印の行列式の積」へ分解することはできない。
 
@@ -632,7 +647,7 @@ $$
 u_{j, \eta}\colon \mathcal{W}_j \longrightarrow \mathcal{V}_{j, \eta}
 $$
 
-を構成する。始域$\mathcal{W}_j$は階数$r$の空間$W_j$上の良い型の保型形式がなす有限次元内積空間であり、<!--ref:theta-lifts#def-53-2|第{n}章 定義 {n}.2-->[第53章 定義 53.2](./ch53-chained-theta-lifts-and-second-moment.md#def-53-2)<!--/ref-->で用いた中心冪等元が定める射影$e_0$に対応する良い型の切り出しとして構成され、`targetDim_eq_finrank_goodForms_spaceW`により$\dim_{\mathbb{C}} \mathcal{W}_j = d_T$を満たす。一方、終域$\mathcal{V}_{j, \eta}$は階数$r + t$の標準総正定値エルミート空間$V_j$側の内積空間であって、重み・レベル・中心指標を通じて$\eta$に依存し得る（文脈上明らかな箇所では$\eta$を省いて$\mathcal{V}_j$とも書く）。各$j$について$u_{j, \eta}$のグラム行列式を
+を構成する。始域$\mathcal{W}_j$は階数$r$の空間$W_j$上で<!--ref:theta-lifts#def-53-2|第{n}章 定義 {n}.2-->[第53章 定義 53.2](./ch53-chained-theta-lifts-and-second-moment.md#def-53-2)<!--/ref-->の射影$e_0$に対応する良い型を切り出した内積空間で、`targetDim_eq_finrank_goodForms_spaceW`により$\dim_{\mathbb{C}} \mathcal{W}_j = d_T$を満たす。終域$\mathcal{V}_{j, \eta}$は階数$r + t$の標準総正定値空間$V_j$側の内積空間であり、重み・レベル・中心指標を通じて$\eta$に依存し得る。各$j$について$u_{j, \eta}$のグラム行列式を
 
 $$
 Z_j(\eta) := \det(u_{j, \eta}^* u_{j, \eta})
@@ -648,17 +663,20 @@ $$
 \rho(\nu, \eta, z) := \frac{\bigl\lvert L^{S_M \cup Q}\bigl(z, (\nu\eta)^{-1}\bigr)\bigr\rvert}{\bigl\lvert L^{S_M}(z, \nu^{-1})\bigr\rvert}
 $$
 
-とおく。$z = 1$では<!--ref:doubling-rallis#sec-55-4|§{n}.4-->[§55.4](#sec-55-4)<!--/ref-->で注意した通り右極限$\lim_{\sigma \to 1+}$として読み、任意の$\mathrm{U}(1)$指標ではなくここで使う`CriticalPair`についてのみ、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Lib/ClassField/HeckeL/EulerProduct.lean`、`Avatar/HeckeBaseChange.lean`、`New/Determinant/Chain/Moduli.lean`）が分子・分母の極限の有限性と分母の非零性を保証している。
+とおく。$z = 1$では<!--ref:doubling-rallis#sec-55-4|§{n}.4-->[§55.4](#sec-55-4)<!--/ref-->の通り右極限$\lim_{\sigma \to 1+}$として読む。ここで使う`CriticalPair`については、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/ClassField/Avatar/HeckeBaseChange.lean`内の`HasWeight.L_ne_zero`（非零無限重み・有限素点の有限集合・実点$s \ge 1$に対する非零性）および`Lib/ClassField/HeckeL/EulerProduct.lean`・`New/Determinant/Chain/Moduli.lean`により、分子・分母の極限の有限性と分母の非零性が保証される。
 
 ここで補助リフトの規格化ノルムとの関係も押さえておこう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New/OneLift/HeckeValues/TwistedRatio.lean`の宣言`ratio_eq_algPart_div`は、指定された組$(\nu, z)$が階数$2z$の条件`HasLiftRank`（とくに$z \ge 2$）を満たすとき、
 
 $$
+\begin{aligned}
 \rho(\nu, \eta, z)
-= \frac{\operatorname{algPart}(\eta)}{\operatorname{algPart}(1)}, \qquad
-\operatorname{algPart}(\eta) := \frac{\lVert\operatorname{trivialLift}(\eta)\rVert^2}{q^{2z - 1}}
+&= \frac{\operatorname{algPart}(\eta)}{\operatorname{algPart}(1)}, \\
+\operatorname{algPart}(\eta)
+&:= \frac{\lVert\operatorname{trivialLift}(\eta)\rVert^2}{q^{2z - 1}}
+\end{aligned}
 $$
 
-という補助リフトの二乗ノルム比に等しいことを与えている。他方、$z = 1$では$2z = 2 > 2$が成り立たず定理 55.2の安定範囲から外れるため、そこでは**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) v1.5.15 §14(4) で扱われる別の階数$2$の周期計算が用いられる。
+という補助リフトの二乗ノルム比に等しいことを与えている。他方、$z = 1$では$2z = 2$なので$2z > 2$を満たさず定理 55.2の安定範囲から外れるため、そこでは**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) v1.5.15 §14(4) で扱われる別の階数$2$の周期計算が用いられる。
 
 さらに$1 \le j \le m$の無捻りの各段に対応する指標を$\mu_j^0$と記す。任意の異なる$2$段$1 \le i < j \le m$の指標の比は
 
@@ -696,7 +714,7 @@ $$
 >    \tag{55.4}
 >    $$
 
-定理 55.5の正値性(1)により、各許容捻り$\xi$に対する鎖の制限写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{A}(Y_m)$が単射であること、したがって<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->で選んだ$\mathcal{H}_0$内の$n$本の線形独立列の像$\Theta_\xi y_1, \dots, \Theta_\xi y_n$も各$\xi$ごとに線形独立であることがここで初めて保証される。また異なる次元の空間を経由する鎖のグラム行列式比には単純な行列式積法則が使えないため、内積空間での展開を二重化法で組み直すことで初めて式`(55.4)`の因数分解が現れる。
+定理 55.5の正値性(1)により、各許容捻り$\xi$に対する鎖の制限写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{A}(Y_m)$が単射となり、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->で選んだ$\mathcal{H}_0$内の$n$本の線形独立列の像$\Theta_\xi y_1, \dots, \Theta_\xi y_n$も各$\xi$ごとに線形独立であることがここで初めて保証される（$n < d_T$の不足分$d_T - n$本の補充は<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で行う）。また途中の空間が同次元とは限らない鎖のグラム行列式比には単純な行列式積法則が使えないため、内積空間での展開を二重化法で組み直すことで初めて式`(55.4)`の因数分解が現れる。
 
 ---
 
@@ -708,7 +726,7 @@ $$
 $2$冪$m$、$3$冪$r$、基本尺度$k = r + 1 - m$、および$t = 5r$の定義と偶奇性。
 
 ### 直交射影とグラム行列の表現 | <!--ref:theta-lifts#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-chained-theta-lifts-and-second-moment.md#lem-53-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-1|第{n}章 定理 {n}.1-->[第54章 定理 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-1)<!--/ref-->
-直交射影$P_\eta = P_\eta^*$の定義、表現行列、および正方行列の行列式積法則。
+部分空間$\mathfrak{M} \subseteq \mathcal{V}_{j, \eta}$への直交射影$P_\eta\colon \mathcal{V}_{j, \eta} \to \mathfrak{M}$（随伴$P_\eta^*\colon \mathfrak{M} \hookrightarrow \mathcal{V}_{j, \eta}$は包含写像であり、終域を含め直した射影$P_\eta^* P_\eta$が自己随伴）、表現行列、および正方行列の行列式積法則。
 
 ### 連鎖テータリフトと比較リフトへの分解 | <!--ref:doubling-rallis#thm-55-5|§{n}.5 定理 {n}.5-->[§55.5 定理 55.5](#thm-55-5)<!--/ref-->
 グラム行列式の正値性$Z(\xi) > 0,\ Z_j(\xi^j) > 0$と因数分解公式(55.4)。
@@ -730,7 +748,7 @@ $$
 u_{j, \eta}^*\,U_\eta\,u_{j, \eta} = \rho_j(\eta)\,U^\circ
 $$
 
-が成り立つことが導かれる。スカラー$\rho_j(\eta)$が厳密に正となるのは、比較作用素の非零条件と、直後に示す係数和`heckeValueProd`に現れる部分$L$値二乗比の非負性および使用する`CriticalPair`での非消滅による。ここで$U_\eta$が終域$\mathcal{V}_{j, \eta}$上の作用素であるのに対し、$U^\circ$は始域$\mathcal{W}_j$上の$\eta$不変な基準作用素であり、働く空間そのものが異なる<!--mn:mn-55-4-->。
+が成り立つことが導かれる。スカラー$\rho_j(\eta)$が厳密に正となるのは、比較作用素族の非零性（`ratio_ne_zero`）から$\rho_j(\eta) \ne 0$が従い、後述する積`heckeValueProd`の比の表示（$q$冪と部分$L$値二乗比の積）から非負性$\rho_j(\eta) \ge 0$が従うためである。ここで$U_\eta$が終域$\mathcal{V}_{j, \eta}$上の作用素であるのに対し、$U^\circ$は始域$\mathcal{W}_j$上の$\eta$不変な基準作用素であり、働く空間そのものが異なる<!--mn:mn-55-4-->。
 
 ::: margin mn-55-4 | 比較作用素と基準作用素 | 働く空間そのものが異なる
 $U_\eta$は階数$r + t$側の終域$\mathcal{V}_{j, \eta}$上に働く比較作用素であり、$U^\circ$は階数$r$側の始域$\mathcal{W}_j$（次元$d_T$）上に働く$\eta$に依らない正定値自己随伴作用素です。
@@ -742,7 +760,7 @@ $$
 D_j(\eta) = \langle f_1, U_\eta f_1 \rangle = \frac{1}{2}(3 + 1) = 2
 $$
 
-を得る。一方$u^* U_\eta u = (1, 1)\operatorname{diag}(3, 1)(1, 1)^t = 4$であるから、$Z_j(\eta)D_j(\eta) = 2 \cdot 2 = 4 = u^* U_\eta u$と一致する。一般の次元$d_T$でも同じ等式が線形代数のみで証明できる。
+を得る。一方$u^* U_\eta u = (1, 1)\operatorname{diag}(3, 1)(1, 1)^t = 4$であるから、$1$次元ではスカラーとして$Z_j(\eta)D_j(\eta) = 2 \cdot 2 = 4 = u^* U_\eta u$と一致し、$1$次元を超えると行列式の等式$Z_j(\eta)D_j(\eta) = \det(u^* U_\eta u)$になる。一般の次元$d_T \ge 1$でこの行列式の等式を線形代数のみで証明しよう。
 
 <a id="thm-55-6"></a>
 > **定理 55.6（比較作用素の圧縮行列式とグラム行列式の積公式）**
@@ -836,9 +854,9 @@ $$
 \tag{55.6}
 $$
 
-が得られる。比を$Z(\xi)/Z(1)$から$Z(1)/Z(\xi)$へ反転させたため、各$j$の圧縮行列式比は分子に$D_j(\xi^j)$、分母に$D_j(1)$が載る向きになる（$\rho_j(\xi^j)$と$D_j(\xi^j)$の向きを逆に取り違えてはならない）。式`(55.6)`に現れる$q$冪・部分ヘッケ$L$値比・圧縮行列式比のそれぞれは、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で各素点ごとの高さ評価および数体の積公式に組み込まれるため、この段階で勝手に因子を相殺しようとせず式`(55.6)`のまま引き渡す。
+が得られる。無捻り$Z(1)$を分子に反転させたため、右辺では$D_{ij}(\xi)$と$\rho_j(\xi^j)$が逆数で入り、圧縮行列式比は$D_j(\xi^j)/D_j(1)$の向きで残る。
 
-ここで章冒頭の問い「個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのか」に答えが揃った。第$1$に、二重化空間$V \oplus (-V)$上の対角幾何学と条件`IsClean`によるラリス内積公式（定理 55.2）が、$2$つの保型商上の内積を$1$つの群上の相対位置積分に畳み込む。第$2$に、$1$次元補助リフトの真空和が素点ごとのオイラー積へ割れて部分ヘッケ$L$値の商を生み（定理 55.4）、これが比較リフトと比較作用素の積公式（定理 55.5・定理 55.6）を経由して式`(55.6)`の比$Z(1)/Z(\xi)$に素数ごとの局所因子および圧縮行列式比として現れるのである。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では、ここに不足列の補充と同時整化指数および不活性素数での可除性を合わせて数体の積公式を適用し、グラム行列式の算術的下界（定理C）を完成させる。
+以上で章冒頭の問い「個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのか」への答えが揃った。二重化空間$V \oplus (-V)$の幾何学と`IsClean`によるラリス内積公式（定理 55.2）が$2$つの保型商上の内積を相対位置積分に畳み込み、安定範囲$z \ge 2$では$1$次元補助リフトの真空和のオイラー積商（定理 55.4）、絶対収束域外の境界点$z = 1$では実軸上の右極限$\lim_{\sigma \to 1+}$による部分ヘッケ$L$値比と周期評価を合わせて、比較リフトと比較作用素の積公式（定理 55.5・定理 55.6）が比$Z(1)/Z(\xi)$を式`(55.6)`の$q$冪・部分ヘッケ$L$値比・圧縮行列式比へ分解する。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では不足列の補充・同時整化指数・不活性素数での可除性をこの式`(55.6)`と結合し、数体の積公式からグラム行列式の算術的下界（定理C）を導く。
 
 ---
 
@@ -853,5 +871,5 @@ $$
 
 1984年の論文 *Injectivity properties of liftings associated to Weil representations*（[`[Ral84]`](../references/bibliography.md#bib-ral84)）において、ラリスはシンプレクティック群$\mathrm{Sp}$と直交群$\mathrm{O}$の双対対に対し、テータリフトの像の内積を元の空間上の積分に結び付ける視点から持ち上げの非消滅条件や単射性を体系的に調べた。続いて1987年には、ピアテツキ＝シャピロとの共著論考 *L-functions for the classical groups*（[`[PSR87]`](../references/bibliography.md#bib-psr87)、LNM 1254 所収 pp. 1–52）およびラリス単著の講義録 *L-Functions and the Oscillator Representation*（[`[Ral87]`](../references/bibliography.md#bib-ral87)、LNM 1245）という異なる$2$著作において、二重化空間$V \oplus (-V)$の退化アイゼンシュタイン級数とゼータ積分を開展して内積を保型$L$関数の特殊値に結び付ける枠組みが展開された（なお、ユニタリ群上の条件`IsClean`や`IsSharp`といった2026年の証明特有の定式化は、これら1984年・1987年の著作に直接含まれるものではなく現代の再構成に属する）。
 
-それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式をまったく新しい定量問題へと転用した。古典理論でも$1$つの方向で像が非零に残ることと空間全体での単射性は一般には別問題であるが、2026年の証明ではさらに進んで、$\mathcal{H}_0$の$d_T$本の正規直交基底の像が張る体積の二乗——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻り$\xi$を掛けたときとでどう比をとるかを測った。行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせて得た式`(55.6)`は、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の$n$本（$n \le d_T$）に不足分$d_T - n$本を補った基底の上で積公式と高さ評価に結び付き、無捻りグラム行列式の算術的下界（定理C）を生む。
+それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式を連鎖テータリフトの定量評価へと接続した。古典理論でも$1$つの方向で像が非零に残ることと空間全体での単射性は一般には別問題であるが、2026年の証明ではさらに進んで、$\mathcal{H}_0$の$d_T$本の正規直交基底の像が張る体積の二乗——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻り$\xi$を掛けたときとでどう比をとるかを測った。行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせて得た式`(55.6)`は、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の$n$本（$n \le d_T$）に不足分$d_T - n$本を補った基底の上で積公式と高さ評価に結び付き、無捻りグラム行列式の算術的下界（定理C）を生む。
 :::
