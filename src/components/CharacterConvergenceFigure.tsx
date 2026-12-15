@@ -703,7 +703,7 @@ export function CharacterConvergenceFigure() {
   const rightLegend: readonly LegendItem[] = isAtEnd
     ? [
         { id: 'pref', kind: 'line', color: 'primary', label: <><MathInline tex="S_1\dots S_{240}" />（全区間）</> },
-        { id: 'sn', kind: 'ring', color: 'amber', label: <>◎ <MathInline tex="S_{240}" />（現在・参考有限和）</> },
+        { id: 'sn', kind: 'ring', color: 'amber', label: <><MathInline tex="S_{240}" />（現在・参考有限和）</> },
         { id: 'en', kind: 'band', color: 'secondary', label: <>上界円 <MathInline tex="E_{240}" /></> }
       ]
     : [
@@ -711,8 +711,8 @@ export function CharacterConvergenceFigure() {
         ...(!diffExactZero
           ? [{ id: 'tail', kind: 'dashed' as const, color: 'muted' as const, label: <><MathInline tex={`S_{${model.N}}\\dots S_{240}`} />（残り参考）</> }]
           : []),
-        { id: 'sn', kind: 'ring', color: 'amber', label: <>◎ <MathInline tex={`S_{${model.N}}`} />（現在）</> },
-        { id: 's240', kind: 'dot', color: 'rose', label: <>◆ <MathInline tex="S_{240}" />（参考有限和）</> },
+        { id: 'sn', kind: 'ring', color: 'amber', label: <><MathInline tex={`S_{${model.N}}`} />（現在）</> },
+        { id: 's240', kind: 'dot', color: 'rose', label: <span className="lconv-ref-key"><MathInline tex="S_{240}" />（参考有限和）</span> },
         { id: 'en', kind: 'band', color: 'secondary', label: <>上界円 <MathInline tex={`E_{${model.N}}`} /></> }
       ];
 

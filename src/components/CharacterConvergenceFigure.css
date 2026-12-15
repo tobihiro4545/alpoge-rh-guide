@@ -170,3 +170,12 @@
   stroke-width: 2.5px;
   stroke-linejoin: round;
 }
+
+/* 右図凡例の参考有限和 S_240 のみ、自動付与の桃丸を図に合う菱形へ整形 */
+.p3-legend-item:has(.lconv-ref-key) > .p3-swatch-dot {
+  width: 7px;
+  height: 7px;
+  margin-inline: 1px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
