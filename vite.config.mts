@@ -92,7 +92,8 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-43-01': ['GaussianPrimesFigure', 'GaussianPrimesFigure'],
   'fig-46-01': ['FundamentalDomainFigure', 'FundamentalDomainFigure'],
   'fig-51-01': ['BehrendSphereFigure', 'BehrendSphereFigure'],
-  'fig-52-01': ['SeesawChainsFigure', 'SeesawChainsFigure']
+  'fig-52-01': ['SeesawChainsFigure', 'SeesawChainsFigure'],
+  'fig-57-01': ['MainInequalityFigure', 'MainInequalityFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
