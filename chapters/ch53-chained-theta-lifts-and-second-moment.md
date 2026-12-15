@@ -1,14 +1,14 @@
 # 第<!--chnum:theta-lifts-->53<!--/chnum-->章 二次モーメントと平行移動像の線形独立性（定理B）
 
-$2$つの方向を有限群の作用で何回動かせば、$5$次元の空間を張れるだろうか。ただし、$d_X$次元の空間の像を動かして$d_T$次元の目標空間を張るには、$1$回の移動で増える次元が高々$d_X$であるため、全体を張るには少なくとも$d_T / d_X$回、大部分を張る場合でもその割合の個数が次元勘定から自然に必要になる。本章で確立する平行移動の個数上限は$(\#I)\,d_X \le 5\,d_T\log(1 + 2 b^2)$、すなわちこの自然な必要量$d_T / d_X$に因子$5\log(1 + 2 b^2)$を掛けた値である。
-
-まず小さな有限次元の模型で、この仕組みを確かめよう。標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
+$2$つの方向を有限群の作用で何回動かせば、$5$次元の空間を張れるだろうか。小さな有限次元の模型で確かめよう。標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
 
 さらに有限群$G := \mathbb{Z}/5\mathbb{Z}$が$\mathcal{H}$上に添字の巡回シフト$\rho(h) u_j := u_{j + h \bmod 5}$でユニタリに作用するとする。すると平行移動$h = 0$の像は$\operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$で次元$2$、$h = 2$の像は$\operatorname{span}_{\mathbb{C}}\{u_2, u_3\}$、$h = 3$の像は$\operatorname{span}_{\mathbb{C}}\{u_3, u_4\}$となり、$1$回の像の次元が高々$2$であるため$2$個の移動では次元$4$以下にとどまって$\mathcal{H}$全体を張ることは不可能だが、$3$個の移動$h = 0, 2, 3$で次元$5$を達成する。
 
 この$3$回の平行移動で並べた$6$本の列$u_0, u_1, u_2, u_3, u_3, u_4$をよく見ると、同じ列$u_3$が重複して現れるため、候補の列がすべて一次独立になるわけではない。それでも重複を抱えたまま、$3$個の平行移動から目標空間の$5$本の一次独立な列を取り出せる。
 
-<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->では上段の総定値ユニタリ群$X_0$と下段の群$Y_0$をポアンカレ写像$\Pi$および二本のテータリフト鎖で結びつけた。保型形式の舞台では、出発空間の次元$d_X$が目標空間の次元$d_T$より小さいまま、有限群$G$の平行移動像を足し合わせて$d_T$の大部分を張る多数の一次独立列を取り出す必要があり、その主張が**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1および**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**である。
+一般に$d_X$次元の空間の像を動かして$d_T$次元の目標空間を張るには、$1$回の移動で増える次元が高々$d_X$であるため、全体を張るには少なくとも$d_T / d_X$回、大部分を張る場合でもその割合の個数が次元勘定から必要になる。本章で示す平行移動の個数上界$(\#I)\,d_X \le 5\,d_T\log(1 + 2 b^2)$は、この$d_T / d_X$に因子$5\log(1 + 2 b^2)$を掛けた値である。
+
+<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->では、上段の総正定値エルミート空間$X_0$と下段の不定値エルミート空間$Y_0$に対し、それぞれのユニタリ群上の保型形式空間をポアンカレ写像$\Pi$および二本のテータリフト鎖で結びつけた。この保型形式の舞台では、出発空間の次元$d_X$が目標空間の次元$d_T$より小さくても、有限群$G$による多数の平行移動像で補って$d_T$の大部分を張る一次独立列を取り出せるだろうか。これに答えるのが、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1および**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**である。
 
 本章の目標は、少ない平行移動の総数と目標空間の大部分を張る高い次元を同時に満たす仕組みを解明し、定理Bとして確立することである。保型形式と表現論の解析から得られる一次評価・二次モーメント上界・分岐余次元評価は`[Ser26]`の結果として適用範囲を明示して用い、それらから平均作用素・コーシー＝シュワルツの不等式・貪欲法・部分空間への制限によって定理Bを導く線形代数部分は本書で証明する。とくに次章で長さや分母の小さな元を束ねる場面に備え、任意の有限生成系から一次独立列を抜き出す形まで仕上げる。
 
@@ -24,7 +24,7 @@ $2$つの方向を有限群の作用で何回動かせば、$5$次元の空間�
 
 本節では、線形写像が部分空間上で保つ大きさを群平均と相性よく測るため、基底に依らないトレースとヒルベルト＝シュミット内積を導入し、その巡回性と直交射影の収縮性を証明する。
 
-ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、単位ベクトル上の像の大きさの最大値をとる作用素ノルムは部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。
+ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、非零の定義域で単位ベクトル上の像の大きさの最大値をとる作用素ノルム（零空間上では$0$）は部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。
 
 本書では<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->および<!--ref:seesaw-theta-chains#def-52-1|第{n}章 定義 {n}.1-->[第52章 定義 52.1](./ch52-theta-lifts-and-seesaw-duality.md#def-52-1)<!--/ref-->と一貫して、すべての有限次元複素内積空間$E$の内積$\langle \cdot, \cdot \rangle_E$を第$1$変数について反線形、第$2$変数について線形にとる。このとき<!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->と同様に、線形写像$C\colon E_1 \to E_2$の随伴$C^*\colon E_2 \to E_1$は$\langle C^* y, x \rangle_{E_1} = \langle y, C x \rangle_{E_2}$（$\forall x \in E_1,\ \forall y \in E_2$）によって一意に定まる。
 
@@ -231,7 +231,7 @@ $$
 
 ここで「中心」とは群環$\mathbb{C}[G]$の表現像に関する可換性を意味し、$e_0$はすべての群元$h \in G$に対する作用$\rho(h)$および群環$\mathbb{C}[G]$の像と可換である（$\operatorname{End}_{\mathbb{C}}(\mathcal{H})$全体と可換なわけではない）。
 
-次に、類とベッセル座標の標準エルミート空間$V_{\mathrm{coord}}$と$V$の間の線形同型$\Phi\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$（`[Ser26]`の`New.Data.sourceFormCoords`）を用いて$V_{\mathrm{coord}}$の標準内積を$V$へ引き戻し、これと良い型の目標空間（`targetForms`）、尺度付きポアンカレ写像（`New.Data.scaledPoincare`）、および平行移動ポアンカレ写像（`goodPoincare`）を定める（以下の定理番号に先行して同じ文字を用いるが、本章の主定理である「定理B」とは別記号である）。
+次に、類とベッセル座標の標準エルミート空間$V_{\mathrm{coord}}$と$V$の間の線形同型$\Phi_{\mathrm{coord}}\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$（`[Ser26]`の`New.Data.sourceFormCoords`）を用いて$V_{\mathrm{coord}}$の標準内積を$V$へ引き戻し、これと良い型の目標空間（`targetForms`）、尺度付きポアンカレ写像（`New.Data.scaledPoincare`）、および平行移動ポアンカレ写像（`goodPoincare`）を定める（写像$B$と定理Bは区別する）。
 
 <a id="def-53-2"></a>
 > **定義 53.2（良い型の目標空間・尺度付きポアンカレ写像$B$と平行移動写像$F_h$）**
@@ -247,13 +247,13 @@ $$
 >    $$
 >
 >    とおいて$\mathcal{H}_0$を良い型の**目標形式空間**という。
-> 2. **尺度付きポアンカレ写像$B$**：<!--ref:seesaw-theta-chains#sec-52-5|第{n}章 §{n}.5-->[第52章 §52.5](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-5)<!--/ref-->で定めた選んだ組$(t_0, g)$に付随するポアンカレ写像を$\Pi\colon V \to \mathcal{H}$とし、線形同型$\Phi\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$によって$V$に$V_{\mathrm{coord}}$の標準エルミート内積を引き戻す。主レベルの体積因子$\operatorname{vol}(J) > 0$およびユニポテント部分の余体積$\nu > 0$を用いて、**尺度付きポアンカレ写像**を
+> 2. **尺度付きポアンカレ写像$B$**：<!--ref:seesaw-theta-chains#sec-52-5|第{n}章 §{n}.5-->[第52章 §52.5](./ch52-theta-lifts-and-seesaw-duality.md#sec-52-5)<!--/ref-->で定めた選んだ組$(t_0, g)$に付随するポアンカレ写像を$\Pi\colon V \to \mathcal{H}$とし、線形同型$\Phi_{\mathrm{coord}}\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$によって$V$に$V_{\mathrm{coord}}$の標準エルミート内積を引き戻す。主レベルの体積因子$\operatorname{vol}(J) > 0$およびユニポテント部分の余体積$\nu > 0$を用いて、**尺度付きポアンカレ写像**を
 >
 >    $$
->    B := (\operatorname{vol}(J)\,\nu)^{-1/2}\,(\Pi \circ \Phi^{-1}) \colon V_{\mathrm{coord}} \to \mathcal{H}
+>    B := (\operatorname{vol}(J)\,\nu)^{-1/2}\,(\Pi \circ \Phi_{\mathrm{coord}}^{-1}) \colon V_{\mathrm{coord}} \to \mathcal{H}
 >    $$
 >
->    で定める（引き戻し内積のもとで$\Phi$により$V$と$V_{\mathrm{coord}}$を同一視するとき、$B\colon V \to \mathcal{H}$とも書く）。
+>    で定める（引き戻し内積のもとで$\Phi_{\mathrm{coord}}$により$V$と$V_{\mathrm{coord}}$を同一視するとき、$B\colon V \to \mathcal{H}$とも書く）。
 > 3. **平行移動ポアンカレ写像$F_h$**：各群元$h \in G$に対し、平行移動と良い型への射影を施した写像を
 >
 >    $$
@@ -412,7 +412,7 @@ $$
 >    $$
 >
 >    を満たす。
-> 2. **座標同型と非零定数倍のもとでの保存**：別の有限次元ベクトル空間$V_0$からの線形同型$\Phi\colon V_0 \xrightarrow{\sim} V$と非零定数$c \in \mathbb{C}^\times$によって$F_h := c\,(e_0 \rho(h) B) \circ \Phi\colon V_0 \to \mathcal{H}_0$（$h \in G$）を定めるとき、任意の部分空間$W \subseteq \mathcal{H}_0$に対して(1)と同じ$h \in G$が$\dim_{\mathbb{C}} F_h^{-1}(W) = \dim_{\mathbb{C}} U \le \frac{1 + \alpha + 3\varepsilon}{2}\,d_X$を満たす。とくに十分大きな自然数$x$における許容データ$D$（$b^2 \ge 72$）のもとでは、定義 53.2 の写像$F_h = (\#G) e_0 \rho(h) \Pi$と$\varepsilon = (8 b^2)^{-1}$に対してこの評価が成り立つ。
+> 2. **座標同型と非零定数倍のもとでの保存**：別の有限次元ベクトル空間$V_0$からの線形同型$\Phi_{\mathrm{coord}}\colon V_0 \xrightarrow{\sim} V$と非零定数$c \in \mathbb{C}^\times$によって$F_h := c\,(e_0 \rho(h) B) \circ \Phi_{\mathrm{coord}}\colon V_0 \to \mathcal{H}_0$（$h \in G$）を定めるとき、任意の部分空間$W \subseteq \mathcal{H}_0$に対して(1)と同じ$h \in G$が$\dim_{\mathbb{C}} F_h^{-1}(W) = \dim_{\mathbb{C}} U \le \frac{1 + \alpha + 3\varepsilon}{2}\,d_X$を満たす。とくに十分大きな自然数$x$における許容データ$D$（$b^2 \ge 72$）のもとでは、定義 53.2 の写像$F_h = (\#G) e_0 \rho(h) \Pi$と$\varepsilon = (8 b^2)^{-1}$に対してこの評価が成り立つ。
 
 **証明.** **(1)** 自己準同型$A \in \operatorname{End}_{\mathbb{C}}(\mathcal{H})$を
 
@@ -498,7 +498,7 @@ $$
 
 が得られる。両辺に$\varepsilon\,d_X$を加えて整理すれば$\dim_{\mathbb{C}} U \le \frac{1 + \alpha + 3\varepsilon}{2}\,d_X$、すなわち式`(53.3)`が証明された。
 
-**(2)** $c \ne 0$かつ$W$は部分空間ゆえ、任意の$v_0 \in V_0$について$F_h(v_0) = c\,e_0 \rho(h) B\bigl(\Phi(v_0)\bigr) \in W$となることと$\Phi(v_0) \in U = (e_0 \rho(h) B)^{-1}(W)$は同値である。したがって$F_h^{-1}(W) = \Phi^{-1}(U)$となり、$\Phi$が線形同型であることから$\dim_{\mathbb{C}} F_h^{-1}(W) = \dim_{\mathbb{C}} U$が成り立つ。許容データ$D$（$b^2 \ge 72$）のもとでは、定義 53.2 の$\Phi\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$（$d_X = \dim_{\mathbb{C}} V = \dim_{\mathbb{C}} V_{\mathrm{coord}}$）および$c := (\#G)(\operatorname{vol}(J)\,\nu)^{1/2} > 0$とおけば$F_h = c\,(e_0 \rho(h) B) \circ \Phi$と表せるから、定理 53.2 (2)の$2$条件をそのまま適用できる。$\blacksquare$
+**(2)** $c \ne 0$かつ$W$は部分空間ゆえ、任意の$v_0 \in V_0$について$F_h(v_0) = c\,e_0 \rho(h) B\bigl(\Phi_{\mathrm{coord}}(v_0)\bigr) \in W$となることと$\Phi_{\mathrm{coord}}(v_0) \in U = (e_0 \rho(h) B)^{-1}(W)$は同値である。したがって$F_h^{-1}(W) = \Phi_{\mathrm{coord}}^{-1}(U)$となり、$\Phi_{\mathrm{coord}}$が線形同型であることから$\dim_{\mathbb{C}} F_h^{-1}(W) = \dim_{\mathbb{C}} U$が成り立つ。許容データ$D$（$b^2 \ge 72$）のもとでは、定義 53.2 の$\Phi_{\mathrm{coord}}\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$（$d_X = \dim_{\mathbb{C}} V = \dim_{\mathbb{C}} V_{\mathrm{coord}}$）および$c := (\#G)(\operatorname{vol}(J)\,\nu)^{1/2} > 0$とおけば$F_h = c\,(e_0 \rho(h) B) \circ \Phi_{\mathrm{coord}}$と表せるから、定理 53.2 (2)の$2$条件をそのまま適用できる。$\blacksquare$
 
 この定理 53.3 の論理構造には、注意すべき点が$2$つある。それは、すべての部分空間$W$に共通の平行移動を$1$つ固定するのではなく、部分空間ごとに平行移動を選び直す順序<!--mn:mn-53-2-->で量化子が組まれていること、そして$U = (e_0 \rho(h) B)^{-1}(W)$が線形写像の逆像として常に定義され、$e_0 \rho(h) B$の逆行列を要しないことである。
 
@@ -561,7 +561,7 @@ $$
 
 一方、和空間$W' := W + F(V) \subseteq \mathcal{H}_0$への制限$\pi_W|_{W'}\colon W' \to \mathcal{H}_0 / W$を考えると、その核は$W' \cap \ker(\pi_W) = W' \cap W = W$であり、像は$\pi_W(W + F(V)) = \pi_W(F(V)) = \operatorname{Im}(\widetilde{F})$に一致する。再び次元定理を$\pi_W|_{W'}$に適用すれば$\dim_{\mathbb{C}} \operatorname{Im}(\widetilde{F}) = \dim_{\mathbb{C}} W' - \dim_{\mathbb{C}} W$を得るため、両者を等値して式`(53.4)`が示される。$\blacksquare$
 
-導入模型$V = \mathbb{C}^2 \to \mathcal{H}_0 = \mathbb{C}^5$（非零定数倍を省いて$F_h := \rho(h) B$とおく）の$3$段階の追跡に式`(53.4)`を当てはめよう。初期状態$W_0 := \{0\}$から始め、各段階で残りの次元を増やす$h_k$を選ぶと、次のように進む：
+導入模型$V = \mathbb{C}^2 \to \mathcal{H}_0 = \mathbb{C}^5$（非零定数倍を省いて$F_h := \rho(h) B$とおく）の$3$段階の追跡に式`(53.4)`を当てはめよう。初期状態$W_0 := \{0\}$から始め、各段階で張る空間の次元を増やす$h_k$を選ぶと、次のように進む：
 - **第$1$歩（$h_1 = 0$）**
   $F_0^{-1}(\{0\}) = \{0\}$（次元$0$）ゆえ増加は$2 - 0 = 2$となり、$W_1 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$（$\dim_{\mathbb{C}} W_1 = 2$）。
 - **第$2$歩（$h_2 = 2$）**
@@ -569,7 +569,7 @@ $$
 - **第$3$歩（$h_3 = 3$）**
   $F_3(v_0) = u_3 \in W_2,\ F_3(v_1) = u_4 \notin W_2$ゆえ$F_3^{-1}(W_2) = \mathbb{C} v_0$（次元$1$）で増加は$2 - 1 = 1$となり、$W_3 = \mathbb{C}^5$（$\dim_{\mathbb{C}} W_3 = 5$）。
 
-$h_3 = 3$では半分の$1$列が既知空間$W_2$に落ちたにもかかわらず、残り$1$列が新しい次元を持ち込むため、和空間は目標次元$5$に達する。
+$h_3 = 3$では$2$列のうち$1$列が既知空間$W_2$に落ちたにもかかわらず、残り$1$列が新しい次元を持ち込むため、和空間は目標次元$5$に達する。
 
 さて、もし$1$回の平行移動で増える次元が単に「少なくとも$1$次元以上」としか言えなかったとしたら、$d_T$次元の目標空間を埋めるのに最大で$d_T$回の平行移動が必要になり、$(\#I)\,d_X$の上界は$d_X d_T$の規模になる。すると次節の分岐制限で失われる次元の上界や、<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->の解析的上界で使う上界として十分ではなくなる。
 
@@ -691,7 +691,7 @@ $$
 実際、定理 53.3 において群$G$を自明群、$e_0 = \operatorname{id}_{\mathcal{H}}$、$B\colon \mathbb{C}^{32} \to \mathbb{C}^{33}$を先頭$32$座標への等長包含写像、$\varepsilon = \frac{1}{32}$とおくと、一次評価はすべての$U \subseteq \mathbb{C}^{32}$で成り立ち、二次モーメントも$33 \cdot 32 = (1 + \frac{1}{32})\cdot 32^2$と等号で成り立つにもかかわらず、どの平行移動を何個とっても最後の$1$次元は埋まらない<!--mn:mn-53-3-->。
 
 ::: margin mn-53-3 | 誤差閾値と反復の打ち切り | どの平行移動を何個とっても最後の$1$次元は埋まらない
-$\mathbb{C}^{32} \to \mathbb{C}^{33}$の例では、残りの割合が$\delta = \frac{1}{33} < \frac{3}{32} = 3\varepsilon$になっており、$2$条件をともに満たしながら全空間には到達しません。その代わり$b$を十分大きくとれば不足割合は$\frac{2}{b^2}$に抑えられ、残る不足次元はこのあとの<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の補充列で吸収されます。
+この$\mathbb{C}^{32} \to \mathbb{C}^{33}$（$\varepsilon = \frac{1}{32}$固定）の例では残り割合が$\delta = \frac{1}{33} < \frac{3}{32} = 3\varepsilon$となり、$2$条件を満たしても全空間には届きません。一方、許容データ（$\varepsilon = (8 b^2)^{-1}$）では不足割合が制限前で$\frac{2}{b^2}$以下、次節の分岐制限後でも$\frac{4}{b^2}$以下に抑えられ、残る不足次元は<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の補充列で補います。
 :::
 
 このあとの<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->（定理C）では不足分の基底を補充列で補うため、この段階で$\mathcal{H}_0$全体を張り切る必要はない。こうして制限前の出発空間$V = \mathcal{A}_0(X_0)$の上では、$\#I = O\bigl(\frac{d_T}{d_X}\log b\bigr)$個の平行移動によって目標空間$\mathcal{H}_0$の$1 - \frac{2}{b^2}$倍以上の次元を張れることが分かった。
@@ -717,7 +717,7 @@ $\mathbb{C}^{32} \to \mathbb{C}^{33}$の例では、残りの割合が$\delta = 
 
 本節では、保型シーソー恒等式が成り立つ分岐部分空間$S \subseteq V$へ定義域を制限した際の次元損失を評価し、任意の有限生成系から目標空間の大部分を張る一次独立列を抽出する定理Bを証明する。
 
-前節の定理 53.4 で得られたのは制限前の出発空間$V = \mathcal{A}_0(X_0)$全体に対する次元下界である。しかし<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->の保型シーソー恒等式$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}} B_{\xi, \Psi_\xi}\varphi$が成り立つのは、分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の元に限られる。
+前節の定理 53.4 で得られたのは制限前の出発空間$V = \mathcal{A}_0(X_0)$全体に対する次元下界である。しかし<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->が保型シーソー恒等式$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}} B_{\xi, \Psi_\xi}\varphi$を保証するのは分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の元に限られる。
 
 そこでまず、各写像$F_h$の定義域を$V$から$S$へ制限したときの和空間の次元損失と、任意の有限生成系から一次独立列を抜き出す操作を一般的な線形代数として証明する。
 
@@ -767,7 +767,13 @@ $$
 d_X - \dim_{\mathbb{C}} S \le \frac{f}{N - 1}\,d_X
 $$
 
-と抑えられる（本書ではこの数論的評価の証明を省く）。さらに上界$\frac{f}{N - 1} \le b^{-8}$は`[Ser26]`の`New.Data.f_div_N_sub_one_le`として与えられる一方、<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->の許容データでは$q_1 x_1 \mid b$（$x_1 \ge 2$）より$f = \varphi(q_1) < q_1 < b$であり、窓`(51.7)`から$m \ge 2$、$\bar{\kappa} \ge 1$、$M \ge b^{20}$、$\mathrm{rd}_E \ge 1$および$b \ge \sqrt{72} > 2\pi$を用いて$N \ge N_- \ge b^{11.5} > b^9 + 1$となるため、$\frac{f}{N - 1} \le b^{-8}$が直接確認できる。
+と抑えられる（本書ではこの数論的評価の証明を省く）。さらに上界$\frac{f}{N - 1} \le b^{-8}$は`[Ser26]`の`New.Data.f_div_N_sub_one_le`として与えられる一方、<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->の許容データから直接確認することもできる。実際、$q_1 x_1 \mid b$（$x_1 \ge 2$）より$f = \varphi(q_1) < q_1 < b$であり、$m \ge 2$、$M \ge b^{20}$、$\mathrm{rd}_E \ge 1$および$b \ge \sqrt{72} > 2\pi$から$\frac{M\,\mathrm{rd}_E}{2\pi} > b^{19}$ゆえ
+
+$$
+(m - 1)\log\!\left(\frac{M\,\mathrm{rd}_E}{2\pi}\right) \ge (m - 1)\log(b^{19}) \ge 19\log b
+$$
+
+が成り立つ。これと$\bar{\kappa} \ge 1$を式`(51.7)`の$\log N_-$の定義および直後の区間$\log N \in [\log N_-, \log N_- + \sqrt{\log b}]$に合わせると$\log N \ge \log N_- \ge (19 - \frac{15}{2})\log b = 11.5\log b$、すなわち$N \ge N_- \ge b^{11.5} > b^9 + 1$となり、$\frac{f}{N - 1} \le b^{-8}$が従う。
 
 ここで次章以降との接続のため、`[Ser26]`の`Reduction/ShortAndEnough`における正規化ポアンカレ写像`normalizedPoincare`を導入する。<!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->で得られた、選んだ同じ組$(t_0, g)$に付随する単一の非零定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$（平行移動$h \in G$ごとに取り直すものではない）と、<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->で像の長さと分母を揃えるために定まる正の有理数定数$c_B \in \mathbb{Q}_{>0}$（`invGainFactor`）を用い、各$h \in G$に対して制限写像
 
@@ -835,7 +841,7 @@ $$
 $r_I \in \mathbb{Z}$が$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr)d_T$を満たすため、$r_I$は切り上げ$\left\lceil \bigl(1 - \frac{4}{b^2}\bigr) d_T \right\rceil$以上となり、逆に差$d_T - r_I \in \mathbb{Z}$は切り捨て$\left\lfloor \frac{4}{b^2} d_T \right\rfloor$以下になります。たとえば$b = 10,\ d_T = 57$なら$\bigl(1 - \frac{4}{100}\bigr) \cdot 57 = 54.72$より$r_I \ge 55$本、補充すべき不足次元$57 - r_I$は高々$\lfloor 2.28 \rfloor = 2$本です。
 :::
 
-ここで章冒頭の問いに立ち返ろう。冒頭の模型では最小で$3$回の平行移動で$5$次元を張り切った。一般の場合でも、個数と出発次元の積$(\#I)\,d_X$の上界`(53.8)`と張る次元の下界`(53.9)`を同時に制御できたことで、分岐制限$V \to S$に伴う余次元損失$b^{-8} d_X$の$(\#I)$倍が$\frac{2}{b^2} d_T$以下に収まり、目標空間の$1 - \frac{4}{b^2}$倍以上を張る独立列が取り出せた。
+ここで章冒頭の問いに立ち返ろう。冒頭の模型では最小で$3$回の平行移動で$5$次元を張り切った。一般の場合でも、個数と出発次元の積$(\#I)\,d_X$の上界`(53.8)`と張る次元の下界`(53.9)`を同時に制御できたことで、定義域を$V$から$S$に制限するときの余次元損失$b^{-8} d_X$の$(\#I)$倍が$\frac{2}{b^2} d_T$以下に収まり、目標空間の$1 - \frac{4}{b^2}$倍以上を張る独立列が取り出せた。
 
 同時に、定理Bの射程を明確に区切っておこう。定理 53.5 が保証するのは目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$内における$y_1, \dots, y_{r_I}$の一次独立性までであり、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->で定めた下段の$m$段合成テータリフト$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を標的空間$\mathcal{H}_0$へ制限した写像（このあとの<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->以降で$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$、とくに自明な捻り$\xi = 1$に対して$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す）で送った像の一次独立性まではこの段階では言えない。また$S$の任意の正規直交基底を選んでも送った像の大きさや分母の上界は保証されないため、定理 53.5 (3)は$S$の任意の有限生成系に対して定式化してある。
 
