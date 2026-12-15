@@ -209,6 +209,20 @@
     - 付値の積公式と局所条件による体の特徴づけ、Theorem 3 および§5の Axiom 2a。
 100. <a id="bib-mathlib20"></a>**`[Mathlib20]`** **The mathlib Community**, *"The Lean Mathematical Library"*, *CPP '20* (2020)（[doi:10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824)、[論文](https://leanprover-community.github.io/papers/mathlib-paper.pdf)）.
      - Lean 4より前の数学ライブラリおよび型クラスの設計を確認できる。
+101. <a id="bib-dgm15"></a>**`[DGM15]`** **Adrian W. Dudek, Loïc Grenié, Giuseppe Molteni**, *"Primes in explicit short intervals on RH"*, [arXiv:1503.05403v2](https://arxiv.org/pdf/1503.05403v2) (2015).
+     - Theorem 1.1 を参照し、RHのもとで中心を指定した短区間に入る素数を扱う。
+102. <a id="bib-lls16"></a>**`[LLS16]`** **Youness Lamzouri, Xiannan Li, Kannan Soundararajan**, *"Conditional bounds for the least quadratic non-residue and related problems"*, [arXiv:1309.3595v3](https://arxiv.org/pdf/1309.3595v3)（2016年12月8日改訂版）.
+     - §1.1、Theorem 1.1(2)、Corollary 1.1、Lemma 2.2 を最小非剰余・部分群の外の素数・素数判定に参照（v3の改訂は旧版のLemma 6.1とTheorems 1.2、1.3関連）。
+103. <a id="bib-ank52"></a>**`[Ank52]`** **N. C. Ankeny**, *"The Least Quadratic Non Residue"*, *Annals of Mathematics* (1952)（[doi:10.2307/1969420](https://doi.org/10.2307/1969420)）.
+     - 二次非剰余の評価の原典として参照。
+104. <a id="bib-bac90"></a>**`[Bac90]`** **Eric Bach**, *"Explicit bounds for primality testing and related problems"*, *Mathematics of Computation* (1990)（[doi:10.1090/S0025-5718-1990-1023756-8](https://doi.org/10.1090/S0025-5718-1990-1023756-8)）.
+     - 素数判定などの明示的上界の原典で、上界の使い分けは`[LLS16]` §1.1と照合する。
+105. <a id="bib-mil76"></a>**`[Mil76]`** **Gary L. Miller**, *"Riemann's Hypothesis and Tests for Primality"*, *Journal of Computer and System Sciences* **13** (1976)（[論文](https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi76.pdf)）.
+     - 仮定付きの決定的素数判定の原論文として参照。
+106. <a id="bib-rab80"></a>**`[Rab80]`** **Michael O. Rabin**, *"Probabilistic algorithm for testing primality"*, *Journal of Number Theory* (1980)（[DOI](https://doi.org/10.1016/0022-314X%2880%2990084-0)）.
+     - 乱択の素数判定の原論文として参照。
+107. <a id="bib-aks04"></a>**`[AKS04]`** **Manindra Agrawal, Neeraj Kayal, Nitin Saxena**, *"PRIMES is in P"*, *Annals of Mathematics* **160** (2004), 781–793（[原論文](https://annals.math.princeton.edu/2004/160-2/p12)、[2019年の訂正](https://doi.org/10.4007/annals.2019.189.1.6)）.
+     - 決定性多項式時間での素数判定の原論文および Lemma 4.3 の訂正を参照。
 
 ---
 
@@ -285,6 +299,8 @@
     - 関数・命題・公理・コンパイルの仕様と、Lean v4.35.0 における使用公理の収集および `compareAt` による依存宣言の照合の実装を確認できる。
     - Lean v4.35.0 の公理の宣言　[propext](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L1612)、[Classical.choice](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L865)、[Quot.sound](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L543)、[sorryAx](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L794)
     - Lean v4.35.0 で `Setoid` として与えた同値関係のときの逆向きの定理　[Quotient.exact](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L2208-L2209)
+33. <a id="bib-sut17"></a>**`[Sut17]`** **Andrew V. Sutherland**, *18.785 Number Theory I*, MIT, Fall 2017.
+    - [Lecture 13](https://math.mit.edu/classes/18.785/2017fa/LectureNotes13.pdf) Theorem 13.5（完備化への分解）、[Lecture 19](https://math.mit.edu/classes/18.785/2017fa/LectureNotes19.pdf) Theorem 19.15（デデキントゼータの分解）、[Lecture 20](https://math.mit.edu/classes/18.785/2017fa/LectureNotes20.pdf) Theorem 20.1（クロネッカー＝ウェーバー）の参照先。
 
 ---
 
