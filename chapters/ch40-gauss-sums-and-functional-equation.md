@@ -892,7 +892,7 @@ $$
 - **次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の予告**
   ディリクレ$L$関数の**一般化リーマン予想（GRH）**（全非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあること）を定式化し、<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$(1 - \chi_{-d}(n))$と$n \equiv 1 \pmod q$による実重み残差の片側上界へ帰着させます。
 - **第VII〜VIII部への接続**
-  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転を導いたポアソン和公式は、第VII部（<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->）で多変数へ拡張され、格子テータ級数の反転を導きます。この反転が第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
+  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転を導いたポアソン和公式は、第VII部（<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->）で多変数へ拡張され、格子テータ級数の反転を導きます。この反転が第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
 :::
 
 ---
