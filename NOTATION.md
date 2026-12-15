@@ -125,7 +125,7 @@
 | $\operatorname{Li}(x)$ | オフセット付き対数積分 $\int_2^x \frac{dt}{\log t} = \operatorname{li}(x) - \operatorname{li}(2)$ | $x \ge 2$で滑らかに定義され、$\operatorname{li}(2)\approx 1.04516$。複素版の$\operatorname{Li}(x^\rho)$とは定義が異なる |
 | $E_\pm(z)$ | 実軸外の複素数$z = u + iv$（$v \ne 0$）に対する水平路複素指数積分$E_{\operatorname{sgn}(v)}(z) := \int_{-\infty + iv}^{u + iv}\frac{e^w}{w}\,dw = \int_{-\infty}^u \frac{e^{\tau + iv}}{\tau + iv}\,d\tau$ | <!--ch:riemann-1859#thm-24-2-->[第24章](./chapters/ch24-reading-riemann-1859.md#thm-24-2)<!--/ch-->で定義。$E_+$は上半平面$\operatorname{Im}(z) > 0$、$E_-$は下半平面$\operatorname{Im}(z) < 0$上の正則な枝で$E_\pm'(z) = e^z/z$を満たす（$w = 0$を避ける水平路で枝を一意に確定）。1次標準因子$E_1(w)$と区別する |
 | $\operatorname{Li}(x^\rho)$ | $x > 1$と非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）に対する複素対数積分$E_{\operatorname{sgn}(\gamma)}(\rho\log x)$ | <!--ch:riemann-1859#thm-24-2-->[第24章](./chapters/ch24-reading-riemann-1859.md#thm-24-2)<!--/ch-->の$\Pi_0(x)$明示公式で使用（$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{t^{\rho - 1}}{\log t}$）。実数の主値$\operatorname{li}(x)$やオフセット付き$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$と明確に区別する |
-| $\operatorname{minFac}(n)$ | 非負整数$n$の最小の自明でない約数（$n \ge 2$では最小素因数） | <!--ch:lean-verification#sec-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-1)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.1の`Nat.exists_infinite_primes`の読解で使用 |
+| $\operatorname{minFac}(n)$ | $n \ge 2$では最小素因数。Leanでは$\operatorname{minFac}(0) = 2$、$\operatorname{minFac}(1) = 1$と定める | <!--ch:lean-verification#sec-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-1)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.1の`Nat.exists_infinite_primes`の読解で使用 |
 
 ---
 
@@ -393,7 +393,7 @@
 | `fun x ↦ ...`, `:=`, `{...}`, `[...]`, `by ...` | 無名関数、定義・証明項の束縛（等号命題`=`と区別）、暗黙引数、型クラス引数（例：`[NeZero N]`）、タクティクブロック | カーネルが検査するのはタクティクが生成した証明項である |
 | `ℕ` | LeanおよびMathlibの自然数型（$0$を含む非負整数$\mathbb{Z}_{\ge 0}$） | 本書の$\mathbb{N} = \{1, 2, 3, \dots\}$とは始点が異なる（例：自明零点`-2 * (n + 1)`） |
 | `a / 0 = 0`, `0⁻¹ = 0` | Mathlibの`GroupWithZero`における除算・逆元の全関数化規約 | <!--ch:lean-verification#sec-59-2-->[第59章](./chapters/ch59-lean-formal-verification.md#sec-59-2)<!--/ch-->§<!--chnum:lean-verification-->59<!--/chnum-->.2。$0$に乗法逆元がある意味ではなく、消去則には非零仮定を要する |
-| `∑'`, `tsum`, `LSeries` | 無条件総和`tsum`（`¬ Summable`で既定値`0`；$\mathbb{C}$では絶対収束と同値）とディリクレ級数`LSeries` | $\operatorname{Re}(s) > 1$外では発散級数へ$0$を返すため一般に解析接続と一致しない |
+| `∑'`, `tsum`, `LSeries` | 無条件総和`tsum`とディリクレ級数`LSeries`（複素数値では`Summable`は絶対収束と同値。総和可能でない場合の`tsum`は$0$） | 例として係数が常に$1$の`LSeries`は$s = \frac{3}{4}$で規約値$0$となり、解析接続した$\zeta(\frac{3}{4})$とは異なる |
 | `Function.update` | 指定した$1$点の関数値のみを上書きする更新操作 | `riemannZeta`（`hurwitzZetaEven 0`）で`Gammaℝ 0 = 0`による`0`潰れを防ぎ$\zeta(0) = -\frac{1}{2}$を保つ |
 | `riemannZeta`, `RiemannHypothesis`, `DirichletCharacter.LFunction` | 固定版`[Mathlib435]`の解析接続されたゼータ関数・リーマン予想・ディリクレ$L$関数の定義 | <!--ch:lean-verification#thm-59-1-->[第59章](./chapters/ch59-lean-formal-verification.md#thm-59-1)<!--/ch-->定理<!--chnum:lean-verification-->59<!--/chnum-->.1〜<!--chnum:lean-verification-->59<!--/chnum-->.2。`DirichletCharacter ℂ N := MulChar (ZMod N) ℂ`・`FactorsThrough`・`conductor`・`IsPrimitive`を含む |
 | `RiemannZetaZerosOnLine`, `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine` | 短縮版`[Ser26]`読みやすい版の`grh/src/Statements.lean`で定義される比較・監査用4命題 | <!--ch:lean-verification#thm-59-3-->[第59章](./chapters/ch59-lean-formal-verification.md#thm-59-3)<!--/ch-->定理<!--chnum:lean-verification-->59<!--/chnum-->.3。`grh/src/Main.lean`の5最終定理の対象型（後者3命題がディリクレGRHの同値表現で法$N = 1$でRHを含意） |
