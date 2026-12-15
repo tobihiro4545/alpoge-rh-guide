@@ -1,26 +1,26 @@
 # 第<!--chnum:hermitian-lattices-->48<!--/chnum-->章 CM体上のエルミート格子——二つの双対と類数の有限性
 
-<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第45章](./ch45-lattice-poisson-and-theta-series.md)〜[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$という厳しさから$E_4$に一致して全殻の格子点数が決まる様子を見た。そこでは一つの対称性が一つの形式を決めていた。
+<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第45章](./ch45-lattice-poisson-and-theta-series.md)〜[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、空間の次元$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と原点ベクトルが与える定数項$1$の両方から$\theta_{E_8} = E_4$に確定して全殻の格子点数が決まる様子を見た。
 
-では、同じ種類の対称性と行列式をもつ別の格子を並べてみたとき、形を変えても同じ格子しか現れないのだろうか、それとも局所的にはまったく見分けがつかないのに大域的には異なる格子が共存し得るのだろうか。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つの行列が定めるエルミート形式を比べてみよう。
+では、同じ対称性と行列式をもつ別の格子を並べたとき、形を変えても同じ格子しか現れないのだろうか。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つのエルミート行列が定める形式を比べてみよう。
 
 $$
-H_1 := \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}, \qquad
-H_2 := \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}.
+\begin{aligned}
+H_1 &:= \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}, \\
+H_2 &:= \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}.
+\end{aligned}
 $$
 
-ともにエルミート行列であり、行列式も$\det H_1 = \det H_2 = 5$で一致する。しかし$\mathbb{Z}[i]^2$上で$h_1(\mathbf{z}, \mathbf{z}) := \lvert z_1\rvert^2 + 5\lvert z_2\rvert^2$は$(1, 0)$で値$1$をとるのに対し、$h_2(\mathbf{z}, \mathbf{z}) := 2\lvert z_1\rvert^2 + \overline{z_1}z_2 + \overline{z_2}z_1 + 3\lvert z_2\rvert^2$は平方完成すると
+ともに行列式は$\det H_1 = \det H_2 = 5$で一致する。しかし$\mathbb{Z}[i]^2$上で$h_1(\mathbf{z}, \mathbf{z}) := \lvert z_1\rvert^2 + 5\lvert z_2\rvert^2$は$(1, 0)$で値$1$をとるのに対し、平方完成すると
 
 $$
 h_2(\mathbf{z}, \mathbf{z})
 = 2\left\lvert z_1 + \frac{z_2}{2}\right\rvert^2 + \frac{5}{2}\lvert z_2\rvert^2
 $$
 
-となるため、$z_2 = 0$なら偶数、$z_2 \ne 0$なら$\frac{5}{2}$以上となって値$1$を決して表さない。したがって$\mathbb{Z}[i]^2$上の基底変換では$H_1$から$H_2$へ移れず、大域的には異なる格子を定める。
+となるため、$z_2 = 0$なら偶数、$z_2 \ne 0$なら$\frac{5}{2}$以上となって値$1$を決して表さない。同じ行列式をもつことは、$\mathbb{Z}[i]^2$上で同じ整数値を表すことも、$\mathbb{Z}[i]$-基底変換で移り合うことも保証しないのである。
 
-ところが実際に計算で確かめると、任意の素数冪$p^m$を法とした合同の世界では$H_1$と$H_2$は区別がつかなくなる。$p \ne 3$では分母$3$の行列$C$、$p = 3$では分母$7$の行列$C'$を用いると、すべての素数$p$において$\mathbb{Z}_p$上の基底変換で$H_1$と$H_2$が結ばれてしまうのである。このように局所的には同じ姿をもつ格子の族を**属**（genus）と呼び、同じ属に大域的に非同型な格子（異なる**類** class）や異なるテータ級数がいくつ含まれ得るかが問われる。
-
-この問いは、後に総定値ユニタリ群上の保型形式を「有限集合上の関数」として扱うための生命線である。本章では<!--ref:hermitian-lattices#sec-48-1|§{n}.1-->[§48.1](#sec-48-1)<!--/ref-->でCM体上の総正定値エルミート格子と二つの双対格子を定式化してトレース形式の実正定値性と$\mathbb{Z}$-自由性を示し、<!--ref:hermitian-lattices#sec-48-2|§{n}.2-->[§48.2](#sec-48-2)<!--/ref-->で$p$進整数環に基づく局所同型と属を定義して上記の$H_1, H_2$を計算する。そして<!--ref:hermitian-lattices#sec-48-3|§{n}.3-->[§48.3](#sec-48-3)<!--/ref-->で、正定値整対称行列の簡約と作用素ノルム評価から固定属および固定合同レベルの類数が必ず**有限**であることを証明し、<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の舞台となる有限集合を築く。
+ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、次の<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->で有限集合上の関数として保型形式を組むことはできない。本章ではまずCM体上の総正定値エルミート格子と二つの双対格子を定式化し、次に$p$進整数環を用いた局所同型と属・合同レベル構造を導入して$H_1, H_2$の計算を行い、最後に整対称行列の簡約と作用素評価によって固定した属および合同レベルの類数が必ず**有限**に収まることを証明する。
 
 ---
 
@@ -28,34 +28,32 @@ $$
 ## §48.1 エルミート形式と双対
 
 ::: prereq
-### トレース・判別式と整基底・自由アーベル群の部分群 | <!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref-->・<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->
+### トレース・判別式と整基底・自由アーベル群の部分群 | <!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref-->・<!--ref:number-fields#def-42-2|定義 {n}.2-->[定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->・<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->
 代数的整数の分母払い、トレース対の非退化性、整基底と体判別式$d_K \ne 0$、および自由アーベル群の部分群の自由性。
 
-### 2次体の整基底と単項イデアルの指数 | <!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
-2次体$\mathbb{Q}(\sqrt{D})$の整基底と基本判別式$\Delta$、および正則表現行列による商群の位数$\lvert\det M\rvert$。
+### 2次体の整基底と基本判別式 | <!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->
+2次体$\mathbb{Q}(\sqrt{D})$の整基底$(1, \omega)$と基本判別式$\Delta$。
 
-### 複素埋め込みとCM体の内在的複素共役 | <!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
-総実体$F = E^+$、CM拡大$E/F$、および全複素埋め込み$\iota$で$\iota \circ \tau_E = \overline{\iota}$を満たす内在的複素共役$\tau_E$。
+### 複素埋め込みの延長とCM体の内在的複素共役 | <!--ref:cm-fields-inert-primes#sec-43-3|第{n}章 §{n}.3-->[第43章 §43.3](./ch43-cm-fields-and-inert-primes.md#sec-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#def-43-3|定義 {n}.3-->[定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
+拡大での複素埋め込みの延長、総実体$F = E^+$、CM拡大$E/F$、および内在的複素共役$\tau_E$。
 
-### 実正定値対称形式と$\mathbb{Z}$-双対格子 | <!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](./ch45-lattice-poisson-and-theta-series.md#thm-45-1)<!--/ref-->
-実正定値対称双線形形式と$\mathbb{R}^r$のフルランク格子、および双対格子の基底・体積逆数公式。
+### 実正定値対称形式と$\mathbb{Z}$-双対格子 | <!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-2|定義 {n}.2-->[定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->
+実正定値対称双線形形式と$\mathbb{R}^r$のフルランク格子、および$\mathbb{Z}$-双対格子の定義。
 :::
 
 ### トレースの全複素埋め込み和とエルミート空間
 
-以下では<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->のCM体$E$を固定し、<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->により一意に定まる内在的複素共役を$\tau_E \in \operatorname{Aut}(E)$、最大総実部分体を$F := E^+ = \operatorname{Fix}_E(\tau_E)$とおく。拡大次数を$d_0 := [F : \mathbb{Q}] \in \mathbb{N}$と記すと$[E : F] = 2$より$[E : \mathbb{Q}] = 2d_0$である。
+以下では<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->のCM体$E$を固定し、<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->の内在的複素共役を$\tau_E \in \operatorname{Aut}(E)$、最大総実部分体を$F := E^+ = \operatorname{Fix}_E(\tau_E)$とおく。拡大次数を$d_0 := [F : \mathbb{Q}] \in \mathbb{N}$と記すと$[E : \mathbb{Q}] = 2d_0$である。
 
-まず有理トレース$\operatorname{Tr}_{E/\mathbb{Q}}(\alpha)$（<!--ref:number-fields#def-42-2|第{n}章 定義 {n}.2-->[第42章 定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->）が$E$のすべての複素埋め込みの和に一致することを確認しておこう。この等式は、$h(x, x) \in F$の総正値性を有理トレース$B(x, x) > 0$と作用素ノルム評価へ翻訳する要となる。
-
-任意の$\alpha \in E$をとり、$\mathbb{Q}$上の最小多項式を$m_\alpha(X) = X^d + c_{d-1}X^{d-1} + \cdots + c_0 \in \mathbb{Q}[X]$とおく（$d \mid 2d_0$、$r_0 := 2d_0 / d = [E : \mathbb{Q}(\alpha)]$）。標数$0$より$m_\alpha$は$\mathbb{Q}[X]$で既約かつ$\gcd(m_\alpha, m_\alpha') = 1$ゆえ、代数学の基本定理と分離性から$\mathbb{C}$内に相異なる$d$個の単純根$\gamma_1, \dots, \gamma_d \in \mathbb{C}$を持ち、根と係数の関係より$\sum_{j=1}^d \gamma_j = -c_{d-1}$が成り立つ。
-
-一方、<!--ref:cm-fields-inert-primes#sec-43-3|第{n}章 §{n}.3-->[第43章 §43.3](./ch43-cm-fields-and-inert-primes.md#sec-43-3)<!--/ref-->の埋め込み延長により、各埋め込み$\mathbb{Q}(\alpha) \hookrightarrow \mathbb{C}$（$\alpha \mapsto \gamma_j$）はそれぞれちょうど$r_0$個の複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$へ延長される。したがって<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (1)から
+まず有理トレース$\operatorname{Tr}_{E/\mathbb{Q}}(\alpha)$（<!--ref:number-fields#def-42-2|第{n}章 定義 {n}.2-->[第42章 定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->）が$E$のすべての複素埋め込みの和に一致することを確認しよう。任意の$\alpha \in E$の$\mathbb{Q}$上の最小多項式を$m_\alpha(X) = X^d + c_{d-1}X^{d-1} + \cdots + c_0 \in \mathbb{Q}[X]$（$d \mid 2d_0$）とおくと、<!--ref:cm-fields-inert-primes#sec-43-3|第{n}章 §{n}.3-->[第43章 §43.3](./ch43-cm-fields-and-inert-primes.md#sec-43-3)<!--/ref-->の議論より$m_\alpha(X)$は$\mathbb{C}$内に相異なる$d$個の根$\gamma_1, \dots, \gamma_d$（和は$-c_{d-1}$）を持ち、各根が$E$の全複素埋め込みの像にそれぞれ$[E : \mathbb{Q}(\alpha)] = 2d_0/d$回ずつ現れる。よって<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (1)から
 
 $$
-\operatorname{Tr}_{E/\mathbb{Q}}(\alpha) = -r_0 c_{d-1} = r_0 \sum_{j=1}^d \gamma_j = \sum_{\iota\colon E \hookrightarrow \mathbb{C}} \iota(\alpha)
+\operatorname{Tr}_{E/\mathbb{Q}}(\alpha)
+= -[E : \mathbb{Q}(\alpha)]\,c_{d-1}
+= \sum_{\iota\colon E \hookrightarrow \mathbb{C}} \iota(\alpha)
 $$
 
-を得る（実$F$上の埋め込み$\sigma\colon F \hookrightarrow \mathbb{R}$は$E$の共役対$(\iota, \overline{\iota})$へ$2$通りに延びるため、$\alpha \in F$では$\operatorname{Tr}_{E/\mathbb{Q}}(\alpha) = 2\sum_{\sigma} \sigma(\alpha)$となる）。また$\iota \mapsto \iota \circ \tau_E$は$2d_0$個の埋め込み集合の全単射であるため、すべての$\alpha \in E$に対して$\operatorname{Tr}_{E/\mathbb{Q}}(\tau_E(\alpha)) = \operatorname{Tr}_{E/\mathbb{Q}}(\alpha)$が成り立つ。
+が成り立つ。とくに$\iota \mapsto \iota \circ \tau_E$は$2d_0$個の埋め込み集合の全単射であるため、全$\alpha \in E$で$\operatorname{Tr}_{E/\mathbb{Q}}(\tau_E(\alpha)) = \operatorname{Tr}_{E/\mathbb{Q}}(\alpha)$である。
 
 <a id="def-48-1"></a>
 > **定義 48.1（CM体上の総正定値エルミート形式・随伴写像・ユニタリ群）**
@@ -71,13 +69,13 @@ $$
 >    \end{aligned}
 >    $$
 >
->    を満たすとき（第2変数$E$-線形・第1変数$\tau_E$-反線形）、$h$を$V$上の**エルミート形式**（Hermitian form）という。とくに$h(x, x) \in F$が成り立つ。$V$の$E$-基底$\mathcal{E} = (e_1, \dots, e_n)$に対する**グラム行列**（Gram matrix）を$H := \bigl(h(e_i, e_j)\bigr)_{1 \le i, j \le n} \in M_n(E)$と定めると$H^* := {}^t\tau_E(H) = H$を満たし、座標列ベクトル$\mathbf{x}, \mathbf{y} \in E^n$に対し$h(x, y) = \mathbf{x}^* H \mathbf{y}$と表される。基底を$\mathcal{E}' = \mathcal{E}C$（$C \in \mathrm{GL}_n(E)$、$e_k' = \sum_{i=1}^n C_{ik} e_i$）へ変換すると、新しいグラム行列は$H' = C^* H C$となる。
+>    を満たすとき（第2変数$E$-線形・第1変数$\tau_E$-反線形）、$h$を$V$上の**エルミート形式**（Hermitian form）という。とくに$h(x, x) \in F$が成り立つ。$V$の$E$-基底$\mathcal{E} = (e_1, \dots, e_n)$に対する**グラム行列**（Gram matrix）を$H := \bigl(h(e_i, e_j)\bigr)_{1 \le i, j \le n} \in M_n(E)$とおくと$H^* := {}^t\tau_E(H) = H$を満たし、座標列ベクトル$\mathbf{x}, \mathbf{y} \in E^n$で$h(x, y) = \mathbf{x}^* H \mathbf{y}$と表される。基底を$\mathcal{E}' = \mathcal{E}C$（$C \in \mathrm{GL}_n(E)$、$e_k' = \sum_{i=1}^n C_{ik} e_i$）へ変換すると、新しいグラム行列は$H' = C^* H C$となる。
 >
 > 2. **総正定値エルミート空間**
 >    任意の非零元$x \in V \setminus \{0\}$と$F$のすべての実埋め込み$\sigma\colon F \hookrightarrow \mathbb{R}$（同値に$E$のすべての複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$）に対し$\sigma\bigl(h(x, x)\bigr) > 0$が成り立つとき、$h$は**総正定値**（totally positive definite）であるといい、組$(V, h)$を**総正定値エルミート空間**（totally positive definite Hermitian space）という。
 >
 > 3. **随伴写像とユニタリ群（等長群）**
->    $(V, h)$を総正定値エルミート空間とする。$E$-線形写像$T \in \operatorname{End}_E(V)$に対し、すべての$x, y \in V$で$h(Tx, y) = h(x, T^* y)$を満たす一意の$T^* \in \operatorname{End}_E(V)$を$T$の**随伴写像**（adjoint）という。また$h$を保つ$E$-線形同型全体のなす群
+>    $(V, h)$を総正定値エルミート空間とする。$T \in \operatorname{End}_E(V)$に対し、全$x, y \in V$で$h(Tx, y) = h(x, T^* y)$を満たす一意の$T^* \in \operatorname{End}_E(V)$を$T$の**随伴写像**（adjoint）という。また$h$を保つ$E$-線形同型全体のなす群
 >
 >    $$
 >    \mathrm{U}(V, h) := \bigl\{g \in \mathrm{GL}_E(V) : h(gx, gy) = h(x, y)\ (\forall x, y \in V)\bigr\}
@@ -85,26 +83,26 @@ $$
 >
 >    を$(V, h)$の**ユニタリ群**（unitary group、または**等長群** isometry group；$h$が明らかなときは$\mathrm{U}(V)$と略記する）という。
 
-定義 48.1 (3)の随伴写像の存在と一意性を基底$\mathcal{E}$の上で確かめておこう。まず$h$が総正定値なら、非零座標$\mathbf{v} \in E^n \setminus \{\mathbf{0}\}$に対する$x = \sum_{i=1}^n v_i e_i \ne 0$で$\iota(\mathbf{v}^* H \mathbf{v}) = \iota(h(x, x)) > 0$となるから$H\mathbf{v} \ne \mathbf{0}$、よって$\det H \ne 0$（非退化）である。
+随伴写像の存在と一意性を確認しよう。$h$が総正定値なら非零座標$\mathbf{v} \in E^n \setminus \{\mathbf{0}\}$に対する$x = \sum_{i=1}^n v_i e_i \ne 0$で$\iota(\mathbf{v}^* H \mathbf{v}) = \iota(h(x, x)) > 0$となるから$H\mathbf{v} \ne \mathbf{0}$、よって$h$は非退化（$\det H \ne 0$）である。$T \in \operatorname{End}_E(V)$の$\mathcal{E}$に関する表現行列を$A \in M_n(E)$とおけば、
 
-ここで$T \in \operatorname{End}_E(V)$の$\mathcal{E}$に関する表現行列を$A \in M_n(E)$とおくと、$h(Tx, y) = (A\mathbf{x})^* H \mathbf{y} = \mathbf{x}^* (A^* H) \mathbf{y}$と表される。したがって$B := H^{-1} A^* H \in M_n(E)$が定める$T^* \in \operatorname{End}_E(V)$は$H B = A^* H$を満たすため、すべての$x, y \in V$で$h(Tx, y) = h(x, T^* y)$が成立する。逆に$S \in \operatorname{End}_E(V)$も同じ等式を満たせば、すべての$x, y \in V$で$h(x, (T^* - S)y) = 0$となり、$x := (T^* - S)y$を代入して総正定値性から$(T^* - S)y = 0$、すなわち$S = T^*$と一意に定まる。
+$$
+h(Tx, y) = \mathbf{x}^* A^* H \mathbf{y} = \mathbf{x}^* H(H^{-1} A^* H)\mathbf{y}
+$$
 
-とくに$g \in \mathrm{GL}_E(V)$（表現行列$A \in \mathrm{GL}_n(E)$）が$\mathrm{U}(V, h)$に属することは、すべての$x, y \in V$で$h(x, g^* g y) = h(gx, gy) = h(x, y)$、すなわち$g^* g = \operatorname{id}_V$と同値であり、行列で書けば$A^* H A = H$と同値である。なお本書を通じてエルミート形式およびピーターソン内積はすべて第1変数反線形・第2変数線形に揃えている（<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->と同様）。
+より行列$H^{-1} A^* H \in M_n(E)$が定める線形写像が$T^*$を与える。別の$S \in \operatorname{End}_E(V)$も同じ条件を満たせば、全$x, y \in V$で$h(x, (T^* - S)y) = 0$となるため、非退化性（$x := (T^* - S)y$の代入）から$S = T^*$と一意に定まる。とくに表現行列$A \in \mathrm{GL}_n(E)$の変換$g$が$\mathrm{U}(V, h)$に入ることは$g^* g = \operatorname{id}_V$、すなわち$A^* H A = H$と同値である。なお本書を通じてエルミート形式およびピーターソン内積はすべて第1変数反線形・第2変数線形に統一している（<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->参照）。
 
 ---
 
 ### $\mathcal{O}_E$-格子と二つの双対格子
 
-次に$(V, h)$の中に整数論的な離散格子を入れる。ここで注意すべき点は、<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->で見た$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般のCM体の整数環$\mathcal{O}_E$ではすべてのイデアルが単項になるわけではなく、有限生成$\mathcal{O}_E$-部分加群に$\mathcal{O}_E$-自由基底が存在するとは限らないことである。
-
-そのため、あらかじめ$\mathcal{O}_E$-自由性を仮定するのではなく、「有限生成$\mathcal{O}_E$-部分加群であって$V$を$E$上張るもの」として格子を定義し、$\mathbb{Z}$上の自由性は後から定理として導く。その際、格子$L$の双対にはエルミート形式$h$から直接定まるものと、有理トレース$B := \operatorname{Tr}_{E/\mathbb{Q}} \circ h$から定まるものの$2$種類が現れる。
+次に$(V, h)$の中に格子を入れる。<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->の$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般の$\mathcal{O}_E$では有限生成部分加群が$\mathcal{O}_E$-自由基底を持つとは限らないため、$\mathcal{O}_E$-自由性を仮定せず格子を定義する。その際、エルミート形式$h$による双対と有理トレース$B := \operatorname{Tr}_{E/\mathbb{Q}} \circ h$による双対の$2$種類が現れる。
 
 <a id="def-48-2"></a>
 > **定義 48.2（$\mathcal{O}_E$-格子・二つの双対格子・等長同型と自己同型群）**
 > $(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間とする。
 >
 > 1. **$\mathcal{O}_E$-格子**
->    $V$の有限生成$\mathcal{O}_E$-部分加群$L \subseteq V$であって$E$上$V$を張るもの（すなわち$E \cdot L := \{\sum_{j=1}^k \alpha_j x_j : \alpha_j \in E,\ x_j \in L\} = V$）を$V$内の**$\mathcal{O}_E$-格子**（$\mathcal{O}_E$-lattice、$h$と組にして**エルミート格子** Hermitian lattice）という。
+>    $V$の有限生成$\mathcal{O}_E$-部分加群$L \subseteq V$であって$E$上$V$を張るもの（すなわち$E \cdot L := \{\sum_{j=1}^k \alpha_j x_j : k \in \mathbb{N},\ \alpha_j \in E,\ x_j \in L\} = V$）を$V$内の**$\mathcal{O}_E$-格子**（$\mathcal{O}_E$-lattice、$h$と組にして**エルミート格子** Hermitian lattice）という。
 >
 > 2. **有理トレース形式と二つの双対格子**
 >    $(V, h)$上の**有理トレース形式**（rational trace form）を
@@ -126,7 +124,7 @@ $$
 >    と定義する（$\tau_E(\mathcal{O}_E) = \mathcal{O}_E$ゆえ$h(x, y) \in \mathcal{O}_E$と$h(y, x) \in \mathcal{O}_E$は同値である）。
 >
 > 3. **大域的等長同型（類）と自己同型群**
->    $V$内の二つの$\mathcal{O}_E$-格子$L_1, L_2$に対し、ある$g \in \mathrm{U}(V, h)$が存在して$g(L_1) = L_2$が成り立つとき、$L_1$と$L_2$は**大域的に等長同型**（isometric）であるといい$L_1 \cong L_2$と記す。またその同値類を格子の**類**（class）と呼び、$L$の**自己同型群**（automorphism group）を
+>    $2$つの$\mathcal{O}_E$-格子$L_1, L_2 \subseteq V$に対し、ある$g \in \mathrm{U}(V, h)$で$g(L_1) = L_2$となるとき$L_1$と$L_2$は**大域的に等長同型**（isometric）といい$L_1 \cong L_2$と書く。その同値類を格子の**類**（class）と呼び、$L$の**自己同型群**（automorphism group）を
 >
 >    $$
 >    \operatorname{Aut}(L) := \bigl\{g \in \mathrm{U}(V, h) : g(L) = L\bigr\}
@@ -134,135 +132,122 @@ $$
 >
 >    と定める。
 
-一般のCM体では二つの双対格子が一致するとは限らない<!--mn:mn-48-1-->ため、上付き添字$H$と$\mathrm{Tr}$で厳格に区別する。実際、$B$は有理数上の対称形式であり、$\mathbb{Q}$-線形空間$V$（あるいは実化した$\mathbb{R}^r$）で見れば<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->で定めた双対格子にほかならない。
+一般のCM体では二つの双対格子が一致するとは限らない<!--mn:mn-48-1-->ため、上付き添字$H$と$\mathrm{Tr}$で区別する。なお$L^{\vee, \mathrm{Tr}}$が<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->の双対格子に一致することは、以下の双対基底の表示から分かる。
 
 ::: margin mn-48-1 | 二つの双対の記号と区別 | 二つの双対格子が一致するとは限らない
-$L^{\vee, \mathrm{Tr}}$は有理トレース形式$B$に関する$\mathbb{Z}$-双対格子であり、<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->の$L^\vee$に対応します。本章では$L^{\vee, H}$との混同を避けるため略記$L^\vee$を用いず、常に上付き添字$H$と$\mathrm{Tr}$を付けます。
+$L^{\vee, \mathrm{Tr}}$は有理トレース形式$B$に関する$\mathbb{Z}$-双対格子であり、<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->の$L^\vee$に対応します。本章では$L^{\vee, H}$との混同を避けるため略記$L^\vee$を使いません。
 :::
 
-ここで一つ落とし穴に注意しよう。有理点$x \in V \setminus \{0\}$で$B(x, x) > 0$が成り立っても、$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r)$に関する表現行列$G_B \in M_r(\mathbb{Q})$を実空間$\mathbb{R}^r$へ延ばしたとき、無条件に実正定値になる保証はないだろうか。
-
-たとえば実二次形式$(u_1 - \sqrt{2}u_2)^2$は有理点$(q_1, q_2) \in \mathbb{Q}^2 \setminus \{(0, 0)\}$ではすべて正になるが、実点$(\sqrt{2}, 1) \in \mathbb{R}^2$で$0$に潰れてしまう。有理形式$B$が実空間$\mathbb{R}^r$でも核を持たず真に正定値であることは、$G_B$が有理行列として可逆（$\det G_B \ne 0$）であることを介してきちんと証明する必要がある。
+ここで実空間$\mathbb{R}^r$への延長における一つの注意を述べておこう。有理点$\mathbf{q} \in \mathbb{Q}^r \setminus \{\mathbf{0}\}$上で正値であっても、有理点の稠密性と連続性だけでは$\mathbb{R}^r$上の**半正定値性**しか従わない。実係数行列を許せば、たとえば$(u_1 - \sqrt{2}u_2)^2$は有理点$\mathbb{Q}^2 \setminus \{\mathbf{0}\}$ではすべて正なのに実点$(\sqrt{2}, 1)$で$0$に潰れる反例がある。$B$のグラム行列$G_B$がこの退化を起こさないのは、$G_B$が**有理行列**であって$\ker_{\mathbb{Q}}(G_B) = \{\mathbf{0}\}$から$\det G_B \ne 0$が導かれるためである。
 
 <a id="thm-48-1"></a>
 > **定理 48.1（トレース形式の実正定値性・$\mathcal{O}_E$-格子の$\mathbb{Z}$-自由性と二つの双対の比較）**
 > $(V, h)$をCM体$E/F$（$d_0 = [F : \mathbb{Q}]$）上の$n$次元総正定値エルミート空間、$r := \dim_{\mathbb{Q}} V = 2d_0 n$とし、$L \subseteq V$を$\mathcal{O}_E$-格子とする。
 >
 > 1. **有理トレース形式の実正定値性**
->    $B(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(h(x, y))$は$V$上の対称$\mathbb{Q}$-双線形形式であり、すべての$\alpha \in E$と$x, y \in V$で$B(\alpha x, y) = B(x, \tau_E(\alpha)y)$を満たす。$V$の任意の$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r)$に対するグラム行列$G_B := \bigl(B(v_a, v_b)\bigr)_{1 \le a, b \le r} \in M_r(\mathbb{Q})$が定める$\mathbb{R}^r$上の対称双線形形式$B_{\mathbb{R}}(\mathbf{u}, \mathbf{w}) := {}^t\mathbf{u} G_B \mathbf{w}$は**実正定値**であり、とくに$\det G_B > 0$である。
+>    $B(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(h(x, y))$は$V$上の対称$\mathbb{Q}$-双線形形式であり、全$\alpha \in E$と$x, y \in V$で$B(\alpha x, y) = B(x, \tau_E(\alpha)y)$を満たす。$V$の任意の$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r)$に対するグラム行列$G_B := \bigl(B(v_a, v_b)\bigr)_{1 \le a, b \le r} \in M_r(\mathbb{Q})$が定める$\mathbb{R}^r$上の形式$B_{\mathbb{R}}(\mathbf{u}, \mathbf{w}) := {}^t\mathbf{u} G_B \mathbf{w}$は**実正定値**であり、とくに$\det G_B > 0$である。
 >
 > 2. **$\mathcal{O}_E$-格子の$\mathbb{Z}$-自由性**
 >    $L$は加法群として階数$r = 2d_0 n$の自由$\mathbb{Z}$-加群である。すなわち$L = \bigoplus_{a=1}^r \mathbb{Z} u_a$を満たす$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$（同時に$V$の$\mathbb{Q}$-基底をなす）が存在する。
 >
 > 3. **二つの双対格子の関係と虚$2$次体での公式**
->    $L^{\vee, H}$と$L^{\vee, \mathrm{Tr}}$はともに$V$内の$\mathcal{O}_E$-格子であり、ある正整数$c_0 \in \mathbb{N}$が存在して$c_0 L \subseteq L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$を満たし、
+>    $L^{\vee, H}$と$L^{\vee, \mathrm{Tr}}$はともに$V$内の$\mathcal{O}_E$-格子であり、ある$c_0 \in \mathbb{N}$で$c_0 L \subseteq L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$を満たし、
 >
 >    $$
 >    L^{\vee, \mathrm{Tr}} = \bigl\{x \in V : h(x, y) \in \mathcal{D}_{E/\mathbb{Q}}^{-1}\ (\forall y \in L)\bigr\}
 >    $$
 >
->    が成り立つ。とくに虚$2$次体$E = \mathbb{Q}(\sqrt{D})$（無平方整数$D < 0$、基本判別式$\Delta$、$\sqrt{\Delta} := i\sqrt{\lvert\Delta\rvert}$）では$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$かつ$L^{\vee, \mathrm{Tr}} = \frac{1}{\sqrt{\Delta}} L^{\vee, H}$が成り立ち、ガウス数体$E = \mathbb{Q}(i)$（$\Delta = -4$）では$L^{\vee, \mathrm{Tr}} = \frac{1}{2} L^{\vee, H}$となる。
+>    が成り立つ。とくに虚$2$次体$E = \mathbb{Q}(\sqrt{D})$（無平方整数$D < 0$、基本判別式$\Delta$、$\sqrt{\Delta} := i\sqrt{\lvert\Delta\rvert}$）では$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$かつ$L^{\vee, \mathrm{Tr}} = \frac{1}{\sqrt{\Delta}} L^{\vee, H}$が成り立ち、$E = \mathbb{Q}(i)$（$\Delta = -4$）では$L^{\vee, \mathrm{Tr}} = \frac{1}{2} L^{\vee, H}$となる。
 
 **証明.** **(1)**
-$\operatorname{Tr}_{E/\mathbb{Q}}(\tau_E(z)) = \operatorname{Tr}_{E/\mathbb{Q}}(z)$および$\operatorname{Tr}_{E/\mathbb{Q}}$の$\mathbb{Q}$-線形性から、$B(y, x) = B(x, y)$と$\mathbb{Q}$-双線形性が従う。また任意の$\alpha \in E$と$x, y \in V$に対して
+$\operatorname{Tr}_{E/\mathbb{Q}}(\tau_E(z)) = \operatorname{Tr}_{E/\mathbb{Q}}(z)$から$B(y, x) = B(x, y)$と$\mathbb{Q}$-双線形性が従い、全$\alpha \in E$で
 
 $$
+\begin{aligned}
 B(\alpha x, y)
-= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(\tau_E(\alpha)h(x, y)\bigr)
-= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(h(x, \tau_E(\alpha)y)\bigr)
+&= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(\tau_E(\alpha)h(x, y)\bigr) \\
+&= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(h(x, \tau_E(\alpha)y)\bigr)
 = B(x, \tau_E(\alpha)y)
+\end{aligned}
 $$
 
-となる。さらに$x \in V \setminus \{0\}$ならすべての埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$で$\iota(h(x, x)) > 0$であるため、$B(x, x) = \sum_{\iota} \iota(h(x, x)) > 0$である。
+が成り立つ。また$x \in V \setminus \{0\}$なら全複素埋め込み$\iota$で$\iota(h(x, x)) > 0$ゆえ$B(x, x) = \sum_{\iota} \iota(h(x, x)) > 0$である。したがって非零有理列ベクトル$\mathbf{q} \in \mathbb{Q}^r \setminus \{\mathbf{0}\}$で${}^t\mathbf{q} G_B \mathbf{q} > 0$が成り立ち、$G_B \mathbf{q} = \mathbf{0} \implies \mathbf{q} = \mathbf{0}$となる。$G_B \in M_r(\mathbb{Q})$は有理正方行列ゆえ$\det G_B \ne 0$であり、実空間でも$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$である。
 
-このことから、任意の非零有理列ベクトル$\mathbf{q} \in \mathbb{Q}^r \setminus \{\mathbf{0}\}$に対し${}^t\mathbf{q} G_B \mathbf{q} = B\bigl(\sum_{a=1}^r q_a v_a, \sum_{a=1}^r q_a v_a\bigr) > 0$が成り立つ。とくに$G_B \mathbf{q} = \mathbf{0}$ならば${}^t\mathbf{q} G_B \mathbf{q} = 0$より$\mathbf{q} = \mathbf{0}$となるから、有理正方行列$G_B \in M_r(\mathbb{Q})$は可逆（$\det G_B \ne 0$）であり、実数体上でも核は$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$である。
-
-ここで任意の$\mathbf{u} \in \mathbb{R}^r$に有理ベクトル列$\mathbf{q}^{(k)} \in \mathbb{Q}^r$（$\mathbf{q}^{(k)} \to \mathbf{u}$）をとれば、連続性から${}^t\mathbf{u} G_B \mathbf{u} = \lim_{k \to \infty} {}^t\mathbf{q}^{(k)} G_B \mathbf{q}^{(k)} \ge 0$を得る。もしある$\mathbf{u} \in \mathbb{R}^r$で${}^t\mathbf{u} G_B \mathbf{u} = 0$となれば、任意の$\mathbf{w} \in \mathbb{R}^r$と$t \in \mathbb{R}$に対して
+任意の$\mathbf{u} \in \mathbb{R}^r$に有理列$\mathbf{q}^{(k)} \to \mathbf{u}$をとれば連続性より${}^t\mathbf{u} G_B \mathbf{u} \ge 0$を得る。もし${}^t\mathbf{u} G_B \mathbf{u} = 0$なら、全$\mathbf{w} \in \mathbb{R}^r$と$t \in \mathbb{R}$で
 
 $$
 0 \le {}^t(\mathbf{u} + t\mathbf{w}) G_B (\mathbf{u} + t\mathbf{w})
 = 2t({}^t\mathbf{w} G_B \mathbf{u}) + t^2({}^t\mathbf{w} G_B \mathbf{w})
 $$
 
-が成立する。
-
-仮に${}^t\mathbf{w} G_B \mathbf{u} \ne 0$なら、$t$を${}^t\mathbf{w} G_B \mathbf{u}$と逆符号かつ十分小さい絶対値にとることで右辺が負になり矛盾するため、すべての$\mathbf{w} \in \mathbb{R}^r$で${}^t\mathbf{w} G_B \mathbf{u} = 0$が強制される。とくに$\mathbf{w} := G_B \mathbf{u}$を代入すると$\lVert G_B \mathbf{u}\rVert^2 = 0$、すなわち$G_B \mathbf{u} = \mathbf{0}$となり、$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$より$\mathbf{u} = \mathbf{0}$が従う。ゆえに$B_{\mathbb{R}}$は実正定値であり、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->（または正値固有値の積）から$\det G_B > 0$である。
+が成り立つ。$t$を${}^t\mathbf{w} G_B \mathbf{u}$と逆符号かつ十分小さく選べば矛盾が出るため全$\mathbf{w}$で${}^t\mathbf{w} G_B \mathbf{u} = 0$、とくに$\mathbf{w} := G_B \mathbf{u}$で$G_B \mathbf{u} = \mathbf{0}$、$\ker_{\mathbb{R}}(G_B) = \{\mathbf{0}\}$より$\mathbf{u} = \mathbf{0}$となる。ゆえに$B_{\mathbb{R}}$は実正定値であり、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->（または実対称行列の正値固有値の積）より$\det G_B > 0$である。
 
 **(2)**
-<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)による$\mathcal{O}_E$の整基底$(\omega_1, \dots, \omega_{2d_0})$と、$L$の$\mathcal{O}_E$-生成元$y_1, \dots, y_m \in L$をとると、$L$は有限個の元$\{\omega_s y_j : 1 \le s \le 2d_0,\ 1 \le j \le m\}$により$\mathbb{Z}$上生成される。また$E \cdot L = V$ゆえ、これらの生成元の中から$V$の$\mathbb{Q}$-基底$\mathcal{V} = (v_1, \dots, v_r) \subseteq L$を選べる。
-
-残りの生成元$\omega_s y_j$を$\mathcal{V}$の$\mathbb{Q}$-一次結合で表した係数の分母の公倍数$N \in \mathbb{N}$をとれば、すべての$\omega_s y_j$が$\frac{1}{N}v_1, \dots, \frac{1}{N}v_r$の$\mathbb{Z}$-一次結合で表される。よって
+$\mathcal{O}_E$の整基底$(\omega_1, \dots, \omega_{2d_0})$（<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)）と$L$の$\mathcal{O}_E$-生成元$y_1, \dots, y_m \in L$をとると、$L$は有限個の元$\{\omega_s y_j\}$で$\mathbb{Z}$上生成され、$E \cdot L = V$ゆえそこから$V$の$\mathbb{Q}$-基底$(v_1, \dots, v_r) \subseteq L$を選べる。残りの生成元$\omega_s y_j$をこの基底で展開した係数の分母の公倍数$N \in \mathbb{N}$を払えば、
 
 $$
 \bigoplus_{a=1}^r \mathbb{Z} v_a \subseteq L \subseteq \bigoplus_{a=1}^r \mathbb{Z}\!\left(\frac{1}{N} v_a\right) \cong \mathbb{Z}^r
 $$
 
-となる。<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (3)の証明内で示した「階数$r$の自由アーベル群の部分群は階数$k \le r$の自由アーベル群である」という事実から$L \cong \mathbb{Z}^k$（$k \le r$）であり、$\mathbb{Q}$-線形独立な$v_1, \dots, v_r \in L$を含むため$k = r$となる。
+となる。同命題 (3)の証明内で示した「階数$r$の自由アーベル群の部分群は階数$k \le r$の自由アーベル群である」という事実と$v_1, \dots, v_r \in L$の$\mathbb{Q}$-線形独立性から$k = r$を得る。
 
 **(3)**
-まず(2)で得た$L$の$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$に対し、$G_B := \bigl(B(u_a, u_b)\bigr) \in M_r(\mathbb{Q})$は(1)より可逆ゆえ、双対$\mathbb{Q}$-基底$(u_1^*, \dots, u_r^*)$を$u_b^* := \sum_{a=1}^r (G_B^{-1})_{ab} u_a$と定めると$B(u_a, u_b^*) = \delta_{ab}$を満たす。任意の$x = \sum_{b=1}^r x_b u_b^* \in V$（$x_b \in \mathbb{Q}$）について、$x \in L^{\vee, \mathrm{Tr}} \iff \forall a,\ B(u_a, x) = x_a \in \mathbb{Z}$であるため、
+$L$の$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$に対するグラム行列$G_B \in M_r(\mathbb{Q})$は(1)より可逆ゆえ、双対基底$u_b^* := \sum_{a=1}^r (G_B^{-1})_{ab} u_a$（$B(u_a, u_b^*) = \delta_{ab}$）により$L^{\vee, \mathrm{Tr}} = \bigoplus_{b=1}^r \mathbb{Z} u_b^*$が従う。また$\alpha \in \mathcal{O}_E$で$B(\alpha x, y) = B(x, \tau_E(\alpha)y) \in \mathbb{Z}$ゆえ$L^{\vee, \mathrm{Tr}}$は$\mathcal{O}_E$-格子である。同様に$L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$は$\mathcal{O}_E$-部分加群であり、有限個の$h(u_a, u_b) \in E$に<!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref--> (2)の分母払いで共通の$c_0 \in \mathbb{N}$を掛けると$c_0 L \subseteq L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$を得るから、$L^{\vee, H}$も階数$r$の自由$\mathbb{Z}$-加群すなわち$\mathcal{O}_E$-格子である。
 
-$$
-L^{\vee, \mathrm{Tr}} = \bigoplus_{b=1}^r \mathbb{Z} u_b^*
-$$
-
-が成り立つ。さらに$x \in L^{\vee, \mathrm{Tr}}$、$\alpha \in \mathcal{O}_E$、$y \in L$に対しては$\tau_E(\alpha)y \in L$ゆえ$B(\alpha x, y) = B(x, \tau_E(\alpha)y) \in \mathbb{Z}$となり、$L^{\vee, \mathrm{Tr}}$は有限生成$\mathbb{Z}$-加群かつ$\mathcal{O}_E$-部分加群（ゆえに有限生成$\mathcal{O}_E$-加群）で$V$を張るから$\mathcal{O}_E$-格子である。
-
-次に$L^{\vee, H}$について、$h(x, y) \in \mathcal{O}_E$なら$\operatorname{Tr}_{E/\mathbb{Q}}(h(x, y)) \in \mathbb{Z}$より$L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$であり、$\alpha \in \mathcal{O}_E$で$h(\alpha x, y) = \tau_E(\alpha)h(x, y) \in \mathcal{O}_E$となるため$L^{\vee, H}$は$\mathcal{O}_E$-部分加群をなす。また有限個の$h(u_a, u_b) \in E$（$1 \le a, b \le r$）に対し<!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref--> (2)の分母払いで共通の正整数$c_0 \in \mathbb{N}$を掛けると全$a, b$で$c_0 h(u_a, u_b) \in \mathcal{O}_E$、よって$c_0 L \subseteq L^{\vee, H} \subseteq L^{\vee, \mathrm{Tr}}$で挟まれる。$c_0 L$は$V$を張り、$L^{\vee, \mathrm{Tr}}$の$\mathbb{Z}$-部分群ゆえ$L^{\vee, H}$は有限生成$\mathbb{Z}$-加群（したがって$\mathcal{O}_E$-格子）である。
-
-さらに$L$は$\mathcal{O}_E$-加群で任意の$\beta \in \mathcal{O}_E$と$y \in L$に対し$\tau_E(\beta)y \in L$（$\tau_E$は$\mathcal{O}_E$上の全単射）であるため、
+さらに$\tau_E(\mathcal{O}_E) = \mathcal{O}_E$かつ$\beta \in \mathcal{O}_E,\ y \in L \implies \tau_E(\beta)y \in L$ゆえ、
 
 $$
 \begin{aligned}
 x \in L^{\vee, \mathrm{Tr}}
-&\iff \forall y \in L,\ \forall \beta \in \mathcal{O}_E,\ B\bigl(x, \tau_E(\beta)y\bigr) \in \mathbb{Z} \\
 &\iff \forall y \in L,\ \forall \beta \in \mathcal{O}_E,\ \operatorname{Tr}_{E/\mathbb{Q}}\bigl(\tau_E(\beta)h(x, y)\bigr) \in \mathbb{Z} \\
 &\iff \forall y \in L,\ h(x, y) \in \mathcal{D}_{E/\mathbb{Q}}^{-1}
 \end{aligned}
 $$
 
-が成り立つ。
+が成り立つ。なお整基底$(\omega_s)$の可逆トレース行列$T = (\operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t))$（$\det T = d_E \ne 0$）の逆行列で双対$\mathbb{Q}$-基底$(\omega_s^*)$を作れば$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \bigoplus_s \mathbb{Z}\omega_s^*$となり、$\mathcal{O}_E$倍で閉じて$\lvert d_E\rvert \mathcal{D}_{E/\mathbb{Q}}^{-1} \subseteq \mathcal{O}_E$（$\mathcal{O}_E$の分数イデアル）となる。
 
-最後に$E = \mathbb{Q}(\sqrt{D})$（無平方整数$D < 0$）で$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$を示す。$D \equiv 2, 3 \pmod 4$（$\Delta = 4D,\ \mathcal{O}_E = \mathbb{Z}[\sqrt{D}]$、<!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref--> (2)）のとき、$\alpha = r_1 + r_2\sqrt{D} \in E$（$r_1, r_2 \in \mathbb{Q}$）が$\mathcal{D}_{E/\mathbb{Q}}^{-1}$に入ることは$\operatorname{Tr}(\alpha) = 2r_1 \in \mathbb{Z}$かつ$\operatorname{Tr}(\alpha\sqrt{D}) = 2Dr_2 \in \mathbb{Z}$、すなわち$a := 2r_1 \in \mathbb{Z},\ b := 2Dr_2 \in \mathbb{Z}$と同値である。このとき$\sqrt{\Delta}\alpha = 2\sqrt{D}(\frac{a}{2} + \frac{b}{2D}\sqrt{D}) = b + a\sqrt{D} \in \mathcal{O}_E$となり（逆も同様）、$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$を得る。
-
-$D \equiv 1 \pmod 4$（$\Delta = D,\ \mathcal{O}_E = \mathbb{Z}[\omega],\ \omega = \frac{1 + \sqrt{D}}{2}$）のときは、$\alpha = r_1 + r_2\sqrt{D} \in \mathcal{D}_{E/\mathbb{Q}}^{-1}$が$a := 2r_1 \in \mathbb{Z}$かつ$m := \operatorname{Tr}(\alpha\omega) = r_1 + D r_2 \in \mathbb{Z}$と同値になる。すると$r_2 = \frac{2m - a}{2D}$より$\sqrt{\Delta}\alpha = \frac{(2m - a) + a\sqrt{D}}{2} = (m - a) + a\omega \in \mathcal{O}_E$となり（逆も同様）、やはり$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$が成り立つ。
-
-以上より$x \in L^{\vee, \mathrm{Tr}}$は、全$y \in L$で$h(-\sqrt{\Delta}x, y) = \sqrt{\Delta}h(x, y) \in \mathcal{O}_E$（$\tau_E(\sqrt{\Delta}) = -\sqrt{\Delta}$）であること、すなわち$-\sqrt{\Delta}x \in L^{\vee, H}$（$-1 \in \mathcal{O}_E^\times$ゆえ$x \in \frac{1}{\sqrt{\Delta}}L^{\vee, H}$）と同値である。とくに$E = \mathbb{Q}(i)$では$\Delta = -4$、$\sqrt{\Delta} = 2i$であり、$i \in \mathbb{Z}[i]^\times$より$L^{\vee, \mathrm{Tr}} = \frac{1}{2}L^{\vee, H}$となる。$\blacksquare$
-
-具体的な格子の例で二つの双対の差を確かめよう。$E = \mathbb{Q}(i)$、$V = E^n$（$n \in \mathbb{N}$）、標準エルミート形式$h(\mathbf{x}, \mathbf{y}) := \sum_{j=1}^n \overline{x_j}y_j$、および標準格子$L := \mathbb{Z}[i]^n$を考える。
-
-任意の$\mathbf{x} \in E^n$について$h(\mathbf{x}, \mathbf{e}_j) = \overline{x_j}$であるから、$\mathbf{x} \in L^{\vee, H} \iff \forall j,\ x_j \in \mathbb{Z}[i]$、すなわち$L$はエルミート形式に関して自己双対（$L^{\vee, H} = L$）である。ところが有理トレース形式は$x_j = a_j + i b_j,\ y_j = c_j + i d_j$（$a_j, b_j, c_j, d_j \in \mathbb{R}$）に対して
+とくに虚$2$次体$E = \mathbb{Q}(\sqrt{D})$（$D < 0$無平方）では、<!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref--> (2)の整基底$(1, \omega)$に対し$D \bmod 4$によらず$\delta := \omega - \tau_E(\omega) = \sqrt{\Delta}$（$\tau_E(\delta) = -\delta$）が成り立つ。任意の$\alpha \in E$を$\alpha = \frac{a + b\omega}{\delta}$（$a, b \in \mathbb{Q}$）と書くと、$\operatorname{Tr}_{E/\mathbb{Q}}(z) = z + \tau_E(z)$と$\omega^2 - \tau_E(\omega)^2 = \delta\operatorname{Tr}_{E/\mathbb{Q}}(\omega)$より
 
 $$
+\begin{aligned}
+\operatorname{Tr}_{E/\mathbb{Q}}(\alpha)
+&= \frac{b\bigl(\omega - \tau_E(\omega)\bigr)}{\delta} = b, \\
+\operatorname{Tr}_{E/\mathbb{Q}}(\alpha\omega)
+&= \frac{a\bigl(\omega - \tau_E(\omega)\bigr) + b\bigl(\omega^2 - \tau_E(\omega)^2\bigr)}{\delta}
+= a + b\operatorname{Tr}_{E/\mathbb{Q}}(\omega)
+\end{aligned}
+$$
+
+を得る。$\operatorname{Tr}_{E/\mathbb{Q}}(\omega) \in \mathbb{Z}$と$\mathcal{O}_E = \mathbb{Z} \oplus \mathbb{Z}\omega$より、$\alpha \in \mathcal{D}_{E/\mathbb{Q}}^{-1} \iff a, b \in \mathbb{Z}$、すなわち$\mathcal{D}_{E/\mathbb{Q}}^{-1} = \frac{1}{\sqrt{\Delta}}\mathcal{O}_E$が従う。$h$は第1変数$\tau_E$-反線形（$\tau_E(\sqrt{\Delta}) = -\sqrt{\Delta}$）ゆえ$h(-\sqrt{\Delta}x, y) = \sqrt{\Delta}\,h(x, y)$となり、$-1 \in \mathcal{O}_E^\times$から$L^{\vee, \mathrm{Tr}} = \frac{1}{\sqrt{\Delta}}L^{\vee, H}$（$E = \mathbb{Q}(i)$では$\sqrt{\Delta} = 2i,\ i \in \mathbb{Z}[i]^\times$より$\frac{1}{2}L^{\vee, H}$）を得る。$\blacksquare$
+
+標準例で両双対の差を見よう。$E = \mathbb{Q}(i),\ V = E^n$上の$h(\mathbf{x}, \mathbf{y}) := \sum_{j=1}^n \overline{x_j}y_j$と標準格子$L := \mathbb{Z}[i]^n$では、$h(\mathbf{x}, \mathbf{e}_j) = \overline{x_j}$より$L^{\vee, H} = L$（エルミート自己双対）である。一方$x_j = a_j + i b_j,\ y_j = c_j + i d_j$（$a_j, b_j, c_j, d_j \in \mathbb{Q}$）では
+
+$$
+\begin{aligned}
 B(\mathbf{x}, \mathbf{y})
-= \operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}\!\left(\sum_{j=1}^n (a_j - i b_j)(c_j + i d_j)\right)
-= 2\sum_{j=1}^n (a_j c_j + b_j d_j)
+&= \operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}\!\left(\sum_{j=1}^n (a_j - i b_j)(c_j + i d_j)\right) \\
+&= 2\sum_{j=1}^n (a_j c_j + b_j d_j)
+\end{aligned}
 $$
 
-と$2$倍されるため、$L^{\vee, \mathrm{Tr}} = \frac{1}{2}\mathbb{Z}[i]^n$となって一致せず、指数は$[L^{\vee, \mathrm{Tr}} : L] = 2^{2n}$（$n = 1$で$4$、$n = 2$で$16$）となる。非対角なガウス格子での指数計算は<!--ex:hermitian-lattices#exr-48-1|問題 {n}.1-->[問題 48.1](../exercises/ex48.md#exr-48-1)<!--/ex-->で、自由でない$\mathbb{Z}[\sqrt{-5}]$のイデアル格子でのエルミート自己双対とトレース双対の比較は<!--ex:hermitian-lattices#exr-48-2|問題 {n}.2-->[問題 48.2](../exercises/ex48.md#exr-48-2)<!--/ex-->で手計算しよう。
+となるため、$L^{\vee, \mathrm{Tr}} = \frac{1}{2}\mathbb{Z}[i]^n$で指数$[L^{\vee, \mathrm{Tr}} : L] = 2^{2n}$である。非対角なガウス格子での指数は<!--ex:hermitian-lattices#exr-48-1|問題 {n}.1-->[問題 48.1](../exercises/ex48.md#exr-48-1)<!--/ex-->で、自由でない$\mathbb{Z}[\sqrt{-5}]$のイデアル格子での両双対の比較は<!--ex:hermitian-lattices#exr-48-2|問題 {n}.2-->[問題 48.2](../exercises/ex48.md#exr-48-2)<!--/ex-->で計算する。
 
 ---
 
 <a id="sec-48-2"></a>
-## §48.2 局所同型と格子の属
+## §48.2 素数冪から局所同型へ
 
 ::: prereq
 ### 素因数分解の一意性と$p$進付値 | <!--ref:arithmetic-abel#lem-1-1|第{n}章 補題 {n}.1-->[第1章 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->・<!--ref:arithmetic-abel#thm-1-1|定理 {n}.1-->[定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->
 素数による整除のユークリッドの補題、素因数分解の一意性、および有理整数の$p$進付値$\nu_p(n)$。
 
-### 剰余環の単元群と中国剰余定理 | <!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->
-互いに素な法に対する中国剰余定理$\mathbb{Z}/N\mathbb{Z} \cong \prod_{p \mid N} \mathbb{Z}/p^{\nu_p(N)}\mathbb{Z}$と単元群の直積分解。
-
-### 格子テータ級数と偶格子 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-5|定義 {n}.5-->[定義 45.5](./ch45-lattice-poisson-and-theta-series.md#def-45-5)<!--/ref-->
-$Q(x) = \frac{1}{2}B(x, x)$、格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e(\tau Q(x))$、および整格子・偶格子の定義。
-
-### エルミート格子と有理トレース形式 | <!--ref:hermitian-lattices#def-48-2|§{n}.1 定義 {n}.2-->[§48.1 定義 48.2](#def-48-2)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref-->
-$\mathcal{O}_E$-格子$L$の自由$\mathbb{Z}$-基底、有理トレース形式$B$、および共通分母払い定数$c_0 \in \mathbb{N}$。
+### 整基底とエルミート格子・有理トレース形式 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->・<!--ref:hermitian-lattices#def-48-2|§{n}.1 定義 {n}.2-->[§48.1 定義 48.2](#def-48-2)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref-->
+$\mathcal{O}_E$の整基底、$\mathcal{O}_E$-格子$L$の自由$\mathbb{Z}$-基底、有理トレース形式$B$、および分母払い定数$c_0 \in \mathbb{N}$。
 :::
 
 ### $p$進整数環$\mathbb{Z}_p$と有限分岐の逆極限
 
-冒頭で予告した通り、$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$を比べるには、任意の素数$p$と任意の指数$m \in \mathbb{N}$について法$p^m$の世界で格子が同型になるかを見る必要がある。しかも、この比較からエルミート形式$h$そのものの局所一致や行列式の一致を導くには、有限環$\mathbb{Z}/p^m\mathbb{Z}$ではなく、標数$0$の整域である**$p$進整数環**$\mathbb{Z}_p$上で体判別式$d_E \ne 0$の簡約を行えると見通しがよくなる。
+冒頭の$H_1, H_2$のように、任意の素数冪$p^m$を法として格子が同型になるかを調べるには、各素数$p$で全指数$m \in \mathbb{N}$の剰余情報を一つに束ねた標数$0$の整域——**$p$進整数環**$\mathbb{Z}_p$——の上で線形代数を組むのが見通しよい。
 
 <a id="def-48-3"></a>
 > **定義 48.3（$p$進整数環$\mathbb{Z}_p$と一般線形群$\mathrm{GL}_r(\mathbb{Z}_p)$）**
@@ -272,80 +257,74 @@ $\mathcal{O}_E$-格子$L$の自由$\mathbb{Z}$-基底、有理トレース形式
 > \mathbb{Z}_p := \left\{(x_m)_{m=1}^\infty \in \prod_{m=1}^\infty (\mathbb{Z}/p^m\mathbb{Z}) : \pi_{m+1, m}(x_{m+1}) = x_m\ (\forall m \in \mathbb{N})\right\}
 > $$
 >
-> と定める（成分ごとの和と積により単位的可換環をなす）。各$m \in \mathbb{N}$への射影を$\pi_m\colon \mathbb{Z}_p \to \mathbb{Z}/p^m\mathbb{Z}$と記し、有理整数$a \in \mathbb{Z}$は対角列$(a + p^m\mathbb{Z})_{m=1}^\infty$によって$\mathbb{Z}_p$へ埋め込む。また$\mathbb{Z}_p$の単元群を$\mathbb{Z}_p^\times$、$r \times r$可逆行列群を$\mathrm{GL}_r(\mathbb{Z}_p) := \{P \in M_r(\mathbb{Z}_p) : \det P \in \mathbb{Z}_p^\times\}$と定める。
+> と定める（成分ごとの和と積により単位的可換環をなす）。各$m \in \mathbb{N}$への射影を$\pi_m\colon \mathbb{Z}_p \to \mathbb{Z}/p^m\mathbb{Z}$と記し、$a \in \mathbb{Z}$は対角列$(a + p^m\mathbb{Z})_{m=1}^\infty$で$\mathbb{Z}_p$へ送る。また$\mathbb{Z}_p$の単元群を$\mathbb{Z}_p^\times$、$r \times r$可逆行列群を$\mathrm{GL}_r(\mathbb{Z}_p) := \{P \in M_r(\mathbb{Z}_p) : \det P \in \mathbb{Z}_p^\times\}$と定める。
 
-ここで「すべての法$p^m$で合同方程式に解があるならば$\mathbb{Z}_p$の解（整合的な列）が作れるのか」を確かめておこう。落とし穴は、ある固定の法$p^m$の解を勝手に$1$つ選んでも、それが法$p^{m+1}$へ持ち上がるとは限らない点にある。
+単位的可換環$R$（$\mathbb{Z}_p$や$\mathbb{Z}/N\mathbb{Z}$）上の正方行列$P \in M_r(R)$が逆行列$P^{-1} \in M_r(R)$を持つことは、余因子行列$\widetilde{P} \in M_r(R)$の恒等式$P\widetilde{P} = \widetilde{P}P = (\det P)I_r$および乗法性$\det(PQ) = \det P \det Q = 1$より$\det P \in R^\times$と同値である。
 
-具体例として合同式$x^2 \equiv 9 \pmod{2^m}$を調べる。法$8$（$m = 3$）での解は$I_3 = \{1, 3, 5, 7\} \bmod 8$の$4$個である。ところが$x = \pm 1 + 8a$（$a \in \mathbb{Z}$）を平方すると
+では「すべての法$p^m$に解があれば$\mathbb{Z}_p$上の解（整合的な列）が作れるのか」を$2$進の例で確かめよう。合同式$x^2 \equiv 9 \pmod{2^m}$を調べると、法$8$（$m = 3$）の解集合は$I_3 = \{1, 3, 5, 7\} \bmod 8$の$4$個であるが、$x = \pm 1 + 8a$（$a \in \mathbb{Z}$）では
 
 $$
 (\pm 1 + 8a)^2 = 1 \pm 16a + 64a^2 \equiv 1 \not\equiv 9 \pmod{16}
 $$
 
-となり、$1 \bmod 8$と$7 \bmod 8$は法$16$の解へ一切持ち上がらない。
-
-法$16$（$m = 4$）の解集合$I_4 = \{3, 5, 11, 13\} \bmod{16}$から法$8$へ射影されて残るのは$I_{4 \to 3} = \{3, 5\} \bmod 8$の$2$類だけである。したがって法$p^m$の任意の解から出発するのではなく、すべての$k \ge m$の解集合$I_k$からの射影像の共通部分$I_m^\infty := \bigcap_{k \ge m} \rho_{k, m}(I_k)$をとる必要がある。
+となり、$1, 7 \bmod 8$は法$16$の解へ持ち上がらない。法$16$の解集合$I_4 = \{3, 5, 11, 13\} \bmod{16}$をここでの剰余射影$\rho_{4, 3} := \pi_{4, 3}|_{I_4}\colon I_4 \to I_3$で落として残るのは$\rho_{4, 3}(I_4) = \{3, 5\} \bmod 8$の$2$類だけである。したがって法$p^m$の任意の解から出発するのではなく、すべての$k \ge m$からの射影像の共通部分$I_m^\infty := \bigcap_{k \ge m} \rho_{k, m}(I_k)$をとる必要がある。
 
 <a id="lem-48-1"></a>
 > **補題 48.1（$\mathbb{Z}_p$の整域性・付値と有限分岐逆極限補題）**
 > 素数$p \in \mathcal{P}$を固定する。
 >
 > 1. **単元・整域性と$\mathbb{Q} \cap \mathbb{Z}_p = \mathbb{Z}_{(p)}$**
->    $x = (x_m)_{m=1}^\infty \in \mathbb{Z}_p$について$x \in \mathbb{Z}_p^\times \iff x_1 \ne 0 \in \mathbb{Z}/p\mathbb{Z}$である。任意の非零元$x \in \mathbb{Z}_p \setminus \{0\}$に対しては$x_m \ne 0$となる最小の$m$から定まる非負整数$\nu_p(x) := \min\{m - 1 : x_m \ne 0\} \in \mathbb{Z}_{\ge 0}$と単元$u \in \mathbb{Z}_p^\times$が一意に存在して$x = p^{\nu_p(x)} u$と書け、$\mathbb{Z}_p$は整域（$\nu_p(xy) = \nu_p(x) + \nu_p(y)$）をなす。分数体$\mathbb{Q}_p := \operatorname{Frac}(\mathbb{Z}_p)$の内部では
+>    対角写像$\mathbb{Z} \to \mathbb{Z}_p$は単射環準同型であり、$x = (x_m)_{m=1}^\infty \in \mathbb{Z}_p$について$x \in \mathbb{Z}_p^\times \iff x_1 \ne 0 \in \mathbb{Z}/p\mathbb{Z}$が成り立つ。任意の非零元$x \in \mathbb{Z}_p \setminus \{0\}$には$\nu_p(x) := \min\{m - 1 : x_m \ne 0\} \in \mathbb{Z}_{\ge 0}$と単元$u \in \mathbb{Z}_p^\times$が一意に存在して$x = p^{\nu_p(x)} u$と書け、$\mathbb{Z}_p$は整域（$\nu_p(xy) = \nu_p(x) + \nu_p(y)$）をなす。分数体$\mathbb{Q}_p := \operatorname{Frac}(\mathbb{Z}_p)$の内部（$\mathbb{Q} \hookrightarrow \mathbb{Q}_p$）では
 >
 >    $$
->    \mathbb{Q} \cap \mathbb{Z}_p = \mathbb{Z}_{(p)} := \left\{\frac{a}{b} \in \mathbb{Q} : a \in \mathbb{Z},\ b \in \mathbb{Z} \setminus p\mathbb{Z}\right\}, \qquad
->    \bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)} = \mathbb{Z}
+>    \begin{aligned}
+>    \mathbb{Q} \cap \mathbb{Z}_p &= \mathbb{Z}_{(p)} := \left\{\frac{a}{b} \in \mathbb{Q} : a \in \mathbb{Z},\ b \in \mathbb{Z} \setminus p\mathbb{Z}\right\}, \\
+>    \bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)} &= \mathbb{Z}
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。
 >
 > 2. **有限分岐逆極限補題**
->    各$m \in \mathbb{N}$に非空の有限集合$I_m$と、$k \ge m \ge 1$に対する整合的な写像$\rho_{k, m}\colon I_k \to I_m$（$\rho_{m, m} = \operatorname{id}_{I_m}$、$k \ge l \ge m$で$\rho_{l, m} \circ \rho_{k, l} = \rho_{k, m}$）が与えられたとする。各$m \in \mathbb{N}$に対して$I_m^\infty := \bigcap_{k=m}^\infty \rho_{k, m}(I_k)$とおくと、すべての$m \in \mathbb{N}$で$I_m^\infty$は非空であり、制限写像$\rho_{m+1, m}\colon I_{m+1}^\infty \to I_m^\infty$は全射である。とくに任意の$m \in \mathbb{N}$で$\rho_{m+1, m}(y_{m+1}) = y_m$を満たす列$(y_m)_{m=1}^\infty \in \prod_{m=1}^\infty I_m$が存在する。
+>    各$m \in \mathbb{N}$に非空の有限集合$I_m$と、$k \ge m \ge 1$に対する整合的な写像$\rho_{k, m}\colon I_k \to I_m$（$\rho_{m, m} = \operatorname{id}_{I_m}$、$k \ge l \ge m$で$\rho_{l, m} \circ \rho_{k, l} = \rho_{k, m}$）が与えられたとする。$I_m^\infty := \bigcap_{k=m}^\infty \rho_{k, m}(I_k)$とおくと、全$m \in \mathbb{N}$で$I_m^\infty$は非空であり、制限写像$\rho_{m+1, m}\colon I_{m+1}^\infty \to I_m^\infty$は全射である。とくに任意の$m \in \mathbb{N}$で$\rho_{m+1, m}(y_{m+1}) = y_m$を満たす列$(y_m)_{m=1}^\infty \in \prod_{m=1}^\infty I_m$が存在する。
 
 **証明.** **(1)**
-$xy = 1$なら$\pi_1(x)\pi_1(y) = 1 \pmod p$ゆえ$x_1 \ne 0$である。逆に$x_1 \ne 0$のとき、各$m \in \mathbb{N}$で$\pi_{m, 1}(x_m) = x_1 \ne 0$より$x_m$は$\mathbb{Z}/p^m\mathbb{Z}$の単元（$p$と互いに素）であるため逆元$y_m := x_m^{-1} \in (\mathbb{Z}/p^m\mathbb{Z})^\times$が一意に定まる。射影$\pi_{m+1, m}$は環準同型ゆえ$\pi_{m+1, m}(y_{m+1})x_m = \pi_{m+1, m}(y_{m+1}x_{m+1}) = 1$から$\pi_{m+1, m}(y_{m+1}) = y_m$となり、$y := (y_m) \in \mathbb{Z}_p$が$xy = 1$を満たす。
+$a \in \mathbb{Z}$の対角像が$0$なら全$m \in \mathbb{N}$で$p^m \mid a$ゆえ$a = 0$となり、$\mathbb{Z} \to \mathbb{Z}_p$は単射である。単元について、$xy = 1$なら$x_1 y_1 = 1 \in \mathbb{Z}/p\mathbb{Z}$より$x_1 \ne 0$である。逆に$x_1 \ne 0$なら各$m \in \mathbb{N}$で$\pi_{m, 1}(x_m) = x_1 \ne 0$ゆえ$x_m \in (\mathbb{Z}/p^m\mathbb{Z})^\times$であり、逆元$y_m := x_m^{-1}$は$\pi_{m+1, m}(y_{m+1})x_m = \pi_{m+1, m}(y_{m+1}x_{m+1}) = 1$より整合的な$y = (y_m) \in \mathbb{Z}_p$（$xy = 1$）を与える。
 
-次に$x \in \mathbb{Z}_p \setminus \{0\}$について$v := \nu_p(x) \in \mathbb{Z}_{\ge 0}$とおくと、すべての$k \ge 1$で$x_{v + k} \in p^v(\mathbb{Z}/p^{v + k}\mathbb{Z})$（$\pi_{v + k, v}(x_{v + k}) = x_v = 0$）であり、代表元$a_{v + k} \in \mathbb{Z}$を$a_{v + k} = p^v b_k$と書いたとき$u_k := b_k + p^k\mathbb{Z} \in \mathbb{Z}/p^k\mathbb{Z}$は代表元によらず一意に定まり、$\pi_{k+1, k}(u_{k+1}) = u_k$を満たす。また$u_1 \ne 0$（さもなくば$x_{v + 1} = 0$となり最小性に反する）ゆえ$u := (u_k) \in \mathbb{Z}_p^\times$であり、$x = p^v u$となる（一意性も$\pi_{v+1}(p^v u) \ne 0$より従う）。もし$x = p^v u \ne 0,\ y = p^w u' \ne 0$なら$xy = p^{v+w}(uu')$（$uu' \in \mathbb{Z}_p^\times$）は第$v + w + 1$成分が非零ゆえ$xy \ne 0$かつ$\nu_p(xy) = v + w$である。
+非零元$x \in \mathbb{Z}_p \setminus \{0\}$に対し$v := \nu_p(x)$とおく。$v = 0$なら$x_1 \ne 0$ゆえ$x \in \mathbb{Z}_p^\times$であり、$u = x$で$x = p^0 u$と書ける。$v \ge 1$のときは全$k \ge 1$で$\pi_{v+k, v}(x_{v+k}) = x_v = 0$ゆえ、$x_{v+k}$の整数代表は$p^v b_k$と表せ、このとき$p^v b_k \bmod{p^{v+k}}$が剰余類$u_k := b_k + p^k\mathbb{Z} \in \mathbb{Z}/p^k\mathbb{Z}$をただ$1$つに決める。整合性より$u := (u_k) \in \mathbb{Z}_p$であり、$x_{v+1} \ne 0$から$u_1 \ne 0$すなわち$u \in \mathbb{Z}_p^\times$で$x = p^v u$となる。一意性も、任意の$p^w u'$（$u' \in \mathbb{Z}_p^\times$）が第$w + 1$成分で初めて非零になることから$w = v$、さらに$w = 0$では$u' = x$、$w \ge 1$では$p^v u_k' = x_{v+k}$が$u_k'$を唯一に決めることから$u' = u$と従う。とくに$x = p^v u,\ y = p^w u'$なら$xy = p^{v+w}(uu')$（$uu' \in \mathbb{Z}_p^\times$）は第$v + w + 1$成分が非零ゆえ整域かつ$\nu_p(xy) = v + w$である。
 
-$a \in \mathbb{Z} \setminus \{0\}$の対角埋め込みでは$\nu_p(a)$が通常の$p$進付値に一致し、とくに$b \in \mathbb{Z} \setminus p\mathbb{Z}$は$\mathbb{Z}_p^\times$に属するため$\mathbb{Z}_{(p)} \subseteq \mathbb{Q} \cap \mathbb{Z}_p$である。逆に$q = a/b \in \mathbb{Q} \cap \mathbb{Z}_p$（$\gcd(a, b) = 1,\ b \in \mathbb{N}$）とおくと$\mathbb{Z}_p$内で$b q = a$が成り立ち、もし$p \mid b$なら$\nu_p(a) = \nu_p(b) + \nu_p(q) \ge 1$から$p \mid a$となって$\gcd(a, b) = 1$に反する。よって$p \nmid b$すなわち$q \in \mathbb{Z}_{(p)}$であり、全素数で分母が割れない有理数は整数に限られるから$\bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)} = \mathbb{Z}$を得る。
+次に$b \in \mathbb{Z} \setminus p\mathbb{Z}$は$\mathbb{Z}_p^\times$に属するため$\mathbb{Z}_{(p)} \subseteq \mathbb{Q} \cap \mathbb{Z}_p$である。逆に$q = a/b \in \mathbb{Q} \cap \mathbb{Z}_p$（$a \in \mathbb{Z},\ b \in \mathbb{N},\ \gcd(a, b) = 1$）では$\mathbb{Z}_p$内で$bq = a$が成り立つ。もし$p \mid b$なら$\pi_1(a) = \pi_1(b)\pi_1(q) = 0 \in \mathbb{Z}/p\mathbb{Z}$から$p \mid a$となり$\gcd(a, b) = 1$に反する。よって$q \in \mathbb{Z}_{(p)}$であり、全素数で分母が$p$で割れない有理数は整数に限られるため$\bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)} = \mathbb{Z}$を得る。
 
 **(2)**
-$m \in \mathbb{N}$を固定する。整合性より$k' \ge k \ge m$で$\rho_{k', m}(I_{k'}) = \rho_{k, m}\bigl(\rho_{k', k}(I_{k'})\bigr) \subseteq \rho_{k, m}(I_k)$となるため、$\{\rho_{k, m}(I_k)\}_{k \ge m}$は有限集合$I_m$の非空部分集合からなる減少列をなす。減少列の要素数は高々$\#I_m$回しか減らないため、ある$K_m \ge m$で停留し、すべての$k \ge K_m$で$\rho_{k, m}(I_k) = \rho_{K_m, m}(I_{K_m}) = I_m^\infty \ne \emptyset$となる。
-
-全射性を見るため$y \in I_m^\infty$を任意にとる。$K := \max(K_m, K_{m+1}) \ge m + 1$とおくと$y \in I_m^\infty = \rho_{K, m}(I_K)$ゆえ、ある$z \in I_K$で$\rho_{K, m}(z) = y$となる。
-
-そこで$w := \rho_{K, m+1}(z) \in \rho_{K, m+1}(I_K) = I_{m+1}^\infty$とおけば$\rho_{m+1, m}(w) = \rho_{K, m}(z) = y$である。よって$y_1 \in I_1^\infty$から出発し、全射性で$y_{m+1} \in I_{m+1}^\infty$（$\rho_{m+1, m}(y_{m+1}) = y_m$）を順次選べば求める列を得る。$\blacksquare$
+$m \in \mathbb{N}$を固定する。$k' \ge k \ge m$で$\rho_{k', m}(I_{k'}) = \rho_{k, m}(\rho_{k', k}(I_{k'})) \subseteq \rho_{k, m}(I_k)$ゆえ、$\{\rho_{k, m}(I_k)\}_{k \ge m}$は有限集合$I_m$の非空部分集合からなる減少列である。よってある$K_m \ge m$で停留し、全$k \ge K_m$で$\rho_{k, m}(I_k) = \rho_{K_m, m}(I_{K_m}) = I_m^\infty \ne \emptyset$となる。全射性を見るため$y \in I_m^\infty$をとり、$K := \max(K_m, K_{m+1}) \ge m + 1$とおくと$y \in \rho_{K, m}(I_K)$よりある$z \in I_K$で$\rho_{K, m}(z) = y$である。$w := \rho_{K, m+1}(z) \in \rho_{K, m+1}(I_K) = I_{m+1}^\infty$とおけば$\rho_{m+1, m}(w) = \rho_{K, m}(z) = y$となるため、$y_1 \in I_1^\infty$から順次選んで求める列を得る。$\blacksquare$
 
 ---
 
 ### 局所同型・格子の属・法$N$の合同レベル構造
 
-以上の準備のもとで、エルミート格子の局所同型と属を定式化しよう。表現行列がどの格子のどの基底のものかを取り違えないよう、記号を明確に区別する。
+以上の準備のもとで局所同型と属を定式化する。$(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間（$r = 2d_0 n$）、$(\omega_1, \dots, \omega_{2d_0})$を$\mathcal{O}_E$の固定した整基底（$\mathbb{Z}$-基底）とする。$V$内に**参照$\mathcal{O}_E$-格子**$L_0 \subset V$とその$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$を$1$つ固定し、<!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref--> (3)により$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$（したがって$c_0 B(L_0, L_0) \subseteq \mathbb{Z}$）を満たす正整数$c_0 \in \mathbb{N}$を固定する。
 
-$(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間（$r = 2d_0 n$）、$(\omega_1, \dots, \omega_{2d_0})$を$\mathcal{O}_E$の固定した整基底とする。$V$内に**参照$\mathcal{O}_E$-格子**$L_0 \subset V$とその$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$を$1$つ固定し、<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref--> (3)により$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$（したがって$c_0 B(L_0, L_0) \subseteq \mathbb{Z}$）を満たす正整数$c_0 \in \mathbb{N}$を固定する。
-
-この固定データに対し、$V$内の任意の$\mathcal{O}_E$-格子$L \subset V$とその$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$について、$3$種類の表現行列を定義する。第$1$に$c_0$倍のトレース・グラム行列$G_{L, \mathcal{W}} \in M_r(\mathbb{Q})$を
+任意の$\mathcal{O}_E$-格子$L \subset V$とその$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$に対し、以下では記号を簡潔に統一し、$3$種類の$r \times r$表現行列$G, M_s, H_t$を次で定める（参照組$(L_0, \mathcal{U})$に対応する行列には添字$0$を付けて$G_0, M_{0, s}, H_{0, t} \in M_r(\mathbb{Z})$と記す）：
 
 $$
-\bigl(G_{L, \mathcal{W}}\bigr)_{ab} := c_0\,B(w_a, w_b) \qquad (1 \le a, b \le r)
+\begin{aligned}
+G_{ab} &:= c_0\,B(w_a, w_b) \in \mathbb{Q} && (1 \le a, b \le r), \\
+\omega_s w_b &= \sum_{a=1}^r (M_s)_{ab}\,w_a,\quad M_s \in M_r(\mathbb{Z}) && (1 \le s \le 2d_0), \\
+c_0\,h(w_a, w_b) &= \sum_{t=1}^{2d_0} (H_t)_{ab}\,\omega_t,\quad H_t \in M_r(\mathbb{Q}) && (1 \le t \le 2d_0).
+\end{aligned}
 $$
-
-とおく（参照格子では$G_{L_0, \mathcal{U}} \in M_r(\mathbb{Z})$）。
-
-第$2$に、各$\omega_s$（$1 \le s \le 2d_0$）による乗法写像$\omega_s w_b = \sum_{a=1}^r (M_{L, \mathcal{W}}^{(s)})_{ab}\,w_a$が定める整数行列$M_{L, \mathcal{W}}^{(s)} \in M_r(\mathbb{Z})$をおく。第$3$に、$\mathcal{O}_E$-基底$(\omega_1, \dots, \omega_{2d_0})$に関する$c_0 h$の座標展開$c_0 h(w_a, w_b) = \sum_{t=1}^{2d_0} (H_{L, \mathcal{W}}^{(t)})_{ab}\,\omega_t$が定める有理行列$H_{L, \mathcal{W}}^{(t)} \in M_r(\mathbb{Q})$（$1 \le t \le 2d_0$；参照格子では$H_{L_0, \mathcal{U}}^{(t)} \in M_r(\mathbb{Z})$）をおく。
 
 <a id="def-48-4"></a>
 > **定義 48.4（局所同型・格子の属と法$N$の合同レベル構造）**
-> 参照データ$(L_0, \mathcal{U}, c_0, (\omega_s))$を上記の通り固定する。
+> 参照データ$(L_0, \mathcal{U}, c_0, (\omega_s))$と表現行列$(G_0, M_{0, s}, H_{0, t})$および$(L, \mathcal{W})$の$(G, M_s, H_t)$を上記の通り定める。
 >
 > 1. **素数$p$における局所同型**
->    $\mathcal{O}_E$-格子$L \subset V$（$\mathbb{Z}$-基底$\mathcal{W}$）が素数$p \in \mathcal{P}$において$L_0$と**局所同型**（locally isometric at $p$、$L \cong_p L_0$）であるとは、ある$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$が存在して$M_r(\mathbb{Q}_p)$内で
+>    $L$が素数$p \in \mathcal{P}$において$L_0$と**局所同型**（locally isometric at $p$、$L \cong_p L_0$）であるとは、ある$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$が存在して$M_r(\mathbb{Q}_p)$内で
 >
 >    $$
 >    \begin{aligned}
->    {}^t P_p\, G_{L_0, \mathcal{U}}\, P_p &= G_{L, \mathcal{W}}, \\
->    M_{L_0, \mathcal{U}}^{(s)}\, P_p &= P_p\, M_{L, \mathcal{W}}^{(s)} \qquad (1 \le s \le 2d_0)
+>    {}^t P_p\, G_0\, P_p &= G, \\
+>    M_{0, s}\, P_p &= P_p\, M_s \qquad (1 \le s \le 2d_0)
 >    \end{aligned}
 >    $$
 >
@@ -355,147 +334,184 @@ $$
 >    すべての素数$p \in \mathcal{P}$において$L \cong_p L_0$を満たす$V$内の$\mathcal{O}_E$-格子$L$全体の集合を$L_0$の**属**（genus）といい、$\operatorname{Gen}(L_0)$と記す。
 >
 > 3. **法$N$の合同レベル構造**
->    正整数$N \in \mathbb{N}$と$L \in \operatorname{Gen}(L_0)$をとる（下の定理 48.2 (2)により$G_{L, \mathcal{W}}, H_{L, \mathcal{W}}^{(t)} \in M_r(\mathbb{Z})$となる）。$\mathbb{Z}$-加群同型$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$であって、基底$\mathcal{W}, \mathcal{U}$に関する表現行列$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$（$\eta(w_b + NL) = \sum_{a=1}^r \overline{P}_{ab} u_a + NL_0$）が$\mathbb{Z}/N\mathbb{Z}$上で
+>    $N \in \mathbb{N}$と$L \in \operatorname{Gen}(L_0)$をとる（次節<!--ref:hermitian-lattices#thm-48-2|定理 {n}.2-->[定理 48.2](#thm-48-2)<!--/ref--> (2)により$G, H_t \in M_r(\mathbb{Z})$となる）。$\mathbb{Z}$-加群同型$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$であって、基底$\mathcal{W}, \mathcal{U}$に関する表現行列$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$（$\eta(w_b + NL) = \sum_{a=1}^r \overline{P}_{ab} u_a + NL_0$）が$\mathbb{Z}/N\mathbb{Z}$上で
 >
 >    $$
 >    \begin{aligned}
->    {}^t\overline{P}\, G_{L_0, \mathcal{U}}\, \overline{P} &\equiv G_{L, \mathcal{W}} \pmod N, \\
->    {}^t\overline{P}\, H_{L_0, \mathcal{U}}^{(t)}\, \overline{P} &\equiv H_{L, \mathcal{W}}^{(t)} \pmod N \qquad (1 \le t \le 2d_0), \\
->    M_{L_0, \mathcal{U}}^{(s)}\, \overline{P} &\equiv \overline{P}\, M_{L, \mathcal{W}}^{(s)} \pmod N \qquad (1 \le s \le 2d_0)
+>    {}^t\overline{P}\, G_0\, \overline{P} &\equiv G \pmod N, \\
+>    {}^t\overline{P}\, H_{0, t}\, \overline{P} &\equiv H_t \pmod N \qquad (1 \le t \le 2d_0), \\
+>    M_{0, s}\, \overline{P} &\equiv \overline{P}\, M_s \pmod N \qquad (1 \le s \le 2d_0)
 >    \end{aligned}
 >    $$
 >
->    を満たすものを、$L$上の**法$N$の合同レベル構造**（congruence level-$N$ structure）という。$2$つの組$(L_1, \eta_1), (L_2, \eta_2)$は、ある$g \in \mathrm{U}(V, h)$が$g(L_1) = L_2$かつ誘導写像$\overline{g}\colon L_1/NL_1 \xrightarrow{\sim} L_2/NL_2$について$\eta_2 \circ \overline{g} = \eta_1$を満たすとき**等長同型**といい、$(L, \eta)$の**安定化群**（stabilizer）を$\operatorname{Aut}(L, \eta) := \{g \in \operatorname{Aut}(L) : \eta \circ \overline{g} = \eta\} = \{g \in \operatorname{Aut}(L) : g(x) - x \in NL\ (\forall x \in L)\}$と定める。
+>    を満たすものを、$L$上の**法$N$の合同レベル構造**（congruence level-$N$ structure）という。$2$つの組$(L_1, \eta_1), (L_2, \eta_2)$は、ある$g \in \mathrm{U}(V, h)$が$g(L_1) = L_2$かつ誘導写像$\overline{g}\colon L_1/NL_1 \xrightarrow{\sim} L_2/NL_2$について$\eta_2 \circ \overline{g} = \eta_1$を満たすとき**等長同型**といい、$(L, \eta)$の**安定化群**（stabilizer）を
+>
+>    $$
+>    \begin{aligned}
+>    \operatorname{Aut}(L, \eta)
+>    &:= \bigl\{g \in \operatorname{Aut}(L) : \eta \circ \overline{g} = \eta\bigr\} \\
+>    &= \bigl\{g \in \operatorname{Aut}(L) : g(x) - x \in NL\ (\forall x \in L)\bigr\}
+>    \end{aligned}
+>    $$
+>
+>    と定める。
 
-上の定義で$L_0$に対して固定した整数$c_0$を、なぜ属$\operatorname{Gen}(L_0)$に属する別の格子$L$に対してもそのまま使い回せるのか（$L$ごとに別の分母払い定数を取り直さなくてよいのか）、またトレース形式$G_{L, \mathcal{W}}$と$\mathcal{O}_E$乗法$M^{(s)}$の整合性だけからなぜエルミート形式$h$そのものの座標$H^{(t)}$の局所一致まで従うのかを、次の定理で証明する。
+合同レベル構造の定義も$\mathbb{Z}$-基底$\mathcal{U}, \mathcal{W}$や整基底$(\omega_s)$の取り替えには依存しない（基底変換$Q_0, Q \in \mathrm{GL}_r(\mathbb{Z})$に対して$\overline{P}$を$\overline{Q}_0^{-1}\overline{P}\overline{Q}$へ移せばよく、整基底の$\mathrm{GL}_{2d_0}(\mathbb{Z})$変換も$H_t, M_s$の合同式の整数一次結合をとるだけである）。また$\eta$はあくまで剰余環$\mathbb{Z}/N\mathbb{Z}$上で上の合同式を満たす全同型として定めており、前半の$x^2 \equiv 9 \pmod{2^m}$の例と同じく、すべての$\eta$が$\mathbb{Z}_p$上の局所同型へ持ち上がるとは仮定していない。
+
+---
+
+<a id="sec-48-3"></a>
+## §48.3 同じ属にある二つの格子
+
+::: prereq
+### 素因数分解の一意性と中国剰余定理 | <!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->・<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->
+素因数分解の一意性と、互いに素な法に対する中国剰余定理$\mathbb{Z}/N\mathbb{Z} \cong \prod_{p \mid N} \mathbb{Z}/p^{\nu_p(N)}\mathbb{Z}$。
+
+### トレース対の判別式と格子テータ級数 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->
+体判別式$d_E \ne 0$、および二次形式$Q(x) = \frac{1}{2}B(x, x)$による格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e(\tau Q(x))$。
+
+### トレース形式の正定値性と$p$進局所同型・属 | <!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref-->・<!--ref:hermitian-lattices#lem-48-1|§{n}.2 補題 {n}.1-->[§48.2 補題 48.1](#lem-48-1)<!--/ref-->・<!--ref:hermitian-lattices#def-48-4|定義 {n}.4-->[定義 48.4](#def-48-4)<!--/ref-->
+$\det G_B > 0$、有限分岐逆極限補題、$\mathbb{Q} \cap \mathbb{Z}_p = \mathbb{Z}_{(p)}$、および局所同型・属・レベル構造の定義。
+:::
+
+### 素数冪合同による特徴づけと$h$座標の一致
+
+<!--ref:hermitian-lattices#def-48-4|§{n}.2 定義 {n}.4-->[§48.2 定義 48.4](#def-48-4)<!--/ref-->では、$L_0$で固定した定数$c_0$をそのまま使って$L \in \operatorname{Gen}(L_0)$を定義し、さらに局所同型ではトレース行列$G$と$\mathcal{O}_E$-乗法$M_s$の整合性だけを課した。にもかかわらず、$L_0$と同じ$c_0$で$L$の形式も整値になり、エルミート形式$h$そのものの座標行列$H_t$の局所一致や行列式の一致まで自動的に従うことを次に証明する。
 
 <a id="thm-48-2"></a>
 > **定理 48.2（局所同型の素数冪合同特徴づけ・$h$座標の一致と属の不変量）**
-> 参照データ$(L_0, \mathcal{U}, c_0, (\omega_s))$と$V$内の$\mathcal{O}_E$-格子$L$（$\mathbb{Z}$-基底$\mathcal{W}$）に対して次が成り立つ。
+> 参照データ$(L_0, \mathcal{U}, c_0, (\omega_s))$と$V$内の$\mathcal{O}_E$-格子$L$（$\mathbb{Z}$-基底$\mathcal{W}$、表現行列$G, M_s, H_t$）に対して次が成り立つ。
 >
 > 1. **不変性・素数冪合同特徴づけと$h$座標の自動一致**
->    条件$L \cong_p L_0$は基底$\mathcal{U}, \mathcal{W}$、整基底$(\omega_s)$、および$c_0$（$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$なる範囲）の選び方に依存しない。また$L \cong_p L_0$は、次の条件と同値である：「$G_{L, \mathcal{W}} \in M_r(\mathbb{Z}_{(p)})$であり、かつ任意の$m \in \mathbb{N}$に対して$p \nmid \det P_m$を満たす整数行列$P_m \in M_r(\mathbb{Z})$が存在して、$\mathbb{Z}/p^m\mathbb{Z}$上で${}^t P_m\,G_{L_0, \mathcal{U}}\,P_m \equiv G_{L, \mathcal{W}} \pmod{p^m}$および$M_{L_0, \mathcal{U}}^{(s)}\,P_m \equiv P_m\,M_{L, \mathcal{W}}^{(s)} \pmod{p^m}$（$1 \le s \le 2d_0$）を満たす」。さらに定義 48.4 (1)の$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$は、すべての$1 \le t \le 2d_0$について自動的に
+>    条件$L \cong_p L_0$は基底$\mathcal{U}, \mathcal{W}$、整基底$(\omega_s)$、および許容整数$c_0$の選び方に依存しない。また$L \cong_p L_0$は次の条件と同値である：「$G \in M_r(\mathbb{Z}_{(p)})$であり、かつ任意の$m \in \mathbb{N}$に対して$p \nmid \det P_m$を満たす整数行列$P_m \in M_r(\mathbb{Z})$が存在して、${}^t P_m\,G_0\,P_m \equiv G \pmod{p^m}$および$M_{0, s}\,P_m \equiv P_m\,M_s \pmod{p^m}$（$1 \le s \le 2d_0$）を満たす」。さらに定義 48.4 (1)の$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$は、全$1 \le t \le 2d_0$で自動的に
 >
 >    $$
->    {}^t P_p\, H_{L_0, \mathcal{U}}^{(t)}\, P_p = H_{L, \mathcal{W}}^{(t)} \in M_r(\mathbb{Z}_p)
+>    {}^t P_p\, H_{0, t}\, P_p = H_t \in M_r(\mathbb{Z}_p)
 >    $$
 >
 >    を満たす。
 >
 > 2. **共通定数$c_0$の整性・行列式の一致とレベル構造の存在**
->    $L \in \operatorname{Gen}(L_0)$ならば、$L_0$で固定した$c_0$のまま$c_0 h(L, L) \subseteq \mathcal{O}_E$かつ$c_0 B(L, L) \subseteq \mathbb{Z}$（すなわち$H_{L, \mathcal{W}}^{(t)}, G_{L, \mathcal{W}} \in M_r(\mathbb{Z})$）が成り立ち、さらに
+>    $L \in \operatorname{Gen}(L_0)$ならば、$L_0$で固定した$c_0$のまま$c_0 h(L, L) \subseteq \mathcal{O}_E$かつ$c_0 B(L, L) \subseteq \mathbb{Z}$（すなわち$H_t, G \in M_r(\mathbb{Z})$）が成り立ち、さらに
 >
 >    $$
->    \det G_{L, \mathcal{W}} = \det G_{L_0, \mathcal{U}} \in \mathbb{N}
+>    \det G = \det G_0 \in \mathbb{N}
 >    $$
 >
 >    が成立する。また大域的に$L \cong L_0$ならば$L \in \operatorname{Gen}(L_0)$であり、任意の$L \in \operatorname{Gen}(L_0)$と任意の$N \in \mathbb{N}$に対して法$N$の合同レベル構造$\eta$が少なくとも$1$つ存在する。
 
 **証明.** **(1)**
-$\mathcal{U}' = \mathcal{U}A$（$A \in \mathrm{GL}_r(\mathbb{Z})$）、$\mathcal{W}' = \mathcal{W}B$（$B \in \mathrm{GL}_r(\mathbb{Z})$）と基底を取り替えると、$G_{L_0, \mathcal{U}'} = {}^t A G_{L_0, \mathcal{U}} A$、$M_{L_0, \mathcal{U}'}^{(s)} = A^{-1} M_{L_0, \mathcal{U}}^{(s)} A$などとなるから、$P_p$を$A^{-1} P_p B \in \mathrm{GL}_r(\mathbb{Z}_p)$に置き換えればよい。別の整基底$(\omega'_k)$への変更も$\mathrm{GL}_{2d_0}(\mathbb{Z})$による線形変換ゆえ$M^{(s)}$の可換関係を保ち、$c_0$を別の許容整数$c_0'$へ変えても$M_r(\mathbb{Q}_p)$内で${}^t P_p(c_0 B_0)P_p = c_0 B$の両辺を$c_0'/c_0 \in \mathbb{Q}^\times \subset \mathbb{Q}_p^\times$倍するだけで同値である。
+基底を$\mathcal{U}' = \mathcal{U}Q_0$、$\mathcal{W}' = \mathcal{W}Q$（$Q_0, Q \in \mathrm{GL}_r(\mathbb{Z})$）へ取り替えると$G_0' = {}^t Q_0 G_0 Q_0$、$M_{0, s}' = Q_0^{-1} M_{0, s} Q_0$などとなるため、$P_p$を$Q_0^{-1} P_p Q \in \mathrm{GL}_r(\mathbb{Z}_p)$に置き換えればよい。整基底$(\omega_s')$への変更も$\mathrm{GL}_{2d_0}(\mathbb{Z})$の線形変換ゆえ$M_s$の可換性を保ち、$c_0$を別の許容整数$c_0'$へ変えても両辺を$c_0'/c_0 \in \mathbb{Q}^\times \subset \mathbb{Q}_p^\times$倍するだけで同値である。
 
-次に素数冪合同条件との同値性を示す。$L \cong_p L_0$として$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$をとれば、$G_{L, \mathcal{W}} = {}^t P_p G_{L_0, \mathcal{U}} P_p \in M_r(\mathbb{Q}) \cap M_r(\mathbb{Z}_p) = M_r(\mathbb{Z}_{(p)})$（<!--ref:hermitian-lattices#lem-48-1|補題 {n}.1-->[補題 48.1](#lem-48-1)<!--/ref--> (1)）であり、各$m \in \mathbb{N}$で$\pi_m(P_p) \in M_r(\mathbb{Z}/p^m\mathbb{Z})$の整数代表$P_m \in M_r(\mathbb{Z})$をとれば$\det P_p \in \mathbb{Z}_p^\times$より$p \nmid \det P_m$かつ所望の合同式が成り立つ。
+素数冪合同との同値性について、$L \cong_p L_0$なら$G = {}^t P_p G_0 P_p \in M_r(\mathbb{Q}) \cap M_r(\mathbb{Z}_p) = M_r(\mathbb{Z}_{(p)})$（<!--ref:hermitian-lattices#lem-48-1|§{n}.2 補題 {n}.1-->[§48.2 補題 48.1](#lem-48-1)<!--/ref--> (1)）であり、$\pi_m(P_p)$の整数代表$P_m \in M_r(\mathbb{Z})$が$\det P_p \in \mathbb{Z}_p^\times$より$p \nmid \det P_m$と所望の合同式を満たす。逆に各$m \in \mathbb{N}$に整数行列$P_m$が存在するとき、$\pi_{m, 1}(\det \overline{P}) \ne 0$かつ$\mathbb{Z}/p^m\mathbb{Z}$上で${}^t\overline{P} G_0 \overline{P} \equiv G$と$M_{0, s} \overline{P} \equiv \overline{P} M_s$（$1 \le s \le 2d_0$）を満たす$\overline{P} \in M_r(\mathbb{Z}/p^m\mathbb{Z})$の集合を$I_m$とおく（$G \in M_r(\mathbb{Z}_{(p)})$ゆえ法$p^m$へ落とせる）。$I_m$は非空有限集合（要素数$\le p^{mr^2}$）であり、成分ごとの剰余射影で整合的系をなすため、補題 48.1 (2)より整合列$(\overline{P}_m)_{m=1}^\infty$が得られ、それが定める$P_p \in M_r(\mathbb{Z}_p)$は$\pi_1(\det P_p) = \det \overline{P}_1 \ne 0$より補題 48.1 (1)から$\mathrm{GL}_r(\mathbb{Z}_p)$に属し、全$m$で法$p^m$一致ゆえ$M_r(\mathbb{Q}_p)$内で$L \cong_p L_0$の等式を満たす。
 
-逆に、各$m \in \mathbb{N}$に整数行列$P_m$が存在すると仮定する。$I_m$を、$\pi_{m, 1}(\det \overline{P}) \ne 0$かつ$\mathbb{Z}/p^m\mathbb{Z}$上で${}^t\overline{P} G_{L_0, \mathcal{U}} \overline{P} \equiv G_{L, \mathcal{W}}$と$M_{L_0, \mathcal{U}}^{(s)} \overline{P} \equiv \overline{P} M_{L, \mathcal{W}}^{(s)}$（$1 \le s \le 2d_0$）を満たす行列$\overline{P} \in M_r(\mathbb{Z}/p^m\mathbb{Z})$全体の集合とおく（$G_{L, \mathcal{W}} \in M_r(\mathbb{Z}_{(p)})$ゆえ$\pi_m$を通じ$\mathbb{Z}/p^m\mathbb{Z}$上に落とせる）。仮定より$I_m$は非空の有限集合（要素数$\le p^{mr^2}$）であり、$k \ge m$に対する成分ごとの射影$\rho_{k, m}\colon M_r(\mathbb{Z}/p^k\mathbb{Z}) \to M_r(\mathbb{Z}/p^m\mathbb{Z})$は$I_k$を$I_m$へ写す。
-
-したがって補題 48.1 (2)より整合的な列$(\overline{P}_m)_{m=1}^\infty \in \prod_{m=1}^\infty I_m$がとれ、各成分をまとめた$P_p \in M_r(\mathbb{Z}_p)$は$\pi_1(\det P_p) = \det \overline{P}_1 \ne 0$より補題 48.1 (1)から$P_p \in \mathrm{GL}_r(\mathbb{Z}_p)$である。そして${}^t P_p G_{L_0, \mathcal{U}} P_p - G_{L, \mathcal{W}}$と$M_{L_0, \mathcal{U}}^{(s)} P_p - P_p M_{L, \mathcal{W}}^{(s)}$はすべての$m \in \mathbb{N}$で$\pi_m$による像が$0$ゆえ$M_r(\mathbb{Z}_p)$（したがって$M_r(\mathbb{Q}_p)$）内で$0$に一致する。
-
-続いて$h$座標の一致を示す。任意の$\mathcal{O}_E$-格子$L$と$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$に対し、$h$の第2変数$E$-線形性から
+続いて$h$座標の自動一致を示す。$h$の第2変数$E$-線形性から
 
 $$
 \begin{aligned}
-\bigl(G_{L, \mathcal{W}} M_{L, \mathcal{W}}^{(s)}\bigr)_{ab}
-&= \sum_{k=1}^r c_0\,B(w_a, w_k)\bigl(M_{L, \mathcal{W}}^{(s)}\bigr)_{kb} \\
+(G M_s)_{ab}
+&= \sum_{k=1}^r c_0\,B(w_a, w_k)(M_s)_{kb} \\
 &= c_0\,B(w_a, \omega_s w_b) \\
 &= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(\omega_s \cdot c_0 h(w_a, w_b)\bigr) \\
-&= \sum_{t=1}^{2d_0} \operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\,\bigl(H_{L, \mathcal{W}}^{(t)}\bigr)_{ab}
+&= \sum_{t=1}^{2d_0} \operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\,(H_t)_{ab}
 \end{aligned}
 $$
 
-が成り立つ。$T := \bigl(\operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\bigr)_{1 \le s, t \le 2d_0} \in M_{2d_0}(\mathbb{Z})$とおくと、<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (2), (3)より$\det T = d_E \in \mathbb{Z} \setminus \{0\}$である。$T$の余因子行列$\widetilde{T} = (\widetilde{t}_{ks}) \in M_{2d_0}(\mathbb{Z})$は$\widetilde{T}T = d_E I_{2d_0}$を満たすため、各$1 \le k \le 2d_0$について
+が成り立つため、$1 \le s \le 2d_0$について
 
 $$
-d_E H_{L, \mathcal{W}}^{(k)} = \sum_{s=1}^{2d_0} \widetilde{t}_{ks}\,G_{L, \mathcal{W}}\,M_{L, \mathcal{W}}^{(s)}
+G M_s = \sum_{t=1}^{2d_0} \operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\,H_t
 $$
 
-が成り立つ（$L_0, \mathcal{U}$でも同様）。よって$M_r(\mathbb{Q}_p)$内で${}^t P_p G_{L_0, \mathcal{U}} P_p = G_{L, \mathcal{W}}$と$M_{L_0, \mathcal{U}}^{(s)} P_p = P_p M_{L, \mathcal{W}}^{(s)}$を代入すると
+である（$G_0, M_{0, s}, H_{0, t}$でも同様）。一方、$M_r(\mathbb{Q}_p)$内で${}^t P_p G_0 P_p = G$と$M_{0, s} P_p = P_p M_s$を合わせると
 
 $$
-\begin{aligned}
-d_E \bigl({}^t P_p\, H_{L_0, \mathcal{U}}^{(k)}\, P_p\bigr)
-&= \sum_{s=1}^{2d_0} \widetilde{t}_{ks}\bigl({}^t P_p\, G_{L_0, \mathcal{U}}\, M_{L_0, \mathcal{U}}^{(s)}\, P_p\bigr) \\
-&= \sum_{s=1}^{2d_0} \widetilde{t}_{ks}\bigl({}^t P_p\, G_{L_0, \mathcal{U}}\, P_p\bigr) M_{L, \mathcal{W}}^{(s)} \\
-&= \sum_{s=1}^{2d_0} \widetilde{t}_{ks}\,G_{L, \mathcal{W}}\,M_{L, \mathcal{W}}^{(s)} \\
-&= d_E\, H_{L, \mathcal{W}}^{(k)}
-\end{aligned}
+{}^t P_p\, G_0 M_{0, s}\, P_p
+= \bigl({}^t P_p G_0 P_p\bigr) M_s
+= G M_s
 $$
 
-となる。$d_E \ne 0$は$\mathbb{Q}_p$の単元ゆえ両辺を$d_E$で割れば${}^t P_p H_{L_0, \mathcal{U}}^{(k)} P_p = H_{L, \mathcal{W}}^{(k)}$を得、さらに$H_{L_0, \mathcal{U}}^{(k)} \in M_r(\mathbb{Z})$と$P_p \in M_r(\mathbb{Z}_p)$から左辺は$M_r(\mathbb{Z}_p)$に属する。
+を得るため、両辺を展開して差し引けば
+
+$$
+\sum_{t=1}^{2d_0} \operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\,\bigl({}^t P_p H_{0, t} P_p - H_t\bigr) = O \qquad (1 \le s \le 2d_0)
+$$
+
+となる。トレース行列$T := \bigl(\operatorname{Tr}_{E/\mathbb{Q}}(\omega_s \omega_t)\bigr) \in M_{2d_0}(\mathbb{Z})$は、素数$p$が体判別式$d_E = \det T$を割ると法$p$で可逆とは限らないが、<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (2), (3)より$d_E \ne 0$であるため、標数$0$の体$\mathbb{Q}_p$上では可逆（$T \in \mathrm{GL}_{2d_0}(\mathbb{Q}_p)$）である。ゆえに全$1 \le t \le 2d_0$で${}^t P_p H_{0, t} P_p = H_t$が従い、$H_{0, t} \in M_r(\mathbb{Z})$と$P_p \in M_r(\mathbb{Z}_p)$より左辺は$M_r(\mathbb{Z}_p)$に属する。
 
 **(2)**
-$L \in \operatorname{Gen}(L_0)$とする。すべての素数$p \in \mathcal{P}$に対し(1)の$H_{L, \mathcal{W}}^{(k)} \in M_r(\mathbb{Q}) \cap M_r(\mathbb{Z}_p) = M_r(\mathbb{Z}_{(p)})$と$G_{L, \mathcal{W}} \in M_r(\mathbb{Z}_{(p)})$が成り立つから、補題 48.1 (1)の$\bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)} = \mathbb{Z}$より全成分が整数、すなわち$H_{L, \mathcal{W}}^{(k)}, G_{L, \mathcal{W}} \in M_r(\mathbb{Z})$（$c_0 h(L, L) \subseteq \mathcal{O}_E$かつ$c_0 B(L, L) \subseteq \mathbb{Z}$）となる。
+$L \in \operatorname{Gen}(L_0)$なら(1)より全素数$p$で$H_t, G \in M_r(\mathbb{Q}) \cap M_r(\mathbb{Z}_p) = M_r(\mathbb{Z}_{(p)})$となるため、補題 48.1 (1)の$\bigcap_p \mathbb{Z}_{(p)} = \mathbb{Z}$から$H_t, G \in M_r(\mathbb{Z})$（$c_0 h(L, L) \subseteq \mathcal{O}_E$かつ$c_0 B(L, L) \subseteq \mathbb{Z}$）を得る。また各素数$p$で$\det G = (\det P_p)^2 \det G_0$（$\det P_p \in \mathbb{Z}_p^\times$ゆえ$\nu_p(\det P_p) = 0$）から$\nu_p(\det G) = \nu_p(\det G_0)$であり、<!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref--> (1)より両行列式とも正の整数ゆえ<!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->（素因数分解の一意性）から$\det G = \det G_0 \in \mathbb{N}$を得る。
 
-さらに各素数$p \in \mathcal{P}$で$(\det P_p)^2 \det G_{L_0, \mathcal{U}} = \det G_{L, \mathcal{W}}$であり、$\det P_p \in \mathbb{Z}_p^\times$ゆえ$\nu_p(\det P_p) = 0$、従って$\nu_p(\det G_{L, \mathcal{W}}) = \nu_p(\det G_{L_0, \mathcal{U}})$となる。<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref--> (1)より両行列式とも正の整数であるため、<!--ref:arithmetic-abel#thm-1-1|第{n}章 定理 {n}.1-->[第1章 定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->（素因数分解の一意性）から$\det G_{L, \mathcal{W}} = \det G_{L_0, \mathcal{U}} \in \mathbb{N}$を得る。
-
-大域的に$g(L_0) = L$（$g \in \mathrm{U}(V, h)$）ならば、基底$(g(u_1), \dots, g(u_r))$と$\mathcal{W}$の変換行列$P \in \mathrm{GL}_r(\mathbb{Z}) \subseteq \mathrm{GL}_r(\mathbb{Z}_p)$が全素数$p$で定義 48.4 (1)を満たすため$L \in \operatorname{Gen}(L_0)$である。最後に$N = \prod_{j=1}^k p_j^{m_j}$と素因数分解すれば、各素数$p_j$の$P_{p_j} \in \mathrm{GL}_r(\mathbb{Z}_{p_j})$の$\pi_{m_j}(P_{p_j})$および(1)の$H$座標一致を<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->（中国剰余定理）で貼り合わせて$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$を得る（$N = 1$では自明群上の唯一の同型が存在する）。$\blacksquare$
+大域的に$g(L_0) = L$（$g \in \mathrm{U}(V, h)$）ならば、基底$(g(u_a))$と$\mathcal{W}$の変換行列$P \in \mathrm{GL}_r(\mathbb{Z}) \subseteq \mathrm{GL}_r(\mathbb{Z}_p)$が全素数$p$で定義 48.4 (1)を満たし$L \in \operatorname{Gen}(L_0)$となる。最後に$N = \prod_{j=1}^k p_j^{m_j}$に対し各$\pi_{m_j}(P_{p_j})$と(1)の$H_t$一致を<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->（中国剰余定理）で貼り合わせれば$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$を得る（$N = 1$では零加群上の唯一の同型が存在する）。$\blacksquare$
 
 ---
 
 ### 共通例：局所同型だが大域非同型となるガウス格子
 
-ここで冒頭に掲げた$E = \mathbb{Q}(i)$、$V = E^2$、標準基底$(e_1, e_2)$上のエルミート形式$h(\mathbf{x}, \mathbf{y}) := \mathbf{x}^* H_1 \mathbf{y}$（$H_1 = \operatorname{diag}(1, 5)$）に戻り、参照格子$L_1 := \mathbb{Z}[i]e_1 \oplus \mathbb{Z}[i]e_2$（$c_0 = 1$）と同じ属に属する別の格子$L_2$を構成しよう。次の$2$つの行列$C, C' \in M_2(E)$を定める。
-
-$$
-C := \frac{1}{3}\begin{pmatrix} 3 + 2i & -1 + i \\ 1 & 2 - i \end{pmatrix}, \qquad
-C' := \frac{1}{7}\begin{pmatrix} 7 + 2i & -4 + i \\ 3 & 5 - i \end{pmatrix}.
-$$
-
-まず行列式を計算すると、
+ここで冒頭の$E = \mathbb{Q}(i),\ V = E^2$、標準基底$(e_1, e_2)$上の形式$h(\mathbf{x}, \mathbf{y}) := \mathbf{x}^* H_1 \mathbf{y}$（$H_1 = \operatorname{diag}(1, 5)$）、参照格子$L_1 := \mathbb{Z}[i]e_1 \oplus \mathbb{Z}[i]e_2$（$c_0 = 1$、整基底$(\omega_1, \omega_2) = (1, i)$）に戻り、同じ属に属する別の格子$L_2$を構成しよう。次の$2$つの行列$C, C' \in M_2(E)$を定める。
 
 $$
 \begin{aligned}
-\det C &= \frac{1}{9}\bigl((3 + 2i)(2 - i) - (-1 + i)\cdot 1\bigr) = \frac{1}{9}\bigl((8 + i) + 1 - i\bigr) = 1, \\
-\det C' &= \frac{1}{49}\bigl((7 + 2i)(5 - i) - (-4 + i)\cdot 3\bigr) = \frac{1}{49}\bigl((37 + 3i) + 12 - 3i\bigr) = 1
+C &:= \frac{1}{3}\begin{pmatrix} 3 + 2i & -1 + i \\ 1 & 2 - i \end{pmatrix}, \\
+C' &:= \frac{1}{7}\begin{pmatrix} 7 + 2i & -4 + i \\ 3 & 5 - i \end{pmatrix}.
 \end{aligned}
 $$
 
-となる。また$H_2 := \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$に対して$C^* H_1 C$と$(C')^* H_1 C'$を成分ごとに計算しよう。
+行列式はそれぞれ
 
 $$
 \begin{aligned}
-C^* H_1 C
-&= \frac{1}{9}\begin{pmatrix} 3 - 2i & 1 \\ -1 - i & 2 + i \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix} \begin{pmatrix} 3 + 2i & -1 + i \\ 1 & 2 - i \end{pmatrix} \\
-&= \frac{1}{9}\begin{pmatrix} 13 + 5 & (-1 + 5i) + (10 - 5i) \\ (-1 - 5i) + (10 + 5i) & 2 + 25 \end{pmatrix}
-= \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} = H_2, \\[1.2ex]
-(C')^* H_1 C'
-&= \frac{1}{49}\begin{pmatrix} 7 - 2i & 3 \\ -4 - i & 5 + i \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix} \begin{pmatrix} 7 + 2i & -4 + i \\ 3 & 5 - i \end{pmatrix} \\
-&= \frac{1}{49}\begin{pmatrix} 53 + 45 & (-26 + 15i) + (75 - 15i) \\ (-26 - 15i) + (75 + 15i) & 17 + 130 \end{pmatrix}
-= \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} = H_2.
+\det C &= \frac{1}{9}\bigl((3 + 2i)(2 - i) - (-1 + i)\bigr) = \frac{9}{9} = 1, \\
+\det C' &= \frac{1}{49}\bigl((7 + 2i)(5 - i) - 3(-4 + i)\bigr) = \frac{49}{49} = 1
 \end{aligned}
 $$
 
-そこで$f_1 := C e_1,\ f_2 := C e_2$とおき、第$2$の格子を$L_2 := C L_1 = \mathbb{Z}[i]f_1 \oplus \mathbb{Z}[i]f_2 \subset V$と定義する。$\mathbb{Z}$-基底として$\mathcal{U} := (e_1, i e_1, e_2, i e_2)$（$L_1$用）と$\mathcal{W} := (f_1, i f_1, f_2, i f_2)$（$L_2$用）をとると、$L_1$の$\mathcal{U}$上と$L_2$の$\mathcal{W}$上の$h$のグラム行列はそれぞれ$H_1$と$H_2$である。
-
-ここで任意の行列$X = (a_{jk} + i b_{jk})_{1 \le j, k \le 2} \in M_2(\mathbb{Q}(i))$を、各成分$a_{jk} + i b_{jk}$を$2 \times 2$実ブロック$\begin{pmatrix} a_{jk} & -b_{jk} \\ b_{jk} & a_{jk} \end{pmatrix}$へ置き換えて作る$4 \times 4$有理行列$P_X \in M_4(\mathbb{Q})$と対応させる。すると$X \mapsto P_X$は積と$P_{X^*} = {}^t P_X$を保ち、$G_{L_1, \mathcal{U}} = 2 P_{H_1}$、$G_{L_2, \mathcal{W}} = 2 P_{H_2}$、および$\omega_2 = i$の乗法行列$M_{L_1, \mathcal{U}}^{(2)} = M_{L_2, \mathcal{W}}^{(2)} = P_{i I_2}$はいずれの$P_X$とも可換である。
-
-したがって$X = C$および$X = C'$に対して
+である。また$C = (\mathbf{c}_1, \mathbf{c}_2)$の列ノルムと交差項を$H_1 = \operatorname{diag}(1, 5)$で測ると
 
 $$
-{}^t P_X\,G_{L_1, \mathcal{U}}\,P_X = 2 P_{X^* H_1 X} = 2 P_{H_2} = G_{L_2, \mathcal{W}}, \qquad
-M_{L_1, \mathcal{U}}^{(2)}\,P_X = P_X\,M_{L_2, \mathcal{W}}^{(2)}
+\begin{aligned}
+\mathbf{c}_1^* H_1 \mathbf{c}_1 &= \frac{(9 + 4) + 5 \cdot 1}{9} = 2, \\
+\mathbf{c}_2^* H_1 \mathbf{c}_2 &= \frac{(1 + 1) + 5(4 + 1)}{9} = 3, \\
+\mathbf{c}_1^* H_1 \mathbf{c}_2 &= \frac{(3 - 2i)(-1 + i) + 5(2 - i)}{9} = \frac{(-1 + 5i) + (10 - 5i)}{9} = 1
+\end{aligned}
 $$
 
-が成り立つ。さらに$P_C$の行列式は$\det P_C = \lvert\det C\rvert^2 = 1$（成分の分母は$3$のみ）、$P_{C'}$の行列式も$\det P_{C'} = \lvert\det C'\rvert^2 = 1$（成分の分母は$7$のみ）である。
+となり、同様に$C' = (\mathbf{c}_1', \mathbf{c}_2')$でも
 
-よって$p \ne 3$の素数では$P_p := P_C \in \mathrm{GL}_4(\mathbb{Z}_p)$が、$p = 3$では$P_3 := P_{C'} \in \mathrm{GL}_4(\mathbb{Z}_3)$が定義 48.4 (1)の条件を満たすため、すべての素数$p$で$L_2 \cong_p L_1$、すなわち$L_2 \in \operatorname{Gen}(L_1)$である。
+$$
+\begin{aligned}
+(\mathbf{c}_1')^* H_1 \mathbf{c}_1' &= \frac{(49 + 4) + 5 \cdot 9}{49} = 2, \\
+(\mathbf{c}_2')^* H_1 \mathbf{c}_2' &= \frac{(16 + 1) + 5(25 + 1)}{49} = 3, \\
+(\mathbf{c}_1')^* H_1 \mathbf{c}_2' &= \frac{(7 - 2i)(-4 + i) + 15(5 - i)}{49} = \frac{(-26 + 15i) + (75 - 15i)}{49} = 1
+\end{aligned}
+$$
 
-ここで$C'$の役割を誤解してはならない。$C'$はあくまで表示基底の変換行列であって格子の基底ではない<!--mn:mn-48-2-->のである。すなわち$L_2$自体の$\mathbb{Z}[i]$-基底は$(f_1, f_2) = (e_1, e_2)C$で固定されており、$C'$はその基底上で見た$H_2$を$\mathbb{Z}_3$上で$H_1$へ結び直す座標変換行列（$V$の局所等長としては$C(C')^{-1} \in \mathrm{U}(V, h)$が$L_1$の$\mathbb{Z}_3[i]$-基底$(e_1, e_2)C'$を$(f_1, f_2)$へ写す）として機能している。
+となるため、エルミート対称性より双方とも$H_2 := \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$へ移る：
 
-::: margin mn-48-2 | 変換行列と格子の生成基底の区別 | 表示基底の変換行列であって格子の基底ではない
-$C'$は$L_2$の新しい生成基底を与える行列ではありません。$L_2$は固定基底$(f_1, f_2) = (e_1, e_2)C$で生成されたまま、$p = 3$で$\mathbb{Z}_3$上に乗るように$(L_1, \mathcal{U})$のグラム行列$H_1$と$(L_2, \mathcal{W})$のグラム行列$H_2$を結ぶ座標変換が$P_{C'}$です。
+$$
+C^* H_1 C = (C')^* H_1 C' = H_2.
+$$
+
+そこで$(f_1, f_2) := (e_1, e_2)C$とおき、第$2$の格子を$L_2 := C L_1 = \mathbb{Z}[i]f_1 \oplus \mathbb{Z}[i]f_2 \subset V$と定める。ここで$H_1, H_2$はそれぞれ$2$本ずつの$\mathbb{Z}[i]$-基底$(e_1, e_2)$および$(f_1, f_2)$に関する$h$の$2 \times 2$グラム行列であることに注意しよう。一方、定義 48.4で扱う$4 \times 4$行列は、実部・虚部交互の$4$本の$\mathbb{Z}$-基底$\mathcal{U} := (e_1, i e_1, e_2, i e_2)$および$\mathcal{W} := (f_1, i f_1, f_2, i f_2)$に関するものである。
+
+$X = (a_{jk} + i b_{jk})_{1 \le j, k \le 2} \in M_2(\mathbb{Q}(i))$に対し、各成分を$2 \times 2$実ブロック$\begin{pmatrix} a_{jk} & -b_{jk} \\ b_{jk} & a_{jk} \end{pmatrix}$へ置き換えて作る$4 \times 4$行列を$P_X \in M_4(\mathbb{Q})$とおくと、対応$X \mapsto P_X$は積・$P_{I_2} = I_4$・$P_{X^*} = {}^t P_X$を保つ。$B = 2\operatorname{Re} h$を実部・虚部交互の基底で計算すれば、$L_1, L_2$のトレース・グラム行列は$G_1 = 2 P_{H_1},\ G_2 = 2 P_{H_2}$となり、また$\omega_1 = 1,\ \omega_2 = i$の乗法行列はそれぞれ単位行列$M_{1, 1} = M_{2, 1} = I_4$および$M_{1, 2} = M_{2, 2} = P_{i I_2}$となる。$(i I_2)X = X(i I_2)$より$M_{1, s}$は任意の$P_X$と可換であるから、$X = C, C'$に対して
+
+$$
+\begin{aligned}
+{}^t P_X\,G_1\,P_X &= 2 P_{X^* H_1 X} = 2 P_{H_2} = G_2, \\
+M_{1, s}\,P_X &= P_X\,M_{2, s} \qquad (s = 1, 2)
+\end{aligned}
+$$
+
+が成り立つ。さらに$\det C = 1$より$C^{-1} = \frac{1}{3}\begin{pmatrix} 2 - i & 1 - i \\ -1 & 3 + 2i \end{pmatrix}$も分母$3$しか持たないため、$p \ne 3$では$P_C, P_{C^{-1}} \in M_4(\mathbb{Z}_{(p)}) \subseteq M_4(\mathbb{Z}_p)$かつ$P_C P_{C^{-1}} = I_4$より$P_C \in \mathrm{GL}_4(\mathbb{Z}_p)$である。同様に$\det C' = 1$より$(C')^{-1} = \frac{1}{7}\begin{pmatrix} 5 - i & 4 - i \\ -3 & 7 + 2i \end{pmatrix}$も分母$7$しか持たないため、$p = 3$では$P_{C'} \in \mathrm{GL}_4(\mathbb{Z}_3)$となる。よって全素数$p$で$L_2 \cong_p L_1$、すなわち$L_2 \in \operatorname{Gen}(L_1)$である。
+
+ここで$L_2$を生成する$E^2$内の行列として使ったのは$C$（$L_2 \subseteq \frac{1}{3}\mathbb{Z}[i]^2$）であり、分母$7$を持つ$C'$の列は$L_2$に入らない。$C'$は$p = 3$における局所的な座標変換行列であり、$L_2$の大域基底ではない<!--mn:mn-48-2-->のである。
+
+::: margin mn-48-2 | 局所座標変換と大域基底の区別 | 局所的な座標変換行列であり、$L_2$の大域基底ではない
+$2 \times 2$のエルミート行列$H_1, H_2$はそれぞれ$(e_1, e_2)$と$(f_1, f_2) = (e_1, e_2)C$の上でのグラム行列です。$4 \times 4$行列$P_{C'} \in \mathrm{GL}_4(\mathbb{Z}_3)$は$L_2$の新しい生成元を与えるのではなく、固定した$\mathbb{Z}$-基底$\mathcal{U}, \mathcal{W}$の表現データ$(G_1, M_{1,s})$と$(G_2, M_{2,s})$を$p = 3$で結ぶ座標変換です。
 :::
 
-一方で大域的には、冒頭で見た平方完成より$L_1$は$h(x, x) = 1$となるベクトル$(\pm 1, 0), (\pm i, 0)$を持つのに対し、$L_2$には$h(y, y) = 1$となる元が存在しないため$L_1 \not\cong L_2$である。<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->の$Q(x) = \frac{1}{2}B(x, x) = h(x, x)$によるテータ級数（$u = e(\tau)$）を最初の数項まで比べると、
+一方、冒頭の平方完成より$L_1$は$h(x, x) = 1$のベクトルを$(\pm e_1, \pm i e_1)$の$4$本持つのに対し、$L_2$には$h(y, y) = 1$の元が存在しないため$L_1 \not\cong L_2$である。$Q(x) = \frac{1}{2}B(x, x) = h(x, x)$によるテータ級数（<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->、$u = e(\tau)$）を最初の数項まで比べると、
 
 $$
 \begin{aligned}
@@ -504,175 +520,154 @@ $$
 \end{aligned}
 $$
 
-となり（$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本、$u^3$は$\lvert y_2\rvert^2 = 1,\ \lvert 2y_1 + y_2\rvert^2 = 1$の$8$本）、同じ属に属しながらテータ級数も大域構造も異なることが確かめられる。同じ属に異なる類が並ぶ現象は1801年の**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）の主著[`[Gau1801]`](../references/bibliography.md#bib-gau1801)にある二元二次形式の表にも現れる（章末余白コラム参照）。なお<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->では$\operatorname{Gen}(L_1)$がこの$2$類に尽きることと両者の自己同型群の位数を求め、この共通例を<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->へ引き継ぐ。
+となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。同じ属に異なる類が並ぶ現象は1801年のガウスの二元二次形式の表にも見られる（章末余白コラム参照）。なお<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->では$\operatorname{Gen}(L_1)$がこの$2$類に尽きることと自己同型群の位数を求め、この例を<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->へ引き継ぐ。
 
 ---
 
-<a id="sec-48-3"></a>
-## §48.3 類数の有限性
+<a id="sec-48-4"></a>
+## §48.4 類数の有限性
 
 ::: prereq
-### 分母払いとトレース対の非退化性 | <!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref-->・<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->
-体$E$の元への有理整数倍による分母払い、およびトレース双線形形式$\operatorname{Tr}_{E/\mathbb{Q}}(xy)$の非退化性。
+### 滑らかな階段関数 | <!--ref:mellin#lem-20-1|第{n}章 補題 {n}.1-->[第20章 補題 20.1](./ch20-mellin-transform-and-smoothing.md#lem-20-1)<!--/ref-->
+コンパクト台を持つ滑らかな階段関数$S_0 \in C^\infty(\mathbb{R})$の構成。
 
-### 整数行列の行基本変形 | <!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
-正則整数行列に対する$\mathrm{GL}_r(\mathbb{Z})$の行基本変形（互除法による上三角化・基底延長）。
+### トレース行列の可逆性と整数行列の基本変形 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
+トレース対の非退化性・$d_E \ne 0$、および$\mathrm{GL}_r(\mathbb{Z})$の行基本変形（互除法による基底延長）。
 
-### 球内格子点の有限性と線形変数変換 | <!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref-->
-実正定値格子における有界球内の格子点有限性、および多変数リーマン積分の線形変数変換$\lvert\det A^{-1}\rvert$。
+### 球内格子点の有限性とシュワルツ関数の線形変数変換 | <!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#def-45-3|定義 {n}.3-->[定義 45.3](./ch45-lattice-poisson-and-theta-series.md#def-45-3)<!--/ref-->・<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref-->
+球内格子点の有限性、多変数シュワルツ空間$\mathcal{S}(\mathbb{R}^r)$、および$\mathcal{S}(\mathbb{R}^r)$の線形変数変換公式。
 
-### 格子の属・固定定数$c_0$と行列式不変性 | <!--ref:hermitian-lattices#def-48-4|§{n}.2 定義 {n}.4-->[§48.2 定義 48.4](#def-48-4)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-2|定理 {n}.2-->[定理 48.2](#thm-48-2)<!--/ref-->
-$L \in \operatorname{Gen}(L_0)$に対する$G_{L, \mathcal{W}} \in M_r(\mathbb{Z})$、$\det G_{L, \mathcal{W}} = \det G_{L_0, \mathcal{U}}$、および法$N$の合同レベル構造。
+### 格子の$\mathbb{Z}$-自由性と属の共通整性・行列式不変性 | <!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref-->・<!--ref:hermitian-lattices#def-48-4|§{n}.2 定義 {n}.4-->[§48.2 定義 48.4](#def-48-4)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-2|§{n}.3 定理 {n}.2-->[§48.3 定理 48.2](#thm-48-2)<!--/ref-->
+$L \in \operatorname{Gen}(L_0)$に対する共通定数$c_0$での$G \in M_r(\mathbb{Z})$、$\det G = \det G_0$、および合同関係からの$H_t$一致。
 :::
 
 ### 正定値整対称行列の簡約による類数有限性
 
-同じ属$\operatorname{Gen}(L_0)$に複数の類が現れ得ることは前節で確かめたが、類が無限個湧き出してしまったら、次の<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->で類集合上の有限和や内積を定義できなくなる。そこで本節の目標は、固定した属$\operatorname{Gen}(L_0)$および固定した合同レベル$N$の同型類が**有限個**しか存在しないことを証明することにある。
-
-一般の$\mathcal{O}_E$-格子は$\mathcal{O}_E$上自由とは限らないため、エルミート行列$H$だけで直接帰納法を回すことはできない。ところが一度$\mathcal{O}_E$の乗法構造を忘れて$\mathbb{Z}$上の格子へ降りると、<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref--> (2)と<!--ref:hermitian-lattices#thm-48-2|定理 {n}.2-->[定理 48.2](#thm-48-2)<!--/ref--> (2)により、どの$L \in \operatorname{Gen}(L_0)$も固定された階数$r = 2d_0 n$と固定された行列式$D_0 := \det G_{L_0, \mathcal{U}} \in \mathbb{N}$を持つ正定値整対称行列$G_{L, \mathcal{W}} \in M_r(\mathbb{Z})$を与える。まず$\mathbb{Z}$上でその合同類が有限個に限られることを示し、次にその上に乗る$\mathcal{O}_E$作用が有限通りしかないことを抑えて元のエルミート格子へ復元する。
+同じ属$\operatorname{Gen}(L_0)$に複数の類が現れ得ることが分かったいま、次の目標は固定した属および固定した合同レベル$N$の同型類が**有限個**しか存在しないことを証明することである。一般の$\mathcal{O}_E$-格子は$\mathcal{O}_E$-自由とは限らないが、<!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref--> (2)と<!--ref:hermitian-lattices#thm-48-2|§{n}.3 定理 {n}.2-->[§48.3 定理 48.2](#thm-48-2)<!--/ref--> (2)により$\mathbb{Z}$上へ降りると、どの$L \in \operatorname{Gen}(L_0)$も固定された階数$r$と行列式$D_0 := \det G_0 \in \mathbb{N}$を持つ正定値整対称行列$G \in M_r(\mathbb{Z})$を与える。まずこの整対称行列の$\mathrm{GL}_r(\mathbb{Z})$-合同類を有限個に絞り、次にその上に乗る$\mathcal{O}_E$-作用の有限性と$h$の復元を示す。
 
 <a id="lem-48-2"></a>
 > **補題 48.2（固定階数・固定行列式の正定値整対称行列の有限性）**
-> 任意の正整数$r \in \mathbb{N}$と$D_0 \in \mathbb{N}$に対し、行列式$\det S = D_0$を満たす$r \times r$正定値対称整数行列$S \in M_r(\mathbb{Z})$の$\mathrm{GL}_r(\mathbb{Z})$-合同類$\{{}^t U S U : U \in \mathrm{GL}_r(\mathbb{Z})\}$は有限個しか存在しない。
+> 任意の$r, D_0 \in \mathbb{N}$に対し、行列式$\det S = D_0$を満たす$r \times r$正定値対称整数行列$S \in M_r(\mathbb{Z})$の$\mathrm{GL}_r(\mathbb{Z})$-合同類$\{{}^t U S U : U \in \mathrm{GL}_r(\mathbb{Z})\}$は有限個しか存在しない。
 
-**証明.** まず任意の正定値対称整数行列$S \in M_r(\mathbb{Z})$（$\det S = D_0$）に対して、$B_S(\mathbf{x}, \mathbf{y}) := {}^t\mathbf{x} S \mathbf{y}$が達成する最小の非零値$a := \min_{\mathbf{x} \in \mathbb{Z}^r \setminus \{\mathbf{0}\}} B_S(\mathbf{x}, \mathbf{x})$が$1 \le a \le 4r D_0^{1/r}$を満たすことを示す。
+**証明.** まず$B_S(\mathbf{x}, \mathbf{y}) := {}^t\mathbf{x} S \mathbf{y}$の最小非零値$a := \min_{\mathbf{x} \in \mathbb{Z}^r \setminus \{\mathbf{0}\}} B_S(\mathbf{x}, \mathbf{x})$が$1 \le a \le 4r D_0^{1/r}$を満たすことを示す。$\mathbb{R}^r$の標準基底$(\mathbf{e}_j)$に内積$B_S$のグラム＝シュミット直交正規化を施した正規直交基底$(\mathbf{f}_i)$を用い、$\mathbf{e}_j = \sum_{i=1}^r a_{ij}\mathbf{f}_i$の係数行列$A = (a_{ij}) \in \mathrm{GL}_r(\mathbb{R})$をとると$S = {}^t A A$かつ$\lvert\det A\rvert = \sqrt{D_0}$である。
 
-$\mathbb{R}^r$の標準基底$(\mathbf{e}_1, \dots, \mathbf{e}_r)$に内積$B_S$のもとでグラム・シュミット直交正規化を施し、正規直交基底$(\mathbf{f}_1, \dots, \mathbf{f}_r)$を得る。$\mathbf{e}_j = \sum_{i=1}^r a_{ij} \mathbf{f}_i$が定める実正則行列$A = (a_{ij}) \in \mathrm{GL}_r(\mathbb{R})$について$S_{jk} = B_S(\mathbf{e}_j, \mathbf{e}_k) = ({}^t A A)_{jk}$ゆえ$S = {}^t A A$および$\lvert\det A\rvert = \sqrt{D_0}$が成り立つ。
+$R := D_0^{1/(2r)} > 0$とおき、<!--ref:mellin#lem-20-1|第{n}章 補題 {n}.1-->[第20章 補題 20.1](./ch20-mellin-transform-and-smoothing.md#lem-20-1)<!--/ref--> (3)の滑らかな階段関数$S_0 \in C^\infty(\mathbb{R})$（$t \le 0$で$0$、$t \ge 1$で$1$、全域で$0 \le S_0 \le 1$）から
 
-ここで$\rho := D_0^{1/(2r)} > 0$とおき閉立方体$K_\rho := [-\rho, \rho]^r \subset \mathbb{R}^r$を考える。逆像$A^{-1}(K_\rho)$は$\mathbb{R}^r$の有界閉集合ゆえ、有限個の部分集合$F_0 \subset \mathbb{Z}^r$をとれば$A^{-1}(K_\rho) \subseteq \bigcup_{\mathbf{m} \in F_0} ([0, 1]^r + \mathbf{m})$で覆われる。<!--ref:lattice-poisson-theta#lem-45-1|第{n}章 補題 {n}.1-->[第45章 補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref-->の線形変数変換により、$[0, 1]^r$上の整数値関数$N(\mathbf{t}) := \sum_{\mathbf{m} \in F_0} \mathbf{1}_{A^{-1}(K_\rho)}(\mathbf{t} + \mathbf{m})$のリーマン積分は
+$$
+w(x) := S_0\!\left(4\left(1 + \frac{x}{R}\right)\right) S_0\!\left(4\left(1 - \frac{x}{R}\right)\right)
+$$
+
+と定めると、$w \in C^\infty(\mathbb{R})$は$0 \le w \le 1$、$\lvert x\rvert \ge R$で$w(x) = 0$、$\lvert x\rvert \le \frac{3}{4}R$で$w(x) = 1$を満たす。よって$\Phi(\mathbf{z}) := \prod_{i=1}^r w(z_i)$は台が$[-R, R]^r$に入るため$\Phi \in \mathcal{S}(\mathbb{R}^r)$（<!--ref:lattice-poisson-theta#def-45-3|第{n}章 定義 {n}.3-->[第45章 定義 45.3](./ch45-lattice-poisson-and-theta-series.md#def-45-3)<!--/ref-->）である。
+
+有界集合$A^{-1}([-R, R]^r)$を覆う$[-M_0, M_0]^r$（$M_0 \in \mathbb{N}$）と$F_0 := \{-M_0 - 1, \dots, M_0\}^r$をとれば、$\mathbf{t} \in [0, 1]^r$上で$N(\mathbf{t}) := \sum_{\mathbf{m} \in \mathbb{Z}^r} \Phi(A(\mathbf{t} + \mathbf{m}))$は$F_0$上の有限和となり、<!--ref:lattice-poisson-theta#lem-45-1|第{n}章 補題 {n}.1-->[第45章 補題 45.1](./ch45-lattice-poisson-and-theta-series.md#lem-45-1)<!--/ref--> (2)より
 
 $$
 \begin{aligned}
 \int_{[0, 1]^r} N(\mathbf{t})\,d\mathbf{t}
-&= \sum_{\mathbf{m} \in F_0} \int_{[0, 1]^r + \mathbf{m}} \mathbf{1}_{A^{-1}(K_\rho)}(\mathbf{u})\,d\mathbf{u} \\
-&= \int_{\mathbb{R}^r} \mathbf{1}_{K_\rho}(A\mathbf{u})\,d\mathbf{u} \\
-&= \lvert\det A^{-1}\rvert (2\rho)^r = \frac{2^r \sqrt{D_0}}{\sqrt{D_0}} = 2^r \ge 2 > 1
+&= \sum_{\mathbf{m} \in F_0} \int_{[0, 1]^r + \mathbf{m}} \Phi(A\mathbf{u})\,d\mathbf{u} \\
+&= \int_{\mathbb{R}^r} \Phi(A\mathbf{u})\,d\mathbf{u} \\
+&= \frac{1}{\lvert\det A\rvert} \int_{\mathbb{R}^r} \Phi(\mathbf{z})\,d\mathbf{z} \\
+&\ge \frac{(3R/2)^r}{\sqrt{D_0}}
+= \left(\frac{3}{2}\right)^r > 1
 \end{aligned}
 $$
 
-となる（$[0, 1]^r$の体積は$1$である）。もしすべての$\mathbf{t} \in [0, 1]^r$で$N(\mathbf{t}) \le 1$ならば積分も$1$以下となり矛盾するため、ある$\mathbf{t} \in [0, 1]^r$で$N(\mathbf{t}) \ge 2$が成り立つ。よって相異なる$\mathbf{m}_1 \ne \mathbf{m}_2 \in F_0 \subset \mathbb{Z}^r$が存在して$\mathbf{t} + \mathbf{m}_1, \mathbf{t} + \mathbf{m}_2 \in A^{-1}(K_\rho)$となり、差$\mathbf{x}_0 := \mathbf{m}_1 - \mathbf{m}_2 \in \mathbb{Z}^r \setminus \{\mathbf{0}\}$は$A\mathbf{x}_0 \in [-2\rho, 2\rho]^r$、すなわち
+を得る。ゆえにある$\mathbf{t}_0 \in [0, 1]^r$で$N(\mathbf{t}_0) > 1$となる。和の各項は高々$1$ゆえ、相異なる$\mathbf{m} \ne \mathbf{m}' \in \mathbb{Z}^r$で$\Phi(A(\mathbf{t}_0 + \mathbf{m})), \Phi(A(\mathbf{t}_0 + \mathbf{m}')) > 0$となる$2$項が存在し、差$\mathbf{x}_0 := \mathbf{m} - \mathbf{m}' \in \mathbb{Z}^r \setminus \{\mathbf{0}\}$は$A\mathbf{x}_0 \in [-2R, 2R]^r$から$B_S(\mathbf{x}_0, \mathbf{x}_0) = \lVert A\mathbf{x}_0\rVert^2 \le r(2R)^2 = 4r D_0^{1/r}$を満たす。したがって最小値$a := B_S(\mathbf{v}, \mathbf{v}) \in \mathbb{N}$は$1 \le a \le \lfloor 4r D_0^{1/r}\rfloor$であり、$d := \gcd(v_1, \dots, v_r) \ge 2$なら$B_S(\mathbf{v}/d, \mathbf{v}/d) < a$となるため$\mathbf{v}$は原始的（$\gcd(v_1, \dots, v_r) = 1$）である。
 
-$$
-B_S(\mathbf{x}_0, \mathbf{x}_0) = \lVert A\mathbf{x}_0\rVert^2 \le r(2\rho)^2 = 4r D_0^{1/r}
-$$
-
-を満たす。
-
-$S \in M_r(\mathbb{Z})$より非空集合$\{B_S(\mathbf{x}, \mathbf{x}) : \mathbf{x} \in \mathbb{Z}^r \setminus \{\mathbf{0}\}\} \subseteq \mathbb{N}$には最小値$a := B_S(\mathbf{v}, \mathbf{v}) \in \mathbb{N}$が存在し、$1 \le a \le \lfloor 4r D_0^{1/r}\rfloor$となる。また$d := \gcd(v_1, \dots, v_r) \ge 2$なら$B_S(\mathbf{v}/d, \mathbf{v}/d) = a/d^2 < a$となり最小性に反するため、$\mathbf{v}$は**原始的**（$\gcd(v_1, \dots, v_r) = 1$）である。
-
-次に$\mathbf{v}$を$\mathbb{Z}^r$の基底の第$1$ベクトルへ延長する。<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (3)と同じ行の整数基本変形（正の絶対値を持つ最小成分で行を入れ替えて他の行を互除法で引き、$1$成分に負号調整を行う操作の有限回反復）により、ある$W \in \mathrm{GL}_r(\mathbb{Z})$が存在して$W\mathbf{v} = {}^t(1, 0, \dots, 0)$となる。ゆえに$U_1 := W^{-1} \in \mathrm{GL}_r(\mathbb{Z})$は第$1$列に$\mathbf{v}$を持ち、
+<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (3)と同様の整数行基本変形で$W\mathbf{v} = {}^t(1, 0, \dots, 0)$なる$W \in \mathrm{GL}_r(\mathbb{Z})$を選び、$U_1 := W^{-1} \in \mathrm{GL}_r(\mathbb{Z})$とおくと
 
 $$
 S_1 := {}^t U_1 S U_1 = \begin{pmatrix} a & {}^t\mathbf{b} \\ \mathbf{b} & C \end{pmatrix} \qquad \bigl(\mathbf{b} \in \mathbb{Z}^{r-1},\ C \in M_{r-1}(\mathbb{Z})\bigr)
 $$
 
-となる（$r = 1$では$S_1 = (a)$で$a = D_0$）。
+となる（$r = 1$では$S_1 = (D_0)$の$1$通り）。
 
-ここから階数$r$に関する帰納法で合同類の有限性を示す。$r = 1$は$S = (D_0)$の$1$通りである。$r \ge 2$とし、階数$r - 1$の任意の正定値行列式に対して合同類が有限個であると仮定する。
-
-$a \ne 0$ゆえ実（有理）上三角行列$R := \begin{pmatrix} 1 & -\frac{1}{a}{}^t\mathbf{b} \\ \mathbf{0} & I_{r-1} \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Q})$（$\det R = 1$）を掛けると、
+$r \ge 2$とし、任意の正整数$D_1 \in \mathbb{N}$に対し階数$r - 1$・行列式$D_1$の正定値対称整数行列の$\mathrm{GL}_{r-1}(\mathbb{Z})$-合同類が有限個であると仮定する。$R_0 := \begin{pmatrix} 1 & -\frac{1}{a}{}^t\mathbf{b} \\ \mathbf{0} & I_{r-1} \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Q})$（$\det R_0 = 1$）を掛けると
 
 $$
-{}^t R\, S_1\, R = \begin{pmatrix} a & \mathbf{0} \\ \mathbf{0} & C - \frac{1}{a}\mathbf{b}{}^t\mathbf{b} \end{pmatrix}
+{}^t R_0\, S_1\, R_0 = \begin{pmatrix} a & \mathbf{0} \\ \mathbf{0} & C - \frac{1}{a}\mathbf{b}{}^t\mathbf{b} \end{pmatrix}
 $$
 
-とブロック対角化される。右下ブロックを$a$倍し、射影格子のグラム行列を整数行列へ戻す<!--mn:mn-48-3-->ことで$S' := a C - \mathbf{b}{}^t\mathbf{b} \in M_{r-1}(\mathbb{Z})$を得る。
+となり、右下ブロックを$a$倍して射影格子のグラム行列を整数行列へ戻す<!--mn:mn-48-3-->と$S' := aC - \mathbf{b}{}^t\mathbf{b} \in M_{r-1}(\mathbb{Z})$を得る。
 
 ::: margin mn-48-3 | 直交射影の分母を払う理由 | 射影格子のグラム行列を整数行列へ戻す
-$C - \frac{1}{a}\mathbf{b}{}^t\mathbf{b}$は第$1$基底方向に直交射影した階数$r - 1$格子のグラム行列ですが、分母$a$を含みます。全体に$a$を掛けた$S' = aC - \mathbf{b}{}^t\mathbf{b}$を作ると再び整数行列になり、階数$r - 1$の帰納法の仮定がそのまま適用できます。
+$C - \frac{1}{a}\mathbf{b}{}^t\mathbf{b}$は第$1$基底ベクトルの直交補空間へ射影した階数$r - 1$格子のグラム行列ですが、分母$a$を含みます。$a$倍した$S' = aC - \mathbf{b}{}^t\mathbf{b}$を作ると再び整数行列になり、階数$r - 1$の帰納法の仮定がそのまま使えます。
 :::
 
-任意の$\mathbf{y} \in \mathbb{R}^{r-1} \setminus \{\mathbf{0}\}$に対し${}^t\mathbf{y} S' \mathbf{y} = a\,{}^t\mathbf{z} S_1 \mathbf{z} > 0$（$\mathbf{z} := R{}^t(0, {}^t\mathbf{y}) \ne \mathbf{0}$）ゆえ$S'$は正定値対称であり、さらに行列式は$D_0 = \det({}^t R S_1 R) = a \cdot a^{-(r-1)} \det S'$から$\det S' = a^{r-2} D_0 \in \mathbb{N}$である。
+任意の$\mathbf{y} \in \mathbb{R}^{r-1} \setminus \{\mathbf{0}\}$に対し${}^t\mathbf{y} S' \mathbf{y} = a\,{}^t\mathbf{z} S_1 \mathbf{z} > 0$（$\mathbf{z} := R_0\,{}^t(0, {}^t\mathbf{y}) \ne \mathbf{0}$）ゆえ$S'$は正定値対称であり、$D_0 = \det({}^t R_0 S_1 R_0) = a \cdot a^{-(r-1)}\det S'$から$\det S' = a^{r-2}D_0 \in \mathbb{N}$である。
 
-固定された$a$に対し階数$r - 1$・行列式$a^{r-2}D_0$の正定値整対称行列の合同類は帰納法の仮定より有限集合$\mathcal{F}_{r-1}(a^{r-2}D_0) \subset M_{r-1}(\mathbb{Z})$で代表されるため、ある$V' \in \mathrm{GL}_{r-1}(\mathbb{Z})$で$S'' := {}^t V' S' V' \in \mathcal{F}_{r-1}(a^{r-2}D_0)$となる。$\widetilde{V} := \begin{pmatrix} 1 & \mathbf{0} \\ \mathbf{0} & V' \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Z})$で$S_1$を変換して${}^t\widetilde{V} S_1 \widetilde{V} = \begin{pmatrix} a & {}^t\mathbf{b}_1 \\ \mathbf{b}_1 & C_1 \end{pmatrix}$（$\mathbf{b}_1 = {}^t V'\mathbf{b}$）と書くと、$a C_1 - \mathbf{b}_1 {}^t\mathbf{b}_1 = {}^t V' S' V' = S''$が成り立つ。
-
-最後に$\mathbf{b}_1 \in \mathbb{Z}^{r-1}$の各成分を$a$で割り、$\mathbf{b}_1 = a\mathbf{q} + \mathbf{r}$（$\mathbf{q} \in \mathbb{Z}^{r-1},\ \mathbf{r} \in \{0, 1, \dots, a - 1\}^{r-1}$）として変換$U_2 := \begin{pmatrix} 1 & -{}^t\mathbf{q} \\ \mathbf{0} & I_{r-1} \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Z})$を施すと、
+帰納法の仮定より階数$r - 1$・行列式$a^{r-2}D_0$の合同類の代表は有限集合$\mathcal{F}_{r-1}(a^{r-2}D_0)$にとれるため、ある$V' \in \mathrm{GL}_{r-1}(\mathbb{Z})$で$S'' := {}^t V' S' V' \in \mathcal{F}_{r-1}(a^{r-2}D_0)$となる。$\widetilde{V} := \begin{pmatrix} 1 & \mathbf{0} \\ \mathbf{0} & V' \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Z})$で変換し、${}^t\widetilde{V} S_1 \widetilde{V} = \begin{pmatrix} a & {}^t\mathbf{b}_1 \\ \mathbf{b}_1 & C_1 \end{pmatrix}$（$\mathbf{b}_1 = {}^t V'\mathbf{b}$）と書くと$a C_1 - \mathbf{b}_1 {}^t\mathbf{b}_1 = S''$が成り立つ。最後に$\mathbf{b}_1 = a\mathbf{q} + \mathbf{b}_2$（$\mathbf{q} \in \mathbb{Z}^{r-1},\ \mathbf{b}_2 \in \{0, 1, \dots, a - 1\}^{r-1}$）として変換$U_2 := \begin{pmatrix} 1 & -{}^t\mathbf{q} \\ \mathbf{0} & I_{r-1} \end{pmatrix} \in \mathrm{GL}_r(\mathbb{Z})$を施すと、
 
 $$
 S_2 := {}^t U_2 \begin{pmatrix} a & {}^t\mathbf{b}_1 \\ \mathbf{b}_1 & C_1 \end{pmatrix} U_2
-= \begin{pmatrix} a & {}^t\mathbf{r} \\ \mathbf{r} & C_2 \end{pmatrix}
+= \begin{pmatrix} a & {}^t\mathbf{b}_2 \\ \mathbf{b}_2 & C_2 \end{pmatrix}
 $$
 
-となり、直交補空間の条件は変換後も$a C_2 - \mathbf{r}{}^t\mathbf{r} = a C_1 - \mathbf{b}_1 {}^t\mathbf{b}_1 = S''$と保たれる。よって$C_2 = \frac{1}{a}(S'' + \mathbf{r}{}^t\mathbf{r})$は三つ組$(a, \mathbf{r}, S'')$から一意に定まる。$1 \le a \le \lfloor 4r D_0^{1/r}\rfloor$、$\mathbf{r} \in \{0, \dots, a - 1\}^{r-1}$、$S'' \in \mathcal{F}_{r-1}(a^{r-2}D_0)$がいずれも有限通りであるため、$S$と$\mathrm{GL}_r(\mathbb{Z})$-合同な代表行列$S_2$は有限個に限られる。$\blacksquare$
+において$C_2 = C_1 - \mathbf{q}{}^t\mathbf{b}_1 - \mathbf{b}_1{}^t\mathbf{q} + a\mathbf{q}{}^t\mathbf{q}$となる。したがって$\mathbf{b}_2 = \mathbf{b}_1 - a\mathbf{q}$より
+
+$$
+\begin{aligned}
+a C_2 - \mathbf{b}_2 {}^t\mathbf{b}_2
+&= a(C_1 - \mathbf{q}{}^t\mathbf{b}_1 - \mathbf{b}_1{}^t\mathbf{q} + a\mathbf{q}{}^t\mathbf{q}) - (\mathbf{b}_1 - a\mathbf{q}){}^t(\mathbf{b}_1 - a\mathbf{q}) \\
+&= a C_1 - \mathbf{b}_1 {}^t\mathbf{b}_1 = S''
+\end{aligned}
+$$
+
+が保たれ、$C_2 = \frac{1}{a}(S'' + \mathbf{b}_2 {}^t\mathbf{b}_2)$は$(a, \mathbf{b}_2, S'')$から一意に定まる。$1 \le a \le \lfloor 4r D_0^{1/r}\rfloor$、$\mathbf{b}_2 \in \{0, \dots, a - 1\}^{r-1}$、$S'' \in \mathcal{F}_{r-1}(a^{r-2}D_0)$がいずれも有限通りゆえ、代表$S_2$は有限個に限られる。$\blacksquare$
 
 ---
 
 ### $\mathcal{O}_E$-作用の有界性と$h$の復元
 
-補題 48.2により、属$\operatorname{Gen}(L_0)$の格子$L$が定めるトレース・グラム行列$G_{L, \mathcal{W}}$は適切な$\mathbb{Z}$-基底$\mathcal{W}$を選ぶことで有限個の代表行列$S \in M_r(\mathbb{Z})$のいずれかに揃えられる。次に、同じ$S$を持つ格子の上に乗る$\mathcal{O}_E$-乗法作用$(M_{L, \mathcal{W}}^{(s)})$も有限通りしかなく、さらにその作用とトレース形式$B$からエルミート形式$h$と$E$-線形性が復元されることを証明しよう。
+補題 48.2により、属$\operatorname{Gen}(L_0)$の格子のトレース・グラム行列$G$は適切な$\mathbb{Z}$-基底で有限個の代表行列$S$に揃えられる。次に同じ$S$の上に乗る$\mathcal{O}_E$-作用$M_s$も有限通りしかなく、トレース形式$B$と$\mathcal{O}_E$-作用からエルミート形式$h$と$E$-線形性が復元されることを示そう。
 
 <a id="prop-48-1"></a>
 > **命題 48.1（$\mathcal{O}_E$-乗法行列の有界性・トレースからの$h$復元と同型の$E$-線形延長）**
 > $(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間、$(\omega_1, \dots, \omega_{2d_0})$を$\mathcal{O}_E$の整基底、$c_0 \in \mathbb{N}$を固定正整数とする。
 >
 > 1. **$\mathcal{O}_E$-乗法表現行列の成分上界と有限性**
->    正定値対称行列$S = {}^t A A \in M_r(\mathbb{Z})$（$A \in \mathrm{GL}_r(\mathbb{R})$）を固定する。$G_{L, \mathcal{W}} = S$を満たす任意の$\mathcal{O}_E$-格子$L \subset V$と$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$に対し、$K_\alpha := \max_{\iota\colon E \hookrightarrow \mathbb{C}} \lvert\iota(\alpha)\rvert$とおくと、すべての$1 \le s \le 2d_0$と$1 \le a, b \le r$について
+>    正定値対称行列$S \in M_r(\mathbb{Z})$を固定する。$G = S$を満たす任意の$\mathcal{O}_E$-格子$L \subset V$と$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$に対し、$K_\alpha := \max_{\iota\colon E \hookrightarrow \mathbb{C}} \lvert\iota(\alpha)\rvert$とおくと、全$1 \le s \le 2d_0$と$1 \le a, b \le r$で
 >
 >    $$
->    \bigl\lvert\bigl(M_{L, \mathcal{W}}^{(s)}\bigr)_{ab}\bigr\rvert
+>    \bigl\lvert (M_s)_{ab}\bigr\rvert
 >    \le K_{\omega_s}\sqrt{(S^{-1})_{aa}\,S_{bb}}
 >    $$
 >
->    が成り立つ。したがって組$\bigl(M_{L, \mathcal{W}}^{(1)}, \dots, M_{L, \mathcal{W}}^{(2d_0)}\bigr) \in M_r(\mathbb{Z})^{2d_0}$は有限通りに限られる。
+>    が成り立つ。したがって組$(M_1, \dots, M_{2d_0}) \in M_r(\mathbb{Z})^{2d_0}$は有限通りに限られる。
 >
 > 2. **$B$と$\mathcal{O}_E$-作用からの$h$復元と$E$-線形延長**
->    $2$つの$\mathcal{O}_E$-格子$L_1, L_2 \subset V$の間の$\mathbb{Z}$-加群同型$\varphi\colon L_1 \xrightarrow{\sim} L_2$が、すべての$x, y \in L_1$と$1 \le s \le 2d_0$に対して$\varphi(\omega_s x) = \omega_s \varphi(x)$かつ$B(\varphi(x), \varphi(y)) = B(x, y)$を満たすならば、すべての$x, y \in L_1$で$h(\varphi(x), \varphi(y)) = h(x, y)$が成り立ち、$\varphi$は$g(L_1) = L_2$を満たすユニタリ変換$g \in \mathrm{U}(V, h)$へただ$1$通りに延長される。
+>    $2$つの$\mathcal{O}_E$-格子$L_1, L_2 \subset V$の間の$\mathbb{Z}$-加群同型$\varphi\colon L_1 \xrightarrow{\sim} L_2$が、全$x, y \in L_1$と$1 \le s \le 2d_0$で$\varphi(\omega_s x) = \omega_s \varphi(x)$かつ$B(\varphi(x), \varphi(y)) = B(x, y)$を満たすならば、全$x, y \in L_1$で$h(\varphi(x), \varphi(y)) = h(x, y)$となり、$\varphi$は$g(L_1) = L_2$を満たすユニタリ変換$g \in \mathrm{U}(V, h)$へただ$1$通りに延長される。
 
 **証明.** **(1)**
-任意の$\alpha \in \mathcal{O}_E$と$x \in V$について、$h(\alpha x, \alpha x) = \tau_E(\alpha)\alpha\,h(x, x)$である。各複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$に対して$\iota\bigl(\tau_E(\alpha)\alpha\bigr) = \overline{\iota(\alpha)}\iota(\alpha) = \lvert\iota(\alpha)\rvert^2 \le K_\alpha^2$であり、総正定値性から$\iota(h(x, x)) \ge 0$が成り立つ。すべての埋め込み$\iota$にわたって和をとると
+任意の$\alpha \in \mathcal{O}_E$と$x \in V$について$h(\alpha x, \alpha x) = \tau_E(\alpha)\alpha\,h(x, x)$であり、全複素埋め込み$\iota$で$\iota(\tau_E(\alpha)\alpha) = \lvert\iota(\alpha)\rvert^2 \le K_\alpha^2$かつ$\iota(h(x, x)) \ge 0$ゆえ、全$\iota$の和をとって
 
 $$
 B(\alpha x, \alpha x)
 = \sum_{\iota\colon E \hookrightarrow \mathbb{C}} \lvert\iota(\alpha)\rvert^2 \iota\bigl(h(x, x)\bigr)
-\le K_\alpha^2 \sum_{\iota\colon E \hookrightarrow \mathbb{C}} \iota\bigl(h(x, x)\bigr)
-= K_\alpha^2 B(x, x)
+\le K_\alpha^2 B(x, x)
 $$
 
-を得る。
-
-ここで$\alpha = \omega_s$、$x = w_b$（$1 \le b \le r$）とおき、$M_{L, \mathcal{W}}^{(s)}$の第$b$列ベクトルを$\mathbf{m}_b \in \mathbb{Z}^r$（$\omega_s w_b = \sum_{a=1}^r m_{ab} w_a$）とおくと、$G_{L, \mathcal{W}} = S = {}^t A A$より
+を得る。$\mathbb{R}^r$上の内積$\langle\mathbf{u}, \mathbf{v}\rangle_S := {}^t\mathbf{u} S \mathbf{v}$に対して$0 \le \langle\mathbf{u} + t\mathbf{v}, \mathbf{u} + t\mathbf{v}\rangle_S$（$\mathbf{v} \ne \mathbf{0},\ t = -\langle\mathbf{u}, \mathbf{v}\rangle_S / \langle\mathbf{v}, \mathbf{v}\rangle_S$）からコーシー＝シュワルツの不等式$\lvert\langle\mathbf{u}, \mathbf{v}\rangle_S\rvert \le \sqrt{\langle\mathbf{u}, \mathbf{u}\rangle_S\,\langle\mathbf{v}, \mathbf{v}\rangle_S}$が成り立つ。$M_s$の第$b$列を$\mathbf{m}_b \in \mathbb{Z}^r$とおくと、$(M_s)_{ab} = {}^t\mathbf{e}_a \mathbf{m}_b = \langle S^{-1}\mathbf{e}_a, \mathbf{m}_b\rangle_S$であり、$\langle S^{-1}\mathbf{e}_a, S^{-1}\mathbf{e}_a\rangle_S = (S^{-1})_{aa}$および
 
 $$
-\lVert A \mathbf{m}_b\rVert^2
-= {}^t\mathbf{m}_b S \mathbf{m}_b
+\langle\mathbf{m}_b, \mathbf{m}_b\rangle_S
 = c_0\,B(\omega_s w_b, \omega_s w_b)
 \le K_{\omega_s}^2 c_0\,B(w_b, w_b)
 = K_{\omega_s}^2 S_{bb}
 $$
 
-となる。$A^{-1}$の第$a$行ベクトルを$\mathbf{r}_a$とおくと、$\lVert\mathbf{r}_a\rVert^2 = (A^{-1} {}^t(A^{-1}))_{aa} = (S^{-1})_{aa}$であり、コーシー＝シュワルツの不等式から
-
-$$
-\bigl\lvert\bigl(M_{L, \mathcal{W}}^{(s)}\bigr)_{ab}\bigr\rvert
-= \lvert\mathbf{r}_a \cdot (A\mathbf{m}_b)\rvert
-\le \lVert\mathbf{r}_a\rVert\,\lVert A\mathbf{m}_b\rVert
-\le K_{\omega_s}\sqrt{(S^{-1})_{aa}\,S_{bb}}
-$$
-
-が導かれる。右辺は固定された$S$と$\omega_s$のみに依存する有限定数であり、行列成分は整数ゆえ$\bigl(M_{L, \mathcal{W}}^{(1)}, \dots, M_{L, \mathcal{W}}^{(2d_0)}\bigr)$は有限通りに限られる。
+から$\lvert (M_s)_{ab}\rvert \le K_{\omega_s}\sqrt{(S^{-1})_{aa}\,S_{bb}}$が導かれる。右辺は固定した$S$と$\omega_s$のみで決まる有限定数であり、成分は整数ゆえ候補は有限通りである。
 
 **(2)**
-$(\omega_1, \dots, \omega_{2d_0})$は$\mathcal{O}_E$の$\mathbb{Z}$-基底かつ$\varphi$は$\mathbb{Z}$-線形であるから、$\varphi(\omega_s x) = \omega_s\varphi(x)$（$1 \le s \le 2d_0$）より任意の$\alpha \in \mathcal{O}_E$と$x \in L_1$で$\varphi(\alpha x) = \alpha\varphi(x)$が成り立つ。
+<!--ref:hermitian-lattices#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref--> (2)より$L_1$の$\mathbb{Z}$-基底$\mathcal{W}_1 = (w_1, \dots, w_r)$と像$\mathcal{W}_2 := (\varphi(w_1), \dots, \varphi(w_r))$はともに$V$の$\mathbb{Q}$-基底をなすため、$\varphi$は一意的な$\mathbb{Q}$-線形同型$g\colon V \xrightarrow{\sim} V$（$g(L_1) = L_2$）へ延長される。$(\omega_1, \dots, \omega_{2d_0})$は$E$の$\mathbb{Q}$-基底でもあり、基底上で$g(\omega_s w_a) = \varphi(\omega_s w_a) = \omega_s \varphi(w_a) = \omega_s g(w_a)$ゆえ、$\mathbb{Q}$-双線形性から$g$は$E$-線形である。
 
-そこで$x, y \in L_1$を固定し、差$\delta := h(\varphi(x), \varphi(y)) - h(x, y) \in E$を考える。任意の$\alpha \in \mathcal{O}_E$に対して$\alpha y \in L_1$であり、仮定から
-
-$$
-\begin{aligned}
-\operatorname{Tr}_{E/\mathbb{Q}}(\alpha\delta)
-&= \operatorname{Tr}_{E/\mathbb{Q}}\bigl(h(\varphi(x), \alpha\varphi(y))\bigr) - \operatorname{Tr}_{E/\mathbb{Q}}\bigl(h(x, \alpha y)\bigr) \\
-&= B\bigl(\varphi(x), \varphi(\alpha y)\bigr) - B(x, \alpha y) = 0
-\end{aligned}
-$$
-
-が成り立つ。任意の$\gamma \in E$は<!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref--> (2)より$\gamma = \alpha / m$（$\alpha \in \mathcal{O}_E,\ m \in \mathbb{N}$）と書けるから、$\mathbb{Q}$-線形性よりすべての$\gamma \in E$で$\operatorname{Tr}_{E/\mathbb{Q}}(\gamma\delta) = 0$となる。<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (2)のトレース対の非退化性から$\delta = 0$、すなわち$h(\varphi(x), \varphi(y)) = h(x, y)$がすべての$x, y \in L_1$で成り立つ。
-
-最後に定理 48.1 (2)より$L_1$の$\mathbb{Z}$-基底$\mathcal{W}_1$と$L_2$の$\mathbb{Z}$-基底$\mathcal{W}_2 := \varphi(\mathcal{W}_1)$はともに$V$の$\mathbb{Q}$-基底をなすため、$\varphi$は一意的な$\mathbb{Q}$-線形同型$g\colon V \xrightarrow{\sim} V$（$g(L_1) = L_2$）へ延長される。任意の$\gamma \in E$と$v \in V$に対しても、$m_1, m_2 \in \mathbb{N}$を選んで$m_1 \gamma \in \mathcal{O}_E$かつ$m_2 v \in L_1$とすれば$m_1 m_2 g(\gamma v) = g((m_1\gamma)(m_2 v)) = (m_1\gamma) g(m_2 v) = m_1 m_2 \gamma g(v)$から$g(\gamma v) = \gamma g(v)$（$E$-線形性）が従う。同様に$v, w \in V$で$m_1 v, m_2 w \in L_1$をとれば$h(g(v), g(w)) = h(v, w)$も従うため、$g \in \mathrm{U}(V, h)$である。$\blacksquare$
+さらに$c_0 = 1$として$(L_1, \mathcal{W}_1)$と$(L_2, \mathcal{W}_2)$の上の表現行列$(G, M_s, H_t)$を比べると、仮定より$G$と全$M_s$が両者で一致する。したがって<!--ref:hermitian-lattices#thm-48-2|§{n}.3 定理 {n}.2-->[§48.3 定理 48.2](#thm-48-2)<!--/ref--> (1)の関係式$G M_s = \sum_{t=1}^{2d_0} \operatorname{Tr}_{E/\mathbb{Q}}(\omega_s\omega_t) H_t$とトレース行列の$\mathbb{Q}$上の可逆性（$d_E \ne 0$、<!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref--> (2), (3)）から全$H_t$も両者で一致する。よって基底上で$h(g(w_a), g(w_b)) = h(w_a, w_b)$が成立し、$\mathbb{Q}$-双線形性により全$v, w \in V$で$h(g(v), g(w)) = h(v, w)$、すなわち$g \in \mathrm{U}(V, h)$を得る。$\blacksquare$
 
 ---
 
 ### 類数有限性定理の完結と次章への見取り図
 
-補題 48.2と命題 48.1を組み合わせ、自己同型群の有限性と、固定属および固定合同レベルの類数の有限性を示そう。
+補題 48.2と命題 48.1を組み合わせ、自己同型群の有限性と、固定属および固定合同レベルの類数の有限性を証明しよう。
 
 <a id="thm-48-3"></a>
 > **定理 48.3（自己同型群の有限性と固定属・固定合同レベルの類数有限性）**
@@ -692,42 +687,26 @@ $$
 >    任意の参照$\mathcal{O}_E$-格子$L_0 \subset V$と正整数$N \in \mathbb{N}$に対し、$L \in \operatorname{Gen}(L_0)$と法$N$の合同レベル構造$\eta$の組$(L, \eta)$の大域等長同型類全体の集合$X(L_0; N)$は非空の有限集合である。
 
 **証明.** **(1)**
-$L$の$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$を固定し、$S := G_{L, \mathcal{W}} = {}^t A A$（$c_0 h(L, L) \subseteq \mathcal{O}_E$）とおく。任意の$g \in \operatorname{Aut}(L)$はその$\mathcal{W}$に関する表現行列$U_g \in \mathrm{GL}_r(\mathbb{Z})$によって一意に定まり、$g(L) = L$かつ$B(g(w_a), g(w_b)) = B(w_a, w_b)$から${}^t U_g S U_g = S$を満たす。
-
-とくに$U_g$の第$b$列ベクトル$\mathbf{u}_b \in \mathbb{Z}^r$は${}^t\mathbf{u}_b S \mathbf{u}_b = S_{bb}$を満たし、<!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->の球内格子点の有限性（あるいは命題 48.1 (1)のコーシー＝シュワルツ評価から$\lvert(U_g)_{ab}\rvert \le \sqrt{(S^{-1})_{aa}\,S_{bb}}$）により、各列$\mathbf{u}_b$の候補は有限通りしかない。よって$\operatorname{Aut}(L)$は有限群であり、部分群$\operatorname{Aut}(L, \eta) \subseteq \operatorname{Aut}(L)$も有限群である。
+単独の$\mathcal{O}_E$-格子$L$に対し、定理 48.1 (2), (3)で$\mathbb{Z}$-基底$\mathcal{W}$と$c_L h(L, L) \subseteq \mathcal{O}_E$なる$c_L \in \mathbb{N}$をとって$S := \bigl(c_L B(w_a, w_b)\bigr) \in M_r(\mathbb{Z})$とおく。任意の$g \in \operatorname{Aut}(L)$の$\mathcal{W}$に関する表現行列$U_g \in \mathrm{GL}_r(\mathbb{Z})$は${}^t U_g S U_g = S$を満たすから、第$b$列$\mathbf{u}_b$は${}^t\mathbf{u}_b S \mathbf{u}_b = S_{bb}$を満たす。<!--ref:lattice-poisson-theta#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-lattice-poisson-and-theta-series.md#prop-45-1)<!--/ref-->の球内格子点の有限性（または命題 48.1 (1)と同じ$S$-内積のコーシー＝シュワルツ評価$\lvert (U_g)_{ab}\rvert \le \sqrt{(S^{-1})_{aa}\,S_{bb}}$）より$U_g$の候補は有限通りゆえ$\operatorname{Aut}(L)$は有限群であり、部分群$\operatorname{Aut}(L, \eta)$も有限群である。
 
 **(2)**
-$L_0 \in \operatorname{Gen}(L_0)$より類数は$1$以上である。$L_0$の$\mathbb{Z}$-基底$\mathcal{U}$と定数$c_0 \in \mathbb{N}$（$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$）を固定し、$D_0 := \det G_{L_0, \mathcal{U}} \in \mathbb{N}$とおく。
+$L_0 \in \operatorname{Gen}(L_0)$より類数は$1$以上である。$L_0$に対して固定した$\mathbb{Z}$-基底$\mathcal{U}$、定数$c_0 \in \mathbb{N}$、および$D_0 := \det G_0 \in \mathbb{N}$を用いる。<!--ref:hermitian-lattices#thm-48-2|§{n}.3 定理 {n}.2-->[§48.3 定理 48.2](#thm-48-2)<!--/ref--> (2)により、この単一の$c_0$のもとで属$\operatorname{Gen}(L_0)$の**すべての**格子$L$の表現行列$G$が$M_r(\mathbb{Z})$に属して$\det G = D_0$を満たす。補題 48.2より有限個の代表行列$\mathcal{F}_r(D_0) \subset M_r(\mathbb{Z})$が存在するため、任意の$L \in \operatorname{Gen}(L_0)$で$\mathbb{Z}$-基底$\mathcal{W}$を選び直せば$G = S \in \mathcal{F}_r(D_0)$とできる。さらに各$S \in \mathcal{F}_r(D_0)$ごとに、命題 48.1 (1)から組$(M_1, \dots, M_{2d_0})$の候補集合$\mathcal{M}(S)$も有限である。
 
-任意の$L \in \operatorname{Gen}(L_0)$をとる。<!--ref:hermitian-lattices#thm-48-1|定理 {n}.1-->[定理 48.1](#thm-48-1)<!--/ref--> (2)および<!--ref:hermitian-lattices#thm-48-2|定理 {n}.2-->[定理 48.2](#thm-48-2)<!--/ref--> (2)により、$L$の任意の$\mathbb{Z}$-基底$\mathcal{W}_0$に対して$G_{L, \mathcal{W}_0} \in M_r(\mathbb{Z})$は行列式$D_0$の正定値対称整数行列である。補題 48.2より有限個の代表行列$\mathcal{F}_r(D_0) \subset M_r(\mathbb{Z})$が存在し、ある$U \in \mathrm{GL}_r(\mathbb{Z})$で基底を$\mathcal{W} := \mathcal{W}_0 U$に取り替えれば$G_{L, \mathcal{W}} = S \in \mathcal{F}_r(D_0)$とできる。
-
-さらに各$S \in \mathcal{F}_r(D_0)$ごとに、命題 48.1 (1)から組$\bigl(M_{L, \mathcal{W}}^{(1)}, \dots, M_{L, \mathcal{W}}^{(2d_0)}\bigr) \in M_r(\mathbb{Z})^{2d_0}$として現れ得る候補の集合$\mathcal{M}(S)$も有限である。もし$2$つの格子$L_1, L_2 \in \operatorname{Gen}(L_0)$が、選んだ$\mathbb{Z}$-基底$\mathcal{W}_1 = (w_{1,1}, \dots, w_{1,r})$と$\mathcal{W}_2 = (w_{2,1}, \dots, w_{2,r})$のもとで同じ$S \in \mathcal{F}_r(D_0)$および同じ組$(M^{(1)}, \dots, M^{(2d_0)}) \in \mathcal{M}(S)$を与えるならば、$\mathbb{Z}$-加群同型$\varphi\colon L_1 \xrightarrow{\sim} L_2$（$\varphi(w_{1,a}) := w_{2,a}$）はすべての$1 \le s \le 2d_0$と$x \in L_1$で$\varphi(\omega_s x) = \omega_s \varphi(x)$を満たし、かつ
-
-$$
-B\bigl(\varphi(w_{1,a}), \varphi(w_{1,b})\bigr)
-= \frac{1}{c_0} S_{ab}
-= B(w_{1,a}, w_{1,b})
-$$
-
-より$B(\varphi(x), \varphi(y)) = B(x, y)$を保つ。
-
-よって命題 48.1 (2)から$g(L_1) = L_2$なる$g \in \mathrm{U}(V, h)$（$L_1 \cong L_2$）が存在する。したがって$\operatorname{Gen}(L_0) / {\cong}$の個数は有限和$\sum_{S \in \mathcal{F}_r(D_0)} \#\mathcal{M}(S) < \infty$以下である。
+もし$2$つの格子$L_1, L_2 \in \operatorname{Gen}(L_0)$が選んだ$\mathbb{Z}$-基底$\mathcal{W}_1 = (w_{1, a})$と$\mathcal{W}_2 = (w_{2, a})$で同じ$S \in \mathcal{F}_r(D_0)$と$(M_1, \dots, M_{2d_0}) \in \mathcal{M}(S)$を与えるなら、$\mathbb{Z}$-加群同型$\varphi\colon L_1 \xrightarrow{\sim} L_2$（$\varphi(w_{1, a}) := w_{2, a}$）は$\varphi(\omega_s x) = \omega_s \varphi(x)$と$B(\varphi(x), \varphi(y)) = B(x, y)$を保つため、命題 48.1 (2)より$g(L_1) = L_2$なる$g \in \mathrm{U}(V, h)$すなわち$L_1 \cong L_2$が存在する。ゆえに$\#(\operatorname{Gen}(L_0)/{\cong}) \le \sum_{S \in \mathcal{F}_r(D_0)} \#\mathcal{M}(S) < \infty$である。
 
 **(3)**
-定理 48.2 (2)より各$L \in \operatorname{Gen}(L_0)$上には法$N$の合同レベル構造$\eta$が少なくとも$1$つ存在するため、$X(L_0; N)$は非空である。(2)より$\operatorname{Gen}(L_0)/{\cong}$の代表元として有限個の格子$L_1, \dots, L_h$（それぞれの$\mathbb{Z}$-基底$\mathcal{W}_j$を固定）をとれる。
+定理 48.2 (2)より各$L \in \operatorname{Gen}(L_0)$上に法$N$の合同レベル構造が存在するため$X(L_0; N)$は非空である。(2)より$\operatorname{Gen}(L_0)/{\cong}$の代表格子$L_1, \dots, L_m$（各固定$\mathbb{Z}$-基底$\mathcal{W}_j$）をとれる。任意の組$(L, \eta)$に対して$g(L) = L_j$となる$j$と$g \in \mathrm{U}(V, h)$をとると、$g$が$h, B$と$\mathcal{O}_E$-作用を保つため$\eta' := \eta \circ \overline{g}^{-1}\colon L_j/NL_j \xrightarrow{\sim} L_0/NL_0$は$L_j$上の法$N$の合同レベル構造になり、$(L, \eta) \cong (L_j, \eta')$が成り立つ（$g$の選び方を$\operatorname{Aut}(L_j)$の元だけ変えても同じ類を与える）。各$L_j$上のレベル構造は基底$(\mathcal{W}_j, \mathcal{U})$に関する行列$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$で決まり高々$N^{r^2}$個であるから、$\#X(L_0; N) \le m N^{r^2} < \infty$である。$\blacksquare$
 
-任意の$(L, \eta)$に対して$g(L) = L_j$となる$j$と$g \in \mathrm{U}(V, h)$をとれば、$(L, \eta)$は$(L_j, \eta \circ \overline{g}^{-1})$と等長同型である。各$L_j$上の法$N$の合同レベル構造は基底$\mathcal{W}_j, \mathcal{U}$に関する行列$\overline{P} \in \mathrm{GL}_r(\mathbb{Z}/N\mathbb{Z})$によって決まり、その個数は高々$N^{r^2} < \infty$であるから、$X(L_0; N)$の要素数は高々$h N^{r^2} < \infty$である。$\blacksquare$
+以上により、一般には$\mathcal{O}_E$-自由でないCM体上の総正定値エルミート格子に対しても、全複素埋め込みでの正定値性のおかげで有理トレース形式による$\mathbb{Z}^r$上の整対称行列へ降りられ、整数行列の初等簡約と作用素成分の評価だけで自己同型群と固定属・合同レベルの類数の有限性が完結する。
 
-こうして章冒頭の問いに対して「大域的に異なる類は同じ属に複数現れ得るが、その個数も各合同レベルでの類数も必ず有限に収まる」という明確な答えを得た。なお歴史的には、正定値整二次形式の簡約による類数有限性は**シャルル・エルミート**（Charles Hermite）と**ヘルマン・ミンコフスキー**（Hermann Minkowski）によって築かれ、一般の代数群の数論的商の有限性は**アルマン・ボレル**（Armand Borel）と**ハリシュ＝チャンドラ**（Harish-Chandra）によって確立された大定理である。本節ではそれら一般論の特別な場合であるCM体上の総正定値エルミート格子に絞り、整数行列の初等簡約と作用素ノルムの成分評価だけで類数の有限性を証明した。
-
-::: tip ここを覚えておこう（後の章への伏線）：有限集合$X$上の代数的保型形式と連鎖テータリフトへ
-定理 48.3で得た有限集合$X = X(L_0; N)$と各点$x = [(L, \eta)] \in X$の有限安定化群$\Gamma_x = \operatorname{Aut}(L, \eta)$が、次章<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->で**総定値ユニタリ群上の代数的保型形式**の空間$\bigoplus_{x \in X} W^{\Gamma_x}$（自明な$1$次元の重み$W = \mathbb{C}$では有限集合上の関数空間$\mathbb{C}^X$）および質量重み$1/\#\Gamma_x$付き内積の直接の舞台になります。さらに第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->）では、[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)・[`[Rub26]`](../references/bibliography.md#bib-rub26)の二本のテータリフト鎖のうち上段$X$を担う有限な舞台として働きます。
+::: tip ここを覚えておこう（後の章への伏線）：有限集合$X$上の代数的保型形式
+本章の$X(L_0; N)$は法$N$の剰余環上の合同条件のみで定めたため、すべての$\eta$が局所的に$\mathbb{Z}_p$上へ持ち上がるとは仮定していない。次章<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、各素点で持ち上げられる開コンパクトなレベル$K$を固定して得られる同種の有限類集合$X$と各点$x \in X$の有限安定化群$\Gamma_x$の上で、代数的保型形式の空間$\bigoplus_{x \in X} W^{\Gamma_x}$と重み$\operatorname{vol}(K)/\#\Gamma_x$付きの内積を導入する。この有限な舞台が、第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->）や[`[Alp26]`](../references/bibliography.md#bib-alp26)で扱われる上段空間$X$へつながっていく。
 :::
 
 ---
 
-<a id="sec-48-4"></a>
-## §48.4 演習問題
+<a id="sec-48-5"></a>
+## §48.5 演習問題
 
 ---
 
@@ -735,24 +714,30 @@ $$
 ::: info 章末余白コラム：ガウスの属の表とジーゲルの重み付き平均
 #### 1. 1801年の表にある同じ属の二つの形式
 
-同じ属に大域非同型な格子が共存する現象は、エルミート格子より遥かに古くから二元二次形式の世界で知られていた。**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）の1801年の主著『整数論研究』（*Disquisitiones Arithmeticae*, [`[Gau1801]`](../references/bibliography.md#bib-gau1801)）第5部第231項には、$ax^2 + 2bxy + cy^2$を$(a, b, c)$と記し、ガウスの行列式$b^2 - ac = -161$に対して同じ属に属する$4$個の類$(1, 0, 161)$、$(2, 1, 81)$、$(9, 1, 18)$、$(9, -1, 18)$が同じ行に並んでいる。
+同じ属に大域非同型な類が共存する現象は、二元二次形式の理論で古くから知られていた。**カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）の1801年の主著『整数論研究』（*Disquisitiones Arithmeticae*, [`[Gau1801]`](../references/bibliography.md#bib-gau1801)）第5部第231項には、$ax^2 + 2bxy + cy^2$を$(a, b, c)$と記し、ガウスの行列式$b^2 - ac = -161$に対して$\mathrm{SL}_2(\mathbb{Z})$による**固有同値**の類$(1, 0, 161)$、$(2, 1, 81)$、$(9, 1, 18)$、$(9, -1, 18)$が同じ属に並ぶ表が掲げられている（後の$2$つは$\operatorname{diag}(1, -1) \in \mathrm{GL}_2(\mathbb{Z})$で互いに移るため、$\mathrm{GL}_2(\mathbb{Z})$では$3$類となる）。
 
-このうち最初の$2$つを行列$A := \begin{pmatrix} 1 & 0 \\ 0 & 161 \end{pmatrix}$と$B := \begin{pmatrix} 2 & 1 \\ 1 & 81 \end{pmatrix}$で書けば、$x^2 + 161y^2$は$(\pm 1, 0)$で$1$を表す一方、$2x^2 + 2xy + 81y^2 = 2\bigl(x + \frac{y}{2}\bigr)^2 + \frac{161}{2}y^2$は$1$を表さないため大域的には同値でない。ところが、行列式$1$をもつ次の$2$つの有理行列
+このうち最初の$2$つを行列$A_1 := \begin{pmatrix} 1 & 0 \\ 0 & 161 \end{pmatrix}$と$A_2 := \begin{pmatrix} 2 & 1 \\ 1 & 81 \end{pmatrix}$で書けば、$x^2 + 161y^2$は$(\pm 1, 0)$で$1$を表す一方、$2x^2 + 2xy + 81y^2 = 2\bigl(x + \frac{y}{2}\bigr)^2 + \frac{161}{2}y^2$は$1$を表さないため$\mathrm{GL}_2(\mathbb{Z})$でも同値でない。ところが、行列式$1$の有理行列
 
 $$
-P := \frac{1}{9}\begin{pmatrix} 1 & -80 \\ 1 & 1 \end{pmatrix}, \qquad
-P' := \frac{1}{11}\begin{pmatrix} 9 & -76 \\ 1 & 5 \end{pmatrix}
+\begin{aligned}
+P &:= \frac{1}{9}\begin{pmatrix} 1 & -80 \\ 1 & 1 \end{pmatrix}, \\
+P' &:= \frac{1}{11}\begin{pmatrix} 9 & -76 \\ 1 & 5 \end{pmatrix}
+\end{aligned}
 $$
 
-を計算すると、$P$では${}^t P A P = \frac{1}{81}\begin{pmatrix} 162 & 81 \\ 81 & 6561 \end{pmatrix} = B$、$P'$でも${}^t P' A P' = \frac{1}{121}\begin{pmatrix} 242 & 121 \\ 121 & 9801 \end{pmatrix} = B$が成り立つ。$P$は分母が$3^2$のみ、$P'$は分母が$11$のみであるため、$3$以外の素数では$P \in \mathrm{GL}_2(\mathbb{Z}_p)$が、$p = 3$では$P' \in \mathrm{GL}_2(\mathbb{Z}_3)$が$A$と$B$を結び、すべての素数冪を法として同じ形になるのである。
+を計算すると、ともに${}^t P A_1 P = A_2$および${}^t P' A_1 P' = A_2$が成り立つ。$P$は分母が$3^2$のみ、$P'$は分母が$11$のみであるため、$p \ne 3$では$P \in \mathrm{GL}_2(\mathbb{Z}_p)$が、$p = 3$では$P' \in \mathrm{GL}_2(\mathbb{Z}_3)$が$A_1$と$A_2$を結び、すべての素数冪を法として同じ形になる。
 
-ここで注意しておきたいのは、行列$P, P'$と$\mathbb{Z}_p$による上の検算は本編<!--ref:hermitian-lattices#sec-48-2|§{n}.2-->[§48.2](#sec-48-2)<!--/ref-->の分母の使い分けに合わせて本書で補った現代的な確認であり、ガウス自身に帰するものではないという点である。ガウスは標数$0$の$p$進整数環ではなく、各二次形式が表す数の平方剰余などの指標によって類を属へ整理していた。
+なお行列$P, P'$と$\mathbb{Z}_p$によるこの検算は本編<!--ref:hermitian-lattices#sec-48-3|§{n}.3-->[§48.3](#sec-48-3)<!--/ref-->の方法に合わせて補った現代的な確認であり、ガウス自身は$p$進整数環ではなく各二次形式が表す数の平方剰余などの指標によって類を属へ整理していた。
 
-#### 2. ジーゲルの重み付き平均と次章の重み付き内積
+#### 2. ジーゲルの重み付き平均と何が分からないか
 
-大域的には非同型な類がいくつも同じ属に共存するとき、それぞれの格子が持つベクトルの個数は類ごとにばらつく（冒頭の$H_1, H_2$でも$1$を表す本数が$4$本と$0$本であった）。では、同じ属に含まれるすべての類を並べ直したとき、そこに隠れた法則はないのだろうか。
+では、同じ属に属する有限個の類を並べたとき、それぞれの格子が持つベクトルの本数のばらつきはどのように扱われるのだろうか。**1935年**、ドイツの数学者**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）は論文[`[Sie1935]`](../references/bibliography.md#bib-sie1935)において、**正定値整二次形式**に関し、同じ属に属する類$L_1, \dots, L_m$を自己同型群の位数の逆数$1/\#\operatorname{Aut}(L_j)$で重み付けして表現数を平均すると、各素点での局所密度の積に一致することを証明した（同論文は二次形式の表現数に関する定理であり、エルミート格子での検算や次章<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の内積に現れる体積因子$\operatorname{vol}(K)$とは区別される）。
 
-**1935年**、ドイツの数学者**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）は論文[`[Sie1935]`](../references/bibliography.md#bib-sie1935)において二次形式の解析的理論を打ち立て、同じ属に属する有限個の類$L_1, \dots, L_h$をそれぞれの自己同型群の位数の逆数$1/\#\operatorname{Aut}(L_j)$で重み付けして表現数を平均すると、個々の類では見えなかった局所密度の積が厳密に回復することを証明した（エルミート版や一般代数群への展開は後の研究であり、同年の論文は二次形式を扱っている）。
+本編<!--ref:hermitian-lattices#sec-48-3|§{n}.3-->[§48.3](#sec-48-3)<!--/ref-->のガウス格子$L_1, L_2$（<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->で$\operatorname{Gen}(L_1)$はこの$2$類に尽き、$\#\operatorname{Aut}(L_1) = 16,\ \#\operatorname{Aut}(L_2) = 8$となる）において、$h(x, x) = 1$を表すベクトル数（$L_1$で$4$本、$L_2$で$0$本）の自己同型重み付き平均をとると、
 
-<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->で確かめる通り、$H_1, H_2$の属では自己同型群の位数が$16$と$8$であり、重みの総和（質量）は$\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$となる。そして次章<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、この「自己同型群（あるいは合同レベル安定化群）の位数の逆数を重みとする」というジーゲルの重み付けが、有限集合$X$上の代数的保型形式空間における内積の定義としてそのまま姿を現す。
+$$
+\frac{\dfrac{4}{16} + \dfrac{0}{8}}{\dfrac{1}{16} + \dfrac{1}{8}} = \frac{4}{3}
+$$
+
+となる。しかしこの平均値$\frac{4}{3}$だけからは、実際の$4$本が$L_1$に偏り$L_2$では$0$本になるという個々の類ごとの内訳までは分からない。そこで次章<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、類集合$X$上の関数全体に$1/\#\Gamma_x$を重みとする内積空間を組み、個々の類の差を保型形式として捉え直すことになる。
 :::
