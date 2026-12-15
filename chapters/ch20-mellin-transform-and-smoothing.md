@@ -16,7 +16,7 @@ $$
 
 である。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
 
-しかし本章が目指すもう一つの、そして現代解析的整数論および本書後半（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->、<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->、<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）へ直結する決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
+しかし本章が目指すもう一つの、そして現代解析的整数論および本書後半（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->、<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->、<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）へ直結する決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
 
 チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$は、素数冪$n = p^k$を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数$\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が$1/s$のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
 
@@ -676,9 +676,9 @@ $$
 は、これから先の第III部〜第V部を通じて何度も再登場する主役です。
 - **<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->**
   (1)における$\widetilde{w}(s)$の任意の多項式より速い急減衰と有理型極の構造だけを使い、積分路を左へ移すことで**ヴェイユ型平滑化明示公式**を1行の条件収束トラブルもなしに完全証明します。
-- **<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->**
+- **<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->**
   $\psi(x)$の階段誤差評価を、「幅$w$の平滑化素数和の上界」へと正確に帰着させます（軟化子の幅$\varepsilon$の最適化が誤差指数を決めます）。
-- **<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->**
+- **<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->**
   レヴェント・アルポゲの証明では、生の階段関数$\psi(x)$を直接評価する代わりに、まさに$C_c^\infty((0, \infty))$の滑らかな窓関数で撫でた素数和（とその平方型2次モーメント）を有限次元のテータリフトで捉え、主要不等式(M)によってリーマン予想を完結させます。
 :::
 
@@ -702,7 +702,7 @@ $$
 3. **問題 20.3（証明｜★★☆）**
    乗法的畳み込み$(f *_\times g)(x) := \int_0^\infty f(x/y)g(y)\,\frac{dy}{y}$のもとで、メリン変換が通常の積$\widetilde{f *_\times g}(s) = \widetilde{f}(s)\widetilde{g}(s)$に移ることを<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->を用いて厳密に証明せよ（<!--ex:mellin#exr-20-3|問題 20.3-->[問題 20.3](../exercises/ex20.md#exr-20-3)<!--/ex-->）。
 4. **問題 20.4（証明・評価｜★★★）**
-   $\psi_\varepsilon(x) = (\psi *_\times \widetilde{K}_\varepsilon)(x)$と生の階段$\psi(x)$との差$\lvert \psi(x) - \psi_\varepsilon(x)\rvert$が、$\psi(x e^\varepsilon) - \psi(x e^{-\varepsilon})$で上から挟めることを示し、将来の片側帰着（<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）の原型となる平滑化誤差不等式を証明せよ（<!--ex:mellin#exr-20-4|問題 20.4-->[問題 20.4](../exercises/ex20.md#exr-20-4)<!--/ex-->）。
+   $\psi_\varepsilon(x) = (\psi *_\times \widetilde{K}_\varepsilon)(x)$と生の階段$\psi(x)$との差$\lvert \psi(x) - \psi_\varepsilon(x)\rvert$が、$\psi(x e^\varepsilon) - \psi(x e^{-\varepsilon})$で上から挟めることを示し、将来の片側帰着（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）の原型となる平滑化誤差不等式を証明せよ（<!--ex:mellin#exr-20-4|問題 20.4-->[問題 20.4](../exercises/ex20.md#exr-20-4)<!--/ex-->）。
 
 ---
 
@@ -716,7 +716,7 @@ $$
 
 #### 2. 「平滑化」という現代数論の共通言語
 
-リーマンの1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）や1895年のフォン・マンゴルトの証明（[`[Man1895]`](../references/bibliography.md#bib-man1895)）は、鋭い階段関数$\mathbf{1}_{(0,1)}(t) + \tfrac{1}{2}\mathbf{1}_{\{1\}}(t)$（$t > 0$、跳びでは中点規約）のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える多くの問題で、まず**滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$や軟化子**を使って問題を「平滑化」してから解析し、最後にバンプ関数の幅を詰めて元の鋭い階段（あるいは片側不等式）へ戻す、という二段構えの戦術が標準となった（その帰着の仕組みは後の<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で詳しく扱う予定である）。
+リーマンの1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）や1895年のフォン・マンゴルトの証明（[`[Man1895]`](../references/bibliography.md#bib-man1895)）は、鋭い階段関数$\mathbf{1}_{(0,1)}(t) + \tfrac{1}{2}\mathbf{1}_{\{1\}}(t)$（$t > 0$、跳びでは中点規約）のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える多くの問題で、まず**滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$や軟化子**を使って問題を「平滑化」してから解析し、最後にバンプ関数の幅を詰めて元の鋭い階段（あるいは片側不等式）へ戻す、という二段構えの戦術が標準となった（その帰着の仕組みは後の<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で詳しく扱う予定である）。
 
 なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）では、まさにこの軟化子とテスト関数$C_c^\infty$を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
 :::

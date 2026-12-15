@@ -1,6 +1,6 @@
 # 第<!--chnum:dirichlet-characters-->37<!--/chnum-->章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
 
-<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、十分大きな全区間での片側評価にランダウの定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref-->）の実特異点を用いる全域版（<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](./ch36-smoothed-reduction.md#prop-36-1)<!--/ref-->）と、高階微分の積分集中を用いる長い窓区間$[Y, Y^{3/2}]$の帰着定理（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](./ch36-smoothed-reduction.md#thm-36-1)<!--/ref-->）を区別して確立した。
+<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、十分大きな全区間での片側評価にランダウの定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->）の実特異点を用いる全域版（<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#prop-36-1)<!--/ref-->）と、高階微分の積分集中を用いる長い窓区間$[Y, Y^{3/2}]$の帰着定理（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->）を区別して確立した。
 
 そこでは$\operatorname{Re}(s) > 1$において全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を考え、素数はオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$を通じて現れていた。しかし整数論には、素数を合同類ごとに切り分けて比べる問いがある。たとえば奇素数は$4$で割った余りが$1$のものと$3$のものに分かれるが、双方に無限個の素数があるのか、個数の差はどう振る舞うのか。
 
@@ -14,7 +14,7 @@ $$
 
 と定める。各指標は乗法性を保ったまま複素単位円上の波として合同類に重みをつけ、一次結合（直交関係）をとることで目的の合同類だけを選び出せる。
 
-本章では群の構造定理に頼らない指標の延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）と直交関係・素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）を確立する。続いて導手と最小正周期の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）、オイラー積と対数微分（<!--ref:dirichlet-l-continuation#sec-38-1|§{n}.1-->[§38.1](./ch38-dirichlet-l-continuation.md#sec-38-1)<!--/ref-->）、$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-continuation.md#sec-38-2)<!--/ref-->）を証明し、<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
+本章では群の構造定理に頼らない指標の延長（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）と直交関係・素数レース（<!--ref:dirichlet-characters#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）を確立する。続いて導手と最小正周期の違い（<!--ref:dirichlet-characters#sec-37-3|§{n}.3-->[§37.3](#sec-37-3)<!--/ref-->）、オイラー積と対数微分（<!--ref:dirichlet-l-continuation#sec-38-1|§{n}.1-->[§38.1](./ch38-dirichlet-l-and-prime-sums.md#sec-38-1)<!--/ref-->）、$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-and-prime-sums.md#sec-38-2)<!--/ref-->）を証明し、<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
 ---
 
@@ -28,7 +28,7 @@ $$
 ### 複素指数関数と$1$の冪根 | <!--ref:complex-powers#prop-5-2|第{n}章 §{n}.3 命題 {n}.2-->[第5章 §5.3 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->
 $e^{i\theta} = \cos\theta + i\sin\theta$、指数法則、および$e^\zeta = 1 \iff \zeta \in 2\pi i\mathbb{Z}$。
 
-### 剰余環と単元群・オイラー関数 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->
+### 剰余環と単元群・オイラー関数 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->
 可換環と単元群$R^\times$、剰余環$\mathbb{Z}/q\mathbb{Z}$の構成、および乗法位数$\operatorname{ord}(x)$と$\varphi(n)$の性質。
 :::
 
@@ -44,7 +44,7 @@ $$
 であり、その位数はオイラーのトーシェント関数$\varphi(q) := \#\{1 \le a \le q : \gcd(a, q) = 1\}$に一致する。特に法$q = 1$では$\mathbb{Z}/1\mathbb{Z} = \{\overline{0}\}$において$\overline{1} = \overline{0}$であり、$U_1 = \{\overline{0}\}$はただ$1$個の元からなる自明群をなし、$\#U_1 = 1 = \varphi(1)$となる<!--mn:mn-37-1-->。
 
 ::: margin mn-37-1 | 法$1$の単元群の規約 | $U_1 = \{\overline{0}\}$はただ$1$個の元からなる自明群をなし
-<!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->では$1_R = 0_R$となる環を零環として体や整域から除外しましたが、乗法群としては$U_1 = \{\overline{0}\}$も単位元$\overline{0} = \overline{1}$をもつ位数$1$の有限アーベル群です。法$1$を許すことで後の導手の定義がすべての$q \in \mathbb{N}$で閉じます。
+<!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->では$1_R = 0_R$となる環を零環として体や整域から除外しましたが、乗法群としては$U_1 = \{\overline{0}\}$も単位元$\overline{0} = \overline{1}$をもつ位数$1$の有限アーベル群です。法$1$を許すことで後の導手の定義がすべての$q \in \mathbb{N}$で閉じます。
 :::
 
 具体的な法$q$で$U_q$の形を比べよう。$U_4 = \{\overline{1}, \overline{3}\}$は$\overline{3}^2 = \overline{1}$より$\overline{3}$が生成する位数$2$の巡回群であり、$U_5 = \{\overline{1}, \overline{2}, \overline{3}, \overline{4}\}$も$\overline{2}^2 = \overline{4},\ \overline{2}^3 = \overline{3},\ \overline{2}^4 = \overline{1}$より$\overline{2}$が生成する位数$4$の巡回群である。
@@ -60,7 +60,7 @@ $$
 \end{aligned}
 $$
 
-となり、全元の位数が$1$または$2$にとどまる。よって$U_8$は巡回群ではない。素体$\mathbb{F}_p$の乗法群$U_p = \mathbb{F}_p^\times$が常に巡回群である（<!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->）のとは異なり、合成数を法とする$U_q$は巡回群とは限らない。
+となり、全元の位数が$1$または$2$にとどまる。よって$U_8$は巡回群ではない。素体$\mathbb{F}_p$の乗法群$U_p = \mathbb{F}_p^\times$が常に巡回群である（<!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->）のとは異なり、合成数を法とする$U_q$は巡回群とは限らない。
 
 そこで「有限アーベル群の構造定理」に頼らず、部分群から$1$元ずつ外へ写像を伸ばす延長法によって、一般の有限アーベル群$G$上の群指標の存在と個数を証明しよう。
 
@@ -185,7 +185,7 @@ $$
 ### 群指標の基本性質・双対群の位数と分離性 | <!--ref:dirichlet-characters#def-37-1|§{n}.1 定義 {n}.1-->[§37.1 定義 37.1](#def-37-1)<!--/ref-->・<!--ref:dirichlet-characters#lem-37-1|補題 {n}.1-->[補題 37.1](#lem-37-1)<!--/ref-->・<!--ref:dirichlet-characters#prop-37-1|命題 {n}.1-->[命題 37.1](#prop-37-1)<!--/ref-->
 有限アーベル群$G$上の群指標全体$\widehat{G}$の群構造、$\#\widehat{G} = \#G$、および非自明元の指標による分離。
 
-### 二次指標（比較参考） | <!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-quadratic-twists-auxiliary.md#lem-33-1)<!--/ref-->
+### 二次指標（比較参考） | <!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref-->
 有限体上の二次指標が$0$で$0$をとり乗法性を保つ規約（本章では整数上の$0$拡張を独自に定義する）。
 :::
 
@@ -360,7 +360,7 @@ $$
 ### ベズーの等式と算術の基本定理 | <!--ref:arithmetic-abel#lem-1-1|第{n}章 §{n}.1 補題 {n}.1-->[第1章 §1.1 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->・<!--ref:arithmetic-abel#thm-1-1|定理 {n}.1-->[定理 1.1](./ch01-arithmetic-and-abel-summation.md#thm-1-1)<!--/ref-->
 互いに素な2整数に対するベズーの等式と素因数分解の一意性。
 
-### 可換環・単元群と環の準同型定理 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#prop-26-1|§{n}.2 命題 {n}.1-->[§26.2 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref-->
+### 可換環・単元群と環の準同型定理 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#prop-26-1|§{n}.2 命題 {n}.1-->[§26.2 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref-->
 環準同型$\varphi\colon R \to S$の核（$0_S$の逆像）と像に対する同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$。
 
 ### 群指標とディリクレ指標の定義 | <!--ref:dirichlet-characters#def-37-1|§{n}.1 定義 {n}.1-->[§37.1 定義 37.1](#def-37-1)<!--/ref-->・<!--ref:dirichlet-characters#def-37-2|§{n}.2 定義 {n}.2-->[§37.2 定義 37.2](#def-37-2)<!--/ref-->
@@ -417,7 +417,7 @@ $$
 
 **証明.** **(1)** 環準同型$\widetilde{\Phi}\colon \mathbb{Z} \to (\mathbb{Z}/q_1\mathbb{Z}) \times (\mathbb{Z}/q_2\mathbb{Z})$を$\widetilde{\Phi}(n) := (n + q_1\mathbb{Z},\ n + q_2\mathbb{Z})$で定める。$q_1 u + q_2 v = 1$なる整数$u, v$（ベズーの等式）をとれば、$q_1 \mid n$かつ$q_2 \mid n$のとき$n = (q_1 u + q_2 v)n = q_1 q_2\bigl(u(n/q_2) + v(n/q_1)\bigr)$ゆえ$\ker\widetilde{\Phi} = q_1 q_2\mathbb{Z}$である。
 
-前半として、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref--> (1)（環の準同型定理）より$\Phi\colon \mathbb{Z}/(q_1 q_2)\mathbb{Z} \to \operatorname{Im}\widetilde{\Phi}$は像$\operatorname{Im}\widetilde{\Phi}$への環同型を与える。後半として、任意の$(a_1 + q_1\mathbb{Z},\ a_2 + q_2\mathbb{Z})$に対し$n := a_2 q_1 u + a_1 q_2 v$とおけば$n \equiv a_1(1 - q_1 u) \equiv a_1 \pmod{q_1}$かつ$n \equiv a_2(1 - q_2 v) \equiv a_2 \pmod{q_2}$ゆえ$\operatorname{Im}\widetilde{\Phi}$は直積環全体に一致し、$\Phi$が環同型となる。
+前半として、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)（環の準同型定理）より$\Phi\colon \mathbb{Z}/(q_1 q_2)\mathbb{Z} \to \operatorname{Im}\widetilde{\Phi}$は像$\operatorname{Im}\widetilde{\Phi}$への環同型を与える。後半として、任意の$(a_1 + q_1\mathbb{Z},\ a_2 + q_2\mathbb{Z})$に対し$n := a_2 q_1 u + a_1 q_2 v$とおけば$n \equiv a_1(1 - q_1 u) \equiv a_1 \pmod{q_1}$かつ$n \equiv a_2(1 - q_2 v) \equiv a_2 \pmod{q_2}$ゆえ$\operatorname{Im}\widetilde{\Phi}$は直積環全体に一致し、$\Phi$が環同型となる。
 
 環同型$\Phi$のもとで単元群の同型$U_{q_1 q_2} \xrightarrow{\sim} U_{q_1} \times U_{q_2}$が誘導され、帰納法から$U_q \cong \prod_{i=1}^r U_{p_i^{e_i}}$および$\varphi(q) = \prod_{i=1}^r \varphi(p_i^{e_i})$を得る。素数冪$p^e\ (e \ge 1)$では$1 \le a \le p^e$のうち$p$の倍数が$p^{e-1}$個ゆえ$\varphi(p^e) = p^e(1 - 1/p)$となり、積公式が従う。
 
@@ -511,7 +511,7 @@ $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は�
 2. **問題 37.2（計算・証明｜★★☆）**
    法$12$の全指標の導手$f$と最小正周期$\operatorname{lcm}(f, 6)$の決定、ならびに誘導指標の$L$関数に現れる有限因子と$s = 1$での値（<!--ex:dirichlet-characters#exr-37-2|問題 {n}.2-->[問題 37.2](../exercises/ex37.md#exr-37-2)<!--/ex-->）。
 3. **問題 37.3（証明｜★★★）**
-   奇素数法$p$の二次指標とオイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-quadratic-twists-auxiliary.md#lem-33-1)<!--/ref-->の素体版）、およびディリクレ畳み込み$\mathbf{1} * \chi_p$の非負性と平方数での下界（<!--ex:dirichlet-characters#exr-37-3|問題 {n}.3-->[問題 37.3](../exercises/ex37.md#exr-37-3)<!--/ex-->）。
+   奇素数法$p$の二次指標とオイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref-->の素体版）、およびディリクレ畳み込み$\mathbf{1} * \chi_p$の非負性と平方数での下界（<!--ex:dirichlet-characters#exr-37-3|問題 {n}.3-->[問題 37.3](../exercises/ex37.md#exr-37-3)<!--/ex-->）。
 
 ---
 
@@ -521,7 +521,7 @@ $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は�
 
 **ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は、互いに素な初項と公差を持つ算術級数に無限に多くの素数が存在することを証明した歴史的論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）を、**1837年7月27日**にベルリンの王立プロイセン科学アカデミーで発表した。
 
-本書では現代の学部生が見通しやすいよう、有限アーベル群の群準同型（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）や複素半平面$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-continuation.md#sec-38-2)<!--/ref-->）の枠組みで整理したが、1837年の原論文に現代の抽象的な群準同型や複素変数の関数論が現れるわけではない。また、指標直交性を有限群上のフーリエ解析になぞらえる見方は本書の解説上の整理であり、ディリクレ自身の着想の動機を推測・断定するものではない。
+本書では現代の学部生が見通しやすいよう、有限アーベル群の群準同型（<!--ref:dirichlet-characters#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）や複素半平面$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-l-continuation#sec-38-2|§{n}.2-->[§38.2](./ch38-dirichlet-l-and-prime-sums.md#sec-38-2)<!--/ref-->）の枠組みで整理したが、1837年の原論文に現代の抽象的な群準同型や複素変数の関数論が現れるわけではない。また、指標直交性を有限群上のフーリエ解析になぞらえる見方は本書の解説上の整理であり、ディリクレ自身の着想の動機を推測・断定するものではない。
 
 実際の原著（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)、Ralf Stephan による英訳 `arXiv:0808.1408v2`）では実変数$s > 1$の級数の上で議論が進められ、とくに原著**§10**において、$1$の冪根の冪和が自明な場合を除き$0$になる直交性を用いて目的の合同類を取り出している。
 
@@ -529,5 +529,5 @@ $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は�
 
 最大の難関は、一般の法$q$における実非主指標に対する$L(1) \ne 0$の検証であった。これについてディリクレ本人は、原著**§11**（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）で発表時の複雑な証明を公刊文では省き、二次形式の類数との関係を説明して別の研究に委ねた旨を記している。
 
-続く**1838〜1839年**に刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』と類数公式の展開は[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2 に整理されている。なお、次章（<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で実非主指標の$L(1, \chi) \ne 0$を証明する際に用いる議論は、非負係数ディリクレ級数が収束軸上の実点に特異点をもつことを述べた1905年のランダウの論文（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)、<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref--> (1)）の応用であり、1837年のディリクレ原論文の証明法とは異なる。
+続く**1838〜1839年**に刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』と類数公式の展開は[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2 に整理されている。なお、次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で実非主指標の$L(1, \chi) \ne 0$を証明する際に用いる議論は、非負係数ディリクレ級数が収束軸上の実点に特異点をもつことを述べた1905年のランダウの論文（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)、<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)）の応用であり、1837年のディリクレ原論文の証明法とは異なる。
 :::

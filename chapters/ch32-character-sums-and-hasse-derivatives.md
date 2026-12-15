@@ -1,6 +1,6 @@
 # 第<!--chnum:hasse-derivatives-->32<!--/chnum-->章 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価
 
-<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->で見たように、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の無平方多項式$f(x)$（次数$d \ge 1$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$を考える（種数は$g = \lfloor(d - 1)/2\rfloor$であり、通常$g \ge 2$のものを超楕円曲線と呼ぶが、ここでは$g = 0, 1$も含めて扱う）。すべての拡大次数$n \in \mathbb{N}$で有理点の個数$N_n$の誤差が平方根の大きさ
+<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->で見たように、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の無平方多項式$f(x)$（次数$d \ge 1$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$を考える（種数は$g = \lfloor(d - 1)/2\rfloor$であり、通常$g \ge 2$のものを超楕円曲線と呼ぶが、ここでは$g = 0, 1$も含めて扱う）。すべての拡大次数$n \in \mathbb{N}$で有理点の個数$N_n$の誤差が平方根の大きさ
 
 $$
 N_n - (q^n + 1) = O_d(q^{n/2})
@@ -8,15 +8,15 @@ $$
 
 に収まることを示せれば、曲線版のリーマン予想とハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$が導かれる。
 
-次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）では、この評価を**ステパノフ法**（Stepanov's method）と呼ばれる初等的な多項式論法で証明する。基本的な考え方は明快である。点$x \in \mathbb{F}_q$の集合を$y^2 = f(x)$の解の有無で仕分け、ある補助多項式$P(X)$がその各点で**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つように線形代数で構成し、最後に「$P$が恒等的に零でないならば、（零点の個数）$\times m \le \deg P$である」という事実で点の個数を上から抑える。
+次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）では、この評価を**ステパノフ法**（Stepanov's method）と呼ばれる初等的な多項式論法で証明する。基本的な考え方は明快である。点$x \in \mathbb{F}_q$の集合を$y^2 = f(x)$の解の有無で仕分け、ある補助多項式$P(X)$がその各点で**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つように線形代数で構成し、最後に「$P$が恒等的に零でないならば、（零点の個数）$\times m \le \deg P$である」という事実で点の個数を上から抑える。
 
 この論法を実現するには、次の2つの準備が必要になる。
 
-第1に、**「$y^2 = f(x)$が解を持つかどうか」を多項式方程式として表すこと**である。曲線上の点の個数$N_n$は整数$\mathbb{Z}$に値をとる量だが、多項式$P(X)$は有限体$\mathbb{F}_q$の係数で動く。両者を結びつけるのが、<!--ref:quadratic-twists-auxiliary#sec-33-1|§{n}.1-->[§33.1](./ch33-quadratic-twists-auxiliary.md#sec-33-1)<!--/ref-->で導入する**二次指標**（quadratic character）$\chi_2$とオイラーの規準$a^{(q-1)/2} = \chi_2(a)\cdot 1_{\mathbb{F}_q}$であり、これを用いて<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](./ch33-quadratic-twists-auxiliary.md#sec-33-2)<!--/ref-->で有理点個数と二次ひねりの公式を導く。
+第1に、**「$y^2 = f(x)$が解を持つかどうか」を多項式方程式として表すこと**である。曲線上の点の個数$N_n$は整数$\mathbb{Z}$に値をとる量だが、多項式$P(X)$は有限体$\mathbb{F}_q$の係数で動く。両者を結びつけるのが、<!--ref:quadratic-twists-auxiliary#sec-33-1|§{n}.1-->[§33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#sec-33-1)<!--/ref-->で導入する**二次指標**（quadratic character）$\chi_2$とオイラーの規準$a^{(q-1)/2} = \chi_2(a)\cdot 1_{\mathbb{F}_q}$であり、これを用いて<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](./ch33-quadratic-twists-and-auxiliary-polynomials.md#sec-33-2)<!--/ref-->で有理点個数と二次ひねりの公式を導く。
 
-第2に、**標数$p$の体でも高階の重複度を測れる微分を用意すること**である。標数$0$の体上の多項式であれば、「点$a$で重複度$m$以上の零点を持つ」ことは「$0$階から$m - 1$階までの通常微分が$a$で消える」ことと同値であった。ところが標数$p$の体では$p! \equiv 0 \pmod p$となるため、どんな多項式も$p$回微分すると恒等的にゼロになる。しかも<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->を適用するには標数$p$を固定したまま$q^n \to \infty$とするため、必要な重複度$m \asymp q^{n/2}$は標数$p$を上回ってしまう。
+第2に、**標数$p$の体でも高階の重複度を測れる微分を用意すること**である。標数$0$の体上の多項式であれば、「点$a$で重複度$m$以上の零点を持つ」ことは「$0$階から$m - 1$階までの通常微分が$a$で消える」ことと同値であった。ところが標数$p$の体では$p! \equiv 0 \pmod p$となるため、どんな多項式も$p$回微分すると恒等的にゼロになる。しかも<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->を適用するには標数$p$を固定したまま$q^n \to \infty$とするため、必要な重複度$m \asymp q^{n/2}$は標数$p$を上回ってしまう。
 
-この壁を乗り越えるために、<!--ref:hasse-derivatives#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->〜<!--ref:hasse-derivatives#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->では**ハッセ微分作用素**（Hasse derivative）$D^{(k)}$を形式展開の係数として定義し、有理関数への拡張、重複度の特徴づけ、そして次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）で補助多項式の次数を抑えるための補題までを証明する。
+この壁を乗り越えるために、<!--ref:hasse-derivatives#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->〜<!--ref:hasse-derivatives#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->では**ハッセ微分作用素**（Hasse derivative）$D^{(k)}$を形式展開の係数として定義し、有理関数への拡張、重複度の特徴づけ、そして次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）で補助多項式の次数を抑えるための補題までを証明する。
 
 ---
 
@@ -24,16 +24,16 @@ $$
 ## §32.1 ハッセ微分の定義と基本法則
 
 ::: prereq
-### 環準同型と多項式環の次数公式・根の重複度 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-3|§{n}.3 定義 {n}.3-->[§26.3 定義 26.3](./ch26-polynomial-rings.md#def-26-3)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->
+### 環準同型と多項式環の次数公式・根の重複度 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-3|§{n}.3 定義 {n}.3-->[§26.3 定義 26.3](./ch26-ideals-and-polynomial-rings.md#def-26-3)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->
 環準同型、体上の多項式環$K[X]$における形式的定義と次数公式、および$(X - a)^m \mid F(X)$による根の重複度。
 
-### 有限体$\mathbb{F}_q$の存在と一意性 | <!--ref:finite-fields#thm-27-1|第{n}章 §{n}.3 定理 {n}.1-->[第27章 §27.3 定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref-->
+### 有限体$\mathbb{F}_q$の存在と一意性 | <!--ref:finite-fields#thm-27-1|第{n}章 §{n}.3 定理 {n}.1-->[第27章 §27.3 定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->
 有限体$\mathbb{F}_q$（$q = p^r$）とその拡大体$\mathbb{F}_{q^n}$の存在と一意性。
 
-### 形式微分・標数$p$の二項恒等式とフロベニウス準同型 | <!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref-->・<!--ref:frobenius-orbits#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-frobenius-orbits.md#sec-28-1)<!--/ref-->
+### 形式微分・標数$p$の二項恒等式とフロベニウス準同型 | <!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref-->・<!--ref:frobenius-orbits#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-frobenius-orbits.md#sec-28-1)<!--/ref-->
 標数$p$の可換環において$1 \le k \le p - 1$で$p \mid \binom{p}{k}$および$(A + B)^p = A^p + B^p$が成り立つこと。
 
-### 点個数の平方根誤差と曲線版リーマン予想の同値性 | <!--ref:congruence-zeta#thm-31-2|第{n}章 §{n}.2 定理 {n}.2-->[第31章 §31.2 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->
+### 点個数の平方根誤差と曲線版リーマン予想の同値性 | <!--ref:congruence-zeta#thm-31-2|第{n}章 §{n}.2 定理 {n}.2-->[第31章 §31.2 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->
 標数$p$を固定して拡大次数$n \to \infty$で点個数を評価する枠組み。
 :::
 
@@ -41,7 +41,7 @@ $$
 
 本節から<!--ref:hasse-derivatives#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->までは、標数$p = 2$や標数$0$を含む任意の体$K$上でハッセ微分の理論を展開する（多項式$F(X)$との混同を避けるため、一般の体は$K$と書く）。
 
-次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）では点集合$\mathcal{R}_+(f)$上で各点ごとに**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つ補助多項式$P(X)$を扱う。「多項式$P(X)$が点$c$で重複度$m$以上を持つこと」をどうやって判定すればよいだろうか。
+次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）では点集合$\mathcal{R}_+(f)$上で各点ごとに**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つ補助多項式$P(X)$を扱う。「多項式$P(X)$が点$c$で重複度$m$以上を持つこと」をどうやって判定すればよいだろうか。
 
 標数$0$の体上の多項式であれば、答えはテイラー展開
 
@@ -68,7 +68,7 @@ $$
 F^{(k)}(X) = \sum_{j=k}^N j(j - 1)\cdots(j - k + 1)\,c_j X^{j - k}
 $$
 
-の係数は$j(j - 1)\cdots(j - k + 1) = k!\binom{j}{k}$であり、$k \ge p$では$p \mid k!$ゆえ一律に$F^{(k)}(X) = 0$となる。しかも<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->を適用するには標数$p$を固定したまま$q^n \to \infty$とするため、必要な重複度$m \asymp q^{n/2}$は標数$p$を追い越してしまう。通常の反復微分では$0 \le k < p$での消滅から重複度が少なくとも$p$であることは分かっても、$k \ge p$で常に消滅するため$p$以上の重複度どうしを区別できない<!--mn:mn-32-1-->。
+の係数は$j(j - 1)\cdots(j - k + 1) = k!\binom{j}{k}$であり、$k \ge p$では$p \mid k!$ゆえ一律に$F^{(k)}(X) = 0$となる。しかも<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->を適用するには標数$p$を固定したまま$q^n \to \infty$とするため、必要な重複度$m \asymp q^{n/2}$は標数$p$を追い越してしまう。通常の反復微分では$0 \le k < p$での消滅から重複度が少なくとも$p$であることは分かっても、$k \ge p$で常に消滅するため$p$以上の重複度どうしを区別できない<!--mn:mn-32-1-->。
 
 ::: margin mn-32-1 | なぜ$k \ge p$で情報が消えるのか | $p$以上の重複度どうしを区別できない
 通常の反復微分では、まず$\binom{j}{k}$に$k!$を掛けて$j(j-1)\cdots(j-k+1)$を作り、あとから$k!$で割ろうとします。しかし標数$p$では$k \ge p$のとき$k! \equiv 0 \pmod p$なので、掛けた瞬間に分子の情報が$\bmod\, p$で失われ、しかも$0$で割ることもできなくなります。
@@ -270,7 +270,7 @@ $$
 
 を得る。アフィン式$G(X) = \alpha X + \beta$のときは$G(X + T) = (\alpha X + \beta) + \alpha T$ゆえ$H(X, T) = \alpha T$となり、$T^k$係数を比較して$D^{(k)}(F(\alpha X + \beta)) = \alpha^k (D^{(k)}F)(\alpha X + \beta)$を得る（$\alpha = 0$のときは$F(\beta + 0\cdot T) = F(\beta)$ゆえ$k = 0$で$F(\beta)$、$k \ge 1$で$0$となり$0^0 := 1$の規約で一致する）。さらに$F(X) = X^m$（$m \in \mathbb{Z}_{\ge 0}$）と$\alpha = 1,\ \beta = -a$を代入すれば、単項因子$D^{(k)}((X - a)^m)$の公式が得られる。
 
-後半：$\operatorname{char}(K) = p > 0$（$p = 2$も含む）とする。<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref--> (3)（あるいは<!--ref:frobenius-orbits#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-frobenius-orbits.md#sec-28-1)<!--/ref-->）より、任意の$A, B \in K[X, T]$に対して$(A + B)^p = A^p + B^p$および帰納法により$(A + B)^q = A^q + B^q$（$q = p^r$）が成り立つ。
+後半：$\operatorname{char}(K) = p > 0$（$p = 2$も含む）とする。<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (3)（あるいは<!--ref:frobenius-orbits#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-frobenius-orbits.md#sec-28-1)<!--/ref-->）より、任意の$A, B \in K[X, T]$に対して$(A + B)^p = A^p + B^p$および帰納法により$(A + B)^q = A^q + B^q$（$q = p^r$）が成り立つ。
 
 $B = 0$（零多項式）のときは$B^q = 0$および$D^{(j)}0 = 0$より主張の式はすべての$k \ge 0$で$0 = 0$となって成立する。以下$B \ne 0$（$M := \deg B \in \mathbb{Z}_{\ge 0}$）とする。$B(X + T) = \sum_{j=0}^M (D^{(j)}B)(X)\,T^j$の両辺を$q$乗し、$q$乗の加法性を繰り返し適用すると、
 
@@ -287,7 +287,7 @@ $$
 最後に任意の$A, B \in K[X]$と$0 \le k < q$に対して、積の法則(2)の和$\sum_{i=0}^k (D^{(i)}A)(D^{(k - i)}(B^q))$では$0 \le k - i < q$より$k - i = 0$すなわち$i = k$の項以外はすべて消え、$D^{(0)}(B^q) = B^q$から$D^{(k)}(A B^q) = (D^{(k)}A)B^q$を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）
-最後の公式$D^{(k)}(A(X)B(X)^q) = (D^{(k)}A(X))B(X)^q$（$0 \le k < q$）は、次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）のステパノフ法で中心的な役割を果たす。ステパノフ法では補助多項式を$P(X) = \sum_{j} A_j(X) X^{jq}$のような形で構成するが、階数$k$が$q$未満である限り、$q$乗因子$X^{jq}$や$f(X)^q$はハッセ微分$D^{(k)}$の外へそのまま取り出せるのである。
+最後の公式$D^{(k)}(A(X)B(X)^q) = (D^{(k)}A(X))B(X)^q$（$0 \le k < q$）は、次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）のステパノフ法で中心的な役割を果たす。ステパノフ法では補助多項式を$P(X) = \sum_{j} A_j(X) X^{jq}$のような形で構成するが、階数$k$が$q$未満である限り、$q$乗因子$X^{jq}$や$f(X)^q$はハッセ微分$D^{(k)}$の外へそのまま取り出せるのである。
 :::
 
 ---
@@ -342,7 +342,7 @@ $$
 ## §32.2 有理関数の展開と正則性
 
 ::: prereq
-### 単元・イデアル・準同型定理・極大イデアルと有理関数体 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:polynomial-rings#prop-26-1|§{n}.2 命題 {n}.1-->[§26.2 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-1|補題 {n}.1-->[補題 26.1](./ch26-polynomial-rings.md#lem-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->
+### 単元・イデアル・準同型定理・極大イデアルと有理関数体 | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:polynomial-rings#def-26-2|定義 {n}.2-->[定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:polynomial-rings#prop-26-1|§{n}.2 命題 {n}.1-->[§26.2 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-1|補題 {n}.1-->[補題 26.1](./ch26-ideals-and-polynomial-rings.md#lem-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->
 単元と環準同型、真イデアルが単元を含まないこと、環の準同型定理と極大イデアルの体性特徴づけ、および整域$K[X]$の次数公式と分数体としての有理関数体$K(X)$。
 
 ### 多項式上のハッセ微分作用素と基本法則 | <!--ref:hasse-derivatives#def-32-1|§{n}.1 定義 {n}.1-->[§32.1 定義 32.1](#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](#thm-32-1)<!--/ref-->
@@ -436,13 +436,13 @@ $$
 
 同様に$R \in \mathcal{O}_a$について、$Q(a) \ne 0$かつ$Q_1(a) \ne 0$を満たす$2$つの表示$R = P/Q = P_1/Q_1$では$P(a)Q_1(a) = P_1(a)Q(a)$より$\frac{P(a)}{Q(a)} = \frac{P_1(a)}{Q_1(a)}$となって$R(a)$は一意に定まる。また$Q_1(a) \ne 0$かつ$Q_2(a) \ne 0$なら$(Q_1 Q_2)(a) = Q_1(a)Q_2(a) \ne 0$ゆえ$\mathcal{O}_a$は和・積で閉じて$K[X] \subset \mathcal{O}_a \subset K(X)$なる部分環をなし、点評価$\mathrm{ev}_a\colon \mathcal{O}_a \to K,\ R \mapsto R(a)$は環準同型になる。
 
-さらに$\mathcal{O}_a$が**局所環**であることも確かめよう。定数多項式$c \in K \subset \mathcal{O}_a$に対して$\mathrm{ev}_a(c) = c$ゆえ$\mathrm{ev}_a$は全射であり、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref--> (1)と<!--ref:polynomial-rings#lem-26-1|補題 {n}.1-->[補題 26.1](./ch26-polynomial-rings.md#lem-26-1)<!--/ref--> (2)より$\mathcal{O}_a / \ker(\mathrm{ev}_a) \cong K$（体）であるから、核$\mathfrak{m}_a := \ker(\mathrm{ev}_a) = \{R \in \mathcal{O}_a : R(a) = 0\}$は$\mathcal{O}_a$の極大イデアルである。他方、核外の元$R = P/Q \in \mathcal{O}_a \setminus \mathfrak{m}_a$（$Q(a) \ne 0$）は$P(a) \ne 0$ゆえ逆元$1/R = Q/P$が$\mathcal{O}_a$内にあり単元となる。逆に単元$U \in \mathcal{O}_a^\times$は$U(a)(U^{-1})(a) = 1_K \ne 0_K$より$\mathfrak{m}_a$に属さない。したがって$\mathcal{O}_a$の非単元全体はちょうど核$\mathfrak{m}_a$に一致し、真のイデアルは単元を含まない（<!--ref:polynomial-rings#def-26-2|第{n}章 定義 {n}.2-->[第26章 定義 26.2](./ch26-polynomial-rings.md#def-26-2)<!--/ref-->）ためすべての真イデアルが$\mathfrak{m}_a$に含まれ、$\mathfrak{m}_a$は$\mathcal{O}_a$の唯一の極大イデアルとなる<!--mn:mn-32-4-->。
+さらに$\mathcal{O}_a$が**局所環**であることも確かめよう。定数多項式$c \in K \subset \mathcal{O}_a$に対して$\mathrm{ev}_a(c) = c$ゆえ$\mathrm{ev}_a$は全射であり、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)と<!--ref:polynomial-rings#lem-26-1|補題 {n}.1-->[補題 26.1](./ch26-ideals-and-polynomial-rings.md#lem-26-1)<!--/ref--> (2)より$\mathcal{O}_a / \ker(\mathrm{ev}_a) \cong K$（体）であるから、核$\mathfrak{m}_a := \ker(\mathrm{ev}_a) = \{R \in \mathcal{O}_a : R(a) = 0\}$は$\mathcal{O}_a$の極大イデアルである。他方、核外の元$R = P/Q \in \mathcal{O}_a \setminus \mathfrak{m}_a$（$Q(a) \ne 0$）は$P(a) \ne 0$ゆえ逆元$1/R = Q/P$が$\mathcal{O}_a$内にあり単元となる。逆に単元$U \in \mathcal{O}_a^\times$は$U(a)(U^{-1})(a) = 1_K \ne 0_K$より$\mathfrak{m}_a$に属さない。したがって$\mathcal{O}_a$の非単元全体はちょうど核$\mathfrak{m}_a$に一致し、真のイデアルは単元を含まない（<!--ref:polynomial-rings#def-26-2|第{n}章 定義 {n}.2-->[第26章 定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->）ためすべての真イデアルが$\mathfrak{m}_a$に含まれ、$\mathfrak{m}_a$は$\mathcal{O}_a$の唯一の極大イデアルとなる<!--mn:mn-32-4-->。
 
 ::: margin mn-32-4 | 記号の補足 | 唯一の極大イデアルとなる
 代数学では$\mathcal{O}_a$を多項式環$K[X]$の極大イデアル$(X - a)$における局所化環と呼びます。ここでは専門用語を前提とせず、単に「分母が点$a$で消えない表示を持つ有理関数」の環と覚えておけば十分です。なお$R = 0$に対してはすべての$m \ge 0$で$(X - a)^m \mid 0$が成り立つため、$\operatorname{ord}_a(0)$は有限値として定義しません。
 :::
 
-最後に、定義 32.2 (3)における最大の$m \in \mathbb{Z}_{\ge 0}$の存在を確認しておく。非零多項式$F \in K[X] \setminus \{0\}$に対しては、$(X - a)^m \mid F(X)$から<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (1)の次数評価$m \le \deg F$が従うため、最大の$m$が必ず存在する。また非零有理関数$R \in \mathcal{O}_a \setminus \{0\}$に対する最大の$m$の存在は、次節の<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](#thm-32-2)<!--/ref--> (2)の証明の中で確認する。
+最後に、定義 32.2 (3)における最大の$m \in \mathbb{Z}_{\ge 0}$の存在を確認しておく。非零多項式$F \in K[X] \setminus \{0\}$に対しては、$(X - a)^m \mid F(X)$から<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (1)の次数評価$m \le \deg F$が従うため、最大の$m$が必ず存在する。また非零有理関数$R \in \mathcal{O}_a \setminus \{0\}$に対する最大の$m$の存在は、次節の<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](#thm-32-2)<!--/ref--> (2)の証明の中で確認する。
 
 <a id="prop-32-1"></a>
 > **命題 32.1（有理関数上のハッセ微分の演算規則と点評価の整合性）**
@@ -580,10 +580,10 @@ $$
 ## §32.3 重複度の判定と次数の評価
 
 ::: prereq
-### 多項式環の整除・互除法と一意分解 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref-->
+### 多項式環の整除・互除法と一意分解 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->
 体$K$上の多項式環$K[X]$における既約多項式分解の一意性と次数の加法性。
 
-### 二次指標とオイラーの規準 | <!--ref:quadratic-twists-auxiliary#def-33-1|§{n}.1 定義 {n}.1-->[§33.1 定義 33.1](./ch33-quadratic-twists-auxiliary.md#def-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](./ch33-quadratic-twists-auxiliary.md#lem-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](./ch33-quadratic-twists-auxiliary.md#sec-33-2)<!--/ref-->
+### 二次指標とオイラーの規準 | <!--ref:quadratic-twists-auxiliary#def-33-1|§{n}.1 定義 {n}.1-->[§33.1 定義 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#def-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#lem-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](./ch33-quadratic-twists-and-auxiliary-polynomials.md#sec-33-2)<!--/ref-->
 奇素数冪$q$に対する$e = \frac{q - 1}{2}$および$\mathcal{R}_+(f)$の定義。
 
 ### 多項式と有理関数上のハッセ微分・局所環$\mathcal{O}_a$ | <!--ref:hasse-derivatives#def-32-1|§{n}.1 定義 {n}.1-->[§32.1 定義 32.1](#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](#thm-32-1)<!--/ref-->・<!--ref:hasse-derivatives#def-32-2|§{n}.2 定義 {n}.2-->[§32.2 定義 32.2](#def-32-2)<!--/ref-->・<!--ref:hasse-derivatives#prop-32-1|命題 {n}.1-->[命題 32.1](#prop-32-1)<!--/ref-->
@@ -663,7 +663,7 @@ $$
 
 また$R \ne 0$のときは$P \ne 0$ゆえ、$m_0 := \operatorname{ord}_a(P) \in \mathbb{Z}_{\ge 0}$とおける。任意の$m \in \mathbb{Z}_{\ge 0}$に対し、「$R$が点$a$で重複度$m$以上の零点を持つこと」は「すべての$0 \le k < m$で$(D^{(k)}R)(a) = 0$」と同値であり、上の議論よりこれは「$(X - a)^m \mid P(X)$」とも同値である。したがって$m = m_0$では$R$は重複度$m_0$以上の零点を持ち、任意の$m > m_0$に対しては$(X - a)^m \nmid P(X)$ゆえ$R$は重複度$m$以上を持たない。よって条件を満たす最大の$m \in \mathbb{Z}_{\ge 0}$が存在して$\operatorname{ord}_a(R) = m_0$と確定する。同時に$(D^{(k)}R)(a) = 0$（$0 \le k < m_0$）かつ$(D^{(m_0)}R)(a) \ne 0$が成り立ち、$\operatorname{ord}_a(R)$は$(D^{(k)}R)(a) \ne 0$となる最小の$k \in \mathbb{Z}_{\ge 0}$に一致する。
 
-**(3)** 各$i \in \{1, \dots, s\}$に対して(1)より$(X - a_i)^{m_i} \mid F(X)$である。点$a_1, \dots, a_s$は相異なるため、$1$次モニック多項式$X - a_i$は互いに相異なる既約多項式である。<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により、$F \ne 0$の素因数分解における各$X - a_i$の指数$\nu_{X - a_i}(F)$は$m_i$以上となるから、積$\prod_{i=1}^s (X - a_i)^{m_i}$も$F(X)$を割り切る。よってある非零多項式$H \in K[X] \setminus \{0\}$が存在して$F(X) = H(X)\prod_{i=1}^s (X - a_i)^{m_i}$と書け、両辺の次数を比較すれば
+**(3)** 各$i \in \{1, \dots, s\}$に対して(1)より$(X - a_i)^{m_i} \mid F(X)$である。点$a_1, \dots, a_s$は相異なるため、$1$次モニック多項式$X - a_i$は互いに相異なる既約多項式である。<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により、$F \ne 0$の素因数分解における各$X - a_i$の指数$\nu_{X - a_i}(F)$は$m_i$以上となるから、積$\prod_{i=1}^s (X - a_i)^{m_i}$も$F(X)$を割り切る。よってある非零多項式$H \in K[X] \setminus \{0\}$が存在して$F(X) = H(X)\prod_{i=1}^s (X - a_i)^{m_i}$と書け、両辺の次数を比較すれば
 
 $$
 \deg F = \deg H + \sum_{i=1}^{s} m_i \ge \sum_{i=1}^{s} m_i
@@ -671,13 +671,13 @@ $$
 
 が従う。$\blacksquare$
 
-定理 32.2 (3)を用いる際の重要な注意は、**「$F(X) \ne 0$（恒等的に零でない）」という仮定を外すと不等式が成り立たない**ことである。もし$F(X)$が零多項式であれば、任意の点の集合上でどれほど大きな$m_i$を与えても$(D^{(k)}F)(a_i) = 0$が自動的に成立してしまい、次数の上界から点数を抑える論法は使えない。そのため次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）のステパノフ法では、補助多項式が各点で少なくとも$m$の重複度を持つことと並行して、その補助多項式が恒等的に零でないことを別途証明する。
+定理 32.2 (3)を用いる際の重要な注意は、**「$F(X) \ne 0$（恒等的に零でない）」という仮定を外すと不等式が成り立たない**ことである。もし$F(X)$が零多項式であれば、任意の点の集合上でどれほど大きな$m_i$を与えても$(D^{(k)}F)(a_i) = 0$が自動的に成立してしまい、次数の上界から点数を抑える論法は使えない。そのため次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）のステパノフ法では、補助多項式が各点で少なくとも$m$の重複度を持つことと並行して、その補助多項式が恒等的に零でないことを別途証明する。
 
 ---
 
 ### 次章のための補題：$f(X)^e$のハッセ微分と多項式次数上界
 
-最後に、次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）でステパノフ法の補助多項式$P(X)$を構成し、点集合$\mathcal{R}_+(f)$上で高次のハッセ微分を消すために用いる補題を証明しておく。
+最後に、次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）でステパノフ法の補助多項式$P(X)$を構成し、点集合$\mathcal{R}_+(f)$上で高次のハッセ微分を消すために用いる補題を証明しておく。
 
 次章では、$P(X)$の中に$f(X)^e$（ただし$e = \frac{q - 1}{2}$）の項を含める。ここに$D^{(k)}$を作用させると$D^{(k)}(f^e)$が現れるが、$f(X)^k$を掛けて$f(X)^e$で割った比
 
@@ -784,7 +784,7 @@ $$
 この例の通り、補題の結論は$U_k = 0$の場合を排除しない形で用いる。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）
-次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）のステパノフ法では、補助多項式を
+次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）のステパノフ法では、補助多項式を
 
 $$
 P(X) = \sum_{j} A_j(X)\,X^{jq} + f(X)^e \sum_{j} B_j(X)\,X^{jq}
@@ -799,7 +799,7 @@ $$
 
 と整理できる。ここで注意すべき点は、多項式環$\mathbb{F}_q[X]$では$X^q \ne X$であり、$x^q = x$や$f(x)^e = 1_{\mathbb{F}_q}$（$x \in \mathcal{R}_+(f)$）は点$x \in \mathbb{F}_q$での**評価によって初めて成り立つ等式**だということである。したがって微分$D^{(k)}$を施すより前に$X^q = X$などを代入してはならず、まず多項式として$D^{(k)}P(X)$を計算したあとに点$x \in \mathcal{R}_+(f)$を代入して評価する。
 
-また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
+また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
 :::
 
 ---
@@ -835,7 +835,7 @@ $$
 
 #### 2. 1969年のステパノフ法と本書の再構成、第V部への展望
 
-それから約30年後、1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）は**有限素体$\mathbb{F}_p$上**の超楕円曲線を対象として、各点で少なくとも$m$の重複度を持つ補助多項式の次数評価から有理点個数を評価する初等的方法を打ち出した（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。その後、この補助多項式法は**エンリコ・ボンビエリ**（Enrico Bombieri）による一般の有限体上の曲線への展開（[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）や標準的な教科書（[`[IK04]`](../references/bibliography.md#bib-ik04) Ch. 11 等）で発展・整理された。本章と次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）の論証はそれらを踏まえつつ、**一般の奇素数冪$q = p^r$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$**に合わせて本書で初等的に再構成したものである。
+それから約30年後、1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）は**有限素体$\mathbb{F}_p$上**の超楕円曲線を対象として、各点で少なくとも$m$の重複度を持つ補助多項式の次数評価から有理点個数を評価する初等的方法を打ち出した（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。その後、この補助多項式法は**エンリコ・ボンビエリ**（Enrico Bombieri）による一般の有限体上の曲線への展開（[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）や標準的な教科書（[`[IK04]`](../references/bibliography.md#bib-ik04) Ch. 11 等）で発展・整理された。本章と次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）の論証はそれらを踏まえつつ、**一般の奇素数冪$q = p^r$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$**に合わせて本書で初等的に再構成したものである。
 
-なお次章で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際には<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->で外部入力として引用した合同ゼータ関数の有理性と関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）を用いている。また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）ではハッセ微分とは別の議論によって、<!--ch:cm-theta-behrend-->[第39章](../outline.md#ch-cm-theta-behrend)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->のグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を組み合わせる構造的な類比として登場する。
+なお次章で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際には<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で外部入力として引用した合同ゼータ関数の有理性と関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）を用いている。また第V部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）ではハッセ微分とは別の議論によって、<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->のグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を組み合わせる構造的な類比として登場する。
 :::

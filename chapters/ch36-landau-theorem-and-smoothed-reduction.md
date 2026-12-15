@@ -19,11 +19,11 @@ $\zeta(0) = -\frac{1}{2}$、負の偶数$-2k$の単純零点性、$(0, 1)$の$\z
 ### 級数と広義積分の項別交換・メリン変換 | <!--ref:improper-schwartz#cor-17-1|第{n}章 §{n}.2 系 {n}.1-->[第17章 §17.2 系 17.1](./ch17-improper-integrals-and-schwartz-space.md#cor-17-1)<!--/ref-->・<!--ref:mellin#def-20-1|第{n}章 §{n}.1 定義 {n}.1-->[第20章 §20.1 定義 20.1](./ch20-mellin-transform-and-smoothing.md#def-20-1)<!--/ref-->
 絶対収束級数と広義リーマン積分の交換、およびメリン変換。
 
-### 片側上界の無極性判定と$s = 1$まわりの展開 | <!--ref:landau-positivity#cor-35-1|§{n}.1 系 {n}.1-->[§35.1 系 35.1](./ch35-landau-positivity.md#cor-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-2|§{n}.2 定理 {n}.2-->[§35.2 定理 35.2](./ch35-landau-positivity.md#thm-35-2)<!--/ref-->
+### 片側上界の無極性判定と$s = 1$まわりの展開 | <!--ref:landau-positivity#cor-35-1|§{n}.1 系 {n}.1-->[§35.1 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-2|§{n}.2 定理 {n}.2-->[§35.2 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->
 十分大きな$x$での片側上界から有理型積分の無極性を導く判定法、および$-\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1)$（$s \to 1$）。
 :::
 
-<!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
+<!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
 
 $$
 S_1(x) := \sum_{n = 1}^{\infty} \Lambda(n)\left(\frac{x}{n} - 1\right)_+
@@ -168,7 +168,7 @@ $$
 
 が$[0, \infty)$上で可積分である。よって<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->より、任意の$j \in \mathbb{Z}_{\ge 0}$と$\operatorname{Re}(s) > 1$で積分記号下微分により$A_j(s)$の表示が絶対収束積分として成り立つ。
 
-**(3)** <!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity.md#thm-35-2)<!--/ref-->の証明で導いた$s = 1$まわりの展開
+**(3)** <!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->の証明で導いた$s = 1$まわりの展開
 
 $$
 -\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1) \qquad (s \to 1)
@@ -191,7 +191,7 @@ $$
 
 負の偶数$s = -2k$（$k \in \mathbb{N}$）は<!--ref:functional-equation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-functional-equation-and-xi.md#thm-13-1)<!--/ref--> (2)より$\zeta$の単純零点ゆえ$F$の単純極で、留数は$\frac{-1}{(-2k)(-2k - 1)} = -\frac{1}{2k(2k + 1)} \ne 0$となる。各非自明零点$\rho \in Z_\xi$（$\rho \notin \{0, 1\}$）も同様に単純極で、留数は$-\frac{m_\rho}{\rho(\rho - 1)} = \frac{m_\rho}{\rho(1 - \rho)} \ne 0$である。それ以外の点では$F$は正則である。$\blacksquare$
 
-<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref-->と<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity.md#cor-35-1)<!--/ref--> (3)を合わせると、十分大きなすべての$x$における$G(x)$の片側上界から無零点性が直ちに従う。
+<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref-->と<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)を合わせると、十分大きなすべての$x$における$G(x)$の片側上界から無零点性が直ちに従う。
 
 <a id="prop-36-1"></a>
 > **命題 36.1（十分大きなすべての$x$における$G(x)$の片側上界からの無零点帰着）**
@@ -203,11 +203,11 @@ $$
 >
 > が成り立つならば、$\zeta(s)$は開半平面$\{\operatorname{Re}(s) > \theta\}$に零点をもたない（$\Theta \le \theta$）。とくに$\theta = \frac{1}{2}$で成り立つか、または任意の$\theta \in (\frac{1}{2}, 1)$ごとに（定数$C = C_\theta > 0$および$X_0 = X_{0,\theta} \ge 1$は$\theta$に応じて変わってよい）成り立てば、リーマン予想（$\Theta = \frac{1}{2}$）が従う。
 
-**証明.** <!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)〜(3)より、実数値関数$G \in \mathrm{PC}_{\mathrm{loc}}([1, \infty))$のメリン型積分$F(s)$は$\{\operatorname{Re}(s) > 1\}$で絶対収束し、$\{\operatorname{Re}(s) > \theta\}$上の有理型関数へ解析接続され、実軸$(0, \infty)$とくに$(\theta, \infty)$上に極をもたない。よって<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity.md#cor-35-1)<!--/ref--> (3)により$F(s)$は$\{\operatorname{Re}(s) > \theta\}$に極をもたず、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)と合わせて$\{\operatorname{Re}(s) > \theta\}$に$\zeta(s)$の零点は存在しない。$\blacksquare$
+**証明.** <!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (1)〜(3)より、実数値関数$G \in \mathrm{PC}_{\mathrm{loc}}([1, \infty))$のメリン型積分$F(s)$は$\{\operatorname{Re}(s) > 1\}$で絶対収束し、$\{\operatorname{Re}(s) > \theta\}$上の有理型関数へ解析接続され、実軸$(0, \infty)$とくに$(\theta, \infty)$上に極をもたない。よって<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (3)により$F(s)$は$\{\operatorname{Re}(s) > \theta\}$に極をもたず、<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (3)と合わせて$\{\operatorname{Re}(s) > \theta\}$に$\zeta(s)$の零点は存在しない。$\blacksquare$
 
 ここで2026年の証明に関する2系統の違いを区別する。ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1で扱われる原版の枠組みでは、無零点性を導く入力として全区間$[X_0, \infty)$での評価までは要求せず、任意に大きい$Y$に対する**長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$**での片側上界を示せば十分であるという帰着をとる。この帰着の仮定では窓の外における$C x^\theta - G(x)$の非負性を仮定しないため、<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->を直接使うことはできず、次節以降の高階微分法が必要になる。
 
-これに対し、**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（<!--ch:dirichlet-grh,main-inequality-->[第34章](../outline.md#ch-dirichlet-grh)・[第44章](../outline.md#ch-main-inequality)<!--/ch-->で扱う）は十分大きなすべての$x$で片側上界を用いるものの、対象は$G(x)$と異なる残差$R_q(x)$であり、レベル$q = 18480 q'$の指標和に対する実二次指標・零点密度・実極の処理を伴う別の議論をとる。<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->は正値性を使う原理の類似を示す基本形にすぎず、これだけで短縮版GRHの証明が閉じるわけではない。
+これに対し、**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->で扱う）は十分大きなすべての$x$で片側上界を用いるものの、対象は$G(x)$と異なる残差$R_q(x)$であり、レベル$q = 18480 q'$の指標和に対する実二次指標・零点密度・実極の処理を伴う別の議論をとる。<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->は正値性を使う原理の類似を示す基本形にすぎず、これだけで短縮版GRHの証明が閉じるわけではない。
 
 ---
 
@@ -463,10 +463,10 @@ $$
 
 ::: tip ここを覚えておこう（後の章への伏線）：2つの帰着定理の先の活躍
 本章で築いた帰着の枠組みは、第IV部後半と第V部へ次のように接続されます。
-1. **<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->のディリクレ算術級数定理**
-   実二次指標$\chi$に対して$L(1, \chi) \ne 0$を証明する場面で、非負係数ディリクレ級数と<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref-->を直接適用します。
-2. **<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->の片側帰着と2026年の証明**
-   ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1・§4.3の枠組みでは、原版の主要不等式（M）から任意に大きい$Y$に対する窓区間$[Y, Y^{3/2}]$全体での$G(x)$の片側上界を引き出し、<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->によってリーマン予想へ結びつけます。一方、<!--ch:dirichlet-grh,main-inequality-->[第34章](../outline.md#ch-dirichlet-grh)・[第44章](../outline.md#ch-main-inequality)<!--/ch-->で扱う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、$G(x)$とは異なる関数$R_q(x)$（レベル$q = 18480 q'$の指標和に関する短縮版の主要不等式、および実二次指標・零点密度・実極の処理）に対する別の帰着定理を用います。
+1. **<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->のディリクレ算術級数定理**
+   実二次指標$\chi$に対して$L(1, \chi) \ne 0$を証明する場面で、非負係数ディリクレ級数と<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->を直接適用します。
+2. **<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の片側帰着と2026年の証明**
+   ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1・§4.3の枠組みでは、原版の主要不等式（M）から任意に大きい$Y$に対する窓区間$[Y, Y^{3/2}]$全体での$G(x)$の片側上界を引き出し、<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->によってリーマン予想へ結びつけます。一方、<!--ch:dirichlet-grh,main-inequality-->[第41章](../outline.md#ch-dirichlet-grh)・[第52章](../outline.md#ch-main-inequality)<!--/ch-->で扱う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、$G(x)$とは異なる関数$R_q(x)$（レベル$q = 18480 q'$の指標和に関する短縮版の主要不等式、および実二次指標・零点密度・実極の処理）に対する別の帰着定理を用います。
 :::
 
 ---

@@ -4,7 +4,7 @@
 
 この歴史的短編には、現代の解析的整数論のほとんどすべての種子が詰め込まれている。実に本書第I部〜第III部で私たちが学んできた複素解析のハンケル積分路（<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->）、関数等式と$\xi(s)$（<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->）、零点の個数公式$N(T)$（<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）、ヤコビのテータ変換（<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->）、そして前章の明示公式（<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->）は、この全集第2版約8ページ分の設計図を読み解くための装備にほかならなかった。
 
-本章では、リーマン原論文の記述そのものと後世による厳密な現代的再構成を明確に区別しながら、**第1段階：原論文の記号対照表**、**第2段階：テータ変換による関数等式の第2証明（原論文前半）**、**第3段階：$\Pi_0(x)$の明示公式と近似関数$R(x)$（原論文後半）**を順に完全読解する。さらにこの第2証明で現れる「テータ核による正則化メリン積分」と反転対称性の活用が、第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第38章](../outline.md#ch-lattice-theta-poincare)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）で予告する**レヴェント・アルポゲ**（Levent Alpöge）らの「連鎖テータリフト（chained theta lifts）」という構想とも着想の系譜で響き合うことを確認し、1859年から現在に至る「ミッシングリンク」の全体像を見渡そう。
+本章では、リーマン原論文の記述そのものと後世による厳密な現代的再構成を明確に区別しながら、**第1段階：原論文の記号対照表**、**第2段階：テータ変換による関数等式の第2証明（原論文前半）**、**第3段階：$\Pi_0(x)$の明示公式と近似関数$R(x)$（原論文後半）**を順に完全読解する。さらにこの第2証明で現れる「テータ核による正則化メリン積分」と反転対称性の活用が、第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第46章](../outline.md#ch-lattice-theta-poincare)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）で予告する**レヴェント・アルポゲ**（Levent Alpöge）らの「連鎖テータリフト（chained theta lifts）」という構想とも着想の系譜で響き合うことを確認し、1859年から現在に至る「ミッシングリンク」の全体像を見渡そう。
 
 ---
 
@@ -210,7 +210,7 @@ $$
 - **メリン積分による変換**
   この$\theta(x)$から極成分を引いて核$x^{s/2}$と積分することで、$\zeta(s)$の完備化関数$\xi(s)$が現れ、テータ反転の対称性がそのまま$\xi(s) = \xi(1 - s)$へ翻訳されました。
 
-第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第38章](../outline.md#ch-lattice-theta-poincare)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）の予告として触れておくと、2026年11月20日に公表された**レヴェント・アルポゲ**（Levent Alpöge）らの概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）でも、ユニタリ群間の**連鎖テータリフト**（chained theta lifts）というフーリエ解析的手法が戦略の柱として挙げられています。もちろん第V部の具体的な仕組みは一次資料の精査を経て該当章で丁寧に導入しますが、テータ核の積分変換と対称性を使って数論的情報を引き出すという着想の遠い出発点として、1859年のリーマンのこの第2証明を心に留めておきましょう。
+第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第46章](../outline.md#ch-lattice-theta-poincare)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）の予告として触れておくと、2026年11月20日に公表された**レヴェント・アルポゲ**（Levent Alpöge）らの概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）でも、ユニタリ群間の**連鎖テータリフト**（chained theta lifts）というフーリエ解析的手法が戦略の柱として挙げられています。もちろん第V部の具体的な仕組みは一次資料の精査を経て該当章で丁寧に導入しますが、テータ核の積分変換と対称性を使って数論的情報を引き出すという着想の遠い出発点として、1859年のリーマンのこの第2証明を心に留めておきましょう。
 :::
 
 ---

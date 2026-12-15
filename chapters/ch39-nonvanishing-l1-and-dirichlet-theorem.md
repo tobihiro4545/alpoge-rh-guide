@@ -1,16 +1,16 @@
 # 第<!--chnum:primes-in-progressions-->39<!--/chnum-->章 なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明
 
-<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->では実数$s \to 1+$での$\zeta(s)$の発散から素数の逆数和$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$を導き、前章（<!--ch:dirichlet-characters-->[第32章](./ch32-dirichlet-characters-and-l-functions.md)<!--/ch-->）では法$q$の合同類を指標の直交関係で仕分け、ディリクレ$L$関数$L(s, \chi)$を半平面$\operatorname{Re}(s) > 0$（主指標では$s \ne 1$）へ解析接続した。本章の目標は、これらを結び合わせて**ディリクレの算術級数定理**を証明することにある。
+<!--ch:zeta-euler-->[第3章](./ch03-zeta-and-euler-product.md)<!--/ch-->では実数$s \to 1+$での$\zeta(s)$の発散から素数の逆数和$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$を導き、前章（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）では法$q$の合同類を指標の直交関係で仕分け、ディリクレ$L$関数$L(s, \chi)$を半平面$\operatorname{Re}(s) > 0$（主指標では$s \ne 1$）へ解析接続した。本章の目標は、これらを結び合わせて**ディリクレの算術級数定理**を証明することにある。
 
 正の整数$q \in \mathbb{N}$と整数$a \in \mathbb{Z}$に対し、初項$a$・公差$q$の等差数列（算術級数）$a, a + q, a + 2q, \dots$に素数が無数に含まれるか問うとき、まず法$q$と初項$a$の公約数に注意する必要がある。たとえば$q = 4,\ a = 2$では数列$2, 6, 10, 14, \dots$の項がすべて$2$の倍数になり、素数は$2$の$1$個だけになる。また$q = 6,\ a = 4$では$4, 10, 16, 22, \dots$がすべて$2$より大きい偶数となるため、素数は$1$個も含まれない。
 
 一般に$d := \gcd(a, q) > 1$ならば、数列$a + kq\ (k \in \mathbb{Z}_{\ge 0})$のすべての項が$d$で割り切れるため、そこに現れる素数は$d$が素数、$d \equiv a \pmod q$、かつ$d \ge a$であるときの$d$自身に限られる。負の整数$k \in \mathbb{Z}$も許した合同類$p \equiv a \pmod q$全体では$d \ge a$の条件は不要であり、$d$が素数かつ$d \equiv a \pmod q$の場合に限り$\{d\}$、それ以外は空になる。なお$a > 0$のときも、等差数列$\{a + kq : k \in \mathbb{Z}_{\ge 0}\}$と合同類$p \equiv a \pmod q$全体の素数との違いは$p < a$の高々有限個であるため、素数が無数に存在するかという問いは両者で一致する。したがって算術級数$p \equiv a \pmod q$に素数が無数に存在するためには、**$\gcd(a, q) = 1$**が不可欠な必要条件となる。逆に$q = 1$のときは任意の整数$a$に対して$\gcd(a, 1) = 1$であり、$p \equiv a \pmod 1$はすべての素数に関する条件に一致するため、素数全体の無限性に帰着する。
 
-では$\gcd(a, q) = 1$かつ$q \ge 2$のとき、本当に素数は各合同類に無数に現れるだろうか。前章で得た指標の直交性（<!--ref:dirichlet-characters#thm-37-1|第{n}章 §{n}.2 定理 {n}.1-->[第37章 §37.2 定理 37.1](./ch37-dirichlet-characters.md#thm-37-1)<!--/ref--> (2)）を使うと、$p \equiv a \pmod q$を満たす素数の和$\sum_{p \equiv a \pmod q} p^{-s}$は、すべての法$q$の指標$\chi$にわたる$\log L(s, \chi)$の重み付き平均（と有界な誤差項）に分解される。
+では$\gcd(a, q) = 1$かつ$q \ge 2$のとき、本当に素数は各合同類に無数に現れるだろうか。前章で得た指標の直交性（<!--ref:dirichlet-characters#thm-37-1|第{n}章 §{n}.2 定理 {n}.1-->[第37章 §37.2 定理 37.1](./ch37-dirichlet-characters-and-l-functions.md#thm-37-1)<!--/ref--> (2)）を使うと、$p \equiv a \pmod q$を満たす素数の和$\sum_{p \equiv a \pmod q} p^{-s}$は、すべての法$q$の指標$\chi$にわたる$\log L(s, \chi)$の重み付き平均（と有界な誤差項）に分解される。
 
-この平均の中で、主指標$\chi_0$に対する$\log L(s, \chi_0)$は$s \to 1+$で$+\infty$へ発散する。一方、非主指標$\chi \ne \chi_0$に対する$L(s, \chi)$は<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (1)により$s = 1$で正則である。そのため、もしすべての非主指標$\chi \ne \chi_0$で**$L(1, \chi) \ne 0$**が成り立てば、非主指標側の寄与はすべて$s \to 1+$で有界に留まり、主指標側の発散がそのまま合同類$a \pmod q$へ均等に分配される。逆に万一$L(1, \chi) = 0$となる非主指標が存在すると、$\operatorname{Re}\log L(s, \chi) = \log\lvert L(s, \chi)\rvert$は$s \to 1+$で負の無限大へ発散し、主指標の極の寄与を打ち消してしまい得る。
+この平均の中で、主指標$\chi_0$に対する$\log L(s, \chi_0)$は$s \to 1+$で$+\infty$へ発散する。一方、非主指標$\chi \ne \chi_0$に対する$L(s, \chi)$は<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)により$s = 1$で正則である。そのため、もしすべての非主指標$\chi \ne \chi_0$で**$L(1, \chi) \ne 0$**が成り立てば、非主指標側の寄与はすべて$s \to 1+$で有界に留まり、主指標側の発散がそのまま合同類$a \pmod q$へ均等に分配される。逆に万一$L(1, \chi) = 0$となる非主指標が存在すると、$\operatorname{Re}\log L(s, \chi) = \log\lvert L(s, \chi)\rvert$は$s \to 1+$で負の無限大へ発散し、主指標の極の寄与を打ち消してしまい得る。
 
-このように、算術級数定理の証明における中心課題は**$L(1, \chi) \ne 0$（$\chi \ne \chi_0$）**を確立する一点にある。本章ではまず<!--ref:dirichlet-l-continuation#sec-38-3|§{n}.3-->[§38.3](./ch38-dirichlet-l-continuation.md#sec-38-3)<!--/ref-->で素数和の指標平均表示と高次素数冪項の一様有界性を整え、対数の枝の扱いを確定する。次に<!--ref:primes-in-progressions#sec-39-1|§{n}.1-->[§39.1](#sec-39-1)<!--/ref-->で非実指標（$\chi^2 \ne \chi_0$）の場合を初等的な積不等式で片づけ、<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で最後まで残る実非主指標（$\chi^2 = \chi_0$）の場合を<!--ch:smoothed-reduction-->[第31章](./ch31-landau-theorem-and-smoothed-reduction.md)<!--/ch-->のランダウの定理を応用して証明する。最後に<!--ref:primes-in-progressions#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->でディリクレの算術級数定理とディリクレ密度を確立し、自然密度との違いや$s \to 1+$の極限順序を具体的な数値例とともに確かめる。
+このように、算術級数定理の証明における中心課題は**$L(1, \chi) \ne 0$（$\chi \ne \chi_0$）**を確立する一点にある。本章ではまず<!--ref:dirichlet-l-continuation#sec-38-3|§{n}.3-->[§38.3](./ch38-dirichlet-l-and-prime-sums.md#sec-38-3)<!--/ref-->で素数和の指標平均表示と高次素数冪項の一様有界性を整え、対数の枝の扱いを確定する。次に<!--ref:primes-in-progressions#sec-39-1|§{n}.1-->[§39.1](#sec-39-1)<!--/ref-->で非実指標（$\chi^2 \ne \chi_0$）の場合を初等的な積不等式で片づけ、<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で最後まで残る実非主指標（$\chi^2 = \chi_0$）の場合を<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->のランダウの定理を応用して証明する。最後に<!--ref:primes-in-progressions#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->でディリクレの算術級数定理とディリクレ密度を確立し、自然密度との違いや$s \to 1+$の極限順序を具体的な数値例とともに確かめる。
 
 ---
 
@@ -21,10 +21,10 @@
 ### メルテンスの非負三角多項式 | <!--ref:pnt#lem-25-1|第{n}章 §{n}.1 補題 {n}.1-->[第25章 §25.1 補題 25.1](./ch25-pnt-and-classical-wall.md#lem-25-1)<!--/ref-->
 すべての実数$\theta \in \mathbb{R}$に対して$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$が成り立つこと。
 
-### 複素指数関数の絶対値・群指標・法$q$のディリクレ指標 | <!--ref:complex-powers#prop-5-2|第{n}章 §{n}.3 命題 {n}.2-->[第5章 §5.3 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->・<!--ref:dirichlet-characters#lem-37-1|第{n}章 §{n}.1 補題 {n}.1-->[第37章 §37.1 補題 37.1](./ch37-dirichlet-characters.md#lem-37-1)<!--/ref-->・<!--ref:dirichlet-characters#def-37-2|§{n}.2 定義 {n}.2-->[§37.2 定義 37.2](./ch37-dirichlet-characters.md#def-37-2)<!--/ref-->
+### 複素指数関数の絶対値・群指標・法$q$のディリクレ指標 | <!--ref:complex-powers#prop-5-2|第{n}章 §{n}.3 命題 {n}.2-->[第5章 §5.3 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->・<!--ref:dirichlet-characters#lem-37-1|第{n}章 §{n}.1 補題 {n}.1-->[第37章 §37.1 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref-->・<!--ref:dirichlet-characters#def-37-2|§{n}.2 定義 {n}.2-->[§37.2 定義 37.2](./ch37-dirichlet-characters-and-l-functions.md#def-37-2)<!--/ref-->
 $\lvert e^z\rvert = e^{\operatorname{Re} z}$、有限アーベル群の元$g$に対する$g^{\#G} = 1$、および$\gcd(n, q) = 1$で$\lvert\chi(n)\rvert = 1$、$\gcd(n, q) > 1$で$\chi(n) = 0$となる法$q$の指標の性質。
 
-### ディリクレ$L$関数の正則対数と$\operatorname{Re}(s) > 0$への接続 | <!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 §{n}.1 命題 {n}.1-->[第38章 §38.1 命題 38.1](./ch38-dirichlet-l-continuation.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-38-1|§{n}.2 定理 {n}.1-->[§38.2 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref-->
+### ディリクレ$L$関数の正則対数と$\operatorname{Re}(s) > 0$への接続 | <!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 §{n}.1 命題 {n}.1-->[第38章 §38.1 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-38-1|§{n}.2 定理 {n}.1-->[§38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->
 $\operatorname{Re}(s) > 1$上の正則対数$\log L(s, \chi) = \sum_{p \in \mathcal{P}}\sum_{k=1}^\infty \frac{\chi(p)^k}{k p^{ks}}$（$\exp(\log L(s, \chi)) = L(s, \chi)$）、および$\chi \ne \chi_0$の$\operatorname{Re}(s) > 0$での正則性と$(s - 1)L(s, \chi_0) \to \frac{\varphi(q)}{q}$。
 :::
 
@@ -38,7 +38,7 @@ $\operatorname{Re}(s) > 1$上の正則対数$\log L(s, \chi) = \sum_{p \in \math
 | $\chi_1(n)$ | $0$ | $1$ | $i$ | $-i$ | $-1$ |
 | $\chi_1^2(n)$ | $0$ | $1$ | $-1$ | $-1$ | $1$ |
 
-この表から読み取れる重要な点は、**$\chi_1^2(2) = i^2 = -1 \ne 1 = \chi_0(2)$**であること、すなわち**$\chi_1^2$は主指標$\chi_0$に一致しない**ことである。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (1)により、主指標でない$\chi_1^2$に付随する$L(s, \chi_1^2)$は$s = 1$で極を持たず、正則な有限値$L(1, \chi_1^2) \in \mathbb{C}$をとる。
+この表から読み取れる重要な点は、**$\chi_1^2(2) = i^2 = -1 \ne 1 = \chi_0(2)$**であること、すなわち**$\chi_1^2$は主指標$\chi_0$に一致しない**ことである。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)により、主指標でない$\chi_1^2$に付随する$L(s, \chi_1^2)$は$s = 1$で極を持たず、正則な有限値$L(1, \chi_1^2) \in \mathbb{C}$をとる。
 
 ではなぜこれが$L(1, \chi_1) \ne 0$に直結するのだろうか。<!--ref:pnt#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-pnt-and-classical-wall.md#thm-25-1)<!--/ref-->で$t \ne 0$に対し$\zeta(1 + it) \ne 0$を示したときに使った非負三角多項式$3 + 4\cos\theta + \cos 2\theta \ge 0$を思い出そう。$\zeta(s)$では$s = \sigma + it$（虚部は$t$）に対して虚部が$0, t, 2t$の$3$点$\sigma, \sigma + it, \sigma + 2it$を並べたが、$L(s, \chi)$では実数$s > 1$を保ったまま指標を$\chi_0, \chi, \chi^2$と並べる<!--mn:mn-39-1-->。すると$\chi$が非実指標である限り$\chi^2 \ne \chi_0$が成り立って$L(s, \chi^2)$は$s = 1$で正則となり、実軸$s \to 1+$で$L(s, \chi_0)^3 = O_q\bigl((s - 1)^{-3}\bigr)$である一方、仮定$L(1, \chi) = 0$（重零点でもよい）の下で$\lvert L(s, \chi)\rvert^4 = O_{q, \chi}\bigl((s - 1)^4\bigr)$となるため、積不等式$L(s, \chi_0)^3\lvert L(s, \chi)\rvert^4\lvert L(s, \chi^2)\rvert \ge 1$の左辺が$0$に収束して矛盾が起きる。
 
@@ -69,9 +69,9 @@ $n^{-\sigma - it} = n^{-\sigma}e^{-it\log n}$において虚部を$t \mapsto 2t$
 > 3. **非実指標における非消滅**
 >    $\chi$が法$q$の非実ディリクレ指標であるならば、$L(1, \chi) \ne 0$が成り立つ。
 
-**証明.** **(1)** $\chi^2$と$\overline{\chi}$が周期$q$・完全乗法的性・$\gcd(n, q) > 1$で$0$・$\gcd(n, q) = 1$で非零という法$q$のディリクレ指標の条件（<!--ref:dirichlet-characters#def-37-2|第{n}章 定義 {n}.2-->[第37章 定義 37.2](./ch37-dirichlet-characters.md#def-37-2)<!--/ref-->）を満たすことは、積と複素共役がそれぞれ乗法的であることから定義から順に確かめられる。
+**証明.** **(1)** $\chi^2$と$\overline{\chi}$が周期$q$・完全乗法的性・$\gcd(n, q) > 1$で$0$・$\gcd(n, q) = 1$で非零という法$q$のディリクレ指標の条件（<!--ref:dirichlet-characters#def-37-2|第{n}章 定義 {n}.2-->[第37章 定義 37.2](./ch37-dirichlet-characters-and-l-functions.md#def-37-2)<!--/ref-->）を満たすことは、積と複素共役がそれぞれ乗法的であることから定義から順に確かめられる。
 
-次に、$\gcd(n, q) > 1$を満たす整数$n$では常に$\chi(n) = 0 \in \mathbb{R}$であり、$\overline{\chi(n)} = 0 = \chi(n)$および$\chi^2(n) = 0 = \chi_0(n)$が成り立つ。他方、$\gcd(n, q) = 1$のときは<!--ref:dirichlet-characters#lem-37-1|第{n}章 §{n}.1 補題 {n}.1-->[第37章 §37.1 補題 37.1](./ch37-dirichlet-characters.md#lem-37-1)<!--/ref-->と<!--ref:dirichlet-characters#def-37-2|定義 {n}.2-->[定義 37.2](./ch37-dirichlet-characters.md#def-37-2)<!--/ref-->より$\chi(n)^{\varphi(q)} = 1$（$q = 1$でも$\varphi(1) = 1$で成立）であるから、$\lvert\chi(n)\rvert = 1$であり、$\overline{\chi(n)} = \chi(n)^{-1}$かつ$\chi_0(n) = 1$が成り立つ。
+次に、$\gcd(n, q) > 1$を満たす整数$n$では常に$\chi(n) = 0 \in \mathbb{R}$であり、$\overline{\chi(n)} = 0 = \chi(n)$および$\chi^2(n) = 0 = \chi_0(n)$が成り立つ。他方、$\gcd(n, q) = 1$のときは<!--ref:dirichlet-characters#lem-37-1|第{n}章 §{n}.1 補題 {n}.1-->[第37章 §37.1 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref-->と<!--ref:dirichlet-characters#def-37-2|定義 {n}.2-->[定義 37.2](./ch37-dirichlet-characters-and-l-functions.md#def-37-2)<!--/ref-->より$\chi(n)^{\varphi(q)} = 1$（$q = 1$でも$\varphi(1) = 1$で成立）であるから、$\lvert\chi(n)\rvert = 1$であり、$\overline{\chi(n)} = \chi(n)^{-1}$かつ$\chi_0(n) = 1$が成り立つ。
 
 絶対値$1$の複素数$z \in \mathbb{C}$（$\lvert z\rvert = 1$）に対しては、$\overline{z} = z^{-1}$ゆえ
 
@@ -94,7 +94,7 @@ $$
 \end{aligned}
 $$
 
-が成り立つ。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-continuation.md#prop-38-1)<!--/ref--> (3)の級数表示$\log L(s, \psi) = \sum_{p \in \mathcal{P}}\sum_{k=1}^\infty \frac{\psi(p)^k}{k p^{ks}}$は$s > 1$で絶対収束するので実部と和を交換でき、<!--ref:pnt#lem-25-1|第{n}章 §{n}.1 補題 {n}.1-->[第25章 §25.1 補題 25.1](./ch25-pnt-and-classical-wall.md#lem-25-1)<!--/ref--> (1)（$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$）より
+が成り立つ。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (3)の級数表示$\log L(s, \psi) = \sum_{p \in \mathcal{P}}\sum_{k=1}^\infty \frac{\psi(p)^k}{k p^{ks}}$は$s > 1$で絶対収束するので実部と和を交換でき、<!--ref:pnt#lem-25-1|第{n}章 §{n}.1 補題 {n}.1-->[第25章 §25.1 補題 25.1](./ch25-pnt-and-classical-wall.md#lem-25-1)<!--/ref--> (1)（$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$）より
 
 $$
 \begin{aligned}
@@ -105,7 +105,7 @@ $$
 
 を得る。
 
-実数$s > 1$では$\log L(s, \chi_0) \in \mathbb{R}$かつ$\exp\bigl(\log L(s, \psi)\bigr) = L(s, \psi)$（<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-continuation.md#prop-38-1)<!--/ref--> (3)）が成り立つため、<!--ref:complex-powers#prop-5-2|第{n}章 命題 {n}.2-->[第5章 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref--> (2)の公式$\lvert e^z\rvert = e^{\operatorname{Re} z}$と$e^x$の単調増加性から、両辺の指数関数をとれば
+実数$s > 1$では$\log L(s, \chi_0) \in \mathbb{R}$かつ$\exp\bigl(\log L(s, \psi)\bigr) = L(s, \psi)$（<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (3)）が成り立つため、<!--ref:complex-powers#prop-5-2|第{n}章 命題 {n}.2-->[第5章 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref--> (2)の公式$\lvert e^z\rvert = e^{\operatorname{Re} z}$と$e^x$の単調増加性から、両辺の指数関数をとれば
 
 $$
 \begin{aligned}
@@ -119,7 +119,7 @@ $$
 
 **(3)** $\chi$を法$q$の非実指標とする。$\chi_0$は実数値のみをとるため$\chi \ne \chi_0$であり、さらに(1)の同値性から**$\chi^2 \ne \chi_0$**である。背理法により$L(1, \chi) = 0$と仮定して矛盾を導こう。
 
-<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (1)により、$\chi \ne \chi_0$かつ$\chi^2 \ne \chi_0$であるから、$L(s, \chi)$と$L(s, \chi^2)$の双方が開半平面$\operatorname{Re}(s) > 0$で正則である。とくに$s = 1$で$L(s, \chi)$は微分可能であり、$L(1, \chi) = 0$の仮定のもとで
+<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)により、$\chi \ne \chi_0$かつ$\chi^2 \ne \chi_0$であるから、$L(s, \chi)$と$L(s, \chi^2)$の双方が開半平面$\operatorname{Re}(s) > 0$で正則である。とくに$s = 1$で$L(s, \chi)$は微分可能であり、$L(1, \chi) = 0$の仮定のもとで
 
 $$
 \begin{aligned}
@@ -129,7 +129,7 @@ $$
 \end{aligned}
 $$
 
-および連続性から$\lim_{s \to 1+} L(s, \chi^2) = L(1, \chi^2) \in \mathbb{C}$が有限値として存在する。一方、主指標に対しては<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (2)より$\lim_{s \to 1+}(s - 1)L(s, \chi_0) = \frac{\varphi(q)}{q}$が成り立つ。
+および連続性から$\lim_{s \to 1+} L(s, \chi^2) = L(1, \chi^2) \in \mathbb{C}$が有限値として存在する。一方、主指標に対しては<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (2)より$\lim_{s \to 1+}(s - 1)L(s, \chi_0) = \frac{\varphi(q)}{q}$が成り立つ。
 
 ここで実数$s > 1$に対して(2)の不等式を整理すると、$s - 1 > 0$ゆえ
 
@@ -167,10 +167,10 @@ $\sum_{n=1}^\infty n^{-1} = \infty$、絶対収束ディリクレ級数の畳み
 ### べき級数・一致の定理・$\zeta(s)$の$\Omega_+$接続・除去可能特異点 | <!--ref:cauchy-integral#thm-6-5|第{n}章 §{n}.4 定理 {n}.5-->[第6章 §6.4 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref-->・<!--ref:identity-continuation#thm-7-1|第{n}章 §{n}.1 定理 {n}.1-->[第7章 §7.1 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->・<!--ref:identity-continuation#thm-7-5|§{n}.4 定理 {n}.5-->[§7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->・<!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->
 正則関数のテイラー展開（零点での因数分解$(s - s_0)h(s)$）、除去可能特異点の正則補完、一致の定理、および$(s - 1)\zeta(s)$の$\operatorname{Re}(s) > 0$上の正則性。
 
-### 非負係数ディリクレ級数の収束軸とランダウの定理 | <!--ref:landau-positivity#def-35-1|第{n}章 §{n}.1 定義 {n}.1-->[第35章 §35.1 定義 35.1](./ch35-landau-positivity.md#def-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref-->
+### 非負係数ディリクレ級数の収束軸とランダウの定理 | <!--ref:landau-positivity#def-35-1|第{n}章 §{n}.1 定義 {n}.1-->[第35章 §35.1 定義 35.1](./ch35-landau-positivity-and-oscillation.md#def-35-1)<!--/ref-->・<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->
 非負係数ディリクレ級数の収束軸$\sigma_c$の定義、および$\sigma_c \in \mathbb{R}$が有限のとき和関数は実点$s = \sigma_c$のいかなる近傍へも正則延長できないというランダウの定理。
 
-### ディリクレ$L$関数の正則接続と非実指標の非消滅 | <!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 §{n}.1 命題 {n}.1-->[第38章 §38.1 命題 38.1](./ch38-dirichlet-l-continuation.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-38-1|§{n}.2 定理 {n}.1-->[§38.2 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref-->・<!--ref:primes-in-progressions#thm-39-1|第{n}章 §{n}.1 定理 {n}.1-->[第39章 §39.1 定理 39.1](#thm-39-1)<!--/ref-->
+### ディリクレ$L$関数の正則接続と非実指標の非消滅 | <!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 §{n}.1 命題 {n}.1-->[第38章 §38.1 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-38-1|§{n}.2 定理 {n}.1-->[§38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->・<!--ref:primes-in-progressions#thm-39-1|第{n}章 §{n}.1 定理 {n}.1-->[第39章 §39.1 定理 39.1](#thm-39-1)<!--/ref-->
 $\operatorname{Re}(s) > 1$上の絶対収束級数、$\chi \ne \chi_0$の$\operatorname{Re}(s) > 0$上の正則性、および非実指標に対する$L(1, \chi) \ne 0$。
 :::
 
@@ -241,7 +241,7 @@ $$
 >    F(s) = \zeta(s)L(s, \chi)
 >    $$
 >
->    を満たす。さらに<!--ref:landau-positivity#def-35-1|第{n}章 §{n}.1 定義 {n}.1-->[第35章 §35.1 定義 35.1](./ch35-landau-positivity.md#def-35-1)<!--/ref-->の意味における非負係数ディリクレ級数$F(s)$の収束軸$\sigma_c$は有限の実数であり、
+>    を満たす。さらに<!--ref:landau-positivity#def-35-1|第{n}章 §{n}.1 定義 {n}.1-->[第35章 §35.1 定義 35.1](./ch35-landau-positivity-and-oscillation.md#def-35-1)<!--/ref-->の意味における非負係数ディリクレ級数$F(s)$の収束軸$\sigma_c$は有限の実数であり、
 >
 >    $$
 >    \frac{1}{2} \le \sigma_c \le 1
@@ -277,7 +277,7 @@ $$
 
 任意の実数$\sigma_0 > 1$で$F(\sigma_0)$が絶対収束するため、<!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (1)により$F(s)$は$\operatorname{Re}(s) > 1$全体で絶対収束し正則な関数を定める。他方、$\zeta(s)L(s, \chi)$も$\operatorname{Re}(s) > 1$で正則であり、実区間$(1, \infty)$上で$F(s) = \zeta(s)L(s, \chi)$に一致するから、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）によって$\operatorname{Re}(s) > 1$全体で$F(s) = \zeta(s)L(s, \chi)$が成り立つ。
 
-最後に収束軸$\sigma_c$の範囲を定める。任意の実数$s > 1$で$F(s)$は収束するため、<!--ref:landau-positivity#def-35-1|第{n}章 定義 {n}.1-->[第35章 定義 35.1](./ch35-landau-positivity.md#def-35-1)<!--/ref-->により$\sigma_c \le 1$である。一方、実数$s = \frac{1}{2}$における部分和を下から評価しよう。任意の整数$M \in \mathbb{N}$に対し、$1 \le m \le M$を満たす平方数$n = m^2$はすべて$1 \le n \le M^2$に含まれる。$f(n) \ge 0$と$f(m^2) \ge 1$（(2)）を用いると、
+最後に収束軸$\sigma_c$の範囲を定める。任意の実数$s > 1$で$F(s)$は収束するため、<!--ref:landau-positivity#def-35-1|第{n}章 定義 {n}.1-->[第35章 定義 35.1](./ch35-landau-positivity-and-oscillation.md#def-35-1)<!--/ref-->により$\sigma_c \le 1$である。一方、実数$s = \frac{1}{2}$における部分和を下から評価しよう。任意の整数$M \in \mathbb{N}$に対し、$1 \le m \le M$を満たす平方数$n = m^2$はすべて$1 \le n \le M^2$に含まれる。$f(n) \ge 0$と$f(m^2) \ge 1$（(2)）を用いると、
 
 $$
 \sum_{n=1}^{M^2} \frac{f(n)}{n^{1/2}}
@@ -287,7 +287,7 @@ $$
 
 が成り立つ。<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref--> (1)により調和級数$\sum_{m=1}^M \frac{1}{m}$は$M \to \infty$で$+\infty$へ発散するため、$\sum_{n=1}^\infty f(n)n^{-1/2}$は発散する。したがって収束軸の定義より$\sigma_c \ge \frac{1}{2}$でなければならず、あわせて$\frac{1}{2} \le \sigma_c \le 1$が確定する。$\blacksquare$
 
-ここで準備は整った。<!--ref:landau-positivity#thm-35-1|第{n}章 §{n}.1 定理 {n}.1-->[第35章 §35.1 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref--> (1)（ランダウの定理）によれば、有限の収束軸$\sigma_c \in \mathbb{R}$を持つ非負係数ディリクレ級数の和関数は、実点$s = \sigma_c$を含むいかなる開近傍へも正則に延長できない。この事実と$F(s) = \zeta(s)L(s, \chi)$の解析接続を突き合わせて$L(1, \chi) = 0$を排除しよう。
+ここで準備は整った。<!--ref:landau-positivity#thm-35-1|第{n}章 §{n}.1 定理 {n}.1-->[第35章 §35.1 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)（ランダウの定理）によれば、有限の収束軸$\sigma_c \in \mathbb{R}$を持つ非負係数ディリクレ級数の和関数は、実点$s = \sigma_c$を含むいかなる開近傍へも正則に延長できない。この事実と$F(s) = \zeta(s)L(s, \chi)$の解析接続を突き合わせて$L(1, \chi) = 0$を排除しよう。
 
 <a id="prop-39-1"></a>
 > **命題 39.1（実非主指標および一般の非主指標に対する$L(1, \chi) \ne 0$）**
@@ -304,7 +304,7 @@ $$
 
 **証明.** **(1)** 背理法により$L(1, \chi) = 0$と仮定して矛盾を導く。
 
-まず<!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (3)により、$g_0(s) := (s - 1)\zeta(s)$（$s = 1$では値$1$で補完したもの）は開半平面$\Omega_0 := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\}$全体で正則な関数である。一方、$\chi \ne \chi_0$に対して<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (1)より$L(s, \chi)$は$\Omega_0$全体で正則である。
+まず<!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref--> (3)により、$g_0(s) := (s - 1)\zeta(s)$（$s = 1$では値$1$で補完したもの）は開半平面$\Omega_0 := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\}$全体で正則な関数である。一方、$\chi \ne \chi_0$に対して<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)より$L(s, \chi)$は$\Omega_0$全体で正則である。
 
 いま$L(1, \chi) = 0$と仮定しているので、<!--ref:cauchy-integral#thm-6-5|第{n}章 §{n}.4 定理 {n}.5-->[第6章 §6.4 定理 6.5](./ch06-cauchy-integral-and-analyticity.md#thm-6-5)<!--/ref--> (1)（べき級数展開）を点$s = 1$の周りの開円板$D(1, 1) \subset \Omega_0$に適用すると、定数項が$L(1, \chi) = 0$であるから
 
@@ -343,19 +343,19 @@ G(s)
 \end{aligned}
 $$
 
-ところが<!--ref:primes-in-progressions#lem-39-1|補題 {n}.1-->[補題 39.1](#lem-39-1)<!--/ref--> (3)により、非負係数ディリクレ級数$F(s) = \sum_{n=1}^\infty \frac{f(n)}{n^s}$の収束軸$\sigma_c$は$\frac{1}{2} \le \sigma_c \le 1$を満たす有限の実数である。<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref--> (1)により$F$は連結領域$\Omega_c := \{s \in \mathbb{C} : \operatorname{Re}(s) > \sigma_c\}$上で正則であり、$\sigma_c \ge \frac{1}{2} > 0$ゆえ$\Omega_c \subset \Omega_0$上で$G$も正則である。両者は空でない開集合$\{\operatorname{Re}(s) > 1\} \subset \Omega_c$上で一致するため、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）によって$\operatorname{Re}(s) > \sigma_c$全体で$G(s) = F(s)$が成り立つ。さらに点$s = \sigma_c$を中心とする開円板$D(\sigma_c, \frac{1}{4})$は$\Omega_0$に含まれるため、$G$は$F$を点$s = \sigma_c$の開近傍$D(\sigma_c, \frac{1}{4})$上へ正則に延長していることになる<!--mn:mn-39-4-->。
+ところが<!--ref:primes-in-progressions#lem-39-1|補題 {n}.1-->[補題 39.1](#lem-39-1)<!--/ref--> (3)により、非負係数ディリクレ級数$F(s) = \sum_{n=1}^\infty \frac{f(n)}{n^s}$の収束軸$\sigma_c$は$\frac{1}{2} \le \sigma_c \le 1$を満たす有限の実数である。<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)により$F$は連結領域$\Omega_c := \{s \in \mathbb{C} : \operatorname{Re}(s) > \sigma_c\}$上で正則であり、$\sigma_c \ge \frac{1}{2} > 0$ゆえ$\Omega_c \subset \Omega_0$上で$G$も正則である。両者は空でない開集合$\{\operatorname{Re}(s) > 1\} \subset \Omega_c$上で一致するため、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）によって$\operatorname{Re}(s) > \sigma_c$全体で$G(s) = F(s)$が成り立つ。さらに点$s = \sigma_c$を中心とする開円板$D(\sigma_c, \frac{1}{4})$は$\Omega_0$に含まれるため、$G$は$F$を点$s = \sigma_c$の開近傍$D(\sigma_c, \frac{1}{4})$上へ正則に延長していることになる<!--mn:mn-39-4-->。
 
 ::: margin mn-39-4 | ランダウの定理の適用 | 正則に延長していることになる
 ここでの論点は「$F(s)$の収束軸$\sigma_c$の具体的な値が$\frac{1}{2}$か$1$かを決める」ことではなく、「$\sigma_c$が$\frac{1}{2}$以上$1$以下のどこにあるとしても、$s = \sigma_c$は$\operatorname{Re}(s) > 0$の内点になる」という点です。そのため$G(s)$の$\operatorname{Re}(s) > 0$全体での正則性だけで、実点$s = \sigma_c$における特異点の存在と矛盾します。
 :::
 
-これは、非負係数のディリクレ級数は有限の収束軸上の実点$s = \sigma_c$に必ず特異点を持つという<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref--> (1)（ランダウの定理、[`[Lan1905]`](../references/bibliography.md#bib-lan1905) p. 536）に反する。よって$L(1, \chi) \ne 0$が証明された。
+これは、非負係数のディリクレ級数は有限の収束軸上の実点$s = \sigma_c$に必ず特異点を持つという<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)（ランダウの定理、[`[Lan1905]`](../references/bibliography.md#bib-lan1905) p. 536）に反する。よって$L(1, \chi) \ne 0$が証明された。
 
-さらに、任意の実数$s > 1$では$\chi(n) \in \mathbb{R}$より正則対数級数$\log L(s, \chi) = \sum_{p}\sum_{k=1}^\infty \frac{\chi(p)^k}{k p^{ks}}$が実数値をとるため、$L(s, \chi) = \exp\bigl(\log L(s, \chi)\bigr) > 0$である。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref--> (1)により$L(s, \chi)$は$s = 1$で連続であるため、$L(1, \chi) = \lim_{s \to 1+} L(s, \chi) \ge 0$となり、いま示した$L(1, \chi) \ne 0$と合わせて$L(1, \chi) > 0$が従う。
+さらに、任意の実数$s > 1$では$\chi(n) \in \mathbb{R}$より正則対数級数$\log L(s, \chi) = \sum_{p}\sum_{k=1}^\infty \frac{\chi(p)^k}{k p^{ks}}$が実数値をとるため、$L(s, \chi) = \exp\bigl(\log L(s, \chi)\bigr) > 0$である。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)により$L(s, \chi)$は$s = 1$で連続であるため、$L(1, \chi) = \lim_{s \to 1+} L(s, \chi) \ge 0$となり、いま示した$L(1, \chi) \ne 0$と合わせて$L(1, \chi) > 0$が従う。
 
 **(2)** 法$q$の任意の非主指標$\chi \ne \chi_0$は、非実指標であるか、実非主指標であるかのいずれかである。非実指標の場合は<!--ref:primes-in-progressions#thm-39-1|定理 {n}.1-->[定理 39.1](#thm-39-1)<!--/ref--> (3)により、実非主指標の場合は(1)により、いずれの場合も$L(1, \chi) \ne 0$が成り立つ。$\blacksquare$
 
-なお、[`[Lan1905]`](../references/bibliography.md#bib-lan1905)（p. 536）は非負係数ディリクレ級数の収束軸上の実特異点に関する一般定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref--> (1)）を与える原典であり、本節で行った$L(1, \chi) \ne 0$の証明はその一般定理を$\mathbf{1} * \chi$へ応用した現代的な構成である。
+なお、[`[Lan1905]`](../references/bibliography.md#bib-lan1905)（p. 536）は非負係数ディリクレ級数の収束軸上の実特異点に関する一般定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)）を与える原典であり、本節で行った$L(1, \chi) \ne 0$の証明はその一般定理を$\mathbf{1} * \chi$へ応用した現代的な構成である。
 
 ---
 
@@ -366,10 +366,10 @@ $$
 ### 素数の定義・メルテンス評価・素数定理 | <!--ref:preface#def-0-1|{label} §{n}.1 定義 {n}.1-->[序文 §0.1 定義 0.1](./ch00-preface.md#def-0-1)<!--/ref-->・<!--ref:prime-map#thm-2-3|第{n}章 §{n}.3 定理 {n}.3-->[第2章 §2.3 定理 2.3](./ch02-chebyshev-and-prime-error.md#thm-2-3)<!--/ref-->・<!--ref:pnt#thm-25-2|第{n}章 §{n}.2 定理 {n}.2-->[第25章 §25.2 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->
 素数の集合$\mathcal{P}$、計数関数$\pi(x)$、$\sum_{p \le x} \frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$、および素数定理$\pi(x) \sim \frac{x}{\log x}$。
 
-### ディリクレ$L$関数の収束と主指標の留数 | <!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-continuation.md#thm-38-1)<!--/ref-->
+### ディリクレ$L$関数の収束と主指標の留数 | <!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->
 非主指標に対する$L(1, \chi) = \sum_{n=1}^\infty \frac{\chi(n)}{n}$の収束、および主指標の$\lim_{s \to 1}(s - 1)L(s, \chi_0) = \frac{\varphi(q)}{q}$。
 
-### 素数和の指標平均・局所対数・非消滅 | <!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](./ch38-dirichlet-l-continuation.md#prop-38-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref-->・<!--ref:primes-in-progressions#prop-39-1|§{n}.2 命題 {n}.1-->[§39.2 命題 39.1](#prop-39-1)<!--/ref-->
+### 素数和の指標平均・局所対数・非消滅 | <!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref-->・<!--ref:primes-in-progressions#prop-39-1|§{n}.2 命題 {n}.1-->[§39.2 命題 39.1](#prop-39-1)<!--/ref-->
 $\operatorname{Re}(s) > 1$上の素数和指標分解、$L(1, \chi) \ne 0$（すべての$\chi \ne \chi_0$）のもとでの$s \in (1, 2]$有界性、および主指標$\chi_0$の$\log\frac{1}{s - 1} + O_q(1)$挙動。
 :::
 
@@ -405,7 +405,7 @@ $\operatorname{Re}(s) > 1$上の素数和指標分解、$L(1, \chi) \ne 0$（す
 >
 >    が存在するとき、その値を$\mathcal{A}$の（素数全体に対する）**自然密度**という（自然数全体$\mathbb{N}$に対する自然密度$\lim_{x\to\infty} \frac{\pi_{\mathcal{A}}(x)}{x}$は素数定理$\pi(x) \sim \frac{x}{\log x}$より常に$0$になるため、素数の部分集合の比率比較には$\pi(x)$を分母にとる）。
 
-ここで注意すべき点が$2$つある。第$1$に、分母の$\sum_{p \in \mathcal{P}} p^{-s}$は<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-continuation.md#prop-38-2)<!--/ref--> (1)と<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref--> (2)を$q = 1$に適用することで実数$s \in (1, 2]$上で$\sum_{p \in \mathcal{P}} p^{-s} = \log\frac{1}{s - 1} + O(1)$を満たすため、ディリクレ密度の定義式は極限$\lim_{s \to 1+}\frac{\sum_{p \in \mathcal{A}} p^{-s}}{\log\frac{1}{s - 1}}$に等しい。
+ここで注意すべき点が$2$つある。第$1$に、分母の$\sum_{p \in \mathcal{P}} p^{-s}$は<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref--> (1)と<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref--> (2)を$q = 1$に適用することで実数$s \in (1, 2]$上で$\sum_{p \in \mathcal{P}} p^{-s} = \log\frac{1}{s - 1} + O(1)$を満たすため、ディリクレ密度の定義式は極限$\lim_{s \to 1+}\frac{\sum_{p \in \mathcal{A}} p^{-s}}{\log\frac{1}{s - 1}}$に等しい。
 
 第$2$に、相対自然密度$\delta_{\mathrm{nat}}(\mathcal{A})$が存在すればアーベルの部分和分によってディリクレ密度$\delta_{\mathrm{D}}(\mathcal{A})$も存在して同じ値に一致するが、逆の主張は一般には成り立たない<!--mn:mn-39-5-->（具体的な反例構成と片側含意の証明は<!--ex:primes-in-progressions#exr-39-4|問題 {n}.4-->[問題 39.4](../exercises/ex39.md#exr-39-4)<!--/ex-->で扱う）。さらに、本章の実数$s \to 1+$の解析だけから従うのは**ディリクレ密度**$\delta_{\mathrm{D}}(\mathcal{P}(q, a)) = \frac{1}{\varphi(q)}$までであり、相対自然密度$\lim_{x\to\infty}\frac{\pi(x; q, a)}{\pi(x)} = \frac{1}{\varphi(q)}$（算術級数の素数定理）を証明するには、たとえば直線$\operatorname{Re}(s) = 1$全体で主指標の極を除く無零点性$L(1 + it, \chi) \ne 0$（<!--ex:primes-in-progressions#exr-39-2|問題 {n}.2-->[問題 39.2](../exercises/ex39.md#exr-39-2)<!--/ex-->等）とさらなる解析が別途必要になる。
 
@@ -456,7 +456,7 @@ $\operatorname{Re}(s) > 1$上の素数和指標分解、$L(1, \chi) \ne 0$（す
 
 **証明.** **(1)** $d := \gcd(a, q) > 1$とし、$p \in \mathcal{P}(q, a)$とする。ある整数$k \in \mathbb{Z}$が存在して$p = a + kq$と書けるが、$d \mid a$かつ$d \mid q$であるから$d \mid p$となる。$p$は素数で$d > 1$であるから$p = d$に限られる。このとき$d$が素数であっても、たとえば$q = 6,\ a = 4$では$d = 2$は素数であるのに$2 \not\equiv 4 \pmod 6$ゆえ$\mathcal{P}(6, 4) = \emptyset$となる。したがって$d$が素数かつ$d \equiv a \pmod q$を満たす場合に限って$\mathcal{P}(q, a) = \{d\}$、それ以外のときは$\mathcal{P}(q, a) = \emptyset$となり、いずれの場合も$\#\mathcal{P}(q, a) \le 1$である。
 
-**(2)** $\gcd(a, q) = 1$とし、実数$s \in (1, 2]$を任意にとる。まず<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-continuation.md#prop-38-2)<!--/ref--> (1)の右辺を主指標$\chi_0$と非主指標$\chi \ne \chi_0$に分離する（$q = 1$のときは非主指標の和は空和$0$と解釈する）。$\overline{\chi_0(a)} = 1$であるから、
+**(2)** $\gcd(a, q) = 1$とし、実数$s \in (1, 2]$を任意にとる。まず<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref--> (1)の右辺を主指標$\chi_0$と非主指標$\chi \ne \chi_0$に分離する（$q = 1$のときは非主指標の和は空和$0$と解釈する）。$\overline{\chi_0(a)} = 1$であるから、
 
 $$
 \begin{aligned}
@@ -466,9 +466,9 @@ $$
 \end{aligned}
 $$
 
-となる。主指標項は<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref--> (2)より$\frac{1}{\varphi(q)}\log\frac{1}{s - 1} + O_q(1)$である。各非主指標$\chi \ne \chi_0$については、<!--ref:primes-in-progressions#prop-39-1|命題 {n}.1-->[命題 39.1](#prop-39-1)<!--/ref--> (2)により$L(1, \chi) \ne 0$が成り立つため、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref--> (1)が適用でき、$s \in (1, 2]$上で$\log L(s, \chi) = O_{q, \chi}(1)$となる。さらに$\chi$の個数$\varphi(q) - 1$は$q$のみに依存する有限個であり、また<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-continuation.md#prop-38-2)<!--/ref--> (1)より$\lvert R_{\log}(s; q, a)\rvert \le 1$であるため、これら非主指標と誤差の総和は$O_q(1)$に収まる。よって第$1$式が成り立つ。
+となる。主指標項は<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref--> (2)より$\frac{1}{\varphi(q)}\log\frac{1}{s - 1} + O_q(1)$である。各非主指標$\chi \ne \chi_0$については、<!--ref:primes-in-progressions#prop-39-1|命題 {n}.1-->[命題 39.1](#prop-39-1)<!--/ref--> (2)により$L(1, \chi) \ne 0$が成り立つため、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref--> (1)が適用でき、$s \in (1, 2]$上で$\log L(s, \chi) = O_{q, \chi}(1)$となる。さらに$\chi$の個数$\varphi(q) - 1$は$q$のみに依存する有限個であり、また<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref--> (1)より$\lvert R_{\log}(s; q, a)\rvert \le 1$であるため、これら非主指標と誤差の総和は$O_q(1)$に収まる。よって第$1$式が成り立つ。
 
-第$2$式も全く同様に、<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-continuation.md#prop-38-2)<!--/ref--> (2)で主指標と非主指標を分け、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref--> (2)の$-\frac{L'(s, \chi_0)}{L(s, \chi_0)} = \frac{1}{s - 1} + O_q(1)$、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-continuation.md#lem-38-2)<!--/ref--> (1)の$-\frac{L'(s, \chi)}{L(s, \chi)} = O_{q, \chi}(1)$（$L(1, \chi) \ne 0$による）、および$\lvert R_{\mathrm{dlog}}(s; q, a)\rvert \le 8$を組み合わせれば、$s \in (1, 2]$上で$\frac{1}{\varphi(q)(s - 1)} + O_q(1)$が得られる。
+第$2$式も全く同様に、<!--ref:dirichlet-l-continuation#prop-38-2|命題 {n}.2-->[命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref--> (2)で主指標と非主指標を分け、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref--> (2)の$-\frac{L'(s, \chi_0)}{L(s, \chi_0)} = \frac{1}{s - 1} + O_q(1)$、<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref--> (1)の$-\frac{L'(s, \chi)}{L(s, \chi)} = O_{q, \chi}(1)$（$L(1, \chi) \ne 0$による）、および$\lvert R_{\mathrm{dlog}}(s; q, a)\rvert \le 8$を組み合わせれば、$s \in (1, 2]$上で$\frac{1}{\varphi(q)(s - 1)} + O_q(1)$が得られる。
 
 **(3)** ここでは**(2)の第$1$式（対数形式）**を用いる。もし仮に$\sum_{p \in \mathcal{P}(q, a)} \frac{1}{p} < \infty$であったと仮定しよう。すると任意の実数$s \in (1, 2]$に対して$p^{-s} \le p^{-1}$が成り立つため、
 
@@ -498,7 +498,7 @@ $$
 
 を得る。また$q$を割り切る素数$p \mid q$の個数は有限であるため、$0 \le \sum_{p \mid q} p^{-s} \le \sum_{p \mid q} 1 = O_q(1)$であり、$\sum_{p \nmid q} p^{-s} = \log\frac{1}{s - 1} + O_q(1)$が成り立つ。よって分母を$p \nmid q$に限った比も同じく$\frac{1}{\varphi(q)}$へ収束する。$\blacksquare$
 
-ここで前章の素数レース（<!--ref:dirichlet-characters#fig-37-01|第{n}章 対話型図解 {n}.1-->[第37章 対話型図解 37.1](./ch37-dirichlet-characters.md#fig-37-01)<!--/ref-->）と直結する$q = 4$および$q = 3$の場合を具体的に調べ、さらに$s \to 1+$の挙動を観察する対話型図解へ進もう。
+ここで前章の素数レース（<!--ref:dirichlet-characters#fig-37-01|第{n}章 対話型図解 {n}.1-->[第37章 対話型図解 37.1](./ch37-dirichlet-characters-and-l-functions.md#fig-37-01)<!--/ref-->）と直結する$q = 4$および$q = 3$の場合を具体的に調べ、さらに$s \to 1+$の挙動を観察する対話型図解へ進もう。
 
 法$q = 4$の実非主指標$\chi_4$（$\chi_4(1) = 1,\ \chi_4(3) = -1$、偶数で$0$）と法$q = 3$の実非主指標$\chi_3$（$\chi_3(1) = 1,\ \chi_3(2) = -1$、$3$の倍数で$0$）の$s = 1$における値は、<!--ex:dirichlet-l-continuation#exr-38-1|第{n}章 問題 {n}.1-->[第38章 問題 38.1](../exercises/ex38.md#exr-38-1)<!--/ex--> (1)で導いた積分表示により
 
@@ -551,9 +551,9 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：$L(s, \chi)$の関数等式と数体のゼータ分解
-本章では実数軸上の極限$s \to 1+$に絞って$L(1, \chi) \ne 0$と算術級数定理を証明しましたが、複素平面全域における$L(s, \chi)$の対称性や零点分布へ踏み込むには、次章（<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->）で導入するガウス和$G(\chi)$と$L(s, \chi)$の関数等式、およびディリクレ$L$関数の一般化リーマン予想（GRH）が舞台となります。
+本章では実数軸上の極限$s \to 1+$に絞って$L(1, \chi) \ne 0$と算術級数定理を証明しましたが、複素平面全域における$L(s, \chi)$の対称性や零点分布へ踏み込むには、次章（<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）で導入するガウス和$G(\chi)$と$L(s, \chi)$の関数等式、およびディリクレ$L$関数の一般化リーマン予想（GRH）が舞台となります。
 
-さらに第V部（<!--ch:number-fields..dedekind-hecke-->[第35章](../outline.md#ch-number-fields)〜[第36章](../outline.md#ch-dedekind-hecke)<!--/ch-->）では、<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で出会った畳み込み$\mathbf{1} * \chi$の和$\zeta(s)L(s, \chi)$が、$2$次体$K$の基本判別式$\Delta$（符号と素数$2$での値に注意を要する）に付随する原始二次指標$\chi_\Delta$を用いることで、$K$の整数環におけるイデアルを数えるデデキントゼータ関数$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$として再登場します。とくに$\chi_\Delta(p) = -1$となる不活性素数が$p^{2m}$という偶数乗のみで現れ$f(p^k)$が偶奇で$1, 0$を繰り返す構造は後の章でも現れますが、後半（<!--ch:arithmetic-lower-bound-->[第43章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）の算術的下界にはこの分解だけでは足りず、別の仕掛けを要します。
+さらに第V部（<!--ch:number-fields..dedekind-hecke-->[第42章](../outline.md#ch-number-fields)〜[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->）では、<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で出会った畳み込み$\mathbf{1} * \chi$の和$\zeta(s)L(s, \chi)$が、$2$次体$K$の基本判別式$\Delta$（符号と素数$2$での値に注意を要する）に付随する原始二次指標$\chi_\Delta$を用いることで、$K$の整数環におけるイデアルを数えるデデキントゼータ関数$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$として再登場します。とくに$\chi_\Delta(p) = -1$となる不活性素数が$p^{2m}$という偶数乗のみで現れ$f(p^k)$が偶奇で$1, 0$を繰り返す構造は後の章でも現れますが、後半（<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）の算術的下界にはこの分解だけでは足りず、別の仕掛けを要します。
 :::
 
 ---
@@ -577,10 +577,10 @@ $$
 <a id="col-39-01"></a>
 ::: info 章末余白コラム：ディリクレと類数公式
 - **1837年論文第11節と1838–1839年の二部作・類数公式**
-  <!--ch:dirichlet-characters-->[第32章](./ch32-dirichlet-characters-and-l-functions.md)<!--/ch-->の余白コラムで触れた1837年の算術級数定理論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）において、最大の難関はまさに本編<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で扱った「一般の法における実非主指標で$L(1)$に相当する級数の和が$0$にならないこと」であった。公刊論文の**原著第11節**で**ディリクレ**（Dirichlet）自身が記している通り、彼は発表時の複雑な証明を省略し、代わりにこの級数が$2$次形式の類数と結びつくことを説明したうえで詳細な研究を別論文へ委ねた。
+  <!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->の余白コラムで触れた1837年の算術級数定理論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）において、最大の難関はまさに本編<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->で扱った「一般の法における実非主指標で$L(1)$に相当する級数の和が$0$にならないこと」であった。公刊論文の**原著第11節**で**ディリクレ**（Dirichlet）自身が記している通り、彼は発表時の複雑な証明を省略し、代わりにこの級数が$2$次形式の類数と結びつくことを説明したうえで詳細な研究を別論文へ委ねた。
 
   その続編として1838年から1839年にかけて刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』において、ディリクレは$2$次形式の**類数公式**を確立した（[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2）。この公式によれば、まず**原始**実非主指標$\chi$に対して$L(1, \chi)$は正の整数である類数$h$と、虚$2$次体では円周率$\pi$を、実$2$次体では基本単数の**対数**を含む正の因子の積として表されるため$L(1, \chi) > 0$が従う。<!--ref:primes-in-progressions#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->で見た$L(1, \chi_4) = \frac{\pi}{4}$や$L(1, \chi_3) = \frac{\pi}{3\sqrt{3}}$に現れる$\pi$、および<!--ex:primes-in-progressions#exr-39-3|問題 {n}.3-->[問題 39.3](../exercises/ex39.md#exr-39-3)<!--/ex-->の$L(1, \chi_8) = \frac{\log(1 + \sqrt{2})}{\sqrt{2}}$に現れる対数因子はこれに対応する。さらに**非原始**実非主指標$\chi \bmod q$（導手$f$）では、原始指標の値$L(1, \chi^*)$に余分な素因数のオイラー因子$\prod_{p \mid q,\, p \nmid f}\bigl(1 - \frac{\chi^*(p)}{p}\bigr) > 0$が掛かるため（<!--ex:primes-in-progressions#exr-39-3|問題 {n}.3-->[問題 39.3](../exercises/ex39.md#exr-39-3)<!--/ex--> (1)）、一般の法でも$L(1, \chi) > 0$が成り立つ。
 
 - **1837年原典・続編・後年の別証の区別**
-  歴史的経緯としては、①1837年の算術級数定理論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）、②類数公式によって実非主指標の非消滅を示した1838–1839年の続編二部作（[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2）、③類数公式を経由せず解析的に$L(1, \chi) \ne 0$を示す後年の別証の$3$つが区別される。本章<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->の証明は、そのうち後年の別証にあたり、ランダウが1905年論文[`[Lan1905]`](../references/bibliography.md#bib-lan1905)（p. 536）で与えた非負係数ディリクレ級数の一般定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity.md#thm-35-1)<!--/ref-->）を$\mathbf{1} * \chi$へ応用して構成したものである。
+  歴史的経緯としては、①1837年の算術級数定理論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）、②類数公式によって実非主指標の非消滅を示した1838–1839年の続編二部作（[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2）、③類数公式を経由せず解析的に$L(1, \chi) \ne 0$を示す後年の別証の$3$つが区別される。本章<!--ref:primes-in-progressions#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->の証明は、そのうち後年の別証にあたり、ランダウが1905年論文[`[Lan1905]`](../references/bibliography.md#bib-lan1905)（p. 536）で与えた非負係数ディリクレ級数の一般定理（<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->）を$\mathbf{1} * \chi$へ応用して構成したものである。
 :::

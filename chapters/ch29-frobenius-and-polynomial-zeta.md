@@ -13,7 +13,7 @@
 ### 素数定理の誤差評価と平方根誤差 | <!--ref:pnt#thm-25-2|第{n}章 §{n}.2 定理 {n}.2-->[第25章 §25.2 定理 25.2](./ch25-pnt-and-classical-wall.md#thm-25-2)<!--/ref-->・<!--ref:pnt#thm-25-3|§{n}.3 定理 {n}.3-->[§25.3 定理 25.3](./ch25-pnt-and-classical-wall.md#thm-25-3)<!--/ref-->
 古典的無零点領域から無条件で導かれる誤差評価$\pi(x) = \operatorname{li}(x) + O(x\exp(-c_2\sqrt{\log x}))$、およびリーマン予想と同値な平方根誤差評価。
 
-### $\mathbb{F}_q[T]$の次数規約・割り算・一意分解と次数恒等式 | <!--ref:polynomial-rings#def-26-3|第{n}章 §{n}.3 定義 {n}.3-->[第26章 §26.3 定義 26.3](./ch26-polynomial-rings.md#def-26-3)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-28-1|§{n}.2 定理 {n}.1-->[§28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref-->
+### $\mathbb{F}_q[T]$の次数規約・割り算・一意分解と次数恒等式 | <!--ref:polynomial-rings#def-26-3|第{n}章 §{n}.3 定義 {n}.3-->[第26章 §26.3 定義 26.3](./ch26-ideals-and-polynomial-rings.md#def-26-3)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-28-1|§{n}.2 定理 {n}.1-->[§28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref-->
 零多項式の次数$\deg 0 = -\infty$の規約、割り算の原理と単元群$(\mathbb{F}_q[T])^\times = \mathbb{F}_q^\times$、モニック既約分解の一意性、および$q^n = \sum_{d \mid n} d\,I_q(d)$。
 :::
 
@@ -29,8 +29,8 @@
 >    \mathrm{N}(f) := \#\bigl(\mathbb{F}_q[T]/(f)\bigr) = q^{\deg f}
 >    $$
 >
->    と定める。実際、$d = \deg f \ge 1$では割り算の原理（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (2)）により各剰余類が$\deg R < d$なる余り$R$（係数$q^d$通り）で一意に代表され、$f = 1$（$\deg 1 = 0$）では$(1) = \mathbb{F}_q[T]$より$\mathbb{F}_q[T]/(1)$は零元のみの一元環となって$\mathrm{N}(1) = 1 = q^0$を満たす。また積$fg$に対して$\mathrm{N}(fg) = q^{\deg f + \deg g} = \mathrm{N}(f)\mathrm{N}(g)$である。
-> 3. **多項式フォン・マンゴルト関数**$\Lambda_q\colon \mathcal{M}_q \to \mathbb{Z}_{\ge 0}$を次で定める（<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により$P$と$k$は一意に定まるため良定義である）：
+>    と定める。実際、$d = \deg f \ge 1$では割り算の原理（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)）により各剰余類が$\deg R < d$なる余り$R$（係数$q^d$通り）で一意に代表され、$f = 1$（$\deg 1 = 0$）では$(1) = \mathbb{F}_q[T]$より$\mathbb{F}_q[T]/(1)$は零元のみの一元環となって$\mathrm{N}(1) = 1 = q^0$を満たす。また積$fg$に対して$\mathrm{N}(fg) = q^{\deg f + \deg g} = \mathrm{N}(f)\mathrm{N}(g)$である。
+> 3. **多項式フォン・マンゴルト関数**$\Lambda_q\colon \mathcal{M}_q \to \mathbb{Z}_{\ge 0}$を次で定める（<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により$P$と$k$は一意に定まるため良定義である）：
 >
 >    $$
 >    \Lambda_q(f) := \begin{cases} \deg P & (f = P^k,\ P \in \mathcal{I}_q,\ k \in \mathbb{N}\text{のとき}), \\ 0 & (\text{それ以外のとき}). \end{cases}
@@ -38,13 +38,13 @@
 >
 >    （なお$\log\mathrm{N}(P) = (\deg P)\log q$ゆえ、$\Lambda_q(f)\log q$が整数版$\Lambda(n)$の対応物である。）
 
-ここで**次数$d = 0$のモニック定数多項式$f = 1$を数え落とさない**よう注意しよう<!--mn:mn-29-1-->。零多項式$0$は<!--ref:polynomial-rings#def-26-3|第{n}章 定義 {n}.3-->[第26章 定義 26.3](./ch26-polynomial-rings.md#def-26-3)<!--/ref-->の規約により$\deg 0 = -\infty$であり$\mathcal{M}_q$に含まれない一方、定数多項式$f(T) = 1$は次数$0$のモニック多項式であって$\mathcal{M}_q(0) = \{1\}$（元の個数は$1 = q^0$）となる。一般の次数$d \in \mathbb{Z}_{\ge 0}$のモニック多項式は$T^d + c_{d-1}T^{d-1} + \cdots + c_0$（$c_0, \dots, c_{d-1} \in \mathbb{F}_q$）と一意に書けるため、$d = 0$を含めたすべての$d \in \mathbb{Z}_{\ge 0}$に対して$\#\mathcal{M}_q(d) = q^d$が成り立つ。
+ここで**次数$d = 0$のモニック定数多項式$f = 1$を数え落とさない**よう注意しよう<!--mn:mn-29-1-->。零多項式$0$は<!--ref:polynomial-rings#def-26-3|第{n}章 定義 {n}.3-->[第26章 定義 26.3](./ch26-ideals-and-polynomial-rings.md#def-26-3)<!--/ref-->の規約により$\deg 0 = -\infty$であり$\mathcal{M}_q$に含まれない一方、定数多項式$f(T) = 1$は次数$0$のモニック多項式であって$\mathcal{M}_q(0) = \{1\}$（元の個数は$1 = q^0$）となる。一般の次数$d \in \mathbb{Z}_{\ge 0}$のモニック多項式は$T^d + c_{d-1}T^{d-1} + \cdots + c_0$（$c_0, \dots, c_{d-1} \in \mathbb{F}_q$）と一意に書けるため、$d = 0$を含めたすべての$d \in \mathbb{Z}_{\ge 0}$に対して$\#\mathcal{M}_q(d) = q^d$が成り立つ。
 
 ::: margin mn-29-1 | 落とし穴に注意 | 次数$d = 0$のモニック定数多項式$f = 1$を数え落とさない
 $\mathcal{M}_q(0) = \{1\}$を和に含めると$Z_{\mathbb{F}_q[T]}(u) = 1 + qu + q^2 u^2 + \cdots = \frac{1}{1 - qu}$となり、モニック既約多項式にわたるオイラー積$\prod_{P \in \mathcal{I}_q} (1 - u^{\deg P})^{-1}$の定数項$1$と一致します。$d \ge 1$だけで和をとると$\frac{qu}{1 - qu}$となり、このオイラー積と一致しなくなります。
 :::
 
-ゼータ関数とオイラー積を扱う際には、**形式べき級数環$\mathbb{Z}[[u]]$における代数的等式**と**複素数$u \in \mathbb{C}$を代入する解析的等式**の2つの層を区別しておこう。各次数$d \ge 1$のモニック既約多項式の個数は$I_q(d) \le q^d < \infty$と有限であるため、$\mathbb{Z}[[u]]$において任意の固定した次数$N \in \mathbb{Z}_{\ge 0}$以下の係数に寄与する既約多項式は$\deg P \le N$の有限個に限られる。よって収束を議論する以前の形式展開として、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解から
+ゼータ関数とオイラー積を扱う際には、**形式べき級数環$\mathbb{Z}[[u]]$における代数的等式**と**複素数$u \in \mathbb{C}$を代入する解析的等式**の2つの層を区別しておこう。各次数$d \ge 1$のモニック既約多項式の個数は$I_q(d) \le q^d < \infty$と有限であるため、$\mathbb{Z}[[u]]$において任意の固定した次数$N \in \mathbb{Z}_{\ge 0}$以下の係数に寄与する既約多項式は$\deg P \le N$の有限個に限られる。よって収束を議論する以前の形式展開として、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解から
 
 $$
 \begin{aligned}
@@ -133,7 +133,7 @@ $$
 
 が成り立つ。したがって正則関数の無限積の収束定理（<!--ref:infinite-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-infinite-products-and-sine.md#thm-10-1)<!--/ref--> (1), (2)）を$1 + f_P(u) = 1 - u^{\deg P}$（$\lvert u\rvert < \frac{1}{q}$上では$0$にならない）へ適用すれば、積$\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})$は開円板$\lvert u\rvert < \frac{1}{q}$上で広義一様かつ各点絶対収束する非零正則関数を定める。
 
-さらにその逆数について、有限部分集合$\mathcal{F}_N := \{P \in \mathcal{I}_q : \deg P \le N\}$に対する有限積と級数$Z_{\mathbb{F}_q[T]}(u)$との差を評価しよう。任意の$N \in \mathbb{N}$と$\lvert u\rvert < \frac{1}{q}$に対し、$P \in \mathcal{F}_N$の有限積を絶対収束する等比級数$\sum_{e=0}^\infty u^{e\deg P}$の有限個の積として展開し、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解を用いると、
+さらにその逆数について、有限部分集合$\mathcal{F}_N := \{P \in \mathcal{I}_q : \deg P \le N\}$に対する有限積と級数$Z_{\mathbb{F}_q[T]}(u)$との差を評価しよう。任意の$N \in \mathbb{N}$と$\lvert u\rvert < \frac{1}{q}$に対し、$P \in \mathcal{F}_N$の有限積を絶対収束する等比級数$\sum_{e=0}^\infty u^{e\deg P}$の有限個の積として展開し、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解を用いると、
 
 $$
 \prod_{\deg P \le N} \left(1 - u^{\deg P}\right)^{-1}
@@ -212,7 +212,7 @@ d\,I_q(d)
 \end{aligned}
 $$
 
-となるため、任意の素数冪$q \ge 2$と任意の次数$d \in \mathbb{N}$に対して$I_q(d) \ge 1$が従う（これは<!--ref:finite-fields#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref--> (4)における任意次数既約多項式の存在の数え上げによる別証でもある）。
+となるため、任意の素数冪$q \ge 2$と任意の次数$d \in \mathbb{N}$に対して$I_q(d) \ge 1$が従う（これは<!--ref:finite-fields#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref--> (4)における任意次数既約多項式の存在の数え上げによる別証でもある）。
 
 **(4)** $d = 1$では$I_q(1) - \frac{q^1}{1} = q - q = 0$であり主張は自明に成り立つ。$d \ge 2$とする。$k \mid d$かつ$k \ge 2$ならば真約数$m := d/k$は$1 \le m \le \lfloor d/2\rfloor$を満たす相異なる正整数を走る。よって$k = 1$の項$q^d$を差し引き、三角不等式と$\lvert\mu(k)\rvert \le 1$を適用すると、
 
@@ -254,7 +254,7 @@ $$
 ### 複素対数のべき級数と$\zeta(s)$の無限素点因子・関数等式 | <!--ref:complex-powers#thm-5-3|第{n}章 §{n}.3 定理 {n}.3-->[第5章 §5.3 定理 5.3](./ch05-holomorphic-and-complex-powers.md#thm-5-3)<!--/ref-->・<!--ref:functional-equation#thm-13-2|第{n}章 §{n}.2 定理 {n}.2-->[第13章 §13.2 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref-->・<!--ref:functional-equation#sec-13-3|§{n}.3-->[§13.3](./ch13-functional-equation-and-xi.md#sec-13-3)<!--/ref-->
 べき級数表示$-\operatorname{Log}(1 - w) = \sum_{n=1}^\infty \frac{w^n}{n}$（$\lvert w\rvert < 1$）、および$\zeta(s)$に$s = 0$で単純極を持つ無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$と因子$\frac{1}{2}s(s - 1)$を補って整関数$\xi(s) = \xi(1 - s)$を得る構造。
 
-### 多項式環の一意分解とその分数体・$\mathbb{F}_q[T]$のゼータ関数 | <!--ref:polynomial-rings#prop-26-1|第{n}章 §{n}.2 命題 {n}.1-->[第26章 §26.2 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](#thm-29-1)<!--/ref-->
+### 多項式環の一意分解とその分数体・$\mathbb{F}_q[T]$のゼータ関数 | <!--ref:polynomial-rings#prop-26-1|第{n}章 §{n}.2 命題 {n}.1-->[第26章 §26.2 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](#thm-29-1)<!--/ref-->
 分数体$\mathbb{F}_q(T)$、多項式の次数公式・和の次数不等式、$\mathbb{F}_q[T]$の一意分解、および$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1-s}}$。
 :::
 
@@ -271,7 +271,7 @@ $$
 \end{aligned}
 $$
 
-これらが分数表示$R = f/g$の選び方によらないことを確かめよう。もし$f/g = f_1/g_1$（$f_1, g_1 \in \mathbb{F}_q[T] \setminus \{0\}$）すなわち$f g_1 = f_1 g$ならば、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の加法性$\nu_P(f g_1) = \nu_P(f) + \nu_P(g_1)$と<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (1)の次数公式$\deg(f g_1) = \deg f + \deg g_1$より$\nu_P(f) - \nu_P(g) = \nu_P(f_1) - \nu_P(g_1)$かつ$\deg g - \deg f = \deg g_1 - \deg f_1$が従い、ともに表示によらず一意に定まる。
+これらが分数表示$R = f/g$の選び方によらないことを確かめよう。もし$f/g = f_1/g_1$（$f_1, g_1 \in \mathbb{F}_q[T] \setminus \{0\}$）すなわち$f g_1 = f_1 g$ならば、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の加法性$\nu_P(f g_1) = \nu_P(f) + \nu_P(g_1)$と<!--ref:polynomial-rings#lem-26-2|補題 {n}.2-->[補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (1)の次数公式$\deg(f g_1) = \deg f + \deg g_1$より$\nu_P(f) - \nu_P(g) = \nu_P(f_1) - \nu_P(g_1)$かつ$\deg g - \deg f = \deg g_1 - \deg f_1$が従い、ともに表示によらず一意に定まる。
 
 さらに各素点$v \in \mathcal{I}_q \sqcup \{\infty\}$に対して$\nu_v(R_1 R_2) = \nu_v(R_1) + \nu_v(R_2)$が成り立ち、和$R_1 + R_2 = (f_1 g_2 + f_2 g_1)/(g_1 g_2)$（$R_1 + R_2 \ne 0$のとき）では$P$のべき乗整除性および和の次数不等式$\deg(f_1 g_2 + f_2 g_1) \le \max(\deg(f_1 g_2), \deg(f_2 g_1))$から$\nu_v(R_1 + R_2) \ge \min\bigl(\nu_v(R_1), \nu_v(R_2)\bigr)$が成立する。よって絶対値を$\lvert 0\rvert_v := 0$および非零元$R \in \mathbb{F}_q(T)^\times$に対し
 
@@ -296,7 +296,7 @@ $$
 
 と表される（逆に右辺の任意の元$F(U)/G(U)$も、$F \ne 0$なら$N := \max(\deg F, \deg G)$として分母・分子に$T^N$を掛ければ分母の次数が$N$、分子の次数が$N$以下となって$\nu_\infty \ge 0$を満たす）。
 
-この表示を用いて、$U = 0$を代入する評価写像$\mathrm{ev}_\infty\colon \mathcal{O}_\infty \to \mathbb{F}_q$を$\mathrm{ev}_\infty\bigl(F(U)/G(U)\bigr) := F(0)/G(0)$で定める（$G(0) \ne 0$ゆえ$\mathbb{F}_q$内で定まる）。もし$\frac{F_1(U)}{G_1(U)} = \frac{F_2(U)}{G_2(U)}$（$G_1(0) \ne 0,\ G_2(0) \ne 0$）であれば、分数の等しさを交差積の多項式等式$F_1(U)G_2(U) = F_2(U)G_1(U)$で見れば、$U = 0$を代入して$F_1(0)G_2(0) = F_2(0)G_1(0)$、すなわち$F_1(0)/G_1(0) = F_2(0)/G_2(0)$となるため代入値は表示の選び方によらない。さらに和と積でも分母の定数項$G_1(0)G_2(0) \ne 0$が保たれ、多項式への$U = 0$の代入が和と積を保つことから$\mathcal{O}_\infty$は部分環、$\mathrm{ev}_\infty$は環準同型となる。$\mathrm{ev}_\infty$は定数体$\mathbb{F}_q \subseteq \mathcal{O}_\infty$上で恒等写像ゆえ$\mathbb{F}_q$上へ**全射**であり、その核は$F(0) = 0$すなわち無限遠で消える元の全体$\mathfrak{m}_\infty := \{0\} \cup \{R \in \mathbb{F}_q(T)^\times : \nu_\infty(R) \ge 1\}$に一致する。ゆえに準同型定理（<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-polynomial-rings.md#prop-26-1)<!--/ref--> (1)）より無限遠素点の剰余体は$\mathcal{O}_\infty/\mathfrak{m}_\infty \cong \mathbb{F}_q$（次数$\deg(\infty) = 1$、ノルム$\mathrm{N}(\infty) = q^1 = q$）であり、対応する局所オイラー因子は$(1 - \mathrm{N}(\infty)^{-s})^{-1} = (1 - q^{-s})^{-1} = (1 - u)^{-1}$となる。
+この表示を用いて、$U = 0$を代入する評価写像$\mathrm{ev}_\infty\colon \mathcal{O}_\infty \to \mathbb{F}_q$を$\mathrm{ev}_\infty\bigl(F(U)/G(U)\bigr) := F(0)/G(0)$で定める（$G(0) \ne 0$ゆえ$\mathbb{F}_q$内で定まる）。もし$\frac{F_1(U)}{G_1(U)} = \frac{F_2(U)}{G_2(U)}$（$G_1(0) \ne 0,\ G_2(0) \ne 0$）であれば、分数の等しさを交差積の多項式等式$F_1(U)G_2(U) = F_2(U)G_1(U)$で見れば、$U = 0$を代入して$F_1(0)G_2(0) = F_2(0)G_1(0)$、すなわち$F_1(0)/G_1(0) = F_2(0)/G_2(0)$となるため代入値は表示の選び方によらない。さらに和と積でも分母の定数項$G_1(0)G_2(0) \ne 0$が保たれ、多項式への$U = 0$の代入が和と積を保つことから$\mathcal{O}_\infty$は部分環、$\mathrm{ev}_\infty$は環準同型となる。$\mathrm{ev}_\infty$は定数体$\mathbb{F}_q \subseteq \mathcal{O}_\infty$上で恒等写像ゆえ$\mathbb{F}_q$上へ**全射**であり、その核は$F(0) = 0$すなわち無限遠で消える元の全体$\mathfrak{m}_\infty := \{0\} \cup \{R \in \mathbb{F}_q(T)^\times : \nu_\infty(R) \ge 1\}$に一致する。ゆえに準同型定理（<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)）より無限遠素点の剰余体は$\mathcal{O}_\infty/\mathfrak{m}_\infty \cong \mathbb{F}_q$（次数$\deg(\infty) = 1$、ノルム$\mathrm{N}(\infty) = q^1 = q$）であり、対応する局所オイラー因子は$(1 - \mathrm{N}(\infty)^{-s})^{-1} = (1 - q^{-s})^{-1} = (1 - u)^{-1}$となる。
 
 <a id="prop-29-1"></a>
 > **命題 29.1（無条件：$\mathbb{F}_q(T)$の積公式と無限遠因子付き完備化ゼータ関数の関数等式）**
@@ -426,7 +426,7 @@ $$
 \xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s)
 $$
 
-では、無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$の$s = 0$の単純極と$\zeta(s)$の$s = 1$の単純極を因子$\frac{1}{2}s(s - 1)$で打ち消しているため$\xi(s)$は$\mathbb{C}$上の**整関数**になる。これに対し、関数体側の対称形$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s) = \frac{1}{(q^s - 1)(1 - q^{1 - s})}$は極を消去する因子を持たないため、$\mathbb{C}$上の**有理型関数**であり、直線$\operatorname{Re}(s) = 0, 1$上に周期的な単純極を持つ。次章（<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->）で一般の種数$g$の代数曲線へ進むと、この関数等式は$Z(C, \frac{1}{qu}) = q^{1 - g} u^{2 - 2g} Z(C, u)$という形へ自然に拡張されることになる。
+では、無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$の$s = 0$の単純極と$\zeta(s)$の$s = 1$の単純極を因子$\frac{1}{2}s(s - 1)$で打ち消しているため$\xi(s)$は$\mathbb{C}$上の**整関数**になる。これに対し、関数体側の対称形$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s) = \frac{1}{(q^s - 1)(1 - q^{1 - s})}$は極を消去する因子を持たないため、$\mathbb{C}$上の**有理型関数**であり、直線$\operatorname{Re}(s) = 0, 1$上に周期的な単純極を持つ。次章（<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->）で一般の種数$g$の代数曲線へ進むと、この関数等式は$Z(C, \frac{1}{qu}) = q^{1 - g} u^{2 - 2g} Z(C, u)$という形へ自然に拡張されることになる。
 
 これで数体$\mathbb{Q}$の世界と関数体$\mathbb{F}_q(T)$の世界を対比する見取り図が整った。両世界の対応を1つの一覧表にまとめよう。
 
@@ -457,10 +457,10 @@ $$
    最も決定的なのが第3の差である。標数$p$の関数体やその拡大体の上には、$(x + y)^q = x^q + y^q$を満たす体自己準同型$\mathrm{Frob}_q\colon x \mapsto x^q$が存在する。ところが標数$0$の有理数体$\mathbb{Q}$上の体自己準同型は、$1 \mapsto 1$から整数$n \mapsto n$、さらに分数$a/b \mapsto a/b$が強制されるため**恒等写像ただ1つしか存在しない**。数体$\mathbb{Q}$自体には、$x^p$のように加法を保ったまま元のサイズをべき乗へ押し上げる写像が存在しないのである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：フロベニウスの行方と「整数上の代替装置」
-1. **次章〜<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->（曲線版RHとステパノフ法）**
-   $\mathbb{P}^1$の合同ゼータ$Z(\mathbb{P}^1, u) = \frac{1}{(1 - u)(1 - qu)}$（種数$g = 0$）は分子が定数$1$で零点を持ちませんが、次章（<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->）では対象を奇標数の有限体$\mathbb{F}_q$上で無平方な非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル——一般の種数を含む総称としての二重被覆（$g = 1$は楕円曲線、$g \ge 2$は超楕円曲線）——に限定し、$g \ge 1$で分子に$2g$次の多項式$P(u)$が現れて零点が$\lvert u\rvert = q^{-1/2}$（$\operatorname{Re}(s) = \frac{1}{2}$）に並ぶ意味を定式化します。そして<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->では、この奇標数の二重被覆に対し、フロベニウス$X^q$とハッセ微分を組み合わせたステパノフ法で有理点個数の平方根誤差を初等的に得て、合同ゼータ関数の有理性と関数等式は外部入力としたまま鋭い境界へと進みます。
-2. **第V部（<!--ch:number-fields-->[第35章](../outline.md#ch-number-fields)<!--/ch-->〜<!--ch:main-inequality-->[第44章](../outline.md#ch-main-inequality)<!--/ch-->への類比）**
-   $\mathbb{Q}$自体にはフロベニウスがありませんが、$K$が$2$次体で有理素数$p$が不活性のときには整数環の剰余環$\mathcal{O}_K/p\mathcal{O}_K$が$2$次拡大体$\mathbb{F}_{p^2}$となり、一般のCM拡大でも総実部分体の素イデアルの上にある相対素イデアルに対して剰余体の拡大が現れて、局所的なフロベニウス自己同型が顔を出します（<!--ch:number-fields-->[第35章](../outline.md#ch-number-fields)<!--/ch-->）。第V部で学ぶ2026年の証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）では、この不活性素数による高い可除性とテータリフトの連鎖が、関数体におけるフロベニウスと高い重複度の役割に対応する構造上の類比として働きます。
+1. **次章〜<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->（曲線版RHとステパノフ法）**
+   $\mathbb{P}^1$の合同ゼータ$Z(\mathbb{P}^1, u) = \frac{1}{(1 - u)(1 - qu)}$（種数$g = 0$）は分子が定数$1$で零点を持ちませんが、次章（<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->）では対象を奇標数の有限体$\mathbb{F}_q$上で無平方な非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル——一般の種数を含む総称としての二重被覆（$g = 1$は楕円曲線、$g \ge 2$は超楕円曲線）——に限定し、$g \ge 1$で分子に$2g$次の多項式$P(u)$が現れて零点が$\lvert u\rvert = q^{-1/2}$（$\operatorname{Re}(s) = \frac{1}{2}$）に並ぶ意味を定式化します。そして<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->では、この奇標数の二重被覆に対し、フロベニウス$X^q$とハッセ微分を組み合わせたステパノフ法で有理点個数の平方根誤差を初等的に得て、合同ゼータ関数の有理性と関数等式は外部入力としたまま鋭い境界へと進みます。
+2. **第V部（<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->〜<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->への類比）**
+   $\mathbb{Q}$自体にはフロベニウスがありませんが、$K$が$2$次体で有理素数$p$が不活性のときには整数環の剰余環$\mathcal{O}_K/p\mathcal{O}_K$が$2$次拡大体$\mathbb{F}_{p^2}$となり、一般のCM拡大でも総実部分体の素イデアルの上にある相対素イデアルに対して剰余体の拡大が現れて、局所的なフロベニウス自己同型が顔を出します（<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->）。第V部で学ぶ2026年の証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）では、この不活性素数による高い可除性とテータリフトの連鎖が、関数体におけるフロベニウスと高い重複度の役割に対応する構造上の類比として働きます。
 :::
 
 ---
@@ -489,5 +489,5 @@ $$
 
 続く後半（解析篇、[`[Art1924]`](../references/bibliography.md#bib-art1924)）でアルティンは、この2次関数体の整数環に付随するアフィン・ゼータ関数と2次指標の$L$関数を調べた。そこでアルティンは、変数$u = p^{-s}$を用いるとゼータ関数が有理関数に閉じることと関数等式を導き、無限遠素点を除いたための自明零点（$u = 1$または$-1$の生じる例）を除けば非自明零点がすべて$\operatorname{Re}(s) = \frac{1}{2}$上に乗るという2次関数体での類似を提示して、次数$3$または$4$・素数$p \le 7$の約40例で実際に非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことを数値的に確認している（[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1, pp. 38–41）。
 
-その後、**ヘルムート・ハッセ**（Helmut Hasse）が楕円曲線（種数$g = 1$）に対して証明し、**アンドレ・ヴェイユ**（André Weil）が任意の種数$g$の滑らかな射影幾何学的既約曲線に対して証明を与えた。そして1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）が有限素体上の超楕円曲線で同じ平方根オーダーの評価を初等的に得る道を開き（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）、その補助多項式の手法が<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->で学ぶステパノフ法の出発点となったのである。
+その後、**ヘルムート・ハッセ**（Helmut Hasse）が楕円曲線（種数$g = 1$）に対して証明し、**アンドレ・ヴェイユ**（André Weil）が任意の種数$g$の滑らかな射影幾何学的既約曲線に対して証明を与えた。そして1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）が有限素体上の超楕円曲線で同じ平方根オーダーの評価を初等的に得る道を開き（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）、その補助多項式の手法が<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で学ぶステパノフ法の出発点となったのである。
 :::

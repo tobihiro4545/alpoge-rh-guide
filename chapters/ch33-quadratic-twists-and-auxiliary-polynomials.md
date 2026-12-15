@@ -1,15 +1,15 @@
 # 第<!--chnum:quadratic-twists-auxiliary-->33<!--/chnum-->章 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る
 
-<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->で私たちは、有限体上の曲線$y^2 = f(x)$の有理点個数に対する平方根誤差$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$が、合同ゼータ関数版のリーマン予想と同値であることを確かめた。続いて<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->では、点個数と二次指標和$S_1(f) = \sum_{x \in \mathbb{F}_q} \chi_2(f(x))$を結ぶ表示式、および標数$p$において高階でも常に消えるわけではないハッセ微分作用素$D^{(k)}$を準備した。
+<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で私たちは、有限体上の曲線$y^2 = f(x)$の有理点個数に対する平方根誤差$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$が、合同ゼータ関数版のリーマン予想と同値であることを確かめた。続いて<!--ch:hasse-derivatives-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)<!--/ch-->では、点個数と二次指標和$S_1(f) = \sum_{x \in \mathbb{F}_q} \chi_2(f(x))$を結ぶ表示式、および標数$p$において高階でも常に消えるわけではないハッセ微分作用素$D^{(k)}$を準備した。
 
 本章ではいよいよ、これらの道具を結び合わせて**ステパノフ法**（Stepanov's method）による証明を仕上げる。対象とするのは、奇素数$p$と正の整数$r \in \mathbb{N}$が定める奇素数冪$q = p^r$、および次数$d \ge 1$の無平方多項式$f \in \mathbb{F}_q[X]$による**奇標数の二重被覆**$y^2 = f(x)$である。なお「超楕円曲線」は通常は種数$g \ge 2$（$d \ge 5$）の曲線を指し、$d = 1, 2$は種数$0$、$d = 3, 4$は種数$1$の曲線にあたる。種数$1$の曲線は$\mathbb{F}_q$-有理点を1つ基準点に指定して初めて楕円曲線となるため（$d = 3$では唯一の無限遠有理点を基準点にとれる）、基準点の存在を論じる前に$d = 3, 4$を楕円曲線と一括せず、本章では$d \ge 1$全体を指して「奇標数の二重被覆」と呼ぶ。
 
 本章の証明範囲と外部定理への依存を最初に切り分けておく。
 
-1. **初等的範囲（<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->の引用結果に非依存）**
-   符号ごとの補助多項式の導入と具体例（<!--ref:quadratic-twists-auxiliary#sec-33-3|§{n}.3-->[§33.3](#sec-33-3)<!--/ref-->）、ハッセ微分による方程式の本数評価（<!--ref:quadratic-twists-auxiliary#sec-33-4|§{n}.4-->[§33.4](#sec-33-4)<!--/ref-->）、単根での展開による非零性（<!--ref:stepanov#sec-34-1|§{n}.1-->[§34.1](./ch34-stepanov.md#sec-34-1)<!--/ref-->）、および二次指標和$S(f) := S_1(f)$とアフィン有理点個数$N_1^{\mathrm{aff}}$に対する一様平方根評価$\lvert N_1^{\mathrm{aff}} - q\rvert = \lvert S_1(f)\rvert \le (8d + 6)\sqrt{q}$（<!--ref:stepanov#sec-34-2|§{n}.2-->[§34.2](./ch34-stepanov.md#sec-34-2)<!--/ref-->、ならびに各拡大体$\mathbb{F}_{q^n}$上での一様評価$\lvert N_n^{\mathrm{aff}} - q^n\rvert = \lvert S_n(f)\rvert \le (8d + 6)q^{n/2}$）までは、線形代数・多項式環・ハッセ微分のみで完結する。
-2. **<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->の曲線モデルと有理性・関数等式への依存**
-   無限遠点を補った滑らかな射影モデル$C/\mathbb{F}_q$（<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curve-models-zeta.md#def-30-1)<!--/ref-->、種数$g = \lfloor(d - 1)/2\rfloor$；<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->および[`[Poo06]`](../references/bibliography.md#bib-poo06)）上の射影有理点個数$N_n$を評価し、さらに曲線版リーマン予想と鋭いハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$を導く段階（<!--ref:stepanov#sec-34-3|§{n}.3-->[§34.3](./ch34-stepanov.md#sec-34-3)<!--/ref-->、<!--ref:stepanov#thm-34-2|定理 {n}.2-->[定理 34.2](./ch34-stepanov.md#thm-34-2)<!--/ref--> (2)）は、<!--ch:congruence-zeta-->[第28章](./ch28-congruence-zeta-and-weil-rh.md)<!--/ch-->で引用した滑らかな射影曲線モデルおよび合同ゼータ関数の有理性と関数等式（<!--ref:congruence-zeta#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-congruence-zeta.md#thm-31-1)<!--/ref-->、[`[Han96]`](../references/bibliography.md#bib-han96)）に依存する。標数$2$の曲線や一般の代数曲線は本章の証明範囲に含めない。
+1. **初等的範囲（<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->の引用結果に非依存）**
+   符号ごとの補助多項式の導入と具体例（<!--ref:quadratic-twists-auxiliary#sec-33-3|§{n}.3-->[§33.3](#sec-33-3)<!--/ref-->）、ハッセ微分による方程式の本数評価（<!--ref:quadratic-twists-auxiliary#sec-33-4|§{n}.4-->[§33.4](#sec-33-4)<!--/ref-->）、単根での展開による非零性（<!--ref:stepanov#sec-34-1|§{n}.1-->[§34.1](./ch34-stepanov-method-proof.md#sec-34-1)<!--/ref-->）、および二次指標和$S(f) := S_1(f)$とアフィン有理点個数$N_1^{\mathrm{aff}}$に対する一様平方根評価$\lvert N_1^{\mathrm{aff}} - q\rvert = \lvert S_1(f)\rvert \le (8d + 6)\sqrt{q}$（<!--ref:stepanov#sec-34-2|§{n}.2-->[§34.2](./ch34-stepanov-method-proof.md#sec-34-2)<!--/ref-->、ならびに各拡大体$\mathbb{F}_{q^n}$上での一様評価$\lvert N_n^{\mathrm{aff}} - q^n\rvert = \lvert S_n(f)\rvert \le (8d + 6)q^{n/2}$）までは、線形代数・多項式環・ハッセ微分のみで完結する。
+2. **<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->の曲線モデルと有理性・関数等式への依存**
+   無限遠点を補った滑らかな射影モデル$C/\mathbb{F}_q$（<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->、種数$g = \lfloor(d - 1)/2\rfloor$；<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->および[`[Poo06]`](../references/bibliography.md#bib-poo06)）上の射影有理点個数$N_n$を評価し、さらに曲線版リーマン予想と鋭いハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$を導く段階（<!--ref:stepanov#sec-34-3|§{n}.3-->[§34.3](./ch34-stepanov-method-proof.md#sec-34-3)<!--/ref-->、<!--ref:stepanov#thm-34-2|定理 {n}.2-->[定理 34.2](./ch34-stepanov-method-proof.md#thm-34-2)<!--/ref--> (2)）は、<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で引用した滑らかな射影曲線モデルおよび合同ゼータ関数の有理性と関数等式（<!--ref:congruence-zeta#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-congruence-zeta-and-weil-rh.md#thm-31-1)<!--/ref-->、[`[Han96]`](../references/bibliography.md#bib-han96)）に依存する。標数$2$の曲線や一般の代数曲線は本章の証明範囲に含めない。
 
 歴史上の位置づけも区別しておく。**セルゲイ・ステパノフ**（Sergei Stepanov）の1969年原論文（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）は有限素体$\mathbb{F}_p$上の構成であり、1973年6月に講演され1974年に刊行された**エンリコ・ボンビエリ**（Enrico Bombieri）のブルバキ・セミナー講演録（[`[Bom1973]`](../references/bibliography.md#bib-bom1973), pp. 234–235）は、ステパノフの特殊例とW. シュミットの一般の場合を紹介したうえで、微分を避ける方法を示している。これに対し本章の2ブロック形$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$と明示パラメータは、大学初年次の線形代数とハッセ微分だけで完結するように組んだ本書の初等的再構成である。
 
@@ -19,13 +19,13 @@
 ## §33.1 二次指標とオイラーの規準
 
 ::: prereq
-### 体（零因子がないこと） | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->
+### 体（零因子がないこと） | <!--ref:polynomial-rings#def-26-1|第{n}章 §{n}.1 定義 {n}.1-->[第26章 §26.1 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->
 体では$1 \ne 0$かつすべての非零元が乗法逆元を持ち、したがって零因子が存在しないこと。
 
-### 多項式の根と有限体$\mathbb{F}_q$の存在・一意性・乗法群の巡回性 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->・<!--ref:finite-fields#thm-27-1|§{n}.3 定理 {n}.1-->[§27.3 定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref-->
+### 多項式の根と有限体$\mathbb{F}_q$の存在・一意性・乗法群の巡回性 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->・<!--ref:finite-fields#thm-27-1|§{n}.3 定理 {n}.1-->[§27.3 定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->
 体上の$d$次多項式の根は重複度を込めて高々$d$個であること、位数$q = p^r$の有限体$\mathbb{F}_q$の存在と一意性、および乗法群$\mathbb{F}_q^\times$が位数$q - 1$の巡回群であること。
 
-### 奇標数の二重被覆の滑らかな射影モデルと無限遠点 | <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curve-models-zeta.md#def-30-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->
+### 奇標数の二重被覆の滑らかな射影モデルと無限遠点 | <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->
 奇素数冪$q$、次数$d \ge 1$の無平方多項式$f$による曲線$y^2 = f(x)$の滑らかな射影モデル$C$（$N_n = N_n^{\mathrm{aff}} + N_n^\infty$）、および無限遠点の個数$N_n^\infty$の分類。
 :::
 
@@ -54,7 +54,7 @@ $$
 | $3$ | $4$ | $+1$ | $2$（$y = 2, 3$） | $3$ | $-1$ | $0$ |
 | $4$ | $0$ | $0$ | $1$（$y = 0$） | $0$ | $0$ | $1$（$y = 0$） |
 
-表から、アフィン有理点の個数は$C_0$で$N_1^{\mathrm{aff}}(C_0) = 7 = 5 + 2$、ひねり側$C_0^{(2)}$で$N_1^{\mathrm{aff}}(C_0^{(2)}) = 3 = 5 - 2$と読み取れる。$x = 2, 3$で解が$2$個と$0$個に入れ替わるため、アフィン点数の和は$N_1^{\mathrm{aff}}(C_0) + N_1^{\mathrm{aff}}(C_0^{(2)}) = 10 = 2q$である。さらに$d = 3$は奇数ゆえ<!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->より無限遠点はともに$1$個であり、射影モデルの点個数は$N_1(C_0) = 8$、$N_1(C_0^{(2)}) = 4$、和は$12 = 2(q + 1)$となる。
+表から、アフィン有理点の個数は$C_0$で$N_1^{\mathrm{aff}}(C_0) = 7 = 5 + 2$、ひねり側$C_0^{(2)}$で$N_1^{\mathrm{aff}}(C_0^{(2)}) = 3 = 5 - 2$と読み取れる。$x = 2, 3$で解が$2$個と$0$個に入れ替わるため、アフィン点数の和は$N_1^{\mathrm{aff}}(C_0) + N_1^{\mathrm{aff}}(C_0^{(2)}) = 10 = 2q$である。さらに$d = 3$は奇数ゆえ<!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->より無限遠点はともに$1$個であり、射影モデルの点個数は$N_1(C_0) = 8$、$N_1(C_0^{(2)}) = 4$、和は$12 = 2(q + 1)$となる。
 
 ここで計算上の重要な注意を確認しておく。各$x$上の解の個数を$1 + \chi_2(f(x))$と書いたとき、$\chi_2(f(x)) \in \{-1, 0, 1\}$は**通常の整数$\mathbb{Z}$の元**である。もし誤って有限体$\mathbb{F}_5$の元$f(x)^2 \in \mathbb{F}_5$をそのまま$\mathbb{F}_5$内で足し合わせてしまうと、
 
@@ -76,7 +76,7 @@ $$
 
 ### 二次指標の定義と基本性質
 
-<!--ref:quadratic-twists-auxiliary#sec-33-1|§{n}.1-->[§33.1](#sec-33-1)<!--/ref-->および<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](#sec-33-2)<!--/ref-->では、二次指標と奇標数の二重被覆$y^2 = f(x)$を扱うため、素数冪$q$は**奇数**（すなわち奇素数$p \ge 3$と$r \in \mathbb{N}$に対して$q = p^r$）であると仮定する（<!--ref:hasse-derivatives#sec-32-1|§{n}.1-->[§32.1](./ch32-hasse-derivatives.md#sec-32-1)<!--/ref-->〜<!--ref:hasse-derivatives#sec-32-3|§{n}.3-->[§32.3](./ch32-hasse-derivatives.md#sec-32-3)<!--/ref-->のハッセ微分の一般論では標数$p = 2$や標数$0$を含む任意の体$K$を扱う）。
+<!--ref:quadratic-twists-auxiliary#sec-33-1|§{n}.1-->[§33.1](#sec-33-1)<!--/ref-->および<!--ref:quadratic-twists-auxiliary#sec-33-2|§{n}.2-->[§33.2](#sec-33-2)<!--/ref-->では、二次指標と奇標数の二重被覆$y^2 = f(x)$を扱うため、素数冪$q$は**奇数**（すなわち奇素数$p \ge 3$と$r \in \mathbb{N}$に対して$q = p^r$）であると仮定する（<!--ref:hasse-derivatives#sec-32-1|§{n}.1-->[§32.1](./ch32-character-sums-and-hasse-derivatives.md#sec-32-1)<!--/ref-->〜<!--ref:hasse-derivatives#sec-32-3|§{n}.3-->[§32.3](./ch32-character-sums-and-hasse-derivatives.md#sec-32-3)<!--/ref-->のハッセ微分の一般論では標数$p = 2$や標数$0$を含む任意の体$K$を扱う）。
 
 <a id="def-33-1"></a>
 > **定義 33.1（有限体上の二次指標$\chi_2$と拡大体版$\chi_{2,n}$）**
@@ -139,7 +139,7 @@ $$
 >
 >    が成り立つ。
 
-**証明.** **(1)** <!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->（および<!--ref:finite-fields#thm-27-1|定理 {n}.1-->[定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref-->）より、$0$を除いた乗法群$\mathbb{F}_q^\times$は位数$q - 1$の巡回群であるため、ある生成元$g \in \mathbb{F}_q^\times$が存在して$\mathbb{F}_q^\times = \{g^0, g^1, \dots, g^{q - 2}\}$と書ける。
+**証明.** **(1)** <!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->（および<!--ref:finite-fields#thm-27-1|定理 {n}.1-->[定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->）より、$0$を除いた乗法群$\mathbb{F}_q^\times$は位数$q - 1$の巡回群であるため、ある生成元$g \in \mathbb{F}_q^\times$が存在して$\mathbb{F}_q^\times = \{g^0, g^1, \dots, g^{q - 2}\}$と書ける。
 
 $a = g^k \in \mathbb{F}_q^\times$（$0 \le k \le q - 2$）が平方元であること、すなわちある$y = g^m \in \mathbb{F}_q^\times$で$g^k = g^{2m}$となることは、$k \equiv 2m \pmod{q - 1}$を満たす整数$m$が存在することと同値である。$q - 1 = 2e$は偶数なので、この合同式に解があることと$k$が偶数であることは同値である。$0 \le k \le 2e - 1$のうち偶数と奇数は$e = \frac{q - 1}{2}$個ずつあるため、$\mathbb{F}_q^\times$内の平方元と非平方元はともに$\frac{q - 1}{2}$個ずつ存在する。
 
@@ -180,13 +180,13 @@ $$
 ## §33.2 有理点の数え上げと二次ひねり
 
 ::: prereq
-### 多項式の根の個数上界 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->
+### 多項式の根の個数上界 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->
 体上の次数$d$の非零多項式が持つ根は高々$d$個であること。
 
-### 奇標数の二重被覆の滑らかな射影モデルと無限遠点個数 | <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curve-models-zeta.md#def-30-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->
+### 奇標数の二重被覆の滑らかな射影モデルと無限遠点個数 | <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->
 奇標数における無平方多項式$f$が定める二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$（無限遠チャート重み$m = \lceil d/2\rceil$、$N_n = N_n^{\mathrm{aff}} + N_n^\infty$）、種数$g = \lfloor(d - 1)/2\rfloor$、および$N_n^\infty$の分類。
 
-### 点個数の平方根誤差と曲線版リーマン予想の同値性 | <!--ref:congruence-zeta#thm-31-2|第{n}章 §{n}.2 定理 {n}.2-->[第31章 §31.2 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->
+### 点個数の平方根誤差と曲線版リーマン予想の同値性 | <!--ref:congruence-zeta#thm-31-2|第{n}章 §{n}.2 定理 {n}.2-->[第31章 §31.2 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->
 すべての拡大次数$n \in \mathbb{N}$にわたる評価$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$が曲線版リーマン予想とハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$と同値であること。
 
 ### 二次指標$\chi_2$とオイラーの規準 | <!--ref:quadratic-twists-auxiliary#def-33-1|§{n}.1 定義 {n}.1-->[§33.1 定義 33.1](#def-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->
@@ -195,11 +195,11 @@ $$
 
 ### 有理点個数の二次指標和表示と二次ひねり
 
-<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->と<!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->を結びつけると、奇標数の二重被覆$y^2 = f(x)$のアフィン有理点個数$N_n^{\mathrm{aff}}$と、無限遠点を含めた滑らかな射影モデル$C$の有理点個数$N_n$が、指標和によって表される。
+<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->と<!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->を結びつけると、奇標数の二重被覆$y^2 = f(x)$のアフィン有理点個数$N_n^{\mathrm{aff}}$と、無限遠点を含めた滑らかな射影モデル$C$の有理点個数$N_n$が、指標和によって表される。
 
 <a id="thm-33-1"></a>
 > **定理 33.1（無条件：有理点個数の二次指標和表示と二次ひねり恒等式）**
-> 奇素数冪$q$に対し、位数$q$の有限体$\mathbb{F}_q$上の次数$d \ge 1$の無平方多項式$f(x) = a_d x^d + \cdots + a_0 \in \mathbb{F}_q[x]$（$a_d \in \mathbb{F}_q^\times$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデルを$C$とし、その$\mathbb{F}_{q^n}$有理点個数を$N_n = N_n^{\mathrm{aff}} + N_n^\infty$（<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curve-models-zeta.md#def-30-1)<!--/ref-->）とする。各$n \in \mathbb{N}$に対して指標和
+> 奇素数冪$q$に対し、位数$q$の有限体$\mathbb{F}_q$上の次数$d \ge 1$の無平方多項式$f(x) = a_d x^d + \cdots + a_0 \in \mathbb{F}_q[x]$（$a_d \in \mathbb{F}_q^\times$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデルを$C$とし、その$\mathbb{F}_{q^n}$有理点個数を$N_n = N_n^{\mathrm{aff}} + N_n^\infty$（<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）とする。各$n \in \mathbb{N}$に対して指標和
 >
 > $$
 > S_n(f) := \sum_{x \in \mathbb{F}_{q^n}} \chi_{2,n}\bigl(f(x)\bigr) \in \mathbb{Z}
@@ -216,7 +216,7 @@ $$
 >
 >    が成り立つ。とくに$n = 1$では$N_1^{\mathrm{aff}} = q + S_1(f)$である。
 > 2. **無限遠点を含めた射影有理点の個数$N_n$**
->    <!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->を合わせると、すべての$n \in \mathbb{N}$に対して
+>    <!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->を合わせると、すべての$n \in \mathbb{N}$に対して
 >
 >    $$
 >    N_n =
@@ -261,7 +261,7 @@ $$
 
 を得る。
 
-**(2)** <!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curve-models-zeta.md#prop-30-1)<!--/ref-->により、無限遠点の個数$N_n^\infty$は、$d$が奇数ならば$1$となる。また$d$が偶数ならば、$a_d \in \mathbb{F}_q^\times$が$\mathbb{F}_{q^n}$で平方元になるとき$2$、非平方元のとき$0$である。すなわち$a_d$が$\mathbb{F}_q$の平方元ならすべての$n$で$N_n^\infty = 2$、非平方元なら$N_n^\infty = 1 + (-1)^n$となる。<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (4)より$\chi_{2,n}(a_d) = (\chi_2(a_d))^n$であるため、偶数$d$に対しては$\chi_2(a_d) = 1$でも$-1$でも$N_n^\infty = 1 + (\chi_2(a_d))^n$と一括して書ける。これに(1)を加えれば$N_n = N_n^{\mathrm{aff}} + N_n^\infty$の公式が従い、$(\chi_2(a_d))^n \in \{-1, 1\}$より差の絶対値は高々$1$である。
+**(2)** <!--ref:curve-models-zeta#prop-30-1|第{n}章 命題 {n}.1-->[第30章 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->により、無限遠点の個数$N_n^\infty$は、$d$が奇数ならば$1$となる。また$d$が偶数ならば、$a_d \in \mathbb{F}_q^\times$が$\mathbb{F}_{q^n}$で平方元になるとき$2$、非平方元のとき$0$である。すなわち$a_d$が$\mathbb{F}_q$の平方元ならすべての$n$で$N_n^\infty = 2$、非平方元なら$N_n^\infty = 1 + (-1)^n$となる。<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (4)より$\chi_{2,n}(a_d) = (\chi_2(a_d))^n$であるため、偶数$d$に対しては$\chi_2(a_d) = 1$でも$-1$でも$N_n^\infty = 1 + (\chi_2(a_d))^n$と一括して書ける。これに(1)を加えれば$N_n = N_n^{\mathrm{aff}} + N_n^\infty$の公式が従い、$(\chi_2(a_d))^n \in \{-1, 1\}$より差の絶対値は高々$1$である。
 
 **(3)** $c \in \mathbb{F}_q^\times$かつ$f$が無平方ゆえ、$cf$も最高次係数$c a_d \ne 0$を持つ次数$d$の無平方多項式である。<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (2), (4)より任意の$x \in \mathbb{F}_{q^n}$で
 
@@ -284,7 +284,7 @@ $$
 
 から$N_n(C) + N_n(C^{(c)}) = 2(q^n + 1)$が成り立つ。
 
-$n$が偶数ならば$(-1)^n = 1$および$(\chi_2(c a_d))^n = (\chi_2(a_d))^n$ゆえ$N_n^{\mathrm{aff}}$と$N_n$の双方が一致する。実際、$n$が偶数のときは$\chi_{2,n}(c) = (-1)^n = 1$より$c = \gamma^2$を満たす$\gamma \in \mathbb{F}_{q^n}^\times$が存在する。ここで次章の重複度$m$とは別に、ここだけは<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curve-models-zeta.md#def-30-1)<!--/ref-->の$m = \lceil d/2\rceil$を用いると、アフィンチャート上の写像$(x, y) \mapsto (x, \gamma y)$は変換$w = x^{-1},\ z = y x^{-m}$を通じて無限遠チャート$U_\infty$上の写像$(w, z) \mapsto (w, z_1) := (w, \gamma z)$（$z_1^2 = (\gamma z)^2 = c\widetilde{f}(w)$）にも整合的に延びるため、滑らかな射影モデル$C$と$C^{(c)}$自身が$\mathbb{F}_{q^n}$上で同型になる。$\blacksquare$
+$n$が偶数ならば$(-1)^n = 1$および$(\chi_2(c a_d))^n = (\chi_2(a_d))^n$ゆえ$N_n^{\mathrm{aff}}$と$N_n$の双方が一致する。実際、$n$が偶数のときは$\chi_{2,n}(c) = (-1)^n = 1$より$c = \gamma^2$を満たす$\gamma \in \mathbb{F}_{q^n}^\times$が存在する。ここで次章の重複度$m$とは別に、ここだけは<!--ref:curve-models-zeta#def-30-1|第{n}章 定義 {n}.1-->[第30章 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->の$m = \lceil d/2\rceil$を用いると、アフィンチャート上の写像$(x, y) \mapsto (x, \gamma y)$は変換$w = x^{-1},\ z = y x^{-m}$を通じて無限遠チャート$U_\infty$上の写像$(w, z) \mapsto (w, z_1) := (w, \gamma z)$（$z_1^2 = (\gamma z)^2 = c\widetilde{f}(w)$）にも整合的に延びるため、滑らかな射影モデル$C$と$C^{(c)}$自身が$\mathbb{F}_{q^n}$上で同型になる。$\blacksquare$
 
 ### 偶数次数の検算：無限遠点の寄与
 
@@ -299,7 +299,7 @@ $d$が偶数のときに無限遠点の項$\chi_2(a_d)$を含める必要があ�
 
 ### 次章への橋渡し：指標和を片側の上界へ帰着させる
 
-定理 33.1 と次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）のステパノフ法がどう噛み合うかを確認しよう。基礎体$\mathbb{F}_q$上で$e := \frac{q - 1}{2}$とし、$\mathbb{F}_q$を$f(x)^e$の値によって次の$3$つの互いに素な部分集合へ分割する：
+定理 33.1 と次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）のステパノフ法がどう噛み合うかを確認しよう。基礎体$\mathbb{F}_q$上で$e := \frac{q - 1}{2}$とし、$\mathbb{F}_q$を$f(x)^e$の値によって次の$3$つの互いに素な部分集合へ分割する：
 
 $$
 \begin{aligned}
@@ -330,7 +330,7 @@ $$
 が得られる。非平方元$c \in \mathbb{F}_q^\times \setminus (\mathbb{F}_q^\times)^2$による二次ひねり$cf$を考えると、$\chi_2(cf(x)) = -\chi_2(f(x))$ゆえ$\mathcal{R}_-(f) = \mathcal{R}_+(cf)$、すなわち$R_-(f) = R_+(cf)$である。
 
 ::: tip ここを覚えておこう（後の章への伏線）
-次章（<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->）の主目標は、$\mathcal{R}_+(f) = \{x \in \mathbb{F}_q : f(x)^{(q-1)/2} = 1_{\mathbb{F}_q}\}$の要素数$R_+(f)$（次章では$N_+$と書く）を**上から抑えること**である。任意の次数$d$の無平方多項式$f$に対して上界$R_+(f) \le \frac{q}{2} + C_d\sqrt{q}$が示せれば、それを$f$に当てて$S_1(f) \le d + 2C_d\sqrt{q}$を得ると同時に、二次ひねり$cf$への適用と$R_-(f) = R_+(cf)$から下界$S_1(f) \ge -d - 2C_d\sqrt{q}$も得る。拡大体$\mathbb{F}_{q^n}$ごとにその体の非平方元$c_n \in \mathbb{F}_{q^n}^\times \setminus (\mathbb{F}_{q^n}^\times)^2$を選び直して$f$と$c_n f$に適用すれば（偶数$n$では基礎体の$c$が平方元になるため）、定理 33.1 (2)と<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta.md#thm-31-2)<!--/ref-->を通じて曲線版リーマン予想が導かれる。
+次章（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）の主目標は、$\mathcal{R}_+(f) = \{x \in \mathbb{F}_q : f(x)^{(q-1)/2} = 1_{\mathbb{F}_q}\}$の要素数$R_+(f)$（次章では$N_+$と書く）を**上から抑えること**である。任意の次数$d$の無平方多項式$f$に対して上界$R_+(f) \le \frac{q}{2} + C_d\sqrt{q}$が示せれば、それを$f$に当てて$S_1(f) \le d + 2C_d\sqrt{q}$を得ると同時に、二次ひねり$cf$への適用と$R_-(f) = R_+(cf)$から下界$S_1(f) \ge -d - 2C_d\sqrt{q}$も得る。拡大体$\mathbb{F}_{q^n}$ごとにその体の非平方元$c_n \in \mathbb{F}_{q^n}^\times \setminus (\mathbb{F}_{q^n}^\times)^2$を選び直して$f$と$c_n f$に適用すれば（偶数$n$では基礎体の$c$が平方元になるため）、定理 33.1 (2)と<!--ref:congruence-zeta#thm-31-2|第{n}章 定理 {n}.2-->[第31章 定理 31.2](./ch31-congruence-zeta-and-weil-rh.md#thm-31-2)<!--/ref-->を通じて曲線版リーマン予想が導かれる。
 :::
 
 ---
@@ -339,13 +339,13 @@ $$
 ## §33.3 符号ごとに補助多項式を作る
 
 ::: prereq
-### 体における乗法逆元と有限体上の元の固定性 | <!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:finite-fields#prop-27-1|命題 {n}.1-->[命題 27.1](./ch27-finite-fields.md#prop-27-1)<!--/ref-->・<!--ref:finite-fields#thm-27-1|定理 {n}.1-->[定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref-->
+### 体における乗法逆元と有限体上の元の固定性 | <!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:finite-fields#prop-27-1|命題 {n}.1-->[命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref-->・<!--ref:finite-fields#thm-27-1|定理 {n}.1-->[定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->
 体ではすべての非零元が乗法逆元を持つこと、位数$q = p^r$の有限体$\mathbb{F}_q$が存在し同型を除き一意であること、およびすべての$x \in \mathbb{F}_q$が$x^q = x$を満たすこと。
 
 ### 整数値二次指標・オイラーの規準と点個数表示 | <!--ref:quadratic-twists-auxiliary#def-33-1|第{n}章 定義 {n}.1-->[第33章 定義 33.1](#def-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#thm-33-1|定理 {n}.1-->[定理 33.1](#thm-33-1)<!--/ref-->
 奇素数冪$q$と$e := (q - 1)/2$に対し、$a^e = \chi_2(a) \cdot 1_{\mathbb{F}_q}$（$a \in \mathbb{F}_q$）が成り立つこと、基礎体の元の分類個数$R_0, R_+, R_-$、および指標和表示$N_1^{\mathrm{aff}} = q + S_1(f)$。
 
-### ハッセ微分・重複度判定と根の個数不等式 | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](./ch32-hasse-derivatives.md#thm-32-2)<!--/ref-->
+### ハッセ微分・重複度判定と根の個数不等式 | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-character-sums-and-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref-->
 ハッセ微分作用素$D^{(k)}$、$0 \le k < q$に対する$D^{(k)}(A B^q) = (D^{(k)}A)B^q$、点$x$での重複度$m$以上（$(X - x)^m \mid P(X)$、零多項式も割り切れるとみなす）と$(D^{(k)}P)(x) = 0$（$0 \le k < m$）の同値性、および非零多項式の重複度込み根の個数不等式。
 :::
 
@@ -370,15 +370,15 @@ $$
 
 すなわち各符号$\sigma \in \{+1, -1\}$について$\sigma S_1(f) = 2N_\sigma - q + Z$が成り立つ。したがって符号$\sigma \in \{+1, -1\}$を1つ固定するごとに$N_\sigma \le \frac{q}{2} + O_d(\sqrt{q})$を示せれば、両符号合わせて$\lvert S_1(f)\rvert = O_d(\sqrt{q})$が得られる。
 
-そのために私たちが目指すのは、**$\mathcal{X}_\sigma$のすべての元$x$を同時に重複度$m$以上（$m \approx \sqrt{q}$）の根に持つ非零多項式$P(X) \in \mathbb{F}_q[X]$であって、しかも次数$\deg P$がおよそ$\frac{1}{2}qm$程度で抑えられるもの**を符号$\sigma$ごとに作ることである。もしそんな非零多項式$P(X)$が作れれば、根の個数不等式（<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-hasse-derivatives.md#thm-32-2)<!--/ref--> (3)）から$m N_\sigma \le \deg P$、すなわち$N_\sigma \le \frac{\deg P}{m} \approx \frac{q}{2}$が導かれる。
+そのために私たちが目指すのは、**$\mathcal{X}_\sigma$のすべての元$x$を同時に重複度$m$以上（$m \approx \sqrt{q}$）の根に持つ非零多項式$P(X) \in \mathbb{F}_q[X]$であって、しかも次数$\deg P$がおよそ$\frac{1}{2}qm$程度で抑えられるもの**を符号$\sigma$ごとに作ることである。もしそんな非零多項式$P(X)$が作れれば、根の個数不等式（<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref--> (3)）から$m N_\sigma \le \deg P$、すなわち$N_\sigma \le \frac{\deg P}{m} \approx \frac{q}{2}$が導かれる。
 
 では、どうして普通に次数$\lfloor qm/2\rfloor$以下の1変数多項式$P(X)$をとるだけでは足りないのだろうか。次数$\lfloor qm/2\rfloor$以下の多項式の未知係数は$\lfloor qm/2\rfloor + 1$個である。ここに$\mathcal{X}_\sigma$の各点$x$での消失条件$(D^{(k)}P)(x) = 0$（$0 \le k < m$）を直接並べると、方程式の本数は$m N_\sigma$本となり、未知の個数$N_\sigma$自身に依存してしまう。これでは$N_\sigma$が$\frac{q}{2}$より大きい状況（まさに抑えたい状況）で未知数より方程式が多くなり得るため、未知数と方程式の本数の比較だけでは非自明解の存在を保証できない。
 
-ここで「未知数の個数$U$が方程式の本数$E$より真に大きい（$U > E$）」だけで非自明解の存在が言える理由を確認しておこう。体$\mathbb{F}_q$ではすべての非零元が乗法逆元を持つため（<!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->）、実数体上と同じ3種類の**行基本変形**（式の入れ替え、非零スカラー倍、ある式のスカラー倍を別の式へ加える操作）がそのまま実行できる。
+ここで「未知数の個数$U$が方程式の本数$E$より真に大きい（$U > E$）」だけで非自明解の存在が言える理由を確認しておこう。体$\mathbb{F}_q$ではすべての非零元が乗法逆元を持つため（<!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->）、実数体上と同じ3種類の**行基本変形**（式の入れ替え、非零スカラー倍、ある式のスカラー倍を別の式へ加える操作）がそのまま実行できる。
 
 未知数$U$個・方程式$E$本の同次連立1次方程式$M\mathbf{v} = \mathbf{0}$（$M$は$\mathbb{F}_q$成分の$E \times U$行列）を行基本変形で階段形にすると、主成分（ピボット）の個数すなわち階数$r_M$は$r_M \le E$を満たす。ゆえに$U > E$なら主成分を持たない**自由変数**が$U - r_M \ge U - E \ge 1$個残る。自由変数の1つに$1 \in \mathbb{F}_q$、残りに$0$を代入し、下のピボット行から上へ後退代入すれば主変数の値が一意に定まるため、$M$の成分を具体的に求めずとも$U > E$だけで非自明解$\mathbf{v} \ne \mathbf{0}$が保証される。
 
-この線形代数の強みを活かすには、方程式の本数$E$が未知の$N_\sigma$に依存しない形へ書き換える必要がある。そこで登場するのが、基礎体$\mathbb{F}_q$のすべての元$x$で成り立つ恒等式$x^q = x$（<!--ref:finite-fields#prop-27-1|第{n}章 命題 {n}.1-->[第27章 命題 27.1](./ch27-finite-fields.md#prop-27-1)<!--/ref--> (3)）と、$x \in \mathcal{X}_\sigma$でオイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](#lem-33-1)<!--/ref--> (1)）から成り立つ$f(x)^e = \sigma$（$e := \frac{q - 1}{2}$）である。多項式$P(X)$をあらかじめ2変数多項式$A(X, Y),\ B_0(X, Y) \in \mathbb{F}_q[X, Y]$を用いて
+この線形代数の強みを活かすには、方程式の本数$E$が未知の$N_\sigma$に依存しない形へ書き換える必要がある。そこで登場するのが、基礎体$\mathbb{F}_q$のすべての元$x$で成り立つ恒等式$x^q = x$（<!--ref:finite-fields#prop-27-1|第{n}章 命題 {n}.1-->[第27章 命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref--> (3)）と、$x \in \mathcal{X}_\sigma$でオイラーの規準（<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](#lem-33-1)<!--/ref--> (1)）から成り立つ$f(x)^e = \sigma$（$e := \frac{q - 1}{2}$）である。多項式$P(X)$をあらかじめ2変数多項式$A(X, Y),\ B_0(X, Y) \in \mathbb{F}_q[X, Y]$を用いて
 
 $$
 P(X) := A(X, X^q) + f(X)^e B_0(X, X^q)
@@ -408,7 +408,7 @@ R_{0,+}(X)
 \end{aligned}
 $$
 
-次に$k = 1 < 5$の条件$(D^{(1)}P)(x) = 0$を調べる。<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (4)より$D^{(1)}((X^5)^j) = 0$であり、さらに$D^{(1)}(X^2) = 2X$なので、両辺に$X$を掛けて$X D^{(1)}P(X)$を作ると
+次に$k = 1 < 5$の条件$(D^{(1)}P)(x) = 0$を調べる。<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (4)より$D^{(1)}((X^5)^j) = 0$であり、さらに$D^{(1)}(X^2) = 2X$なので、両辺に$X$を掛けて$X D^{(1)}P(X)$を作ると
 
 $$
 \begin{aligned}
@@ -461,13 +461,13 @@ $$
 ## §33.4 ハッセ微分と方程式の本数
 
 ::: prereq
-### 体における除算と有限体上の元の固定性 | <!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:finite-fields#prop-27-1|命題 {n}.1-->[命題 27.1](./ch27-finite-fields.md#prop-27-1)<!--/ref-->
+### 体における除算と有限体上の元の固定性 | <!--ref:polynomial-rings#def-26-1|第{n}章 定義 {n}.1-->[第26章 定義 26.1](./ch26-ideals-and-polynomial-rings.md#def-26-1)<!--/ref-->・<!--ref:finite-fields#prop-27-1|命題 {n}.1-->[命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref-->
 体$\mathbb{F}_q$における非零元での除算、および任意の$x \in \mathbb{F}_q$に対する$x^q = x$。
 
 ### 二次指標とオイラーの規準 | <!--ref:quadratic-twists-auxiliary#def-33-1|第{n}章 定義 {n}.1-->[第33章 定義 33.1](#def-33-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->
 $e := (q - 1)/2$と$f(x)^e = \chi_2(f(x)) \cdot 1_{\mathbb{F}_q}$（$x \in \mathbb{F}_q$）。
 
-### ハッセ微分・重複度判定と多項式列$U_k$ | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](./ch32-hasse-derivatives.md#thm-32-2)<!--/ref-->・<!--ref:hasse-derivatives#lem-32-2|補題 {n}.2-->[補題 32.2](./ch32-hasse-derivatives.md#lem-32-2)<!--/ref-->
+### ハッセ微分・重複度判定と多項式列$U_k$ | <!--ref:hasse-derivatives#def-32-1|第{n}章 定義 {n}.1-->[第32章 定義 32.1](./ch32-character-sums-and-hasse-derivatives.md#def-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-1|定理 {n}.1-->[定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-32-2|定理 {n}.2-->[定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref-->・<!--ref:hasse-derivatives#lem-32-2|補題 {n}.2-->[補題 32.2](./ch32-character-sums-and-hasse-derivatives.md#lem-32-2)<!--/ref-->
 線形性・次数評価・積の法則、$0 \le k < q$に対する$D^{(k)}(A B^q) = (D^{(k)}A)B^q$、$(X - x)^m \mid P(X)$と$(D^{(k)}P)(x) = 0$（$0 \le k < m$）の同値性、および$f^k D^{(k)}(f^e) = f^e U_k$（$U_k = 0$または$\deg U_k \le k(d - 1)$）。
 
 ### 符号集合への分割と自由変数の個数 | <!--ref:quadratic-twists-auxiliary#sec-33-3|§{n}.3-->[§33.3](#sec-33-3)<!--/ref-->
@@ -477,7 +477,7 @@ $\mathcal{X}_\sigma$の定義、および同次連立1次方程式における$U
 一般の$q,\ f,\ m$へ進む前に記号を整理する。本節以降では、2変数多項式$A(X, Y)$と$B_0(X, Y)$に含まれる未知係数の総数を添字なしの大文字$U := 2ab$で表す<!--mn:mn-33-3-->。
 
 ::: margin mn-33-3 | 記号の区別 | 未知係数の総数を添字なしの大文字$U := 2ab$で表す
-前章の<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-hasse-derivatives.md#lem-32-2)<!--/ref-->で定義された多項式列$U_k(X) \in \mathbb{F}_q[X]$（次数$k(d - 1)$以下で零多項式の可能性もある）と、本章の未知数個数$U = 2ab \in \mathbb{N}$は別の対象です。混同を防ぐため、前者は必ず$U_k$や$U_r$のように添字付きで記します。
+前章の<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-character-sums-and-hasse-derivatives.md#lem-32-2)<!--/ref-->で定義された多項式列$U_k(X) \in \mathbb{F}_q[X]$（次数$k(d - 1)$以下で零多項式の可能性もある）と、本章の未知数個数$U = 2ab \in \mathbb{N}$は別の対象です。混同を防ぐため、前者は必ず$U_k$や$U_r$のように添字付きで記します。
 :::
 
 それでは一般の次数$d \ge 1$の多項式$f$に対して、$f(X)^k D^{(k)}P(X)$を縮約多項式$R_{k,\sigma}(X)$へ落とす補題を証明しよう。
@@ -502,7 +502,7 @@ $\mathcal{X}_\sigma$の定義、および同次連立1次方程式における$U
 > を定める。このとき各整数$0 \le k < m$に対して次が成り立つ：
 >
 > 1. **微分展開の恒等式**
->    <!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-hasse-derivatives.md#lem-32-2)<!--/ref-->の多項式列$U_r \in \mathbb{F}_q[X]$（$f^r D^{(r)}(f^e) = f^e U_r$）を用いて、
+>    <!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-character-sums-and-hasse-derivatives.md#lem-32-2)<!--/ref-->の多項式列$U_r \in \mathbb{F}_q[X]$（$f^r D^{(r)}(f^e) = f^e U_r$）を用いて、
 >
 >    $$
 >    \begin{aligned}
@@ -538,7 +538,7 @@ $\mathcal{X}_\sigma$の定義、および同次連立1次方程式における$U
 >
 >    が成り立つ。
 
-**証明.** **(1)** $0 \le k < m \le q$より$0 \le k < q$である。ハッセ微分の線形性（<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)）より、
+**証明.** **(1)** $0 \le k < m \le q$より$0 \le k < q$である。ハッセ微分の線形性（<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)）より、
 
 $$
 \begin{aligned}
@@ -548,7 +548,7 @@ D^{(k)}P(X)
 \end{aligned}
 $$
 
-と分解できる。ここで$(X^j)^q = X^{qj}$と書けば<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (4)が適用でき、
+と分解できる。ここで$(X^j)^q = X^{qj}$と書けば<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (4)が適用でき、
 
 $$
 \begin{aligned}
@@ -557,14 +557,14 @@ D^{(k)}\bigl(f(X)^e B_{0,j}(X)(X^j)^q\bigr) &= \bigl(D^{(k)}(f(X)^e B_{0,j}(X))\
 \end{aligned}
 $$
 
-が成り立つ。さらに第2和の各項へハッセ微分の積の法則（<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (2)）を適用すると、
+が成り立つ。さらに第2和の各項へハッセ微分の積の法則（<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (2)）を適用すると、
 
 $$
 D^{(k)}\bigl(f(X)^e B_{0,j}(X)\bigr)
 = \sum_{r=0}^{k} \bigl(D^{(r)}(f(X)^e)\bigr)\bigl(D^{(k - r)}B_{0,j}(X)\bigr)
 $$
 
-となる。両辺に$f(X)^k$を掛け、各項の$f(X)^k$を$f(X)^{k - r} f(X)^r$と分けて<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-hasse-derivatives.md#lem-32-2)<!--/ref--> (1)の$f(X)^r D^{(r)}(f(X)^e) = f(X)^e U_r(X)$を代入すれば、
+となる。両辺に$f(X)^k$を掛け、各項の$f(X)^k$を$f(X)^{k - r} f(X)^r$と分けて<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-character-sums-and-hasse-derivatives.md#lem-32-2)<!--/ref--> (1)の$f(X)^r D^{(r)}(f(X)^e) = f(X)^e U_r(X)$を代入すれば、
 
 $$
 \begin{aligned}
@@ -576,15 +576,15 @@ $$
 
 を得る。これを$j = 0, \dots, b - 1$について足し合わせれば(1)が示される。
 
-**(2)** 任意の$x \in \mathcal{X}_\sigma \subset \mathbb{F}_q$をとると、<!--ref:finite-fields#prop-27-1|第{n}章 命題 {n}.1-->[第27章 命題 27.1](./ch27-finite-fields.md#prop-27-1)<!--/ref--> (3)より$x^q = x$、よって$(x^q)^j = x^j$であり、さらに<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](#lem-33-1)<!--/ref--> (1)より$f(x)^e = \chi_2(f(x))\cdot 1_{\mathbb{F}_q} = \sigma$が成り立つ。したがって(1)の恒等式に$X = x$を代入すれば、右辺はそのまま$R_{k,\sigma}(x)$に一致する。
+**(2)** 任意の$x \in \mathcal{X}_\sigma \subset \mathbb{F}_q$をとると、<!--ref:finite-fields#prop-27-1|第{n}章 命題 {n}.1-->[第27章 命題 27.1](./ch27-polynomial-rings-and-finite-fields.md#prop-27-1)<!--/ref--> (3)より$x^q = x$、よって$(x^q)^j = x^j$であり、さらに<!--ref:quadratic-twists-auxiliary#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](#lem-33-1)<!--/ref--> (1)より$f(x)^e = \chi_2(f(x))\cdot 1_{\mathbb{F}_q} = \sigma$が成り立つ。したがって(1)の恒等式に$X = x$を代入すれば、右辺はそのまま$R_{k,\sigma}(x)$に一致する。
 
-次に$R_{k,\sigma}(X)$の次数を上界評価する。<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)より、各$j$に対し$D^{(k)}A_j \ne 0$のときは$\deg(D^{(k)}A_j) \le \deg A_j - k \le a - 1 - k$である（$k > \deg A_j$または$A_j = 0$なら$D^{(k)}A_j = 0$）。また$\deg(f^k) = kd$、$\deg(X^j) = j \le b - 1$ゆえ、第1和の各非零項の次数は
+次に$R_{k,\sigma}(X)$の次数を上界評価する。<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)より、各$j$に対し$D^{(k)}A_j \ne 0$のときは$\deg(D^{(k)}A_j) \le \deg A_j - k \le a - 1 - k$である（$k > \deg A_j$または$A_j = 0$なら$D^{(k)}A_j = 0$）。また$\deg(f^k) = kd$、$\deg(X^j) = j \le b - 1$ゆえ、第1和の各非零項の次数は
 
 $$
 kd + (a - 1 - k) + (b - 1) = a + b - 2 + k(d - 1)
 $$
 
-以下である。同様に第2和において$0 \le r \le k$かつ$0 \le j \le b - 1$を固定すると、$U_r = 0$または$D^{(k-r)}B_{0,j} = 0$のときはその項は$0$であり、両方とも非零のときは<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-hasse-derivatives.md#lem-32-2)<!--/ref--> (2)から$\deg U_r \le r(d - 1)$、<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)から$\deg(D^{(k-r)}B_{0,j}) \le a - 1 - (k - r)$であるから、積の次数は
+以下である。同様に第2和において$0 \le r \le k$かつ$0 \le j \le b - 1$を固定すると、$U_r = 0$または$D^{(k-r)}B_{0,j} = 0$のときはその項は$0$であり、両方とも非零のときは<!--ref:hasse-derivatives#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-character-sums-and-hasse-derivatives.md#lem-32-2)<!--/ref--> (2)から$\deg U_r \le r(d - 1)$、<!--ref:hasse-derivatives#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-character-sums-and-hasse-derivatives.md#thm-32-1)<!--/ref--> (1)から$\deg(D^{(k-r)}B_{0,j}) \le a - 1 - (k - r)$であるから、積の次数は
 
 $$
 \begin{aligned}
@@ -652,7 +652,7 @@ $$
 方程式の本数$E$が未知数$U$より真に小さいこと（$U > E$）は、非自明解$(A, B_0) \ne (0, 0)$が存在するための十分条件です。逆に$U \le E$となるパラメータであっても、係数行列$M$の階数$r_M$が$U$より小さくなれば非自明解は存在し得ます。ただし未知数と方程式の個数比較だけでは解の存在を保証できないため、本定理では$U > E$を課しています。
 :::
 
-この解から定まる$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$に対し、任意の$x \in \mathcal{X}_\sigma$と$0 \le k < m$をとると、<!--ref:quadratic-twists-auxiliary#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)より$f(x)^k (D^{(k)}P)(x) = R_{k,\sigma}(x) = 0$となる。ここで$x \in \mathcal{X}_\sigma$では$\chi_2(f(x)) = \sigma \in \{+1, -1\}$より$f(x) \ne 0$であるため、体$\mathbb{F}_q$において$f(x)^k \ne 0$で両辺を割ることができ、$(D^{(k)}P)(x) = 0$（$0 \le k < m$）を得る。重複度の判定定理（<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-hasse-derivatives.md#thm-32-2)<!--/ref-->の(1)）は$P = 0$の場合（$0 = 0$および$(X - x)^m \mid 0$が自明に成立）も含めて任意の多項式に適用できるため、すべての$x \in \mathcal{X}_\sigma$で$(X - x)^m \mid P(X)$が従う。
+この解から定まる$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$に対し、任意の$x \in \mathcal{X}_\sigma$と$0 \le k < m$をとると、<!--ref:quadratic-twists-auxiliary#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)より$f(x)^k (D^{(k)}P)(x) = R_{k,\sigma}(x) = 0$となる。ここで$x \in \mathcal{X}_\sigma$では$\chi_2(f(x)) = \sigma \in \{+1, -1\}$より$f(x) \ne 0$であるため、体$\mathbb{F}_q$において$f(x)^k \ne 0$で両辺を割ることができ、$(D^{(k)}P)(x) = 0$（$0 \le k < m$）を得る。重複度の判定定理（<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref-->の(1)）は$P = 0$の場合（$0 = 0$および$(X - x)^m \mid 0$が自明に成立）も含めて任意の多項式に適用できるため、すべての$x \in \mathcal{X}_\sigma$で$(X - x)^m \mid P(X)$が従う。
 
 最後に$q \ge 9$で指定のパラメータをとったときに$1 \le m < q$と$U > E$が成り立つことを確かめる。まず$q \ge 9$より$\sqrt{q} \ge 3$なので$3 \le m = \lfloor\sqrt{q}\rfloor \le \sqrt{q} < q$（とくに$1 \le m < q$）である。次に$2a = q - 1$および$\delta := b - \frac{m}{2}$とおくと、$m$が偶数のとき$\delta = 2d + 2$、$m$が奇数のとき$\delta = 2d + \frac{5}{2}$となるから、いずれの場合も
 
@@ -710,7 +710,7 @@ $$
 
 となり、すべての$q \ge 9$および$d \ge 1$について$U > E$が成り立つ。$\blacksquare$
 
-ここで立ち止まって論理の現在地を確認しよう。<!--ref:quadratic-twists-auxiliary#thm-33-2|定理 {n}.2-->[定理 33.2](#thm-33-2)<!--/ref-->が保証したのは、あくまで2変数の係数組として**$(A, B_0) \ne (0, 0)$**が存在することである。この時点では$Y = X^q$を代入した1変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が恒等零$P(X) = 0$にならないことはまだ示されておらず、したがって<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-hasse-derivatives.md#thm-32-2)<!--/ref--> (3)の根の個数不等式もまだ適用できない。$P(X) \ne 0$の証明を次節で行う。
+ここで立ち止まって論理の現在地を確認しよう。<!--ref:quadratic-twists-auxiliary#thm-33-2|定理 {n}.2-->[定理 33.2](#thm-33-2)<!--/ref-->が保証したのは、あくまで2変数の係数組として**$(A, B_0) \ne (0, 0)$**が存在することである。この時点では$Y = X^q$を代入した1変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が恒等零$P(X) = 0$にならないことはまだ示されておらず、したがって<!--ref:hasse-derivatives#thm-32-2|第{n}章 定理 {n}.2-->[第32章 定理 32.2](./ch32-character-sums-and-hasse-derivatives.md#thm-32-2)<!--/ref--> (3)の根の個数不等式もまだ適用できない。$P(X) \ne 0$の証明を次節で行う。
 
 ---
 

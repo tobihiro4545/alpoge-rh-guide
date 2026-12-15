@@ -1,10 +1,10 @@
 # 第<!--chnum:curve-models-zeta-->30<!--/chnum-->章 代数曲線の射影モデルと合同ゼータ関数——無限遠点と閉点オイラー積
 
-<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で得た$\zeta(s)$の無零点領域は臨界線$\operatorname{Re}(s) = \frac{1}{2}$には届かなかった。そこで私たちは幾何学的な類似に手がかりを求め、<!--ch:finite-fields-->[第26章](./ch26-polynomial-rings-and-finite-fields.md)<!--/ch-->で有限体$\mathbb{F}_q$と多項式環$\mathbb{F}_q[T]$の舞台を整え、<!--ch:frobenius-function-field-->[第27章](./ch27-frobenius-and-polynomial-zeta.md)<!--/ch-->で標数$p$のフロベニウス写像を導入し、射影直線$\mathbb{P}^1$のゼータ関数が有理式$\frac{1}{(1 - u)(1 - qu)}$へ閉じること（<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->）を確かめた。
+<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->で得た$\zeta(s)$の無零点領域は臨界線$\operatorname{Re}(s) = \frac{1}{2}$には届かなかった。そこで私たちは幾何学的な類似に手がかりを求め、<!--ch:finite-fields-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)<!--/ch-->で有限体$\mathbb{F}_q$と多項式環$\mathbb{F}_q[T]$の舞台を整え、<!--ch:frobenius-function-field-->[第29章](./ch29-frobenius-and-polynomial-zeta.md)<!--/ch-->で標数$p$のフロベニウス写像を導入し、射影直線$\mathbb{P}^1$のゼータ関数が有理式$\frac{1}{(1 - u)(1 - qu)}$へ閉じること（<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->）を確かめた。
 
 しかし射影直線$\mathbb{P}^1$の点個数は$q^n + 1$で誤差がなく、ゼータ関数にも零点が現れない。そこで本章では、平方根スケールの誤差とリーマン予想の幾何学的な類似が現れる具体的な曲線族として、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の二重被覆$C\colon y^2 = f(x)$を選び、その滑らかな射影モデル上の有理点を数える。
 
-各拡大体$\mathbb{F}_{q^n}$上の点個数$N_n := \#C(\mathbb{F}_{q^n})$を束ねて**合同ゼータ関数**$Z(C, u)$を定義すると、$Z(C, u)$は分母$(1 - u)(1 - qu)$の上に次数$2g$の整数係数多項式$P(u)$が乗る有理式となる。さらにその逆根$\alpha_1, \dots, \alpha_{2g}$がすべて半径$\sqrt{q}$の円周上に並ぶという**曲線版リーマン予想**は、点個数の誤差評価$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$と同値になる。本章では平面曲線の滑らかな射影モデル（§30.1）、計数例と合同ゼータ関数（§30.2）、分子多項式の構造（§31.1）、平方根誤差との同値性（§31.2）を順に整理し、実際の証明を担う<!--ch:hasse-derivatives-->[第29章](./ch29-character-sums-and-hasse-derivatives.md)<!--/ch-->・<!--ch:stepanov-->[第30章](./ch30-stepanov-method-proof.md)<!--/ch-->へ橋を架ける。
+各拡大体$\mathbb{F}_{q^n}$上の点個数$N_n := \#C(\mathbb{F}_{q^n})$を束ねて**合同ゼータ関数**$Z(C, u)$を定義すると、$Z(C, u)$は分母$(1 - u)(1 - qu)$の上に次数$2g$の整数係数多項式$P(u)$が乗る有理式となる。さらにその逆根$\alpha_1, \dots, \alpha_{2g}$がすべて半径$\sqrt{q}$の円周上に並ぶという**曲線版リーマン予想**は、点個数の誤差評価$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$と同値になる。本章では平面曲線の滑らかな射影モデル（§30.1）、計数例と合同ゼータ関数（§30.2）、分子多項式の構造（§31.1）、平方根誤差との同値性（§31.2）を順に整理し、実際の証明を担う<!--ch:hasse-derivatives-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)<!--/ch-->・<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->へ橋を架ける。
 
 ---
 
@@ -12,13 +12,13 @@
 ## §30.1 平面曲線の滑らかな射影モデルと無限遠点
 
 ::: prereq
-### 多項式環の互除法・一意分解・分解体と形式微分 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:finite-fields#lem-27-1|§{n}.1 補題 {n}.1-->[§27.1 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref-->
+### 多項式環の互除法・一意分解・分解体と形式微分 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:finite-fields#lem-27-1|§{n}.1 補題 {n}.1-->[§27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref-->
 $2$次既約判定とベズーの等式、既約分解の一意性と付値$\nu_P$、分解体と形式微分のライプニッツ則・単純根判定・標数$p$の二項べき公式。
 
-### 有限体$\mathbb{F}_q$の存在・一意性と乗法群の巡回性 | <!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->・<!--ref:finite-fields#thm-27-1|§{n}.3 定理 {n}.1-->[§27.3 定理 27.1](./ch27-finite-fields.md#thm-27-1)<!--/ref-->
+### 有限体$\mathbb{F}_q$の存在・一意性と乗法群の巡回性 | <!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->・<!--ref:finite-fields#thm-27-1|§{n}.3 定理 {n}.1-->[§27.3 定理 27.1](./ch27-polynomial-rings-and-finite-fields.md#thm-27-1)<!--/ref-->
 拡大体$\mathbb{F}_{q^n}$の存在と同型一意性、および乗法群$\mathbb{F}_{q^n}^\times$が位数$q^n - 1$の巡回群であること。
 
-### フロベニウス自己同型とアフィン直線・射影直線のゼータ関数 | <!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](./ch29-frobenius-function-field.md#thm-29-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->
+### フロベニウス自己同型とアフィン直線・射影直線のゼータ関数 | <!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](./ch29-frobenius-and-polynomial-zeta.md#thm-29-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->
 有限体上の絶対フロベニウス$\varphi_p$の全単射性、アフィン側の$Z_{\mathbb{F}_q[T]}(u) = \frac{1}{1 - qu}$と無限遠因子を補った$Z_{\mathbb{P}^1}(u) = \frac{1}{(1 - u)(1 - qu)}$および関数等式。
 :::
 
@@ -35,7 +35,7 @@ $2$次既約判定とベズーの等式、既約分解の一意性と付値$\nu_
 > 2. **任意の拡大体における重根の不在と非特異性**
 >    $f(X)$が$\mathbb{F}_q[X]$で無平方ならば、ある$A, B \in \mathbb{F}_q[X]$が存在して$A(X)f(X) + B(X)f'(X) = 1$を満たす。したがって任意の拡大体$K \supseteq \mathbb{F}_q$（とくに$K = \mathbb{F}_{q^n}$や代数閉包）と任意の$x_0 \in K$に対して$f(x_0)$と$f'(x_0)$が同時に$0$になることはなく、アフィン曲線$F(x, y) := y^2 - f(x) = 0$上のすべての点$(x_0, y_0) \in \mathbb{F}_{q^n}^2$において偏導関数ベクトルの値$\bigl(-f'(x_0),\, 2y_0\bigr)$は$(0, 0)$でない。
 
-**証明.** **(1)** <!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により、$f(X)$が平方因子を持つならあるモニック既約多項式$P(X) \in \mathbb{F}_q[X]$（$\deg P \ge 1$）と多項式$g(X) \in \mathbb{F}_q[X]$を用いて$f(X) = P(X)^2 g(X)$と書ける。ライプニッツ則（<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref--> (2)）より
+**証明.** **(1)** <!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の一意分解により、$f(X)$が平方因子を持つならあるモニック既約多項式$P(X) \in \mathbb{F}_q[X]$（$\deg P \ge 1$）と多項式$g(X) \in \mathbb{F}_q[X]$を用いて$f(X) = P(X)^2 g(X)$と書ける。ライプニッツ則（<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (2)）より
 
 $$
 f'(X) = 2P(X)P'(X)g(X) + P(X)^2 g'(X)
@@ -45,7 +45,7 @@ $$
 
 逆に$\gcd(f, f') \ne 1$とし、$f$と$f'$の共通のモニック既約因子$P(X) \in \mathbb{F}_q[X]$（$\deg P \ge 1$）をとる。$f(X) = P(X)g(X)$とおけば$f'(X) = P'(X)g(X) + P(X)g'(X)$が$P(X)$で割り切れるため、$P(X) \mid P'(X)g(X)$を得る。
 
-ここで$\deg P' < \deg P$なので、もし$P'(X) \ne 0$なら既約性より$P(X) \nmid P'(X)$であり、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (1)の素元性から$P(X) \mid g(X)$、すなわち$P(X)^2 \mid f(X)$となる。一方、もし$P'(X) = 0$が起きたなら、$P(X) = \sum_{k=0}^m b_k X^k$（$b_m \ne 0$）の各非零項の指数$k$は標数$p$の倍数でなければならない。するとすべての非零項の指数が$k = p\ell$の形に書け、さらに<!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref--> (2)より絶対フロベニウス$\varphi_p\colon \mathbb{F}_q \to \mathbb{F}_q$（$c \mapsto c^p$）は全単射ゆえ各係数に対し$c_\ell^p = b_{p\ell}$を満たす$c_\ell \in \mathbb{F}_q$がとれる。二項展開の標数$p$における加法性（<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref--> (3)）から
+ここで$\deg P' < \deg P$なので、もし$P'(X) \ne 0$なら既約性より$P(X) \nmid P'(X)$であり、<!--ref:polynomial-rings#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)の素元性から$P(X) \mid g(X)$、すなわち$P(X)^2 \mid f(X)$となる。一方、もし$P'(X) = 0$が起きたなら、$P(X) = \sum_{k=0}^m b_k X^k$（$b_m \ne 0$）の各非零項の指数$k$は標数$p$の倍数でなければならない。するとすべての非零項の指数が$k = p\ell$の形に書け、さらに<!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref--> (2)より絶対フロベニウス$\varphi_p\colon \mathbb{F}_q \to \mathbb{F}_q$（$c \mapsto c^p$）は全単射ゆえ各係数に対し$c_\ell^p = b_{p\ell}$を満たす$c_\ell \in \mathbb{F}_q$がとれる。二項展開の標数$p$における加法性（<!--ref:finite-fields#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (3)）から
 
 $$
 P(X) = \sum_{\ell} c_\ell^p X^{p\ell} = \left(\sum_{\ell} c_\ell X^\ell\right)^p
@@ -57,13 +57,13 @@ $$
 有限体$\mathbb{F}_q$は「完全体」と呼ばれ、フロベニウス写像$c \mapsto c^p$が全単射になるため、標数$p$でも既約多項式の形式導関数が恒等的に$0$になることはありません。これにより$\mathbb{F}_q[X]$で無平方な多項式$f$は、どの拡大体へ持ち上げても重根を持たなくなります。
 :::
 
-**(2)** $\gcd(f, f') = 1$より、<!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (3)（多項式環のベズーの等式）から$A(X)f(X) + B(X)f'(X) = 1$を満たす$A, B \in \mathbb{F}_q[X]$が存在する。任意の拡大体$K \supseteq \mathbb{F}_q$の元$x_0 \in K$を代入すれば$A(x_0)f(x_0) + B(x_0)f'(x_0) = 1 \ne 0$となるため、$f(x_0) = f'(x_0) = 0$は起こり得ない。
+**(2)** $\gcd(f, f') = 1$より、<!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (3)（多項式環のベズーの等式）から$A(X)f(X) + B(X)f'(X) = 1$を満たす$A, B \in \mathbb{F}_q[X]$が存在する。任意の拡大体$K \supseteq \mathbb{F}_q$の元$x_0 \in K$を代入すれば$A(x_0)f(x_0) + B(x_0)f'(x_0) = 1 \ne 0$となるため、$f(x_0) = f'(x_0) = 0$は起こり得ない。
 
 さらに点$(x_0, y_0) \in \mathbb{F}_{q^n}^2$が$y_0^2 = f(x_0)$を満たすとき、もし偏導関数値が$(-f'(x_0), 2y_0) = (0, 0)$であったとすると、$q$が奇素数冪であるため$2 \ne 0$から$y_0 = 0$、よって$f(x_0) = y_0^2 = 0$かつ$f'(x_0) = 0$となって矛盾する。$\blacksquare$
 
 補題 30.1 により、平面上の**アフィン部分**$C^{\mathrm{aff}}(\mathbb{F}_{q^n}) := \{(x, y) \in \mathbb{F}_{q^n}^2 : y^2 = f(x)\}$はどの点でも滑らかである。では、このアフィン点数$N_n^{\mathrm{aff}} := \#C^{\mathrm{aff}}(\mathbb{F}_{q^n})$だけを数えてゼータ関数$Z^{\mathrm{aff}}(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n^{\mathrm{aff}}}{n}u^n\bigr)$を作ってよいだろうか。
 
-アフィン点個数から作った$Z^{\mathrm{aff}}(C, u)$も、実は$u$の有理関数になる。すでに<!--ref:frobenius-function-field#thm-29-1|第{n}章 §{n}.1 定理 {n}.1-->[第29章 §29.1 定理 29.1](./ch29-frobenius-function-field.md#thm-29-1)<!--/ref-->と<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->で見た通り、アフィン直線$\mathbb{A}^1$のゼータ関数も$Z_{\mathbb{F}_q[T]}(u) = \frac{1}{1 - qu}$という有理関数であったが、無限遠点$\infty$の局所因子$(1 - u)^{-1}$を欠くために関数等式が成立しなかった。
+アフィン点個数から作った$Z^{\mathrm{aff}}(C, u)$も、実は$u$の有理関数になる。すでに<!--ref:frobenius-function-field#thm-29-1|第{n}章 §{n}.1 定理 {n}.1-->[第29章 §29.1 定理 29.1](./ch29-frobenius-and-polynomial-zeta.md#thm-29-1)<!--/ref-->と<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->で見た通り、アフィン直線$\mathbb{A}^1$のゼータ関数も$Z_{\mathbb{F}_q[T]}(u) = \frac{1}{1 - qu}$という有理関数であったが、無限遠点$\infty$の局所因子$(1 - u)^{-1}$を欠くために関数等式が成立しなかった。
 
 曲線$y^2 = f(x)$でも同様に、後に命題 30.1 で決定する無限遠点の個数$N_n^\infty$を除いた$Z^{\mathrm{aff}}(C, u)$は、滑らかな射影曲線のゼータ関数$Z(C, u)$に無限遠点のオイラー因子の逆数を掛けた次の式に等しくなる：
 
@@ -146,11 +146,11 @@ $\mathbb{P}^2$の標準斉次化は$x$と$y$を同じ次数$1$の座標で扱い
 
 ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 30.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、代数幾何学の外部の事実として用いる（[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1；一般の非特異射影曲線やスキーム論での定式化との対応は<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.3で整理する）。
 
-さらに後の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](./ch31-congruence-zeta.md#sec-31-1)<!--/ref-->で参照する外部定理[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 30.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の代数閉包$\overline{\mathbb{F}}_q$上でも既約）であることをここで確かめておこう。
+さらに後の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](./ch31-congruence-zeta-and-weil-rh.md#sec-31-1)<!--/ref-->で参照する外部定理[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 30.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の代数閉包$\overline{\mathbb{F}}_q$上でも既約）であることをここで確かめておこう。
 
-$\mathbb{F}_q$の代数閉包$\overline{\mathbb{F}}_q$（すべての非定数多項式が$1$次式の積に分解する拡大体）をとる。$d = \deg f \ge 1$ゆえ$f(X)$は$\overline{\mathbb{F}}_q$内に根$\gamma_1 \in \overline{\mathbb{F}}_q$を持ち、<!--ref:curve-models-zeta#lem-30-1|補題 {n}.1-->[補題 30.1](#lem-30-1)<!--/ref--> (2)のベズー関係式$A(\gamma_1)f(\gamma_1) + B(\gamma_1)f'(\gamma_1) = 1$より$f'(\gamma_1) \ne 0$である。したがって<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-finite-fields.md#lem-27-1)<!--/ref--> (2)により$\gamma_1$は$f(X)$の単純根（$\overline{\mathbb{F}}_q[X]$の一意分解における因子$X - \gamma_1$の指数が$\nu_{X - \gamma_1}(f) = 1$）である。
+$\mathbb{F}_q$の代数閉包$\overline{\mathbb{F}}_q$（すべての非定数多項式が$1$次式の積に分解する拡大体）をとる。$d = \deg f \ge 1$ゆえ$f(X)$は$\overline{\mathbb{F}}_q$内に根$\gamma_1 \in \overline{\mathbb{F}}_q$を持ち、<!--ref:curve-models-zeta#lem-30-1|補題 {n}.1-->[補題 30.1](#lem-30-1)<!--/ref--> (2)のベズー関係式$A(\gamma_1)f(\gamma_1) + B(\gamma_1)f'(\gamma_1) = 1$より$f'(\gamma_1) \ne 0$である。したがって<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (2)により$\gamma_1$は$f(X)$の単純根（$\overline{\mathbb{F}}_q[X]$の一意分解における因子$X - \gamma_1$の指数が$\nu_{X - \gamma_1}(f) = 1$）である。
 
-もし有理関数体$\overline{\mathbb{F}}_q(X)$内で$f(X) = \bigl(u(X)/v(X)\bigr)^2$（$u, v \in \overline{\mathbb{F}}_q[X],\ v \ne 0$）と書けたとすると、多項式環$\overline{\mathbb{F}}_q[X]$で$v(X)^2 f(X) = u(X)^2$が成り立つ。<!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の付値$\nu_{X - \gamma_1}$を比較すると、左辺は$2\nu_{X - \gamma_1}(v) + 1$（奇数）、右辺は$2\nu_{X - \gamma_1}(u)$（偶数）となって矛盾する。ゆえに$f(X)$は$\overline{\mathbb{F}}_q(X)$内で平方元ではなく、$Y$の$2$次多項式$Y^2 - f(X) \in \overline{\mathbb{F}}_q(X)[Y]$は$\overline{\mathbb{F}}_q(X)$に根を持たないため、<!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (2)により$\overline{\mathbb{F}}_q(X)[Y]$で既約である。
+もし有理関数体$\overline{\mathbb{F}}_q(X)$内で$f(X) = \bigl(u(X)/v(X)\bigr)^2$（$u, v \in \overline{\mathbb{F}}_q[X],\ v \ne 0$）と書けたとすると、多項式環$\overline{\mathbb{F}}_q[X]$で$v(X)^2 f(X) = u(X)^2$が成り立つ。<!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (2)の付値$\nu_{X - \gamma_1}$を比較すると、左辺は$2\nu_{X - \gamma_1}(v) + 1$（奇数）、右辺は$2\nu_{X - \gamma_1}(u)$（偶数）となって矛盾する。ゆえに$f(X)$は$\overline{\mathbb{F}}_q(X)$内で平方元ではなく、$Y$の$2$次多項式$Y^2 - f(X) \in \overline{\mathbb{F}}_q(X)[Y]$は$\overline{\mathbb{F}}_q(X)$に根を持たないため、<!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)により$\overline{\mathbb{F}}_q(X)[Y]$で既約である。
 
 さらに$Y^2 - f(X)$は$Y$についてモニックであるから、$2$変数多項式環$\overline{\mathbb{F}}_q[X, Y] = (\overline{\mathbb{F}}_q[X])[Y]$で$Y^2 - f(X) = G(X, Y)H(X, Y)$と分解したとする。$\overline{\mathbb{F}}_q(X)[Y]$での既約性より一方（たとえば$G$）は$Y$の次数が$0$、すなわち$G(X, Y) = g_0(X) \in \overline{\mathbb{F}}_q[X]$でなければならず、$Y^2$の係数を比べると$1 = g_0(X) h_2(X)$となるため$g_0 \in (\overline{\mathbb{F}}_q[X])^\times = \overline{\mathbb{F}}_q^\times$（非零定数）に確定する。よって$Y^2 - f(X)$は$\overline{\mathbb{F}}_q[X, Y]$でも既約であり、この既約なアフィン部分$U_0$を稠密な開部分として含む滑らかな射影モデル$C$は幾何学的既約である。
 
@@ -184,7 +184,7 @@ $$
 
 **(2)** $d$が奇数のとき、$2m - d = 1$より$\widetilde{f}(0) = 0$であるから、$z^2 = \widetilde{f}(0) = 0$の解は$z = 0$のみとなり、$N_n^\infty = 1$がすべての$n \ge 1$で成り立つ。
 
-$d$が偶数のとき、$2m - d = 0$より$\widetilde{f}(0) = a_d \in \mathbb{F}_q^\times$であり、方程式$z^2 = a_d$の$\mathbb{F}_{q^n}$上の解の個数は$a_d$が$\mathbb{F}_{q^n}^\times$の平方元であれば$2$個（$\pm z_0$、$q$奇数ゆえ$z_0 \ne -z_0$）、非平方元であれば$0$個となる。<!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->より乗法群$\mathbb{F}_{q^n}^\times$は位数$q^n - 1$（偶数）の巡回群であるため、生成元$\gamma$をとれば$a_d = \gamma^k$が平方元であることは$k$が偶数であることと同値であり、それは$\bigl(\gamma^k\bigr)^{(q^n - 1)/2} = 1$と同値である（非平方元なら$\gamma^{k(q^n - 1)/2} = -1$）。
+$d$が偶数のとき、$2m - d = 0$より$\widetilde{f}(0) = a_d \in \mathbb{F}_q^\times$であり、方程式$z^2 = a_d$の$\mathbb{F}_{q^n}$上の解の個数は$a_d$が$\mathbb{F}_{q^n}^\times$の平方元であれば$2$個（$\pm z_0$、$q$奇数ゆえ$z_0 \ne -z_0$）、非平方元であれば$0$個となる。<!--ref:finite-fields#lem-27-2|第{n}章 §{n}.2 補題 {n}.2-->[第27章 §27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->より乗法群$\mathbb{F}_{q^n}^\times$は位数$q^n - 1$（偶数）の巡回群であるため、生成元$\gamma$をとれば$a_d = \gamma^k$が平方元であることは$k$が偶数であることと同値であり、それは$\bigl(\gamma^k\bigr)^{(q^n - 1)/2} = 1$と同値である（非平方元なら$\gamma^{k(q^n - 1)/2} = -1$）。
 
 このべき乗を$\mathbb{F}_q^\times$での値$a_d^{(q - 1)/2} \in \{\pm 1\}$と結びつけるため、指数を等比級数で分解する：
 
@@ -224,10 +224,10 @@ $g(n) = \sum_{d \mid n} f(d) \iff f(n) = \sum_{d \mid n} \mu(d) g(n/d)$の反転
 ### 素数オイラー積と複素べき級数・指数関数 | <!--ref:zeta-euler#thm-3-3|第{n}章 §{n}.3 定理 {n}.3-->[第3章 §3.3 定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->・<!--ref:complex-powers#thm-5-2|第{n}章 §{n}.3 定理 {n}.2-->[第5章 §5.3 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref-->・<!--ref:complex-powers#thm-5-3|定理 {n}.3-->[定理 5.3](./ch05-holomorphic-and-complex-powers.md#thm-5-3)<!--/ref-->・<!--ref:complex-powers#def-5-3|定義 {n}.3-->[定義 5.3](./ch05-holomorphic-and-complex-powers.md#def-5-3)<!--/ref-->
 オイラー積の構造、コーシー＝アダマールの収束半径公式、収束開円板上での正則性と項別微分・係数一意性、および整関数$\exp(z)$の性質。
 
-### 既約多項式による拡大体と乗法群の巡回性 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->
+### 既約多項式による拡大体と乗法群の巡回性 | <!--ref:polynomial-rings#lem-26-2|第{n}章 §{n}.3 補題 {n}.2-->[第26章 §26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:finite-fields#lem-27-2|§{n}.2 補題 {n}.2-->[§27.2 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->
 $2$次既約多項式による拡大体構成と、有限体$\mathbb{F}_{q^n}^\times$の巡回性。
 
-### フロベニウス写像・部分体の一意性と射影直線のゼータ関数 | <!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-28-1|§{n}.2 定理 {n}.1-->[§28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->
+### フロベニウス写像・部分体の一意性と射影直線のゼータ関数 | <!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->・<!--ref:frobenius-orbits#prop-28-1|命題 {n}.1-->[命題 28.1](./ch28-frobenius-orbits.md#prop-28-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-28-1|§{n}.2 定理 {n}.1-->[§28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-29-1|§{n}.2 命題 {n}.1-->[§29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->
 $\mathrm{Frob}_q(x) = x^q$の全単射性、固定体による部分体$\mathbb{F}_{q^d} \subset \mathbb{F}_{q^n}$の一意性、および$\mathbb{P}^1$のゼータ関数表示。
 
 ### 二重被覆の滑らかな射影モデルと無限遠点個数 | <!--ref:curve-models-zeta#lem-30-1|§{n}.1 補題 {n}.1-->[§30.1 補題 30.1](#lem-30-1)<!--/ref-->・<!--ref:curve-models-zeta#def-30-1|定義 {n}.1-->[定義 30.1](#def-30-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](#prop-30-1)<!--/ref-->
@@ -238,7 +238,7 @@ $\mathrm{Frob}_q(x) = x^q$の全単射性、固定体による部分体$\mathbb{
 
 ### 具体例1（種数$g = 0$）：射影直線$\mathbb{P}^1$と$1$次モデル$y^2 = a_1 x + a_0$
 
-<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->で扱った射影直線$\mathbb{P}^1$では、$\mathbb{P}^1(\mathbb{F}_{q^n}) = \mathbb{F}_{q^n} \sqcup \{\infty\}$より$N_n = q^n + 1$である。<!--ref:curve-models-zeta#def-30-1|定義 {n}.1-->[定義 30.1](#def-30-1)<!--/ref-->で$d = 1$（$g = 0$）の放物線モデル$y^2 = a_1 x + a_0$（$a_1 \ne 0$）をとると、各$y \in \mathbb{F}_{q^n}$に対して$x = a_1^{-1}(y^2 - a_0)$がただ$1$通り定まるため$N_n^{\mathrm{aff}} = q^n$となる。さらに<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](#prop-30-1)<!--/ref-->より$N_n^\infty = 1$であるから、やはり$N_n = q^n + 1$に一致する（$d = 2,\ g = 0$の$2$次曲線で$N_n^{\mathrm{aff}}$と$N_n^\infty$が相殺して常に$N_n = q^n + 1$となる機構は<!--ex:curve-models-zeta#exr-30-1|問題 {n}.1-->[問題 30.1](../exercises/ex30.md#exr-30-1)<!--/ex-->で確かめる）。
+<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->で扱った射影直線$\mathbb{P}^1$では、$\mathbb{P}^1(\mathbb{F}_{q^n}) = \mathbb{F}_{q^n} \sqcup \{\infty\}$より$N_n = q^n + 1$である。<!--ref:curve-models-zeta#def-30-1|定義 {n}.1-->[定義 30.1](#def-30-1)<!--/ref-->で$d = 1$（$g = 0$）の放物線モデル$y^2 = a_1 x + a_0$（$a_1 \ne 0$）をとると、各$y \in \mathbb{F}_{q^n}$に対して$x = a_1^{-1}(y^2 - a_0)$がただ$1$通り定まるため$N_n^{\mathrm{aff}} = q^n$となる。さらに<!--ref:curve-models-zeta#prop-30-1|命題 {n}.1-->[命題 30.1](#prop-30-1)<!--/ref-->より$N_n^\infty = 1$であるから、やはり$N_n = q^n + 1$に一致する（$d = 2,\ g = 0$の$2$次曲線で$N_n^{\mathrm{aff}}$と$N_n^\infty$が相殺して常に$N_n = q^n + 1$となる機構は<!--ex:curve-models-zeta#exr-30-1|問題 {n}.1-->[問題 30.1](../exercises/ex30.md#exr-30-1)<!--/ex-->で確かめる）。
 
 ### 具体例2（種数$g = 1$）：$\mathbb{F}_5$上の楕円曲線$E\colon y^2 = x^3 + x + 1$の$N_1$と$N_2$
 
@@ -270,7 +270,7 @@ $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$で平方を計算すると$0^2 = 0,\ (\pm 1)^
 
 **2. $\mathbb{F}_{25} = \mathbb{F}_5(\theta)$（$\theta^2 = 2$）上の直接計数（$N_2 = 27$）**
 
-続いて$2$次拡大体$\mathbb{F}_{25}$を構成して$N_2$を数えよう。後の複素変数$u$との混同を避けるため、生成元は$\theta$と記す。$2 \in \mathbb{F}_5^\times$は非平方元なので$T^2 - 2 \in \mathbb{F}_5[T]$は既約であり、<!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-polynomial-rings.md#thm-26-1)<!--/ref--> (1)により$\mathbb{F}_{25} = \mathbb{F}_5[T]/(T^2 - 2) = \{a + b\theta : a, b \in \mathbb{F}_5\}$（$\theta^2 = 2$）が体になる。この体の上のフロベニウス写像（<!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->）は、$\theta^5 = (\theta^2)^2 \theta = 4\theta = -\theta$より
+続いて$2$次拡大体$\mathbb{F}_{25}$を構成して$N_2$を数えよう。後の複素変数$u$との混同を避けるため、生成元は$\theta$と記す。$2 \in \mathbb{F}_5^\times$は非平方元なので$T^2 - 2 \in \mathbb{F}_5[T]$は既約であり、<!--ref:polynomial-rings#thm-26-1|第{n}章 §{n}.4 定理 {n}.1-->[第26章 §26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)により$\mathbb{F}_{25} = \mathbb{F}_5[T]/(T^2 - 2) = \{a + b\theta : a, b \in \mathbb{F}_5\}$（$\theta^2 = 2$）が体になる。この体の上のフロベニウス写像（<!--ref:frobenius-orbits#def-28-1|第{n}章 §{n}.1 定義 {n}.1-->[第28章 §28.1 定義 28.1](./ch28-frobenius-orbits.md#def-28-1)<!--/ref-->）は、$\theta^5 = (\theta^2)^2 \theta = 4\theta = -\theta$より
 
 $$
 (a + b\theta)^5 = a^5 + b^5 \theta^5 = a - b\theta
@@ -289,7 +289,7 @@ $$
 
 と定める。まず$\mathrm{N}(\xi) = 0$となるのは$\xi^6 = 0$すなわち$\xi = 0$のときに限られ、その場合のみ$y^2 = \xi$は$y = 0$の$1$解を持つ。
 
-次に$\xi \in \mathbb{F}_{25}^\times$（$\mathrm{N}(\xi) \ne 0$）を考える。巡回群$\mathbb{F}_{25}^\times$（位数$24$、<!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-finite-fields.md#lem-27-2)<!--/ref-->）において、$\xi$が$(\mathbb{F}_{25}^\times)^2$に属することは$\xi^{12} = 1$と同値である。$\xi^{12} = (\xi^6)^2 = \bigl(\mathrm{N}(\xi)\bigr)^2$なので、
+次に$\xi \in \mathbb{F}_{25}^\times$（$\mathrm{N}(\xi) \ne 0$）を考える。巡回群$\mathbb{F}_{25}^\times$（位数$24$、<!--ref:finite-fields#lem-27-2|第{n}章 補題 {n}.2-->[第27章 補題 27.2](./ch27-polynomial-rings-and-finite-fields.md#lem-27-2)<!--/ref-->）において、$\xi$が$(\mathbb{F}_{25}^\times)^2$に属することは$\xi^{12} = 1$と同値である。$\xi^{12} = (\xi^6)^2 = \bigl(\mathrm{N}(\xi)\bigr)^2$なので、
 
 $$
 \xi \in (\mathbb{F}_{25}^\times)^2
@@ -329,7 +329,7 @@ $$
 | $3$ | $4 \pm 0\theta$ | $16 \equiv 1$（可：計$4$点） | $3 \pm 2\theta$ | $9 - 8 \equiv 1$（可：計$4$点） |
 | $4$ | $3 \pm \theta$ | $9 - 2 \equiv 2$（不可） | $0 \pm 4\theta$ | $0 - 32 \equiv 3$（不可） |
 
-<!--ref:curve-models-zeta#table-30-2|表 {n}.2-->[表 30.2](#table-30-2)<!--/ref-->より$f$は$\mathbb{F}_5$に根を持たない$3$次既約多項式（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-polynomial-rings.md#lem-26-2)<!--/ref--> (2)）であり、<!--ref:frobenius-orbits#thm-28-1|第{n}章 §{n}.2 定理 {n}.1-->[第28章 §28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref--> (3), (4)から$\mathbb{F}_{25}$にも根を持たないため、実際<!--ref:curve-models-zeta#table-30-3|表 {n}.3-->[表 30.3](#table-30-3)<!--/ref-->で$b \ne 0$において$\mathrm{N} = 0$は一度も現れなかった。同表より$b = \pm 1$から$3 \times 4 = 12$点、$b = \pm 2$から$1 \times 4 = 4$点が得られ、$b = 0$の$10$点と合わせて$N_2^{\mathrm{aff}} = 10 + 12 + 4 = 26$となる。無限遠点$N_2^\infty = 1$を加えれば、独立した直接計算によって**$N_2 = 27$**が定まる。
+<!--ref:curve-models-zeta#table-30-2|表 {n}.2-->[表 30.2](#table-30-2)<!--/ref-->より$f$は$\mathbb{F}_5$に根を持たない$3$次既約多項式（<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)）であり、<!--ref:frobenius-orbits#thm-28-1|第{n}章 §{n}.2 定理 {n}.1-->[第28章 §28.2 定理 28.1](./ch28-frobenius-orbits.md#thm-28-1)<!--/ref--> (3), (4)から$\mathbb{F}_{25}$にも根を持たないため、実際<!--ref:curve-models-zeta#table-30-3|表 {n}.3-->[表 30.3](#table-30-3)<!--/ref-->で$b \ne 0$において$\mathrm{N} = 0$は一度も現れなかった。同表より$b = \pm 1$から$3 \times 4 = 12$点、$b = \pm 2$から$1 \times 4 = 4$点が得られ、$b = 0$の$10$点と合わせて$N_2^{\mathrm{aff}} = 10 + 12 + 4 = 26$となる。無限遠点$N_2^\infty = 1$を加えれば、独立した直接計算によって**$N_2 = 27$**が定まる。
 
 では、このようにして得られる数列$\{N_n\}_{n=1}^\infty$をすべて束ねて複素解析の土俵に載せる装置、すなわち**合同ゼータ関数**を定義しよう。これ以降の議論では、$u$は複素変数として用いる。
 
@@ -343,7 +343,7 @@ $$
 >
 > により定義する。
 
-なぜ$\sum N_n u^n$をそのまま使わず、$\frac{1}{n}$を掛けて$\exp$に載せるのだろうか。各点$P \in C(\mathbb{F}_{q^n})$に$q$乗フロベニウス写像を反復作用させて「軌道（閉点）」へまとめると、<!--ref:zeta-euler#thm-3-3|第{n}章 §{n}.3 定理 {n}.3-->[第3章 §3.3 定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->のオイラー積や<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->の射影直線の積公式と同じ形の**閉点オイラー積**が現れ、同時に$Z(C, u)$のべき級数展開の係数がすべて非負整数になることが次の補題で分かる。
+なぜ$\sum N_n u^n$をそのまま使わず、$\frac{1}{n}$を掛けて$\exp$に載せるのだろうか。各点$P \in C(\mathbb{F}_{q^n})$に$q$乗フロベニウス写像を反復作用させて「軌道（閉点）」へまとめると、<!--ref:zeta-euler#thm-3-3|第{n}章 §{n}.3 定理 {n}.3-->[第3章 §3.3 定理 3.3](./ch03-zeta-and-euler-product.md#thm-3-3)<!--/ref-->のオイラー積や<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->の射影直線の積公式と同じ形の**閉点オイラー積**が現れ、同時に$Z(C, u)$のべき級数展開の係数がすべて非負整数になることが次の補題で分かる。
 
 <a id="lem-30-2"></a>
 > **補題 30.2（$Z(C, u)$の収束円板・閉点オイラー積と展開係数の非負整数性）**
@@ -449,7 +449,7 @@ $$
 が成り立つ。したがって無限積$\prod_{d=1}^\infty (1 - u^d)^{-B_d}$は各閉円板$\overline{D(0, r)}$上で絶対かつ一様に$Z(C, u)$へ収束し、$r \in (0, \frac{1}{q})$の任意性から開円板$D(0, \frac{1}{q})$上で広義一様に収束する<!--mn:mn-30-4-->（すなわち$D(0, \frac{1}{q})$の任意のコンパクト部分集合上で一様に$Z(C, u)$へ収束する）。
 
 ::: margin mn-30-4 | 閉点オイラー積との対応 | 開円板$D(0, \frac{1}{q})$上で広義一様に収束する
-<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-function-field.md#prop-29-1)<!--/ref-->で見た射影直線$\mathbb{P}^1$（その有理関数体が$\mathbb{F}_q(T)$）の積表示$(1 - u)^{-1}\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1}$では、次数$d$の素点$1$個が長さ$d$のフロベニウス軌道$1$組に対応します。本補題はその閉点オイラー積を曲線$C$へ一般化したものです。
+<!--ref:frobenius-function-field#prop-29-1|第{n}章 §{n}.2 命題 {n}.1-->[第29章 §29.2 命題 29.1](./ch29-frobenius-and-polynomial-zeta.md#prop-29-1)<!--/ref-->で見た射影直線$\mathbb{P}^1$（その有理関数体が$\mathbb{F}_q(T)$）の積表示$(1 - u)^{-1}\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1}$では、次数$d$の素点$1$個が長さ$d$のフロベニウス軌道$1$組に対応します。本補題はその閉点オイラー積を曲線$C$へ一般化したものです。
 :::
 
 **(3)** (2)の有限積$\Pi_M(u) := \prod_{d=1}^M (1 - u^d)^{-B_d}$は$D(0, 1)$上で正則であり、各因子$(1 - u^d)^{-1} = \sum_{k=0}^\infty u^{dk}$はすべて非負整数係数のべき級数であるから、有限積$\Pi_M(u) = \sum_{k=0}^\infty c_{M, k} u^k$の係数もすべての$k \ge 0$で$c_{M, k} \in \mathbb{Z}_{\ge 0}$である。いま任意の$M \in \mathbb{N}$を固定し、差$L_C(u) - S_M(u) = \sum_{d=M+1}^\infty B_d\bigl(-\operatorname{Log}(1 - u^d)\bigr)$を見ると、$D(0, \frac{1}{q})$上のべき級数展開で$u^0, u^1, \dots, u^M$の係数はすべて$0$である（すなわち$L_C(u) - S_M(u) = u^{M+1} R_M(u)$と$D(0, \frac{1}{q})$上正則な$R_M(u)$で書ける）。ゆえに
