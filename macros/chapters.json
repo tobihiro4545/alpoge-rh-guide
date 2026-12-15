@@ -40,7 +40,7 @@
   { "id": "dirichlet-l-continuation", "kind": "chapter", "stem": "dirichlet-l-and-prime-sums", "status": "ai-reviewed", "title": "ディリクレ$L$関数の解析接続と素数和の指標分解" },
   { "id": "primes-in-progressions", "kind": "chapter", "stem": "nonvanishing-l1-and-dirichlet-theorem", "status": "ai-reviewed", "title": "なぜ$L(1,\\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明" },
   { "id": "gauss-sums-functional-eq", "kind": "chapter", "stem": "gauss-sums-and-functional-equation", "status": "ai-reviewed", "title": "ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式" },
-  { "id": "dirichlet-grh", "kind": "chapter", "stem": "gauss-sums-and-dirichlet-grh", "status": "writing", "title": "一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着" },
+  { "id": "dirichlet-grh", "kind": "chapter", "stem": "gauss-sums-and-dirichlet-grh", "status": "ai-reviewed", "title": "一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着" },
   { "id": "number-fields", "kind": "chapter", "stem": "number-fields-and-inert-primes", "status": "writing", "title": "代数体と代数的整数環——2次体と素イデアル一意分解の世界" },
   { "id": "cm-fields-inert-primes", "kind": "chapter", "stem": "cm-fields-and-inert-primes", "status": "writing", "title": "素数の分解法則とCM体——「不活性素数」の誕生" },
   { "id": "dedekind-hecke", "kind": "chapter", "stem": "dedekind-zeta-and-hecke-l-functions", "status": "writing", "title": "数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数" },
