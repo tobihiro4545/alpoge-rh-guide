@@ -1,0 +1,749 @@
+# 第<!--chnum:long-window-comparison-->58<!--/chnum-->章 原版の主要不等式$(M)$と長い窓——ゼータ直接経路との比較と全論理の総括
+
+ある実数$x = 100$の一点だけで素数冪和の残差を上から抑えることと、$100 \le x \le 1000$（$Z = 100$に対する区間$[Z, Z^{3/2}]$）に属する**すべての実数$x$**で上から抑えることとでは、解析的意味がまったく異なる。前者は波が負の谷を向く点だけを選べば零点が臨界線の外にあっても成り立ち得るのに対し、乗法的な窓$[Z, Z^{3/2}]$をどれほど右の$Z$へも移せるという条件からは、<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->によって$\zeta(s)$の無零点性が従う。さらに、十分大きいすべての実数$x$で評価する条件と、この飛び飛びの長い窓$[Z, Z^{3/2}]$による条件とでは、主項どうしを引き算した後に残る余りの構造も変わってくる。
+
+**レヴェント・アルポゲ**（Levent Alpöge）らが2026年11月20日に公開した原版のLean 4形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)では、ディリクレ$L$関数の一般化リーマン予想（GRH）およびリーマン予想（RH）が扱われている。一方、**マイケル・ルビンスタイン**（Michael Rubinstein）の解説[`[Rub26]`](../references/bibliography.md#bib-rub26)には二つの系列があり、原版ゼータ専用解説v2（2026年12月9日改訂、Part II §§3–5およびPart III §III.11 §§4–7）は、原版戦略をリーマンゼータ関数$\zeta(s)$のみに限定し、仮定$(\mathrm{H}0)$〜$(\mathrm{H}12)$のもとでの条件付き再構成として**長い窓$[Z, Z^{3/2}]$における主要不等式$(M)$**と$\zeta(s)$の平滑化残差$G(x)$を直接結びつけている。
+
+これに対して本書が<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->まで辿ってきた本筋は、**ルーク・サーナウ**（Luke Sernau）らによる短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（readable edition `grh/` コミット`72fead102f663d5c7a407964a13dc0cf9d977207`）とルビンスタインの短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)の照合に基づく経路であり、そこでは固定補助法$q_0$の二重フィルタ残差$R_{q_0}(x)$を十分大きいすべての実数$x$で抑えることで、すべての法$q'$のディリクレGRHと$\zeta(s)$のRHへ到達した。本章で追う原版ゼータ解説の主要不等式$(M)$は、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の結論に必要な追加入力ではなく、1859年のリーマン論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)の問いへ至る**もう一方の経路**である。
+
+したがって本経路を検証する際には、前章までに得たGRHやRHを暗黙に用いてはならない。なぜ原版では$G(x)$に加えて$3$つの二次指標ひねりが現れ、どのようにして$2$行の表のセル和の引き算が長い窓のRH帰着へつながるのかを、具体的な手計算とともに追い、最後に序文からの全論理依存を$1$枚の地図に総括しよう。
+
+---
+
+<a id="sec-58-1"></a>
+## §58.1 原版の二行の表と四つの残差
+
+::: prereq
+### 平滑化残差$G(x)$の定義と性質 | <!--ref:smoothed-reduction#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#def-36-1)<!--/ref-->・<!--ref:smoothed-reduction#lem-36-1|補題 {n}.1-->[補題 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#lem-36-1)<!--/ref-->
+重み$(x/r - 1)_+$による平滑化残差$G(x)$、オイラー定数$\gamma_{\mathrm{E}}$、および$x \ge 1$での連続性。
+
+### 単元群の中国剰余定理とラグランジュの定理 | <!--ref:dirichlet-characters#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref-->・<!--ref:dirichlet-characters#lem-37-2|補題 {n}.2-->[補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->
+有限群の剰余類分割と$(\mathbb{Z}/(q_1 q_2)\mathbb{Z})^\times \cong (\mathbb{Z}/q_1\mathbb{Z})^\times \times (\mathbb{Z}/q_2\mathbb{Z})^\times$。
+
+### 非主指標に対する$L(1, \chi) \ne 0$ | <!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->・<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->
+非主指標$\chi \ne \chi_0$の$\operatorname{Re}(s) > 0$上での正則性と$L(1, \chi) \ne 0$。
+
+### ルジャンドル記号と平方剰余の補充法則・相互法則 | <!--ref:gauss-sums-functional-eq#def-40-2|第{n}章 定義 {n}.2-->[第40章 定義 40.2](./ch40-gauss-sums-and-functional-equation.md#def-40-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-2|定理 {n}.2-->[定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->
+奇素数$D$に対するルジャンドル記号$\left(\frac{n}{D}\right)$と第$1$・第$2$補充法則、平方剰余の相互法則。
+:::
+
+### ひねり平滑化残差と二行の表
+
+これを踏まえ、具体的な設定を定めよう。ルビンスタインの原版ゼータ専用解説v2[`[Rub26]`](../references/bibliography.md#bib-rub26) Part II `(II.7)`–`(II.11)`の設計では、$0 < \varepsilon < \varepsilon_1 \le \frac{1}{52}$を保ちつつ、十分大きな窓の点$x$ごとに相異なる奇素数$q, d$を次の合同条件でとる：
+
+$$
+q \equiv 3 \pmod 8, \qquad d \equiv 7 \pmod{16}, \qquad q \mid (d + 1).
+$$
+
+奇素数$D$に対するルジャンドル記号$\chi_D(n) := \left(\frac{n}{D}\right)$（<!--ref:gauss-sums-functional-eq#def-40-2|第{n}章 定義 {n}.2-->[第40章 定義 40.2](./ch40-gauss-sums-and-functional-equation.md#def-40-2)<!--/ref-->）は導手$D$の実原始ディリクレ指標である（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->以降の基本判別式添字$\chi_{-d}$と値域は一致し、$\chi_d = \chi_{-d}$である）。$q \ne d$ゆえ点ごとの積$\eta(r) := \chi_q(r)\chi_d(r)$も導手$qd$の実原始指標となり、$\chi_q(-1) = -1$かつ$\chi_d(-1) = -1$から$\eta(-1) = +1$、すなわち$\eta$は偶指標になる。
+
+非主原始ディリクレ指標$\chi$に対しては、<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->および<!--ref:primes-in-progressions#prop-39-1|第{n}章 命題 {n}.1-->[第39章 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->により$L(s, \chi)$は$s = 1$で正則かつ$L(1, \chi) \ne 0$であるため、対数微分値$c_\chi := \frac{L'(1, \chi)}{L(1, \chi)} \in \mathbb{C}$（実指標では実数）が有限値として定まる。これを用いて原版の4つの残差と二行の表を定義しよう。
+
+<a id="def-58-1"></a>
+> **定義 58.1（ひねり平滑化残差$G_\chi(y)$・四残差結合$R_{q, d}(x)$および二行のセル表）**
+> 1. **非主原始指標の残差$G_\chi(y)$と自明指標の規約**
+>    非主原始ディリクレ指標$\chi$に対し、定数$c_\chi := \frac{L'(1, \chi)}{L(1, \chi)}$を用いて、すべての実数$y > 0$に対し
+>
+>    $$
+>    G_\chi(y) := \sum_{r = 1}^{\infty} \Lambda(r)\chi(r)\left(\frac{y}{r} - 1\right)_+ + c_\chi y
+>    $$
+>
+>    と定める（$y > 0$の範囲では有限和ゆえ連続関数である）。導手$1$の自明指標$\mathbf{1}$に対しては、<!--ref:smoothed-reduction#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#def-36-1)<!--/ref-->の式をすべての$y > 0$にそのまま用いて$G_{\mathbf{1}}(y) := G(y)$と記す（とくに$y \ge 1$では同定義の$G(y)$と完全に一致する）。
+> 2. **原版の二重フィルタ和$S_{q, d}(x)$と結合残差$R_{q, d}(x)$**
+>    $q \equiv 3 \pmod 8,\ d \equiv 7 \pmod{16},\ q \mid (d + 1)$を満たす相異なる奇素数$q, d$、および実数$x \ge 1$に対し、$\eta := \chi_q \chi_d$とおいて
+>
+>    $$
+>    \begin{aligned}
+>    S_{q, d}(x) &:= \sum_{r = 1}^{\infty} \Lambda(r)\bigl(1 + \chi_q(r)\bigr)\bigl(1 - \chi_d(r)\bigr)\left(\frac{x}{r} - 1\right)_+, \\
+>    R_{q, d}(x) &:= S_{q, d}(x) - x\log x + \bigl(1 + \gamma_{\mathrm{E}} + c_{\chi_q} - c_{\chi_d} - c_\eta\bigr)x
+>    \end{aligned} \tag{58.1}
+>    $$
+>
+>    と定める。
+> 3. **商群$H$と二行のセル表**
+>    整数$e \ge 2$による$2$の冪$n = 2^e$（尺度条件$x^{2 + 8\varepsilon} \le n \le 2 x^{2 + 8\varepsilon}$）に対し、商群
+>
+>    $$
+>    H := (\mathbb{Z}/4n\mathbb{Z})^\times / \{\pm 1\}
+>    $$
+>
+>    （各剰余類を$[a] := \{\pm a \bmod 4n\}$と記す）と、空でない部分集合$T, T_2 \subseteq H$をとる。元$t \in T$を$1$つ固定するとき、$p \ne 2, q$なる素数の冪$r = p^h$（$h \in \mathbb{N}$）を、行$v(r) := \frac{1 + \chi_q(r)}{2} \in \{0, 1\}$、列$s = t[r] \in H$の**セル**$i = (v, s) \in \{0, 1\} \times H$に配置し、重み$c(r) := \bigl(1 - \chi_d(r)\bigr)\log p \ge 0$を割り当てる（以下、素数冪$r = p^h$で$p \ne 2, q$かつ$(v(r), t[r]) = i$となることを略して$r \in i$と書く）。
+
+なお、各$r = p^h$（$p \ne 2, q$）は$p \ne 2$より$\gcd(r, 4n) = 1$ゆえ$[r] \in H$が定まり、$p \ne q$より$\chi_q(r) \in \{\pm 1\}$ゆえ$v(r) \in \{0, 1\}$が必ず$0$または$1$に決まる。さらに群$H$の位数、素数$p = 2, q, d$の振る舞い、および$R_{q, d}(x)$の分解を次の補題で確かめよう。
+
+<a id="lem-58-1"></a>
+> **補題 58.1（補助素数対$(q, d)$での偶素数・$q$の消滅と四残差分解）**
+> 定義 58.1の仮定のもとで次が成り立つ。
+>
+> 1. **群$H$の位数**
+>    $n = 2^e \ge 4$に対し、$\#H = n$である。
+> 2. **素数$p = 2, q$の消滅と$p = d$の残留**
+>    $q \equiv 3 \pmod 8,\ d \equiv 7 \pmod{16},\ q \mid (d + 1)$のとき、$\chi_d(2) = 1$および$\chi_d(q) = 1$が成り立つ。したがって$p \in \{2, q\}$のすべての冪$r = p^h$（$h \in \mathbb{N}$）で$1 - \chi_d(r) = 0$となる一方、$p = d$では$\chi_d(d^h) = 0$かつ$\chi_q(d) = -1$ゆえ、奇数冪$d^{2m-1}$では$v(d^{2m-1}) = 0$・$c(d^{2m-1}) = \log d$、偶数冪$d^{2m}$では$v(d^{2m}) = 1$・$c(d^{2m}) = \log d$として表と$S_{q, d}$に残る。
+> 3. **四つの残差への分解**
+>    すべての実数$x \ge 1$に対して
+>
+>    $$
+>    R_{q, d}(x) = G(x) + G_{\chi_q}(x) - G_{\chi_d}(x) - G_\eta(x) \tag{58.2}
+>    $$
+>
+>    が成り立つ。
+
+**証明.** **(1)** $4n = 2^{e+2} \ge 16$であるから、$(\mathbb{Z}/4n\mathbb{Z})^\times$の位数は$\varphi(4n) = 2^{e+1} = 2n$（<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref--> (1)）である。また$4n \ge 16$では$1 \not\equiv -1 \pmod{4n}$ゆえ$\{\pm 1\}$は位数$2$の部分群であり、<!--ref:dirichlet-characters#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref--> (1)より$\#H = 2n / 2 = n$を得る。
+
+**(2)** $d \equiv 7 \pmod{16}$より$d \equiv 7 \pmod 8$であるから、第$2$補充法則（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref--> (2)）により$\chi_d(2) = \left(\frac{2}{d}\right) = 1$となる。また$q \equiv 3 \pmod 8$かつ$d \equiv 3 \pmod 4$ゆえ、平方剰余の相互法則・$q \mid (d + 1)$（すなわち$d \equiv -1 \pmod q$）・第$1$補充法則（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref--> (1), (3)）から
+
+$$
+\begin{aligned}
+\chi_d(q)
+&= \left(\frac{q}{d}\right) = (-1)^{\frac{q-1}{2}\cdot\frac{d-1}{2}}\left(\frac{d}{q}\right) \\
+&= -\left(\frac{-1}{q}\right) = -(-1)^{\frac{q-1}{2}} = +1
+\end{aligned}
+$$
+
+が成り立つ。完全乗法性から$p \in \{2, q\}$のすべての冪$r = p^h$で$\chi_d(r) = 1$すなわち$1 - \chi_d(r) = 0$となる。一方、$p = d$では$\chi_d(d^h) = 0$（$h \ge 1$）かつ$\chi_q(d) = \left(\frac{-1}{q}\right) = -1$ゆえ、$\chi_q(d^h) = (-1)^h$となり、$v(d^h) = \frac{1 + (-1)^h}{2}$は$h$が奇数で$0$、偶数で$1$、重みは$c(d^h) = (1 - 0)\log d = \log d$である。
+
+**(3)** $(1 + \chi_q(r))(1 - \chi_d(r)) = 1 + \chi_q(r) - \chi_d(r) - \eta(r)$を$S_{q, d}(x)$の定義へ代入し、有限和を$4$つの和へ分けると、
+
+$$
+\begin{aligned}
+R_{q, d}(x)
+&= \left(\sum_{r \le x}\Lambda(r)\left(\frac{x}{r} - 1\right) - x\log x + (1 + \gamma_{\mathrm{E}})x\right) \\
+&\quad + \left(\sum_{r \le x}\Lambda(r)\chi_q(r)\left(\frac{x}{r} - 1\right) + c_{\chi_q}x\right) \\
+&\quad - \left(\sum_{r \le x}\Lambda(r)\chi_d(r)\left(\frac{x}{r} - 1\right) + c_{\chi_d}x\right) \\
+&\quad - \left(\sum_{r \le x}\Lambda(r)\eta(r)\left(\frac{x}{r} - 1\right) + c_\eta x\right) \\
+&= G(x) + G_{\chi_q}(x) - G_{\chi_d}(x) - G_\eta(x)
+\end{aligned}
+$$
+
+を得る（$r \le x$の外では$(x/r - 1)_+ = 0$であり、$x \ge 1$で第1括弧は<!--ref:smoothed-reduction#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#def-36-1)<!--/ref-->の$G(x)$に一致する）。$\blacksquare$
+
+また、<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->の残差$R_{q_0}(x)$は法$q_0$で固定した合同類$r \equiv 1 \pmod{q_0}$を取り出して全体を$x$で割った規格化をとっていたのに対し、本節の$R_{q, d}(x)$は$x$で割らず、かつ行を$1 + \chi_q(r)$で選んだ残差である点も大きく異なる。
+
+この式`(58.2)`を$G(x)$について解くと、
+
+$$
+G(x) = R_{q, d}(x) - G_{\chi_q}(x) + G_{\chi_d}(x) + G_\eta(x)
+$$
+
+となる。ここには$G_{\chi_q}$に負号、$G_{\chi_d}$と$G_\eta$に正号が混在しているため、結合残差$R_{q, d}(x)$自体は片側の上界で足りる一方、$\lvert G_{\chi_q}(x)\rvert,\ \lvert G_{\chi_d}(x)\rvert,\ \lvert G_\eta(x)\rvert$については両側からの絶対値上界が要る<!--mn:mn-58-1-->。また補題 58.1 (2)より、$S_{q, d}(x)$および表からは$p = 2, q$の寄与が自動的に消えるため、$2$行の表には$p \ne 2, q$だけを入れる一方で、$\chi_d(d^h) = 0$である分岐素数$p = d$は$S_{q, d}(x)$の中に生き残るため表の側でも残しておく必要がある。
+
+::: margin mn-58-1 | 片側上界と三つの絶対値 | 両側からの絶対値上界が要る
+式`(58.2)`から$G(x)$を取り出すと$-G_{\chi_q}$のマイナス符号と$+G_{\chi_d} + G_\eta$のプラス符号が混ざります。そのため$3$つのひねりには絶対値の上界が必要になり、本体$R_{q, d}(x)$だけが片側上界で足ります。
+:::
+
+### 具体例$(q, d) = (11, 1319)$と$n = 4$での手計算
+
+2行の表に素数冪がどう配置されるかを、小さな数で手計算して確かめよう。$q = 11$、$d = 1319$、$n = 4$（$4n = 16$）、$t = [1] \in H$をとる。$11 = 8 \times 1 + 3 \equiv 3 \pmod 8$であり、$1319$は素数で$1319 = 16 \times 82 + 7 \equiv 7 \pmod{16}$かつ$1319 + 1 = 1320 = 11 \times 120$ゆえ合同条件をすべて満たす。ただしこの$(11, 1319)$は表の配置を練習するための小規模な例であり、後述する$(\mathrm{H}0)$〜$(\mathrm{H}12)$の尺度や解析的条件全体を満たすものではない。
+
+商群$H = (\mathbb{Z}/16\mathbb{Z})^\times / \{\pm 1\}$は$4$つの元
+
+$$
+\begin{aligned}
+[1] &= \{1, 15 \bmod 16\}, & [3] &= \{3, 13 \bmod 16\}, \\
+[5] &= \{5, 11 \bmod 16\}, & [7] &= \{7, 9 \bmod 16\}
+\end{aligned}
+$$
+
+からなる。素数冪$r = 23, 47, 23^2, 23^3$がどのセルに入り、いくらの重み$c(r)$を持つかを順に計算する。
+
+1. **$r = 23$と$r = 47$の$\bmod\,11$と$\bmod\,16$**
+   $23 \equiv 1 \pmod{11}$かつ$23 \equiv 7 \pmod{16}$、$47 = 4 \times 11 + 3 \equiv 3 \pmod{11}$かつ$47 = 2 \times 16 + 15 \equiv -1 \pmod{16}$である。$\bmod\,11$の非零平方剰余は$1^2 \equiv 1,\ 2^2 \equiv 4,\ 3^2 \equiv 9,\ 4^2 \equiv 5,\ 5^2 \equiv 3$ゆえ、$\chi_{11}(23) = \left(\frac{1}{11}\right) = +1$、$\chi_{11}(47) = \left(\frac{3}{11}\right) = +1$となる。よってどちらも行$v = 1$に入り、列は$t = [1]$よりそれぞれ$[23] = [7]$、$[47] = [1]$である。
+2. **重み$c(23)$と$c(47)$の計算**
+   $23 \equiv 3 \pmod 4$かつ$1319 \equiv 3 \pmod 4$、$1319 = 57 \times 23 + 8 \equiv 8 \pmod{23}$ゆえ、相互法則から
+
+   $$
+   \chi_{1319}(23) = -\left(\frac{1319}{23}\right) = -\left(\frac{8}{23}\right) = -\left(\frac{2}{23}\right)^3 = -1
+   $$
+
+   となる（$23 \equiv 7 \pmod 8$より$\left(\frac{2}{23}\right) = 1$）。また$47 \equiv 3 \pmod 4$、$1319 = 28 \times 47 + 3 \equiv 3 \pmod{47}$ゆえ、
+
+   $$
+   \chi_{1319}(47) = -\left(\frac{1319}{47}\right) = -\left(\frac{3}{47}\right) = \left(\frac{47}{3}\right) = \left(\frac{2}{3}\right) = -1
+   $$
+
+   を得る。したがって$c(23) = 2\log 23$、$c(47) = 2\log 47$である。
+3. **高次冪$r = 23^2$と$r = 23^3$**
+   $23^2 \equiv 1 \pmod{11}$、$[23^2] = [7]^2 = [49] = [1]$、$\chi_{1319}(23^2) = (-1)^2 = +1$ゆえ$c(23^2) = 0$となる。一方$23^3 \equiv 1 \pmod{11}$、$[23^3] = [7]^3 = [7]$、$\chi_{1319}(23^3) = (-1)^3 = -1$ゆえ$c(23^3) = 2\log 23$が再び現れる。
+
+| 素数冪$r$ | $\chi_{11}(r)$ | 行$v(r)$ | 列$s = [r]$ | セル$(v, s)$ | $\chi_{1319}(r)$ | 重み$c(r)$ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| $23$ | $+1$ | $1$ | $[7]$ | $(1, [7])$ | $-1$ | $2\log 23$ |
+| $47$ | $+1$ | $1$ | $[1]$ | $(1, [1])$ | $-1$ | $2\log 47$ |
+| $23^2$ | $+1$ | $1$ | $[1]$ | $(1, [1])$ | $+1$ | $0$ |
+| $23^3$ | $+1$ | $1$ | $[7]$ | $(1, [7])$ | $-1$ | $2\log 23$ |
+
+なお行$v = 0$の例を挙げると、たとえば$r = 7$は$\chi_{11}(7) = -1$より$v(7) = 0$、列は$[7]$、また$1319 \equiv 3 \pmod 7$より$\chi_{1319}(7) = -\left(\frac{3}{7}\right) = +1$となって$c(7) = 0$であり、$r = 19$では$19 \equiv 8 \pmod{11}$より$\chi_{11}(19) = -1$で$v(19) = 0$、列は$[3]$、$\chi_{1319}(19) = -\left(\frac{8}{19}\right) = +1$（$19 \equiv 3 \pmod 8$）で$c(19) = 0$となる（$t \ne [1]$で列が巡回移動する例は<!--ex:long-window-comparison#exr-58-1|問題 {n}.1-->[問題 58.1](../exercises/ex58.md#exr-58-1)<!--/ex-->で扱う）。
+
+---
+
+<a id="sec-58-2"></a>
+## §58.2 主項の相殺とセルの指標展開
+
+::: prereq
+### 平滑化残差$G(x)$とオイラー定数$\gamma_{\mathrm{E}}$ | <!--ref:smoothed-reduction#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#def-36-1)<!--/ref-->
+$G(y)$に現れる主項$-y\log y + (1 + \gamma_{\mathrm{E}})y$の形。
+
+### 有限アーベル群の双対群と第1・第2直交関係 | <!--ref:dirichlet-characters#thm-37-1|第{n}章 定理 {n}.1-->[第37章 定理 37.1](./ch37-dirichlet-characters-and-l-functions.md#thm-37-1)<!--/ref-->
+有限アーベル群$H$の指標総数$\#\widehat{H} = \#H$、および第$1$・第$2$直交関係。
+
+### 誘導指標・導手と二行のセル表 | <!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref-->・<!--ref:long-window-comparison#def-58-1|§{n}.1 定義 {n}.1-->[§58.1 定義 58.1](#def-58-1)<!--/ref-->
+誘導元の原始指標の一意存在、および定義 58.1のセル$i = (v, s)$と重み$c(r)$。
+:::
+
+### セル重み付きの和と主要不等式$(M)$
+
+前節の二行の表に対し、原版の証明は各セル$i = (v, s) \in \{0, 1\} \times H$へ正の重み$w_i > 0$を割り当てた素数冪和$P_{u, t, j}$を作り、その主項$M_{u, t, j}$との差を保型形式の比較不等式で上から抑える（[`[Rub26]`](../references/bibliography.md#bib-rub26) Part II `(II.14)`, `(II.16)`およびPart III §III.11 `(III.364)`）。
+
+<a id="def-58-2"></a>
+> **定義 58.2（セル重み付き和$P_{u, t, j}$・主項$M_{u, t, j}$および正規化因子$B$）**
+> 定義 58.1の記号（$x,\ \varepsilon,\ q,\ d,\ n = 2^e,\ H,\ T,\ T_2 \subseteq H$）のもとで、$b := \exp(x^\varepsilon)$、および各$t \in T$に対する正の実数$a_t > 0$（$\lvert a_t/b - x\rvert \le 1$）をとる。また正整数$m \in \mathbb{N}$（リフト数）と$k \in \mathbb{N}$（初期階数）を定める。
+>
+> 1. **セルの重み$w_i$と指定セル$\mathcal{D}_u$**
+>    各$u \in H$と添字$j \in \{1, \dots, m\}$に対し、$2n$個のセル$i = (v, s) \in \{0, 1\} \times H$上の正の実数重み$w_i = w_{u, j}(v, s) > 0$が与えられているとする。このうち**指定セル**の集合$\mathcal{D}_u := \{(1, s) : s \in u T_2\}$（要素数$\#T_2$）に対しては
+>
+>    $$
+>    b \le w_i \le b + \frac{b}{n x^2} \qquad (i \in \mathcal{D}_u),
+>    $$
+>
+>    それ以外の**非指定セル**$i \notin \mathcal{D}_u$に対しては
+>
+>    $$
+>    \frac{a_t}{w_i} \ge \frac{1}{3}\exp\bigl(x^{\varepsilon/3}\bigr) \qquad (i \notin \mathcal{D}_u,\ \forall t \in T)
+>    $$
+>
+>    が満たされるとする。
+> 2. **重み付き素数冪和$P_{u, t, j}$・主項$M_{u, t, j}$・正規化因子$B$**
+>    各$r = p^h$（$p \ne 2, q$）が$t \in T$の表で属するセルを$i_t(r) := (v(r), t[r])$と記し、
+>
+>    $$
+>    \begin{aligned}
+>    P_{u, t, j} &:= \sum_{\substack{r = p^h \\ p \ne 2, q}} c(r)\left(\frac{a_t}{r} - w_{i_t(r)}\right)_+, \\
+>    M_{u, t, j} &:= a_t\left(\log a_t - 1 - \gamma_{\mathrm{E}} + c_{\chi_d} - \frac{1}{2n}\sum_{i \in \{0, 1\} \times H} \log w_i\right)
+>    \end{aligned} \tag{58.3}
+>    $$
+>
+>    と定める（$w_i = w_{u, j}(v, s)$）。また密度$\delta := \frac{\#T_2}{n}$（条件$\delta \ge x^{-\varepsilon}$および$\frac{\#T}{n} \ge \frac{1}{2}x^{-\varepsilon/8}$を課す）を用いて、正規化因子を
+>
+>    $$
+>    B := \frac{1}{2}(\#T)\,m b \delta
+>    $$
+>
+>    とおく（本章で用いる$B$は格子テータ級数の双線形形式やベルヌーイ数とは別の正の実数であり、以降の証明では正規化分母としてのみ用いる）。
+
+指定セルでは$w_i \approx b$ゆえ$\frac{a_t}{w_i} \approx x$となって残差が尺度$x$の素数和を拾い、逆に非指定セルでは$\frac{a_t}{w_i}$が$\exp(x^{\varepsilon/3})/3$よりはるかに大きいため、後に見る素数定理型の評価で消えてしまう仕掛けである。
+
+ここで、ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)原版ゼータ解説v2における**主要不等式$(M)$**の位置づけを整理しておこう。同解説では、同一の$x$の各$u \in H$ごとに仮定$(\mathrm{H}0)$〜$(\mathrm{H}11)$の下で上界を与える主張が**Theorem M**であり、すべての$u \in H$で共通の$(m, k, b, T, T_2, (a_t)_{t \in T})$をとって$u \in H$にわたり平均した帰結が**Corollary M9**、すなわち次の**主要不等式$(M)$**である（[`[Rub26]`](../references/bibliography.md#bib-rub26) `(III.364)`；窓全体でデータを供給する仮定$(\mathrm{H}12)$は同解説中で仮定として置かれ、次節で扱う）：
+
+$$
+\frac{1}{n}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m} \bigl(P_{u, t, j} - M_{u, t, j}\bigr) \le E, \qquad 0 \le \frac{E}{B} \le x^{(C_{\mathrm{abs}} + e_L + 6)\varepsilon}\left(\frac{x}{m} + \frac{xm}{k} + m + \frac{k}{n^2}\right). \tag{58.4}
+$$
+
+ここで$C_{\mathrm{abs}}, e_L \ge 0$は$(\mathrm{H}12)$で先に固定される絶対定数である。式`(58.4)`が片側の不等式（上界のみ）であること、そして巨大な主項$M_{u, t, j}$をどう生み出すかは、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の短縮版と構造が対比される。
+
+短縮版では<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](../outline.md#ch-main-inequality)<!--/ref-->（十分大きな尺度で$h_{\mathrm{main}} \ge 0$）を用いて<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を比較したが、原版の記号へ短縮版の$h_{\mathrm{main}}$を持ち込んではならない。原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) Part III §III.11 `(III.343)`, `(III.346)`–`(III.347)`では、同じ格子の平均傾斜$\mu_{\mathrm{CC}}$が上下の評価式の両辺に共通に現れ、比較の引き算によって消える。この共通主項の相殺の骨格だけを誤差$D_1, D_2, D_3 \ge 0$で表すと、次の初等的な補題になる（これは引き算の骨格のみを示すものであり、原版の$\mu_{\mathrm{CC}}$に関する解析的詳証の代用ではない）。
+
+<a id="lem-58-2"></a>
+> **補題 58.2（共通主項の打ち消しによる片側評価の骨格）**
+> 実数$\mu, s, U, M, P \in \mathbb{R}$と非負実数$D_1, D_2, D_3 \ge 0$が
+>
+> $$
+> \mu + U - M \le s + D_1, \qquad s \le \mu + D_2, \qquad P \le U + D_3
+> $$
+>
+> を満たすならば、$\mu$と$s$の値によらず$U - M \le D_1 + D_2$および$P - M \le D_1 + D_2 + D_3$が成り立つ。
+
+**証明.** 最初の$2$式を辺々足し合わせると$\mu + s + U - M \le s + \mu + D_1 + D_2$となるから、両辺から$\mu + s$を引けば$U - M \le D_1 + D_2$を得る。さらに$P \le U + D_3$と合わせて$P - M \le (U - M) + D_3 \le D_1 + D_2 + D_3$となる。$\blacksquare$
+
+### セルの指標展開と主項$M_{u, t, j}$の厳密な相殺
+
+次に、式`(58.4)`の左辺$P_{u, t, j} - M_{u, t, j}$がどのように4つの残差$G, G_{\chi_q}, G_{\chi_d}, G_\eta$と直結するかを証明しよう（[`[Rub26]`](../references/bibliography.md#bib-rub26) Part II `(II.20)`–`(II.30)`, `(II.33)`–`(II.36)`）。なぜ素朴に$2n$セルの和をそのまま扱うのではなく、各セルの和を**導手が$4nqd$の約数である原始指標**で展開するのか。そうして初めて、主項$\frac{y\log y}{2n} + C_i y$が近似なしの恒等式として分離され、さらに次節で非指定セルに原始指標一斉の評価を適用できるようになるからである。
+
+展開の準備として、定義 58.1の群$H = (\mathbb{Z}/4n\mathbb{Z})^\times / \{\pm 1\}$上の指標$\xi \in \widehat{H}$とディリクレ指標の対応を正確に固定する。自然な商準同型$\pi_H\colon (\mathbb{Z}/4n\mathbb{Z})^\times \to H$（$a \bmod 4n \mapsto [a]$）を通して合成$\xi \circ \pi_H$をとれば、法$4n$のディリクレ指標（とくに$\xi(-1) = 1$の偶指標）が得られる。<!--ref:dirichlet-characters#thm-37-2|第{n}章 定理 {n}.2-->[第37章 定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref-->により、この法$4n$の指標には一意の導手$f_\xi \mid 4n$と誘導元の原始指標$\xi_{\mathrm{prim}} \bmod f_\xi$が対応する。とくに自明指標$\xi_0 \in \widehat{H}$では$f_{\xi_0} = 1$ゆえ$\xi_{0, \mathrm{prim}} = \mathbf{1}$（全整数で$1$、導手$1$）であり、$\xi \ne \xi_0$では$f_\xi \mid 4n$が$1$より大きい$2$の冪（よって$f_\xi$と$4n$は同じ素因数$2$のみを持つ）ゆえ$\gcd(r, 4n) = 1 \iff \gcd(r, f_\xi) = 1$が成り立つ。
+
+したがって$\xi \ne \xi_0$のときはすべての整数$r \in \mathbb{Z}$で、また$\xi = \xi_0$のときはすべての奇数$r$で$\xi_{\mathrm{prim}}(r) = (\xi \circ \pi_H)(r)$が成り立ち、$\xi = \xi_0$かつ偶数の$r$でも$\xi_{0, \mathrm{prim}}(r) = 1$となる（以下、$\gcd(r, 4n) = 1$上の値や群$H$の指標の表記では略して$\xi$と記す）。同様に、奇素数$q, d$のルジャンドル指標についても、指数$0$はすべての整数$r \in \mathbb{Z}$（素点$r = q, d$を含む）で常に$1$をとる定数指標$\chi_q^0 := \mathbf{1},\ \chi_d^0 := \mathbf{1}$と規約する。こうして$(\xi, \ell, h) \in \widehat{H} \times \{0, 1\} \times \{0, 1\}$に対し、積
+
+$$
+\chi_{\xi, \ell, h} := \xi_{\mathrm{prim}}\,\chi_q^\ell\,\chi_d^h
+$$
+
+を定めよう。導手$f_\xi, q^\ell, d^h$が互いに素であることから（<!--ref:dirichlet-characters#def-37-3|第{n}章 定義 {n}.3-->[第37章 定義 37.3](./ch37-dirichlet-characters-and-l-functions.md#def-37-3)<!--/ref-->の分解）、$\chi_{\xi, \ell, h}$は導手$f_\xi q^\ell d^h \mid 4nqd$の**原始指標**に一致する。また$(\xi, \ell, h)$が異なれば導手または$(\mathbb{Z}/4n\mathbb{Z})^\times,\ (\mathbb{Z}/q\mathbb{Z})^\times,\ (\mathbb{Z}/d\mathbb{Z})^\times$での値が異なるため、これらは相異なる$4n$個の原始指標であり、導手$1$の自明指標$\mathbf{1}$は$(\xi_0, 0, 0)$のときだけ現れる。
+
+<a id="thm-58-1"></a>
+> **定理 58.1（各セルの原始指標展開・主項の厳密相殺と$u$平均恒等式）**
+> 定義 58.1および定義 58.2の仮定のもとで、各セル$i = (v, s) \in \{0, 1\} \times H$に対し、行符号を$\beta := 2v - 1 \in \{\pm 1\}$とおき、
+>
+> $$
+> S_i(y) := \sum_{r \in i} c(r)\left(\frac{y}{r} - 1\right)_+, \qquad \kappa_{i, t}(\xi, \ell, h) := \frac{1}{2n}\,\overline{\xi(t^{-1}s)}\,\beta^\ell (-1)^h
+> $$
+>
+> と定める（$r = p^h,\ p \ne 2, q$）。このとき次が成り立つ。
+>
+> 1. **係数和とセル指示関数の展開**
+>    $\kappa_{i, t}(\xi_0, 0, 0) = \frac{1}{2n}$かつ$\sum_{\xi \in \widehat{H}}\sum_{\ell = 0}^1\sum_{h = 0}^1 \lvert\kappa_{i, t}(\xi, \ell, h)\rvert = 2$であり、**すべての自然数$r \in \mathbb{N}$**に対して
+>
+>    $$
+>    \Lambda(r)\sum_{\xi \in \widehat{H}}\sum_{\ell = 0}^1\sum_{h = 0}^1 \kappa_{i, t}(\xi, \ell, h)\,\chi_{\xi, \ell, h}(r)
+>    = \begin{cases}
+>    c(r) & (r = p^k,\ p \ne 2, q,\ r \in i), \\
+>    0 & (\text{それ以外})
+>    \end{cases} \tag{58.5}
+>    $$
+>
+>    が成り立つ。
+> 2. **残差$R_i(y)$と主項の厳密な相殺**
+>    すべての実数$y > 0$（とくに$y \ge 1$）に対して、
+>
+>    $$
+>    \begin{aligned}
+>    R_i(y) &:= \frac{1}{2n}G(y) + \sum_{(\xi, \ell, h) \ne (\xi_0, 0, 0)} \kappa_{i, t}(\xi, \ell, h)\,G_{\chi_{\xi, \ell, h}}(y), \\
+>    C_i &:= -\frac{1 + \gamma_{\mathrm{E}}}{2n} - \sum_{(\xi, \ell, h) \ne (\xi_0, 0, 0)} \kappa_{i, t}(\xi, \ell, h)\,c_{\chi_{\xi, \ell, h}}
+>    \end{aligned}
+>    $$
+>
+>    とおくと、$S_i(y) = \frac{y\log y}{2n} + C_i y + R_i(y)$および$\sum_{i \in \{0, 1\} \times H} C_i = -1 - \gamma_{\mathrm{E}} + c_{\chi_d}$が成り立つ。したがって任意の$u \in H,\ t \in T,\ j \in \{1, \dots, m\}$に対し
+>
+>    $$
+>    \begin{aligned}
+>    \sum_{i \in \{0, 1\} \times H} w_i\,S_i\!\left(\frac{a_t}{w_i}\right) &= P_{u, t, j}, \\
+>    P_{u, t, j} - M_{u, t, j} &= \sum_{i \in \{0, 1\} \times H} w_i\,R_i\!\left(\frac{a_t}{w_i}\right)
+>    \end{aligned} \tag{58.6}
+>    $$
+>
+>    が誤差なしの恒等式として成り立つ。
+> 3. **$u$平均による指定セルの集約**
+>    指定セル$\mathcal{D}_u = \{(1, s) : s \in u T_2\}$（$\#T_2 = n\delta$）について$u \in H$にわたり平均をとると、$a_t / b \ge 1$のもとで
+>
+>    $$
+>    \frac{1}{n}\sum_{u \in H}\sum_{i \in \mathcal{D}_u} b\,R_i\!\left(\frac{a_t}{b}\right) = \frac{\delta b}{2}\,R_{q, d}\!\left(\frac{a_t}{b}\right) \tag{58.7}
+>    $$
+>
+>    が係数式の直交性から直接成り立つ。
+
+**証明.** **(1)** $\kappa_{i, t}(\xi_0, 0, 0) = \frac{1}{2n}$は定義から明らかであり、各指標値が単位円上にあるから$\lvert\kappa_{i, t}(\xi, \ell, h)\rvert = \frac{1}{2n}$、和の項数は$\#H \times 2 \times 2 = 4n$ゆえ総和は$4n \cdot \frac{1}{2n} = 2$である。
+
+式`(58.5)`左辺の和を$K(r)$とおき、$\ell, h$の和を因数分解して整理する。$r$が素数冪$p^k$（$k \in \mathbb{N}$）でないときは$\Lambda(r) = 0$で両辺$0$となる。以下$r = p^k$とし、$p$を$3$通りに分ける。
+
+- **$p \in \{2, q\}$のとき**
+  $\chi_{\xi, \ell, h}(r) = \xi_{\mathrm{prim}}(r)\chi_q^\ell(r)\chi_d^h(r)$で、補題 58.1 (2)より$\chi_d(r) = 1$である。ゆえに$h = 0, 1$について$\sum_{h=0}^1 (-1)^h \chi_d^h(r) = 1 - 1 = 0$となり、$K(r)$全体が$0$になる。
+- **$p = d$のとき**
+  $\gcd(d, 4nq) = 1$ゆえ$\xi_{\mathrm{prim}}(d^k) = \xi([d^k])$かつ$\chi_q(d^k) \in \{\pm 1\}$であり、
+
+  $$
+  K(d^k) = \frac{\log d}{2n}\left(\sum_{\xi \in \widehat{H}} \overline{\xi(t^{-1}s)}\,\xi([d^k])\right)\bigl(1 + \beta\chi_q(d^k)\bigr)
+  $$
+
+  となる。<!--ref:dirichlet-characters#thm-37-1|第{n}章 定理 {n}.1-->[第37章 定理 37.1](./ch37-dirichlet-characters-and-l-functions.md#thm-37-1)<!--/ref-->（$H$の第$2$直交関係）より$\xi$の和は$[d^k] = t^{-1}s$（すなわち$t[d^k] = s$）のとき$n$、それ以外で$0$である。また$1 + \beta\chi_q(d^k)$は$\chi_q(d^k) = \beta = 2v - 1$（すなわち$v(d^k) = v$）のとき$2$、それ以外で$0$ゆえ、$K(d^k) = (\log d)\mathbf{1}_{d^k \in i} = c(d^k)\mathbf{1}_{d^k \in i}$を得る。
+- **$p \notin \{2, q, d\}$のとき**
+  $\gcd(r, 4nqd) = 1$ゆえ$\xi_{\mathrm{prim}}(r) = \xi([r])$、$\chi_q(r) \in \{\pm 1\}$、$\chi_d(r) \in \{\pm 1\}$であり、同様に
+
+  $$
+  K(r) = \frac{\log p}{2n}\left(\sum_{\xi \in \widehat{H}} \overline{\xi(t^{-1}s)}\,\xi([r])\right)\bigl(1 + \beta\chi_q(r)\bigr)\bigl(1 - \chi_d(r)\bigr)
+  $$
+
+  となる。$H$の第$2$直交関係と$1 + \beta\chi_q(r) = 2\mathbf{1}_{v(r) = v}$より$K(r) = (1 - \chi_d(r))(\log p)\mathbf{1}_{r \in i} = c(r)\mathbf{1}_{r \in i}$を得る。
+
+**(2)** すべての$y > 0$に対し、式`(58.5)`の両辺に$\bigl(\frac{y}{r} - 1\bigr)_+$を掛けて$r \ge 1$で和をとる（$r \le y$の有限和）と、
+
+$$
+S_i(y)
+= \frac{1}{2n}\sum_{r = 1}^{\infty}\Lambda(r)\left(\frac{y}{r} - 1\right)_+ + \sum_{(\xi, \ell, h) \ne (\xi_0, 0, 0)} \kappa_{i, t}(\xi, \ell, h)\sum_{r = 1}^{\infty}\Lambda(r)\chi_{\xi, \ell, h}(r)\left(\frac{y}{r} - 1\right)_+
+$$
+
+となる。定義 58.1 (1)を代入すれば、主項$y\log y - (1 + \gamma_{\mathrm{E}})y$と$c_\chi y$が分離され、直ちに$S_i(y) = \frac{y\log y}{2n} + C_i y + R_i(y)$を得る。
+
+続いて$C_i$を全$2n$セル$i = (v, s) \in \{0, 1\} \times H$で足し上げる。<!--ref:dirichlet-characters#thm-37-1|第{n}章 定理 {n}.1-->[第37章 定理 37.1](./ch37-dirichlet-characters-and-l-functions.md#thm-37-1)<!--/ref-->（$H$の第$1$直交関係）より、$t \in H$を固定したとき$\sum_{s \in H}\overline{\xi(t^{-1}s)} = \xi(t)\sum_{s \in H}\overline{\xi(s)}$は$\xi = \xi_0$で$n$、$\xi \ne \xi_0$で$0$である。さらに行の和では$\sum_{v \in \{0, 1\}} (2v - 1)^\ell = (-1)^\ell + 1^\ell$が$\ell = 0$で$2$、$\ell = 1$で$0$になる。よって
+
+$$
+\sum_{i \in \{0, 1\} \times H} \kappa_{i, t}(\xi, \ell, h)
+= \frac{1}{2n}(n\mathbf{1}_{\xi = \xi_0})(2\mathbf{1}_{\ell = 0})(-1)^h
+= \begin{cases} (-1)^h & (\xi = \xi_0,\ \ell = 0), \\ 0 & (\text{それ以外}) \end{cases}
+$$
+
+となる。$(\xi, \ell, h) \ne (\xi_0, 0, 0)$の項では$(\xi_0, 0, 1)$すなわち$\chi_{\xi_0, 0, 1} = \chi_d$だけが係数$-1$で残り、$2n$セル分の$-(1 + \gamma_{\mathrm{E}})/(2n)$と合わせて
+
+$$
+\sum_{i \in \{0, 1\} \times H} C_i = -(1 + \gamma_{\mathrm{E}}) + c_{\chi_d}
+$$
+
+を得る。$S_i(y)$の定義より$\sum_{i} w_i S_i(a_t / w_i) = P_{u, t, j}$であり、他方$\frac{w_i}{2n}\bigl(\frac{a_t}{w_i}\log\frac{a_t}{w_i}\bigr) = \frac{a_t\log a_t - a_t\log w_i}{2n}$ゆえ、全$2n$セルの和は
+
+$$
+\begin{aligned}
+\sum_{i \in \{0, 1\} \times H} w_i\,S_i\!\left(\frac{a_t}{w_i}\right)
+&= a_t\left(\log a_t - \frac{1}{2n}\sum_{i} \log w_i + \sum_{i} C_i\right) + \sum_{i} w_i\,R_i\!\left(\frac{a_t}{w_i}\right) \\
+&= M_{u, t, j} + \sum_{i} w_i\,R_i\!\left(\frac{a_t}{w_i}\right)
+\end{aligned}
+$$
+
+となり、式`(58.6)`が従う。
+
+**(3)** $y := \frac{a_t}{b} \ge 1$とおく。$\mathcal{D}_u = \{(1, s) : s \in u T_2\}$（$\beta = 2\cdot 1 - 1 = +1$）を全$u \in H$で足し上げるとき、各$s \in H$は$u = s r_2^{-1}$（$r_2 \in T_2$）のときに限り$s \in u T_2$に属するため、どの列$s \in H$もちょうど$\#T_2 = n\delta$回ずつ数えられる。よって
+
+$$
+\begin{aligned}
+\frac{1}{n}\sum_{u \in H}\sum_{i \in \mathcal{D}_u} b\,R_i(y)
+&= \frac{b}{n}(\#T_2)\sum_{s \in H} R_{(1, s)}(y) \\
+&= \delta b\sum_{s \in H}\left(\frac{1}{2n}G(y) + \sum_{(\xi, \ell, h) \ne (\xi_0, 0, 0)} \frac{1}{2n}\overline{\xi(t^{-1}s)}(-1)^h G_{\chi_{\xi, \ell, h}}(y)\right)
+\end{aligned}
+$$
+
+となる。$s \in H$の和で第$1$直交関係を再び用いれば$\xi \ne \xi_0$の項がすべて消えて$\xi = \xi_0$（$\sum_{s \in H} 1 = n$）のみが残り、$(\ell, h) \in \{(0, 0), (1, 0), (0, 1), (1, 1)\}$の$4$項がそれぞれ$\chi_{\xi_0, 0, 0} = \mathbf{1}$、$\chi_{\xi_0, 1, 0} = \chi_q$、$\chi_{\xi_0, 0, 1} = \chi_d$、$\chi_{\xi_0, 1, 1} = \eta$として残る。ゆえに補題 58.1 (3)の式`(58.2)`から
+
+$$
+\begin{aligned}
+\frac{1}{n}\sum_{u \in H}\sum_{i \in \mathcal{D}_u} b\,R_i(y)
+&= \frac{\delta b}{2}\bigl(G(y) + G_{\chi_q}(y) - G_{\chi_d}(y) - G_\eta(y)\bigr) \\
+&= \frac{\delta b}{2}\,R_{q, d}(y)
+\end{aligned}
+$$
+
+を得る（$y = a_t / b \ge 1$）。$\blacksquare$
+
+なお$u = [1]$だけを固定しても$s$が$H$全体を走らない。よって、どの列もちょうど指定回数ずつ数えられる<!--mn:mn-58-2-->群$H$全体の平均が必要になる。
+
+::: margin mn-58-2 | 平均をとる本質的な理由 | どの列もちょうど指定回数ずつ数えられる
+$u = [1]$のように$1$点だけを固定したり、単一のセル$i$だけを見たりしたのでは、$s$が$H$全体を走らないため直交関係が働かず、導手$4n$の約数に対応する$\xi \ne \xi_0$の雑音が残ります。群$H$全体で$u$平均をとるからこそ$R_{q, d}$の$4$項だけが厳密に抽出されます。
+:::
+
+単一の$u$や単一のセルではこの相殺が起きず、$u \in H$全体の平均が不可欠であることを、<!--ex:long-window-comparison#exr-58-2|問題 {n}.2-->[問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->で$n = 4$の具体例により直接確かめる。
+
+---
+
+<a id="sec-58-3"></a>
+## §58.3 表から長い窓へと二つの帰着の比較
+
+::: prereq
+### アーベルの部分和分とチェビシェフの上界 | <!--ref:arithmetic-abel#thm-1-3|第{n}章 定理 {n}.3-->[第1章 定理 1.3](./ch01-arithmetic-and-abel-summation.md#thm-1-3)<!--/ref-->・<!--ref:prime-map#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-chebyshev-and-prime-error.md#thm-2-2)<!--/ref-->
+階段和の積分変換とすべての$t \ge 1$に対するチェビシェフ評価$\psi(t) = O(t)$。
+
+### 長い窓区間$[Y, Y^{3/2}]$からの無零点帰着 | <!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->
+任意に大きい窓$[Y, Y^{3/2}]$全体での片側上界$G(x) \le C x^\theta$から$\Theta \le \theta$を導く帰着定理。
+
+### 二次ひねり残差$R_q(x)$と全実数片側帰着 | <!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->・<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->
+法$q_0 = 18480 q'$と$d \equiv q_0/2 - 1 \pmod{q_0}$に対する片側上界$R_{q_0}(x) \le x^{\beta - 1}$からの帰着。
+
+### 四残差分解とセルの指標展開・$u$平均恒等式 | <!--ref:long-window-comparison#lem-58-1|§{n}.1 補題 {n}.1-->[§58.1 補題 58.1](#lem-58-1)<!--/ref-->・<!--ref:long-window-comparison#thm-58-1|§{n}.2 定理 {n}.1-->[§58.2 定理 58.1](#thm-58-1)<!--/ref-->
+$R_{q, d}$の四残差分解`(58.2)`、誤差なしの恒等式`(58.6)`、および$u$平均恒等式`(58.7)`。
+:::
+
+### 誤差評価の三段階と$R_{q, d}(x)$の取り出し
+
+前節の式`(58.6)`を$u, t, j$で足し上げると、各項は指定セル$\mathcal{D}_u$での和と非指定セル$i \notin \mathcal{D}_u$での和に分かれる。主要不等式$(M)$（式`(58.4)`）から目的の$R_{q, d}(x)$を引き出すためには、非指定セルの寄与、指定セルの重み$w_i = b + \Delta_i$を基準値$b$へ丸める誤差、そして$a_t / b$を$x$へ丸める誤差の$3$つを抑えなければならない。
+
+ここではルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)原版ゼータ解説v2 Part III §III.11 `(III.366)`–`(III.367)`において仮定$(\mathrm{H}12)(\mathrm{b})$等の下で成立が示されている次の$2$つの解析的評価を、証明を省いてそのまま用いる（とくに後者の**評価C**は、同解説Theorem III.2.1を適用して導かれる深い評価であり、初等的な合同式だけから出るものではない）。以下、表記の重複を避けて定数付き$O_\varepsilon$の暗黙定数が固定した$\varepsilon$にのみ依存し、窓の位置や選択される$(q, d)$には依存しないことを明記する。
+
+- **評価B（[`[Rub26]`](../references/bibliography.md#bib-rub26) `(III.366)`）**
+  $3$つの補助原始指標$\chi \in \{\chi_q, \chi_d, \eta\}$のそれぞれに対して
+
+  $$
+  \lvert G_\chi(x)\rvert \le x^{1/2 + \varepsilon/2}, \qquad \lvert c_\chi\rvert \le 4\log x.
+  $$
+
+- **評価C（[`[Rub26]`](../references/bibliography.md#bib-rub26) `(III.367)`）**
+  導手が$4nqd$を割り切る**すべての**原始指標$\chi$（導手$1$の$G_{\mathbf{1}}(y) = G(y)$も含む）と、$y \ge \frac{1}{3}\exp(x^{\varepsilon/3})$を満たすすべての実数$y$に対して
+
+  $$
+  \lvert G_\chi(y)\rvert \le y\exp\bigl(-x^{\varepsilon/8}\bigr).
+  $$
+
+これらの評価を定理 58.1の厳密な恒等式と組み合わせ、$3$段階の誤差評価を本書で証明しよう。
+
+<a id="lem-58-3"></a>
+> **補題 58.3（非指定セル・指定セル摂動・尺度置換の三段階誤差評価）**
+> 定義 58.1および定義 58.2の条件（$x^{2 + 8\varepsilon} \le n \le 2 x^{2 + 8\varepsilon},\ \delta \ge x^{-\varepsilon},\ \lvert a_t/b - x\rvert \le 1,\ B = \frac{1}{2}(\#T) m b \delta$）に加え、$x \ge 3$かつ$\frac{1}{3}\exp(x^{\varepsilon/3}) \ge 1$を満たす十分大きな実数$x$のもとで、**評価B**と**評価C**が成り立つと仮定する。このとき次が成り立つ。
+>
+> 1. **非指定セルの誤差**
+>
+>    $$
+>    \frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\sum_{i \notin \mathcal{D}_u} w_i\left\lvert R_i\!\left(\frac{a_t}{w_i}\right)\right\rvert
+>    \le 8n(x + 1)\delta^{-1}\exp\bigl(-x^{\varepsilon/8}\bigr) = o_\varepsilon(1) \quad (x \to \infty).
+>    $$
+>
+> 2. **指定セルでの重み摂動誤差**
+>    $i \in \mathcal{D}_u$における$w_i = b + \Delta_i$（$0 \le \Delta_i \le \frac{b}{n x^2}$）を$b$に置き換える誤差は
+>
+>    $$
+>    \frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\sum_{i \in \mathcal{D}_u} \left\lvert w_i\,R_i\!\left(\frac{a_t}{w_i}\right) - b\,R_i\!\left(\frac{a_t}{b}\right)\right\rvert
+>    = O\!\left(\frac{1}{x}\right).
+>    $$
+>
+> 3. **尺度$a_t/b$から$x$への置換と平均式の評価**
+>    $\lvert a_t/b - x\rvert \le 1$ゆえ各$t \in T$で$\bigl\lvert R_{q, d}(a_t/b) - R_{q, d}(x)\bigr\rvert = O(\log x)$であり、式`(58.6)`および`(58.7)`と合わせて
+>
+>    $$
+>    \frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\bigl(P_{u, t, j} - M_{u, t, j}\bigr)
+>    = R_{q, d}(x) + O_\varepsilon(1 + \log x)
+>    $$
+>
+>    が成り立つ（$O_\varepsilon(1 + \log x)$の暗黙定数は$\varepsilon$のみに依存する）。
+
+**証明.** **(1)** 非指定セル$i \notin \mathcal{D}_u$では$y_i := \frac{a_t}{w_i} \ge \frac{1}{3}\exp(x^{\varepsilon/3}) \ge 1$である。定理 58.1 (2)の$R_i(y_i)$の各項の指標$\chi_{\xi, \ell, h}$は導手が$4nqd$の約数である原始指標ゆえ、評価Cと定理 58.1 (1)の係数絶対値総和$2$を適用すると、
+
+$$
+\begin{aligned}
+w_i\left\lvert R_i\!\left(\frac{a_t}{w_i}\right)\right\rvert
+&\le w_i \cdot 2 \cdot \frac{a_t}{w_i}\exp\bigl(-x^{\varepsilon/8}\bigr) \\
+&= 2 a_t \exp\bigl(-x^{\varepsilon/8}\bigr) \le 2b(x + 1)\exp\bigl(-x^{\varepsilon/8}\bigr)
+\end{aligned}
+$$
+
+を得る（$\lvert a_t/b - x\rvert \le 1$より$a_t \le b(x + 1)$）。非指定セルの個数は高々$2n$個であるため、$u, t, j$で足して$n B = \frac{1}{2}n(\#T) m b \delta$で割れば、
+
+$$
+\begin{aligned}
+\frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\sum_{i \notin \mathcal{D}_u} w_i\left\lvert R_i\!\left(\frac{a_t}{w_i}\right)\right\rvert
+&\le \frac{n(\#T)m\cdot 2n\cdot 2b(x + 1)\exp(-x^{\varepsilon/8})}{\frac{1}{2}n(\#T)m b \delta} \\
+&= 8n(x + 1)\delta^{-1}\exp\bigl(-x^{\varepsilon/8}\bigr)
+\end{aligned}
+$$
+
+となる。さらに$n \le 2x^{2 + 8\varepsilon}$と$\delta^{-1} \le x^\varepsilon$を代入すれば、右辺は$16(x + 1)x^{2 + 9\varepsilon}\exp(-x^{\varepsilon/8})$で抑えられ、固定した$\varepsilon > 0$のもとで$x \to \infty$のとき$0$へ収束する（すなわち$o_\varepsilon(1)$）。
+
+**(2)** 指定セル$i \in \mathcal{D}_u$では$w_i = b + \Delta_i$（$0 \le \Delta_i \le \frac{b}{n x^2}$）である。定理 58.1 (2)の$S_i(y) = \frac{y\log y}{2n} + C_i y + R_i(y)$の両辺に$w_i$を掛けて$y = a_t/w_i$を代入し、同様に$b$を掛けて$y = a_t/b$を代入して引き算すると、$\frac{a_t\log a_t}{2n}$および$C_i a_t$の項が完全に相殺し、
+
+$$
+w_i R_i\!\left(\frac{a_t}{w_i}\right) - b R_i\!\left(\frac{a_t}{b}\right)
+= \left(w_i S_i\!\left(\frac{a_t}{w_i}\right) - b S_i\!\left(\frac{a_t}{b}\right)\right) + \frac{a_t}{2n}(\log w_i - \log b)
+$$
+
+を得る。この右辺の第$1$項を評価するため、$y \mapsto (y)_+$の$1$-リプシッツ性$\lvert (A)_+ - (B)_+\rvert \le \lvert A - B\rvert$と、$r > a_t/b$のとき$r > a_t/w_i$も成り立って両方の正部分が$0$になることに注意する。$a_t/b \le x + 1$かつ$0 \le c(r) \le 2\Lambda(r)$（定義 58.1）であるから、チェビシェフ評価$\psi(x + 1) = \sum_{r \le x+1}\Lambda(r) = O(x)$（<!--ref:prime-map#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-chebyshev-and-prime-error.md#thm-2-2)<!--/ref-->）より
+
+$$
+\begin{aligned}
+\left\lvert w_i S_i\!\left(\frac{a_t}{w_i}\right) - b S_i\!\left(\frac{a_t}{b}\right)\right\rvert
+&\le \sum_{\substack{r \in i \\ r \le x + 1}} c(r)\left\lvert\left(\frac{a_t}{r} - w_i\right)_+ - \left(\frac{a_t}{r} - b\right)_+\right\rvert \\
+&\le 2\psi(x + 1)\,\Delta_i = O(x\Delta_i)
+\end{aligned}
+$$
+
+となる。一方、第$2$項（主項の差）は$\log w_i - \log b = \log(1 + \Delta_i/b) \in [0, \Delta_i/b]$および$a_t \le b(x + 1)$より
+
+$$
+0 \le \frac{a_t}{2n}(\log w_i - \log b) \le \frac{a_t \Delta_i}{2n b} \le \frac{(x + 1)\Delta_i}{2n} = O(x\Delta_i)
+$$
+
+で抑えられる。よってセルごとに$\bigl\lvert w_i R_i(a_t/w_i) - b R_i(a_t/b)\bigr\rvert = O(x\Delta_i) = O\bigl(\frac{b}{nx}\bigr)$である。各$(u, t, j)$には指定セルが$\#T_2 = n\delta$個しかなく、総和を$n B = \frac{1}{2}n(\#T) m b \delta$で割ると因子$n, \#T, m, b, \delta$がすべて約分され、$O(1/x)$を得る。
+
+**(3)** $y := a_t / b$とおくと$\lvert y - x\rvert \le 1$（とくに$x \ge 3$より$y \ge x - 1 \ge 2 \ge 1$、かつ$y \le x + 1$）である。式`(58.1)`における$R_{q, d}(y) - R_{q, d}(x)$の差を$3$つに分けて評価する。第$1$に素数冪和$S_{q, d}$の差は、係数$(1 + \chi_q(r))(1 - \chi_d(r)) \in [0, 4]$と正部分の$1$-リプシッツ性、さらに$\max(x, y) \le x + 1$より
+
+$$
+\left\lvert S_{q, d}(y) - S_{q, d}(x)\right\rvert
+\le 4\sum_{1 \le r \le x + 1}\frac{\Lambda(r)}{r}\lvert y - x\rvert
+\le 4\sum_{1 \le r \le x + 1}\frac{\Lambda(r)}{r}
+$$
+
+となる。アーベルの部分和分（<!--ref:arithmetic-abel#thm-1-3|第{n}章 定理 {n}.3-->[第1章 定理 1.3](./ch01-arithmetic-and-abel-summation.md#thm-1-3)<!--/ref-->）を$f(u) = 1/u$に適用すれば、$\psi(u) = O(u)$より
+
+$$
+\sum_{1 \le r \le x + 1}\frac{\Lambda(r)}{r}
+= \frac{\psi(x + 1)}{x + 1} + \int_1^{x + 1}\frac{\psi(u)}{u^2}\,du
+= O(1 + \log x) = O(\log x)
+$$
+
+である（$x \ge 3$）。第$2$に主項$u \log u$の差は、平均値の定理からある$\xi \in [x - 1, x + 1]$に対して$\lvert y\log y - x\log x\rvert = (\log\xi + 1)\lvert y - x\rvert \le \log(x + 1) + 1 = O(\log x)$である。
+
+第$3$に$1$次項の差は$\lvert 1 + \gamma_{\mathrm{E}} + c_{\chi_q} - c_{\chi_d} - c_\eta\rvert \lvert y - x\rvert$であり、評価Bの$\lvert c_\chi\rvert \le 4\log x$を$3$項に適用すれば$O(\log x)$（定数も絶対定数）となる。ゆえにすべての$t \in T$で$\lvert R_{q, d}(a_t/b) - R_{q, d}(x)\rvert = O(\log x)$である。
+
+最後に式`(58.6)`を$u, t, j$で和をとり$n B$で割ると、定理 58.1 (3)の式`(58.7)`（$\sum_{t \in T}\sum_{j=1}^m \frac{\delta b}{2} R_{q, d}(a_t/b)$を$B = \frac{1}{2}(\#T) m b \delta$で割ると平均$\frac{1}{\#T}\sum_{t \in T} R_{q, d}(a_t/b)$になる）と(1), (2), (3)の誤差評価より
+
+$$
+\frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\bigl(P_{u, t, j} - M_{u, t, j}\bigr)
+= R_{q, d}(x) + O(\log x) + O\!\left(\frac{1}{x}\right) + o_\varepsilon(1)
+= R_{q, d}(x) + O_\varepsilon(1 + \log x)
+$$
+
+を得る（$o_\varepsilon(1)$は$\varepsilon$のみに依存する閾値以降で有界、$O(\log x)$と$O(1/x)$の暗黙定数は絶対定数である）。$\blacksquare$
+
+### 窓データ仮定$(\mathrm{H}12)$と長い窓からのRHへの条件付き帰結
+
+ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)原版ゼータ解説v2 Part III §III.11 §7では、仮定$(\mathrm{H}12)(\mathrm{a})$〜$(\mathrm{e})$として長い窓上のデータ供給条件を定めている。ここからはそのうち次の導出に使う帰結だけを正確な量化順序で抜き出して仮定しよう（別の存在主張から別々の変数を勝手に繋ぎ合わせることはしない）：
+
+1. 先に絶対定数$C_{\mathrm{abs}}, e_L \ge 0$と閾値$\varepsilon_1 \in (0, \frac{1}{52}]$が固定される。
+2. 各$\varepsilon \in (0, \varepsilon_1)$に対して定数$J = J(\varepsilon) \ge 1$等（したがって補題 58.3の誤差閾値も$\varepsilon$のみで一様に決まる）が固定される。
+3. 任意に大きい実数$Z$（任意の$Y_0 \ge 1$に対しある$Z \ge Y_0$）が存在して、長い窓$[Z, Z^{3/2}]$内の**すべての実数$x \in [Z, Z^{3/2}]$**に対し、ある内部補助規模$Y_{\mathrm{aux}} \in [x^{1/J}, x]$（<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->の窓左端記号$Y$とは別であり、$Z$と一致する必要はない）と、その$x$におけるすべての$u \in H$に共通のデータ$(q, d, n, m, k, b, T, T_2, (a_t)_{t \in T}, (w_{u, j}))$が存在し（$q, d$等は$x$に依存してよい）、主要不等式$(M)$（式`(58.4)`）、評価B・評価C、ならびに$(\mathrm{H}0)(\mathrm{b}),\ (\mathrm{H}12)(\mathrm{e})$の尺度条件
+
+$$
+x^{1/2 - \varepsilon} \le m \le x^{1/2 + \varepsilon/2}, \qquad x m \le k \le n^2 x^{1/2 - \varepsilon}
+$$
+
+および$x^{2 + 8\varepsilon} \le n \le 2 x^{2 + 8\varepsilon}$・$\delta \ge x^{-\varepsilon}$・$\frac{\#T}{n} \ge \frac{1}{2}x^{-\varepsilon/8}$を同時に満たす。
+
+この仮定のもとで、原版ゼータ解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の`(III.370)`とCorollary M11にあたる次の定理を、細部まで手で追える形で証明しよう。
+
+<a id="thm-58-2"></a>
+> **定理 58.2（主要不等式$(M)$と窓データ仮定$(\mathrm{H}12)$からの長い窓評価とRHの条件付き帰結）**
+> 上記の窓データ仮定$(\mathrm{H}12)$と主要不等式$(M)$（式`(58.4)`）が成り立つと仮定する。
+>
+> 1. **長い窓$[Z, Z^{3/2}]$における$G(x)$の片側上界（`(III.370)`）**
+>    固定した各$\varepsilon \in (0, \varepsilon_1)$に対して十分大きな閾値$X_0(\varepsilon) \ge 3$（一様で窓$Z$や$(q, d)$に依存しない）が存在し、$Z \ge X_0(\varepsilon)$となる任意の上記の窓$[Z, Z^{3/2}]$上の**すべての実数$x \in [Z, Z^{3/2}]$**に対して
+>
+>    $$
+>    G(x) \le x^{1/2 + (C_{\mathrm{abs}} + e_L + 8)\varepsilon} \tag{58.8}
+>    $$
+>
+>    が成り立つ。
+> 2. **リーマン予想への条件付き帰結（Corollary M11）**
+>    上記仮定のもとで<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->を適用すると、リーマンゼータ関数$\zeta(s)$のリーマン予想（<!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->）が従う。
+
+**証明.** **(1)** $\varepsilon \in (0, \varepsilon_1)$を固定し、$X_{\mathrm{lem}}(\varepsilon) \ge \max\bigl(3, (\log 3)^{3/\varepsilon}\bigr)$を補題 58.3の誤差$o_\varepsilon(1)$が有界となる$\varepsilon$依存の閾値以上にとる。まず$Z \ge X_{\mathrm{lem}}(\varepsilon)$なる窓の各$x \in [Z, Z^{3/2}]$で（$x \ge 3$かつ$\frac{1}{3}\exp(x^{\varepsilon/3}) \ge 1$）、$E/B$の$4$項を$(\mathrm{H}0)(\mathrm{b}), (\mathrm{H}12)(\mathrm{e})$から順に抑える：
+
+$$
+\begin{aligned}
+\frac{x}{m} &\le \frac{x}{x^{1/2 - \varepsilon}} = x^{1/2 + \varepsilon}, \\
+\frac{xm}{k} &\le \frac{xm}{xm} = 1 \le x^{1/2 + \varepsilon}, \\
+m &\le x^{1/2 + \varepsilon/2} \le x^{1/2 + \varepsilon}, \\
+\frac{k}{n^2} &\le \frac{n^2 x^{1/2 - \varepsilon}}{n^2} = x^{1/2 - \varepsilon} \le x^{1/2 + \varepsilon}.
+\end{aligned}
+$$
+
+これら$4$項の和は$4 x^{1/2 + \varepsilon}$以下であるから、式`(58.4)`より
+
+$$
+\frac{1}{n B}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m}\bigl(P_{u, t, j} - M_{u, t, j}\bigr)
+\le \frac{E}{B}
+\le 4 x^{1/2 + (C_{\mathrm{abs}} + e_L + 7)\varepsilon}
+$$
+
+を得る。補題 58.3 (3)を組み合わせれば、$\varepsilon$のみに依存する定数$K_1(\varepsilon) > 0$に対して
+
+$$
+R_{q, d}(x) \le 4 x^{1/2 + (C_{\mathrm{abs}} + e_L + 7)\varepsilon} + K_1(\varepsilon)(1 + \log x)
+$$
+
+が成り立つ。さらに補題 58.1 (3)（式`(58.2)`）から$G(x) = R_{q, d}(x) - G_{\chi_q}(x) + G_{\chi_d}(x) + G_\eta(x)$であり、評価Bを$3$つのひねり残差に適用すると$\lvert -G_{\chi_q}(x) + G_{\chi_d}(x) + G_\eta(x)\rvert \le 3 x^{1/2 + \varepsilon/2} \le 3 x^{1/2 + (C_{\mathrm{abs}} + e_L + 7)\varepsilon}$となるから、
+
+$$
+G(x) \le 7 x^{1/2 + (C_{\mathrm{abs}} + e_L + 7)\varepsilon} + K_1(\varepsilon)(1 + \log x)
+$$
+
+が従う。ここで$x^\varepsilon \to +\infty$（$x \to \infty$）かつ$K_1(\varepsilon)(1 + \log x) x^{-1/2 - (C_{\mathrm{abs}} + e_L + 7)\varepsilon} \to 0$であるから、$\varepsilon$のみに依存する十分大きな閾値$X_0(\varepsilon) \ge X_{\mathrm{lem}}(\varepsilon)$を一度選んでおけば、すべての$x \ge X_0(\varepsilon)$で右辺全体が$x^{1/2 + (C_{\mathrm{abs}} + e_L + 8)\varepsilon}$以下に吸収される。ゆえに$Z \ge X_0(\varepsilon)$なら窓$[Z, Z^{3/2}]$のすべての$x$で式`(58.8)`が成り立つ。
+
+**(2)** 任意の$\theta \in (\frac{1}{2}, 1)$を固定し、まず$\varepsilon \in (0, \varepsilon_1)$を
+
+$$
+\frac{1}{2} + (C_{\mathrm{abs}} + e_L + 8)\varepsilon \le \theta
+$$
+
+となるように小さく選ぶ（$C_{\mathrm{abs}}, e_L \ge 0$は$\varepsilon$より先に固定されているため必ず選べる）。
+
+次に任意に与えた$Y_0 \ge 1$に対し、$Y_1 := \max\bigl(Y_0, X_0(\varepsilon)\bigr)$とすれば、(1)と窓仮定$(\mathrm{H}12)$から$Z \ge Y_1 \ge Y_0$なる窓$[Z, Z^{3/2}]$が存在し、すべての$x \in [Z, Z^{3/2}]$で$G(x) \le x^\theta$が成り立つ。<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->を$Y = Z,\ C = 1$で適用すれば、$\zeta(s)$は$\{\operatorname{Re}(s) > \theta\}$に零点を持たない。これがすべての$\theta \in (\frac{1}{2}, 1)$で成り立つため、$\Theta = \frac{1}{2}$すなわちリーマン予想が従う。$\blacksquare$
+
+### 窓の穴をもつ連続関数と「関数不変性」の注意
+
+なぜ定理 58.2の最後で、半直線$[X_0, \infty)$全体を要する<!--ref:smoothed-reduction#prop-36-1|第{n}章 命題 {n}.1-->[第36章 命題 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#prop-36-1)<!--/ref-->ではなく、高階微分局所化による<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->が不可欠だったのか。対数座標$u = \log x$上で各$k \in \mathbb{N}$の窓$[4^k, \frac{3}{2}\cdot 4^k]$には触れない区間$I_k = [\frac{7}{4}\cdot 4^k, \frac{9}{4}\cdot 4^k]$の上だけにテント型の山$\tau(u) \in [0, 1]$（中点$2\cdot 4^k$で値$1$）を置いた連続関数
+
+$$
+f(x) := x^{1/2} + \tau(\log x)\,x^{3/4} \qquad (x \ge 1)
+$$
+
+を考えよう。$Z_k = \exp(4^k)$の窓$[Z_k, Z_k^{3/2}]$上では$\tau(\log x) = 0$ゆえ$f(x) = x^{1/2}$がぴったり成り立つが、窓の間の「穴」$x_k^* = \exp(2\cdot 4^k)$では$f(x_k^*) > (x_k^*)^{3/4}$となり、$\theta < \frac{3}{4}$では半直線全体での一様評価が破綻する<!--mn:mn-58-3-->（<!--ex:long-window-comparison#exr-58-3|問題 {n}.3-->[問題 58.3](../exercises/ex58.md#exr-58-3)<!--/ex--> (2)では、$f(x) - x^{1/2}$のメリン変換が$s = \frac{3}{4}$に実特異点をもち、正の実軸上に極のない$F(s)$とどう異なるかを検算する）。
+
+::: margin mn-58-3 | 窓の穴と単一関数条件 | 半直線全体での一様評価が破綻する
+窓の間にある穴で大きな値が現れても、窓内$[Z, Z^{3/2}]$で上界が成り立つ限り定理 36.1は通ります。ただしその際、窓内で評価される関数$G(x)$自体は$x$ごとに別の関数へ変わってはならず、同じ1つの関数である必要があります。
+:::
+
+ここにもう一つの重要な落とし穴がある。<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->で積分される関数$G(x)$は、窓や点$x$ごとに変わってはならない固定された関数でなければならない。原版経路では各点$x \in [Z, Z^{3/2}]$ごとに補助素数対$(q, d)$や表のパラメータが動いてよいものの、最後の評価Bで$3$つのひねりをすべて絶対値で切り落として**$(q, d)$に依存しない同一の関数$G(x)$**の上界`(58.8)`へ戻したからこそ、定理 36.1が正しく適用できる。
+
+### 短縮版経路との比較
+
+これで<!--chtext:main-inequality-->第57章<!--/chtext-->の短縮版経路との対比も完結した。本章の原版ゼータ直接経路（[`[Rub26]`](../references/bibliography.md#bib-rub26) v2）と、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の短縮版経路（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の違いを4つの軸で対照しよう。
+
+1. **残差の定義と規格化**
+   原版の式`(58.1)`と$G(x)$は重み$(x/r - 1)_+$（$x$を掛けた尺度）であり、式`(58.8)`の片側上界は正べき$x^{1/2 + O(\varepsilon)}$で表される。これに対し短縮版の<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->が用いる$R_{q_0}(u)$は重み$(\frac{1}{n} - \frac{1}{u})_+$（$u$で割った尺度）ゆえ、<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](../outline.md#ch-main-inequality)<!--/ref-->の片側上界は負べき$R_{q_0}(u) \le u^{\beta - 1}$（$\frac{1}{2} < \beta < 1$）をとる（$q_0 = 1$のときの$x R_1(x) = G(x) - G_{\chi_d}(x)$の換算は<!--ex:long-window-comparison#exr-58-4|問題 {n}.4-->[問題 58.4](../exercises/ex58.md#exr-58-4)<!--/ex-->で確認する）。
+2. **評価区間と二尺度分解**
+   原版経路は任意に大きい$Z$に対する飛び飛びの長い窓$[Z, Z^{3/2}]$の上界から<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->で無零点性を得る。一方、短縮版経路は<!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](../outline.md#ch-main-inequality)<!--/ref-->の$m R \le f a (\log b)^5$（絶対値なし）と<!--ref:main-inequality#thm-57-2|定理 {n}.2-->[定理 57.2](../outline.md#ch-main-inequality)<!--/ref-->の合計残差分解$R = a\bigl\{\#T(R_{q_0}(x) - R_{q_0}(x_1)) + D_s R_1(x_1)\bigr\}$および実数への補間によって、**十分大きいすべての実数$u$**に対する片側上界を直接得る。
+3. **固定された組$P = (q_0, d)$と最終の$d$全称**
+   短縮版の関数$R_{q_0}(u)$は固定した補助組$P = (q_0, d)$に依存するため、$u$ごとに$d$を取り替えては<!--ref:dirichlet-grh#cor-41-1|第{n}章 系 {n}.1-->[第41章 系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->が使えない。そこで<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](../outline.md#ch-main-inequality)<!--/ref-->は**任意の固定された$P = (q_0, d)$ごとに**十分大きい全実数$u$で評価し、<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](../outline.md#ch-main-inequality)<!--/ref-->では任意の法$q'$を$q_0 = 18480 q'$へ上げて$d \equiv q_0/2 - 1 \pmod{q_0}$を満たす**すべての素数$d$**でその片側評価を揃えた上で、<!--chtext:dirichlet-grh-->第41章<!--/chtext-->の二次ひねり同時非消滅（<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->）により良い$d$を$1$つ選んで全ディリクレ$L$関数のGRHとRHを得る。
+4. **主項の相殺方式**
+   原版解説が格子平均傾斜$\mu_{\mathrm{CC}}$の両辺相殺（補題 58.2の骨格）を用いるのに対し、短縮版は<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](../outline.md#ch-main-inequality)<!--/ref-->の$h_{\mathrm{main}} \ge 0$によって<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を同じ独立列上で比較する。
+
+---
+
+<a id="sec-58-4"></a>
+## §58.4 証明全体の依存関係と全論理の総括
+
+::: prereq
+### リーマン予想とディリクレGRHの定式化 | <!--ref:zeros#def-16-3|第{n}章 定義 {n}.3-->[第16章 定義 16.3](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#def-16-3)<!--/ref-->・<!--ref:dirichlet-grh#def-41-1|第{n}章 定義 {n}.1-->[第41章 定義 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-1)<!--/ref-->
+$\zeta(s)$の非自明零点に対するRH、および$q' = 1$を特別場合に含むディリクレ$L$関数のGRH。
+
+### 長い窓帰着と二次ひねり片側帰着 | <!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->・<!--ref:dirichlet-grh#cor-41-1|第{n}章 系 {n}.1-->[第41章 系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->
+長い窓$[Y, Y^{3/2}]$の片側評価によるRH帰着と、全実数の$R_{q_0}(x)$上界によるGRH帰着。
+
+### 保型シーソー恒等式と定数吸収 | <!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->
+二本のテータリフト鎖を結ぶシーソー恒等式と定数$c_{\mathrm{ss}}$の吸収。
+
+### 短縮版の主要不等式とGRH・RHの帰着完結 | <!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](../outline.md#ch-main-inequality)<!--/ref-->・<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](../outline.md#ch-main-inequality)<!--/ref-->
+$m R \le f a(\log b)^5$の導出から、全ディリクレ$L$関数のGRHおよびRHへの到達。
+:::
+
+### 序文から現在までの論理構造
+
+これで<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->までの本編が完結した。全体を振り返るとき最も大切なのは、**私たちが自分の手で初等段階から証明した部分**と、**文献の結果を正確な条件のもとで適用した部分**、そして**構造の類推を与えるだけの背景舞台と論理的必須前提**とを明確に見分けることである。部ごとの歩みを順に総括しよう（以下では[`[Ser26]`](../references/bibliography.md#bib-ser26)や[`[Han96]`](../references/bibliography.md#bib-han96)等の典拠の役割分担を整理する）。
+
+**第I〜III部（0〜25）**は、解析的整数論の古典的基礎を初等段階から省略なく築いた部分である。算術の基本定理と部分和分、オイラー積、複素線積分と留数定理を経て、$\xi(s) = \xi(1 - s)$の関数等式とアダマール分解からリーマン予想を定式化した（<!--chtext:zeros-->第16章<!--/chtext-->）。その上に広義リーマン積分・フーリエ変換・メリン変換・超関数・明示公式と1859年原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)の読解を重ね、素数定理とともに古典的無零点領域が臨界線$\sigma = \frac{1}{2}$に届かない壁を見極めた。
+
+**第IV部（26〜34）**は、有限体上の曲線でリーマン予想の平行世界を体験する舞台である。多項式環と有限体を公理から組み立て、奇標数の二重被覆曲線について[`[Poo06]`](../references/bibliography.md#bib-poo06)による滑らかな射影モデルと[`[Han96]`](../references/bibliography.md#bib-han96)の合同ゼータ有理性・関数等式を用いた上で、ハッセ微分と**ステパノフ**（S. A. Stepanov）の補助多項式法[`[Ste1969]`](../references/bibliography.md#bib-ste1969)によってハッセ＝ヴェイユ境界を自力で導いた。
+
+ただしこの曲線版RHは標数$0$の本証明へ直接代入される前提ではなく、高い重複度と次数・次元評価の競合という設計原理の原型を示すものである。標数$p$では$p$乗写像の加法性が多項式に高い重複度を与えたが、数体ではそれが失われるため、第VI部以降で舞台を完全に作り直す必要があった。
+
+**第V部（<!--chtext:landau-positivity-->第35章<!--/chtext-->〜<!--chtext:dirichlet-grh-->第41章<!--/chtext-->）**は、無零点性の問いを「素数和の片側上界」へ翻訳する受け皿である。ランダウの正値性定理[`[Lan1905]`](../references/bibliography.md#bib-lan1905)をメリン積分版へ拡張し、一方では$\zeta(s)$単体の長い窓帰着（<!--chtext:smoothed-reduction-->第36章<!--/chtext-->、本編<!--chtext:long-window-comparison-->第58章<!--/chtext-->で比較した経路の受け皿）を、他方ではディリクレ指標・$L(1, \chi) \ne 0$・ガウス和・関数等式の上に築いた二次ひねり残差$R_{q_0}(x)$の片側帰着（<!--chtext:dirichlet-grh-->第41章<!--/chtext-->）を確立した。<!--chtext:dirichlet-grh-->第41章<!--/chtext-->では[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり族の同時非消滅（<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->）を用いて、各素数$d \equiv q_0/2 - 1 \pmod{q_0}$ごとの片側上界から全指標のGRHを導く<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->を証明した。
+
+**第VI〜VII部（42〜49）**は、保型形式と数論的格子の舞台装置を整えた。2次体とCM体の素イデアル分解と不活性素数の定義、デデキントゼータ分解とヘッケ$L$関数（円分体の基本性質や完備$L$関数の関数等式では[`[Milne20]`](../references/bibliography.md#bib-milne20)・[`[RV99]`](../references/bibliography.md#bib-rv99)等を適用）、さらに多変数ポアソン和による格子テータ反転、基本領域上の零点位数公式、ポアンカレ級数の開展、およびCM体上のエルミート格子の類数有限性と総定値ユニタリ群上の有限次元代数的保型形式・質量重み付き内積を構築した。
+
+**第VIII部（<!--chtext:cm-theta-behrend-->第50章<!--/chtext-->〜<!--chtext:main-inequality-->第57章<!--/chtext-->）**は、本編の主軸である短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の8章にわたる論理連鎖を担った。<!--chtext:cm-theta-behrend-->第50章<!--/chtext-->でCMテータ関数の周期尺度$J$による正規化と[`[Ser26]`](../references/bibliography.md#bib-ser26)による原点微分の$p$進整性・CM正規形から不活性素数の付値下界と衝突損失を導き、<!--chtext:behrend-iwasawa-tower-->第51章<!--/chtext-->で1946年のベーレントの球面構成[`[Beh1946]`](../references/bibliography.md#bib-beh1946)による疎集合$T \subseteq \Phi_-$を明示構成して[`[Ser26]`](../references/bibliography.md#bib-ser26)の対数窓素数定理と合わせ許容データの存在を確立した。
+
+続く<!--chtext:seesaw-theta-chains-->第52章<!--/chtext-->で有限重み付き随伴・リース表現によるポアンカレ写像$\Pi$を定義し、[`[Ser26]`](../references/bibliography.md#bib-ser26)の保型シーソー恒等式の定数$c_{\mathrm{ss}}$を吸収して全捻り一斉等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$を導いた。その上で、<!--chtext:theta-lifts-->第53章<!--/chtext-->は[`[Ser26]`](../references/bibliography.md#bib-ser26)の一次評価と二次モーメント上界から貪欲法により多数の線形独立列を抽出し（**定理B**）、<!--chtext:gram-upper-bound-->第54章<!--/chtext-->はアダマール不等式と[`[Ser26]`](../references/bibliography.md#bib-ser26)の短い像ノルム上界・同時整化指数（定理A）からグラム行列式の解析的上界を導いた。
+
+さらに<!--chtext:doubling-rallis-->第55章<!--/chtext-->〜<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->は有限群二重化模型から単独のラリス内積公式[`[Ral84]`](../references/bibliography.md#bib-ral84)と区別される捻り行列式比のヘッケ$L$値比公式（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を導入し、補充列・不活性素数付値・積公式・高さ評価を合わせて算術的下界（**定理C**）を組み立てた。最後に<!--chtext:main-inequality-->第57章<!--/chtext-->が同じ独立列上で定理A＋Bと定理Cを比較し、$h_{\mathrm{main}} \ge 0$から主要不等式$m R \le f a(\log b)^5$、合計残差$R$の二尺度分解、実数$u$への補間を経て、<!--chtext:dirichlet-grh-->第41章<!--/chtext-->の帰着によりすべての指標のディリクレGRHおよびRHへと到達した。
+
+ここで本編を締めくくる前に、<!--chtext:arithmetic-abel-->第1章<!--/chtext-->から<!--chtext:main-inequality-->第57章<!--/chtext-->までの論理の流れと原版の比較経路を、読者自身が1つの表として参照できる形で確認しておこう。どの段階が初等的・古典的解析から自力で構築され、どの段階が文献から正確な適用条件付きで導入されているかを並べることで、2026年の証明全体の構造が一望できる。
+
+### 全体マップ（序文から本編の到達点まで）
+
+以上の論理関係と、手計算で証明した核・文献から条件付きで適用した主な結果<!--mn:mn-58-4-->の役割分担を$1$枚の表に総括しよう。
+
+::: margin mn-58-4 | 典拠と証明範囲の峻別 | 文献から条件付きで適用した主な結果
+本書は全800万〜1700万行規模の形式証明をそのまま筆写するのではなく、帰着の骨格、指標展開、球面疎配置、貪欲法、積公式による結合を学部数学から辿れる形で証明し、大域的な保型評価や高さ評価は出典・条件・適用範囲を明示した上で適用しています。
+:::
+
+| 範囲 | 中心対象 | 本書で証明した論理の核 | 文献から適用した主な結果 | 後続への出力 |
+| :--- | :--- | :--- | :--- | :--- |
+| 序文〜第III部（0〜25） | 複素解析・$\zeta(s)$・明示公式 | 解析接続、$\xi(s) = \xi(1 - s)$、アダマール積、明示公式、素数定理 | なし（古典基礎をすべて構成） | RH定式化と古典手法の限界 |
+| 第IV部（26〜34） | 有限体と超楕円曲線 | 有限体構造、ハッセ微分、ステパノフ補助多項式法による曲線RH | `[Poo06]`射影モデル、`[Han96]`有理性・関数等式 | 標数$p$での重複度法の原型（比喩・動機） |
+| 第V部（35〜41） | 片側帰着と$L(s, \chi)$ | ランダウ定理、長い窓帰着、$L(1, \chi) \ne 0$、相互法則、$R_{q_0}(x)$帰着 | `[Ser26]`二次ひねり同時非消滅（定理 41.2） | 二本の帰着定理（<!--chtext:smoothed-reduction-->第36章<!--/chtext-->と<!--chtext:dirichlet-grh-->第41章<!--/chtext-->） |
+| 第VI〜VII部（42〜49） | 数体・格子・保型形式 | 素イデアル分解、CM体、ポアソン反転、零点公式、類数有限性、質量内積 | `[Milne20]`円分体次数、`[RV99]`ヘッケ$L$関数等式等 | 不活性素数と代数的保型形式の舞台 |
+| 第VIII部（50〜52） | CM微分・疎集合・シーソー | 不活性素数付値下界、球面疎集合$T$、リース表現、定数$c_{\mathrm{ss}}$吸収 | `[Ser26]`原点微分整性、窓素数存在、保型シーソー恒等式 | 許容データ$D$と一斉等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$ |
+| 第VIII部（53〜57） | 三定理と主要不等式 | 貪欲法（定理B）、グラム上界、積公式下界、$m R \le f a(\log b)^5$、二尺度補間 | `[Ser26]`1次/2次評価・定理A・行列式比ヘッケ比・高さ評価 | 全ディリクレGRHと$\zeta(s)$のRH |
+| 比較経路（58） | 原版の主要不等式$(M)$ | 四残差分解、セル指標展開、$u$平均恒等式、三段階誤差評価、RH帰結 | `[Rub26]`主要不等式$(M)$・評価B・評価C・窓データ$(\mathrm{H}12)$ | ゼータ直接経路（<!--chtext:main-inequality-->第57章<!--/chtext-->の追加入力ではない） |
+
+これで章冒頭の問いに対する答えも揃った。一点$x = 100$ではなく動的な長い窓$[Z, Z^{3/2}]$上の全実数、あるいは閾値以降の半直線上の全実数を抑えることがなぜ無零点性を生むのか。また、主項の引き算で残る余りが、原版ゼータ経路では$(q, d)$を点ごとに取り替えつつ3つのひねりの絶対値評価で消す$G(x)$の長い窓評価になり、短縮版経路では固定した$P = (q_0, d)$ごとに十分大きい全実数で抑える$R_{q_0}(x)$の片側評価になるのかが、2つの帰着の設計から明瞭に見通せる。
+
+これで第VIII部までの数学的本編をすべて終えた。続く**第IX部「形式検証とリーマン予想のその先」**（<!--ch:lean-verification-->[第59章](../outline.md#ch-lean-verification)<!--/ch-->〜<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->）では、形式証明の定義・仮定・量化範囲を自分の目で監査する技術、独立チェッカーと公開検証の6段階の区別、そしてディリクレGRHとRHから開ける素数の世界となお未解決として残る山脈へと進む。
+
+---
+
+<a id="sec-58-5"></a>
+## §58.5 演習問題
+
+---
+
+<a id="col-58-01"></a>
+::: info 章末余白コラム：58個の推論を遡る——先行研究の再結合と人間による解読
+#### 1. 五つの結論から遡った58個の推論
+
+2026年11月20日に**レヴェント・アルポゲ**（Levent Alpöge）らが原版のLean 4形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)を公開した直後、その約1,740万行にも及ぶ巨大な証明ツリーの中で「本当に新しい考え方はどこにあり、過去のどの数学技法がどう組み合わされているのか」を読み解く試みが始まった。**レオニダス・アスキアナキス**（Leonidas Askianakis）の2026年12月1日公開論文[`[Ask26]`](../references/bibliography.md#bib-ask26)（§§1–4およびTable 1）はその代表的な分析の一つである。
+
+アスキアナキスは11月20日の原版リポジトリを調べ、$5$つの主要な結論から依存関係を逆向きに辿ることで、証明の骨格を担う**$58$個の推論**を選び出して分類した（同論文Table 1）。まず第$1$の軸である先行文献との比較では、選ばれた$58$個の推論の**すべて**においてその構成要素が既存の文献に現れており、さらにそのうち**$48$個**については同様の目的のために推論全体を行う例が先行研究に見つかると報告されている。
+
+ここで2つの注意が不可欠である。第$1$に、この$58$個は$5$つの結論から逆算して選び出された主要な推論の集合であって、原版約1,740万行のコード全体からの無作為抽出や全体割合の統計的推定ではない。第$2$に、これは数学的構造の先行例との対比であり、実際に著者がどの文献を読んで着想を得たかという歴史的影響を断定するものではない。
+
+#### 2. 局所導出の分類と「未解決」「誤り」の違い
+
+同論文Table 1では、これとは別の軸として「提示された入力（定理の仮定や周辺の補題）から、その推論を人間向けに局所的に導出・再構成できるか」という解読状況も分類している。その結果は、**局所導出済みが$52$個、未解決（現時点で人間向け導出が未完了）が$5$個、適用範囲の訂正を要するものが$1$個**（計$58$個）であった。
+
+この数値を読む際には、表現を正確に取り違えないことが大切である。「$58$個の推論で形式証明のすべてが証明された」わけではないのはもちろん、この「未解決$5$・範囲訂正$1$」は人間による局所的な数学的再構成の進行状況を示す区分であって、**「Leanの形式証明に$5$つの論理的誤りが見つかった」という意味とはまったく異なる**。計算機による形式検証（カーネルや独立チェッカーによる型検査の通過）と、人間が一つひとつの論証の必然性を理解して書き直す作業とは別の段階に属しており、両者の区別は続く<!--ch:verification-stages-->[第60章](../outline.md#ch-verification-stages)<!--/ch-->で公開検証の6段階として詳しく整理する。
+
+それにしても、なぜ既知の部品を並べただけでは届かなかった問題が、この組合せによって動き出したのか。象徴的な例が<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で見た1946年のベーレントの球面構成[`[Beh1946]`](../references/bibliography.md#bib-beh1946)の利用である。
+
+球面の狭義凸性で線形関係を避ける技法自体は80年前から知られていたが、今回の証明では、不活性素数の可除性を集める算術的下界（定理C側）と、二次モーメントや保型形式の大きさを抑える解析的上界（定理A・B側）という**相反する二つの評価にまったく同じ一組の補助データを同時に通用させる**必要があった。個々の部品に先行例があっても、それらを一つの大域的な不等式へ噛み合わせる整合の設計にこそ、人間による解読がなお挑み続けている難しさが凝縮されている。
+:::
