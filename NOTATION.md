@@ -96,6 +96,9 @@
 | :--- | :--- | :--- |
 | $\pi(x)$ | $x$以下の素数の個数 $\sum_{p\le x} 1$ | 導入・素数計数 |
 | $\pi(x; q, a)$ | $p \equiv a \pmod q$ を満たす$x$以下の素数の個数 | 算術級数・ディリクレ $L$ 関数 |
+| $\mathcal{P}(q, a), \pi_{\mathcal{A}}(x)$ | 合同類$p \equiv a \pmod q$に属する素数集合$\{p \in \mathcal{P} : p \equiv a \pmod q\}$、および素数部分集合$\mathcal{A} \subset \mathcal{P}$に対する計数関数$\#\{p \in \mathcal{A} : p \le x\}$ | <!--ch:primes-in-progressions#def-39-1-->[第39章](./chapters/ch39-nonvanishing-l1-and-dirichlet-theorem.md#def-39-1)<!--/ch-->定義<!--chnum:primes-in-progressions-->39<!--/chnum-->.1で導入。とくに$\pi(x; q, a) = \pi_{\mathcal{P}(q, a)}(x)$ |
+| $\delta_{\mathrm{D}}(\mathcal{A})$ | 素数部分集合$\mathcal{A} \subset \mathcal{P}$のディリクレ密度（実数$s \to 1+$で極限が存在するとき$\lim_{s \to 1+}\frac{\sum_{p \in \mathcal{A}} p^{-s}}{\sum_{p \in \mathcal{P}} p^{-s}}$） | 分母は全素数$p \in \mathcal{P}$にわたる和。解析密度ともいう |
+| $\delta_{\mathrm{nat}}(\mathcal{A})$ | 素数部分集合$\mathcal{A} \subset \mathcal{P}$の素数全体に対する相対自然密度（$x \to \infty$で極限が存在するとき$\lim_{x \to \infty}\frac{\pi_{\mathcal{A}}(x)}{\pi(x)}$） | 分母は全素数の計数関数$\pi(x)$。存在すれば$\delta_{\mathrm{D}}(\mathcal{A})$に一致するが逆は一般には不成立 |
 | $\vartheta(x)$ | 第1チェビシェフ関数 $\sum_{p\le x} \log p$ | `\vartheta` を使用 |
 | $\psi(x)$ | 第2チェビシェフ関数 $\sum_{n\le x} \Lambda(n)$ | 素数計数・明示公式 |
 | $\Lambda(n)$ | フォン・マンゴルト関数（$n=p^k\ (k\ge 1)$ のとき $\log p$、それ以外は $0$） | 素数冪の対数重み |
