@@ -954,7 +954,7 @@ export function QuotientRingTableFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 26.2：有限体の乗法群 F_q^× の巡回軌道・位数分布と最小多項式（fig-26-02）
+ * 対話型図解 27.1：有限体の乗法群 F_q^× の巡回軌道・位数分布と最小多項式（fig-27-01）
  * ============================================================================ */
 
 type Fig2602FieldId = 'F4' | 'F5' | 'F7' | 'F8' | 'F9';
@@ -1397,10 +1397,10 @@ export function MultiplicativeCycleFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 26.2：有限体の乗法群の巡回軌道、位数ごとの個数と φ(d)、および最小多項式"
+      ariaLabel="対話型図解 27.1：有限体の乗法群の巡回軌道、位数ごとの個数と φ(d)、および最小多項式"
       title={
         <>
-          対話型図解 26.2：乗法群 <MathInline tex="\mathbb{F}_q^{\times}" /> の巡回軌道、位数分布 <MathInline tex="\varphi(d)" />、および最小多項式
+          対話型図解 27.1：乗法群 <MathInline tex="\mathbb{F}_q^{\times}" /> の巡回軌道、位数分布 <MathInline tex="\varphi(d)" />、および最小多項式
         </>
       }
       subtitle={
