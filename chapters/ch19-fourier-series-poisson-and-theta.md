@@ -24,7 +24,7 @@ $$
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 $$
 
-（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、第V部（<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->）のディリクレ$L$関数の対称性を支え、さらには第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の格子テータ級数を経て第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを支える**黄金の反転対称性**にほかならない。
+（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、第V部（<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->）のディリクレ$L$関数の対称性を支え、さらには第VII部（<!--ch:modular-forms-theta-->[第45章](../outline.md#ch-modular-forms-theta)<!--/ch-->）の格子テータ級数を経て第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを支える**黄金の反転対称性**にほかならない。
 
 まず<!--ref:poisson-theta#sec-19-1|§{n}.1-->[§19.1](#sec-19-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-19-3|§{n}.3-->[§19.3](#sec-19-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**および$t \to 0+,\ t \to \infty$の精密な漸近評価を確立しよう。
 
@@ -528,14 +528,14 @@ $$
 2. シフト$x \in [0, 1]$を動かして、$0 < x < 1$では双対側に$\cos(2\pi n x)$因子が現れて正負の項が打ち消し合いながら周期和$F_t(x) = \sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2}$の極限に一致する様子と、$t$が小さいほど$F_t(x)$が定数$1/\sqrt{t}$へ平坦化する挙動を観察しよう（なお$x = 0, 1$では$\cos(2\pi n x)$因子はすべて$1$となり無限和はいずれも$\theta(t)$に一致するが、$x = 1$の空間側有限打切り和は$x = 0$の有限和と必ずしも同じではない）。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第VII部まで3度主役になる
+::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第VIII部まで3度主役になる
 本章の<!--ref:poisson-theta#thm-19-3|定理 {n}.3-->[定理 19.3](#thm-19-3)<!--/ref-->は、本書後半のクライマックスへ向けた最大の伏線です。
 1. **1859年リーマン論文の第2証明（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）**
    $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、極項$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出して関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
 2. **ディリクレ$L$関数の関数等式（第V部・<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->）**
    <!--ref:poisson-theta#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref--> (4)（シフト・変調付きポアソン和公式）とガウス和$G(\chi)$を組み合わせることで、原始指標$\chi \bmod q$に付随するテータ級数$\theta(t, \chi)$の反転公式が得られ、ディリクレ$L$関数$L(s, \chi)$の関数等式が証明されます。
-3. **格子テータ級数とアルポゲの連鎖テータリフト（第VI部・<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->、第VII部・<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
-   1次元格子$\mathbb{Z}$上のテータ関数$\theta(t)$を正定値格子・エルミート格子上のテータ級数へ一般化したものも、第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の多次元ポアソン和公式によって同じ原理で変換法則を満たし、第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）における連鎖テータリフトの土台になります。
+3. **格子テータ級数とアルポゲの連鎖テータリフト（第VII部・<!--ch:modular-forms-theta-->[第45章](../outline.md#ch-modular-forms-theta)<!--/ch-->、第VIII部・<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）**
+   1次元格子$\mathbb{Z}$上のテータ関数$\theta(t)$を正定値格子・エルミート格子上のテータ級数へ一般化したものも、第VII部（<!--ch:modular-forms-theta-->[第45章](../outline.md#ch-modular-forms-theta)<!--/ch-->）の多次元ポアソン和公式によって同じ原理で変換法則を満たし、第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）における連鎖テータリフトの土台になります。
 :::
 
 ---

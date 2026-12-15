@@ -16,7 +16,7 @@ $$
 
 である。実に<!--ch:gamma-function-->[第11章](./ch11-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
 
-しかし本章が目指すもう一つの、そして次章（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）をはじめ現代解析的整数論と本書後半（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->、<!--ch:theta-lifts..long-window-comparison-->[第49章](../outline.md#ch-theta-lifts)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）の議論を支える決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
+しかし本章が目指すもう一つの、そして次章（<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）をはじめ現代解析的整数論と本書後半（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->、<!--ch:seesaw-theta-chains..long-window-comparison-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->）の議論を支える決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
 
 チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$は、素数冪$n = p^k$を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数$\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が$1/s$のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第22章](./ch22-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
 
@@ -29,7 +29,7 @@ $$
 \end{aligned}
 $$
 
-（および$w_\varepsilon$に対する同型の公式）が**一点の留保もなく絶対収束**として成立するのである！ なぜ対称な軟化子で階段を撫でると跳びの点では自然に中点$\frac{1}{2}(\psi(x+) + \psi(x-))$に収束するのか、そしてなぜ「重みを付けて素数和を平滑化しメリン変換で解析する」という発想がリーマン予想への現代的アプローチ（第V部・第VII部）の基礎となるのか。本章でその解析的基礎を一歩ずつ完全に証明しよう。
+（および$w_\varepsilon$に対する同型の公式）が**一点の留保もなく絶対収束**として成立するのである！ なぜ対称な軟化子で階段を撫でると跳びの点では自然に中点$\frac{1}{2}(\psi(x+) + \psi(x-))$に収束するのか、そしてなぜ「重みを付けて素数和を平滑化しメリン変換で解析する」という発想がリーマン予想への現代的アプローチ（第V部・第VIII部）の基礎となるのか。本章でその解析的基礎を一歩ずつ完全に証明しよう。
 
 ---
 
@@ -673,13 +673,13 @@ $$
 1. コンパクト台窓関数による局所平滑化素数和$\sum \Lambda(n) w(n/x)$
 2. 対称軟化子による階段近似$\psi_\varepsilon(x) = \sum \Lambda(n) w_\varepsilon(n/x)$
 
-および本章で整えた「重みを付けて素数和を平滑化しメリン変換で扱う」考え方は、この先の章と第V部・第VII部へと次のように展開します。
+および本章で整えた「重みを付けて素数和を平滑化しメリン変換で扱う」考え方は、この先の章と第V部・第VIII部へと次のように展開します。
 - **<!--ch:distributions-weil-->[第21章](./ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->**
   (1)における$\widetilde{w}(s)$の任意の多項式より速い急減衰と有理型極の構造だけを使い、積分路を左へ移すことで**ヴェイユ型平滑化明示公式**を1行の条件収束トラブルもなしに完全証明します。
 - **第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）**
   対称軟化子$\psi_\varepsilon(x)$と階段$\psi(x)$の幅$\varepsilon$による挟み撃ち自体は本章の<!--ex:mellin#exr-20-4|問題 {n}.4-->[問題 20.4](../exercises/ex20.md#exr-20-4)<!--/ex-->で扱い、第V部の片側帰着では同じ$C_c^\infty$窓や軟化子幅の最適化を使うわけではありませんが、平滑化とメリン変換の手法が土台になります。<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では$\zeta(s)$に対し重み$(x/n - 1)_+$の残差$G(x) = \sum_{n=1}^\infty \Lambda(n)(x/n - 1)_+ - x\log x + (1 + \gamma_{\mathrm{E}})x$を任意に大きな$Y$の長い窓$[Y, Y^{3/2}]$上で片側評価する帰着（[`[Rub26]`](../references/bibliography.md#bib-rub26)）を、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->では<!--ch:landau-positivity-->[第35章](./ch35-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理のもとで合同類$n \equiv 1 \pmod q$と因子$1 - \chi_{-d}(n)$を入れた実重み残差$R_q(x)$の十分大きな全実数$x$での片側評価への帰着（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を確立します。
-- **第VII部（<!--ch:theta-lifts..long-window-comparison-->[第49章](../outline.md#ch-theta-lifts)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）**
-  レヴェント・アルポゲらの証明でも$C_c^\infty((0, \infty))$の窓そのものを使うわけではありません。本書の主経路（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）は短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)に沿い、外部定理の引用と線形代数の結合を分けながら、二本のテータリフト鎖と二次モーメント（<!--ch:theta-lifts-->[第49章](../outline.md#ch-theta-lifts)<!--/ch-->）、グラム行列式の解析的上界（<!--ch:gram-upper-bound-->[第50章](../outline.md#ch-gram-upper-bound)<!--/ch-->）と算術的下界（<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）から主要不等式$(\star)$を導いて$R_q(x)$を評価し、GRHとRHを完結させます（<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->）。さらに<!--ch:long-window-comparison-->[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->で原版ゼータ解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$と長い窓の経路と比較します。
+- **第VIII部（<!--ch:seesaw-theta-chains..long-window-comparison-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->）**
+  レヴェント・アルポゲらの証明でも$C_c^\infty((0, \infty))$の窓そのものを使うわけではありません。本書の主経路（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）は短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)に沿い、同文献や[`[Alp26]`](../references/bibliography.md#bib-alp26)で確立された保型・高さ評価やラリス内積公式などの結果を本書で証明する線形代数・不等式の結合部分と切り分けながら、二本のテータリフト鎖とシーソー恒等式（<!--ch:seesaw-theta-chains-->[第51章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->）、二次モーメントと平行移動像の線形独立性（定理B、<!--ch:theta-lifts-->[第52章](../outline.md#ch-theta-lifts)<!--/ch-->）、グラム行列式の解析的上界（定理A、<!--ch:gram-upper-bound-->[第53章](../outline.md#ch-gram-upper-bound)<!--/ch-->）、エルミート空間の二重化・ラリス内積公式と算術的下界（定理C、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第54章](../outline.md#ch-doubling-rallis)〜[第55章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->）から主要不等式$(\star)$を導いて$R_q(x)$を評価し、GRHとRHを完結させます（<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->）。さらに<!--ch:long-window-comparison-->[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->で原版ゼータ解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$と長い窓の経路と比較します。
 :::
 
 <a id="fig-20-01"></a>

@@ -4,7 +4,7 @@
 
 窓の外で$C x^\theta - G(x)$の非負性が仮定されない以上、<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref-->を直接使うことはできない。本章では$x$軸上の残差$G(x)$（全実数$x \ge 1$で定義）、窓の規模を決める実数$Y$、および対数座標$u = \log x$の窓左端$U := \log Y$を明確に区別しながら、メリン変換の**高階微分による局所化**でこの壁を突破する。まず<!--ref:smoothed-reduction#sec-36-1|§{n}.1-->[§36.1](#sec-36-1)<!--/ref-->で平滑化残差$G(x)$とメリン変換$F(s)$を定めて$s = 1$の極消去と全実数版帰着（<!--ref:smoothed-reduction#prop-36-1|命題 {n}.1-->[命題 36.1](#prop-36-1)<!--/ref-->）を証明し、<!--ref:smoothed-reduction#sec-36-2|§{n}.2-->[§36.2](#sec-36-2)<!--/ref-->で高階導関数積分$A_j(s)$が対数窓$[U, \frac{3}{2}U]$の外側を指数的に抑える尾部評価（<!--ref:smoothed-reduction#lem-36-2|補題 {n}.2-->[補題 36.2](#lem-36-2)<!--/ref-->）を導く。最後に<!--ref:smoothed-reduction#sec-36-3|§{n}.3-->[§36.3](#sec-36-3)<!--/ref-->で中心移動とコーシーの評価式を結合して長い窓区間の無零点帰着（<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->）を完結させる。
 
-本章で証明するのはあくまで「片側上界が仮定されれば無零点性が従う」という帰着定理であり、次章（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）以降で整えるディリクレ指標を用いた短縮版の帰着（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や、実際に片側上界を導く第VII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）の主要不等式は後の章への予告として区別する。
+本章で証明するのはあくまで「片側上界が仮定されれば無零点性が従う」という帰着定理であり、次章（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）以降で整えるディリクレ指標を用いた短縮版の帰着（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や、実際に片側上界を導く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->）の主要不等式は後の章への予告として区別する。
 
 ---
 
@@ -31,7 +31,7 @@ $\zeta(s)$の$\mathbb{C} \setminus \{1\}$への一意的解析接続、$\zeta(0)
 十分大きな$x$での片側上界から有理型積分の無極性を導く判定法、および$-\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1)$（$s \to 1$）。
 :::
 
-<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
+<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
 
 $$
 S_1(x) := \sum_{n = 1}^{\infty} \Lambda(n)\left(\frac{x}{n} - 1\right)_+
@@ -479,12 +479,12 @@ $$
 
 リーマン予想の成立下（$\Theta = \frac{1}{2} = \theta$）でこの背理法がどこで止まるかを確認すると、すべての非自明零点が$\operatorname{Re}(\rho) = \frac{1}{2}$上にあり$\operatorname{Im}(\rho) \ne 0$かつ$(0, \infty)$に極がないため$R = \sigma - \frac{1}{2}$となる。すると垂直線$\operatorname{Re}(s) = \sigma$上のどの点$s_1$からも極までの距離は$\sigma - \frac{1}{2} = R$以上になり、ステップ3の$d < R$を満たす中心が作れない仕組みになっている。
 
-::: tip ここを覚えておこう（後の章への伏線）：長い窓帰着からディリクレ指標・第VII部への接続
-本章で築いた長い窓区間の片側帰着は、続く第V部後半および第VII部へ次のように接続されます。
+::: tip ここを覚えておこう（後の章への伏線）：長い窓帰着からディリクレ指標・第VIII部への接続
+本章で築いた長い窓区間の片側帰着は、続く第V部後半および第VIII部へ次のように接続されます。
 1. **第V部後半（<!--ch:dirichlet-characters..dirichlet-grh-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）へ進む理由**
    本章は$\zeta(s)$単体の残差$G(x)$に対する帰着を確立しましたが、本書が主軸とする短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の経路では、素数を特定の合同類と虚2次体の不活性素数へ絞り込むフィルタが必要になります。その言語である**ディリクレ指標**と**ディリクレ$L$関数**を<!--ch:dirichlet-characters..gauss-sums-functional-eq-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->で基礎から整え、途中<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (1)による$L(1, \chi) \ne 0$の証明を経たうえで、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で二次ひねり付き実重み残差$R_q(x)$に対する十分大きな全実数$x$での片側帰着定理を確立します。
-2. **第VII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）における2つの帰着の活躍**
-   <!--ch:cm-theta-behrend..main-inequality-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->では、引用する専門結果を含む議論で連鎖テータリフトから主要不等式$(\star)$を導いて$R_q(x)$の片側上界を示し、ディリクレ$L$関数の一般化リーマン予想と本家リーマン予想を完結させます。続く<!--ch:long-window-comparison-->[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->では、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$が任意に大きい$Y$の長い窓$[Y, Y^{3/2}]$上で$G(x)$を抑えて本章の<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->へ直結する経路を、短縮版経路と比較します。
+2. **第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->）における2つの帰着の活躍**
+   <!--ch:cm-theta-behrend..main-inequality-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->では、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)や原版[`[Alp26]`](../references/bibliography.md#bib-alp26)で示された保型評価やラリス内積公式等の結果を証明なしで用いながら連鎖テータリフトから線形代数の議論を組み合わせて主要不等式$(\star)$を導き、$R_q(x)$の片側上界を示してディリクレ$L$関数の一般化リーマン予想と本家リーマン予想を完結させます。続く<!--ch:long-window-comparison-->[第57章](../outline.md#ch-long-window-comparison)<!--/ch-->では、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$が任意に大きい$Y$の長い窓$[Y, Y^{3/2}]$上で$G(x)$を抑えて本章の<!--ref:smoothed-reduction#thm-36-1|定理 {n}.1-->[定理 36.1](#thm-36-1)<!--/ref-->へ直結する経路を、短縮版経路と比較します。
 :::
 
 ---
