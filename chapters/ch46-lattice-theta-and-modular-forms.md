@@ -1,10 +1,10 @@
 # 第<!--chnum:modular-forms-theta-->46<!--/chnum-->章 モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る
 
-<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->では、$8$次元の偶自己双対格子$E_8$について、長さの二乗が$2$の最短ベクトルが$240$本であることを座標の場合分けで数え上げた（<!--ex:lattice-poisson-theta#exr-45-2|第{n}章 問題 {n}.2-->[第45章 問題 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ex-->では、長さの二乗が$4$の第$2$殻のベクトルが$2160$本であることも求めた）。では、半径をさらに大きくしていったとき、球面$B(x, x) = 2n$（$n \in \mathbb{N}$）上の$E_8$の格子点の個数をすべて決定するにはどうすればよいだろうか。
+<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->では、$8$次元の偶自己双対格子$E_8$について、長さの二乗が$2$の最短ベクトルが$240$本であることを座標の場合分けで数え上げた（<!--ex:lattice-poisson-theta#exr-45-2|第{n}章 問題 {n}.2-->[第45章 問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->では、長さの二乗が$4$の第$2$殻のベクトルが$2160$本であることも求めた）。では、半径をさらに大きくしていったとき、球面$B(x, x) = 2n$（$n \in \mathbb{N}$）上の$E_8$の格子点の個数をすべて決定するにはどうすればよいだろうか。
 
 もっと根本的な問いを立てよう。テータ級数$\theta_{E_8}(\tau) = 1 + 240u + 2160u^2 + \cdots$（$u = e(\tau) = e^{2\pi i\tau}$）には無限に多くのフーリエ係数が並んでいるのに、先頭の定数項$1$だけで残りの全係数が一意に決まってしまうのはなぜだろうか。
 
-手がかりは<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->で証明した$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$にある。平行移動$\tau \mapsto \tau + 1$と反転$\tau \mapsto -1/\tau$を反復すると、上半平面$\mathbb{H}$に作用するモジュラー群$\mathrm{SL}_2(\mathbb{Z})$全体が生成され、$\mathbb{H}$は単一の閉基本領域$\mathcal{F}$の像によって隙間なく敷き詰められる。
+手がかりは<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->で証明した$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$にある。平行移動$\tau \mapsto \tau + 1$と反転$\tau \mapsto -1/\tau$を反復すると、上半平面$\mathbb{H}$に作用するモジュラー群$\mathrm{SL}_2(\mathbb{Z})$全体が生成され、$\mathbb{H}$は単一の閉基本領域$\mathcal{F}$の像によって隙間なく敷き詰められる。
 
 この基本領域の境界に沿って、重さ$k$の非零モジュラー形式$f$の対数微分$f'/f$を周回積分すると（<!--ch:argument-products-->[第9章](./ch09-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理）、無限遠点と$\mathcal{F}$内の各軌道における零点位数を安定化群の位数で重み付けした総和が$\frac{k}{12}$に等しいという零点の位数公式が導かれる。零点位数は非負整数であるから、もし重さ$k$の$2$つのモジュラー形式の先頭$\lfloor k/12\rfloor + 1$個のフーリエ係数が一致すれば、その差は許容される零点総数を超えてしまい、恒等的に$0$にならざるを得ない。とくに$k = 4$では定数項$1$個だけで関数全体が決まり、続く<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で別の重さ$4$の級数を構成して比較するだけで$E_8$の全係数を得られる。
 
@@ -20,11 +20,11 @@
 ### 正則関数とオイラーの公式 | <!--ref:complex-powers#def-5-2|第{n}章 §{n}.1 定義 {n}.2-->[第5章 §5.1 定義 5.2](./ch05-holomorphic-and-complex-powers.md#def-5-2)<!--/ref-->・<!--ref:complex-powers#prop-5-2|§{n}.3 命題 {n}.2-->[§5.3 命題 5.2](./ch05-holomorphic-and-complex-powers.md#prop-5-2)<!--/ref-->
 開集合上の複素微分可能性（正則性）と$e^{i\theta} = \cos\theta + i\sin\theta$。
 
-### $E_8$格子のテータ変換則 | <!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### $E_8$格子のテータ変換則 | <!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->
 上半平面$\mathbb{H}$上の$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$。
 :::
 
-<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->で得られた$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$という$2$つの変換は、単独では素朴に見えるが、交互に合成を繰り返すと複素上半平面$\mathbb{H} := \{\tau \in \mathbb{C} : \operatorname{Im}(\tau) > 0\}$の対称性をすべて織り上げる。この構造を正確に記述する群が、整数成分で表現される$2$次特殊線形群
+<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->で得られた$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$という$2$つの変換は、単独では素朴に見えるが、交互に合成を繰り返すと複素上半平面$\mathbb{H} := \{\tau \in \mathbb{C} : \operatorname{Im}(\tau) > 0\}$の対称性をすべて織り上げる。この構造を正確に記述する群が、整数成分で表現される$2$次特殊線形群
 
 $$
 \mathrm{SL}_2(\mathbb{Z}) := \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} : a, b, c, d \in \mathbb{Z},\ ad - bc = 1\right\}
@@ -220,14 +220,14 @@ $T$と$S$自体は正則写像であり、複素平面における回転の向�
 ### ローラン展開と除去可能特異点定理 | <!--ref:residues#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-laurent-series-and-residues.md#thm-8-1)<!--/ref-->・<!--ref:residues#thm-8-2|§{n}.2 定理 {n}.2-->[§8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->
 穿孔開円板上のローラン展開、および穿孔近傍での有界性による除去可能特異点の判定。
 
-### 格子テータ級数と偶自己双対格子の変換則 | <!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#prop-45-3|命題 {n}.3-->[命題 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 格子テータ級数と偶自己双対格子の変換則 | <!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](./ch45-lattice-poisson-and-theta-series.md#prop-45-2)<!--/ref-->・<!--ref:lattice-poisson-theta#prop-45-3|命題 {n}.3-->[命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->
 格子テータ級数の正則性・$u = e(\tau)$展開と、偶自己双対格子の周期性および反転公式。
 
 ### モジュラー群の生成元 | <!--ref:modular-forms-theta#thm-46-1|§{n}.1 定理 {n}.1-->[§46.1 定理 46.1](#thm-46-1)<!--/ref-->
 $\mathrm{SL}_2(\mathbb{Z}) = \langle S, T\rangle$およびコサイクル関係式$j(\gamma_1\gamma_2, \tau) = j(\gamma_1, \gamma_2\tau)j(\gamma_2, \tau)$。
 :::
 
-<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->で見た一般の自己双対格子に対する反転公式$\theta_L(-1/\tau) = (\tau/i)^{r/2}\theta_L(\tau)$では、階数$r$が奇数であれば$\tau^{r/2}$の半整数べきの枝を選ぶ必要が生じ、また奇格子では$\theta_L(\tau + 1) = \theta_L(\tau)$ではなく$\tau + 2$の周期しか持たないため$\mathrm{SL}_2(\mathbb{Z})$の真部分群しか保たない。しかし$E_8$のように偶かつ自己双対な格子では、後に本節の定理 46.2 で証明する通り階数$r$が必ず$8$の倍数になり、$(\tau/i)^{r/2} = \tau^{r/2}$と**整数重さ**の係数因子に落ち、しかも周期$1$を保つため全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$の対称性の中にぴたりと収まる。
+<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->で見た一般の自己双対格子に対する反転公式$\theta_L(-1/\tau) = (\tau/i)^{r/2}\theta_L(\tau)$では、階数$r$が奇数であれば$\tau^{r/2}$の半整数べきの枝を選ぶ必要が生じ、また奇格子では$\theta_L(\tau + 1) = \theta_L(\tau)$ではなく$\tau + 2$の周期しか持たないため$\mathrm{SL}_2(\mathbb{Z})$の真部分群しか保たない。しかし$E_8$のように偶かつ自己双対な格子では、後に本節の定理 46.2 で証明する通り階数$r$が必ず$8$の倍数になり、$(\tau/i)^{r/2} = \tau^{r/2}$と**整数重さ**の係数因子に落ち、しかも周期$1$を保つため全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$の対称性の中にぴたりと収まる。
 
 この幸運な枠組み――整数$k \in \mathbb{Z}$を重さとし、古典の全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$に対して変換則を満たす関数――に舞台を絞ることで、<!--ref:modular-forms-theta#sec-46-4|§{n}.4-->[§46.4](#sec-46-4)<!--/ref-->の零点計数と有限次元性がそのまま適用でき、次章<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->での$E_8$の全フーリエ係数の決定へと直結する。なお本節では変換則$f(\gamma\tau) = (c\tau + d)^k f(\tau)$の指数$k$そのものを重さと呼ぶ<!--mn:mn-46-3-->。
 
@@ -305,7 +305,7 @@ $$
 
 各条件が線形結合で保たれるため$M_k(\mathrm{SL}_2(\mathbb{Z}))$は$\mathbb{C}$上のベクトル空間であり、線形汎関数$M_k \to \mathbb{C}$（$f \mapsto a_0 = f(\infty)$）の核として$S_k(\mathrm{SL}_2(\mathbb{Z}))$は部分空間をなす（とくに$\dim_{\mathbb{C}} M_k \le \dim_{\mathbb{C}} S_k + 1$）。また積についても、$f_1 \in M_{k_1}$と$f_2 \in M_{k_2}$なら$(f_1 f_2)(\gamma\tau) = (c\tau + d)^{k_1 + k_2}(f_1 f_2)(\tau)$かつ定数項は$a_0(f_1)a_0(f_2)$となるため、$f_1 f_2 \in M_{k_1 + k_2}$であり、少なくとも一方が尖点形式ならば$f_1 f_2 \in S_{k_1 + k_2}$となる。
 
-それではいよいよ、<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->の格子テータ級数がこの空間に属することを確認しよう。次の定理はザギエの解説[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 に対応する結果であるが、ここでは<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の反転公式から、標数$2$の交代形式の線形代数と$W(\tau) := (ST)\tau = -\frac{1}{\tau + 1}$の$3$回反復を用いて自力で完全に証明する。なお$W(\tau)$で$\rho = W(\rho)$を代入すると$\theta_L(\rho)$で割る誘惑に駆られるが、固定点で関数値が零になりうるため正当化できない<!--mn:mn-46-4-->点に注意が必要である。
+それではいよいよ、<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数がこの空間に属することを確認しよう。次の定理はザギエの解説[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 に対応する結果であるが、ここでは<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->の反転公式から、標数$2$の交代形式の線形代数と$W(\tau) := (ST)\tau = -\frac{1}{\tau + 1}$の$3$回反復を用いて自力で完全に証明する。なお$W(\tau)$で$\rho = W(\rho)$を代入すると$\theta_L(\rho)$で割る誘惑に駆られるが、固定点で関数値が零になりうるため正当化できない<!--mn:mn-46-4-->点に注意が必要である。
 
 ::: margin mn-46-4 | 固定点での零割りの落とし穴 | 固定点で関数値が零になりうるため正当化できない
 実際、後の定理 46.4(3)で証明する通り、$E_8$格子のテータ級数$\theta_{E_8}(\tau)$は$\tau = \rho$でまさに$\theta_{E_8}(\rho) = 0$となります。固定点で割らずに$\tau \in \mathbb{H}$のまま$3$回反復して$(\tau + 1)(W\tau + 1)(W^2\tau + 1) = -1$を求め、すべての項が正になる点$\tau = i$を代入するのが正確な道筋です。
@@ -313,18 +313,18 @@ $$
 
 <a id="thm-46-2"></a>
 > **定理 46.2（偶自己双対格子の階数$8 \mid r$とテータ級数のモジュラー性）**
-> 階数$r \in \mathbb{N}$の実正定値内積空間$(V, B)$内の任意の偶自己双対格子$L$（<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](../outline.md#ch-lattice-poisson-theta)<!--/ref-->：$L^\vee = L$かつすべての$x \in L$で$B(x, x) \in 2\mathbb{Z}$）に対して、次が成り立つ：
+> 階数$r \in \mathbb{N}$の実正定値内積空間$(V, B)$内の任意の偶自己双対格子$L$（<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](./ch45-lattice-poisson-and-theta-series.md#def-45-5)<!--/ref-->：$L^\vee = L$かつすべての$x \in L$で$B(x, x) \in 2\mathbb{Z}$）に対して、次が成り立つ：
 >
 > 1. **階数の$8$の倍数性**：$r$は$8$の倍数である（$8 \mid r$）。
 > 2. **テータ級数のモジュラー性**：格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e^{\pi i\tau B(x, x)}$は重さ$\frac{r}{2} \in 4\mathbb{N}$のモジュラー形式$\theta_L \in M_{r/2}(\mathrm{SL}_2(\mathbb{Z}))$であり、定数項$a_0(\theta_L) = 1$（すなわち$\theta_L \not\equiv 0$）をもつ。とくに$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$である。
 
-**証明.** **(1)** まず$L$が偶格子かつ自己双対であることから$r$が偶数であることを示す。$L$の$\mathbb{Z}$-基底$v_1, \dots, v_r$をとり、グラム行列$A := \bigl(B(v_i, v_j)\bigr)_{1 \le i, j \le r}$をおく。<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の整性と<!--ref:lattice-poisson-theta#thm-45-1|第{n}章 定理 {n}.1-->[第45章 定理 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->より$A \in M_r(\mathbb{Z})$かつ$\det A = \operatorname{covol}(L)^2 = \frac{\operatorname{covol}(L)}{\operatorname{covol}(L^\vee)} = 1$である。
+**証明.** **(1)** まず$L$が偶格子かつ自己双対であることから$r$が偶数であることを示す。$L$の$\mathbb{Z}$-基底$v_1, \dots, v_r$をとり、グラム行列$A := \bigl(B(v_i, v_j)\bigr)_{1 \le i, j \le r}$をおく。<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](./ch45-lattice-poisson-and-theta-series.md#def-45-5)<!--/ref-->の整性と<!--ref:lattice-poisson-theta#thm-45-1|第{n}章 定理 {n}.1-->[第45章 定理 45.1](./ch45-lattice-poisson-and-theta-series.md#thm-45-1)<!--/ref-->より$A \in M_r(\mathbb{Z})$かつ$\det A = \operatorname{covol}(L)^2 = \frac{\operatorname{covol}(L)}{\operatorname{covol}(L^\vee)} = 1$である。
 
 商空間$\overline{L} := L/2L \cong \mathbb{F}_2^r$は素体$\mathbb{F}_2 = \mathbb{Z}/2\mathbb{Z}$上の$r$次元ベクトル空間をなす。$x, y \in L$に対し$\overline{B}(x + 2L, y + 2L) := B(x, y) \bmod 2 \in \mathbb{F}_2$とおけば、$B$の整数値双線形性から$\overline{B}\colon \overline{L} \times \overline{L} \to \mathbb{F}_2$は良定義な双線形形式であり、偶性$B(x, x) \in 2\mathbb{Z}$から全$\overline{x} \in \overline{L}$で$\overline{B}(\overline{x}, \overline{x}) = 0$（交代性）を満たす。さらに基底$v_1 + 2L, \dots, v_r + 2L$に関する表現行列$A \bmod 2 \in M_r(\mathbb{F}_2)$の行列式は$1 \bmod 2 = 1 \in \mathbb{F}_2^\times$ゆえ可逆であり、$\overline{B}$は非退化（全$\overline{y}$で$\overline{B}(\overline{x}, \overline{y}) = 0 \implies \overline{x} = 0$）である。
 
 ここで「$\mathbb{F}_2$上の非退化交代双線形形式$(U, \beta)$をもつ有限次元ベクトル空間の次元$d = \dim_{\mathbb{F}_2} U$は常に偶数である」ことを$d$に関する帰納法で示す。$d = 0$なら$0$で偶数、$d = 1$なら非零元$e_1$で$\beta(e_1, e_1) = 0$となり非退化性に反するため不可能である。$d \ge 2$とし非零元$e_1 \in U$をとると、非退化性から$\beta(e_1, e_2) = 1$を満たす$e_2 \in U$が存在する。$\beta(e_1, e_1) = 0$ゆえ$e_1, e_2$は$\mathbb{F}_2$上一次独立であり、$2$次元部分空間$P := \mathbb{F}_2 e_1 \oplus \mathbb{F}_2 e_2$とその直交補空間$P^\perp := \{u \in U : \beta(u, e_1) = \beta(u, e_2) = 0\}$をとる。標数$2$では$\beta(e_2, e_1) = \beta(e_1 + e_2, e_1 + e_2) - \beta(e_1, e_2) = 1$（あるいは単に$-1 = 1$）ゆえ、任意の$u \in U$に対し$u_P := \beta(u, e_2)e_1 + \beta(u, e_1)e_2 \in P$とおけば$\beta(u - u_P, e_1) = \beta(u, e_1) - \beta(u, e_1)\beta(e_2, e_1) = 0$かつ$\beta(u - u_P, e_2) = 0$となって$u - u_P \in P^\perp$である。また$c_1 e_1 + c_2 e_2 \in P \cap P^\perp$なら$e_2, e_1$とのペアから$c_1 = c_2 = 0$となるため$U = P \oplus P^\perp$が成り立ち、直交直和上の非退化性から$\beta|_{P^\perp \times P^\perp}$も非退化交代である。帰納法の仮定より$\dim_{\mathbb{F}_2} P^\perp$は偶数であるから、$d = 2 + \dim_{\mathbb{F}_2} P^\perp$も偶数となる。よって$r = 2m$（$m \in \mathbb{N}$）は偶数である。
 
-次に$m$が$4$の倍数であることを示す。<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->より、すべての$\tau \in \mathbb{H}$に対して
+次に$m$が$4$の倍数であることを示す。<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->より、すべての$\tau \in \mathbb{H}$に対して
 
 $$
 \theta_L(\tau + 1) = \theta_L(\tau), \qquad
@@ -366,7 +366,7 @@ $$
 
 となる。両辺を正数$\theta_L(i) \ne 0$で割れば$(-i)^m = 1$、すなわち$4 \mid m$（よって$8 \mid r$）が確定する。
 
-**(2)** (1)より$m = \frac{r}{2} \in 4\mathbb{N}$かつ$(-i)^{r/2} = 1$であるから、すべての$\tau \in \mathbb{H}$で$\theta_L(\tau + 1) = \theta_L(\tau)$と$\theta_L(-1/\tau) = \tau^{r/2}\theta_L(\tau)$が成り立つ。補題 46.1(1)により全$\gamma \in \mathrm{SL}_2(\mathbb{Z})$の重さ$\frac{r}{2}$の変換則が従う。また<!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->により$\theta_L$は$\mathbb{H}$上正則で$\lim_{\operatorname{Im}(\tau) \to +\infty}\theta_L(\tau) = 1$（$a_0(\theta_L) = 1$）を満たすため、定義 46.2 より$\theta_L \in M_{r/2}(\mathrm{SL}_2(\mathbb{Z}))$である。最後に<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->より$E_8$は階数$8$の偶自己双対格子ゆえ$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$を得る。$\blacksquare$
+**(2)** (1)より$m = \frac{r}{2} \in 4\mathbb{N}$かつ$(-i)^{r/2} = 1$であるから、すべての$\tau \in \mathbb{H}$で$\theta_L(\tau + 1) = \theta_L(\tau)$と$\theta_L(-1/\tau) = \tau^{r/2}\theta_L(\tau)$が成り立つ。補題 46.1(1)により全$\gamma \in \mathrm{SL}_2(\mathbb{Z})$の重さ$\frac{r}{2}$の変換則が従う。また<!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](./ch45-lattice-poisson-and-theta-series.md#prop-45-2)<!--/ref-->により$\theta_L$は$\mathbb{H}$上正則で$\lim_{\operatorname{Im}(\tau) \to +\infty}\theta_L(\tau) = 1$（$a_0(\theta_L) = 1$）を満たすため、定義 46.2 より$\theta_L \in M_{r/2}(\mathrm{SL}_2(\mathbb{Z}))$である。最後に<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->より$E_8$は階数$8$の偶自己双対格子ゆえ$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$を得る。$\blacksquare$
 
 こうして$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$と定まったが、その第$n$フーリエ係数（長さの二乗$2n$のベクトル個数）の明示公式は続く<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で決定される。そのためにはまず、$M_k(\mathrm{SL}_2(\mathbb{Z}))$（とくに$M_4$）の次元を測り上げる道具――零点の位数公式――を次節と<!--ref:modular-forms-theta#sec-46-4|§{n}.4-->[§46.4](#sec-46-4)<!--/ref-->で構築しよう。
 

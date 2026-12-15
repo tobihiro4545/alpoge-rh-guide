@@ -2,7 +2,7 @@
 
 <!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では、$\mathbb{Z}[i]$の素イデアル一意分解から$x^2 + y^2 = n$の整数解の個数（<!--ref:dedekind-hecke#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref--> (3)）を求め、$\mathbb{Z}[\omega]$で$x^2 + xy + y^2 = n$の解を数えた（<!--ex:dedekind-hecke#exr-44-1|第{n}章 問題 {n}.1-->[第44章 問題 44.1](../exercises/ex44.md#exr-44-1)<!--/ex--> (1)）。これらはいずれも$2$次元平面上の格子で、原点から同じ距離にある格子点の個数を数える問題であった。
 
-では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、その長さのベクトルはちょうど$240$本ある。より一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。まず本章で最短ベクトル$240$本を数えて変換則を導き、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の先頭係数による一意性を経て、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->ですべての$n$に対する殻の個数を決定する。
+では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、その長さのベクトルはちょうど$240$本ある。より一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。まず本章で最短ベクトル$240$本を数えて変換則を導き、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->の先頭係数による一意性を経て、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->ですべての$n$に対する殻の個数を決定する。
 
 いまの私たちには、$E_8$の長さの二乗$\sum_{j=1}^8 x_j^2$をガウス整数$\mathbb{Z}[i]$のノルムのように乗法的に分解して数える手段はまだない。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数に迫るのが第VII部の立場である。
 
@@ -482,7 +482,7 @@ $$
 
 **(3)** 絶対収束より$\theta_L(\tau) = \sum_{n=0}^\infty r_L(n)u^n$と項を集約でき、任意の実数$s \in (0, 1)$に対し$\tau_0 := i\frac{\log(1/s)}{2\pi} \in \mathbb{H}$で$\sum_{n=0}^\infty r_L(n)s^n = \theta_L(\tau_0) < \infty$となるため、<!--ref:complex-powers#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref--> (2)より収束半径$R \ge 1$を得る。$\blacksquare$
 
-次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で扱う全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式では、変数$u = e(\tau)$についての展開の定数項が$0$であるものを**尖点形式**（カスプ形式）とよぶ。$Q$が整数値をとる格子テータ級数がこの意味で$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式になるとき、展開の定数項は$\widetilde{\theta}_L(0) = 1 \ne 0$であるため尖点形式にはならない。
+次章<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で扱う全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式では、変数$u = e(\tau)$についての展開の定数項が$0$であるものを**尖点形式**（カスプ形式）とよぶ。$Q$が整数値をとる格子テータ級数がこの意味で$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式になるとき、展開の定数項は$\widetilde{\theta}_L(0) = 1 \ne 0$であるため尖点形式にはならない。
 
 続いて複素ガウス核のフーリエ変換を計算し、主値枝$(-i\tau)^{r/2}$を明確にしたうえで格子テータ反転公式を証明する。
 
@@ -592,7 +592,7 @@ $$
 
 となり、周期$1$をもたない。一方、$K = \mathbb{Q}(i)$のトレース形式$(\alpha, \beta) \mapsto \operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}(\alpha\overline{\beta})$を$V = \mathbb{C}$全体へ実双線形に延長した形式$B_{\mathrm{Tr}}(z, w) := 2\operatorname{Re}(z\overline{w})$を入れると、$Q_{\mathrm{Tr}}(x_1 + i x_2) = x_1^2 + x_2^2 \in \mathbb{Z}$ゆえ偶格子になるが、グラム行列$2I_2$から$\operatorname{vol} = 2$、双対格子は$\frac{1}{2}\mathbb{Z}[i] \supsetneq \mathbb{Z}[i]$となって自己双対ではない。
 
-正定値実内積空間上の偶自己双対格子の階数$r$が必ず$8$の倍数になることは、次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->でモジュラー形式の理論から証明する。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
+正定値実内積空間上の偶自己双対格子の階数$r$が必ず$8$の倍数になることは、次章<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->でモジュラー形式の理論から証明する。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
 
 $$
 D_r := \left\{x = (x_1, \dots, x_r) \in \mathbb{Z}^r : \sum_{j=1}^r x_j \in 2\mathbb{Z}\right\}
@@ -651,7 +651,7 @@ $$
 冒頭の問いの前半——「$E_8$の長さの二乗$2$の最短ベクトルはなぜ$240$本なのか」——はこうして手計算で解けた。次の殻$r_{E_8}(2) = 2160$も直接数えられ（<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->）、変換則$(45.4)$をモジュラー形式の空間へ載せると一般の$n \in \mathbb{N}$に対する$r_{E_8}(n)$の公式も定まる。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
-式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
+式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
 
 さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築します。続く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータの原点微分や<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の二本のテータリフト鎖から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へと進みます。
 :::
