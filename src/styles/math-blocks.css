@@ -348,6 +348,7 @@
   border-radius: 4px;
   background-color: var(--bg-sub);
   border: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
 }
 
 .md-list {
