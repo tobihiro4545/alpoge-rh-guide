@@ -782,5 +782,5 @@ $$
 
 実際、重さ$12$では尖点形式の成分が格子の表現個数そのものを左右する。たとえば$E_8$を$3$つ直交直和した階数$24$の偶自己双対格子$L_{24} := E_8 \oplus E_8 \oplus E_8$のテータ級数は$\theta_{L_{24}}(\tau) = \theta_{E_8}(\tau)^3 = E_4(\tau)^3 \in M_{12}$であり、長さの二乗が$2$の最短ベクトルは各成分の$240$本を合わせて$720$本ある。一方、$E_4(\tau)^3$のアイゼンシュタイン成分$E_{12}$の第$1$係数は<!--ex:lattice-theta-poincare#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で求める通り$\frac{65520}{691}$となり整数にすらならない。その非整数のずれを尖点形式成分$\frac{432000}{691}\Delta(\tau)$が埋めることで、$n \ge 1$のすべての殻のベクトル個数$\frac{65520}{691}\sigma_{11}(n) + \frac{432000}{691}a_\Delta(n)$が整数として実現される。
 
-内積によって保型形式から算術的データを抽出する視点は、<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の質量重み付き内積や<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式へと引き継がれる。
+内積によって保型形式から算術的データを抽出する視点は、<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の質量重み付き内積や<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式へと引き継がれる。
 :::

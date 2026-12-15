@@ -1,6 +1,6 @@
 # 第<!--chnum:doubling-rallis-->55<!--/chnum-->章 エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ
 
-個々の保型形式の内積を一つも計算せずに、なぜグラム行列式の比の中に素数ごとの因子が見えるのか。前章<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->では、<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->で選んだ線形独立な像たちのグラム行列式に対し、無捻り像と捻り像の双方に関わる解析的な上界（<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->）を得た。ところが無捻りのグラム行列式を次章<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的な積公式へ載せるには、無捻りのグラム行列式と捻り指標$\xi$を入れたグラム行列式の比$Z(1)/Z(\xi)$を計算し、その中に現れる素数ごとの局所因子を取り出す必要がある。
+個々の保型形式の内積を一つも計算せずに、なぜグラム行列式の比の中に素数ごとの因子が見えるのか。前章<!--ch:gram-upper-bound-->[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->では、<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->で選んだ線形独立な像たちのグラム行列式に対し、無捻り像と捻り像の双方に関わる解析的な上界（<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->）を得た。ところが無捻りのグラム行列式を次章<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で算術的な積公式へ載せるには、無捻りのグラム行列式と捻り指標$\xi$を入れたグラム行列式の比$Z(1)/Z(\xi)$を計算し、その中に現れる素数ごとの局所因子を取り出す必要がある。
 
 総定値や不定値のユニタリ群上の保型形式を一つずつ成分表示して内積を計算しようとしても、アデール群の非可換性と無限次元の自由度が立ちはだかり、個々の行列成分は手計算で閉じない。この壁を迂回する道が、エルミート空間$V$に符号を反転させた$-V$を直和する**二重化法**（doubling method）である。二つのテータ核の積を二重化空間$V \oplus (-V)$のひとつのテータ核へ束ねると、二変数の保型積分がひとつの群上の相対位置の積分に畳み込まれ、個々の内積を求めないまま行列式の比がヘッケ$L$関数の部分オイラー積の比として浮かび上がる。
 
@@ -18,16 +18,16 @@
 ### CM体の内在的複素共役とエルミート形式 | <!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->
 CM拡大$E/F$の内在的複素共役$\tau_E$、第1変数反線形・第2変数線形のエルミート形式$h$、およびユニタリ群$\mathrm{U}(V, h)$。
 
-### テータリフトの随伴と第2変数線形の内積 | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### テータリフトの随伴と第2変数線形の内積 | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->
 保型形式空間のエルミート内積が第2変数線形である規約と、テータリフトの随伴作用素の基本関係。
 
-### 混合グラム行列とグラム行列式 | <!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-1|定理 {n}.1-->[定理 54.1](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### 混合グラム行列とグラム行列式 | <!--ref:gram-upper-bound#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-1|定理 {n}.1-->[定理 54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-1)<!--/ref-->
 ベクトルの組に対するグラム行列$G$と行列式$\det G$、および外積ノルムによる体積の意味。
 :::
 
 ### なぜ不定値と二重化空間を許すのか
 
-<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では、実素点で常に正の値をとる**総正定値**エルミート空間だけを扱った。しかし<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の下段の鎖には不定値エルミート空間が現れるうえ、たとえもとの空間$(V, h)$が総正定値であっても、符号を反転させた$-V$を直和した空間$V \oplus (-V)$は必ず非零の等方ベクトル$(v, v)$をもつ。したがって二重化の幾何学を組む段階では、総正定値性を仮定せず、一般の**非退化**エルミート空間から出発する必要がある。
+<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では、実素点で常に正の値をとる**総正定値**エルミート空間だけを扱った。しかし<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖には不定値エルミート空間が現れるうえ、たとえもとの空間$(V, h)$が総正定値であっても、符号を反転させた$-V$を直和した空間$V \oplus (-V)$は必ず非零の等方ベクトル$(v, v)$をもつ。したがって二重化の幾何学を組む段階では、総正定値性を仮定せず、一般の**非退化**エルミート空間から出発する必要がある。
 
 以下、$E/F$をCM体（$F = E^+$は総実体、$\tau_E$は内在的複素共役）とし、$V$を$E$上の$n$次元ベクトル空間（$n \in \mathbb{N}$）とする。$V$上のエルミート形式$h\colon V \times V \to E$は本書を通じて第1変数$\tau_E$-反線形・第2変数$E$-線形とし、$V$の基底に関するグラム行列$H$が$\det H \ne 0$を満たすとき$h$は**非退化**（non-degenerate）であるという。非退化性は「任意の$x \in V$で$h(x, y) = 0$ならば$y = 0$」と同値であり、任意の非零部分空間$U \subseteq V$に対して直交補空間$U^\perp := \{v \in V : h(u, v) = 0\ (\forall u \in U)\}$の次元公式$\dim_E U + \dim_E U^\perp = n$が成り立つ。
 
@@ -257,7 +257,7 @@ $$
 
 が成り立ち、$\det G(\mathbf{y}) > 0$ゆえ線形独立性の同値条件も直ちに従う。$\blacksquare$
 
-有限アーベル群の定理 55.1は「$2$変数の内積を相対位置の相関和に展開し、固有値の積としてグラム行列式を読む」構造の明快な模型を与えてくれた。しかし本番のユニタリ群は非可換な連続アデール群であり、テータリフトは異なる$2$群の保型商を結ぶ作用素であるため、$1$次元指標で空間全体を同時対角化してそのまま移すことはできない（非可換群での反例は<!--ex:doubling-rallis#exr-55-2|問題 {n}.2-->[問題 55.2](../exercises/ex55.md#exr-55-2)<!--/ex-->で調べる）。とくに<!--ref:doubling-rallis#sec-55-4|§{n}.4-->[§55.4](#sec-55-4)<!--/ref-->で現れる補助行列式$Z_j(\xi^j)$も、<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の鎖の途中の矢印の行列式ではない。次節では、本物のアデール群上で二変数を相対位置へ畳み込むラリス内積公式へ進む。
+有限アーベル群の定理 55.1は「$2$変数の内積を相対位置の相関和に展開し、固有値の積としてグラム行列式を読む」構造の明快な模型を与えてくれた。しかし本番のユニタリ群は非可換な連続アデール群であり、テータリフトは異なる$2$群の保型商を結ぶ作用素であるため、$1$次元指標で空間全体を同時対角化してそのまま移すことはできない（非可換群での反例は<!--ex:doubling-rallis#exr-55-2|問題 {n}.2-->[問題 55.2](../exercises/ex55.md#exr-55-2)<!--/ex-->で調べる）。とくに<!--ref:doubling-rallis#sec-55-4|§{n}.4-->[§55.4](#sec-55-4)<!--/ref-->で現れる補助行列式$Z_j(\xi^j)$も、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の鎖の途中の矢印の行列式ではない。次節では、本物のアデール群上で二変数を相対位置へ畳み込むラリス内積公式へ進む。
 
 ---
 
@@ -271,7 +271,7 @@ $$
 ### 代数的保型形式の空間と質量重み付き内積 | <!--ref:algebraic-automorphic-forms#def-49-2|第{n}章 定義 {n}.2-->[第49章 定義 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-3|定理 {n}.3-->[定理 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-3)<!--/ref-->
 滑らかな代数的保型形式、コンパクト開部分群での右不変性とレベル精密化に依らない正定値エルミート内積。
 
-### テータリフトとシーソー恒等式 | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### テータリフトとシーソー恒等式 | <!--ref:seesaw-theta-chains#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-2|定理 {n}.2-->[定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->
 一般のユニタリ双対対におけるテータ核とテータリフト、および保型シーソー恒等式の枠組み。
 
 ### 二重化空間と対角部分空間の幾何学 | <!--ref:doubling-rallis#def-55-1|§{n}.1 定義 {n}.1-->[§55.1 定義 55.1](#def-55-1)<!--/ref-->・<!--ref:doubling-rallis#prop-55-1|命題 {n}.1-->[命題 55.1](#prop-55-1)<!--/ref-->
@@ -476,13 +476,13 @@ $$
 ## §55.4 比較リフトと鎖のグラム行列式比
 
 ::: prereq
-### 二本のテータリフト鎖と下段の捻り | <!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](../outline.md#ch-seesaw-theta-chains)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](../outline.md#ch-seesaw-theta-chains)<!--/ref-->
+### 二本のテータリフト鎖と下段の捻り | <!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->
 下段のテータリフト鎖、許容捻り$\xi$（`MFoldTwist`）、および素点集合$Q$と$q = \prod_{w \in Q}\mathrm{N}w$の条件。
 
-### 標的空間 $\mathcal{H}_0$ と鎖の合成 $\Theta_\xi$ | <!--ref:theta-lifts#def-53-2|第{n}章 定義 {n}.2-->[第53章 定義 53.2](../outline.md#ch-theta-lifts)<!--/ref-->・<!--ref:theta-lifts#thm-53-5|定理 {n}.5-->[定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->
+### 標的空間 $\mathcal{H}_0$ と鎖の合成 $\Theta_\xi$ | <!--ref:theta-lifts#def-53-2|第{n}章 定義 {n}.2-->[第53章 定義 53.2](./ch53-chained-theta-lifts-and-second-moment.md#def-53-2)<!--/ref-->・<!--ref:theta-lifts#thm-53-5|定理 {n}.5-->[定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->
 定理Bの標的空間$\mathcal{H}_0$（次元$d_T = \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）と、鎖を$\mathcal{H}_0$に制限した写像$\Theta_\xi$。
 
-### グラム行列式と定理Aの評価 | <!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](../outline.md#ch-gram-upper-bound)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](../outline.md#ch-gram-upper-bound)<!--/ref-->
+### グラム行列式と定理Aの評価 | <!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->
 像のグラム行列式、体自己同型での共役変換、および独立列に対する解析的上界（定理A+B）。
 
 ### 1次元補助リフトの真空和と部分$L$値 | <!--ref:doubling-rallis#thm-55-4|§{n}.3 定理 {n}.4-->[§55.3 定理 55.4](#thm-55-4)<!--/ref-->・<!--ref:doubling-rallis#prop-55-2|命題 {n}.2-->[命題 55.2](#prop-55-2)<!--/ref-->
@@ -491,9 +491,9 @@ $$
 
 ### 鎖のグラム行列式 $Z(\xi)$ とは別に用意する比較用リフト
 
-<!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第51章](../outline.md#ch-behrend-iwasawa-tower)〜[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->の全条件を満たすデータ$D$を固定する。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](../outline.md#ch-theta-lifts)<!--/ref-->の標的空間を$\mathcal{H}_0$とし、その次元を$d_T := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$とおく。許容捻り$\xi$は<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の`MFoldTwist`である。すなわち$\xi$は重み$0$の$\mathrm{U}(1)$保型指標であり、分岐（非自明な剰余指標）を与える有限素点集合$Q$は$Q \cap \tau_E(Q) = \varnothing$を満たし、$q := \prod_{w \in Q}\mathrm{N}w$は$MN$と互いに素であり、各$1 \le a \le m$に対して$\xi^a$の剰余指標がすべての$w \in Q$で非自明である（$Q = \varnothing$のときは$q = 1$であり、$w \in Q$に関する冪条件は空になるため自明指標$\xi = 1$も含まれる）。
+<!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)〜[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の全条件を満たすデータ$D$を固定する。<!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->の標的空間を$\mathcal{H}_0$とし、その次元を$d_T := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$とおく。許容捻り$\xi$は<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の`MFoldTwist`である。すなわち$\xi$は重み$0$の$\mathrm{U}(1)$保型指標であり、分岐（非自明な剰余指標）を与える有限素点集合$Q$は$Q \cap \tau_E(Q) = \varnothing$を満たし、$q := \prod_{w \in Q}\mathrm{N}w$は$MN$と互いに素であり、各$1 \le a \le m$に対して$\xi^a$の剰余指標がすべての$w \in Q$で非自明である（$Q = \varnothing$のときは$q = 1$であり、$w \in Q$に関する冪条件は空になるため自明指標$\xi = 1$も含まれる）。
 
-各許容捻り$\xi$に対し、<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の下段の鎖の合成$\iota_\xi$を$\mathcal{H}_0$に制限した線形写像を$\Theta_\xi$と書き（<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](../outline.md#ch-gram-upper-bound)<!--/ref-->）、そのグラム行列の行列式を
+各許容捻り$\xi$に対し、<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖の合成$\iota_\xi$を$\mathcal{H}_0$に制限した線形写像を$\Theta_\xi$と書き（<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->）、そのグラム行列の行列式を
 
 $$
 Z(\xi) := \det(\Theta_\xi^* \Theta_\xi)
@@ -501,7 +501,7 @@ $$
 
 とおく（この表記は$\mathcal{H}_0$の正規直交基底に関する行列式であるが、比$Z(\xi)/Z(1)$をとれば任意の基底に対するグラム行列式の比に一致することを<!--ex:doubling-rallis#exr-55-4|問題 {n}.4-->[問題 55.4](../exercises/ex55.md#exr-55-4)<!--/ex-->で確かめる）。
 
-ここで本書の最も大事な区別を押さえておく必要がある。<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の下段の鎖は階数$r,\ r + t,\ r + 2t,\ \dots,\ r + mt$（$t = 5r$）の空間を順に渡っていくが、途中の段の保型形式空間全体の次元は$d_T$と異なるため、$Z(\xi)$に正方行列の積公式$\det(AB) = \det A\det B$をそのまま適用して「鎖の途中の矢印の行列式の積」へ分解することはできない。
+ここで本書の最も大事な区別を押さえておく必要がある。<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖は階数$r,\ r + t,\ r + 2t,\ \dots,\ r + mt$（$t = 5r$）の空間を順に渡っていくが、途中の段の保型形式空間全体の次元は$d_T$と異なるため、$Z(\xi)$に正方行列の積公式$\det(AB) = \det A\det B$をそのまま適用して「鎖の途中の矢印の行列式の積」へ分解することはできない。
 
 そこで短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`targetDim_eq_finrank_goodForms_spaceW`および`New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq`）では、元の鎖の途中の矢印とは別に、$1 \le j \le m$と$\eta := \xi^j$に対して$m$個の独立した**比較用リフト**
 
@@ -541,7 +541,7 @@ $$
 
 <a id="thm-55-5"></a>
 > **定理 55.5（連鎖テータリフトのグラム行列式比と比較リフトへの分解）**
-> <!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第51章](../outline.md#ch-behrend-iwasawa-tower)〜[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->の条件を満たすデータ$D$に対して、ある整数$e \in \mathbb{Z}$が存在し、すべての許容捻り$\xi$（`MFoldTwist`）について次の2点が成り立つ。
+> <!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)〜[第54章](./ch54-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の条件を満たすデータ$D$に対して、ある整数$e \in \mathbb{Z}$が存在し、すべての許容捻り$\xi$（`MFoldTwist`）について次の2点が成り立つ。
 >
 > 1. **正値性（非退化性）**：鎖のグラム行列式および$m$個の比較用リフトのグラム行列式はすべて正であり、
 >
@@ -688,5 +688,5 @@ $$
 
 1984年の論文 *Injectivity properties of liftings associated to Weil representations*（[`[Ral84]`](../references/bibliography.md#bib-ral84)）において、**スティーヴン・ラリス**（Stephen Rallis）は古典群のシンプレクティック群$\mathrm{Sp}$と直交群$\mathrm{O}$の双対対に対し、テータリフトの像の内積を元の空間上の積分に結び付ける視点から持ち上げの単射性（消滅しない条件）を体系的に調べた。続いて1987年には、**イリヤ・ピアテツキ＝シャピロ**（Ilya Piatetski-Shapiro）との共著モノグラフ *L-functions for the classical groups*（[`[PSR87]`](../references/bibliography.md#bib-psr87)）およびラリス単著の講義録 *L-Functions and the Oscillator Representation*（[`[Ral87]`](../references/bibliography.md#bib-ral87)）という異なる2著作を通じて、二重化空間$V \oplus (-V)$の退化アイゼンシュタイン級数とゼータ積分を開展し、内積の値が保型$L$関数の特殊値に比例するという**ラリス内積公式**の一般枠組みが確立された（なお、ユニタリ群上の清浄条件や鋭敏データといった2026年の証明特有の正規化は、1984年論文や1987年著作に直接含まれるものではなく現代の再構成に属する）。
 
-それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式をまったく新しい定量問題へと転用した。そこでの問いは単なる「1本の像は非零か（単射か）」にとどまらない。<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->で生き残った$n$本の線形独立な像が張る平行多面体の体積——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻りを掛けたときとで**どれほど小さく縮み得るか**を測るため、行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせてヘッケ$L$値の比を抜き出したのである。古典的な非消滅判定から体積比の精密評価への飛躍が、次章<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式と合わさって主要不等式を生む。
+それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式をまったく新しい定量問題へと転用した。そこでの問いは単なる「1本の像は非零か（単射か）」にとどまらない。<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->で生き残った$n$本の線形独立な像が張る平行多面体の体積——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻りを掛けたときとで**どれほど小さく縮み得るか**を測るため、行列式の比の分解（定理 55.5）と比較作用素の圧縮行列式（定理 55.6）を組み合わせてヘッケ$L$値の比を抜き出したのである。古典的な非消滅判定から体積比の精密評価への飛躍が、次章<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式と合わさって主要不等式を生む。
 :::

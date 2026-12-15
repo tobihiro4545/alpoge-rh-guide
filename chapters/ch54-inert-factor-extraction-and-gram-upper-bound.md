@@ -825,7 +825,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ非自明な捻りの$L$値が次章で必要になるのか
-定理 54.4で得た$n$本の線形独立列$y$と自明な捻り$\Theta_1 y$だけでは、$\det G_{\mathrm{id}}(y)$の下界までは保証されません。$\operatorname{IndexLe}(y, \delta)$で制御した行列$u$は、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての非自明な$m$重許容捻り$\xi$の像$\Theta_\xi y$をも同時に整化**します。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では$n < d_{\mathrm{T}}$なら補充して$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->の二重化法とラリス内積公式によって非自明な捻りのグラム行列式比をヘッケ$L$値の比へ移し、積公式と高さ評価から算術的下界$d_{\mathrm{T}}(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）を組み立てます。
+定理 54.4で得た$n$本の線形独立列$y$と自明な捻り$\Theta_1 y$だけでは、$\det G_{\mathrm{id}}(y)$の下界までは保証されません。$\operatorname{IndexLe}(y, \delta)$で制御した行列$u$は、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての非自明な$m$重許容捻り$\xi$の像$\Theta_\xi y$をも同時に整化**します。<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では$n < d_{\mathrm{T}}$なら補充して$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->の二重化法とラリス内積公式によって非自明な捻りのグラム行列式比をヘッケ$L$値の比へ移し、積公式と高さ評価から算術的下界$d_{\mathrm{T}}(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）を組み立てます。
 :::
 
 ---
@@ -906,5 +906,5 @@ $$
 
 （したがって$\bigl\lvert\alpha - \frac{p}{q}\bigr\rvert < \frac{1}{qN} \le \frac{1}{q^2}$）を得る。
 
-体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第VIII部の中心にも現れる。本章でアダマールの不等式と短い整形式によって張った$n$本の独立列のグラム行列式の上界は、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](../outline.md#ch-doubling-rallis)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式とヘッケ$L$値から導かれる算術的下界と衝突し、最終的に素数和の残差を縛る主要不等式へと結晶していく。
+体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第VIII部の中心にも現れる。本章でアダマールの不等式と短い整形式によって張った$n$本の独立列のグラム行列式の上界は、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](./ch55-doubling-method-and-rallis-formula.md)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で数体の積公式とヘッケ$L$値から導かれる算術的下界と衝突し、最終的に素数和の残差を縛る主要不等式へと結晶していく。
 :::

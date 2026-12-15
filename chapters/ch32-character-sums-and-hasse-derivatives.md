@@ -825,7 +825,7 @@ $$
 
 と整理できる。ここで注意すべき点は、多項式環$\mathbb{F}_q[X]$では$X^q \ne X$であり、$a^q = a$や$f(a)^e = \pm 1_{\mathbb{F}_q}$（$a \in \mathbb{F}_q,\ f(a) \ne 0_{\mathbb{F}_q}$）は点$X = a$での**評価によって初めて成り立つ等式**だということである。したがって微分$D^{(k)}$を施すより前に$X^q = X$や$f(X)^e = \pm 1_{\mathbb{F}_q}$を代入してはならず、まず多項式として$D^{(k)}P(X)$を計算したあとに点$X = a$を代入して評価する。
 
-また第VIII部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](../outline.md#ch-doubling-rallis)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
+また第VIII部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第55章](./ch55-doubling-method-and-rallis-formula.md)〜[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
 :::
 
 ---
