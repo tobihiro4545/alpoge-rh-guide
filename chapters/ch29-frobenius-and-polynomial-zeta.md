@@ -2,7 +2,7 @@
 
 第IV部「有限体と曲線上のリーマン予想」では、整数環$\mathbb{Z}$とは異なる原理で動く有限体上の多項式環や代数曲線を通じて、なぜ平行世界ではリーマン予想の類似が成り立つのかを解き明かしていく。<!--ch:polynomial-rings..frobenius-orbits-->[第26章](./ch26-ideals-and-polynomial-rings.md)〜[第28章](./ch28-frobenius-orbits.md)<!--/ch-->では、体上の多項式環$\mathbb{F}[T]$の一意分解から素数冪位数$q = p^r$の有限体$\mathbb{F}_q$、そして標数$p$のフロベニウス写像と$X^{q^n} - X$の軌道分解までを築いた。
 
-では、多項式環$\mathbb{F}_q[T]$で素数定理やゼータ関数の「平行世界版」を作ると、なぜ整数の世界よりはるかに明快な姿が現れるのだろうか。整数環$\mathbb{Z}$のゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$では、各自然数$n \in \mathbb{N}$に付く調和重み$\frac{1}{n}$（複素変数では$\frac{1}{n^s}$）が$\log n$という無理数スケールを混じえながら並び、解析接続したあとも無限個の非自明零点を持つ超越関数となって素数分布の平方根誤差を阻んでいた（<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）。これに対し、$\mathbb{F}_q[T]$のモニック多項式$f$にはノルム$\mathrm{N}(f) = q^{\deg f}$が定まり、次数$d = \deg f$ごとの基本の重み$\frac{1}{q^d}$（複素変数では$\frac{1}{q^{ds}} = u^d,\ u = q^{-s}$）を足し上げると、同じ重み$\frac{1}{q^d}$を分け合う次数$d$のモニック多項式がちょうど$q^d$個ずつ揃う。そのため無限和は単一変数$u$の等比級数へまとまり、$\frac{1}{1 - qu}$という初等的な有理関数へ閉じるのである。
+では、多項式環$\mathbb{F}_q[T]$で素数定理やゼータ関数の「平行世界版」を作ると、なぜ整数の世界よりはるかに明快な姿が現れるのだろうか。整数環$\mathbb{Z}$のゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）では、$n^{-s} = \exp(-s\log n)$に現れる$\log n$が等間隔ではなく、整数の素数分布の誤差の評価は零点の実部と関係していた（<!--ch:pnt-->[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）。これに対し、$\mathbb{F}_q[T]$のモニック多項式$f$にはノルム$\mathrm{N}(f) = q^{\deg f}$が定まり、次数$d = \deg f \in \mathbb{Z}_{\ge 0}$に対して$\mathrm{N}(f)^{-s} = \exp(-s\cdot d\log q)$の$d\log q$が等間隔になる。ここで$\frac{1}{n}$と$\frac{1}{q^d}$は$s = 1$における個々の重みにすぎず、それらの総和（$\sum_{n=1}^\infty \frac{1}{n}$や、次数$d$のモニック多項式$q^d$個にわたる$\sum_{d=0}^\infty q^d\cdot\frac{1}{q^d}$）はいずれも発散するが、$\operatorname{Re}(s) > 1$では同じ重み$q^{-ds} = u^d$（$u = q^{-s},\ 0 < \lvert u\rvert < \frac{1}{q}$）を持つ次数$d$のモニック多項式がちょうど$q^d$個ずつ揃うため、無限和は単一変数$u$の等比級数$\sum_{d=0}^\infty q^d u^d$へまとまり、$\frac{1}{1 - qu}$という初等的な有理関数へ閉じるのである。
 
 本章は次の道筋で進み、多項式環のゼータ関数から数体と関数体の「平行世界の辞書」までを完結させる：
 
@@ -15,7 +15,7 @@
 - **<!--ref:frobenius-function-field#sec-29-4|§{n}.4-->[§29.4](#sec-29-4)<!--/ref-->（数体と関数体の対応）**
   有理数体$\mathbb{Q}$と$\mathbb{F}_q(T)$の対応表およびフロベニウス写像の有無をはじめとする3つの本質的差異を整理する。
 
-本章で扱う射影直線$\mathbb{P}^1$は種数$g = 0$であり、そのゼータ関数は零点を持たない。しかし「アフィン側のオイラー積だけでは非対称であり、無限遠点を補った射影モデル上で初めて関数等式が整う」という本章の発見こそが、次章（<!--ch:curve-models-zeta-->[第30章](./ch30-curves-and-closed-points.md)<!--/ch-->）で二重被覆曲線$y^2 = f(x)$の滑らかな射影モデルと合同ゼータ関数$Z(C, u)$を構成する直接の動機になる。種数$g \ge 1$の曲線に現れる非自明零点と曲線版リーマン予想の同値性、そしてステパノフ法による証明は<!--ch:congruence-zeta..stepanov-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で順に証明する（本章では先行する構造の予告にとどめる）。
+本章で扱う射影直線$\mathbb{P}^1$は種数$g = 0$であり、そのゼータ関数は零点を持たない。しかし「アフィン側のオイラー積だけでは非対称であり、無限遠点を補った射影モデル上で初めて関数等式が整う」という本章の発見こそが、次章（<!--ch:curve-models-zeta-->[第30章](./ch30-curves-and-closed-points.md)<!--/ch-->）で二重被覆曲線$y^2 = f(x)$の滑らかな射影モデルと合同ゼータ関数$Z(C, u)$を構成する直接の動機になる。種数$g \ge 1$の曲線の合同ゼータにおける逆根の絶対値が$\sqrt{q}$であることと全ての拡大における点個数の平方根誤差の同値性、そしてステパノフ法による証明は<!--ch:congruence-zeta..stepanov-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で順に証明する（本章では先行する構造の予告にとどめる）。
 
 ---
 
@@ -67,7 +67,8 @@ $$
 \prod_{P \in \mathcal{I}_q} (1 - u^{\deg P})^{-1}
 &= \prod_{P \in \mathcal{I}_q} \left(\sum_{e=0}^\infty u^{e\deg P}\right) \\
 &= \sum_{f \in \mathcal{M}_q} u^{\deg f} \\
-&= \sum_{n=0}^\infty q^n u^n = (1 - qu)^{-1}
+&= \sum_{n=0}^\infty q^n u^n \\
+&= (1 - qu)^{-1}
 \end{aligned}
 $$
 
@@ -83,12 +84,12 @@ $$
 >    \begin{aligned}
 >    Z_{\mathbb{F}_q[T]}(u)
 >    &:= \sum_{f \in \mathcal{M}_q} u^{\deg f} \\
->    &= \prod_{P \in \mathcal{I}_q} \left(1 - u^{\deg P}\right)^{-1}
->    = \frac{1}{1 - qu}, \\
+>    &= \prod_{P \in \mathcal{I}_q} \left(1 - u^{\deg P}\right)^{-1} \\
+>    &= \frac{1}{1 - qu}, \\
 >    \zeta_{\mathbb{F}_q[T]}(s)
 >    &:= \sum_{f \in \mathcal{M}_q} \frac{1}{\mathrm{N}(f)^s} \\
->    &= \prod_{P \in \mathcal{I}_q} \left(1 - \mathrm{N}(P)^{-s}\right)^{-1}
->    = \frac{1}{1 - q^{1 - s}}
+>    &= \prod_{P \in \mathcal{I}_q} \left(1 - \mathrm{N}(P)^{-s}\right)^{-1} \\
+>    &= \frac{1}{1 - q^{1 - s}}
 >    \end{aligned}
 >    $$
 >
@@ -110,7 +111,11 @@ $$
 >    が絶対かつ広義一様収束する級数として成り立つ。したがってすべての次数$n \in \mathbb{N}$に対して誤差ゼロの等式
 >
 >    $$
->    \psi_q(n) := \sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f) = \sum_{d \mid n} d\,I_q(d) = q^n
+>    \begin{aligned}
+>    \psi_q(n)
+>    &:= \sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f) \\
+>    &= \sum_{d \mid n} d\,I_q(d) = q^n
+>    \end{aligned}
 >    $$
 >
 >    が得られる（$\psi_q(n)$は多項式版第2チェビシェフ関数である）。
@@ -167,9 +172,11 @@ $$
 各既約多項式$P \in \mathcal{I}_q$ごとに$\frac{(\deg P)\,u^{\deg P}}{1 - u^{\deg P}} = \sum_{k=1}^\infty (\deg P)\,u^{k\deg P}$と展開すると、$\lvert u\rvert < \frac{1}{q}$において二重級数は
 
 $$
+\begin{aligned}
 \sum_{P \in \mathcal{I}_q} \sum_{k=1}^\infty (\deg P)\,\lvert u\rvert^{k\deg P}
-= \sum_{P \in \mathcal{I}_q} \frac{(\deg P)\,\lvert u\rvert^{\deg P}}{1 - \lvert u\rvert^{\deg P}}
-< \infty
+&= \sum_{P \in \mathcal{I}_q} \frac{(\deg P)\,\lvert u\rvert^{\deg P}}{1 - \lvert u\rvert^{\deg P}} \\
+&< \infty
+\end{aligned}
 $$
 
 と絶対収束する（$\frac{1}{1 - \lvert u\rvert^{\deg P}} \le \frac{1}{1 - q^{-1}}$かつ$\sum_P (\deg P)\lvert u\rvert^{\deg P} \le \sum_{d=1}^\infty d q^d \lvert u\rvert^d < \infty$による）。よって無条件に和の順序を並べ替えて次数$n = k\deg P$ごとにまとめれば、定義より$\Lambda_q(P^k) = \deg P$、その他の$f \in \mathcal{M}_q$では$\Lambda_q(f) = 0$であるから、
@@ -305,17 +312,7 @@ $$
 | $9$ | $2$ | $81$ | $36$ | $\frac{81}{2}$ | $-\frac{9}{2}$ |
 | $9$ | $3$ | $729$ | $240$ | $243$ | $-3$ |
 
-<!--ref:frobenius-function-field#table-29-1|表 {n}.1-->[表 29.1](#table-29-1)<!--/ref-->を読む際は、系 29.1 (2)が上から抑えている**誤差の絶対値**$\left\lvert I_q(d) - \frac{q^d}{d}\right\rvert$と、右端列に並べた**符号付きの誤差**$I_q(d) - \frac{q^d}{d}$を区別して見てみよう。$d = 2$と$d = 4$では符号付きの誤差がちょうど$-\frac{q^{d/2}}{d}$になり、誤差の絶対値が$\frac{q^{d/2}}{d}$に張り付いているのに対し、奇数の次数$d = 3$では符号付きの誤差が$-\frac{q}{3}$となり、その絶対値$\frac{q}{3}$は平方根規模$\frac{q^{3/2}}{3}$より真に小さくとどまっている（$d = 3$には$1$以外の無平方約数が$k = 3$のみであるためである）。また$d \ge 2$のどの行でも符号付きの誤差は常に負になっているが、これは<!--ref:frobenius-function-field#thm-29-1|定理 {n}.1-->[定理 29.1](#thm-29-1)<!--/ref--> (2)の等式から$d\,I_q(d) - q^d = -\sum_{\substack{m \mid d \\ m < d}} m\,I_q(m) < 0$（真約数からの寄与を差し引くため）であることの直接の現れである。
-
-続く対話型図解では、左パネルで既約多項式の個数と平方根誤差帯（$j = 1, \dots, 12$）を、右パネルで有理関数$R = T^a(T - 1)^b P^c$の付値と積公式を連動して確かめられる。なお右パネルで扱う無限遠付値$\nu_\infty$と積公式は次節（<!--ref:frobenius-function-field#sec-29-3|§{n}.3-->[§29.3](#sec-29-3)<!--/ref-->）の<!--ref:frobenius-function-field#prop-29-1|命題 {n}.1-->[命題 29.1](#prop-29-1)<!--/ref-->で定義・証明するため、まずは左パネルで本節の公式を動かし、次節を読んだあとにここへ戻って右パネルも操作しよう。
-
-<a id="fig-29-01"></a>
-::: figure fig-29-01 対話型図解 29.1：既約多項式の個数と無限遠の付値
-1. **左パネル（本節の実験）**
-   位数$q \in \{2, 3, 4, 5, 7, 8, 9, 11, 13\}$と次数$d \in \{1, \dots, 12\}$を動かし、正規化誤差$(q^j - j\,I_q(j))/q^{j/2}$が常に理論帯$0 \sim 2$に収まること、とくに$j = 2, 4, 8$で整数比に張り付くのに対し奇数次や$j = 6, 10, 12$で$1$を少し越えたり下回ったりする振る舞いとメビウス約数和$\sum_{k \mid d}\mu(k)q^{d/k}$・検算和$\sum_{m \mid d} m\,I_q(m) = q^d$を確かめよう（有限範囲の数値確認であり、一般証明を代替しない）。
-2. **右パネル（次節<!--ref:frobenius-function-field#sec-29-3|§{n}.3-->[§29.3](#sec-29-3)<!--/ref-->の積公式の後に戻って操作）**
-   指数$a, b, c \in \{-3, \dots, 3\}$を動かし、モニック$2$次既約多項式$P$のどれを選んでも$\deg P = 2$の重み付き付値$2c$と無限遠付値$\nu_\infty(R) = -a - b - 2c$が釣り合い、和が常に$0$・絶対値の積が常に$1$になることを指数の足し算から確かめよう。
-:::
+<!--ref:frobenius-function-field#table-29-1|表 {n}.1-->[表 29.1](#table-29-1)<!--/ref-->を読む際は、<!--ref:frobenius-function-field#cor-29-1|系 {n}.1-->[系 29.1](#cor-29-1)<!--/ref--> (2)が上から抑えている**誤差の絶対値**$\left\lvert I_q(d) - \frac{q^d}{d}\right\rvert$と、右端列に並べた**符号付きの誤差**$I_q(d) - \frac{q^d}{d}$を区別して見てみよう。$d = 2$と$d = 4$では符号付きの誤差がちょうど$-\frac{q^{d/2}}{d}$になり、誤差の絶対値が$\frac{q^{d/2}}{d}$に張り付いているのに対し、奇数の次数$d = 3$では符号付きの誤差が$-\frac{q}{3}$となり、その絶対値$\frac{q}{3}$は平方根規模$\frac{q^{3/2}}{3}$より真に小さくとどまっている（$d = 3$には$1$以外の無平方約数が$k = 3$のみであるためである）。また$d \ge 2$のどの行でも符号付きの誤差は常に負になっているが、これは<!--ref:frobenius-function-field#thm-29-1|定理 {n}.1-->[定理 29.1](#thm-29-1)<!--/ref--> (2)の等式から$d\,I_q(d) - q^d = -\sum_{\substack{m \mid d \\ m < d}} m\,I_q(m) < 0$（真約数からの寄与を差し引くため）であることの直接の現れである。
 
 ---
 
@@ -326,8 +323,8 @@ $$
 ### 複素対数のべき級数と$\zeta(s)$の無限素点因子・関数等式 | <!--ref:complex-powers#thm-5-4|第{n}章 §{n}.4 定理 {n}.4-->[第5章 §5.4 定理 5.4](./ch05-holomorphic-and-complex-powers.md#thm-5-4)<!--/ref-->・<!--ref:functional-equation#thm-13-2|第{n}章 §{n}.2 定理 {n}.2-->[第13章 §13.2 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref-->・<!--ref:functional-equation#sec-13-3|§{n}.3-->[§13.3](./ch13-functional-equation-and-xi.md#sec-13-3)<!--/ref-->
 べき級数表示$-\operatorname{Log}(1 - w) = \sum_{n=1}^\infty \frac{w^n}{n}$（$\lvert w\rvert < 1$）、および$\zeta(s)$に$s = 0$で単純極を持つ無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$と因子$\frac{1}{2}s(s - 1)$を補って整関数$\xi(s) = \xi(1 - s)$を得る構造。
 
-### 多項式環の一意分解とその分数体・$\mathbb{F}_q[T]$のゼータ関数と既約多項式の存在 | <!--ref:polynomial-rings#prop-26-1|第{n}章 §{n}.2 命題 {n}.1-->[第26章 §26.2 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](#thm-29-1)<!--/ref-->・<!--ref:frobenius-function-field#cor-29-1|§{n}.2 系 {n}.1-->[§29.2 系 29.1](#cor-29-1)<!--/ref-->
-分数体$\mathbb{F}_q(T)$、多項式の次数公式・和の次数不等式、$\mathbb{F}_q[T]$の一意分解、$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1-s}}$、および任意の$q$に対する$I_q(2) \ge 1$。
+### 多項式環の一意分解とその分数体・$\mathbb{F}_q[T]$のゼータ関数 | <!--ref:polynomial-rings#prop-26-1|第{n}章 §{n}.2 命題 {n}.1-->[第26章 §26.2 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref-->・<!--ref:polynomial-rings#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref-->・<!--ref:polynomial-rings#thm-26-1|§{n}.4 定理 {n}.1-->[§26.4 定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref-->・<!--ref:frobenius-function-field#thm-29-1|§{n}.1 定理 {n}.1-->[§29.1 定理 29.1](#thm-29-1)<!--/ref-->
+準同型定理と分数体$\mathbb{F}_q(T)$、多項式の次数公式・和の次数不等式、$\mathbb{F}_q[T]$の一意分解、および$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1-s}}$。
 :::
 
 <!--ref:frobenius-function-field#thm-29-1|定理 {n}.1-->[定理 29.1](#thm-29-1)<!--/ref-->で得られた$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1 - s}}$を見ると、<!--chtext:functional-equation-->第13章<!--/chtext-->のリーマン・ゼータ関数には$s \leftrightarrow 1 - s$の関数等式があったのに対し、$\zeta_{\mathbb{F}_q[T]}(s)$では$s$を$1 - s$に取り替えると$\frac{1}{1 - q^s}$となって極の位置さえ$\operatorname{Re}(s) = 1$から$\operatorname{Re}(s) = 0$へずれてしまう。なぜ対称にならないのだろうか。
@@ -405,9 +402,11 @@ $$
 >    さらに
 >
 >    $$
+>    \begin{aligned}
 >    \xi_{\mathbb{F}_q(T)}(s)
->    := q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)
->    = \frac{1}{(q^s - 1)(1 - q^{1 - s})}
+>    &:= q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s) \\
+>    &= \frac{1}{(q^s - 1)(1 - q^{1 - s})}
+>    \end{aligned}
 >    $$
 >
 >    とおけば、$s \in \mathbb{C} \setminus \bigcup_{k \in \mathbb{Z}}\{\frac{2\pi i k}{\log q},\ 1 + \frac{2\pi i k}{\log q}\}$上で対称な関数等式
@@ -416,16 +415,25 @@ $$
 >    \xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)
 >    $$
 >
->    が成り立ち、これは$\widehat{\zeta}_{\mathbb{F}_q(T)}(1 - s) = q^{1 - 2s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$および$Z_{\mathbb{P}^1}\bigl(\frac{1}{qu}\bigr) = qu^2 Z_{\mathbb{P}^1}(u)$と同値である。
+>    が成り立ち、これは（$u = q^{-s} \in \mathbb{C} \setminus \{0, 1, \frac{1}{q}\}$のもとで）次の各関数等式と同値である：
+>
+>    $$
+>    \begin{aligned}
+>    \widehat{\zeta}_{\mathbb{F}_q(T)}(1 - s) &= q^{1 - 2s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s), \\
+>    Z_{\mathbb{P}^1}\!\left(\frac{1}{qu}\right) &= qu^2 Z_{\mathbb{P}^1}(u).
+>    \end{aligned}
+>    $$
 
 **証明.** **(1)** $R = f/g$に対し$f = c_1\prod_{P \in \mathcal{I}_q} P^{a_P}$、$g = c_2\prod_{P \in \mathcal{I}_q} P^{b_P}$（$c_1, c_2 \in \mathbb{F}_q^\times$、有限個を除き$a_P = b_P = 0$）と一意分解すると、$\nu_P(R) = a_P - b_P$であり、次数を比較すれば$\deg f = \sum_P a_P\deg P$、$\deg g = \sum_P b_P\deg P$となる。よって$\sum_P (\deg P)\nu_P(R) = \deg f - \deg g = -\nu_\infty(R)$（有限和）、すなわち$\nu_\infty(R) + \sum_{P \in \mathcal{I}_q}(\deg P)\nu_P(R) = 0$が成り立ち、$q$のべき乗をとれば$\lvert R\rvert_\infty\prod_P \lvert R\rvert_P = 1$を得る。
 
 **(2)** $\lvert u\rvert < \frac{1}{q} \le \frac{1}{2} < 1$において$\sum_{n=1}^\infty \frac{u^n}{n}$と$\sum_{n=1}^\infty \frac{(qu)^n}{n}$はともに絶対収束し、$w = u$および$w = qu$（$\lvert w\rvert < 1$）における複素対数のテイラー級数$\sum_{n=1}^\infty \frac{w^n}{n} = -\operatorname{Log}(1 - w)$（<!--ref:complex-powers#thm-5-4|第{n}章 定理 {n}.4-->[第5章 定理 5.4](./ch05-holomorphic-and-complex-powers.md#thm-5-4)<!--/ref--> (3)に$-w$を代入して得る）の指数をとれば$(1 - u)^{-1} = \exp\bigl(\sum_{n=1}^\infty \frac{u^n}{n}\bigr)$および$(1 - qu)^{-1} = \exp\bigl(\sum_{n=1}^\infty \frac{q^n u^n}{n}\bigr)$となる。掛け合わせれば
 
 $$
+\begin{aligned}
 Z_{\mathbb{P}^1}(u)
-= \frac{1}{(1 - u)(1 - qu)}
-= \exp\!\left(\sum_{n=1}^\infty \frac{q^n + 1}{n}\,u^n\right)
+&= \frac{1}{(1 - u)(1 - qu)} \\
+&= \exp\!\left(\sum_{n=1}^\infty \frac{q^n + 1}{n}\,u^n\right)
+\end{aligned}
 $$
 
 を得る（同様に$Z_{\mathbb{F}_q[T]}(u) = \exp\bigl(\sum_{n=1}^\infty \frac{q^n}{n}u^n\bigr)$であり、指数内の$q^n = \#\mathbb{A}^1(\mathbb{F}_{q^n})$がアフィン直線上の点数、$+1$が無限遠点の寄与である）。最後に$s \mapsto 1 - s$を$\xi_{\mathbb{F}_q(T)}(s)$へ代入すると、分母$(q^s - 1)(1 - q^{1 - s}) = -(1 - q^s)(1 - q^{1 - s})$において2つの因子が入れ替わるだけなので$\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$が成り立つ。これを$q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$と$u = q^{-s}$（$\frac{1}{qu} = q^{s - 1}$）で書き直せば残りの2式も従う。$\blacksquare$
@@ -435,8 +443,6 @@ $$
 ::: margin mn-29-3 | 2つのゼータの明確な区別 | アフィン・ゼータ$\zeta_{\mathbb{F}_q[T]}(s)$だけでは極が$s = 1$列にしかなく非対称
 以降の章でも、多項式環の整イデアルを数えるアフィン・ゼータと、無限遠素点を加えた射影曲線の合同ゼータ$Z(C, u)$は必ず区別して扱います。両者の差は無限遠点での点の個数（$\mathbb{P}^1$なら$+1$点）を数えるかどうかに対応します。
 :::
-
-ここで<!--ref:frobenius-function-field#sec-29-2|§{n}.2-->[§29.2](#sec-29-2)<!--/ref-->末尾の<!--ref:frobenius-function-field#fig-29-01|対話型図解 {n}.1-->[対話型図解 29.1](#fig-29-01)<!--/ref-->に戻り、右パネルの有理式$R = T^a(T - 1)^b P^c$の指数$a, b, c$を動かしてみよう。<!--ref:frobenius-function-field#cor-29-1|系 {n}.1-->[系 29.1](#cor-29-1)<!--/ref--> (1)により任意の有限体$\mathbb{F}_q$上にはモニック$2$次既約多項式が必ず$I_q(2) \ge 1$個存在するため、どの$2$次既約多項式を$P$に選んでも$\deg P = 2$となり、重み付き付値の和$a + b + 2c + \nu_\infty(R) = 0$および絶対値の積$\prod_v \lvert R\rvert_v = 1$（<!--ref:frobenius-function-field#prop-29-1|命題 {n}.1-->[命題 29.1](#prop-29-1)<!--/ref--> (1)）が成り立つ様子を指数の足し算として確認できる。
 
 ---
 
@@ -462,7 +468,8 @@ $\mathbb{F}_2(T)$の有理式$R(T) := \frac{T^3 + T + 1}{T^2(T + 1)}$を考え�
 $$
 \begin{aligned}
 \nu_\infty(R) + \sum_{P \in \mathcal{I}_2} (\deg P)\,\nu_P(R)
-&= 0 + 1 \cdot (-2) + 1 \cdot (-1) + 3 \cdot 1 = 0, \\
+&= 0 + 1 \cdot (-2) + 1 \cdot (-1) + 3 \cdot 1 \\
+&= 0, \\
 \lvert R\rvert_\infty \lvert R\rvert_T \lvert R\rvert_{T+1} \lvert R\rvert_{P_3}
 &= 2^0 \cdot 2^2 \cdot 2^1 \cdot 2^{-3} = 1
 \end{aligned}
@@ -541,17 +548,6 @@ $$
 
 <a id="sec-29-5"></a>
 ## §29.5 演習問題
-
-本章の内容を具体例と証明によって定着させるため、以下の演習問題を用意した。ヒントと完全な解答は<!--ex:frobenius-function-field|演習問題ページ-->[演習問題ページ](../exercises/ex29.md)<!--/ex-->を参照せよ。
-
-1. **問題 29.1（解析・評価｜★★☆）**
-   次数$D$以下のモニック既約多項式の累積個数$\pi_q(D) := \sum_{d=1}^D I_q(d)$に対して一様誤差評価$\bigl\lvert \pi_q(D) - \sum_{d=1}^D \frac{q^d}{d}\bigr\rvert < 4\,q^{D/2}$および固定$q$での漸近式$\pi_q(D) = \frac{q}{q - 1}\frac{q^D}{D} + O_q(q^D/D^2)$を導き、さらに$\mathbb{F}_q[T]$のメビウス関数$\mu_q(f)$の母関数から次数$n \ge 2$の無平方モニック多項式の厳密個数$q^n - q^{n-1}$を求めよ（<!--ex:frobenius-function-field#exr-29-1|問題 {n}.1-->[問題 29.1](../exercises/ex29.md#exr-29-1)<!--/ex-->）。
-2. **問題 29.2（応用・後続章への架け橋｜★★★）**
-   $\mathbb{F}_q[T]$全体へ延長した非自明乗法的指標$\widetilde{\chi}$のディリクレ$L$関数$L(u, \widetilde{\chi})$が$m - 1$次以下の多項式になることを一般証明し、$\mathbb{F}_3[T]$の法$T^2 + 1$の位数$8$指標について$L(u, \widetilde{\chi}) = 1 + (\sqrt{2} - i)u$を求めて零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$に乗ることを手計算で確認せよ（<!--ex:frobenius-function-field#exr-29-2|問題 {n}.2-->[問題 29.2](../exercises/ex29.md#exr-29-2)<!--/ex-->）。
-3. **問題 29.3（計算｜★☆☆）**
-   有理関数体$\mathbb{F}_3(T)$において$R(T) = \frac{T^3 - T}{(T - 1)^3(T^2 + 1)^2}$の分母・分子をモニック既約多項式に分解し、すべての有限素点$P \in \mathcal{I}_3$および無限遠素点$\infty$における付値$\nu_v(R)$と絶対値$\lvert R\rvert_v$、ならびに重み付き付値和$\nu_\infty(R) + \sum_{P \in \mathcal{I}_3}(\deg P)\,\nu_P(R) = 0$を手計算で確かめよ（<!--ex:frobenius-function-field#exr-29-3|問題 {n}.3-->[問題 29.3](../exercises/ex29.md#exr-29-3)<!--/ex-->）。
-4. **問題 29.4（計算・証明｜★★☆）**
-   射影直線の完備化ゼータ関数$Z_{\mathbb{P}^1}(u) = \frac{1}{(1 - u)(1 - qu)}$を部分分数分解してべき級数展開の係数$a_n = \frac{q^{n+1} - 1}{q - 1}$を求め、さらに$Z_{\mathbb{P}^1}\bigl(\frac{1}{qu}\bigr) = q u^2 Z_{\mathbb{P}^1}(u)$および$\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$の対称性を直接計算で確認して、アフィン・ゼータ$Z_{\mathbb{F}_q[T]}(u)$との振る舞いの違いを比較せよ（<!--ex:frobenius-function-field#exr-29-4|問題 {n}.4-->[問題 29.4](../exercises/ex29.md#exr-29-4)<!--/ex-->）。
 
 ---
 
