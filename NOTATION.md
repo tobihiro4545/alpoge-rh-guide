@@ -148,7 +148,7 @@
 | $\mathcal{H}_r$ | 半径$r \in (0, 2\pi)$のハンケル路（正の実軸の上岸$\infty \to r$、原点周りの正向き円周、下岸$r \to \infty$） | <!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の解析接続・関数等式で使用 |
 | $H(s)$ | ハンケル積分$-\frac{1}{2\pi i}\int_{\mathcal{H}_r}\frac{(-z)^{s-1}}{e^z - 1}\,dz$（打ち切り版は$H_R(s)$） | <!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->内限定。調和数$H_N$・ヘビサイド関数$H(x)$とは引数・文脈で区別する |
 | $\Lambda_{\mathrm{dBN}}$ | ド・ブランジュ＝ニューマン定数 | フォン・マンゴルト関数 $\Lambda(n)$ と区別 |
-| $G(x), \int_1^\infty G(x)x^{-s-1}\,dx$ | 平滑化素数冪和$G(x) := \sum_{n\le x}\Lambda(n)(x/n - 1) - x\log x + (1 + \gamma_{\mathrm{E}})x$（$x \ge 1$）とその変換 | 第31章で使用。右半平面$\sigma = \operatorname{Re}(s) > 1$で$\int_1^\infty G(x)x^{-s-1}\,dx = \frac{1}{s(s - 1)}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr) - \frac{1}{(s - 1)^2} + \frac{1 + \gamma_{\mathrm{E}}}{s - 1}$と計算され、$s = 1$の極が消える。ガウス和$G(\chi)$（§6）とは引数・文脈で区別する |
+| $G(x), \int_1^\infty G(x)x^{-s-1}\,dx$ | 平滑化素数冪和$G(x) := \sum_{n\le x}\Lambda(n)(x/n - 1) - x\log x + (1 + \gamma_{\mathrm{E}})x$（$x \ge 1$）とその変換 | <!--ch:smoothed-reduction-->[第36章](./chapters/ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で使用。右半平面$\sigma = \operatorname{Re}(s) > 1$で$\int_1^\infty G(x)x^{-s-1}\,dx = \frac{1}{s(s - 1)}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr) - \frac{1}{(s - 1)^2} + \frac{1 + \gamma_{\mathrm{E}}}{s - 1}$と計算され、$s = 1$の極が消える。ガウス和$G(\chi)$（§6）とは引数・文脈で区別する |
 
 ---
 
@@ -156,7 +156,9 @@
 
 | 記号 | 定義・意味 | 備考 |
 | :--- | :--- | :--- |
+| $\widehat{G}$ | 有限アーベル群$G$上の群指標（準同型$G \to \mathbb{C}^\times$）全体がなす双対群 | <!--ch:dirichlet-characters#def-37-1-->[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md#def-37-1)<!--/ch-->で導入（$\#\widehat{G} = \#G$）。とくに$G = U_q = (\mathbb{Z}/q\mathbb{Z})^\times$のとき、各群指標を単元外で$0$として拡張すれば法$q$のディリクレ指標を得る。フーリエ変換$\widehat{f}$（§7）とは文脈で区別する |
 | $\chi \bmod q$ | 法$q$のディリクレ指標 | 単元群$U_q := (\mathbb{Z}/q\mathbb{Z})^\times$上の準同型を単元外（$\gcd(n,q) > 1$）で$0$として$\mathbb{Z}$へ拡張。法$q = 1$では常に$1$をとる自明指標のみ |
+| $\sum_{\chi \bmod q},\ \frac{1}{\varphi(q)}\sum_{\chi \bmod q}$ | 法$q$の全$\varphi(q)$個のディリクレ指標にわたる和および指標平均 | <!--ch:dirichlet-characters#thm-37-1-->[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md#thm-37-1)<!--/ch-->の第2直交関係（$\gcd(a, q) = 1$のとき$\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\chi(n) = \mathbf{1}_{n \equiv a \pmod q}$）および<!--ch:dirichlet-l-continuation#prop-38-2-->[第38章](./chapters/ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ch-->の素数和分解で使用 |
 | $\chi_0$ | 法$q$の主指標（$\gcd(n,q)=1$ で $1$、それ以外で $0$） | |
 | 原始指標・導手 | $\chi$を誘導する最小の法を導手（conductor）といい、導手と法が一致するとき原始的（primitive）という | 導手を$f$（$f \mid q$）と記す。整数列$\{\chi(n)\}_{n\in\mathbb{Z}}$の最小正周期は$\operatorname{lcm}(f, \operatorname{rad}(q))$（$\operatorname{rad}(q) := \prod_{p \mid q} p$、$\operatorname{rad}(1) := 1$） |
 | $G(\chi)$ | ガウス和 $\sum_{a=1}^q \chi(a)e(a/q)$ | $\tau\in\mathbb{H}$ との混同を避け、$\tau(\chi)$ ではなく $G(\chi)$ を用いる |
@@ -165,8 +167,9 @@
 | $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | $\chi(-1) = (-1)^{\mathfrak{a}}$により偶指標で$\mathfrak{a}=0$、奇指標で$\mathfrak{a}=1$ |
 | $\psi(x,\chi)$ | 指標で重み付けられたチェビシェフ関数 $\sum_{n\le x}\chi(n)\Lambda(n)$ | |
 | $\psi(x; q, a)$ | 算術級数に対するチェビシェフ関数 $\sum_{\substack{n\le x \\ n\equiv a\pmod q}}\Lambda(n)$ | |
-| $\chi_d$ | 基本判別式$d$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用。とくに$d \equiv 7 \pmod 8$の素数に対する基本判別式$\Delta = -d$では、ルジャンドル記号により$\chi_{-d}(n) = \left(\frac{n}{d}\right)$ |
-| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | 第34・44章の片側帰着で使用（$q = 1$も用いる）。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
+| $\chi_\Delta$ | 基本判別式$\Delta$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用。とくに$d \equiv 7 \pmod 8$の素数を使うときは基本判別式$\Delta = -d$により$\chi_{-d}$と書き、ルジャンドル記号により$\chi_{-d}(n) = \left(\frac{n}{d}\right)$。有限体上の二次指標$\chi_2$（§8）とは文脈で区別する |
+| $\chi_3, \chi_4$ | 法$3, 4$の非主二次指標の略記（基本判別式表記ではそれぞれ$\chi_{-3}, \chi_{-4}$） | <!--ch:dirichlet-characters..primes-in-progressions-->[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md)〜[第39章](./chapters/ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で法を添字にした略記として用い、一般の基本判別式表記$\chi_\Delta$（$\Delta = -3, -4$）および有限体上の二次指標$\chi_2$（§8）と区別する |
+| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh,main-inequality-->[第41章](./outline.md#ch-dirichlet-grh)・[第52章](./outline.md#ch-main-inequality)<!--/ch-->の片側帰着で使用。式自体は$\gcd(q, d) = 1$で定義される。短縮版の応用では、対象の指標の法を$q'$（$q' = 1$も可）とし、補助法を$q = 18480q'$ととる。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
 
 ---
 
@@ -247,15 +250,15 @@
 | $g$ | 滑らかな射影曲線$C$の種数 | 奇標数における無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$ |
 | $Z(C, u), \zeta_C(s)$ | 滑らかな射影曲線$C/\mathbb{F}_q$の合同ゼータ関数 $Z(C, u) := \exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ および $\zeta_C(s) := Z(C, q^{-s})$ | $u = q^{-s}$により$\operatorname{Re}(s) = \frac{1}{2}$が$\lvert u\rvert = q^{-1/2}$に対応する |
 | $P(u), \alpha_1, \dots, \alpha_{2g}$ | 滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$の$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$における分子多項式$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u) \in \mathbb{Z}[u]$（$\deg P = 2g,\ P(0) = 1$）および逆根$\alpha_1, \dots, \alpha_{2g} \in \mathbb{C}$ | $N_n = q^n + 1 - \sum_{j=1}^{2g}\alpha_j^n$を満たし、曲線版RHはすべての$j$で$\lvert\alpha_j\rvert = \sqrt{q}$ |
-| $\chi_2, \chi_{2,n}$ | 奇素数冪$q$に対する$\mathbb{F}_q, \mathbb{F}_{q^n}$の整数値二次指標（$0$では$0$、非零平方元で$1$、非平方元で$-1$） | $\chi_{2,1} = \chi_2$。ディリクレ2次指標$\chi_d$（§6）とは文脈で区別する |
+| $\chi_2, \chi_{2,n}$ | 奇素数冪$q$に対する$\mathbb{F}_q, \mathbb{F}_{q^n}$の整数値二次指標（$0$では$0$、非零平方元で$1$、非平方元で$-1$） | $\chi_{2,1} = \chi_2$。有限体上の記号であり、ディリクレ2次指標$\chi_\Delta$や法$3, 4$の略記$\chi_3, \chi_4$（§6）とは区別する |
 | $S_n(f)$ | 二次指標和 $\sum_{x \in \mathbb{F}_{q^n}} \chi_{2,n}(f(x))$ | $N_n^{\mathrm{aff}} = q^n + S_n(f)$（とくに$N_1^{\mathrm{aff}} = q + S_1(f)$）。部分和$S_N$（§2）とは引数で区別する |
 | $R_0, R_+, R_-$ | 基礎体$\mathbb{F}_q$上で$\chi_2(f(x))$がそれぞれ$0, +1, -1$となる$x \in \mathbb{F}_q$の個数 | $R_0 + R_+ + R_- = q$、$S_1(f) = R_+ - R_-$ |
 | $D^{(k)}$ | ハッセ（Hasse）微分作用素 $D^{(k)}F(X) := [T^k]F(X + T)$ | $k \ge p$でも非零になり得る。ステパノフ法で使用 |
 | $U_k(X), e$ | 奇素数冪$q$に対する$e := (q - 1)/2$および非定数多項式$f \in \mathbb{F}_q[X]$に対する$U_k(X) := f^k D^{(k)}(f^e)/f^e$ | ハッセ微分の次数評価およびステパノフ法で使用 |
-| $m, a, b$ | ステパノフ法の補助多項式パラメータ（重複度$m$および$X, X^q$の次数上限パラメータ$a, b$） | 第30章内限定。$q \ge 9$での推奨選択は$m = \lfloor\sqrt{q}\rfloor,\ a = e = (q - 1)/2,\ b = \lceil m/2\rceil + 2d + 2$ |
-| $U, E$ | 補助多項式構成の未知数の個数$U = 2ab$および線形方程式数の上限$E = m(a + b - 1) + (d - 1)m(m - 1)/2$ | 第30章内限定。多項式$U_k(X)$とは添字・引数で区別する |
-| $N_+, N_-, Z$ | $N_\pm := R_\pm,\ Z := R_0$（$\chi_2(f(x))$が$\pm 1, 0$となる$x \in \mathbb{F}_q$の個数） | 第30章内限定。有理点個数$N_n$や合同ゼータ関数$Z(C, u)$とは添字・引数の有無で区別する |
-| $D, B$ | ステパノフ法における補助多項式の次数上界$D := a - 1 + q(b - 1) + ed$および指標和の上界$B := 2\lfloor D/m\rfloor - q + d$ | 第30章内限定。奇素数冪$q$、無平方・非定数$f$、$a, b, m \in \mathbb{N}$、$a = e = (q - 1)/2$、$m < q$、$U > E$の場合の上界。ベルヌーイ数$B_n$・メルテンス定数$B_{\mathrm{M}}$・ハッセ微分$D^{(k)}$と区別する |
+| $m, a, b$ | ステパノフ法の補助多項式パラメータ（重複度$m$および$X, X^q$の次数上限パラメータ$a, b$） | <!--ch:quadratic-twists-auxiliary,stepanov-->[第33章](./chapters/ch33-quadratic-twists-and-auxiliary-polynomials.md)・[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定。$q \ge 9$での推奨選択は$m = \lfloor\sqrt{q}\rfloor,\ a = e = (q - 1)/2,\ b = \lceil m/2\rceil + 2d + 2$ |
+| $U, E$ | 補助多項式構成の未知数の個数$U = 2ab$および線形方程式数の上限$E = m(a + b - 1) + (d - 1)m(m - 1)/2$ | <!--ch:quadratic-twists-auxiliary,stepanov-->[第33章](./chapters/ch33-quadratic-twists-and-auxiliary-polynomials.md)・[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定。多項式$U_k(X)$とは添字・引数で区別する |
+| $N_+, N_-, Z$ | $N_\pm := R_\pm,\ Z := R_0$（$\chi_2(f(x))$が$\pm 1, 0$となる$x \in \mathbb{F}_q$の個数） | <!--ch:quadratic-twists-auxiliary,stepanov-->[第33章](./chapters/ch33-quadratic-twists-and-auxiliary-polynomials.md)・[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定。有理点個数$N_n$や合同ゼータ関数$Z(C, u)$とは添字・引数の有無で区別する |
+| $D, B$ | ステパノフ法における補助多項式の次数上界$D := a - 1 + q(b - 1) + ed$および指標和の上界$B := 2\lfloor D/m\rfloor - q + d$ | <!--ch:stepanov-->[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定。奇素数冪$q$、無平方・非定数$f$、$a, b, m \in \mathbb{N}$、$a = e = (q - 1)/2$、$m \le q$、$U > E$の場合の上界。ベルヌーイ数$B_n$・メルテンス定数$B_{\mathrm{M}}$・ハッセ微分$D^{(k)}$と区別する |
 
 ---
 

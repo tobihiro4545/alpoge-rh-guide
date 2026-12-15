@@ -178,7 +178,7 @@
    - 第31章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
 10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ；アルティンの非自明零点の検算例を扱う著者公開稿 §3.1: https://www.mathi.uni-heidelberg.de/~roquette/2017rv_with_pictures.pdf#page=38 ）.
     - 第29章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
-11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://www-math.mit.edu/~poonen/papers/curves.pdf ）.
+11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://math.mit.edu/~poonen/papers/curves.pdf#page=42 ）.
     - 第30章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
 12. <a id="bib-roq10"></a>**`[Roq10]`** **Peter Roquette**, *In Memoriam Ernst Steinitz (1871–1928)*, 2010年9月12日稿, pp. 2–3（https://www.mathi.uni-heidelberg.de/~roquette/STEINITZ.pdf#page=2 ）.
     - 数体・関数体・有限体を抽象体論で統一した背景を述べ、ウェーバーの定義とシュタイニッツによる研究を区別している。
