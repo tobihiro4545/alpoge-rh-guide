@@ -1,20 +1,20 @@
 # 第<!--chnum:behrend-iwasawa-tower-->51<!--/chnum-->章 ベーレントの球面と補助データの場所——干渉しないパラメータを選ぶ
 
-<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で私たちは、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の上にある円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において、不活性素数$p$が高い可除性を生む仕組みを手にした（<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](./ch50-cm-theta-and-inert-divisibility.md#thm-50-2)<!--/ref-->）。しかし、そこで現れた付値下界には座標同士の打ち消し合いという厳しい制約がついていた。
-
-補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとで、CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau \in \Phi$に微分階数$g_\tau$を割り当てると、$K$で不活性な素数$p \nmid q_1$と正奇数$e$に対して得られる主和の指数は<!--ref:cm-theta-behrend#prop-50-4|第{n}章 命題 {n}.4-->[第50章 命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->より
+<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->では、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$上の円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において不活性素数$p$が高い可除性を生む仕組みを見た（<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](./ch50-cm-theta-and-inert-divisibility.md#thm-50-2)<!--/ref-->）。補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとでCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau$に微分階数$g_\tau \in \mathbb{Z}_{\ge 0}$を置くと、高さ$1$の列だけを扱った<!--ref:cm-theta-behrend#prop-50-4|第{n}章 命題 {n}.4-->[第50章 命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->の主和（正奇数$e \ge 1$にわたる総和）のうち、不活性素数$p \nmid q_1$に対する正奇数$e$一つの分は
 
 $$
 \sum_{\tau \in \Phi} \left(\frac{g_\tau}{p^e} - g_{-p^e\tau}\right)_+
 $$
 
-であり、各項は座標$\tau$の$g_\tau/p^e$から相手座標$-p^e\tau \pmod{q_1}$の重み$g_{-p^e\tau}$を引いた正部分で与えられる。台集合$T \subseteq \Phi$に共通の大きな微分階数を置くとき、$\tau \in T$の相手$-p^e\tau$も$T$に入って同じ大きな重みをもてば、その項が$0$になって利得が消える。
+となる。台集合$T \subseteq \Phi$だけに同じ大きな重みを置き、$T$の外は$0$とする場合、$\tau \in T$の相手$-p^e\tau \pmod{q_1}$も$T$に入ればその項は$0$になって利得が消える。
 
-具体例$q_0 = 18480$、$d = 9239$（<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->）で不活性素数$p = 19$と$p = 23$を比べてみよう（<!--ex:cm-theta-behrend#exr-50-4|第{n}章 問題 {n}.4-->[第50章 問題 50.4](../exercises/ex50.md#exr-50-4)<!--/ex-->参照）。法$3$（$3 \mid q_1$）の条件$\tau \equiv 1 \pmod 3$だけに絞ると、$p = 19 \equiv 1 \pmod 3$では正奇数$e$で$-19^e\tau \equiv 2 \not\equiv 1 \pmod 3$となって衝突を避けられる一方、$p = 23 \equiv -1 \pmod 3$では$-23^e\tau \equiv 1 \pmod 3$となり、元の同一座標$\tau$に戻るとは限らないものの法$3$で同じ剰余類にとどまって主和が$0$になる。ここでさらに法$q_0 = 18480$の繊維$\Phi_- := \{\tau \in \Phi : \tau \equiv -1 \pmod{q_0}\}$まで絞ると、$4 \mid q_0$かつ$5 \mid q_0$であり、$23 \equiv -1 \pmod 4$でも$23 \equiv 3 \pmod 5$から正奇数$e$で$23^e \equiv 3^e \equiv 2 \text{ または } 3 \not\equiv -1 \pmod 5$、したがって$23^e \not\equiv -1 \pmod{q_0}$となるため$-23^e\tau \notin \Phi_-$となり、$p = 23$は衝突しない。これに対し、正奇数$e$で$p^e \equiv -1 \pmod{q_0}$となる不活性素数$p$では$-p^e\tau$が再び$\Phi_-$に戻ってしまう。
+具体例$q_0 = 18480$、$d = 9239$（<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->）の不活性素数$p = 19, 23$を<!--ex:cm-theta-behrend#exr-50-4|第{n}章 問題 {n}.4-->[第50章 問題 50.4](../exercises/ex50.md#exr-50-4)<!--/ex-->で振り返ろう。法$3$（$3 \mid q_1$）で$\tau \equiv 1 \pmod 3$の類に重みを置くと、正奇数$e$に対し$19 \equiv 1 \pmod 3$は相手$-19^e\tau \equiv -1 \pmod 3$を別の類へ写すが、$23 \equiv -1 \pmod 3$は$-23^e\tau \equiv 1 \pmod 3$と同じ類へ写す。法$7$（$7 \mid q_1$）のため$23$の奇数冪では同一座標$\tau$に戻らないことも同問題で既知だが、同じ類の中で重みが重なるため主和は$0$になる。
 
-法$3$や$q_0$に限らずどんな法$u \in \mathbb{N}$を固定して剰余類を選んでも、法$\operatorname{lcm}(u, d)$の剰余類$-1$には素数が無数に存在し（<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref-->）、$d \equiv 7 \pmod 8$（とくに$d \equiv 3 \pmod 4$）と<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->の分解法則により、そのうちの奇素数はすべて$\chi_{-d}(p) = \left(\frac{-1}{d}\right) = -1$となって$K$で不活性になる。これは固定した法だけで絞り込む手法の限界を示す事実であり、与えられた上限$p \le L$の中に必ずそのような素数があると主張するものではないが、一組の重み配置を固定したまま上限$L$以下の全不活性素数$p$から同時に可除性を集めるには別の仕組みが要る。
+法$3$で$-1$の側$\tau \equiv -1 \pmod 3$から始めても、$19$は別の類へ、$23$は同じ類へ写す。そこでこの$-1$側の中で法$q_0 = 18480$の繊維$\Phi_- := \{\tau \in \Phi : \tau \equiv -1 \pmod{q_0}\}$へ絞ると、$5 \mid q_0$かつ$23 \equiv 3 \pmod 5$より正奇数$e$で$23^e \equiv 2 \text{ または } 3 \not\equiv -1 \pmod 5$となるため$-23^e\tau \equiv 23^e \not\equiv -1 \pmod{q_0}$となって$\Phi_-$から外れ、$p = 23$では衝突が起きない。しかしこれとは別に、正奇数$e$で$p^e \equiv -1 \pmod{q_0}$を満たし、符号をつけても$-p^e\tau \equiv -1 \pmod{q_0}$となって法$q_0$で実際に$\Phi_-$へ戻る不活性素数$p$はなお存在する。
 
-答えは、個々の対の衝突をゼロにするのではなく、符号を許した$p$のべきの軌道$\sigma \mapsto \pm p^k\sigma$が区間$0 \le k < \ell_0$内の相異なる$3$時刻（同じ元でもよい）で$T$に入れないようにすることにある。そして1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために組んだ高次元球面を乗法群$(\mathbb{Z}/q_1\mathbb{Z})^\times$の指数へ埋め込むことで、$2e < \ell_0$の範囲で各素数ごとの衝突座標数を$\#T$の半数以下に抑える台集合$T \subseteq \Phi_-$と補助データ一式が手に入る。
+実際、どんな法$u \in \mathbb{N}$を固定しても、法$\operatorname{lcm}(u, d)$の剰余類$-1$には素数が無数にあり（<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref-->）、$d \equiv 7 \pmod 8$と<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->によりそのうちの奇素数$p$はすべて$\chi_{-d}(p) = \left(\frac{-1}{d}\right) = -1$となって$K$で不活性になる。与えられた上限$p \le L$の中に必ずその素数が入るとは限らないものの、一組の重み配置で$p \le L$の全不活性素数から同時に可除性を集めるには別の仕組みが要る。
+
+答えは、対ごとの衝突をゼロにするのではなく、符号を許した軌道$\sigma \mapsto \pm p^k\sigma$が区間$0 \le k < \ell_0$の相異なる$3$時刻（同じ元でもよい）で$T$に入れないようにすることにある。1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために組んだ高次元球面を$(\mathbb{Z}/q_1\mathbb{Z})^\times$の指数へ埋め込むことで、同一の不活性素数$p \le L$に対し、$2e < \ell_0$の各正奇数$e$ごとに衝突座標数を高々$\#T$の半数に抑える台集合$T \subseteq \Phi_-$と補助データ一式が手に入る。
 
 ---
 
@@ -35,7 +35,7 @@ $$
 0^2 + 4^2 = 16 < 25
 $$
 
-を満たすため、弦の両端を除く各点が開円板$x_1^2 + x_2^2 < 25$に入る。正の重み$\alpha, \alpha' > 0$を付けた内分点$\frac{\alpha U + \alpha' W}{\alpha + \alpha'}$も同じく弦の両端を除く点として開円板に入るから、球面には乗らない。この「球面の狭義凸性」を高次元へ上げると、同じ球面上に多くの整数点を乗せたまま、非自明な重み付き平均関係をすべて排除できる。
+を満たし、開円板$x_1^2 + x_2^2 < 25$に入る。正の重み$\alpha, \alpha' > 0$を付けた任意の内分点$\frac{\alpha U + \alpha' W}{\alpha + \alpha'}$も同様に開円板の内側に入って球面には乗らないことは、下の式`(51.1)`で確かめる。この「球面の狭義凸性」を高次元へ上げると、同じ球面上に多くの整数点を乗せたまま、非自明な重み付き平均関係をすべて排除できる。
 
 <a id="fig-51-01"></a>
 ::: figure fig-51-01 静止図 51.1：球面の狭義凸性と弦の内分点
@@ -96,7 +96,7 @@ $$
 
 ここで「$B = H$にすれば相異なるベクトルは異なる整数に写るのだから、$R = 2$でもそのまま$3$項等差数列を避けられるのではないか」と考えたくなる。しかし$B = H$だけでは**桁の繰り上がり**によって等差関係が生じ得るし、繰り上がりを防いで$B = RH$に広げても、法$o$が$(RH)^n$より小さいと**法をまたいだ折り返し**によって合同式が成立し得る。これらを確実に避けるための**十分条件**が$B = RH$および$(RH)^n \le o$である。
 
-この$2$つの落とし穴を実例で確かめよう。平面$n = 2$で$H = 3$とすると、各円周$x_0^2 + x_1^2 = M$上の点は$(0, 1), (1, 0)$のように高々$2$点しか載らない。そこで$n = 3$、$H = 3$の球面$x_0^2 + x_1^2 + x_2^2 = 5$上の格子点を使って調べる。
+この$2$つの落とし穴を実例で確かめよう。平面$n = 2$、$H = 3$では、箱$\{0, 1, 2\}^2$の範囲内では平方$0, 1, 4$の$2$つの和が$0, 1, 2, 4, 5, 8$とすべて異なるため、各円周$x_0^2 + x_1^2 = M$には箱内の点が$(0, 1), (1, 0)$のように高々$2$点しか載らない。そこで$n = 3$、$H = 3$の箱$\{0, 1, 2\}^3$における球面$x_0^2 + x_1^2 + x_2^2 = 5$上の格子点を使って調べる。
 
 1. **例1（基数不足による繰り上がり）**
    $n = 3$、$H = 3$、$R = 2$に対し、基数を$B = H = 3$にとる。同じ球面$x_0^2 + x_1^2 + x_2^2 = 5$上の相異なる$3$点
@@ -181,7 +181,7 @@ $$
 となる。こうして二乗和の取り得る個数の上界が定まる<!--mn:mn-51-1-->。よって鳩の巣原理により、ある$M_0 \in \{0, 1, \dots, n(H - 1)^2\}$が存在して、$\mathcal{B}_{M_0} := \{x \in \mathcal{B} : \lVert x \rVert^2 = M_0\}$が$\#\mathcal{B}_{M_0} \ge H^n / (n H^2)$を満たす。
 
 ::: margin mn-51-1 | 等号が成り立つ場合 | 二乗和の取り得る個数の上界
-$H = 1$では$\mathcal{B} = \{(0, \dots, 0)\}$の$1$点のみで、二乗和は$0$の$1$通り、$n(H - 1)^2 + 1 = 1 \le n$となります。$H \ge 2$では$n(H - 1)^2 + 1 < n H^2$と真に小さくなります。
+$n(H - 1)^2 + 1 = n H^2$すなわち$n(2H - 1) = 1$となるのは$n = H = 1$のときだけです。$H = 1$かつ$n \ge 2$では$1 < n$、$H \ge 2$では$n(2H - 1) \ge 3 > 1$となるため、それ以外ではすべて$n(H - 1)^2 + 1 < n H^2$と真に小さくなります。
 :::
 
 **(2) 基数$B := RH$による符号化の単射性.**
@@ -278,8 +278,8 @@ $$
 ### CM体・内在的複素共役と円分体の分解法則 | <!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->
 CM体の内在的複素共役$\tau_E$の特徴づけと、円分体における素数の分岐条件。
 
-### CM型と不活性素数での損失付き付値下界 | <!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-4|命題 {n}.4-->[命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->
-補助組$P = (q_0, d)$、円分CM体$E$、CM型$\Phi$、および不活性素数での主和。
+### CM型と不活性素数での損失付き付値下界 | <!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#sec-50-1|§{n}.1-->[§50.1](./ch50-cm-theta-and-inert-divisibility.md#sec-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-4|命題 {n}.4-->[命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->
+補助組$P = (q_0, d)$、円分CM体$E$（$\sqrt{-d} \notin \mathbb{Q}(e(1/q_1))$）、CM型$\Phi$、および不活性素数での主和。
 :::
 
 舞台を$\{0, \dots, o - 1\}$から円分CM体$E = K(e(1/q_1))$のCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$へと移そう。<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->の条件$18480 \mid q_0$より$2 \mid q_0$かつ$3 \mid q_0$であるから、$q_0$に$2$冪と$3$冪の積$D_s = 3\ell_0 2^s$を掛けてレベルを$q_1 = D_s q_0$へ上げても素因数は増えない。$q_1$を割る素数は$q_0$を割る素数と一致し、後者はすべて$K$で分解する（逆に$K$の分解素数がすべて$q_0$を割るわけではない）。したがって$K$の不活性素数と分岐素数$d$はいずれも$q_1$と互いに素になる。
@@ -336,7 +336,7 @@ CM体の内在的複素共役$\tau_E$の特徴づけと、円分体における�
 
 **(2)** $18480 \mid q_0$より$2 \mid q_0$かつ$3 \mid q_0$であり、$D_s = 3\ell_0 2^s$は$2$と$3$のみの積ゆえ$q_1 = D_s q_0$と$q_0$の素因数集合は一致する。<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (2)より$q_0$の素因数はすべて$K$で分解するため、分岐素数$d$と任意の不活性素数$p$は$q_1$を割らず$\gcd(d, q_1) = \gcd(p, q_1) = 1$となる。
 
-**(3)** 円分体$K_{q_1} := \mathbb{Q}\bigl(e(1/q_1)\bigr)$については、**ジェームズ・ミルン**（James S. Milne）の講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 6.4 により$[K_{q_1} : \mathbb{Q}] = \varphi(q_1)$であり、原始$q_1$乗根$e(1/q_1)$の$\mathbb{Q}$上の最小多項式は円分多項式$\Phi_{q_1}(T) \in \mathbb{Z}[T]$である（本書<!--ref:cm-fields-inert-primes#sec-43-4|第{n}章 §{n}.4-->[第43章 §43.4](./ch43-cm-fields-and-inert-primes.md#sec-43-4)<!--/ref-->参照）。また<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (2)より$d \nmid q_1$は$K_{q_1}$で不分岐であるのに対し、$K$では$d$が分岐指数$2$をもつことから（<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref--> (3)）、$K \subseteq K_{q_1}$とはなり得ない。$[K : \mathbb{Q}] = 2$ゆえ$K \cap K_{q_1} = \mathbb{Q}$である。
+**(3)** 円分体$K_{q_1} := \mathbb{Q}\bigl(e(1/q_1)\bigr)$については、**ジェームズ・ミルン**（James S. Milne）の講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 6.4 により$[K_{q_1} : \mathbb{Q}] = \varphi(q_1)$であり、原始$q_1$乗根$e(1/q_1)$の$\mathbb{Q}$上の最小多項式は円分多項式$\Phi_{q_1}(T) \in \mathbb{Z}[T]$である（本書<!--ref:cm-fields-inert-primes#sec-43-4|第{n}章 §{n}.4-->[第43章 §43.4](./ch43-cm-fields-and-inert-primes.md#sec-43-4)<!--/ref-->参照）。また<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (2)より$d \nmid q_1$は$K_{q_1}$で不分岐であるのに対し、$K$では$d$が分岐指数$2$をもつことから（<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref--> (3)）、<!--ref:cm-theta-behrend#sec-50-1|第{n}章 §{n}.1-->[第50章 §50.1](./ch50-cm-theta-and-inert-divisibility.md#sec-50-1)<!--/ref-->で$\sqrt{-d}$がこの円分体に入らないことを示した非分岐性の証明により、$K \subseteq K_{q_1}$とはなり得ない。$[K : \mathbb{Q}] = 2$ゆえ$K \cap K_{q_1} = \mathbb{Q}$である。
 
 もし$\Phi_{q_1}(T)$が$K[T]$で非自明なモニック因子$g(T) \mid \Phi_{q_1}(T)$をもてば、$g$の複素根はすべて$K_{q_1}$に属するから$g$の各係数も$K_{q_1}$に入り、よって$K \cap K_{q_1} = \mathbb{Q}$に落ちて$\Phi_{q_1}$の$\mathbb{Q}$上既約性に反する。ゆえに$[E : K] = \deg\Phi_{q_1} = \varphi(q_1)$、すなわち$[E : \mathbb{Q}] = 2\varphi(q_1)$となる。
 
@@ -374,7 +374,7 @@ CM体の内在的複素共役$\tau_E$の特徴づけと、円分体における�
 
 この定義では$\ell \le L$のすべての素数に条件(2)を課しているが、$q_1^{(\ell)}$で$\ell$冪部分を除いてあるため$\ell \mid q_1$でも$\gcd(\ell, q_1^{(\ell)}) = 1$となり$\ell^i$は法$q_1^{(\ell)}$の単元になる。一方、$K$の不活性素数$p$は命題 51.1 (2)より$p \nmid q_1$すなわち$\nu_p(q_1) = 0$であるから、$q_1^{(p)} = q_1$となり元の法を一切削らずに済む<!--mn:mn-51-2-->。
 
-::: margin mn-51-2 | 法$q_1^{(\ell)}$の残余因子 | 元の法を一切削らずに済む
+::: margin mn-51-2 | 法から素数の冪を取り除く理由 | 元の法を一切削らずに済む
 不活性素数$p$では$q_1^{(p)} = q_1$ですが、$\ell \mid q_1$となる素数にも同じ定義を当てはめておくと、$\ell = 2$では奇数因子$3\ell_0$が、$\ell = 3, 5, \dots$では$2$冪因子$2^{s + \nu_2(q_0)}$が$q_1^{(\ell)}$にそのまま残り、次節の位数評価を全素数$\ell \le L$へ適用できます。
 :::
 
@@ -385,7 +385,7 @@ CM体の内在的複素共役$\tau_E$の特徴づけと、円分体における�
 > 定義 51.1および定義 51.2の記号のもとで、$T \subseteq \Phi_-$が上限$L$まで疎であるとする。さらに$p \le L$を$K$で不活性な素数とする（命題 51.1 (2)より$\gcd(p, q_1) = 1$である）。
 >
 > 1. もし$p \equiv 1 \pmod{q_0}$ならば、すべての$e \in \mathbb{N}$とすべての$\tau \in T$に対して$-p^e\tau \in \Phi_+$（よって$-p^e\tau \notin T$）が成り立ち、衝突は$1$つも起きない。
-> 2. 任意の正整数$e$が衝突を起こし得る場合でも、各$\sigma \in T$に対して$1 \le i < \ell_0$かつ$-p^i\sigma \in T$となる整数$i$は高々$1$個に限られる。とくに、正奇数$1 \le e < \ell_0$にわたる衝突対の総数は
+> 2. 各$\sigma \in T$に対して$1 \le i < \ell_0$かつ$-p^i\sigma \in T$となる整数$i$は高々$1$個に限られる。とくに、正奇数$1 \le e < \ell_0$にわたる衝突対の総数は
 >
 >    $$
 >    \sum_{\substack{1 \le e < \ell_0 \\ 2 \nmid e}} \#\bigl\{\tau \in T : -p^e\tau \in T\bigr\} \le \#T
@@ -505,7 +505,7 @@ $$
 
 となる。$h \ge 2$より$1 + 2^{h-1}u$は奇数ゆえ$\nu_2(z^2 - 1) = \nu_2(z - 1) + 1$を得る。このように二乗のたびに二進付値がひとつ増える<!--mn:mn-51-4-->。また奇数$c \in \mathbb{N}$に対しては$z^c - 1 = (z - 1)\sum_{r=0}^{c-1} z^r$で$\sum_{r=0}^{c-1} z^r \equiv c \equiv 1 \pmod 2$ゆえ$\nu_2(z^c - 1) = \nu_2(z - 1)$となる。
 
-::: margin mn-51-4 | $h \ge 2$が必要な理由 | 二乗のたびに二進付値がひとつ増える
+::: margin mn-51-4 | 二乗で付値が増える条件 | 二乗のたびに二進付値がひとつ増える
 $y = 3$（$\nu_2(3 - 1) = 1$）のとき、$3 + 1 = 4 = 2^2$となるため$3^2 - 1 = 8$は付値が$2$も跳ね上がります。$\nu_2(y - 1) \ge 2$なら$y + 1 \equiv 2 \pmod 4$に固定されるため、二乗のたびに$2$-進付値が正確に$1$だけ増えます。
 :::
 
@@ -730,7 +730,7 @@ $\#\Phi_\pm = D_s$、$\varphi(q_1) = D_s \varphi(q_0)$、および条件`(51.4)`
 >
 >    と表される。なお$N = \beta\overline{\beta} \in \mathbb{Q}$は$E/E^+$の相対ノルムであり、有理数体への絶対ノルム$\mathrm{N}_{E/\mathbb{Q}}(\beta) = N^{\varphi(q_1)}$ではない。
 
-$b$を$q_1 x_1$の倍数に選んだことには$2$つの意味がある。第$1$に$q_1 x_1 \mid b$ゆえ$\Phi \setminus T$上の重み$a/x_1 = x(b/x_1)$が正整数になり、さらに$b$も$a/x_1$もともに$q_1$の倍数となる。第$2$に$x \to \infty$で$x / x_1 \to 0$が成り立つから、$\Phi \setminus T$上の重みと$T$上の重みの比$(a/x_1)/b = x/x_1$が$0$へ近づき、同時に丸め幅の比$q_1 x_1/\exp(x^\varepsilon)$も$0$へ近づく。また式`(51.6)`の$\#T \log b \ge D_s$は、大きな重み$b$を置ける非干渉な場所$T$の必要な個数を確保する条件であり、式`(51.7)`に現れる$\mathrm{rd}_E = \lvert d_E \rvert^{1/n_E}$は体判別式$d_E$そのものでも尺度$r$との積でもなく単一の根判別式（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Parameters.logLevelMin`）である。
+$b$を$q_1 x_1$の倍数に選んだことには$2$つの意味がある。第$1$に$q_1 x_1 \mid b$ゆえ$\Phi \setminus T$上の重み$a/x_1 = x(b/x_1)$が正整数になり、さらに$b$も$a/x_1$もともに$q_1$の倍数となる。第$2$に$x \to \infty$で$x / x_1 \to 0$が成り立つから、$\Phi \setminus T$上の重みと$T$上の重みの比$(a/x_1)/b = x/x_1$が$0$へ近づき、同時に丸め幅の比$q_1 x_1/\exp(x^\varepsilon)$も$0$へ近づく。また式`(51.6)`の$\#T \log b \ge D_s$は、疎な配置を保って大きな重み$b$を置ける場所$T$の必要な個数を確保する条件であり、式`(51.7)`に現れる$\mathrm{rd}_E = \lvert d_E \rvert^{1/n_E}$は体判別式$d_E$そのものでも尺度$r$との積でもなく単一の根判別式（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Parameters.logLevelMin`）である。
 
 ### 尺度の漸近評価と疎集合条件`(51.5)`・`(51.6)`の証明
 
@@ -772,7 +772,7 @@ $$
 \frac{q_1 x_1}{\exp(x^\varepsilon)} \ll q_0\, x^{11}(\log x) \exp(W - x^\varepsilon)
 $$
 
-を得る。十分大きな$x$では$x^\varepsilon - x^{\varepsilon/6} \ge \frac{1}{2}x^\varepsilon$となるため、$\exp(W - x^\varepsilon) = \exp(x^{\varepsilon/6} - x^\varepsilon)$は多項式$x^{11}\log x$より速く$0$へ減衰し、右辺は$x \to \infty$で$0$に収束する。よって十分大きな$x$で$q_1 x_1 < (e - 1)\exp(x^\varepsilon)$、すなわち$\log b \in [x^\varepsilon, x^\varepsilon + 1]$が成り立つ。
+を得る。十分大きな$x$では$x^\varepsilon - x^{\varepsilon/6} \ge \frac{1}{2}x^\varepsilon$が成り立ち、$\exp(W - x^\varepsilon) = \exp(x^{\varepsilon/6} - x^\varepsilon)$は任意の固定した$A > 0$に対して$x^{-A}$より速く$0$に近づくため、右辺は$x \to \infty$で$0$に収束する。よって十分大きな$x$で$q_1 x_1 < (e - 1)\exp(x^\varepsilon)$、すなわち$\log b \in [x^\varepsilon, x^\varepsilon + 1]$が成り立つ。
 
 次に条件`(51.4)`を確かめる。$n = \lfloor 22/\varepsilon \rfloor + 1 > 22/\varepsilon > 2200$に対し、(1)より$\frac{2^{s/n}}{2\ell_0} \gg \frac{x^{11/n}}{\log x} \xrightarrow{x \to \infty} +\infty$であるから、十分大きな$x$で$\frac{2^{s/n}}{2\ell_0} \ge 2$となり、$H \ge 1$かつ
 
@@ -855,7 +855,14 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
    すなわち$1 \le \mathrm{N}(J) \le C_K$が成り立つ。
 2. **候補イデアルの有限性と積の単項化**
    指数$n := \mathrm{N}(J) = \#(\mathcal{O}_K/J)$の加法商群$\mathcal{O}_K/J$では<!--ref:dirichlet-characters#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref--> (1)より任意の元の$n$倍が$0$になるから$n\mathcal{O}_K \subseteq J$であり、<!--ref:number-fields#lem-42-2|第{n}章 補題 {n}.2-->[第42章 補題 42.2](./ch42-number-fields-and-inert-primes.md#lem-42-2)<!--/ref--> (1)より各$n \le \lfloor C_K \rfloor$ごとに$n\mathcal{O}_K$を含む整イデアルは有限個に限られる。よって$\mathrm{N}(J) \le C_K$を満たす非零整イデアル$J \subseteq \mathcal{O}_K$の候補数$h = h(d) \in \mathbb{N}$は有限である。
-   したがって$K$で分解する相異なる$h + 1$個の素数があれば、そのうちの相異なる$2$素数$p_0 \ne p_1$（選んだ素イデアルを$\mathfrak{p}_0, \mathfrak{p}_1$とする）が共通の整イデアル$J$をもち<!--mn:mn-51-6-->、$\gamma_0\mathcal{O}_K = \mathfrak{p}_0 J$かつ$\gamma_1\mathcal{O}_K = \mathfrak{p}_1 J$（$\gamma_0, \gamma_1 \in \mathcal{O}_K \setminus \{0\}$）を満たす。ここで$p_1\mathcal{O}_K = \mathfrak{p}_1\overline{\mathfrak{p}}_1$を掛けると
+
+   したがって$K$で分解する相異なる$h + 1$個の素数があれば、鳩の巣原理によりそのうちの相異なる二つの素数が同じ整イデアルを共有する<!--mn:mn-51-6-->。
+
+   ::: margin mn-51-6 | 共通の剰余因子による単項化 | 二つの素数が同じ整イデアルを共有する
+   $K$の類数が$1$とは限らないため、素数$p_0$単独では$p_0 = \alpha_0\overline{\alpha}_0$と書けるとは限りません（<!--ref:cm-fields-inert-primes#sec-43-2|第{n}章 §{n}.2-->[第43章 §43.2](./ch43-cm-fields-and-inert-primes.md#sec-43-2)<!--/ref-->の$\mathbb{Z}[\sqrt{-5}]$の例）。しかし同じ整イデアル$J$を共有する$2$素数を選べば$\mathfrak{p}_0\overline{\mathfrak{p}}_1$が単項イデアルになります。
+   :::
+
+   その$2$素数を$p_0 \ne p_1$、選んだ素イデアルを$\mathfrak{p}_0, \mathfrak{p}_1$、共通の整イデアルを$J$とすると、ある$\gamma_0, \gamma_1 \in \mathcal{O}_K \setminus \{0\}$に対して$\gamma_0\mathcal{O}_K = \mathfrak{p}_0 J$かつ$\gamma_1\mathcal{O}_K = \mathfrak{p}_1 J$が成り立つ。ここで$p_1\mathcal{O}_K = \mathfrak{p}_1\overline{\mathfrak{p}}_1$を掛けると
 
    $$
    (p_1\gamma_0)\mathcal{O}_K = \mathfrak{p}_1\overline{\mathfrak{p}}_1\mathfrak{p}_0 J = (\mathfrak{p}_0\overline{\mathfrak{p}}_1)(\gamma_1\mathcal{O}_K)
@@ -868,10 +875,6 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
    $$
 
    が従う。
-
-   ::: margin mn-51-6 | 共通の剰余因子による単項化 | 共通の整イデアル$J$をもち
-   $K$の類数が$1$とは限らないため、素数$p_0$単独では$p_0 = \alpha_0\overline{\alpha}_0$と書けるとは限りません（<!--ref:cm-fields-inert-primes#sec-43-2|第{n}章 §{n}.2-->[第43章 §43.2](./ch43-cm-fields-and-inert-primes.md#sec-43-2)<!--/ref-->の$\mathbb{Z}[\sqrt{-5}]$の例）。しかし同じ整イデアル$J$を共有する$2$素数を選べば$\mathfrak{p}_0\overline{\mathfrak{p}}_1$が単項イデアルになります。
-   :::
 
 3. **法$q_2^2$での分解条件と$N = \beta\overline{\beta}$**
    $q_1 = 2^s 3^{\lfloor\log_3 s\rfloor + 5} q_0$において$\lfloor\log_3 s\rfloor \le s$かつ$6 \mid q_0$であるから、$q_1 \mid q_0^{s + 6} \mid (q_0 d)^{s + 6} = q_2$であり、また明らかに$d \mid q_2$である。ゆえに$p \equiv 1 \pmod{q_2^2}$を満たす素数$p$は$p \equiv 1 \pmod{q_1}$かつ$p \equiv 1 \pmod d$（奇素数）を満たし、<!--ref:cm-fields-inert-primes#thm-43-3|第{n}章 定理 {n}.3-->[第43章 定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref--> (2)および<!--ref:cm-fields-inert-primes#cor-43-1|系 {n}.1-->[系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (1)より円分体$K_{q_1}$と$K$の双方で完全分解する。
@@ -942,11 +945,11 @@ $$
 
 1936年、**パウル・エルデシュ**（Paul Erdős）と**パール・トゥラーン**（Pál Turán）は、長さ$3$の等差数列を含まない$\{1, \dots, N\}$の部分集合の最大の大きさを問う問題を提起した[`[ET36]`](../references/bibliography.md#bib-et36)。1946年にベーレントが*Proceedings of the National Academy of Sciences*誌に発表したわずか$2$ページの論文[`[Beh1946]`](../references/bibliography.md#bib-beh1946)（pp. 331–332）は、球面の狭義凸性と$B$-進符号化だけで$N\exp(-c\sqrt{\log N})$型の大きさの集合が取れることを示した（系 51.1はその簡易版である）。この下界は、任意の固定された$\delta > 0$に対し十分大きな$N$で$N^{1 - \delta}$を超える。
 
-2006年にはシャピラが[`[Shapira06]`](../references/bibliography.md#bib-shapira06)において、線形方程式系に対するベーレント型構成を研究した。これは定理 51.1で扱った重み付き合同式$(\alpha + \alpha')e_2 \equiv \alpha e_1 + \alpha' e_3 \pmod o$と同じく、球面の狭義凸性を位取り記数法の桁に写す構成である。
+その後2006年のシャピラ[`[Shapira06]`](../references/bibliography.md#bib-shapira06)などにより、係数の和が$0$の整数係数線形方程式の、非自明な解を避ける集合にもベーレント型の構成が研究された。
 
 #### 2. 80年後の再登場と、原版・短縮版における構成の対比
 
-ベーレントの発表から80年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの公開資料[`[Alp26]`](../references/bibliography.md#bib-alp26)の論理構造を逆向きに監査した**レオニダス・アスキアナキス**（Leonidas Askianakis）の論文[`[Ask26]`](../references/bibliography.md#bib-ask26)の序論（§1および§5）は、アルポゲの原典（`remark.pdf` item 19）における**岩澤塔（Iwasawa tower）の選択**に際して1946年のベーレントの構成が言及されていることを紹介している。不活性素数の軌道が同じ重みの座標に繰り返し入って可除性を打ち消し合うのを防ぐため、組合せ論の古典的技法が保型形式のただ中へ呼び戻されたのである。
+ベーレントの発表から80年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）の概説ノート[`[Alp26]`](../references/bibliography.md#bib-alp26)（`remark.pdf` item 19）および形式証明を逆向きに監査した**レオニダス・アスキアナキス**（Leonidas Askianakis）の論文[`[Ask26]`](../references/bibliography.md#bib-ask26)の冒頭§1が記す通り、原版の証明における**岩澤塔**（Iwasawa tower）の選択に1946年のベーレントの構成が用いられた。不活性素数の軌道が同じ重みの座標に繰り返し入って可除性を打ち消し合うのを防ぐため、80年前の組合せ論の古典的技法が保型形式のただ中へ呼び戻されたのである。
 
 ただし、原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の補助体構成と、本章で解説したサーナウ短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（およびルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)）の構成は同一ではない。短縮版では具体的な円分CM体$E = K(e(1/q_1))$（$q_1 = 3\ell_0 2^s q_0$）の上で、$\Phi_+$の元$g = 1 + 3\ell_0 q_0$を用いて$T = \{-g^e \bmod q_1 : e \in S\} \subseteq \Phi_-$を直接構成しているのに対し、原版では岩澤塔の選択に基づく別の補助構成がとられており、両者の体の取り方や数値パラメータは区別して扱う必要がある。
 :::
