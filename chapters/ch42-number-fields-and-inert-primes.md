@@ -10,7 +10,7 @@ $$
 
 この問いは<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->から続く本書の展開に直結している。前章ではディリクレ$L$関数の一般化リーマン予想（$q = 1$として$\zeta(s)$のリーマン予想を含む；<!--ref:dirichlet-grh#def-41-1|第{n}章 定義 {n}.1-->[第41章 定義 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-1)<!--/ref-->）を、$18480 \mid q_0$を満たす法$q_0$と素数$d \equiv q_0/2 - 1 \pmod{q_0}$（とくに$d \equiv 7 \pmod 8$）のもとで、原始実奇指標$\chi_{-d}$（<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->）による重み$1 - \chi_{-d}(n)$と$n \equiv 1 \pmod{q_0}$をもつ残差$R_{q_0}(x)$（<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->）の片側上界へ帰着させた（<!--ref:dirichlet-grh#cor-41-1|第{n}章 系 {n}.1-->[第41章 系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->）。
 
-<!--ref:stepanov#sec-34-4|第{n}章 §{n}.4-->[第34章 §34.4](./ch34-stepanov-method-proof.md#sec-34-4)<!--/ref-->で見た通り$\mathbb{Z}$では$q$乗写像が加法的でなく有限体上のステパノフ法を移植できないため、本章から舞台を代数体とその整数環$\mathcal{O}_K$へ広げる。予告として、$\chi_{-d}(p) = -1$の素数は<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->で虚$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数として捉え直され、<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->のデデキントゼータ関数・ヘッケ$L$関数と格子テータ級数・連鎖テータリフト（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）を経て、上記の$q_0, d$に対する<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へつながる。
+<!--ref:stepanov#sec-34-4|第{n}章 §{n}.4-->[第34章 §34.4](./ch34-stepanov-method-proof.md#sec-34-4)<!--/ref-->で見た通り、整数$\mathbb{Z}$では$2$以上の整数乗$x \mapsto x^q$（$q \ge 2$）は和を保たず有限体上のステパノフ法を移植できないため、本章から舞台を代数体とその整数環$\mathcal{O}_K$へ広げる。予告として、$\chi_{-d}(p) = -1$の素数は<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->で虚$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数として捉え直され、<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->で導入するデデキントゼータ関数・ヘッケ$L$関数、さらにそれに続く第VII部の格子テータ級数と第VIII部の連鎖テータリフト（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）を経て、上記の$q_0, d$に対する<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へつながる。
 
 本章ではまず行列式トリックとトレース・判別式で代数的整数の環構造と整基底を確立し（<!--ref:number-fields#sec-42-1|§{n}.1-->[§42.1](#sec-42-1)<!--/ref-->〜<!--ref:number-fields#sec-42-2|§{n}.2-->[§42.2](#sec-42-2)<!--/ref-->）、$2$次体の整数環と基本判別式$\Delta$を決定したうえで（<!--ref:number-fields#sec-42-3|§{n}.3-->[§42.3](#sec-42-3)<!--/ref-->）、イデアルの素イデアル一意分解と絶対ノルムの乗法性を自力で証明する（<!--ref:number-fields#sec-42-4|§{n}.4-->[§42.4](#sec-42-4)<!--/ref-->〜<!--ref:number-fields#sec-42-5|§{n}.5-->[§42.5](#sec-42-5)<!--/ref-->）。
 
@@ -84,7 +84,7 @@ $$
 
 定義 42.1 (2)で像$\mathbb{Q}[\alpha] := \operatorname{Im}(\operatorname{ev}_\alpha)$は$K$の部分環をなす。$d := \deg m_\alpha \ge 1$とおくと任意の$f(X) \in \mathbb{Q}[X]$は<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)により$f = Q m_\alpha + R$（$\deg R < d$）と割れるため$f(\alpha) = R(\alpha)$となり、$1, \alpha, \dots, \alpha^{d-1}$が$\mathbb{Q}[\alpha]$を$\mathbb{Q}$上張る。また$\sum_{j=0}^{d-1} c_j \alpha^j = 0$（$c_j \in \mathbb{Q}$）なら$R_0(X) := \sum_{j=0}^{d-1} c_j X^j \in \ker(\operatorname{ev}_\alpha) = (m_\alpha)$かつ$\deg R_0 < d$ゆえ$R_0 = 0$であり、$(1, \alpha, \dots, \alpha^{d-1})$は$\mathbb{Q}[\alpha]$の$\mathbb{Q}$-基底（$\dim_{\mathbb{Q}} \mathbb{Q}[\alpha] = d$）である。
 
-$\mathbb{Q}$上有限次元の整域では非零元$y \ne 0$の左乗法$x \mapsto yx$が単射ゆえ全射となり逆元が存在する。よって$\mathbb{Q}[\alpha]$は最小の部分体$\mathbb{Q}(\alpha)$に一致し、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)と<!--ref:polynomial-rings#thm-26-1|定理 {n}.1-->[定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)より$\mathbb{Q}[\alpha] \cong \mathbb{Q}[X]/(m_\alpha(X))$が体となるため、$m_\alpha(X)$は$\mathbb{Q}[X]$で既約である<!--mn:mn-42-1-->。
+$\mathbb{Q}$上有限次元の整域では非零元$y \ne 0$の左乗法$x \mapsto yx$が単射ゆえ全射となり逆元が存在する。よって$\mathbb{Q}[\alpha]$は$\alpha$を含む最小の部分体$\mathbb{Q}(\alpha)$に一致し、<!--ref:polynomial-rings#prop-26-1|第{n}章 命題 {n}.1-->[第26章 命題 26.1](./ch26-ideals-and-polynomial-rings.md#prop-26-1)<!--/ref--> (1)と<!--ref:polynomial-rings#thm-26-1|定理 {n}.1-->[定理 26.1](./ch26-ideals-and-polynomial-rings.md#thm-26-1)<!--/ref--> (1)より$\mathbb{Q}[\alpha] \cong \mathbb{Q}[X]/(m_\alpha(X))$が体となるため、$m_\alpha(X)$は$\mathbb{Q}[X]$で既約である<!--mn:mn-42-1-->。
 
 ::: margin mn-42-1 | 最小多項式の性質 | $m_\alpha(X)$は$\mathbb{Q}[X]$で既約である
 行列の最小多項式は可約になり得ますが、体の元の最小多項式（定義 42.1 (2)）は$\mathbb{Q}[\alpha] = \mathbb{Q}(\alpha)$が体になるため常に$\mathbb{Q}[X]$上既約です。また$\ker(\operatorname{ev}_\alpha) = (m_\alpha(X))$より、$g \in \mathbb{Q}[X]$について$g(\alpha) = 0 \iff m_\alpha(X) \mid g(X)$が成り立ちます。
@@ -138,7 +138,7 @@ $$
 M := \sum_{i=0}^{r-1}\sum_{j=0}^{s-1} \mathbb{Z}\,\alpha^i\beta^j \subseteq K
 $$
 
-と定めると、$1 \in M$ゆえ$M \ne \{0\}$であり、$\alpha M \subseteq M$かつ$\beta M \subseteq M$が成り立つ。よって$(\alpha \pm \beta)M \subseteq M$、$(\alpha\beta)M \subseteq M$となり、(1)から$\alpha \pm \beta,\ \alpha\beta \in \mathcal{O}_K$、すなわち$\mathcal{O}_K$は$K$の部分環（整域）である（たとえば$\alpha = \sqrt{2},\ \beta = \sqrt{3}$では$M = \mathbb{Z} + \mathbb{Z}\sqrt{2} + \mathbb{Z}\sqrt{3} + \mathbb{Z}\sqrt{6}$が$\alpha + \beta$倍で閉じるため、消去計算なしに$\sqrt{2} + \sqrt{3} \in \mathcal{O}_K$を得る）。
+と定めると、$1 \in M$ゆえ$M \ne \{0\}$であり、$\alpha^r$と$\beta^s$がそれぞれ下位の冪$1, \dots, \alpha^{r-1}$および$1, \dots, \beta^{s-1}$の整数係数一次結合に戻ることから$\alpha M \subseteq M$かつ$\beta M \subseteq M$が成り立つ。よって$(\alpha \pm \beta)M \subseteq M$、$(\alpha\beta)M \subseteq M$となり、(1)から$\alpha \pm \beta,\ \alpha\beta \in \mathcal{O}_K$、すなわち$\mathcal{O}_K$は$K$の部分環（整域）である（たとえば$\alpha = \sqrt{2},\ \beta = \sqrt{3}$では$M = \mathbb{Z} + \mathbb{Z}\sqrt{2} + \mathbb{Z}\sqrt{3} + \mathbb{Z}\sqrt{6}$が$\alpha + \beta$倍で閉じるため、消去計算なしに$\sqrt{2} + \sqrt{3} \in \mathcal{O}_K$を得る）。
 
 次に$q = a/b \in \mathcal{O}_K \cap \mathbb{Q}$（$a \in \mathbb{Z},\ b \in \mathbb{N},\ \gcd(a, b) = 1$）をとると、ある$c_0, \dots, c_{m-1} \in \mathbb{Z}$で$(a/b)^m + c_{m-1}(a/b)^{m-1} + \cdots + c_0 = 0$、すなわち$a^m = -b(c_{m-1}a^{m-1} + \cdots + c_0 b^{m-1})$が成り立つ。もし$b > 1$なら素因数$p \mid b$が$a^m$を割り切り、<!--ref:arithmetic-abel#lem-1-1|第{n}章 補題 {n}.1-->[第1章 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref--> (2)より$p \mid a$となって$\gcd(a, b) = 1$に反する。よって$b = 1$であり、$\mathbb{Z} \subseteq \mathcal{O}_K$と合わせて$\mathcal{O}_K \cap \mathbb{Q} = \mathbb{Z}$を得る。
 
@@ -313,7 +313,7 @@ $$
 
 $H = \mathcal{O}_K \subseteq L^* \cong \mathbb{Z}^n$に適用すると$\mathcal{O}_K = \bigoplus_{j=1}^k \mathbb{Z}\omega_j$（$k \le n$）となるが、$k < n$なら$L$の$\mathbb{Q}$-線形独立な$n$元が$k$個の$\omega_j$で表されて矛盾する。よって$k = n$となり整基底$(\omega_1, \dots, \omega_n)$が存在する。
 
-$2$つの整基底$(\omega_j)$と$(\omega_j')$は$\omega_j' = \sum_{i=1}^n p_{ij}\omega_i$なる$P \in M_n(\mathbb{Z})$と逆変換$Q \in M_n(\mathbb{Z})$（$PQ = I_n$）で結ばれ、$\det P = \pm 1$ゆえ(2)より$\operatorname{disc}(\omega_1', \dots, \omega_n') = \operatorname{disc}(\omega_1, \dots, \omega_n)$が一致する。また$\omega_i\omega_j \in \mathcal{O}_K$と(1)より$\operatorname{Tr}(\omega_i\omega_j) \in \mathbb{Z}$、かつ$(\omega_1, \dots, \omega_n)$は$L$を含む$\mathcal{O}_K$を生成して$K$を$\mathbb{Q}$上張る$n$元の$\mathbb{Q}$-基底ゆえ、(2)より$d_K \in \mathbb{Z} \setminus \{0\}$を得る。$\blacksquare$
+$2$つの整基底$(\omega_j)$と$(\omega_j')$は$\omega_j' = \sum_{i=1}^n p_{ij}\omega_i$なる$P \in M_n(\mathbb{Z})$と逆変換$Q \in M_n(\mathbb{Z})$（$PQ = I_n$）で結ばれ、$\det P = \pm 1$ゆえ(2)より$\operatorname{disc}(\omega_1', \dots, \omega_n') = \operatorname{disc}(\omega_1, \dots, \omega_n)$となる。また$\omega_i\omega_j \in \mathcal{O}_K$と(1)より$\operatorname{Tr}(\omega_i\omega_j) \in \mathbb{Z}$、かつ$(\omega_1, \dots, \omega_n)$は$L$を含む$\mathcal{O}_K$を生成して$K$を$\mathbb{Q}$上張る$n$元の$\mathbb{Q}$-基底ゆえ、(2)より$d_K \in \mathbb{Z} \setminus \{0\}$を得る。$\blacksquare$
 
 $K$の$\mathbb{Q}$-基底をなす$v_1, \dots, v_n \in \mathcal{O}_K$を整基底$(\omega_1, \dots, \omega_n)$で$v_i = \sum_{j=1}^n p_{ji}\omega_j$（$P = (p_{ji}) \in M_n(\mathbb{Z})$）と表すと、$\operatorname{disc}(v_1, \dots, v_n) = (\det P)^2 d_K$は$(v_1, \dots, v_n)$が整基底か否かの判定を与える。この判別式が無平方なら$\det P = \pm 1$に限られ、余因子行列より$P^{-1} \in M_n(\mathbb{Z})$となるから$(v_1, \dots, v_n)$は整基底である。一方、平方因子を含むときは真の部分群にとどまる余地があり、次節の$2$次体のように半整数の有無を直接調べる。
 
@@ -338,7 +338,9 @@ $K$の$\mathbb{Q}$-基底をなす$v_1, \dots, v_n \in \mathcal{O}_K$を整基�
 
 拡大次数$[K : \mathbb{Q}] = 2$の**$2$次体**では、整基底と判別式$d_K$をすべて具体的に決定できる。以下、非零整数$D \in \mathbb{Z} \setminus \{0\}$が**無平方**であるとは、$\lvert D\rvert$が無平方であること（どの素数$p$についても$p^2 \nmid D$；$D = -1$を含む）をいう。
 
-任意の$2$次体$K$から$\alpha \in K \setminus \mathbb{Q}$をとると、<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](#prop-42-1)<!--/ref--> (1)より$\deg m_\alpha \mid 2$かつ$\deg m_\alpha > 1$ゆえ$\deg m_\alpha = 2$で$K = \mathbb{Q}(\alpha)$となる。$m_\alpha(X) = X^2 + bX + c \in \mathbb{Q}[X]$の平方完成$(\alpha + b/2)^2 = (b^2 - 4c)/4$を既約分数$u/v$（$v \in \mathbb{N}$）と表すと、$\alpha \notin \mathbb{Q}$より$\alpha + b/2 \ne 0$ゆえ$u \ne 0$である。非零整数$uv$から最大の正の平方因子$s^2$を括り出して$D := uv/s^2 \in \mathbb{Z} \setminus \{0\}$とおけば$D$は無平方整数、$\gamma := \frac{v(\alpha + b/2)}{s} \in K$は$\gamma^2 = D$を満たし、$\gamma \notin \mathbb{Q}$より$D \ne 1$である。$\mathbb{C}$内で$D > 0$なら$\sqrt{D} > 0$、$D < 0$なら$\sqrt{D} := i\sqrt{\lvert D\rvert}$と選べば、$K = \mathbb{Q}(\gamma)$は$\gamma \mapsto \sqrt{D}$によって$\mathbb{Q}(\sqrt{D})$と同型になる。
+任意の$2$次体$K$から$\alpha \in K \setminus \mathbb{Q}$をとると、<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](#prop-42-1)<!--/ref--> (1)より$\deg m_\alpha \mid 2$かつ$\deg m_\alpha > 1$ゆえ$\deg m_\alpha = 2$で$K = \mathbb{Q}(\alpha)$となる。$m_\alpha(X) = X^2 + bX + c \in \mathbb{Q}[X]$の平方完成$(\alpha + b/2)^2 = (b^2 - 4c)/4$を既約分数$u/v$（$v \in \mathbb{N}$）と表すと、$\alpha \notin \mathbb{Q}$より$\alpha + b/2 \ne 0$ゆえ$u \ne 0$である。
+
+非零整数$uv$から最大の正の平方因子$s^2$を括り出して$D := uv/s^2 \in \mathbb{Z} \setminus \{0\}$とおけば$D$は無平方整数、$\gamma := \frac{v(\alpha + b/2)}{s} \in K$は$\gamma^2 = D$を満たし、$\gamma \notin \mathbb{Q}$より$D \ne 1$である。$\mathbb{C}$内で$D > 0$なら$\sqrt{D} > 0$、$D < 0$なら$\sqrt{D} := i\sqrt{\lvert D\rvert}$と選べば、$K = \mathbb{Q}(\gamma)$は$\gamma \mapsto \sqrt{D}$によって$\mathbb{Q}(\sqrt{D})$と同型になる。
 
 たとえば$D = -1$の$\mathbb{Q}(i)$では$\frac{1 + i}{2}$の最小多項式が$X^2 - X + \frac{1}{2}$で$\mathcal{O}_K$に入らないのに対し、$D = -3$の$\mathbb{Q}(\sqrt{-3})$では$\frac{1 + i\sqrt{3}}{2}$が$X^2 - X + 1 = 0$を満たし、$D = 5$の$\mathbb{Q}(\sqrt{5})$でも$\frac{1 + \sqrt{5}}{2}$が$X^2 - X - 1 = 0$を満たして$\mathcal{O}_K$に入る。この違いは$D \bmod 4$から生じる（$D$は無平方ゆえ$D \equiv 1, 2, 3 \pmod 4$）。この分岐を捉えるため、**基本判別式$\Delta$**を定義しよう。
 
@@ -511,9 +513,13 @@ $$
 6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})
 $$
 
-と分解され、各因子のノルムは$\mathrm{N}(2) = 4$、$\mathrm{N}(3) = 9$、$\mathrm{N}(1 \pm \sqrt{-5}) = 6$である。ところが$\lvert b\rvert \ge 1$なら$a^2 + 5b^2 \ge 5$、$b = 0$なら$a^2 \in \{0, 1, 4, 9, \dots\}$ゆえ、**$\mathbb{Z}[\sqrt{-5}]$にはノルム$2$または$3$の元が存在しない**。もし$2, 3, 1 + \sqrt{-5}, 1 - \sqrt{-5}$のいずれかが非単元$x, y$の積$\pi = xy$に分解すれば、$\mathrm{N}(x), \mathrm{N}(y) \ge 2$かつ$\mathrm{N}(x)\mathrm{N}(y) \in \{4, 6, 9\}$からノルム$2$または$3$の元が必要になり矛盾する。よってこの$4$元はすべて既約元であり、単元が$\pm 1$のみゆえ互いに非同伴である。とくに$2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$である一方$\mathrm{N}(2) = 4 \nmid 6 = \mathrm{N}(1 \pm \sqrt{-5})$から$2 \nmid (1 \pm \sqrt{-5})$となり、**$2$は既約元でありながら素元ではない**。
+と分解され、各因子のノルムは$\mathrm{N}(2) = 4$、$\mathrm{N}(3) = 9$、$\mathrm{N}(1 \pm \sqrt{-5}) = 6$である。ところが$\lvert b\rvert \ge 1$なら$a^2 + 5b^2 \ge 5$、$b = 0$なら$a^2 \in \{0, 1, 4, 9, \dots\}$ゆえ、**$\mathbb{Z}[\sqrt{-5}]$にはノルム$2$または$3$の元が存在しない**。
 
-19世紀に円分整数に関して同様の破綻に直面した**エルンスト・クンマー**（Ernst Kummer）は一意分解を回復する「理想数」を導入し、**リヒャルト・デデキント**（Richard Dedekind）は1871年の『数論講義』第2版補遺X（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）でそれを環の部分集合である**イデアル**として定式化した。実際$\mathbb{Z}[\sqrt{-5}]$でも$\mathfrak{p}_2 := 2\mathcal{O}_K + (1 + \sqrt{-5})\mathcal{O}_K$、$\mathfrak{p}_3 := 3\mathcal{O}_K + (1 + \sqrt{-5})\mathcal{O}_K$、$\mathfrak{p}_3' := 3\mathcal{O}_K + (1 - \sqrt{-5})\mathcal{O}_K$とおくと、
+もし$2, 3, 1 + \sqrt{-5}, 1 - \sqrt{-5}$のいずれかが非単元$x, y$の積$\pi = xy$に分解すれば、$\mathrm{N}(x), \mathrm{N}(y) \ge 2$かつ$\mathrm{N}(x)\mathrm{N}(y) \in \{4, 6, 9\}$からノルム$2$または$3$の元が必要になり矛盾する。よってこの$4$元はすべて既約元であり、単元が$\pm 1$のみゆえ互いに非同伴である。とくに$2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})$である一方$\mathrm{N}(2) = 4 \nmid 6 = \mathrm{N}(1 \pm \sqrt{-5})$から$2 \nmid (1 \pm \sqrt{-5})$となり、**$2$は既約元でありながら素元ではない**。
+
+19世紀に円分整数に関して同様の破綻に直面した**エルンスト・クンマー**（Ernst Kummer）は一意分解を回復する「理想数」を導入し、**リヒャルト・デデキント**（Richard Dedekind）は1871年の『数論講義』第2版補遺X（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）でそれを環の部分集合である**イデアル**として定式化した。
+
+実際$\mathbb{Z}[\sqrt{-5}]$でも$\mathfrak{p}_2 := 2\mathcal{O}_K + (1 + \sqrt{-5})\mathcal{O}_K$、$\mathfrak{p}_3 := 3\mathcal{O}_K + (1 + \sqrt{-5})\mathcal{O}_K$、$\mathfrak{p}_3' := 3\mathcal{O}_K + (1 - \sqrt{-5})\mathcal{O}_K$とおくと、
 
 $$
 \begin{aligned}
@@ -558,7 +564,7 @@ $$
 単なる積の集合$\{xy : x \in \mathfrak{a},\ y \in \mathfrak{b}\}$は和について閉じるとは限りません。有限和をとることでイデアルになり、たとえば$(\alpha R + \beta R)(\gamma R + \delta R) = \alpha\gamma R + \alpha\delta R + \beta\gamma R + \beta\delta R$のように生成元の積の和として計算できます。
 :::
 
-素イデアル分解の一意性を証明する鍵は、各非零素イデアル$\mathfrak{p}$に対して$R := \mathcal{O}_K$を真に含み体$K$内にある**逆イデアル**$\mathfrak{p}^{-1}$を構成することにある。その準備として、$K$内の$R$-部分加群$M, N \subseteq K$どうしの積も同様に積の有限和$MN := \{\sum_{i=1}^m x_i y_i : m \in \mathbb{N},\ x_i \in M,\ y_i \in N\} \subseteq K$と定める（結合律・交換律・分配律が成り立つ）。ここで$\mathcal{O}_K$のデデキント性と逆イデアルの存在を証明しよう。
+素イデアル分解の一意性を証明する鍵は、各非零素イデアル$\mathfrak{p}$に対して$R := \mathcal{O}_K$を真に含み体$K$内にある**逆イデアル**$\mathfrak{p}^{-1}$を構成することにある。ここで**$K$内の$R$-部分加群**とは、$R$の元を掛けても閉じる$K$の加法部分群をいう。$K$内の$R$-部分加群$M, N \subseteq K$どうしの積も同様に積の有限和$MN := \{\sum_{i=1}^m x_i y_i : m \in \mathbb{N},\ x_i \in M,\ y_i \in N\} \subseteq K$と定める（これも$K$内の$R$-部分加群であり、結合律・交換律・分配律が成り立つ）。それでは$\mathcal{O}_K$のデデキント性と逆イデアルの存在を証明しよう。
 
 <a id="lem-42-2"></a>
 > **補題 42.2（剰余環の有限性・$\mathcal{O}_K$のデデキント性と素イデアルの逆イデアル）**
@@ -603,9 +609,11 @@ $$
   と有限個の元の$\mathbb{Z}$-一次結合で書け、$1 \in R[x]$かつ$x R[x] \subseteq R[x]$を満たすから補題 42.1 (1)より$x \in R$を得る。同様に任意の非零イデアル$I \subseteq R$はネーター性で見た通り有限個の元の$\mathbb{Z}$-一次結合で書け$I \ne \{0\}$ゆえ、$x \in K$が$xI \subseteq I$を満たせば補題 42.1 (1)より$x \in R$となる。
 
 **(3)**
-定義より$\mathfrak{p}^{-1}$が$K$内の$R$-部分加群をなし$R \subseteq \mathfrak{p}^{-1}$となることは直ちに従う。
+$\mathfrak{p} \subseteq R$はイデアルゆえ$1 \in R \subseteq \mathfrak{p}^{-1}$であり、$x, y \in \mathfrak{p}^{-1},\ r \in R$なら$(x - ry)\mathfrak{p} \subseteq R$より$x - ry \in \mathfrak{p}^{-1}$となるから、$\mathfrak{p}^{-1}$は$K$内の$R$-部分加群をなす。
 
-$R \subsetneq \mathfrak{p}^{-1}$を示すため、非零元$a \in \mathfrak{p} \setminus \{0\}$をとる。まず$aR$がある有限個の非零素イデアルの積を**内部に含む**こと（$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$；$t = 0$の空積は$R$とする）を示そう。仮に「$aR$を含む$R$のイデアルのうち、どのような非零素イデアルの積も含まないもの」の族$\mathcal{F}$が空でないとすれば、(1)より$aR$を含むイデアルは有限個しかないため包含関係に関し極大な$J \in \mathcal{F}$を選べる。$R$は空積$R$を含むので$J \subsetneq R$であり、また非零イデアル$J$（$a \in J$）が素イデアルなら自身を含んで矛盾するため$J$は素イデアルではない。よって$u, v \in R \setminus J$で$uv \in J$なる元が存在し、$J$の極大性から$J + uR$はある非零素イデアルの積$P_1$を、$J + vR$は同様に$P_2$を含む。すると
+$R \subsetneq \mathfrak{p}^{-1}$を示すため、非零元$a \in \mathfrak{p} \setminus \{0\}$をとる。まず$aR$がある有限個の非零素イデアルの積を**内部に含む**こと（$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$；$t = 0$の空積は$R$とする）を示そう。
+
+仮に「$aR$を含む$R$のイデアルのうち、どのような非零素イデアルの積も含まないもの」の族$\mathcal{F}$が空でないとすれば、(1)より$aR$を含むイデアルは有限個しかないため包含関係に関し極大な$J \in \mathcal{F}$を選べる。$R$は空積$R$を含むので$J \subsetneq R$であり、また非零イデアル$J$（$a \in J$）が素イデアルなら自身を含んで矛盾するため$J$は素イデアルではない。よって$u, v \in R \setminus J$で$uv \in J$なる元が存在し、$J$の極大性から$J + uR$はある非零素イデアルの積$P_1$を、$J + vR$は同様に$P_2$を含む。すると
 
 $$
 P_1 P_2 \subseteq (J + uR)(J + vR) \subseteq J + uvR = J
@@ -613,7 +621,9 @@ $$
 
 となり$J \in \mathcal{F}$に矛盾する。よって$aR$は非零素イデアルの積を含む。
 
-そこで$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$なる非零素イデアルの積のうち因子数$t$が最小のものをとる。$aR \subseteq \mathfrak{p} \subsetneq R$ゆえ$t \ge 1$であり、$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR \subseteq \mathfrak{p}$と$\mathfrak{p}$の素イデアル性からある因子$\mathfrak{q}_{i_0} \subseteq \mathfrak{p}$が存在する（全因子で$\mathfrak{q}_i \not\subseteq \mathfrak{p}$なら$y_i \in \mathfrak{q}_i \setminus \mathfrak{p}$の積$y_1 \cdots y_t \in \mathfrak{p}$となり反する）。(2)より$\mathfrak{q}_{i_0}$は極大イデアルゆえ$\mathfrak{q}_{i_0} = \mathfrak{p}$である。並べ替えて$\mathfrak{q}_1 = \mathfrak{p}$、残りの積を$B := \mathfrak{q}_2 \cdots \mathfrak{q}_t$（$t = 1$なら$R$）とおくと、$\mathfrak{p}B \subseteq aR$であり、$t$の最小性から$B \not\subseteq aR$となる。
+そこで$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$なる非零素イデアルの積のうち因子数$t$が最小のものをとる。$aR \subseteq \mathfrak{p} \subsetneq R$ゆえ$t \ge 1$であり、$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR \subseteq \mathfrak{p}$と$\mathfrak{p}$の素イデアル性からある因子$\mathfrak{q}_{i_0} \subseteq \mathfrak{p}$が存在する（全因子で$\mathfrak{q}_i \not\subseteq \mathfrak{p}$なら$y_i \in \mathfrak{q}_i \setminus \mathfrak{p}$の積$y_1 \cdots y_t \in \mathfrak{p}$となり反する）。
+
+(2)より$\mathfrak{q}_{i_0}$は極大イデアルゆえ$\mathfrak{q}_{i_0} = \mathfrak{p}$である。並べ替えて$\mathfrak{q}_1 = \mathfrak{p}$、残りの積を$B := \mathfrak{q}_2 \cdots \mathfrak{q}_t$（$t = 1$なら$R$）とおくと、$\mathfrak{p}B \subseteq aR$であり、$t$の最小性から$B \not\subseteq aR$となる。
 
 したがって$b \in B \setminus aR$を選び$x := b/a \in K$とおくと、$x \notin R$の一方
 
@@ -621,7 +631,7 @@ $$
 b\mathfrak{p} \subseteq \mathfrak{p}B \subseteq aR
 $$
 
-を$a$で割って$x\mathfrak{p} \subseteq R$、すなわち$x \in \mathfrak{p}^{-1} \setminus R$を得る（たとえば$R = \mathbb{Z}[\sqrt{-5}]$の$\mathfrak{p}_2 = 2R + (1 + \sqrt{-5})R$と$a = 2$では、$x := \frac{1 + \sqrt{-5}}{2} \notin R$が$x\mathfrak{p}_2 \subseteq R$を満たす）。
+を$a$で割って$x\mathfrak{p} \subseteq R$、すなわち$x \in \mathfrak{p}^{-1} \setminus R$を得る。たとえば$R = \mathbb{Z}[\sqrt{-5}]$の$\mathfrak{p}_2 = 2R + (1 + \sqrt{-5})R$と$a = 2$では、$x := \frac{1 + \sqrt{-5}}{2} \notin R$に対して$2x = 1 + \sqrt{-5} \in R$かつ$(1 + \sqrt{-5})x = -2 + \sqrt{-5} \in R$ゆえ$x\mathfrak{p}_2 \subseteq R$を満たす。
 
 最後に$\mathfrak{p}\mathfrak{p}^{-1}$は$R$のイデアルであり、$1 \in \mathfrak{p}^{-1}$より$\mathfrak{p} \subseteq \mathfrak{p}\mathfrak{p}^{-1} \subseteq R$となる。(2)の$\mathfrak{p}$の極大性より$\mathfrak{p}\mathfrak{p}^{-1}$は$\mathfrak{p}$か$R$に等しいが、もし$\mathfrak{p}\mathfrak{p}^{-1} = \mathfrak{p}$なら上の$x \in \mathfrak{p}^{-1} \setminus R$が$x\mathfrak{p} \subseteq \mathfrak{p}$を満たして(2)に反する。ゆえに$\mathfrak{p}\mathfrak{p}^{-1} = R$である。$\blacksquare$
 
@@ -746,7 +756,7 @@ $$
 
 正則整数行列$M$に対する行の整数基本変形——①$2$行の交換、②$1$行の$-1$倍、③ある行の整数倍を他行へ加える操作——は、行列式$\pm 1$のユニモジュラ行列$U \in M_n(\mathbb{Z})$（$U^{-1} \in M_n(\mathbb{Z})$）を左から掛ける操作である。左掛け$U\colon \mathbb{Z}^n \xrightarrow{\sim} \mathbb{Z}^n$は$M\mathbb{Z}^n$を$(UM)\mathbb{Z}^n$へ全単射に写す加法群自己同型ゆえ、$\mathbb{Z}^n / M\mathbb{Z}^n \cong \mathbb{Z}^n / (UM)\mathbb{Z}^n$となり、商群の位数と$\lvert\det M\rvert$は不変に保たれる。
 
-第$k$列（$k = 1, \dots, n$）ごとに、操作を$k$行目以降に限定して進める（前の列の$0$を壊さないため）。行列は正則（$\det \ne 0$）ゆえ第$k$列の$k$行目以降に非零成分が必ず存在し、その中で絶対値最小の成分を$k$行目に移して除算の余りで他の成分を$0$に落としたのち、必要なら第$k$行を$-1$倍する。この反復により$M$は対角成分が正整数$r_{11}, \dots, r_{nn} \in \mathbb{N}$の上三角整数行列$T = (r_{ij}) = UM$へ変形でき、商群の位数と行列式の絶対値が変わらない<!--mn:mn-42-6-->。
+第$k$列（$k = 1, \dots, n$）ごとに、前の列の$0$を壊さないよう操作を$k$行目以降に限定して進める。行列は正則（$\det \ne 0$）ゆえ第$k$列の$k$行目以降には非零成分が必ず存在する。そのうち絶対値最小の非零成分を$k$行目に移し、第$k$行の整数倍を$k + 1$行目以降の各行から引いて第$k$列成分を除算の余りに置き換える。$k + 1$行目以降に非零の余りが残れば、$k$行目以降での新しい絶対値最小の非零成分を再び選んで$k$行目に移し同じ除算を行う。その最小絶対値は反復ごとに真に減少するため、有限回で$k + 1$行目以降の第$k$列成分がすべて$0$になり、最後に必要なら第$k$行を$-1$倍して$(k, k)$成分を正にする。これを$k = 1, \dots, n$の順に行えば、$M$は対角成分が正整数$r_{11}, \dots, r_{nn} \in \mathbb{N}$の上三角整数行列$T = (r_{ij}) = UM$へ変形でき、商群の位数と行列式の絶対値が変わらない<!--mn:mn-42-6-->。
 
 ::: margin mn-42-6 | 行基本変形の不変性 | 商群の位数と行列式の絶対値が変わらない
 行基本変形を行うと部分群$M\mathbb{Z}^n$自体は別の部分群$UM\mathbb{Z}^n$へ変わります（たとえば$\operatorname{diag}(2, 1)$の$2$行を交換すると$2\mathbb{Z} \oplus \mathbb{Z}$が$\mathbb{Z} \oplus 2\mathbb{Z}$へ移ります）。しかし周囲の$\mathbb{Z}^n$の自己同型$U$が商群同型$\mathbb{Z}^n/M\mathbb{Z}^n \cong \mathbb{Z}^n/(UM)\mathbb{Z}^n$を保つため、指数と$\lvert\det M\rvert$は不変です。
@@ -788,9 +798,9 @@ $$
 T = U M_\alpha = \begin{pmatrix} 1 & 4 \\ 0 & 7 \end{pmatrix}
 $$
 
-となる。商$\mathcal{O}_K/\alpha\mathcal{O}_K$の代表元は${}^t(0, j)$（$0 \le j < 7$）の$7$個（位数$7$）で、確かに$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert -7\rvert = 7$である。さらに$\alpha \notin \mathcal{O}_K^\times$より$1 + \alpha\mathcal{O}_K \ne 0$であり、加法群の素数位数$7$から$1 + \alpha\mathcal{O}_K$の加法位数は$7$となるため、自然な準同型$\mathbb{Z} \to \mathcal{O}_K/\alpha\mathcal{O}_K$は全射で核が$7\mathbb{Z}$、よって環同型$\mathcal{O}_K/\alpha\mathcal{O}_K \cong \mathbb{Z}/7\mathbb{Z}$も得る。
+となる。商$\mathcal{O}_K/\alpha\mathcal{O}_K \cong \mathbb{Z}^2/T\mathbb{Z}^2$の代表元は変形後の座標で${}^t(0, j)$（$0 \le j < 7$）の$7$個（位数$7$）となり、確かに$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert -7\rvert = 7$である。さらに$\alpha \notin \mathcal{O}_K^\times$より$1 + \alpha\mathcal{O}_K \ne 0$であり、加法群の素数位数$7$から$1 + \alpha\mathcal{O}_K$の加法位数は$7$となるため、自然な準同型$\mathbb{Z} \to \mathcal{O}_K/\alpha\mathcal{O}_K$は全射で核が$7\mathbb{Z}$、よって環同型$\mathcal{O}_K/\alpha\mathcal{O}_K \cong \mathbb{Z}/7\mathbb{Z}$も得る。
 
-これによって冒頭の問いも氷解した。$\mathbb{Z}[\sqrt{-5}]$での$6$の$2$通りの分解は、単項でない素イデアル$\mathfrak{p}_2, \mathfrak{p}_3, \mathfrak{p}_3'$へ進めることでただ$1$つの素イデアル分解$6\mathcal{O}_K = \mathfrak{p}_2^2\mathfrak{p}_3\mathfrak{p}_3'$へ合流する（<!--ex:number-fields#exr-42-3|問題 {n}.3-->[問題 42.3](../exercises/ex42.md#exr-42-3)<!--/ex-->；補題 42.2 の整閉性を外した部分環$\mathbb{Z}[\sqrt{-3}]$の反例は<!--ex:number-fields#exr-42-4|問題 {n}.4-->[問題 42.4](../exercises/ex42.md#exr-42-4)<!--/ex-->で確かめる）。そして定理 42.2 の素イデアル一意分解と絶対ノルムの乗法性$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$をもとに、<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->では$\operatorname{Re}(s) > 1$における絶対収束も確認して**デデキントゼータ関数**
+これで冒頭の問いにも答えが得られた。$\mathbb{Z}[\sqrt{-5}]$での$6$の$2$通りの分解は、単項でない素イデアル$\mathfrak{p}_2, \mathfrak{p}_3, \mathfrak{p}_3'$へ進めることでただ$1$つの素イデアル分解$6\mathcal{O}_K = \mathfrak{p}_2^2\mathfrak{p}_3\mathfrak{p}_3'$へ合流する（<!--ex:number-fields#exr-42-3|問題 {n}.3-->[問題 42.3](../exercises/ex42.md#exr-42-3)<!--/ex-->；補題 42.2 の整閉性を外した部分環$\mathbb{Z}[\sqrt{-3}]$の反例は<!--ex:number-fields#exr-42-4|問題 {n}.4-->[問題 42.4](../exercises/ex42.md#exr-42-4)<!--/ex-->で確かめる）。そして定理 42.2 の素イデアル一意分解と絶対ノルムの乗法性$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$をもとに、<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->では$\operatorname{Re}(s) > 1$における絶対収束も確認して**デデキントゼータ関数**
 
 $$
 \zeta_K(s) := \sum_{\mathfrak{a} \ne (0)} \mathrm{N}(\mathfrak{a})^{-s} = \prod_{\mathfrak{p} \ne (0)} \bigl(1 - \mathrm{N}(\mathfrak{p})^{-s}\bigr)^{-1}
@@ -802,7 +812,7 @@ $$
 - **不活性素数とCM体への道（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->の予告）**
   定理 42.2 (3)より$2$次体では有理素数$p$に対し$\mathrm{N}(p\mathcal{O}_K) = p^2$です。次章では基本判別式$\Delta$の二次指標$\chi_\Delta(p)$によって$p\mathcal{O}_K$が「$2$つの異なる素イデアルへ分解する（$\chi_\Delta(p) = 1$）」「素イデアルのまま留まる不活性素数（$\chi_\Delta(p) = -1$）」「平方になる分岐素数（$\chi_\Delta(p) = 0$）」の$3$通りに分かれる法則を証明し、CM体（虚数乗法体）の構造へ進みます。
 - **デデキントゼータ関数とヘッケ$L$関数（<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->の予告）**
-  第44章では$\zeta_K(s)$のオイラー積を厳密に証明したうえで、$2$次体では$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$と分解することを導き、さらにヘッケ$L$関数を構成します。
+  そこでは$\zeta_K(s)$のオイラー積を厳密に証明したうえで、$2$次体では$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$と分解することを導き、さらにヘッケ$L$関数を構成します。
 :::
 
 ---
