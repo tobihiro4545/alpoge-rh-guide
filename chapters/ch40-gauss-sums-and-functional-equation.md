@@ -455,6 +455,8 @@ $$
 
 となり、両辺に$\left(\frac{p}{\ell}\right) \in \{\pm 1\}$を掛けて相互法則を得る。$\blacksquare$
 
+相互法則そのものは和の$2$乗だけで証明できたが、$1$の$p$乗根を規約の$e(1/p) = e^{2\pi i/p}$に固定した複素ガウス和$G(\chi_p)$では、たとえば$p = 5$で平方が$5$になるとき$G(\chi_5)$は$+\sqrt{5}$と$-\sqrt{5}$のどちらかという符号の問いがなお残る。本書では一般の奇素数に対する符号決定までは証明しないが、ガウスがその証明を見出したのは1805年、刊行したのは1811年の[`[Gau1811]`](../references/bibliography.md#bib-gau1811)である。
+
 次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-40-3|問題 {n}.3-->[問題 40.3](../exercises/ex40.md#exr-40-3)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
 
 <a id="cor-40-1"></a>

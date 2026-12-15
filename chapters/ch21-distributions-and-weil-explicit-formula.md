@@ -427,7 +427,7 @@ $$
 
 残る$\cot(\frac{\pi s}{2}) = i\frac{e^{i\pi s} + 1}{e^{i\pi s} - 1}$について：まず垂直線$s = -(2K + 1) + it$では$e^{i\pi s} = -e^{-\pi t}$ゆえ$\lvert\cot(\frac{\pi s}{2})\rvert = \lvert\tanh(\frac{\pi t}{2})\rvert \le 1$となる。また水平線$\operatorname{Im}(s) = \pm T_m$（$T_m \ge 3$）では$\lvert e^{i\pi s}\rvert = e^{\mp \pi T_m}$に対し$e^{\pi T_m} \ge e^{3\pi} > 10^4$ゆえ$\lvert\cot(\frac{\pi s}{2})\rvert \le \frac{e^{\pi T_m} + 1}{e^{\pi T_m} - 1} < 2$と一様に抑えられる。よって指定された両境界上で$\lvert\zeta'(s)/\zeta(s)\rvert \le C_2\log(\lvert s\rvert + 2)$が成立する。$\blacksquare$
 
-いま得た安全地帯<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref-->と、<!--ref:mellin#thm-20-3|第{n}章 定理 {n}.3-->[第20章 定理 20.3](./ch20-mellin-transform-and-smoothing.md#thm-20-3)<!--/ref-->の急減衰$\widetilde{w}(\sigma + it) \ll (1 + \lvert t\rvert)^{-N}$を組み合わせれば、ついに**ヴェイユ型平滑化明示公式**が2つの自然な形で同時に得られる。
+いま得た安全地帯<!--ref:distributions-weil#lem-21-1|補題 {n}.1-->[補題 21.1](#lem-21-1)<!--/ref-->と<!--ref:mellin#thm-20-3|第{n}章 定理 {n}.3-->[第20章 定理 20.3](./ch20-mellin-transform-and-smoothing.md#thm-20-3)<!--/ref-->の急減衰$\widetilde{w}(\sigma + it) \ll (1 + \lvert t\rvert)^{-N}$を組み合わせれば、ひとつの関数を選ぶと素数冪をどう重く数えるかと零点側で何を足すかが同時に決まる**ヴェイユ型平滑化明示公式**が2つの自然な形で得られる。有限体上の曲線のリーマン予想を証明した（[`[Poo17]`](../references/bibliography.md#bib-poo17) §7.5.1）同じ**アンドレ・ヴェイユ**（André Weil）が1952年に[`[Wei1952]`](../references/bibliography.md#bib-wei1952)で扱った明示公式そのものは整数側の$\zeta(s)$のリーマン予想を証明するわけではないが、ここでは有理数体の$\zeta(s)$に限り本章の試験関数で証明する。
 
 <a id="thm-21-3"></a>
 > **定理 21.3（ヴェイユ型平滑化明示公式）**
