@@ -28,11 +28,11 @@ $T, S$による変換則と$u = e(\tau)$展開の判定、$M_k$の積の性質�
 整数$k \ge 0$に対する$M_k$の有限次元性と先頭$\lfloor k/12\rfloor + 1$係数による一意決定、$S_k = \{0\}$（$k < 12$）、および$\dim_{\mathbb{C}} M_4 = 1$。
 :::
 
-以下、本章では$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く（係数$a_f(n)$は<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->の$a_n(f)$と同じである）。また$n \in \mathbb{N}$と$r \in \mathbb{Z}_{\ge 0}$に対し、約数べき和を$\sigma_r(n) := \sum_{d \mid n} d^r$と定める。
+以下、本章では$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く（係数$a_f(n)$は<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->の$a_n$と同じである）。また$n \in \mathbb{N}$と$r \in \mathbb{Z}_{\ge 0}$に対し、約数べき和を$\sigma_r(n) := \sum_{d \mid n} d^r$と定める。
 
 <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-4|定理 {n}.4-->[定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->および<!--ref:modular-forms-theta#thm-46-2|第{n}章 定理 {n}.2-->[第46章 定理 46.2](./ch46-lattice-theta-and-modular-forms.md#thm-46-2)<!--/ref-->より、偶格子$(L, B)$の二次形式$Q(x) = \frac{1}{2}B(x, x)$の殻計数関数$r_L(n) := \#\{x \in L : Q(x) = n\}$に対して$\theta_L(\tau) = 1 + \sum_{n=1}^\infty r_L(n)u^n$が定まり、とくに$\theta_{E_8} \in M_4$かつ$r_{E_8}(1) = 240$が成り立つ。
 
-$\dim_{\mathbb{C}} M_4 = 1$から$\theta_{E_8}$を特定するため、$(a\tau + b)^{-k}$を$(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$全体にわたって足し上げ、和の添字の入れ替えで$T, S$の変換則を保つ級数を構成する。この級数の構成と$E_8$への応用は、ザギエの講義録[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 直後およびミルンの講義録[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4 に沿う（<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で注記した通り[`[MilneMF]`](../references/bibliography.md#bib-milnemf)も変換則の指数を重さと呼び、Proposition 4.7 の$G_k$の添字が本書の$G_{2k}$に対応するだけである。また重さ$8$の級数$E_8(\tau)$は格子$E_8$とは別の対象である）。
+$\dim_{\mathbb{C}} M_4 = 1$から$\theta_{E_8}$を特定するため、$(a\tau + b)^{-k}$を$(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$全体にわたって足し上げ、和の添字の入れ替えで$T, S$の変換則を保つ級数を構成する。この級数の構成と$E_8$への応用は、ザギエの講義録[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 直後およびミルンの講義録[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4（<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で注記した通り同書も変換則の指数を重さと呼び、Proposition 4.7 の$G_k$の添字が本書の$G_{2k}$に対応するだけである）に沿う。なお重さ$8$の級数$E_8(\tau)$は格子$E_8$とは別の対象である。
 
 <a id="def-47-1"></a>
 > **定義 47.1（アイゼンシュタイン級数$G_k(\tau)$と正規化級数$E_k(\tau)$）**
@@ -53,7 +53,7 @@ $\dim_{\mathbb{C}} M_4 = 1$から$\theta_{E_8}$を特定するため、$(a\tau +
 二重級数が絶対収束しない場合、項を足し上げる順序を自由に変えることができません。これに対し$k \ge 4$では半帯領域上で絶対かつ一様に収束するため、変換則やフーリエ展開での添字の並べ替えがそのまま正当化できます。
 :::
 
-実際、$\tau \in \mathbb{H}$を固定して正方形の殻$C_M := \{(a, b) \in \mathbb{Z}^2 : \max(\lvert a\rvert, \lvert b\rvert) = M\}$（$M \in \mathbb{N}$）を数えると、辺上の格子点数は$(2M + 1)^2 - (2M - 1)^2 = 8M$個あり、任意の$(a, b) \in C_M$で$\lvert a\tau + b\rvert \le (\lvert\tau\rvert + 1)M$である。よって$k = 2$（および$k = 1$）では
+実際、$\tau \in \mathbb{H}$を固定して正方形の殻$C_M := \{(a, b) \in \mathbb{Z}^2 : \max(\lvert a\rvert, \lvert b\rvert) = M\}$（$M \in \mathbb{N}$）を数えると、辺上の格子点数は$(2M + 1)^2 - (2M - 1)^2 = 8M$個あり、任意の$(a, b) \in C_M$で$\lvert a\tau + b\rvert \le (\lvert\tau\rvert + 1)M$である。よって$k = 2$では
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ $$
 \end{aligned}
 $$
 
-となり、<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->(1)から$\sum^{\prime}_{(a, b)}\lvert a\tau + b\rvert^{-2} = +\infty$となる。
+となり、<!--ref:zeta-euler#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->(1)から$\sum^{\prime}_{(a, b)}\lvert a\tau + b\rvert^{-2} = +\infty$となる。また$k = 1$の場合も、各殻$C_M$における絶対値の和は$\frac{8M}{(\lvert\tau\rvert + 1)M} = \frac{8}{\lvert\tau\rvert + 1} > 0$以上となるため、$\sum^{\prime}_{(a, b)}\lvert a\tau + b\rvert^{-1} = +\infty$と発散する。
 
 $G_k(\tau)$（$k \ge 4$）のフーリエ展開を求めるため、$a \ge 1$を固定した内側の和$\sum_{b \in \mathbb{Z}}(z + b)^{-k}$（$z = a\tau \in \mathbb{H}$）を計算しよう。
 
@@ -412,7 +412,7 @@ $$
 
 **(2)** 第$2$変数線形性、共役対称性、および$\langle f, f\rangle \ge 0$は積分の定義から従う。いま$f \in S_k$が$\langle f, f\rangle = 0$を満たすとする。単調性から$\iint_{\mathcal{F}_2}\lvert f(\tau)\rvert^2 y^{k - 2}\,dx\,dy = 0$である。もし開集合$U := \mathcal{F}^\circ \cap \{y < 2\}$のある点$\tau_0 = x_0 + iy_0$で$f(\tau_0) \ne 0$なら、連続性より小長方形$Q := [x_0 - \delta, x_0 + \delta] \times [y_0 - \delta, y_0 + \delta] \subset U$（$\delta > 0$）上で$\lvert f(\tau)\rvert^2 y^{k - 2} \ge c_0 > 0$とでき、積分が$4\delta^2 c_0 > 0$以上となって矛盾する。よって$U$全体で$f(\tau) = 0$であり、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）から$\mathbb{H}$全体で$f \equiv 0$が従う。$\blacksquare$
 
-双曲面積に基づくこの内積は**ハンス・ピーターソン**（Hans Petersson）が1939年の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)で導入し、本節から<!--ref:lattice-theta-poincare#sec-47-4|§{n}.4-->[§47.4](#sec-47-4)<!--/ref-->までの構成は**ゼーヴ・ルドニック**（Zeev Rudnick）の講義録[`[Rud19]`](../references/bibliography.md#bib-rud19) Lemma 2.1, Theorem 2.2 に沿っている（[`[Rud19]`](../references/bibliography.md#bib-rud19)では内積が第$1$変数に関して線形にとられている点に注意されたい）。
+双曲面積に基づくこの内積は**ハンス・ピーターソン**（Hans Petersson）が1939年の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)で導入し、本節から<!--ref:lattice-theta-poincare#sec-47-4|§{n}.4-->[§47.4](#sec-47-4)<!--/ref-->までの構成は**ゼーヴ・ルドニック**（Zeev Rudnick）の講義録[`[Rud19]`](../references/bibliography.md#bib-rud19) Lemma 2.1, Theorem 2.2 に沿っている（同講義録では内積が第$1$変数に関して線形にとられている点に注意されたい）。
 
 また合同部分群$\Gamma_0(N)$のように$\Gamma$の中で有限指数をもつ部分群でも、基本領域を有限個の剰余類像で貼り合わせた領域上で同じ形の積分を考えられるが、一般には複数の尖点が現れるため各尖点で条件を見る必要があり、すべての尖点で消える形式どうしに限定して内積が定まる。これに対し、<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の総定値ユニタリ群上の代数的保型形式では、連続的な積分領域の代わりに有限個の格子類の集合上で安定化群の位数の逆数を重みとする有限和の内積が現れる。
 
@@ -422,7 +422,7 @@ $$
 ## §47.3 ポアンカレ級数の構成
 
 ::: prereq
-### ベズーの補題・べき級数とワイエルシュトラスの定理 | <!--ref:arithmetic-abel#lem-1-1|第{n}章 §{n}.1 補題 {n}.1-->[第1章 §1.1 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->・<!--ref:complex-powers#thm-5-2|第{n}章 §{n}.2 定理 {n}.2-->[第5章 §5.2 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref-->・<!--ref:identity-continuation#thm-7-3|第{n}章 §{n}.2 定理 {n}.3-->[第7章 §7.2 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->・<!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->
+### ベズーの補題・べき級数とワイエルシュトラスの定理 | <!--ref:arithmetic-abel#lem-1-1|第{n}章 §{n}.1 補題 {n}.1-->[第1章 §1.1 補題 1.1](./ch01-arithmetic-and-abel-summation.md#lem-1-1)<!--/ref-->・<!--ref:complex-powers#thm-5-2|第{n}章 §{n}.3 定理 {n}.2-->[第5章 §5.3 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref-->・<!--ref:identity-continuation#thm-7-3|第{n}章 §{n}.2 定理 {n}.3-->[第7章 §7.2 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->・<!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->
 $ad - bc = 1$の整数解の存在、べき級数の収束円板上の広義一様収束、極限の正則性、および有界孤立特異点の正則延長。
 
 ### 保型因子・尖点形式の判定と格子和の一様評価 | <!--ref:modular-forms-theta#def-46-1|第{n}章 §{n}.1 定義 {n}.1-->[第46章 §46.1 定義 46.1](./ch46-lattice-theta-and-modular-forms.md#def-46-1)<!--/ref-->・<!--ref:modular-forms-theta#lem-46-1|§{n}.2 補題 {n}.1-->[§46.2 補題 46.1](./ch46-lattice-theta-and-modular-forms.md#lem-46-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-1|§{n}.1 定理 {n}.1-->[§47.1 定理 47.1](#thm-47-1)<!--/ref-->
@@ -553,7 +553,7 @@ $S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決�
 $\mathcal{F}$による被覆性と$\mathcal{F}^\circ$の非同値性、および$\dim_{\mathbb{C}} S_k \le \lfloor k/12\rfloor$と先頭$\lfloor k/12\rfloor + 1$係数による決定。
 
 ### ピーターソン内積・大域有界評価とポアンカレ級数 | <!--ref:lattice-theta-poincare#lem-47-2|§{n}.2 補題 {n}.2-->[§47.2 補題 47.2](#lem-47-2)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-2|定理 {n}.2-->[定理 47.2](#thm-47-2)<!--/ref-->・<!--ref:lattice-theta-poincare#lem-47-3|§{n}.3 補題 {n}.3-->[§47.3 補題 47.3](#lem-47-3)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-3|定理 {n}.3-->[定理 47.3](#thm-47-3)<!--/ref-->
-ピーターソン内積の正定値性、$y^{k/2}\lvert f(\tau)\rvert \le M_f$、完全代表系$\mathcal{R}$、および$P_m \in S_k$の一様収束。
+ピーターソン内積の正定値性、$y^{k/2}\lvert f(\tau)\rvert \le M_f$、完全代表系$\mathcal{R}$、および$P_m$を定める級数の半帯領域上での一様収束と$P_m \in S_k$。
 :::
 
 ポアンカレ級数$P_m$と尖点形式$f \in S_k$（偶数$k \ge 4$）の内積$\langle P_m, f\rangle$を計算しよう。<!--ref:lattice-theta-poincare#lem-47-3|補題 {n}.3-->[補題 47.3](#lem-47-3)<!--/ref-->の代表系$\mathcal{R}$により<!--ref:lattice-theta-poincare#def-47-3|定義 {n}.3-->[定義 47.3](#def-47-3)<!--/ref-->を展開し、各$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathcal{R}$で$f(\tau) = (c\tau + d)^{-k} f(\gamma\tau)$と`(47.5)`を用いると、
@@ -600,7 +600,9 @@ $$
 >
 > が成り立つ。
 
-**証明.** 広義リーマン積分の枠内で扱うため、境界の面積$0$と有限切断での変数変換を先に確かめる。有界閉区間$[t_0, t_1]$上の有界導関数をもつ$C^1$級弧$c$（$L_c := \max_{[t_0, t_1]}\lvert c'(t)\rvert < \infty$）は、区間を$m$等分すると各小区間の像が幅$\frac{2L_c(t_1 - t_0)}{m}$（直径$O_c(1/m)$、定数は$t_1 - t_0$と$L_c$にのみ依存）の小正方形で覆われ、面積和が$\frac{4L_c^2(t_1 - t_0)^2}{m} \to 0$となるため面積$0$である。$\partial\mathcal{F}_Y$は$4$本のこのような弧からなり面積$0$であり、$\mathcal{F}_Y$の縦断面は単一区間$[\sqrt{1 - x^2}, Y]$ゆえ$\mathcal{F}_Y$上の連続関数の$2$次元リーマン積分は§47.2の反復積分と一致する。また非有界な$\mathcal{F}$の像$\gamma(\mathcal{F})$は$c \ne 0$で実軸$y = 0$（密度$y^{-2}$の特異境界）に接するため、$\mathbb{H}$内のコンパクト領域にとどまり$c\tau + d$が$0$から離れる有限切断$\mathcal{F}_Y$上で変数変換を行う。
+**証明.** 広義リーマン積分の枠内で扱うため、境界の面積$0$と有限切断での変数変換を先に確かめる。有界閉区間$[t_0, t_1]$上の有界導関数をもつ$C^1$級弧$c$（$L_c := \max_{[t_0, t_1]}\lvert c'(t)\rvert < \infty$）は、区間を$m$等分すると各小区間の像が幅$\frac{2L_c(t_1 - t_0)}{m}$（直径$O_c(1/m)$、定数は$t_1 - t_0$と$L_c$にのみ依存）の小正方形で覆われ、面積和が$\frac{4L_c^2(t_1 - t_0)^2}{m} \to 0$となるため面積$0$である。$\partial\mathcal{F}_Y$は$4$本のこのような弧からなり面積$0$であり、$\mathcal{F}_Y$の縦断面は単一区間$[\sqrt{1 - x^2}, Y]$ゆえ$\mathcal{F}_Y$上の連続関数の$2$次元リーマン積分は先に定めた反復積分と一致する。
+
+一方、非有界な$\mathcal{F}$では、$\gamma \in \Gamma$の下段が$(c, d)$で$c \ne 0$のとき$iy \in \mathcal{F}$（$y \ge 1$）に対して$\operatorname{Im}\bigl(\gamma(iy)\bigr) = \frac{y}{c^2 y^2 + d^2} \to 0$（$y \to +\infty$）となり、像$\gamma(\mathcal{F}) \subset \mathbb{H}$が実軸（密度$y^{-2}$が発散する境界）へいくらでも近づく。そのため、像が$\mathbb{H}$内のコンパクト領域にとどまり$c\tau + d$も$0$から離れる有限切断$\mathcal{F}_Y$上で変数変換を行う。
 
 **ステップ1（有限個の像の折り畳み）.**
 $Y \ge 1$と$\gamma \in \mathcal{R}$を固定する。$\gamma(\mathcal{F}_Y)$は$\mathbb{H}$内のコンパクト集合ゆえ、整数$N_{\gamma, Y} \in \mathbb{N}$を$N_{\gamma, Y} > \sup_{w \in \gamma(\mathcal{F}_Y)}\lvert\operatorname{Re}(w)\rvert + 1$と選ぶと$\lvert n\rvert > N_{\gamma, Y}$で$\mathcal{U} \cap T^{-n}\gamma(\mathcal{F}_Y) = \emptyset$となり境界の点も漏れない。各$\lvert n\rvert \le N_{\gamma, Y}$に対し
@@ -612,7 +614,7 @@ E_{\gamma, Y, n} &:= \left\{w \in \gamma(\mathcal{F}_Y) : n - \frac{1}{2} \le \o
 \end{aligned}
 $$
 
-とおく。各境界は有限個の有界微分をもつ弧からなり面積$0$であるから、$d\mu$の$\Gamma$不変性および$\psi(z + n) = \psi(z)$により、$\Phi = \psi$と$\Phi = \lvert\psi\rvert$の双方に対し
+とおく。これらの各境界は、元の境界$\partial\mathcal{F}_Y$の滑らかな像と切断用の有限な縦線分（およびそれらの平行移動）の合併に含まれるため面積$0$である。よって$d\mu$の$\Gamma$不変性および$\psi(z + n) = \psi(z)$により、$\Phi = \psi$と$\Phi = \lvert\psi\rvert$の双方に対し
 
 $$
 \begin{aligned}
@@ -722,8 +724,7 @@ $$
 $$
 \begin{aligned}
 \int_{-1/2}^{1/2} \psi(x + iy)\,dx
-&= \sum_{n=1}^\infty a_f(n) y^k e^{-2\pi(m + n)y} \\
-&\quad \times \int_{-1/2}^{1/2} e\bigl((n - m)x\bigr)\,dx \\
+&= \sum_{n=1}^\infty a_f(n)\,y^k e^{-2\pi(m + n)y}\,\delta_{m, n} \\
 &= a_f(m)\,y^k e^{-4\pi m y}
 \end{aligned}
 $$
@@ -777,9 +778,9 @@ $$
 ::: info 章末余白コラム：内積が取り出す係数
 本章は$E_8$格子の長さの二乗$2n$のベクトル数を求める問い（二次形式による自然数の表現個数の問題）から出発し、尖点形式のフーリエ係数を内積で取り出す公式へ到達した。実はこの$2$つの主題は、ピーターソン自身の研究の歩みとも重なっている。
 
-ピーターソンは<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で数体の量指標と$L$関数を学んだヘッケのもとで、ハンブルクにおいて二次形式による自然数の表現を主題として**1925年**に博士号を取得し、のちに**1939年**の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)でモジュラー形式の空間に双曲面積に基づく内積を導入した。
+<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で登場したヘッケは、ピーターソンの博士論文の指導教員でもある。ピーターソンはハンブルクで二次形式による自然数の表現を主題として**1925年**に博士号を取得し、のちに**1939年**の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)でモジュラー形式の空間に双曲面積に基づく内積を導入した。
 
-実際、重さ$12$では尖点形式の成分が格子の表現個数そのものを左右する。たとえば$E_8$を$3$つ直交直和した階数$24$の偶自己双対格子$L_{24} := E_8 \oplus E_8 \oplus E_8$のテータ級数は$\theta_{L_{24}}(\tau) = \theta_{E_8}(\tau)^3 = E_4(\tau)^3 \in M_{12}$であり、長さの二乗が$2$の最短ベクトルは各成分の$240$本を合わせて$720$本ある。一方、$E_4(\tau)^3$のアイゼンシュタイン成分$E_{12}$の第$1$係数は<!--ex:lattice-theta-poincare#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で求める通り$\frac{65520}{691}$となり整数にすらならない。その非整数のずれを尖点形式成分$\frac{432000}{691}\Delta(\tau)$が埋めることで、すべての殻のベクトル個数$\frac{65520}{691}\sigma_{11}(n) + \frac{432000}{691}\tau(n)$が整数として実現される。
+実際、重さ$12$では尖点形式の成分が格子の表現個数そのものを左右する。たとえば$E_8$を$3$つ直交直和した階数$24$の偶自己双対格子$L_{24} := E_8 \oplus E_8 \oplus E_8$のテータ級数は$\theta_{L_{24}}(\tau) = \theta_{E_8}(\tau)^3 = E_4(\tau)^3 \in M_{12}$であり、長さの二乗が$2$の最短ベクトルは各成分の$240$本を合わせて$720$本ある。一方、$E_4(\tau)^3$のアイゼンシュタイン成分$E_{12}$の第$1$係数は<!--ex:lattice-theta-poincare#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で求める通り$\frac{65520}{691}$となり整数にすらならない。その非整数のずれを尖点形式成分$\frac{432000}{691}\Delta(\tau)$が埋めることで、$n \ge 1$のすべての殻のベクトル個数$\frac{65520}{691}\sigma_{11}(n) + \frac{432000}{691}a_\Delta(n)$が整数として実現される。
 
 内積によって保型形式から算術的データを抽出する視点は、<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の質量重み付き内積や<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式へと引き継がれる。
 :::
