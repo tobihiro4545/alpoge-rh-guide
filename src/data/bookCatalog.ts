@@ -71,7 +71,8 @@ const TOC_TITLES: Record<string, string> = {
   'number-fields': '数体の整数環とイデアル',
   'cm-fields-inert-primes': 'CM体と相対不活性素数',
   'dedekind-hecke': 'デデキントゼータとヘッケL',
-  'modular-forms-theta': '格子テータとモジュラー形式',
+  'lattice-poisson-theta': '格子とテータ級数',
+  'modular-forms-theta': '基本領域と零点公式',
   'lattice-theta-poincare': 'E₈の点数と係数の抽出',
   'hermitian-lattices': 'エルミート格子と類数',
   'algebraic-automorphic-forms': '代数的保型形式と内積',
@@ -119,10 +120,10 @@ function getPartGroupInfo(
     if (chapterNumber <= 44) {
       return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体・CM体とヘッケL関数' };
     }
-    if (chapterNumber <= 48) {
+    if (chapterNumber <= 49) {
       return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: '格子テータ級数と二つの保型形式' };
     }
-    if (chapterNumber <= 57) {
+    if (chapterNumber <= 58) {
       return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '連鎖テータリフトと主要不等式' };
     }
     return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };

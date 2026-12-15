@@ -172,12 +172,12 @@
 | $\xi(s,\chi)$ | $L(s,\chi)$の完備化（原始指標に対し $\left(\frac{q}{\pi}\right)^{(s+\mathfrak{a})/2}\Gamma\left(\frac{s+\mathfrak{a}}{2}\right)L(s,\chi)$、$\mathfrak{a}\in\{0,1\}$） | $\chi(-1) = (-1)^{\mathfrak{a}}$により偶指標で$\mathfrak{a}=0$、奇指標で$\mathfrak{a}=1$ |
 | $\psi(x,\chi)$ | 指標で重み付けられたチェビシェフ関数 $\sum_{n\le x}\chi(n)\Lambda(n)$ | |
 | $\psi(x; q, a)$ | 算術級数に対するチェビシェフ関数 $\sum_{\substack{n\le x \\ n\equiv a\pmod q}}\Lambda(n)$ | |
-| $\chi_\Delta$ | 基本判別式$\Delta$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用。とくに$d \equiv 7 \pmod 8$の素数を使うときは基本判別式$\Delta = -d$により$\chi_{-d}$と書き、ルジャンドル記号により$\chi_{-d}(n) = \left(\frac{n}{d}\right)$。有限体上の二次指標$\chi_2$（§8）とは文脈で区別する |
+| $\chi_\Delta$ | 基本判別式$\Delta$に対応する2次（クロネッカー）指標 | 2次体やツイスト族で使用。判別式$\Delta$の2次体では$\chi_\Delta(p) = 1, -1, 0$がそれぞれ素数$p$の分解・不活性・分岐に対応する。とくに$d \equiv 7 \pmod 8$の素数を使うときは基本判別式$\Delta = -d$により$\chi_{-d}$と書き、ルジャンドル記号により$\chi_{-d}(n) = \left(\frac{n}{d}\right)$。有限体上の二次指標$\chi_2$（§8）とは文脈で区別する |
 | $\chi_3, \chi_4$ | 法$3, 4$の非主二次指標の略記（基本判別式表記ではそれぞれ$\chi_{-3}, \chi_{-4}$） | <!--ch:dirichlet-characters..primes-in-progressions-->[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md)〜[第39章](./chapters/ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で法を添字にした略記として用い、一般の基本判別式表記$\chi_\Delta$（$\Delta = -3, -4$）および有限体上の二次指標$\chi_2$（§8）と区別する |
 | $\lambda(n)$ | 非負の素数冪重み $\Lambda(n)(1 - \chi_{-d}(n))\mathbf{1}_{n \equiv 1 \pmod q}$（素数$d \equiv 7 \pmod 8$、$q \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の残差$R_q(x)$と片側帰着で使用。$\chi_{-d}(n) \in \{-1, 0, 1\}$より任意の$n \in \mathbb{N}$で$\lambda(n) \ge 0$。固定した$q, d$に依存する |
 | $L^*(s, \chi), L^*_\chi(s)$ | 極を除いたディリクレ$L$関数（$\chi$が非主指標なら$L(s, \chi)$、法$M$の主指標のときのみ$(s - 1)L(s, \chi)$とし$s = 1$で$\frac{\varphi(M)}{M}$と正則補完） | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で使用。$L^*(s, \chi) = L^*_\chi(s)$の両記法を併用し、$\chi$を誘導する原始指標（誘導元）$\chi^*$とは区別する |
 | $H(s), c_q$ | $H(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi \bmod q}\Bigl(\frac{(L^*_{\psi\chi_{-d}})'(s)}{L^*_{\psi\chi_{-d}}(s)} - \frac{(L^*_\psi)'(s)}{L^*_\psi(s)}\Bigr) - 1\Bigr)$および実定数$c_q = H(1)$ | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で使用。$H(s)$と実数$c_q = H(1)$は法$q$だけでなく固定した素数$d \equiv 7 \pmod 8$にも依存する。<!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル積分$H(s)$（§5）やヘビサイド関数$H(x)$（§7）とは文脈で区別する |
-| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh,main-inequality-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)・[第56章](./outline.md#ch-main-inequality)<!--/ch-->の片側帰着で使用。式自体は$\gcd(q, d) = 1$で定義される。短縮版の応用では、対象の指標の法を$q'$（$q' = 1$も可）とし、補助法を$q = 18480q'$ととる。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
+| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh,main-inequality-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)・[第57章](./outline.md#ch-main-inequality)<!--/ch-->の片側帰着で使用。式自体は$\gcd(q, d) = 1$で定義される。短縮版の応用では、対象の指標の法を$q'$（$q' = 1$も可）とし、補助法を$q = 18480q'$ととる。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
 
 ---
 
@@ -245,18 +245,30 @@
 | $Z_{\mathbb{P}^1}(u), \widehat{\zeta}_{\mathbb{F}_q(T)}(s), \xi_{\mathbb{F}_q(T)}(s)$ | 無限遠点の局所因子$(1 - u)^{-1}$（$u = q^{-s}$で$(1 - q^{-s})^{-1}$）を含めたゼータ関数$Z_{\mathbb{P}^1}(u) := (1 - u)^{-1}Z_{\mathbb{F}_q[T]}(u)$、$\widehat{\zeta}_{\mathbb{F}_q(T)}(s) := (1 - q^{-s})^{-1}\zeta_{\mathbb{F}_q[T]}(s) = Z_{\mathbb{P}^1}(q^{-s})$、および完備化$\xi_{\mathbb{F}_q(T)}(s) := q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$ | $\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$を満たす。フーリエ変換$\widehat{f}$とは文脈で区別する |
 | $\nu_P(R), \nu_\infty(R)$ | 非零有理関数$R = f/g \in \mathbb{F}_q(T)^\times$（$f, g \in \mathbb{F}_q[T] \setminus \{0\}$）に対する有限素点$P \in \mathcal{I}_q$の付値$\nu_P(R) := \nu_P(f) - \nu_P(g)$および無限遠付値$\nu_\infty(R) := \deg g - \deg f$ | 上記$\nu_P(f)$を有理関数体へ拡張した定義 |
 | $K, \mathcal{O}_K$ | 代数体およびその整数環 | |
+| $m_\alpha(X)$ | 代数的数$\alpha$の$\mathbb{Q}$係数モニック最小多項式 | |
+| $\operatorname{Tr}_{K/\mathbb{Q}}(\alpha), \mathrm{N}_{K/\mathbb{Q}}(\alpha)$ | $\alpha \in K$の乗法写像$x \mapsto \alpha x$のトレースおよびノルム（行列式） | 元のノルム$\mathrm{N}_{K/\mathbb{Q}}(\alpha)$は符号つき。イデアルの絶対ノルム$\mathrm{N}\mathfrak{a}$とは区別する |
+| $\operatorname{disc}(v_1, \dots, v_n)$ | $v_1, \dots, v_n \in K$に対するトレース対のグラム行列の行列式$\det\bigl(\operatorname{Tr}_{K/\mathbb{Q}}(v_i v_j)\bigr)$ | |
+| $d_K$ | 代数体$K$の判別式（体判別式） | $\mathcal{O}_K$の整基底$\omega_1, \dots, \omega_n$に対する$\operatorname{disc}(\omega_1, \dots, \omega_n)$ |
+| $D, \Delta$ | 2次体$\mathbb{Q}(\sqrt{D})$を定める無平方整数$D \ne 0, 1$および基本判別式$\Delta = d_K$ | <!--ch:number-fields-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)<!--/ch-->で導入。$D \equiv 1 \pmod 4$では$\Delta = D$、$D \equiv 2, 3 \pmod 4$では$\Delta = 4D$として$D$と$\Delta$を区別する。ステパノフ法の次数上界$D$（<!--ch:stepanov-->[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定）やラプラシアン$\Delta u$（§2）とは文脈で区別する |
 | $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
-| $\mathrm{N}\mathfrak{a}$ | イデアル$\mathfrak{a}$の絶対ノルム $\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}` を使用 |
-| $d_K$ | 代数体$K$の判別式 | |
-| $\zeta_K(s)$ | 代数体$K$のデデキントゼータ関数 $\sum_{\mathfrak{a}} (\mathrm{N}\mathfrak{a})^{-s}$ | $\operatorname{Re}(s)>1$での定義とその解析接続 |
-| $L(s, \psi_{\mathrm{H}})$ | ヘッケ$L$関数 | 虚二次体・CM体上のヘッケ指標$\psi_{\mathrm{H}}$に付随 |
+| $\mathfrak{p}^{-1}$ | 非零素イデアル$\mathfrak{p} \subseteq \mathcal{O}_K$の逆イデアル$\{x \in K : x\mathfrak{p} \subseteq \mathcal{O}_K\}$ | <!--ch:number-fields-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)<!--/ch-->の素イデアル一意分解の証明で使用 |
+| $\mathrm{N}\mathfrak{a}, \mathrm{N}(\mathfrak{a})$ | 非零整イデアル$\mathfrak{a} \subseteq \mathcal{O}_K$の絶対ノルム$\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}`を使用（$\mathrm{N}(\mathfrak{a})$とも記す）。単項イデアルでは$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$（$\alpha \in \mathcal{O}_K \setminus \{0\}$） |
+| $e(\mathfrak{p}/p), f(\mathfrak{p}/p), g$ | 有理素数$p$の上にある素イデアル$\mathfrak{p} \mid p\mathcal{O}_K$の分岐指数・剰余次数、および$p\mathcal{O}_K$に現れる相異なる素イデアルの個数 | 基本等式$\sum_{i=1}^g e(\mathfrak{p}_i/p)f(\mathfrak{p}_i/p) = [K:\mathbb{Q}]$を満たす。滑らかな射影曲線の種数$g$やステパノフ法の$e = (q - 1)/2$とは文脈で区別する |
+| $e(\mathfrak{P}/\mathfrak{p}), f(\mathfrak{P}/\mathfrak{p}), \kappa(\mathfrak{p})$ | 拡大$E/F$における非零素イデアル$\mathfrak{p} \subseteq \mathcal{O}_F$の上にある素イデアル$\mathfrak{P} \mid \mathfrak{p}\mathcal{O}_E$の相対分岐指数・相対剰余次数、および剰余体$\kappa(\mathfrak{p}) := \mathcal{O}_F/\mathfrak{p}$ | 整関数の位数$\kappa(f)$（§2）とは引数・文脈で区別する |
+| $\tau_E, E^+$ | CM体$E$の内在的複素共役$\tau_E$と、その固定体$E^+$（$E$の最大総実部分体） | すべての埋め込み$\sigma\colon E\to\mathbb{C}$に対し$\sigma(\tau_E x)=\overline{\sigma(x)}$を満たす対合。上半平面の変数$\tau \in \mathbb{H}$（§2）とは添字$E$で区別する |
+| $\zeta_K(s)$ | 代数体$K$のデデキントゼータ関数$\sum_{\mathfrak{a} \ne 0} (\mathrm{N}\mathfrak{a})^{-s}$（非零整イデアルの絶対ノルムによる和） | $\operatorname{Re}(s) > 1$での定義・オイラー積とその有理型接続。曲線の合同ゼータ$\zeta_C(s)$や多項式環ゼータ$\zeta_{\mathbb{F}_q[T]}(s)$とは添字で区別する |
+| $\psi_{\mathrm{H}}, \mathfrak{m}, \mathfrak{f}$ | 一般の数体$K$上のユニタリなヘッケ量指標$\psi_{\mathrm{H}}$と、その法イデアル$\mathfrak{m}$および導手イデアル$\mathfrak{f}$ | チェビシェフ関数$\psi(x)$（§4）とは添字$\mathrm{H}$で区別する |
+| $\psi_\infty$ | ヘッケ量指標$\psi_{\mathrm{H}}$の無限型（アルキメデス素点での連続準同型成分） | イデール類指標$\chi$の無限成分とは逆数規約$\chi_\infty = \psi_\infty^{-1}$を用いる |
+| $\Gamma_{\mathbb{R}}(s), \Gamma_{\mathbb{C}}(s)$ | 実素点・複素素点の二種の局所因子$\Gamma_{\mathbb{R}}(s) := \pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\mathbb{C}}(s) := 2(2\pi)^{-s}\Gamma(s)$ | ヘッケ$L$関数の完備化に用いる |
+| $L(s, \psi_{\mathrm{H}})$ | 一般の数体$K$上のユニタリなヘッケ量指標$\psi_{\mathrm{H}}$に付随するヘッケ$L$関数 | $\operatorname{Re}(s) > 1$での定義・オイラー積と有理型接続。完備化には判別式と導手の冪を含めない規約を用いる |
 | $e(1/m)$ | $1$の原始$m$乗根 $e^{2\pi i/m}$ | ゼータ関数との衝突を避け **$\zeta_m$ は使わない** |
 | $\boldsymbol{\mu}_m$ | $1$の$m$乗根全体のなす巡回群 | 太字 `\boldsymbol{\mu}_m` |
+| $K_m, \Phi_m(T)$ | 第$m$円分体$K_m := \mathbb{Q}(e(1/m))$および第$m$円分多項式$\Phi_m(T)$ | ヴェイユ明示公式の双対変換$\Phi(s)$（§7）とは添字$m$と変数$T$で区別する |
 | $C/\mathbb{F}_q$ | 有限体$\mathbb{F}_q$上の滑らかな射影曲線 | とくに奇標数で無平方非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル |
 | $N_n$ | 滑らかな射影曲線$C$の拡大体$\mathbb{F}_{q^n}$上の有理点の個数 $\#C(\mathbb{F}_{q^n})$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$（$n \in \mathbb{N}$）。零点計数関数$N(T)$や$N_{F^\times}(d)$とは添字$n$で区別する |
 | $N_n^{\mathrm{aff}}, N_n^\infty$ | アフィン曲線$y^2 = f(x)$上の$\mathbb{F}_{q^n}$-有理点個数$N_n^{\mathrm{aff}}$および滑らかな射影モデル$C$の$\mathbb{F}_{q^n}$-有理な無限遠点の個数$N_n^\infty$ | $N_n = N_n^{\mathrm{aff}} + N_n^\infty$としてアフィン部と無限遠点を分離して扱う |
-| $g$ | 滑らかな射影曲線$C$の種数 | 奇標数における無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$ |
-| $Z(C, u), \zeta_C(s)$ | 滑らかな射影曲線$C/\mathbb{F}_q$の合同ゼータ関数 $Z(C, u) := \exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ および $\zeta_C(s) := Z(C, q^{-s})$ | $u = q^{-s}$により$\operatorname{Re}(s) = \frac{1}{2}$が$\lvert u\rvert = q^{-1/2}$に対応する |
+| $g$ | 滑らかな射影曲線$C$の種数 | 奇標数における無平方非定数$f$（$d = \deg f \ge 1$）の$y^2 = f(x)$では$g = \lfloor (d - 1)/2\rfloor$。素イデアル分解の個数$g$とは文脈で区別する |
+| $Z(C, u), \zeta_C(s)$ | 滑らかな射影曲線$C/\mathbb{F}_q$の合同ゼータ関数 $Z(C, u) := \exp\left(\sum_{n=1}^\infty \frac{N_n}{n}u^n\right)$ および $\zeta_C(s) := Z(C, q^{-s})$ | $u = q^{-s}$により$\operatorname{Re}(s) = \frac{1}{2}$が$\lvert u\rvert = q^{-1/2}$に対応する。数体のデデキントゼータ$\zeta_K(s)$とは添字で区別する |
 | $P(u), \alpha_1, \dots, \alpha_{2g}$ | 滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$の$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$における分子多項式$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u) \in \mathbb{Z}[u]$（$\deg P = 2g,\ P(0) = 1$）および逆根$\alpha_1, \dots, \alpha_{2g} \in \mathbb{C}$ | $N_n = q^n + 1 - \sum_{j=1}^{2g}\alpha_j^n$を満たし、曲線版RHはすべての$j$で$\lvert\alpha_j\rvert = \sqrt{q}$ |
 | $\chi_2, \chi_{2,n}$ | 奇素数冪$q$に対する$\mathbb{F}_q, \mathbb{F}_{q^n}$の整数値二次指標（$0$では$0$、非零平方元で$1$、非平方元で$-1$） | $\chi_{2,1} = \chi_2$。有限体上の記号であり、ディリクレ2次指標$\chi_\Delta$や法$3, 4$の略記$\chi_3, \chi_4$（§6）とは区別する |
 | $S_n(f)$ | 二次指標和 $\sum_{x \in \mathbb{F}_{q^n}} \chi_{2,n}(f(x))$ | $N_n^{\mathrm{aff}} = q^n + S_n(f)$（とくに$N_1^{\mathrm{aff}} = q + S_1(f)$）。部分和$S_N$（§2）とは引数で区別する |

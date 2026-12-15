@@ -469,7 +469,7 @@ $\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\m
 - **任意次数の既約多項式の存在**
   $\mathbb{F}_q[T]$の一意分解と合わせて、<!--ch:frobenius-function-field-->[第29章](./ch29-frobenius-and-polynomial-zeta.md)<!--/ch-->で$\mathbb{F}_q[T]$のゼータ関数をモニック既約多項式にわたるオイラー積に表す根拠になります。
 - **乗法群$\mathbb{F}_q^\times$の巡回性と最小多項式表示**
-  奇素数べき$q$における非零元$a \in \mathbb{F}_q^\times$の平方元判定$a \mapsto a^{(q - 1)/2} \in \{1, -1\}$（<!--ex:finite-fields#exr-27-2|問題 {n}.2-->[問題 27.2](../exercises/ex27.md#exr-27-2)<!--/ex--> (2)）を通じて<!--ch:quadratic-twists-auxiliary..stepanov-->[第33章](./ch33-quadratic-twists-and-auxiliary-polynomials.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->の二次指標和の基礎となり、さらに第V部（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）のディリクレ指標や第VI部（<!--ch:number-fields..cm-fields-inert-primes-->[第42章](../outline.md#ch-number-fields)〜[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）の数体における素数の分解法則へ合流します。
+  奇素数べき$q$における非零元$a \in \mathbb{F}_q^\times$の平方元判定$a \mapsto a^{(q - 1)/2} \in \{1, -1\}$（<!--ex:finite-fields#exr-27-2|問題 {n}.2-->[問題 27.2](../exercises/ex27.md#exr-27-2)<!--/ex--> (2)）を通じて<!--ch:quadratic-twists-auxiliary..stepanov-->[第33章](./ch33-quadratic-twists-and-auxiliary-polynomials.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->の二次指標和の基礎となり、さらに第V部（<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->）のディリクレ指標や第VI部（<!--ch:number-fields..cm-fields-inert-primes-->[第42章](./ch42-number-fields-and-inert-primes.md)〜[第43章](./ch43-cm-fields-and-inert-primes.md)<!--/ch-->）の数体における素数の分解法則へ合流します。
 :::
 
 ---

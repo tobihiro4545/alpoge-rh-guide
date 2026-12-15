@@ -470,11 +470,30 @@ function checkMarginAndPrereq(content, relFile) {
   return errors;
 }
 
+function checkEditorialCitationLabels(content, relFile) {
+  const norm = relFile.replace(/\\/g, '/');
+  const isTarget =
+    norm === 'outline.md' ||
+    ((norm.startsWith('chapters/') || norm.startsWith('exercises/')) && !norm.endsWith('/README.md'));
+  if (!isTarget) return [];
+
+  const errors = [];
+  const re = /【[ \t　]*引用(?:[ \t　]*[+＋][ \t　]*証明)?[ \t　]*】/;
+  content.split(/\r?\n/).forEach((line, idx) => {
+    const m = line.match(re);
+    if (m) {
+      errors.push(`${norm}:${idx + 1}: editorial citation label "${m[0]}" is not allowed`);
+    }
+  });
+  return errors;
+}
+
 function main() {
   const files = collectTargetFiles();
   const outOfSync = [];
   const bareWarnings = [];
   const marginErrors = [];
+  const editorialErrors = [];
   let updatedCount = 0;
 
   for (const rel of files) {
@@ -492,6 +511,7 @@ function main() {
     }
     bareWarnings.push(...checkBareChapterRefs(synced, rel));
     marginErrors.push(...checkMarginAndPrereq(synced, rel));
+    editorialErrors.push(...checkEditorialCitationLabels(synced, rel));
   }
 
   if (bareWarnings.length > 0) {
@@ -503,6 +523,12 @@ function main() {
   if (marginErrors.length > 0) {
     console.error('Margin note / prerequisite / parentheses validation errors:');
     marginErrors.forEach(e => console.error('  ' + e));
+    process.exit(1);
+  }
+
+  if (editorialErrors.length > 0) {
+    console.error('Editorial citation labels found:');
+    editorialErrors.forEach(e => console.error('  ' + e));
     process.exit(1);
   }
 

@@ -280,7 +280,7 @@ $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$の体構造と$d$次多項式の根は�
 実原始指標に対する$G(\chi)^2 = \chi(-1)\,q$および分離公式。
 :::
 
-<!--ref:gauss-sums-functional-eq#thm-40-1|§{n}.1 定理 {n}.1-->[§40.1 定理 40.1](#thm-40-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
+<!--ref:gauss-sums-functional-eq#thm-40-1|§{n}.1 定理 {n}.1-->[§40.1 定理 40.1](#thm-40-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](./ch43-cm-fields-and-inert-primes.md)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
 
 奇素数$p \ge 3$では$\mathbb{Z}/p\mathbb{Z} = \mathbb{F}_p$ゆえ、<!--ref:quadratic-twists-auxiliary#def-33-1|第{n}章 定義 {n}.1-->[第33章 定義 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#def-33-1)<!--/ref-->の$\chi_2$を$\mathbb{Z}$へ引き戻してルジャンドル記号を定める。
 
@@ -316,7 +316,7 @@ $$
 複素数上では<!--ref:gauss-sums-functional-eq#thm-40-1|定理 {n}.1-->[定理 40.1](#thm-40-1)<!--/ref--> (3)から$G(\chi_p)^2 = \left(\frac{-1}{p}\right)p$となるが、複素数としての等式をそのまま法$\ell$へ移す操作は定義されない。ここでは<!--ch:finite-fields..frobenius-orbits-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)〜[第28章](./ch28-frobenius-orbits.md)<!--/ch-->で確立した標数$\ell$の有限体$E$に位数$p$の元$\zeta$をとり、有限体の中で同じ計算を組み立て直す<!--mn:mn-40-3-->。
 
 ::: margin mn-40-3 | 有限体での直接構成 | 有限体の中で同じ計算を組み立て直す
-<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->の代数的整数環と素イデアルを経由して還元を定式化する方法もありますが、標数$\ell$の有限体の中に位数$p$の元$\zeta$を直接用意すれば、すべての計算が有限体内の演算だけで完結します。
+<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->の代数的整数環と素イデアルを経由して還元を定式化する方法もありますが、標数$\ell$の有限体の中に位数$p$の元$\zeta$を直接用意すれば、すべての計算が有限体内の演算だけで完結します。
 :::
 
 <a id="thm-40-2"></a>
@@ -457,7 +457,7 @@ $$
 
 相互法則そのものは和の$2$乗だけで証明できたが、$1$の$p$乗根を規約の$e(1/p) = e^{2\pi i/p}$に固定した複素ガウス和$G(\chi_p)$では、たとえば$p = 5$で平方が$5$になるとき$G(\chi_5)$は$+\sqrt{5}$と$-\sqrt{5}$のどちらかという符号の問いがなお残る。本書では一般の奇素数に対する符号決定までは証明しないが、ガウスがその証明を見出したのは1805年、刊行したのは1811年の[`[Gau1811]`](../references/bibliography.md#bib-gau1811)である。
 
-次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-40-3|問題 {n}.3-->[問題 40.3](../exercises/ex40.md#exr-40-3)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
+次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](./ch43-cm-fields-and-inert-primes.md)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-40-3|問題 {n}.3-->[問題 40.3](../exercises/ex40.md#exr-40-3)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
 
 <a id="cor-40-1"></a>
 > **系 40.1（素数$d \equiv 7 \pmod 8$に対する指標$\chi_{-d}$と$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$）**
@@ -491,7 +491,7 @@ $$
 たとえば$d = 7$では$\chi_{-7}(2) = +1$であり、$\left(\frac{-7}{3}\right) = \left(\frac{3}{7}\right) = -1$、$\left(\frac{-7}{11}\right) = \left(\frac{11}{7}\right) = +1$が一致する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：二次ひねり$\chi_{-d}$と不活性素数
-<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VIII部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
+<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VIII部（<!--ch:cm-fields-inert-primes-->[第43章](./ch43-cm-fields-and-inert-primes.md)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
 :::
 
 ---
@@ -892,7 +892,7 @@ $$
 - **次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の予告**
   ディリクレ$L$関数の**一般化リーマン予想（GRH）**（全非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあること）を定式化し、<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$(1 - \chi_{-d}(n))$と$n \equiv 1 \pmod q$による実重み残差の片側上界へ帰着させます。
 - **第VII〜VIII部への接続**
-  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転は第VII部（<!--ch:modular-forms-theta-->[第45章](../outline.md#ch-modular-forms-theta)<!--/ch-->）の多次元テータ級数へ一般化され、第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
+  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転を導いたポアソン和公式は、第VII部（<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->）で多変数へ拡張され、格子テータ級数の反転を導きます。この反転が第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
 :::
 
 ---
