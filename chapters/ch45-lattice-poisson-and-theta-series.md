@@ -2,9 +2,9 @@
 
 <!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では、$\mathbb{Z}[i]$の素イデアル一意分解から$x^2 + y^2 = n$の整数解の個数（<!--ref:dedekind-hecke#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref--> (3)）を求め、$\mathbb{Z}[\omega]$で$x^2 + xy + y^2 = n$の解を数えた（<!--ex:dedekind-hecke#exr-44-1|第{n}章 問題 {n}.1-->[第44章 問題 44.1](../exercises/ex44.md#exr-44-1)<!--/ex--> (1)）。これらはいずれも$2$次元平面上の格子で、原点から同じ距離にある格子点の個数を数える問題であった。
 
-では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$が最小値$2$をとるものはちょうど$240$本存在し、より一般に長さの二乗が$2n$（$n \in \mathbb{N}$）の点は何個あるのだろうか。
+では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、それを達成する点はちょうど$240$本存在する。より一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。まず本章で最短ベクトル$240$本を数えて変換則を導き、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の先頭係数による一意性を経て、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->ですべての$n$に対する殻の個数を決定する。
 
-$\mathbb{R}^8$には$2$次元の$\mathbb{Z}[i]$のような素イデアル一意分解をもつ可換環構造がそのままでは使えない。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数に迫るのが第VII部の立場である。
+いまの私たちには、$E_8$の長さの二乗$\sum_{j=1}^8 x_j^2$をガウス整数$\mathbb{Z}[i]$のノルムのように乗法的に分解して数える手段はまだない。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数に迫るのが第VII部の立場である。
 
 <!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->の$1$次元格子$\mathbb{Z}$と異なり、一般の$r$次元格子$L$のポアソン和には基本領域の体積$\operatorname{vol}(L)$と**双対格子**$L^\vee$が現れ、$r$重ガウス積分から因子$(-i\tau)^{r/2}$が生じる。本章では<!--ref:lattice-poisson-theta#sec-45-1|§{n}.1-->[§45.1](#sec-45-1)<!--/ref-->〜<!--ref:lattice-poisson-theta#sec-45-3|§{n}.3-->[§45.3](#sec-45-3)<!--/ref-->で格子の体積・双対・多変数ポアソン和と$\theta_L(-1/\tau)$の反転公式を証明し、<!--ref:lattice-poisson-theta#sec-45-4|§{n}.4-->[§45.4](#sec-45-4)<!--/ref-->で偶自己双対格子$E_8$を構成して最短ベクトル$240$本と$\theta_{E_8}$の変換則を導く。
 
@@ -14,13 +14,10 @@ $\mathbb{R}^8$には$2$次元の$\mathbb{Z}[i]$のような素イデアル一意
 ## §45.1 格子の体積と双対
 
 ::: prereq
-### トレース・判別式と自由アーベル群の整基底 | <!--ref:number-fields#def-42-2|第{n}章 §{n}.2 定義 {n}.2-->[第42章 §42.2 定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->・<!--ref:number-fields#prop-42-1|命題 {n}.1-->[命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->
-トレース対の判別式および基底変換行列の行列式による変換則。
+### アイゼンシュタイン整数の二次形式計数 | <!--ex:dedekind-hecke#exr-44-1|第{n}章 問題 {n}.1-->[第44章 問題 44.1](../exercises/ex44.md#exr-44-1)<!--/ex-->
+$\mathbb{Z}[\omega]$における$x^2 + xy + y^2 = n$の整数解の計数。
 
-### ガウス整数とアイゼンシュタイン整数のノルム計数 | <!--ref:dedekind-hecke#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-1)<!--/ref-->・<!--ex:dedekind-hecke#exr-44-1|第{n}章 問題 {n}.1-->[第44章 問題 44.1](../exercises/ex44.md#exr-44-1)<!--/ex-->
-$\mathbb{Z}[i]$の$x^2 + y^2 = n$と$\mathbb{Z}[\omega]$の$x^2 + xy + y^2 = n$の計数。
-
-### 標準複素指数と整数周期の直交性 | <!--ref:poisson-theta#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-fourier-series-poisson-and-theta.md#def-19-1)<!--/ref-->
+### 標準複素指数の周期性 | <!--ref:poisson-theta#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-fourier-series-poisson-and-theta.md#def-19-1)<!--/ref-->
 $e^{2\pi i n x}$の周期$1$性と整数での値$1$。
 :::
 
@@ -73,9 +70,11 @@ $e^{2\pi i n x}$の周期$1$性と整数での値$1$。
 >    $M^{-1} = (\widetilde{m}_{ij})$から$c_1 := \bigl(\sum_{i, j = 1}^r \widetilde{m}_{ij}^2\bigr)^{-1/2} > 0$とおくと、全$n \in \mathbb{R}^r$で
 >
 >    $$
+>    \begin{aligned}
 >    \left\lVert \sum_{j=1}^r n_j b_j\right\rVert_B
->    \ge c_1 \sqrt{\sum_{j=1}^r n_j^2}
->    \ge c_1 \max_{1 \le j \le r} \lvert n_j\rvert
+>    &\ge c_1 \sqrt{\sum_{j=1}^r n_j^2} \\
+>    &\ge c_1 \max_{1 \le j \le r} \lvert n_j\rvert
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。よって任意の$R \ge 0$に対し$\{v \in L : \lVert v\rVert_B \le R\}$は有限で個数は$(2R/c_1 + 1)^r$以下となり、とくに$\rho_{\min} := \min_{v \in L \setminus \{0\}} Q(v) > 0$を達成する最短非零ベクトルが存在する。
@@ -87,9 +86,11 @@ $e^{2\pi i n x}$の周期$1$性と整数での値$1$。
 **(2)** $v = \sum_{j=1}^r n_j b_j$の$B$-正規直交座標を$x = M n$とおくと、$\lVert v\rVert_B^2 = \lvert x\rvert^2$かつ$n = M^{-1} x$である。各成分$n_j = \sum_{i=1}^r \widetilde{m}_{ji} x_i$にコーシー＝シュワルツの不等式を適用して和をとれば、
 
 $$
+\begin{aligned}
 \sum_{j=1}^r n_j^2
-\le \sum_{j=1}^r \left(\sum_{i=1}^r \widetilde{m}_{ji}^2\right)\lvert x\rvert^2
-= \frac{1}{c_1^2}\lVert v\rVert_B^2
+&\le \sum_{j=1}^r \left(\sum_{i=1}^r \widetilde{m}_{ji}^2\right)\lvert x\rvert^2 \\
+&= \frac{1}{c_1^2}\lVert v\rVert_B^2
+\end{aligned}
 $$
 
 を得る。平方根をとれば主張の不等式が従う。
@@ -144,9 +145,11 @@ $\lVert v\rVert_B \le R$を満たす$v \in L$では係数$n_j \in \mathbb{Z}$が
 ここで$Q(v) = \frac{1}{2}B(v, v)$の係数$\frac{1}{2}$を落とす**落とし穴**に注意する。$B(b_1, b_1) = 2Q(b_1) = 2$、$B(b_2, b_2) = 2$、および$B(b_1, b_2) = Q(b_1 + b_2) - Q(b_1) - Q(b_2) = 1$より、
 
 $$
-G = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad
-\det G = 3, \qquad
-\operatorname{vol}(A_2) = \sqrt{3}
+\begin{aligned}
+G &= \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \\
+\det G &= 3, \\
+\operatorname{vol}(A_2) &= \sqrt{3}
+\end{aligned}
 $$
 
 を得る（$\mathbb{R}^2$では$b_1 = {}^t(\sqrt{2}, 0),\ b_2 = {}^t(1/\sqrt{2}, \sqrt{3/2})$が表現行列$M = \begin{pmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{pmatrix}$を与える）。この体積$\operatorname{vol}(A_2) = \sqrt{3} \notin \mathbb{N}$と<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref--> (3)から、$A_2$はどの$B$-正規直交座標を選んでも$\mathbb{Z}^2$（体積$1$）の部分格子にはなり得ないことが分かる。
@@ -154,11 +157,13 @@ $$
 また$Q(x b_1 + y b_2) = 1$の最短非零ベクトルは$\pm b_1, \pm b_2, \pm(b_1 - b_2)$の$6$本である。双対基底は$G^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$より$b_1^\vee = \frac{2}{3}b_1 - \frac{1}{3}b_2,\ b_2^\vee = -\frac{1}{3}b_1 + \frac{2}{3}b_2$となり、$w = m b_1^\vee + n b_2^\vee$（$m, n \in \mathbb{Z}$）に対して
 
 $$
-Q(w) = \frac{m^2 - mn + n^2}{3}, \qquad
-\operatorname{vol}(A_2^\vee) = \frac{1}{\sqrt{3}}
+\begin{aligned}
+Q(w) &= \frac{m^2 - mn + n^2}{3}, \\
+\operatorname{vol}(A_2^\vee) &= \frac{1}{\sqrt{3}}
+\end{aligned}
 $$
 
-を得る。$b_1 = 2b_1^\vee + b_2^\vee,\ b_2 = b_1^\vee + 2b_2^\vee$から$A_2$は$A_2^\vee$の指数$3$の部分格子である。
+を得る。さらに$w = m b_1^\vee + n b_2^\vee = \bigl(m - \frac{m + n}{3}\bigr)b_1 + \bigl(n - \frac{m + n}{3}\bigr)b_2$より$w \in A_2 \iff m + n \equiv 0 \pmod 3$が成り立つから、商群$A_2^\vee / A_2$は位数$3$の巡回群となり、$A_2$は$A_2^\vee$の指数$3$の部分格子である。
 
 ---
 
@@ -246,32 +251,36 @@ $e(-x_k y_k)$を積分して$y_k$で割る向きに部分積分すると、$y_k 
 >
 >    は$\mathcal{S}(\mathbb{R}^r)$に属する。とくに$\widehat{f} = (\mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f) \in \mathcal{S}(\mathbb{R}^r)$である。
 
-**証明.** **(1)** $\int_{-\infty}^\infty (1 + \lvert t\rvert)^{-2}\,dt = 2$を用いる。第$k$変数を積分した関数$G(x') := \int_{-\infty}^\infty g(x)\,dx_k$は一様な優関数$C(1 + \lvert x_k\rvert)^{-2}$のもとで<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2)より$\mathbb{R}^{r-1}$上連続で$\lvert G(x')\rvert \le 2C\prod_{j \ne k}(1 + \lvert x_j\rvert)^{-2}$を満たす。任意の$2$変数$(x_a, x_b)$でも残りを固定すれば両方向の局所一様優関数と反復絶対可積分性$4C\prod_{j \ne a, b}(1 + \lvert x_j\rvert)^{-2}$が満たされるため、<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->より$x_a$と$x_b$の積分順序が交換でき、隣接互換の積から全順序の一致を得る。
+**証明.** **(1)** $\int_{-\infty}^\infty (1 + \lvert t\rvert)^{-2}\,dt = 2$を用いる。第$k$変数を除く残りの変数を$x' \in \mathbb{R}^{r-1}$と書き、$G(x') := \int_{-\infty}^\infty g(x)\,dx_k$とおく。任意の収束列$x'^{(m)} \to x'^{(0)}$（ある有界閉箱$[-B, B]^{r-1}$に含まれる）と任意の$[c, d] \subset \mathbb{R}$に対し、コンパクト箱$[-B, B]^{r-1} \times [c, d]$上での$g$の一様連続性から$x_k \mapsto g(x'^{(m)}, x_k)$は$[c, d]$上で$g(x'^{(0)}, x_k)$に一様収束し、かつ共通の可積分優関数$C(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (1)より$G(x'^{(m)}) \to G(x'^{(0)})$となる。よって$G$は$\mathbb{R}^{r-1}$上同時連続で$\lvert G(x')\rvert \le 2C\prod_{j \ne k}(1 + \lvert x_j\rvert)^{-2}$を満たす。
+
+反復積分の各段階の後もこの同時連続性と積型上界が保たれるため、隣接する任意の$2$変数の積分において残りの変数を固定すれば、両方向の局所一様優関数と反復絶対可積分性$4C\prod_{j \ne a, b}(1 + \lvert x_j\rvert)^{-2}$が満たされる。したがって<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->より隣接する$2$変数の積分順序が交換でき、隣接互換の積から全順序の一致を得る。
 
 **(2)** 多変数の連鎖律と$x = A^{-1}z$（$z := Ax$）の各成分の線形表示より、$x^\alpha \partial^\beta(f \circ A)(x)$は$z^\delta(\partial^\gamma f)(z)$（$\lvert\delta\rvert_1 \le \lvert\alpha\rvert_1,\ \lvert\gamma\rvert_1 \le \lvert\beta\rvert_1$）の有限定数係数一次結合ゆえ$f \circ A \in \mathcal{S}(\mathbb{R}^r)$である。次に$A \in \mathrm{GL}_r(\mathbb{R})$を$3$種の基本行列の積に分解して$1$回ずつ示せばよい。
 
-$2$行入替は(1)より不変、第$k$行の$a \ne 0$倍と他行への$c x_j$加算は(1)で第$k$座標を最内積分に回して$1$変数置換を行えば各々$\lvert a\rvert^{-1}$倍と$1$倍となり、公式を得る。直交変換$O \in \mathrm{O}_r(\mathbb{R})$は$\lvert\det O\rvert = 1$かつ$B(Ox, Ow) = x \cdot w$ゆえ$\mathcal{S}(V)$、$\int_V f\,d\mu_B$、および$\widehat{f}$は基底に依らない。
+$2$座標の入替は(1)より不変である。第$k$座標の$a \ne 0$倍と第$k$座標への$c x_j$加算（$j \ne k$）は、(1)を用いて第$k$座標を最内積分に回して$1$変数置換を行えば各々$\lvert a\rvert^{-1}$倍と$1$倍となり、変数変換公式を得る。直交変換$O \in \mathrm{O}_r(\mathbb{R})$は$\lvert\det O\rvert = 1$かつ$B$-正規直交基底による同一視のもとで$B(Ox, Ow) = (Ox) \cdot (Ow) = x \cdot w$ゆえ、$\mathcal{S}(V)$、$\int_V f\,d\mu_B$、および$\widehat{f}$は基底に依らない。
 
-**(3)** 第$k$以外の変数を$x' \in \mathbb{R}^{r-1}$、評価点を$z = (x', y_k)$と記す。被積分関数の偏導関数は積型優関数より$z$に依らない可積分優関数$C(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2)を反復して$\mathcal{F}_k f \in C^\infty(\mathbb{R}^r)$および
+**(3)** 第$k$以外の変数を$x' = (x_1, \dots, x_{k-1}, x_{k+1}, \dots, x_r) \in \mathbb{R}^{r-1}$、評価点を$z = (x_1, \dots, x_{k-1}, y_k, x_{k+1}, \dots, x_r) \in \mathbb{R}^r$と記し、対応する多重指数を$\alpha' := (\alpha_j)_{j \ne k},\ \beta' := (\beta_j)_{j \ne k}$とおく。各座標方向への偏微分では残りの$r - 1$変数を固定して$1$変数パラメータ積分とみなせる。被積分関数の各偏導関数は積型優関数より$z$に依らない可積分優関数$C(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、<!--ref:improper-schwartz#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-improper-integrals-and-schwartz-space.md#thm-17-1)<!--/ref--> (2)を$1$変数ずつ反復適用して全偏導関数の積分表示式
 
 $$
 \partial_{x'}^{\beta'} \partial_{y_k}^{\beta_k} (\mathcal{F}_k f)(z)
 = \int_{-\infty}^{\infty} (-2\pi i x_k)^{\beta_k} (\partial_{x'}^{\beta'} f)(x)\,e(-x_k y_k)\,dx_k
 $$
 
-を得る。任意の$\alpha = (\alpha', \alpha_k),\ \beta = (\beta', \beta_k)$に対し$h(x) := (-2\pi i x_k)^{\beta_k} (x')^{\alpha'} (\partial_{x'}^{\beta'} f)(x) \in \mathcal{S}(\mathbb{R}^r)$とおき、$[-R, R]$上で$(\partial_{x_k}^{\alpha_k} h)(x)\,e(-x_k y_k)$を$\alpha_k$回部分積分すると、$R \to \infty$で境界項は$\partial_{x_k}^j h$の積型優関数より消え、
+を得る。さらに各偏導関数も(1)と同じ収束列の議論により$\mathbb{R}^r$上同時連続であるから、$\mathcal{F}_k f \in C^\infty(\mathbb{R}^r)$が従う。任意の$\alpha, \beta \in \mathbb{Z}_{\ge 0}^r$に対し$h(x) := (-2\pi i x_k)^{\beta_k} (x')^{\alpha'} (\partial_{x'}^{\beta'} f)(x) \in \mathcal{S}(\mathbb{R}^r)$とおき、$[-R, R]$上で$(\partial_{x_k}^{\alpha_k} h)(x)\,e(-x_k y_k)$を$\alpha_k$回部分積分すると、$R \to \infty$で境界項は$\partial_{x_k}^j h$の積型優関数より消え、
 
 $$
 (2\pi i y_k)^{\alpha_k} (x')^{\alpha'} \partial^\beta(\mathcal{F}_k f)(z)
 = \int_{-\infty}^{\infty} (\partial_{x_k}^{\alpha_k} h)(x)\,e(-x_k y_k)\,dx_k
 $$
 
-が$y_k = 0$を含む全$z \in \mathbb{R}^r$で成り立つ。絶対値をとって$(2\pi)^{\alpha_k}$で割り、積型優関数定数$C_h := C_{0, (\alpha_k, 0')}(h)$を用いれば
+が$y_k = 0$を含む全$z \in \mathbb{R}^r$で成り立つ。第$k$成分のみが$\alpha_k$で他の成分がすべて$0$である多重指数を$\gamma := (0, \dots, 0, \alpha_k, 0, \dots, 0) \in \mathbb{Z}_{\ge 0}^r$とし、積型優関数定数$C_h := C_{0, \gamma}(h)$を用いれば
 
 $$
+\begin{aligned}
 \bigl\lvert y_k^{\alpha_k} (x')^{\alpha'} \partial^\beta(\mathcal{F}_k f)(z)\bigr\rvert
-\le \frac{C_h}{(2\pi)^{\alpha_k}} \int_{-\infty}^{\infty}\frac{dx_k}{(1 + \lvert x_k\rvert)^2}
-= \frac{2 C_h}{(2\pi)^{\alpha_k}} < \infty
+&\le \frac{C_h}{(2\pi)^{\alpha_k}} \int_{-\infty}^{\infty}\frac{dx_k}{(1 + \lvert x_k\rvert)^2} \\
+&= \frac{2 C_h}{(2\pi)^{\alpha_k}} < \infty
+\end{aligned}
 $$
 
 を得るから$\mathcal{F}_k f \in \mathcal{S}(\mathbb{R}^r)$である。(1)より$\widehat{f} = \mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f \in \mathcal{S}(\mathbb{R}^r)$も従う。$\blacksquare$
@@ -299,14 +308,37 @@ $$
 >
 >    が成り立つ（とくに$v = 0$で$\sum_{\ell \in L} f(\ell) = \operatorname{vol}(L)^{-1}\sum_{\eta \in L^\vee} \widehat{f}(\eta)$）。
 
-**証明.** **(1)** $x \in K \subset [-R, R]^r$（$R \ge 1$）のとき、$\lvert n_j\rvert \ge 2R$なら$1 + \lvert x_j + n_j\rvert \ge 1 + \frac{1}{2}\lvert n_j\rvert$ゆえ$\sup_{x \in K}\lvert f(x + n)\rvert \le C_{0, 0}(f)\prod_{j=1}^r \min(1, 4n_j^{-2})$と抑えられ、左辺は$K$上絶対一様収束する。右辺も<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](#lem-45-1)<!--/ref--> (3)の$\widehat{f} \in \mathcal{S}(\mathbb{R}^r)$から$\mathbb{R}^r$全体で絶対一様収束する。
+**証明.** **(1)** $x \in K \subset [-R, R]^r$（$R \ge 0$）と任意の$n \in \mathbb{Z}^r$に対して、各成分で$1 + \lvert n_j\rvert \le 1 + \lvert x_j\rvert + \lvert x_j + n_j\rvert \le (1 + R)(1 + \lvert x_j + n_j\rvert)$が成り立つから、
 
-次に$h_r := f$、$h_{k-1} := \mathcal{F}_k h_k \in \mathcal{S}(\mathbb{R}^r)$（$k = r, \dots, 1$）とおく。第$k$座標の$1$変数関数に<!--ref:poisson-theta#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-fourier-series-poisson-and-theta.md#thm-19-2)<!--/ref--> (2)を適用して和の順序を入れ替えると、
+$$
+\sup_{x \in K}\lvert f(x + n)\rvert
+\le (1 + R)^{2r} C_{0, 0}(f)\prod_{j=1}^r \frac{1}{(1 + \lvert n_j\rvert)^2}
+$$
+
+で全項が一括して抑えられ、$\sum_{m \in \mathbb{Z}}(1 + \lvert m\rvert)^{-2} < \infty$より左辺は$K$上絶対一様収束する。右辺も<!--ref:lattice-poisson-theta#lem-45-1|補題 {n}.1-->[補題 45.1](#lem-45-1)<!--/ref--> (3)の$\widehat{f} \in \mathcal{S}(\mathbb{R}^r)$と$\lvert e(m \cdot x)\rvert = 1$に$R = 0$の上界を適用して$\mathbb{R}^r$全体で絶対一様収束する。
+
+次に$h_r := f$、$h_{k-1} := \mathcal{F}_k h_k \in \mathcal{S}(\mathbb{R}^r)$（$k = r, \dots, 1$）とおく。中間段階$k$における和の一般項
+
+$$
+h_k(x_1 + n_1, \dots, x_k + n_k, m_{k+1}, \dots, m_r)
+\prod_{j=k+1}^r e(m_j x_j)
+$$
+
+は、先頭$k$変数のシフト$x_j + n_j$、残り$r - k$変数の無シフト$m_j$、および絶対値$1$の位相因子からなるため、上と同じ積型評価
+
+$$
+(1 + R)^{2k} C_{0, 0}(h_k)
+\left(\prod_{j=1}^k \frac{1}{(1 + \lvert n_j\rvert)^2}\right)
+\left(\prod_{j=k+1}^r \frac{1}{(1 + \lvert m_j\rvert)^2}\right)
+$$
+
+で抑えられて$\mathbb{Z}^r$上絶対収束する。よって第$k$座標の$1$変数関数に<!--ref:poisson-theta#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-fourier-series-poisson-and-theta.md#thm-19-2)<!--/ref--> (2)を適用しつつ和の順序を自由に入れ替えることができ、
 
 $$
 \begin{aligned}
 \sum_{n \in \mathbb{Z}^r} f(x + n)
-&= \sum_{n_1, \dots, n_{r-1} \in \mathbb{Z}} \sum_{m_r \in \mathbb{Z}} h_{r-1}(x_1 + n_1, \dots, x_{r-1} + n_{r-1}, m_r) e(m_r x_r) \\
+&= \sum_{n_1, \dots, n_{r-1} \in \mathbb{Z}} \sum_{m_r \in \mathbb{Z}}
+h_{r-1}(x_1 + n_1, \dots, x_{r-1} + n_{r-1}, m_r) e(m_r x_r) \\
 &= \cdots \\
 &= \sum_{m \in \mathbb{Z}^r} h_0(m) e(m \cdot x)
 \end{aligned}
@@ -336,18 +368,20 @@ $$
 
 を得る。よって$v = 0$の公式を$T_v f$に適用すれば式$(45.2)$が従う。$\blacksquare$
 
-$A_2$格子（$r = 2,\ \operatorname{vol}(A_2) = \sqrt{3}$）に$2$変数ガウス関数$f(v) := e^{-\pi B(v, v)} = e^{-2\pi Q(v)}$（<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2)より$\widehat{f} = f$）を入れて検算しよう。$A_2$で$Q(v) = 0, 1, 2, 3$の解数はそれぞれ$1, 6, 0, 6$個、双対$A_2^\vee$で$3Q(\eta) = 0, 1, 2, 3, 4$の解数はそれぞれ$1, 6, 0, 6, 6$個ゆえ、
+$A_2$格子（$r = 2,\ \operatorname{vol}(A_2) = \sqrt{3}$）に$2$変数ガウス関数$f(v) := e^{-\pi B(v, v)} = e^{-2\pi Q(v)}$を入れて参考数値で検算しよう（$B$-正規直交座標で$f(x) = e^{-\pi x_1^2}e^{-\pi x_2^2}$と分離されるため、<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2)より$\widehat{f} = f$）。$A_2$で$Q(v) = 0, 1, 2, 3$の解数はそれぞれ$1, 6, 0, 6$個、双対$A_2^\vee$で$3Q(\eta) = 0, 1, 2, 3, 4, 5, 6, 7$の解数はそれぞれ$1, 6, 0, 6, 6, 0, 0, 12$個である。
+
+実験として双方の和を基底座標$\lvert x\rvert, \lvert y\rvert \le 10$および$\lvert m\rvert, \lvert n\rvert \le 10$までとって数値丸めすると（ここに示す数値は証明ではなく近似検算である）、
 
 $$
 \begin{aligned}
 1 + 6 e^{-2\pi} + \cdots
 &\approx 1.011205, \\
-\frac{1}{\sqrt{3}}\left(1 + 6 e^{-2\pi/3} + 6 e^{-2\pi} + 6 e^{-8\pi/3} + \cdots\right)
+\frac{1}{\sqrt{3}}\left(1 + 6 e^{-2\pi/3} + 6 e^{-2\pi} + 6 e^{-8\pi/3} + 12 e^{-14\pi/3} + \cdots\right)
 &\approx 1.011205
 \end{aligned}
 $$
 
-となり、第$1$項の体積逆数$1/\sqrt{3} \approx 0.57735$に双対格子の初項群$6e^{-2\pi/3}/\sqrt{3} \approx 0.42688$が加わって左右が一致する。
+となる（$6 e^{-8\pi/3}$までの部分和は約$1.011202$であり、$12 e^{-14\pi/3}/\sqrt{3} \approx 0.000003$を加えると$1.011205$で揃う）。第$1$項の体積逆数$1/\sqrt{3} \approx 0.577350$に双対格子の初項群$6e^{-2\pi/3}/\sqrt{3} \approx 0.426586$が加わって左右が一致することが分かる。
 
 ---
 
@@ -364,8 +398,8 @@ $$
 ### パラメータ付き広義積分の正則性とガウス自己双対性 | <!--ref:identity-continuation#thm-7-4|第{n}章 §{n}.3 定理 {n}.4-->[第7章 §7.3 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->・<!--ref:fourier#thm-18-1|第{n}章 §{n}.1 定理 {n}.1-->[第18章 §18.1 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref-->
 優関数のもとでの積分の正則性と、スケール付きガウス関数のフーリエ変換。
 
-### ヤコビの$1$次元テータ反転と多変数ポアソン和公式 | <!--ref:poisson-theta#thm-19-3|第{n}章 §{n}.3 定理 {n}.3-->[第19章 §19.3 定理 19.3](./ch19-fourier-series-poisson-and-theta.md#thm-19-3)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-2|§{n}.2 定理 {n}.2-->[§45.2 定理 45.2](#thm-45-2)<!--/ref-->
-$1$次元$\theta(1/t) = \sqrt{t}\,\theta(t)$と、一般格子$L$のポアソン和公式。
+### ヤコビの$1$次元テータ反転と多変数ポアソン和公式 | <!--ref:poisson-theta#def-19-2|第{n}章 §{n}.3 定義 {n}.2-->[第19章 §19.3 定義 19.2](./ch19-fourier-series-poisson-and-theta.md#def-19-2)<!--/ref-->・<!--ref:poisson-theta#thm-19-3|定理 {n}.3-->[定理 19.3](./ch19-fourier-series-poisson-and-theta.md#thm-19-3)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-2|§{n}.2 定理 {n}.2-->[§45.2 定理 45.2](#thm-45-2)<!--/ref-->
+$1$次元テータ関数$\theta(t)$の定義、反転公式$\theta(1/t) = \sqrt{t}\,\theta(t)$、および一般格子$L$のポアソン和公式。
 
 ### 格子の最短ベクトル評価と双対格子 | <!--ref:lattice-poisson-theta#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref-->
 $Q(v)$の下界評価および$\operatorname{vol}(L)$と$L^\vee$の関係。
@@ -380,7 +414,11 @@ $Q(v)$の下界評価および$\operatorname{vol}(L)$と$L^\vee$の関係。
 > 1. $\tau \in \mathbb{H}$に対して、$L$の**格子テータ級数**（lattice theta series）を
 >
 >    $$
->    \theta_L(\tau) := \sum_{v \in L} e\bigl(\tau Q(v)\bigr) = \sum_{v \in L} \exp\bigl(\pi i \tau B(v, v)\bigr)
+>    \begin{aligned}
+>    \theta_L(\tau)
+>    &:= \sum_{v \in L} e\bigl(\tau Q(v)\bigr) \\
+>    &= \sum_{v \in L} \exp\bigl(\pi i \tau B(v, v)\bigr)
+>    \end{aligned}
 >    $$
 >
 >    と定義する（正則性は次の<!--ref:lattice-poisson-theta#prop-45-2|命題 {n}.2-->[命題 45.2](#prop-45-2)<!--/ref-->で示す）。
@@ -419,7 +457,17 @@ $\operatorname{Im}(\tau) > 0$では$0 < \lvert e(\tau)\rvert = e^{-2\pi\operator
 >
 >    が成り立つ。
 > 3. **整数値$Q$の$u = e(\tau)$べき級数展開**
->    全$v \in L$で$Q(v) \in \mathbb{Z}_{\ge 0}$のとき、$\tau \in \mathbb{H}$と$u := e(\tau) \in D(0, 1) \setminus \{0\}$に対し$\theta_L(\tau) = \sum_{n=0}^\infty r_L(n)e(n\tau) = \sum_{n=0}^\infty r_L(n)u^n$と表され、$\widetilde{\theta}_L(u) := \sum_{n=0}^\infty r_L(n)u^n$は収束半径$R \ge 1$をもつ（$D(0, 1)$上正則かつ$\widetilde{\theta}_L(0) = 1$）。
+>    全$v \in L$で$Q(v) \in \mathbb{Z}_{\ge 0}$のとき、$\tau \in \mathbb{H}$と$u := e(\tau) \in D(0, 1) \setminus \{0\}$に対し
+>
+>    $$
+>    \begin{aligned}
+>    \theta_L(\tau)
+>    &= \sum_{n=0}^\infty r_L(n)e(n\tau) \\
+>    &= \sum_{n=0}^\infty r_L(n)u^n
+>    \end{aligned}
+>    $$
+>
+>    と表され、$\widetilde{\theta}_L(u) := \sum_{n=0}^\infty r_L(n)u^n$は収束半径$R \ge 1$をもつ（$D(0, 1)$上正則かつ$\widetilde{\theta}_L(0) = 1$）。
 
 **証明.** **(1), (2)** <!--ref:lattice-poisson-theta#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (2)の定数$c_1 > 0$により、$v = \sum_{j=1}^r n_j b_j \in L$で$Q(v) \ge \frac{1}{2}c_1^2 \lvert n\rvert^2$が成り立つ。$\mathbb{H}$内のコンパクト集合はすべてある$\mathbb{H}_{t_0}$（$t_0 > 0$）に含まれる。$\tau \in \mathbb{H}_{t_0}$では$\lvert e(\tau Q(v))\rvert \le e^{-2\pi t_0 Q(v)}$であり、$\frac{s^k}{k!} \le e^s$（$s = \pi t_0 Q(v)$）より$(2\pi Q(v))^k e^{-\pi t_0 Q(v)} \le k!(2/t_0)^k$となるため、
 
@@ -428,11 +476,11 @@ $$
 \le k!\left(\frac{2}{t_0}\right)^k \prod_{j=1}^r e^{-\frac{1}{2}\pi t_0 c_1^2 n_j^2}
 $$
 
-が成り立つ。右辺の$n \in \mathbb{Z}^r$にわたる和は$\bigl(\sum_{m \in \mathbb{Z}} e^{-\frac{1}{2}\pi t_0 c_1^2 m^2}\bigr)^r < \infty$ゆえ、M判定法とワイエルシュトラスの収束定理（<!--ref:identity-continuation#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref--> (2)）およびコーシー＝リーマンの方程式から(1)が従う。さらに$v \ne 0$では$Q(v) \ge \rho_{\min}$と$\operatorname{Im}(\tau) - t_0 \ge 0$より$2\pi\operatorname{Im}(\tau)Q(v) \ge 2\pi(\operatorname{Im}(\tau) - t_0)\rho_{\min} + 2\pi t_0 Q(v)$となり、$C_k(L, t_0) := e^{2\pi t_0 \rho_{\min}} \sum_{v \in L \setminus \{0\}} (2\pi Q(v))^k e^{-2\pi t_0 Q(v)} < \infty$とおいて(2)を得る。
+が成り立つ。右辺の$n \in \mathbb{Z}^r$にわたる和は$k!(2/t_0)^k\bigl(\sum_{m \in \mathbb{Z}} e^{-\frac{1}{2}\pi t_0 c_1^2 m^2}\bigr)^r < \infty$ゆえ、M判定法とワイエルシュトラスの収束定理（<!--ref:identity-continuation#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref--> (2)）およびコーシー＝リーマンの方程式から(1)が従う。さらに$v \ne 0$では$Q(v) \ge \rho_{\min}$と$\operatorname{Im}(\tau) - t_0 \ge 0$より$2\pi\operatorname{Im}(\tau)Q(v) \ge 2\pi(\operatorname{Im}(\tau) - t_0)\rho_{\min} + 2\pi t_0 Q(v)$となり、$C_k(L, t_0) := e^{2\pi t_0 \rho_{\min}} \sum_{v \in L \setminus \{0\}} (2\pi Q(v))^k e^{-2\pi t_0 Q(v)} < \infty$とおいて(2)を得る。
 
-**(3)** 絶対収束より$\theta_L(\tau) = \sum_{n=0}^\infty r_L(n)u^n$と項を集約でき、任意の$r \in (0, 1)$に対し$\tau_0 := i\frac{\log(1/r)}{2\pi} \in \mathbb{H}$で$\sum_{n=0}^\infty r_L(n)r^n = \theta_L(\tau_0) < \infty$となるため、<!--ref:complex-powers#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref--> (2)より収束半径$R \ge 1$を得る。$\blacksquare$
+**(3)** 絶対収束より$\theta_L(\tau) = \sum_{n=0}^\infty r_L(n)u^n$と項を集約でき、任意の実数$s \in (0, 1)$に対し$\tau_0 := i\frac{\log(1/s)}{2\pi} \in \mathbb{H}$で$\sum_{n=0}^\infty r_L(n)s^n = \theta_L(\tau_0) < \infty$となるため、<!--ref:complex-powers#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref--> (2)より収束半径$R \ge 1$を得る。$\blacksquare$
 
-なお$u = 0$で係数が$0$になるモジュラー形式を**尖点形式**（カスプ形式）とよぶが、$\widetilde{\theta}_L(0) = 1 \ne 0$ゆえ単一の格子テータ級数は尖点形式ではない。この点の詳細は<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で扱う。
+次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で扱う全モジュラー群$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式では、変数$u = e(\tau)$についての展開の定数項が$0$であるものを**尖点形式**（カスプ形式）とよぶ。$Q$が整数値をとる格子テータ級数がこの意味で$\mathrm{SL}_2(\mathbb{Z})$のモジュラー形式になるとき、展開の定数項は$\widetilde{\theta}_L(0) = 1 \ne 0$であるため尖点形式にはならない。
 
 続いて複素ガウス核のフーリエ変換を計算し、主値枝$(-i\tau)^{r/2}$を明確にしたうえで格子テータ反転公式を証明する。
 
@@ -460,7 +508,7 @@ $$
 
 **証明.** **(1)** $\tau = x + iy \in \mathbb{H}$（$y > 0$）では$\operatorname{Re}(-i\tau) = y > 0$ゆえ$-i\tau$は右半平面$\subset \mathbb{C} \setminus (-\infty, 0]$に入り、$\operatorname{Log}(-i\tau)$は$\mathbb{H}$上正則で$\tau = it$では$\log t$となる。また$-i\tau' = i/\tau = (-i\tau)^{-1}$の偏角主値も$-\operatorname{Arg}(-i\tau) \in (-\frac{\pi}{2}, \frac{\pi}{2})$となるから$\operatorname{Log}(-i\tau') = -\operatorname{Log}(-i\tau)$が成り立つ。
 
-**(2)** $B$-正規直交基底で$f_\tau(x) = \prod_{j=1}^r e^{\pi i \tau x_j^2} \in \mathcal{S}(\mathbb{R}^r)$と分離されるため、$\widehat{f_\tau}(w) = \prod_{j=1}^r I(\tau; w_j)$（ただし$I(\tau; a) := \int_{-\infty}^\infty e^{\pi i \tau x^2 - 2\pi i a x}\,dx$）となる。$\mathbb{H}$内の任意のコンパクト集合$K$で$t_0 := \min_{\tau \in K}\operatorname{Im}(\tau) > 0$とおくと$\lvert e^{\pi i \tau x^2 - 2\pi i a x}\rvert \le e^{-\pi t_0 x^2}$が$K \times \mathbb{R}$上で成り立つため、<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->より$\tau \mapsto I(\tau; a)$は$\mathbb{H}$上正則である。
+**(2)** $\tau \in \mathbb{H}$を固定し、$B$-正規直交基底で座標表示すると$f_\tau(x) = \prod_{j=1}^r e^{\pi i \tau x_j^2}$となる。各偏導関数は$x$の多項式と$f_\tau(x)$の積であり、絶対値$\lvert f_\tau(x)\rvert = e^{-\pi\operatorname{Im}(\tau)\lvert x\rvert^2}$は正の減衰率$\operatorname{Im}(\tau) > 0$のガウス減衰をもつため$f_\tau \in \mathcal{S}(\mathbb{R}^r)$である。したがって$\widehat{f_\tau}(w) = \prod_{j=1}^r I(\tau; w_j)$（ただし実数$a \in \mathbb{R}$に対し$I(\tau; a) := \int_{-\infty}^\infty e^{\pi i \tau x^2 - 2\pi i a x}\,dx$）となる。$\mathbb{H}$内の任意のコンパクト集合$K$で$t_0 := \min_{\tau \in K}\operatorname{Im}(\tau) > 0$とおくと$\lvert e^{\pi i \tau x^2 - 2\pi i a x}\rvert \le e^{-\pi t_0 x^2}$が$K \times \mathbb{R}$上で成り立つため、<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->より$\tau \mapsto I(\tau; a)$は$\mathbb{H}$上正則である。
 
 一方、$J(\tau; a) := (-i\tau)^{-1/2} e^{-\pi i a^2/\tau}$も(1)より$\mathbb{H}$上正則であり、純虚軸$\tau = it$（$t > 0$）上では<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2)より$I(it; a) = t^{-1/2}e^{-\pi a^2/t} = J(it; a)$を満たす。したがって一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）より$\mathbb{H}$全体で$I(\tau; a) = J(\tau; a)$となり、$r$個掛けて公式を得る。
 
@@ -486,11 +534,8 @@ $$
 ## §45.4 $E_8$の最短ベクトル
 
 ::: prereq
-### 代数的整数のトレースとCM体の内在的複素共役 | <!--ref:number-fields#def-42-2|第{n}章 §{n}.2 定義 {n}.2-->[第42章 §42.2 定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 §{n}.3 定義 {n}.3-->[第43章 §43.3 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->
-代数体のトレース$\operatorname{Tr}_{K/\mathbb{Q}}$およびCM体の複素共役。
-
-### ガウス整数環の二平方和計数 | <!--ref:dedekind-hecke#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-44-2|§{n}.2 定理 {n}.2-->[§44.2 定理 44.2](./ch44-dedekind-zeta-and-hecke-l-functions.md#thm-44-2)<!--/ref-->
-$\mathbb{Z}[i]$のユークリッドノルムと二平方和計数$r_2(n)$。
+### $2$次体の整数環とトレース | <!--ref:number-fields#def-42-2|第{n}章 §{n}.2 定義 {n}.2-->[第42章 §42.2 定義 42.2](./ch42-number-fields-and-inert-primes.md#def-42-2)<!--/ref-->・<!--ref:number-fields#thm-42-1|§{n}.3 定理 {n}.1-->[§42.3 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->
+$\mathbb{Q}(i)$の整数環$\mathbb{Z}[i]$およびトレース$\operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}$。
 
 ### 格子の体積・双対格子と部分格子の等号判定 | <!--ref:lattice-poisson-theta#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref-->
 体積$\operatorname{vol}(L)$、$(L^\vee)^\vee = L$、および同体積部分格子の等号判定。
@@ -499,7 +544,7 @@ $\mathbb{Z}[i]$のユークリッドノルムと二平方和計数$r_2(n)$。
 $\theta_L(\tau)$の$u = e(\tau)$展開と反転公式$(45.3)$。
 :::
 
-式$(45.3)$の右辺にある$\theta_{L^\vee}$を$\theta_L$自身に戻し、さらに周期性$\theta_L(\tau + 1) = \theta_L(\tau)$を得るには、全格子点で$Q(v) \in \mathbb{Z}$（偶性）かつ$L^\vee = L$（自己双対性）を満たす格子が必要になる。まず整性・偶性・自己双対性を正確に区別しよう。
+式$(45.3)$で$L^\vee = L$（自己双対）であれば右辺の格子は元の$L$と同じになり、さらに全格子点で$Q(v) \in \mathbb{Z}$（偶）であれば周期$1$の対称性$\theta_L(\tau + 1) = \theta_L(\tau)$も得られる。まず整性・偶性・自己双対性を正確に区別しよう。
 
 <a id="def-45-5"></a>
 > **定義 45.5（整格子・奇格子・偶格子・自己双対格子）**
@@ -519,8 +564,10 @@ $\theta_L(\tau)$の$u = e(\tau)$展開と反転公式$(45.3)$。
 > 2. $L$が偶ならばすべての$\tau \in \mathbb{H}$で$\theta_L(\tau + 1) = \theta_L(\tau)$が成り立つ。さらに$L$が偶かつ自己双対ならば、すべての$\tau \in \mathbb{H}$で
 >
 >    $$
->    \theta_L(\tau + 1) = \theta_L(\tau), \qquad
->    \theta_L\!\left(-\frac{1}{\tau}\right) = (-i\tau)^{r/2}\theta_L(\tau)
+>    \begin{aligned}
+>    \theta_L(\tau + 1) &= \theta_L(\tau), \\
+>    \theta_L\!\left(-\frac{1}{\tau}\right) &= (-i\tau)^{r/2}\theta_L(\tau)
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。
@@ -534,25 +581,27 @@ $\theta_L(\tau)$の$u = e(\tau)$展開と反転公式$(45.3)$。
 なぜ$2$次元の$\mathbb{Z}[i]$では偶かつ自己双対にならないのか、$2$種類の内積を比べて確認しよう。複素平面$V = \mathbb{C} \cong \mathbb{R}^2$に標準のユークリッド内積$B_{\mathrm{Euc}}(z, w) := \operatorname{Re}(z\overline{w}) = x_1 y_1 + x_2 y_2$を入れると、$\mathbb{Z}[i]$は$\operatorname{vol} = 1$の自己双対格子になるが$Q_{\mathrm{Euc}}(1) = \frac{1}{2}$ゆえ奇格子である。実際、任意の$y > 0$で$\tau = iy$と$1 + iy$を比べると、奇数ノルムの項が符号反転して
 
 $$
-\theta_{(\mathbb{Z}[i], B_{\mathrm{Euc}})}(iy) - \theta_{(\mathbb{Z}[i], B_{\mathrm{Euc}})}(1 + iy)
-= 2\sum_{\substack{x_1, x_2 \in \mathbb{Z} \\ x_1^2 + x_2^2 \equiv 1 \pmod 2}} e^{-\pi(x_1^2 + x_2^2)y}
-\ge 8 e^{-\pi y} > 0
+\begin{aligned}
+&\theta_{(\mathbb{Z}[i], B_{\mathrm{Euc}})}(iy) - \theta_{(\mathbb{Z}[i], B_{\mathrm{Euc}})}(1 + iy) \\
+&\quad = 2\sum_{\substack{x_1, x_2 \in \mathbb{Z} \\ x_1^2 + x_2^2 \equiv 1 \pmod 2}} e^{-\pi(x_1^2 + x_2^2)y} \\
+&\quad \ge 8 e^{-\pi y} > 0
+\end{aligned}
 $$
 
 となり、周期$1$をもたない。一方、$K = \mathbb{Q}(i)$のトレース形式$(\alpha, \beta) \mapsto \operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}(\alpha\overline{\beta})$を$V = \mathbb{C}$全体へ実双線形に延長した形式$B_{\mathrm{Tr}}(z, w) := 2\operatorname{Re}(z\overline{w})$を入れると、$Q_{\mathrm{Tr}}(x_1 + i x_2) = x_1^2 + x_2^2 \in \mathbb{Z}$ゆえ偶格子になるが、グラム行列$2I_2$から$\operatorname{vol} = 2$、双対格子は$\frac{1}{2}\mathbb{Z}[i] \supsetneq \mathbb{Z}[i]$となって自己双対ではない。
 
-実は実内積空間上の偶自己双対格子の階数$r$は必ず$8$の倍数にならなければならない（<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->のモジュラー形式理論でも裏づけられる）。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
+正定値実内積空間上の偶自己双対格子の階数$r$が必ず$8$の倍数になることは、次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->でモジュラー形式の理論から証明する。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
 
 $$
 D_r := \left\{x = (x_1, \dots, x_r) \in \mathbb{Z}^r : \sum_{j=1}^r x_j \in 2\mathbb{Z}\right\}
 $$
 
-を考える。$D_r$は$d_j := e_j - e_r$（$1 \le j \le r - 1$）と$d_r := 2e_r$を$\mathbb{Z}$-基底にもち（$x_r = 2m - \sum_{j=1}^{r-1} x_j$と展開できる）、表現行列は対角成分$(1, \dots, 1, 2)$の下三角行列ゆえ$\operatorname{vol}(D_r) = 2$であり、$\sum x_j^2 \equiv \sum x_j \equiv 0 \pmod 2$より偶格子である。
+を考える。$D_r$は$d_j := e_j - e_r$（$1 \le j \le r - 1$）と$d_r := 2e_r$を$\mathbb{Z}$-基底にもち（$\sum_{j=1}^r x_j = 2m$とおけば$x = \sum_{j=1}^{r-1} x_j d_j + m d_r$と展開できる）、表現行列は対角成分$(1, \dots, 1, 2)$の下三角行列ゆえ$\operatorname{vol}(D_r) = 2$であり、$\sum x_j^2 \equiv \sum x_j \equiv 0 \pmod 2$より偶格子である。
 
-ここで$r = 8$とし、$v := (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^8$を用いて$E_8 := D_8 \cup (v + D_8)$を定める（[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12直後の例）。半整数シフトによって体積が半分になり、定数項が偶数であるおかげで偶性まで保たれる<!--mn:mn-45-5-->。
+ここで$r = 8$とし、$v := (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^8$を用いて$E_8 := D_8 \cup (v + D_8)$を定める（[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12直後の例）。半整数シフトによって体積が半分になり、各$y \in D_8$に対して$B(v, y) \in \mathbb{Z}$かつ$B(v, v) = 2$が偶数であるため偶性まで保たれる<!--mn:mn-45-5-->。
 
-::: margin mn-45-5 | 次元$r = 8$で偶性が生き残る理由 | 定数項が偶数であるおかげで偶性まで保たれる
-半整数シフト$v = (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^r$では$B(v, v) = \frac{r}{4}$ゆえ$Q(v) = \frac{r}{8}$です。したがって$r = 8$なら偶性が保たれますが、$r = 4$では$Q(v) = \frac{1}{2}$となり奇自己双対格子に変わります（<!--ex:lattice-poisson-theta#exr-45-1|問題 {n}.1-->[問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->）。
+::: margin mn-45-5 | 次元$r = 8$で偶性が生き残る理由 | $B(v, v) = 2$が偶数であるため偶性まで保たれる
+半整数シフト$v = (\frac{1}{2}, \dots, \frac{1}{2}) \in \mathbb{R}^r$では、各$y \in D_r$に対し$B(v, y) = \frac{1}{2}\sum_{j=1}^r y_j \in \mathbb{Z}$ゆえ$2B(v, y)$は常に偶数であり、$B(v, v) = \frac{r}{4}$すなわち$Q(v) = \frac{r}{8}$となります。したがって$r = 8$では$B(v, v) = 2$となって偶性が保たれますが、$r = 4$では$B(v, v) = 1$すなわち$Q(v) = \frac{1}{2}$となり奇自己双対格子に変わります（<!--ex:lattice-poisson-theta#exr-45-1|問題 {n}.1-->[問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->）。
 :::
 
 <a id="thm-45-4"></a>
@@ -567,8 +616,10 @@ $$
 >    $\theta_{E_8}(\tau) = 1 + 240e(\tau) + \sum_{n=2}^\infty r_{E_8}(n)e(n\tau)$はすべての$\tau \in \mathbb{H}$で次を満たす：
 >
 >    $$
->    \theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau), \qquad
->    \theta_{E_8}\!\left(-\frac{1}{\tau}\right) = \tau^4 \theta_{E_8}(\tau). \tag{45.4}
+>    \begin{aligned}
+>    \theta_{E_8}(\tau + 1) &= \theta_{E_8}(\tau), \\
+>    \theta_{E_8}\!\left(-\frac{1}{\tau}\right) &= \tau^4 \theta_{E_8}(\tau).
+>    \end{aligned} \tag{45.4}
 >    $$
 
 **証明.** **(1)** $D_8$の基底$(d_1, \dots, d_8)$について、$2v = (1, \dots, 1) \in D_8$は$d_1 + \cdots + d_7 + 4d_8$に等しく（$d_1$の係数が$1$）、$d_1 = 2v - \sum_{j=2}^7 d_j - 4d_8$を得る。よって$L' := \mathbb{Z}v + \mathbb{Z}d_2 + \cdots + \mathbb{Z}d_8$とおけば$E_8 \subseteq L'$であり、逆に$v$の係数$c_1$の偶奇（$2k$か$2k + 1$）に応じて各元が$D_8$または$v + D_8$に入るため$L' = E_8$である。
@@ -576,12 +627,16 @@ $$
 表現行列$M_{E_8}$は第$1$行が$(\frac{1}{2}, 0, \dots, 0)$、第$2$〜$8$小行列が対角成分$(1, \dots, 1, 2)$の下三角行列ゆえ、第$1$行展開で$\det M_{E_8} = \frac{1}{2}\cdot 2 = 1$、すなわち$\operatorname{vol}(E_8) = 1$の格子である。さらに$x = v + y \in v + D_8$（$y \in D_8$）に対して
 
 $$
-B(v + y, v + y) = B(y, y) + \sum_{j=1}^8 y_j + 8 \cdot \frac{1}{4} = B(y, y) + \sum_{j=1}^8 y_j + 2 \in 2\mathbb{Z}
+\begin{aligned}
+B(v + y, v + y)
+&= B(y, y) + 2B(v, y) + B(v, v) \\
+&= B(y, y) + \sum_{j=1}^8 y_j + 2 \in 2\mathbb{Z}
+\end{aligned}
 $$
 
 が成り立つため$E_8$は偶格子であり、<!--ref:lattice-poisson-theta#prop-45-3|命題 {n}.3-->[命題 45.3](#prop-45-3)<!--/ref--> (1)から$E_8^\vee = E_8$が従う。
 
-**(2)** 偶格子ゆえ非零元は$Q(x) \ge 1$を満たし、$Q(x) = 1$（$\sum_{j=1}^8 x_j^2 = 2$）の解を互いに素な$2$つの類で数える。
+**(2)** 偶格子ゆえ非零元は$Q(x) \ge 1$を満たし、$Q(x) = 1$（$\sum_{j=1}^8 x_j^2 = 2$）の解を重なりのない$2$つの集合$D_8$と$v + D_8$に分けて数える。
 - **$D_8$の側**：
   異なる$2$座標が$\pm 1$・残り$6$座標が$0$の組に限られ、座標和は$\pm 1 \pm 1 \in 2\mathbb{Z}$ゆえすべて$D_8$に属するから$\binom{8}{2}\times 4 = 112$本である。
 - **$v + D_8$の側**：
@@ -594,9 +649,9 @@ $$
 冒頭の問いの前半——「$E_8$の長さの二乗$2$の最短ベクトルはなぜ$240$本なのか」——はこうして手計算で解けた。次の殻$r_{E_8}(2) = 2160$も直接数えられ（<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->）、変換則$(45.4)$をモジュラー形式の空間へ載せると一般の$n \in \mathbb{N}$に対する$r_{E_8}(n)$の公式も定まる。
 
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
-式$(45.4)$の$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$は$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$を決定します。
+式$(45.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$を示し、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を決定します。$8$次元格子の各殻の点数が「$n$の正の約数の立方和の$240$倍」として一挙に決まる事実は、テータ級数とモジュラー形式を結ぶ最初の驚きです。
 
-さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子を構築し、第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトへ進みます。
+さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築します。続く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第50章](../outline.md#ch-cm-theta-behrend)〜[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->のCMテータの原点微分や<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->の二本のテータリフト鎖から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へと進みます。
 :::
 
 ---
@@ -610,13 +665,13 @@ $$
 ::: info 章末余白コラム：格子点とテータ関数
 #### 1. 四平方和からテータ級数の恒等式へ
 
-「すべての正の整数は$4$個の平方数の和で表せるか」という問いに対し、**レオンハルト・オイラー**（Leonhard Euler）は1750年のゴールドバッハ宛書簡などで、変数$u$を用いた母関数$(1 + u + u^4 + u^9 + \cdots)^4$の全係数が正であればよいという見通しを論じた（ピーパー[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。$1$個の整数で平方和を表せるかだけを問うなら非負の平方数だけを並べてよく、$u^2$の係数は$1 + 1 + 0 + 0$の並べ替えで$\binom{4}{2} = 6$になる。**ジョゼフ＝ルイ・ラグランジュ**（Joseph-Louis Lagrange）は1770年に無限降下法に基づく別の道で四平方和定理を証明し、存在の問題に決着をつけた。
+「すべての正の整数は$4$個の平方数の和で表せるか」という問いに対し、**レオンハルト・オイラー**（Leonhard Euler）は1750年のゴールドバッハ宛書簡などで、変数$u$を用いた母関数$(1 + u + u^4 + u^9 + \cdots)^4$の全係数が正であればよいという見通しを論じた（ピーパー[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。与えられた正の整数$n$を$0$も使ってよい$4$個の整数の平方和として表せるかだけを問うなら、符号の区別は不要で非負整数の平方だけを並べてよく、$u^2$の係数は$1 + 1 + 0 + 0$の並べ替えで$\binom{4}{2} = 6$になる。**ジョゼフ＝ルイ・ラグランジュ**（Joseph-Louis Lagrange）は1770年に無限降下法に基づく別の道で四平方和定理を証明し、存在の問題に決着をつけた。
 
-これに対し**カール・グスタフ・ヤコブ・ヤコビ**（Carl Gustav Jacob Jacobi）は、負の整数や符号の区別も入れたテータ級数$(1 + 2u + 2u^4 + 2u^9 + \cdots)^4$（$u^2$の係数は$\binom{4}{2} \times 4 = 24$通り）を調べ、1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)でテータ関数の乗積・変換恒等式を証明した。これにより「平方和で表せるか」という存在の問いは、「何通りの表し方があるか」を母関数の係数から読み解く理論へ進んだ。<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->では、ヤコビの$3$つの$1$次元テータ級数を$8$乗して$E_8$格子の点数$r_{E_8}(1) = 240,\ r_{E_8}(2) = 2160$を手計算で辿り直すことができる。
+これに対し**カール・グスタフ・ヤコブ・ヤコビ**（Carl Gustav Jacob Jacobi）は、負の整数や符号の区別も入れたテータ級数$(1 + 2u + 2u^4 + 2u^9 + \cdots)^4$（$u^2$の係数は$\binom{4}{2} \times 4 = 24$通り）を調べ、まず四平方和の通り数の公式を証明なしで発表し、次の短報でこのテータ級数の$4$乗の恒等式を述べ、1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)でその恒等式を証明した（[`[Pie05]`](../references/bibliography.md#bib-pie05) pp. 104–105）。これにより「平方和で表せるか」という存在の問いは、「何通りの表し方があるか」を母関数の係数から読み解く理論へ進んだ。<!--ex:lattice-poisson-theta#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->では、ヤコビの$3$つの$1$次元テータ級数を$8$乗して$E_8$格子の点数$r_{E_8}(1) = 240,\ r_{E_8}(2) = 2160$を手計算で辿り直すことができる。
 
 #### 2. ジーゲルの二次形式論からヴェイユの1964年論文へ
 
-$1$次元のテータ反転公式は<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）を経てヘッケや**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の二次形式の解析的理論（[`[Sie1935]`](../references/bibliography.md#bib-sie1935)）へと広がった。**アンドレ・ヴェイユ**（André Weil）は1964年の論文[`[Weil1964]`](../references/bibliography.md#bib-weil1964)冒頭で、テータ級数とジーゲルの二次形式研究になぜシンプレクティック群が現れるのかを問うている。
+<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で見たとおり、リーマンは1859年論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)で$1$次元のテータ反転公式を用いて$\zeta(s)$の関数等式を導いた。では、格子テータ級数でも成り立つこのような変換則を背後で支える対称性は何か。**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の二次形式の解析的理論[`[Sie1935]`](../references/bibliography.md#bib-sie1935)を受け、**アンドレ・ヴェイユ**（André Weil）は1964年の論文[`[Weil1964]`](../references/bibliography.md#bib-weil1964)冒頭で、テータ級数とジーゲルの二次形式研究になぜシンプレクティック群が現れるのかを問うている。
 
 同論文でヴェイユは、フーリエ変換と二次式の指数による乗算作用素に注目し、それらの背後にある対称性をシンプレクティック群の中心拡大のユニタリ表現（後のヴェイユ表現）として定式化した。実際、[`[Weil1964]`](../references/bibliography.md#bib-weil1964)ではTheorem 4とTheorem 5の間で、Theorem 4の特別な場合が古典的なポアソン和公式に帰着することが明記されている。第VIII部で扱うテータリフトや後の保型対応のすべてが1964年の時点で完成していたわけではなく、その後の双対対やリフトの理論（[`[How79]`](../references/bibliography.md#bib-how79)、[`[Ral84]`](../references/bibliography.md#bib-ral84)）を経て発展したものであり、本章で用いた多変数シュワルツ空間の$1$座標ずつの証明も現代的な初等的再構成である。
 :::
