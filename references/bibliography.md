@@ -162,6 +162,22 @@
     - p. 507で曲線では既に成り立つことを記し、高次元へ予想を広げる。[予想の記述（p. 507）](https://math.ucr.edu/~res/math205B-2021/app2number-theory/weil-conjectures1949.pdf#page=11)。
 77. <a id="bib-del74"></a>**`[Del74]`** **Pierre Deligne**, *"La conjecture de Weil : I"*, *Publications Mathématiques de l'IHÉS* **43** (1974), 273–307.
     - 高次元のリーマン予想にあたる固有値の絶対値の定理。[定理 (1.6)](https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=5)。
+78. <a id="bib-beh1946"></a>**`[Beh1946]`** **F. A. Behrend**, *"On sets of integers which contain no three terms in arithmetical progression"*, *PNAS* **32** (1946), 331–332（https://doi.org/10.1073/pnas.32.12.331 ）.
+    - 3項の等差数列を含まない整数集合に関する原論文の書誌。
+79. <a id="bib-shapira06"></a>**`[Shapira06]`** **Asaf Shapira**, *"Behrend-type constructions for sets of linear equations"*, *Acta Arithmetica* **122** (2006), 17–33（https://doi.org/10.4064/aa122-1-2 ）.
+    - 線形方程式系に対するBehrend型構成に関する原論文の書誌。
+80. <a id="bib-how79"></a>**`[How79]`** **R. Howe**, *"$\theta$-series and invariant theory"*, *Proceedings of Symposia in Pure Mathematics* **33** (1979), part 1, 275–285.
+    - $\theta$級数と不変式論に関する原論文の書誌。
+81. <a id="bib-ral84"></a>**`[Ral84]`** **S. Rallis**, *"Injectivity properties of liftings associated to Weil representations"*, *Compositio Math.* **52** (1984), 139–169（https://www.numdam.org/item/CM_1984__52_2_139_0/ ）.
+    - ヴェイユ表現に付随するリフトの単射性に関する原論文の書誌。
+82. <a id="bib-auto12"></a>**`[Auto12]`** **F. Dechesne & R. P. Nederpelt**, *"N.G. de Bruijn (1918–2012) and his road to Automath, the earliest proof checker"*, *The Mathematical Intelligencer* **34**(4) (2012), 4–11（https://pure.tue.nl/ws/portalfiles/portal/3614142/372812914182296.pdf#page=2 ）.
+    - N.G. de Bruijnと最初期の証明チェッカーAutomathに関する史料。
+83. <a id="bib-gon08"></a>**`[Gon08]`** **G. Gonthier**, *"Formal Proof—The Four-Color Theorem"*, *Notices of the AMS* **55**(11) (2008), 1382–1393（https://www.cs.cornell.edu/courses/JavaAndDS/files/Gonthier4ColorCoq.pdf ）.
+    - 四色定理の形式証明に関する論考。
+84. <a id="bib-hal17"></a>**`[Hal17]`** **T. Hales et al.**, *"A formal proof of the Kepler conjecture"*, *Forum of Mathematics, Pi* **5** (2017), e2（https://doi.org/10.1017/fmp.2017.1 ）.
+    - ケプラー予想の形式証明に関する原論文の書誌。
+85. <a id="bib-cart93"></a>**`[Cart93]`** **Pierre Cartier**, *"Des nombres premiers à la géométrie algébrique (une brève histoire de la fonction zêta)"*, *Cahiers du séminaire d'histoire des mathématiques*, 2e série, **3** (1993), pp. 51–77（https://www.numdam.org/item/CSHM_1993_2_3__51_0/ ）.
+    - ヘッケの文献年表 `[H1917]`・`[H1918-1920]` の参照先。
 
 ---
 
@@ -208,6 +224,12 @@
     - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
 18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[https://math.mit.edu/~poonen/papers/Qpoints.pdf](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
     - §7.4 Theorem 7.4.1、§7.5.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化、曲線でのヴェイユの証明と高次元への発展の歴史、およびフロベニウスの跡による点数表示の出典。
+19. <a id="bib-cft20"></a>**`[CFT20]`** **J. S. Milne**, *Class Field Theory*, v4.03, August 6, 2020.
+    - 参照箇所は [Chapter I, Theorem 4.16](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=58)（クロネッカー＝ウェーバー）および [Explicit global class field theory](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=176)（クロネッカーの青春の夢とヒルベルト第12問題）。
+20. <a id="bib-paulin"></a>**`[Paulin]`** **Alexander Paulin**, *Number Theory: From Number Fields to the Langlands Program*, UC Berkeley（https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=95 ）.
+    - §10.7 Definition 10.7.1、Theorem 10.7.2、p. 95（導手の冪を含めない完備関数と関数等式）の参照先。
+21. <a id="bib-rohr"></a>**`[Rohr]`** **David E. Rohrlich**, *Root numbers*, PCMI Lecture Notes.
+    - [Lecture 1 §2, p. 8](https://math.bu.edu/people/rohrlich/pcmi.pdf#page=10)（量指標の原始指標と導手）および [Lecture 2 (2.14)・Proposition 2.1](https://math.bu.edu/people/rohrlich/pcmi.pdf#page=30)（イデール類指標・未分岐素点）の参照先。
 
 ---
 
