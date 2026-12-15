@@ -1,6 +1,6 @@
 # 第<!--chnum:gauss-sums-functional-eq-->40<!--/chnum-->章 ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式
 
-<!--ch:dirichlet-characters..primes-in-progressions-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->では、非主指標のディリクレ$L$関数$L(s, \chi)$を$\operatorname{Re}(s) > 0$へ解析接続し算術級数定理を導いた。<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->で一般化リーマン予想（GRH）を扱い臨界帯$0 < \operatorname{Re}(s) < 1$の零点を調べるには、全平面への解析接続と臨界線$\operatorname{Re}(s) = \frac{1}{2}$を挟む対称性が必要になる。
+<!--ch:dirichlet-characters..primes-in-progressions-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)〜[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->では、非主指標のディリクレ$L$関数$L(s, \chi)$を$\operatorname{Re}(s) > 0$へ解析接続し算術級数定理を導いた。<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で一般化リーマン予想（GRH）を扱い臨界帯$0 < \operatorname{Re}(s) < 1$の零点を調べるには、全平面への解析接続と臨界線$\operatorname{Re}(s) = \frac{1}{2}$を挟む対称性が必要になる。
 
 <!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->で見たリーマンの第2証明では、<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式によるテータ反転公式から$\xi(s) = \xi(1 - s)$を得た。同じ筋道を$L(s, \chi)$へ移すには、次の$3$点が鍵となる。
 
@@ -280,7 +280,7 @@ $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$の体構造と$d$次多項式の根は�
 実原始指標に対する$G(\chi)^2 = \chi(-1)\,q$および分離公式。
 :::
 
-<!--ref:gauss-sums-functional-eq#thm-40-1|§{n}.1 定理 {n}.1-->[§40.1 定理 40.1](#thm-40-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
+<!--ref:gauss-sums-functional-eq#thm-40-1|§{n}.1 定理 {n}.1-->[§40.1 定理 40.1](#thm-40-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
 
 奇素数$p \ge 3$では$\mathbb{Z}/p\mathbb{Z} = \mathbb{F}_p$ゆえ、<!--ref:quadratic-twists-auxiliary#def-33-1|第{n}章 定義 {n}.1-->[第33章 定義 33.1](./ch33-quadratic-twists-and-auxiliary-polynomials.md#def-33-1)<!--/ref-->の$\chi_2$を$\mathbb{Z}$へ引き戻してルジャンドル記号を定める。
 
@@ -455,7 +455,7 @@ $$
 
 となり、両辺に$\left(\frac{p}{\ell}\right) \in \{\pm 1\}$を掛けて相互法則を得る。$\blacksquare$
 
-次章（<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-40-3|問題 {n}.3-->[問題 40.3](../exercises/ex40.md#exr-40-3)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
+次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）や第VI部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-40-3|問題 {n}.3-->[問題 40.3](../exercises/ex40.md#exr-40-3)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
 
 <a id="cor-40-1"></a>
 > **系 40.1（素数$d \equiv 7 \pmod 8$に対する指標$\chi_{-d}$と$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$）**
@@ -489,7 +489,7 @@ $$
 たとえば$d = 7$では$\chi_{-7}(2) = +1$であり、$\left(\frac{-7}{3}\right) = \left(\frac{3}{7}\right) = -1$、$\left(\frac{-7}{11}\right) = \left(\frac{11}{7}\right) = +1$が一致する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：二次ひねり$\chi_{-d}$と不活性素数
-<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VII部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
+<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VII部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
 :::
 
 ---
@@ -884,10 +884,10 @@ $$
 
 が成り立つ。有限積は整関数であり、零点があれば$p \nmid f$より$\lvert\chi^*(p)p^{-s}\rvert = p^{-\operatorname{Re}(s)} = 1$から虚軸$\operatorname{Re}(s) = 0$上にある（導手$4$を法$8$へ誘導した場合は空積$= 1$）。一致の定理より、$f > 1$なら$L(s, \chi)$は整関数、$f = 1$（$\chi_{0, q}$）なら$L(s, \chi_{0, q}) = \zeta(s)\prod_{p \mid q}(1 - p^{-s})$は$\mathbb{C} \setminus \{1\}$で正則（$s = 1$に留数$\frac{\varphi(q)}{q}$の単純極）となる。
 
-最後に$q > 1$の原始指標$\chi$の零点配置を見る。<!--ex:primes-in-progressions#exr-39-2|第{n}章 問題 {n}.2-->[第39章 問題 39.2](../exercises/ex39.md#exr-39-2)<!--/ex-->の$\operatorname{Re}(s) \ge 1$での$L(s, \overline{\chi}) \ne 0$と$\Gamma$の無零点性、および<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref--> (1)の関数等式から$\operatorname{Re}(s) \le 0$でも$\xi(s, \chi) \ne 0$となる。よって$\operatorname{Re}(s) \le 0$での$L(s, \chi)$の零点は$s = -2m - \mathfrak{a}$（$m \in \mathbb{Z}_{\ge 0}$）に限られ、非自明零点は臨界帯$0 < \operatorname{Re}(s) < 1$に収まる（自明零点の重複度$1$と$L(0, \chi_4) = \frac{1}{2}$は<!--ex:gauss-sums-functional-eq#exr-40-4|問題 {n}.4-->[問題 40.4](../exercises/ex40.md#exr-40-4)<!--/ex-->、一般の分類とGRHの定式化は<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）。
+最後に$q > 1$の原始指標$\chi$の零点配置を見る。<!--ex:primes-in-progressions#exr-39-2|第{n}章 問題 {n}.2-->[第39章 問題 39.2](../exercises/ex39.md#exr-39-2)<!--/ex-->の$\operatorname{Re}(s) \ge 1$での$L(s, \overline{\chi}) \ne 0$と$\Gamma$の無零点性、および<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref--> (1)の関数等式から$\operatorname{Re}(s) \le 0$でも$\xi(s, \chi) \ne 0$となる。よって$\operatorname{Re}(s) \le 0$での$L(s, \chi)$の零点は$s = -2m - \mathfrak{a}$（$m \in \mathbb{Z}_{\ge 0}$）に限られ、非自明零点は臨界帯$0 < \operatorname{Re}(s) < 1$に収まる（自明零点の重複度$1$と$L(0, \chi_4) = \frac{1}{2}$は<!--ex:gauss-sums-functional-eq#exr-40-4|問題 {n}.4-->[問題 40.4](../exercises/ex40.md#exr-40-4)<!--/ex-->、一般の分類とGRHの定式化は<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）。
 
 ::: tip ここを覚えておこう（後の章への伏線）：一般化リーマン予想（GRH）とテータリフトへの道
-- **次章（<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の予告**
+- **次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の予告**
   ディリクレ$L$関数の**一般化リーマン予想（GRH）**（全非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあること）を定式化し、<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$(1 - \chi_{-d}(n))$と$n \equiv 1 \pmod q$による実重み残差の片側上界へ帰着させます。
 - **第VI〜VII部への接続**
   <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転は第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の多次元テータ級数へ一般化され、第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。

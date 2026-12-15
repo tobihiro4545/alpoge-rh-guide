@@ -172,7 +172,7 @@ $1 - p^{-s}$や$1 - \chi^*(p)p^{-s}$の零点はすべて虚軸$\operatorname{Re
 第1直交関係$\sum_{n=1}^q \chi(n) = 0$（$\chi \ne \chi_0$）、$\pi_{q, f}$の全射性、$\varphi(q)/q = \prod_{p \mid q}(1 - 1/p)$、および有限因子関係。
 :::
 
-前節の等式は$\operatorname{Re}(s) > 1$に限られていた。<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->でディリクレの算術級数定理を証明する段階では臨界帯$0 < \operatorname{Re}(s) < 1$の零点の知識は不要であり、$s = 1$の近くにおける主指標$L(s, \chi_0)$の発散と非主指標$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$を捉えることが目的となる。さらに**非主指標**$\chi \ne \chi_0$の$L(s, \chi)$を半平面$\operatorname{Re}(s) > 0$全体へ正則接続しておけば（主指標$L(s, \chi_0)$は$s = 1$の$1$位の極を除いた$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ正則接続される）、<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->以降の臨界帯とGRHの舞台も同時に整う。
+前節の等式は$\operatorname{Re}(s) > 1$に限られていた。<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->でディリクレの算術級数定理を証明する段階では臨界帯$0 < \operatorname{Re}(s) < 1$の零点の知識は不要であり、$s = 1$の近くにおける主指標$L(s, \chi_0)$の発散と非主指標$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$を捉えることが目的となる。さらに**非主指標**$\chi \ne \chi_0$の$L(s, \chi)$を半平面$\operatorname{Re}(s) > 0$全体へ正則接続しておけば（主指標$L(s, \chi_0)$は$s = 1$の$1$位の極を除いた$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ正則接続される）、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->以降の臨界帯とGRHの舞台も同時に整う。
 
 主指標$L(s, \chi_0)$の係数は非負（$0$または$1$）である。実点$s = 1$では長さ$q$の各周期ごとに和が$\sum_{n=(k-1)q+1}^{kq} \chi_0(n)n^{-1} \ge \frac{\varphi(q)}{kq}$（$k = 1, 2, \dots$）となるため級数は発散し、一方で$\sigma > 1$では絶対収束するから、収束軸は$\sigma_c = 1$に確定する。
 
@@ -289,7 +289,7 @@ $$
 
 仮にある非主指標$\chi \ne \chi_0$が$s = 1$に位数$m \in \mathbb{N}$の零点をもつと、<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref--> (2)より$-L'(s, \chi)/L(s, \chi)$の$s = 1$における留数は$-m$となります。すると<!--ref:dirichlet-l-continuation#prop-38-1|命題 {n}.1-->[命題 38.1](#prop-38-1)<!--/ref--> (3)の和$-\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\frac{L'(s, \chi)}{L(s, \chi)}$における$s = 1$の留数への寄与は、主指標$\chi_0$の$+\frac{1}{\varphi(q)}$に対して$-\frac{m\overline{\chi(a)}}{\varphi(q)}$となり、とくに$a = 1$では他項と相殺し得ます。
 
-この最大の関所$L(1, \chi) \ne 0$を<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で突破して算術級数定理を完結し、<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->でGRHへ進みます。
+この最大の関所$L(1, \chi) \ne 0$を<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で突破して算術級数定理を完結し、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->でGRHへ進みます。
 :::
 
 ---
@@ -546,7 +546,7 @@ $$
 
 と表される。$g_1'/g_1$は$[1, 2]$上で連続で有界であるため、$s \in (1, 2]$上で$-\frac{L'(s, \chi_0)}{L(s, \chi_0)} = \frac{1}{s - 1} + O_q(1)$が従う。$\blacksquare$
 
-<!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](#prop-38-2)<!--/ref-->の$2$形式は、この先の章でそれぞれ明確に異なる役割を担う。次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）でディリクレの算術級数定理を証明する際には、$\log p$の重みがつかない**対数形式（$p^{-s}$の和）**から直接$\sum_{p \equiv a \pmod q}\frac{1}{p} = +\infty$と素数の均等な割合（ディリクレ密度$\frac{1}{\varphi(q)}$）を導く。他方、**対数微分形式**は対数の枝を気にせず有理型関数として扱えるため、後の<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->で二次指標によって捩った実数値の平滑化素数冪和を構成し、その片側評価から無零点性とディリクレ$L$関数の一般化リーマン予想（GRH）へ帰着させる出発点となる。
+<!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](#prop-38-2)<!--/ref-->の$2$形式は、この先の章でそれぞれ明確に異なる役割を担う。次章（<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）でディリクレの算術級数定理を証明する際には、$\log p$の重みがつかない**対数形式（$p^{-s}$の和）**から直接$\sum_{p \equiv a \pmod q}\frac{1}{p} = +\infty$と素数の均等な割合（ディリクレ密度$\frac{1}{\varphi(q)}$）を導く。他方、**対数微分形式**は対数の枝を気にせず有理型関数として扱えるため、後の<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で二次指標によって捩った実数値の平滑化素数冪和を構成し、その片側評価から無零点性とディリクレ$L$関数の一般化リーマン予想（GRH）へ帰着させる出発点となる。
 
 ここで本章における証明済み事項と仮定の境界を確認しておこう。法$3, 4$や法$12$の誘導指標$\chi^{(3)}$のような個別の非主指標では直接計算から$L(1, \chi) \ne 0$を確かめられるものの（<!--ex:dirichlet-l-continuation#exr-38-1|問題 {n}.1-->[問題 38.1](../exercises/ex38.md#exr-38-1)<!--/ex-->・<!--ex:dirichlet-l-continuation#exr-38-2|問題 {n}.2-->[問題 38.2](../exercises/ex38.md#exr-38-2)<!--/ex-->）、一般の$q \ge 3$における<!--ref:dirichlet-l-continuation#lem-38-2|補題 {n}.2-->[補題 38.2](#lem-38-2)<!--/ref--> (1)はあくまで**$L(1, \chi) \ne 0$を仮定した条件付き評価**である。もしある非主指標$\chi \ne \chi_0$で$L(1, \chi) = 0$（重複度$m_\chi \ge 1$）が起きたとすると、<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref--> (2)より実数$s \in (1, 2]$で
 
