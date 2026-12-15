@@ -105,7 +105,7 @@
 | 第VII部 | 第48章 | CM体上のエルミート格子——二つの双対と類数の有限性 | `chapters/ch48-hermitian-lattices-and-definite-unitary.md` |
 | 第VII部 | 第49章 | 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積 | `chapters/ch49-definite-unitary-and-algebraic-modular-forms.md` |
 | 第VIII部 | 第50章 | CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性 | `chapters/ch50-cm-theta-and-inert-divisibility.md` |
-| 第VIII部 | 第51章 | ベーレントの球面と補助データの場所——干渉しないパラメータを選ぶ | `chapters/ch51-behrend-sphere-and-iwasawa-tower.md` |
+| 第VIII部 | 第51章 | ベーレントの球面と補助データ——衝突する座標を半数以下に抑える | `chapters/ch51-behrend-sphere-and-iwasawa-tower.md` |
 | 第VIII部 | 第52章 | 二本のテータリフト鎖——シーソー恒等式とポアンカレ級数 | `chapters/ch52-theta-lifts-and-seesaw-duality.md` |
 | 第VIII部 | 第53章 | 二次モーメントと平行移動像の線形独立性（定理B） | `chapters/ch53-chained-theta-lifts-and-second-moment.md` |
 | 第VIII部 | 第54章 | 短い像と同時整化指数——グラム行列式の解析的上界（定理A） | `chapters/ch54-inert-factor-extraction-and-gram-upper-bound.md` |
@@ -936,7 +936,7 @@ flowchart TD
   - **§50.5 演習問題（全4問）**＋**章末余白コラム（`col-50-01`）**：クロネッカーの青春の夢と高木貞治の類体論、チョウラとセルバーグによる$L(\frac{1}{2},\chi_{-163})$の符号確認と$4$倍の取り違えの逸話（整数演算と$2$回の部分和変形による$L(\frac{1}{2},\chi_{-163})>1/24$の検証を含む）、およびチョウラ＝セルバーグの公式から周期尺度$J$の絶対値公式へ繋がる系譜（`[Alp26]`・`[Ser26]`・`[Rub26]`の役割を区別）。
 
 <a id="ch-behrend-iwasawa-tower"></a>
-#### 第51章 ベーレントの球面と補助データの場所——干渉しないパラメータを選ぶ
+#### 第51章 ベーレントの球面と補助データ——衝突する座標を半数以下に抑える
 - **ファイル**: `chapters/ch51-behrend-sphere-and-iwasawa-tower.md` / `exercises/ex51.md`
 - **動機**: 第50章のCMテータ原点微分で可除性を同時に集めるには衝突の抑制が要る。不活性素数$p\le L$と$2e<\ell_0$の正奇数$e$で衝突座標数を$\#T$の半数以下に抑える疎集合$T\subseteq\Phi_-$を球面構成で作り、許容データの存在を導く。
 - **節構成**:

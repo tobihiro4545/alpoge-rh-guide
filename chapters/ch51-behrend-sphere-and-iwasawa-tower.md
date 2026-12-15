@@ -1,4 +1,4 @@
-# 第<!--chnum:behrend-iwasawa-tower-->51<!--/chnum-->章 ベーレントの球面と補助データの場所——干渉しないパラメータを選ぶ
+# 第<!--chnum:behrend-iwasawa-tower-->51<!--/chnum-->章 ベーレントの球面と補助データ——衝突する座標を半数以下に抑える
 
 <!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->では、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$上の円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において不活性素数$p$が高い可除性を生む仕組みを見た（<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](./ch50-cm-theta-and-inert-divisibility.md#thm-50-2)<!--/ref-->）。補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとでCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau$に微分階数$g_\tau \in \mathbb{Z}_{\ge 0}$を置くと、高さ$1$の列だけを扱った<!--ref:cm-theta-behrend#prop-50-4|第{n}章 命題 {n}.4-->[第50章 命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->の主和（正奇数$e \ge 1$にわたる総和）のうち、不活性素数$p \nmid q_1$に対する正奇数$e$一つの分は
 
