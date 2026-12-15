@@ -29,6 +29,7 @@ export type TocGroupKey =
   | 'part-6'
   | 'part-7'
   | 'part-8'
+  | 'part-9'
   | 'closing';
 
 export interface SectionNavItem {
