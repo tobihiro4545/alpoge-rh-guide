@@ -146,8 +146,18 @@
     - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
 70. <a id="bib-idealhist"></a>**`[IdealHist]`** **MacTutor History of Mathematics Archive**, *"Ring Theory"*（https://mathshistory.st-andrews.ac.uk/HistTopics/Ring_theory/ ）.
     - クンマーとデデキントの仕事の歴史に関する参照資料。
+    - 原論文の参照: E. E. Kummer, *"Zur Theorie der complexen Zahlen"*, *Journal für die reine und angewandte Mathematik* **35** (1847), 319–326（[doi:10.1515/crll.1847.35.319](https://doi.org/10.1515/crll.1847.35.319)；1846年の報告とは区別される）。
+    - 用語史の参照: MacTutor, [*Earliest Known Uses of Some of the Words of Mathematics (I)*](https://mathshistory.st-andrews.ac.uk/Miller/mathword/i/), “IDEAL (number theory)”（1871年の第2版、補遺X）。
 71. <a id="bib-ste1910"></a>**`[Ste1910]`** **Ernst Steinitz**, *"Algebraische Theorie der Körper"*, *Journal für die reine und angewandte Mathematik* **137** (1910), 167–309（https://geodesic.mathdoc.fr/item/JRAM_1910__137_149323/ ）.
     - 抽象体論の体系化に関する原論文の書誌。
+72. <a id="bib-heckehist"></a>**`[HeckeHist]`** **Dictionary of Scientific Biography**, [*"Erich Hecke"*](https://mathshistory.st-andrews.ac.uk/DSB/Hecke.pdf).
+    - Erich Heckeに関する伝記資料。
+73. <a id="bib-sie1935"></a>**`[Sie1935]`** **C. L. Siegel**, *"Über die analytische Theorie der quadratischen Formen"*, *Annals of Mathematics* **36** (1935), 527–606（[doi:10.2307/1968644](https://doi.org/10.2307/1968644)）.
+    - 二次形式の解析的理論に関する原論文の書誌。
+74. <a id="bib-weil1964"></a>**`[Weil1964]`** **André Weil**, *"Sur certains groupes d'opérateurs unitaires"*, *Acta Math.* **111** (1964), 143–211（[doi:10.1007/BF02391012](https://doi.org/10.1007/BF02391012)）.
+    - ユニタリ作用素の群に関する1964年の原論文の書誌。
+75. <a id="bib-cmhist"></a>**`[CMHist]`** **J. S. Milne**, [*Review of: Shimura, Collected Papers, Vols I, II, III, IV*](https://www.jmilne.org/math/xnotes/Shimura.pdf), 22 December 2003, p. 1.
+    - 第42・43章で参照する書評資料（p. 1）。
 
 ---
 
@@ -188,6 +198,10 @@
     - F.K.シュミットの関数体ゼータと因子・リーマン＝ロッホの定理との関係を確認できる。
 15. <a id="bib-baker7"></a>**`[Baker7]`** **Alan Baker**, *Transcendental Number Theory*, chapter 7, *"Rational approximations to algebraic numbers"*, Cambridge University Press（https://doi.org/10.1017/CBO9780511565977.008 ）.
     - トゥエ1909年の二変数補助多項式とジーゲル1921年の改良を扱う。
+16. <a id="bib-milne20"></a>**`[Milne20]`** **J. S. Milne**, [*Algebraic Number Theory*](https://www.jmilne.org/math/CourseNotes/ANT.pdf), version 3.08, July 19, 2020.
+    - 代数的整数論の講義録。参照箇所は Propositions 4.1, 4.2 および Theorems 3.7, 3.29, 3.34, 3.41, 4.4, 6.4。
+17. <a id="bib-rv99"></a>**`[RV99]`** **Dinakar Ramakrishnan & Robert J. Valenza**, *Fourier Analysis on Number Fields*, Springer GTM 186, 1999（[doi:10.1007/978-1-4757-3085-2](https://doi.org/10.1007/978-1-4757-3085-2)）.
+    - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
 
 ---
 
