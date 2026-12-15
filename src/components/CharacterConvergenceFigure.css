@@ -1,0 +1,156 @@
+/* 第38章 図38.1 部分和の周期と L 関数の収束（CharacterConvergenceFigure.tsx）専用最小スタイル */
+
+.cc-inspect-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-wb) * 0.77);
+  line-height: 1.48;
+  color: var(--text-main);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-inspect-detail {
+  color: var(--text-sub);
+  font-size: calc(var(--font-size-wb) * 0.74);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cc-inspect-detail.is-secondary {
+  color: var(--p3-secondary);
+}
+
+.cc-inspect-detail.is-amber {
+  color: var(--p3-amber);
+}
+
+.cc-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cc-action-btn:disabled:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+/* 実幅230pxでも折り返す小分け数式フロー */
+.cc-math-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 5px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 2px 0 0;
+  font-size: calc(var(--font-size-wb) * 0.79);
+  font-weight: 600;
+  line-height: 1.56;
+  color: var(--text-main);
+  text-align: left;
+}
+
+.cc-math-flow.is-primary {
+  color: var(--p3-primary);
+}
+
+.cc-math-flow.is-secondary {
+  color: var(--p3-secondary);
+}
+
+.cc-math-flow.is-rose {
+  color: var(--p3-rose);
+}
+
+.cc-math-flow.is-amber {
+  color: var(--p3-amber);
+}
+
+/* 1周期テーブル（狭幅時は表専用内部のみ横スクロール） */
+.cc-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.cc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--font-size-wb) * 0.74);
+  line-height: 1.4;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.cc-table th,
+.cc-table td {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: right;
+}
+
+.cc-table td {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-table th {
+  font-weight: 700;
+  color: var(--text-sub);
+  background-color: var(--bg-sub);
+}
+
+.cc-table th:first-child,
+.cc-table td:first-child {
+  text-align: left;
+}
+
+.cc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cc-table tbody tr.is-active {
+  background-color: var(--p3-amber-soft);
+  font-weight: 700;
+}
+
+.cc-row-btn {
+  all: unset;
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.cc-row-btn:hover {
+  text-decoration: underline;
+}
+
+.cc-row-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cc-svg-label {
+  paint-order: stroke;
+  stroke: var(--bg-sub);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
