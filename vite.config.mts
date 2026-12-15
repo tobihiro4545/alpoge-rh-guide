@@ -89,7 +89,8 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-37-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
   'fig-40-01': ['GaussSumFigure', 'GaussSumFigure'],
   'fig-42-01': ['QuadraticLatticeFigure', 'QuadraticLatticeFigure'],
-  'fig-43-01': ['GaussianPrimesFigure', 'GaussianPrimesFigure']
+  'fig-43-01': ['GaussianPrimesFigure', 'GaussianPrimesFigure'],
+  'fig-46-01': ['FundamentalDomainFigure', 'FundamentalDomainFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
