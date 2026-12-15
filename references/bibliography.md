@@ -253,6 +253,8 @@
     - 保型形式の講義録。Lemma 2.1 と Theorem 2.2（開展とフーリエ係数の抽出）の参照先（この文献は第1変数を線形とする）。
 27. <a id="bib-pie05"></a>**`[Pie05]`** **Herbert Pieper**, *"Der Euler des 19. Jahrhunderts: C.G. Jacob Jacobi"*, *Elemente der Mathematik* **60** (2005), 89–107（[doi:10.4171/EM/14](https://doi.org/10.4171/EM/14)；[本文](https://ems.press/content/serial-article-files/45271?nt=1#page=16)）.
     - 数学史・テータ関数。pp. 104–105（オイラーの母関数の構想と、ヤコビがテータ関数で求めた四平方和の表現数）の参照先。
+28. <a id="bib-lmfdb20"></a>**`[LMFDB20]`** **The LMFDB Collaboration**, LMFDB: [楕円曲線 20.a3](https://www.lmfdb.org/EllipticCurve/Q/20/a/3)（方程式 $y^2=x^3+x^2-x$）および [重さ2・レベル20の新形式 20.2.a.a](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/20/2/a/a/).
+    - 楕円曲線と保型形式の数値データベース。楕円曲線 20.a3 と重さ2・レベル20の新形式 20.2.a.a に関する少数の係数の比較の参照先。
 
 ---
 
