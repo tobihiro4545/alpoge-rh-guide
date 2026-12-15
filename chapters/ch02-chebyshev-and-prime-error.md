@@ -564,8 +564,6 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
 <a id="sec-2-5"></a>
 ## §2.5 演習問題
 
-本章で証明したチェビシェフ関数の上下界、メルテンスの初等評価、対数積分$\operatorname{Li}(x)$の漸近展開、および誤差評価の翻訳を自分の手で定着させるため、4つの演習問題（<!--ex:prime-map#exr-2-1|問題 {n}.1-->[問題 2.1](../exercises/ex02.md#exr-2-1)<!--/ex-->〜<!--ex:prime-map#exr-2-4|問題 {n}.4-->[問題 2.4](../exercises/ex02.md#exr-2-4)<!--/ex-->）を用意した。特に<!--ex:prime-map#exr-2-3|問題 {n}.3-->[問題 2.3](../exercises/ex02.md#exr-2-3)<!--/ex-->（$\psi(x)$から$\pi(x)$への誤差翻訳）は、今後の章でリーマン予想と誤差評価を結びつける際に何度も使う基礎技術である。
-
 ---
 
 <a id="col-02-01"></a>

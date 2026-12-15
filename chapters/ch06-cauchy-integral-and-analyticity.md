@@ -519,8 +519,6 @@ $$
 <a id="sec-6-5"></a>
 ## §6.5 演習問題
 
-本章で確立したコーシーの積分定理（長方形周回路の移動）、コーシーの積分公式・高階導関数公式、リウヴィルの定理、および平均値の性質を自分の手で使いこなすため、4つの演習問題（<!--ex:cauchy-integral#exr-6-1|問題 {n}.1-->[問題 6.1](../exercises/ex06.md#exr-6-1)<!--/ex-->〜<!--ex:cauchy-integral#exr-6-4|問題 {n}.4-->[問題 6.4](../exercises/ex06.md#exr-6-4)<!--/ex-->）を用意した。特に<!--ex:cauchy-integral#exr-6-1|問題 {n}.1-->[問題 6.1](../exercises/ex06.md#exr-6-1)<!--/ex-->の複素ガウス積分は<!--ch:fourier-->[第18章](./ch18-fourier-transform-and-inversion.md)<!--/ch-->のフーリエ反転公式でそのまま主役となる重要な計算であり、<!--ex:cauchy-integral#exr-6-3|問題 {n}.3-->[問題 6.3](../exercises/ex06.md#exr-6-3)<!--/ex-->ではリウヴィルの定理から「代数学の基本定理」を一撃で証明する。
-
 ---
 
 <a id="col-06-01"></a>

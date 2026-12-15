@@ -461,8 +461,6 @@ $$
 <a id="sec-7-5"></a>
 ## §7.5 演習問題
 
-本章で確立した一致の定理、最大値の原理、ワイエルシュトラスの収束定理、およびパラメータ付き広義積分の正則性を自分の手で動かして定着させるため、4つの演習問題（<!--ex:identity-continuation#exr-7-1|問題 {n}.1-->[問題 7.1](../exercises/ex07.md#exr-7-1)<!--/ex-->〜<!--ex:identity-continuation#exr-7-4|問題 {n}.4-->[問題 7.4](../exercises/ex07.md#exr-7-4)<!--/ex-->）を用意した。特に<!--ex:identity-continuation#exr-7-2|問題 {n}.2-->[問題 7.2](../exercises/ex07.md#exr-7-2)<!--/ex-->では交代ゼータ関数$\eta(s)$を通じて臨界帯での$\zeta(s)$の別表示と極$s = 1$での留数$1$を確かめ、<!--ex:identity-continuation#exr-7-3|問題 {n}.3-->[問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex-->では<!--ch:gamma-function..functional-equation-->[第11章](./ch11-gamma-function-and-reflection.md)〜[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->の主役となるオイラーのガンマ関数$\Gamma(s) = \int_0^\infty e^{-t}t^{s-1}\,dt$の$\operatorname{Re}(s) > 0$における正則性を自力で証明する。
-
 ---
 
 <a id="col-07-01"></a>
