@@ -4,7 +4,7 @@
 
 なぜ一般の種数$g$でも最初の$g$項だけから、すべての拡大体$\mathbb{F}_{q^n}$上の有理点個数$N_n$が定まるのか。そして主項$q^n + 1$からの誤差$N_n - (q^n + 1)$が平方根スケール$q^{n/2}$に収まることは、なぜゼータ関数の非自明零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことと厳密に同値になるのか。この$2$つの問いを解くことが、第IV部の目標である**ヴェイユ予想の特別な場合**（曲線版リーマン予想）の証明へとつながっていく。
 
-対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）である。前章では無限遠点の個数分類（<!--ref:curve-models-zeta#prop-30-1|§{n}.2 命題 {n}.1-->[§30.2 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->）を確立し、点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:curve-models-zeta#def-30-2|§{n}.3 定義 {n}.2-->[§30.3 定義 30.2](./ch30-curves-and-closed-points.md#def-30-2)<!--/ref-->）と閉点オイラー積（<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](#sec-31-1)<!--/ref-->では、[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 による有理性と関数等式を出発点に、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-31-1|定理 {n}.1-->[定理 31.1](#thm-31-1)<!--/ref-->）を証明する。
+対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）である。前章では無限遠点の個数分類（<!--ref:curve-models-zeta#prop-30-1|§{n}.2 命題 {n}.1-->[§30.2 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->）を確立し、点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:curve-models-zeta#def-30-2|§{n}.3 定義 {n}.2-->[§30.3 定義 30.2](./ch30-curves-and-closed-points.md#def-30-2)<!--/ref-->）と閉点オイラー積（<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](#sec-31-1)<!--/ref-->では、有理性と関数等式を出発点に、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-31-1|定理 {n}.1-->[定理 31.1](#thm-31-1)<!--/ref-->）を証明する。
 
 続く<!--ref:congruence-zeta#sec-31-2|§{n}.2-->[§31.2](#sec-31-2)<!--/ref-->では$E$の$N_1 = 9$から$N_2 = 27$が再現されることを検算して複素変数$s$での極・零点を$\zeta(s)$と対照し、<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->で曲線版リーマン予想・ハッセ＝ヴェイユ境界・$n$に依らない定数$C_0$の平方根誤差という$3$条件の同値性（<!--ref:congruence-zeta#thm-31-2|定理 {n}.2-->[定理 31.2](#thm-31-2)<!--/ref-->）を証明する。この同値性により、粗い定数の平方根評価さえ全拡大体で示せば、ヴェイユ予想の特別な場合が直ちに従う。
 
@@ -79,15 +79,15 @@ $$
 
    が成り立つ。
 
-この有理性表示と関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）さえあれば、分子$P(u)$の次数が$2g$であること、係数がすべて整数であること、逆根が積$q$の対になること、そして$N_n$と$P(u)$の係数を結ぶニュートンの恒等式は、すべて**既習の複素解析と代数の道具から直接証明できる**<!--mn:mn-31-1-->。
+この有理性表示と関数等式さえあれば、分子$P(u)$の次数が$2g$であること、係数がすべて整数であること、逆根が積$q$の対になること、そして$N_n$と$P(u)$の係数を結ぶニュートンの恒等式は、すべて**既習の複素解析と代数の道具から直接証明できる**<!--mn:mn-31-1-->。
 
 ::: margin mn-31-1 | リーマン＝ロッホの役割と本節の証明 | 既習の複素解析と代数の道具から直接証明できる
-有理性と関数等式の証明には因子類群とリーマン＝ロッホの定理を要するため[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 に委ねますが、分子$P(u)$の諸性質や<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->の同値性は、複素解析と代数に<!--ref:curve-models-zeta#lem-30-2|第{n}章 §{n}.4 補題 {n}.2-->[第30章 §30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref--> (3)の非負整数性を合わせて本書内で証明します。
+リーマン＝ロッホの定理から有理性と関数等式を導く部分はハンセンに譲ります。一方、分子$P(u)$の諸性質や<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->の同値性は、複素解析と代数に<!--ref:curve-models-zeta#lem-30-2|第{n}章 §{n}.4 補題 {n}.2-->[第30章 §30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref--> (3)の非負整数性を合わせて本書で証明します。
 :::
 
 <a id="thm-31-1"></a>
 > **定理 31.1（分子多項式$P(u)$の次数・整数係数・逆根の対とニュートンの恒等式）**
-> <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->の種数$g \in \mathbb{Z}_{\ge 0}$の滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$に対し、Hansen [`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 の有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$および関数等式$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$（曲線版リーマン予想は仮定しない）を前提とすると、分子多項式$P(u)$および点個数$N_n$について次が成り立つ。
+> <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->の種数$g \in \mathbb{Z}_{\ge 0}$の滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$に対し、有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$および関数等式$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$（曲線版リーマン予想は仮定しない）を前提とすると、分子多項式$P(u)$および点個数$N_n$について次が成り立つ。
 >
 > 1. **次数・最高次係数・係数の鏡像対称性**
 >    $P(u) = \sum_{k=0}^{2g} c_k u^k$は次数ちょうど$2g$の多項式であり、定数項$c_0 = P(0) = 1$、最高次係数$c_{2g} = q^g$を満たす。さらにすべての$u \in \mathbb{C} \setminus \{0\}$で多項式関数等式

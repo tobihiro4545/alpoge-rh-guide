@@ -339,7 +339,7 @@ $$
 \pi(x) - \operatorname{li}(x) = \Omega_\pm\!\left(\frac{\sqrt{x}}{\log x}\log\log\log x\right) \qquad (x \to \infty)
 $$
 
-を証明して初めて確立された。本書ではこの振動評価の証明には立ち入らず、リトルウッド[`[Lit1914]`](../references/bibliography.md#bib-lit1914)による結果として用いる（なおこの振動スケール$\frac{\sqrt{x}}{\log x}\log\log\log x$は$\pi(x)$側の基準$\frac{\sqrt{x}}{\log x}$に$\log\log\log x$を掛けたものであり、$\psi - \vartheta$で比較した$\sqrt{x}$そのものと混同しないこと；<!--ex:landau-positivity#exr-35-2|問題 {n}.2-->[問題 35.2](../exercises/ex35.md#exr-35-2)<!--/ex-->参照）。
+を証明して初めて確立された。本書ではこの振動評価の証明は原論文に譲る（なおこの振動スケール$\frac{\sqrt{x}}{\log x}\log\log\log x$は$\pi(x)$側の基準$\frac{\sqrt{x}}{\log x}$に$\log\log\log x$を掛けたものであり、$\psi - \vartheta$で比較した$\sqrt{x}$そのものと混同しないこと；<!--ex:landau-positivity#exr-35-2|問題 {n}.2-->[問題 35.2](../exercises/ex35.md#exr-35-2)<!--/ex-->参照）。
 
 <!--ref:landau-positivity#thm-35-2|定理 {n}.2-->[定理 35.2](#thm-35-2)<!--/ref--> (2)により、階段関数$\psi(x)$から一次関数$x$を引いた不連続な誤差関数$\psi(x) - x$について十分大きなすべての$x$で片側上界が得られれば無零点性が従うことは証明された。しかし、指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅いため、後の解析的評価へそのまま乗せにくい。そこで次章（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）では、連続重みで平滑化した残差$G(x)$とそのメリン変換へ移り、<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](#cor-35-1)<!--/ref-->を直接使う十分大きなすべての$x$での帰着とともに、長い窓区間$[Y, Y^{3/2}]$の上界だけで無零点性を引き出す高階微分法を証明する（また<!--ref:landau-positivity#thm-35-1|定理 {n}.1-->[定理 35.1](#thm-35-1)<!--/ref--> (1)は後の<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で実ディリクレ指標の$L(1, \chi) \ne 0$を示す際にも再登場する）。
 
