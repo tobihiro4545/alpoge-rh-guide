@@ -4,7 +4,7 @@
 
 **レヴェント・アルポゲ**（Levent Alpöge）らが2026年11月20日に公開した原版のLean 4形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)では、ディリクレ$L$関数の一般化リーマン予想（GRH）およびリーマン予想（RH）が扱われている。一方、**マイケル・ルビンスタイン**（Michael Rubinstein）の解説[`[Rub26]`](../references/bibliography.md#bib-rub26)には二つの系列があり、原版ゼータ専用解説v2（2026年12月9日改訂、Part II §§3–5およびPart III §III.11 §§4–7）は、原版戦略をリーマンゼータ関数$\zeta(s)$のみに限定し、仮定$(\mathrm{H}0)$〜$(\mathrm{H}12)$のもとでの条件付き再構成として**長い窓$[Z, Z^{3/2}]$における主要不等式$(M)$**と$\zeta(s)$の平滑化残差$G(x)$を直接結びつけている。
 
-これに対して本書が<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->まで辿ってきた本筋は、**ルーク・サーナウ**（Luke Sernau）らによる短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（readable edition `grh/` コミット`72fead102f663d5c7a407964a13dc0cf9d977207`）とルビンスタインの短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)の照合に基づく経路であり、そこでは固定補助法$q_0$の二重フィルタ残差$R_{q_0}(x)$を十分大きいすべての実数$x$で抑えることで、すべての法$q'$のディリクレGRHと$\zeta(s)$のRHへ到達した。本章で追う原版ゼータ解説の主要不等式$(M)$は、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の結論に必要な追加入力ではなく、1859年のリーマン論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)の問いへ至る**もう一方の経路**である。
+これに対して本書が<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->まで辿ってきた本筋は、**ルーク・サーナウ**（Luke Sernau）らによる短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（readable edition `grh/` コミット`72fead102f663d5c7a407964a13dc0cf9d977207`）とルビンスタインの短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)の照合に基づく経路であり、そこでは固定補助法$q_0$の二重フィルタ残差$R_{q_0}(x)$を十分大きいすべての実数$x$で抑えることで、すべての法$q'$のディリクレGRHと$\zeta(s)$のRHへ到達した。本章で追う原版ゼータ解説の主要不等式$(M)$は、<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->の結論に必要な追加入力ではなく、1859年のリーマン論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)の問いへ至る**もう一方の経路**である。
 
 したがって本経路を検証する際には、前章までに得たGRHやRHを暗黙に用いてはならない。なぜ原版では$G(x)$に加えて$3$つの二次指標ひねりが現れ、どのようにして$2$行の表のセル和の引き算が長い窓のRH帰着へつながるのかを、具体的な手計算とともに追い、最後に序文からの全論理依存を$1$枚の地図に総括しよう。
 
@@ -238,9 +238,9 @@ $$
 \frac{1}{n}\sum_{u \in H}\sum_{t \in T}\sum_{j = 1}^{m} \bigl(P_{u, t, j} - M_{u, t, j}\bigr) \le E, \qquad 0 \le \frac{E}{B} \le x^{(C_{\mathrm{abs}} + e_L + 6)\varepsilon}\left(\frac{x}{m} + \frac{xm}{k} + m + \frac{k}{n^2}\right). \tag{58.4}
 $$
 
-ここで$C_{\mathrm{abs}}, e_L \ge 0$は$(\mathrm{H}12)$で先に固定される絶対定数である。式`(58.4)`が片側の不等式（上界のみ）であること、そして巨大な主項$M_{u, t, j}$をどう生み出すかは、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の短縮版と構造が対比される。
+ここで$C_{\mathrm{abs}}, e_L \ge 0$は$(\mathrm{H}12)$で先に固定される絶対定数である。式`(58.4)`が片側の不等式（上界のみ）であること、そして巨大な主項$M_{u, t, j}$をどう生み出すかは、<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->の短縮版と構造が対比される。
 
-短縮版では<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](../outline.md#ch-main-inequality)<!--/ref-->（十分大きな尺度で$h_{\mathrm{main}} \ge 0$）を用いて<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を比較したが、原版の記号へ短縮版の$h_{\mathrm{main}}$を持ち込んではならない。原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) Part III §III.11 `(III.343)`, `(III.346)`–`(III.347)`では、同じ格子の平均傾斜$\mu_{\mathrm{CC}}$が上下の評価式の両辺に共通に現れ、比較の引き算によって消える。この共通主項の相殺の骨格だけを誤差$D_1, D_2, D_3 \ge 0$で表すと、次の初等的な補題になる（これは引き算の骨格のみを示すものであり、原版の$\mu_{\mathrm{CC}}$に関する解析的詳証の代用ではない）。
+短縮版では<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](./ch57-main-inequality-and-completion.md#lem-57-1)<!--/ref-->（十分大きな尺度で$h_{\mathrm{main}} \ge 0$）を用いて<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を比較したが、原版の記号へ短縮版の$h_{\mathrm{main}}$を持ち込んではならない。原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) Part III §III.11 `(III.343)`, `(III.346)`–`(III.347)`では、同じ格子の平均傾斜$\mu_{\mathrm{CC}}$が上下の評価式の両辺に共通に現れ、比較の引き算によって消える。この共通主項の相殺の骨格だけを誤差$D_1, D_2, D_3 \ge 0$で表すと、次の初等的な補題になる（これは引き算の骨格のみを示すものであり、原版の$\mu_{\mathrm{CC}}$に関する解析的詳証の代用ではない）。
 
 <a id="lem-58-2"></a>
 > **補題 58.2（共通主項の打ち消しによる片側評価の骨格）**
@@ -646,16 +646,16 @@ $$
 
 ### 短縮版経路との比較
 
-これで<!--chtext:main-inequality-->第57章<!--/chtext-->の短縮版経路との対比も完結した。本章の原版ゼータ直接経路（[`[Rub26]`](../references/bibliography.md#bib-rub26) v2）と、<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の短縮版経路（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の違いを4つの軸で対照しよう。
+これで<!--chtext:main-inequality-->第57章<!--/chtext-->の短縮版経路との対比も完結した。本章の原版ゼータ直接経路（[`[Rub26]`](../references/bibliography.md#bib-rub26) v2）と、<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->の短縮版経路（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の違いを4つの軸で対照しよう。
 
 1. **残差の定義と規格化**
-   原版の式`(58.1)`と$G(x)$は重み$(x/r - 1)_+$（$x$を掛けた尺度）であり、式`(58.8)`の片側上界は正べき$x^{1/2 + O(\varepsilon)}$で表される。これに対し短縮版の<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->が用いる$R_{q_0}(u)$は重み$(\frac{1}{n} - \frac{1}{u})_+$（$u$で割った尺度）ゆえ、<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](../outline.md#ch-main-inequality)<!--/ref-->の片側上界は負べき$R_{q_0}(u) \le u^{\beta - 1}$（$\frac{1}{2} < \beta < 1$）をとる（$q_0 = 1$のときの$x R_1(x) = G(x) - G_{\chi_d}(x)$の換算は<!--ex:long-window-comparison#exr-58-4|問題 {n}.4-->[問題 58.4](../exercises/ex58.md#exr-58-4)<!--/ex-->で確認する）。
+   原版の式`(58.1)`と$G(x)$は重み$(x/r - 1)_+$（$x$を掛けた尺度）であり、式`(58.8)`の片側上界は正べき$x^{1/2 + O(\varepsilon)}$で表される。これに対し短縮版の<!--ref:dirichlet-grh#def-41-2|第{n}章 定義 {n}.2-->[第41章 定義 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-2)<!--/ref-->が用いる$R_{q_0}(u)$は重み$(\frac{1}{n} - \frac{1}{u})_+$（$u$で割った尺度）ゆえ、<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](./ch57-main-inequality-and-completion.md#thm-57-3)<!--/ref-->の片側上界は負べき$R_{q_0}(u) \le u^{\beta - 1}$（$\frac{1}{2} < \beta < 1$）をとる（$q_0 = 1$のときの$x R_1(x) = G(x) - G_{\chi_d}(x)$の換算は<!--ex:long-window-comparison#exr-58-4|問題 {n}.4-->[問題 58.4](../exercises/ex58.md#exr-58-4)<!--/ex-->で確認する）。
 2. **評価区間と二尺度分解**
-   原版経路は任意に大きい$Z$に対する飛び飛びの長い窓$[Z, Z^{3/2}]$の上界から<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->で無零点性を得る。一方、短縮版経路は<!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](../outline.md#ch-main-inequality)<!--/ref-->の$m R \le f a (\log b)^5$（絶対値なし）と<!--ref:main-inequality#thm-57-2|定理 {n}.2-->[定理 57.2](../outline.md#ch-main-inequality)<!--/ref-->の合計残差分解$R = a\bigl\{\#T(R_{q_0}(x) - R_{q_0}(x_1)) + D_s R_1(x_1)\bigr\}$および実数への補間によって、**十分大きいすべての実数$u$**に対する片側上界を直接得る。
+   原版経路は任意に大きい$Z$に対する飛び飛びの長い窓$[Z, Z^{3/2}]$の上界から<!--ref:smoothed-reduction#thm-36-1|第{n}章 定理 {n}.1-->[第36章 定理 36.1](./ch36-landau-theorem-and-smoothed-reduction.md#thm-36-1)<!--/ref-->で無零点性を得る。一方、短縮版経路は<!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-main-inequality-and-completion.md#thm-57-1)<!--/ref-->の$m R \le f a (\log b)^5$（絶対値なし）と<!--ref:main-inequality#thm-57-2|定理 {n}.2-->[定理 57.2](./ch57-main-inequality-and-completion.md#thm-57-2)<!--/ref-->の合計残差分解$R = a\bigl\{\#T(R_{q_0}(x) - R_{q_0}(x_1)) + D_s R_1(x_1)\bigr\}$および実数への補間によって、**十分大きいすべての実数$u$**に対する片側上界を直接得る。
 3. **固定された組$P = (q_0, d)$と最終の$d$全称**
-   短縮版の関数$R_{q_0}(u)$は固定した補助組$P = (q_0, d)$に依存するため、$u$ごとに$d$を取り替えては<!--ref:dirichlet-grh#cor-41-1|第{n}章 系 {n}.1-->[第41章 系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->が使えない。そこで<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](../outline.md#ch-main-inequality)<!--/ref-->は**任意の固定された$P = (q_0, d)$ごとに**十分大きい全実数$u$で評価し、<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](../outline.md#ch-main-inequality)<!--/ref-->では任意の法$q'$を$q_0 = 18480 q'$へ上げて$d \equiv q_0/2 - 1 \pmod{q_0}$を満たす**すべての素数$d$**でその片側評価を揃えた上で、<!--chtext:dirichlet-grh-->第41章<!--/chtext-->の二次ひねり同時非消滅（<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->）により良い$d$を$1$つ選んで全ディリクレ$L$関数のGRHとRHを得る。
+   短縮版の関数$R_{q_0}(u)$は固定した補助組$P = (q_0, d)$に依存するため、$u$ごとに$d$を取り替えては<!--ref:dirichlet-grh#cor-41-1|第{n}章 系 {n}.1-->[第41章 系 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#cor-41-1)<!--/ref-->が使えない。そこで<!--ref:main-inequality#thm-57-3|第{n}章 定理 {n}.3-->[第57章 定理 57.3](./ch57-main-inequality-and-completion.md#thm-57-3)<!--/ref-->は**任意の固定された$P = (q_0, d)$ごとに**十分大きい全実数$u$で評価し、<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->では任意の法$q'$を$q_0 = 18480 q'$へ上げて$d \equiv q_0/2 - 1 \pmod{q_0}$を満たす**すべての素数$d$**でその片側評価を揃えた上で、<!--chtext:dirichlet-grh-->第41章<!--/chtext-->の二次ひねり同時非消滅（<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->）により良い$d$を$1$つ選んで全ディリクレ$L$関数のGRHとRHを得る。
 4. **主項の相殺方式**
-   原版解説が格子平均傾斜$\mu_{\mathrm{CC}}$の両辺相殺（補題 58.2の骨格）を用いるのに対し、短縮版は<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](../outline.md#ch-main-inequality)<!--/ref-->の$h_{\mathrm{main}} \ge 0$によって<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を同じ独立列上で比較する。
+   原版解説が格子平均傾斜$\mu_{\mathrm{CC}}$の両辺相殺（補題 58.2の骨格）を用いるのに対し、短縮版は<!--ref:main-inequality#lem-57-1|第{n}章 補題 {n}.1-->[第57章 補題 57.1](./ch57-main-inequality-and-completion.md#lem-57-1)<!--/ref-->の$h_{\mathrm{main}} \ge 0$によって<!--chtext:gram-upper-bound-->第54章<!--/chtext-->（定理A＋B）と<!--chtext:arithmetic-lower-bound-->第56章<!--/chtext-->（定理C）を同じ独立列上で比較する。
 
 ---
 
@@ -672,13 +672,13 @@ $\zeta(s)$の非自明零点に対するRH、および$q' = 1$を特別場合に
 ### 保型シーソー恒等式と定数吸収 | <!--ref:seesaw-theta-chains#thm-52-2|第{n}章 定理 {n}.2-->[第52章 定理 52.2](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-2)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-3|定理 {n}.3-->[定理 52.3](./ch52-theta-lifts-and-seesaw-duality.md#thm-52-3)<!--/ref-->
 二本のテータリフト鎖を結ぶシーソー恒等式と定数$c_{\mathrm{ss}}$の吸収。
 
-### 短縮版の主要不等式とGRH・RHの帰着完結 | <!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](../outline.md#ch-main-inequality)<!--/ref-->・<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](../outline.md#ch-main-inequality)<!--/ref-->
+### 短縮版の主要不等式とGRH・RHの帰着完結 | <!--ref:main-inequality#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-main-inequality-and-completion.md#thm-57-1)<!--/ref-->・<!--ref:main-inequality#thm-57-4|定理 {n}.4-->[定理 57.4](./ch57-main-inequality-and-completion.md#thm-57-4)<!--/ref-->
 $m R \le f a(\log b)^5$の導出から、全ディリクレ$L$関数のGRHおよびRHへの到達。
 :::
 
 ### 序文から現在までの論理構造
 
-これで<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->から<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->までの本編が完結した。全体を振り返るとき最も大切なのは、**私たちが自分の手で初等段階から証明した部分**と、**文献の結果を正確な条件のもとで適用した部分**、そして**構造の類推を与えるだけの背景舞台と論理的必須前提**とを明確に見分けることである。部ごとの歩みを順に総括しよう（以下では[`[Ser26]`](../references/bibliography.md#bib-ser26)や[`[Han96]`](../references/bibliography.md#bib-han96)等の典拠の役割分担を整理する）。
+これで<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->から<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->までの本編が完結した。全体を振り返るとき最も大切なのは、**私たちが自分の手で初等段階から証明した部分**と、**文献の結果を正確な条件のもとで適用した部分**、そして**構造の類推を与えるだけの背景舞台と論理的必須前提**とを明確に見分けることである。部ごとの歩みを順に総括しよう（以下では[`[Ser26]`](../references/bibliography.md#bib-ser26)や[`[Han96]`](../references/bibliography.md#bib-han96)等の典拠の役割分担を整理する）。
 
 **第I〜III部（0〜25）**は、解析的整数論の古典的基礎を初等段階から省略なく築いた部分である。算術の基本定理と部分和分、オイラー積、複素線積分と留数定理を経て、$\xi(s) = \xi(1 - s)$の関数等式とアダマール分解からリーマン予想を定式化した（<!--chtext:zeros-->第16章<!--/chtext-->）。その上に広義リーマン積分・フーリエ変換・メリン変換・超関数・明示公式と1859年原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)の読解を重ね、素数定理とともに古典的無零点領域が臨界線$\sigma = \frac{1}{2}$に届かない壁を見極めた。
 

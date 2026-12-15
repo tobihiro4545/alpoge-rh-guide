@@ -2,7 +2,7 @@
 
 1859年11月、**ベルンハルト・リーマン**（Bernhard Riemann）は論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)（pp. 671–680；<!--ref:riemann-1859#sec-24-1|第{n}章 §{n}.1-->[第24章 §24.1](./ch24-reading-riemann-1859.md#sec-24-1)<!--/ref-->参照）の中で、$s = \frac{1}{2} + it$に対応する完備化関数$\xi(t)$（本書の記号では$\Xi(t) = \xi(\frac{1}{2} + it)$）のすべての零点$t$が実数であろうという予想を記した。これを現代の複素変数$s$へ翻訳すると、ゼータ関数$\zeta(s)$の非自明零点がすべて臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶという主張になる。数値計算でどれほど多くの零点が臨界線上にあると確かめても、無限に続く残りすべての零点に対する保証にはならない。
 
-零点を1つずつ追う代わりに、**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明[`[Alp26]`](../references/bibliography.md#bib-alp26)および、それを短縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン**[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15）では、ある有限次元複素内積空間の一次独立列から定まるグラム行列式の評価に問いを移す。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓による経路（<!--ch:long-window-comparison-->[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->で対比する）とは異なり、本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路を辿る。
+零点を1つずつ追う代わりに、**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明[`[Alp26]`](../references/bibliography.md#bib-alp26)および、それを短縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン**[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15）では、ある有限次元複素内積空間の一次独立列から定まるグラム行列式の評価に問いを移す。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓による経路（<!--ch:long-window-comparison-->[第58章](./ch58-long-window-comparison.md)<!--/ch-->で対比する）とは異なり、本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路を辿る。
 
 この経路で比べるのはベクトル1本ずつの長さではない。複素空間におけるグラム行列式は複素外積ノルムの二乗（実$2n$次元体積の二乗ではない；<!--ref:gram-upper-bound#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#sec-54-1)<!--/ref-->）であり、抽出した列$y$の制限テータリフト像$\Theta_1 y$について全$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\det G_\sigma(y) \le \exp(c)$を満たすグラム行列式の対数の上界パラメータ$c$（<!--ref:gram-upper-bound#def-54-2|同章 定義 {n}.2-->[同章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->）と、すべての有限集合$U \subset \mathcal{P}$にわたる同時整化指数の対数和$\sum_{\ell \in U} e_\ell \log\ell$の上界$\delta$（<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->）を用い、$c + 2\delta$を上下から突き合わせる。
 
@@ -870,7 +870,7 @@ $$
 
 ここで定理 57.4 が示す範囲と限界を明確に区切っておこう。第1に、本書の論証は前半で構築した解析・整数論・代数的保型形式とランダウ型片側帰着の上に、[`[Ser26]`](../references/bibliography.md#bib-ser26)の形式証明で与えられた諸定理を結合して帰着を完結させたものであり、入力となった全定理を本書の紙幅だけで証明したわけではない。第2に、結論の対象は$\zeta(s)$とすべてのディリクレ$L$関数$L(s, \chi)$に限られ、一般の代数体のデデキントゼータ関数や保型$L$関数に対するGRH（<!--ch:unconditional-consequences-->[第61章](../outline.md#ch-unconditional-consequences)<!--/ch-->以降で射程を整理する）まで自動的に従うわけではない。第3に、Lean 4形式検証の完了と、学術誌での査読やクレイ数学研究所の公式規定に基づく認定とは別の段階に属する（<!--ch:verification-stages-->[第60章](../outline.md#ch-verification-stages)<!--/ch-->で詳しく扱う）。
 
-次章（<!--ch:long-window-comparison-->[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->）では、ここで完走した[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路と対比して、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)v2が採る$\zeta(s)$単体の長い窓における主要不等式$(M)$を比較する。
+次章（<!--ch:long-window-comparison-->[第58章](./ch58-long-window-comparison.md)<!--/ch-->）では、ここで完走した[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路と対比して、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)v2が採る$\zeta(s)$単体の長い窓における主要不等式$(M)$を比較する。
 
 ---
 
