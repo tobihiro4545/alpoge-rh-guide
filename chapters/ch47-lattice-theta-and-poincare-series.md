@@ -4,7 +4,7 @@
 
 殻ごとに数え上げずに全係数が決まる理由は、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で偏角の原理（<!--ref:argument-products#thm-9-1|第{n}章 定理 {n}.1-->[第9章 定理 9.1](./ch09-argument-principle-and-rouche.md#thm-9-1)<!--/ref-->）から導いた$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$にある。格子と無関係に定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）を構成できれば、定数項$1$だけで$\theta_{E_8} = E_4$が従い、最短ベクトル$240$本の比較で残りの全係数が定まる。
 
-一方、重さ$12$で初めて**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が非零になると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の代数的保型形式と<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->のテータリフト鎖へつながる。
+一方、重さ$12$で初めて**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が非零になると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の代数的保型形式と<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->のテータリフト鎖へつながる。
 
 ---
 
@@ -414,7 +414,7 @@ $$
 
 双曲面積に基づくこの内積は**ハンス・ピーターソン**（Hans Petersson）が1939年の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)で導入し、本節から<!--ref:lattice-theta-poincare#sec-47-4|§{n}.4-->[§47.4](#sec-47-4)<!--/ref-->までの構成は**ゼーヴ・ルドニック**（Zeev Rudnick）の講義録[`[Rud19]`](../references/bibliography.md#bib-rud19) Lemma 2.1, Theorem 2.2 に沿っている（同講義録では内積が第$1$変数に関して線形にとられている点に注意されたい）。
 
-また合同部分群$\Gamma_0(N)$のように$\Gamma$の中で有限指数をもつ部分群でも、基本領域を有限個の剰余類像で貼り合わせた領域上で同じ形の積分を考えられるが、一般には複数の尖点が現れるため各尖点で条件を見る必要があり、すべての尖点で消える形式どうしに限定して内積が定まる。これに対し、<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の総定値ユニタリ群上の代数的保型形式では、連続的な積分領域の代わりに有限個の格子類の集合上で安定化群の位数の逆数を重みとする有限和の内積が現れる。
+また合同部分群$\Gamma_0(N)$のように$\Gamma$の中で有限指数をもつ部分群でも、基本領域を有限個の剰余類像で貼り合わせた領域上で同じ形の積分を考えられるが、一般には複数の尖点が現れるため各尖点で条件を見る必要があり、すべての尖点で消える形式どうしに限定して内積が定まる。これに対し、<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の総定値ユニタリ群上の代数的保型形式では、連続的な積分領域の代わりに有限個の格子類の集合上で安定化群の位数の逆数を重みとする有限和の内積が現れる。
 
 ---
 
@@ -782,5 +782,5 @@ $$
 
 実際、重さ$12$では尖点形式の成分が格子の表現個数そのものを左右する。たとえば$E_8$を$3$つ直交直和した階数$24$の偶自己双対格子$L_{24} := E_8 \oplus E_8 \oplus E_8$のテータ級数は$\theta_{L_{24}}(\tau) = \theta_{E_8}(\tau)^3 = E_4(\tau)^3 \in M_{12}$であり、長さの二乗が$2$の最短ベクトルは各成分の$240$本を合わせて$720$本ある。一方、$E_4(\tau)^3$のアイゼンシュタイン成分$E_{12}$の第$1$係数は<!--ex:lattice-theta-poincare#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で求める通り$\frac{65520}{691}$となり整数にすらならない。その非整数のずれを尖点形式成分$\frac{432000}{691}\Delta(\tau)$が埋めることで、$n \ge 1$のすべての殻のベクトル個数$\frac{65520}{691}\sigma_{11}(n) + \frac{432000}{691}a_\Delta(n)$が整数として実現される。
 
-内積によって保型形式から算術的データを抽出する視点は、<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の質量重み付き内積や<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式へと引き継がれる。
+内積によって保型形式から算術的データを抽出する視点は、<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の質量重み付き内積や<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式へと引き継がれる。
 :::

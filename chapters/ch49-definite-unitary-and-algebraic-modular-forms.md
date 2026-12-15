@@ -1,10 +1,10 @@
 # 第<!--chnum:algebraic-automorphic-forms-->49<!--/chnum-->章 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積
 
-<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->ではガウス整数環$\mathbb{Z}[i]$上に、すべての素数$p$で局所同型でありながら大域的には同型でない$2$つのエルミート格子$L_1, L_2$（グラム行列$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）を構成し、同じ属の類数が有限個に収まることを示した。
+<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->ではガウス整数環$\mathbb{Z}[i]$上に、すべての素数$p$で局所同型でありながら大域的には同型でない$2$つのエルミート格子$L_1, L_2$（グラム行列$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）を構成し、同じ属の類数が有限個に収まることを示した。
 
-このたった$2$個の格子類に複素数の組$(2, -1)$を割り当て、それぞれの自己同型群の位数$16$と$8$で割って<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->の格子テータ級数を組み合わせた関数$\frac{1}{8}(\theta_{L_1}(\tau) - \theta_{L_2}(\tau))$を作ると、定数項が消えて$\frac{1}{2}e(\tau) + \cdots$となり、さらに上半平面$\mathbb{H}$上で重さ$2$の反転則$\tau \mapsto -\frac{1}{20\tau}$を満たす。
+このたった$2$個の格子類に複素数の組$(2, -1)$を割り当て、それぞれの自己同型群の位数$16$と$8$で割って<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数を組み合わせた関数$\frac{1}{8}(\theta_{L_1}(\tau) - \theta_{L_2}(\tau))$を作ると、定数項が消えて$\frac{1}{2}e(\tau) + \cdots$となり、さらに上半平面$\mathbb{H}$上で重さ$2$の反転則$\tau \mapsto -\frac{1}{20\tau}$を満たす。
 
-なぜ$2$点集合の上の数列を重み付きで足しただけの対象が、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->〜<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->のモジュラー形式のような対称性をもつのか。そして、すべての実素点で正定値なユニタリ群の上では、連続的な上半平面$\mathbb{H}$の代わりに何が保型形式の舞台になり、どのような重み付き内積が入るのか。本章は第VII部の総括として総定値ユニタリ群上の**代数的保型形式**の空間と質量重み付き内積を構築し、古典的モジュラー形式との違いとつながりを具体例で確かめる。
+なぜ$2$点集合の上の数列を重み付きで足しただけの対象が、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->〜<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->のモジュラー形式のような対称性をもつのか。そして、すべての実素点で正定値なユニタリ群の上では、連続的な上半平面$\mathbb{H}$の代わりに何が保型形式の舞台になり、どのような重み付き内積が入るのか。本章は第VII部の総括として総定値ユニタリ群上の**代数的保型形式**の空間と質量重み付き内積を構築し、古典的モジュラー形式との違いとつながりを具体例で確かめる。
 
 ---
 
@@ -15,23 +15,23 @@
 ### CM体と内在的複素共役 | <!--ref:cm-fields-inert-primes#def-43-3|第{n}章 §{n}.3 定義 {n}.3-->[第43章 §43.3 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
 総実体$F = E^+$上の総虚$2$次拡大としてのCM体$E$と、すべての複素埋め込みで複素共役に一致する内在的複素共役$\tau_E$。
 
-### 総正定値エルミート空間とユニタリ群・$\mathcal{O}_E$-格子 | <!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->・<!--ref:hermitian-lattices#def-48-2|定義 {n}.2-->[定義 48.2](../outline.md#ch-hermitian-lattices)<!--/ref-->
+### 総正定値エルミート空間とユニタリ群・$\mathcal{O}_E$-格子 | <!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->・<!--ref:hermitian-lattices#def-48-2|定義 {n}.2-->[定義 48.2](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-2)<!--/ref-->
 第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形の総正定値エルミート形式$h$、ユニタリ群$\mathrm{U}(V)$、および$\mathcal{O}_E$-格子の等長同型と自己同型群$\operatorname{Aut}(L)$。
 
-### $p$進整数環$\mathbb{Z}_p$と局所同型・格子の属・合同レベル構造 | <!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](../outline.md#ch-hermitian-lattices)<!--/ref-->・<!--ref:hermitian-lattices#def-48-4|定義 {n}.4-->[定義 48.4](../outline.md#ch-hermitian-lattices)<!--/ref-->
+### $p$進整数環$\mathbb{Z}_p$と局所同型・格子の属・合同レベル構造 | <!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-3)<!--/ref-->・<!--ref:hermitian-lattices#def-48-4|定義 {n}.4-->[定義 48.4](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-4)<!--/ref-->
 $p$進整数環$\mathbb{Z}_p$と$\mathrm{GL}_r(\mathbb{Z}_p)$、全素数での局所同型で定まる格子の属、および法$N$の合同レベル構造。
 
-### 自己同型群の有限性と固定属・固定レベルの類数有限性 | <!--ref:hermitian-lattices#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](../outline.md#ch-hermitian-lattices)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-3|定理 {n}.3-->[定理 48.3](../outline.md#ch-hermitian-lattices)<!--/ref-->
+### 自己同型群の有限性と固定属・固定レベルの類数有限性 | <!--ref:hermitian-lattices#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-2)<!--/ref-->・<!--ref:hermitian-lattices#thm-48-3|定理 {n}.3-->[定理 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-3)<!--/ref-->
 局所同型の合同特徴づけと属の不変量、各$\mathcal{O}_E$-格子の自己同型群$\operatorname{Aut}(L)$の有限性、および固定属・固定合同レベルの類数有限性。
 :::
 
 ### 実素点のコンパクト性と固定した空間のユニタリ群
 
-<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->および<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->のCM体$E$とその最大総実部分体$F := E^+$（$[F : \mathbb{Q}] = d \ge 1,\ [E : F] = 2$）、内在的複素共役$\tau_E$を固定する。この上で、<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->に従い、有限次元$E$-ベクトル空間$V$（$\dim_E V = r \ge 1$）と総正定値エルミート形式$h\colon V \times V \to E$（第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形）を$1$つ固定しよう。
+<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->および<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->のCM体$E$とその最大総実部分体$F := E^+$（$[F : \mathbb{Q}] = d \ge 1,\ [E : F] = 2$）、内在的複素共役$\tau_E$を固定する。この上で、<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->に従い、有限次元$E$-ベクトル空間$V$（$\dim_E V = r \ge 1$）と総正定値エルミート形式$h\colon V \times V \to E$（第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形）を$1$つ固定しよう。
 
 同じ属に属する$\mathcal{O}_E$-格子$L \subset V$は、すべてこの単一のエルミート空間$(V, h)$の部分格子として実現できる。すると各格子の自己同型群$\operatorname{Aut}(L) = \{\gamma \in \mathrm{U}(V)(F) : \gamma(L) = L\}$がすべて同じ大域ユニタリ群$G(F) := \mathrm{U}(V)(F)$の部分群になり、異なる格子類の間に同一の重み表現を載せられる。
 
-では、この群$G$の「実素点」はどのような形をしているだろうか。不定値対称行列$J_{1, 1} = \operatorname{diag}(1, -1)$を保つ実ローレンツ群では、双曲回転行列$\begin{pmatrix} \cosh t & \sinh t \\ \sinh t & \cosh t \end{pmatrix}$（$t \in \mathbb{R}$）の成分が$t \to \infty$で限りなく大きくなるように、群自体が非有界（非コンパクト）である。同様に、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で扱った$\mathrm{SL}_2(\mathbb{R})$も非コンパクトであるため、極大コンパクト部分群$\mathrm{SO}(2)$で割った商$\mathrm{SL}_2(\mathbb{R})/\mathrm{SO}(2) \cong \mathbb{H}$として$2$次元の上半平面が現れた。
+では、この群$G$の「実素点」はどのような形をしているだろうか。不定値対称行列$J_{1, 1} = \operatorname{diag}(1, -1)$を保つ実ローレンツ群では、双曲回転行列$\begin{pmatrix} \cosh t & \sinh t \\ \sinh t & \cosh t \end{pmatrix}$（$t \in \mathbb{R}$）の成分が$t \to \infty$で限りなく大きくなるように、群自体が非有界（非コンパクト）である。同様に、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で扱った$\mathrm{SL}_2(\mathbb{R})$も非コンパクトであるため、極大コンパクト部分群$\mathrm{SO}(2)$で割った商$\mathrm{SL}_2(\mathbb{R})/\mathrm{SO}(2) \cong \mathbb{H}$として$2$次元の上半平面が現れた。
 
 これに対し、総正定値エルミート空間$(V, h)$のユニタリ群では、すべての実埋め込み$\sigma\colon F \hookrightarrow \mathbb{R}$に対して形式$h$が正定値となるため、実素点上のユニタリ群はすべての実埋め込みで有界閉集合になる<!--mn:mn-49-1-->。
 
@@ -41,23 +41,23 @@ $p$進整数環$\mathbb{Z}_p$と$\mathrm{GL}_r(\mathbb{Z}_p)$、全素数での�
 
 ### 合同レベル模型の整理と有限アデール群を導入する理由
 
-実素点に連続的な自由度が残らないならば、保型形式の変数はどこへ移るのか。その手掛かりは、すでに<!--ref:hermitian-lattices#def-48-4|第{n}章 定義 {n}.4-->[第48章 定義 48.4](../outline.md#ch-hermitian-lattices)<!--/ref-->と<!--ref:hermitian-lattices#thm-48-3|定理 {n}.3-->[定理 48.3](../outline.md#ch-hermitian-lattices)<!--/ref-->に現れていた。基準となる$\mathcal{O}_E$-格子$L_0 \subset V$の属$\operatorname{Gen}(L_0)$に属する格子$L \subset V$と、法$N \in \mathbb{N}$の合同レベル構造$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$の組$(L, \eta)$に対して、$G(F)$は左から
+実素点に連続的な自由度が残らないならば、保型形式の変数はどこへ移るのか。その手掛かりは、すでに<!--ref:hermitian-lattices#def-48-4|第{n}章 定義 {n}.4-->[第48章 定義 48.4](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-4)<!--/ref-->と<!--ref:hermitian-lattices#thm-48-3|定理 {n}.3-->[定理 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-3)<!--/ref-->に現れていた。基準となる$\mathcal{O}_E$-格子$L_0 \subset V$の属$\operatorname{Gen}(L_0)$に属する格子$L \subset V$と、法$N \in \mathbb{N}$の合同レベル構造$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$の組$(L, \eta)$に対して、$G(F)$は左から
 
 $$
 \gamma \cdot (L, \eta) := \bigl(\gamma(L),\ \eta \circ \gamma^{-1}\bigr)
 $$
 
-と作用する。組$(L, \eta)$の$G(F)$-安定化群は$\Gamma_{(L, \eta)} = \{\gamma \in \operatorname{Aut}(L) : \gamma \equiv \operatorname{id}_L \pmod{NL}\} \subseteq \operatorname{Aut}(L)$であり、<!--ref:hermitian-lattices#thm-48-3|第{n}章 定理 {n}.3-->[第48章 定理 48.3](../outline.md#ch-hermitian-lattices)<!--/ref-->は各安定化群が有限群かつ同型類全体の集合も有限であることを保証していた。
+と作用する。組$(L, \eta)$の$G(F)$-安定化群は$\Gamma_{(L, \eta)} = \{\gamma \in \operatorname{Aut}(L) : \gamma \equiv \operatorname{id}_L \pmod{NL}\} \subseteq \operatorname{Aut}(L)$であり、<!--ref:hermitian-lattices#thm-48-3|第{n}章 定理 {n}.3-->[第48章 定理 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-3)<!--/ref-->は各安定化群が有限群かつ同型類全体の集合も有限であることを保証していた。
 
-ただしここで$1$つ慎重に見分けるべき点がある。<!--ref:hermitian-lattices#def-48-4|第{n}章 定義 {n}.4-->[第48章 定義 48.4](../outline.md#ch-hermitian-lattices)<!--/ref-->で定めた合同レベル構造の集合$\Sigma_N(L)$は、有理トレース・$\mathcal{O}_E$-作用・エルミート座標を法$N$で保つすべての同型$\eta$を集めているため、分岐素数や小さな法$N$では個々の$\eta$が$p$進完備化上の局所等長写像へ持ち上がるとは限らない<!--mn:mn-49-2-->。そのため、すべての$\eta$を許した組$(L, \eta)$の同型類集合が、そのまま単一の群の二重剰余類集合と一致するわけではない。
+ただしここで$1$つ慎重に見分けるべき点がある。<!--ref:hermitian-lattices#def-48-4|第{n}章 定義 {n}.4-->[第48章 定義 48.4](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-4)<!--/ref-->で定めた合同レベル構造の集合$\Sigma_N(L)$は、有理トレース・$\mathcal{O}_E$-作用・エルミート座標を法$N$で保つすべての同型$\eta$を集めているため、分岐素数や小さな法$N$では個々の$\eta$が$p$進完備化上の局所等長写像へ持ち上がるとは限らない<!--mn:mn-49-2-->。そのため、すべての$\eta$を許した組$(L, \eta)$の同型類集合が、そのまま単一の群の二重剰余類集合と一致するわけではない。
 
 ::: margin mn-49-2 | 合同レベル構造と二重剰余類の差異 | 局所等長写像へ持ち上がるとは限らない
-<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->では類数有限性を初等的に示すため、法$N$の座標条件を満たす同型$\eta$をすべて含めました。一方、有限アデール群の二重剰余類$G(F)\backslash G(\mathbb{A}_{F, f})/K$は、初めから各素数で実際の局所ユニタリ変換から来るレベル構造だけを$1$つの群の中で追跡します。
+<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では類数有限性を初等的に示すため、法$N$の座標条件を満たす同型$\eta$をすべて含めました。一方、有限アデール群の二重剰余類$G(F)\backslash G(\mathbb{A}_{F, f})/K$は、初めから各素数で実際の局所ユニタリ変換から来るレベル構造だけを$1$つの群の中で追跡します。
 :::
 
 さらに第VIII部では、異なる素数や異なるレベルの空間の間をテータリフトやヘッケ作用素で行き来し、一方のレベルを他方の部分群へ細かくして内積を比べる必要がある。そのたびに法$N$ごとの離散的な商環を作り直す代わりに、すべての素数$p$における局所等長変換を$1$つの群に束ねた**有限アデール群**$G(\mathbb{A}_{F, f})$と、そのコンパクト開部分群$K$による二重剰余類モデルを用いると、レベル比較や有限和の計量が統一的に記述できる。
 
-ここで、アデール空間と位相群の一般論との対応は<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.4 に委ねつつ、本節と次節で使う有限アデール群を自足的に定めておく。<!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](../outline.md#ch-hermitian-lattices)<!--/ref-->で導入した$p$進整数環$\mathbb{Z}_p$と$p$進体$\mathbb{Q}_p = \mathbb{Z}_p[p^{-1}]$を用いて、整完備化環$\widehat{\mathbb{Z}} := \prod_{p \in \mathcal{P}} \mathbb{Z}_p$および有理数体の有限アデール環を
+ここで、アデール空間と位相群の一般論との対応は<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.4 に委ねつつ、本節と次節で使う有限アデール群を自足的に定めておく。<!--ref:hermitian-lattices#def-48-3|第{n}章 定義 {n}.3-->[第48章 定義 48.3](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-3)<!--/ref-->で導入した$p$進整数環$\mathbb{Z}_p$と$p$進体$\mathbb{Q}_p = \mathbb{Z}_p[p^{-1}]$を用いて、整完備化環$\widehat{\mathbb{Z}} := \prod_{p \in \mathcal{P}} \mathbb{Z}_p$および有理数体の有限アデール環を
 
 $$
 \mathbb{A}_{\mathbb{Q}, f}
@@ -94,7 +94,7 @@ $$
 >
 >    を$gK$の**安定化群**（stabilizer）という。$X_K$の代表元$g_1, \dots, g_h$を固定したときは$\Gamma_i := \Gamma_{g_i, K}$と略記する。
 
-次の定理 49.1 のうち、(1) 実素点群のコンパクト性と (2) 安定化群の表示・代表変更に対する共役性は線形代数と群の基本計算から本書で直接証明する。一方、(3) 任意のコンパクト開部分群$K \subset G(\mathbb{A}_{F, f})$に対する二重剰余類集合$X_K$の有限性と安定化群$\Gamma_{g, K}$の有限性は、ボレルによる算術的部分群の有限性定理を基礎として**ベネディクト・グロス**（Benedict H. Gross, [`[Gro99]`](../references/bibliography.md#bib-gro99) §1, Proposition 1.4）および**マシュー・グリーンバーグ**と**ジョン・ヴォイト**（Matthew Greenberg and John Voight, [`[GV]`](../references/bibliography.md#bib-gv) Proposition 2.3）で定式化されている総定値代数群の基本事実である（一般の$K$に対するアデール上の有限性全体は<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->の格子簡約のみからは直ちに従わないため、以下では(3)にこれら文献の結果を用いる）。
+次の定理 49.1 のうち、(1) 実素点群のコンパクト性と (2) 安定化群の表示・代表変更に対する共役性は線形代数と群の基本計算から本書で直接証明する。一方、(3) 任意のコンパクト開部分群$K \subset G(\mathbb{A}_{F, f})$に対する二重剰余類集合$X_K$の有限性と安定化群$\Gamma_{g, K}$の有限性は、ボレルによる算術的部分群の有限性定理を基礎として**ベネディクト・グロス**（Benedict H. Gross, [`[Gro99]`](../references/bibliography.md#bib-gro99) §1, Proposition 1.4）および**マシュー・グリーンバーグ**と**ジョン・ヴォイト**（Matthew Greenberg and John Voight, [`[GV]`](../references/bibliography.md#bib-gv) Proposition 2.3）で定式化されている総定値代数群の基本事実である（一般の$K$に対するアデール上の有限性全体は<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->の格子簡約のみからは直ちに従わないため、以下では(3)にこれら文献の結果を用いる）。
 
 <a id="thm-49-1"></a>
 > **定理 49.1（実素点のコンパクト性・安定化群の共役性と二重剰余類の有限性）**
@@ -139,7 +139,7 @@ $$
 
 ### ガウス整数上の二つの類
 
-定理 49.1 が実際にどう働くかを、<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->と共通の具体例（<!--ex:hermitian-lattices#exr-48-4|第{n}章 問題 {n}.4-->[第48章 問題 48.4](../outline.md#ch-hermitian-lattices)<!--/ex-->）で手計算しよう。$E = \mathbb{Q}(i)$（$F = \mathbb{Q},\ \mathcal{O}_E = \mathbb{Z}[i]$）、$V = E^2$とおき、標準基底$(e_1, e_2)$に対して$H_1 := \operatorname{diag}(1, 5)$、$h(x, y) := x^* H_1 y = \overline{x}_1 y_1 + 5\overline{x}_2 y_2$と定める。基準格子を$L_1 := \mathbb{Z}[i]^2$とし、次の行列
+定理 49.1 が実際にどう働くかを、<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->と共通の具体例（<!--ex:hermitian-lattices#exr-48-4|第{n}章 問題 {n}.4-->[第48章 問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->）で手計算しよう。$E = \mathbb{Q}(i)$（$F = \mathbb{Q},\ \mathcal{O}_E = \mathbb{Z}[i]$）、$V = E^2$とおき、標準基底$(e_1, e_2)$に対して$H_1 := \operatorname{diag}(1, 5)$、$h(x, y) := x^* H_1 y = \overline{x}_1 y_1 + 5\overline{x}_2 y_2$と定める。基準格子を$L_1 := \mathbb{Z}[i]^2$とし、次の行列
 
 $$
 C := \frac{1}{3}\begin{pmatrix} 3 + 2i & -1 + i \\ 1 & 2 - i \end{pmatrix}, \qquad
@@ -177,7 +177,7 @@ $$
 
 となるため、$x_2 \ne 0$なら$\lvert x_2\rvert^2 \ge 1$より$x^* H_2 x \ge \frac{5}{2}$、$x_2 = 0$なら$\lvert x_1\rvert^2 \ge 1$より$x^* H_2 x \ge 2$となり、$L_2$の非零ベクトルは$h(v, v) = 1$を決してとらない。
 
-さらに$\operatorname{Gen}(L_1)$の類が$L_1$と$L_2$のちょうど$2$個だけであることも簡潔に確かめられる。<!--ref:dedekind-hecke#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-1)<!--/ref--> (1)より$\mathbb{Z}[i]$は単項イデアル整域であるから、$\operatorname{Gen}(L_1)$の任意の格子$L$は$2$本の$\mathbb{Z}[i]$-基底をもつ自由加群であり、局所同型不変量（<!--ref:hermitian-lattices#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](../outline.md#ch-hermitian-lattices)<!--/ref-->）からそのグラム行列$H = \begin{pmatrix} a & z \\ \overline{z} & c \end{pmatrix}$は$\det H = ac - \lvert z\rvert^2 = 5$を満たす。$L \setminus \{0\}$で最小値$a := h(v_1, v_1) \in \mathbb{N}$をとる原始ベクトル$v_1$を第$1$基底にとり、第$2$基底$v_2$を$v_2 - m v_1$（$m \in \mathbb{Z}[i]$）で取り替えて$z = h(v_1, v_2)$の実部と虚部の絶対値をともに$\frac{a}{2}$以下に丸めると、$c = h(v_2, v_2) \ge a$かつ$\lvert z\rvert^2 \le \frac{a^2}{4} + \frac{a^2}{4} = \frac{a^2}{2}$より
+さらに$\operatorname{Gen}(L_1)$の類が$L_1$と$L_2$のちょうど$2$個だけであることも簡潔に確かめられる。<!--ref:dedekind-hecke#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-1)<!--/ref--> (1)より$\mathbb{Z}[i]$は単項イデアル整域であるから、$\operatorname{Gen}(L_1)$の任意の格子$L$は$2$本の$\mathbb{Z}[i]$-基底をもつ自由加群であり、局所同型不変量（<!--ref:hermitian-lattices#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-2)<!--/ref-->）からそのグラム行列$H = \begin{pmatrix} a & z \\ \overline{z} & c \end{pmatrix}$は$\det H = ac - \lvert z\rvert^2 = 5$を満たす。$L \setminus \{0\}$で最小値$a := h(v_1, v_1) \in \mathbb{N}$をとる原始ベクトル$v_1$を第$1$基底にとり、第$2$基底$v_2$を$v_2 - m v_1$（$m \in \mathbb{Z}[i]$）で取り替えて$z = h(v_1, v_2)$の実部と虚部の絶対値をともに$\frac{a}{2}$以下に丸めると、$c = h(v_2, v_2) \ge a$かつ$\lvert z\rvert^2 \le \frac{a^2}{4} + \frac{a^2}{4} = \frac{a^2}{2}$より
 
 $$
 5 = ac - \lvert z\rvert^2 \ge a^2 - \frac{a^2}{2} = \frac{a^2}{2}
@@ -185,7 +185,7 @@ $$
 
 が成り立ち、$a^2 \le 10$すなわち$a \in \{1, 2, 3\}$に絞られる。$a = 3$では$\lvert\operatorname{Re} z\rvert, \lvert\operatorname{Im} z\rvert \le \frac{3}{2}$の整数より$\lvert z\rvert^2 \le 1^2 + 1^2 = 2$となって$5 = 3c - \lvert z\rvert^2 \ge 9 - 2 = 7$と矛盾する。$a = 1$なら$z = 0, c = 5$で$H_1$に、$a = 2$なら$2c - \lvert z\rvert^2 = 5$から$\lvert z\rvert^2$が奇数かつ$\le 2$ゆえ$\lvert z\rvert^2 = 1$（$z \in \boldsymbol{\mu}_4$で単元倍により$z = 1$に正規化でき、$c = 3$）で$H_2$に帰着する。
 
-自己同型群の位数については、<!--ex:hermitian-lattices#exr-48-4|第{n}章 問題 {n}.4-->[第48章 問題 48.4](../outline.md#ch-hermitian-lattices)<!--/ex-->で見た通り、$H_1$では第$1$・第$2$列に独立に単元$\boldsymbol{\mu}_4 = \{\pm 1, \pm i\}$が掛かり$\#\Gamma_1 = \#\operatorname{Aut}(L_1) = 4 \cdot 4 = 16$、$H_2$では長さ$2$の最小ベクトル$4$本（$\pm e_1, \pm i e_1$）と第$2$列$(x, y)^t$の条件$2x + y = 1,\ \lvert y\rvert = 1$（$y = \pm 1$の$2$通り）から$\#\Gamma_2 = \#\operatorname{Aut}(L_2) = 4 \cdot 2 = 8$（$H_2$表示では$i I_2$と$\begin{pmatrix} 1 & 1 \\ 0 & -1 \end{pmatrix}$が生成）となり、全類の質量は$\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$である。なお$\det(g_3) \in \mathbb{Z}_3[i]^\times$かつ$\mathbb{Z}[i]$の単項性から$X_{K_0}$自体もちょうどこの$2$類$\{x_1, x_2\}$に対応する。
+自己同型群の位数については、<!--ex:hermitian-lattices#exr-48-4|第{n}章 問題 {n}.4-->[第48章 問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->で見た通り、$H_1$では第$1$・第$2$列に独立に単元$\boldsymbol{\mu}_4 = \{\pm 1, \pm i\}$が掛かり$\#\Gamma_1 = \#\operatorname{Aut}(L_1) = 4 \cdot 4 = 16$、$H_2$では長さ$2$の最小ベクトル$4$本（$\pm e_1, \pm i e_1$）と第$2$列$(x, y)^t$の条件$2x + y = 1,\ \lvert y\rvert = 1$（$y = \pm 1$の$2$通り）から$\#\Gamma_2 = \#\operatorname{Aut}(L_2) = 4 \cdot 2 = 8$（$H_2$表示では$i I_2$と$\begin{pmatrix} 1 & 1 \\ 0 & -1 \end{pmatrix}$が生成）となり、全類の質量は$\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$である。なお$\det(g_3) \in \mathbb{Z}_3[i]^\times$かつ$\mathbb{Z}[i]$の単項性から$X_{K_0}$自体もちょうどこの$2$類$\{x_1, x_2\}$に対応する。
 
 ---
 
@@ -193,10 +193,10 @@ $$
 ## §49.2 対称性と重み付き内積
 
 ::: prereq
-### 第2変数線形のエルミート内積規約 | <!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](../outline.md#ch-lattice-theta-poincare)<!--/ref-->
+### 第2変数線形のエルミート内積規約 | <!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->
 第$1$変数反線形・第$2$変数線形の複素内積の正定値性と不変性の規約。
 
-### レベル構造への作用・軌道と重みの恒等式 | <!--ex:hermitian-lattices#exr-48-3|第{n}章 問題 {n}.3-->[第48章 問題 48.3](../outline.md#ch-hermitian-lattices)<!--/ex-->・<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../outline.md#ch-hermitian-lattices)<!--/ex-->
+### レベル構造への作用・軌道と重みの恒等式 | <!--ex:hermitian-lattices#exr-48-3|第{n}章 問題 {n}.3-->[第48章 問題 48.3](../exercises/ex48.md#exr-48-3)<!--/ex-->・<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->
 有限集合への自己同型群の作用における軌道・安定化群と重み和の恒等式、および$\mathbb{Z}[i]$上の$2$類と質量$\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$。
 
 ### 総定値ユニタリ群の二重剰余類と安定化群 | <!--ref:algebraic-automorphic-forms#def-49-1|§{n}.1 定義 {n}.1-->[§49.1 定義 49.1](#def-49-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-1|定理 {n}.1-->[定理 49.1](#thm-49-1)<!--/ref-->
@@ -205,7 +205,7 @@ $$
 
 ### 重み表現と代数的保型形式の定義
 
-<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の古典的モジュラー形式は、上半平面$\mathbb{H}$上の正則関数であって、$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$に対して因子$(c\tau + d)^k$で変換する対象であった。実素点の対称領域が$1$点に潰れた総定値ユニタリ群$G = \mathrm{U}(V)$では、この変換因子に相当する役割を、大域群$G(F)$の有限次元複素線形表現$(\rho, W)$（$\dim_{\mathbb{C}} W < \infty$、群準同型$\rho\colon G(F) \to \mathrm{GL}_{\mathbb{C}}(W)$）が担う（エルミート空間$V$との混同を避けるため、表現空間は$W$と記す）。一般の理論（[`[Gro99]`](../references/bibliography.md#bib-gro99) および[`[GV]`](../references/bibliography.md#bib-gv) Definition 2.2）では代数群$G$の有理表現を$G(F)$へ制限して重み表現を作る。
+<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->の古典的モジュラー形式は、上半平面$\mathbb{H}$上の正則関数であって、$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$に対して因子$(c\tau + d)^k$で変換する対象であった。実素点の対称領域が$1$点に潰れた総定値ユニタリ群$G = \mathrm{U}(V)$では、この変換因子に相当する役割を、大域群$G(F)$の有限次元複素線形表現$(\rho, W)$（$\dim_{\mathbb{C}} W < \infty$、群準同型$\rho\colon G(F) \to \mathrm{GL}_{\mathbb{C}}(W)$）が担う（エルミート空間$V$との混同を避けるため、表現空間は$W$と記す）。一般の理論（[`[Gro99]`](../references/bibliography.md#bib-gro99) および[`[GV]`](../references/bibliography.md#bib-gv) Definition 2.2）では代数群$G$の有理表現を$G(F)$へ制限して重み表現を作る。
 
 <a id="def-49-2"></a>
 > **定義 49.2（総定値ユニタリ群上の代数的保型形式と滑らかな形式）**
@@ -297,7 +297,7 @@ $$
 
 ### 質量重み付き内積とレベル精密化の整合性
 
-次に、この有限次元空間$M(K, W)$上に自然な内積を定義しよう。<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](../outline.md#ch-lattice-theta-poincare)<!--/ref-->で尖点形式（カスプ形式、cusp form）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$上に導入したピーターソン内積に合わせ、本書ではすべてのエルミート内積を**第$1$変数反線形・第$2$変数線形**に統一する。表現空間$W$には$G(F)$-不変な正定値エルミート内積$\langle \cdot, \cdot \rangle_W$、すなわちすべての$\gamma \in G(F)$と$w_1, w_2 \in W$に対して
+次に、この有限次元空間$M(K, W)$上に自然な内積を定義しよう。<!--ref:lattice-theta-poincare#def-47-2|第{n}章 定義 {n}.2-->[第47章 定義 47.2](./ch47-lattice-theta-and-poincare-series.md#def-47-2)<!--/ref-->で尖点形式（カスプ形式、cusp form）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$上に導入したピーターソン内積に合わせ、本書ではすべてのエルミート内積を**第$1$変数反線形・第$2$変数線形**に統一する。表現空間$W$には$G(F)$-不変な正定値エルミート内積$\langle \cdot, \cdot \rangle_W$、すなわちすべての$\gamma \in G(F)$と$w_1, w_2 \in W$に対して
 
 $$
 \bigl\langle \rho(\gamma)w_1,\ \rho(\gamma)w_2 \bigr\rangle_W = \langle w_1, w_2 \rangle_W
@@ -398,10 +398,10 @@ $$
 ### ガウス整数環のユークリッド除法と単項イデアル性 | <!--ref:dedekind-hecke#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dedekind-zeta-and-hecke-l-functions.md#lem-44-1)<!--/ref-->
 $\mathbb{Z}[i]$におけるノルム$\frac{1}{2}$以下の余りをもつ除法、単元群$\mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$、および非零イデアルの単項性。
 
-### 双対格子・格子テータ級数とテータ反転公式 | <!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-3|定理 {n}.3-->[定理 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 双対格子・格子テータ級数とテータ反転公式 | <!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-3|定理 {n}.3-->[定理 45.3](./ch45-lattice-poisson-and-theta-series.md#thm-45-3)<!--/ref-->
 実正定値対称形式$B$に関する$\mathbb{Z}$-双対格子$L^\vee$と、格子テータ級数$\theta_L(\tau)$の反転公式。
 
-### モジュラー形式の零点公式とピーターソン内積・係数抽出 | <!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](../outline.md#ch-modular-forms-theta)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](../outline.md#ch-lattice-theta-poincare)<!--/ref-->
+### モジュラー形式の零点公式とピーターソン内積・係数抽出 | <!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](./ch46-lattice-theta-and-modular-forms.md#thm-46-3)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](./ch47-lattice-theta-and-poincare-series.md#thm-47-4)<!--/ref-->
 $\mathrm{SL}_2(\mathbb{Z})$上の重さ$k$のモジュラー形式に対する零点の位数公式、およびピーターソン内積とポアンカレ級数によるフーリエ係数抽出。
 
 ### 代数的保型形式の直和分解と質量重み付き内積 | <!--ref:algebraic-automorphic-forms#thm-49-2|§{n}.2 定理 {n}.2-->[§49.2 定理 49.2](#thm-49-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-3|定理 {n}.3-->[定理 49.3](#thm-49-3)<!--/ref-->
@@ -410,9 +410,9 @@ $M(K, W) \cong \bigoplus_{i=1}^h W^{\Gamma_i}$の同型（自明な$1$次元重�
 
 ### 古典的モジュラー形式との構造比較
 
-第VII部で出会った「二つの保型形式」——<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->〜<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->の上半平面上のモジュラー形式と、<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->〜<!--ref:algebraic-automorphic-forms#sec-49-2|§{n}.2-->[§49.2](#sec-49-2)<!--/ref-->の総定値ユニタリ群上の代数的保型形式——の対比を次の表に整理しよう。
+第VII部で出会った「二つの保型形式」——<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->〜<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->の上半平面上のモジュラー形式と、<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->〜<!--ref:algebraic-automorphic-forms#sec-49-2|§{n}.2-->[§49.2](#sec-49-2)<!--/ref-->の総定値ユニタリ群上の代数的保型形式——の対比を次の表に整理しよう。
 
-| 比較項目 | 古典的モジュラー形式（<!--ch:modular-forms-theta..lattice-theta-poincare-->[第46章](../outline.md#ch-modular-forms-theta)〜[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->） | 総定値代数的保型形式（本章） |
+| 比較項目 | 古典的モジュラー形式（<!--ch:modular-forms-theta..lattice-theta-poincare-->[第46章](./ch46-lattice-theta-and-modular-forms.md)〜[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->） | 総定値代数的保型形式（本章） |
 | :--- | :--- | :--- |
 | 舞台と実素点の群 | $\mathrm{SL}_2(\mathbb{R})$が作用する上半平面$\mathbb{H}$上の正則関数 | 実素点でコンパクトな群と、各類の代表での固定ベクトル |
 | 有限次元性の根拠 | $\mathbb{H}$上の正則性・尖点有界性と零点公式 | 固定レベル$K$での$\#X_K < \infty$（定理 49.1 (3)と定理 49.2 (1)） |
@@ -423,15 +423,15 @@ $M(K, W) \cong \bigoplus_{i=1}^h W^{\Gamma_i}$の同型（自明な$1$次元重�
 
 ### 同じ属の2類から上半平面の変換則をもつ関数へ
 
-ここからは、章冒頭に掲げた「なぜ$(2, -1)$を載せた格子テータ級数の差$\frac{1}{8}(\theta_{L_1}(\tau) - \theta_{L_2}(\tau))$が上半平面$\mathbb{H}$上の変換則を満たすのか」を、<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->のテータ反転公式から定数と符号を$1$つずつ確かめて証明しよう。
+ここからは、章冒頭に掲げた「なぜ$(2, -1)$を載せた格子テータ級数の差$\frac{1}{8}(\theta_{L_1}(\tau) - \theta_{L_2}(\tau))$が上半平面$\mathbb{H}$上の変換則を満たすのか」を、<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->のテータ反転公式から定数と符号を$1$つずつ確かめて証明しよう。
 
-<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->で定めた$E = \mathbb{Q}(i)$上の$2$つのエルミート格子$L_1 = \mathbb{Z}[i]^2$（グラム行列$H_1 = \operatorname{diag}(1, 5)$、$\#\Gamma_1 = 16$）および$L_2 = C L_1$（基底$(Ce_1, Ce_2)$に関するグラム行列$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$、$\#\Gamma_2 = 8$）を考える。<!--ref:hermitian-lattices#thm-48-1|第{n}章 定理 {n}.1-->[第48章 定理 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->のトレース形式$B(x, y) := \operatorname{Tr}_{E/\mathbb{Q}}(h(x, y)) = 2\operatorname{Re}(h(x, y))$を$V = \mathbb{Q}(i)^2$の$\mathbb{Q}$-空間上で考えると、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の意味での階数$4$の実正定値対称双線形形式であり、<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の二次形式$Q(x) := \frac{1}{2}B(x, x)$は
+<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->で定めた$E = \mathbb{Q}(i)$上の$2$つのエルミート格子$L_1 = \mathbb{Z}[i]^2$（グラム行列$H_1 = \operatorname{diag}(1, 5)$、$\#\Gamma_1 = 16$）および$L_2 = C L_1$（基底$(Ce_1, Ce_2)$に関するグラム行列$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$、$\#\Gamma_2 = 8$）を考える。<!--ref:hermitian-lattices#thm-48-1|第{n}章 定理 {n}.1-->[第48章 定理 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#thm-48-1)<!--/ref-->のトレース形式$B(x, y) := \operatorname{Tr}_{E/\mathbb{Q}}(h(x, y)) = 2\operatorname{Re}(h(x, y))$を$V = \mathbb{Q}(i)^2$の$\mathbb{Q}$-空間上で考えると、<!--ref:lattice-poisson-theta#def-45-1|第{n}章 定義 {n}.1-->[第45章 定義 45.1](./ch45-lattice-poisson-and-theta-series.md#def-45-1)<!--/ref-->の意味での階数$4$の実正定値対称双線形形式であり、<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->の二次形式$Q(x) := \frac{1}{2}B(x, x)$は
 
 $$
 Q(x) = \frac{1}{2}\cdot 2\operatorname{Re}\bigl(h(x, x)\bigr) = h(x, x)
 $$
 
-となる（本例では$E$が虚$2$次体であるため$Q(x) = h(x, x)$に一致し、つねに$B(x, x) = 2h(x, x) \in 2\mathbb{Z}$ゆえ<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](../outline.md#ch-lattice-poisson-theta)<!--/ref-->の意味の偶格子である）。
+となる（本例では$E$が虚$2$次体であるため$Q(x) = h(x, x)$に一致し、つねに$B(x, x) = 2h(x, x) \in 2\mathbb{Z}$ゆえ<!--ref:lattice-poisson-theta#def-45-5|第{n}章 定義 {n}.5-->[第45章 定義 45.5](./ch45-lattice-poisson-and-theta-series.md#def-45-5)<!--/ref-->の意味の偶格子である）。
 
 いま$H \in \{H_1, H_2\}$はともに実対称な整数行列で$\det H = 5$を満たす。対応する格子（$L_1$では標準基底$(e_1, e_2)$、$L_2$では基底$(Ce_1, Ce_2)$）において、実部・虚部の順に$\mathbb{Z}$-基底$(v_1, v_2, i v_1, i v_2)$をとってベクトルを$x = a + ib,\ y = c + id$（$a, b, c, d \in \mathbb{Z}^2$）と書くと、$a^t H b$が実数で$i$との交差項$2\operatorname{Re}(i(a^t H d - b^t H c)) = 0$が消えるため、
 
@@ -441,7 +441,7 @@ $$
 
 となる。したがって$B$のグラム行列はブロック対角行列$2H \oplus 2H$（$4 \times 4$実対称行列）であり、行列式は$(\det(2H))^2 = (4 \cdot 5)^2 = 400$、ゆえに階数$4$の格子$L_j$の体積（余体積）は$\operatorname{vol}(L_j) = \sqrt{400} = 20$（$j = 1, 2$）である。
 
-さらに$B$に関する$\mathbb{Z}$-双対格子$L_j^\vee$（<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->）は、上の基底表示で$(2H \oplus 2H)^{-1}\mathbb{Z}^4$、すなわち元の$\mathbb{Z}[i]$-基底座標では$(2H)^{-1}\mathbb{Z}[i]^2$に対応する。ここで$90^\circ$回転の交代行列$J := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$をとると、任意の$2$次対称行列$H = \begin{pmatrix} \alpha & \beta \\ \beta & \gamma \end{pmatrix}$（$\det H = \alpha\gamma - \beta^2 = 5$）に対して
+さらに$B$に関する$\mathbb{Z}$-双対格子$L_j^\vee$（<!--ref:lattice-poisson-theta#def-45-2|第{n}章 定義 {n}.2-->[第45章 定義 45.2](./ch45-lattice-poisson-and-theta-series.md#def-45-2)<!--/ref-->）は、上の基底表示で$(2H \oplus 2H)^{-1}\mathbb{Z}^4$、すなわち元の$\mathbb{Z}[i]$-基底座標では$(2H)^{-1}\mathbb{Z}[i]^2$に対応する。ここで$90^\circ$回転の交代行列$J := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$をとると、任意の$2$次対称行列$H = \begin{pmatrix} \alpha & \beta \\ \beta & \gamma \end{pmatrix}$（$\det H = \alpha\gamma - \beta^2 = 5$）に対して
 
 $$
 J^t H J
@@ -470,7 +470,7 @@ $$
 = \theta_{L_j}\!\left(\frac{\tau}{20}\right)
 $$
 
-を満たす。ここで階数$r = 4$・体積$20$に対する<!--ref:lattice-poisson-theta#thm-45-3|第{n}章 定理 {n}.3-->[第45章 定理 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ref-->（格子テータ反転公式）を適用すると、$\bigl(\frac{\tau}{i}\bigr)^{4/2} = \frac{\tau^2}{i^2} = -\tau^2$ゆえ、すべての$\tau \in \mathbb{H}$で
+を満たす。ここで階数$r = 4$・体積$20$に対する<!--ref:lattice-poisson-theta#thm-45-3|第{n}章 定理 {n}.3-->[第45章 定理 45.3](./ch45-lattice-poisson-and-theta-series.md#thm-45-3)<!--/ref-->（格子テータ反転公式）を適用すると、$\bigl(\frac{\tau}{i}\bigr)^{4/2} = \frac{\tau^2}{i^2} = -\tau^2$ゆえ、すべての$\tau \in \mathbb{H}$で
 
 $$
 \theta_{L_j}\!\left(-\frac{1}{\tau}\right)
@@ -488,7 +488,7 @@ $$
 
 が成り立つ。また$Q(x) \in \mathbb{Z}_{\ge 0}$より周期性$\theta_{L_j}(\tau + 1) = \theta_{L_j}(\tau)$も直ちに成り立つ。
 
-この準備のもとで、レベル$K_0$・自明表現$W = \mathbb{C}$の空間$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$（<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->の代表元$g^{(1)}, g^{(2)}$で$f \leftrightarrow (f_1, f_2) := (f(g^{(1)}), f(g^{(2)}))$と同一視し、内積は$\langle f, \tilde{f} \rangle_{K_0} = \frac{1}{16}\overline{f_1}\tilde{f}_1 + \frac{1}{8}\overline{f_2}\tilde{f}_2$）から$\mathbb{H}$上の正則関数空間$\mathcal{O}(\mathbb{H})$への質量重み付きテータ写像を定式化しよう。フーリエ展開の変数には<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->・<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->と揃えて$u := e(\tau) = e^{2\pi i\tau}$を用いる（$\tau \in \mathbb{H}$では$0 < \lvert u\rvert = e^{-2\pi\operatorname{Im}(\tau)} < 1$であり、$\operatorname{Im}(\tau) \to +\infty$が$u \to 0$に対応する）。
+この準備のもとで、レベル$K_0$・自明表現$W = \mathbb{C}$の空間$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$（<!--ref:algebraic-automorphic-forms#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->の代表元$g^{(1)}, g^{(2)}$で$f \leftrightarrow (f_1, f_2) := (f(g^{(1)}), f(g^{(2)}))$と同一視し、内積は$\langle f, \tilde{f} \rangle_{K_0} = \frac{1}{16}\overline{f_1}\tilde{f}_1 + \frac{1}{8}\overline{f_2}\tilde{f}_2$）から$\mathbb{H}$上の正則関数空間$\mathcal{O}(\mathbb{H})$への質量重み付きテータ写像を定式化しよう。フーリエ展開の変数には<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->・<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->と揃えて$u := e(\tau) = e^{2\pi i\tau}$を用いる（$\tau \in \mathbb{H}$では$0 < \lvert u\rvert = e^{-2\pi\operatorname{Im}(\tau)} < 1$であり、$\operatorname{Im}(\tau) \to +\infty$が$u \to 0$に対応する）。
 
 <a id="thm-49-4"></a>
 > **定理 49.4（質量重み付き格子テータ写像の変換則・直交成分と単射性）**
@@ -530,7 +530,7 @@ $$
 >    は$u \to 0$（$\operatorname{Im}(\tau) \to +\infty$）の定数項が$0$、$u^1$の係数が$\frac{1}{2}$、$u^2$の係数が$0$である。
 > 3. **最初の$2$係数による単射性**：線形写像$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は単射であり、任意の$f \in M(K_0, \mathbb{C})$はその像$\Theta(f)(\tau) = \sum_{n=0}^\infty c_n\bigl(\Theta(f)\bigr)u^n$の最初の$2$係数$c_0, c_1$から$(f_1, f_2) = (4c_1,\ 8c_0 - 2c_1)$と一意に復元される。
 
-**証明.** **(1)** 別の代表元をとっても$L_i$は等長同型類のみが変わり、等長同型は$Q(x)$の分布を保つため$\theta_{L_i}(\tau)$は不変であり、定数$\#\Gamma_i$も定理 49.1 (2)より不変である。<!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ref-->より各$\theta_{L_i}$は$\mathbb{H}$上正則で$\theta_{L_i}(\tau + 1) = \theta_{L_i}(\tau)$を満たし、式(49.2)を線形結合(49.3)に代入すれば$\Theta(f)(\tau + 1) = \Theta(f)(\tau)$および$\Theta(f)\bigl(-\frac{1}{20\tau}\bigr) = -20\tau^2\Theta(f)(\tau)$を得る。
+**証明.** **(1)** 別の代表元をとっても$L_i$は等長同型類のみが変わり、等長同型は$Q(x)$の分布を保つため$\theta_{L_i}(\tau)$は不変であり、定数$\#\Gamma_i$も定理 49.1 (2)より不変である。<!--ref:lattice-poisson-theta#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](./ch45-lattice-poisson-and-theta-series.md#prop-45-2)<!--/ref-->より各$\theta_{L_i}$は$\mathbb{H}$上正則で$\theta_{L_i}(\tau + 1) = \theta_{L_i}(\tau)$を満たし、式(49.2)を線形結合(49.3)に代入すれば$\Theta(f)(\tau + 1) = \Theta(f)(\tau)$および$\Theta(f)\bigl(-\frac{1}{20\tau}\bigr) = -20\tau^2\Theta(f)(\tau)$を得る。
 
 **(2)** 各$n \in \{0, 1, 2\}$に対して$r_{L_1}(n)$と$r_{L_2}(n)$を直接数えよう。
 
@@ -549,7 +549,7 @@ $$
 
 ### $\mathrm{SL}_2(\mathbb{Z})$の零点公式との違いと射程の限定
 
-定理 49.4 で構成した$\Theta(f_0)(\tau) = \frac{1}{2}u + \cdots$は、式(49.3)の後者のように$\tau \mapsto -\frac{1}{20\tau}$のもとで$-20\tau^2$（重さ$2$の符号反転つき変換則に似た因子）を出し、しかも恒等的に$0$ではない。ここで<!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](../outline.md#ch-modular-forms-theta)<!--/ref-->および<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref-->を振り返ろう。
+定理 49.4 で構成した$\Theta(f_0)(\tau) = \frac{1}{2}u + \cdots$は、式(49.3)の後者のように$\tau \mapsto -\frac{1}{20\tau}$のもとで$-20\tau^2$（重さ$2$の符号反転つき変換則に似た因子）を出し、しかも恒等的に$0$ではない。ここで<!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](./ch46-lattice-theta-and-modular-forms.md#thm-46-3)<!--/ref-->および<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref-->を振り返ろう。
 
 もし仮に恒等的に零でない関数が**全モジュラー群**$\mathrm{SL}_2(\mathbb{Z})$上の重さ$k = 2$のモジュラー形式であったなら、零点の位数公式の右辺は$\frac{k}{12} = \frac{1}{6}$になる。ところが左辺は非負整数および$\frac{1}{2}, \frac{1}{3}$の非負整数倍の和であり、$0$以外の最小値が$\frac{1}{3} > \frac{1}{6}$であるため等号は決して成り立たず、$M_2(\mathrm{SL}_2(\mathbb{Z})) = \{0\}$に限られる（あるいは変換$\tau \mapsto -1/\tau$の固定点$\tau = i$を代入すると$f(i) = i^2 f(i) = -f(i)$から必ず$f(i) = 0$となり、$\operatorname{ord}_i(f) \ge 1$から左辺が$\ge \frac{1}{2} > \frac{1}{6}$となって矛盾する）。
 
@@ -574,7 +574,7 @@ $$
 
 <a id="col-49-01"></a>
 ::: info 章末余白コラム：代数的保型形式の発展
-<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->で見たガウスの$2$次形式の類数理論やジーゲルの質量公式（[`[Sie1935]`](../references/bibliography.md#bib-sie1935)）では、同じ属に属する有限個の格子類を自己同型群の位数逆数$\frac{1}{\#\operatorname{Aut}(L)}$で重み付けして足し合わせていた。この「有限個の格子類上の重み付き和」を、解析的な保型形式と対等な一般理論として定式化したのが**ベネディクト・グロス**（Benedict H. Gross）の1999年論文[`[Gro99]`](../references/bibliography.md#bib-gro99)である。
+<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->で見たガウスの$2$次形式の類数理論やジーゲルの質量公式（[`[Sie1935]`](../references/bibliography.md#bib-sie1935)）では、同じ属に属する有限個の格子類を自己同型群の位数逆数$\frac{1}{\#\operatorname{Aut}(L)}$で重み付けして足し合わせていた。この「有限個の格子類上の重み付き和」を、解析的な保型形式と対等な一般理論として定式化したのが**ベネディクト・グロス**（Benedict H. Gross）の1999年論文[`[Gro99]`](../references/bibliography.md#bib-gro99)である。
 
 グロスは、すべての無限素点で実群がコンパクトになる代数群（総正定値直交群や本章の総定値ユニタリ群など）の上では、$\mathbb{H}$上の微分方程式や複素正則関数を介さずとも、有限二重剰余類上の等変写像空間$M(K, W) \cong \bigoplus_{i=1}^h W^{\Gamma_i}$として保型形式・ヘッケ作用素・内積を純粋に代数的に定義できることを体系化した。続いて**マシュー・グリーンバーグ**（Matthew Greenberg）と**ジョン・ヴォイト**（John Voight）による[`[GV]`](../references/bibliography.md#bib-gv)などが、この有限次元直和と軌道分解を用いて具体的な高次重みのヘッケ固有形式を計算する枠組みへと発展させた。解析的な極限や無限次元関数空間を回避して有限和の線形代数へ落ちるこの構造は、2026年のアルポゲらの証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説[`[Rub26]`](../references/bibliography.md#bib-rub26)）において、総定値側のテータリフト鎖をLean 4上で形式化する際にも中心的な舞台になっている。
 

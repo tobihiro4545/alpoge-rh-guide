@@ -20,7 +20,7 @@ $$
 
 となるため、$z_2 = 0$なら偶数、$z_2 \ne 0$なら$\frac{5}{2}$以上となって値$1$を決して表さない。同じ行列式をもつことは、$\mathbb{Z}[i]^2$上で同じ整数値を表すことも、$\mathbb{Z}[i]$-基底変換で移り合うことも保証しないのである。
 
-ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、次の<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->で有限集合上の関数として保型形式を組むことはできない。本章ではCM体上の総正定値エルミート格子とその局所同型・属を定式化し、固定した属および合同レベルの類数が必ず**有限**に収まることを証明する。
+ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、次の<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->で有限集合上の関数として保型形式を組むことはできない。本章ではCM体上の総正定値エルミート格子とその局所同型・属を定式化し、固定した属および合同レベルの類数が必ず**有限**に収まることを証明する。
 
 ---
 
@@ -528,7 +528,7 @@ $$
 \end{aligned}
 $$
 
-となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。同じ属に異なる類が並ぶ現象は1801年のガウスの二元二次形式の表にも見られる（章末余白コラム参照）。なお<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->では$\operatorname{Gen}(L_1)$がこの$2$類に尽きることと自己同型群の位数を求め、この例を<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->へ引き継ぐ。
+となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。同じ属に異なる類が並ぶ現象は1801年のガウスの二元二次形式の表にも見られる（章末余白コラム参照）。なお<!--ex:hermitian-lattices#exr-48-4|問題 {n}.4-->[問題 48.4](../exercises/ex48.md#exr-48-4)<!--/ex-->では$\operatorname{Gen}(L_1)$がこの$2$類に尽きることと自己同型群の位数を求め、この例を<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->へ引き継ぐ。
 
 ---
 
@@ -718,7 +718,7 @@ $$
 こうして$\mathcal{O}_E$-自由とは限らないエルミート格子でも、総正定値性により$\mathbb{Z}^r$上の正定値整対称行列へ帰着して類数の有限性が従う。
 
 ::: tip ここを覚えておこう（後の章への伏線）：有限類集合上の代数的保型形式
-本章の$X(L_0; N)$は法$N$の剰余環上の合同条件のみで定めたため、すべての合同レベル構造$\eta$が各素数$p$での$\mathbb{Z}_p$上の局所等長へ持ち上がるとは仮定していない。<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では局所等長から来る印を扱い、有限類集合の各点$x$の有限安定化群$\Gamma_x$を用いた重み$\operatorname{vol}(K)/\#\Gamma_x$が現れる。
+本章の$X(L_0; N)$は法$N$の剰余環上の合同条件のみで定めたため、すべての合同レベル構造$\eta$が各素数$p$での$\mathbb{Z}_p$上の局所等長へ持ち上がるとは仮定していない。<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->では局所等長から来る印を扱い、有限類集合の各点$x$の有限安定化群$\Gamma_x$を用いた重み$\operatorname{vol}(K)/\#\Gamma_x$が現れる。
 :::
 
 ---
@@ -757,5 +757,5 @@ $$
 \frac{\dfrac{4}{16} + \dfrac{0}{8}}{\dfrac{1}{16} + \dfrac{1}{8}} = \frac{4}{3}
 $$
 
-となる。しかしこの平均値$\frac{4}{3}$だけからは、実際の$4$本が$L_1$に偏り$L_2$では$0$本になるという個々の類ごとの内訳までは分からない。そこで<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、類集合上の関数全体に体積$1$（$\operatorname{vol}(K) = 1$）の場合の重み$1/\#\Gamma_x$（一般には$\operatorname{vol}(K)/\#\Gamma_x$）をもつ内積空間を組み、個々の類の差を保型形式として捉え直すことになる。
+となる。しかしこの平均値$\frac{4}{3}$だけからは、実際の$4$本が$L_1$に偏り$L_2$では$0$本になるという個々の類ごとの内訳までは分からない。そこで<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->では、類集合上の関数全体に体積$1$（$\operatorname{vol}(K) = 1$）の場合の重み$1/\#\Gamma_x$（一般には$\operatorname{vol}(K)/\#\Gamma_x$）をもつ内積空間を組み、個々の類の差を保型形式として捉え直すことになる。
 :::
