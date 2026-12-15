@@ -1,6 +1,6 @@
 # 参考文献・一次資料一覧
 
-本書で参照する古典数論の歴史的原典、リーマンの1859年論文と標準教科書、ならびに2026年11月に公開された形式証明およびその検証・解説資料の一覧である。細部の記述が一次資料との照合待ちである箇所には「**要確認**」と付記し、確認できた事実と進行中の研究・査読状況を明確に区別している。
+本書で参照する古典数論の歴史的原典、リーマンの1859年論文と標準教科書、ならびに2026年11月〜12月に公開された形式証明・比較用命題およびその検証・解説資料の一覧である。各一次資料の対象範囲と確認時点を区別し、確認できた事実と進行中の研究・査読状況を明確に分けて記している。
 
 ---
 
@@ -223,6 +223,22 @@
      - 乱択の素数判定の原論文として参照。
 107. <a id="bib-aks04"></a>**`[AKS04]`** **Manindra Agrawal, Neeraj Kayal, Nitin Saxena**, *"PRIMES is in P"*, *Annals of Mathematics* **160** (2004), 781–793（[原論文](https://annals.math.princeton.edu/2004/160-2/p12)、[2019年の訂正](https://doi.org/10.4007/annals.2019.189.1.6)）.
      - 決定性多項式時間での素数判定の原論文および Lemma 4.3 の訂正を参照。
+108. <a id="bib-hoo67"></a>**`[Hoo67]`** **Christopher Hooley**, *"On Artin's conjecture"*, *J. reine angew. Math.* **225** (1967), 209–220（[論文](https://doi.org/10.1515/crll.1967.225.209)）.
+     - 数体のゼータ関数の仮定のもとでアルティンの原始根予想を示す原論文を読める。
+109. <a id="bib-mor12"></a>**`[Mor12]`** **Pieter Moree**, *"Artin's primitive root conjecture — a survey"*, [arXiv:math/0412262v2](https://arxiv.org/pdf/math/0412262v2)（2012改訂）.
+     - 式(7)直後の完全分解条件および式(9)の密度を含む原始根予想の概説を読める。
+110. <a id="bib-cclm14"></a>**`[CCLM14]`** **Emanuel Carneiro, Vorrapan Chandee, Friedrich Littmann, Micah B. Milinovich**, *"Hilbert spaces and the pair correlation of zeros of the Riemann zeta-function"*, [arXiv:1406.5462v1](https://arxiv.org/pdf/1406.5462v1) (2014).
+     - 序論でリーマンゼータ関数の零点の二点相関の定式化と背景を読める。
+111. <a id="bib-wilesbsd"></a>**`[WilesBSD]`** **Andrew Wiles**, *"The Birch and Swinnerton-Dyer Conjecture"*, Clay Mathematics Institute（[公式解説](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf)）.
+     - p.1のモーデルの定理、p.2の Conjecture（楕円曲線の階数と零点位数）、pp.3–4のコリヴァギンの結果を読める。
+112. <a id="bib-pol14"></a>**`[Pol14]`** **D. H. J. Polymath**, *"Variants of the Selberg sieve, and bounded intervals containing many primes"*, [arXiv:1407.4897v4](https://arxiv.org/pdf/1407.4897v4) (2014).
+     - 定理1.4(i)の上界246および§8における篩とパリティの議論を読める。
+113. <a id="bib-hil00"></a>**`[Hil00]`** **David Hilbert**, *"Mathematical Problems"*, 1900年パリ講演に基づく公刊問題集の[英訳](https://mathcs.clarku.edu/~djoyce/hilbert/problems.html).
+     - 第8問題の射程を公刊問題集の英訳で確認できる。
+114. <a id="bib-lang67"></a>**`[Lang67]`** **Robert P. Langlands**, *Letter to André Weil*, January 1967（[書簡](https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01_rpl_3.pdf)）.
+     - 冒頭で提示されるオイラー積の構想を一次資料で確認できる。
+115. <a id="bib-egai60"></a>**`[EGAI60]`** **A. Grothendieck**（J. Dieudonné の協力）, *Éléments de géométrie algébrique I. Le langage des schémas*, *Publ. Math. IHÉS* **4** (1960)（[DOI](https://doi.org/10.1007/BF02684778)、[原文](https://www.numdam.org/item/PMIHES_1960__4__5_0.pdf)）.
+     - スキームの言葉の基礎定式化を原典で読める。
 
 ---
 
@@ -301,14 +317,24 @@
     - Lean v4.35.0 で `Setoid` として与えた同値関係のときの逆向きの定理　[Quotient.exact](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L2208-L2209)
 33. <a id="bib-sut17"></a>**`[Sut17]`** **Andrew V. Sutherland**, *18.785 Number Theory I*, MIT, Fall 2017.
     - [Lecture 13](https://math.mit.edu/classes/18.785/2017fa/LectureNotes13.pdf) Theorem 13.5（完備化への分解）、[Lecture 19](https://math.mit.edu/classes/18.785/2017fa/LectureNotes19.pdf) Theorem 19.15（デデキントゼータの分解）、[Lecture 20](https://math.mit.edu/classes/18.785/2017fa/LectureNotes20.pdf) Theorem 20.1（クロネッカー＝ウェーバー）の参照先。
+34. <a id="bib-hunmt"></a>**`[HunMT]`** **John K. Hunter**, *Measure Theory*, 2011（[講義録](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf)）.
+    - 定理4.6, 4.24, 4.27, 4.28（リーマン積分との一致）, 5.18, 5.21, 7.10 で単調収束と優収束、コンパクト台連続関数の$L^1$稠密性、積分の順序、リース＝フィッシャーの定理を読める。
+35. <a id="bib-tao11"></a>**`[Tao11]`** **Terence Tao**, *An Introduction to Measure Theory*, Graduate Studies in Mathematics 126, AMS (2011)（[著者公開の予備版](https://terrytao.wordpress.com/wp-content/uploads/2012/12/gsm-126-tao5-measure-book.pdf)）.
+    - §1.4 および定理1.6.11、1.7.18、1.7.21 で測度論と積分の基礎事項を読める（リンク先は出版版ではなく著者公開の予備版）。
+36. <a id="bib-milneec13"></a>**`[MilneEC13]`** **J. S. Milne**, *Lectures on Étale Cohomology*, v2.21, March 22, 2013（[講義録](https://www.jmilne.org/math/CourseNotes/LEC.pdf)）.
+    - §14 Proposition 14.2 および §27 Proposition 27.3, Lemma 27.5, Theorem 27.6 で曲線のコホモロジー、有限体上の点数とゼータ関数を読める。
+37. <a id="bib-stacksfrob"></a>**`[StacksFrob]`** **The Stacks Project Authors**, *The Stacks Project*, [Frobenii](https://stacks.math.columbia.edu/tag/03SL) §64.3, Tag 03SL, Definitions 64.3.4, 64.3.8, Theorem 64.3.9.
+    - 算術フロベニウスの作用と幾何フロベニウスによる引き戻しの関係を読める。
+38. <a id="bib-stackssch"></a>**`[StacksSch]`** **The Stacks Project Authors**, *The Stacks Project*, [Affine schemes](https://stacks.math.columbia.edu/tag/01HR) §26.5, [Lemma 26.6.4](https://stacks.math.columbia.edu/tag/01I1), [Glueing schemes](https://stacks.math.columbia.edu/tag/01JA) §26.14 Lemmas 26.14.1–26.14.2.
+    - 主開集合と構造層、アフィンスキームへの射、および貼り合わせの定式化を読める。
 
 ---
 
 <a id="sec-bib-c"></a>
-## C. レヴェント・アルポゲによる2026年の証明資料と検証状況
+## C. 2026年のリーマン予想とその拡張をめぐる証明資料と検証状況
 
 > [!IMPORTANT] 検証区分に関する注記
-> 以下の資料群については、①**形式証明の公開**、②**Lean 4 カーネルによる機械検証**、③**独立した証明チェッカーによる検証**、④**人間が読める形への書き直しと数学的検証**、⑤**学術誌での論文査読**、⑥**クレイ数学研究所（CMI）によるミレニアム懸賞問題の正式認定**の6段階を厳密に区別して扱う。また、証明対象はリーマンゼータ関数$\zeta(s)$のリーマン予想（RH）およびディリクレ$L$関数$L(s,\chi)$に対する一般化リーマン予想（GRH）であり、あらゆる一般の$L$関数に対するGRHではない。
+> 以下の資料群については、①**形式証明の公開**、②**Lean 4 カーネルによる機械検証**、③**独立した証明チェッカーによる検証**、④**人間が読める形への書き直しと数学的検証**、⑤**学術誌での論文査読**、⑥**クレイ数学研究所（CMI）によるミレニアム懸賞問題の正式認定**の6項目を厳密に区別して扱う（この区別は進行の順番を意味しない）。また、証明対象は資料ごとに分けて扱い、2026年11月のアルポゲらの原版・短縮版が扱うリーマンゼータ関数$\zeta(s)$のリーマン予想（RH）およびディリクレ$L$関数$L(s,\chi)$の一般化リーマン予想（GRH）と、終章で別に検討する2026年12月の全数体のデデキントゼータ関数などに関する公表命題および検査記録とを区別する。いずれの資料からも、すべての保型$L$関数に対する一般化まで一括して主張するものではない。
 
 ### C-1. 一次発表・アルポゲ本人の資料
 
@@ -357,6 +383,9 @@
    - 級数の収束　[不収束の場合の値](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean#L133-L146)、[有限次元での絶対収束](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L605-L608)
    - フルヴィッツゼータとガンマ因子　[フルヴィッツゼータ](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean#L51-L76)、[実素点のガンマ因子](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean#L46-L76)
    - 指標とL関数　[乗法指標](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/MulChar/Basic.lean#L73)、[ディリクレ指標と導手](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L39-L291)、[剰余類上の関数のL関数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/ZMod.lean#L85)、[ディリクレL関数の解析接続](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L60-L99)
+6. <a id="bib-oai26"></a>**`[OAI26]`** **OpenAI**, **`openai/math`**, family 384, *"The extended Riemann hypothesis for Dedekind zeta functions"*（2026年12月12日公開版、コミット `0a7d702ba75db81ba09de7600adeefcd637588c1`）
+   - 11月のアルポゲらの原版（`[Alp26]`）とは別の資料であり、family 384 の比較用命題（デデキントゼータおよびヘッケ・アルティンの Lean 定式化）と、対象範囲・公開履歴・全体概要の解説を区別して読める。
+   - [対象範囲](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md)、[デデキントゼータの命題](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L98-L111)、[ヘッケとアルティンの命題](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HeckeArtin.lean)、[公開履歴](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md)、[全体概要](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/overview.tex)
 
 ### C-3. 独立した計算機検証・公式声明
 
@@ -369,6 +398,10 @@
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
    - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査に先立つ公式案内の3条件（§4(a)–(c)）として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。さらに授賞基準 §4(d) では、これら事前の3点とは別に、公式問題文の問いに満足に答えていると CMI が判断することも求めている。
+4. <a id="bib-suterh26"></a>**`[SutERH26]`** **Andrew Sutherland (MIT)**, [The extended Riemann hypothesis](https://math.mit.edu/~drew/erh/index.html), 2026年12月12日.
+   - `openai/math` family 384（`[OAI26]`）の5命題に対する検査記録を読める（11月の原版検査ログ`[Sut26]`とは別の資料であり、別の検証として [OpenAI ERH Lean Check](https://mrubinst.github.io/openai-erh-lean-check/) も併記する）。
+5. <a id="bib-sutzeros26"></a>**`[SutZeros26]`** **Andrew Sutherland (MIT)**, [project-zeros](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html), 2026年12月13日.
+   - Alpöge・匿名共同研究者・Claudeによる4命題の検査記録を読める（11月の原版`[Alp26]`や`[OAI26]`とは別の資料群で、[一覧](https://math.mit.edu/~drew/alpoge-anon-claude/)および[デデキントゼータ](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ExtendedRiemannHypothesis.lean)・[アルティンの正則性](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ArtinHolomorphy.lean)の定式化を確認できる）。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
