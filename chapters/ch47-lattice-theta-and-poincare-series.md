@@ -1,8 +1,8 @@
 # 第<!--chnum:lattice-theta-poincare-->47<!--/chnum-->章 アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数
 
-<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->では$8$次元の偶自己双対格子$E_8$について、長さの二乗が$2$の最短ベクトルを座標の組合せで数えて$240$本を得た。では長さの二乗が$4, 6, \dots, 2n$（$n \in \mathbb{N}$）の格子点は何本あるだろうか。実はすべての$n \ge 1$に対し、その本数は約数の$3$乗和$\sigma_3(n) = \sum_{d \mid n} d^3$の$240$倍、すなわち$n = 2$で$240(1^3 + 2^3) = 2160$本、$n = 3$で$240(1^3 + 3^3) = 6720$本になる。
+<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->では$8$次元の偶自己双対格子$E_8$について、長さの二乗が$2$の最短ベクトルを座標の組合せで数えて$240$本を得た。では長さの二乗が$4, 6, \dots, 2n$（$n \in \mathbb{N}$）の格子点は何本あるだろうか。実はすべての$n \ge 1$に対し、その本数は約数の$3$乗和$\sigma_3(n) = \sum_{d \mid n} d^3$の$240$倍、すなわち$n = 2$で$240(1^3 + 2^3) = 2160$本、$n = 3$で$240(1^3 + 3^3) = 6720$本になる。
 
-座標の組合せを殻ごとに数えずに全係数が決まる理由は、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で偏角の原理（<!--ref:argument-products#thm-9-1|第{n}章 定理 {n}.1-->[第9章 定理 9.1](./ch09-argument-principle-and-rouche.md#thm-9-1)<!--/ref-->）から導いた$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$にある。格子と無関係に定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）を構成できれば、定数項$1$だけで$\theta_{E_8} = E_4$が従い、最短ベクトル$240$本の比較で残りの全係数が定まる。
+座標の組合せを殻ごとに数えずに全係数が決まる理由は、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で偏角の原理（<!--ref:argument-products#thm-9-1|第{n}章 定理 {n}.1-->[第9章 定理 9.1](./ch09-argument-principle-and-rouche.md#thm-9-1)<!--/ref-->）から導いた$\dim M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$にある。格子と無関係に定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）を構成できれば、定数項$1$だけで$\theta_{E_8} = E_4$が従い、最短ベクトル$240$本の比較で残りの全係数が定まる。
 
 一方、重さ$12$以上で**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が現れると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->の代数的保型形式と<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->のテータリフト鎖へつながる。
 
@@ -18,17 +18,17 @@
 ### ゼータ級数の収束と正偶数の特殊値 | <!--ref:zeta-euler#lem-3-1|第{n}章 §{n}.1 補題 {n}.1-->[第3章 §3.1 補題 3.1](./ch03-zeta-and-euler-product.md#lem-3-1)<!--/ref-->・<!--ex:functional-equation#exr-13-1|第{n}章 問題 {n}.1-->[第13章 問題 13.1](../exercises/ex13.md#exr-13-1)<!--/ex-->
 $s \le 1$での調和級数の発散、$s > 1$での収束、および$\zeta(6) = \pi^6/945$。
 
-### 格子テータ級数と$E_8$格子 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 §{n}.3 定義 {n}.4-->[第45章 §45.3 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-4|§{n}.4 定理 {n}.4-->[§45.4 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->
+### 格子テータ級数と$E_8$格子 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 §{n}.3 定義 {n}.4-->[第45章 §45.3 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-45-4|§{n}.4 定理 {n}.4-->[§45.4 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->
 偶格子の殻計数関数$r_L(n)$と$\theta_L(\tau)$、および$E_8$格子の偶自己双対性と$r_{E_8}(1) = 240$。
 
-### モジュラー形式の判定と零点の位数公式 | <!--ref:modular-forms-theta#lem-46-1|第{n}章 §{n}.2 補題 {n}.1-->[第46章 §46.2 補題 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->・<!--ref:modular-forms-theta#thm-46-3|§{n}.4 定理 {n}.3-->[§46.4 定理 46.3](../outline.md#ch-modular-forms-theta)<!--/ref-->
+### モジュラー形式の判定と零点の位数公式 | <!--ref:modular-forms-theta#lem-46-1|第{n}章 §{n}.2 補題 {n}.1-->[第46章 §46.2 補題 46.1](./ch46-lattice-theta-and-modular-forms.md#lem-46-1)<!--/ref-->・<!--ref:modular-forms-theta#thm-46-3|§{n}.4 定理 {n}.3-->[§46.4 定理 46.3](./ch46-lattice-theta-and-modular-forms.md#thm-46-3)<!--/ref-->
 生成元$T, S$の重さ$k$変換則と$u = e(\tau)$展開の正則性判定、および零点の位数公式。
 
-### モジュラー形式空間の次元上界と$M_4$ | <!--ref:modular-forms-theta#thm-46-4|第{n}章 §{n}.4 定理 {n}.4-->[第46章 §46.4 定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref-->
+### モジュラー形式空間の次元上界と$M_4$ | <!--ref:modular-forms-theta#thm-46-4|第{n}章 §{n}.4 定理 {n}.4-->[第46章 §46.4 定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref-->
 $M_k$の有限次元性、$S_k = \{0\}$（$k < 12$）、先頭$\lfloor k/12\rfloor + 1$係数による決定、および$\dim M_4 = 1$。
 :::
 
-<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->および<!--ref:lattice-poisson-theta#thm-45-4|定理 {n}.4-->[定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->より、偶格子$(L, B)$に対し$Q(x) = \frac{1}{2}B(x, x) \in \mathbb{Z}_{\ge 0}$の殻計数関数を$r_L(n) := \#\{x \in L : Q(x) = n\}$とおくと、テータ級数$\theta_L(\tau) = 1 + \sum_{n=1}^\infty r_L(n)u^n$（$u = e(\tau) = e^{2\pi i\tau},\ \tau \in \mathbb{H}$）が定まり、とくに$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$かつ$r_{E_8}(1) = 240$が成り立つ。
+<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->および<!--ref:lattice-poisson-theta#thm-45-4|定理 {n}.4-->[定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->より、偶格子$(L, B)$に対し$Q(x) = \frac{1}{2}B(x, x) \in \mathbb{Z}_{\ge 0}$の殻計数関数を$r_L(n) := \#\{x \in L : Q(x) = n\}$とおくと、テータ級数$\theta_L(\tau) = 1 + \sum_{n=1}^\infty r_L(n)u^n$（$u = e(\tau) = e^{2\pi i\tau},\ \tau \in \mathbb{H}$）が定まり、とくに$\theta_{E_8} \in M_4(\mathrm{SL}_2(\mathbb{Z}))$かつ$r_{E_8}(1) = 240$が成り立つ。
 
 以下、本書では$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$と略記する。また自然数$n \in \mathbb{N}$と非負整数$r \in \mathbb{Z}_{\ge 0}$に対し、約数べき和を$\sigma_r(n) := \sum_{d \mid n} d^r$と定める（$r = 1$の$\sigma_1(n)$と整合する）。
 
@@ -116,7 +116,7 @@ $$
 
 $z \in K$に対し$\lvert z \pm b\rvert \ge \lvert b\rvert - \max_{w \in K}\lvert w\rvert$および$k \ge 2$より$\sum_{b \in \mathbb{Z}}\lvert z + b\rvert^{-k}$は$K$上一様収束（絶対収束）するため、項の順序をまとめて$(-1)^{k - 1}(k - 1)!$で割ると、係数$\frac{-(2\pi i)^k}{(-1)^{k - 1}(k - 1)!} = \frac{(-2\pi i)^k}{(k - 1)!}$が得られ、`(47.1)`が成立する。$\blacksquare$
 
-たとえば$k = 4$（$3$回微分）では、`(47.1)`から$\sum_{b \in \mathbb{Z}}(z + b)^{-4} = \frac{(2\pi)^4}{6}\sum_{m=1}^\infty m^3 e(mz)$が得られる。次に<!--ref:lattice-theta-poincare#lem-47-1|補題 {n}.1-->[補題 47.1](#lem-47-1)<!--/ref-->と<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->の次元上界を結びつけ、$G_k, E_k$の収束・展開から$E_8$格子の全殻計数公式および重さ$12$の尖点形式$\Delta$の性質までを段階ごとに示そう。
+たとえば$k = 4$（$3$回微分）では、`(47.1)`から$\sum_{b \in \mathbb{Z}}(z + b)^{-4} = \frac{(2\pi)^4}{6}\sum_{m=1}^\infty m^3 e(mz)$が得られる。次に<!--ref:lattice-theta-poincare#lem-47-1|補題 {n}.1-->[補題 47.1](#lem-47-1)<!--/ref-->と<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->の次元上界を結びつけ、$G_k, E_k$の収束・展開から$E_8$格子の全殻計数公式および重さ$12$の尖点形式$\Delta$の性質までを段階ごとに示そう。
 
 <a id="thm-47-1"></a>
 > **定理 47.1（アイゼンシュタイン級数・$E_8$の点数公式と判別式形式$\Delta$）**
@@ -200,9 +200,9 @@ $$
 
 ここで$n = am$ごとに項をまとめるため絶対収束を確かめよう。各$n \in \mathbb{N}$で$n = am$となる組$(a, m)$は高々$n$個かつ$m^{k - 1} \le n^{k - 1}$ゆえ、$y = \operatorname{Im}(\tau) > 0$に対し絶対値の和は$\sum_{n=1}^\infty n^k e^{-2\pi n y}$で抑えられ、$e^{\pi n y} \ge \frac{(\pi n y)^{k + 2}}{(k + 2)!}$より$n^k e^{-2\pi n y} \le \frac{(k + 2)!}{(\pi y)^{k + 2}}\,n^{-2}$となって収束する。よって$n = am$で括り直すことができ、$\sum_{m \mid n} m^{k - 1} = \sigma_{k - 1}(n)$から`(47.2)`の上段および$2\zeta(k)$で割った下段が従う。
 
-さらに任意の$r \in (0, 1)$に対し$y_0 := -\frac{\log r}{2\pi} > 0$とおくと、$\lvert u\rvert \le r$で$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k e^{-2\pi n y_0}$となりべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は開円板$D(0, 1)$全体で絶対かつ広義一様収束して正則である。ゆえに<!--ref:modular-forms-theta#lem-46-1|第{n}章 補題 {n}.1-->[第46章 補題 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->から$G_k, E_k \in M_k$が従う。任意の$f \in M_k$は$f - a_0(f)E_k \in S_k$を満たし、かつ$\mathbb{C}E_k \cap S_k = \{0\}$（$E_k$の定数項は$1 \ne 0$）ゆえ直和分解$M_k = \mathbb{C}E_k \oplus S_k$が成り立つ。
+さらに任意の$r \in (0, 1)$に対し$y_0 := -\frac{\log r}{2\pi} > 0$とおくと、$\lvert u\rvert \le r$で$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k e^{-2\pi n y_0}$となりべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は開円板$D(0, 1)$全体で絶対かつ広義一様収束して正則である。ゆえに<!--ref:modular-forms-theta#lem-46-1|第{n}章 補題 {n}.1-->[第46章 補題 46.1](./ch46-lattice-theta-and-modular-forms.md#lem-46-1)<!--/ref-->から$G_k, E_k \in M_k$が従う。任意の$f \in M_k$は$f - a_0(f)E_k \in S_k$を満たし、かつ$\mathbb{C}E_k \cap S_k = \{0\}$（$E_k$の定数項は$1 \ne 0$）ゆえ直和分解$M_k = \mathbb{C}E_k \oplus S_k$が成り立つ。
 
-**(2)** <!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->および<!--ref:modular-forms-theta#thm-46-2|第{n}章 定理 {n}.2-->[第46章 定理 46.2](../outline.md#ch-modular-forms-theta)<!--/ref-->・<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref--> (1), (3)より$\theta_{E_8} \in M_4$、$S_4 = \{0\}$、および$\dim M_4 = 1$が成り立つ。(1)より$E_4 \in M_4$かつ$a_0(E_4) = 1 = a_0(\theta_{E_8})$ゆえ、差$\theta_{E_8} - E_4 \in S_4 = \{0\}$、すなわち$\mathbb{H}$全体で$\theta_{E_8}(\tau) = E_4(\tau)$である。
+**(2)** <!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->および<!--ref:modular-forms-theta#thm-46-2|第{n}章 定理 {n}.2-->[第46章 定理 46.2](./ch46-lattice-theta-and-modular-forms.md#thm-46-2)<!--/ref-->・<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref--> (1), (3)より$\theta_{E_8} \in M_4$、$S_4 = \{0\}$、および$\dim M_4 = 1$が成り立つ。(1)より$E_4 \in M_4$かつ$a_0(E_4) = 1 = a_0(\theta_{E_8})$ゆえ、差$\theta_{E_8} - E_4 \in S_4 = \{0\}$、すなわち$\mathbb{H}$全体で$\theta_{E_8}(\tau) = E_4(\tau)$である。
 
 $u = e(\tau) \in D(0, 1)$のべき級数係数の一意性から全$n \in \mathbb{N}$で$r_{E_8}(n) = c_4\sigma_3(n)$が成り立ち、とくに$k = 4$の`(47.2)`は$G_4(\tau) = 2\zeta(4) + \frac{(2\pi)^4}{3}\sum_{n=1}^\infty \sigma_3(n)u^n$である。$n = 1$で$\sigma_3(1) = 1$と$r_{E_8}(1) = 240$を比べれば$c_4 = 240$が定まって`(47.3)`が従い、同時に$240 = \frac{(2\pi)^4}{3!\,\zeta(4)}$を解けば$\zeta(4) = \frac{\pi^4}{90}$も得られる。
 
@@ -232,7 +232,7 @@ $$
 
 となり、$u^1$の係数の差は$720 - (-1008) = 1728 > 0$（$c_4 > 0$と$c_6 < 0$の異符号性により相殺しない）、$u^2$の係数の差は$179280 - 220752 = -41472 = -24 \times 1728$である。よって$1728$で割った$\Delta$は`(47.4)`の展開をもち、とくに$\Delta \in S_{12} \setminus \{0\}$かつ$\operatorname{ord}_\infty(\Delta) = 1$である。
 
-<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref--> (2)より$\dim S_{12} \le \lfloor 12/12\rfloor = 1$ゆえ$S_{12} = \mathbb{C}\Delta$であり、(1)から$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$を得る。最後に$k = 12$の$\Delta$へ<!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](../outline.md#ch-modular-forms-theta)<!--/ref-->（零点の位数公式）を適用すると、
+<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref--> (2)より$\dim S_{12} \le \lfloor 12/12\rfloor = 1$ゆえ$S_{12} = \mathbb{C}\Delta$であり、(1)から$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$を得る。最後に$k = 12$の$\Delta$へ<!--ref:modular-forms-theta#thm-46-3|第{n}章 定理 {n}.3-->[第46章 定理 46.3](./ch46-lattice-theta-and-modular-forms.md#thm-46-3)<!--/ref-->（零点の位数公式）を適用すると、
 
 $$
 \operatorname{ord}_\infty(\Delta)
@@ -242,9 +242,9 @@ $$
 = \frac{12}{12} = 1
 $$
 
-となる。すでに$\operatorname{ord}_\infty(\Delta) = 1$であり、$\Delta$は$\mathbb{H}$上正則ゆえ残りの各位数はすべて非負整数であるから、それらはすべて$0$でなければならない。したがって$\Delta$は基本領域$\mathcal{F}$上に零点をもたず、<!--ref:modular-forms-theta#lem-46-2|第{n}章 補題 {n}.2-->[第46章 補題 46.2](../outline.md#ch-modular-forms-theta)<!--/ref-->の軌道不変性より$\mathbb{H}$全体で$\Delta(\tau) \ne 0$である。$\blacksquare$
+となる。すでに$\operatorname{ord}_\infty(\Delta) = 1$であり、$\Delta$は$\mathbb{H}$上正則ゆえ残りの各位数はすべて非負整数であるから、それらはすべて$0$でなければならない。したがって$\Delta$は基本領域$\mathcal{F}$上に零点をもたず、<!--ref:modular-forms-theta#lem-46-2|第{n}章 補題 {n}.2-->[第46章 補題 46.2](./ch46-lattice-theta-and-modular-forms.md#lem-46-2)<!--/ref-->の軌道不変性より$\mathbb{H}$全体で$\Delta(\tau) \ne 0$である。$\blacksquare$
 
-公式`(47.3)`に$n = 2$（長さの二乗$4$）と$n = 3$（長さの二乗$6$）を代入すると、それぞれ$r_{E_8}(2) = 240(1 + 2^3) = 2160$本および$r_{E_8}(3) = 240(1 + 3^3) = 6720$本が求まる。<!--ex:lattice-poisson-theta#exr-45-2|第{n}章 問題 {n}.2-->[第45章 問題 45.2](../outline.md#ch-lattice-poisson-theta)<!--/ex-->で座標の組合せから数え上げた第$2$殻の$2160$本が、重さ$4$モジュラー形式空間の$1$次元性と$r_{E_8}(1) = 240$本だけから座標の組合せを再び数えずに再現された。
+公式`(47.3)`に$n = 2$（長さの二乗$4$）と$n = 3$（長さの二乗$6$）を代入すると、それぞれ$r_{E_8}(2) = 240(1 + 2^3) = 2160$本および$r_{E_8}(3) = 240(1 + 3^3) = 6720$本が求まる。<!--ex:lattice-poisson-theta#exr-45-2|第{n}章 問題 {n}.2-->[第45章 問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->で座標の組合せから数え上げた第$2$殻の$2160$本が、重さ$4$モジュラー形式空間の$1$次元性と$r_{E_8}(1) = 240$本だけから座標の組合せを再び数えずに再現された。
 
 しかし定数項だけで全係数を決める手法が通用するのは$S_k = \{0\}$の場合に限られる。重さ$12$では$S_{12} = \mathbb{C}\Delta$という新たな自由度が現れ、$\Delta$の定数項は$0$であるため、定数項だけでは$E_{12}$と$\Delta$の成分を分けられない（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:lattice-theta-poincare#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で調べる）。尖点形式空間$S_k$の中で任意の$f$から第$m$フーリエ係数$a_f(m)$を抜き出すには、$S_k$上の内積が必要になる。
 
@@ -263,7 +263,7 @@ $$
 ### 広義リーマン積分と絶対収束 | <!--ref:improper-schwartz#def-17-1|第{n}章 §{n}.1 定義 {n}.1-->[第17章 §17.1 定義 17.1](./ch17-improper-integrals-and-schwartz-space.md#def-17-1)<!--/ref-->
 無限領域上の広義リーマン積分の絶対収束と、単調収束性による複素積分の存在。
 
-### モジュラー群の基本領域と尖点形式 | <!--ref:modular-forms-theta#thm-46-1|第{n}章 §{n}.1 定理 {n}.1-->[第46章 §46.1 定理 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->・<!--ref:modular-forms-theta#def-46-2|§{n}.2 定義 {n}.2-->[§46.2 定義 46.2](../outline.md#ch-modular-forms-theta)<!--/ref-->
+### モジュラー群の基本領域と尖点形式 | <!--ref:modular-forms-theta#thm-46-1|第{n}章 §{n}.1 定理 {n}.1-->[第46章 §46.1 定理 46.1](./ch46-lattice-theta-and-modular-forms.md#thm-46-1)<!--/ref-->・<!--ref:modular-forms-theta#def-46-2|§{n}.2 定義 {n}.2-->[§46.2 定義 46.2](./ch46-lattice-theta-and-modular-forms.md#def-46-2)<!--/ref-->
 閉基本領域$\mathcal{F}$による被覆性と内点の$\Gamma$-非同値性、および$M_k, S_k$の定義。
 :::
 
@@ -306,7 +306,7 @@ $$
 
 となり、被積分関数$H_{f, g}(\tau)\,\frac{dx\,dy}{y^2}$は$\Gamma$不変である。$\mathbb{H}$全体で積分すると無限個の$\Gamma$-軌道上で同じ値が足されて発散するため（たとえば定数関数$1$でも$\mathbb{H}$全体は無限面積をもつ）、基本領域の上で積分する。
 
-ここで閉基本領域$\mathcal{F} = \{\tau = x + iy \in \mathbb{H} : \lvert x\rvert \le \frac{1}{2},\ x^2 + y^2 \ge 1\}$は$\infty$を含まず、最小の虚部は$\frac{\sqrt{3}}{2}$である（<!--ref:modular-forms-theta#def-46-1|第{n}章 定義 {n}.1-->[第46章 定義 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->）。各$Y \ge 1$に対し高さ$Y$で切断したコンパクト領域
+ここで閉基本領域$\mathcal{F} = \{\tau = x + iy \in \mathbb{H} : \lvert x\rvert \le \frac{1}{2},\ x^2 + y^2 \ge 1\}$は$\infty$を含まず、最小の虚部は$\frac{\sqrt{3}}{2}$である（<!--ref:modular-forms-theta#def-46-1|第{n}章 定義 {n}.1-->[第46章 定義 46.1](./ch46-lattice-theta-and-modular-forms.md#def-46-1)<!--/ref-->）。各$Y \ge 1$に対し高さ$Y$で切断したコンパクト領域
 
 $$
 \mathcal{F}_Y := \{\tau = x + iy \in \mathcal{F} : y \le Y\}
@@ -357,7 +357,7 @@ $$
 >
 >    が成り立つ。
 
-**証明.** **(1)** <!--ref:modular-forms-theta#def-46-2|第{n}章 定義 {n}.2-->[第46章 定義 46.2](../outline.md#ch-modular-forms-theta)<!--/ref-->より$g(\tau) = \widetilde{g}(e(\tau))$を与える関数$\widetilde{g}$は単位開円板$D(0, 1)$上で正則（したがって連続）である。$y_0 > 0$に対し$r_0 := e^{-2\pi y_0} \in (0, 1)$とおくと、$\lvert\widetilde{g}(u)\rvert$はコンパクト集合$\overline{D(0, r_0)}$上で最大値$A_{g, y_0}$をとる。$\operatorname{Im}(\tau) \ge y_0$ならば$\lvert e(\tau)\rvert \le r_0$ゆえ$\lvert g(\tau)\rvert \le A_{g, y_0}$を得る。
+**証明.** **(1)** <!--ref:modular-forms-theta#def-46-2|第{n}章 定義 {n}.2-->[第46章 定義 46.2](./ch46-lattice-theta-and-modular-forms.md#def-46-2)<!--/ref-->より$g(\tau) = \widetilde{g}(e(\tau))$を与える関数$\widetilde{g}$は単位開円板$D(0, 1)$上で正則（したがって連続）である。$y_0 > 0$に対し$r_0 := e^{-2\pi y_0} \in (0, 1)$とおくと、$\lvert\widetilde{g}(u)\rvert$はコンパクト集合$\overline{D(0, r_0)}$上で最大値$A_{g, y_0}$をとる。$\operatorname{Im}(\tau) \ge y_0$ならば$\lvert e(\tau)\rvert \le r_0$ゆえ$\lvert g(\tau)\rvert \le A_{g, y_0}$を得る。
 
 とくに$f \in S_k$では$\widetilde{f}(0) = 0$であるため、<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)（あるいはべき級数からの括り出し）により$h(u) := \widetilde{f}(u)/u$（$u \ne 0$）、$h(0) := \widetilde{f}'(0)$が$D(0, 1)$上で正則となる。$C_{f, y_0} := \max_{\lvert u\rvert \le r_0}\lvert h(u)\rvert$とおけば、$\operatorname{Im}(\tau) \ge y_0$で$\lvert f(\tau)\rvert = \lvert u\rvert\,\lvert h(u)\rvert \le C_{f, y_0}\,e^{-2\pi y}$が成り立つ。
 
@@ -373,7 +373,7 @@ $$
 
 となり、$\Gamma$不変性が成り立つ。ここで$y_0 := \frac{\sqrt{3}}{2}$に対して(1)を適用すると、$\mathcal{F} \subset \{y \ge \frac{\sqrt{3}}{2}\}$上で$y^{k/2}\lvert f(\tau)\rvert \le C_{f, \sqrt{3}/2}\,y^{k/2}e^{-2\pi y}$となる。
 
-$m := \lceil k/2\rceil \in \mathbb{Z}_{\ge 0}$をとると、すべての$y > 0$で$e^{2\pi y} \ge \frac{(2\pi y)^{m + 1}}{(m + 1)!}$ゆえ$y^{k/2}e^{-2\pi y} \to 0$（$y \to +\infty$）となり、連続関数$y \mapsto y^{k/2}e^{-2\pi y}$は半直線$[\frac{\sqrt{3}}{2}, \infty)$上で有限の最大値をもつ。よって定数$M_f \ge 0$が存在し、すべての$\tau \in \mathcal{F}$で$y^{k/2}\lvert f(\tau)\rvert \le M_f$となる。任意の$\tau \in \mathbb{H}$に対し<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->より$\gamma\tau \in \mathcal{F}$なる$\gamma \in \Gamma$を選べば、$\Gamma$不変性から`(47.6)`が$\mathbb{H}$全体で従う。$\blacksquare$
+$m := \lceil k/2\rceil \in \mathbb{Z}_{\ge 0}$をとると、すべての$y > 0$で$e^{2\pi y} \ge \frac{(2\pi y)^{m + 1}}{(m + 1)!}$ゆえ$y^{k/2}e^{-2\pi y} \to 0$（$y \to +\infty$）となり、連続関数$y \mapsto y^{k/2}e^{-2\pi y}$は半直線$[\frac{\sqrt{3}}{2}, \infty)$上で有限の最大値をもつ。よって定数$M_f \ge 0$が存在し、すべての$\tau \in \mathcal{F}$で$y^{k/2}\lvert f(\tau)\rvert \le M_f$となる。任意の$\tau \in \mathbb{H}$に対し<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](./ch46-lattice-theta-and-modular-forms.md#thm-46-1)<!--/ref-->より$\gamma\tau \in \mathcal{F}$なる$\gamma \in \Gamma$を選べば、$\Gamma$不変性から`(47.6)`が$\mathbb{H}$全体で従う。$\blacksquare$
 
 <a id="def-47-2"></a>
 > **定義 47.2（ピーターソン内積）**
@@ -463,7 +463,7 @@ $$
 ### ワイエルシュトラスの収束定理と除去可能特異点 | <!--ref:identity-continuation#thm-7-3|第{n}章 §{n}.2 定理 {n}.3-->[第7章 §7.2 定理 7.3](./ch07-identity-theorem-and-zeta-extension.md#thm-7-3)<!--/ref-->・<!--ref:residues#thm-8-2|第{n}章 §{n}.2 定理 {n}.2-->[第8章 §8.2 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref-->
 広義一様収束極限の正則性と、有界な孤立特異点の正則延長。
 
-### 尖点形式の判定と格子和の一様評価 | <!--ref:modular-forms-theta#lem-46-1|第{n}章 §{n}.2 補題 {n}.1-->[第46章 §46.2 補題 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-1|§{n}.1 定理 {n}.1-->[§47.1 定理 47.1](#thm-47-1)<!--/ref-->
+### 尖点形式の判定と格子和の一様評価 | <!--ref:modular-forms-theta#lem-46-1|第{n}章 §{n}.2 補題 {n}.1-->[第46章 §46.2 補題 46.1](./ch46-lattice-theta-and-modular-forms.md#lem-46-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-1|§{n}.1 定理 {n}.1-->[§47.1 定理 47.1](#thm-47-1)<!--/ref-->
 変換則と無限遠の極限による$S_k$の判定、および半帯領域$V_{A, y_0}$上の$\sum^{\prime}\lvert c\tau + d\rvert^{-k}$の一様収束。
 :::
 
@@ -593,7 +593,7 @@ $$
 
 と減衰するため、十分大きい$Y_1 \ge 1$に対し$y \ge Y_1$で$\frac{\varepsilon}{2}$未満となる。よって$y \ge Y_1$なるすべての$\tau = x + iy \in \mathbb{H}$で$\lvert P_m(\tau)\rvert < \varepsilon$となり、$\operatorname{Im}(\tau) \to +\infty$のとき$x \in \mathbb{R}$に関し一様に$P_m(\tau) \to 0$が従う。
 
-よって<!--ref:modular-forms-theta#lem-46-1|第{n}章 補題 {n}.1-->[第46章 補題 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->から$P_m(\tau) = \widetilde{P}_m(e(\tau))$を与える関数$\widetilde{P}_m$は穿孔円板$D^*(0, 1)$上正則かつ$\lim_{u \to 0}\widetilde{P}_m(u) = 0$を満たし、<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)により$\widetilde{P}_m(0) = 0$として$D(0, 1)$へ正則延長されるため$P_m \in S_k$となる。最後に任意の$f \in S_k$に対し$\widetilde{f}(u) = \sum_{n=1}^\infty a_f(n)u^n$は$D(0, 1)$上広義一様収束するべき級数（<!--ref:complex-powers#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref-->）であり、固定した$y > 0$の円周$\{\lvert u\rvert = e^{-2\pi y}\} \subset D(0, 1)$上で$\sum_{n=1}^\infty \lvert a_f(n)\rvert e^{-2\pi n y} < \infty$となるため、級数は$x \in \mathbb{R}$に関し絶対かつ一様に収束する。$\blacksquare$
+よって<!--ref:modular-forms-theta#lem-46-1|第{n}章 補題 {n}.1-->[第46章 補題 46.1](./ch46-lattice-theta-and-modular-forms.md#lem-46-1)<!--/ref-->から$P_m(\tau) = \widetilde{P}_m(e(\tau))$を与える関数$\widetilde{P}_m$は穿孔円板$D^*(0, 1)$上正則かつ$\lim_{u \to 0}\widetilde{P}_m(u) = 0$を満たし、<!--ref:residues#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-laurent-series-and-residues.md#thm-8-2)<!--/ref--> (1)により$\widetilde{P}_m(0) = 0$として$D(0, 1)$へ正則延長されるため$P_m \in S_k$となる。最後に任意の$f \in S_k$に対し$\widetilde{f}(u) = \sum_{n=1}^\infty a_f(n)u^n$は$D(0, 1)$上広義一様収束するべき級数（<!--ref:complex-powers#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-holomorphic-and-complex-powers.md#thm-5-2)<!--/ref-->）であり、固定した$y > 0$の円周$\{\lvert u\rvert = e^{-2\pi y}\} \subset D(0, 1)$上で$\sum_{n=1}^\infty \lvert a_f(n)\rvert e^{-2\pi n y} < \infty$となるため、級数は$x \in \mathbb{R}$に関し絶対かつ一様に収束する。$\blacksquare$
 
 <!--ref:lattice-theta-poincare#thm-47-3|定理 {n}.3-->[定理 47.3](#thm-47-3)<!--/ref-->が示すのは$P_m \in S_k$という所属だけであり、恒等的に零でないことまでは保証していない<!--mn:mn-47-3-->。実際、偶数$k \in \{4, 6, 8, 10\}$では$S_k = \{0\}$であるから、$\Gamma_\infty \backslash \Gamma$にわたる無限和が打ち消し合ってすべての$m \ge 1$で$P_m(\tau) \equiv 0$となる。$P_m$がいつ非零の尖点形式を与えるかを判定する手がかりが、次節のピーターソン内積との組合せである。
 
@@ -612,10 +612,10 @@ $S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決�
 ### 一様収束級数の項別積分とガンマ積分 | <!--ref:zeta-euler#thm-3-1|第{n}章 §{n}.1 定理 {n}.1-->[第3章 §3.1 定理 3.1](./ch03-zeta-and-euler-product.md#thm-3-1)<!--/ref-->・<!--ref:gamma-function#lem-11-1|第{n}章 §{n}.1 補題 {n}.1-->[第11章 §11.1 補題 11.1](./ch11-gamma-function-and-reflection.md#lem-11-1)<!--/ref-->
 一様収束する連続関数列の有界閉区間上の項別積分と、$\int_0^\infty e^{-t} t^{k - 2}\,dt = \Gamma(k - 1)$。
 
-### 尖点形式空間の有限次元性と先頭係数単射 | <!--ref:modular-forms-theta#thm-46-4|第{n}章 §{n}.4 定理 {n}.4-->[第46章 §46.4 定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref-->
+### 尖点形式空間の有限次元性と先頭係数単射 | <!--ref:modular-forms-theta#thm-46-4|第{n}章 §{n}.4 定理 {n}.4-->[第46章 §46.4 定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref-->
 $\dim S_k \le \lfloor k/12\rfloor$および先頭$\lfloor k/12\rfloor + 1$係数によるモジュラー形式の一意決定。
 
-### 基本領域の被覆性と内点の非同値性 | <!--ref:modular-forms-theta#thm-46-1|第{n}章 §{n}.1 定理 {n}.1-->[第46章 §46.1 定理 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->
+### 基本領域の被覆性と内点の非同値性 | <!--ref:modular-forms-theta#thm-46-1|第{n}章 §{n}.1 定理 {n}.1-->[第46章 §46.1 定理 46.1](./ch46-lattice-theta-and-modular-forms.md#thm-46-1)<!--/ref-->
 任意の$\tau \in \mathbb{H}$が$\gamma\tau \in \mathcal{F}$へ移ることと、$\operatorname{Int}(\mathcal{F})$の$\Gamma$-非同値性（$\gamma\tau_1 = \tau_2 \implies \gamma = \pm I$）。
 
 ### ピーターソン内積・大域有界評価とポアンカレ級数 | <!--ref:lattice-theta-poincare#thm-47-2|§{n}.2 定理 {n}.2-->[§47.2 定理 47.2](#thm-47-2)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-47-3|§{n}.3 定理 {n}.3-->[§47.3 定理 47.3](#thm-47-3)<!--/ref-->
@@ -684,7 +684,7 @@ $$
 
 が成り立つ（$w = u + iv$）。
 
-しかも$(\gamma, n),\ (\gamma', n') \in \mathcal{R} \times \mathbb{Z}$に対し、開内部$T^{-n}\gamma(\operatorname{Int}(\mathcal{F}_Y))$と$T^{-n'}\gamma'(\operatorname{Int}(\mathcal{F}_Y))$が点$z$を共有したとしよう。すると$\gamma^{-1}T^n z$と$(\gamma')^{-1}T^{n'} z$がともに$\operatorname{Int}(\mathcal{F})$に属するため、<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->より$(\gamma')^{-1}T^{n' - n}\gamma = \pm I$すなわち$T^{n' - n}\gamma = \pm\gamma'$が従う。
+しかも$(\gamma, n),\ (\gamma', n') \in \mathcal{R} \times \mathbb{Z}$に対し、開内部$T^{-n}\gamma(\operatorname{Int}(\mathcal{F}_Y))$と$T^{-n'}\gamma'(\operatorname{Int}(\mathcal{F}_Y))$が点$z$を共有したとしよう。すると$\gamma^{-1}T^n z$と$(\gamma')^{-1}T^{n'} z$がともに$\operatorname{Int}(\mathcal{F})$に属するため、<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](./ch46-lattice-theta-and-modular-forms.md#thm-46-1)<!--/ref-->より$(\gamma')^{-1}T^{n' - n}\gamma = \pm I$すなわち$T^{n' - n}\gamma = \pm\gamma'$が従う。
 
 まず$\pm T^{n' - n} \in \Gamma_\infty$と代表系$\mathcal{R}$の一意性（<!--ref:lattice-theta-poincare#lem-47-3|補題 {n}.3-->[補題 47.3](#lem-47-3)<!--/ref-->）から$\gamma = \gamma'$が従い、次に$T^{n' - n} = \pm I$から複号は$+$かつ$n = n'$を得る。よって任意の有限部分集合$\mathcal{R}_0 \subset \mathcal{R}$に対し$D(\mathcal{R}_0, Y) := \bigcup_{\gamma \in \mathcal{R}_0}\bigcup_{\lvert n\rvert \le N_{\gamma, Y}}\widetilde{E}_{\gamma, Y, n} \subset \mathcal{U}$とおけば、異なる小片同士は境界の面積$0$集合でのみ交わり得るため、
 
@@ -696,7 +696,7 @@ $$
 が成立する。
 
 **ステップ2（コンパクト長方形$\mathcal{U}_{a, b}$の有限被覆と絶対値の等式）.**
-任意の$0 < a < b < \infty$をとる。$\mathcal{U}_{a, b}$上の点$z = x + iy$に対し、<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](../outline.md#ch-modular-forms-theta)<!--/ref-->より$w := gz \in \mathcal{F}$なる$g = \begin{pmatrix} a_0 & b_0 \\ c_0 & d_0 \end{pmatrix} \in \Gamma$がとれる。`(47.5)`と$\operatorname{Im}(w) \ge \frac{\sqrt{3}}{2}$より、
+任意の$0 < a < b < \infty$をとる。$\mathcal{U}_{a, b}$上の点$z = x + iy$に対し、<!--ref:modular-forms-theta#thm-46-1|第{n}章 定理 {n}.1-->[第46章 定理 46.1](./ch46-lattice-theta-and-modular-forms.md#thm-46-1)<!--/ref-->より$w := gz \in \mathcal{F}$なる$g = \begin{pmatrix} a_0 & b_0 \\ c_0 & d_0 \end{pmatrix} \in \Gamma$がとれる。`(47.5)`と$\operatorname{Im}(w) \ge \frac{\sqrt{3}}{2}$より、
 
 $$
 \frac{\sqrt{3}}{2}
@@ -796,9 +796,9 @@ $$
 
 を得る。
 
-**(2)** $W := \operatorname{span}_{\mathbb{C}}\{P_1, \dots, P_d\} \subseteq S_k$とおく。$S_k$は有限次元空間（<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref--> (2)）かつ<!--ref:lattice-theta-poincare#thm-47-2|定理 {n}.2-->[定理 47.2](#thm-47-2)<!--/ref--> (2)より$\langle\cdot, \cdot\rangle$は$S_k$上の正定値エルミート内積であるため、$W$にグラム＝シュミット直交化法を適用して正規直交基底$e_1, \dots, e_r$（$0 \le r \le d$）をとれる。
+**(2)** $W := \operatorname{span}_{\mathbb{C}}\{P_1, \dots, P_d\} \subseteq S_k$とおく。$S_k$は有限次元空間（<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref--> (2)）かつ<!--ref:lattice-theta-poincare#thm-47-2|定理 {n}.2-->[定理 47.2](#thm-47-2)<!--/ref--> (2)より$\langle\cdot, \cdot\rangle$は$S_k$上の正定値エルミート内積であるため、$W$にグラム＝シュミット直交化法を適用して正規直交基底$e_1, \dots, e_r$（$0 \le r \le d$）をとれる。
 
-任意の$g \in S_k$に対し$h := g - \sum_{j=1}^r \langle e_j, g\rangle e_j \in S_k$とおくと、すべての$1 \le j \le r$で$\langle e_j, h\rangle = 0$、したがって各$P_m \in W$（$1 \le m \le d$）で$\langle P_m, h\rangle = 0$が成り立つ。すると(1)の公式`(47.8)`と$h \in S_k$から$a_h(0) = a_h(1) = \cdots = a_h(d) = 0$が従う。<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](../outline.md#ch-modular-forms-theta)<!--/ref--> (2)（先頭$\lfloor k/12\rfloor + 1$係数による単射性）より$h = 0$、すなわち$g = \sum_{j=1}^r \langle e_j, g\rangle e_j \in W$となり、$S_k = W$が示された。$\blacksquare$
+任意の$g \in S_k$に対し$h := g - \sum_{j=1}^r \langle e_j, g\rangle e_j \in S_k$とおくと、すべての$1 \le j \le r$で$\langle e_j, h\rangle = 0$、したがって各$P_m \in W$（$1 \le m \le d$）で$\langle P_m, h\rangle = 0$が成り立つ。すると(1)の公式`(47.8)`と$h \in S_k$から$a_h(0) = a_h(1) = \cdots = a_h(d) = 0$が従う。<!--ref:modular-forms-theta#thm-46-4|第{n}章 定理 {n}.4-->[第46章 定理 46.4](./ch46-lattice-theta-and-modular-forms.md#thm-46-4)<!--/ref--> (2)（先頭$\lfloor k/12\rfloor + 1$係数による単射性）より$h = 0$、すなわち$g = \sum_{j=1}^r \langle e_j, g\rangle e_j \in W$となり、$S_k = W$が示された。$\blacksquare$
 
 具体的な重さで$\{P_m\}_{m \ge 1}$の振る舞いを確かめよう。重さ$k = 12$では<!--ref:lattice-theta-poincare#thm-47-1|定理 {n}.1-->[定理 47.1](#thm-47-1)<!--/ref--> (3)より$S_{12} = \mathbb{C}\Delta$かつ$a_\Delta(1) = 1,\ a_\Delta(2) = -24$である。`(47.8)`に$f = \Delta,\ m = 1$を代入すれば$\langle P_1, \Delta\rangle = \frac{10!}{(4\pi)^{11}} > 0$となるから、無限級数の各項を直接計算することなく<!--mn:mn-47-5-->**$P_1 \ne 0$**および$S_{12} = \mathbb{C}P_1$が従う。
 

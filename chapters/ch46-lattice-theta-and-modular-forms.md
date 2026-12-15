@@ -4,7 +4,7 @@
 
 別の見方から問いを立てよう。テータ級数$\theta_{E_8}(\tau) = 1 + 240u + 2160u^2 + \cdots$（$u = e(\tau) = e^{2\pi i\tau}$）には無限個のフーリエ係数が並んでいるのに、先頭の定数項$1$だけで残りの全係数が一意に決まってしまうのはなぜだろうか。
 
-手がかりは<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->の$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$にある。変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は群$\mathrm{PSL}_2(\mathbb{Z})$を、対応する標準行列は$\mathrm{SL}_2(\mathbb{Z})$を生成し、上半平面$\mathbb{H}$は閉基本領域$\mathcal{F}$の像で敷き詰められる。重さ$k \ge 0$のモジュラー形式が無限遠点で持てる零点の位数に上限があると分かれば、先頭の指定個数の係数が一致する$2$つの形式の差は恒等的に$0$となり、とくに$k = 4$では定数項$1$個だけで関数が決まって続く<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->での係数決定へつながる。
+手がかりは<!--ref:lattice-poisson-theta#thm-45-4|第{n}章 定理 {n}.4-->[第45章 定理 45.4](./ch45-lattice-poisson-and-theta-series.md#thm-45-4)<!--/ref-->の$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$にある。変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は群$\mathrm{PSL}_2(\mathbb{Z})$を、対応する標準行列は$\mathrm{SL}_2(\mathbb{Z})$を生成し、上半平面$\mathbb{H}$は閉基本領域$\mathcal{F}$の像で敷き詰められる。重さ$k \ge 0$のモジュラー形式が無限遠点で持てる零点の位数に上限があると分かれば、先頭の指定個数の係数が一致する$2$つの形式の差は恒等的に$0$となり、とくに$k = 4$では定数項$1$個だけで関数が決まって続く<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->での係数決定へつながる。
 
 ---
 
@@ -631,7 +631,7 @@ $$
 こうして章冒頭の問いに答えられた。$\theta_{E_8}$の変換則から基本領域の零点計数を経て$\dim_{\mathbb{C}} M_4 = 1$が従い、$\theta_{E_8}(\rho) = 0$という具体例は§46.2で固定点での割り算を避けた理由も裏付ける。
 
 ::: tip ここを覚えておこう（後の章への伏線）：重さ$4$の$1$次元性から$E_8$の全係数と代数的保型形式へ
-次章<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->では、定数項$1$で重さ$4$のアイゼンシュタイン級数$E_4(\tau)$を構成します。<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](#thm-46-4)<!--/ref-->(3)より$\theta_{E_8} = E_4$が直ちに従い、$E_8$格子の長さの二乗$2n$のベクトル個数が$240\sigma_3(n)$本と確定します。さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
+次章<!--ch:lattice-theta-poincare-->[第47章](./ch47-lattice-theta-and-poincare-series.md)<!--/ch-->では、定数項$1$で重さ$4$のアイゼンシュタイン級数$E_4(\tau)$を構成します。<!--ref:modular-forms-theta#thm-46-4|定理 {n}.4-->[定理 46.4](#thm-46-4)<!--/ref-->(3)より$\theta_{E_8} = E_4$が直ちに従い、$E_8$格子の長さの二乗$2n$のベクトル個数が$240\sigma_3(n)$本と確定します。さらに<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
 :::
 
 ---
