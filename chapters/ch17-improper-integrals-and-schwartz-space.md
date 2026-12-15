@@ -730,8 +730,6 @@ $$
 <a id="sec-17-4"></a>
 ## §17.4 演習問題
 
-無限積分の極限交換・順序交換の落とし穴を見極め、シュワルツ空間$\mathcal{S}(\mathbb{R})$の計算を手で身につけるため4問を用意した。<!--ex:improper-schwartz#exr-17-1|問題 {n}.1-->[問題 17.1](../exercises/ex17.md#exr-17-1)<!--/ex-->は極限交換が成り立たない反例と優関数の見つけ方、<!--ex:improper-schwartz#exr-17-2|問題 {n}.2-->[問題 17.2](../exercises/ex17.md#exr-17-2)<!--/ex-->はパラメータ付き積分の微分・順序交換を用いたディリクレ積分$\int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}$の厳密証明、<!--ex:improper-schwartz#exr-17-3|問題 {n}.3-->[問題 17.3](../exercises/ex17.md#exr-17-3)<!--/ex-->はエルミート多項式を伴うガウス関数の$\mathcal{S}(\mathbb{R})$所属と半ノルム評価、<!--ex:improper-schwartz#exr-17-4|問題 {n}.4-->[問題 17.4](../exercises/ex17.md#exr-17-4)<!--/ex-->は$\mathcal{S}(\mathbb{R})$が微分・多項式乗算・積のもとで閉じることの一般証明を扱う。
-
 ---
 
 <a id="col-17-01"></a>

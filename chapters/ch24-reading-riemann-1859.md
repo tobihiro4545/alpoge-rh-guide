@@ -662,17 +662,6 @@ $$
 <a id="sec-24-5"></a>
 ## §24.5 演習問題
 
-原論文の対称テータ表示・$\log\zeta(s)$のメリン変換・グラム級数の再配列構造・そして自明零点積分項の漸近挙動を手計算で確かめよう。解答は各問のリンク先にある折りたたみ欄を参照せよ。
-
-1. **問題 24.1（証明｜★★☆）**
-   <!--ref:riemann-1859#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref--> (2)の積分表示において$s = \frac{1}{2} + it$（$t \in \mathbb{R}$）を代入し、$\Xi(t) := \xi(\frac{1}{2} + it)$が実数$t$に対して実数値をとる偶関数であること（したがって奇数階導関数がすべて$\xi^{(2k + 1)}(\frac{1}{2}) = 0$）、および$t = 0$で$\xi(\frac{1}{2}) = \Xi(0) > 0$であることを直接積分表示から確かめよ（<!--ex:riemann-1859#exr-24-1|問題 24.1-->[問題 24.1](../exercises/ex24.md#exr-24-1)<!--/ex-->）。
-2. **問題 24.2（証明｜★★☆）**
-   $\operatorname{Re}(s) > 1$のすべての$s$に対して、リーマン原論文が$\Pi_0(x)$を取り出す出発点とした関係式$\frac{\log\zeta(s)}{s} = \int_1^\infty \Pi_0(x)x^{-s - 1}\,dx$（および$\frac{\log\zeta(s)}{s} = \int_0^\infty \Pi_0(e^u)e^{-su}\,du$）を、<!--ref:zeta-wall#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-log-derivative-and-real-wall.md#thm-4-1)<!--/ref--> (3)（実軸$s > 1$）と一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）を併用して厳密に導け（<!--ex:riemann-1859#exr-24-2|問題 24.2-->[問題 24.2](../exercises/ex24.md#exr-24-2)<!--/ex-->）。
-3. **問題 24.3（計算・評価｜★★☆）**
-   $x > 1$に対し対数積分のべき級数表示$\operatorname{li}(e^u) = \gamma_{\mathrm{E}} + \log u + \sum_{k=1}^\infty \frac{u^k}{k\cdot k!}$を用いて有限和$S_M(x) := \sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$を展開し、2つの条件収束級数$\sum_{m=1}^\infty \frac{\mu(m)}{m} = 0$および$\sum_{m=1}^\infty \frac{\mu(m)\log m}{m} = -1$を追加仮定したもとで、極限$\lim_{M \to \infty} S_M(x)$が<!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (3)のグラム級数$R(x)$に一致することを条件付きで導け（<!--ex:riemann-1859#exr-24-3|問題 24.3-->[問題 24.3](../exercises/ex24.md#exr-24-3)<!--/ex-->）。
-4. **問題 24.4（計算・評価｜★★☆）**
-   <!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2)に現れる自明零点積分項$T(x) := \int_x^\infty \frac{dt}{t(t^2 - 1)\log t}$について、すべての$x > 1$で$T(x) > 0$かつ$x \to 1+$で$T(x) \sim \frac{1}{2(x - 1)}$、さらに$x \ge 2$のとき$T(x) = \frac{1}{2x^2\log x} + O\!\left(\frac{1}{x^2(\log x)^2}\right)$となることを示せ（<!--ex:riemann-1859#exr-24-4|問題 24.4-->[問題 24.4](../exercises/ex24.md#exr-24-4)<!--/ex-->）。
-
 ---
 
 <a id="col-24-01"></a>

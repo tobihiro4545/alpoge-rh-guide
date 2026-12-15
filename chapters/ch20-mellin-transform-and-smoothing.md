@@ -693,17 +693,6 @@ $$
 <a id="sec-20-4"></a>
 ## §20.4 演習問題
 
-本章で学んだメリン変換・対称軟化子・平滑化ペロン表示の威力を、計算と証明を通じて体に染み込ませよう。各問の詳細・ヒント・解答は、それぞれのリンク先の演習ページを参照せよ。
-
-1. **問題 20.1（計算・応用｜★★☆）**
-   カーエン＝メリン積分（<!--ref:mellin#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (4)）を拡張して重み$(n/x)^k e^{-n/x}$（$k \in \mathbb{Z}_{\ge 0}$）に対する平滑化素数和$\sum_{n=2}^\infty \Lambda(n)(n/x)^k e^{-n/x}$を$\frac{1}{2\pi i}\int_{(c)}(-\frac{\zeta'(s)}{\zeta(s)})\Gamma(s + k)x^s\,ds$へ書き換え、とくに$k = 0$の場合に線積分を$\operatorname{Re}(s) = -\frac{1}{2}$へ移動して$x - \sum_\rho \Gamma(\rho)x^\rho - \log(2\pi) + O(x^{-1/2})$型の展開と漸近主項$x$を導け（<!--ex:mellin#exr-20-1|問題 20.1-->[問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->）。
-2. **問題 20.2（計算｜★★☆）**
-   チェザロ＝リース平均重み$r_k(y) := (1 - y)_+^{k - 1}$（$k \ge 1$）のメリン変換$\widetilde{r_k}(s) = \frac{\Gamma(k)\Gamma(s)}{\Gamma(s + k)}$（ベータ関数表示）を計算し、$k$が増えるにつれてペロン核が$s^{-k}$の速さで減衰して絶対収束化する仕組みを確かめよ（<!--ex:mellin#exr-20-2|問題 20.2-->[問題 20.2](../exercises/ex20.md#exr-20-2)<!--/ex-->）。
-3. **問題 20.3（証明｜★★☆）**
-   乗法的畳み込み$(f *_\times g)(x) := \int_0^\infty f(x/y)g(y)\,\frac{dy}{y}$のもとで、メリン変換が通常の積$\widetilde{f *_\times g}(s) = \widetilde{f}(s)\widetilde{g}(s)$に移ることを<!--ref:improper-schwartz#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-improper-integrals-and-schwartz-space.md#thm-17-2)<!--/ref-->を用いて厳密に証明せよ（<!--ex:mellin#exr-20-3|問題 20.3-->[問題 20.3](../exercises/ex20.md#exr-20-3)<!--/ex-->）。
-4. **問題 20.4（証明・評価｜★★★）**
-   $\psi_\varepsilon(x) = (\psi *_\times \widetilde{K}_\varepsilon)(x)$と生の階段$\psi(x)$との差$\lvert \psi(x) - \psi_\varepsilon(x)\rvert$が、$\psi(x e^\varepsilon) - \psi(x e^{-\varepsilon})$で上から挟めることを示し、対称軟化子による平滑化から生の階段への誤差比較不等式を証明せよ。これは第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）で別の重みとメリン変換を用いて行う片側帰着とは異なるが、本問の中で完結する初等的な比較技法である（<!--ex:mellin#exr-20-4|問題 20.4-->[問題 20.4](../exercises/ex20.md#exr-20-4)<!--/ex-->）。
-
 ---
 
 <a id="col-20-01"></a>

@@ -624,17 +624,6 @@ $$
 <a id="sec-21-4"></a>
 ## §21.4 演習問題
 
-超関数の微分・緩増加空間でのフーリエ変換・そしてヴェイユ型明示公式の美しい対称性を自分の手で確かめよう。各問のヒントと解答は、以下の各問リンク先の折りたたみ欄を参照せよ。
-
-1. **問題 21.1（計算・証明｜★★☆）**
-   区分的滑らかな関数$E(x) := \frac{1}{2}e^{-\lvert x\rvert}$の超関数微分を2階まで計算し、$T_E'' - T_E = -\delta_0$（すなわち$\bigl(1 - \frac{d^2}{dx^2}\bigr)T_E = \delta_0$であり、作用素$1 - \frac{d^2}{dx^2}$の基本解となること）が$\mathcal{D}'(\mathbb{R})$で成り立つこと、およびその符号関係から$u(x) := -\int_{-\infty}^\infty E(x - y)g(y)\,dy$が$u'' - u = g$を満たすことを示せ（<!--ex:distributions-weil#exr-21-1|問題 21.1-->[問題 21.1](../exercises/ex21.md#exr-21-1)<!--/ex-->）。
-2. **問題 21.2（計算｜★★☆）**
-   $\mathcal{S}'(\mathbb{R})$における超関数フーリエ変換を用いて、多項式$x^k$のフーリエ像$\widehat{T_{x^k}} = (-2\pi i)^{-k}\delta_0^{(k)}$、およびヘビサイド階段$T_H \in \mathcal{S}'(\mathbb{R})$に対する関係式$2\pi i y\,\widehat{T_H} = T_1$を導け（<!--ex:distributions-weil#exr-21-2|問題 21.2-->[問題 21.2](../exercises/ex21.md#exr-21-2)<!--/ex-->）。
-3. **問題 21.3（証明・応用｜★★☆）**
-   $a > 0$と中心シフト$u_0 \in \mathbb{R}$を固定したシフト付きガウス試験関数$h(u) := e^{-a(u - u_0)^2}$について、双対変換$\Phi(s)$が整関数であり平方完成で陽に表されること、さらに任意の帯領域で垂直方向にガウス急減衰することを用いて、$C_c^\infty(\mathbb{R})$でないこの$h$に対してもヴェイユ型明示公式（<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)）が成り立つことを証明せよ（<!--ex:distributions-weil#exr-21-3|問題 21.3-->[問題 21.3](../exercises/ex21.md#exr-21-3)<!--/ex-->）。
-4. **問題 21.4（証明｜★★★）**
-   $g \in \mathcal{D}(\mathbb{R})$に対し畳み込み$h(u) := \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を作るとき、$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$となること、さらにリーマン予想が成り立つと仮定すると零点上の和$\sum_\rho \Phi(\rho) \ge 0$が必ず非負になることを確かめよ（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）。
-
 ---
 
 <a id="col-21-01"></a>

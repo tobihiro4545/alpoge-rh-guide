@@ -364,27 +364,6 @@ $$
 <a id="sec-23-4"></a>
 ## §23.4 演習問題
 
-明示公式の$0 < x \le 1$における双対性と境界挙動、条件収束から絶対収束への転換、零点逆数和の閉形式、そして特殊な仮定のもとで例外4つ組が生む振動を自分の手で計算してみよう。解答は各問の折りたたみ欄を参照せよ。
-
-1. **問題 23.1（計算・証明｜★★☆）**
-   $0 < x \le 1$において打ち切りペロン積分が$0$へ収束することを示し、対称和$S_T(x) := \sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$が$0 < x < 1$では対称性$\rho \mapsto 1 - \rho$を通じた$y = 1/x$との双対関係から、$x = 1$では共役ペア和の絶対収束から極限を持つことを証明せよ。さらに有限長方形の留数計算により$\operatorname{Re}(s) = -\frac{1}{2}$上の線積分との関係を導き、任意の$\delta > 0$に対して区間$(1, 1 + \delta)$上で$S_T(x)$が一様収束しないことを確かめよ（<!--ex:explicit-formula#exr-23-1|問題 {n}.1-->[問題 23.1](../exercises/ex23.md#exr-23-1)<!--/ex-->）。
-2. **問題 23.2（証明｜★★☆）**
-   階段$\psi(x)$を1回積分した関数$\psi_1(x) := \int_0^x \psi(t)\,dt$に対して、<!--ex:perron-distributions#exr-22-1|第{n}章 問題 {n}.1-->[第22章 問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->の結果から絶対収束明示公式
-
-   $$
-   \begin{aligned}
-   \psi_1(x)
-   &= \frac{x^2}{2} - \sum_{\rho} \frac{x^{\rho + 1}}{\rho(\rho + 1)} - x\log(2\pi) \\
-   &\quad + \frac{\zeta'(-1)}{\zeta(-1)} - \sum_{k = 1}^{\infty} \frac{x^{1 - 2k}}{2k(2k - 1)}
-   \end{aligned}
-   $$
-
-   を導き、$\lvert\rho + 1\rvert \ge \lvert\rho\rvert$を通じて零点和が絶対収束することを確かめよ（<!--ex:explicit-formula#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->）。
-3. **問題 23.3（計算｜★★☆）**
-   <!--ref:zeros#thm-16-2|第{n}章 定理 {n}.2-->[第16章 定理 16.2](./ch16-critical-strip-zeros-and-riemann-hypothesis.md#thm-16-2)<!--/ref--> (3)の部分分数展開と$s = 1$近傍の正規収束を用いて、すべての非自明零点にわたる和$\sum_\rho \frac{1}{\rho(1 - \rho)} = 2 + \gamma_{\mathrm{E}} - \log(4\pi)$および$\frac{\xi'(1)}{\xi(1)} = -B$を厳密に計算せよ（<!--ex:explicit-formula#exr-23-3|問題 {n}.3-->[問題 23.3](../exercises/ex23.md#exr-23-3)<!--/ex-->）。
-4. **問題 23.4（評価・応用｜★★★）**
-   もし仮に$\zeta(s)$が実部$\beta_0 \in (\frac{1}{2}, 1)$を持つ単純な例外4つ組$\{\rho_0, \overline{\rho_0}, 1 - \rho_0, 1 - \overline{\rho_0}\}$を1組だけ持ち、他のすべての非自明零点は臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$上にあるという仮想的な状況を考えるとき、打ち切り明示公式を用いて、十分大きい任意の$X$に対し区間$[X, X e^{2\pi/\gamma_0}]$内で$\psi(x) - x$が正負両側に$\pm c\,x^{\beta_0}$規模の値をとることを示せ（<!--ex:explicit-formula#exr-23-4|問題 {n}.4-->[問題 23.4](../exercises/ex23.md#exr-23-4)<!--/ex-->）。
-
 ---
 
 <a id="col-23-01"></a>

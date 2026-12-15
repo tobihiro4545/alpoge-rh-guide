@@ -600,8 +600,6 @@ $s \in [0.20, 0.80]$と$\Gamma_{r, R, \delta}$のパラメータ（$r \in [0.02,
 <a id="sec-8-5"></a>
 ## §8.5 演習問題
 
-本章の定着のため4問（<!--ex:residues#exr-8-1|問題 {n}.1-->[問題 8.1](../exercises/ex08.md#exr-8-1)<!--/ex-->〜<!--ex:residues#exr-8-4|問題 {n}.4-->[問題 8.4](../exercises/ex08.md#exr-8-4)<!--/ex-->）を用意した。<!--ex:residues#exr-8-1|問題 {n}.1-->[問題 8.1](../exercises/ex08.md#exr-8-1)<!--/ex-->は多円環でのローラン展開、<!--ex:residues#exr-8-2|問題 {n}.2-->[問題 8.2](../exercises/ex08.md#exr-8-2)<!--/ex-->は特異点分類と留数計算、<!--ex:residues#exr-8-3|問題 {n}.3-->[問題 8.3](../exercises/ex08.md#exr-8-3)<!--/ex-->は半円路による実積分、<!--ex:residues#exr-8-4|問題 {n}.4-->[問題 8.4](../exercises/ex08.md#exr-8-4)<!--/ex-->は二重極を含む鍵穴周回路の積分を扱う。
-
 ---
 
 <a id="col-08-01"></a>

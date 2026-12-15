@@ -359,8 +359,6 @@ $$
 <a id="sec-10-4"></a>
 ## §10.4 演習問題
 
-無限積と三角関数の部分分数・積表示を手を動かして定着させるため$4$問を用意した。<!--ex:infinite-products#exr-10-1|問題 {n}.1-->[問題 10.1](../exercises/ex10.md#exr-10-1)<!--/ex-->は無限積の収束・発散の判定と収束因子付き無限積$G_1(z)$、<!--ex:infinite-products#exr-10-2|問題 {n}.2-->[問題 10.2](../exercises/ex10.md#exr-10-2)<!--/ex-->は余接展開の微分・$\zeta(4) = \frac{\pi^4}{90}$・$\cos(\pi z)$と$\sinh(\pi z)$の積表示、<!--ex:infinite-products#exr-10-3|問題 {n}.3-->[問題 10.3](../exercises/ex10.md#exr-10-3)<!--/ex-->は正の零点は$N$個、負の零点は$2N$個、原点の因子$\pi z$をもつ非対称部分積$\pi z\prod_{n=1}^N(1 - z/n)\prod_{m=1}^{2N}(1 + z/m)$が余分な指数因子を生む現象、<!--ex:infinite-products#exr-10-4|問題 {n}.4-->[問題 10.4](../exercises/ex10.md#exr-10-4)<!--/ex-->は$\log\frac{\sin(\pi z)}{\pi z}$のべき級数展開からすべての偶数ゼータ値$\zeta(2k)$と$\zeta(6) = \frac{\pi^6}{945}$を取り出す計算を扱う。
-
 ---
 
 <a id="col-10-01"></a>

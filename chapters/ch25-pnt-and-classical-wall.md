@@ -537,17 +537,6 @@ $s \ne \rho$で$(s - \rho)^{m - 1}$を割り$s \to \rho$とすれば$m h(\rho) =
 <a id="sec-25-4"></a>
 ## §25.4 演習問題
 
-素数定理の周辺帰結・$1/\zeta(1 + it)$（$\lvert t\rvert \ge 2$）の定量評価・メビウス関数和の収束・そして固定した非負三角多項式でなぜ$c_0 > \frac{1}{2}c_1$の制約が生じるかを自分の手で確かめよう。解答は[演習問題ページ](../exercises/ex25.md)の各問下の折りたたみ欄を参照せよ。
-
-1. **問題 25.1（計算・応用｜★★☆）**
-   誤差項付き素数定理（<!--ref:pnt#thm-25-2|定理 {n}.2-->[定理 25.2](#thm-25-2)<!--/ref--> (3)）を用いて、$n$番目の素数$p_n$が漸近公式$p_n = n\log n + n\log\log n + O(n)$（とくに$p_n \sim n\log n$）を満たすことを証明せよ（<!--ex:pnt#exr-25-1|問題 25.1-->[問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->）。
-2. **問題 25.2（評価｜★★☆）**
-   <!--ref:pnt#lem-25-1|補題 {n}.1-->[補題 25.1](#lem-25-1)<!--/ref--> (2)第2式$\lvert\zeta(\sigma)^3\zeta(\sigma + it)^4\zeta(\sigma + 2it)\rvert \ge 1$と古典的評価$\lvert\zeta(\sigma + i\tau)\rvert \ll \log(\lvert\tau\rvert + 2)$および$\lvert\zeta'(\sigma + i\tau)\rvert \ll (\log(\lvert\tau\rvert + 2))^2$（$\sigma \ge 1 - \frac{1}{\log(\lvert\tau\rvert + 3)},\ \lvert\tau\rvert \ge 2$）を組み合わせることにより、$\sigma \ge 1 - \frac{c_4}{(\log(\lvert t\rvert + 2))^9},\ \lvert t\rvert \ge 2$（とくに$s = 1 + it,\ \lvert t\rvert \ge 2$）で$1/\zeta(s) = O\bigl((\log(\lvert t\rvert + 2))^7\bigr)$が従う仕組みを確かめよ（<!--ex:pnt#exr-25-2|問題 25.2-->[問題 25.2](../exercises/ex25.md#exr-25-2)<!--/ex-->）。
-3. **問題 25.3（証明・応用｜★★★）**
-   <!--ref:pnt#thm-25-2|定理 {n}.2-->[定理 25.2](#thm-25-2)<!--/ref-->と同様に、$1/\zeta(s)$に対する打ち切りペロン公式（<!--ex:perron-distributions#exr-22-3|第{n}章 問題 {n}.3-->[第22章 問題 22.3](../exercises/ex22.md#exr-22-3)<!--/ex-->）と古典的無零点領域（<!--ref:pnt#thm-25-1|定理 {n}.1-->[定理 25.1](#thm-25-1)<!--/ref-->）、および<!--ex:pnt#exr-25-2|問題 25.2-->[問題 25.2](../exercises/ex25.md#exr-25-2)<!--/ex-->の$1/\zeta(s)$評価を用いることで、メルテンス関数$M(x) := \sum_{n \le x}\mu(n) = O\bigl(x\exp(-c'(\log x)^{1/10})\bigr)$、さらに<!--ex:riemann-1859#exr-24-3|第{n}章 問題 {n}.3-->[第24章 問題 24.3](../exercises/ex24.md#exr-24-3)<!--/ex-->で予告した2つの級数公式$\sum_{n=1}^\infty \frac{\mu(n)}{n} = 0$および$\sum_{n=1}^\infty \frac{\mu(n)\log n}{n} = -1$が成り立つことを証明せよ（<!--ex:pnt#exr-25-3|問題 25.3-->[問題 25.3](../exercises/ex25.md#exr-25-3)<!--/ex-->）。
-4. **問題 25.4（証明｜★★★）**
-   任意の固定した非負実数係数を持つ三角多項式$P(\theta) := \sum_{k=0}^d c_k \cos(k\theta)$（$d \ge 1,\ c_0 > 0,\ c_k \ge 0$）がすべての$\theta \in \mathbb{R}$で$P(\theta) \ge 0$を満たすならば、必ず$c_0 > \frac{1}{2}c_1$（とくに一般には$c_1 < 2c_0$、比$\frac{c_1}{c_0}$はフェイェール核により$2$にいくらでも近づけられる）が成り立つことを証明し、<!--ref:pnt#thm-25-1|定理 {n}.1-->[定理 25.1](#thm-25-1)<!--/ref--> (2)と同型の局所不等式から得られる幅の限界を論じよ（<!--ex:pnt#exr-25-4|問題 25.4-->[問題 25.4](../exercises/ex25.md#exr-25-4)<!--/ex-->）。
-
 ---
 
 <a id="col-25-01"></a>

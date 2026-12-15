@@ -680,8 +680,6 @@ $$
 <a id="sec-11-4"></a>
 ## §11.4 演習問題
 
-本章の定理群を手計算と証明で定着させるため$4$問（<!--ex:gamma-function#exr-11-1|問題 {n}.1-->[問題 11.1](../exercises/ex11.md#exr-11-1)<!--/ex-->〜<!--ex:gamma-function#exr-11-4|問題 {n}.4-->[問題 11.4](../exercises/ex11.md#exr-11-4)<!--/ex-->）を用意した。<!--ex:gamma-function#exr-11-1|問題 {n}.1-->[問題 11.1](../exercises/ex11.md#exr-11-1)<!--/ex-->は半整数値と各極$s = -n$でのローラン展開の先頭$2$項、<!--ex:gamma-function#exr-11-2|問題 {n}.2-->[問題 11.2](../exercises/ex11.md#exr-11-2)<!--/ex-->は垂直線上の$|\Gamma(\sigma + it)|$の明示式と指数減衰、<!--ex:gamma-function#exr-11-3|問題 {n}.3-->[問題 11.3](../exercises/ex11.md#exr-11-3)<!--/ex-->は$\Gamma(x)$の対数凸性と$\Gamma'/\Gamma$の特殊値および余接展開との比較、<!--ex:gamma-function#exr-11-4|問題 {n}.4-->[問題 11.4](../exercises/ex11.md#exr-11-4)<!--/ex-->は実軸上で$\Gamma(x)$を特徴づけるボーア＝モレルップの定理を扱う。
-
 ---
 
 <a id="col-11-01"></a>

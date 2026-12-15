@@ -423,8 +423,6 @@ $R \to \infty$（$r \ge R \to \infty$）で右辺は$0$へ収束するため$g^{
 <a id="sec-15-4"></a>
 ## §15.4 演習問題
 
-ボレル＝カラテオドリの補題とアダマール分解定理を手で使いこなすため$4$問を用意した。<!--ex:hadamard-product#exr-15-1|問題 {n}.1-->[問題 15.1](../exercises/ex15.md#exr-15-1)<!--/ex-->はボレル＝カラテオドリの補題によるリウヴィルの定理の精密化、<!--ex:hadamard-product#exr-15-2|問題 {n}.2-->[問題 15.2](../exercises/ex15.md#exr-15-2)<!--/ex-->は無零点・位数$1$以下の整関数が$e^{A + Bz}$に限られることの直接証明、<!--ex:hadamard-product#exr-15-3|問題 {n}.3-->[問題 15.3](../exercises/ex15.md#exr-15-3)<!--/ex-->は$1$次標準因子$E_1$と$2$次標準因子$E_2$の級数評価の対比、<!--ex:hadamard-product#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex-->は$\cos(\pi z)$と$\frac{e^z - 1}{z}$のアダマール分解および位数$2$の反例を扱う。
-
 ---
 
 <a id="col-15-01"></a>

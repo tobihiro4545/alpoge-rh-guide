@@ -755,8 +755,6 @@ $$
 <a id="sec-3-5"></a>
 ## §3.5 演習問題
 
-本章で確立したディリクレ級数の積と微分、オイラー積、およびバーゼル問題$\zeta(2) = \frac{\pi^2}{6}$を自分の手で確かめ定着させるため、4つの演習問題（<!--ex:zeta-euler#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->〜<!--ex:zeta-euler#exr-3-4|問題 {n}.4-->[問題 3.4](../exercises/ex03.md#exr-3-4)<!--/ex-->）を用意した。<!--ex:zeta-euler#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->と<!--ex:zeta-euler#exr-3-4|問題 {n}.4-->[問題 3.4](../exercises/ex03.md#exr-3-4)<!--/ex-->では基本的な数論的関数とリウヴィル関数のディリクレ級数を$\zeta(s)$で表し、<!--ex:zeta-euler#exr-3-2|問題 {n}.2-->[問題 3.2](../exercises/ex03.md#exr-3-2)<!--/ex-->では$\zeta(4) = \frac{\pi^4}{90}$を初等証明し、<!--ex:zeta-euler#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->では$\zeta(2) = \frac{\pi^2}{6}$が「2つの自然数が互いに素である確率」を支配する様子を体験する。
-
 ---
 
 <a id="col-03-01"></a>

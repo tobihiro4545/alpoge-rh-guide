@@ -369,8 +369,6 @@ $$
 <a id="sec-13-4"></a>
 ## §13.4 演習問題
 
-関数等式と$\xi(s)$の対称性・特殊値を定着させるため$4$問を用意した。<!--ex:functional-equation#exr-13-1|問題 {n}.1-->[問題 13.1](../exercises/ex13.md#exr-13-1)<!--/ex-->はベルヌーイ数と正偶数公式$\zeta(2k)$、<!--ex:functional-equation#exr-13-2|問題 {n}.2-->[問題 13.2](../exercises/ex13.md#exr-13-2)<!--/ex-->は$\zeta'(0) = -\frac{1}{2}\log(2\pi)$と$\xi(-2k)$の明示式、<!--ex:functional-equation#exr-13-3|問題 {n}.3-->[問題 13.3](../exercises/ex13.md#exr-13-3)<!--/ex-->は$\xi(s)$の零点対応・$4$つ組対称性と実軸上の正値性、<!--ex:functional-equation#exr-13-4|問題 {n}.4-->[問題 13.4](../exercises/ex13.md#exr-13-4)<!--/ex-->は非対称形関数等式の乗法因子$\chi_{\mathrm{FE}}(s)$の反転恒等式$\chi_{\mathrm{FE}}(s)\chi_{\mathrm{FE}}(1 - s) = 1$と臨界線上の絶対値$1$性を扱う。
-
 ---
 
 <a id="col-13-01"></a>
