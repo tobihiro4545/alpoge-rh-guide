@@ -4,7 +4,7 @@
 
 この歴史的短編には、現代の解析的整数論のほとんどすべての種子が詰め込まれている。実に本書第I部〜第III部で私たちが学んできた複素解析のハンケル積分路（<!--ch:continuation-->[第12章](./ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->）、関数等式と$\xi(s)$（<!--ch:functional-equation-->[第13章](./ch13-functional-equation-and-xi.md)<!--/ch-->）、零点の個数公式$N(T)$（<!--ch:zeros-->[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）、ヤコビのテータ変換（<!--ch:poisson-theta-->[第19章](./ch19-fourier-series-poisson-and-theta.md)<!--/ch-->）、そして前章の明示公式（<!--ch:explicit-formula-->[第23章](./ch23-explicit-formula-and-spectrum.md)<!--/ch-->）は、この全集第2版約8ページ分の設計図を読み解くための装備にほかならなかった。
 
-本章では、リーマン原論文の記述そのものと後世による厳密な現代的再構成を明確に区別しながら、**第1段階：原論文の記号対照表**、**第2段階：テータ変換による関数等式の第2証明（原論文前半）**、**第3段階：$\Pi_0(x)$の明示公式と近似関数$R(x)$（原論文後半）**を順に完全読解する。さらにこの第2証明で現れる「テータ核による正則化メリン積分」と反転対称性の活用が、第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第38章](../outline.md#ch-lattice-theta-poincare)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）で予告する**レヴェント・アルポゲ**（Levent Alpöge）らの「連鎖テータリフト（chained theta lifts）」という構想とも着想の系譜で響き合うことを確認し、1859年から現在に至る「ミッシングリンク」の全体像を見渡そう。
+本章では、リーマン原論文の記述そのものと後世による厳密な現代的再構成を明確に区別しながら、**第1段階：原論文の記号対照表**、**第2段階：テータ変換による関数等式の第2証明（原論文前半）**、**第3段階：$\Pi_0(x)$の明示公式と近似関数$R(x)$（原論文後半）**を順に完全読解する。さらにこの第2証明で現れる「テータ核による正則化メリン積分」と反転対称性の活用が、第V部（<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->）の指標付きテータ反転や第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の格子テータ級数を経て、第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）で扱う**レヴェント・アルポゲ**（Levent Alpöge）らの「連鎖テータリフト（chained theta lifts）」という構想とも着想の系譜で響き合うことを確認し、1859年から現在に至る「ミッシングリンク」の全体像を見渡そう。
 
 ---
 
@@ -202,7 +202,7 @@ $$
 
 最後に、任意のコンパクト集合$K \subset \mathbb{C}$をとると、$R := \max_{s \in K}\max(\lvert s\rvert, \lvert 1 - s\rvert) < \infty$に対して$x \ge 1$上で$\lvert x^{s/2} + x^{(1 - s)/2}\rvert \le 2x^{R/2}$であり、<!--ref:poisson-theta#thm-19-3|第{n}章 定理 {n}.3-->[第19章 定理 19.3](./ch19-fourier-series-poisson-and-theta.md#thm-19-3)<!--/ref--> (3)より$0 < \theta(x) - 1 < 3e^{-\pi x}$ゆえ$\int_1^\infty 6e^{-\pi x}x^{R/2 - 1}\,dx < \infty$である。したがって<!--ref:identity-continuation#thm-7-4|第{n}章 定理 {n}.4-->[第7章 定理 7.4](./ch07-identity-theorem-and-zeta-extension.md#thm-7-4)<!--/ref-->により右辺の積分は**全複素平面$\mathbb{C}$上の整関数**を定義し、定数項$\frac{1}{2}$および係数$-\frac{s(1 - s)}{4}$を含めた右辺の式全体もまた$\mathbb{C}$上の整関数となる。この式全体が$\operatorname{Re}(s) > 1$で整関数$\xi(s)$と一致するため、一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）によって$\mathbb{C}$全域で等号が成り立つ。さらに$s$と$1 - s$を入れ替えても$s(1 - s)$と$x^{s/2} + x^{(1 - s)/2}$が不変であるため、$\xi(s) = \xi(1 - s)$が直ちに従う（また$s = 0$または$s = 1$を代入すれば$s(1 - s) = 0$より$\xi(0) = \xi(1) = \frac{1}{2}$も同時に確かめられる）。$\blacksquare$
 
-::: tip ここを覚えておこう（後の章への伏線：テータ核の変換と第V部への展望）
+::: tip ここを覚えておこう（後の章への伏線：テータ核の変換と第VI部・第VII部への展望）
 <!--ref:riemann-1859#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref-->のからくりをもう一度眺めてみてください。
 
 - **空間側の関数**
@@ -210,7 +210,7 @@ $$
 - **メリン積分による変換**
   この$\theta(x)$から極成分を引いて核$x^{s/2}$と積分することで、$\zeta(s)$の完備化関数$\xi(s)$が現れ、テータ反転の対称性がそのまま$\xi(s) = \xi(1 - s)$へ翻訳されました。
 
-第V部（<!--ch:lattice-theta-poincare..main-inequality-->[第38章](../outline.md#ch-lattice-theta-poincare)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）の予告として触れておくと、2026年11月20日に公表された**レヴェント・アルポゲ**（Levent Alpöge）らの概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）でも、ユニタリ群間の**連鎖テータリフト**（chained theta lifts）というフーリエ解析的手法が戦略の柱として挙げられています。もちろん第V部の具体的な仕組みは一次資料の精査を経て該当章で丁寧に導入しますが、テータ核の積分変換と対称性を使って数論的情報を引き出すという着想の遠い出発点として、1859年のリーマンのこの第2証明を心に留めておきましょう。
+このテータ反転の原理は、第V部（<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->）で原始指標の指標付きテータ反転とディリクレ$L$関数の関数等式を生み、さらに第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）で多次元ポアソン和公式による格子テータ級数の変換法則へと一般化されます。そして第VII部（<!--ch:cm-theta-behrend..main-inequality-->[第47章](../outline.md#ch-cm-theta-behrend)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）では、2026年11月20日に公表されたレヴェント・アルポゲらの概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）が柱に据える、ユニタリ群間の**連鎖テータリフト**（chained theta lifts、<!--ch:theta-lifts-->[第49章](../outline.md#ch-theta-lifts)<!--/ch-->）へと発展します。もちろん第VII部の証明にはCM体の不活性素数や外部定理の引用を含む有限次元空間上の議論が加わりますが、テータ核の変換と対称性から数論的情報を引き出すという着想の遠い出発点として、1859年のリーマンのこの第2証明を心に留めておきましょう。
 :::
 
 ---
@@ -661,17 +661,6 @@ $$
 
 <a id="sec-24-5"></a>
 ## §24.5 演習問題
-
-原論文の対称テータ表示・$\log\zeta(s)$のメリン変換・グラム級数の再配列構造・そして自明零点積分項の漸近挙動を手計算で確かめよう。解答は各問のリンク先にある折りたたみ欄を参照せよ。
-
-1. **問題 24.1（証明｜★★☆）**
-   <!--ref:riemann-1859#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref--> (2)の積分表示において$s = \frac{1}{2} + it$（$t \in \mathbb{R}$）を代入し、$\Xi(t) := \xi(\frac{1}{2} + it)$が実数$t$に対して実数値をとる偶関数であること（したがって奇数階導関数がすべて$\xi^{(2k + 1)}(\frac{1}{2}) = 0$）、および$t = 0$で$\xi(\frac{1}{2}) = \Xi(0) > 0$であることを直接積分表示から確かめよ（<!--ex:riemann-1859#exr-24-1|問題 24.1-->[問題 24.1](../exercises/ex24.md#exr-24-1)<!--/ex-->）。
-2. **問題 24.2（証明｜★★☆）**
-   $\operatorname{Re}(s) > 1$のすべての$s$に対して、リーマン原論文が$\Pi_0(x)$を取り出す出発点とした関係式$\frac{\log\zeta(s)}{s} = \int_1^\infty \Pi_0(x)x^{-s - 1}\,dx$（および$\frac{\log\zeta(s)}{s} = \int_0^\infty \Pi_0(e^u)e^{-su}\,du$）を、<!--ref:zeta-wall#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-log-derivative-and-real-wall.md#thm-4-1)<!--/ref--> (3)（実軸$s > 1$）と一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）を併用して厳密に導け（<!--ex:riemann-1859#exr-24-2|問題 24.2-->[問題 24.2](../exercises/ex24.md#exr-24-2)<!--/ex-->）。
-3. **問題 24.3（計算・評価｜★★☆）**
-   $x > 1$に対し対数積分のべき級数表示$\operatorname{li}(e^u) = \gamma_{\mathrm{E}} + \log u + \sum_{k=1}^\infty \frac{u^k}{k\cdot k!}$を用いて有限和$S_M(x) := \sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$を展開し、2つの条件収束級数$\sum_{m=1}^\infty \frac{\mu(m)}{m} = 0$および$\sum_{m=1}^\infty \frac{\mu(m)\log m}{m} = -1$を追加仮定したもとで、極限$\lim_{M \to \infty} S_M(x)$が<!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (3)のグラム級数$R(x)$に一致することを条件付きで導け（<!--ex:riemann-1859#exr-24-3|問題 24.3-->[問題 24.3](../exercises/ex24.md#exr-24-3)<!--/ex-->）。
-4. **問題 24.4（計算・評価｜★★☆）**
-   <!--ref:riemann-1859#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2)に現れる自明零点積分項$T(x) := \int_x^\infty \frac{dt}{t(t^2 - 1)\log t}$について、すべての$x > 1$で$T(x) > 0$かつ$x \to 1+$で$T(x) \sim \frac{1}{2(x - 1)}$、さらに$x \ge 2$のとき$T(x) = \frac{1}{2x^2\log x} + O\!\left(\frac{1}{x^2(\log x)^2}\right)$となることを示せ（<!--ex:riemann-1859#exr-24-4|問題 24.4-->[問題 24.4](../exercises/ex24.md#exr-24-4)<!--/ex-->）。
 
 ---
 

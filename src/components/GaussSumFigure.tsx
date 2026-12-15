@@ -823,7 +823,7 @@ function PartialSumPathSvg({ data }: { readonly data: GaussSumData }) {
 }
 
 /* ============================================================================
- * メイン図解コンポーネント：fig-34-01（ガウス和を複素平面で足す）
+ * メイン図解コンポーネント：fig-40-01（ガウス和を複素平面で足す）
  * ============================================================================ */
 
 export function GaussSumFigure() {
@@ -892,8 +892,8 @@ export function GaussSumFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図34.1 ガウス和を複素平面で足す"
-      title={<>図 34.1　ガウス和を複素平面で足す（奇素数法 <MathInline tex={`q=${data.q}`} />）</>}
+      ariaLabel="図40.1 ガウス和を複素平面で足す"
+      title={<>図 40.1　ガウス和を複素平面で足す（奇素数法 <MathInline tex={`q=${data.q}`} />）</>}
       subtitle={
         <>
           最小の正の原始根 <MathInline tex={`g=${data.g}`} /> から <MathInline tex="\chi_j(g^k)=e(jk/(q-1))" />（<MathInline tex="\chi_j(0)=0" />）を作り、単位円上の各項と部分和{' '}
@@ -917,7 +917,7 @@ export function GaussSumFigure() {
       }
       disclaimer={
         <>
-          注意：本図は表示範囲の奇素数法 <MathInline tex="q\in\{3,5,7,11,13,17\}" /> に対する倍精度近似の観察であり、すべての法や指標に対する一般の証明の代わりにはなりません。厳密な証明は本文の定理 34.1 を参照してください。
+          注意：本図は表示範囲の奇素数法 <MathInline tex="q\in\{3,5,7,11,13,17\}" /> に対する倍精度近似の観察であり、すべての法や指標に対する一般の証明の代わりにはなりません。厳密な証明は本文の定理 40.1 を参照してください。
         </>
       }
     >
@@ -1043,7 +1043,7 @@ export function GaussSumFigure() {
         </div>
 
         <div className="p3-card">
-          <div className="p3-subhead"><span>数値読取・定理 34.1 の照合</span><span className="p3-kind-tag is-approx">倍精度近似</span></div>
+          <div className="p3-subhead"><span>数値読取・定理 40.1 の照合</span><span className="p3-kind-tag is-approx">倍精度近似</span></div>
           <dl className="p3-readout-list">
             <div className="p3-readout-row">
               <dt className="p3-readout-key">条件区分（原始性・周波数）</dt>
@@ -1057,7 +1057,7 @@ export function GaussSumFigure() {
                     : `主指標 χ₀ は非原始・t≠0 のため全和 G${subT} = −1（|G${subT}|=1 ≠ √${data.q}、原始条件外）。`
                   : data.t === 0
                     ? '非主指標 χⱼ は原始ですが t=0 のため直交性で全和 G₀ = 0（|Gₜ|=√q は t≠0 の主張）。'
-                    : `非主指標 χⱼ は原始かつ t≠0 のため定理 34.1 より全和で |G${subT}| = |G₁| = √${data.q}。`}
+                    : `非主指標 χⱼ は原始かつ t≠0 のため定理 40.1 より全和で |G${subT}| = |G₁| = √${data.q}。`}
               </dd>
             </div>
 
@@ -1109,8 +1109,8 @@ export function GaussSumFigure() {
                 {isAtFull
                   ? 'M=q−1 のため部分和終点と全和が一致（理論値は =、倍精度の丸め値は ≈ で表記）。'
                   : data.M === 0
-                    ? 'M=0（空和）で M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理34.1は全和の性質です。'
-                    : 'M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理34.1は全和の性質です。'}
+                    ? 'M=0（空和）で M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理40.1は全和の性質です。'
+                    : 'M<q−1 なので、まだ全項を足していません。値が全和と一致する場合もあります。定理40.1は全和の性質です。'}
                 {data.sqrtCircleApplies
                   ? ' |Gₜ|−√q などの残差は数学上厳密に 0 であり、約 10⁻¹⁵ などは計算機の丸め誤差です。'
                   : ' 理論値との残差は数学上厳密に 0 であり、約 10⁻¹⁵ などは計算機の丸め誤差です。'}

@@ -52,28 +52,39 @@ const TOC_TITLES: Record<string, string> = {
   'explicit-formula': '明示公式と零点スペクトル',
   'riemann-1859': '1859年リーマン原論文',
   pnt: '素数定理と古典的手法の壁',
-  'finite-fields': '有限体と体拡大の基礎',
-  'frobenius-function-field': 'フロベニウスと関数体入門',
+  'polynomial-rings': '環とイデアル・多項式環',
+  'finite-fields': '有限体の構造と存在一意性',
+  'frobenius-orbits': 'フロベニウスと軌道分解',
+  'frobenius-function-field': '関数体のゼータと関数等式',
+  'curve-models-zeta': '射影モデルと合同ゼータ',
   'congruence-zeta': '合同ゼータと曲線版RH',
-  'hasse-derivatives': '指標和とハッセ微分作用素',
-  stepanov: 'ステパノフ法の完全証明',
-  'smoothed-reduction': '重みつき素数和と片側帰着',
+  'hasse-derivatives': 'ハッセ微分と重複度評価',
+  'quadratic-twists-auxiliary': '二次ひねりと補助多項式',
+  stepanov: 'ステパノフ法と平方根評価',
+  'landau-positivity': 'ランダウの定理と振動',
+  'smoothed-reduction': '平滑化と長い窓の上界',
   'dirichlet-characters': 'ディリクレ指標と直交性',
+  'dirichlet-l-continuation': 'ディリクレL関数の接続',
   'primes-in-progressions': '算術級数定理の完全証明',
-  'dirichlet-grh': 'ガウス和とディリクレGRH',
-  'number-fields': '数体の素数分解と不活性素数',
+  'gauss-sums-functional-eq': 'ガウス和と関数等式',
+  'dirichlet-grh': 'ディリクレGRHと片側帰着',
+  'number-fields': '数体の整数環とイデアル',
+  'cm-fields-inert-primes': 'CM体と相対不活性素数',
   'dedekind-hecke': 'デデキントゼータとヘッケL',
-  'hermitian-lattices': 'エルミート格子とユニタリ群',
+  'hermitian-lattices': 'エルミート格子と保型形式',
   'lattice-theta-poincare': '格子テータ級数とポアンカレ',
-  'cm-theta-behrend': 'CM楕円曲線のテータ可除性',
-  'behrend-iwasawa-tower': 'ベーレントと岩澤類の塔',
-  'theta-lifts': '連鎖テータリフトと解析上界',
-  'gram-upper-bound': 'ポアンカレ対とグラム上界',
+  'cm-theta-behrend': 'CMテータの微分と可除性',
+  'behrend-iwasawa-tower': 'ベーレント補題と球面構成',
+  'theta-lifts': '連鎖テータリフトと定理B',
+  'gram-upper-bound': 'グラム行列式と指数上界',
   'arithmetic-lower-bound': 'ラリス内積公式と算術下界',
   'main-inequality': '主要不等式と証明の完結',
-  'lean-verification': 'Lean検証と証明の意味',
+  'long-window-comparison': '二経路の対照と論理監査',
+  'lean-verification': 'Lean形式化と定義の監査',
+  'verification-stages': '独立カーネルと検証の段階',
+  'unconditional-consequences': '素数分布への応用と限界',
   epilogue: 'リーマン予想のその先の数学',
-  appendix: '基礎定理と標準的定義',
+  appendix: '現代数学への四つの架け橋',
   bibliography: '参考文献一覧'
 };
 
@@ -95,11 +106,23 @@ function getPartGroupInfo(
       return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: '明示公式と1859年原論文' };
     }
     if (chapterNumber <= 34) {
-      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '別世界からの設計図と帰着' };
+      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '有限体と曲線上のリーマン予想' };
     }
-    return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '2026年の証明完結と形式検証' };
+    if (chapterNumber <= 41) {
+      return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '片側帰着とディリクレL関数' };
+    }
+    if (chapterNumber <= 46) {
+      return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体と格子・保型形式' };
+    }
+    if (chapterNumber <= 53) {
+      return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: 'テータリフトと主要不等式' };
+    }
+    return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '形式検証とその先の数学' };
   }
-  return { groupKey: 'closing', groupLabel: '終章・補遺', groupTitle: 'その先の数学と資料' };
+  if (kind === 'epilogue') {
+    return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '形式検証とその先の数学' };
+  }
+  return { groupKey: 'closing', groupLabel: '巻末', groupTitle: '補遺と参考文献' };
 }
 
 function buildBookPages(): BookPageNavItem[] {
@@ -176,8 +199,8 @@ function buildBookPages(): BookPageNavItem[] {
     badge: '参',
     label: '参考文献',
     groupKey: 'closing',
-    groupLabel: '終章・補遺',
-    groupTitle: 'その先の数学と資料',
+    groupLabel: '巻末',
+    groupTitle: '補遺と参考文献',
     title: '参考文献・一次資料一覧',
     tocTitle: TOC_TITLES.bibliography,
     status: 'verified',

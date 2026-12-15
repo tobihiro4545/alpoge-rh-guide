@@ -28,7 +28,7 @@ $$
 \end{aligned}
 $$
 
-が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、後の<!--ch:smoothed-reduction-->[第31章](../outline.md#ch-smoothed-reduction)<!--/ch-->や第V部（<!--ch:main-inequality-->[第44章](../outline.md#ch-main-inequality)<!--/ch-->）の直接の武器となる。
+が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、この公式そのものを後半の最終証明で直接使うわけではないものの、第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の平滑化による片側帰着や第VII部（<!--ch:theta-lifts..long-window-comparison-->[第49章](../outline.md#ch-theta-lifts)〜[第53章](../outline.md#ch-long-window-comparison)<!--/ch-->）の議論を見通すための重要な前提となる。
 
 ---
 
@@ -610,7 +610,7 @@ $$
 となり、求めるヴェイユの明示公式（$\Phi(1)$、$\Phi(0)$、$-\sum_\rho \Phi(\rho)$、およびガンマ積分項）が一点の曇りもなく導かれた！なお、このガンマ積分項の被積分関数は有界区間（頭部）では連続ゆえ有界であり、尾部（$\lvert t\rvert \to \infty$）でも$\Phi\!\left(\frac{1}{2} - it\right) \ll_h (1 + \lvert t\rvert)^{-2}$と$\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) \ll \log(\lvert t\rvert + 2)$（<!--ref:stirling-jensen#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-stirling-formula-and-jensen.md#thm-14-1)<!--/ref--> (3)）により積分可能であるため、右辺の積分も絶対収束する。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線：ヴェイユの正値性判定法）
-<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)はなぜ**一般化リーマン予想（GRH）と現代数論**で特別な地位を占めるのでしょうか？ 関数$g \in \mathcal{D}(\mathbb{R})$に対して畳み込み$h(u) := (g \star \widetilde{g})(u) = \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を入れると（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）、臨界線$s = \frac{1}{2} + it$上では$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$と**非負**になります！ 本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向（「リーマン予想$\implies$すべての$g \in \mathcal{D}(\mathbb{R})$から作る$h = g \star \widetilde{g}$に対して零点和$\sum_\rho \Phi(\rho)$が非負」）のみを証明し、逆向きはここでは証明しませんが、逆向きも含めた同値性（ヴェイユの正値性判定法）については、ヴェイユの1952年論文（[`[Wei1952]`](../references/bibliography.md#bib-wei1952)）の結果をこの節の正規化に翻訳した紹介にとどめます。後の第V部では、本章までの平滑化と解析の道具を土台として、保型形式とテータリフトによる現代的なアプローチへと進んでいきます。
+<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)はなぜ**一般化リーマン予想（GRH）と現代数論**で特別な地位を占めるのでしょうか？ 関数$g \in \mathcal{D}(\mathbb{R})$に対して畳み込み$h(u) := (g \star \widetilde{g})(u) = \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を入れると（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）、臨界線$s = \frac{1}{2} + it$上では$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$と**非負**になります！ 本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向（「リーマン予想$\implies$すべての$g \in \mathcal{D}(\mathbb{R})$から作る$h = g \star \widetilde{g}$に対して零点和$\sum_\rho \Phi(\rho)$が非負」）のみを証明し、逆向きはここでは証明しませんが、逆向きも含めた同値性（ヴェイユの正値性判定法）については、ヴェイユの1952年論文（[`[Wei1952]`](../references/bibliography.md#bib-wei1952)）の結果をこの節の正規化に翻訳した紹介にとどめます。後の第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）では本章までの平滑化とメリン解析の視点を前提に別の実重みによる片側帰着を整え、さらに第VI部・第VII部では有限次元保型形式と連鎖テータリフトによるアプローチへと進んでいきます。
 :::
 
 <a id="fig-21-01"></a>
@@ -623,17 +623,6 @@ $$
 
 <a id="sec-21-4"></a>
 ## §21.4 演習問題
-
-超関数の微分・緩増加空間でのフーリエ変換・そしてヴェイユ型明示公式の美しい対称性を自分の手で確かめよう。各問のヒントと解答は、以下の各問リンク先の折りたたみ欄を参照せよ。
-
-1. **問題 21.1（計算・証明｜★★☆）**
-   区分的滑らかな関数$E(x) := \frac{1}{2}e^{-\lvert x\rvert}$の超関数微分を2階まで計算し、$T_E'' - T_E = -\delta_0$（すなわち$\bigl(1 - \frac{d^2}{dx^2}\bigr)T_E = \delta_0$であり、作用素$1 - \frac{d^2}{dx^2}$の基本解となること）が$\mathcal{D}'(\mathbb{R})$で成り立つこと、およびその符号関係から$u(x) := -\int_{-\infty}^\infty E(x - y)g(y)\,dy$が$u'' - u = g$を満たすことを示せ（<!--ex:distributions-weil#exr-21-1|問題 21.1-->[問題 21.1](../exercises/ex21.md#exr-21-1)<!--/ex-->）。
-2. **問題 21.2（計算｜★★☆）**
-   $\mathcal{S}'(\mathbb{R})$における超関数フーリエ変換を用いて、多項式$x^k$のフーリエ像$\widehat{T_{x^k}} = (-2\pi i)^{-k}\delta_0^{(k)}$、およびヘビサイド階段$T_H \in \mathcal{S}'(\mathbb{R})$に対する関係式$2\pi i y\,\widehat{T_H} = T_1$を導け（<!--ex:distributions-weil#exr-21-2|問題 21.2-->[問題 21.2](../exercises/ex21.md#exr-21-2)<!--/ex-->）。
-3. **問題 21.3（証明・応用｜★★☆）**
-   $a > 0$と中心シフト$u_0 \in \mathbb{R}$を固定したシフト付きガウス試験関数$h(u) := e^{-a(u - u_0)^2}$について、双対変換$\Phi(s)$が整関数であり平方完成で陽に表されること、さらに任意の帯領域で垂直方向にガウス急減衰することを用いて、$C_c^\infty(\mathbb{R})$でないこの$h$に対してもヴェイユ型明示公式（<!--ref:distributions-weil#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2)）が成り立つことを証明せよ（<!--ex:distributions-weil#exr-21-3|問題 21.3-->[問題 21.3](../exercises/ex21.md#exr-21-3)<!--/ex-->）。
-4. **問題 21.4（証明｜★★★）**
-   $g \in \mathcal{D}(\mathbb{R})$に対し畳み込み$h(u) := \int_{-\infty}^\infty g(v)\overline{g(v - u)}\,dv$を作るとき、$\Phi(\frac{1}{2} + it) = \lvert\widehat{g}(-\frac{t}{2\pi})\rvert^2 \ge 0$となること、さらにリーマン予想が成り立つと仮定すると零点上の和$\sum_\rho \Phi(\rho) \ge 0$が必ず非負になることを確かめよ（<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->）。
 
 ---
 
@@ -649,5 +638,5 @@ $$
 
 シュワルツの理論が数学界に広まった直後の1952年、**アンドレ・ヴェイユ**（André Weil）は論文 *Sur les « formules explicites » de la théorie des nombres premiers*（[`[Wei1952]`](../references/bibliography.md#bib-wei1952)）を発表した。原著は、個別のディリクレ指標やデデキント・ゼータ関数を超えてより一般の$L$関数を扱い、明示公式を超関数と試験関数の視点から統一的に捉え直したものである。本章で扱った形は、その枠組みを有理数体上のリーマン・ゼータ関数$\zeta(s)$に特殊化した現代的な定式化であり、具体的な変数設定や証明手順自体は本章の記述による整理である。
 
-このような視点に立つと、素数冪の和（有限素点$p$）とガンマ因子$\Gamma'/\Gamma$の積分（無限素点$\infty$）が対等な足し算の相棒として並び、さらに本章の記号で畳み込み試験関数$h = g \star \widetilde{g}$に対する超関数汎関数の正値性がリーマン予想と同値になるという見通しが得られる（本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向のみを示し、逆向きも含めた同値性はヴェイユの1952年論文[`[Wei1952]`](../references/bibliography.md#bib-wei1952)の結果を本章の正規化に翻訳した紹介にとどめる；現代的解説として[`[IK04]`](../references/bibliography.md#bib-ik04), [`[MV06]`](../references/bibliography.md#bib-mv06)も参照）。本書ではこの平滑化と解析の道具立てを足がかりとして、後の第V部で保型形式やテータリフトを含む現代的なアプローチへと展望を広げていく予定である。
+このような視点に立つと、素数冪の和（有限素点$p$）とガンマ因子$\Gamma'/\Gamma$の積分（無限素点$\infty$）が対等な足し算の相棒として並び、さらに本章の記号で畳み込み試験関数$h = g \star \widetilde{g}$に対する超関数汎関数の正値性がリーマン予想と同値になるという見通しが得られる（本章では<!--ex:distributions-weil#exr-21-4|問題 21.4-->[問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex-->で順方向のみを示し、逆向きも含めた同値性はヴェイユの1952年論文[`[Wei1952]`](../references/bibliography.md#bib-wei1952)の結果を本章の正規化に翻訳した紹介にとどめる；現代的解説として[`[IK04]`](../references/bibliography.md#bib-ik04), [`[MV06]`](../references/bibliography.md#bib-mv06)も参照）。本書ではここで培った平滑化とスペクトル双対の見方を前提として、第V部（<!--ch:smoothed-reduction-->[第36章](./ch36-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->）の片側帰着を経て、第VI部・第VII部で有限次元保型形式と連鎖テータリフトによる現代的なアプローチへと展望を広げていく。
 :::

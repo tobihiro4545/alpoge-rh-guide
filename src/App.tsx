@@ -169,7 +169,7 @@ export function App() {
   const sectionTitlesMap = useMemo(() => {
     const map: Record<string, string> = {};
     for (const s of activePage.sections) {
-      const prefix = /^[0-9]+\.[0-9]+$/.test(s.label) ? `§${s.label} ` : '';
+      const prefix = /^[0-9A-Z]+\.[0-9]+$/.test(s.label) ? `§${s.label} ` : '';
       map[s.id] = `${prefix}${s.tocTitle}`;
     }
     return map;
@@ -379,7 +379,7 @@ export function App() {
       if (recordReturn && (nextPageId !== activePage.id || anchorId || window.scrollY > 120)) {
         const activeSec = activePage.sections.find((s) => s.id === resolvedActiveSectionId);
         const fromLabel = activeSec
-          ? /^[0-9]+\.[0-9]+$/.test(activeSec.label)
+          ? /^[0-9A-Z]+\.[0-9]+$/.test(activeSec.label)
             ? `${activePage.label} §${activeSec.label}`
             : `${activePage.label} ${activeSec.label}`
           : activePage.label;

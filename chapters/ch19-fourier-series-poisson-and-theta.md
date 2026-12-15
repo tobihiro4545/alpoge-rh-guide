@@ -24,7 +24,7 @@ $$
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 $$
 
-（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->のディリクレ$L$関数の対称性を支え、さらには第V部（<!--ch:lattice-theta-poincare-->[第38章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを駆動する**黄金の反転対称性**にほかならない。
+（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、第V部（<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->）のディリクレ$L$関数の対称性を支え、さらには第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の格子テータ級数を経て第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを支える**黄金の反転対称性**にほかならない。
 
 まず<!--ref:poisson-theta#sec-19-1|§{n}.1-->[§19.1](#sec-19-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-19-3|§{n}.3-->[§19.3](#sec-19-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**および$t \to 0+,\ t \to \infty$の精密な漸近評価を確立しよう。
 
@@ -528,22 +528,20 @@ $$
 2. シフト$x \in [0, 1]$を動かして、$0 < x < 1$では双対側に$\cos(2\pi n x)$因子が現れて正負の項が打ち消し合いながら周期和$F_t(x) = \sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2}$の極限に一致する様子と、$t$が小さいほど$F_t(x)$が定数$1/\sqrt{t}$へ平坦化する挙動を観察しよう（なお$x = 0, 1$では$\cos(2\pi n x)$因子はすべて$1$となり無限和はいずれも$\theta(t)$に一致するが、$x = 1$の空間側有限打切り和は$x = 0$の有限和と必ずしも同じではない）。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第V部まで3度主役になる
+::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第VII部まで3度主役になる
 本章の<!--ref:poisson-theta#thm-19-3|定理 {n}.3-->[定理 19.3](#thm-19-3)<!--/ref-->は、本書後半のクライマックスへ向けた最大の伏線です。
 1. **1859年リーマン論文の第2証明（<!--ch:riemann-1859-->[第24章](./ch24-reading-riemann-1859.md)<!--/ch-->）**
    $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、極項$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出して関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
-2. **ディリクレ$L$関数の関数等式（<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->）**
+2. **ディリクレ$L$関数の関数等式（第V部・<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->）**
    <!--ref:poisson-theta#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref--> (4)（シフト・変調付きポアソン和公式）とガウス和$G(\chi)$を組み合わせることで、原始指標$\chi \bmod q$に付随するテータ級数$\theta(t, \chi)$の反転公式が得られ、ディリクレ$L$関数$L(s, \chi)$の関数等式が証明されます。
-3. **アルポゲの連鎖テータリフト（<!--ch:lattice-theta-poincare-->[第38章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）**
-   1次元格子$\mathbb{Z}$上のテータ関数$\theta(t)$を高次元のエルミート格子$L$上のテータ級数$\theta_L(\tau)$へ一般化したものも、高次元ポアソン和公式によってまったく同じ原理でモジュラー変換法則を満たし、それが2026年の証明の心臓部になります。
+3. **格子テータ級数とアルポゲの連鎖テータリフト（第VI部・<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->、第VII部・<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
+   1次元格子$\mathbb{Z}$上のテータ関数$\theta(t)$を正定値格子・エルミート格子上のテータ級数へ一般化したものも、第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の多次元ポアソン和公式によって同じ原理で変換法則を満たし、第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）における連鎖テータリフトの土台になります。
 :::
 
 ---
 
 <a id="sec-19-4"></a>
 ## §19.4 演習問題
-
-フーリエ級数の中点収束・ポアソン和公式・テータ反転の計算力と証明力を鍛えるため4問を用意した。<!--ex:poisson-theta#exr-19-1|問題 {n}.1-->[問題 19.1](../exercises/ex19.md#exr-19-1)<!--/ex-->はのこぎり波$\widetilde{B}_1(x)$のフーリエ級数展開と中点収束による$\zeta(2) = \frac{\pi^2}{6}$の別証、<!--ex:poisson-theta#exr-19-2|問題 {n}.2-->[問題 19.2](../exercises/ex19.md#exr-19-2)<!--/ex-->は非負のフェイェール核とチェザロ平均による連続周期関数への一様近似（フェイェールの定理）の完全証明、<!--ex:poisson-theta#exr-19-3|問題 {n}.3-->[問題 19.3](../exercises/ex19.md#exr-19-3)<!--/ex-->はポアソン和公式を用いた$\pi\coth(\pi a)$の部分分数展開と指数減衰級数和の計算、<!--ex:poisson-theta#exr-19-4|問題 {n}.4-->[問題 19.4](../exercises/ex19.md#exr-19-4)<!--/ex-->は$\theta(t)$の項別高次微分・反転公式の微分による特殊値恒等式・大域的上界評価および2次元格子への拡張を扱う。
 
 ---
 
@@ -553,7 +551,7 @@ $$
 
 **ジョゼフ・フーリエ**（Jean-Baptiste Joseph Fourier）が1807年の報告や1822年の著書[`[Fou1822]`](../references/bibliography.md#bib-fou1822) で「きわめて広い関数が三角級数で表せる」と主張した際、不連続な関数まで滑らかな三角関数の無限和で表せるのかという点は大きな論点となった。この問題に対し、適切な十分条件のもとで厳密な収束証明を与えたのが、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）の**1829年の論文**（Crelle 誌第4巻 [`[Dir1829]`](../references/bibliography.md#bib-dir1829)）である。
 
-ディリクレは部分和を$\int D_N(u)\dots du$の形に書き直す手法（今日「ディリクレ核」と呼ばれる）を用い、1周期を有限個の区間に分けると各区間で単調かつ連続で、各端点で有限な片側極限を持つ有界な周期関数という十分条件のもとで、連続点では関数値に、跳びの点では左右極限の平均値$\frac{1}{2}(F(x+) + F(x-))$へ収束することを厳密に証明した。のちに1881年に**カミーユ・ジョルダン**（Camille Jordan）がこれを有界変動関数へと拡張したため[`[Jor1881]`](../references/bibliography.md#bib-jor1881)、今日では**ディリクレ＝ジョルダンの定理**と呼ばれている。なお、ディリクレは1837年に算術級数定理（<!--ch:primes-in-progressions-->[第33章](../outline.md#ch-primes-in-progressions)<!--/ch-->、[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）で有限群の指標直交性を導入することになるが、連続と離散の両面にわたる調和解析的な視点は彼の研究を象徴する特徴の1つであった。
+ディリクレは部分和を$\int D_N(u)\dots du$の形に書き直す手法（今日「ディリクレ核」と呼ばれる）を用い、1周期を有限個の区間に分けると各区間で単調かつ連続で、各端点で有限な片側極限を持つ有界な周期関数という十分条件のもとで、連続点では関数値に、跳びの点では左右極限の平均値$\frac{1}{2}(F(x+) + F(x-))$へ収束することを厳密に証明した。のちに1881年に**カミーユ・ジョルダン**（Camille Jordan）がこれを有界変動関数へと拡張したため[`[Jor1881]`](../references/bibliography.md#bib-jor1881)、今日では**ディリクレ＝ジョルダンの定理**と呼ばれている。なお、ディリクレは1837年の算術級数定理の論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）では現代の有限群論の記法ではなく$1$の冪根の冪和による直交性を用いて合同類を取り出しており、本書ではそれを現代的に整理した<!--ch:dirichlet-characters-->[第37章](./ch37-dirichlet-characters-and-l-functions.md)<!--/ch-->の指標直交性によって<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理を証明するが、連続と離散の両面にわたる調和解析的な視点は彼の研究を象徴する特徴の1つであった。
 
 #### 2. ポアソンとヤコビ、そして1859年のリーマンへ
 

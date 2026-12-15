@@ -370,7 +370,7 @@ function DerivativeBarSvg({
 }
 
 /* ============================================================================
- * メイン図解コンポーネント（fig-29-01）
+ * メイン図解コンポーネント（fig-32-01）
  * ============================================================================ */
 
 export function HasseDerivativeFigure() {
@@ -453,12 +453,12 @@ export function HasseDerivativeFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図29.1 通常の反復微分とハッセ微分の比較対話図解"
-      title={<>図 29.1　通常の反復微分とハッセ微分（<MathInline tex={`\\mathbb{F}_{${prime}}[X]`} />）</>}
+      ariaLabel="図32.1 通常の反復微分とハッセ微分の比較対話図解"
+      title={<>図 32.1　通常の反復微分とハッセ微分（<MathInline tex={`\\mathbb{F}_{${prime}}[X]`} />）</>}
       subtitle={
         <>
           素体 <MathInline tex={`\\mathbb{F}_{${prime}}`} /> 上で多項式 <MathInline tex="F(X)" /> を展開し、通常の反復微分{' '}
-          <MathInline tex="F^{(j)}(c)" /> とハッセ微分 <MathInline tex="D^{(j)}F(c)=[T^j]F(c+T)" /> を同縮尺で比較して、定理 29.2 の関係式と定理 29.3 の重複度判定を確認します。
+          <MathInline tex="F^{(j)}(c)" /> とハッセ微分 <MathInline tex="D^{(j)}F(c)=[T^j]F(c+T)" /> を同縮尺で比較して、定理 32.1 の関係式と定理 32.2 の重複度判定を確認します。
         </>
       }
       toolbar={
@@ -476,7 +476,7 @@ export function HasseDerivativeFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図は選択した素数 p ∈ {2, 3, 5, 7, 11}・プリセット多項式・表示次数 0 ≤ j ≤ deg F の具体例であり、定理 29.2・定理 29.3 の厳密な証明の代替にはなりません。"
+      disclaimer="注意：本図は選択した素数 p ∈ {2, 3, 5, 7, 11}・プリセット多項式・表示次数 0 ≤ j ≤ deg F の具体例であり、定理 32.1・定理 32.2 の厳密な証明の代替にはなりません。"
     >
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard
@@ -587,7 +587,7 @@ export function HasseDerivativeFigure() {
             </div>
 
             <div className="p3-readout-row is-highlight">
-              <dt className="p3-readout-key">定理 29.2 の関係式（k = {safeK}）</dt>
+              <dt className="p3-readout-key">定理 32.1 の関係式（k = {safeK}）</dt>
               <dd className="hd-math-flow is-primary">
                 <MathInline tex={`F^{(${safeK})}(${safeC})`} />
                 <MathInline tex={`= ${safeK}!\\,D^{(${safeK})}F(${safeC})`} />
@@ -622,7 +622,7 @@ export function HasseDerivativeFigure() {
             </div>
 
             <div className="p3-readout-row is-highlight">
-              <dt className="p3-readout-key">定理 29.3：c = {safeC} の根の重複度</dt>
+              <dt className="p3-readout-key">定理 32.2：c = {safeC} の根の重複度</dt>
               <dd className={`p3-readout-val ${isRoot ? (ordCanDetect ? 'is-secondary' : 'is-warn') : 'is-primary'}`}>
                 {isRoot ? `重複度 r = ${model.multiplicity}` : '重複度 0（根でない）'}
               </dd>

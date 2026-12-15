@@ -474,7 +474,7 @@ function getCachedPrimeRaceTable(q: PrimeRaceModulus): PrimeRaceTable {
 }
 
 /* ============================================================================
- * メイン図解コンポーネント：fig-32-01（法4・法3の素数レース）
+ * メイン図解コンポーネント：fig-37-01（法4・法3の素数レース）
  * ============================================================================ */
 
 export function PrimeRaceFigure() {
@@ -570,8 +570,8 @@ export function PrimeRaceFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図32.1 法4・法3の素数レース対話図解"
-      title={<>図 32.1　法 4・法 3 の素数レース（<MathInline tex={`q=${q},\\; 2\\le x\\le 100{,}000`} />）</>}
+      ariaLabel="図37.1 法4・法3の素数レース対話図解"
+      title={<>図 37.1　法 4・法 3 の素数レース（<MathInline tex={`q=${q},\\; 2\\le x\\le 100{,}000`} />）</>}
       subtitle={
         <>
           非主実指標 <MathInline tex="\chi(-1)=-1" /> に対し、<MathInline tex={`P_-(x)=\\pi(x;${q},${leadClass})`} />・
@@ -592,7 +592,7 @@ export function PrimeRaceFigure() {
       }
       disclaimer={
         <>
-          注意：本図は表示範囲 <MathInline tex="2\le x\le 100{,}000" /> に限るエラトステネスの篩による具体値の観察であり、一般的な証明の代わりにはなりません。特に <MathInline tex="q=3" /> で <MathInline tex="x\le 100{,}000" /> に <MathInline tex="\Delta(x)<0" /> が現れないことから無限先の符号を結論することはできません。厳密な議論は本文の定理 32.1〜32.3 を参照してください。
+          注意：本図は表示範囲 <MathInline tex="2\le x\le 100{,}000" /> に限るエラトステネスの篩による具体値の観察であり、一般的な証明の代わりにはなりません。特に <MathInline tex="q=3" /> で <MathInline tex="x\le 100{,}000" /> に <MathInline tex="\Delta(x)<0" /> が現れないことから無限先の符号を結論することはできません。厳密な議論は本文の定理37.1と第39章の算術級数定理を参照してください。
         </>
       }
     >

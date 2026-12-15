@@ -20,7 +20,7 @@ description: リーマン予想教材の「次の章を書いて」、章指定�
 
 - [構成・読者・分量](references/chapter.md)と[数学の18項目・出典](references/math.md)
 - [表記・TeX・参照](references/format.md)と[前提知識・注釈](references/notes.md)
-- [対話図解の仕様と配置](../../../interactive/README.md)。単体では章専用の仕様・補助データと本文の配置案まで。共通UIや設定、他章は変更しない。
+- 図解を入れる場合は[図解の仕様と配置](../../../interactive/README.md)（毎章必須ではなく、必要時のみ静止図・対話図を選ぶ）。単体では章専用の仕様・補助データと本文の配置案まで。共通UIや設定、他章は変更しない。
 
 ## 単体執筆の完了
 

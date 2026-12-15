@@ -363,7 +363,7 @@ function formatSDisplay(t: number, delta: number): { readonly exact: boolean; re
 }
 
 /* ============================================================================
- * メイン図解コンポーネント：fig-33-01（s→1⁺ の指標と素数の重み）
+ * メイン図解コンポーネント：fig-39-01（s→1⁺ の指標と素数の重み）
  * ============================================================================ */
 
 export function DirichletDensityFigure() {
@@ -439,8 +439,8 @@ export function DirichletDensityFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図33.1 s が 1 に近づくときの指標と素数の重み"
-      title={<>図 33.1　<MathInline tex="s" /> が <MathInline tex="1" /> に近づくときの指標と素数の重み（<MathInline tex={`q=${q}`} />）</>}
+      ariaLabel="図39.1 s が 1 に近づくときの指標と素数の重み"
+      title={<>図 39.1　<MathInline tex="s" /> が <MathInline tex="1" /> に近づくときの指標と素数の重み（<MathInline tex={`q=${q}`} />）</>}
       subtitle={
         <>
           <MathInline tex="s=1+10^{-t}" />（横軸は常用対数 <MathInline tex="t=\log_{10}\!\bigl(\frac{1}{s-1}\bigr)" />）に沿い、非主{' '}
@@ -467,7 +467,7 @@ export function DirichletDensityFigure() {
         <>
           注意：本図は <MathInline tex="q\in\{4,3\}" />、<MathInline tex="0\le t\le 4" />、有限の打切り（
           <MathInline tex="K=1{,}000" /> 周期・<MathInline tex="M=1{,}000" />・<MathInline tex="N\le 100{,}000" />
-          ）における数値近似の観察であり、<MathInline tex="L(1,\chi)\neq 0" /> やディリクレ密度 <MathInline tex="1/2" /> の証明の代わりにはなりません。主張の証明は本文の定理 33.2 を参照してください。
+          ）における数値近似の観察であり、<MathInline tex="L(1,\chi)\neq 0" /> やディリクレ密度 <MathInline tex="1/2" /> の証明の代わりにはなりません。主張の証明は本文の定理 39.2 を参照してください。
         </>
       }
     >
@@ -568,7 +568,7 @@ export function DirichletDensityFigure() {
             <MathInline tex="W_\pm(s;N)" />{' '}
             <MathInline tex="=\sum_{\substack{p\le N\\ p\equiv\pm 1\,(\mathrm{mod}\,q)}} p^{-s}" />（素数だけを合計）、
             <MathInline tex="R_\pm" />{' '}
-            <MathInline tex="=W_\pm/(W_-+W_+)" /> とします。定理 33.2 は{' '}
+            <MathInline tex="=W_\pm/(W_-+W_+)" /> とします。定理 39.2 は{' '}
             <strong><MathInline tex="N\to\infty" /> を先にとり <MathInline tex="s\downarrow 1" /></strong> で比率の極限が{' '}
             <MathInline tex="1/2" />（<MathInline tex="\lim_{s\downarrow 1}\lim_{N\to\infty} R_\pm(s;N)" />{' '}
             <MathInline tex="=1/2" />）となることを示します。有限 <MathInline tex="N" /> を固定して{' '}

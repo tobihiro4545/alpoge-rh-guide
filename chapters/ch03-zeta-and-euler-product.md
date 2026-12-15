@@ -742,9 +742,9 @@ $$
 1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:infinite-products,hadamard-product,zeros-->[第10章](./ch10-infinite-products-and-sine.md)・[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)・[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）**
 
    <!--ref:zeta-euler#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:infinite-products-->[第10章](./ch10-infinite-products-and-sine.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第15章](./ch15-borel-caratheodory-and-hadamard-product.md)〜[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
-2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:arithmetic-lower-bound..main-inequality-->[第43章](../outline.md#ch-arithmetic-lower-bound)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->）**
+2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:arithmetic-lower-bound..main-inequality-->[第51章](../outline.md#ch-arithmetic-lower-bound)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
 
-   $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:arithmetic-lower-bound..main-inequality-->[第43章](../outline.md#ch-arithmetic-lower-bound)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
+   $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:arithmetic-lower-bound..main-inequality-->[第51章](../outline.md#ch-arithmetic-lower-bound)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
 :::
 
 
@@ -754,8 +754,6 @@ $$
 
 <a id="sec-3-5"></a>
 ## §3.5 演習問題
-
-本章で確立したディリクレ級数の積と微分、オイラー積、およびバーゼル問題$\zeta(2) = \frac{\pi^2}{6}$を自分の手で確かめ定着させるため、4つの演習問題（<!--ex:zeta-euler#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->〜<!--ex:zeta-euler#exr-3-4|問題 {n}.4-->[問題 3.4](../exercises/ex03.md#exr-3-4)<!--/ex-->）を用意した。<!--ex:zeta-euler#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->と<!--ex:zeta-euler#exr-3-4|問題 {n}.4-->[問題 3.4](../exercises/ex03.md#exr-3-4)<!--/ex-->では基本的な数論的関数とリウヴィル関数のディリクレ級数を$\zeta(s)$で表し、<!--ex:zeta-euler#exr-3-2|問題 {n}.2-->[問題 3.2](../exercises/ex03.md#exr-3-2)<!--/ex-->では$\zeta(4) = \frac{\pi^4}{90}$を初等証明し、<!--ex:zeta-euler#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->では$\zeta(2) = \frac{\pi^2}{6}$が「2つの自然数が互いに素である確率」を支配する様子を体験する。
 
 ---
 

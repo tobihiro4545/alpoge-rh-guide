@@ -28,6 +28,50 @@ const PUBLIC_BOOK_PAGE_MAP = new Map<string, BookPageNavItem>(
   BOOK_PAGES.filter((page) => isPublicStatus(page.status)).map((page) => [page.id, page])
 );
 
+const LEGACY_SECTION_SHARE_ALIASES = new Map<
+  string,
+  ReadonlyMap<string, { pageId: string; sectionId: string }>
+>([
+  [
+    'finite-fields',
+    new Map([
+      ['sec-26-1', { pageId: 'polynomial-rings', sectionId: 'sec-26-1' }],
+      ['sec-26-2', { pageId: 'polynomial-rings', sectionId: 'sec-26-2' }],
+      ['sec-26-3', { pageId: 'polynomial-rings', sectionId: 'sec-26-3' }],
+      ['sec-26-4', { pageId: 'polynomial-rings', sectionId: 'sec-26-4' }],
+      ['sec-26-5', { pageId: 'finite-fields', sectionId: 'sec-27-1' }],
+      ['sec-26-6', { pageId: 'finite-fields', sectionId: 'sec-27-2' }],
+      ['sec-26-7', { pageId: 'finite-fields', sectionId: 'sec-27-3' }],
+      ['sec-26-8', { pageId: 'finite-fields', sectionId: 'sec-27-4' }],
+      ['col-26-01', { pageId: 'finite-fields', sectionId: 'col-27-01' }]
+    ])
+  ],
+  [
+    'frobenius-function-field',
+    new Map([
+      ['sec-27-1', { pageId: 'frobenius-orbits', sectionId: 'sec-28-1' }],
+      ['sec-27-2', { pageId: 'frobenius-orbits', sectionId: 'sec-28-2' }],
+      ['sec-27-3', { pageId: 'frobenius-function-field', sectionId: 'sec-29-1' }],
+      ['sec-27-4', { pageId: 'frobenius-orbits', sectionId: 'sec-28-3' }],
+      ['sec-27-5', { pageId: 'frobenius-function-field', sectionId: 'sec-29-3' }],
+      ['sec-27-6', { pageId: 'frobenius-function-field', sectionId: 'sec-29-4' }],
+      ['sec-27-7', { pageId: 'frobenius-function-field', sectionId: 'sec-29-5' }],
+      ['col-27-01', { pageId: 'frobenius-function-field', sectionId: 'col-29-01' }]
+    ])
+  ],
+  [
+    'congruence-zeta',
+    new Map([
+      ['sec-28-1', { pageId: 'curve-models-zeta', sectionId: 'sec-30-1' }],
+      ['sec-28-2', { pageId: 'curve-models-zeta', sectionId: 'sec-30-3' }],
+      ['sec-28-3', { pageId: 'congruence-zeta', sectionId: 'sec-31-1' }],
+      ['sec-28-4', { pageId: 'congruence-zeta', sectionId: 'sec-31-3' }],
+      ['sec-28-5', { pageId: 'congruence-zeta', sectionId: 'sec-31-4' }],
+      ['col-28-01', { pageId: 'congruence-zeta', sectionId: 'col-31-01' }]
+    ])
+  ]
+]);
+
 const TEX_SYMBOL_MAP = new Map<string, string>([
   ['zeta', 'ζ'],
   ['xi', 'ξ'],
@@ -120,8 +164,18 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
   }
 
   const rawSection = params.get('section')?.trim() ?? '';
-  if (rawSection && page.sections.some((s) => s.id === rawSection)) {
-    return { pageId: page.id, sectionId: rawSection };
+  if (rawSection) {
+    if (page.sections.some((s) => s.id === rawSection)) {
+      return { pageId: page.id, sectionId: rawSection };
+    }
+
+    const legacyTarget = LEGACY_SECTION_SHARE_ALIASES.get(page.id)?.get(rawSection);
+    if (legacyTarget) {
+      const targetPage = PUBLIC_BOOK_PAGE_MAP.get(legacyTarget.pageId);
+      if (targetPage && targetPage.sections.some((s) => s.id === legacyTarget.sectionId)) {
+        return { pageId: targetPage.id, sectionId: legacyTarget.sectionId };
+      }
+    }
   }
 
   return { pageId: page.id };

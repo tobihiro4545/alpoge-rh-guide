@@ -544,17 +544,6 @@ $$
 <a id="sec-22-4"></a>
 ## §22.4 演習問題
 
-打ち切りペロン積分の精密計算と水平路評価の技術を手計算で確認しよう。ヒントと解答は各問のリンク先にある折りたたみ欄を参照せよ。
-
-1. **問題 22.1（計算・証明｜★★☆）**
-   滑らかなチェザロ積分核$\frac{1}{2\pi i}\int_{(c)} \frac{y^s}{s(s + 1)}\,ds$（$c > 0,\ y > 0$）が絶対収束して$c$に依らないこと、その値が厳密に$(1 - 1/y)_+$に等しいこと、および項別積分交換による$\psi_1(x) := \int_0^x \psi(t)\,dt$の積分表示を証明せよ（<!--ex:perron-distributions#exr-22-1|問題 {n}.1-->[問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->）。
-2. **問題 22.2（計算・評価｜★★☆）**
-   半整数点$x = N + \frac{1}{2}$（$N \ge 2$）および固定素数$p$の近傍$x = p + \delta$（$0 < \delta < \frac{1}{2}$）において<!--ref:perron-distributions#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (2)(A)の誤差項を比較し、反復極限$\lim_{T \to \infty}\lim_{\delta \to 0+}$で実誤差が$\frac{1}{2}\log p$へ近づくことと、半整数点$x_* := \lfloor x\rfloor + \frac{1}{2}$へずらす実用的工夫を確かめよ（<!--ex:perron-distributions#exr-22-2|問題 {n}.2-->[問題 22.2](../exercises/ex22.md#exr-22-2)<!--/ex-->）。
-3. **問題 22.3（証明・応用｜★★☆）**
-   メビウス関数の和$M_0(x) := \sum_{n \le x}' \mu(n)$に対して、$1/\zeta(s) = \sum_{n=1}^\infty \mu(n)n^{-s}$（$\operatorname{Re}(s) > 1$）から一般の$x \ge 2$に対する打ち切りペロン公式（誤差$O\!\left(\frac{x\log x}{T} + \min\!\left(1,\, \frac{x}{T\langle x\rangle}\right)\right)$）および半整数点での$O\!\left(\frac{x\log x}{T}\right)$評価を証明せよ（<!--ex:perron-distributions#exr-22-3|問題 {n}.3-->[問題 22.3](../exercises/ex22.md#exr-22-3)<!--/ex-->）。
-4. **問題 22.4（証明｜★★★）**
-   <!--ref:perron-distributions#thm-22-2|定理 {n}.2-->[定理 22.2](#thm-22-2)<!--/ref-->のランダウの局所部分分数展開を使って、すべての零点の虚部$\gamma$から$\lvert T - \gamma\rvert \ge d$（$0 < d \le 1$）だけ離れた高さ$T \ge 2$では$-1 \le \sigma \le 2$上で一様に$\lvert\zeta'(\sigma \pm i T)/\zeta(\sigma \pm i T)\rvert \le C\frac{\log T}{d}$となること、さらに区間$[T, T + 1]$の少なくとも99%の長さの集合上で同時に$\lvert T_* - \gamma\rvert \ge \frac{c_1}{\log T}$かつ$\lvert\zeta'(\sigma \pm i T_*)/\zeta(\sigma \pm i T_*)\rvert \ll (\log T)^2$が成り立つことを証明せよ（<!--ex:perron-distributions#exr-22-4|問題 {n}.4-->[問題 22.4](../exercises/ex22.md#exr-22-4)<!--/ex-->）。
-
 ---
 
 <a id="col-22-01"></a>
