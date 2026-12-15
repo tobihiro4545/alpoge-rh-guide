@@ -1,8 +1,8 @@
 # 第<!--chnum:behrend-iwasawa-tower-->51<!--/chnum-->章 ベーレントの球面と補助データの場所——干渉しないパラメータを選ぶ
 
-<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->で私たちは、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の上にある円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において、不活性素数$p$が高い可除性を生む仕組みを手にした（<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](../outline.md#ch-cm-theta-behrend)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](../outline.md#ch-cm-theta-behrend)<!--/ref-->）。しかし、そこで現れた付値下界には座標同士の打ち消し合いという厳しい制約がついていた。
+<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で私たちは、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の上にある円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において、不活性素数$p$が高い可除性を生む仕組みを手にした（<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](./ch50-cm-theta-and-inert-divisibility.md#thm-50-2)<!--/ref-->）。しかし、そこで現れた付値下界には座標同士の打ち消し合いという厳しい制約がついていた。
 
-補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとで、CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau \in \Phi$に微分階数$g_\tau$を割り当てると、$K$で不活性な素数$p \nmid q_1$と正奇数$e$に対して得られる主和の指数は<!--ref:cm-theta-behrend#prop-50-4|第{n}章 命題 {n}.4-->[第50章 命題 50.4](../outline.md#ch-cm-theta-behrend)<!--/ref-->より
+補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとで、CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau \in \Phi$に微分階数$g_\tau$を割り当てると、$K$で不活性な素数$p \nmid q_1$と正奇数$e$に対して得られる主和の指数は<!--ref:cm-theta-behrend#prop-50-4|第{n}章 命題 {n}.4-->[第50章 命題 50.4](./ch50-cm-theta-and-inert-divisibility.md#prop-50-4)<!--/ref-->より
 
 $$
 \sum_{\tau \in \Phi} \left(\frac{g_\tau}{p^e} - g_{-p^e\tau}\right)_+
@@ -315,7 +315,7 @@ $$
 ### CM体・内在的複素共役と円分体の分解法則 | <!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-3|定理 {n}.3-->[定理 43.3](./ch43-cm-fields-and-inert-primes.md#thm-43-3)<!--/ref-->
 CM体の内在的複素共役$\tau_E$の特徴づけと、円分体における素数の分岐条件。
 
-### CM型・原点微分と不活性素数での付値下界 | <!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](../outline.md#ch-cm-theta-behrend)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](../outline.md#ch-cm-theta-behrend)<!--/ref-->
+### CM型・原点微分と不活性素数での付値下界 | <!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-2|定理 {n}.2-->[定理 50.2](./ch50-cm-theta-and-inert-divisibility.md#thm-50-2)<!--/ref-->
 補助組$P = (q_0, d)$、円分CM体$E$、CM型$\Phi$、および不活性素数に対する非干渉座標での付値下界。
 :::
 
@@ -773,7 +773,7 @@ $q_1 = D_s q_0$のCM構造・繊維の大きさ$\#\Phi_\pm = D_s$、および条
 
 ### 許容データの定義と各パラメータの役割
 
-次の定義は、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)のモジュール`New.Data`および述語`Parameters.IsAdmissibleData`に対応する（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 も併照されたい）。<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->までの補助組$P = (q_0, d)$と精度パラメータ$\varepsilon \in (0, 1/100)$を固定したもとで、動く主変数$x$に応じて次のデータ一式を組む。
+次の定義は、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)のモジュール`New.Data`および述語`Parameters.IsAdmissibleData`に対応する（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 も併照されたい）。<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->までの補助組$P = (q_0, d)$と精度パラメータ$\varepsilon \in (0, 1/100)$を固定したもとで、動く主変数$x$に応じて次のデータ一式を組む。
 
 <a id="def-51-3"></a>
 > **定義 51.3（許容データ）**
@@ -821,7 +821,7 @@ $q_1 = D_s q_0$のCM構造・繊維の大きさ$\#\Phi_\pm = D_s$、および条
 > 3. **分解素数対$p_0, p_1$と数$M$**：
 >    相異なる素数$p_0, p_1 \in [b^{10}, b^{11}]$であって$p_0 \equiv p_1 \equiv 1 \pmod{q_2^2}$を満たすものが存在し、さらに$M := p_0 p_1$が$K$の代数的整数$\alpha \in \mathcal{O}_K$とその共役$\overline{\alpha} = \tau_E(\alpha)$を用いて$M = \alpha\overline{\alpha}$と書ける。
 > 4. **素数$N$の窓と相対ノルム表示**：
->    体$E$の拡大次数を$n_E := [E : \mathbb{Q}] = 2\varphi(q_1)$、体判別式を$d_E$とし、<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->の記号に従い$E$の根判別式を$\mathrm{rd}_E := \lvert d_E \rvert^{1/n_E}$とおく（$16 \mid q_1$より$E$は$d_E > 0$の総虚CM体ゆえ$\mathrm{rd}_E = d_E^{1/n_E}$である；詳細は<!--ex:behrend-iwasawa-tower#exr-51-4|問題 {n}.4-->[問題 51.4](../exercises/ex51.md#exr-51-4)<!--/ex-->参照）。下端$\log N_-$を
+>    体$E$の拡大次数を$n_E := [E : \mathbb{Q}] = 2\varphi(q_1)$、体判別式を$d_E$とし、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->の記号に従い$E$の根判別式を$\mathrm{rd}_E := \lvert d_E \rvert^{1/n_E}$とおく（$16 \mid q_1$より$E$は$d_E > 0$の総虚CM体ゆえ$\mathrm{rd}_E = d_E^{1/n_E}$である；詳細は<!--ex:behrend-iwasawa-tower#exr-51-4|問題 {n}.4-->[問題 51.4](../exercises/ex51.md#exr-51-4)<!--/ex-->参照）。下端$\log N_-$を
 >
 >    $$
 >    \log N_- := m\log\bar{\kappa} + (m - 1)\log\!\left(\frac{M\,\mathrm{rd}_E}{2\pi}\right) - \frac{15}{2}\log b \tag{51.7}
@@ -841,7 +841,7 @@ $q_1 = D_s q_0$のCM構造・繊維の大きさ$\#\Phi_\pm = D_s$、および条
 >
 >    と表される（注：$N = \beta\overline{\beta} \in \mathbb{Q}$は$E/E^+$の相対ノルムであり、有理数体への絶対ノルム$\mathrm{N}_{E/\mathbb{Q}}(\beta) = N^{\varphi(q_1)}$ではない）。
 
-式が並ぶと一見複雑に見えるが、それぞれの尺度が後のどこに効くかを追うと仕組みがはっきり見える。まず重み$b$を$q_1 x_1$の倍数に選んだ理由を考えよう。<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で扱う微分階数や保型形式のパラメータには整数値が要るため、$\Phi \setminus T$側の重み$a/x_1 = xb/x_1$も正整数にしたい。一方、$x_1 \approx \exp(x^{\varepsilon/6})$は$x$より遥かに大きく$b \approx \exp(x^\varepsilon)$より遥かに小さい（$\log x \ll x^{\varepsilon/6} \ll x^\varepsilon$）から、$q_1 x_1 \mid b$は$\log b \in [x^\varepsilon, x^\varepsilon + 1]$をほぼ乱さずに$a/x_1$を整数へ保ち、同時に非主座標$\Phi \setminus T$の重みを$T$上より比$x/x_1$だけ超多項式的に引き下げる。
+式が並ぶと一見複雑に見えるが、それぞれの尺度が後のどこに効くかを追うと仕組みがはっきり見える。まず重み$b$を$q_1 x_1$の倍数に選んだ理由を考えよう。<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->以降で扱う微分階数や保型形式のパラメータには整数値が要るため、$\Phi \setminus T$側の重み$a/x_1 = xb/x_1$も正整数にしたい。一方、$x_1 \approx \exp(x^{\varepsilon/6})$は$x$より遥かに大きく$b \approx \exp(x^\varepsilon)$より遥かに小さい（$\log x \ll x^{\varepsilon/6} \ll x^\varepsilon$）から、$q_1 x_1 \mid b$は$\log b \in [x^\varepsilon, x^\varepsilon + 1]$をほぼ乱さずに$a/x_1$を整数へ保ち、同時に非主座標$\Phi \setminus T$の重みを$T$上より比$x/x_1$だけ超多項式的に引き下げる。
 
 また、$\#T \log b \ge D_s$の左辺がそのまま<!--ch:gram-upper-bound-->[第54章](../outline.md#ch-gram-upper-bound)<!--/ch-->・<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->で不活性素数から引き出す算術的可除性の総量（対数スケール）を支配し、$m \asymp \sqrt{x}$と$L = kt \asymp x^{10}$はそれぞれ「鎖の長さがおよそ$\sqrt{x}$」「残差の二尺度分解に必要な素数上限がおよそ$x^{10}$」（<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->）に対応する。式(51.7)で$M$に掛かる$\mathrm{rd}_E = \lvert d_E \rvert^{1/n_E}$は体判別式$d_E$そのものでも尺度$r$との積でもなく単一の根判別式（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Parameters.logLevelMin`）であり、$\log\mathrm{rd}_E \ll_{q_0, d} \log x$にとどまるため$\log N_- \asymp_{q_0, d, \varepsilon} x^{1/2 + \varepsilon}$と鋭く定まる。さらに素数$p_0, p_1, N$の$1 \pmod{q_2^2}$という合同条件は、補助レベル$q_2 = (q_0 d)^{s+6}$での局所条件を無傷に保つための仕掛けである（<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->）。
 
@@ -940,7 +940,7 @@ $$
    の双方が成り立つ（$q_2^2$が対数範囲に収まるため、ジーゲル＝ウォルフィッツの定理が区間$[b^{10}, b^{11}]$と$[N_-, N_- e^{\sqrt{\log b}}]$の両方で素数の個数を$\frac{1}{\varphi(q_2^2)}$倍の主項＋十分な誤差評価で保証する）。
 
 2. **$p_0, p_1$の選択と$M = \alpha\overline{\alpha}$の構成（類数有限性＋鳩の巣原理）**
-   素数$p \equiv 1 \pmod{q_2^2}$を考えると、$d \mid q_0 d \mid q_2$ゆえ$p \equiv 1 \pmod d$であり、<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (1)より$\chi_{-d}(p) = \left(\frac{p}{d}\right) = 1$、すなわち$p$は$K = \mathbb{Q}(\sqrt{-d})$で$p\mathcal{O}_K = \mathfrak{p}\overline{\mathfrak{p}}$と分解する。<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->の一般枠組みでも現れる通り虚$2$次体$K$のイデアル類数$h_K$は有限であるから、区間$[b^{10}, b^{11}]$の中から$p \equiv 1 \pmod{q_2^2}$となる素数を$h_K + 1$個以上見つけられれば（ジーゲル＝ウォルフィッツの定理で保証される）、鳩の巣原理によって同じイデアル類に属する素イデアル$\mathfrak{p}_0, \mathfrak{p}_1$を与える相異なる素数$p_0 \ne p_1$がとれる。このとき$\mathfrak{p}_0$と$\mathfrak{p}_1$の逆類は$\overline{\mathfrak{p}}_1$の類に一致するため積イデアル$\mathfrak{p}_0 \overline{\mathfrak{p}}_1$は単項イデアル$\alpha\mathcal{O}_K$（$\alpha \in \mathcal{O}_K$）となり、絶対ノルムをとれば次の等式が成り立つ：
+   素数$p \equiv 1 \pmod{q_2^2}$を考えると、$d \mid q_0 d \mid q_2$ゆえ$p \equiv 1 \pmod d$であり、<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (1)より$\chi_{-d}(p) = \left(\frac{p}{d}\right) = 1$、すなわち$p$は$K = \mathbb{Q}(\sqrt{-d})$で$p\mathcal{O}_K = \mathfrak{p}\overline{\mathfrak{p}}$と分解する。<!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->の一般枠組みでも現れる通り虚$2$次体$K$のイデアル類数$h_K$は有限であるから、区間$[b^{10}, b^{11}]$の中から$p \equiv 1 \pmod{q_2^2}$となる素数を$h_K + 1$個以上見つけられれば（ジーゲル＝ウォルフィッツの定理で保証される）、鳩の巣原理によって同じイデアル類に属する素イデアル$\mathfrak{p}_0, \mathfrak{p}_1$を与える相異なる素数$p_0 \ne p_1$がとれる。このとき$\mathfrak{p}_0$と$\mathfrak{p}_1$の逆類は$\overline{\mathfrak{p}}_1$の類に一致するため積イデアル$\mathfrak{p}_0 \overline{\mathfrak{p}}_1$は単項イデアル$\alpha\mathcal{O}_K$（$\alpha \in \mathcal{O}_K$）となり、絶対ノルムをとれば次の等式が成り立つ：
 
    $$
    \alpha\overline{\alpha} = \mathrm{N}(\alpha\mathcal{O}_K) = \mathrm{N}(\mathfrak{p}_0)\mathrm{N}(\overline{\mathfrak{p}}_1) = p_0 p_1 = M.

@@ -144,7 +144,7 @@ $$
 
 また各複素共役対$\{\sigma_\tau, \overline{\sigma_\tau}\} = \{\sigma_\tau, \widetilde{\sigma}_{-\tau}\}$のうち、$K$への制限が$\iota_K$に一致するのは$\sigma_\tau$の側ちょうど$1$つである。したがって$\Phi = \{\sigma_\tau : \tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times\}$は共役対の完全代表系（要素数$\#\Phi = \varphi(q_1)$のCM型）をなす。
 
-最小の補助組$q_0 = 18480,\ d = 9239$（<!--ref:cm-fields-inert-primes#sec-43-2|第{n}章 §{n}.2-->[第43章 §43.2](./ch43-cm-fields-and-inert-primes.md#sec-43-2)<!--/ref-->）で$s = 1$（$\ell_0 = 3^4 = 81$）とおくと、$q_1 = 3 \cdot 81 \cdot 2^1 \cdot 18480 = 8{,}981{,}280$となる（$s = 1$は仕組みを調べる最小例であり、<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->以降で十分大きい$x$に合わせてとる$s$とは異なる）。
+最小の補助組$q_0 = 18480,\ d = 9239$（<!--ref:cm-fields-inert-primes#sec-43-2|第{n}章 §{n}.2-->[第43章 §43.2](./ch43-cm-fields-and-inert-primes.md#sec-43-2)<!--/ref-->）で$s = 1$（$\ell_0 = 3^4 = 81$）とおくと、$q_1 = 3 \cdot 81 \cdot 2^1 \cdot 18480 = 8{,}981{,}280$となる（$s = 1$は仕組みを調べる最小例であり、<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->以降で十分大きい$x$に合わせてとる$s$とは異なる）。
 
 また[`[Ser26]`](../references/bibliography.md#bib-ser26)において、真空ベクトルの有限成分ハイゼンベルク平行移動たちが張る複素線形包を`V.finitePart`と記す。テストベクトル$f \in V.\mathrm{finitePart}$に対して、定理`taylor_line_eq_subst_jetSeries`により、任意の倍率$a \in \mathbb{C}$と方向$v = (v_{\tau, i}) \in \mathbb{C}^{\Phi \times \{1, \dots, n\}}$に対する$1$変数関数$t \mapsto \Theta_f(a t v)$の原点$t = 0$におけるテイラー展開は、倍率$a$込みで定まる多変数形式べき級数`V.jetSeries a f`（数式では$V.\mathrm{jetSeries}\;a\;f$）に$z_{\tau, i} = t v_{\tau, i}$を代入した級数と一致する（なお$V$の各因子および$\Theta_f$の表現論的構成の詳細は[`[Ser26]`](../references/bibliography.md#bib-ser26)による）。
 
@@ -743,7 +743,7 @@ $$
 
 ところが同じ$K$の不活性素数$p = 23$（$-9239 \equiv 7 \pmod{23},\ \left(\frac{7}{23}\right) = -1$）では、$23 \equiv -1 \pmod 3$のため任意の正の奇数$e$で$-23^e \tau \equiv +1 \pmod 3$となり、同一座標ではないものの同じ$\Phi_0$内に戻って$g_{-23^e \tau} = g$と衝突し、**保証される下界の主和が$0$になる**（<!--ex:cm-theta-behrend#exr-50-4|問題 {n}.4-->[問題 50.4](../exercises/ex50.md#exr-50-4)<!--/ex-->）。
 
-次章（<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->）はすべての素数と冪で全対の衝突を禁ずる話ではない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、次章で定める上限以下の同じ素数$\ell$に対して時刻$0, i, j$（$0 < i < j < \ell_0$）をとり、法$q_1$から$\ell$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-50-6-->。
+次章（<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->）はすべての素数と冪で全対の衝突を禁ずる話ではない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、次章で定める上限以下の同じ素数$\ell$に対して時刻$0, i, j$（$0 < i < j < \ell_0$）をとり、法$q_1$から$\ell$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-50-6-->。
 
 ::: margin mn-50-6 | 疎な配置の狙い | 三つの時刻が揃うことを禁ずる
 $p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ集合$\Phi_0$へ戻って下界の主和が$0$になります。次章では球面の狭義凸性を用い、法$q_1$の非$\ell$部分で時刻$0, i, j$の$3$つが揃うのを避ける配置を選びます。
