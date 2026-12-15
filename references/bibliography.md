@@ -203,7 +203,7 @@
 17. <a id="bib-rv99"></a>**`[RV99]`** **Dinakar Ramakrishnan & Robert J. Valenza**, *Fourier Analysis on Number Fields*, Springer GTM 186, 1999（[doi:10.1007/978-1-4757-3085-2](https://doi.org/10.1007/978-1-4757-3085-2)）.
     - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
 18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[https://math.mit.edu/~poonen/papers/Qpoints.pdf](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
-    - §7.4 Theorem 7.4.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化とフロベニウスの跡による点数表示の出典。
+    - §7.4 Theorem 7.4.1、§7.5.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化、曲線でのヴェイユの証明と高次元への発展の歴史、およびフロベニウスの跡による点数表示の出典。
 
 ---
 
