@@ -550,7 +550,7 @@ $g_\alpha(x) = e^{-\pi\alpha x^2}$に対する$\widehat{g_\alpha}(y) = \alpha^{-
 >
 > で与えられる（$\mathfrak{a} = 0$では$\alpha^{-1/2}e^{-\pi y^2/\alpha}$、$\mathfrak{a} = 1$では$-i\alpha^{-3/2}y e^{-\pi y^2/\alpha}$）。
 
-**証明.** $g_\alpha(x) := e^{-\pi \alpha x^2} \in \mathcal{S}(\mathbb{R})$は多項式乗算について閉じるため$h_{\alpha, \mathfrak{a}} \in \mathcal{S}(\mathbb{R})$である。$\mathfrak{a} = 0$は<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2)そのものである。
+**証明.** $g_\alpha(x) := e^{-\pi \alpha x^2}$とおく。$g_\alpha \in \mathcal{S}(\mathbb{R})$であり、$\mathcal{S}(\mathbb{R})$は多項式の乗算で閉じているので$h_{\alpha, \mathfrak{a}} \in \mathcal{S}(\mathbb{R})$である。$\mathfrak{a} = 0$は<!--ref:fourier#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-fourier-transform-and-inversion.md#thm-18-1)<!--/ref--> (2)そのものである。
 
 $\mathfrak{a} = 1$では<!--ref:improper-schwartz#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-improper-integrals-and-schwartz-space.md#thm-17-3)<!--/ref--> (2)（$m = 1$）より$(\widehat{g_\alpha})'(y) = -2\pi i\,\widehat{h_{\alpha, 1}}(y)$ゆえ、
 
@@ -666,7 +666,7 @@ $$
 となり、非単元項まで含めて一つのテータ級数へまとまる<!--mn:mn-40-5-->。
 
 ::: margin mn-40-5 | 非単元項の扱い | 非単元項まで含めて一つのテータ級数へまとまる
-ポアソン和公式の双対側には$\gcd(k, q) > 1$の$k$（$k = 0$を含む）もすべて現れます。もし$\chi$が非原始なら<!--ref:gauss-sums-functional-eq#sec-40-1|§{n}.1-->[§40.1](#sec-40-1)<!--/ref-->で見た通り$G(q/f, \chi) \ne 0$が残るため、右辺が$\theta(1/t, \overline{\chi})$単体にまとまりません。これが関数等式をまず原始指標に限って証明する理由です。
+$q > 1$のとき、ポアソン和公式の双対側には$\gcd(k, q) > 1$の$k$（$k = 0$を含む）もすべて現れます。もし$\chi$が非原始なら<!--ref:gauss-sums-functional-eq#sec-40-1|§{n}.1-->[§40.1](#sec-40-1)<!--/ref-->で見た通り$G(q/f, \chi) \ne 0$が残るため、右辺が$\theta(1/t, \overline{\chi})$単体にまとまりません。これが関数等式をまず原始指標に限って証明する理由です。
 :::
 
 **(3)** すべての$t \ge 1$と$n \ge 1$に対し
@@ -905,7 +905,7 @@ $$
 #### 1. 平方から符号を決める難しさ
 <!--ref:gauss-sums-functional-eq#sec-40-1|§{n}.1-->[§40.1](#sec-40-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#sec-40-2|§{n}.2-->[§40.2](#sec-40-2)<!--/ref-->で示した通り、奇素数$p \ge 3$の二次指標$\chi_p$は直交関係から$G(\chi_p)^2 = (-1)^{(p - 1)/2} p$が定まり、符号を決めずに相互法則へ到達できる。しかし$G(\chi_p)$自身は$p \equiv 1 \pmod 4$で$\pm\sqrt{p}$、$p \equiv 3 \pmod 4$で$\pm i\sqrt{p}$の$2$通りがあり、$2$乗の等式だけでは符号（根数$\varepsilon(\chi_p) = \pm 1$）を決めることができない。
 
-$e(1/p) = \cos\frac{2\pi}{p} + i\sin\frac{2\pi}{p}$は$X^{p - 1} + \cdots + X + 1 = 0$の代数的には対等な根の$1$つだが、偏角$\frac{2\pi}{p}$を固定して初めて符号が決まる（$q = 5$の例は<!--ex:gauss-sums-functional-eq#exr-40-2|問題 {n}.2-->[問題 40.2](../exercises/ex40.md#exr-40-2)<!--/ex-->）。よって全奇素数で$\varepsilon(\chi_p) = +1$を示すことは純粋な代数計算を超えた解析的問題となる。
+$e(1/p) = \cos\frac{2\pi}{p} + i\sin\frac{2\pi}{p}$は$X^{p - 1} + \cdots + X + 1 = 0$の代数的には対等な根の$1$つだが、偏角$\frac{2\pi}{p}$を固定して初めて符号が決まる（$q = 5$の例は<!--ex:gauss-sums-functional-eq#exr-40-2|問題 {n}.2-->[問題 40.2](../exercises/ex40.md#exr-40-2)<!--/ex-->）。この根の選び方のもとで、どの奇素数でも$\varepsilon(\chi_p) = +1$となることを示すのが符号決定の問題である。
 
 #### 2. 1801年から1811年に至る符号決定の年次
 一次論文[`[Gau1811]`](../references/bibliography.md#bib-gau1811)および併記された**サミュエル・ジェームズ・パターソン**（Samuel James Patterson）の解説 *Gauß Sums*（Oberwolfach Report No. 26/2001, p. 8）では、次の段階が区別されている。
