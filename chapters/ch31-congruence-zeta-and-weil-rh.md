@@ -4,7 +4,7 @@
 
 なぜ一般の種数$g$でも最初の$g$項だけから、すべての拡大体$\mathbb{F}_{q^n}$上の有理点個数$N_n$が定まるのか。そして主項$q^n + 1$からの誤差$N_n - (q^n + 1)$が平方根スケール$q^{n/2}$に収まることは、なぜゼータ関数の非自明零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことと厳密に同値になるのか。この$2$つの問いを解くことが、第IV部の目標である**ヴェイユ予想の特別な場合**（曲線版リーマン予想）の証明へとつながっていく。
 
-対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）である。前章では無限遠点の個数分類（<!--ref:curve-models-zeta#prop-30-1|§{n}.2 命題 {n}.1-->[§30.2 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->）を確立し、点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:curve-models-zeta#def-30-2|§{n}.3 定義 {n}.2-->[§30.3 定義 30.2](./ch30-curves-and-closed-points.md#def-30-2)<!--/ref-->）と閉点オイラー積（<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](#sec-31-1)<!--/ref-->では、外部定理（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）から有理性と関数等式の$2$性質だけを引用し、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-31-1|定理 {n}.1-->[定理 31.1](#thm-31-1)<!--/ref-->）を証明する。
+対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）である。前章では無限遠点の個数分類（<!--ref:curve-models-zeta#prop-30-1|§{n}.2 命題 {n}.1-->[§30.2 命題 30.1](./ch30-curves-and-closed-points.md#prop-30-1)<!--/ref-->）を確立し、点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:curve-models-zeta#def-30-2|§{n}.3 定義 {n}.2-->[§30.3 定義 30.2](./ch30-curves-and-closed-points.md#def-30-2)<!--/ref-->）と閉点オイラー積（<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-31-1|§{n}.1-->[§31.1](#sec-31-1)<!--/ref-->では、有理性と関数等式を出発点に、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-31-1|定理 {n}.1-->[定理 31.1](#thm-31-1)<!--/ref-->）を証明する。
 
 続く<!--ref:congruence-zeta#sec-31-2|§{n}.2-->[§31.2](#sec-31-2)<!--/ref-->では$E$の$N_1 = 9$から$N_2 = 27$が再現されることを検算して複素変数$s$での極・零点を$\zeta(s)$と対照し、<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->で曲線版リーマン予想・ハッセ＝ヴェイユ境界・$n$に依らない定数$C_0$の平方根誤差という$3$条件の同値性（<!--ref:congruence-zeta#thm-31-2|定理 {n}.2-->[定理 31.2](#thm-31-2)<!--/ref-->）を証明する。この同値性により、粗い定数の平方根評価さえ全拡大体で示せば、ヴェイユ予想の特別な場合が直ちに従う。
 
@@ -60,7 +60,7 @@ $$
 
 という対称関係が成り立つ。$u = q^{-s}$と置けば変換$u \mapsto \frac{1}{qu}$は$q^{-s} \mapsto q^{s - 1}$すなわち$s \mapsto 1 - s$の反転（<!--ref:functional-equation#thm-13-2|第{n}章 §{n}.2 定理 {n}.2-->[第13章 §13.2 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref-->）に相当する。
 
-一般の種数$g \ge 0$を持つ滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$では、この有理性と関数等式がリーマン＝ロッホの定理を用いて証明される。<!--ref:curve-models-zeta#sec-30-1|第{n}章 §{n}.1-->[第30章 §30.1](./ch30-curves-and-closed-points.md#sec-30-1)<!--/ref-->で確かめたとおり、奇素数冪$q$の有限体$\mathbb{F}_q$上の無平方非定数多項式$f(x)$に対する二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）はこの条件（滑らかな射影幾何学的既約曲線、種数$g = \lfloor(\deg f - 1)/2\rfloor$）を満たす。本書では代数幾何の標準定理を迂回し、**セーレン・ハーヴェ・ハンセン**（Søren Have Hansen）の解説書 *Rational Points on Curves over Finite Fields* の Theorem 2.4（[`[Han96]`](../references/bibliography.md#bib-han96)）をこの曲線$C$に適用して、次の**$2$つの事実のみ**を出典付きで引用する（曲線版リーマン予想は一切引用しない）。
+一般の種数$g \ge 0$を持つ滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$では、この有理性と関数等式がリーマン＝ロッホの定理を用いて証明される。<!--ref:curve-models-zeta#sec-30-1|第{n}章 §{n}.1-->[第30章 §30.1](./ch30-curves-and-closed-points.md#sec-30-1)<!--/ref-->で確かめたとおり、奇素数冪$q$の有限体$\mathbb{F}_q$上の無平方非定数多項式$f(x)$に対する二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$（<!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->）はこの条件（滑らかな射影幾何学的既約曲線、種数$g = \lfloor(\deg f - 1)/2\rfloor$）を満たす。本書ではリーマン＝ロッホの定理の証明には立ち入らず、**セーレン・ハーヴェ・ハンセン**（Søren Have Hansen）の解説書 *Rational Points on Curves over Finite Fields* の Theorem 2.4（[`[Han96]`](../references/bibliography.md#bib-han96)）をこの曲線$C$に適用して次の**$2$つの性質**を用い、曲線版リーマン予想は仮定しない。
 
 1. **有理性**
    種数$g \in \mathbb{Z}_{\ge 0}$の有限体$\mathbb{F}_q$上の滑らかな射影幾何学的既約曲線$C$に対して、ある多項式$P(u) \in \mathbb{C}[u]$が存在し、$D(0, \frac{1}{q})$上で
@@ -79,15 +79,15 @@ $$
 
    が成り立つ。
 
-ハンセンの定理（[`[Han96]`](../references/bibliography.md#bib-han96)）から引用するのはこの「有理式に書けること」と「関数等式の形」の$2$点だけである。分子$P(u)$の次数が$2g$であること、係数がすべて整数であること、逆根が積$q$の対になること、そして$N_n$と$P(u)$の係数を結ぶニュートンの恒等式は、すべて**既習の複素解析と代数の道具から直接証明できる**<!--mn:mn-31-1-->。
+この有理性表示と関数等式さえあれば、分子$P(u)$の次数が$2g$であること、係数がすべて整数であること、逆根が積$q$の対になること、そして$N_n$と$P(u)$の係数を結ぶニュートンの恒等式は、すべて**既習の複素解析と代数の道具から直接証明できる**<!--mn:mn-31-1-->。
 
-::: margin mn-31-1 | 引用範囲と本節の証明の切り分け | 既習の複素解析と代数の道具から直接証明できる
-滑らかな射影幾何学的既約曲線に対する有理性と関数等式の証明自体は、因子類群とリーマン＝ロッホの定理を用いるため[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 に委ねます。そこから先の分子多項式$P(u)$の次数決定・整数係数性・逆根の対構造・ニュートンの恒等式（および<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->の曲線版リーマン予想との同値性）は、既習の複素解析と代数、および<!--ref:curve-models-zeta#lem-30-2|第{n}章 §{n}.4 補題 {n}.2-->[第30章 §30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref--> (3)の整数性を用いて自己完結に証明します。
+::: margin mn-31-1 | リーマン＝ロッホの役割と本節の証明 | 既習の複素解析と代数の道具から直接証明できる
+リーマン＝ロッホの定理から有理性と関数等式を導く部分はハンセンに譲ります。一方、分子$P(u)$の諸性質や<!--ref:congruence-zeta#sec-31-3|§{n}.3-->[§31.3](#sec-31-3)<!--/ref-->の同値性は、複素解析と代数に<!--ref:curve-models-zeta#lem-30-2|第{n}章 §{n}.4 補題 {n}.2-->[第30章 §30.4 補題 30.2](./ch30-curves-and-closed-points.md#lem-30-2)<!--/ref--> (3)の非負整数性を合わせて本書で証明します。
 :::
 
 <a id="thm-31-1"></a>
 > **定理 31.1（分子多項式$P(u)$の次数・整数係数・逆根の対とニュートンの恒等式）**
-> <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->の種数$g \in \mathbb{Z}_{\ge 0}$の滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$に対し、Hansen [`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 の有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$および関数等式$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$（これら$2$性質のみ引用し、曲線版リーマン予想は仮定しない）を前提とすると、分子多項式$P(u)$および点個数$N_n$について次が成り立つ。
+> <!--ref:curve-models-zeta#def-30-1|第{n}章 §{n}.1 定義 {n}.1-->[第30章 §30.1 定義 30.1](./ch30-curves-and-closed-points.md#def-30-1)<!--/ref-->の種数$g \in \mathbb{Z}_{\ge 0}$の滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$に対し、有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$および関数等式$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$（曲線版リーマン予想は仮定しない）を前提とすると、分子多項式$P(u)$および点個数$N_n$について次が成り立つ。
 >
 > 1. **次数・最高次係数・係数の鏡像対称性**
 >    $P(u) = \sum_{k=0}^{2g} c_k u^k$は次数ちょうど$2g$の多項式であり、定数項$c_0 = P(0) = 1$、最高次係数$c_{2g} = q^g$を満たす。さらにすべての$u \in \mathbb{C} \setminus \{0\}$で多項式関数等式
@@ -605,5 +605,5 @@ $\mathbb{F}_p$上のアフィン有理点と無限遠点$\mathcal{O}$（$+1$点�
 
 ここから$2$つの問いが生まれた。曲線での証明をもっと初等的にできるか。対象をもっと高い次元へ広げられるか。前者では1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）が**有限素体上**の超楕円曲線に対し、多項式の重複度と次数の比較だけで点個数の平方根オーダー評価を与えた（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。後者では**ピエール・ドリーニュ**（Pierre Deligne）が1974年刊行の論文で、高次元の滑らかな射影多様体のリーマン予想にあたる部分を証明した（[`[Del74]`](../references/bibliography.md#bib-del74) 定理 (1.6)）。次にたどるのはステパノフの方法を奇標数の一般の有限体上の二重被覆へ広げた発展形であり、<!--ch:hasse-derivatives..stepanov-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で詳しく学ぶ。
 
-他方、有限体上の曲線の手法をそのまま有理整数環$\mathbb{Z}$へ持ち込むことはできない。<!--ref:frobenius-function-field#sec-29-4|第{n}章 §{n}.4-->[第29章 §29.4](./ch29-frobenius-and-polynomial-zeta.md#sec-29-4)<!--/ref-->で確認した通り、標数$p$では$(x + y)^p = x^p + y^p$となるのに対し、整数環$\mathbb{Z}$では$(1 + 1)^p \ne 1^p + 1^p$のように$p$乗写像が加法を保たず環準同型にならないためである。したがって第VI部・第VII部で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の形式証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）は有限体上のフロベニウスやステパノフ法を整数環へ直接置き換えたものではなく、CM体の不活性素数（inert prime、分解せず素のまま残る素数）による可除性や総定値ユニタリ群上の連鎖テータリフト（定義と構成の細部は第VI部・第VII部に譲る）という異なる仕組みに基づいている。そこに高い重複度と上界の衝突との構造的な類比を見出すのは、両者を対比する本書の視点である。
+他方、有限体上の曲線の手法をそのまま有理整数環$\mathbb{Z}$へ持ち込むことはできない。<!--ref:frobenius-function-field#sec-29-4|第{n}章 §{n}.4-->[第29章 §29.4](./ch29-frobenius-and-polynomial-zeta.md#sec-29-4)<!--/ref-->で確認した通り、標数$p$では$(x + y)^p = x^p + y^p$となるのに対し、整数環$\mathbb{Z}$では$(1 + 1)^p \ne 1^p + 1^p$のように$p$乗写像が加法を保たず環準同型にならないためである。したがって第VI部〜第VIII部で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の形式証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）は有限体上のフロベニウスやステパノフ法を整数環へ直接置き換えたものではなく、CM体の不活性素数（inert prime、分解せず素のまま残る素数）による可除性や総定値ユニタリ群上の連鎖テータリフト（定義と構成の細部は第VI部〜第VIII部に譲る）という異なる仕組みに基づいている。そこに高い重複度と上界の衝突との構造的な類比を見出すのは、両者を対比する本書の視点である。
 :::

@@ -491,7 +491,7 @@ $$
 たとえば$d = 7$では$\chi_{-7}(2) = +1$であり、$\left(\frac{-7}{3}\right) = \left(\frac{3}{7}\right) = -1$、$\left(\frac{-7}{11}\right) = \left(\frac{11}{7}\right) = +1$が一致する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：二次ひねり$\chi_{-d}$と不活性素数
-<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VII部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
+<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:gauss-sums-functional-eq#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-3|定理 {n}.3-->[定理 40.3](#thm-40-3)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VIII部（<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
 :::
 
 ---
@@ -891,8 +891,8 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：一般化リーマン予想（GRH）とテータリフトへの道
 - **次章（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）の予告**
   ディリクレ$L$関数の**一般化リーマン予想（GRH）**（全非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあること）を定式化し、<!--ref:gauss-sums-functional-eq#cor-40-1|系 {n}.1-->[系 40.1](#cor-40-1)<!--/ref-->の$(1 - \chi_{-d}(n))$と$n \equiv 1 \pmod q$による実重み残差の片側上界へ帰着させます。
-- **第VI〜VII部への接続**
-  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転は第VI部（<!--ch:lattice-theta-poincare-->[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）の多次元テータ級数へ一般化され、第VII部（<!--ch:theta-lifts..main-inequality-->[第49章](../outline.md#ch-theta-lifts)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
+- **第VII〜VIII部への接続**
+  <!--ref:gauss-sums-functional-eq#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->の指標付きテータ反転は第VII部（<!--ch:modular-forms-theta-->[第45章](../outline.md#ch-modular-forms-theta)<!--/ch-->）の多次元テータ級数へ一般化され、第VIII部（<!--ch:seesaw-theta-chains..main-inequality-->[第51章](../outline.md#ch-seesaw-theta-chains)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）の連鎖テータリフトを支えます。
 :::
 
 ---

@@ -71,19 +71,24 @@ const TOC_TITLES: Record<string, string> = {
   'number-fields': '数体の整数環とイデアル',
   'cm-fields-inert-primes': 'CM体と相対不活性素数',
   'dedekind-hecke': 'デデキントゼータとヘッケL',
-  'hermitian-lattices': 'エルミート格子と保型形式',
-  'lattice-theta-poincare': '格子テータ級数とポアンカレ',
-  'cm-theta-behrend': 'CMテータの微分と可除性',
-  'behrend-iwasawa-tower': 'ベーレント補題と球面構成',
-  'theta-lifts': '連鎖テータリフトと定理B',
-  'gram-upper-bound': 'グラム行列式と指数上界',
-  'arithmetic-lower-bound': 'ラリス内積公式と算術下界',
-  'main-inequality': '主要不等式と証明の完結',
-  'long-window-comparison': '二経路の対照と論理監査',
-  'lean-verification': 'Lean形式化と定義の監査',
-  'verification-stages': '独立カーネルと検証の段階',
-  'unconditional-consequences': '素数分布への応用と限界',
-  epilogue: 'リーマン予想のその先の数学',
+  'modular-forms-theta': '格子テータとモジュラー形式',
+  'lattice-theta-poincare': 'E₈の点数と係数の抽出',
+  'hermitian-lattices': 'エルミート格子と類数',
+  'algebraic-automorphic-forms': '代数的保型形式と内積',
+  'cm-theta-behrend': 'CMテータと可除性',
+  'behrend-iwasawa-tower': 'ベーレントの球面',
+  'seesaw-theta-chains': '二本のテータリフト鎖',
+  'theta-lifts': '二次モーメントと独立性',
+  'gram-upper-bound': '行列式の上界と定理A',
+  'doubling-rallis': 'ラリス内積公式',
+  'arithmetic-lower-bound': '行列式の下界と定理C',
+  'main-inequality': '主要不等式とGRH',
+  'long-window-comparison': '原版との比較と全体像',
+  'lean-verification': 'Leanと命題の定義',
+  'verification-stages': '形式証明の公開検証',
+  'unconditional-consequences': '素数分布の平方根誤差',
+  'least-nonresidue-primality': '最小非剰余と素数判定',
+  epilogue: 'その先の数学',
   appendix: '現代数学への四つの架け橋',
   bibliography: '参考文献一覧'
 };
@@ -111,16 +116,19 @@ function getPartGroupInfo(
     if (chapterNumber <= 41) {
       return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '片側帰着とディリクレL関数' };
     }
-    if (chapterNumber <= 46) {
-      return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体と格子・保型形式' };
+    if (chapterNumber <= 44) {
+      return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体・CM体とヘッケL関数' };
     }
-    if (chapterNumber <= 53) {
-      return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: 'テータリフトと主要不等式' };
+    if (chapterNumber <= 48) {
+      return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: '格子テータ級数と二つの保型形式' };
     }
-    return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '形式検証とその先の数学' };
+    if (chapterNumber <= 57) {
+      return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '連鎖テータリフトと主要不等式' };
+    }
+    return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };
   }
   if (kind === 'epilogue') {
-    return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '形式検証とその先の数学' };
+    return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };
   }
   return { groupKey: 'closing', groupLabel: '巻末', groupTitle: '補遺と参考文献' };
 }

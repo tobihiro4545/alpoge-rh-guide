@@ -154,9 +154,9 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 >
 >    と記す。
 
-ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 30.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、代数幾何学の外部の事実として**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 から引用する（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.3で整理する）。
+ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 30.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、本書では証明せず**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 の結果を用いる（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch--> §A.3で整理する）。
 
-さらに次章の<!--ref:congruence-zeta#sec-31-1|第{n}章 §{n}.1-->[第31章 §31.1](./ch31-congruence-zeta-and-weil-rh.md#sec-31-1)<!--/ref-->で参照する外部定理[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 30.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
+さらに次章の<!--ref:congruence-zeta#sec-31-1|第{n}章 §{n}.1-->[第31章 §31.1](./ch31-congruence-zeta-and-weil-rh.md#sec-31-1)<!--/ref-->で合同ゼータ関数の有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 30.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
 
 任意の拡大体$K \supseteq \mathbb{F}_q$をとり、<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (1)により多項式$f(X) \in K[X]$の$K$上の分解体$L \supseteq K$をとる。$d = \deg f \ge 1$ゆえ$f(X)$は$L$内に根$\gamma_1 \in L$を持ち、<!--ref:curve-models-zeta#lem-30-1|補題 {n}.1-->[補題 30.1](#lem-30-1)<!--/ref--> (2)のベズー関係式$A(\gamma_1)f(\gamma_1) + B(\gamma_1)f'(\gamma_1) = 1$より$f'(\gamma_1) \ne 0$である。したがって<!--ref:finite-fields#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-polynomial-rings-and-finite-fields.md#lem-27-1)<!--/ref--> (2)により$\gamma_1$は$f(X)$の単純根（$L[X]$の一意分解における因子$X - \gamma_1$の指数が$\nu_{X - \gamma_1}(f) = 1$）である。
 
@@ -179,7 +179,7 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 無平方多項式の非特異性、および反転多項式$\widetilde{f}(W) = W^{2m}f(W^{-1})$による無限遠チャート$U_\infty$と$N_n = N_n^{\mathrm{aff}} + N_n^\infty$の定義。
 :::
 
-<!--ref:curve-models-zeta#def-30-1|§{n}.1 定義 {n}.1-->[§30.1 定義 30.1](#def-30-1)<!--/ref-->で構成した$2$枚のチャート$U_0, U_\infty$の貼り合わせは、とくに$d \ge 4$において射影平面$\mathbb{P}^2$の通常の平面射影閉包$Y^2 Z^{d - 2} = \sum_{j=0}^d a_j X^j Z^{d - j}$が無限遠点$[0 : 1 : 0]$に特異点を持つ場合に対し、重み$m = \lceil d/2\rceil$の座標変換で無限遠をほぐした非特異モデルを与えている（$d = 1, 2, 3$では通常の平面射影閉包自体がすでに非特異である）。任意の$d \ge 1$に対してこの貼り合わせが滑らかな射影モデル$C/\mathbb{F}_q$を与えるという事実と、$g = \lfloor(d - 1)/2\rfloor$がその**種数**であるという同定は、すでに触れた通り[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 からの外部入力として用いる（この種数$g$が、次章<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で合同ゼータ関数の分子次数$2g$と誤差評価の係数$2g$を決定することになる）。
+<!--ref:curve-models-zeta#def-30-1|§{n}.1 定義 {n}.1-->[§30.1 定義 30.1](#def-30-1)<!--/ref-->で構成した$2$枚のチャート$U_0, U_\infty$の貼り合わせは、とくに$d \ge 4$において射影平面$\mathbb{P}^2$の通常の平面射影閉包$Y^2 Z^{d - 2} = \sum_{j=0}^d a_j X^j Z^{d - j}$が無限遠点$[0 : 1 : 0]$に特異点を持つ場合に対し、重み$m = \lceil d/2\rceil$の座標変換で無限遠をほぐした非特異モデルを与えている（$d = 1, 2, 3$では通常の平面射影閉包自体がすでに非特異である）。任意の$d \ge 1$に対してこの貼り合わせが滑らかな射影モデル$C/\mathbb{F}_q$を与え、$g = \lfloor(d - 1)/2\rfloor$がその**種数**となることは、[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 による（この種数$g$が、次章<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で合同ゼータ関数の分子次数$2g$と誤差評価の係数$2g$を決定することになる）。
 
 ここでは$w = 0$における無限遠チャート$U_\infty$の非特異性と、$\mathbb{F}_{q^n}$-有理な無限遠点の個数$N_n^\infty$が$d = \deg f$の偶奇・最高次係数$a_d$の平方性・拡大次数$n$だけで$0, 1, 2$のいずれかに決まることを初等的に証明しよう。
 
@@ -590,7 +590,7 @@ $$
 本章で証明した結果は、次章（<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->）の理論を組み立てるための直接の土台になります。
 
 1. **滑らかな射影幾何学的既約性（<!--ref:curve-models-zeta#sec-30-1|§{n}.1-->[§30.1](#sec-30-1)<!--/ref-->）**
-   $C$が幾何学的既約な滑らかな射影曲線（種数$g = \lfloor(\deg f - 1)/2\rfloor$の同定は[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 による外部入力）であることを確かめたおかげで、<!--ref:congruence-zeta#sec-31-1|第{n}章 §{n}.1-->[第31章 §31.1](./ch31-congruence-zeta-and-weil-rh.md#sec-31-1)<!--/ref-->において[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 の有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$と関数等式を$C$へそのまま適用できます。
+   [`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 による種数$g = \lfloor(\deg f - 1)/2\rfloor$の滑らかな射影モデル$C$について幾何学的既約性を確かめたおかげで、<!--ref:congruence-zeta#sec-31-1|第{n}章 §{n}.1-->[第31章 §31.1](./ch31-congruence-zeta-and-weil-rh.md#sec-31-1)<!--/ref-->において[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 の有理性$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$と関数等式を$C$へそのまま適用できます。
 2. **$Z(C, 0) = 1$と展開係数の非負整数性（<!--ref:curve-models-zeta#lem-30-2|補題 {n}.2-->[補題 30.2](#lem-30-2)<!--/ref--> (1), (3)）**
    $Z(C, 0) = 1$から分子多項式の定数項$P(0) = 1$が定まり、さらに係数$Z_k \in \mathbb{Z}_{\ge 0}$から多項式$P(u) = (1 - u)(1 - qu)Z(C, u)$がすべて整数係数であること（$P(u) \in \mathbb{Z}[u]$）と、$\zeta_C(s)$の$s = 0, 1$列の極が分子と相殺せず残ることが次章で証明されます。
 :::
@@ -612,5 +612,5 @@ $$
 
 この壁を越えて「無限遠素点を含むすべての素点を対等に扱う合同ゼータ関数」の現代的定式化を確立したのが、ドイツの数学者フリードリヒ・カール・シュミットによる1931年の仕事である。歴史的整理は**ペーター・ロケッテ**（Peter Roquette）の解説[`[Roq03]`](../references/bibliography.md#bib-roq03) §5.2.2 に基づく。
 
-シュミットは特定のアフィン変数$x$の選択に依らない大域的な関数体の立場をとり、有限素点と無限遠素点を区別せず、すべての素点（本章の言葉では閉点）の非負整数結合である有効**因子**（divisor）を用いてゼータ関数を定義した。この視点に立つと、<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](#lem-30-2)<!--/ref--> (3)で複素解析のべき級数から示した非負整数係数$Z_k \in \mathbb{Z}_{\ge 0}$は、そのまま「次数$k$の有効因子の総数」という意味を持つ。ここで**リーマン＝ロッホの定理**（Riemann–Roch theorem）が直接与えるのは有効因子の個数そのものではなく因子に付随する$\mathbb{F}_q$上の関数空間の次元$\ell$であり、非零関数の定数倍$\mathbb{F}_q^\times$（$q - 1$通り）が同じ有効因子を定めることから、その次元$\ell$を用いて各因子類の有効因子数$\frac{q^\ell - 1}{q - 1}$が得られる。シュミットはこの関係によって次数の大きい項が等比級数にまとまることを示し、次章<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 から引用する有理式表示$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）と対称な関数等式を導いたのである。
+シュミットは特定のアフィン変数$x$の選択に依らない大域的な関数体の立場をとり、有限素点と無限遠素点を区別せず、すべての素点（本章の言葉では閉点）の非負整数結合である有効**因子**（divisor）を用いてゼータ関数を定義した。この視点に立つと、<!--ref:curve-models-zeta#lem-30-2|§{n}.4 補題 {n}.2-->[§30.4 補題 30.2](#lem-30-2)<!--/ref--> (3)で複素解析のべき級数から示した非負整数係数$Z_k \in \mathbb{Z}_{\ge 0}$は、そのまま「次数$k$の有効因子の総数」という意味を持つ。ここで**リーマン＝ロッホの定理**（Riemann–Roch theorem）が直接与えるのは有効因子の個数そのものではなく因子に付随する$\mathbb{F}_q$上の関数空間の次元$\ell$であり、非零関数の定数倍$\mathbb{F}_q^\times$（$q - 1$通り）が同じ有効因子を定めることから、その次元$\ell$を用いて各因子類の有効因子数$\frac{q^\ell - 1}{q - 1}$が得られる。シュミットはこの関係によって次数の大きい項が等比級数にまとまることを示し、次章<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->で扱う有理式表示$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）と対称な関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 参照）を導いたのである。
 :::

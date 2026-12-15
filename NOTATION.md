@@ -177,7 +177,7 @@
 | $\lambda(n)$ | 非負の素数冪重み $\Lambda(n)(1 - \chi_{-d}(n))\mathbf{1}_{n \equiv 1 \pmod q}$（素数$d \equiv 7 \pmod 8$、$q \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の残差$R_q(x)$と片側帰着で使用。$\chi_{-d}(n) \in \{-1, 0, 1\}$より任意の$n \in \mathbb{N}$で$\lambda(n) \ge 0$。固定した$q, d$に依存する |
 | $L^*(s, \chi), L^*_\chi(s)$ | 極を除いたディリクレ$L$関数（$\chi$が非主指標なら$L(s, \chi)$、法$M$の主指標のときのみ$(s - 1)L(s, \chi)$とし$s = 1$で$\frac{\varphi(M)}{M}$と正則補完） | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で使用。$L^*(s, \chi) = L^*_\chi(s)$の両記法を併用し、$\chi$を誘導する原始指標（誘導元）$\chi^*$とは区別する |
 | $H(s), c_q$ | $H(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi \bmod q}\Bigl(\frac{(L^*_{\psi\chi_{-d}})'(s)}{L^*_{\psi\chi_{-d}}(s)} - \frac{(L^*_\psi)'(s)}{L^*_\psi(s)}\Bigr) - 1\Bigr)$および実定数$c_q = H(1)$ | <!--ch:dirichlet-grh-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で使用。$H(s)$と実数$c_q = H(1)$は法$q$だけでなく固定した素数$d \equiv 7 \pmod 8$にも依存する。<!--ch:continuation-->[第12章](./chapters/ch12-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル積分$H(s)$（§5）やヘビサイド関数$H(x)$（§7）とは文脈で区別する |
-| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh,main-inequality-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)・[第52章](./outline.md#ch-main-inequality)<!--/ch-->の片側帰着で使用。式自体は$\gcd(q, d) = 1$で定義される。短縮版の応用では、対象の指標の法を$q'$（$q' = 1$も可）とし、補助法を$q = 18480q'$ととる。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
+| $R_q(x)$ | $\sum_{\substack{n\le x \\ n\equiv 1\pmod q}}\Lambda(n)(1-\chi_{-d}(n))\left(\frac{1}{n}-\frac{1}{x}\right)-\frac{\log x}{\varphi(q)}-c_q$（$x \ge 1$、$\gcd(q, d) = 1$） | <!--ch:dirichlet-grh,main-inequality-->[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)・[第56章](./outline.md#ch-main-inequality)<!--/ch-->の片側帰着で使用。式自体は$\gcd(q, d) = 1$で定義される。短縮版の応用では、対象の指標の法を$q'$（$q' = 1$も可）とし、補助法を$q = 18480q'$ととる。実定数$c_q$と$R_q(x)$は固定した素数$d \equiv 7 \pmod 8$にも依存する。リーマンの近似関数$R(x)$（§4）とは添字$q$と文脈で区別する |
 
 ---
 
@@ -288,9 +288,9 @@
 
 ## 10. 結果の前提仮定の明示
 
-定理・命題には、どの仮定のもとで成り立つ主張かを明確にするため、必要に応じて以下のラベル等で仮定の範囲を区別する。
+定理や命題では、RHやGRHを仮定する場合はその旨と対象となる関数の族を仮定の文に書く。とくにディリクレ$L$関数についてのGRHと、他の族についての予想を区別する。
 
-- **仮定ラベル**：`(無条件)`（RH/GRH を仮定しない古典結果、またはアルポゲらの証明による無条件化結果）、`(RH)`（リーマン予想を仮定）、`(GRH)`（ディリクレ $L$ 関数または明示した族の一般化リーマン予想を仮定）。
+文献の結果を使うときは、初めに著者・文献へのリンクと該当する定理または節、適用条件を示す。そこから本書で導く結論と区別し、同じ結果を再び使うときは定理番号などで参照する。見出しや式の前に編集用のラベルを重ねない。
 
 ---
 

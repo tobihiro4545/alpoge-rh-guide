@@ -543,7 +543,7 @@ $\widehat{\overline{g}}(y) = \overline{\widehat{g}(-y)}$（<!--ref:improper-schw
 
 空間側$f(x)$と周波数側$\widehat{f}(y)$が1対1に結びついた今、もう1つ自然な問いが浮かぶ。関数を波に分解したとき、**元の信号の「全エネルギー」$\int_{-\infty}^\infty \lvert f(x)\rvert^2\,dx$と、周波数スペクトルの「全エネルギー」$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert^2\,dy$は等しいのだろうか**。また、2つの関数$f, g$の内積（直交性や重なり具合）はフーリエ変換前後で保存されるのだろうか。
 
-私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる！ これが**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、後のメリン＝パーセバル公式（<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->）の直接の土台となるとともに、内積や2乗平均を双対側と結びつける見方として、第VII部（<!--ch:theta-lifts-->[第49章](../outline.md#ch-theta-lifts)<!--/ch-->）の2次モーメント評価とも概念的に通じている。
+私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる！ これが**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、後のメリン＝パーセバル公式（<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->）の直接の土台となるとともに、内積や2乗平均を双対側と結びつける見方として、第VIII部（<!--ch:theta-lifts-->[第52章](../outline.md#ch-theta-lifts)<!--/ch-->）の2次モーメント評価とも概念的に通じている。
 
 <a id="thm-18-3"></a>
 > **定理 18.3（パーセバルの等式とプランシュレル等式）**
@@ -614,7 +614,7 @@ $$
    $\mathcal{S}(\mathbb{R})$関数の周期和$\sum_{m\in\mathbb{Z}} f(x+m)$のフーリエ係数が$\widehat{f}(n)$であることからポアソン和公式が成り立ち、とくにガウス関数の自己双対性（<!--ref:fourier#thm-18-1|定理 {n}.1-->[定理 18.1](#thm-18-1)<!--/ref-->）を放り込むことで**ヤコビのテータ反転公式**$\theta(1/t) = \sqrt{t}\,\theta(t)$が誕生します。
 2. **メリン反転と平滑化（<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->）**
    対数座標$x = e^u$で変数変換するだけで、フーリエ反転公式（<!--ref:fourier#thm-18-2|定理 {n}.2-->[定理 18.2](#thm-18-2)<!--/ref-->）とパーセバル等式（<!--ref:fourier#thm-18-3|定理 {n}.3-->[定理 18.3](#thm-18-3)<!--/ref-->）がそのまま**メリン反転公式**と**メリン＝パーセバル公式**へ変身し、素数和の平滑化表示を駆動します。
-3. **2次モーメント評価との概念的類似（第VII部・<!--ch:theta-lifts-->[第49章](../outline.md#ch-theta-lifts)<!--/ch-->）**
+3. **2次モーメント評価との概念的類似（第VIII部・<!--ch:theta-lifts-->[第52章](../outline.md#ch-theta-lifts)<!--/ch-->）**
    実直線上のプランシュレル等式をそのまま適用するわけではありませんが、空間側の2乗平均と双対側の2乗平均を結びつける発想は、有限次元空間上の二本のテータリフト鎖における2次モーメント評価とも概念的に響き合います。
 :::
 
