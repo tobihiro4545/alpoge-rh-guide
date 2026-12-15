@@ -2,7 +2,9 @@
 
 1859年11月、**ベルンハルト・リーマン**（Bernhard Riemann）は論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)（pp. 671–680；<!--ref:riemann-1859#sec-24-1|第{n}章 §{n}.1-->[第24章 §24.1](./ch24-reading-riemann-1859.md#sec-24-1)<!--/ref-->参照）の中で、$s = \frac{1}{2} + it$に対応する完備化関数$\xi(t)$（本書の記号では$\Xi(t) = \xi(\frac{1}{2} + it)$）のすべての零点$t$が実数であろうという予想を記した。これを現代の複素変数$s$へ翻訳すると、ゼータ関数$\zeta(s)$の非自明零点がすべて臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶという主張になる。数値計算でどれほど多くの零点が臨界線上にあると確かめても、無限に続く残りすべての零点に対する保証にはならない。
 
-零点を1つずつ追う代わりに、**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明[`[Alp26]`](../references/bibliography.md#bib-alp26)および、それを短縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン**[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15）では、ある有限次元空間の一次独立列から定まる体積評価に問いを移す。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓による経路（<!--ch:long-window-comparison-->[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->で対比する）とは異なり、本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路を辿る。この経路で比べるのはベクトル1本ずつの長さではなく、抽出した列を制限テータリフト$\Theta_1$で移した像が張る体積の二乗（複素グラム行列式）の対数上界パラメータ$c$と、同時整化指数の対数上界$\delta$の$2$倍とを合わせた$c + 2\delta$である。
+零点を1つずつ追う代わりに、**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明[`[Alp26]`](../references/bibliography.md#bib-alp26)および、それを短縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン**[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15）では、ある有限次元複素内積空間の一次独立列から定まるグラム行列式の評価に問いを移す。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓による経路（<!--ch:long-window-comparison-->[第58章](../outline.md#ch-long-window-comparison)<!--/ch-->で対比する）とは異なり、本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路を辿る。
+
+この経路で比べるのはベクトル1本ずつの長さではない。複素空間におけるグラム行列式は複素外積ノルムの二乗（実$2n$次元体積の二乗ではない；<!--ref:gram-upper-bound#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#sec-54-1)<!--/ref-->）であり、抽出した列$y$の制限テータリフト像$\Theta_1 y$について全$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\det G_\sigma(y) \le \exp(c)$を満たすグラム行列式の対数の上界パラメータ$c$（<!--ref:gram-upper-bound#def-54-2|同章 定義 {n}.2-->[同章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->）と、すべての有限集合$U \subset \mathcal{P}$にわたる同時整化指数の対数和$\sum_{\ell \in U} e_\ell \log\ell$の上界$\delta$（<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->）を用い、$c + 2\delta$を上下から突き合わせる。
 
 さらに、この比較から素数冪和の残差へ戻る段階では絶対値による両側評価ではなく片側の上界だけで足り、しかも$\zeta(s)$自身の零点を調べるためにも補助法$18480$と素数$d$の二次ひねりが関わる。本章では[`[Ser26]`](../references/bibliography.md#bib-ser26)から用いる定理群および無条件の対数任意冪誤差評価を土台として受け取り、三定理の結合、二尺度分解、および実数変数への直接補間を本書で証明することで、<!--ref:main-inequality#sec-57-5|§{n}.5-->[§57.5](#sec-57-5)<!--/ref-->においてディリクレ$L$関数の一般化リーマン予想（GRH）とリーマン予想（RH）への帰着を完結させる。
 
@@ -18,14 +20,14 @@
 ### 許容データの条件と存在 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#prop-51-2|命題 {n}.2-->[命題 51.2](./ch51-behrend-sphere-and-iwasawa-tower.md#prop-51-2)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->
 補助レベル・不活性素数・拡大尺度を揃えた許容データの組、十分大きな自然数$x$における尺度評価、および存在定理。
 
-### 独立列の抽出と余体積・整化指数の上界 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->・<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->・<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->・<!--ref:gram-upper-bound#def-54-4|定義 {n}.4-->[定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->
-標的空間$\mathcal{H}_0$（次元$d_T = \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）における$n$本の一次独立列$y$の抽出、余体積量$h_{\mathrm{main}}$・合計残差$R$の定義、ならびに像$\Theta_1 y$および許容捻り像に対する上界$(c, \delta)$（定理A＋B）。
+### 独立列の抽出とグラム行列式・整化指数の対数上界 | <!--ref:theta-lifts#thm-53-5|第{n}章 定理 {n}.5-->[第53章 定理 53.5](./ch53-chained-theta-lifts-and-second-moment.md#thm-53-5)<!--/ref-->・<!--ref:gram-upper-bound#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-inert-factor-extraction-and-gram-upper-bound.md#sec-54-1)<!--/ref-->・<!--ref:gram-upper-bound#def-54-2|定義 {n}.2-->[定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->・<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->・<!--ref:gram-upper-bound#def-54-4|定義 {n}.4-->[定義 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-4)<!--/ref-->・<!--ref:gram-upper-bound#thm-54-4|定理 {n}.4-->[定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->
+複素外積ノルムの二乗としてのグラム行列式、標的空間$\mathcal{H}_0$（次元$d_T = \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）における$n$本の一次独立列$y$の抽出、主項$h_{\mathrm{main}}$・合計残差$R$の定義、ならびにグラム行列式の対数の上界$c$（$\operatorname{CovolumeLe}(y, c)$）と同時整化指数の対数の上界$\delta$（$\operatorname{IndexLe}(y, \delta)$）（定理A＋B）。
 
 ### グラム行列式の算術的下界 | <!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->
-同じ一次独立列$y$に対し、余体積上界$c$と同時整化指数$\delta$の和$c + 2\delta$を下から抑える定理C。
+同じ一次独立列$y$に対し、グラム行列式の対数の上界$c$と同時整化指数の対数の上界$\delta$の$2$倍の和$c + 2\delta$を下から抑える定理C。
 :::
 
-<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)〜[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->の主定理は、標的空間$\mathcal{H}_0$から抽出した同じ$n$本の一次独立列$y$に対し、一方で制限像$\Theta_1 y$の余体積対数上界パラメータ$c$と許容捻り像の同時整化指数上界$\delta$の対$(c, \delta)$（定理A＋B）を与え、他方で同じ$(y, c, \delta)$の和$c + 2\delta$を下から支える算術的下界（定理C）を与えている。
+<!--ch:theta-lifts..arithmetic-lower-bound-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)〜[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->の主定理は、標的空間$\mathcal{H}_0$から抽出した同じ$n$本の一次独立列$y$に対し、一方で対数上界の組$(c, \delta)$（定理A＋B）を与え、他方で同じ$(y, c, \delta)$に対する$c + 2\delta$を下から支える算術的下界（定理C）を与えている。
 
 本節の問いは明快である。この上界と下界を突き合わせたとき、$n < d_T$の場合に生じる余次元$d_T - n$のずれと余体積の主項$h_{\mathrm{main}}$はどのように処理され、合計残差$R$に対する片側の不等式$mR \le 128\mathcal{E}$だけが残るのか。
 
@@ -52,7 +54,7 @@ M &= p_0 p_1 \ge b^{20}.
 \end{aligned}
 $$
 
-ここで$x_1$と$\log b$の増大度の違いに注意しよう。$x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor$自体は準指数関数であり、$x$のどの固定冪よりも、また$\log b \asymp x^\varepsilon$よりも遥かに速く大きくなる。ゆっくり育つのは$x_1$ではなくその対数$\log x_1 \le x^{\varepsilon/6}$であり、$(\log x_1)^2 \le x^{\varepsilon/3} = o(\log b)$が成り立つおかげで、本節の補題で主項$h_{\mathrm{main}}$の非負性を初等的に確かめられる。他方で$\log x_1$自体は$x^{\varepsilon/12}$程度に大きいため、後の<!--ref:main-inequality#sec-57-4|§{n}.4-->[§57.4](#sec-57-4)<!--/ref-->では無条件の対数任意冪評価から$x^{-2}$を引き出せる。この両立が証明の要になる。なお、誤差尺度は$f = \varphi(q_1)$、$\mathcal{E}_0 = f a (\log b)^3$、$\mathcal{E} = \mathcal{E}_0 \log b = f a (\log b)^4$である。
+ここで$x_1$と$\log b$の増大度の違いに注意しよう。$x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor$は、$x$のどの固定冪よりも、また$\log b \asymp x^\varepsilon$よりも遥かに速く大きくなる。ゆっくり育つのは$x_1$ではなくその対数$\log x_1 \le x^{\varepsilon/6}$であり、$(\log x_1)^2 \le x^{\varepsilon/3} = o(\log b)$が成り立つおかげで、本節の補題で主項$h_{\mathrm{main}}$の非負性を初等的に確かめられる。他方で十分大きな$x$では$\log x_1 \ge x^{\varepsilon/12}$が成り立つため（<!--ref:main-inequality#sec-57-4|§{n}.4-->[§57.4](#sec-57-4)<!--/ref-->で示す）、無条件の対数任意冪評価から$x^{-2}$を引き出せる。この両立が証明の要になる。なお、誤差尺度は$f = \varphi(q_1)$、$\mathcal{E}_0 = f a (\log b)^3$、$\mathcal{E} = \mathcal{E}_0 \log b = f a (\log b)^4$である。
 
 ### なぜ$h_{\mathrm{main}}$を下から制御するのか——手計算の模型
 
@@ -123,7 +125,7 @@ $$
 s_{\mathrm{fin}}(y, \tau) \le \sum_{1 \le \nu \le x_1} \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\frac{y}{\nu}
 $$
 
-が成り立つ。各$\nu \in \mathbb{N}$で$\chi_K(\nu) = \chi_{-d}(\nu) \in \{-1, 0, 1\}$より$0 \le 1 - \chi_K(\nu) \le 2$、かつ$\Lambda(\nu) \le \log\nu \le \log x_1$である。これと$t \mapsto \frac{1}{t}$の単調減少性による和の上界$\sum_{1 \le \nu \le x_1} \frac{1}{\nu} \le 1 + \int_1^{x_1} \frac{dt}{t} = 1 + \log x_1$を合わせると、
+が成り立つ。$1 \le \nu \le x_1$の各整数$\nu$で$\chi_K(\nu) = \chi_{-d}(\nu) \in \{-1, 0, 1\}$より$0 \le 1 - \chi_K(\nu) \le 2$、かつ$\Lambda(\nu) \le \log\nu \le \log x_1$である。これと$t \mapsto \frac{1}{t}$の単調減少性による和の上界$\sum_{1 \le \nu \le x_1} \frac{1}{\nu} \le 1 + \int_1^{x_1} \frac{dt}{t} = 1 + \log x_1$を合わせると、
 
 $$
 s_{\mathrm{fin}}(y, \tau) \le 2y\log x_1\,(1 + \log x_1)
@@ -171,7 +173,7 @@ $$
 
 ### 定理A・定理B・定理Cの結合と主要不等式$(\star)$
 
-補題 57.1 で主項の非負性が押さえられたので、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）を同じ独立列$y$上で結合する。比較できるのは、同じ格子構造・同じ質量内積・同じ$n$本の一次独立列$y$（制限リフト$\Theta_1$で移した像）および同じ上界パラメータ$(c, \delta)$を両定理へ渡すからである。とくに定理Cの下界は余体積パラメータ$c$単独ではなく、同時整化指数の補正を加えた$c + 2\delta$を受け取る点に注意したい。
+補題 57.1 で主項の非負性が押さえられたので、<!--ref:gram-upper-bound#thm-54-4|第{n}章 定理 {n}.4-->[第54章 定理 54.4](./ch54-inert-factor-extraction-and-gram-upper-bound.md#thm-54-4)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）を同じ独立列$y$上で結合する。比較できるのは、同じ格子構造・同じ内積・同じ$n$本の一次独立列$y$と同じ組$(c, \delta)$を両定理へ渡し、$c$単独ではなく$2\delta$を加えた共通量$c + 2\delta$を挟み込むからである。
 
 この結合から導かれるのが、[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.star_inequality`に対応する次の**主要不等式$(\star)$**である。
 
@@ -202,7 +204,7 @@ c &:= n(h_{\mathrm{main}} - mR + \mathcal{E}), \\
 \end{aligned}
 $$
 
-とおくと、<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$（制限像$\Theta_1 y$の捻りグラム行列式の上界）および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$（許容捻り像$\Theta_\xi y$の同時整化指数の上界）がともに成立する。
+とおくと、<!--ref:gram-upper-bound#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-2)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$（グラム行列式の対数の上界）および<!--ref:gram-upper-bound#def-54-3|定義 {n}.3-->[定義 54.3](./ch54-inert-factor-extraction-and-gram-upper-bound.md#def-54-3)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$（同時整化指数の対数の上界）がともに成立する。
 
 この同じ独立列$y$と同じ対$(c, \delta)$へ<!--ref:arithmetic-lower-bound#thm-56-4|第{n}章 定理 {n}.4-->[第56章 定理 56.4](./ch56-rallis-inner-product-and-lower-bound.md#thm-56-4)<!--/ref-->（定理C）を適用すると、$x \ge X_0'$のもとで
 
@@ -263,7 +265,7 @@ $$
 
 <a id="fig-57-01"></a>
 ::: figure fig-57-01 静止図 57.1：同じ独立列に対する上下界の結合と指数補正
-中央の帯で同じ独立列$y$の制限像$\Theta_1 y$・同時整化指数と共通量$c + 2\delta$が上下から挟まれること、および右端で$n = d_T$の完全相殺と異なり一般の$n \le d_T$では非正の余次元項$(n - d_T)(h_{\mathrm{main}} + \mathcal{E}) \le 0$を捨てて片側上界$mR \le 128\mathcal{E}$が残る流れに注目しよう。
+同じ一次独立列$y$に対する共通量$c + 2\delta$が定理B・Aの上界と定理Cの下界に挟まれ、「比較結果」の枠で非正の積$(n - d_T)(h_{\mathrm{main}} + \mathcal{E}) \le 0$を除いて片側上界$mR \le 128\mathcal{E} \le f a (\log b)^5$だけが残る流れに注目しよう。
 :::
 
 ---
@@ -705,7 +707,7 @@ $$
 x^t \le \left(\frac{u}{2}\right)^t = 2^{-t} u^t \le 2 u^t
 $$
 
-であり、また$u \ge x$より$\log x \le \log u$かつ$\frac{1}{x} \le \frac{2}{u}$である。
+であり、また$u \ge x$より$\log x \le \log u$、$x \ge \frac{u}{2}$より$\frac{1}{x} \le \frac{2}{u}$である。
 
 したがって命題 57.1 の式`(57.4)`と補題 57.3 を組み合わせると、すべての実数$u \ge X_1$に対して
 
@@ -758,7 +760,7 @@ $L^*$の正則化、$I_{q_0}(s)$の$s = 1$での除去可能性と留数公式�
 $18480 \mid q_0$のもとでの素数分解と$2$-進条件、および各素数$d \equiv d_0 \pmod{q_0}$ごとの$R_{q_0}(u) \le u^{\beta - 1}$。
 :::
 
-いよいよ第V部（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）で準備した帰着機構と、前節の<!--ref:main-inequality#thm-57-3|定理 {n}.3-->[定理 57.3](#thm-57-3)<!--/ref-->を接続する地点へ到達した。本節では、章冒頭に掲げた「なぜ$1$個の素数$d$では足りないのか」「なぜ片側だけでよいのか」「なぜ法$18480$が関わるのか」という疑問に答えを与えたうえで、ディリクレGRHとリーマン予想への帰着を完結させる。
+いよいよ第V部（<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）で準備した帰着機構と、前節の<!--ref:main-inequality#thm-57-3|定理 {n}.3-->[定理 57.3](#thm-57-3)<!--/ref-->を接続する地点へ到達した。本節では、ここで3つの問い——「なぜ$1$個の素数$d$では足りないのか」「なぜ片側だけでよいのか」「なぜ法$18480$が関わるのか」——に答えを与えたうえで、ディリクレGRHとリーマン予想への帰着を完結させる。
 
 ### なぜ基準類$d_0 = q_0/2 - 1$に属する「すべての素数$d$」が必要なのか
 
@@ -777,13 +779,21 @@ $$
 
 さらに$q' = 1$のように$d_0 = 9239$自身が素数であっても、この帰着の論法ではあらかじめ$1$個の素数$d$を固定した評価だけでは足りない。その理由は<!--ref:dirichlet-grh#thm-41-2|第{n}章 定理 {n}.2-->[第41章 定理 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-2)<!--/ref-->の量化の順序にある。
 
-任意の実数$\beta \in (\frac{1}{2}, 1)$と、$\operatorname{Re}(\rho) > \beta$を満たす零点候補$\rho$が与えられたとき、同定理は高さ$H_0 := \lvert\operatorname{Im}(\rho)\rvert \ge 0$を先に見てから良い素数$d \equiv d_0 \pmod{q_0}$を1つ選び、領域$\{\operatorname{Re}(s) \ge \beta,\ \lvert\operatorname{Im}(s)\rvert \le H_0\}$内の**すべての点$s$**と**すべての指標$\psi \bmod q_0$**に対して同時に$L(s, \psi\chi_{-d}) \ne 0$、すなわち$N_{\mathrm{tw}}(s) = 0$を保証する。$1$つ固定した$d$だけではあらゆる高さ$H_0$にわたる同時非消滅が保証されないため、<!--ref:main-inequality#thm-57-3|定理 {n}.3-->[定理 57.3](#thm-57-3)<!--/ref-->を「$d \equiv d_0 \pmod{q_0}$を満たす各素数$d$ごとに閾値$X_d$（$d$に依存してよい）をもつ」形で証明しておく必要があったのである。
+任意の実数$\beta \in (\frac{1}{2}, 1)$と、$\operatorname{Re}(\rho) > \beta$かつ$\rho \ne 1$を満たす零点候補$\rho$が与えられたとき、同定理は高さ$H_0 := \lvert\operatorname{Im}(\rho)\rvert \ge 0$を先に見てから良い素数$d \equiv d_0 \pmod{q_0}$を1つ選び、領域$\{\operatorname{Re}(s) \ge \beta,\ \lvert\operatorname{Im}(s)\rvert \le H_0\}$内の**すべての点$s$**と**すべての指標$\psi \bmod q_0$**に対して同時に$L(s, \psi\chi_{-d}) \ne 0$、すなわち$N_{\mathrm{tw}}(s) = 0$を保証する。$1$つ固定した$d$だけではあらゆる高さ$H_0$にわたる同時非消滅が保証されないため、<!--ref:main-inequality#thm-57-3|定理 {n}.3-->[定理 57.3](#thm-57-3)<!--/ref-->を「$d \equiv d_0 \pmod{q_0}$を満たす各素数$d$ごとに閾値$X_d$（$d$に依存してよい）をもつ」形で証明しておく必要があったのである。
 
 ### 片側評価・法$18480$・主指標と$\zeta(s)$の仕組み
 
 残る問いにもこれまでの証明に沿って答えよう。
 
-第1に、**なぜ上からの片側評価$R_{q_0}(u) \le u^{\beta - 1}$だけで十分なのか**。<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->の核心を辿ると、非負尾部関数$A(u) := u\bigl(u^{\beta - 1} - R_{q_0}(u)\bigr)$（$u \ge X_d$で$A(u) \ge 0$）のメリン変換$M_A(s) = \frac{1}{s - \beta} - I_{q_0}(s)$について、もし非負尾部の収束軸$\sigma_c$が$\sigma_c > \beta$であったと仮定すると、<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->により実点$s = \sigma_c$で$I_{q_0}(s)$が極をもたねばならない。ここで<!--ref:dirichlet-grh#prop-41-2|第{n}章 命題 {n}.2-->[第41章 命題 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-2)<!--/ref--> (3)の$H(1) = c_{q_0}$により$s = 1$は$I_{q_0}(s)$の除去可能特異点であるため（<!--ref:dirichlet-grh#lem-41-1|同章 補題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#lem-41-1)<!--/ref--> (2)は各$L^*$の正則化を担う）、$\beta < \sigma_c < 1$となる。
+第1に、**なぜ上からの片側評価$R_{q_0}(u) \le u^{\beta - 1}$だけで十分なのか**。<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->の核心を辿ると、$A(u) := u\bigl(u^{\beta - 1} - R_{q_0}(u)\bigr)$（$u \ge 1$；$u \ge X_d$で$A(u) \ge 0$）に対し、まず$\operatorname{Re}(s) > 1$において$[1, \infty)$全体のメリン変換を
+
+$$
+M_A(s) := \int_1^\infty A(u)u^{-s - 1}\,du = \frac{1}{s - \beta} - I_{q_0}(s)
+$$
+
+と表す。積分を有限区間$[1, X_d]$と尾部$[X_d, \infty)$に分ければ、有限区間分は$\mathbb{C}$上の整関数であり、非負尾部の収束軸は$\sigma_c \le 1$を満たし、右辺の有理型接続は収束領域$\operatorname{Re}(s) > \sigma_c$で積分に一致する。
+
+もし$\sigma_c > \beta$であったと仮定すると、<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref-->により実点$s = \sigma_c$で$I_{q_0}(s)$が極をもたねばならない。ここで<!--ref:dirichlet-grh#prop-41-2|第{n}章 命題 {n}.2-->[第41章 命題 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-2)<!--/ref--> (3)の$H(1) = c_{q_0}$により$s = 1$は$I_{q_0}(s)$の除去可能特異点であるため（<!--ref:dirichlet-grh#lem-41-1|同章 補題 {n}.1-->[同章 補題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#lem-41-1)<!--/ref--> (2)は各$L^*$の正則化を担う）、$\beta < \sigma_c < 1$となる。
 
 さらに$s = \sigma_c$は$\operatorname{Im}(\sigma_c) = 0 \le H_0$より$N_{\mathrm{tw}}(\sigma_c) = 0$かつ極ゆえ$N_{\mathrm{un}}(\sigma_c) \ge 1$であるから、<!--ref:dirichlet-grh#prop-41-2|命題 {n}.2-->[命題 41.2](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-2)<!--/ref--> (3)の留数公式により
 
@@ -791,11 +801,13 @@ $$
 \operatorname{Res}_{s = \sigma_c} I_{q_0}(s) = \frac{N_{\mathrm{un}}(\sigma_c) - N_{\mathrm{tw}}(\sigma_c)}{\varphi(q_0)\,\sigma_c(1 - \sigma_c)} > 0
 $$
 
-となる。したがって$M_A(s) = \frac{1}{s - \beta} - I_{q_0}(s)$の$s = \sigma_c$での留数は負になり、$\sigma \to \sigma_c+$で$M_A(\sigma) \to -\infty$へ発散する。一方で非負尾部$A(u) \ge 0$（$u \ge X_d$）の積分はそのような$-\infty$発散を許さないため矛盾が生じる（逆向きの下界$R_{q_0}(u) \ge -u^{\beta - 1}$で矛盾が起きない理由は<!--ex:main-inequality#exr-57-4|問題 {n}.4-->[問題 57.4](../exercises/ex57.md#exr-57-4)<!--/ex--> (2)で確かめる）。
+となる。すると右辺$\frac{1}{s - \beta} - I_{q_0}(s)$の$s = \sigma_c$での留数は負になり、$\sigma \to \sigma_c+$で$M_A(\sigma) \to -\infty$へ発散する。一方で非負尾部$A(u) \ge 0$（$u \ge X_d$）の積分はそのような$-\infty$発散を許さないため矛盾が生じる（逆向きの下界$R_{q_0}(u) \ge -u^{\beta - 1}$で矛盾が起きない理由は<!--ex:main-inequality#exr-57-4|問題 {n}.4-->[問題 57.4](../exercises/ex57.md#exr-57-4)<!--/ex--> (2)で確かめる）。
+
+したがって$\sigma_c \le \beta$が従い、$\operatorname{Re}(s) > \beta$では$M_A(s)$、ゆえに$I_{q_0}(s)$は正則である。選んだ高さ$H_0$内の零点候補$\rho$（$\operatorname{Re}(\rho) > \beta,\ \rho \ne 1$）では$N_{\mathrm{tw}}(\rho) = 0$であるから、留数公式は$N_{\mathrm{un}}(\rho) = 0$を強制し、すべての$\psi \bmod q_0$で$L(\rho, \psi) \ne 0$が導かれる。
 
 第2に、**なぜ$\zeta(s)$を調べるのにも補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$が関わるのか**。<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->〜<!--ch:arithmetic-lower-bound-->[第56章](./ch56-rallis-inner-product-and-lower-bound.md)<!--/ch-->で構成した許容データと連鎖テータリフトは、$18480 \mid q_0$と$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$によって多くの局所・合同条件を一括して満たすよう組まれている。
 
-たとえば<!--ref:behrend-iwasawa-tower#lem-51-3|第{n}章 補題 {n}.3-->[第51章 補題 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#lem-51-3)<!--/ref--> (1)で$g = 1 + 3\ell_0 q_0$の$2$-進位数を決める際には$16 \mid q_0$（$\nu_2(q_0) \ge 4$）により$\frac{q_0}{2}$が$8$の倍数となって$d \equiv 7 \pmod 8$が従い、また<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (2)では$q_0$の各奇素因数$p$が$p \mid \frac{q_0}{2}$を満たすため$-d \equiv 1 \pmod p$、すなわち$p \mid q_0$がすべて$K$で分解して補題 57.2 (2)の非単元消滅を支える（ここでは[`[Ser26]`](../references/bibliography.md#bib-ser26)の鎖構成で一括して満たす補助倍数として$18480$を用いている）。
+たとえば$v := \nu_2(q_0) \ge 4$（$16 \mid q_0$）のもとでは、<!--ref:behrend-iwasawa-tower#lem-51-3|第{n}章 補題 {n}.3-->[第51章 補題 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#lem-51-3)<!--/ref--> (1)において$g = 1 + 3\ell_0 q_0$が$\nu_2(g - 1) = v \ge 2$を満たし、$g \bmod 2^{s+v}$および$g \bmod q_1$の乗法位数がちょうど$2^s$に定まる。これとは別に、<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref--> (2)では$16 \mid q_0$から$\frac{q_0}{2}$が$8$の倍数となって$d \equiv 7 \pmod 8$が従い、素数$2$が$K = \mathbb{Q}(\sqrt{-d})$で分解する。さらに$q_0$の各奇素因数$p$も$p \mid \frac{q_0}{2}$より$-d \equiv 1 \pmod p$を満たして$K$で分解するため、$p \mid q_0$なる全素数の分解が<!--ref:main-inequality#lem-57-2|補題 {n}.2-->[補題 57.2](#lem-57-2)<!--/ref--> (2)の非単元消滅を支える（[`[Ser26]`](../references/bibliography.md#bib-ser26)の鎖構成でこれらを一括して満たす補助倍数として$18480$を用いている）。
 
 任意の法$q' \in \mathbb{N}$は$q_0 = 18480 q'$を割り切るから、$\chi \bmod q'$を法$q_0$の指標$\psi(n) = \chi_{0, q_0}(n)\chi(n)$へ誘導すると、両者は同じ導手$f$と原始指標$\chi^*$を共有する。誘導で掛かる有限オイラー因子
 
@@ -819,7 +831,7 @@ $$
 
 であり、$s = 1$では$\zeta(s)$の単純極（留数$1$）も$L(s, \chi_{0, 18480})$の単純極（留数$\frac{\varphi(18480)}{18480} = \frac{16}{77}$）も零点ではない。他方で$s = 0$や虚軸$\operatorname{Re}(s) = 0$上に生じる追加零点はすべて臨界帯$0 < \operatorname{Re}(s) < 1$の外側にあるため（<!--ex:main-inequality#exr-57-4|問題 {n}.4-->[問題 57.4](../exercises/ex57.md#exr-57-4)<!--/ex--> (1)）、$\operatorname{Re}(s) > \beta$における$L(s, \chi_{0, 18480})$の無零点性はそのまま$\zeta(s)$の無零点性を与える。
 
-第4に、**$\operatorname{Re}(s) > \frac{1}{2}$の無零点性から臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$が従う理由**である。すべての$\beta \in (\frac{1}{2}, 1)$で$\operatorname{Re}(s) > \beta\ (s \ne 1)$に零点がなければ$\operatorname{Re}(s) > \frac{1}{2}\ (s \ne 1)$に零点はなく、さらに原始指標$\chi^* \bmod f$の関数等式と複素共役対称性（<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (3)・<!--ref:dirichlet-grh#thm-41-1|定理 {n}.1-->[定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->）によって$\rho$と$1 - \overline{\rho}$がともに同じ$L(s, \chi^*)$の零点になるため、$\operatorname{Re}(\rho) < \frac{1}{2}$も排除される。
+第4に、**$\operatorname{Re}(s) > \frac{1}{2}$の無零点性から非自明零点について臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$が従う理由**である。すべての$\beta \in (\frac{1}{2}, 1)$で$\operatorname{Re}(s) > \beta\ (s \ne 1)$に零点がなければ$\operatorname{Re}(s) > \frac{1}{2}\ (s \ne 1)$に零点はない。さらに**非自明零点**$\rho$（$0 < \operatorname{Re}(\rho) < 1$；自明な零点や虚軸上の追加零点は$\operatorname{Re}(s) \le 0$に属する）に限れば、原始指標$\chi^* \bmod f$の関数等式と複素共役対称性（<!--ref:dirichlet-grh#prop-41-1|第{n}章 命題 {n}.1-->[第41章 命題 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#prop-41-1)<!--/ref--> (3)・<!--ref:dirichlet-grh#thm-41-1|定理 {n}.1-->[定理 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-1)<!--/ref-->）によって$\rho$と$1 - \overline{\rho}$がともに同じ$L(s, \chi^*)$の非自明零点になるため、$0 < \operatorname{Re}(\rho) < \frac{1}{2}$も排除されて$\operatorname{Re}(\rho) = \frac{1}{2}$のみが残る。
 
 ### ディリクレGRHとリーマン予想の帰着の完結
 
@@ -871,7 +883,11 @@ $$
 ::: info 章末余白コラム：1859年の問いから2026年の形式証明へ
 1859年11月にベルリン科学アカデミーへ提出された論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)（pp. 671–680）で、リーマンは$s = \frac{1}{2} + it$に関する整関数$\xi(t)$のすべての零点$t$が実数であるという予想（現代の複素変数$s$では$\zeta(s)$の非自明零点がすべて$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶというリーマン予想）を記しつつ、当時は厳密な証明には至らなかったことを書き残した。その後、整関数の分解や素数定理を経て、本章の帰着を直接支えた3つの道具が現代へ連なっている。
 
-第1に、1905年に**エドムント・ランダウ**（Edmund Landau）が発表した非負係数の収束軸上における実点特異性定理（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)）がある。これがなければ、$mR \le 128\mathcal{E}$という絶対値のない片側不等式だけで実極を退ける<!--ref:main-inequality#sec-57-5|§{n}.5-->[§57.5](#sec-57-5)<!--/ref-->の帰着は成り立たなかった。第2に、1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために構成した高次元球面（[`[Beh1946]`](../references/bibliography.md#bib-beh1946)）が、<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の軌道衝突を半数以下に抑え、$\Phi_-$と$\Phi_+$の$2$尺度を切り分ける土台になった。第3に、**スティーヴン・ラリス**（Stephen Rallis）による1984年のテータリフトの単射性研究（[`[Ral84]`](../references/bibliography.md#bib-ral84)）、および1987年の**イリヤ・ピアテツキ＝シャピロ**（Ilya Piatetski-Shapiro）との二重化法（[`[PSR87]`](../references/bibliography.md#bib-psr87)）と単独講義録の内積公式（[`[Ral87]`](../references/bibliography.md#bib-ral87)）が、<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->でグラム行列式の比をヘッケ$L$値の比へ結び付ける道を開いた。
+第1に、1905年に**エドムント・ランダウ**（Edmund Landau）が発表した非負係数の収束軸上における実点特異性定理（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)）がある。これがなければ、$mR \le 128\mathcal{E}$という絶対値のない片側不等式だけで実極を退ける<!--ref:main-inequality#sec-57-5|§{n}.5-->[§57.5](#sec-57-5)<!--/ref-->の帰着は成り立たなかった。
+
+第2に、1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために構成した高次元球面（[`[Beh1946]`](../references/bibliography.md#bib-beh1946)）がある。これが<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の軌道衝突を半数以下に抑え、疎集合$T \subseteq \Phi_-$だけで$\kappa = \frac{a}{x}$、$\Phi$全体の残り$\Phi \setminus T$で$\kappa = \frac{a}{x_1}$とおく$2$尺度構成の土台になった。
+
+第3に、**スティーヴン・ラリス**（Stephen Rallis）による1984年のテータリフトの単射性研究（[`[Ral84]`](../references/bibliography.md#bib-ral84)）、および1987年の**イリヤ・ピアテツキ＝シャピロ**（Ilya Piatetski-Shapiro）との二重化法（[`[PSR87]`](../references/bibliography.md#bib-psr87)）と単独講義録の内積公式（[`[Ral87]`](../references/bibliography.md#bib-ral87)）がある。これらが<!--ch:doubling-rallis-->[第55章](./ch55-doubling-method-and-rallis-formula.md)<!--/ch-->でグラム行列式の比をヘッケ$L$値の比へ結び付ける道を開いた。
 
 2026年11月20日、**レヴェント・アルポゲ**（Levent Alpöge）は内部版Claudeとの共同作業により作成した、リーマン予想（RH）およびディリクレ$L$関数の一般化リーマン予想（GRH）のLean 4形式証明と概説ノート`remark.pdf`を公開した（[`[Alp26]`](../references/bibliography.md#bib-alp26)）。翌11月21日にはLean FRO & Mathlib Initiativeの共同声明（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）が公表され、この原版コードがエラーなくコンパイルされ、Leanの標準3公理のみを用いて`Mathlib`に登録された`RiemannHypothesis`の命題を論理的に導いていることが確認された。
 
