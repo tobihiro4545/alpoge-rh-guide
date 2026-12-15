@@ -503,7 +503,7 @@ $$
 $u$と$u'$が偶然一致する場合も妨げられませんが、一般に一致を要請することはできません。第$2$変数側を$\iota$で整にする行結合$u$と、第$1$変数側を$\iota'$で整にする行結合$u'$を、それぞれ$(\ell, \iota)$と$(\ell, \iota')$で別々に選べます。
 :::
 
-すなわち各$\tilde{\iota} \in \{\iota, \iota'\}$の局所整環$\mathcal{O}_{\tilde{\iota}} := \{a \in \mathbb{C} : \lvert\tilde{\iota}(a)\rvert_\ell \le 1\}$上の可逆行列$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$、$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$で$\lvert\iota(\det u)\rvert_\ell \ge \ell^{-e_\ell}$かつ$\lvert\iota'(\det u')\rvert_\ell \ge \ell^{-e_\ell}$を満たすものがとれ、$\ell \nmid q(\tilde{\xi})$なる**すべての**許容捻り$\tilde{\xi}$に対して同時に$\sum_{b=1}^n u_{jb}\Theta_{\tilde{\xi}} y_b$を$\iota$-整、$\sum_{a=1}^n u'_{ia}\Theta_{\tilde{\xi}} y_a$を$\iota'$-整にできる。
+各$\tilde{\iota} \in \{\iota, \iota'\}$に対し$\mathcal{O}_{\tilde{\iota}} := \{a \in \mathbb{C} : \lvert\tilde{\iota}(a)\rvert_\ell \le 1\}$を局所整環とする。各成分がそれぞれの局所整環に属し、$\mathbb{C}$上で可逆な行列$u \in M_n(\mathcal{O}_\iota) \cap \mathrm{GL}_n(\mathbb{C})$、$u' \in M_n(\mathcal{O}_{\iota'}) \cap \mathrm{GL}_n(\mathbb{C})$で$\lvert\iota(\det u)\rvert_\ell \ge \ell^{-e_\ell}$かつ$\lvert\iota'(\det u')\rvert_\ell \ge \ell^{-e_\ell}$を満たすものがとれ、$\ell \nmid q(\tilde{\xi})$なる**すべての**許容捻り$\tilde{\xi}$に対して同時に$\sum_{b=1}^n u_{jb}\Theta_{\tilde{\xi}} y_b$を$\iota$-整、$\sum_{a=1}^n u'_{ia}\Theta_{\tilde{\xi}} y_a$を$\iota'$-整にできる。
 
 しかも$(\ell, \iota)$と$(\ell, \iota')$は同じ素数$\ell$を共有するため、$\ell \nmid q(\xi_\iota)$なる**固定した$1$つの許容捻り$\xi := \xi_\iota$**を両方に適用し、単一の内積空間$\mathcal{H}_{\xi_\iota}'$上で対にできる。
 
@@ -836,7 +836,7 @@ Z_j(\xi_\iota^j) D_j(\xi_\iota^j) &= (\det U^\circ)\,\rho_j(\xi_\iota^j)^{d_T}
 \end{aligned}
 $$
 
-が得られる。ここで$Z_j(1), Z_j(\xi_\iota^j) > 0$（定理 55.5 (1)）、$\det U^\circ > 0$、$\rho_j(\xi_\iota^j) > 0$、および$D_j(1), D_j(\xi_\iota^j) > 0$であるため、辺々を割って整理すると
+が得られる。ここで$Z_j(1), Z_j(\xi_\iota^j) > 0$（<!--ref:doubling-rallis#thm-55-5|定理 {n}.5-->[定理 55.5](./ch55-doubling-method-and-rallis-formula.md#thm-55-5)<!--/ref--> (1)）、$\det U^\circ > 0$、$\rho_j(\xi_\iota^j) > 0$、および$D_j(1), D_j(\xi_\iota^j) > 0$であるため、辺々を割って整理すると
 
 $$
 \frac{Z_j(1)}{Z_j(\xi_\iota^j)}
