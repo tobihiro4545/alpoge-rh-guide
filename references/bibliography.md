@@ -193,6 +193,8 @@
     - エプスタインゼータ関数とCM周期についての原論文。
 92. <a id="bib-kud84"></a>**`[Kud84]`** **Stephen S. Kudla**, *"Seesaw Dual Reductive Pairs"*, *Automorphic Forms of Several Variables*, Progress in Mathematics 46, Birkhäuser, 1984, pp. 244–268（[原論文](https://wiki.epfl.ch/tan/documents/1984%20kudla-1.pdf#page=1)）.
     - §1 Definition 1.3、図式(1.13)と基本恒等式(1.14)。
+93. <a id="bib-et36"></a>**`[ET36]`** **P. Erdős and P. Turán**, *"On Some Sequences of Integers"*, *Journal of the London Mathematical Society* **s1-11**(4) (1936), pp. 261–264（[原文](https://www.renyi.hu/~p_erdos/1936-05.pdf#page=1)、[doi:10.1112/jlms/s1-11.4.261](https://doi.org/10.1112/jlms/s1-11.4.261)）.
+    - 3項等差数列を含まない整数集合の最大の大きさを問う。
 
 ---
 
