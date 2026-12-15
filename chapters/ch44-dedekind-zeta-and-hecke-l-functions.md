@@ -1,12 +1,12 @@
 # 第<!--chnum:dedekind-hecke-->44<!--/chnum-->章 数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数
 
-<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->と<!--ch:cm-fields-inert-primes-->[第43章](../outline.md#ch-cm-fields-inert-primes)<!--/ch-->では、代数体$K$の整数環$\mathcal{O}_K$において元の素因数分解が破綻しても素イデアル分解の一意性が保たれること、さらに有理素数$p$が$\mathcal{O}_K$内で「分解・不活性・分岐」のいずれかの運命を辿ることを確かめた。
+<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->と<!--ch:cm-fields-inert-primes-->[第43章](./ch43-cm-fields-and-inert-primes.md)<!--/ch-->では、代数体$K$の整数環$\mathcal{O}_K$において元の素因数分解が破綻しても素イデアル分解の一意性が保たれること、さらに有理素数$p$が$\mathcal{O}_K$内で「分解・不活性・分岐」のいずれかの運命を辿ることを確かめた。
 
 この素イデアルの算術が整った今、有理数体$\mathbb{Q}$のゼータ関数$\zeta(s)$とディリクレ$L$関数$L(s, \chi)$を、一般の代数体$K$へ拡張する舞台が揃った。本章の主題は、$\mathcal{O}_K$の非零整イデアルを数え上げる**デデキントゼータ関数**$\zeta_K(s)$と、イデアル上の一般化指標である**ヘッケ量指標**および**ヘッケ$L$関数**$L(s, \psi_{\mathrm{H}})$を確立することにある。
 
 本章では<!--ref:dedekind-hecke#sec-44-1|§{n}.1-->[§44.1](#sec-44-1)<!--/ref-->で$\zeta_K(s)$の絶対収束と素イデアル・オイラー積を証明し、続く<!--ref:dedekind-hecke#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->で$2$次体の二次指標$\chi_\Delta$の原始性を素因数$2$も含めて構成したうえで、分解公式$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を証明する。
 
-後半の<!--ref:dedekind-hecke#sec-44-3|§{n}.3-->[§44.3](#sec-44-3)<!--/ref-->で無限型を持つヘッケ量指標を導入してガウス数体$\mathbb{Q}(i)$の無限位数例を計算し、<!--ref:dedekind-hecke#sec-44-4|§{n}.4-->[§44.4](#sec-44-4)<!--/ref-->でヘッケ$L$関数のオイラー積と完備化・関数等式（引用）および虚$2$次体での定数検算を扱う。第VII部の<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では、このヘッケ$L$関数の特殊値がグラム行列式の算術的下界を支える役割を担うことになる。
+後半の<!--ref:dedekind-hecke#sec-44-3|§{n}.3-->[§44.3](#sec-44-3)<!--/ref-->で無限型を持つヘッケ量指標を導入してガウス数体$\mathbb{Q}(i)$の無限位数例を計算し、<!--ref:dedekind-hecke#sec-44-4|§{n}.4-->[§44.4](#sec-44-4)<!--/ref-->でヘッケ$L$関数のオイラー積と完備化・関数等式（引用）および虚$2$次体での定数検算を扱う。第VII部の<!--ch:arithmetic-lower-bound-->[第55章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->では、このヘッケ$L$関数の特殊値がグラム行列式の算術的下界を支える役割を担うことになる。
 
 ---
 
@@ -17,19 +17,19 @@
 ### ディリクレ級数の正則性・オイラー積と無限積の絶対収束 | <!--ref:identity-continuation#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-identity-theorem-and-zeta-extension.md#thm-7-5)<!--/ref-->・<!--ref:infinite-products#thm-10-1|第{n}章 §{n}.1 定理 {n}.1-->[第10章 §10.1 定理 10.1](./ch10-infinite-products-and-sine.md#thm-10-1)<!--/ref-->
 ディリクレ級数の絶対収束半平面における正則性・オイラー積表示、および正則関数の無限積の絶対・広義一様収束判定法。
 
-### 代数体のノルム・単元と$2$次体の整数環 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](../outline.md#ch-number-fields)<!--/ref-->・<!--ref:number-fields#thm-42-1|定理 {n}.1-->[定理 42.1](../outline.md#ch-number-fields)<!--/ref-->
+### 代数体のノルム・単元と$2$次体の整数環 | <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-1|定理 {n}.1-->[定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->
 乗法行列の行列式による代数体ノルム$\mathrm{N}_{K/\mathbb{Q}}(\alpha)$、単元のノルム$\pm 1$条件、および$2$次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K$。
 
-### 素イデアル一意分解と絶対ノルムの乗法性 | <!--ref:number-fields#def-42-5|第{n}章 定義 {n}.5-->[第42章 定義 42.5](../outline.md#ch-number-fields)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](../outline.md#ch-number-fields)<!--/ref-->
+### 素イデアル一意分解と絶対ノルムの乗法性 | <!--ref:number-fields#def-42-5|第{n}章 定義 {n}.5-->[第42章 定義 42.5](./ch42-number-fields-and-inert-primes.md#def-42-5)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
 デデキント環における非零整イデアルの素イデアル一意分解、絶対ノルム$\mathrm{N}(\mathfrak{a}) = \#(\mathcal{O}_K/\mathfrak{a})$の乗法性、および単項イデアルのノルム公式$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$。
 
-### 有理素数の素イデアル分解と拡大次数の基本等式 | <!--ref:cm-fields-inert-primes#def-43-1|第{n}章 定義 {n}.1-->[第43章 定義 43.1](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-1|定理 {n}.1-->[定理 43.1](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->
+### 有理素数の素イデアル分解と拡大次数の基本等式 | <!--ref:cm-fields-inert-primes#def-43-1|第{n}章 定義 {n}.1-->[第43章 定義 43.1](./ch43-cm-fields-and-inert-primes.md#def-43-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-1|定理 {n}.1-->[定理 43.1](./ch43-cm-fields-and-inert-primes.md#thm-43-1)<!--/ref-->
 有理素数$p$が生成するイデアルの分解$p\mathcal{O}_K = \prod_{i=1}^g \mathfrak{p}_i^{e_i}$における分岐指数$e_i$・剰余次数$f_i$・分解数$g$、および基本等式$\sum_{i=1}^g e_i f_i = [K : \mathbb{Q}]$。
 :::
 
 リーマンゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$は、正の整数$n \in \mathbb{N}$をその大きさ$n$で重みづけて足し合わせた級数である。これを代数体$K$の整数環$\mathcal{O}_K$へ移すとき、整数の代わりに何を数え上げ、大きさとして何をとればよいだろうか。
 
-素朴には整数環の元$\alpha \in \mathcal{O}_K \setminus \{0\}$を絶対ノルム$\lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$で数えたくなるが、そこには$2$つの障害がある。第$1$に、元$\alpha$に単元$u \in \mathcal{O}_K^\times$を掛けても同じ生成関係になり、特に実$2$次体$\mathbb{Q}(\sqrt{2})$のように単元が無限個ある体では同じノルムの元が無限に現れて級数が発散する。第$2$に、<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->で見た$\mathbb{Z}[\sqrt{-5}]$のように、素イデアルが単項イデアルにならない体では元だけを数えるとオイラー積が失われる。
+素朴には整数環の元$\alpha \in \mathcal{O}_K \setminus \{0\}$を絶対ノルム$\lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$で数えたくなるが、そこには$2$つの障害がある。第$1$に、元$\alpha$に単元$u \in \mathcal{O}_K^\times$を掛けても同じ生成関係になり、特に実$2$次体$\mathbb{Q}(\sqrt{2})$のように単元が無限個ある体では同じノルムの元が無限に現れて級数が発散する。第$2$に、<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->で見た$\mathbb{Z}[\sqrt{-5}]$のように、素イデアルが単項イデアルにならない体では元だけを数えるとオイラー積が失われる。
 
 これらを同時に解消するのが、元の集合ではなく**非零整イデアル**$\mathfrak{a} \subseteq \mathcal{O}_K$全体（単項イデアルも非単項イデアルも含む）を絶対ノルム$\mathrm{N}(\mathfrak{a}) := \#(\mathcal{O}_K/\mathfrak{a})$で数える考え方である。まず章全体を通じて道案内となるガウス数体$K = \mathbb{Q}(i)$（$D = -1,\ \Delta = -4$、整数環$\mathcal{O}_K = \mathbb{Z}[i]$）で、単項イデアルの個数と$2$平方和の個数$r_2(n)$の対応を手計算で確かめよう。
 
@@ -42,7 +42,7 @@ M_\alpha &= \begin{pmatrix} x & -y \\ y & x \end{pmatrix}, \\
 \end{aligned}
 $$
 
-となる。したがって<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](../outline.md#ch-number-fields)<!--/ref--> (3)の公式$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$より、単項イデアル$(x + iy) := (x + iy)\mathbb{Z}[i]$の絶対ノルムは$x^2 + y^2$に等しい。
+となる。したがって<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (3)の公式$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$より、単項イデアル$(x + iy) := (x + iy)\mathbb{Z}[i]$の絶対ノルムは$x^2 + y^2$に等しい。
 
 他方、$\mathbb{Z}[i]$はすべてのイデアルが単項になるユークリッド整域であり、単元倍の違いを除いた単項イデアルの個数<!--mn:mn-44-1-->は単元群の大きさ$4$で割った$\frac{1}{4}r_2(n)$に一致する。
 
@@ -81,7 +81,7 @@ $$
 
 次に$\mathfrak{a} \subseteq \mathbb{Z}[i]$を非零イデアルとする。非空集合$\{\mathrm{N}_{K/\mathbb{Q}}(\beta) : \beta \in \mathfrak{a} \setminus \{0\}\} \subseteq \mathbb{N}$の最小値を与える元$\beta_0 \in \mathfrak{a} \setminus \{0\}$をとる。任意の$\alpha \in \mathfrak{a}$を$\alpha = \beta_0\gamma + \rho$（$\mathrm{N}_{K/\mathbb{Q}}(\rho) < \mathrm{N}_{K/\mathbb{Q}}(\beta_0)$）と割ると、$\rho = \alpha - \beta_0\gamma \in \mathfrak{a}$となるため最小性より$\rho = 0$、すなわち$\alpha = \beta_0\gamma \in \beta_0\mathbb{Z}[i]$である。よって$\mathfrak{a} = \beta_0\mathbb{Z}[i]$となる。
 
-**(2)** <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](../outline.md#ch-number-fields)<!--/ref-->より$x + iy \in \mathbb{Z}[i]^\times \iff x^2 + y^2 = \pm 1$であり、$x^2 + y^2 \ge 0$ゆえ$(x, y) \in \{(\pm 1, 0), (0, \pm 1)\}$すなわち$\mathbb{Z}[i]^\times = \{1, -1, i, -i\}$に限られる。また$\zeta \in \mathbb{Q}(i)$が$\zeta^m = 1$（$m \in \mathbb{N}$）を満たすならば、モニック整数係数多項式$X^m - 1$の根であるから<!--ref:number-fields#def-42-1|第{n}章 定義 {n}.1-->[第42章 定義 42.1](../outline.md#ch-number-fields)<!--/ref-->により代数的整数$\zeta \in \mathcal{O}_{\mathbb{Q}(i)} = \mathbb{Z}[i]$であり、$\zeta \cdot \zeta^{m-1} = 1$より単元$\zeta \in \mathbb{Z}[i]^\times = \{1, -1, i, -i\}$である。
+**(2)** <!--ref:number-fields#prop-42-1|第{n}章 命題 {n}.1-->[第42章 命題 42.1](./ch42-number-fields-and-inert-primes.md#prop-42-1)<!--/ref-->より$x + iy \in \mathbb{Z}[i]^\times \iff x^2 + y^2 = \pm 1$であり、$x^2 + y^2 \ge 0$ゆえ$(x, y) \in \{(\pm 1, 0), (0, \pm 1)\}$すなわち$\mathbb{Z}[i]^\times = \{1, -1, i, -i\}$に限られる。また$\zeta \in \mathbb{Q}(i)$が$\zeta^m = 1$（$m \in \mathbb{N}$）を満たすならば、モニック整数係数多項式$X^m - 1$の根であるから<!--ref:number-fields#def-42-1|第{n}章 定義 {n}.1-->[第42章 定義 42.1](./ch42-number-fields-and-inert-primes.md#def-42-1)<!--/ref-->により代数的整数$\zeta \in \mathcal{O}_{\mathbb{Q}(i)} = \mathbb{Z}[i]$であり、$\zeta \cdot \zeta^{m-1} = 1$より単元$\zeta \in \mathbb{Z}[i]^\times = \{1, -1, i, -i\}$である。
 
 (1)より絶対ノルム$n$の非零イデアル$\mathfrak{a}$は必ず単項イデアル$(x + iy)$（$x^2 + y^2 = n$）の形に書ける。$\alpha\mathbb{Z}[i] = \alpha'\mathbb{Z}[i]$（$\alpha, \alpha' \ne 0$）となるのは$\alpha' = u\alpha$なる$u \in \mathbb{Z}[i]^\times$が存在するときに限られ、単元群の位数は$4$かつ$\alpha \ne 0$に対して$u \mapsto u\alpha$は単射であるから、各イデアル$\mathfrak{a}$はちょうど$4$個の解$(x, y) \in \mathbb{Z}^2$（$x^2 + y^2 = n$）に対応する。よって$a_{\mathbb{Q}(i)}(n) = \frac{1}{4}r_2(n)$である。$\blacksquare$
 
@@ -97,7 +97,7 @@ $$
 
 まず$\mathcal{O}_K$の任意の非零素イデアル$\mathfrak{p}$をとると、剰余環$\mathcal{O}_K/\mathfrak{p}$は有限体であり位数$N_0 := \mathrm{N}(\mathfrak{p}) = \#(\mathcal{O}_K/\mathfrak{p}) \ge 2$を持つから、$N_0 \cdot 1_{\mathcal{O}_K} \in \mathfrak{p}$すなわち$\mathfrak{p} \cap \mathbb{Z} \ne \{0\}$である。$\mathfrak{p}$が素イデアルなので$\mathfrak{p} \cap \mathbb{Z}$は$\mathbb{Z}$の非零素イデアルとなり、一意な有理素数$p \in \mathcal{P}$が存在して$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$、したがって$\mathfrak{p} \mid p\mathcal{O}_K$（かつ$\mathrm{N}(\mathfrak{p}) = p^{f_{\mathfrak{p}}}$、$1 \le f_{\mathfrak{p}} \le m$）が成り立つ。
 
-すると各$n \in \mathbb{N}$について、$\mathrm{N}(\mathfrak{a}) = n$を満たす非零整イデアル$\mathfrak{a}$を$\mathfrak{a} = \prod_i \mathfrak{p}_i^{k_i}$と素イデアル分解すると、絶対ノルムの乗法性（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](../outline.md#ch-number-fields)<!--/ref--> (2)）から各$\mathfrak{p}_i$のノルム$p_i^{f_i}$は$n$を割り切る。よって$\mathfrak{p}_i$は$n$の素因子$p \mid n$の上に載る高々$g_p \le m$個の素イデアルに限られ、指数$k_i$も$\nu_p(n)$以下であるから、$a_K(n) < \infty$が直ちに従う（とくに$a_K(1) = 1$）。
+すると各$n \in \mathbb{N}$について、$\mathrm{N}(\mathfrak{a}) = n$を満たす非零整イデアル$\mathfrak{a}$を$\mathfrak{a} = \prod_i \mathfrak{p}_i^{k_i}$と素イデアル分解すると、絶対ノルムの乗法性（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref--> (2)）から各$\mathfrak{p}_i$のノルム$p_i^{f_i}$は$n$を割り切る。よって$\mathfrak{p}_i$は$n$の素因子$p \mid n$の上に載る高々$g_p \le m$個の素イデアルに限られ、指数$k_i$も$\nu_p(n)$以下であるから、$a_K(n) < \infty$が直ちに従う（とくに$a_K(1) = 1$）。
 
 <a id="def-44-1"></a>
 > **定義 44.1（デデキントゼータ関数$\zeta_K(s)$）**
@@ -134,7 +134,7 @@ $$
 >
 >    が絶対かつ広義一様収束し、すべての$\operatorname{Re}(s) > 1$で$\zeta_K(s) \ne 0$が成り立つ。
 
-**証明.** **(1)** 有理素数$p \in \mathcal{P}$に対して$p\mathcal{O}_K = \prod_{i=1}^{g_p} \mathfrak{p}_i^{e_i}$（各剰余次数$f_i \ge 1$、$\mathrm{N}(\mathfrak{p}_i) = p^{f_i}$）と分解すると、<!--ref:cm-fields-inert-primes#thm-43-1|第{n}章 定理 {n}.1-->[第43章 定理 43.1](../outline.md#ch-cm-fields-inert-primes)<!--/ref--> (1)より$\sum_{i=1}^{g_p} e_i f_i = m$、とくに$e_i \ge 1$かつ$f_i \ge 1$より分解数も$g_p \le m$である。実数$\sigma > 1$では$0 < p^{-f_i\sigma} \le p^{-\sigma} < 1$であるから、各$i$について$(1 - p^{-f_i\sigma})^{-1} \le (1 - p^{-\sigma})^{-1}$が成り立ち、したがって
+**証明.** **(1)** 有理素数$p \in \mathcal{P}$に対して$p\mathcal{O}_K = \prod_{i=1}^{g_p} \mathfrak{p}_i^{e_i}$（各剰余次数$f_i \ge 1$、$\mathrm{N}(\mathfrak{p}_i) = p^{f_i}$）と分解すると、<!--ref:cm-fields-inert-primes#thm-43-1|第{n}章 定理 {n}.1-->[第43章 定理 43.1](./ch43-cm-fields-and-inert-primes.md#thm-43-1)<!--/ref--> (1)より$\sum_{i=1}^{g_p} e_i f_i = m$、とくに$e_i \ge 1$かつ$f_i \ge 1$より分解数も$g_p \le m$である。実数$\sigma > 1$では$0 < p^{-f_i\sigma} \le p^{-\sigma} < 1$であるから、各$i$について$(1 - p^{-f_i\sigma})^{-1} \le (1 - p^{-\sigma})^{-1}$が成り立ち、したがって
 
 $$
 \begin{aligned}
@@ -147,7 +147,7 @@ $$
 
 を得る。
 
-ここで任意の$N \in \mathbb{N}$を固定し、$\mathrm{N}(\mathfrak{a}) \le N$を満たす非零整イデアル$\mathfrak{a}$を考える。その素イデアル分解に現れる素イデアル$\mathfrak{p}$はすべて$\mathrm{N}(\mathfrak{p}) \le N$（とくに載っている有理素数$p \le N$）を満たすため、絶対ノルムの乗法性と素イデアル分解の一意性（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](../outline.md#ch-number-fields)<!--/ref-->）および等比級数$\sum_{k=0}^\infty \mathrm{N}(\mathfrak{p})^{-k\sigma} = (1 - \mathrm{N}(\mathfrak{p})^{-\sigma})^{-1}$の有限積展開から、
+ここで任意の$N \in \mathbb{N}$を固定し、$\mathrm{N}(\mathfrak{a}) \le N$を満たす非零整イデアル$\mathfrak{a}$を考える。その素イデアル分解に現れる素イデアル$\mathfrak{p}$はすべて$\mathrm{N}(\mathfrak{p}) \le N$（とくに載っている有理素数$p \le N$）を満たすため、絶対ノルムの乗法性と素イデアル分解の一意性（<!--ref:number-fields#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->）および等比級数$\sum_{k=0}^\infty \mathrm{N}(\mathfrak{p})^{-k\sigma} = (1 - \mathrm{N}(\mathfrak{p})^{-\sigma})^{-1}$の有限積展開から、
 
 $$
 \begin{aligned}
@@ -197,17 +197,17 @@ $$
 ### ディリクレ$L$関数の正則接続と実非主指標の正値性 | <!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->・<!--ref:primes-in-progressions#prop-39-1|第{n}章 §{n}.2 命題 {n}.1-->[第39章 §39.2 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref-->
 非主指標$\chi \ne \chi_0$に対する$L(s, \chi)$の$\operatorname{Re}(s) > 0$への正則解析接続、および実非主指標に対する$L(1, \chi) > 0$。
 
-### ルジャンドル記号と平方剰余の相互法則・補充法則 | <!--ref:gauss-sums-functional-eq#def-40-2|第{n}章 定義 {n}.2-->[第40章 定義 40.2](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-2|定理 {n}.2-->[定理 40.2](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->
+### ルジャンドル記号と平方剰余の相互法則・補充法則 | <!--ref:gauss-sums-functional-eq#def-40-2|第{n}章 定義 {n}.2-->[第40章 定義 40.2](./ch40-gauss-sums-and-functional-equation.md#def-40-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-40-2|定理 {n}.2-->[定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->
 奇素数$p$に対するルジャンドル記号$\chi_p(a) = \bigl(\frac{a}{p}\bigr)$、第1・第2補充法則、および奇素数の平方剰余の相互法則。
 
-### $2$次体の基本判別式$\Delta$と素数の分解・不活性・分岐法則 | <!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-2|定理 {n}.2-->[定理 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->
+### $2$次体の基本判別式$\Delta$と素数の分解・不活性・分岐法則 | <!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](./ch43-cm-fields-and-inert-primes.md#def-43-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-43-2|定理 {n}.2-->[定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->
 基本判別式$\Delta$に対する素数上の値$\chi_\Delta(p)$（$\mathbb{N}$への完全乗法的拡張）と、$2$次体$\mathbb{Q}(\sqrt{D})$における素数の分解・不活性・分岐法則。
 
 ### ガウス整数環の単項イデアル性とデデキントゼータ関数 | <!--ref:dedekind-hecke#lem-44-1|§{n}.1 補題 {n}.1-->[§44.1 補題 44.1](#lem-44-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-44-1|定理 {n}.1-->[定理 44.1](#thm-44-1)<!--/ref-->
 $\mathbb{Z}[i]$のイデアル計数$a_{\mathbb{Q}(i)}(n) = r_2(n)/4$、および一般の数体の$\zeta_K(s)$の絶対収束・素イデアル・オイラー積。
 :::
 
-<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->では、$0, 1$を除く無平方整数$D$の$2$次体$K = \mathbb{Q}(\sqrt{D})$（基本判別式$\Delta$）に対して、各素数$p \in \mathcal{P}$における値$\chi_\Delta(p)$（$p \ge 3$では$\bigl(\frac{\Delta}{p}\bigr)$、$p = 2$では$2 \mid \Delta$で$0$、$\Delta \equiv 1 \pmod 8$で$1$、$\Delta \equiv 5 \pmod 8$で$-1$）を定め、正整数$n \in \mathbb{N}$へ完全乗法的に拡張しただけであった。
+<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](./ch43-cm-fields-and-inert-primes.md#def-43-2)<!--/ref-->では、$0, 1$を除く無平方整数$D$の$2$次体$K = \mathbb{Q}(\sqrt{D})$（基本判別式$\Delta$）に対して、各素数$p \in \mathcal{P}$における値$\chi_\Delta(p)$（$p \ge 3$では$\bigl(\frac{\Delta}{p}\bigr)$、$p = 2$では$2 \mid \Delta$で$0$、$\Delta \equiv 1 \pmod 8$で$1$、$\Delta \equiv 5 \pmod 8$で$-1$）を定め、正整数$n \in \mathbb{N}$へ完全乗法的に拡張しただけであった。
 
 この段階で$\chi_\Delta$が**法$\lvert\Delta\rvert$の原始ディリクレ指標**になることは決して自明ではない。なぜなら$\chi_\Delta(p)$は奇素数$p$を法にして$\Delta$を調べたルジャンドル記号$\bigl(\frac{\Delta}{p}\bigr)$（および$p = 2$での$\Delta \bmod 8$の規則）を出発点として定義されており、逆に$\chi_\Delta(n)$が$n$に関して法$\lvert\Delta\rvert$の周期を持つこと（しかも最小の法が$\lvert\Delta\rvert$であること）を示すには、平方剰余の相互法則と補充法則を用いて法$\lvert\Delta\rvert$に関する$n$の合同条件へ反転させる必要があるからである。
 
@@ -229,7 +229,7 @@ $$
 
 <a id="lem-44-2"></a>
 > **補題 44.2（基本判別式$\Delta$の二次ディリクレ指標$\chi_\Delta$の構成と原始性）**
-> $D \in \mathbb{Z} \setminus \{0, 1\}$を無平方整数とし、$K = \mathbb{Q}(\sqrt{D})$の基本判別式を$\Delta$（<!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](../outline.md#ch-number-fields)<!--/ref-->より$D \equiv 1 \pmod 4$なら$\Delta = D$、$D \equiv 2, 3 \pmod 4$なら$\Delta = 4D$）とする。
+> $D \in \mathbb{Z} \setminus \{0, 1\}$を無平方整数とし、$K = \mathbb{Q}(\sqrt{D})$の基本判別式を$\Delta$（<!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->より$D \equiv 1 \pmod 4$なら$\Delta = D$、$D \equiv 2, 3 \pmod 4$なら$\Delta = 4D$）とする。
 >
 > 1. **符号付き奇素因子と$2$-成分への分解**
 >    $D$の相異なる奇素因子を$\ell_1 < \dots < \ell_r$（$r \ge 0$）とし、それぞれ$\ell_j^* := (-1)^{(\ell_j - 1)/2}\ell_j \equiv 1 \pmod 4$と定める。このとき
@@ -250,7 +250,7 @@ $$
 >    \end{aligned}
 >    $$
 >
->    と定め、法$\lvert\Delta\rvert$の指標を$\psi_\Delta(n) := \psi_{\Delta_2}(n)\prod_{j=1}^r \bigl(\frac{n}{\ell_j}\bigr)$（$n \in \mathbb{Z}$）とおく。このとき$\psi_\Delta$は**導手$\lvert\Delta\rvert \ge 3$の原始実非主ディリクレ指標**（とくに$\psi_\Delta(-1) = \operatorname{sgn}(\Delta)$）であり、すべての素数$p \in \mathcal{P}$（したがってすべての$n \in \mathbb{N}$）で$\psi_\Delta(p) = \chi_\Delta(p)$（<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->）に一致する。
+>    と定め、法$\lvert\Delta\rvert$の指標を$\psi_\Delta(n) := \psi_{\Delta_2}(n)\prod_{j=1}^r \bigl(\frac{n}{\ell_j}\bigr)$（$n \in \mathbb{Z}$）とおく。このとき$\psi_\Delta$は**導手$\lvert\Delta\rvert \ge 3$の原始実非主ディリクレ指標**（とくに$\psi_\Delta(-1) = \operatorname{sgn}(\Delta)$）であり、すべての素数$p \in \mathcal{P}$（したがってすべての$n \in \mathbb{N}$）で$\psi_\Delta(p) = \chi_\Delta(p)$（<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](./ch43-cm-fields-and-inert-primes.md#def-43-2)<!--/ref-->）に一致する。
 
 **証明.** **(1)** $D$は$0, 1$以外の無平方整数であるから、奇素因子のみから符号を込めて$M := \prod_{j=1}^r \ell_j^*$（空積は$1$）とおくと、各$\ell_j^* \equiv 1 \pmod 4$より$M \equiv 1 \pmod 4$かつ$\lvert M\rvert$は$D$の最大奇約数に等しい。よって$D = \varepsilon \cdot 2^\delta \prod_{j=1}^r \ell_j$（$\varepsilon \in \{\pm 1\},\ \delta \in \{0, 1\}$）と書けば、$\frac{D}{M} = \varepsilon 2^\delta \prod_{j=1}^r (-1)^{(\ell_j - 1)/2} = \pm 2^\delta$となる。
 
@@ -258,17 +258,17 @@ $$
 
 **(2)** まず$\psi_{\Delta_2}$が法$\lvert\Delta_2\rvert$の原始実指標であることを確かめる。$\psi_1$は法$1$の自明指標である。$\psi_{-4}$は法$4$の非主指標（$\psi_{-4}(3) = -1$）ゆえ導手$4$の原始指標である。$\psi_8$は奇数$n, m$に対し$\frac{(nm)^2 - 1}{8} \equiv \frac{n^2 - 1}{8} + \frac{m^2 - 1}{8} \pmod 2$（$n^2 - 1$と$m^2 - 1$の各因子が$8$の倍数ゆえ積$(n^2 - 1)(m^2 - 1)$は$64$の倍数となることによる）から法$8$の指標であり、$\psi_8(1) = 1,\ \psi_8(5) = -1$より法$4$からは誘導されず導手$8$である。同様に$\psi_{-8}(1) = 1,\ \psi_{-8}(5) = -1$より$\psi_{-8}$も導手$8$の原始指標である。また各$\bigl(\frac{\cdot}{\ell_j}\bigr)$は$\ell_j$と互いに素な平方非剰余で$-1$をとるため導手$\ell_j$の原始実指標である。
 
-$\lvert\Delta_2\rvert$と各$\ell_j$は互いに素ゆえ、<!--ref:dirichlet-characters#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref--> (1)の直積分解$U_{\lvert\Delta\rvert} \cong U_{\lvert\Delta_2\rvert} \times \prod_{j=1}^r U_{\ell_j}$および<!--ref:dirichlet-characters#thm-37-2|定理 {n}.2-->[定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)の素数冪ごとの導手決定より、各素数冪成分が原始的であることから積$\psi_\Delta$も導手$\lvert\Delta\rvert \ge 3$の原始実非主指標となる。さらに$\psi_{\Delta_2}(-1) = \operatorname{sgn}(\Delta_2)$（$1, -1, 1, -1$）および$\bigl(\frac{-1}{\ell_j}\bigr) = (-1)^{(\ell_j - 1)/2} = \operatorname{sgn}(\ell_j^*)$（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->第1補充法則）を掛けると$\psi_\Delta(-1) = \operatorname{sgn}(\Delta)$を得る。
+$\lvert\Delta_2\rvert$と各$\ell_j$は互いに素ゆえ、<!--ref:dirichlet-characters#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref--> (1)の直積分解$U_{\lvert\Delta\rvert} \cong U_{\lvert\Delta_2\rvert} \times \prod_{j=1}^r U_{\ell_j}$および<!--ref:dirichlet-characters#thm-37-2|定理 {n}.2-->[定理 37.2](./ch37-dirichlet-characters-and-l-functions.md#thm-37-2)<!--/ref--> (1)の素数冪ごとの導手決定より、各素数冪成分が原始的であることから積$\psi_\Delta$も導手$\lvert\Delta\rvert \ge 3$の原始実非主指標となる。さらに$\psi_{\Delta_2}(-1) = \operatorname{sgn}(\Delta_2)$（$1, -1, 1, -1$）および$\bigl(\frac{-1}{\ell_j}\bigr) = (-1)^{(\ell_j - 1)/2} = \operatorname{sgn}(\ell_j^*)$（<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->第1補充法則）を掛けると$\psi_\Delta(-1) = \operatorname{sgn}(\Delta)$を得る。
 
 最後に任意の素数$p \in \mathcal{P}$について$\psi_\Delta(p) = \chi_\Delta(p)$を示す。
 
-- **$p \mid \Delta$（分岐素数）のとき**：$p \mid \Delta_2$なら$\psi_{\Delta_2}(p) = 0$、$p = \ell_j$なら$\bigl(\frac{p}{\ell_j}\bigr) = 0$となるため$\psi_\Delta(p) = 0$であり、<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->の$\chi_\Delta(p) = 0$と一致する。
-- **$p \ge 3,\ p \nmid \Delta$のとき**：各$\ell_j$について<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->の平方剰余の相互法則より$\bigl(\frac{p}{\ell_j}\bigr) = (-1)^{\frac{p-1}{2}\cdot\frac{\ell_j-1}{2}}\bigl(\frac{\ell_j}{p}\bigr)$、また第1補充法則より$\bigl(\frac{\ell_j^*}{p}\bigr) = (-1)^{\frac{p-1}{2}\cdot\frac{\ell_j-1}{2}}\bigl(\frac{\ell_j}{p}\bigr)$ゆえ、常に$\bigl(\frac{p}{\ell_j}\bigr) = \bigl(\frac{\ell_j^*}{p}\bigr)$が成り立つ。一方$2$-成分については第1・第2補充法則より$\psi_1(p) = 1 = \bigl(\frac{1}{p}\bigr)$、$\psi_{-4}(p) = \bigl(\frac{-1}{p}\bigr) = \bigl(\frac{-4}{p}\bigr)$、$\psi_8(p) = \bigl(\frac{2}{p}\bigr) = \bigl(\frac{8}{p}\bigr)$、$\psi_{-8}(p) = \bigl(\frac{-2}{p}\bigr) = \bigl(\frac{-8}{p}\bigr)$である。これらを掛けると$\psi_\Delta(p) = \bigl(\frac{\Delta_2}{p}\bigr)\prod_{j=1}^r\bigl(\frac{\ell_j^*}{p}\bigr) = \bigl(\frac{\Delta}{p}\bigr) = \chi_\Delta(p)$を得る。
+- **$p \mid \Delta$（分岐素数）のとき**：$p \mid \Delta_2$なら$\psi_{\Delta_2}(p) = 0$、$p = \ell_j$なら$\bigl(\frac{p}{\ell_j}\bigr) = 0$となるため$\psi_\Delta(p) = 0$であり、<!--ref:cm-fields-inert-primes#def-43-2|第{n}章 定義 {n}.2-->[第43章 定義 43.2](./ch43-cm-fields-and-inert-primes.md#def-43-2)<!--/ref-->の$\chi_\Delta(p) = 0$と一致する。
+- **$p \ge 3,\ p \nmid \Delta$のとき**：各$\ell_j$について<!--ref:gauss-sums-functional-eq#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-gauss-sums-and-functional-equation.md#thm-40-2)<!--/ref-->の平方剰余の相互法則より$\bigl(\frac{p}{\ell_j}\bigr) = (-1)^{\frac{p-1}{2}\cdot\frac{\ell_j-1}{2}}\bigl(\frac{\ell_j}{p}\bigr)$、また第1補充法則より$\bigl(\frac{\ell_j^*}{p}\bigr) = (-1)^{\frac{p-1}{2}\cdot\frac{\ell_j-1}{2}}\bigl(\frac{\ell_j}{p}\bigr)$ゆえ、常に$\bigl(\frac{p}{\ell_j}\bigr) = \bigl(\frac{\ell_j^*}{p}\bigr)$が成り立つ。一方$2$-成分については第1・第2補充法則より$\psi_1(p) = 1 = \bigl(\frac{1}{p}\bigr)$、$\psi_{-4}(p) = \bigl(\frac{-1}{p}\bigr) = \bigl(\frac{-4}{p}\bigr)$、$\psi_8(p) = \bigl(\frac{2}{p}\bigr) = \bigl(\frac{8}{p}\bigr)$、$\psi_{-8}(p) = \bigl(\frac{-2}{p}\bigr) = \bigl(\frac{-8}{p}\bigr)$である。これらを掛けると$\psi_\Delta(p) = \bigl(\frac{\Delta_2}{p}\bigr)\prod_{j=1}^r\bigl(\frac{\ell_j^*}{p}\bigr) = \bigl(\frac{\Delta}{p}\bigr) = \chi_\Delta(p)$を得る。
 - **$p = 2,\ 2 \nmid \Delta$のとき**：$\Delta_2 = 1$かつ$\Delta = \prod_{j=1}^r \ell_j^*$（$r \ge 1$）である。各奇素数$\ell_j$に対し、$\ell_j \equiv 1, 7 \pmod 8$では$\ell_j^* \equiv 1 \pmod 8$かつ$\bigl(\frac{2}{\ell_j}\bigr) = 1$、また$\ell_j \equiv 3, 5 \pmod 8$では$\ell_j^* \equiv 5 \pmod 8$かつ$\bigl(\frac{2}{\ell_j}\bigr) = -1$である。よって第2補充法則から$\bigl(\frac{2}{\ell_j}\bigr) = (-1)^{(\ell_j^* - 1)/4}$となる。積$\Delta = \prod_{j=1}^r \ell_j^* \pmod 8$においては$\frac{\ell_j^* - 1}{4} \pmod 2$が加法的になるため（$(1 + 4a)(1 + 4b) \equiv 1 + 4(a + b) \pmod 8$）、$\psi_\Delta(2) = \prod_{j=1}^r\bigl(\frac{2}{\ell_j}\bigr) = (-1)^{(\Delta - 1)/4}$、すなわち$\Delta \equiv 1 \pmod 8$で$1$、$\Delta \equiv 5 \pmod 8$で$-1$となり、$\chi_\Delta(2)$と完全に一致する。
 
 以上より$\psi_\Delta$と$\chi_\Delta$は全素数で一致し、完全乗法性より$\mathbb{N}$全体で一致する。$\blacksquare$
 
-補題 44.2 により、$\chi_\Delta$は$\mathbb{Z}$全体へ延長された導手$\lvert\Delta\rvert$の原始実非主ディリクレ指標として扱えるようになった。これを用いると、$2$次体$K = \mathbb{Q}(\sqrt{D})$のデデキントゼータ関数$\zeta_K(s)$の各有理素数$p$における局所オイラー因子が、<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->（分解・不活性・分岐法則）から次のように仕分けられる（$\operatorname{Re}(s) > 1$）：
+補題 44.2 により、$\chi_\Delta$は$\mathbb{Z}$全体へ延長された導手$\lvert\Delta\rvert$の原始実非主ディリクレ指標として扱えるようになった。これを用いると、$2$次体$K = \mathbb{Q}(\sqrt{D})$のデデキントゼータ関数$\zeta_K(s)$の各有理素数$p$における局所オイラー因子が、<!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->（分解・不活性・分岐法則）から次のように仕分けられる（$\operatorname{Re}(s) > 1$）：
 
 - **分解**（$\chi_\Delta(p) = 1$）：$p\mathcal{O}_K = \mathfrak{p}_1\mathfrak{p}_2$（$\mathfrak{p}_1 \ne \mathfrak{p}_2,\ \mathrm{N}(\mathfrak{p}_1) = \mathrm{N}(\mathfrak{p}_2) = p$）ゆえ、
   $$
@@ -343,7 +343,7 @@ $$
 
 次に$\operatorname{Re}(s) > 1$（とくに実数$s > 1$）において、ディリクレ級数の畳み込み積公式（<!--ref:zeta-euler#thm-3-2|第{n}章 §{n}.2 定理 {n}.2-->[第3章 §3.2 定理 3.2](./ch03-zeta-and-euler-product.md#thm-3-2)<!--/ref--> (2)）および<!--ref:dedekind-hecke#lem-44-2|補題 {n}.2-->[補題 44.2](#lem-44-2)<!--/ref-->より、$\zeta(s)L(s, \chi_\Delta) = \sum_{n=1}^\infty (\mathbf{1} * \chi_\Delta)(n)n^{-s}$となる。あるいは素数冪$p^k$ごとに直接数えても、$\chi_\Delta(p) = 1$なら$\mathfrak{p}_1^j \mathfrak{p}_2^{k-j}$（$0 \le j \le k$）の$k + 1$個、$\chi_\Delta(p) = -1$なら偶数$k$でのみ$\mathfrak{p}^{k/2}$の$1$個（奇数で$0$個）、$\chi_\Delta(p) = 0$なら$\mathfrak{p}^k$の$1$個となり、いずれの場合も$\sum_{j=0}^k \chi_\Delta(p)^j$に一致するから乗法性より$a_K(n) = (\mathbf{1} * \chi_\Delta)(n)$である（非負性は<!--ref:primes-in-progressions#lem-39-1|第{n}章 §{n}.2 補題 {n}.1-->[第39章 §39.2 補題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#lem-39-1)<!--/ref-->による）。
 
-**(2)** <!--ref:dedekind-hecke#lem-44-2|補題 {n}.2-->[補題 44.2](#lem-44-2)<!--/ref-->より$\chi_\Delta$は非主実原始ディリクレ指標である。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)および<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->の関数等式により$L(s, \chi_\Delta)$は整関数へ解析接続され（$\Omega_+$上の正則性だけでも<!--ref:dirichlet-l-continuation#thm-38-1|定理 {n}.1-->[定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->で示されている）、また$\zeta(s)$は<!--ref:continuation#thm-12-1|第{n}章 §{n}.2 定理 {n}.1-->[第12章 §12.2 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->により$\mathbb{C} \setminus \{1\}$で正則・$s = 1$に留数$1$の単純極を持つ。さらに<!--ref:primes-in-progressions#prop-39-1|第{n}章 §{n}.2 命題 {n}.1-->[第39章 §39.2 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)より$L(1, \chi_\Delta) > 0$（とくに非零）であるから、積$\zeta(s)L(s, \chi_\Delta)$は$s = 1$に留数$1 \cdot L(1, \chi_\Delta) = L(1, \chi_\Delta) > 0$の$1$位の極を持ち、$\mathbb{C} \setminus \{1\}$全体で正則である。
+**(2)** <!--ref:dedekind-hecke#lem-44-2|補題 {n}.2-->[補題 44.2](#lem-44-2)<!--/ref-->より$\chi_\Delta$は非主実原始ディリクレ指標である。<!--ref:dirichlet-l-continuation#thm-38-1|第{n}章 §{n}.2 定理 {n}.1-->[第38章 §38.2 定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref--> (1)および<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->の関数等式により$L(s, \chi_\Delta)$は整関数へ解析接続され（$\Omega_+$上の正則性だけでも<!--ref:dirichlet-l-continuation#thm-38-1|定理 {n}.1-->[定理 38.1](./ch38-dirichlet-l-and-prime-sums.md#thm-38-1)<!--/ref-->で示されている）、また$\zeta(s)$は<!--ref:continuation#thm-12-1|第{n}章 §{n}.2 定理 {n}.1-->[第12章 §12.2 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->により$\mathbb{C} \setminus \{1\}$で正則・$s = 1$に留数$1$の単純極を持つ。さらに<!--ref:primes-in-progressions#prop-39-1|第{n}章 §{n}.2 命題 {n}.1-->[第39章 §39.2 命題 39.1](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#prop-39-1)<!--/ref--> (1)より$L(1, \chi_\Delta) > 0$（とくに非零）であるから、積$\zeta(s)L(s, \chi_\Delta)$は$s = 1$に留数$1 \cdot L(1, \chi_\Delta) = L(1, \chi_\Delta) > 0$の$1$位の極を持ち、$\mathbb{C} \setminus \{1\}$全体で正則である。
 
 **(3)** $K = \mathbb{Q}(i)$では<!--ref:dedekind-hecke#lem-44-1|補題 {n}.1-->[補題 44.1](#lem-44-1)<!--/ref--> (2)より$a_{\mathbb{Q}(i)}(n) = \frac{1}{4}r_2(n)$であるから、(1)より$r_2(n) = 4a_{\mathbb{Q}(i)}(n) = 4\sum_{a \mid n}\chi_{-4}(a)$が得られる。また<!--ref:primes-in-progressions#sec-39-4|第{n}章 §{n}.4-->[第39章 §39.4](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#sec-39-4)<!--/ref-->より$L(1, \chi_{-4}) = L(1, \chi_4) = \frac{\pi}{4}$であるから、(2)より$\operatorname{Res}_{s = 1}\zeta_{\mathbb{Q}(i)}(s) = \frac{\pi}{4}$を得る。$\blacksquare$
 
@@ -358,10 +358,10 @@ $$
 ### 可換環のイデアル・剰余環と単元群の群指標 | <!--ref:polynomial-rings#def-26-2|第{n}章 §{n}.1 定義 {n}.2-->[第26章 §26.1 定義 26.2](./ch26-ideals-and-polynomial-rings.md#def-26-2)<!--/ref-->・<!--ref:dirichlet-characters#def-37-1|第{n}章 §{n}.1 定義 {n}.1-->[第37章 §37.1 定義 37.1](./ch37-dirichlet-characters-and-l-functions.md#def-37-1)<!--/ref-->
 イデアル・剰余環$R/I$の演算、および有限アーベル群$G$上の群指標（準同型$G \to \mathbb{C}^\times$）。
 
-### 代数的整数の判定と素イデアル一意分解 | <!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](../outline.md#ch-number-fields)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](../outline.md#ch-number-fields)<!--/ref-->
+### 代数的整数の判定と素イデアル一意分解 | <!--ref:number-fields#lem-42-1|第{n}章 補題 {n}.1-->[第42章 補題 42.1](./ch42-number-fields-and-inert-primes.md#lem-42-1)<!--/ref-->・<!--ref:number-fields#thm-42-2|定理 {n}.2-->[定理 42.2](./ch42-number-fields-and-inert-primes.md#thm-42-2)<!--/ref-->
 代数的整数の判定、イデアルの素イデアル一意分解、およびイデアルの乗法・互いに素な分解。
 
-### CM体と内在的複素共役 | <!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->
+### CM体と内在的複素共役 | <!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
 総実体上の総虚$2$次拡大としてのCM体、実埋め込み・複素埋め込みの分類、および内在的複素共役。
 
 ### ガウス整数環$\mathbb{Z}[i]$の単元と素イデアル分解 | <!--ref:dedekind-hecke#lem-44-1|§{n}.1 補題 {n}.1-->[§44.1 補題 44.1](#lem-44-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-44-2|§{n}.2 定理 {n}.2-->[§44.2 定理 44.2](#thm-44-2)<!--/ref-->
@@ -382,7 +382,7 @@ $$
 
 一般の代数体$K$（拡大次数$m = [K : \mathbb{Q}]$）では、$\mathbb{Q}$への標準的な埋め込みの代わりに$m$個の体埋め込み$K \hookrightarrow \mathbb{C}$が現れる。
 
-   そのうち像が実数体$\mathbb{R}$に収まる**実埋め込み**（real embeddings）を$\sigma_1, \dots, \sigma_{r_1}\colon K \hookrightarrow \mathbb{R}$とし、虚数を含む**複素埋め込み**（complex embeddings）は複素共役な対$(\tau_1, \overline{\tau}_1), \dots, (\tau_{r_2}, \overline{\tau}_{r_2})$から片方ずつ代表を選んで$\tau_1, \dots, \tau_{r_2}$で表す（$r_1 + 2r_2 = m$）。とくに虚$2$次体では$r_1 = 0,\ r_2 = 1$であり、CM体では<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](../outline.md#ch-cm-fields-inert-primes)<!--/ref-->より$r_1 = 0,\ r_2 = m/2$となる。
+   そのうち像が実数体$\mathbb{R}$に収まる**実埋め込み**（real embeddings）を$\sigma_1, \dots, \sigma_{r_1}\colon K \hookrightarrow \mathbb{R}$とし、虚数を含む**複素埋め込み**（complex embeddings）は複素共役な対$(\tau_1, \overline{\tau}_1), \dots, (\tau_{r_2}, \overline{\tau}_{r_2})$から片方ずつ代表を選んで$\tau_1, \dots, \tau_{r_2}$で表す（$r_1 + 2r_2 = m$）。とくに虚$2$次体では$r_1 = 0,\ r_2 = 1$であり、CM体では<!--ref:cm-fields-inert-primes#def-43-3|第{n}章 定義 {n}.3-->[第43章 定義 43.3](./ch43-cm-fields-and-inert-primes.md#def-43-3)<!--/ref-->より$r_1 = 0,\ r_2 = m/2$となる。
 
 実体$\mathbb{R}$での符号$\pm 1$と大きさ$\lvert x\rvert^{it}$を複素埋め込み$\mathbb{C}$へ広げると、非零複素数$z \in \mathbb{C}^\times$は偏角方向の回転$z/\lvert z\rvert \in S^1$と動径方向の$\lvert z\rvert \in (0, \infty)$を持つ。これらをすべて取り込んだのが、**エーリッヒ・ヘッケ**（Erich Hecke）の量指標である。
 
@@ -507,8 +507,8 @@ $1/\Gamma(s)$の整関数性と$\mathbb{Z}_{\le 0}$の単純零点、ルジャ�
 ### 誘導ディリクレ指標の有限因子関係 | <!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 §{n}.1 命題 {n}.1-->[第38章 §38.1 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->
 非原始ディリクレ指標の$L$関数が原始指標の$L$関数と有限個のオイラー因子の積で表されること。
 
-### ガウス和・ディリクレ$L$関数の関数等式とGRH | <!--ref:gauss-sums-functional-eq#thm-40-1|第{n}章 定理 {n}.1-->[第40章 定理 40.1](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->・<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](../outline.md#ch-dirichlet-grh)<!--/ref-->
-原始指標のガウス和$\lvert G(\chi)\rvert = \sqrt{q}$とディリクレ$L$関数の関数等式（<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->）、および有理数体上のGRHの定式化。
+### ガウス和・ディリクレ$L$関数の関数等式とGRH | <!--ref:gauss-sums-functional-eq#thm-40-1|第{n}章 定理 {n}.1-->[第40章 定理 40.1](./ch40-gauss-sums-and-functional-equation.md#thm-40-1)<!--/ref-->・<!--ref:dirichlet-grh#thm-41-3|第{n}章 定理 {n}.3-->[第41章 定理 41.3](./ch41-gauss-sums-and-dirichlet-grh.md#thm-41-3)<!--/ref-->
+原始指標のガウス和$\lvert G(\chi)\rvert = \sqrt{q}$とディリクレ$L$関数の関数等式（<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->）、および有理数体上のGRHの定式化。
 
 ### デデキントゼータの絶対収束と$2$次体の分解公式 | <!--ref:dedekind-hecke#thm-44-1|§{n}.1 定理 {n}.1-->[§44.1 定理 44.1](#thm-44-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-44-2|§{n}.2 定理 {n}.2-->[§44.2 定理 44.2](#thm-44-2)<!--/ref-->
 $\operatorname{Re}(s) > 1$における$\zeta_K(s)$の絶対収束・素イデアル・オイラー積、および$2$次体の分解公式$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$。
@@ -631,7 +631,7 @@ $\operatorname{Re}(s) > 1$におけるオイラー積の収束・一致および
 定理 44.3 では関数等式の右辺に$\bigl(\lvert d_K\rvert\,\mathrm{N}(\mathfrak{f}_\chi)\bigr)^{1/2 - s}$を置く形で、判別式と導手の冪を完備化に含めない規約を採る<!--mn:mn-44-5-->。
 
 ::: margin mn-44-5 | 完備化の規約と参考文献の向き | 判別式と導手の冪を完備化に含めない規約を採る
-<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->のディリクレ$L$関数では$(q/\pi)^{(s+\mathfrak{a})/2}$を掛けて$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$としましたが、[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7 の$\widehat{L}(s, \chi)$では$(\lvert d_K\rvert\,\mathrm{N}(\mathfrak{f}_\chi))^{s/2}$を含めずに関数等式の外へ出しています。また[`[RV99]`](../references/bibliography.md#bib-rv99) §7.4 Theorem 7-19 では左辺・右辺の対応や$\varepsilon$因子の符号・定義向きが異なるため、参照時は指数$(1/2 - s)$の符号と並べて照合してください。
+<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->のディリクレ$L$関数では$(q/\pi)^{(s+\mathfrak{a})/2}$を掛けて$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$としましたが、[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7 の$\widehat{L}(s, \chi)$では$(\lvert d_K\rvert\,\mathrm{N}(\mathfrak{f}_\chi))^{s/2}$を含めずに関数等式の外へ出しています。また[`[RV99]`](../references/bibliography.md#bib-rv99) §7.4 Theorem 7-19 では左辺・右辺の対応や$\varepsilon$因子の符号・定義向きが異なるため、参照時は指数$(1/2 - s)$の符号と並べて照合してください。
 :::
 
 ここで完備化した関数$\widehat{L}(s, \chi)$の極と、有限部分$L(s, \chi)$の極を明確に区別しよう。<!--ref:gamma-function#thm-11-2|第{n}章 §{n}.2 定理 {n}.2-->[第11章 §11.2 定理 11.2](./ch11-gamma-function-and-reflection.md#thm-11-2)<!--/ref--> (2)より$\frac{1}{\Gamma(w)}$は整関数（$\mathbb{Z}_{\le 0}$に単純零点を持つ）であるから、無限因子$L_\infty(s, \chi)$の逆数$\frac{1}{L_\infty(s, \chi)}$も$\mathbb{C}$上の整関数である。
@@ -660,7 +660,7 @@ $$
 
 が成り立つ。また<!--ref:dedekind-hecke#lem-44-2|補題 {n}.2-->[補題 44.2](#lem-44-2)<!--/ref-->より$\chi_\Delta$は法$q := \lvert\Delta\rvert = \lvert d_K\rvert$の原始奇指標（$\chi_\Delta(-1) = -1,\ \mathfrak{a} = 1$）かつ実指標（$\overline{\chi_\Delta} = \chi_\Delta$）である。
 
-そこで<!--ref:functional-equation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref--> (1)の$\Gamma_{\mathbb{R}}(s)\zeta(s) = \Gamma_{\mathbb{R}}(1 - s)\zeta(1 - s)$と、<!--ch:gauss-sums-functional-eq-->[第40章](../outline.md#ch-gauss-sums-functional-eq)<!--/ch-->の完備化関数等式$\xi(s, \chi_\Delta) = \varepsilon(\chi_\Delta)\xi(1 - s, \chi_\Delta)$（ただし$\xi(s, \chi_\Delta) = q^{(s + 1)/2}\Gamma_{\mathbb{R}}(s + 1)L(s, \chi_\Delta)$）を掛け合わせると、
+そこで<!--ref:functional-equation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-functional-equation-and-xi.md#thm-13-2)<!--/ref--> (1)の$\Gamma_{\mathbb{R}}(s)\zeta(s) = \Gamma_{\mathbb{R}}(1 - s)\zeta(1 - s)$と、<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->の完備化関数等式$\xi(s, \chi_\Delta) = \varepsilon(\chi_\Delta)\xi(1 - s, \chi_\Delta)$（ただし$\xi(s, \chi_\Delta) = q^{(s + 1)/2}\Gamma_{\mathbb{R}}(s + 1)L(s, \chi_\Delta)$）を掛け合わせると、
 
 $$
 \begin{aligned}
@@ -678,12 +678,12 @@ $$
 = \varepsilon(\chi_\Delta)\,\lvert d_K\rvert^{1/2 - s}\,\widehat{L}(1 - s, \mathbf{1})
 $$
 
-が導かれ、定理 44.3 (2)と符号・指数ともに寸分違わず一致する。とくに$K = \mathbb{Q}(i)$（$q = 4,\ \mathfrak{a} = 1$）ではガウス和（<!--ref:gauss-sums-functional-eq#def-40-1|第{n}章 定義 {n}.1-->[第40章 定義 40.1](../outline.md#ch-gauss-sums-functional-eq)<!--/ref-->）が$G(\chi_{-4}) = e(1/4) - e(3/4) = i - (-i) = 2i$ゆえ$\varepsilon(\chi_{-4}) = i^{-1}\cdot \frac{2i}{2} = 1$となり、$W(\mathbf{1}) = 1$が得られる。
+が導かれ、定理 44.3 (2)と符号・指数ともに寸分違わず一致する。とくに$K = \mathbb{Q}(i)$（$q = 4,\ \mathfrak{a} = 1$）ではガウス和（<!--ref:gauss-sums-functional-eq#def-40-1|第{n}章 定義 {n}.1-->[第40章 定義 40.1](./ch40-gauss-sums-and-functional-equation.md#def-40-1)<!--/ref-->）が$G(\chi_{-4}) = e(1/4) - e(3/4) = i - (-i) = 2i$ゆえ$\varepsilon(\chi_{-4}) = i^{-1}\cdot \frac{2i}{2} = 1$となり、$W(\mathbf{1}) = 1$が得られる。
 
-なお、本章ではデデキントゼータ関数とヘッケ$L$関数の定義・分解・解析的枠組みを確立したが、条件のない一般の数体のデデキントゼータ関数や一般のヘッケ$L$関数に対するGRHの成立や未解決性についてはここで主張しない（本書が<!--ch:dirichlet-grh-->[第41章](../outline.md#ch-dirichlet-grh)<!--/ch-->で定式化し<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->で証明する主対象は$\zeta(s)$のリーマン予想と有理数体上のディリクレ$L$関数のGRHであり、$2$次体への帰結やその先の未解決範囲の仕分けは<!--ch:unconditional-consequences-->[第56章](../outline.md#ch-unconditional-consequences)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->で扱う）。
+なお、本章ではデデキントゼータ関数とヘッケ$L$関数の定義・分解・解析的枠組みを確立したが、条件のない一般の数体のデデキントゼータ関数や一般のヘッケ$L$関数に対するGRHの成立や未解決性についてはここで主張しない（本書が<!--ch:dirichlet-grh-->[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で定式化し<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->で証明する主対象は$\zeta(s)$のリーマン予想と有理数体上のディリクレ$L$関数のGRHであり、$2$次体への帰結やその先の未解決範囲の仕分けは<!--ch:unconditional-consequences-->[第60章](../outline.md#ch-unconditional-consequences)<!--/ch-->・<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->で扱う）。
 
 ::: tip ここを覚えておこう（後の章への伏線）：ヘッケ$L$関数の臨界値と算術的下界
-次章（<!--ch:hermitian-lattices-->[第45章](../outline.md#ch-hermitian-lattices)<!--/ch-->）からは、CM体上の正定値エルミート格子と有限集合$X_k$上の有限次元保型形式という幾何的・線形代数的舞台へ移ります。そして第VII部の<!--ch:arithmetic-lower-bound-->[第51章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->（[`[Ser26]`](../references/bibliography.md#bib-ser26) 定理C）では、二本のテータリフト鎖に沿う行列式比や指標の比をとって共通の超越因子や正規化定数を相殺した先に、本章で定義したヘッケ$L$関数の臨界値（特殊値）が現れ、高さ評価と積公式を通じてグラム行列式の算術的下界を支える役割を果たします。
+次章（<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->）からは、CM体上の正定値エルミート格子と有限集合$X_k$上の有限次元保型形式という幾何的・線形代数的舞台へ移ります。そして第VII部の<!--ch:arithmetic-lower-bound-->[第55章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->（[`[Ser26]`](../references/bibliography.md#bib-ser26) 定理C）では、二本のテータリフト鎖に沿う行列式比や指標の比をとって共通の超越因子や正規化定数を相殺した先に、本章で定義したヘッケ$L$関数の臨界値（特殊値）が現れ、高さ評価と積公式を通じてグラム行列式の算術的下界を支える役割を果たします。
 :::
 
 ---

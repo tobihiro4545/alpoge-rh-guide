@@ -77,7 +77,7 @@ $$
 2. **素数 $p = 3$（不活性）**
    $\mathbb{F}_3[T]$で$T^2 + 1$は$T = 0, 1, 2$で値$1, 2, 2 \ne 0$をとるため、<!--ref:polynomial-rings#lem-26-2|第{n}章 補題 {n}.2-->[第26章 補題 26.2](./ch26-ideals-and-polynomial-rings.md#lem-26-2)<!--/ref--> (2)より$\mathbb{F}_3$上既約である。したがって先に導いた同型$\psi_3$から$\mathbb{Z}[i]/3\mathbb{Z}[i] \cong \mathbb{F}_3[T]/(T^2 + 1) \cong \mathbb{F}_9$は体となり、<!--ref:polynomial-rings#lem-26-1|第{n}章 補題 {n}.1-->[第26章 補題 26.1](./ch26-ideals-and-polynomial-rings.md#lem-26-1)<!--/ref--> (2)より$3\mathbb{Z}[i]$自身が極大イデアル（よって素イデアル）で$\mathrm{N}(3\mathbb{Z}[i]) = 9$となる。
 
-   幾何学的に見ると、$x^2 + y^2 = 3$に整数格子点が存在しないことと$3$の不活性が噛み合っているが、これは$\mathbb{Z}[i]$のすべてのイデアルが単項イデアルであるという特殊な性質（<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->で証明する）に依拠している。実際、次節で見る$\mathbb{Z}[\sqrt{-5}]$では$x^2 + 5y^2 = 3$に整数解がないにもかかわらず$3$は分解する。
+   幾何学的に見ると、$x^2 + y^2 = 3$に整数格子点が存在しないことと$3$の不活性が噛み合っているが、これは$\mathbb{Z}[i]$のすべてのイデアルが単項イデアルであるという特殊な性質（<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で証明する）に依拠している。実際、次節で見る$\mathbb{Z}[\sqrt{-5}]$では$x^2 + 5y^2 = 3$に整数解がないにもかかわらず$3$は分解する。
 
 3. **素数 $p = 2$（分岐）**
    $2 = (1 + i)(1 - i)$において$1 - i = -i(1 + i)$と単元$-i \in \mathbb{Z}[i]^\times$で結ばれるため、元としての分解は単元を伴う$2 = -i(1 + i)^2$である一方、イデアルとしては単元が吸収されて
@@ -279,7 +279,7 @@ $$
 >
 > （$n = 1$では空積$1$）と完全乗法的に拡張する。
 
-すべての$\Delta$で$\chi_\Delta$が法$\lvert\Delta\rvert$の原始実ディリクレ指標を与えることは<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->で示す<!--mn:mn-43-4-->。本節で使うのは各素数$p$での定義値$\chi_\Delta(p)$（および<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->で証明済みの素数$d \equiv 7 \pmod 8$に対する$\chi_{-d}$）だけである。
+すべての$\Delta$で$\chi_\Delta$が法$\lvert\Delta\rvert$の原始実ディリクレ指標を与えることは<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で示す<!--mn:mn-43-4-->。本節で使うのは各素数$p$での定義値$\chi_\Delta(p)$（および<!--ref:gauss-sums-functional-eq#cor-40-1|第{n}章 系 {n}.1-->[第40章 系 40.1](./ch40-gauss-sums-and-functional-equation.md#cor-40-1)<!--/ref-->で証明済みの素数$d \equiv 7 \pmod 8$に対する$\chi_{-d}$）だけである。
 
 ::: margin mn-43-4 | 今ここで証明することの境界 | 原始実ディリクレ指標を与えること
 この段階では、一般の$\Delta$について$\chi_\Delta$が法$\lvert\Delta\rvert$の周期性を持つディリクレ指標であることまでは主張しません。素数ごとの値$\chi_\Delta(p)$の定義だけで、定理 43.2の分解法則は完全に証明できます。
@@ -701,8 +701,8 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：不活性素数とCM体がつなぐ次の一手
 本章の結果は、続く第VI部末尾〜第VIII部で次の役割を担います（証明は各章で行います）。
 
-1. **デデキントゼータ関数とCM体上の格子（<!--ch:dedekind-hecke..algebraic-automorphic-forms-->[第44章](../outline.md#ch-dedekind-hecke)〜[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）**
-   次章<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->では定理 43.2 の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ$L$関数を定義します。さらに第VII部では、格子テータ級数とモジュラー形式（<!--ch:modular-forms-theta..lattice-theta-poincare-->[第45章](../outline.md#ch-modular-forms-theta)〜[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）に続いて、CM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms-->[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）を構築します。
+1. **デデキントゼータ関数とCM体上の格子（<!--ch:dedekind-hecke..algebraic-automorphic-forms-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)〜[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）**
+   次章<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では定理 43.2 の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ$L$関数を定義します。さらに第VII部では、格子テータ級数とモジュラー形式（<!--ch:modular-forms-theta..lattice-theta-poincare-->[第45章](../outline.md#ch-modular-forms-theta)〜[第46章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->）に続いて、CM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms-->[第48章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->）を構築します。
 2. **不活性素数・補助法と連鎖テータリフト（<!--ch:cm-theta-behrend..main-inequality-->[第49章](../outline.md#ch-cm-theta-behrend)〜[第56章](../outline.md#ch-main-inequality)<!--/ch-->）**
    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（$d \equiv 7 \pmod 8$）の不活性素数$p$では基礎素イデアル$p\mathbb{Z}$のノルム$p$と上の素イデアル$p\mathcal{O}_K$のノルム$p^2$が異なり、共役が剰余体上で$p$乗写像として働きます（一般のCM拡大$E/F$では定理 43.4 の$\mathrm{N}\mathfrak{p}$乗）。<!--ch:cm-theta-behrend-->[第49章](../outline.md#ch-cm-theta-behrend)<!--/ch-->ではこうした非分解素数（とくに不活性素数）のもとで、周期正規化したCMテータ関数の特定の原点微分が高い素数べき可除性を帯びる仕組みを扱います。また<!--ch:behrend-iwasawa-tower-->[第50章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->では系 43.1 で示した$p \mid q_0$の分解条件がレベル条件の非干渉を支え、連鎖テータリフトを経て<!--ch:main-inequality-->[第56章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式と片側上界へ合流します。
 :::
@@ -726,5 +726,5 @@ $$
 
 1955年、<!--ch:congruence-zeta-->[第31章](./ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->で出会ったヴェイユが東京を訪れ、$1$次元の楕円曲線からより高次元の**アーベル多様体**（複素数上なら射影空間に埋め込める複素トーラス）への虚数乗法の一般化について話したとき、**志村五郎**（Goro Shimura）と**谷山豊**（Yutaka Taniyama）もすでにこの問題で大きな進展を遂げていたことを知った（[`[CMHist]`](../references/bibliography.md#bib-cmhist), p. 1）。
 
-志村と谷山はこの高次元の虚数乗法の研究を日本語の著書にまとめ、総実体$F$上の総虚$2$次拡大体$E$（本編で定義したCM体）を基礎に、一定の条件を満たすCM型アーベル多様体のゼータ関数が**ヘッケ$L$級数**によって記述される理論へと発展させた。本書ではこのアーベル多様体の高次元理論そのものを証明するわけではないが、ここで予告した**ヘッケ$L$関数**がなぜ解析的整数論と数論幾何の架け橋になるのかは、次章<!--ch:dedekind-hecke-->[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->で正面から学ぶ。また本編<!--ref:cm-fields-inert-primes#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->（<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](#prop-43-1)<!--/ref-->）で証明したCM体の内在的複素共役$\tau_E$と最大総実部分体$E^+$の剛性は、後の<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->でCM体上の正定値エルミート格子を定義する直接の足場となる。
+志村と谷山はこの高次元の虚数乗法の研究を日本語の著書にまとめ、総実体$F$上の総虚$2$次拡大体$E$（本編で定義したCM体）を基礎に、一定の条件を満たすCM型アーベル多様体のゼータ関数が**ヘッケ$L$級数**によって記述される理論へと発展させた。本書ではこのアーベル多様体の高次元理論そのものを証明するわけではないが、ここで予告した**ヘッケ$L$関数**がなぜ解析的整数論と数論幾何の架け橋になるのかは、次章<!--ch:dedekind-hecke-->[第44章](./ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で正面から学ぶ。また本編<!--ref:cm-fields-inert-primes#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->（<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](#prop-43-1)<!--/ref-->）で証明したCM体の内在的複素共役$\tau_E$と最大総実部分体$E^+$の剛性は、後の<!--ch:hermitian-lattices-->[第47章](../outline.md#ch-hermitian-lattices)<!--/ch-->でCM体上の正定値エルミート格子を定義する直接の足場となる。
 :::
