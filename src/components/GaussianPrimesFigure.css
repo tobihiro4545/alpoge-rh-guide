@@ -1,0 +1,199 @@
+/* 第43章 図 43.1 ガウス整数で素数はどう分かれるか（GaussianPrimesFigure.tsx）専用最小スタイル */
+
+.gp-inspect-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  font-size: calc(var(--font-size-wb) * 0.76);
+  line-height: 1.46;
+  color: var(--text-main);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gp-inspect-detail {
+  color: var(--text-sub);
+  font-size: calc(var(--font-size-wb) * 0.74);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gp-inspect-detail.is-primary {
+  color: var(--p3-primary);
+}
+
+.gp-inspect-detail.is-rose {
+  color: var(--p3-rose);
+}
+
+.gp-inspect-detail.is-amber {
+  color: var(--p3-amber);
+}
+
+.gp-inspect-detail.is-violet {
+  color: var(--p3-violet);
+}
+
+.gp-svg-label {
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke fill;
+  stroke: var(--bg-sub);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gp-svg-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.gp-svg-hit .gp-focus-ring {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gp-svg-hit:focus-visible .gp-focus-ring {
+  opacity: 1;
+}
+
+.gp-legend-custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 11px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: calc(var(--font-size-wb) * 0.76);
+  line-height: 1.44;
+  color: var(--text-sub);
+  min-width: 0;
+}
+
+.gp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gp-swatch-svg {
+  width: 14px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.gp-orbit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.gp-orbit-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: calc(var(--font-size-wb) * 0.74);
+  font-weight: 700;
+  color: var(--text-sub);
+  line-height: 1.38;
+}
+
+.gp-orbit-label.is-primary {
+  color: var(--p3-primary);
+}
+
+.gp-orbit-label.is-rose {
+  color: var(--p3-rose);
+}
+
+.gp-orbit-label.is-amber {
+  color: var(--p3-amber);
+}
+
+.gp-chip-primary.is-active {
+  border-color: var(--p3-primary);
+  background-color: var(--p3-primary-soft);
+  color: var(--p3-primary);
+}
+
+.gp-chip-rose.is-active {
+  border-color: var(--p3-rose);
+  background-color: var(--p3-rose-soft);
+  color: var(--p3-rose);
+}
+
+.gp-chip-amber.is-active {
+  border-color: var(--p3-amber);
+  background-color: var(--p3-amber-soft);
+  color: var(--p3-amber);
+}
+
+.gp-action-btn:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.gp-action-btn:disabled:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+/* 長い式を意味ごとに改行する折り返しフロー */
+.gp-math-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 5px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 2px 0 0;
+  font-size: calc(var(--font-size-wb) * 0.8);
+  font-weight: 600;
+  line-height: 1.56;
+  color: var(--text-main);
+  text-align: left;
+}
+
+.gp-math-flow.is-primary {
+  color: var(--p3-primary);
+}
+
+.gp-math-flow.is-rose {
+  color: var(--p3-rose);
+}
+
+.gp-math-flow.is-amber {
+  color: var(--p3-amber);
+}
+
+.gp-math-flow.is-violet {
+  color: var(--p3-violet);
+}
+
+.gp-readout-note {
+  margin: 2px 0 0;
+  width: 100%;
+  font-size: calc(var(--font-size-wb) * 0.74);
+  color: var(--text-sub);
+  line-height: 1.48;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
