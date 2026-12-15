@@ -573,7 +573,7 @@ $$
 
 #### 2. 有界な累積和を絶対収束積分へ変えるアーベル部分和分
 
-この条件収束の帯$0 < \operatorname{Re}(s) \le 1$を越えて正則性を一挙に保証した仕掛けが、1826年に**ニールス・ヘンリック・アーベル**（Niels Henrik Abel）が二項級数の収束解析で導入した部分和の組み替え（[`[Abe1826]`](../references/bibliography.md#bib-abel1826)）と、非主指標の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（1837年のディリクレ論文[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10における$1$の冪根和の消滅に対応する周期ごとの相殺）の組み合わせである。
+本章の非主指標について、絶対収束境界$\operatorname{Re}(s) = 1$を越え、条件収束の帯$0 < \operatorname{Re}(s) \le 1$を含む開半平面$\operatorname{Re}(s) > 0$で正則性を保証した仕掛けが、1826年に**ニールス・ヘンリック・アーベル**（Niels Henrik Abel）が二項級数の収束解析で用いた部分和の組み替え（[`[Abe1826]`](../references/bibliography.md#bib-abel1826)）と、非主指標の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（1837年のディリクレ論文[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10における$1$の冪根和の消滅に対応する周期ごとの相殺）の組み合わせである。
 
 個々の項$\chi(n)n^{-s}$の減衰は$n^{-\sigma}$にとどまるが、部分和分で$\chi(n) = A_\chi(n) - A_\chi(n - 1)$とまとめ直すと、重み側の階差$n^{-s} - (n + 1)^{-s} = s\int_n^{n+1} x^{-s-1}\,dx$からもう$1$乗分の減衰$x^{-\sigma - 1}$が引き出される。主指標$\chi_0$では累積和$A_{\chi_0}(x)$自体が$x$に比例して増大するため$x \cdot x^{-\sigma - 1} = x^{-\sigma}$に戻って$s = 1$の極が残るのに対し、非主指標$\chi \ne \chi_0$では<!--ref:dirichlet-l-continuation#lem-38-1|§{n}.2 補題 {n}.1-->[§38.2 補題 38.1](#lem-38-1)<!--/ref-->の通り$\lvert A_\chi(x)\rvert \le \frac{1}{2}\varphi(q)$と一様に有界に抑えられるため、積分表示
 
