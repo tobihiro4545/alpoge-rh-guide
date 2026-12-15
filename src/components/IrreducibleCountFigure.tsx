@@ -130,7 +130,8 @@ export function buildIrreducibleModel(
     const errorNum = qPow - jTimesI;
     const mainTerm = qPow / j;
     const realDiff = errorNum / j;
-    const normErrDen = j % 2 === 0 ? intPow(q, j / 2) : qIsSquare ? intPow(sqrtQInt, j) : null;
+    const normErrDen =
+      errorNum === 0 ? 1 : j % 2 === 0 ? intPow(q, j / 2) : qIsSquare ? intPow(sqrtQInt, j) : null;
     const normErr = normErrDen !== null ? errorNum / normErrDen : errorNum / Math.pow(q, j / 2);
 
     degrees.push({
@@ -301,7 +302,11 @@ function IrreducibleErrorSvg({ model, onSelectD }: { readonly model: Irreducible
             <g
               key={`deg-${entry.j}`} ref={(el) => { barRefs.current[entry.j] = el; }}
               className="ic-svg-hit" role="button" tabIndex={isSel ? 0 : -1} aria-pressed={isSel}
-              aria-label={`次数 j = ${entry.j}、I_${model.q}(${entry.j}) = ${formatInt(entry.iq)}、正規化誤差 ${formatRealPrecise(entry.normErr, false)}`}
+              aria-label={`次数 j = ${entry.j}、I_${model.q}(${entry.j}) = ${formatInt(entry.iq)}、正規化誤差 ${
+                entry.normErrIsExactInt
+                  ? formatInt(entry.errorNum / (entry.normErrDen ?? 1))
+                  : `約 ${formatRealPrecise(entry.normErr, false)}`
+              }`}
               onClick={() => selectAndFocus(entry.j)} onKeyDown={(e) => handleBarKey(e, entry.j)}
             >
               {isSel ? <rect x={cx - slotW * 0.46} y={padT} width={slotW * 0.92} height={plotH} fill="var(--p3-amber-soft)" /> : null}
@@ -329,7 +334,7 @@ function IrreducibleErrorSvg({ model, onSelectD }: { readonly model: Irreducible
  * ============================================================================ */
 
 function ValuationBarsSvg({ model }: { readonly model: IrreducibleModel }) {
-  const W = 420; const H = 264; const padL = 44; const padR = 14; const padT = 26; const padB = 46;
+  const W = 420; const H = 294; const padL = 44; const padR = 14; const padT = 26; const padB = 76;
   const plotW = W - padL - padR; const plotH = H - padT - padB;
   const maxAbs = Math.max(4, ...model.places.map((p) => Math.abs(p.weighted)));
   const yLimit = maxAbs <= 4 ? 4 : maxAbs <= 6 ? 6 : maxAbs <= 8 ? 8 : 12;
@@ -375,14 +380,14 @@ function ValuationBarsSvg({ model }: { readonly model: IrreducibleModel }) {
                 </g>
               )}
               <text x={cx} y={labelY} textAnchor="middle" fontSize={10.8} fontWeight={700} fill={pl.weighted > 0 ? 'var(--p3-primary)' : pl.weighted < 0 ? 'var(--p3-rose)' : 'var(--text-sub)'} className="p3-mono">{formatSignedInt(pl.weighted)}</text>
-              <text x={cx} y={padT + plotH + 17} textAnchor="middle" fontSize={11.2} fontWeight={700} fill={isInf ? 'var(--p3-amber)' : 'var(--text-main)'} className="p3-svg-math">{pl.label}</text>
-              <text x={cx} y={padT + plotH + 31} textAnchor="middle" fontSize={9.6} fill="var(--text-sub)" className="p3-mono">deg={pl.deg}</text>
+              <text x={cx} y={padT + plotH + 18} textAnchor="middle" fontSize={11.2} fontWeight={700} fill={isInf ? 'var(--p3-amber)' : 'var(--text-main)'} className="p3-svg-math">{pl.label}</text>
+              <text x={cx} y={padT + plotH + 43} textAnchor="middle" fontSize={9.6} fill="var(--text-sub)" className="p3-mono">deg={pl.deg}</text>
             </g>
           );
         })}
 
         <rect x={padL} y={padT} width={plotW} height={plotH} fill="none" stroke="var(--border)" strokeWidth={1.1} />
-        <text x={padL + plotW / 2} y={H - 4} textAnchor="middle" fontSize={10.4} fill="var(--text-sub)">場所 v（deg(P)=2 に注意）</text>
+        <text x={padL + plotW / 2} y={padT + plotH + 67} textAnchor="middle" fontSize={10.4} fill="var(--text-sub)">場所 v（deg(P)=2 に注意）</text>
       </svg>
     </div>
   );
@@ -437,7 +442,7 @@ export function IrreducibleCountFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図は表示範囲（q ∈ {2,3,4,5,7,8,9,11,13}、1 ≤ d ≤ 12、a,b,c ∈ [−3,3]）の厳密計算による具体例確認であり、一般の証明の代わりにはなりません。"
+      disclaimer="注意：本図は表示範囲（q ∈ {2,3,4,5,7,8,9,11,13}、1 ≤ d ≤ 12、a,b,c ∈ [−3,3]）の具体例確認であり、一般の証明の代わりにはなりません。個数 I_q(d)・約数和・分数・付値などの整数計算は厳密ですが、主項や正規化誤差などの実数・小数表示（≈）は丸めを伴う近似値です。"
     >
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard

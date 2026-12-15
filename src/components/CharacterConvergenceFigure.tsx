@@ -1,9 +1,9 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { MathInline } from './Math';
 import {
-  CartesianPlot, PartThreeColumns, PartThreeFigure, PartThreePlotCard,
+  PartThreeColumns, PartThreeFigure, PartThreePlotCard,
   clamp, formatAxisTick, toSuperscript, useContainerWidth,
-  type LegendItem, type PlotBand, type PlotGuideLine, type PlotMarker, type PlotSeries
+  type LegendItem
 } from './PartThreePlot';
 import './CharacterConvergenceFigure.css';
 
@@ -203,7 +203,190 @@ const fmtSPlain = (sigma: number, t: number) =>
   Math.abs(t) < 1e-9 ? sigma.toFixed(2) : `${sigma.toFixed(2)} ${t < 0 ? '−' : '+'} ${Math.abs(t).toFixed(2)}i`;
 
 /* ============================================================================
- * 上段右 SVG：複素平面上の部分和軌道 S_1..S_240（同縮尺・原点包含・E_N 円）
+ * 上段左 SVG：周期的部分和 B(n)（左右に選択リング半径分の余裕・塗りなし選択輪）
+ * ============================================================================ */
+
+function PartialSumPeriodSvg({ model }: { readonly model: CharacterModel }) {
+  const uid = useId();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const isCompact = useContainerWidth(wrapRef, 420) < 330;
+
+  const { geom, rePath, imPath, xTicks, visibleXTicks } = useMemo(() => {
+    const W = isCompact ? 310 : 450;
+    const H = isCompact ? 234 : 254;
+    const padL = isCompact ? 42 : 48;
+    const padR = isCompact ? 14 : 18;
+    const padT = 18;
+    const padB = 44;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const innerPadX = 11; // 選択リング（r=8.2 + 線幅余裕）が clip 左右端で切れない余白
+    const maxN = 3 * model.q;
+    const mapX = (x: number) => padL + innerPadX + (x / maxN) * (plotW - 2 * innerPadX);
+    const mapY = (y: number) => padT + ((1.4 - y) / 2.8) * plotH;
+
+    const reSegs: string[] = [];
+    const imSegs: string[] = [];
+    for (let n = 0; n <= maxN; n += 1) {
+      const b = model.bValues[n];
+      const x0 = mapX(n).toFixed(2);
+      const yRe = mapY(b.re).toFixed(2);
+      const yIm = mapY(b.im).toFixed(2);
+      reSegs.push(`${reSegs.length === 0 ? 'M' : 'L'}${x0},${yRe}`);
+      imSegs.push(`${imSegs.length === 0 ? 'M' : 'L'}${x0},${yIm}`);
+      if (n < maxN) {
+        const x1 = mapX(n + 1).toFixed(2);
+        reSegs.push(`L${x1},${yRe}`);
+        imSegs.push(`L${x1},${yIm}`);
+      }
+    }
+
+    const ticks = model.q === 8 ? [0, 4, 8, 12, 16, 20, 24] : [0, model.q, 2 * model.q, 3 * model.q];
+    const visTicks =
+      !isCompact || ticks.length <= 5
+        ? ticks
+        : ticks.filter((_, idx) => idx === 0 || idx === ticks.length - 1 || idx % 2 === 0);
+
+    return {
+      geom: {
+        W, H, padL, padT, plotW, plotH, mapX, mapY,
+        tickFs: isCompact ? 10 : 10.8, labelFs: isCompact ? 10.5 : 11.4
+      },
+      rePath: reSegs.join(' '),
+      imPath: imSegs.join(' '),
+      xTicks: ticks,
+      visibleXTicks: visTicks
+    };
+  }, [isCompact, model.q, model.bValues]);
+
+  const clipId = `${uid}-period`;
+  const r = model.nModQ;
+  const rx0 = geom.mapX(r);
+  const rx1 = geom.mapX(r + model.q);
+  const rx2 = geom.mapX(r + 2 * model.q);
+  const yRe = geom.mapY(model.bAtN.re);
+  const yIm = geom.mapY(model.bAtN.im);
+  const sameHeight = model.bAtN.re === model.bAtN.im;
+  const bandX0 = geom.mapX(0);
+  const bandX1 = geom.mapX(model.q);
+  const diamondPts = (cx: number, cy: number, rad: number) =>
+    `${cx},${cy - rad} ${cx + rad},${cy} ${cx},${cy + rad} ${cx - rad},${cy}`;
+
+  return (
+    <div ref={wrapRef} className="p3-svg-wrap">
+      <svg
+        className="p3-svg" viewBox={`0 0 ${geom.W} ${geom.H}`} role="img"
+        aria-label={`法 ${model.q} の部分和 B(n) の実部と虚部（n=0 から ${3 * model.q}、N mod ${model.q} = ${r} を強調）`}
+      >
+        <defs>
+          <clipPath id={clipId}><rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} /></clipPath>
+        </defs>
+
+        <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--bg-sub)" />
+
+        {xTicks.map((xv, i) => {
+          const px = geom.mapX(xv);
+          const isZero = Math.abs(xv) < 1e-9;
+          return (
+            <line
+              key={`xg-${i}`} x1={px} y1={geom.padT} x2={px} y2={geom.padT + geom.plotH}
+              stroke={isZero ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={isZero ? 1.25 : 1}
+            />
+          );
+        })}
+
+        {[-1, 0, 1].map((yv) => {
+          const py = geom.mapY(yv);
+          const isZero = yv === 0;
+          return (
+            <g key={`yg-${yv}`}>
+              <line
+                x1={geom.padL} y1={py} x2={geom.padL + geom.plotW} y2={py}
+                stroke={isZero ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={isZero ? 1.25 : 1}
+              />
+              <text x={geom.padL - 6} y={py + 3.5} textAnchor="end" fontSize={geom.tickFs} fill="var(--text-sub)">
+                {formatAxisTick(yv)}
+              </text>
+            </g>
+          );
+        })}
+
+        <g clipPath={`url(#${clipId})`}>
+          <rect x={bandX0} y={geom.padT} width={Math.max(0, bandX1 - bandX0)} height={geom.plotH} fill="var(--p3-secondary-soft)" />
+          <line x1={bandX0} y1={geom.padT} x2={bandX0} y2={geom.padT + geom.plotH} stroke="var(--p3-secondary)" strokeWidth={1} strokeDasharray="3 3" opacity={0.7} />
+          <line x1={bandX1} y1={geom.padT} x2={bandX1} y2={geom.padT + geom.plotH} stroke="var(--p3-secondary)" strokeWidth={1} strokeDasharray="3 3" opacity={0.7} />
+
+          <line x1={geom.padL} y1={geom.mapY(0)} x2={geom.padL + geom.plotW} y2={geom.mapY(0)} stroke="var(--p3-axis)" strokeWidth={1.25} />
+          <line x1={geom.mapX(0)} y1={geom.padT} x2={geom.mapX(0)} y2={geom.padT + geom.plotH} stroke="var(--p3-axis)" strokeWidth={1.25} />
+
+          {[model.q, 2 * model.q, 3 * model.q].map((qv) => (
+            <line
+              key={`per-${qv}`} x1={geom.mapX(qv)} y1={geom.padT} x2={geom.mapX(qv)} y2={geom.padT + geom.plotH}
+              stroke="var(--p3-muted)" strokeWidth={1.1} strokeDasharray="3 3" opacity={0.7}
+            />
+          ))}
+
+          <line x1={rx0} y1={geom.padT} x2={rx0} y2={geom.padT + geom.plotH} stroke="var(--p3-amber)" strokeWidth={1.5} strokeDasharray="4 2" opacity={0.85} />
+          <text
+            x={clamp(rx0 + 5, geom.padL + 4, geom.padL + geom.plotW - 4)} y={geom.padT + 12}
+            textAnchor="start" fontSize={geom.tickFs - 0.6} fontWeight={600} fill="var(--p3-amber)"
+          >
+            N mod {model.q} = {r}
+          </text>
+
+          <path d={rePath} fill="none" stroke="var(--p3-primary)" strokeWidth={2.3} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={imPath} fill="none" stroke="var(--p3-rose)" strokeWidth={1.9} strokeDasharray="5 3" strokeLinejoin="round" strokeLinecap="round" />
+
+          {/* 周期一致点 r+q, r+2q（選択輪は塗りなしで菱形・線を隠さない） */}
+          {[rx1, rx2].map((px, idx) => (
+            <g key={`rep-${idx}`}>
+              {!model.isReal ? (
+                <polygon points={diamondPts(px, yIm, 3.8)} fill="var(--p3-rose)" stroke="var(--bg-main)" strokeWidth={1.1} />
+              ) : null}
+              <circle cx={px} cy={yRe} r={!model.isReal && sameHeight ? 5.6 : 4.8} fill="none" stroke="var(--p3-amber)" strokeWidth={1.7} />
+            </g>
+          ))}
+
+          {/* 選択点 r（同高さでは菱形の上に小点を重ね、外輪は塗りなし） */}
+          {sameHeight ? (
+            <g>
+              <polygon points={diamondPts(rx0, yIm, 6.0)} fill="var(--p3-rose)" stroke="var(--bg-main)" strokeWidth={1.2} />
+              <circle cx={rx0} cy={yRe} r={3.3} fill="var(--p3-primary)" stroke="var(--bg-main)" strokeWidth={1.1} />
+              <circle cx={rx0} cy={yRe} r={8.2} fill="none" stroke="var(--p3-amber)" strokeWidth={1.9} />
+            </g>
+          ) : (
+            <g>
+              <circle cx={rx0} cy={yRe} r={4.3} fill="var(--p3-primary)" stroke="var(--bg-main)" strokeWidth={1.3} />
+              <polygon points={diamondPts(rx0, yIm, 4.8)} fill="var(--p3-rose)" stroke="var(--bg-main)" strokeWidth={1.2} />
+              <circle cx={rx0} cy={yRe} r={7.8} fill="none" stroke="var(--p3-amber)" strokeWidth={1.9} />
+            </g>
+          )}
+        </g>
+
+        <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="none" stroke="var(--border)" strokeWidth={1} />
+
+        {visibleXTicks.map((xv, i) => (
+          <text
+            key={`xl-${i}`} x={geom.mapX(xv)} y={geom.padT + geom.plotH + 21}
+            textAnchor="middle" fontSize={geom.tickFs} fill="var(--text-sub)"
+          >
+            {formatAxisTick(xv)}
+          </text>
+        ))}
+
+        <text x={geom.padL + geom.plotW / 2} y={geom.H - 5} textAnchor="middle" fontSize={geom.labelFs} fill="var(--text-sub)" className="p3-svg-math">
+          n（破線は周期 q の区切り）
+        </text>
+        <text x={geom.padL + 6} y={geom.padT - 5} textAnchor="start" fontSize={geom.labelFs - 0.4} fill="var(--text-sub)" className="p3-svg-math">
+          Re B(n), Im B(n)
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 上段右 SVG＋状態欄：複素平面上の部分和軌道 S_1..S_240（同縮尺・原点包含・E_N 円）
  * ============================================================================ */
 
 interface LabelRect { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; }
@@ -222,12 +405,12 @@ function toSvgPath(pts: readonly ComplexVal[], mapX: (re: number) => number, map
   return pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${mapX(pt.re).toFixed(2)},${mapY(pt.im).toFixed(2)}`).join(' ');
 }
 
-function ComplexTrajectorySvg({ model }: { readonly model: CharacterModel }) {
+function ComplexTrajectoryPanel({ model }: { readonly model: CharacterModel }) {
   const uid = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
   const isCompact = useContainerWidth(wrapRef, 420) < 330;
 
-  const { geom, xTicks, yTicks } = useMemo(() => {
+  const { geom, xTicks, yTicks, trajSamples } = useMemo(() => {
     const W = isCompact ? 310 : 450;
     const H = isCompact ? 234 : 254;
     const padL = isCompact ? 42 : 48;
@@ -253,23 +436,38 @@ function ComplexTrajectorySvg({ model }: { readonly model: CharacterModel }) {
     const mapX = (re: number) => padL + plotW / 2 + (re - midRe) * pxPerUnit;
     const mapY = (im: number) => padT + plotH / 2 - (im - midIm) * pxPerUnit;
 
+    const samples: Array<readonly [number, number]> = [];
+    for (let i = 0; i < model.partialSums.length; i += 1) {
+      const sx = mapX(model.partialSums[i].re);
+      const sy = mapY(model.partialSums[i].im);
+      samples.push([sx, sy]);
+      if (i > 0) {
+        const prev = model.partialSums[i - 1];
+        samples.push([(sx + mapX(prev.re)) / 2, (sy + mapY(prev.im)) / 2]);
+      }
+    }
+
     return {
       geom: {
         W, H, padL, padT, plotW, plotH, pxPerUnit, mapX, mapY,
         tickFs: isCompact ? 9.8 : 10.6, labelFs: isCompact ? 10.4 : 11.2
       },
       xTicks: buildNiceTicks(midRe - plotW / (2 * pxPerUnit), midRe + plotW / (2 * pxPerUnit), isCompact ? 4 : 6),
-      yTicks: buildNiceTicks(midIm - plotH / (2 * pxPerUnit), midIm + plotH / (2 * pxPerUnit), isCompact ? 4 : 5)
+      yTicks: buildNiceTicks(midIm - plotH / (2 * pxPerUnit), midIm + plotH / (2 * pxPerUnit), isCompact ? 4 : 5),
+      trajSamples: samples
     };
   }, [isCompact, model.partialSums]);
+
+  const isAtEnd = model.N === model.maxM;
+  const diffExactZero = model.diff.re === 0 && model.diff.im === 0;
 
   const activePath = useMemo(
     () => toSvgPath(model.partialSums.slice(0, model.N + 1), geom.mapX, geom.mapY),
     [model.partialSums, model.N, geom]
   );
   const tailPath = useMemo(
-    () => (model.N < model.maxM ? toSvgPath(model.partialSums.slice(model.N), geom.mapX, geom.mapY) : ''),
-    [model.partialSums, model.N, model.maxM, geom]
+    () => (!isAtEnd && !diffExactZero ? toSvgPath(model.partialSums.slice(model.N), geom.mapX, geom.mapY) : ''),
+    [model.partialSums, model.N, isAtEnd, diffExactZero, geom]
   );
 
   const ox = geom.mapX(0);
@@ -281,16 +479,38 @@ function ComplexTrajectorySvg({ model }: { readonly model: CharacterModel }) {
   const errRadiusPx = model.errorBoundN * geom.pxPerUnit;
   const subN = toSub(model.N);
 
+  const maxCornerDistPx = Math.max(
+    Math.hypot(snx - geom.padL, sny - geom.padT),
+    Math.hypot(snx - (geom.padL + geom.plotW), sny - geom.padT),
+    Math.hypot(snx - geom.padL, sny - (geom.padT + geom.plotH)),
+    Math.hypot(snx - (geom.padL + geom.plotW), sny - (geom.padT + geom.plotH))
+  );
+  const circleOutOfView = errRadiusPx > maxCornerDistPx;
+  const isTinyCircle = !circleOutOfView && errRadiusPx < 4.5;
+
+  const pixelDist = Math.hypot(snx - s240x, sny - s240y);
+  const isOverlapPixel = !isAtEnd && !diffExactZero && pixelDist < 3;
+  const isNearPixel = !isAtEnd && !diffExactZero && pixelDist < 15;
+  const isRoundedSame =
+    !isAtEnd && !diffExactZero &&
+    fmtReal(model.sN.re, 6) === fmtReal(model.s240.re, 6) &&
+    fmtReal(model.sN.im, 6) === fmtReal(model.s240.im, 6);
+
   const labels = useMemo(() => {
     const out: Array<{ id: string; x: number; y: number; anchor: 'start' | 'end'; text: string; color: string }> = [];
     const placed: LabelRect[] = [];
     const bounds: LabelRect = { x0: geom.padL + 3, y0: geom.padT + 3, x1: geom.padL + geom.plotW - 3, y1: geom.padT + geom.plotH - 3 };
     const fs = geom.tickFs;
+    const hitsTrajectory = (r: LabelRect) =>
+      trajSamples.some(([tx, ty]) => tx >= r.x0 - 2.5 && tx <= r.x1 + 2.5 && ty >= r.y0 - 2.5 && ty <= r.y1 + 2.5);
+
     const place = (id: string, px: number, py: number, text: string, color: string) => {
       const estW = text.length * fs * 0.68 + 6;
       const estH = fs + 4;
       const tries: readonly (readonly [number, number, 'start' | 'end'])[] = [
-        [10, -8, 'start'], [-10, -8, 'end'], [10, 14, 'start'], [-10, 14, 'end'], [12, 3, 'start'], [-12, 3, 'end']
+        [11, -9, 'start'], [-11, -9, 'end'], [11, 15, 'start'], [-11, 15, 'end'],
+        [13, 3, 'start'], [-13, 3, 'end'], [14, -18, 'start'], [-14, -18, 'end'],
+        [14, 22, 'start'], [-14, 22, 'end']
       ];
       for (const [dx, dy, anchor] of tries) {
         const cx = px + dx;
@@ -299,16 +519,17 @@ function ComplexTrajectorySvg({ model }: { readonly model: CharacterModel }) {
         const r: LabelRect = { x0, y0: cy - estH * 0.78, x1: x0 + estW, y1: cy + estH * 0.25 };
         if (r.x0 < bounds.x0 || r.x1 > bounds.x1 || r.y0 < bounds.y0 || r.y1 > bounds.y1) continue;
         if (placed.some((b) => r.x0 < b.x1 + 3 && r.x1 > b.x0 - 3 && r.y0 < b.y1 + 3 && r.y1 > b.y0 - 3)) continue;
+        if (hitsTrajectory(r)) continue;
         placed.push(r);
         out.push({ id, x: cx, y: cy, anchor, text, color });
         return;
       }
     };
 
-    const nearEnd = Math.hypot(snx - s240x, sny - s240y) < 15;
-    if (model.N === model.maxM || nearEnd) {
-      place('sn-both', snx, sny, model.N === model.maxM ? `S${subN}=S₂₄₀` : `S${subN}≈S₂₄₀`, 'var(--p3-amber)');
-    } else {
+    // 近接点・同位置の複合ラベルは白フチが軌道を消すため SVG 内に出さず、直下の注記欄で説明する
+    if (isAtEnd) {
+      place('s240-end', snx, sny, 'S₂₄₀', 'var(--p3-amber)');
+    } else if (!diffExactZero && !isNearPixel) {
       place('sn', snx, sny, `S${subN}`, 'var(--p3-amber)');
       place('s240', s240x, s240y, 'S₂₄₀', 'var(--p3-rose)');
     }
@@ -316,81 +537,127 @@ function ComplexTrajectorySvg({ model }: { readonly model: CharacterModel }) {
       place('origin', ox, oy, '0', 'var(--text-sub)');
     }
     return out;
-  }, [geom, snx, sny, s240x, s240y, ox, oy, model.N, model.maxM, subN]);
+  }, [geom, trajSamples, snx, sny, s240x, s240y, ox, oy, isAtEnd, diffExactZero, isNearPixel, subN]);
 
   const clipId = `${uid}-traj`;
+  const boundNote = circleOutOfView
+    ? '（円周は表示範囲外）'
+    : isTinyCircle
+      ? `（極小円・中心 S${subN} 付近）`
+      : '';
+
+  const pointRelationNote = !isAtEnd && diffExactZero
+    ? `同位置：S${subN} = S₂₄₀（残り項の寄与が 0 のため ◎ S${subN} と ◆ S₂₄₀ は完全に同位置）`
+    : !isAtEnd && !diffExactZero && (isNearPixel || isRoundedSame)
+      ? `近接（別点）：S${subN} ≠ S₂₄₀（${
+          isOverlapPixel
+            ? `図上では ◎ S${subN} と ◆ S₂₄₀ が同一点に見えるほど近接${isRoundedSame ? '・6桁丸め同値' : ''}`
+            : isNearPixel
+              ? `図上で ◎ S${subN} と ◆ S₂₄₀ が近接${isRoundedSame ? '・6桁丸め同値' : ''}`
+              : '6桁丸め表示は同値だが差あり'
+        }、差 ≈ ${fmtMag(model.diffAbs, false)}）`
+      : null;
 
   return (
-    <div ref={wrapRef} className="p3-svg-wrap">
-      <svg
-        className="p3-svg" viewBox={`0 0 ${geom.W} ${geom.H}`} role="img"
-        aria-label={`法 ${model.q}、s=${fmtSPlain(model.sigma, model.t)} の部分和軌道 S_1 から S_240、現在の S_${model.N}、打切り誤差上界円 E_${model.N}`}
-      >
-        <defs>
-          <clipPath id={clipId}><rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} /></clipPath>
-        </defs>
-        <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--bg-sub)" />
+    <>
+      <div ref={wrapRef} className="p3-svg-wrap">
+        <svg
+          className="p3-svg" viewBox={`0 0 ${geom.W} ${geom.H}`} role="img"
+          aria-label={`法 ${model.q}、s=${fmtSPlain(model.sigma, model.t)} の部分和軌道 S_1 から S_240、現在の S_${model.N}、打切り誤差上界円 E_${model.N}${boundNote}`}
+        >
+          <defs>
+            <clipPath id={clipId}><rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} /></clipPath>
+          </defs>
+          <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--bg-sub)" />
 
-        {xTicks.map((xv, i) => {
-          const px = geom.mapX(xv);
-          const z = Math.abs(xv) < 1e-9;
-          return (
-            <g key={`tx-${i}`}>
-              <line x1={px} y1={geom.padT} x2={px} y2={geom.padT + geom.plotH} stroke={z ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={z ? 1.25 : 1} />
-              <text x={px} y={geom.padT + geom.plotH + 20} textAnchor="middle" fontSize={geom.tickFs} fill="var(--text-sub)">{formatAxisTick(xv)}</text>
-            </g>
-          );
-        })}
-        {yTicks.map((yv, i) => {
-          const py = geom.mapY(yv);
-          const z = Math.abs(yv) < 1e-9;
-          return (
-            <g key={`ty-${i}`}>
-              <line x1={geom.padL} y1={py} x2={geom.padL + geom.plotW} y2={py} stroke={z ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={z ? 1.25 : 1} />
-              <text x={geom.padL - 6} y={py + 3.5} textAnchor="end" fontSize={geom.tickFs} fill="var(--text-sub)">{formatAxisTick(yv)}</text>
-            </g>
-          );
-        })}
+          {xTicks.map((xv, i) => {
+            const px = geom.mapX(xv);
+            const z = Math.abs(xv) < 1e-9;
+            return (
+              <g key={`tx-${i}`}>
+                <line x1={px} y1={geom.padT} x2={px} y2={geom.padT + geom.plotH} stroke={z ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={z ? 1.25 : 1} />
+                <text x={px} y={geom.padT + geom.plotH + 20} textAnchor="middle" fontSize={geom.tickFs} fill="var(--text-sub)">{formatAxisTick(xv)}</text>
+              </g>
+            );
+          })}
+          {yTicks.map((yv, i) => {
+            const py = geom.mapY(yv);
+            const z = Math.abs(yv) < 1e-9;
+            return (
+              <g key={`ty-${i}`}>
+                <line x1={geom.padL} y1={py} x2={geom.padL + geom.plotW} y2={py} stroke={z ? 'var(--p3-axis)' : 'var(--p3-grid)'} strokeWidth={z ? 1.25 : 1} />
+                <text x={geom.padL - 6} y={py + 3.5} textAnchor="end" fontSize={geom.tickFs} fill="var(--text-sub)">{formatAxisTick(yv)}</text>
+              </g>
+            );
+          })}
 
-        <g clipPath={`url(#${clipId})`}>
-          <line x1={geom.padL} y1={oy} x2={geom.padL + geom.plotW} y2={oy} stroke="var(--p3-axis)" strokeWidth={1.25} />
-          <line x1={ox} y1={geom.padT} x2={ox} y2={geom.padT + geom.plotH} stroke="var(--p3-axis)" strokeWidth={1.25} />
+          <g clipPath={`url(#${clipId})`}>
+            <line x1={geom.padL} y1={oy} x2={geom.padL + geom.plotW} y2={oy} stroke="var(--p3-axis)" strokeWidth={1.25} />
+            <line x1={ox} y1={geom.padT} x2={ox} y2={geom.padT + geom.plotH} stroke="var(--p3-axis)" strokeWidth={1.25} />
 
-          {errRadiusPx > 1400 ? (
-            <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--p3-secondary-soft)" fillOpacity={0.22} />
-          ) : (
-            <circle
-              cx={snx} cy={sny} r={Math.max(1.5, errRadiusPx)}
-              fill="var(--p3-secondary-soft)" fillOpacity={0.34}
-              stroke="var(--p3-secondary)" strokeWidth={1.35} strokeDasharray="5 3"
-            />
-          )}
+            {circleOutOfView ? (
+              <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="var(--p3-secondary-soft)" fillOpacity={0.22} />
+            ) : isTinyCircle ? (
+              <g>
+                <circle cx={snx} cy={sny} r={10.5} fill="var(--p3-secondary-soft)" fillOpacity={0.3} />
+                <line x1={snx - 15.5} y1={sny} x2={snx - 10.5} y2={sny} stroke="var(--p3-secondary)" strokeWidth={1.5} strokeLinecap="round" />
+                <line x1={snx + 10.5} y1={sny} x2={snx + 15.5} y2={sny} stroke="var(--p3-secondary)" strokeWidth={1.5} strokeLinecap="round" />
+                <line x1={snx} y1={sny - 15.5} x2={snx} y2={sny - 10.5} stroke="var(--p3-secondary)" strokeWidth={1.5} strokeLinecap="round" />
+                <line x1={snx} y1={sny + 10.5} x2={snx} y2={sny + 15.5} stroke="var(--p3-secondary)" strokeWidth={1.5} strokeLinecap="round" />
+                {errRadiusPx >= 0.8 ? (
+                  <circle cx={snx} cy={sny} r={errRadiusPx} fill="var(--p3-secondary-soft)" fillOpacity={0.35} stroke="var(--p3-secondary)" strokeWidth={1.1} />
+                ) : null}
+              </g>
+            ) : (
+              <circle
+                cx={snx} cy={sny} r={errRadiusPx}
+                fill="var(--p3-secondary-soft)" fillOpacity={0.34}
+                stroke="var(--p3-secondary)" strokeWidth={1.35} strokeDasharray="5 3"
+              />
+            )}
 
-          {tailPath ? <path d={tailPath} fill="none" stroke="var(--p3-muted)" strokeWidth={1.35} strokeDasharray="3 3" opacity={0.76} /> : null}
-          <path d={activePath} fill="none" stroke="var(--p3-primary)" strokeWidth={1.95} strokeLinejoin="round" strokeLinecap="round" />
+            {tailPath ? <path d={tailPath} fill="none" stroke="var(--p3-muted)" strokeWidth={1.35} strokeDasharray="3 3" opacity={0.76} /> : null}
+            <path d={activePath} fill="none" stroke="var(--p3-primary)" strokeWidth={1.95} strokeLinejoin="round" strokeLinecap="round" />
 
-          <circle cx={ox} cy={oy} r={2.8} fill="var(--p3-axis)" />
-          <polygon
-            points={`${s240x},${s240y - 5.4} ${s240x + 5.4},${s240y} ${s240x},${s240y + 5.4} ${s240x - 5.4},${s240y}`}
-            fill="var(--p3-rose)" stroke="var(--bg-main)" strokeWidth={1.3}
-          />
-          <circle cx={snx} cy={sny} r={8.2} fill="none" stroke="var(--p3-amber)" strokeWidth={1.7} />
-          <circle cx={snx} cy={sny} r={4.5} fill="var(--p3-amber)" stroke="var(--bg-main)" strokeWidth={1.4} />
+            <circle cx={ox} cy={oy} r={2.8} fill="var(--p3-axis)" />
+            {!isAtEnd ? (
+              <polygon
+                points={`${s240x},${s240y - 6.0} ${s240x + 6.0},${s240y} ${s240x},${s240y + 6.0} ${s240x - 6.0},${s240y}`}
+                fill="var(--p3-rose)" stroke="var(--bg-main)" strokeWidth={1.2}
+              />
+            ) : null}
+            <circle cx={snx} cy={sny} r={8.4} fill="none" stroke="var(--p3-amber)" strokeWidth={1.8} />
+            <circle cx={snx} cy={sny} r={isAtEnd ? 4.4 : 3.5} fill="var(--p3-amber)" stroke="var(--bg-main)" strokeWidth={1.2} />
 
-          {labels.map((lb) => (
-            <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.tickFs} fontWeight={700} fill={lb.color} className="cc-svg-label">
-              {lb.text}
-            </text>
-          ))}
-        </g>
+            {labels.map((lb) => (
+              <text key={lb.id} x={lb.x} y={lb.y} textAnchor={lb.anchor} fontSize={geom.tickFs} fontWeight={700} fill={lb.color} className="lconv-svg-label">
+                {lb.text}
+              </text>
+            ))}
+          </g>
 
-        <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="none" stroke="var(--border)" strokeWidth={1} />
-        <text x={geom.padL + geom.plotW / 2} y={geom.H - 5} textAnchor="middle" fontSize={geom.labelFs} fill="var(--text-sub)" className="p3-svg-math">
-          Re（同縮尺・原点を含む）
-        </text>
-        <text x={geom.padL + 6} y={geom.padT - 5} textAnchor="start" fontSize={geom.labelFs - 0.4} fill="var(--text-sub)" className="p3-svg-math">Im</text>
-      </svg>
-    </div>
+          <rect x={geom.padL} y={geom.padT} width={geom.plotW} height={geom.plotH} fill="none" stroke="var(--border)" strokeWidth={1} />
+          <text x={geom.padL + geom.plotW / 2} y={geom.H - 5} textAnchor="middle" fontSize={geom.labelFs} fill="var(--text-sub)" className="p3-svg-math">
+            Re（同縮尺・原点を含む）
+          </text>
+          <text x={geom.padL + 6} y={geom.padT - 5} textAnchor="start" fontSize={geom.labelFs - 0.4} fill="var(--text-sub)" className="p3-svg-math">Im</text>
+        </svg>
+      </div>
+
+      <div className="lconv-inspect-bar" aria-live="polite">
+        <span className="p3-mono">
+          {isAtEnd
+            ? 'N = 240（終端：現在点＝参考有限和 S₂₄₀）'
+            : `|S₂₄₀ − S${subN}| ${diffExactZero ? '= 0（同位置）' : `≈ ${fmtMag(model.diffAbs, false)}`}`}
+        </span>
+        <span className="lconv-inspect-detail is-amber">
+          理論上界 E{subN} ≈ {fmtMag(model.errorBoundN, false)}{boundNote}
+        </span>
+      </div>
+      {pointRelationNote ? (
+        <p className="lconv-status-note" aria-live="polite">{pointRelationNote}</p>
+      ) : null}
+    </>
   );
 }
 
@@ -422,46 +689,10 @@ export function CharacterConvergenceFigure() {
     setNVal(clampInt(target, CHAR_N_MIN, CHAR_N_MAX, safeN));
   };
 
-  const { leftSeries, leftMarkers, leftVLines, leftBands, leftXTicks } = useMemo(() => {
-    const rePts: Array<readonly [number, number]> = [];
-    const imPts: Array<readonly [number, number]> = [];
-    const maxN = 3 * model.q;
-    for (let n = 0; n <= maxN; n += 1) {
-      const b = model.bValues[n];
-      rePts.push([n, b.re]);
-      imPts.push([n, b.im]);
-      if (n < maxN) { rePts.push([n + 1, b.re]); imPts.push([n + 1, b.im]); }
-    }
-
-    const r = model.nModQ;
-    const markers: PlotMarker[] = [
-      { id: 're-r', x: r, y: model.bAtN.re, color: 'primary', kind: 'dot', radius: 4.5 },
-      { id: 'im-r', x: r, y: model.bAtN.im, color: 'rose', kind: 'diamond', radius: 4.2 },
-      { id: 'hl-r', x: r, y: model.bAtN.re, color: 'amber', kind: 'ring', radius: 7.4 },
-      { id: 're-r1', x: r + model.q, y: model.bAtN.re, color: 'amber', kind: 'ring', radius: 4.6 },
-      { id: 're-r2', x: r + 2 * model.q, y: model.bAtN.re, color: 'amber', kind: 'ring', radius: 4.6 }
-    ];
-    if (!model.isReal) {
-      markers.push(
-        { id: 'im-r1', x: r + model.q, y: model.bAtN.im, color: 'rose', kind: 'diamond', radius: 3.3 },
-        { id: 'im-r2', x: r + 2 * model.q, y: model.bAtN.im, color: 'rose', kind: 'diamond', radius: 3.3 }
-      );
-    }
-
-    const vLines: PlotGuideLine[] = [
-      { id: 'p1', value: model.q, color: 'muted', dash: '3 3', strokeWidth: 1.1, opacity: 0.7 },
-      { id: 'p2', value: 2 * model.q, color: 'muted', dash: '3 3', strokeWidth: 1.1, opacity: 0.7 },
-      { id: 'p3', value: 3 * model.q, color: 'muted', dash: '3 3', strokeWidth: 1.1, opacity: 0.7 },
-      { id: 'nmod', value: r, color: 'amber', dash: '4 2', strokeWidth: 1.5, label: `N mod ${model.q} = ${r}` }
-    ];
-    const bands: PlotBand[] = [{ id: 'first-period', x0: 0, x1: model.q, color: 'secondary' }];
-    const xTicks = model.q === 8 ? [0, 4, 8, 12, 16, 20, 24] : [0, model.q, 2 * model.q, 3 * model.q];
-    const series: PlotSeries[] = [
-      { id: 're-b', points: rePts, color: 'primary', strokeWidth: 2.3 },
-      { id: 'im-b', points: imPts, color: 'rose', strokeWidth: 1.9, dash: '5 3' }
-    ];
-    return { leftSeries: series, leftMarkers: markers, leftVLines: vLines, leftBands: bands, leftXTicks: xTicks };
-  }, [model]);
+  const subN = toSub(model.N);
+  const isAtEnd = model.N === model.maxM;
+  const diffExactZero = model.diff.re === 0 && model.diff.im === 0;
+  const diffDigits = model.diffAbs > 0 && model.diffAbs < 1e-4 ? 8 : 6;
 
   const leftLegend: readonly LegendItem[] = [
     { id: 'reb', kind: 'line', color: 'primary', label: <MathInline tex="\operatorname{Re} B(n)" /> },
@@ -469,23 +700,27 @@ export function CharacterConvergenceFigure() {
     { id: 'per', kind: 'band', color: 'secondary', label: <>基本周期 <MathInline tex={`0\\le n\\le ${model.q}`} /></> },
     { id: 'mod', kind: 'ring', color: 'amber', label: <><MathInline tex={`N\\bmod ${model.q}=${model.nModQ}`} />（周期一致）</> }
   ];
-  const rightLegend: readonly LegendItem[] = [
-    { id: 'pref', kind: 'line', color: 'primary', label: <><MathInline tex={`S_1\\dots S_{${model.N}}`} />（現在まで）</> },
-    { id: 'tail', kind: 'dashed', color: 'muted', label: <><MathInline tex={`S_{${model.N}}\\dots S_{240}`} />（残り参考）</> },
-    { id: 'sn', kind: 'dot', color: 'amber', label: <><MathInline tex={`S_{${model.N}}`} />（現在）</> },
-    { id: 's240', kind: 'dot', color: 'rose', label: <><MathInline tex="S_{240}" />（参考有限和）</> },
-    { id: 'en', kind: 'band', color: 'secondary', label: <>上界円 <MathInline tex={`E_{${model.N}}`} /></> }
-  ];
+  const rightLegend: readonly LegendItem[] = isAtEnd
+    ? [
+        { id: 'pref', kind: 'line', color: 'primary', label: <><MathInline tex="S_1\dots S_{240}" />（全区間）</> },
+        { id: 'sn', kind: 'ring', color: 'amber', label: <>◎ <MathInline tex="S_{240}" />（現在・参考有限和）</> },
+        { id: 'en', kind: 'band', color: 'secondary', label: <>上界円 <MathInline tex="E_{240}" /></> }
+      ]
+    : [
+        { id: 'pref', kind: 'line', color: 'primary', label: <><MathInline tex={`S_1\\dots S_{${model.N}}`} />（現在まで）</> },
+        ...(!diffExactZero
+          ? [{ id: 'tail', kind: 'dashed' as const, color: 'muted' as const, label: <><MathInline tex={`S_{${model.N}}\\dots S_{240}`} />（残り参考）</> }]
+          : []),
+        { id: 'sn', kind: 'ring', color: 'amber', label: <>◎ <MathInline tex={`S_{${model.N}}`} />（現在）</> },
+        { id: 's240', kind: 'dot', color: 'rose', label: <>◆ <MathInline tex="S_{240}" />（参考有限和）</> },
+        { id: 'en', kind: 'band', color: 'secondary', label: <>上界円 <MathInline tex={`E_{${model.N}}`} /></> }
+      ];
 
   const chiSummary =
     model.q === 3 ? '実指標：χ(1,2)=1, −1'
       : model.q === 4 ? '実指標：χ(1,3)=1, −1'
         : model.q === 5 ? '非実指標：χ(1,2,3,4)=1, i, −i, −1'
           : '実指標：χ(1,3,5,7)=1, −1, −1, 1';
-
-  const subN = toSub(model.N);
-  const diffExactZero = model.diff.re === 0 && model.diff.im === 0;
-  const diffDigits = model.diffAbs > 0 && model.diffAbs < 1e-4 ? 8 : 6;
 
   return (
     <PartThreeFigure
@@ -529,18 +764,12 @@ export function CharacterConvergenceFigure() {
           note={chiSummary}
           legend={leftLegend}
         >
-          <CartesianPlot
-            ariaLabel={`法 ${model.q} の部分和 B(n) の実部と虚部（n=0 から ${3 * model.q}、N mod ${model.q} = ${model.nModQ} を強調）`}
-            xDomain={[-0.4, 3 * model.q + 0.4]} yDomain={[-1.4, 1.4]}
-            xTicks={leftXTicks} yTicks={[-1, 0, 1]}
-            xLabel="n（破線は周期 q の区切り）" yLabel="Re B(n), Im B(n)"
-            bands={leftBands} vLines={leftVLines} series={leftSeries} markers={leftMarkers}
-          />
-          <div className="cc-inspect-bar" aria-live="polite">
+          <PartialSumPeriodSvg model={model} />
+          <div className="lconv-inspect-bar" aria-live="polite">
             <span className="p3-mono">
               N mod {model.q} = {model.nModQ} ⇒ B({model.N}) = B({model.nModQ}) = {fmtIntComplex(model.bAtN, false)}
             </span>
-            <span className="cc-inspect-detail is-secondary">
+            <span className="lconv-inspect-detail is-secondary">
               max|B| = {model.q === 5 ? `√2 ≈ ${model.maxB.toFixed(6)}` : '1'}
             </span>
           </div>
@@ -551,11 +780,7 @@ export function CharacterConvergenceFigure() {
           note={`s = ${fmtSPlain(model.sigma, model.t)}`}
           legend={rightLegend}
         >
-          <ComplexTrajectorySvg model={model} />
-          <div className="cc-inspect-bar" aria-live="polite">
-            <span className="p3-mono">|S₂₄₀ − S{subN}| {diffExactZero ? '= 0' : `≈ ${fmtMag(model.diffAbs, false)}`}</span>
-            <span className="cc-inspect-detail is-amber">理論上界 E{subN} ≈ {fmtMag(model.errorBoundN, false)}</span>
-          </div>
+          <ComplexTrajectoryPanel model={model} />
         </PartThreePlotCard>
       </PartThreeColumns>
 
@@ -591,13 +816,13 @@ export function CharacterConvergenceFigure() {
             />
             <div className="p3-btn-row" role="group" aria-label="σ の微調整">
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.sigma <= CHAR_SIGMA_MIN} aria-label="σ を 0.05 減らす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.sigma <= CHAR_SIGMA_MIN} aria-label="σ を 0.05 減らす"
                 onClick={() => setSigma(snapStep(model.sigma - CHAR_SIGMA_STEP, CHAR_SIGMA_MIN, CHAR_SIGMA_MAX, CHAR_SIGMA_STEP, model.sigma))}
               >
                 −0.05
               </button>
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.sigma >= CHAR_SIGMA_MAX} aria-label="σ を 0.05 増やす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.sigma >= CHAR_SIGMA_MAX} aria-label="σ を 0.05 増やす"
                 onClick={() => setSigma(snapStep(model.sigma + CHAR_SIGMA_STEP, CHAR_SIGMA_MIN, CHAR_SIGMA_MAX, CHAR_SIGMA_STEP, model.sigma))}
               >
                 +0.05
@@ -616,13 +841,13 @@ export function CharacterConvergenceFigure() {
             />
             <div className="p3-btn-row" role="group" aria-label="t の微調整">
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.t <= CHAR_T_MIN} aria-label="t を 0.25 減らす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.t <= CHAR_T_MIN} aria-label="t を 0.25 減らす"
                 onClick={() => setT(snapStep(model.t - CHAR_T_STEP, CHAR_T_MIN, CHAR_T_MAX, CHAR_T_STEP, model.t))}
               >
                 −0.25
               </button>
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.t >= CHAR_T_MAX} aria-label="t を 0.25 増やす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.t >= CHAR_T_MAX} aria-label="t を 0.25 増やす"
                 onClick={() => setT(snapStep(model.t + CHAR_T_STEP, CHAR_T_MIN, CHAR_T_MAX, CHAR_T_STEP, model.t))}
               >
                 +0.25
@@ -642,18 +867,18 @@ export function CharacterConvergenceFigure() {
             />
             <div className="p3-btn-row" role="group" aria-label="N の操作">
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.N <= CHAR_N_MIN} aria-label="N を 1 減らす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.N <= CHAR_N_MIN} aria-label="N を 1 減らす"
                 onClick={() => setNVal(clampInt(model.N - 1, CHAR_N_MIN, CHAR_N_MAX, model.N))}
               >
                 −1
               </button>
               <button
-                type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.N >= CHAR_N_MAX} aria-label="N を 1 増やす"
+                type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.N >= CHAR_N_MAX} aria-label="N を 1 増やす"
                 onClick={() => setNVal(clampInt(model.N + 1, CHAR_N_MIN, CHAR_N_MAX, model.N))}
               >
                 +1
               </button>
-              <button type="button" className="p3-chip-btn is-sm cc-action-btn" disabled={model.N + model.q > CHAR_N_MAX} onClick={handleNextPeriod}>
+              <button type="button" className="p3-chip-btn is-sm lconv-action-btn" disabled={model.N + model.q > CHAR_N_MAX} onClick={handleNextPeriod}>
                 次の周期へ (+{model.q})
               </button>
               <button type="button" className="p3-chip-btn is-sm is-reset" onClick={handleReset}>既定に戻す</button>
@@ -664,8 +889,8 @@ export function CharacterConvergenceFigure() {
             <span>1 周期の指標と部分和（剰余 r 押下で移動）</span>
             <span className="p3-kind-tag is-exact">周期 {model.q}</span>
           </div>
-          <div className="cc-table-wrap" role="region" aria-label={`法 ${model.q} の 1 周期における χ(r) と B(r) の一覧表`}>
-            <table className="cc-table">
+          <div className="lconv-table-wrap" role="region" aria-label={`法 ${model.q} の 1 周期における χ(r) と B(r) の一覧表`}>
+            <table className="lconv-table">
               <thead>
                 <tr>
                   <th scope="col">r (mod {model.q})</th><th scope="col">χ(r)</th><th scope="col">B(r)</th><th scope="col">|B(r)|</th>
@@ -675,7 +900,7 @@ export function CharacterConvergenceFigure() {
                 {model.periodEntries.map((row) => (
                   <tr key={row.r} className={row.r === model.nModQ ? 'is-active' : undefined}>
                     <td>
-                      <button type="button" className="cc-row-btn" aria-label={`N mod ${model.q} = ${row.r} に移動`} onClick={() => jumpToResidue(row.r)}>
+                      <button type="button" className="lconv-row-btn" aria-label={`N mod ${model.q} = ${row.r} に移動`} onClick={() => jumpToResidue(row.r)}>
                         {row.r}
                       </button>
                     </td>
@@ -698,12 +923,12 @@ export function CharacterConvergenceFigure() {
           <dl className="p3-readout-list">
             <div className="p3-readout-row">
               <dt className="p3-readout-key">入力パラメータ</dt>
-              <dd className="cc-math-flow">
+              <dd className="lconv-math-flow">
                 <MathInline tex={`q=${model.q}`} /><span>（{model.isReal ? '実指標' : '非実指標'}）,</span>
                 <MathInline tex={`s=${fmtSTex(model.sigma, model.t)},`} />
                 <MathInline tex={`|s|\\approx ${fmtReal(model.absS, 6, true)}`} />
               </dd>
-              <dd className="cc-math-flow">
+              <dd className="lconv-math-flow">
                 <MathInline tex={`N=${model.N},`} />
                 <MathInline tex={`N\\bmod ${model.q}=${model.nModQ}`} />
               </dd>
@@ -711,12 +936,12 @@ export function CharacterConvergenceFigure() {
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">部分和 <MathInline tex="B(N)" /> と上界 <MathInline tex="\max |B|" /></dt>
-              <dd className="cc-math-flow is-primary">
+              <dd className="lconv-math-flow is-primary">
                 <MathInline tex={`B(${model.N})`} />
                 <MathInline tex={`=B(${model.nModQ})`} />
                 <MathInline tex={`=${fmtIntComplex(model.bAtN, true)}`} />
               </dd>
-              <dd className="cc-math-flow is-secondary">
+              <dd className="lconv-math-flow is-secondary">
                 <MathInline tex="\max_{n}|B(n)|" />
                 <MathInline tex={`=${model.maxBTex}`} />
                 {model.q === 5 ? <MathInline tex={`\\approx ${fmtReal(model.maxB, 6, true)}`} /> : null}
@@ -725,12 +950,12 @@ export function CharacterConvergenceFigure() {
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">現在の部分和 <MathInline tex="S_N" /> と参考有限和 <MathInline tex="S_{240}" /></dt>
-              <dd className="cc-math-flow is-amber">
+              <dd className="lconv-math-flow is-amber">
                 <MathInline tex={`S_{${model.N}}`} />
                 <MathInline tex={`\\approx ${fmtReal(model.sN.re, 6, true)}`} />
                 <MathInline tex={fmtImTermTex(model.sN.im, 6)} />
               </dd>
-              <dd className="cc-math-flow is-rose">
+              <dd className="lconv-math-flow is-rose">
                 <MathInline tex="S_{240}" />
                 <MathInline tex={`\\approx ${fmtReal(model.s240.re, 6, true)}`} />
                 <MathInline tex={fmtImTermTex(model.s240.im, 6)} />
@@ -740,7 +965,7 @@ export function CharacterConvergenceFigure() {
 
             <div className="p3-readout-row">
               <dt className="p3-readout-key">参考和との差 <MathInline tex="S_{240}-S_N" /></dt>
-              <dd className="cc-math-flow">
+              <dd className="lconv-math-flow">
                 <MathInline tex={`S_{240}-S_{${model.N}}`} />
                 {diffExactZero ? (
                   <MathInline tex="=0" />
@@ -751,7 +976,7 @@ export function CharacterConvergenceFigure() {
                   </>
                 )}
               </dd>
-              <dd className="cc-math-flow">
+              <dd className="lconv-math-flow">
                 <MathInline tex={`|S_{240}-S_{${model.N}}|`} />
                 <MathInline tex={diffExactZero ? '=0' : `\\approx ${fmtMag(model.diffAbs, true)}`} />
               </dd>
@@ -759,13 +984,13 @@ export function CharacterConvergenceFigure() {
 
             <div className="p3-readout-row is-highlight">
               <dt className="p3-readout-key">打切り誤差の厳密上界 <MathInline tex="E_N" />（部分和分）</dt>
-              <dd className="cc-math-flow is-secondary">
+              <dd className="lconv-math-flow is-secondary">
                 <MathInline tex="E_N" />
                 <MathInline tex="=(\max |B|)" />
                 <MathInline tex="\bigl(1+\tfrac{|s|}{\sigma}\bigr)" />
                 <MathInline tex="N^{-\sigma}" />
               </dd>
-              <dd className="cc-math-flow is-secondary">
+              <dd className="lconv-math-flow is-secondary">
                 <MathInline tex={`|L(s,\\chi)-S_{${model.N}}|`} />
                 <MathInline tex={`\\le E_{${model.N}}`} />
                 <MathInline tex={`\\approx ${fmtMag(model.errorBoundN, true)}`} />

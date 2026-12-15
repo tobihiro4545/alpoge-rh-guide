@@ -81,12 +81,16 @@ const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
   'fig-26-01': ['FiniteFieldFigures', 'QuotientRingTableFigure'],
   'fig-27-01': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
   'fig-28-01': ['FrobeniusFigure', 'FrobeniusFigure'],
+  'fig-29-01': ['IrreducibleCountFigure', 'IrreducibleCountFigure'],
+  'fig-30-01': ['CurveChartFigure', 'CurveChartFigure'],
   'fig-31-01': ['EllipticCurveFigure', 'EllipticCurveFigure'],
   'fig-32-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure'],
+  'fig-33-01': ['QuadraticTwistFigure', 'QuadraticTwistFigure'],
   'fig-34-01': ['StepanovFigure', 'StepanovFigure'],
   'fig-35-01': ['LandauFigures', 'LandauTaylorDiskFigure'],
   'fig-36-01': ['LandauFigures', 'LandauZeroModelFigure'],
   'fig-37-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
+  'fig-38-01': ['CharacterConvergenceFigure', 'CharacterConvergenceFigure'],
   'fig-39-01': ['DirichletDensityFigure', 'DirichletDensityFigure'],
   'fig-40-01': ['GaussSumFigure', 'GaussSumFigure']
 };
