@@ -64,9 +64,9 @@ $$
 
 と変わる（実内積空間で$U \in M_n(\mathbb{R})$のときは$G(v') = U^{\mathsf{T}} G(v) U$、$\det G(v') = (\det U)^2 \det G(v)$である）。
 
-第$2$に、$W = \mathbb{C}$（$\langle x, y\rangle = \overline{x}y$）で$n = 1$本の非零ベクトル$v_1 = z \in \mathbb{C} \setminus \{0\}$をとると、複素グラム行列式は$\det G(v_1) = \lvert z\rvert^2 > 0$に等しい。一方、同じ$\mathbb{C}$を実内積空間$\mathbb{R}^2$（実内積$\operatorname{Re}(\overline{x}y)$）とみなすと、$z$と$iz$が直交して$\mathbb{Z}[i]z = \mathbb{Z}z \oplus \mathbb{Z}(iz)$の実$2$次元平行四辺形を張り、底辺と高さがともに$\lvert z\rvert$ゆえ面積は$\lvert z\rvert^2$、その二乗は$\lvert z\rvert^4 = \bigl(\det G(v_1)\bigr)^2$になる。したがって$\det G(v_1, \dots, v_n)$は複素空間における外積ノルムの二乗であり、実空間へ忘却した余体積の二乗とは異なる<!--mn:mn-54-1-->。
+第$2$に、$W = \mathbb{C}$（$\langle x, y\rangle = \overline{x}y$）で$n = 1$本の非零ベクトル$v_1 = z \in \mathbb{C} \setminus \{0\}$をとると、複素グラム行列式は$\det G(v_1) = \lvert z\rvert^2 > 0$に等しい。一方、同じ$\mathbb{C}$を実内積空間$\mathbb{R}^2$（実内積$\operatorname{Re}(\overline{x}y)$）とみなすと、$z$と$iz$が直交して$\mathbb{Z}[i]z = \mathbb{Z}z \oplus \mathbb{Z}(iz)$の実$2$次元平行四辺形を張り、底辺と高さがともに$\lvert z\rvert$ゆえ面積は$\lvert z\rvert^2$、その二乗は$\lvert z\rvert^4 = \bigl(\det G(v_1)\bigr)^2$になる。したがって$\det G(v_1, \dots, v_n)$は複素空間における外積ノルムの二乗であり、実空間へ忘却した余体積の二乗とは一般には異なる<!--mn:mn-54-1-->。
 
-::: margin mn-54-1 | 複素外積ノルムと実余体積の区別 | 実空間へ忘却した余体積の二乗とは異なる
+::: margin mn-54-1 | 複素外積ノルムと実余体積の区別 | 実空間へ忘却した余体積の二乗とは一般には異なる
 複素線形独立な$v_1, \dots, v_n$に対し、実内積$\operatorname{Re}\langle \cdot, \cdot\rangle$を入れた実空間で実$2n$次元の平行多面体を張るのは、$v_1, \dots, v_n$と$iv_1, \dots, iv_n$を合わせた計$2n$本のベクトルです。複素グラム行列式$\det G(v_1, \dots, v_n)$が測るのはその実$2n$次元体積の二乗ではなく、列の$\mathbb{C}$-線形な組み替え$U \in M_n(\mathbb{C})$で$\lvert\det U\rvert^2$倍される複素外積ノルムの二乗です。両者を混同すると指数が$2$倍にずれてしまいます。
 :::
 
@@ -313,14 +313,14 @@ $$
 
 を定め、とくに自明な捻り$\xi = 1$では$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す（終点空間の重み・レベル・中心指標は$\xi$に依存するが、記号$\mathcal{A}(Y_m)$では$\xi$を省略する）。
 
-終点$Y_m$は総正定値で最終レベルの各代表元の安定化群も自明なため、<!--ref:algebraic-automorphic-forms#thm-49-2|第{n}章 定理 {n}.2-->[第49章 定理 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-2)<!--/ref-->により$\mathcal{A}(Y_m)$は各類代表元上の重み表現である**ワイル加群**（Weyl module、**ヘルマン・ワイル** Hermann Weyl にちなむ代数表現）の直和に分解する。`New.Data.targetLattice`および`normSqAt_targetLattice`により、$y \in \mathcal{H}_0$を$\Theta_1$で送った先の像$\Theta_1 y \in \mathcal{A}(Y_m)$を各類代表元上のワイル加群の標準基底で展開した座標列を$z(y) \in \mathbb{C}^K$とおけば、終点空間の質量重み付き内積は正定値有理対称行列$H \in M_K(\mathbb{Q})$によって$z(y')^* H z(y)$と表される。
+<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->の式`(49.1)`では固定レベル$U$の類和に$\operatorname{vol}(U)$を掛けたが、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`LevelForm.inner_eq_stdClassSum`, `inner_eq_valueCoord`, `normSqAt_targetLattice`）は安定化群の位数の逆数を掛けた類和自体を終点空間の内積とする（ここだけ固定した最終レベル$U$で同じ値のペアリングなら式`(49.1)`の右辺を$\operatorname{vol}(U)$で割った規約である）。<!--ref:algebraic-automorphic-forms#thm-49-2|第{n}章 定理 {n}.2-->[第49章 定理 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-2)<!--/ref-->と同様に代表元ごとの値を並べ、重み表現である**ワイル加群**（Weyl module）の標準基底で像$\Theta_1 y \in \mathcal{A}(Y_m)$（$y \in \mathcal{H}_0$）を展開した座標列を$z(y) \in \mathbb{C}^K$とおく。最終レベルでは安定化群が自明（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`classAut_lastResidueLevel_eq_bot`）で重みが$1$となるため、この類和内積はワイル加群の有理グラム行列を対角に並べた正定値有理対称行列$H \in M_K(\mathbb{Q})$により$z(y')^* H z(y)$と表される。
 
 <a id="def-54-2"></a>
 > **定義 54.2（$\sigma$-捻りグラム行列と余体積上界$\operatorname{CovolumeLe}$）**
 > <!--ch:behrend-iwasawa-tower..theta-lifts-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)〜[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->の許容データ$D$を固定する。$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$は分岐出発形式空間、$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$は標的空間（$d_{\mathrm{T}} := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）、$\mathfrak{p}_h\colon S \to \mathcal{H}_0$は正規化ポアンカレ写像、また$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$とする。
 >
 > 1. **自明な捻りの最終座標と重み行列$H$**
->    各$y \in \mathcal{H}_0$に対し、像$\Theta_1 y \in \mathcal{A}(Y_m)$がとる標準座標の列ベクトルを$z(y) := \operatorname{coord}(\Theta_1 y) \in \mathbb{C}^K$（$K \in \mathbb{N}$）とおき、終点空間上の質量重み付きエルミート内積を与える正定値有理対称行列を$H \in M_K(\mathbb{Q})$（$H^{\mathsf{T}} = H$）とする。
+>    各$y \in \mathcal{H}_0$に対し、像$\Theta_1 y \in \mathcal{A}(Y_m)$がとる標準座標の列ベクトルを$z(y) := \operatorname{coord}(\Theta_1 y) \in \mathbb{C}^K$（$K \in \mathbb{N}$）とおき、上の類和規約（$\operatorname{vol}(U)$を掛けない類和）による終点空間のエルミート内積を与える正定値有理対称行列を$H \in M_K(\mathbb{Q})$（$H^{\mathsf{T}} = H$）とする。
 >
 > 2. **体自己同型$\sigma$による捻りとグラム行列式**
 >    任意の体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$に対し、$z(y)$の成分ごとに$\sigma$を施した列ベクトルを$z_\sigma(y) := \sigma\bigl(z(y)\bigr) \in \mathbb{C}^K$と書き、$\sigma$-捻り二乗ノルムを
@@ -489,14 +489,14 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 十分大きな$x$に対する許容データ$D$、疎集合$T \subseteq \Phi_-$、重み$\kappa$、尺度$x, x_1, b, a = xb$、および補助素数$N$。
 :::
 
-なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化したポアンカレ写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ったのだろうか。正規化前の像の二乗ノルム上界に現れる正の素数和を、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で得た非分解素数ごとの可除性に基づく$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$によって打ち消し、指数部に$h_{\mathrm{main}}$と合計残差$R$だけを残すためである。
+なぜ<!--ch:theta-lifts-->[第53章](./ch53-chained-theta-lifts-and-second-moment.md)<!--/ch-->では正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化したポアンカレ写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ったのだろうか。正規化前の像の二乗ノルム上界に現れる正の素数和を、<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->で得た非分解素数ごとの可除性に基づく$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$によって打ち消し、指数部を$h_{\mathrm{main}} - m R$と誤差に整理するためである。
 
 <a id="def-54-4"></a>
 > **定義 54.4（ジェット量・有限素数和・主項および合計残差）**
 > 定義 54.2のデータ$D$において、<!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->の十分大きな自然数$x$に対する諸不変量を用いる（$(z)_+ := \max(z, 0)$）。
 >
 > 1. **CM型・重み$\kappa$および尺度パラメータ**
->    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（二次指標$\chi_K = \chi_{-d}$）、CM体$E$（根判別式$\mathrm{rd}_E > 0$）、CM型$\Phi$（$f := \#\Phi \in \mathbb{N}$）、$\Phi_a := \Phi_+$、および$T \subseteq \Phi_-$を固定する。整数尺度$1 \le x \le x_1 \le b$は$a := xb$、$a/x_1 \in \mathbb{N}$、$x^{99} \le b$、$\log b \ge 5$を満たし、$m, k := r + 1 - m \in \mathbb{N}$、レベル$M \in \mathbb{N}$、補助素数$N > x_1$が定まっている。重み$\kappa\colon \Phi \to \mathbb{N}$を
+>    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（二次指標$\chi_K = \chi_{-d}$）、CM体$E$（根判別式$\mathrm{rd}_E > 0$）、CM型$\Phi$（$f := \#\Phi \in \mathbb{N}$）、$\Phi_a := \Phi_+$、および$T \subseteq \Phi_-$を固定する。整数尺度$1 \le x \le x_1 \le b$は$a := xb$、$a/x_1 \in \mathbb{N}$、$x^{99} \le b$、$\log b \ge 5$を満たし、$m \in \mathbb{N}$と$k := r + 1 - m \in \mathbb{N}$、レベル$M \in \mathbb{N}$、補助素数$N > x_1$が定まっている。重み$\kappa\colon \Phi \to \mathbb{N}$を
 >
 >    $$
 >    \kappa(\tau) :=
@@ -729,7 +729,7 @@ $\operatorname{CovolumeLe}(y, c)$からの共役グラム行列式上界$\lvert\
 合計残差$R$と誤差尺度$\mathcal{E}_0, \mathcal{E}$、および$c_{\mathrm{B}}$による利得項の相殺。
 :::
 
-ここまでで$c_{\mathrm{B}}$による正規化が各ベクトルの長さを$h_{\mathrm{main}} - m R + \mathcal{E}$に抑える仕組みが見えた。続いて、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`および`New.Data.indexLe_normalizedPoincare`（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15 §12 定理12.1にまとめられた定理A）を本書では証明せず用い、定理Bと組み合わせてグラム行列式の解析的上界（定理 54.4）を証明する。
+ここまでで$c_{\mathrm{B}}$による正規化が、定理 54.2 (3)の仮定を満たす像の二乗ノルムを$\exp(h_{\mathrm{main}} - m R + \mathcal{E})$以下に抑える仕組みが見えた。続いて、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`および`New.Data.indexLe_normalizedPoincare`（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15 §12 定理12.1にまとめられた定理A）を本書では証明せず用い、定理Bと組み合わせてグラム行列式の解析的上界（定理 54.4）を証明する。
 
 <a id="thm-54-3"></a>
 > **定理 54.3（短い整形式による生成と同時整化指数の上界——定理A）**
