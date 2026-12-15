@@ -21,13 +21,13 @@
 ### 2次体の整基底・判別式と補助法$18480 \mid q_0$の分解条件 | <!--ref:number-fields#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-number-fields-and-inert-primes.md#thm-42-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#cor-43-1|第{n}章 系 {n}.1-->[第43章 系 43.1](./ch43-cm-fields-and-inert-primes.md#cor-43-1)<!--/ref-->
 $\mathbb{Q}(\sqrt{-d})$の整基底$\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1 + \sqrt{-d}}{2}\bigr]$、基本判別式$\Delta = -d$、および$q_0$を割る素数の分解。
 
-### 格子テータ級数とCM体上の総正定値エルミート空間 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->・<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->
+### 格子テータ級数とCM体上の総正定値エルミート空間 | <!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->・<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->
 上半平面上の格子テータ級数と、CM体上の総正定値エルミート空間・ユニタリ群の枠組み。
 :::
 
 ### テータ関数の平行移動座標と1変数模型
 
-<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](../outline.md#ch-lattice-poisson-theta)<!--/ref-->で扱った格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e^{\pi i \tau \lVert x\rVert^2}$では、上半平面の変数$\tau \in \mathbb{H}$が格子の長さの比や傾きを動かしていた。これに対し、本章で微分する変数は$\tau$ではなく、格子の**平行移動に関わる座標**（<!--ex:lattice-poisson-theta#exr-45-3|第{n}章 問題 {n}.3-->[第45章 問題 45.3](../outline.md#ch-lattice-poisson-theta)<!--/ex-->のシフト変数の複素化）である。まずは$1$変数の整関数で、この微分が何を取り出すかを確かめよう。
+<!--ref:lattice-poisson-theta#def-45-4|第{n}章 定義 {n}.4-->[第45章 定義 45.4](./ch45-lattice-poisson-and-theta-series.md#def-45-4)<!--/ref-->で扱った格子テータ級数$\theta_L(\tau) = \sum_{x \in L} e^{\pi i \tau \lVert x\rVert^2}$では、上半平面の変数$\tau \in \mathbb{H}$が格子の長さの比や傾きを動かしていた。これに対し、本章で微分する変数は$\tau$ではなく、格子の**平行移動に関わる座標**（<!--ex:lattice-poisson-theta#exr-45-3|第{n}章 問題 {n}.3-->[第45章 問題 45.3](../exercises/ex45.md#exr-45-3)<!--/ex-->のシフト変数の複素化）である。まずは$1$変数の整関数で、この微分が何を取り出すかを確かめよう。
 
 複素数$z \in \mathbb{C}$に対して、$1$次元の平行移動付きテータ型級数を
 
@@ -56,7 +56,7 @@ $$
 平行移動で現れた二次のモーメントは、もとの級数値とどう結びつくだろうか。<!--ex:cm-theta-behrend#exr-50-1|問題 {n}.1-->[問題 50.1](../exercises/ex50.md#exr-50-1)<!--/ex--> (1)で確かめるように、$\vartheta_0(0) = \sum_{n \in \mathbb{Z}} e^{-\pi n^2}$との比をとると$\vartheta_0''(0)/\vartheta_0(0) = \frac{1}{4\pi}$という関係が現れる。さらに高次元で周期による正規化を施しても、すべてのフーリエ係数が一斉に素数で割れるわけではないため、対象とするテータ級数と周期尺度、そして微分の方向を精密に選ぶ必要がある<!--mn:mn-50-1-->。
 
 ::: margin mn-50-1 | 二次のモーメントと正規化 | 平行移動で現れた二次のモーメント
-<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->で扱う格子テータ級数は上半平面の変数$\tau$の関数ですが、本章の$\Theta_f(z)$は平行移動の複素座標$z$を変数にとります。原点微分から数論的な可除性を引き出すには、格子の周期$\Omega_0$を含む尺度$J$で$z$を正規化し、さらに不活性素数で相手が消える方向を選ぶ必要があります。
+<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->で扱う格子テータ級数は上半平面の変数$\tau$の関数ですが、本章の$\Theta_f(z)$は平行移動の複素座標$z$を変数にとります。原点微分から数論的な可除性を引き出すには、格子の周期$\Omega_0$を含む尺度$J$で$z$を正規化し、さらに不活性素数で相手が消える方向を選ぶ必要があります。
 :::
 
 ---
@@ -93,7 +93,7 @@ $$
 > 3. **CM型 $\Phi$ の単元群との同一視**
 >    体埋め込みの集合$\Phi := \{\sigma\colon E \hookrightarrow \mathbb{C} : \sigma|_K = \iota_K\}$をとる。各$\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times$に対し$\sigma_\tau(\alpha) := \iota_K(\alpha)$（$\alpha \in K$）かつ$\sigma_\tau\bigl(e(1/q_1)\bigr) := e(\tau/q_1)$で定まる埋め込み$\sigma_\tau \in \Phi$を通じて、$\Phi$を既約剰余類群$(\mathbb{Z}/q_1\mathbb{Z})^\times$と同一視する（記号を簡潔にするため、添字には$\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times$をそのまま用いる；上半平面の変数$\tau \in \mathbb{H}$とは文脈で区別する）。
 > 4. **標準エルミート空間 $V$ と正規化なしの整テータ関数 $\Theta_f(z)$**
->    階数$n \in \mathbb{N}$に対し、$V$を$E$上の標準エルミート空間（<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->の意味の総正定値エルミート空間であって、すべての実素点で符号$(n, 0)$、かつ各素点のアデール点における局所グラム行列が単位行列$I_n$となるもの）とする。無限素点$\Phi$上の座標空間$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$の元$z = (z_{\tau, i})_{\tau \in \Phi,\, 1 \le i \le n}$にユークリッドノルム$\lVert z\rVert^2 := \sum_{\tau \in \Phi}\sum_{i=1}^n \lvert z_{\tau, i}\rvert^2$を定める。
+>    階数$n \in \mathbb{N}$に対し、$V$を$E$上の標準エルミート空間（<!--ref:hermitian-lattices#def-48-1|第{n}章 定義 {n}.1-->[第48章 定義 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#def-48-1)<!--/ref-->の意味の総正定値エルミート空間であって、すべての実素点で符号$(n, 0)$、かつ各素点のアデール点における局所グラム行列が単位行列$I_n$となるもの）とする。無限素点$\Phi$上の座標空間$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$の元$z = (z_{\tau, i})_{\tau \in \Phi,\, 1 \le i \le n}$にユークリッドノルム$\lVert z\rVert^2 := \sum_{\tau \in \Phi}\sum_{i=1}^n \lvert z_{\tau, i}\rvert^2$を定める。
 >
 >    [`[Ser26]`](../references/bibliography.md#bib-ser26)の`TightFrames.lean`におけるテータ汎関数$\theta$と無限成分上のハイゼンベルク平行移動作用$\varrho(z)$を用いて、標準空間$V$上のテストベクトル$f$に対し、$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$上の整関数$\Theta_f$を
 >
@@ -203,7 +203,7 @@ $$
 ### 2次体の素数分解法則とCM体の内在的複素共役 | <!--ref:cm-fields-inert-primes#thm-43-2|第{n}章 定理 {n}.2-->[第43章 定理 43.2](./ch43-cm-fields-and-inert-primes.md#thm-43-2)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-43-1|命題 {n}.1-->[命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->
 $2$次体における素数の分解・不活性・分岐、およびCM体$E$の複素共役対合$\tau_E$。
 
-### $p$進整数環$\mathbb{Z}_p$と総定値ユニタリ群上の格子テータ写像 | <!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-4|第{n}章 定理 {n}.4-->[第49章 定理 49.4](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->
+### $p$進整数環$\mathbb{Z}_p$と総定値ユニタリ群上の格子テータ写像 | <!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#lem-48-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-4|第{n}章 定理 {n}.4-->[第49章 定理 49.4](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-4)<!--/ref-->
 $\mathbb{Z}_p$上の付値と絶対値の基本性質、および総定値ユニタリ群上の格子テータ写像。
 
 ### 補助組$P = (q_0, d)$・円分CM体$E$と周期尺度$J$ | <!--ref:cm-theta-behrend#def-50-1|§{n}.1 定義 {n}.1-->[§50.1 定義 50.1](#def-50-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref-->
@@ -220,7 +220,7 @@ $$
 
 が成り立つ。たとえば$p = 19,\ k = 2$なら、$\lvert a\rvert_{19} \le 19^{-2} = \frac{1}{361}$を満たす非零整数$a$は$\lvert a\rvert \ge 361$を強いられる。ただし$a = 0$であれば$\nu_p(0) = +\infty$でも$\lvert 0\rvert = 0$となるため、この逆転は「$a \ne 0$」が保証されて初めて意味を持つ（非消滅・線形独立性の保証が<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->の課題であり、一般の代数的数へ広げるには<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->の積公式を用いる）。
 
-テータ微分の値を扱うには、$\mathbb{Z}_p$の付値を代数閉包の完備化$\mathbb{C}_p$（複素$p$進数体）へ延ばした舞台と、多変数の原点微分を表す多重添字が必要になる。<!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](../outline.md#ch-hermitian-lattices)<!--/ref-->の$\mathbb{Z}_p$上の付値を基礎に、$\mathbb{C}_p$と形式べき級数の記号を定めよう。
+テータ微分の値を扱うには、$\mathbb{Z}_p$の付値を代数閉包の完備化$\mathbb{C}_p$（複素$p$進数体）へ延ばした舞台と、多変数の原点微分を表す多重添字が必要になる。<!--ref:hermitian-lattices#lem-48-1|第{n}章 補題 {n}.1-->[第48章 補題 48.1](./ch48-hermitian-lattices-and-definite-unitary.md#lem-48-1)<!--/ref-->の$\mathbb{Z}_p$上の付値を基礎に、$\mathbb{C}_p$と形式べき級数の記号を定めよう。
 
 <a id="def-50-2"></a>
 > **定義 50.2（$\mathbb{C}_p$上の付値・固定埋め込み $\iota_p$ と多変数原点微分）**
