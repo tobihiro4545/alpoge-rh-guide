@@ -282,19 +282,42 @@
 
 ---
 
-## 9. 保型形式・テータ対応（暫定・執筆時確定）
+## 9. 保型形式・テータ対応
 
-| 記号 | 意味（暫定） | 備考 |
+| 記号 | 定義・意味 | 備考 |
 | :--- | :--- | :--- |
-| $\mathbb{H}$ | 上半平面 $\{\tau\in\mathbb{C} : \operatorname{Im}(\tau)>0\}$ | |
-| $\mathrm{SL}_2(\mathbb{Z})$ | 2次特殊線形群 | |
-| $M_k, S_k$ | 重さ$k$のモジュラー形式空間およびカスプ形式空間 | |
-| $\theta_L(\tau)$ | 格子$L$に付随するテータ級数 | |
-| $e(n\tau)$ | フーリエ展開（いわゆる$q$展開）の基底 $e^{2\pi i n\tau}$ | 指標の法や有限体位数$q$との衝突を避け、変数としての $q=e^{2\pi i\tau}$ は使わない |
-| $\mathbf{e}$ | 加法的指標（太字） | テータ対応の文脈で使用（詳細定義は該当章の執筆時） |
-| $\mathrm{U}(V), \mathrm{U}(n)$ | エルミート空間$V$上の総定値（コンパクト）ユニタリ群 | 本書では主に総定値ユニタリ群上の有限次元空間を用いる（不定値群 $\mathrm{U}(p,q)$ と区別） |
-| $X_k$ | 連鎖テータリフトの舞台となる有限個のエルミート格子類（またはその上の有限集合） | アルポゲの証明を扱う章で詳細定義 |
-| $\omega$ | ヴェイユ表現 | 保型表現の章内限定で使用（素因子個数 $\omega(n)$ と文脈分離） |
+| $B$ | 実（または$\mathbb{Q}$-）ベクトル空間$V$上の対称双線形形式$B(x, y)$ | 格子の長さ・体積・テータ級数では正定値を課す。グラム行列$G_B := \bigl(B(v_i, v_j)\bigr)$は基底変換$P$で$P^{\mathsf{T}} G_B P$と合同変換される（$B_n$（§5）・$B_{\mathrm{M}}$（§2）等と区別） |
+| $Q$ | 対称双線形形式$B$に付随する二次形式$Q(x) := \frac{1}{2}B(x, x)$ | 極化公式$B(x, y) = Q(x + y) - Q(x) - Q(y)$。$\mathbb{R}^n$の標準計量では$Q(x) = \frac{1}{2}\lVert x\rVert^2$。CM体$E$（$F = E^+$）上の$B = \operatorname{Tr}_{E/\mathbb{Q}} h$では$Q(x) = \operatorname{Tr}_{F/\mathbb{Q}} h(x, x)$、別の例として$\mathbb{C}/\mathbb{R}$の$B = 2\operatorname{Re} h$では$Q(x) = h(x, x)$ |
+| $L, \operatorname{vol}(L)$ | 満階数格子$L \subset V$と、正定値対称双線形形式$B$に関する体積（共体積）$\operatorname{vol}(L) := \operatorname{vol}_B(V/L)$ | $\mathbb{Z}$-基底$v_1, \dots, v_n$のグラム行列$G_B = \bigl(B(v_i, v_j)\bigr)$に対し$\operatorname{vol}(L) = \sqrt{\det G_B}$（$\mathbb{Z}$-基底間で不変）。$L$関数（§6, §8）等と区別する |
+| $L^\vee$ | 正定値実格子$(L, B)$の$\mathbb{Z}$-双対格子$\{y \in V : B(x, y) \in \mathbb{Z}\ (\forall x \in L)\}$ | $\operatorname{vol}(L^\vee) = \operatorname{vol}(L)^{-1}$。エルミート格子で2種の双対を区別するときだけ$L^{\vee,H}, L^{\vee,\mathrm{Tr}}$を用いる |
+| $\theta_L(\tau)$ | 正定値格子$(L, Q)$に付随するテータ級数$\sum_{x \in L} e(Q(x)\tau) = \sum_{x \in L} e^{\pi i B(x, x)\tau}$（$\tau \in \mathbb{H}$） | $\mathbb{Z}$上のユークリッド標準計量（$Q(n) = n^2/2$）では$\tau = it$でヤコビのテータ関数$\theta(t)$（§7）に一致する |
+| $\mathbb{H}$ | 上半平面$\{\tau \in \mathbb{C} : \operatorname{Im}(\tau) > 0\}$ | 座標は$\tau = x + iy$（$x \in \mathbb{R},\ y > 0$）、不変測度は$\frac{dx\,dy}{y^2}$ |
+| $\mathrm{SL}_2(\mathbb{Z}), \mathrm{PSL}_2(\mathbb{Z})$ | $2$次特殊線形群およびモジュラー群$\mathrm{PSL}_2(\mathbb{Z}) := \mathrm{SL}_2(\mathbb{Z})/\{\pm I\}$ | $\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$が一次分数変換$\gamma\tau = \frac{a\tau + b}{c\tau + d}$で$\mathbb{H}$に作用する |
+| $S, T$ | $\mathrm{SL}_2(\mathbb{Z})$の生成元$S := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\ T := \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ | $\mathbb{H}$上に$S\tau = -1/\tau,\ T\tau = \tau + 1$で作用する。偏角変動項$S(T)$（§5）や部分和$S_N$（§2）と区別する |
+| $\Gamma_\infty$ | 無限遠尖点の安定化部分群$\left\{\pm\begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix} : n \in \mathbb{Z}\right\} \subset \mathrm{SL}_2(\mathbb{Z})$ | 符号$-I$を含む規約。ガンマ関数$\Gamma(s)$（§5）や格子の安定化群$\Gamma_i$と添字で区別する |
+| $u = e(\tau)$ | 無限遠尖点における局所座標$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$で$0 < \lvert u\rvert < 1$） | 指標の法（素数・合成数）や有限体位数$q$（§1, §6, §8）との衝突を避け、$q$ではなく$u$を用いる。合同ゼータ関数の変数$u = q^{-s}$（§8）とは文脈で区別する |
+| $e(n\tau)$ | フーリエ展開（いわゆる$q$-展開）の基底$e^{2\pi i n\tau} = u^n$ | 指標の法や有限体位数$q$（§1, §6, §8）との衝突を避け、変数としての$q = e^{2\pi i\tau}$は使わない |
+| $M_k, S_k$ | 重さ$k$のモジュラー形式空間および尖点形式（カスプ形式）空間 | $M_k$は$\mathbb{H}$上で正則、任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$に対し$f(\gamma\tau) = (c\tau + d)^k f(\tau)$を満たし無限遠で正則な関数の空間。$S_k$はさらに定数項が$0$の形式。$S_N$（§2）等と区別する |
+| $G_k, E_k$ | 偶数$k \ge 4$に対するアイゼンシュタイン級数$G_k(\tau) := \sum_{(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}}(a\tau + b)^{-k}$と正規化版$E_k(\tau) := G_k(\tau)/(2\zeta(k))$ | 定数項$1$の正規化。$E_8(\tau)$は格子$E_8$と区別する |
+| $\Delta$ | 重さ$12$の判別式関数$\Delta(\tau) := \frac{E_4(\tau)^3 - E_6(\tau)^2}{1728} = u - 24u^2 + \cdots \in S_{12}$ | 基本判別式$\Delta$（§6, §8）やラプラシアン$\Delta u$（§2）等と区別する |
+| $v_\infty$ | 非零モジュラー形式の無限遠尖点における零点位数（$f(\tau) = \sum_{n \ge 0} a_n u^n$で$a_n \ne 0$となる最小の$n \in \mathbb{Z}_{\ge 0}$） | $f \in M_k \setminus \{0\}$に対し$f \in S_k \iff v_\infty(f) \ge 1$。有理関数体の無限遠付値$\nu_\infty(R)$（§8）と区別する |
+| $\langle f, g\rangle_k$ | $f, g \in S_k$に対する重さ$k$のピーターソン内積$\int_{\mathrm{PSL}_2(\mathbb{Z})\backslash\mathbb{H}} \overline{f(\tau)}g(\tau)y^k\,\frac{dx\,dy}{y^2}$（$\tau = x + iy$） | **第2変数線形**（随伴$T^*$も$\langle T^* f, g\rangle_k = \langle f, Tg\rangle_k$で定める）。超関数の作用$\langle T, \varphi\rangle$（§7）等と区別する |
+| $P_m$ | 偶数$k \ge 4$・$m \in \mathbb{N}$に対する第$m$ポアンカレ級数$P_m(\tau) := \sum_{\gamma \in \Gamma_\infty\backslash\mathrm{SL}_2(\mathbb{Z})}(c\tau + d)^{-k}e(m\gamma\tau) \in S_k$ | 任意の$f(\tau) = \sum_{n=1}^\infty a_n(f)e(n\tau) \in S_k$に対し$\langle P_m, f\rangle_k = \frac{\Gamma(k - 1)}{(4\pi m)^{k - 1}}a_m(f)$でフーリエ係数を取り出す。分子多項式$P(u)$（§8）や部分積$P_N(z)$（§2）と区別する |
+| $h, B = \operatorname{Tr}_{E/\mathbb{Q}} h$ | CM体$E$（複素共役$\tau_E$、最大総実部分体$F = E^+$）上のエルミート形式$h$と、付随するトレース$\mathbb{Q}$-双線形形式$B(x, y) := \operatorname{Tr}_{E/\mathbb{Q}} h(x, y)$（実化により実双線形） | $h$は**第2変数線形**（$h(\alpha x, \beta y) = \tau_E(\alpha)\beta\,h(x, y)$）で随伴$T^*$も$h(T^* x, y) = h(x, Ty)$とする。別の例として$\mathbb{C}/\mathbb{R}$では$B = 2\operatorname{Re} h$。試験関数$h$（§7）と区別する |
+| $L^{\vee,H}, L^{\vee,\mathrm{Tr}}$ | エルミート格子$L \subset V$（$\mathcal{O}_E$-格子）のエルミート双対$L^{\vee,H} := \{y \in V : h(L, y) \subseteq \mathcal{O}_E\}$と、$B = \operatorname{Tr}_{E/\mathbb{Q}} h$に関するトレース双対$L^{\vee,\mathrm{Tr}} := \{y \in V : \operatorname{Tr}_{E/\mathbb{Q}} h(L, y) \subseteq \mathbb{Z}\}$ | $L^{\vee,\mathrm{Tr}}$は$B$に関する$\mathbb{Z}$-双対$L^\vee$に一致する。例えば$L = \mathbb{Z}[i]$・$h(x, y) = \overline{x}y$では順に$L^{\vee,H} = \mathbb{Z}[i]$、$L^{\vee,\mathrm{Tr}} = \frac{1}{2}\mathbb{Z}[i]$となる |
+| $\mathbb{Z}_p, \mathbb{Q}_p, \mathbb{Z}_{(p)}$ | 素数$p$に対する$p$進整数環$\mathbb{Z}_p$、その分数体$\mathbb{Q}_p$、および$p$と互いに素な分母の有理数全体$\mathbb{Z}_{(p)} := \mathbb{Q} \cap \mathbb{Z}_p$ | エルミート格子の局所化と素数冪の合同条件で使用 |
+| $\mathcal{D}_{E/\mathbb{Q}}^{-1}$ | CM体$E/\mathbb{Q}$の逆差イデアル$\{x \in E : \operatorname{Tr}_{E/\mathbb{Q}}(x\mathcal{O}_E) \subseteq \mathbb{Z}\}$ | トレース積による$\mathcal{O}_E$の双対分数イデアル。エルミート双対$L^{\vee,H}$とトレース双対$L^{\vee,\mathrm{Tr}}$のずれを記述する |
+| $\operatorname{Gen}(L_0), \operatorname{Aut}(L)$ | 基準エルミート格子$L_0 \subset V$の属$\operatorname{Gen}(L_0)$（全素数で局所同型な格子全体）および格子$L$の自己同型群$\operatorname{Aut}(L)$ | 属は格子全体の集合であり、類はさらに大域等長で割って得る。総正定値エルミート格子では$\operatorname{Aut}(L)$は有限群 |
+| $X(L_0; N), \operatorname{Aut}(L, \eta)$ | 合同レベル$N$付きエルミート格子$(L, \eta)$（同型$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$付き）の大域等長類$X(L_0; N)$および安定化群$\operatorname{Aut}(L, \eta)$ | エルミート格子の合同条件で用いる。$\eta$の向きは$L/NL \to L_0/NL_0$。すべてが局所同型から得られるとは仮定しないため、下の二重剰余類$X$とは区別する |
+| $G = \mathrm{U}(V), \mathrm{U}(n)$ | エルミート空間$(V, h)$の$F$上のユニタリ群（$\mathbb{C}^n$の標準空間では$\mathrm{U}(n)$） | CM体$E$の最大総実部分体$F = E^+$上の群。一般には不定値$\mathrm{U}(p, q)$も含むが、本書では主に$F$の全無限素点でコンパクトとなる総正定値の場合を扱う |
+| $K \subseteq K_0$ | 有限アデール群$G(\mathbb{A}_{F,f})$の基準開コンパクト部分群$K_0$内の開部分群（レベル） | $\operatorname{vol}(K_0) = 1$と正規化し、$\operatorname{vol}(K) = [K_0 : K]^{-1}$とする（一般の開コンパクト部分群$K$では$\operatorname{vol}(K) = [K : K \cap K_0]/[K_0 : K \cap K_0]$）。代数体$K$（§8）と区別する |
+| $X_K$（略記$X$） | 固定レベル$K$に対する二重剰余類集合$G(F)\backslash G(\mathbb{A}_{F,f})/K$（レベル構造込みの類） | 総正定値性により有限集合となる。多項式変数$X$（§8）と区別する |
+| $W$ | コンパクトな無限成分の有限次元ユニタリ表現空間（代数的保型形式の重み・係数空間） | 不変エルミート内積$\langle \cdot, \cdot\rangle_W$は**第2変数線形**。$W_\rho(x)$（§5）と区別する |
+| $M(K, W), M^\infty(W)$ | レベル$K$での代数的保型形式の空間$M(K, W) := \{f\colon G(\mathbb{A}_{F,f}) \to W : f(\gamma g k) = \rho(\gamma)f(g)\ (\gamma \in G(F),\ g \in G(\mathbb{A}_{F,f}),\ k \in K)\}$と、滑らかな形式の空間$M^\infty(W) = \bigcup_K M(K, W)$ | $\rho$は$W$上の表現（$G(F)$の作用）、和集合は開コンパクト部分群$K \subset G(\mathbb{A}_{F,f})$全体を動く。モジュラー形式空間$M_k$やメルテンス関数$M(x)$（§4）と区別する |
+| $x_i, g_i, \Gamma_i, W^{\Gamma_i}$ | 類$x_i = G(F)g_i K \in X_K$の代表$g_i \in G(\mathbb{A}_{F,f})$に対する代表点$g_i K$のレベルを保つ有限安定化群$\Gamma_i := G(F) \cap g_i K g_i^{-1}$と不変部分空間$W^{\Gamma_i} := \{w \in W : \gamma w = w\ (\forall \gamma \in \Gamma_i)\}$ | 固定レベル$K$・重み$W$の代数的保型形式の空間$M(K, W)$は$\bigoplus_{x_i \in X_K} W^{\Gamma_i}$と同型。$\Gamma(s)$（§5）・$\Gamma_\infty$等と区別する |
+| $\langle f, g\rangle_K$ | 固定レベル$K$の質量内積$\operatorname{vol}(K)\sum_{x_i \in X_K} \frac{1}{\#\Gamma_i}\langle f(g_i), g(g_i)\rangle_W$ | **第2変数線形**（自明重み$W = \mathbb{C}$では$\operatorname{vol}(K)\sum_{x_i \in X_K} \frac{1}{\#\Gamma_i}\overline{f(g_i)}g(g_i)$、随伴$T^*$も$\langle T^* f, g\rangle_K = \langle f, Tg\rangle_K$）。$\langle f, g\rangle_k$等と区別する |
+| $\mathbf{e}$ | 加法的指標（太字） | テータ対応の文脈で使用。標準指数関数$e(x) = e^{2\pi i x}$（§2）と区別する |
+| $\omega$ | ヴェイユ表現 | 素因子個数$\omega(n)$（§4）と文脈で区別する |
 
 ---
 
@@ -334,7 +357,10 @@
 | 原始指標 | primitive character | |
 | 関数体 | function field | |
 | ステパノフ法 | Stepanov's method | |
-| 保型形式 | automorphic form / modular form | |
+| 保型形式 | automorphic form | 一般の群上の形式（モジュラー形式と区別） |
+| モジュラー形式 | modular form | 上半平面$\mathbb{H}$上の古典的形式 |
+| 尖点形式 | cusp form | カスプ形式ともいう |
+| 代数的保型形式 | algebraic automorphic form; algebraic modular form | algebraic modular formはGrossの用語。総正定値群などの有限集合上の保型形式 |
 | テータ級数 | theta series | |
 | テータリフト | theta lift | 連鎖テータリフト：chained theta lifts |
 | ユニタリ群 | unitary group | |
