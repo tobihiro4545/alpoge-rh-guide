@@ -73,7 +73,17 @@ $$
 >
 >    をおく（$\rho^2 + \rho + 1 = 0$かつ$\rho^3 = 1$）。
 
-列ベクトル$\begin{pmatrix} \tau \\ 1 \end{pmatrix}$に対する行列積は$\gamma\begin{pmatrix} \tau \\ 1 \end{pmatrix} = j(\gamma, \tau)\begin{pmatrix} \gamma\tau \\ 1 \end{pmatrix}$を満たす。これを用いれば、任意の$\gamma_1, \gamma_2 \in \mathrm{SL}_2(\mathbb{Z})$に対し$(\gamma_1\gamma_2)\begin{pmatrix} \tau \\ 1 \end{pmatrix} = \gamma_1\bigl(j(\gamma_2, \tau)\begin{pmatrix} \gamma_2\tau \\ 1 \end{pmatrix}\bigr) = j(\gamma_1, \gamma_2\tau)j(\gamma_2, \tau)\begin{pmatrix} \gamma_1(\gamma_2\tau) \\ 1 \end{pmatrix}$の両成分を比べることで、結合律と**コサイクル関係式**（cocycle relation）
+列ベクトル$v(\tau) := (\tau, 1)^t$に対する行列積は$\gamma v(\tau) = j(\gamma, \tau)v(\gamma\tau)$を満たす。これを用いれば、任意の$\gamma_1, \gamma_2 \in \mathrm{SL}_2(\mathbb{Z})$に対し
+
+$$
+\begin{aligned}
+(\gamma_1\gamma_2)v(\tau)
+&= \gamma_1\bigl(j(\gamma_2, \tau)v(\gamma_2\tau)\bigr) \\
+&= j(\gamma_1, \gamma_2\tau)\,j(\gamma_2, \tau)\,v\bigl(\gamma_1(\gamma_2\tau)\bigr)
+\end{aligned}
+$$
+
+の両成分を$(\gamma_1\gamma_2)v(\tau) = j(\gamma_1\gamma_2, \tau)v\bigl((\gamma_1\gamma_2)\tau\bigr)$と比べることで、結合律と**コサイクル関係式**（cocycle relation）
 
 $$
 \begin{aligned}
@@ -223,12 +233,12 @@ $T$と$S$自体は正則写像であり、複素平面における角度の回�
 $\mathrm{SL}_2(\mathbb{Z}) = \langle S, T\rangle$およびコサイクル関係式$j(\gamma_1\gamma_2, \tau) = j(\gamma_1, \gamma_2\tau)j(\gamma_2, \tau)$。
 :::
 
-<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->で見た一般の自己双対格子の反転公式$\theta_L(-1/\tau) = (\tau/i)^{r/2}\theta_L(\tau)$では、奇数階数で半整数べきの枝を選ぶ必要がある。また奇格子では$B(x, x) \in \mathbb{Z}$より周期$2$はあるものの、虚軸上の$\tau = iy$と$iy + 1$の値を比べると奇数長二乗の項の符号が反転するため周期$1$にならない。これに対し偶自己双対格子では、後の定理 46.2 で証明する通り階数$r$が必ず$8$の倍数になり、$(-i\tau)^{r/2} = \tau^{r/2}$の整数重さと周期$1$をもって$\mathrm{SL}_2(\mathbb{Z})$全体の変換則に収まる。
+<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->で見た一般の自己双対格子の反転公式$\theta_L(-1/\tau) = (\tau/i)^{r/2}\theta_L(\tau)$では、奇数階数で半整数べきの枝を選ぶ必要がある。また奇格子では$B(x, x) \in \mathbb{Z}$より周期$2$はあるものの、虚軸上の点$\tau = iy$で$\theta_L(\tau)$と$\theta_L(\tau + 1)$を比べると奇数長二乗の項だけ符号が反転し、正の数の和の分だけ値が下がるため周期$1$にならない。これに対し偶自己双対格子では、後の定理 46.2 で証明する通り階数$r$が必ず$8$の倍数になり、$(-i\tau)^{r/2} = \tau^{r/2}$の整数重さと周期$1$をもって$\mathrm{SL}_2(\mathbb{Z})$全体の変換則に収まる。
 
 この整数重さ$k \in \mathbb{Z}$と$\mathrm{SL}_2(\mathbb{Z})$全体の変換則の枠組みを整えれば、<!--ref:modular-forms-theta#sec-46-4|§{n}.4-->[§46.4](#sec-46-4)<!--/ref-->の零点計数と有限次元性がそのまま適用できる。なお本書では$f(\gamma\tau) = (c\tau + d)^k f(\tau)$における変換則の指数そのものを重さと呼ぶ<!--mn:mn-46-3-->。
 
 ::: margin mn-46-3 | 文献との規約の違い | 変換則の指数そのものを重さと呼ぶ
-[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §4, Proposition 4.7（p. 50）では重さ$2k$のアイゼンシュタイン級数を$G_k$（重さ自体は指数$2k$であり、本書で次章以降$G_{2k}$と書くもの）と表記しており、添字が本書と半分だけ異なります。
+[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §4, Proposition 4.7（p. 50）では重さ$2k$のアイゼンシュタイン級数を$G_k$（重さ自体は指数$2k$であり、本書で次章以降$G_{2k}$と書くもの）と表記しており、添字は本書の半分です。
 :::
 
 まず$\mathrm{SL}_2(\mathbb{Z})$全体の変換則が$T, S$の$2$式だけで判定できることと、周期$1$関数を局所座標$u = e(\tau)$へ移す際の正則性条件を示す。
@@ -292,7 +302,7 @@ $$
 次に<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数がこの空間に属することを確認する。次の定理は**ドン・ザギエ**（Don Zagier）の概説[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 に対応する結果である。ここでは<!--ref:lattice-poisson-theta#prop-45-3|第{n}章 命題 {n}.3-->[第45章 命題 45.3](./ch45-lattice-poisson-and-theta-series.md#prop-45-3)<!--/ref-->の反転公式から、標数$2$の交代形式の線形代数と$W(\tau) := (ST)\tau = -\frac{1}{\tau + 1}$の$3$回反復を用いて証明する。固定点$\rho = W(\rho)$を直接代入すると$\theta_L(\rho)$で割る議論になりがちだが、固定点では関数値が零になりうるため正当化できない<!--mn:mn-46-4-->。
 
 ::: margin mn-46-4 | 固定点での零割りの回避 | 固定点では関数値が零になりうるため正当化できない
-実際、後の定理 46.4(3)で証明する通り$\theta_{E_8}(\rho) = 0$となります。固定点で割らずに一般の$\tau \in \mathbb{H}$で$3$回反復し、すべての項が正になる点$\tau = i$を代入して$\theta_L(i) > 0$で割ることが不可欠です。
+実際、後の定理 46.4(3)で証明する通り$\theta_{E_8}(\rho) = 0$となります。固定点で割らずに一般の$\tau \in \mathbb{H}$で$3$回反復し、すべての項が正になる点$\tau = i$を代入して$\theta_L(i) > 0$で割ります。こうすれば零で割る心配がありません。
 :::
 
 <a id="thm-46-2"></a>
@@ -460,7 +470,7 @@ $$
 >    \bigl\lvert e^{i\phi} - e^{i\phi_0}\bigr\rvert \le \varepsilon \quad \Longleftrightarrow \quad \lvert\phi - \phi_0\rvert \le \delta(\varepsilon)
 >    $$
 >
->    が成り立つ（開円板の不等号$<$でも同値）。さらに切断高さ$Y > 1$に対し、$\partial\mathcal{F}_Y$上の有限集合$B_0$が左右開縦辺の対（$-\frac{1}{2} + iy_m,\ \frac{1}{2} + iy_m$）、左右開半弧の対（$e^{i\phi_j},\ e^{i(\pi - \phi_j)}$）、および$\{i, \rho, \rho + 1\}$からなるとし、$\varepsilon_0 \in (0, \frac{1}{2})$を十分小さく選んで、各$\overline{D(z, \varepsilon_0)}$（$z \in B_0$）が他のどの中心も含まず、水平線$\operatorname{Im}(\tau) = Y$および$z$を通らない$\partial\mathcal{F}$の辺にも届かないようにする。このとき任意の$\varepsilon \in (0, \varepsilon_0]$について、$\partial\mathcal{F}_Y$から開円板$\bigcup_{z \in B_0} D(z, \varepsilon)$を除き切り口の端点を残した境界片は$T(L_{-,\varepsilon}) = -L_{+,\varepsilon}$および$S(C_{-,\varepsilon}) = -C_{+,\varepsilon}$を満たす。
+>    が成り立つ（開円板の不等号$<$でも同値）。さらに切断高さ$Y > 1$に対し、$\partial\mathcal{F}_Y$上の有限集合$B_0$が左右開縦辺の対（$-\frac{1}{2} + iy_m,\ \frac{1}{2} + iy_m$）、左右開半弧の対（$e^{i\phi_j},\ e^{i(\pi - \phi_j)}$）、および$\{i, \rho, \rho + 1\}$からなるとする。$B_0$の有限性により、$\varepsilon_0 \in (0, \frac{1}{2})$を$B_0$の相異なる中心間の距離の半分より小さく、かつ各$z \in B_0$について上辺（$\operatorname{Im}(\tau) = Y$）および$z$を通らない$\partial\mathcal{F}$の辺（$L_-, L_+, C_-, C_+$のうち$z$を含まないもの）にも届かないように選ぶと、閉円板$\overline{D(z, \varepsilon_0)}$（$z \in B_0$）は互いに素となる。このとき任意の$\varepsilon \in (0, \varepsilon_0]$について、$\partial\mathcal{F}_Y$から開円板$\bigcup_{z \in B_0} D(z, \varepsilon)$を除き切り口の端点を残した境界片は$T(L_{-,\varepsilon}) = -L_{+,\varepsilon}$および$S(C_{-,\varepsilon}) = -C_{+,\varepsilon}$を満たす。
 
 **証明.** **(1)** $\gamma_\varepsilon^-$は$\overline{D(z_0, r_0)}$内にあり、$M := \max_{z \in \overline{D(z_0, r_0)}}\lvert\psi(z)\rvert < \infty$とおく。$\int_{\gamma_\varepsilon^-}\frac{dz}{z - z_0} = -i(\beta_\varepsilon - \alpha_\varepsilon)$かつ弧長$L(\gamma_\varepsilon^-) \le 2\pi\varepsilon$ゆえ、<!--ref:cauchy-integral#lem-6-1|第{n}章 補題 {n}.1-->[第6章 補題 6.1](./ch06-cauchy-integral-and-analyticity.md#lem-6-1)<!--/ref-->(4)より
 
@@ -513,7 +523,7 @@ $T$による左右縦辺の対と$S$による左右単位円半弧の逆向き�
 
 **証明.** **ステップ1（切断高さ$Y$とくりぬき周回路$\Gamma_{Y, \varepsilon}$）.** <!--ref:modular-forms-theta#lem-46-2|補題 {n}.2-->[補題 46.2](#lem-46-2)<!--/ref-->(2)の$Y := Y_0 > 1$を固定すると、$\operatorname{Im}(\tau) \ge Y$上で$f(\tau) \ne 0$（よって$0 < \lvert u\rvert \le e^{-2\pi Y}$で$\widetilde{f}(u) \ne 0$）である。有界凸開長方形$\Omega := \{\tau = x + iy : -1 < x < 1,\ \frac{1}{2} < y < Y + 1\}$は$\overline{\Omega} \subset \mathbb{H}$なる単連結領域であり、<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->(1)より零点集合$Z_f \cap \Omega$は有限である。
 
-補題 46.2(1)より$\partial\mathcal{F}$上の零点は対をなす。端点を含めない開縦辺上の零点$-\frac{1}{2} + iy_m,\ \frac{1}{2} + iy_m$（$\frac{\sqrt{3}}{2} < y_m < Y,\ 1 \le m \le r$）と開半弧上の零点$e^{i\phi_j},\ e^{i(\pi - \phi_j)}$（$\frac{\pi}{2} < \phi_j < \frac{2\pi}{3},\ 1 \le j \le s$）のすべてに、零点かどうかによらず$\{i, \rho, \rho + 1\}$を加えた有限集合を$B_0 \subset \partial\mathcal{F}_Y$とおく。
+補題 46.2(1)より$i$を除く$\partial\mathcal{F}$上の零点は対をなす。端点を含めない開縦辺上の零点$-\frac{1}{2} + iy_m,\ \frac{1}{2} + iy_m$（$\frac{\sqrt{3}}{2} < y_m < Y,\ 1 \le m \le r$）と開半弧上の零点$e^{i\phi_j},\ e^{i(\pi - \phi_j)}$（$\frac{\pi}{2} < \phi_j < \frac{2\pi}{3},\ 1 \le j \le s$）のすべてに、零点かどうかによらず$\{i, \rho, \rho + 1\}$を加えた有限集合を$B_0 \subset \partial\mathcal{F}_Y$とおく。
 
 補題 46.3(2)の$\varepsilon_0 \in (0, \frac{1}{2})$をとり、さらに有限性から次を満たす半径$r_0 \in (0, \min(\varepsilon_0, \frac{1}{4}))$を小さく選ぶ：すべての$z \in B_0$で$\overline{D(z, r_0)} \subset \Omega$は$(Z_f \cap \Omega) \setminus B_0$と交わらず、さらに有限集合$Z_f \cap \mathcal{F}^\circ$のすべての内点零点$a = x_a + iy_a$について$\frac{1}{2} - \lvert x_a\rvert > r_0$かつ$\lvert a\rvert - 1 > r_0$が成り立つようにする。
 
@@ -542,7 +552,7 @@ $$
 **ステップ3（有限の$\varepsilon > 0$における縦辺対と底弧対の合算）.** 零点への接近に伴う積分値の発散を避けるため、半径$\varepsilon > 0$を固定したまま対応する辺を先に合算する<!--mn:mn-46-6-->。
 
 ::: margin mn-46-6 | 合算と極限の順序 | 半径$\varepsilon > 0$を固定したまま対応する辺を先に合算する
-境界上の零点に向かって$\lvert f'/f\rvert$を一方から積分すると対数発散するため、各辺を別々の絶対収束広義積分としては扱えません（同じ辺の内点零点では両側で相殺しえますが、端点$\rho$の零点では片側のみです）。同じ半径$\varepsilon > 0$のまま$L_{-,\varepsilon} + L_{+,\varepsilon}$と$C_{-,\varepsilon} + C_{+,\varepsilon}$を先に足し合わせることで、発散部分が厳密に相殺します。
+境界上の零点に向かって$\lvert f'/f\rvert$を一方から積分すると対数発散するため、各辺を別々の絶対収束広義積分としては扱えません（$f'/f$そのものの積分なら、同じ辺の内点零点を対称に除いた両側で相殺しえますが、端点$\rho$の零点では片側のみです）。同じ半径$\varepsilon > 0$のまま$L_{-,\varepsilon} + L_{+,\varepsilon}$と$C_{-,\varepsilon} + C_{+,\varepsilon}$を先に足し合わせることで、発散部分が厳密に相殺します。
 :::
 
 垂直辺では補題 46.3(2)の$T(L_{-,\varepsilon}) = -L_{+,\varepsilon}$と$f(\tau + 1) = f(\tau)$より$\frac{f'(\tau + 1)}{f(\tau + 1)} = \frac{f'(\tau)}{f(\tau)}$となるため、
@@ -564,10 +574,10 @@ $$
 
 となる。
 
-**ステップ4（時計回り小円弧の寄与と極限）.** 各$z \in B_0$において$g(\tau) := \frac{f'(\tau)}{f(\tau)}$は<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->(2)より$\operatorname{Res}_{\tau = z} g(\tau) = \operatorname{ord}_z(f)$をもつ。<!--ref:modular-forms-theta#sec-46-3|§{n}.3-->[§46.3](#sec-46-3)<!--/ref-->で求めた各角度幅と補題 46.3(1)を適用して$\varepsilon \to 0+$をとると、各小円弧の寄与は
-- $z = i$（$\Delta\theta = \pi$）：$-\frac{1}{2}\operatorname{ord}_i(f)$、
-- $z = \rho,\ \rho + 1$（各$\Delta\theta = \frac{\pi}{3}$、$\operatorname{ord}_{\rho + 1}(f) = \operatorname{ord}_\rho(f)$）：$-\frac{1}{3}\operatorname{ord}_\rho(f)$、
-- 縦辺の対点と開円弧の対点（各$\Delta\theta = \pi$）：同じ軌道の$2$点で各$-\frac{1}{2} - \frac{1}{2} = -1$倍（$-\operatorname{ord}_z(f)$）
+**ステップ4（時計回り小円弧の寄与と極限）.** 各$z \in B_0$において$g(\tau) := \frac{f'(\tau)}{f(\tau)}$は<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->(2)より$\operatorname{Res}_{\tau = z} g(\tau) = \operatorname{ord}_z(f)$をもつ。<!--ref:modular-forms-theta#sec-46-3|§{n}.3-->[§46.3](#sec-46-3)<!--/ref-->で求めた各角度幅と補題 46.3(1)（重み$-\frac{\Delta\theta}{2\pi}$）を適用して$\varepsilon \to 0+$をとると、同じ軌道の点について合計した小円弧の寄与は
+- $z = i$（$\Delta\theta = \pi$、重み$-\frac{1}{2}$）：$-\frac{1}{2}\operatorname{ord}_i(f)$、
+- 両端$z = \rho,\ \rho + 1$（各$\Delta\theta = \frac{\pi}{3}$で重み$-\frac{1}{6}$、$\operatorname{ord}_{\rho + 1}(f) = \operatorname{ord}_\rho(f)$より両端の合計の重み$-\frac{1}{3}$）：$-\frac{1}{3}\operatorname{ord}_\rho(f)$、
+- 開縦辺・開半弧の通常の対（各$\Delta\theta = \pi$で重み$-\frac{1}{2}$、対の合計の重み$-1$）：$-\operatorname{ord}_z(f)$
 
 となる。ステップ1〜4を合わせて左辺へ移項すれば、命題 46.1(2)の軌道代表の分類より式 (46.1) が従う。$\blacksquare$
 
@@ -659,5 +669,5 @@ $$
 
 を得る。
 
-ここで確かめたのは各$w \in L^\vee$に対する平面波$\phi_w$が固有値$4\pi^2 \lVert w\rVert^2$の固有関数になることである。これらが$L^2(\mathbb{R}^r / L)$の完全直交系をなし固有値と重複度が$\#\{w \in L^\vee : \lVert w\rVert^2 = \lambda/(4\pi^2)\}$で尽くされることは**エリック・ニルソン**（Erik Nilsson）・**ジュリー・ロウレット**（Julie Rowlett）・**フェリックス・リュデル**（Felix Rydell）[`[NRR23]`](../references/bibliography.md#bib-nrr23) Theorem 2.8 に、平坦トーラスのリーマン多様体としての等長性と格子の等長性が同値であることは同[`[NRR23]`](../references/bibliography.md#bib-nrr23) Theorem 2.5 に委ねる。これに<!--ex:modular-forms-theta#exr-46-4|問題 {n}.4-->[問題 46.4](../exercises/ex46.md#exr-46-4)<!--/ex-->で証明する$L_1, L_2$の殻個数一致と非等長性を合わせることで、ミルナーの例が成立する。
+ここで確かめたのは各$w \in L^\vee$に対する平面波$\phi_w$が固有値$4\pi^2 \lVert w\rVert^2$の固有関数になることである。これらが$L^2(\mathbb{R}^r / L)$の完全直交系をなし、全スペクトルが尽くされて各固有値$\lambda$の重複度が$\#\{w \in L^\vee : \lVert w\rVert^2 = \lambda/(4\pi^2)\}$となることは**エリック・ニルソン**（Erik Nilsson）・**ジュリー・ロウレット**（Julie Rowlett）・**フェリックス・リュデル**（Felix Rydell）[`[NRR23]`](../references/bibliography.md#bib-nrr23) Theorem 2.8 に、平坦トーラスのリーマン多様体としての等長性と格子の等長性が同値であることは同[`[NRR23]`](../references/bibliography.md#bib-nrr23) Theorem 2.5 に委ねる。<!--ex:modular-forms-theta#exr-46-4|問題 {n}.4-->[問題 46.4](../exercises/ex46.md#exr-46-4)<!--/ex-->で証明する通り$L_1, L_2$は非等長かつ殻の個数がすべて一致し、どちらも自己双対（$L_1^\vee = L_1,\ L_2^\vee = L_2$）ゆえ双対格子の殻の個数も一致するため、ミルナーの例が成立する。
 :::
