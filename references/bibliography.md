@@ -349,9 +349,10 @@
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
    - MIT の独立検算ログ: 原版 https://math.mit.edu/~drew/grh/ （Lean v4.33.1、175,187ファイル、総17,374,215行）、短縮版 https://math.mit.edu/~drew/shortgrh/ （readable は `src` 配下803ファイル、総477,124行うち空白・コメント除外299,902行、compact は794ファイル、総112,827行うち空白・コメント除外76,149行）。いずれも同ログの報告による。
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
+   - 短縮版検算ログ「An arithmetic consequence: Schoenfeld's bound」の原典は Lowell Schoenfeld, “Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II”, *Math. Comp.* **30** (1976), 337–360, [Theorem 10, (6.2)](https://doi.org/10.1090/S0025-5718-1976-0457374-X) であり、RHから明示評価を導くのが原典、同値性と圧縮版への接続は検算報告による。
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
-   - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査の必要条件として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。
+   - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査に先立つ公式案内の3条件（§4(a)–(c)）として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。さらに授賞基準 §4(d) では、これら事前の3点とは別に、公式問題文の問いに満足に答えていると CMI が判断することも求めている。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
