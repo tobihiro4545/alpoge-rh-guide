@@ -329,7 +329,7 @@ $\psi\chi_{-d}$の非主指標性、主指標の対数微分分離、および$H
 <!--ref:dirichlet-grh#def-41-2|定義 {n}.2-->[定義 41.2](#def-41-2)<!--/ref-->の$H(s)$において、正則側から定数を差し引く理由を確かめておこう<!--mn:mn-41-4-->。主指標$\psi = \chi_{0, q}$の対数微分$L'/L$自体の$s = 1$における主要部は$-\frac{1}{s - 1}$であり、$\varphi(q)$個で平均した負の対数微分では$+\frac{1}{\varphi(q)(s - 1)}$となる。これに$+\frac{1}{\varphi(q)}$を合わせて$\frac{s}{\varphi(q)(s - 1)}$へまとめる代わりに、正則側の$H(s)$から$\frac{1}{\varphi(q)}$（括弧内では$1$）を引いている。この関係と$I_q(s)$の留数公式を次の命題で証明しよう。
 
 ::: margin mn-41-4 | 定数の振り分けと対数主項の相殺 | 正則側から定数を差し引く理由
-極の側を$\frac{s}{\varphi(q)(s - 1)}$にまとめておくと、メリン核の因子$\frac{1}{s(s - 1)}$を掛けたとき分子・分母の$s$が約分されて$\frac{1}{\varphi(q)(s - 1)^2}$が生じ、残差$R_q(x)$の対数項に関する積分$\int_1^\infty \frac{\log x}{\varphi(q)}x^{-s}\,dx$と過不足なく打ち消し合います。
+極の側を$\frac{s}{\varphi(q)(s - 1)}$にまとめておくと、メリン核の因子$\frac{1}{s(s - 1)}$を掛けたとき分子・分母の$s$が約分されて$\frac{1}{\varphi(q)(s - 1)^2}$が生じます。一方、$\operatorname{Re}(s)>1$で残差の対数項を積分すると$-\int_1^\infty \frac{\log x}{\varphi(q)}x^{-s}\,dx=-\frac{1}{\varphi(q)(s-1)^2}$です。二つはちょうど打ち消し合います。
 :::
 
 <a id="prop-41-2"></a>
@@ -658,7 +658,7 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 第V部で整えた二重フィルタ$\lambda(n) = \Lambda(n)(1 - \chi_{-d}(n))\mathbf{1}_{n \equiv 1 \pmod{q_0}}$と$q_0 = 18480 q'$の選択は、続く第VI部・第VII部の算術的・保型的な舞台に直結します。
 
 1. **虚$2$次体$\mathbb{Q}(\sqrt{-d})$の分解法則と不活性素数（<!--ch:number-fields..dedekind-hecke-->[第42章](../outline.md#ch-number-fields)〜[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->）**
-   $d \equiv 7 \pmod 8$の素数は虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の基本判別式$\Delta = -d$を定め、因子$1 - \chi_{-d}(p)$の値は$\chi_{-d}(p) = +1$の分解素数で$0$、$\chi_{-d}(p) = -1$の**不活性素数**で$2$、例外素数$p = d$（$\chi_{-d}(d) = 0$）の**分岐素数**で$1$となります（$\lambda(n)$全体にはこれに$\Lambda(n)\mathbf{1}_{n \equiv 1 \pmod{q_0}}$が掛かります）。なお<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->の$d \equiv d_0 = \frac{q_0}{2} - 1 \pmod{q_0}$では$4 \mid q_0$より$d \not\equiv 1 \pmod{q_0}$だが$d^2 \equiv 1 \pmod{q_0}$となるため、$\lambda(d) = 0$である一方、$\lambda(d^2) = \log d$となります。$1 - \chi_{-d}(p) = 2$となる不活性素数（$p \equiv 1 \pmod{q_0}$で$\lambda(p) = 2\log p$）が<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で高い可除性を生み出す主役です。
+   $d \equiv 7 \pmod 8$の素数は虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の基本判別式$\Delta = -d$を定め、因子$1 - \chi_{-d}(p)$の値は$\chi_{-d}(p) = +1$の分解素数で$0$、$\chi_{-d}(p) = -1$の**不活性素数**で$2$、例外素数$p = d$（$\chi_{-d}(d) = 0$）の**分岐素数**で$1$となります（$\lambda(p)$ではさらに$(\log p)\mathbf{1}_{p \equiv 1 \pmod{q_0}}$を掛けます）。なお<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->の$q_0 = 18480 q'$と$d \equiv d_0 = \frac{q_0}{2} - 1 \pmod{q_0}$では、$q_0 > 4$より$d \not\equiv 1 \pmod{q_0}$です。一方、$4 \mid q_0$なので$d^2 \equiv \bigl(\frac{q_0}{2} - 1\bigr)^2 \equiv 1 \pmod{q_0}$となります。したがって$\lambda(d) = 0$である一方、$\lambda(d^2) = \log d$となります。$1 - \chi_{-d}(p) = 2$となる不活性素数（$p \equiv 1 \pmod{q_0}$で$\lambda(p) = 2\log p$）が<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で高い可除性を生み出す主役です。
 2. **補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$と主要不等式$(\star)$（<!--ch:behrend-iwasawa-tower..main-inequality-->[第48章](../outline.md#ch-behrend-iwasawa-tower)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
    $18480 \mid q_0$と$d_0 = q_0/2 - 1 \equiv 7 \pmod 8$は、連鎖テータリフトにおいて符号条件や局所レベル条件が干渉しないよう整えます。本章の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】および後続章で【引用】する結果も含めたうえで、<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式$(\star)$から各$d$ごとに$R_{q_0}(x) \le x^{\beta - 1}$（$x \ge X_d$）が得られ、<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->へ接続してGRHとリーマン予想の帰着が閉じます。
 :::
@@ -674,13 +674,13 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 ::: info 章末余白コラム：二次ひねり族の零点密度評価と算術級数の級数比較
 #### 1. 悪い素数$d$を数える零点密度評価（【引用】）
 
-<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->は、固定した$N \in \mathbb{N}$、$\gcd(a, N) = 1$なる剰余類の代表元$a \in \mathbb{Z}$（$d \equiv a \pmod N$の素数はすべて$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$）、$\beta > \frac{1}{2}$、$H_0 \ge 0$に対し、閉箱
+<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->は、固定した$N \in \mathbb{N}$、$\gcd(a, N) = 1$なる剰余類の代表元$a \in \mathbb{Z}$（$d \equiv a \pmod N$の素数はすべて$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$）、$\beta > \frac{1}{2}$、$H_0 \ge 0$に対し、集合
 
 $$
 \mathcal{B}(\beta, H_0) := \bigl\{s \in \mathbb{C} : \operatorname{Re}(s) \ge \beta,\ \lvert\operatorname{Im}(s)\rvert \le H_0\bigr\}
 $$
 
-の境界を含む集合全体ですべての$\psi \bmod N$の二次ひねり$L^*(s, \psi\chi_{-d})$が同時に零点をもたない素数$d \equiv a \pmod N$の存在を用いた。$\beta \ge 1$では<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->と<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (2)より対象剰余類$d \equiv a \pmod N$内のすべての素数$d$で成立し、$H_0 = 0$は$\mathcal{B}(\beta, 0) \subset \mathcal{B}(\beta, 1)$より$H_0 = 1$へ帰着できるため、本質的なのは$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）かつ$H_0 > 0$の場合である。
+のすべての点ですべての$\psi \bmod N$の二次ひねり$L^*(s, \psi\chi_{-d})$が同時に零点をもたない素数$d \equiv a \pmod N$の存在を用いた。$\beta \ge 1$では<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->と<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (2)より対象剰余類$d \equiv a \pmod N$内のすべての素数$d$で成立し、$H_0 = 0$は$\mathcal{B}(\beta, 0) \subset \mathcal{B}(\beta, 1)$より$H_0 = 1$へ帰着できるため、本質的なのは$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）かつ$H_0 > 0$の場合である。
 
 $\mathcal{P}(N, a) := \{d \in \mathcal{P} : d \equiv a \pmod N\}$の中で、少なくとも$1$つの$\psi \bmod N$に対し$L^*(s, \psi\chi_{-d})$が$\mathcal{B}(\beta, H_0)$上に零点をもつような**悪い素数**の集合を$\mathcal{E} \subseteq \mathcal{P}(N, a)$とおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`zero_density_quadTwist`（短縮版Leanコード内に形式証明があり、本書では証明せず**【引用】**とする）によれば、$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）と$H_0 > 0$のもとで、整数$M \in \mathbb{N}$（$M \to \infty$）に対し悪い素数の個数は
 
