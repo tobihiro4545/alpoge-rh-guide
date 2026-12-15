@@ -769,7 +769,7 @@ $$
 
 ::: tip ここを覚えておこう（後の章への伏線）：2つの帰着定理の先の活躍
 本章で築いた帰着の枠組みは、第IV部後半と第V部へ次のように接続されます。
-1. **<!--ch:primes-in-progressions-->[第33章](../outline.md#ch-primes-in-progressions)<!--/ch-->のディリクレ算術級数定理**
+1. **<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->のディリクレ算術級数定理**
    実二次指標$\chi$に対して$L(1, \chi) \ne 0$を証明する場面で、非負係数ディリクレ級数と<!--ref:smoothed-reduction#thm-31-1|定理 {n}.1-->[定理 31.1](#thm-31-1)<!--/ref-->を直接適用します。
 2. **<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->・<!--ch:theta-lifts..main-inequality-->[第41章](../outline.md#ch-theta-lifts)〜[第44章](../outline.md#ch-main-inequality)<!--/ch-->の片側帰着と2026年の証明**
    ルビンスタインの解説[`[Rub26]`](../references/bibliography.md#bib-rub26) ゼータ版 Part II §1・§4.3の枠組みでは、原版の主要不等式（M）から任意に大きい$Y$に対する窓区間$[Y, Y^{3/2}]$全体での$G(x)$の片側上界を引き出し、<!--ref:smoothed-reduction#thm-31-3|定理 {n}.3-->[定理 31.3](#thm-31-3)<!--/ref-->によってリーマン予想へ結びつけます。一方、<!--ch:dirichlet-grh,main-inequality-->[第34章](../outline.md#ch-dirichlet-grh)・[第44章](../outline.md#ch-main-inequality)<!--/ch-->で扱う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、$G(x)$とは異なる関数$R_q(x)$（レベル$q = 18480 q'$の指標和に関する短縮版の主要不等式、および実二次指標・零点密度・実極の処理）に対する別の帰着定理を用います。

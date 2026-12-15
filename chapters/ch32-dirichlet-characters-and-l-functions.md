@@ -8,7 +8,7 @@
 
 そこで登場するのが、有限アーベル群の群準同型から作られる**ディリクレ指標**（Dirichlet character）$\chi$と、それを係数にもつ**ディリクレ$L$関数**（Dirichlet $L$-function）$L(s, \chi) = \sum_{n=1}^\infty \chi(n)n^{-s}$である。各指標は掛け算の法則を保ったまま複素単位円上の波として合同類に重みをつけ、それらの一次結合（直交関係）をとることで目的の合同類$n \equiv a \pmod q$だけを正確に選び出せる。
 
-本章ではまず有限アーベル群の基礎から出発し、群の構造定理に頼らない指標の延長（<!--ref:dirichlet-characters#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->）と直交関係・素数レース（<!--ref:dirichlet-characters#sec-32-2|§{n}.2-->[§32.2](#sec-32-2)<!--/ref-->）を確立する。続いて誘導指標の導手と周期の違い（<!--ref:dirichlet-characters#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->）、オイラー積と対数微分（<!--ref:dirichlet-characters#sec-32-4|§{n}.4-->[§32.4](#sec-32-4)<!--/ref-->）、部分和分による$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-characters#sec-32-5|§{n}.5-->[§32.5](#sec-32-5)<!--/ref-->）を順に証明し、続く<!--ch:primes-in-progressions-->[第33章](../outline.md#ch-primes-in-progressions)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
+本章ではまず有限アーベル群の基礎から出発し、群の構造定理に頼らない指標の延長（<!--ref:dirichlet-characters#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->）と直交関係・素数レース（<!--ref:dirichlet-characters#sec-32-2|§{n}.2-->[§32.2](#sec-32-2)<!--/ref-->）を確立する。続いて誘導指標の導手と周期の違い（<!--ref:dirichlet-characters#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->）、オイラー積と対数微分（<!--ref:dirichlet-characters#sec-32-4|§{n}.4-->[§32.4](#sec-32-4)<!--/ref-->）、部分和分による$\operatorname{Re}(s) > 0$への正則接続（<!--ref:dirichlet-characters#sec-32-5|§{n}.5-->[§32.5](#sec-32-5)<!--/ref-->）を順に証明し、続く<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
 ---
 
@@ -808,7 +808,7 @@ $$
 
 と発散します。このため$\operatorname{Re}(s) > 1$では絶対収束するオイラー積から即座に保証されていた無零点性$L(s, \chi) \ne 0$が、境界$s = 1$ではそのまま成り立つとは限りません。
 
-もしある非主指標$\chi \ne \chi_0$で$L(1, \chi) = 0$が起きると、<!--ref:dirichlet-characters#prop-32-2|命題 {n}.2-->[命題 32.2](#prop-32-2)<!--/ref--> (3)の和$-\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\frac{L'(s, \chi)}{L(s, \chi)}$において$-L'(s, \chi)/L(s, \chi)$が$s = 1$に負の留数（零点の位数$-m$）を持ってしまい、主指標$\chi_0$が与える極の留数$+1$を打ち消しかねないのです。この最大の関所である「すべての$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$」を次章（<!--ch:primes-in-progressions-->[第33章](../outline.md#ch-primes-in-progressions)<!--/ch-->）で証明してディリクレの算術級数定理を仕上げ、続く<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->で原始指標の$L(s, \chi)$を全平面へ接続して一般化リーマン予想（GRH）を定式化します。
+もしある非主指標$\chi \ne \chi_0$で$L(1, \chi) = 0$が起きると、<!--ref:dirichlet-characters#prop-32-2|命題 {n}.2-->[命題 32.2](#prop-32-2)<!--/ref--> (3)の和$-\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\frac{L'(s, \chi)}{L(s, \chi)}$において$-L'(s, \chi)/L(s, \chi)$が$s = 1$に負の留数（零点の位数$-m$）を持ってしまい、主指標$\chi_0$が与える極の留数$+1$を打ち消しかねないのです。この最大の関所である「すべての$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$」を次章（<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で証明してディリクレの算術級数定理を仕上げ、続く<!--ch:dirichlet-grh-->[第34章](../outline.md#ch-dirichlet-grh)<!--/ch-->で原始指標の$L(s, \chi)$を全平面へ接続して一般化リーマン予想（GRH）を定式化します。
 :::
 
 ---
@@ -843,5 +843,5 @@ $$
 
 この証明における最大の難関は、一般の法$q$に関する実非主指標に対して$L(1)$の値が零にならないことの検証であった。これについてディリクレ本人は、原著**§11**（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）の中で、発表時に与えた複雑な証明を公刊文では省き、二次形式の類数との関係を説明して別の研究に委ねた旨を記している。
 
-続く**1838〜1839年**に刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』と類数公式の展開については、[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2 に整理されている。なお、次章（<!--ch:primes-in-progressions-->[第33章](../outline.md#ch-primes-in-progressions)<!--/ch-->）で実非主指標に対する$L(1, \chi) \ne 0$を証明する際に用いる非負係数ディリクレ級数の手法（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)）は、1905年にエドムント・ランダウが与えた後世の別証であり、1837年の原論文の証明法とは異なる。
+続く**1838〜1839年**に刊行された二部作『*Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*』と類数公式の展開については、[`[DirHist]`](../references/bibliography.md#bib-dirhist) p. 2 に整理されている。なお、次章（<!--ch:primes-in-progressions-->[第33章](./ch33-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で実非主指標に対する$L(1, \chi) \ne 0$を証明する際に用いる非負係数ディリクレ級数の手法（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)）は、1905年にエドムント・ランダウが与えた後世の別証であり、1837年の原論文の証明法とは異なる。
 :::
