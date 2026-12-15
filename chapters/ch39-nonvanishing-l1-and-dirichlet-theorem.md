@@ -1,6 +1,6 @@
 # 第<!--chnum:primes-in-progressions-->39<!--/chnum-->章 なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明
 
-直前の<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->では、$\gcd(a, q) = 1$に対する素数和の指標平均表示（<!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref-->）を導き、実数$s \in (1, 2]$において主指標$\chi_0$の項が発散する一方、非主指標$\chi \ne \chi_0$の項は**$L(1, \chi) \ne 0$を仮定すれば**有界に留まること（<!--ref:dirichlet-l-continuation#lem-38-2|§{n}.4 補題 {n}.2-->[§38.4 補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref-->）を示した。
+直前の<!--ch:dirichlet-l-continuation-->[第38章](./ch38-dirichlet-l-and-prime-sums.md)<!--/ch-->では、$\gcd(a, q) = 1$に対する素数和の指標平均表示（<!--ref:dirichlet-l-continuation#prop-38-2|§{n}.3 命題 {n}.2-->[§38.3 命題 38.2](./ch38-dirichlet-l-and-prime-sums.md#prop-38-2)<!--/ref-->）を導き、実数$s \in (1, 2]$を右から$1$へ近づけると主指標$\chi_0$の項が発散する一方、非主指標$\chi \ne \chi_0$の項は**$L(1, \chi) \ne 0$を仮定すれば**有界に留まること（<!--ref:dirichlet-l-continuation#lem-38-2|§{n}.4 補題 {n}.2-->[§38.4 補題 38.2](./ch38-dirichlet-l-and-prime-sums.md#lem-38-2)<!--/ref-->）を示した。
 
 では、これらの道具から**ディリクレの算術級数定理**をどう導き出せるだろうか。正の整数$q \in \mathbb{N}$と整数$a \in \mathbb{Z}$に対し、初項$a$・公差$q$の等差数列（算術級数）$a, a + q, a + 2q, \dots$に素数が無数に含まれるか問うとき、まず法$q$と初項$a$の公約数に注意する必要がある。たとえば$q = 4,\ a = 2$では数列$2, 6, 10, 14, \dots$の項がすべて$2$の倍数になり、素数は$2$の$1$個だけになる。また$q = 6,\ a = 4$では$4, 10, 16, 22, \dots$がすべて$2$より大きい偶数となるため、素数は$1$個も含まれない。
 
