@@ -1,8 +1,8 @@
 # 第<!--chnum:gamma-function-->11<!--/chnum-->章 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
 
-<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で、$\operatorname{Re}(s) > 1$上のディリクレ級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$から出発したゼータ関数は、$s = 1$の壁を越えて開半平面$\operatorname{Re}(s) > 0$（$s \ne 1$）まで解析接続された。さらに左半平面$\operatorname{Re}(s) \le 0$へ進み、$\zeta(s)$の対称性を見出すにはどんな道具が要るだろうか。
+<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->で、$\operatorname{Re}(s) > 1$上のディリクレ級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$から出発したゼータ関数は、$s = 1$を越えて開半平面$\operatorname{Re}(s) > 0$（$s \ne 1$）まで解析接続された。さらに左半平面$\operatorname{Re}(s) \le 0$へ進み$\zeta(s)$の対称性を取り出す鍵は、階乗$n!$の間を埋めようとしたオイラーの論文（1729年執筆・1738年刊行、[`[Eul1729]`](../references/bibliography.md#bib-eul1729)）に現れる積分（直後に定める現代の記号では$n! = \Gamma(n + 1)$にあたる形）にある。階乗を補間するその積分が、なぜ各項$n^{-s}$を取り出す装置になるのだろうか。
 
-出発点は変数変換の手計算である。正の実数$a > 0$と$s > 0$に対し、積分$\int_0^\infty e^{-au} u^{s - 1}\,du$で$t = au$（$du = dt/a$）と置換すると
+答えは、べきを$u^{s - 1}$と置いた積分に尺度$a > 0$を入れる変数変換の手計算にある。正の実数$a > 0$と$s > 0$に対し、積分$\int_0^\infty e^{-au} u^{s - 1}\,du$で$t = au$（$du = dt/a$）と置換すると
 $$
 \int_0^\infty e^{-au} u^{s - 1}\,du
 = a^{-s}\int_0^\infty e^{-t} t^{s - 1}\,dt
