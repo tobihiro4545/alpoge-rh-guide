@@ -124,7 +124,7 @@ export function MainInequalityFigure() {
                       <MathInline tex="n(h_{\mathrm{main}} - mR + \mathcal{E})" />
                     </span>
                   </div>
-                  <span className="mif-param-note">（余体積の上界）</span>
+                  <span className="mif-param-note">（グラム行列式の対数の上界）</span>
                 </div>
                 <div className="mif-param-line">
                   <MathInline tex="\delta" />
@@ -225,7 +225,7 @@ export function MainInequalityFigure() {
             </div>
 
             <p className="mif-sign-note">
-              <MathInline tex="n \le d_T" />，<MathInline tex="h_{\mathrm{main}} \ge 0" />，
+              <MathInline tex="n \le d_T" />、<MathInline tex="h_{\mathrm{main}} \ge 0" />、
               <MathInline tex="\mathcal{E} > 0" /> より
               <span className="mif-neg-ref">最初の積</span>は非正（<MathInline tex="\le 0" />）
             </p>
