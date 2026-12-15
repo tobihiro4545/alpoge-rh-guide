@@ -87,12 +87,12 @@ $$
 >    \end{aligned}
 >    $$
 >
->    が成り立つ（$\rho$と$1 - \overline{\rho}$が同じ$L(s, \chi^*)$の零点として臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関して対称になる）。
+>    が成り立つ（$\rho$が$L(s, \chi^*)$の零点なら、$1 - \overline{\rho}$も同じ位数の$L(s, \chi^*)$の零点として臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関して対称になる）。
 
 **証明.**
 
 **(1)**
-$f = 1$（$\chi = \chi_{0, q'}$）のとき$L(s, \chi^*) = \zeta(s)$である。<!--ref:continuation#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->より$\zeta(s)$は$\mathbb{C} \setminus \{1\}$上正則・$s = 1$に留数$1$の単純極をもつため、積$\zeta(s)\prod_{p \mid q'}(1 - p^{-s})$は$\mathbb{C} \setminus \{1\}$上正則かつ$s = 1$に留数$\prod_{p \mid q'}(1 - p^{-1}) = \varphi(q')/q'$（<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->）の単純極をもつ。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->と有理型一致の定理（<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->）より、これが$L(s, \chi_{0, q'})$の唯一の一意接続を与える。
+$f = 1$（$\chi = \chi_{0, q'}$）のとき$L(s, \chi^*) = \zeta(s)$である。<!--ref:continuation#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-hankel-continuation-and-trivial-zeros.md#thm-12-1)<!--/ref-->より$\zeta(s)$は$\mathbb{C} \setminus \{1\}$上正則・$s = 1$に留数$1$の単純極をもつため、積$\zeta(s)\prod_{p \mid q'}(1 - p^{-s})$は$\mathbb{C} \setminus \{1\}$上正則かつ$s = 1$に留数$\prod_{p \mid q'}(1 - p^{-1}) = \varphi(q')/q'$（<!--ref:dirichlet-characters#lem-37-2|第{n}章 補題 {n}.2-->[第37章 補題 37.2](./ch37-dirichlet-characters-and-l-functions.md#lem-37-2)<!--/ref-->）の単純極をもつ。<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref-->と有理型一致の定理（<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->）より、これが$L(s, \chi_{0, q'})$の一意的な解析接続を与える。
 
 $f > 1$（$\chi \ne \chi_{0, q'}$）のときは、<!--ref:gauss-sums-functional-eq#thm-40-3|第{n}章 定理 {n}.3-->[第40章 定理 40.3](./ch40-gauss-sums-and-functional-equation.md#thm-40-3)<!--/ref--> (1)で原始指標の$L(s, \chi^*)$が$\mathbb{C}$上の整関数へ接続済みである。整関数である有限積$\prod_{p \mid q',\, p \nmid f}(1 - \chi^*(p)p^{-s})$との積は整関数となり、<!--ref:dirichlet-l-continuation#prop-38-1|第{n}章 命題 {n}.1-->[第38章 命題 38.1](./ch38-dirichlet-l-and-prime-sums.md#prop-38-1)<!--/ref--> (2)と一致の定理（<!--ref:identity-continuation#thm-7-1|第{n}章 定理 {n}.1-->[第7章 定理 7.1](./ch07-identity-theorem-and-zeta-extension.md#thm-7-1)<!--/ref-->）から全域整関数接続と有限因子関係式を得る。
 
@@ -112,13 +112,13 @@ $f > 1$の原始指標$\chi^* \bmod f$では、<!--ex:gauss-sums-functional-eq#e
 
 また$0 < \operatorname{Re}(s) < 1$では$\operatorname{Re}\bigl(\frac{s + \mathfrak{a}}{2}\bigr) > 0$かつ$s \notin \{0, 1\}$であるため、<!--ref:gauss-sums-functional-eq#def-40-4|第{n}章 定義 {n}.4-->[第40章 定義 40.4](./ch40-gauss-sums-and-functional-equation.md#def-40-4)<!--/ref-->の因子$(f/\pi)^{(s + \mathfrak{a})/2}$と$\Gamma\bigl(\frac{s + \mathfrak{a}}{2}\bigr)$（<!--ref:gamma-function#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-gamma-function-and-reflection.md#thm-11-1)<!--/ref-->・<!--ref:gamma-function#thm-11-2|定理 {n}.2-->[定理 11.2](./ch11-gamma-function-and-reflection.md#thm-11-2)<!--/ref-->）が$s$の近傍で正則かつ非零となる。よって局所因数分解（<!--ref:argument-products#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-argument-principle-and-rouche.md#lem-9-1)<!--/ref-->）により、$f = 1$でも$f > 1$でも$\operatorname{ord}_s\bigl(L(\cdot, \chi^*)\bigr) = \operatorname{ord}_s\bigl(\xi(\cdot, \chi^*)\bigr)$が成り立つ（$\overline{\chi^*}$も同様）。
 
-$0 < \operatorname{Re}(\rho) < 1$を固定し、関数等式$\xi(s, \chi^*) = \varepsilon(\chi^*)\xi(1 - s, \overline{\chi^*})$（$\lvert\varepsilon(\chi^*)\rvert = 1$）の$s = \rho$への代入から$\operatorname{ord}_\rho(\xi(\cdot, \chi^*)) = \operatorname{ord}_{1 - \rho}(\xi(\cdot, \overline{\chi^*}))$を得る。次に$\Omega := \{0 < \operatorname{Re}(s) < 1\}$上で正則関数$f(s) := \xi(s, \chi^*)$と$f^\#(s) := \overline{f(\overline{s})}$をとると、<!--ref:gauss-sums-functional-eq#thm-40-3|第{n}章 定理 {n}.3-->[第40章 定理 40.3](./ch40-gauss-sums-and-functional-equation.md#thm-40-3)<!--/ref-->より$\xi(s, \overline{\chi^*}) = f^\#(s)$が$\Omega$上で成り立つ。$\rho$の近傍で$f(s) = (s - \rho)^m h(s)$（$m = \operatorname{ord}_\rho(f),\ h(\rho) \ne 0$）と因数分解すれば、$s \in \Omega$に対し
+$0 < \operatorname{Re}(\rho) < 1$を固定する。関数等式$\xi(s, \chi^*) = \varepsilon(\chi^*)\xi(1 - s, \overline{\chi^*})$（$\lvert\varepsilon(\chi^*)\rvert = 1$）において、$1 - s - (1 - \rho) = -(s - \rho)$ゆえ局所因数分解の位数を保つから、$\operatorname{ord}_\rho(\xi(\cdot, \chi^*)) = \operatorname{ord}_{1 - \rho}(\xi(\cdot, \overline{\chi^*}))$を得る。次に$\Omega := \{0 < \operatorname{Re}(s) < 1\}$上で正則関数$g(s) := \xi(s, \chi^*)$と$g^\#(s) := \overline{g(\overline{s})}$をとると、<!--ref:gauss-sums-functional-eq#thm-40-3|第{n}章 定理 {n}.3-->[第40章 定理 40.3](./ch40-gauss-sums-and-functional-equation.md#thm-40-3)<!--/ref-->より$\xi(s, \overline{\chi^*}) = g^\#(s)$が$\Omega$上で成り立つ。$\rho$の近傍で$g(s) = (s - \rho)^m h(s)$（$m = \operatorname{ord}_\rho(g),\ h(\rho) \ne 0$）と因数分解すれば、$\overline{\rho}$の十分小さい近傍で
 
 $$
-f^\#(s) = \overline{f(\overline{s})} = (s - \overline{\rho})^m h^\#(s)
+g^\#(s) = \overline{g(\overline{s})} = (s - \overline{\rho})^m h^\#(s)
 $$
 
-（$h^\#(s) := \overline{h(\overline{s})}$は$\overline{\rho}$の近傍で正則かつ$h^\#(\overline{\rho}) = \overline{h(\rho)} \ne 0$）となるから、$\operatorname{ord}_{\overline{\rho}}(\xi(\cdot, \overline{\chi^*})) = m = \operatorname{ord}_\rho(\xi(\cdot, \chi^*))$を得る。この$2$つの対称性を合成すれば$1 - \overline{\rho}$の等式も従う。$\blacksquare$
+（$h^\#(s) := \overline{h(\overline{s})}$はその近傍で正則かつ$h^\#(\overline{\rho}) = \overline{h(\rho)} \ne 0$）となるから、$\operatorname{ord}_{\overline{\rho}}(\xi(\cdot, \overline{\chi^*})) = m = \operatorname{ord}_\rho(\xi(\cdot, \chi^*))$を得る。この$2$つの対称性を合成すれば$1 - \overline{\rho}$の等式も従う。$\blacksquare$
 
 ここで非実指標に対する零点対称性の落とし穴を確かめておこう<!--mn:mn-41-2-->。$\zeta(s)$では指標が実（常に$1$）なので、$\rho$が零点なら$\overline{\rho}$も$1 - \rho$も同じ$\zeta(s)$の零点であった。しかし$\overline{\chi^*} \ne \chi^*$である非実指標（たとえば法$5$の$\eta \bmod 5,\ \eta(2) = i$）では、$s \mapsto \overline{s}$も$s \mapsto 1 - s$も単独では共役指標$L(s, \overline{\chi^*})$の零点へ移ってしまう。
 
@@ -166,7 +166,7 @@ $$
 原始指標は一般のディリクレ指標の一部であるから直ちに従う。
 
 **(2) $\implies$ (3)**
-任意の$q' \in \mathbb{N}$、$\chi \bmod q'$、および$\operatorname{Re}(s) > \frac{1}{2}$（$s \ne 1$）をとる。導手$f \mid q'$の原始指標$\chi^* \bmod f$に対しても$L(s, \chi) = 0$と仮定すると、<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (3)より$s$は$L(s, \chi^*)$の非自明零点になる。仮定(2)から$\operatorname{Re}(s) = \frac{1}{2}$となり、$\operatorname{Re}(s) > \frac{1}{2}$に矛盾する。
+任意の$q' \in \mathbb{N}$、$\chi \bmod q'$、および$\operatorname{Re}(s) > \frac{1}{2}$（$s \ne 1$）をとる。$L(s, \chi) = 0$と仮定し、$\chi$を誘導する導手$f \mid q'$の原始指標$\chi^* \bmod f$へ移すと、<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (3)より$L(s, \chi^*) = 0$となって$s$は$L(s, \chi^*)$の非自明零点になる。仮定(2)から$\operatorname{Re}(s) = \frac{1}{2}$となり、$\operatorname{Re}(s) > \frac{1}{2}$に矛盾する。
 
 **(3) $\implies$ (4)**
 任意の$\beta \in (\frac{1}{2}, 1)$をとる。$\operatorname{Re}(s) > \beta$かつ$s \ne 1$ならば$\operatorname{Re}(s) > \frac{1}{2}$かつ$s \ne 1$であるから、(3)より$L(s, \chi) \ne 0$が成り立つ。
@@ -326,13 +326,11 @@ $\frac{1}{\varphi(q)}\sum_{\psi \bmod q}\psi(n) = \mathbf{1}_{n \equiv 1 \pmod q
 $\psi\chi_{-d}$の非主指標性、主指標の対数微分分離、および$H(s), c_q, R_q(x)$の定義。
 :::
 
-なぜ<!--ref:dirichlet-grh#def-41-2|定義 {n}.2-->[定義 41.2](#def-41-2)<!--/ref-->の$H(s)$の括弧内に「$- 1$」を引いたのか。主指標$\psi = \chi_{0, q}$の対数微分が$s = 1$にもつ極$\frac{1}{\varphi(q)(s - 1)}$へ$\frac{1}{\varphi(q)}$を加えると、$\frac{s}{\varphi(q)(s - 1)}$にまとまるからである<!--mn:mn-41-4-->。後に$\frac{1}{s(s - 1)}$を掛けると$s$が約分されて$\frac{1}{\varphi(q)(s - 1)^2}$が生じ、残差$R_q(x)$の対数項$-\frac{\log x}{\varphi(q)}$のメリン変換と正確に打ち消し合う。
+<!--ref:dirichlet-grh#def-41-2|定義 {n}.2-->[定義 41.2](#def-41-2)<!--/ref-->の$H(s)$において、正則側から定数を差し引く理由を確かめておこう<!--mn:mn-41-4-->。主指標$\psi = \chi_{0, q}$の対数微分$L'/L$自体の$s = 1$における主要部は$-\frac{1}{s - 1}$であり、$\varphi(q)$個で平均した負の対数微分では$+\frac{1}{\varphi(q)(s - 1)}$となる。これに$+\frac{1}{\varphi(q)}$を合わせて$\frac{s}{\varphi(q)(s - 1)}$へまとめる代わりに、正則側の$H(s)$から$\frac{1}{\varphi(q)}$（括弧内では$1$）を引いている。この関係と$I_q(s)$の留数公式を次の命題で証明しよう。
 
-::: margin mn-41-4 | $H(s)$の中の「$-1$」の正体 | 対数項$-\frac{\log x}{\varphi(q)}$のメリン変換と正確に打ち消し合う
-$1$つの主指標$\psi = \chi_{0, q}$から出る$\frac{1}{\varphi(q)(s - 1)}$に定数$\frac{1}{\varphi(q)}$を足すと、分子が$1 + (s - 1) = s$となって$\frac{s}{\varphi(q)(s - 1)}$にまとまります。重みのメリン因子$\frac{1}{s(s - 1)}$を掛けたときに$\frac{1}{\varphi(q)(s - 1)^2}$となり、$\int_1^\infty \frac{\log x}{\varphi(q)} x^{-s}\,dx$と相殺します。
+::: margin mn-41-4 | 定数の振り分けと対数主項の相殺 | 正則側から定数を差し引く理由
+極の側を$\frac{s}{\varphi(q)(s - 1)}$にまとめておくと、メリン核の因子$\frac{1}{s(s - 1)}$を掛けたとき分子・分母の$s$が約分されて$\frac{1}{\varphi(q)(s - 1)^2}$が生じ、残差$R_q(x)$の対数項に関する積分$\int_1^\infty \frac{\log x}{\varphi(q)}x^{-s}\,dx$と過不足なく打ち消し合います。
 :::
-
-この関係と$I_q(s)$の留数公式を次の命題で証明しよう。
 
 <a id="prop-41-2"></a>
 > **命題 41.2（$\lambda(n)$の母関数・$c_q$の実数性および$R_q(x)$のメリン型積分と留数公式）**
@@ -473,10 +471,10 @@ $$
 
 ここで次節の帰着を支える留数公式の働きを整理しておこう。式$\operatorname{Res}_{s = s_0} I_q(s) = \frac{N_{\mathrm{un}}(s_0) - N_{\mathrm{tw}}(s_0)}{\varphi(q)\,s_0(1 - s_0)}$が機能するには、二次ひねり側の非消滅$N_{\mathrm{tw}}(s) = 0$が**二重の意味**で鍵となる。
 
-1. **実軸$(0, 1)$上の実極の排除**
-   実点$\sigma \in (0, 1)$では$\varphi(q)\sigma(1 - \sigma) > 0$であるため、もし$N_{\mathrm{tw}}(\sigma) = 0$の下で$N_{\mathrm{un}}(\sigma) \ge 1$が起きれば$I_q(s)$の留数は**必ず正**になる。その結果、差$\frac{1}{s - \beta} - I_q(s)$の留数が負へ反転し、次節で見るランダウの正値性定理との矛盾を導く。
+1. **区間$(\beta, 1)$内の収束軸$\sigma_c$における実極の排除**
+   次節で問題にする$\beta < \sigma_c < 1$では、$\varphi(q)\sigma_c(1 - \sigma_c) > 0$かつ$\frac{1}{s - \beta}$が$s = \sigma_c$で正則である。もし$N_{\mathrm{tw}}(\sigma_c) = 0$の下で$N_{\mathrm{un}}(\sigma_c) \ge 1$が起きれば、$I_q(s)$は$s = \sigma_c$に**正の留数**をもち、差$\frac{1}{s - \beta} - I_q(s)$の留数は負になる。すると$\sigma \to \sigma_c+$で$-\infty$へ発散し、$\sigma > \sigma_c$における実際の積分の尾部非負性に反する。
 2. **複素零点$\rho$における相殺の防止**
-   $N_{\mathrm{un}}(\rho) = N_{\mathrm{tw}}(\rho) > 0$が起きると分子が$0$になって$I_q(s)$が$s = \rho$で正則になり、零点を見逃してしまう。$N_{\mathrm{tw}}(\rho) = 0$であれば相殺が起きず、$I_q(\rho)$の正則性から直ちに$N_{\mathrm{un}}(\rho) = 0$が導かれる。
+   $N_{\mathrm{un}}(\rho) = N_{\mathrm{tw}}(\rho) > 0$が起きると分子が$0$になって$I_q(s)$が$s = \rho$で正則になり、零点を見逃してしまう。$N_{\mathrm{tw}}(\rho) = 0$であれば相殺が起きず、$I_q$が$\rho$で正則であることから直ちに$N_{\mathrm{un}}(\rho) = 0$が導かれる。
 
 また[`[Ser26]`](../references/bibliography.md#bib-ser26)のLean補題`integral_primeRemainder`との違いにも触れておこう。Lean版ではチェビシェフ評価$\psi(t) = O(t)$を経由せず$\Lambda(n) \le \log n$から直接得られる粗い評価$R_q(x) = O_{q, d}(x)$に合わせて$\operatorname{Re}(s) > 2$で積分表示を証明しているのに対し、本書の<!--ref:dirichlet-grh#prop-41-2|命題 {n}.2-->[命題 41.2](#prop-41-2)<!--/ref--> (2)は<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->の評価を用いてより広い$\operatorname{Re}(s) > 1$全体で絶対収束積分として示した。後の議論では有理型一致の定理で延ばすため、どちらから出発しても同じ結論になる。
 
@@ -501,19 +499,23 @@ $$
 $\psi\chi_{-d}$の非主指標性、$I_q(s)$のメリン表示、$s = 1$の除去可能性、および$s_0 \notin \{0, 1\}$での留数公式。
 :::
 
-実軸$(0, 1)$上の実零点の可能性を仮定せずに実極を排除できる仕組みを、具体的な数値例で先に確かめておこう。たとえば$\beta = \frac{3}{5} = 0.6$、$q = 8$（$\varphi(8) = 4$）とし、ある領域$\{\operatorname{Re}(s) \ge \frac{3}{5},\ \lvert\operatorname{Im}(s)\rvert \le H_0\}$で$N_{\mathrm{tw}}(s) = 0$が成り立つとする。もし非負尾部$A(x) = x(x^{\beta - 1} - R_8(x))$のメリン変換$M_A(s)$の収束軸が実点$\sigma_c = \frac{3}{4} \in (\frac{3}{5}, 1)$にあり、その右側$\sigma > \frac{3}{4}$で実際の収束積分が有理型関数$\frac{1}{s - 3/5} - I_8(s)$に等しく、しかも$s = \frac{3}{4}$に$N_{\mathrm{un}}(\frac{3}{4}) \ge 1$が起きたとすると、$\sigma_c(1 - \sigma_c) = \frac{3}{16} > 0$と$N_{\mathrm{tw}}(\frac{3}{4}) = 0$より
+実軸上の零点の有無を仮定せずに実極を排除できる仕組みを、$d \equiv 7 \pmod 8$なる素数$d$、$\beta = \frac{3}{5}$、$q = 8$（$\varphi(8) = 4,\ \gcd(8, d) = 1$）とし、収束軸が仮に$\sigma_c = \frac{3}{4}$である場合に限った具体例で確かめておこう。ある閾値$X_d \ge 1$以降の$x \ge X_d$で$R_8(x) \le x^{\beta - 1}$とすれば、$A(x) := x\bigl(x^{\beta - 1} - R_8(x)\bigr)$は$x \ge X_d$で非負である。そのメリン変換を$M_A(s) := \int_1^\infty A(x)x^{-s - 1}\,dx$とおく。
+
+いま$M_A(s)$の収束軸が仮に$\sigma_c = \frac{3}{4}$であり、実数$\sigma > \frac{3}{4}$で収束積分$M_A(\sigma)$が$\frac{1}{\sigma - 3/5} - I_8(\sigma)$に一致するとしよう。ここで$s = \frac{3}{4}$において$N_{\mathrm{tw}}(\frac{3}{4}) = 0$かつ$N_{\mathrm{un}}(\frac{3}{4}) \ge 1$を仮定すると、$\frac{3}{4}\bigl(1 - \frac{3}{4}\bigr) = \frac{3}{16} > 0$と<!--ref:dirichlet-grh#prop-41-2|命題 {n}.2-->[命題 41.2](#prop-41-2)<!--/ref--> (3)より
 
 $$
 \operatorname{Res}_{s = 3/4} I_8(s) = \frac{N_{\mathrm{un}}(3/4) - 0}{4 \cdot (3/16)} \ge \frac{4}{3} > 0
 $$
 
-となる。すると$M_A(s) = \frac{1}{s - 3/5} - I_8(s)$は収束軸$s = \frac{3}{4}$に**負の留数**をもつため、実軸右側$\sigma \to \frac{3}{4}+$で$M_A(\sigma) \to -\infty$へ発散する<!--mn:mn-41-5-->。これは右側$\sigma > \frac{3}{4}$における実際の積分表示（$x \ge X_d$での非負性$A(x) \ge 0$から$I_1(\sigma)$で下に有界）と矛盾し、実点$\sigma_c \in (\frac{3}{5}, 1)$を収束軸とする状況そのものが排除される（逆符号の模型との比較は<!--ex:dirichlet-grh#exr-41-4|問題 {n}.4-->[問題 41.4](../exercises/ex41.md#exr-41-4)<!--/ex-->で扱う）。
+となる。
 
-::: margin mn-41-5 | 負の留数が引き起こす矛盾 | 実軸右側$\sigma \to \frac{3}{4}+$で$M_A(\sigma) \to -\infty$へ発散する
-収束軸$\sigma_c \in (\beta, 1)$の右側$\sigma > \sigma_c$で$M_A(\sigma)$が実際の収束積分に一致しているとき、有限区間$[1, X_d]$の積分を引いた残りは非負ゆえ下に有界です。したがって$-I_q(s)$の負の留数によって$\sigma \to \sigma_c+$で$-\infty$へ発散することは許されません。
+このとき$\frac{1}{s - 3/5}$は$s = \frac{3}{4}$で正則ゆえ、差$\frac{1}{s - 3/5} - I_8(s)$は$s = \frac{3}{4}$に**負の留数**をもち、右からの極限$\sigma \to \frac{3}{4}+$で$M_A(\sigma) \to -\infty$へ発散する<!--mn:mn-41-5-->。他方、$\sigma > \frac{3}{4}$の積分を区間$[1, X_d]$と$[X_d, \infty)$に分ければ、$\sigma \to \frac{3}{4}+$で有限区間からの積分は有限値に収束し、尾部は$A(x) \ge 0$より非負である。これは$M_A(\sigma) \to -\infty$と矛盾するため、この仮定の場合は排除される（逆符号の模型との比較は<!--ex:dirichlet-grh#exr-41-4|問題 {n}.4-->[問題 41.4](../exercises/ex41.md#exr-41-4)<!--/ex-->で扱う）。
+
+::: margin mn-41-5 | 負の留数が引き起こす矛盾 | 右からの極限
+非負の尾部をもつ広義積分は、収束軸へ右から近づくとき$+\infty$へ発散することはあっても、有限区間の有限な寄与を合わせた値が$-\infty$へ発散することは起こり得ません。この発散方向の非対称性が実極を退ける決め手になります。
 :::
 
-この同時非消滅$N_{\mathrm{tw}}(s) = 0$を満たす素数$d$の存在は、二次ひねり族の零点密度評価（<!--ref:dirichlet-grh#col-41-01|章末余白コラム-->[章末余白コラム](#col-41-01)<!--/ref-->参照）から保証される。本書では[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`exists_entireL_quadTwist_ne_zero`を直接の根拠とし、$H_0 \ge 0$に限定した次の形で**【引用】**する（[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15も参照）。
+この同時非消滅$N_{\mathrm{tw}}(s) = 0$を満たす素数$d$の存在は、二次ひねり族の零点密度評価（<!--ref:dirichlet-grh#col-41-01|章末余白コラム-->[章末余白コラム](#col-41-01)<!--/ref-->参照）から保証される。本書では次の形で**【引用】**する。
 
 <a id="thm-41-2"></a>
 > **定理 41.2（二次ひねり族の同時非消滅【引用】）**
@@ -527,7 +529,7 @@ $$
 >
 > が成り立つ（<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->より各$\psi\chi_{-d}$は法$Nd$の非主指標なので、これは$L(s, \psi\chi_{-d}) \ne 0$と同値である）。
 >
-> **出典（【引用】）**：[`[Ser26]`](../references/bibliography.md#bib-ser26) の定理 `exists_entireL_quadTwist_ne_zero`（$H_0 \ge 0$に限定した引用；[`[Rub26]`](../references/bibliography.md#bib-rub26) 短縮版解説 v1.5.15 も参照）。
+> **出典（【引用】）**：[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`exists_entireL_quadTwist_ne_zero`（直接の根拠とし、$H_0 \ge 0$に限定した引用；[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15も参照）。
 
 これを用いて、[`[Ser26]`](../references/bibliography.md#bib-ser26)の帰着の核心である次の定理（宣言`New.LFunction_ne_zero_of_primeRemainder_le`の内容）を証明しよう。適用条件の順序、とくに固定した$(q_0, d_0, \beta)$のもとで**素数$d$ごとに閾値$X_d$が定まる**点に注意したい。
 
@@ -586,11 +588,11 @@ $$
 
 **ステップ3（ランダウの定理と実極の留数符号による$\sigma_c \le \beta$の証明）**
 
-積分を$I_1(s) := \int_1^{X_d} A(x)x^{-s - 1}\,dx$と非負尾部積分$I_2(s) := \int_{X_d}^\infty A(x)x^{-s - 1}\,dx$に分ける。<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (1)より$I_1(s)$は整関数であり、$I_2(s)$の収束軸$\sigma_c \in [-\infty, +\infty]$（<!--ref:landau-positivity#def-35-1|第{n}章 定義 {n}.1-->[第35章 定義 35.1](./ch35-landau-positivity-and-oscillation.md#def-35-1)<!--/ref--> (2)）は$\operatorname{Re}(s) > 1$での絶対収束から$\sigma_c \le 1$（$\sigma_c = -\infty$の場合も含む）を満たす。
+積分を$J_0(s) := \int_1^{X_d} A(x)x^{-s - 1}\,dx$と非負尾部積分$J_\infty(s) := \int_{X_d}^\infty A(x)x^{-s - 1}\,dx$に分ける。<!--ref:landau-positivity#cor-35-1|第{n}章 系 {n}.1-->[第35章 系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (1)より$J_0(s)$は整関数であり、$J_\infty(s)$の収束軸$\sigma_c \in [-\infty, +\infty]$（<!--ref:landau-positivity#def-35-1|第{n}章 定義 {n}.1-->[第35章 定義 35.1](./ch35-landau-positivity-and-oscillation.md#def-35-1)<!--/ref--> (2)）は$\operatorname{Re}(s) > 1$での絶対収束から$\sigma_c \le 1$（$\sigma_c = -\infty$の場合も含む）を満たす。
 
-さらに<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (2)により$I_2(s)$、したがって$M_A(s) = I_1(s) + I_2(s)$は$\{\operatorname{Re}(s) > \sigma_c\}$（$\sigma_c = -\infty$なら$\mathbb{C}$全体）上で正則かつ実際の収束積分に一致する。有理型一致の定理（<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->）から、$\{\operatorname{Re}(s) > \max(\beta, \sigma_c)\}$全域で$M_A(s) = \frac{1}{s - \beta} - I_{q_0}(s)$が成り立つ。
+さらに<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (2)により$J_\infty(s)$、したがって$M_A(s) = J_0(s) + J_\infty(s)$は$\{\operatorname{Re}(s) > \sigma_c\}$（$\sigma_c = -\infty$なら$\mathbb{C}$全体）上で正則かつ実際の収束積分に一致する。有理型一致の定理（<!--ref:argument-products#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-argument-principle-and-rouche.md#prop-9-1)<!--/ref-->）から、$\{\operatorname{Re}(s) > \max(\beta, \sigma_c)\}$全域で$M_A(s) = \frac{1}{s - \beta} - I_{q_0}(s)$が成り立つ。
 
-ここで$\sigma_c \le \beta$を示す（$\sigma_c = -\infty$なら直ちに成り立つ）。背理法により$\sigma_c > \beta$と仮定すると、$\beta < \sigma_c \le 1$ゆえ$\sigma_c \in \mathbb{R}$は有限である。もし$\frac{1}{s - \beta} - I_{q_0}(s)$が実点$s = \sigma_c$で正則であれば、ある小円板$D(\sigma_c, r) \subset \{\operatorname{Re}(s) > \beta\}$上でも正則となり、$I_2(s) = \frac{1}{s - \beta} - I_{q_0}(s) - I_1(s)$が$s = \sigma_c$の開近傍へ正則延長されて<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (2)（および<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (1)）に矛盾する。
+ここで$\sigma_c \le \beta$を示す（$\sigma_c = -\infty$なら直ちに成り立つ）。背理法により$\sigma_c > \beta$と仮定すると、$\beta < \sigma_c \le 1$ゆえ$\sigma_c \in \mathbb{R}$は有限である。もし$\frac{1}{s - \beta} - I_{q_0}(s)$が実点$s = \sigma_c$で正則であれば、ある小円板$D(\sigma_c, r) \subset \{\operatorname{Re}(s) > \beta\}$上でも正則となり、$J_\infty(s) = \frac{1}{s - \beta} - I_{q_0}(s) - J_0(s)$が$s = \sigma_c$の開近傍へ正則延長されて<!--ref:landau-positivity#thm-35-1|第{n}章 定理 {n}.1-->[第35章 定理 35.1](./ch35-landau-positivity-and-oscillation.md#thm-35-1)<!--/ref--> (2)（および<!--ref:landau-positivity#cor-35-1|系 {n}.1-->[系 35.1](./ch35-landau-positivity-and-oscillation.md#cor-35-1)<!--/ref--> (1)）に矛盾する。
 
 $\frac{1}{s - \beta}$は$s = \sigma_c > \beta$で正則ゆえ、$I_{q_0}(s)$が$s = \sigma_c$に極をもたなければならない。ところが<!--ref:dirichlet-grh#prop-41-2|命題 {n}.2-->[命題 41.2](#prop-41-2)<!--/ref--> (3)により$s = 1$は$I_{q_0}(s)$の正則点（除去可能特異点）であるから$\sigma_c \ne 1$、すなわち
 
@@ -612,13 +614,13 @@ $$
 
 と書ける。$h(s)$は中心$\sigma_c$で連続ゆえ$\lim_{\sigma \to \sigma_c+} h(\sigma) = h(\sigma_c) \in \mathbb{C}$（実際は実数値）であり、$\kappa > 0$と合わせて$\lim_{\sigma \to \sigma_c+} M_A(\sigma) = -\infty$となる。
 
-他方、任意の実数$\sigma > \sigma_c$では$x \ge X_d$で$A(x) \ge 0$ゆえ、
+他方、任意の実数$\sigma > \sigma_c$では$x \ge X_d$で$A(x) \ge 0$ゆえ$J_\infty(\sigma) = \int_{X_d}^\infty A(x)x^{-\sigma - 1}\,dx \ge 0$であり、
 
 $$
-M_A(\sigma) = I_1(\sigma) + \int_{X_d}^\infty A(x)\,x^{-\sigma - 1}\,dx \ge I_1(\sigma)
+M_A(\sigma) = J_0(\sigma) + J_\infty(\sigma) \ge J_0(\sigma)
 $$
 
-が成り立つ。$I_1$は整関数（$\sigma_c$で連続）ゆえ$\lim_{\sigma \to \sigma_c+} I_1(\sigma) = I_1(\sigma_c) \in \mathbb{R}$であり、$\lim_{\sigma \to \sigma_c+} M_A(\sigma) = -\infty$と矛盾する。したがって$\sigma_c \le \beta$である。
+が成り立つ。$J_0$は整関数（$\sigma_c$で連続）ゆえ$\lim_{\sigma \to \sigma_c+} J_0(\sigma) = J_0(\sigma_c) \in \mathbb{R}$であり、$\lim_{\sigma \to \sigma_c+} M_A(\sigma) = -\infty$と矛盾する。したがって$\sigma_c \le \beta$である。
 
 **ステップ4（$\{\operatorname{Re}(s) > \beta\}$での正則性と$L(\rho, \psi) \ne 0$の結論）**
 
@@ -642,7 +644,7 @@ $$
 >
 > とおくと、$8 \mid q_0$、$d_0 \equiv 7 \pmod 8$、$\gcd(d_0, q_0) = 1$、および$q' \mid q_0$が成り立つ。
 >
-> したがって、各$q' \in \mathbb{N}$と各$\beta \in (\frac{1}{2}, 1)$を固定したとき、$d \equiv d_0 \pmod{q_0}$を満たす各素数$d \in \mathcal{P}$ごとに十分大きなすべての実数$x \ge X_d$で片側上界$R_{q_0}(x) \le x^{\beta - 1}$が成り立つならば、<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】の下でディリクレ$L$関数の一般化リーマン予想（<!--ref:dirichlet-grh#def-41-1|定義 {n}.1-->[定義 41.1](#def-41-1)<!--/ref-->、とくに$q' = 1,\ q_0 = 18480,\ d_0 = 9239$としてリーマンゼータ関数$\zeta(s)$のリーマン予想）が従う。
+> すべての対象法$q' \in \mathbb{N}$とすべての$\beta \in (\frac{1}{2}, 1)$に対し、上記$(q_0, d_0)$の下で$d \equiv d_0 \pmod{q_0}$を満たす各素数$d \in \mathcal{P}$ごとに、ある閾値$X_d \ge 1$（$q', \beta, d$に依存してよい）が存在して、すべての$x \ge X_d$で片側上界$R_{q_0}(x) \le x^{\beta - 1}$が成り立つと仮定する。そのとき、<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】の下でディリクレ$L$関数の一般化リーマン予想（<!--ref:dirichlet-grh#def-41-1|定義 {n}.1-->[定義 41.1](#def-41-1)<!--/ref-->、とくに$q' = 1,\ q_0 = 18480,\ d_0 = 9239$としてリーマンゼータ関数$\zeta(s)$のリーマン予想）が従う。
 
 **証明.**
 
@@ -656,7 +658,7 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 第V部で整えた二重フィルタ$\lambda(n) = \Lambda(n)(1 - \chi_{-d}(n))\mathbf{1}_{n \equiv 1 \pmod{q_0}}$と$q_0 = 18480 q'$の選択は、続く第VI部・第VII部の算術的・保型的な舞台に直結します。
 
 1. **虚$2$次体$\mathbb{Q}(\sqrt{-d})$の分解法則と不活性素数（<!--ch:number-fields..dedekind-hecke-->[第42章](../outline.md#ch-number-fields)〜[第44章](../outline.md#ch-dedekind-hecke)<!--/ch-->）**
-   $d \equiv 7 \pmod 8$の素数は虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の基本判別式$\Delta = -d$を定め、$\chi_{-d}(p) = +1$が分解素数（重み$0$）、$\chi_{-d}(p) = -1$が**不活性素数**（重み$+2$）、例外素数$p = d$（$\chi_{-d}(d) = 0$、重み$+1$）が**分岐素数**に対応します。重みが$+2$となる不活性素数（$\chi_{-d}(p) = -1$）が<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で高い可除性を生み出す主役です。
+   $d \equiv 7 \pmod 8$の素数は虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の基本判別式$\Delta = -d$を定め、因子$1 - \chi_{-d}(p)$の値は$\chi_{-d}(p) = +1$の分解素数で$0$、$\chi_{-d}(p) = -1$の**不活性素数**で$2$、例外素数$p = d$（$\chi_{-d}(d) = 0$）の**分岐素数**で$1$となります（$\lambda(n)$全体にはこれに$\Lambda(n)\mathbf{1}_{n \equiv 1 \pmod{q_0}}$が掛かります）。なお<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->の$d \equiv d_0 = \frac{q_0}{2} - 1 \pmod{q_0}$では$4 \mid q_0$より$d \not\equiv 1 \pmod{q_0}$だが$d^2 \equiv 1 \pmod{q_0}$となるため、$\lambda(d) = 0$である一方、$\lambda(d^2) = \log d$となります。$1 - \chi_{-d}(p) = 2$となる不活性素数（$p \equiv 1 \pmod{q_0}$で$\lambda(p) = 2\log p$）が<!--ch:cm-theta-behrend-->[第47章](../outline.md#ch-cm-theta-behrend)<!--/ch-->以降で高い可除性を生み出す主役です。
 2. **補助法$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$と主要不等式$(\star)$（<!--ch:behrend-iwasawa-tower..main-inequality-->[第48章](../outline.md#ch-behrend-iwasawa-tower)〜[第52章](../outline.md#ch-main-inequality)<!--/ch-->）**
    $18480 \mid q_0$と$d_0 = q_0/2 - 1 \equiv 7 \pmod 8$は、連鎖テータリフトにおいて符号条件や局所レベル条件が干渉しないよう整えます。本章の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->【引用】および後続章で【引用】する結果も含めたうえで、<!--ch:main-inequality-->[第52章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式$(\star)$から各$d$ごとに$R_{q_0}(x) \le x^{\beta - 1}$（$x \ge X_d$）が得られ、<!--ref:dirichlet-grh#cor-41-1|系 {n}.1-->[系 41.1](#cor-41-1)<!--/ref-->へ接続してGRHとリーマン予想の帰着が閉じます。
 :::
@@ -672,15 +674,15 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 ::: info 章末余白コラム：二次ひねり族の零点密度評価と算術級数の級数比較
 #### 1. 悪い素数$d$を数える零点密度評価（【引用】）
 
-<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->は、固定した$N \in \mathbb{N}$、$\gcd(a, N) = 1$なる剰余類の代表元$a \in \mathbb{Z}$（$d \equiv a \pmod N$の素数はすべて$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$）、$\beta > \frac{1}{2}$、$H_0 \ge 0$に対し、箱領域
+<!--ref:dirichlet-grh#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->の<!--ref:dirichlet-grh#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->は、固定した$N \in \mathbb{N}$、$\gcd(a, N) = 1$なる剰余類の代表元$a \in \mathbb{Z}$（$d \equiv a \pmod N$の素数はすべて$d \equiv 7 \pmod 8$かつ$\gcd(N, d) = 1$）、$\beta > \frac{1}{2}$、$H_0 \ge 0$に対し、閉箱
 
 $$
 \mathcal{B}(\beta, H_0) := \bigl\{s \in \mathbb{C} : \operatorname{Re}(s) \ge \beta,\ \lvert\operatorname{Im}(s)\rvert \le H_0\bigr\}
 $$
 
-の内部ですべての$\psi \bmod N$の二次ひねり$L^*(s, \psi\chi_{-d})$が同時に零点をもたない素数$d \equiv a \pmod N$の存在を用いた。$\beta \ge 1$では<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (2)より全素数で成立し、$H_0 = 0$は$\mathcal{B}(\beta, 0) \subset \mathcal{B}(\beta, 1)$より$H_0 = 1$へ帰着できるため、本質的なのは$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）かつ$H_0 > 0$の場合である。
+の境界を含む集合全体ですべての$\psi \bmod N$の二次ひねり$L^*(s, \psi\chi_{-d})$が同時に零点をもたない素数$d \equiv a \pmod N$の存在を用いた。$\beta \ge 1$では<!--ref:dirichlet-grh#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->と<!--ref:dirichlet-grh#prop-41-1|命題 {n}.1-->[命題 41.1](#prop-41-1)<!--/ref--> (2)より対象剰余類$d \equiv a \pmod N$内のすべての素数$d$で成立し、$H_0 = 0$は$\mathcal{B}(\beta, 0) \subset \mathcal{B}(\beta, 1)$より$H_0 = 1$へ帰着できるため、本質的なのは$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）かつ$H_0 > 0$の場合である。
 
-$\mathcal{P}(N, a) := \{d \in \mathcal{P} : d \equiv a \pmod N\}$の中で、少なくとも$1$つの$\psi \bmod N$に対し$L^*(s, \psi\chi_{-d})$が$\mathcal{B}(\beta, H_0)$内に零点をもつような**悪い素数**の集合を$\mathcal{E} \subseteq \mathcal{P}(N, a)$とおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`zero_density_quadTwist`（短縮版Leanコード[`[Ser26]`](../references/bibliography.md#bib-ser26)内に形式証明があり、本書では証明せず**【引用】**とする）によれば、$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）と$H_0 > 0$のもとで、整数$M \in \mathbb{N}$（$M \to \infty$）に対し悪い素数の個数は
+$\mathcal{P}(N, a) := \{d \in \mathcal{P} : d \equiv a \pmod N\}$の中で、少なくとも$1$つの$\psi \bmod N$に対し$L^*(s, \psi\chi_{-d})$が$\mathcal{B}(\beta, H_0)$上に零点をもつような**悪い素数**の集合を$\mathcal{E} \subseteq \mathcal{P}(N, a)$とおく。[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`zero_density_quadTwist`（短縮版Leanコード内に形式証明があり、本書では証明せず**【引用】**とする）によれば、$\beta = \frac{1}{2} + 9\delta$（$0 < \delta < \frac{1}{18}$）と$H_0 > 0$のもとで、整数$M \in \mathbb{N}$（$M \to \infty$）に対し悪い素数の個数は
 
 $$
 \#\{d \in \mathcal{E} : d \le M\} = O_{N, a, H_0, \delta}\!\left(M^{1 - \delta/2}\right)
@@ -698,30 +700,37 @@ $$
 
 #### 2. 算術級数の逆素数和発散との比較原理
 
-この冪の節約$X^{1 - \delta/2}$から良い素数$d \in \mathcal{P}(N, a) \setminus \mathcal{E}$の存在を導くには、算術級数の素数定理を使わずに<!--ch:primes-in-progressions-->[第39章](./ch39-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の<!--ref:primes-in-progressions#thm-39-2|定理 {n}.2-->[定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)を用いる。$\gcd(a, N) = 1$より$\sum_{d \in \mathcal{P}(N, a)} \frac{1}{d} = +\infty$が無条件で成り立ち、また$d \equiv 7 \pmod 8$の素数は$d \ge 7 > e$ゆえ$\log d > 1$を満たすため、比較判定法から
+この冪の節約$X^{1 - \delta/2}$から良い素数$d \in \mathcal{P}(N, a) \setminus \mathcal{E}$の存在を導くには、算術級数の素数定理を使わずに<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)と直接比較する。$\gcd(a, N) = 1$より、対象剰余類全体の逆数和は
 
 $$
-\sum_{d \in \mathcal{P}(N, a)} \frac{\log d}{d} = +\infty
+\sum_{d \in \mathcal{P}(N, a)} \frac{1}{d} = +\infty
 $$
 
-となる。
+と無条件に発散する。
 
-一方、悪い素数の集合$\mathcal{E}$にわたる和を二進区間$2^k \le d < 2^{k + 1}$（$k \in \mathbb{N}$）ごとに切り分けて上界評価【引用】を代入すると、定数$C = C(N, a, H_0, \delta) > 0$を用いて
+一方、素数は$d \ge 2$ゆえ、悪い素数の逆数和を二進区間$2^k \le d < 2^{k + 1}$（$k \in \mathbb{N}$）に分割し、上界$\#\{d \in \mathcal{E} : d \le 2^{k+1}\} \le C(2^{k+1})^{1 - \delta/2}$を代入すれば、各区間の和は
 
 $$
 \begin{aligned}
-\sum_{d \in \mathcal{E}} \frac{\log d}{d}
-&\le \sum_{k=1}^\infty \sum_{\substack{d \in \mathcal{E} \\ 2^k \le d < 2^{k+1}}} \frac{\log d}{d} \\
-&\le \sum_{k=1}^\infty \frac{(k + 1)\log 2}{2^k}\,\#\bigl\{d \in \mathcal{E} : d \le 2^{k+1}\bigr\} \\
-&\le C\,(2^{1 - \delta/2}\log 2)\sum_{k=1}^\infty (k + 1)\,2^{-k\delta/2} < \infty
+\sum_{\substack{d \in \mathcal{E} \\ 2^k \le d < 2^{k+1}}} \frac{1}{d}
+&\le \frac{1}{2^k}\,\#\bigl\{d \in \mathcal{E} : d \le 2^{k+1}\bigr\} \\
+&\le C \cdot 2^{1 - \delta/2} \cdot 2^{-k\delta/2}
 \end{aligned}
 $$
 
-となり、公比$2^{-\delta/2} < 1$より悪い素数全体の重み和は収束する。発散する正項級数から収束する部分級数を差し引いても発散が保たれるため、
+で抑えられる。$\delta > 0$より公比$2^{-\delta/2} < 1$の等比級数が収束するため、
 
 $$
-\sum_{d \in \mathcal{P}(N, a) \setminus \mathcal{E}} \frac{\log d}{d} = +\infty
+\sum_{d \in \mathcal{E}} \frac{1}{d}
+\le C \cdot 2^{1 - \delta/2}\sum_{k=1}^\infty 2^{-k\delta/2}
+< \infty
 $$
 
-が得られ、$\mathcal{P}(N, a) \setminus \mathcal{E}$は無数の良い素数$d$を含む。このように、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`zero_density_quadTwist`が与える冪節約$X^{1 - \delta/2}$と、<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)の無条件な発散評価の対比によって、循環論法のない選択が成立している。
+となる。全体の逆数和$\sum_{d \in \mathcal{P}(N, a)} \frac{1}{d}$から収束する悪い集合の逆数和$\sum_{d \in \mathcal{E}} \frac{1}{d}$を除けば
+
+$$
+\sum_{d \in \mathcal{P}(N, a) \setminus \mathcal{E}} \frac{1}{d} = +\infty
+$$
+
+と発散が保たれ、無数の良い素数$d \in \mathcal{P}(N, a) \setminus \mathcal{E}$の存在が従う。このように、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`zero_density_quadTwist`が与える冪節約$X^{1 - \delta/2}$と<!--ref:primes-in-progressions#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-nonvanishing-l1-and-dirichlet-theorem.md#thm-39-2)<!--/ref--> (3)の無条件な発散評価の対比によって、循環論法のない選択が成立している。
 :::
