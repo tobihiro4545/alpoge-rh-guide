@@ -284,6 +284,7 @@
 32. <a id="bib-leanref"></a>**`[LeanRef]`** **The Lean Language Reference**: [Functions](https://lean-lang.org/doc/reference/latest/The-Type-System/Functions/)、[Propositions](https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/)、[Axioms](https://lean-lang.org/doc/reference/latest/Axioms/)、[Elaboration and Compilation](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/)、および [Lean v4.35.0 の使用公理の収集](https://github.com/leanprover/lean4/blob/v4.35.0/src/Lean/Util/CollectAxioms.lean#L30-L73)、[Lean v4.35.0 の比較器](https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Compare.lean#L34-L87)（`compareAt` と依存宣言の照合）.
     - 関数・命題・公理・コンパイルの仕様と、Lean v4.35.0 における使用公理の収集および `compareAt` による依存宣言の照合の実装を確認できる。
     - Lean v4.35.0 の公理の宣言　[propext](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L1612)、[Classical.choice](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L865)、[Quot.sound](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L543)、[sorryAx](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L794)
+    - Lean v4.35.0 で `Setoid` として与えた同値関係のときの逆向きの定理　[Quotient.exact](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L2208-L2209)
 
 ---
 
