@@ -316,7 +316,7 @@ $$
 複素数上では<!--ref:gauss-sums-functional-eq#thm-40-1|定理 {n}.1-->[定理 40.1](#thm-40-1)<!--/ref--> (3)から$G(\chi_p)^2 = \left(\frac{-1}{p}\right)p$となるが、複素数としての等式をそのまま法$\ell$へ移す操作は定義されない。ここでは<!--ch:finite-fields..frobenius-orbits-->[第27章](./ch27-polynomial-rings-and-finite-fields.md)〜[第28章](./ch28-frobenius-orbits.md)<!--/ch-->で確立した標数$\ell$の有限体$E$に位数$p$の元$\zeta$をとり、有限体の中で同じ計算を組み立て直す<!--mn:mn-40-3-->。
 
 ::: margin mn-40-3 | 有限体での直接構成 | 有限体の中で同じ計算を組み立て直す
-<!--ch:number-fields-->[第42章](../outline.md#ch-number-fields)<!--/ch-->の代数的整数環と素イデアルを経由して還元を定式化する方法もありますが、標数$\ell$の有限体の中に位数$p$の元$\zeta$を直接用意すれば、すべての計算が有限体内の演算だけで完結します。
+<!--ch:number-fields-->[第42章](./ch42-number-fields-and-inert-primes.md)<!--/ch-->の代数的整数環と素イデアルを経由して還元を定式化する方法もありますが、標数$\ell$の有限体の中に位数$p$の元$\zeta$を直接用意すれば、すべての計算が有限体内の演算だけで完結します。
 :::
 
 <a id="thm-40-2"></a>
