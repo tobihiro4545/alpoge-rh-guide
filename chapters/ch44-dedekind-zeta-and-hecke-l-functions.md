@@ -362,7 +362,7 @@ $$
 
 [`[Rohr]`](../references/bibliography.md#bib-rohr)では、導手$\mathfrak{f}_{\psi_{\mathrm{H}}}$の原始ヘッケ量指標$\psi_{\mathrm{H}}^*$と導手$\mathfrak{f}_\chi = \mathfrak{f}_{\psi_{\mathrm{H}}}$のイデール類指標$\chi$の$1$対$1$対応が与えられている。すなわち[`[Rohr]`](../references/bibliography.md#bib-rohr) Lecture 2 の式 (2.14) が量指標から$\chi$を作り、同 Proposition 2.1 (a) により未分岐な$\mathfrak{p} \nmid \mathfrak{f}_\chi$での値は$\chi_{\mathfrak{p}}(\varpi_{\mathfrak{p}}) = \psi_{\mathrm{H}}^*(\mathfrak{p})$となる。
 
-一方、分母を払って法$\mathfrak{f}_\chi$で$1$に合同な主元$\alpha \in K^\times$に対する剰余一致条件は[`[Rohr]`](../references/bibliography.md#bib-rohr) Lecture 1 の式 (1.10) で$\widetilde{\psi}_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \chi_\infty(\alpha)^{-1}$と定められている。したがって本書の定義 44.2 (2)の延長$\widetilde{\psi}_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \psi_\infty(\alpha)$と比べれば、無限成分の積$\chi_\infty$と$\psi_\infty$は
+一方、分母を払って法$\mathfrak{f}_\chi$で$1$に合同な主元$\alpha \in K^\times$に対する剰余一致条件は[`[Rohr]`](../references/bibliography.md#bib-rohr) Lecture 1 の式 (1.10) で$\widetilde{\psi}_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \chi_\infty(\alpha)^{-1}$と定められている。同じ Lecture 1 §2, p. 8 の式 (1.12) 直後に記されたとおり、この合同条件を満たす主元の埋め込み像は$(\mathbb{R}^\times)^{r_1} \times (\mathbb{C}^\times)^{r_2}$で稠密である。無限成分の積$\chi_\infty$と定義 44.2 (1)の$\psi_\infty$はいずれもこの直積上の連続準同型から定まるので、そこでの一致は直積全体の一致を導く。したがって本書の定義 44.2 (2)の延長$\widetilde{\psi}_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \psi_\infty(\alpha)$とこの合同条件のもとで比べれば、$\chi_\infty$と$\psi_\infty$は$K^\times$全体でも
 
 $$
 \chi_\infty(\alpha) = \psi_\infty(\alpha)^{-1} \qquad (\alpha \in K^\times)
@@ -472,7 +472,7 @@ $$
 >
 >    が成り立つ。
 
-定理 44.3 はユニタリなイデール類指標一般に対して本書では証明せず、**アレクサンダー・ポーリン**（Alexander Paulin）の講義録 *Number Theory: From Number Fields to the Langlands Program*（[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7, Definition 10.7.1, Theorem 10.7.2, p. 95）において同書の記号$\Lambda(\chi, s)$を本書の$\widehat{L}(s, \chi)$に対応させた、判別式と導手の冪を外に出す<!--mn:mn-44-5-->定式化の結果（証明は**ディナカル・ラマクリシュナン**（Dinakar Ramakrishnan）・**ロバート・ヴァレンザ**（Robert J. Valenza）著 *Fourier Analysis on Number Fields* [`[RV99]`](../references/bibliography.md#bib-rv99) §7.4, Theorem 7-19）を用いる。
+定理 44.3 の一般の場合はポーリンの講義録[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7, Definition 10.7.1, Theorem 10.7.2, p. 95 による。判別式と導手の冪を外に出す<!--mn:mn-44-5-->この規約では、同書の$\Lambda(\chi, s)$が本書の$\widehat{L}(s, \chi)$に当たる。証明はラマクリシュナンとヴァレンザの[`[RV99]`](../references/bibliography.md#bib-rv99) §7.4, Theorem 7-19 を参照されたい。
 
 ::: margin mn-44-5 | 完備化の規約と参考文献の向き | 判別式と導手の冪を外に出す
 [`[RV99]`](../references/bibliography.md#bib-rv99) §7.4 Theorem 7-19 では$1 - s$側を左辺に、$s$側と$\varepsilon$因子を右辺に置くので、因子をそのまま本書の右辺へ写せません。なお本書の式で$A = \lvert d_K\rvert\mathrm{N}(\mathfrak{f}_\chi)$とし$\Lambda(s, \chi) = A^{s/2}\widehat{L}(s, \chi)$と置くなら$\Lambda(s, \chi) = W(\chi)\Lambda(1 - s, \chi^{-1})$となります（<!--ch:gauss-sums-functional-eq-->[第40章](./ch40-gauss-sums-and-functional-equation.md)<!--/ch-->の$\xi(s, \chi)$はパリティ$\varepsilon_1 \in \{0, 1\}$を含む$q^{(s + \varepsilon_1)/2}$を用いています）。
@@ -520,7 +520,7 @@ $$
 
 を得る。$q^{(s + 1)/2}$で割れば指数差が$\frac{1}{2} - s$となり、$\widehat{L}(s, \mathbf{1}) = \varepsilon(\chi_\Delta)\,\lvert d_K\rvert^{1/2 - s}\,\widehat{L}(1 - s, \mathbf{1})$が導かれ、定理 44.3 (2)との一致から$W(\mathbf{1}) = \varepsilon(\chi_\Delta)$と読める。とくに$K = \mathbb{Q}(i)$（$q = 4$）では$G(\chi_{-4}) = e(1/4) - e(3/4) = 2i$より$\tau = 0$で$\varepsilon(\chi_{-4}) = i^{-1}\frac{2i}{2} = 1$すなわち$W(\mathbf{1}) = 1$である（$\tau \ne 0$では$W(\lvert\cdot\rvert_{\mathbb{A}_{\mathbb{Q}(i)}}^{-i\tau}) = 4^{i\tau}$）。
 
-なお本書が<!--ref:dirichlet-grh#def-41-1|第{n}章 定義 {n}.1-->[第41章 定義 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-1)<!--/ref-->で定式化し<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で証明するのは$\zeta(s)$のリーマン予想とディリクレ$L$関数のGRHであり、$2$次体のゼータへの帰結は<!--ch:unconditional-consequences-->[第61章](../outline.md#ch-unconditional-consequences)<!--/ch-->で、本書と別に公表された一般の数体の結果は<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->で扱う。
+なお本書が<!--ref:dirichlet-grh#def-41-1|第{n}章 定義 {n}.1-->[第41章 定義 41.1](./ch41-gauss-sums-and-dirichlet-grh.md#def-41-1)<!--/ref-->で定式化し<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->で主要な定理を用いて導くのは$\zeta(s)$のリーマン予想とディリクレ$L$関数のGRHであり、$2$次体のゼータへの帰結は<!--ch:unconditional-consequences-->[第61章](../outline.md#ch-unconditional-consequences)<!--/ch-->で、本書と別に公表された一般の数体の結果は<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->で扱う。
 
 ::: tip ここを覚えておこう（後の章への伏線）：虚2次体からCM体へ、そしてヘッケ$L$値の比へ
 次章<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->はガウス整数の二平方和から多変数ポアソン和と$E_8$格子の$240$本へ進み、<!--ch:modular-forms-theta-->[第46章](../outline.md#ch-modular-forms-theta)<!--/ch-->で基本領域と零点数から次元を絞り、<!--ch:lattice-theta-poincare-->[第47章](../outline.md#ch-lattice-theta-poincare)<!--/ch-->で全点数を決めます。続く<!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->〜<!--ch:algebraic-automorphic-forms-->[第49章](../outline.md#ch-algebraic-automorphic-forms)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築し、第VIII部では同じ正規化で二つのリフトを比較するために<!--ch:doubling-rallis-->[第55章](../outline.md#ch-doubling-rallis)<!--/ch-->のラリス内積公式でひねりの比をとって**ヘッケ$L$値の比**を取り出し、<!--ch:arithmetic-lower-bound-->[第56章](../outline.md#ch-arithmetic-lower-bound)<!--/ch-->（[`[Ser26]`](../references/bibliography.md#bib-ser26) 定理C）の算術的下界と<!--ch:main-inequality-->[第57章](../outline.md#ch-main-inequality)<!--/ch-->の主要不等式へ結びます。
@@ -535,7 +535,7 @@ $$
 
 <a id="col-44-01"></a>
 ::: info 章末余白コラム：エーリッヒ・ヘッケ——1917年のデデキントゼータ関数から量指標へ
-1870年代にデデキントがイデアル論とともに$\zeta_K(s)$を導入して以来（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）、本編<!--ref:dedekind-hecke#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->で証明した$2$次体では$\zeta(s)L(s, \chi_\Delta)$という因数分解が関数等式への近道だった。では、この近道に頼らず、どんな数体にも通用する証明を与えられるだろうか。
+1870年代にデデキントはイデアル論とともに$\zeta_K(s)$を導入した（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。本編<!--ref:dedekind-hecke#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->で扱った$2$次体では、$\zeta(s)L(s, \chi_\Delta)$という因数分解が関数等式への近道だった。では、この近道に頼らず、どんな数体にも通用する証明を与えられるだろうか。
 
 伝記資料[`[HeckeHist]`](../references/bibliography.md#bib-heckehist)およびカルティエのゼータ関数史論考[`[Cart93]`](../references/bibliography.md#bib-cart93)（文献表 `[H1917]` と `[H1918-1920]`）が区別する通り、**エーリッヒ・ヘッケ**（Erich Hecke）はこれを$2$段階で解決した。まず**1917年**の論文（`[H1917]`）では$K$の実・複素埋め込み空間上の多変数テータ関数とポアソン和公式により、一般の代数体$K$の$\zeta_K(s)$の解析接続と関数等式を確立した。
 
