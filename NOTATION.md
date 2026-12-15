@@ -251,16 +251,16 @@
 | $d_K$ | 代数体$K$の判別式（体判別式） | $\mathcal{O}_K$の整基底$\omega_1, \dots, \omega_n$に対する$\operatorname{disc}(\omega_1, \dots, \omega_n)$ |
 | $D, \Delta$ | 2次体$\mathbb{Q}(\sqrt{D})$を定める無平方整数$D \ne 0, 1$および基本判別式$\Delta = d_K$ | <!--ch:number-fields-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)<!--/ch-->で導入。$D \equiv 1 \pmod 4$では$\Delta = D$、$D \equiv 2, 3 \pmod 4$では$\Delta = 4D$として$D$と$\Delta$を区別する。ステパノフ法の次数上界$D$（<!--ch:stepanov-->[第34章](./chapters/ch34-stepanov-method-proof.md)<!--/ch-->内限定）やラプラシアン$\Delta u$（§2）とは文脈で区別する |
 | $\mathfrak{p}, \mathfrak{a}$ | $\mathcal{O}_K$の素イデアルおよび整イデアル | |
-| $\mathfrak{p}^{-1}$ | 非零素イデアル$\mathfrak{p} \subset \mathcal{O}_K$の逆イデアル$\{x \in K : x\mathfrak{p} \subset \mathcal{O}_K\}$ | <!--ch:number-fields-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)<!--/ch-->の素イデアル一意分解の証明で使用 |
-| $\mathrm{N}\mathfrak{a}, \mathrm{N}(\mathfrak{a})$ | 非零整イデアル$\mathfrak{a} \subset \mathcal{O}_K$の絶対ノルム$\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}`を使用（$\mathrm{N}(\mathfrak{a})$とも記す）。単項イデアルでは$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$（$\alpha \in \mathcal{O}_K \setminus \{0\}$） |
+| $\mathfrak{p}^{-1}$ | 非零素イデアル$\mathfrak{p} \subseteq \mathcal{O}_K$の逆イデアル$\{x \in K : x\mathfrak{p} \subseteq \mathcal{O}_K\}$ | <!--ch:number-fields-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)<!--/ch-->の素イデアル一意分解の証明で使用 |
+| $\mathrm{N}\mathfrak{a}, \mathrm{N}(\mathfrak{a})$ | 非零整イデアル$\mathfrak{a} \subseteq \mathcal{O}_K$の絶対ノルム$\#(\mathcal{O}_K/\mathfrak{a})$ | `\mathrm{N}`を使用（$\mathrm{N}(\mathfrak{a})$とも記す）。単項イデアルでは$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$（$\alpha \in \mathcal{O}_K \setminus \{0\}$） |
 | $e(\mathfrak{p}/p), f(\mathfrak{p}/p), g$ | 有理素数$p$の上にある素イデアル$\mathfrak{p} \mid p\mathcal{O}_K$の分岐指数・剰余次数、および$p\mathcal{O}_K$に現れる相異なる素イデアルの個数 | 基本等式$\sum_{i=1}^g e(\mathfrak{p}_i/p)f(\mathfrak{p}_i/p) = [K:\mathbb{Q}]$を満たす。滑らかな射影曲線の種数$g$やステパノフ法の$e = (q - 1)/2$とは文脈で区別する |
-| $e(\mathfrak{P}/\mathfrak{p}), f(\mathfrak{P}/\mathfrak{p}), \kappa(\mathfrak{p})$ | 拡大$E/F$における素イデアル$\mathfrak{P} \mid \mathfrak{p}\mathcal{O}_E$の相対分岐指数・相対剰余次数、および剰余体$\kappa(\mathfrak{p}) := \mathcal{O}_F/\mathfrak{p}$ | 整関数の位数$\kappa(f)$（§2）とは引数・文脈で区別する |
-| $\tau_E, E^+$ | CM体$E$の内在的複素共役$\tau_E$と、その固定体$E^+$（$E$の最大総実部分体） | すべての複素埋め込みと可換な対合。上半平面の変数$\tau \in \mathbb{H}$（§2）とは添字$E$で区別する |
+| $e(\mathfrak{P}/\mathfrak{p}), f(\mathfrak{P}/\mathfrak{p}), \kappa(\mathfrak{p})$ | 拡大$E/F$における非零素イデアル$\mathfrak{p} \subseteq \mathcal{O}_F$の上にある素イデアル$\mathfrak{P} \mid \mathfrak{p}\mathcal{O}_E$の相対分岐指数・相対剰余次数、および剰余体$\kappa(\mathfrak{p}) := \mathcal{O}_F/\mathfrak{p}$ | 整関数の位数$\kappa(f)$（§2）とは引数・文脈で区別する |
+| $\tau_E, E^+$ | CM体$E$の内在的複素共役$\tau_E$と、その固定体$E^+$（$E$の最大総実部分体） | すべての埋め込み$\sigma\colon E\to\mathbb{C}$に対し$\sigma(\tau_E x)=\overline{\sigma(x)}$を満たす対合。上半平面の変数$\tau \in \mathbb{H}$（§2）とは添字$E$で区別する |
 | $\zeta_K(s)$ | 代数体$K$のデデキントゼータ関数$\sum_{\mathfrak{a} \ne 0} (\mathrm{N}\mathfrak{a})^{-s}$（非零整イデアルの絶対ノルムによる和） | $\operatorname{Re}(s) > 1$での定義・オイラー積とその有理型接続。曲線の合同ゼータ$\zeta_C(s)$や多項式環ゼータ$\zeta_{\mathbb{F}_q[T]}(s)$とは添字で区別する |
 | $\psi_{\mathrm{H}}, \mathfrak{m}, \mathfrak{f}$ | 一般の数体$K$上のユニタリなヘッケ量指標$\psi_{\mathrm{H}}$と、その法イデアル$\mathfrak{m}$および導手イデアル$\mathfrak{f}$ | チェビシェフ関数$\psi(x)$（§4）とは添字$\mathrm{H}$で区別する |
-| $\psi_\infty$ | ヘッケ量指標$\psi_{\mathrm{H}}$の無限型（アルキメデス素点での連続準同型成分） | イデール側の無限成分に逆数規約を用いる |
+| $\psi_\infty$ | ヘッケ量指標$\psi_{\mathrm{H}}$の無限型（アルキメデス素点での連続準同型成分） | イデール類指標$\chi$の無限成分とは逆数規約$\chi_\infty = \psi_\infty^{-1}$を用いる |
 | $\Gamma_{\mathbb{R}}(s), \Gamma_{\mathbb{C}}(s)$ | 実素点・複素素点の二種の局所因子$\Gamma_{\mathbb{R}}(s) := \pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\mathbb{C}}(s) := 2(2\pi)^{-s}\Gamma(s)$ | ヘッケ$L$関数の完備化に用いる |
-| $L(s, \psi_{\mathrm{H}})$ | 一般の数体$K$上のユニタリなヘッケ量指標$\psi_{\mathrm{H}}$に付随するヘッケ$L$関数 | $\operatorname{Re}(s) > 1$での定義・オイラー積と解析接続。完備化には判別式と導手の冪を含めない規約を用いる |
+| $L(s, \psi_{\mathrm{H}})$ | 一般の数体$K$上のユニタリなヘッケ量指標$\psi_{\mathrm{H}}$に付随するヘッケ$L$関数 | $\operatorname{Re}(s) > 1$での定義・オイラー積と有理型接続。完備化には判別式と導手の冪を含めない規約を用いる |
 | $e(1/m)$ | $1$の原始$m$乗根 $e^{2\pi i/m}$ | ゼータ関数との衝突を避け **$\zeta_m$ は使わない** |
 | $\boldsymbol{\mu}_m$ | $1$の$m$乗根全体のなす巡回群 | 太字 `\boldsymbol{\mu}_m` |
 | $K_m, \Phi_m(T)$ | 第$m$円分体$K_m := \mathbb{Q}(e(1/m))$および第$m$円分多項式$\Phi_m(T)$ | ヴェイユ明示公式の双対変換$\Phi(s)$（§7）とは添字$m$と変数$T$で区別する |
