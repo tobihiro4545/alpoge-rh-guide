@@ -283,6 +283,7 @@
     - Lean 4における命題と証明、量化子および等号の扱いの基礎を確認できる。
 32. <a id="bib-leanref"></a>**`[LeanRef]`** **The Lean Language Reference**: [Functions](https://lean-lang.org/doc/reference/latest/The-Type-System/Functions/)、[Propositions](https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/)、[Axioms](https://lean-lang.org/doc/reference/latest/Axioms/)、[Elaboration and Compilation](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/)、および [Lean v4.35.0 の使用公理の収集](https://github.com/leanprover/lean4/blob/v4.35.0/src/Lean/Util/CollectAxioms.lean#L30-L73)、[Lean v4.35.0 の比較器](https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Compare.lean#L34-L87)（`compareAt` と依存宣言の照合）.
     - 関数・命題・公理・コンパイルの仕様と、Lean v4.35.0 における使用公理の収集および `compareAt` による依存宣言の照合の実装を確認できる。
+    - Lean v4.35.0 の公理の宣言　[propext](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L1612)、[Classical.choice](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L865)、[Quot.sound](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L543)、[sorryAx](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L794)
 
 ---
 
@@ -334,7 +335,7 @@
    - 命題の照合と監査　[比較用の命題](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Challenge.lean)、[照合設定](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/comparator.json)、[五定理の公理一覧を出すスクリプト](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/scripts/PrintAxioms.lean)
 5. <a id="bib-mathlib435"></a>**`[Mathlib435]`** **Lean 4用数学ライブラリ Mathlib**, 短縮版（readable edition、Lean v4.35.0）の依存先コミット `56a005855ea17e0b0958f73ec801ae140b0a1679`
    - 短縮版が依存する Mathlib の当該コミットにおける、素数・零の除法・級数収束・ゼータ関数・指標およびディリクレ$L$関数の定義を確認できる。
-   - 素数と零　[素数の無限性](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Prime/Infinite.lean#L30-L45)、[零の逆元](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/GroupWithZero/Defs.lean#L218)、[零による除法](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/GroupWithZero/Basic.lean#L401)
+   - 素数と零　[素数の無限性](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Prime/Infinite.lean#L30-L45)、[零の逆元](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/GroupWithZero/Defs.lean#L218)、[零による除法](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/GroupWithZero/Basic.lean#L401)、[素数の性質と最小素因数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Prime/Defs.lean#L191-L285)
    - 級数とゼータ関数　[L級数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/Basic.lean#L74)、[リーマンゼータ関数とリーマン予想](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L121-L242)、[原点での値](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean#L585-L587)
    - 級数の収束　[不収束の場合の値](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean#L133-L146)、[有限次元での絶対収束](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L605-L608)
    - フルヴィッツゼータとガンマ因子　[フルヴィッツゼータ](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean#L51-L76)、[実素点のガンマ因子](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean#L46-L76)
@@ -349,7 +350,7 @@
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
-   - **ミレニアム懸賞問題の公式規定**の[規定の原文](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査の必要条件として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。
+   - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査の必要条件として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
