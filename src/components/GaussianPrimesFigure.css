@@ -1,5 +1,15 @@
 /* 第43章 図 43.1 ガウス整数で素数はどう分かれるか（GaussianPrimesFigure.tsx）専用最小スタイル */
 
+.gp-root {
+  min-width: 0;
+}
+
+@container p3-root (min-width: 681px) {
+  .gp-root .p3-plot-head {
+    min-height: 2.15em;
+  }
+}
+
 .gp-inspect-bar {
   display: flex;
   flex-wrap: wrap;

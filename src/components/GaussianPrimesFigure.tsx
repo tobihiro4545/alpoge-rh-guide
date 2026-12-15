@@ -481,22 +481,10 @@ function GaussianLatticeSvg({
     }
   };
 
-  // 選択中格子点のラベル位置（外向き放射方向に置き、枠内へ安全クランプ）
-  const selectedLabel = useMemo(() => {
-    if (!selectedPoint) return null;
-    const px = mapX(selectedPoint.x);
-    const py = mapY(selectedPoint.y);
-    const len = Math.hypot(selectedPoint.x, selectedPoint.y);
-    const ux = len > 0 ? selectedPoint.x / len : 1;
-    const uy = len > 0 ? -selectedPoint.y / len : -1;
-    const text = selectedPoint.plainLabel;
-    const estHalfW = Math.max(14, text.length * 3.4 + 4);
-    const rawX = px + ux * 15;
-    const rawY = py + uy * 15 + 3.5;
-    const x = clamp(rawX, SQ_X + estHalfW + 2, SQ_X + SQUARE_SIZE - estHalfW - 2);
-    const y = clamp(rawY, SQ_Y + 12, SQ_Y + SQUARE_SIZE - 4);
-    return { x, y, text, color: orbitColorVar(selectedPoint.orbitId) };
-  }, [selectedPoint, pxPerUnit]);
+  const tabStopKey =
+    selectedPoint && analysis.circlePoints.some((cp) => cp.key === selectedPoint.key)
+      ? selectedPoint.key
+      : (analysis.circlePoints[0]?.key ?? null);
 
   const ariaLabel =
     analysis.kind === 'inert'
@@ -505,7 +493,7 @@ function GaussianLatticeSvg({
 
   return (
     <div className="p3-svg-wrap">
-      <svg className="p3-svg" viewBox={`0 0 ${SVG_W} ${SVG_H}`} role="img" aria-label={ariaLabel}>
+      <svg className="p3-svg" viewBox={`0 0 ${SVG_W} ${SVG_H}`} role="group" aria-label={ariaLabel}>
         <defs>
           <clipPath id={clipId}>
             <rect x={SQ_X} y={SQ_Y} width={SQUARE_SIZE} height={SQUARE_SIZE} />
@@ -551,64 +539,77 @@ function GaussianLatticeSvg({
 
         <g clipPath={`url(#${clipId})`}>
           {/* 背景格子点 */}
-          {bgPoints.map((pt) => (
-            <circle
-              key={`bg-${pt.x}-${pt.y}`}
-              cx={mapX(pt.x)}
-              cy={mapY(pt.y)}
-              r={pt.x === 0 && pt.y === 0 ? bgDotR + 0.9 : bgDotR}
-              fill={pt.x === 0 && pt.y === 0 ? 'var(--bg-main)' : 'var(--p3-muted)'}
-              stroke={pt.x === 0 && pt.y === 0 ? 'var(--p3-axis)' : 'none'}
-              strokeWidth={pt.x === 0 && pt.y === 0 ? 1.4 : 0}
-              opacity={pt.x === 0 && pt.y === 0 ? 1 : 0.42}
-            />
-          ))}
-
-          {/* 半径 √p の円 */}
-          <circle
-            cx={ORIGIN_X}
-            cy={ORIGIN_Y}
-            r={analysis.radius * pxPerUnit}
-            fill="none"
-            stroke={analysis.kind === 'inert' ? 'var(--p3-secondary)' : 'var(--p3-axis)'}
-            strokeWidth={analysis.kind === 'inert' ? 1.65 : 1.35}
-            strokeDasharray={analysis.kind === 'inert' ? '5 3' : '4 3'}
-            opacity={0.92}
-          />
-
-          {/* 単元倍軌道の正方形ガイド（±1, ±i 回転の 4 点を結ぶ） */}
-          {analysis.orbits.map((orbit) => {
-            const isActive = activeOrbitId === orbit.orbitId;
-            const poly = orbit.points
-              .map((cp) => `${mapX(cp.x).toFixed(2)},${mapY(cp.y).toFixed(2)}`)
-              .join(' ');
-            return (
-              <polygon
-                key={`orb-${orbit.orbitId}`}
-                points={poly}
-                fill="none"
-                stroke={orbitColorVar(orbit.orbitId)}
-                strokeWidth={isActive ? 1.45 : 1.0}
-                strokeDasharray="3 2.5"
-                opacity={activeOrbitId === null ? 0.45 : isActive ? 0.72 : 0.24}
+          <g pointerEvents="none">
+            {bgPoints.map((pt) => (
+              <circle
+                key={`bg-${pt.x}-${pt.y}`}
+                cx={mapX(pt.x)}
+                cy={mapY(pt.y)}
+                r={pt.x === 0 && pt.y === 0 ? bgDotR + 0.9 : bgDotR}
+                fill={pt.x === 0 && pt.y === 0 ? 'var(--bg-main)' : 'var(--p3-muted)'}
+                stroke={pt.x === 0 && pt.y === 0 ? 'var(--p3-axis)' : 'none'}
+                strokeWidth={pt.x === 0 && pt.y === 0 ? 1.4 : 0}
+                opacity={pt.x === 0 && pt.y === 0 ? 1 : 0.42}
               />
-            );
-          })}
+            ))}
 
-          {/* 選択中の格子点への動径線 */}
-          {selectedPoint ? (
-            <line
-              x1={ORIGIN_X}
-              y1={ORIGIN_Y}
-              x2={mapX(selectedPoint.x)}
-              y2={mapY(selectedPoint.y)}
-              stroke={orbitColorVar(selectedPoint.orbitId)}
-              strokeWidth={1.65}
-              opacity={0.78}
+            {/* 半径 √p の円 */}
+            <circle
+              cx={ORIGIN_X}
+              cy={ORIGIN_Y}
+              r={analysis.radius * pxPerUnit}
+              fill="none"
+              stroke={analysis.kind === 'inert' ? 'var(--p3-secondary)' : 'var(--p3-axis)'}
+              strokeWidth={analysis.kind === 'inert' ? 1.65 : 1.35}
+              strokeDasharray={analysis.kind === 'inert' ? '5 3' : '4 3'}
+              opacity={0.92}
             />
-          ) : null}
 
-          {/* 円上の格子点（クリック・キーボード選択可能） */}
+            {/* 単元倍軌道の正方形ガイド（±1, ±i 回転の 4 点を結ぶ） */}
+            {analysis.orbits.map((orbit) => {
+              const isActive = activeOrbitId === orbit.orbitId;
+              const poly = orbit.points
+                .map((cp) => `${mapX(cp.x).toFixed(2)},${mapY(cp.y).toFixed(2)}`)
+                .join(' ');
+              return (
+                <polygon
+                  key={`orb-${orbit.orbitId}`}
+                  points={poly}
+                  fill="none"
+                  stroke={orbitColorVar(orbit.orbitId)}
+                  strokeWidth={isActive ? 1.45 : 1.0}
+                  strokeDasharray="3 2.5"
+                  opacity={activeOrbitId === null ? 0.45 : isActive ? 0.72 : 0.24}
+                />
+              );
+            })}
+
+            {/* 選択中の格子点への動径線と選択リング（全マーカーの背面に描画） */}
+            {selectedPoint ? (
+              <>
+                <line
+                  x1={ORIGIN_X}
+                  y1={ORIGIN_Y}
+                  x2={mapX(selectedPoint.x)}
+                  y2={mapY(selectedPoint.y)}
+                  stroke={orbitColorVar(selectedPoint.orbitId)}
+                  strokeWidth={1.65}
+                  opacity={0.78}
+                />
+                <circle
+                  cx={mapX(selectedPoint.x)}
+                  cy={mapY(selectedPoint.y)}
+                  r={8.4}
+                  fill="none"
+                  stroke={orbitColorVar(selectedPoint.orbitId)}
+                  strokeWidth={1.7}
+                  opacity={0.88}
+                />
+              </>
+            ) : null}
+          </g>
+
+          {/* 円上の格子点（クリック・キーボード選択可能、roving tabIndex） */}
           {analysis.circlePoints.map((cp, idx) => {
             const px = mapX(cp.x);
             const py = mapY(cp.y);
@@ -632,7 +633,7 @@ function GaussianLatticeSvg({
                 }}
                 className="gp-svg-hit"
                 role="button"
-                tabIndex={0}
+                tabIndex={cp.key === tabStopKey ? 0 : -1}
                 aria-label={`格子点 ${cp.plainLabel}（${orbitName}、対応根 t=${cp.rootT}）`}
                 aria-pressed={isSelected}
                 onClick={() => onSelectPoint(cp)}
@@ -648,31 +649,14 @@ function GaussianLatticeSvg({
                   fill="none"
                   stroke="var(--accent)"
                   strokeWidth={2}
+                  pointerEvents="none"
                 />
-                {isSelected ? (
-                  <circle cx={px} cy={py} r={8.6} fill="none" stroke={color} strokeWidth={1.7} opacity={0.85} />
-                ) : null}
                 <g opacity={opacity}>
                   <OrbitMarkerShape orbitId={cp.orbitId} cx={px} cy={py} size={baseSize} fill={color} />
                 </g>
               </g>
             );
           })}
-
-          {/* 選択点ラベル */}
-          {selectedLabel ? (
-            <text
-              x={selectedLabel.x}
-              y={selectedLabel.y}
-              textAnchor="middle"
-              fontSize={10.2}
-              fontWeight={700}
-              fill={selectedLabel.color}
-              className="gp-svg-label p3-svg-math"
-            >
-              {selectedLabel.text}
-            </text>
-          ) : null}
         </g>
 
         <rect x={SQ_X} y={SQ_Y} width={SQUARE_SIZE} height={SQUARE_SIZE} fill="none" stroke="var(--border)" strokeWidth={1} />
@@ -691,6 +675,12 @@ function GaussianLatticeSvg({
  * 上段右 SVG：F_p 上の t ↦ (t² + 1) mod p の剰余点列（p=41 対応・キーボード対応）
  * ============================================================================ */
 
+const RES_X_INSET = 14;
+const RES_INNER_W = PLOT_W - RES_X_INSET * 2; // 220
+const RES_Y_INSET_TOP = 15;
+const RES_Y_INSET_BOTTOM = 28;
+const RES_INNER_H = PLOT_H - RES_Y_INSET_TOP - RES_Y_INSET_BOTTOM; // 203
+
 function ResidueModPSvg({
   analysis,
   selectedT,
@@ -704,21 +694,18 @@ function ResidueModPSvg({
   const nodeRefs = useRef<Map<number, SVGGElement>>(new Map());
 
   const p = analysis.p;
-  const xMin = -0.65;
-  const xMax = p - 1 + 0.65;
-  const yPadLo = p === 2 ? 0.35 : Math.max(0.75, (p - 1) * 0.08);
-  const yPadHi = p === 2 ? 0.45 : Math.max(1.0, (p - 1) * 0.11);
-  const yMin = -yPadLo;
-  const yMax = p - 1 + yPadHi;
+  const span = Math.max(1, p - 1);
 
-  const mapX = (t: number) => PAD_L + ((t - xMin) / (xMax - xMin)) * PLOT_W;
-  const mapY = (v: number) => PAD_T + ((yMax - v) / (yMax - yMin)) * PLOT_H;
+  const mapX = (t: number) => PAD_L + RES_X_INSET + (t / span) * RES_INNER_W;
+  const mapY = (v: number) => PAD_T + RES_Y_INSET_TOP + ((span - v) / span) * RES_INNER_H;
 
   const ticks = useMemo(() => buildResidueAxisTicks(p), [p]);
-  const hitHalfW = Math.min(11, Math.max(2.9, (PLOT_W / (p + 0.3)) * 0.48));
-  const normalDotR = p <= 13 ? 3.5 : p <= 23 ? 2.9 : 2.35;
-  const rootSize = p <= 17 ? 5.0 : 4.5;
+  const stepPx = RES_INNER_W / span;
+  const hitHalfW = Math.min(11, stepPx * 0.49);
+  const normalDotR = p <= 13 ? 3.5 : p <= 23 ? 2.8 : 2.15;
+  const rootSize = p <= 17 ? 5.0 : 4.4;
   const zeroY = mapY(0);
+  const tabStopT = selectedT >= 0 && selectedT < p ? selectedT : 0;
 
   const handleResidueKeyDown = (e: KeyboardEvent<SVGGElement>, t: number) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -743,63 +730,32 @@ function ResidueModPSvg({
     }
   };
 
-  // 根ラベルの重なり回避（2根が近接する場合は左右へ逃がす）
+  // 根ラベルのみをゼロ行の下（フォーカス輪と下枠の間の独立領域）に配置
   const rootLabels = useMemo(() => {
     const roots = analysis.residues.filter((r) => r.isRoot && r.orbitId !== null);
-    if (roots.length === 0) return [];
-    const closePair =
-      roots.length === 2 && Math.abs(mapX(roots[1].t) - mapX(roots[0].t)) < 48;
-    return roots.map((r, idx) => {
+    return roots.map((r) => {
       const px = mapX(r.t);
       const text = `t=${r.t}`;
-      const estHalf = text.length * 3.2 + 4;
-      let lx = px;
-      let anchor: 'start' | 'middle' | 'end' = 'middle';
-      if (closePair) {
-        if (idx === 0) {
-          lx = px - 5;
-          anchor = 'end';
-        } else {
-          lx = px + 5;
-          anchor = 'start';
-        }
-      } else if (px - estHalf < PAD_L + 3) {
-        lx = PAD_L + 4;
-        anchor = 'start';
-      } else if (px + estHalf > PAD_L + PLOT_W - 3) {
-        lx = PAD_L + PLOT_W - 4;
-        anchor = 'end';
-      }
+      const estHalf = text.length * 2.9 + 3;
+      const x = clamp(px, PAD_L + estHalf + 2, PAD_L + PLOT_W - estHalf - 2);
       return {
         t: r.t,
-        x: lx,
-        y: zeroY - 10.5,
-        anchor,
+        x,
+        y: zeroY + 21,
         text,
         color: orbitColorVar(r.orbitId as GaussianOrbitId)
       };
     });
-  }, [analysis.residues, p, zeroY]);
+  }, [analysis.residues, span, zeroY]);
 
   const selectedRes = analysis.residues[selectedT];
-  const selectedNonRootLabel = useMemo(() => {
-    if (!selectedRes || selectedRes.isRoot) return null;
-    const px = mapX(selectedRes.t);
-    const py = mapY(selectedRes.value);
-    const text = `t=${selectedRes.t}`;
-    const estHalf = text.length * 3.2 + 4;
-    const x = clamp(px, PAD_L + estHalf + 3, PAD_L + PLOT_W - estHalf - 3);
-    const placeBelow = py < PAD_T + 20;
-    const y = placeBelow ? py + 15 : py - 9.5;
-    return { x, y, text };
-  }, [selectedRes, p]);
 
   return (
     <div className="p3-svg-wrap">
       <svg
         className="p3-svg"
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-        role="img"
+        role="group"
         aria-label={`F_${p} 上の t ↦ (t² + 1) mod ${p} の全 ${p} 点グラフ（クリックおよび矢印キーで t を選択可能）`}
       >
         <defs>
@@ -816,7 +772,7 @@ function ResidueModPSvg({
           const py = mapY(tv);
           const isZero = tv === 0;
           return (
-            <g key={`rt-${tv}`}>
+            <g key={`rt-${tv}`} pointerEvents="none">
               <line
                 x1={px}
                 y1={PAD_T}
@@ -825,18 +781,27 @@ function ResidueModPSvg({
                 stroke="var(--p3-grid)"
                 strokeWidth={0.85}
               />
-              <line
-                x1={PAD_L}
-                y1={py}
-                x2={PAD_L + PLOT_W}
-                y2={py}
-                stroke={isZero ? 'var(--p3-axis)' : 'var(--p3-grid)'}
-                strokeWidth={isZero ? 1.25 : 0.85}
-              />
+              {!isZero ? (
+                <line
+                  x1={PAD_L}
+                  y1={py}
+                  x2={PAD_L + PLOT_W}
+                  y2={py}
+                  stroke="var(--p3-grid)"
+                  strokeWidth={0.85}
+                />
+              ) : null}
               <text x={px} y={PAD_T + PLOT_H + 15} textAnchor="middle" fontSize={9.8} fill="var(--text-sub)">
                 {tv}
               </text>
-              <text x={PAD_L - 6} y={py + 3.4} textAnchor="end" fontSize={9.8} fill="var(--text-sub)">
+              <text
+                x={PAD_L - 6}
+                y={py + 3.4}
+                textAnchor="end"
+                fontSize={9.8}
+                fontWeight={isZero ? 700 : 400}
+                fill={isZero ? 'var(--text-main)' : 'var(--text-sub)'}
+              >
                 {tv}
               </text>
             </g>
@@ -844,43 +809,71 @@ function ResidueModPSvg({
         })}
 
         <g clipPath={`url(#${clipId})`}>
-          {/* 選択中の t の垂直ガイド線 */}
+          {/* 値が 0 の水平基準線（強調表示） */}
           <line
-            x1={mapX(selectedT)}
-            y1={PAD_T}
-            x2={mapX(selectedT)}
-            y2={PAD_T + PLOT_H}
-            stroke={
-              selectedRes && selectedRes.orbitId
-                ? orbitColorVar(selectedRes.orbitId)
-                : 'var(--p3-violet)'
-            }
-            strokeWidth={1.35}
-            strokeDasharray="3.5 3"
-            opacity={0.78}
+            x1={PAD_L}
+            y1={zeroY}
+            x2={PAD_L + PLOT_W}
+            y2={zeroY}
+            stroke="var(--text-sub)"
+            strokeWidth={1.85}
+            opacity={0.82}
+            pointerEvents="none"
           />
 
-          {/* 非根点の薄い垂直ステム（p ≤ 23 のみで軽快さを維持） */}
-          {p <= 23
-            ? analysis.residues.map((r) => {
-                if (r.isRoot) return null;
-                const px = mapX(r.t);
-                return (
-                  <line
-                    key={`st-${r.t}`}
-                    x1={px}
-                    y1={zeroY}
-                    x2={px}
-                    y2={mapY(r.value)}
-                    stroke="var(--p3-muted)"
-                    strokeWidth={0.85}
-                    opacity={r.t === selectedT ? 0.55 : 0.22}
-                  />
-                );
-              })
-            : null}
+          {/* 装飾・ガイド層（すべて pointerEvents="none"） */}
+          <g pointerEvents="none">
+            {/* 選択中の t の垂直ガイド線 */}
+            <line
+              x1={mapX(selectedT)}
+              y1={PAD_T}
+              x2={mapX(selectedT)}
+              y2={PAD_T + PLOT_H}
+              stroke={
+                selectedRes && selectedRes.orbitId
+                  ? orbitColorVar(selectedRes.orbitId)
+                  : 'var(--p3-violet)'
+              }
+              strokeWidth={1.35}
+              strokeDasharray="3.5 3"
+              opacity={0.78}
+            />
 
-          {/* 全剰余点 t = 0..p-1（クリック・キーボード選択可能） */}
+            {/* 非根点の薄い垂直ステム（p ≤ 23 のみで軽快さを維持） */}
+            {p <= 23
+              ? analysis.residues.map((r) => {
+                  if (r.isRoot) return null;
+                  const px = mapX(r.t);
+                  return (
+                    <line
+                      key={`st-${r.t}`}
+                      x1={px}
+                      y1={zeroY}
+                      x2={px}
+                      y2={mapY(r.value)}
+                      stroke="var(--p3-muted)"
+                      strokeWidth={0.85}
+                      opacity={r.t === selectedT ? 0.55 : 0.22}
+                    />
+                  );
+                })
+              : null}
+
+            {/* 選択中の輪（全点の背面に描画し隣接点の中心・形・色を妨げない） */}
+            {selectedRes ? (
+              <circle
+                cx={mapX(selectedRes.t)}
+                cy={mapY(selectedRes.value)}
+                r={selectedRes.isRoot ? 7.8 : p > 23 ? 6.2 : 7.5}
+                fill="none"
+                stroke={selectedRes.orbitId ? orbitColorVar(selectedRes.orbitId) : 'var(--p3-violet)'}
+                strokeWidth={1.65}
+                opacity={0.88}
+              />
+            ) : null}
+          </g>
+
+          {/* 全剰余点 t = 0..p-1（クリック・キーボード選択可能、roving tabIndex） */}
           {analysis.residues.map((r) => {
             const px = mapX(r.t);
             const py = mapY(r.value);
@@ -896,7 +889,7 @@ function ResidueModPSvg({
                 }}
                 className="gp-svg-hit"
                 role="button"
-                tabIndex={0}
+                tabIndex={r.t === tabStopT ? 0 : -1}
                 aria-label={`t=${r.t}、t²+1 ≡ ${r.value} (mod ${p})、${statusText}`}
                 aria-pressed={isSelected}
                 onClick={() => onSelectT(r.t)}
@@ -914,67 +907,51 @@ function ResidueModPSvg({
                   className="gp-focus-ring"
                   cx={px}
                   cy={py}
-                  r={9.5}
+                  r={9.2}
                   fill="none"
                   stroke="var(--accent)"
-                  strokeWidth={2}
+                  strokeWidth={1.9}
+                  pointerEvents="none"
                 />
-                {isSelected ? (
-                  <circle cx={px} cy={py} r={8.0} fill="none" stroke={color} strokeWidth={1.65} opacity={0.88} />
-                ) : null}
                 {r.isRoot && r.orbitId ? (
                   <OrbitMarkerShape
                     orbitId={r.orbitId}
                     cx={px}
                     cy={py}
-                    size={isSelected ? rootSize + 0.6 : rootSize}
+                    size={isSelected ? rootSize + 0.5 : rootSize}
                     fill={color}
                   />
                 ) : (
                   <circle
                     cx={px}
                     cy={py}
-                    r={isSelected ? normalDotR + 1.2 : normalDotR}
+                    r={isSelected ? normalDotR + 0.9 : normalDotR}
                     fill={color}
                     stroke="var(--bg-main)"
-                    strokeWidth={isSelected ? 1.2 : 0.7}
-                    opacity={isSelected ? 1 : 0.78}
+                    strokeWidth={isSelected ? 1.2 : 0.75}
+                    opacity={isSelected ? 1 : 0.8}
                   />
                 )}
               </g>
             );
           })}
 
-          {/* 根のラベル */}
+          {/* 根のラベル（ゼロ行の下の独立帯） */}
           {rootLabels.map((lb) => (
             <text
               key={`rl-${lb.t}`}
               x={lb.x}
               y={lb.y}
-              textAnchor={lb.anchor}
-              fontSize={9.6}
+              textAnchor="middle"
+              fontSize={9.2}
               fontWeight={700}
               fill={lb.color}
               className="gp-svg-label p3-svg-math"
+              pointerEvents="none"
             >
               {lb.text}
             </text>
           ))}
-
-          {/* 非根選択時の t ラベル */}
-          {selectedNonRootLabel ? (
-            <text
-              x={selectedNonRootLabel.x}
-              y={selectedNonRootLabel.y}
-              textAnchor="middle"
-              fontSize={9.6}
-              fontWeight={700}
-              fill="var(--p3-violet)"
-              className="gp-svg-label p3-svg-math"
-            >
-              {selectedNonRootLabel.text}
-            </text>
-          ) : null}
         </g>
 
         <rect x={PAD_L} y={PAD_T} width={PLOT_W} height={PLOT_H} fill="none" stroke="var(--border)" strokeWidth={1} />
@@ -1046,12 +1023,6 @@ export function GaussianPrimesFigure() {
       : analysis.kind === 'ramified'
         ? '分岐'
         : '不活性';
-  const kindPillClass =
-    analysis.kind === 'split'
-      ? 'is-ok'
-      : analysis.kind === 'ramified'
-        ? 'is-amber'
-        : 'is-info';
   const kindTagClass =
     analysis.kind === 'split'
       ? 'is-exact'
@@ -1066,215 +1037,29 @@ export function GaussianPrimesFigure() {
   const congValue = selectedPoint ? selectedPoint.x + selectedT * selectedPoint.y : null;
 
   return (
-    <PartThreeFigure
-      ariaLabel="図 43.1 ガウス整数で素数はどう分かれるか"
-      title={<>図 43.1　ガウス整数で素数はどう分かれるか（<MathInline tex={`p=${analysis.p}`} />）</>}
-      subtitle={
-        <>
-          ガウス整数環 <MathInline tex="\mathbb{Z}[i]" /> 上の円 <MathInline tex={`x^2+y^2=${analysis.p}`} /> と、
-          <MathInline tex={`\\mathbb{F}_{${analysis.p}}`} /> 上の <MathInline tex={`t\\mapsto t^2+1\\pmod{${analysis.p}}`} /> を連動比較します。
-        </>
-      }
-      toolbar={
-        <div className="p3-toolbar">
-          <div className="p3-toolbar-top">
-            <span className="p3-toolbar-label">
-              現在：<MathInline tex={`p=${analysis.p}`} />・
-              {selectedPoint ? (
-                <>
-                  点 <MathInline tex={selectedPoint.texLabel} /> ⇄ <MathInline tex={`t=${selectedT}`} />
-                </>
-              ) : (
-                <>
-                  <MathInline tex={`t=${selectedT}`} />（非根・格子点未選択）
-                </>
-              )}
-            </span>
-            <div className="p3-toolbar-actions">
-              <span className={`p3-status-pill ${kindPillClass}`}>
-                {kindLabel}（e={analysis.e}, f={analysis.f}, g={analysis.g}）
+    <div className="gp-root">
+      <PartThreeFigure
+        ariaLabel="図 43.1 ガウス整数で素数はどう分かれるか"
+        title={<>図 43.1　ガウス整数で素数はどう分かれるか（<MathInline tex={`p=${analysis.p}`} />）</>}
+        subtitle="点を選ぶと、対応する根と単元倍の4点が一緒に光ります。"
+        toolbar={
+          <div className="p3-toolbar">
+            <div className="p3-toolbar-top">
+              <span className="p3-toolbar-label">
+                素数 <MathInline tex="p" />
               </span>
-            </div>
-          </div>
-        </div>
-      }
-      disclaimer={
-        <>
-          注記：本図はガウス整数環 <MathInline tex="\mathbb{Z}[i]" /> における <MathInline tex="p\le 41" /> の具体計算の観察であり、一般の素数に対する証明の代わりにはなりません。また、円 <MathInline tex="x^2+y^2=p" /> 上の格子点が <MathInline tex="0" /> 個であることと不活性が一致するのは単項イデアル整域である <MathInline tex="\mathbb{Q}(i)" /> に限られ、一般の虚2次体では円上の点の有無だけで不活性を判定できません。厳密な証明は本文 §43.1 を参照してください。
-        </>
-      }
-    >
-      <PartThreeColumns placement="top" ratio="1:1">
-        <PartThreePlotCard
-          heading={<>複素平面 <MathInline tex="\mathbb{Z}[i]" /> と円 <MathInline tex={`x^2+y^2=${analysis.p}`} /></>}
-          note={
-            analysis.kind === 'inert'
-              ? `同縮尺・円上 0 点（√${analysis.p} ≈ ${analysis.radius.toFixed(2)}）`
-              : `同縮尺・円上 ${analysis.circlePoints.length} 点（代表 ${analysis.primaryRep?.plainLabel ?? ''}）`
-          }
-        >
-          <GaussianLatticeSvg
-            analysis={analysis}
-            selectedPoint={selectedPoint}
-            activeOrbitId={activeOrbitId}
-            onSelectPoint={handleSelectPoint}
-          />
-          <div className="gp-inspect-bar" aria-live="polite">
-            {selectedPoint ? (
-              <>
-                <span className="p3-mono">
-                  選択：{selectedPoint.plainLabel}（N={selectedPoint.norm}）
-                </span>
-                <span
-                  className={`gp-inspect-detail ${
-                    selectedPoint.orbitId === 'primary'
-                      ? 'is-primary'
-                      : selectedPoint.orbitId === 'conjugate'
-                        ? 'is-rose'
-                        : 'is-amber'
-                  }`}
+              <div className="p3-toolbar-actions">
+                <span className={`p3-kind-tag ${kindTagClass}`}>{kindLabel}</span>
+                <button
+                  type="button"
+                  className="p3-chip-btn is-sm is-reset"
+                  aria-label="リセット（p=5, 2+i, t=3）"
+                  title="初期状態（p=5, 2+i, t=3）に戻す"
+                  onClick={handleReset}
                 >
-                  対応根 t={selectedPoint.rootT}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="p3-mono">格子点：未選択</span>
-                <span className="gp-inspect-detail is-violet">
-                  {analysis.kind === 'inert'
-                    ? `x²+y²=${analysis.p} の整数解なし`
-                    : `t=${selectedT} は非根（軌道選択解除）`}
-                </span>
-              </>
-            )}
-          </div>
-          <div className="gp-legend-custom" aria-label="左図の凡例">
-            {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
-              <>
-                <span className="gp-legend-item">
-                  <LegendSwatch kind="circle" color="var(--p3-primary)" />
-                  <span>
-                    <MathInline tex={analysis.primaryRep.texLabel} /> の単元倍（<MathInline tex={`t=${analysis.primaryRep.rootT}`} />）
-                  </span>
-                </span>
-                <span className="gp-legend-item">
-                  <LegendSwatch kind="diamond" color="var(--p3-rose)" />
-                  <span>
-                    共役 <MathInline tex={analysis.conjugateRep.texLabel} /> の単元倍（<MathInline tex={`t=${analysis.conjugateRep.rootT}`} />）
-                  </span>
-                </span>
-              </>
-            ) : analysis.kind === 'ramified' ? (
-              <span className="gp-legend-item">
-                <LegendSwatch kind="square" color="var(--p3-amber)" />
-                <span>
-                  <MathInline tex="1+i" /> の単元倍（共役 <MathInline tex="1-i" /> も同伴・<MathInline tex="t=1" />）
-                </span>
-              </span>
-            ) : (
-              <span className="gp-legend-item">
-                <LegendSwatch kind="circle" color="var(--p3-muted)" />
-                <span><MathInline tex="\mathbb{Z}[i]" /> の格子点</span>
-              </span>
-            )}
-            <span className="gp-legend-item">
-              <LegendSwatch
-                kind="dashed"
-                color={analysis.kind === 'inert' ? 'var(--p3-secondary)' : 'var(--p3-axis)'}
-              />
-              <span>円 <MathInline tex={`|z|=\\sqrt{${analysis.p}}`} /></span>
-            </span>
-          </div>
-        </PartThreePlotCard>
-
-        <PartThreePlotCard
-          heading={<><MathInline tex={`\\mathbb{F}_{${analysis.p}}`} /> 上の <MathInline tex={`t\\mapsto t^2+1\\bmod ${analysis.p}`} /></>}
-          note={
-            analysis.roots.length === 2
-              ? `2 根 t = ${analysis.roots.join(', ')}`
-              : analysis.roots.length === 1
-                ? `重根 t = ${analysis.roots[0]}`
-                : '根なし（既約）'
-          }
-        >
-          <ResidueModPSvg
-            analysis={analysis}
-            selectedT={selectedT}
-            onSelectT={handleSelectT}
-          />
-          <div className="gp-inspect-bar" aria-live="polite">
-            <span className="p3-mono">
-              t={selectedT}：{selectedT}²+1 ≡ {selectedResidue.value} (mod {analysis.p})
-            </span>
-            <span
-              className={`gp-inspect-detail ${
-                selectedResidue.orbitId === 'primary'
-                  ? 'is-primary'
-                  : selectedResidue.orbitId === 'conjugate'
-                    ? 'is-rose'
-                    : selectedResidue.orbitId === 'ramified'
-                      ? 'is-amber'
-                      : 'is-violet'
-              }`}
-            >
-              {selectedResidue.isRoot ? '根（≡ 0）' : '非根（≠ 0）'}
-            </span>
-          </div>
-          <div className="gp-legend-custom" aria-label="右図の凡例">
-            {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
-              <>
-                <span className="gp-legend-item">
-                  <LegendSwatch kind="circle" color="var(--p3-primary)" />
-                  <span>根 <MathInline tex={`t=${analysis.primaryRep.rootT}`} /></span>
-                </span>
-                <span className="gp-legend-item">
-                  <LegendSwatch kind="diamond" color="var(--p3-rose)" />
-                  <span>根 <MathInline tex={`t=${analysis.conjugateRep.rootT}`} /></span>
-                </span>
-              </>
-            ) : analysis.kind === 'ramified' ? (
-              <span className="gp-legend-item">
-                <LegendSwatch kind="square" color="var(--p3-amber)" />
-                <span>重根 <MathInline tex="t=1" /></span>
-              </span>
-            ) : null}
-            <span className="gp-legend-item">
-              <LegendSwatch kind="circle" color="var(--p3-muted)" />
-              <span>非根（<MathInline tex="\not\equiv 0" />）</span>
-            </span>
-            <span className="gp-legend-item">
-              <LegendSwatch
-                kind="ring"
-                color={
-                  selectedResidue.orbitId
-                    ? orbitColorVar(selectedResidue.orbitId)
-                    : 'var(--p3-violet)'
-                }
-              />
-              <span>選択中 <MathInline tex={`t=${selectedT}`} /></span>
-            </span>
-          </div>
-        </PartThreePlotCard>
-      </PartThreeColumns>
-
-      <PartThreeColumns placement="bottom" ratio="1:1">
-        {/* 下段左：操作カード */}
-        <div className="p3-card">
-          <div className="p3-subhead">
-            <span>操作（素数 <MathInline tex="p" />・格子点・剰余 <MathInline tex="t" />）</span>
-            <button
-              type="button"
-              className="p3-chip-btn is-sm is-reset"
-              onClick={handleReset}
-            >
-              リセット（p=5, 2+i, t=3）
-            </button>
-          </div>
-
-          <div className="p3-control-block">
-            <div className="p3-control-label">
-              <span>素数 <MathInline tex="p" /></span>
-              <span className="p3-mono">p = {analysis.p}（{kindLabel}）</span>
+                  リセット
+                </button>
+              </div>
             </div>
             <div className="p3-btn-row" role="group" aria-label="素数 p の選択">
               {GAUSSIAN_PRIMES.map((prime) => (
@@ -1290,280 +1075,432 @@ export function GaussianPrimesFigure() {
               ))}
             </div>
           </div>
-
-          <div className="p3-control-block">
-            <div className="p3-control-label">
-              <span>円上の格子点（<MathInline tex={`x^2+y^2=${analysis.p}`} />）</span>
-              <span className="p3-mono">
-                {selectedPoint ? selectedPoint.plainLabel : '未選択'}
-              </span>
-            </div>
-            {analysis.orbits.length > 0 ? (
-              analysis.orbits.map((orbit) => {
-                const chipCls =
-                  orbit.orbitId === 'primary'
-                    ? 'gp-chip-primary'
-                    : orbit.orbitId === 'conjugate'
-                      ? 'gp-chip-rose'
-                      : 'gp-chip-amber';
-                const labelCls =
-                  orbit.orbitId === 'primary'
-                    ? 'is-primary'
-                    : orbit.orbitId === 'conjugate'
-                      ? 'is-rose'
-                      : 'is-amber';
-                const swatchKind =
-                  orbit.orbitId === 'primary'
-                    ? 'circle'
-                    : orbit.orbitId === 'conjugate'
-                      ? 'diamond'
-                      : 'square';
-                return (
-                  <div key={orbit.orbitId} className="gp-orbit-group">
-                    <span className={`gp-orbit-label ${labelCls}`}>
-                      <LegendSwatch kind={swatchKind} color={orbitColorVar(orbit.orbitId)} />
-                      <span>
-                        {orbit.orbitId === 'primary'
-                          ? `代表 ${orbit.rep.plainLabel} の単元倍（t=${orbit.rootT}）`
-                          : orbit.orbitId === 'conjugate'
-                            ? `共役 ${orbit.rep.plainLabel} の単元倍（t=${orbit.rootT}）`
-                            : `代表 ${orbit.rep.plainLabel} の単元倍（共役も同伴・t=${orbit.rootT}）`}
-                      </span>
-                    </span>
-                    <div
-                      className="p3-btn-row"
-                      role="group"
-                      aria-label={`軌道 ${orbit.rep.plainLabel} の格子点選択`}
-                    >
-                      {orbit.points.map((cp) => {
-                        const isSel = selectedPoint?.key === cp.key;
-                        return (
-                          <button
-                            key={cp.key}
-                            type="button"
-                            className={`p3-chip-btn is-sm ${chipCls}${isSel ? ' is-active' : ''}`}
-                            aria-pressed={isSel}
-                            onClick={() => handleSelectPoint(cp)}
-                          >
-                            {cp.plainLabel}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <p className="p3-help-note">
-                <MathInline tex={`x^2+y^2=${analysis.p}`} /> を満たす整数格子点はありません（0 点）。
-              </p>
-            )}
-          </div>
-
-          <div className="p3-control-block">
-            <label htmlFor={sliderTId} className="p3-control-label">
-              <span>剰余 <MathInline tex={`t\\in\\{0,\\dots,${analysis.p - 1}\\}`} /></span>
-              <span className="p3-mono">
-                t = {selectedT}（{selectedResidue.isRoot ? '根' : '非根'}）
-              </span>
-            </label>
-            <input
-              id={sliderTId}
-              type="range"
-              className="p3-slider"
-              min={0}
-              max={analysis.p - 1}
-              step={1}
-              value={selectedT}
-              onChange={(e) => handleSelectT(Number.parseInt(e.target.value, 10))}
+        }
+        disclaimer={
+          <>
+            注記：本図は <MathInline tex="p\le 41" /> の具体計算の観察であり、証明の代わりにはなりません（分解法則の証明は本文 §43.1〜43.2）。ここで円上の点がないときに不活性といえるのは、ガウス整数環 <MathInline tex="\mathbb{Z}[i]" /> のイデアルがすべて単項だからです。一方、<MathInline tex="\mathbb{Z}[\sqrt{-5}]" /> では <MathInline tex="3" /> は分解しますが、ノルム <MathInline tex="3" /> の元はありません（本文 §43.2）。
+          </>
+        }
+      >
+        <PartThreeColumns placement="top" ratio="1:1">
+          <PartThreePlotCard
+            heading={<>格子 <MathInline tex="\mathbb{Z}[i]" /> と円 <MathInline tex={`x^2+y^2=${analysis.p}`} /></>}
+            note={`同縮尺・${analysis.circlePoints.length} 点`}
+          >
+            <GaussianLatticeSvg
+              analysis={analysis}
+              selectedPoint={selectedPoint}
+              activeOrbitId={activeOrbitId}
+              onSelectPoint={handleSelectPoint}
             />
-            <div className="p3-btn-row" role="group" aria-label="剰余 t の増減と代表選択">
-              <button
-                type="button"
-                className="p3-chip-btn is-sm gp-action-btn"
-                disabled={selectedT <= 0}
-                aria-label="t を 1 減らす"
-                onClick={() => handleSelectT(selectedT - 1)}
-              >
-                −1
-              </button>
-              <button
-                type="button"
-                className="p3-chip-btn is-sm gp-action-btn"
-                disabled={selectedT >= analysis.p - 1}
-                aria-label="t を 1 増やす"
-                onClick={() => handleSelectT(selectedT + 1)}
-              >
-                +1
-              </button>
-              <button
-                type="button"
-                className={`p3-chip-btn is-sm${selectedT === 0 ? ' is-active' : ''}`}
-                aria-pressed={selectedT === 0}
-                onClick={() => handleSelectT(0)}
-              >
-                t=0（非根）
-              </button>
-              {analysis.orbits.map((orbit) => {
-                const chipCls =
-                  orbit.orbitId === 'primary'
-                    ? 'gp-chip-primary'
-                    : orbit.orbitId === 'conjugate'
-                      ? 'gp-chip-rose'
-                      : 'gp-chip-amber';
-                return (
-                  <button
-                    key={`rtbtn-${orbit.rootT}`}
-                    type="button"
-                    className={`p3-chip-btn is-sm ${chipCls}${selectedT === orbit.rootT ? ' is-active' : ''}`}
-                    aria-pressed={selectedT === orbit.rootT}
-                    onClick={() => handleSelectT(orbit.rootT)}
-                  >
-                    t={orbit.rootT}（{analysis.kind === 'ramified' ? '重根' : '根'}）
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* 下段右：主要結果カード */}
-        <div className="p3-card">
-          <div className="p3-subhead">
-            <span>分解結果（<MathInline tex={`p=${analysis.p}`} />）</span>
-            <span className={`p3-kind-tag ${kindTagClass}`}>{kindLabel}</span>
-          </div>
-
-          <dl className="p3-readout-list">
-            <div className="p3-readout-row">
-              <dt className="p3-readout-key">指数と個数 <MathInline tex="(e,f,g)" /></dt>
-              <dd className="gp-math-flow">
-                <MathInline tex={`(e,f,g)=(${analysis.e},${analysis.f},${analysis.g}),`} />
-                {analysis.kind === 'split' ? (
-                  <MathInline tex={`\\sum_{i=1}^{2}e_i f_i = 1\\cdot 1 + 1\\cdot 1 = ${analysis.efgSum}`} />
-                ) : (
-                  <MathInline tex={`\\sum_{i=1}^{1}e_i f_i = ${analysis.e}\\cdot ${analysis.f} = ${analysis.efgSum}`} />
-                )}
-              </dd>
-            </div>
-
-            <div className="p3-readout-row">
-              <dt className="p3-readout-key">剰余環の分解</dt>
-              {analysis.kind === 'split' ? (
-                <dd className="gp-math-flow">
-                  <MathInline tex={`\\mathbb{Z}[i]/${analysis.p}\\mathbb{Z}[i]`} />
-                  <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}[t]/(t^2+1)`} />
-                  <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}[t]/(t-${analysis.roots[0]})`} />
-                  <MathInline tex={`\\times \\mathbb{F}_{${analysis.p}}[t]/(t-${analysis.roots[1]})`} />
-                  <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}\\times\\mathbb{F}_{${analysis.p}}`} />
-                </dd>
-              ) : analysis.kind === 'ramified' ? (
-                <dd className="gp-math-flow is-amber">
-                  <MathInline tex="\mathbb{Z}[i]/2\mathbb{Z}[i]" />
-                  <MathInline tex="\cong \mathbb{F}_2[t]/((t-1)^2)" />
-                  <MathInline tex="\cong \mathbb{F}_2[\varepsilon]/(\varepsilon^2)" />
-                </dd>
-              ) : (
-                <dd className="gp-math-flow">
-                  <MathInline tex={`\\mathbb{Z}[i]/${analysis.p}\\mathbb{Z}[i]`} />
-                  <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}[t]/(t^2+1)`} />
-                  <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}^2}`} />
-                </dd>
-              )}
-            </div>
-
-            <div className="p3-readout-row">
-              <dt className="p3-readout-key">イデアル分解・元の分解・ノルム</dt>
-              {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
+            <div className="gp-inspect-bar" aria-live="polite">
+              {selectedPoint ? (
                 <>
-                  <dd className="gp-math-flow">
-                    <MathInline tex={`${analysis.p}\\mathbb{Z}[i]`} />
-                    <MathInline tex={`=\\bigl((${analysis.primaryRep.texLabel})\\mathbb{Z}[i]\\bigr)`} />
-                    <MathInline tex={`\\bigl((${analysis.conjugateRep.texLabel})\\mathbb{Z}[i]\\bigr)`} />
-                  </dd>
-                  <dd className="gp-math-flow">
-                    <MathInline tex={`${analysis.p}=(${analysis.primaryRep.texLabel})(${analysis.conjugateRep.texLabel}),`} />
-                    <MathInline tex={`\\mathrm{N}(${analysis.p}\\mathbb{Z}[i])=${analysis.p}^2=${analysis.p * analysis.p},`} />
-                    <MathInline tex={`\\mathrm{N}(\\mathfrak{p}_i)=${analysis.p}`} />
-                  </dd>
-                </>
-              ) : analysis.kind === 'ramified' ? (
-                <>
-                  <dd className="gp-math-flow is-amber">
-                    <MathInline tex="2\mathbb{Z}[i]=\bigl((1+i)\mathbb{Z}[i]\bigr)^2" />
-                  </dd>
-                  <dd className="gp-math-flow">
-                    <MathInline tex="2=-i(1+i)^2," />
-                    <MathInline tex="\mathrm{N}(2\mathbb{Z}[i])=4," />
-                    <MathInline tex="\mathrm{N}\bigl((1+i)\mathbb{Z}[i]\bigr)=2" />
-                  </dd>
-                </>
-              ) : (
-                <>
-                  <dd className="gp-math-flow">
-                    <MathInline tex={`${analysis.p}\\mathbb{Z}[i]`} />
-                    <span>は素イデアルのまま（<MathInline tex={`${analysis.p}`} /> は素元）</span>
-                  </dd>
-                  <dd className="gp-math-flow">
-                    <MathInline tex={`\\mathrm{N}(${analysis.p}\\mathbb{Z}[i])=${analysis.p}^2=${analysis.p * analysis.p}`} />
-                  </dd>
-                </>
-              )}
-            </div>
-
-            <div className="p3-readout-row is-highlight">
-              <dt className="p3-readout-key">
-                選択中の点・<MathInline tex="t" /> とイデアル <MathInline tex={`${analysis.p}\\mathbb{Z}[i]+(${formatIdealGenTex(selectedT)})\\mathbb{Z}[i]`} />
-              </dt>
-              {selectedPoint && activeOrbit ? (
-                <>
-                  <dd
-                    className={`gp-math-flow ${
-                      activeOrbit.orbitId === 'primary'
+                  <span className="p3-mono">
+                    選択：{selectedPoint.plainLabel}（N={selectedPoint.norm}）
+                  </span>
+                  <span
+                    className={`gp-inspect-detail ${
+                      selectedPoint.orbitId === 'primary'
                         ? 'is-primary'
-                        : activeOrbit.orbitId === 'conjugate'
+                        : selectedPoint.orbitId === 'conjugate'
                           ? 'is-rose'
                           : 'is-amber'
                     }`}
                   >
-                    <MathInline tex={`\\alpha=${selectedPoint.texLabel},`} />
-                    <MathInline tex={`t=${selectedT},`} />
-                    <MathInline tex={`\\mathrm{N}(\\alpha)=${selectedPoint.norm}`} />
-                  </dd>
-                  <dd className="gp-math-flow">
-                    <MathInline
-                      tex={`${selectedPoint.x}+${selectedT}\\cdot ${selectedPoint.y < 0 ? `(${selectedPoint.y})` : selectedPoint.y}=${congValue}`}
-                    />
-                    <MathInline tex={`\\equiv 0\\pmod{${analysis.p}}`} />
-                  </dd>
-                  <dd className="gp-math-flow">
-                    <MathInline tex={`\\mathfrak{p}_{${selectedT}}`} />
-                    <MathInline tex={`=${analysis.p}\\mathbb{Z}[i]+(${formatIdealGenTex(selectedT)})\\mathbb{Z}[i]`} />
-                    <MathInline tex={`=(${activeOrbit.rep.texLabel})\\mathbb{Z}[i]`} />
-                  </dd>
-                  <dd className="gp-readout-note">
-                    <MathInline tex={`i\\equiv ${selectedT}`} /> は素イデアル <MathInline tex={`\\mathfrak{p}_{${selectedT}}`} /> を法とする関係（<MathInline tex={`\\mathbb{Z}[i]/${analysis.p}\\mathbb{Z}[i]`} /> 全体での等式ではない）。
-                  </dd>
+                    対応根 t={selectedPoint.rootT}
+                  </span>
                 </>
               ) : (
                 <>
-                  <dd className="gp-math-flow is-violet">
-                    <MathInline tex={`t=${selectedT},`} />
-                    <MathInline tex={`${selectedT}^2+1\\equiv ${selectedResidue.value}`} />
-                    <MathInline tex={`\\not\\equiv 0\\pmod{${analysis.p}}`} />
-                  </dd>
-                  <dd className="gp-math-flow is-violet">
-                    <MathInline tex={`${analysis.p}\\mathbb{Z}[i]+(${formatIdealGenTex(selectedT)})\\mathbb{Z}[i]=\\mathbb{Z}[i]`} />
-                  </dd>
-                  <dd className="gp-readout-note">
-                    非根のため単位イデアル全体 <MathInline tex="\mathbb{Z}[i]" /> になり対応する格子点はありません（不活性時の素イデアル <MathInline tex={`${analysis.p}\\mathbb{Z}[i]`} /> とは異なる）。
-                  </dd>
+                  <span className="p3-mono">格子点：未選択</span>
+                  <span className="gp-inspect-detail is-violet">
+                    {analysis.kind === 'inert'
+                      ? `x²+y²=${analysis.p} の整数解なし`
+                      : `t=${selectedT} は非根`}
+                  </span>
                 </>
               )}
             </div>
-          </dl>
-        </div>
-      </PartThreeColumns>
-    </PartThreeFigure>
+            <div className="gp-legend-custom" aria-label="左図の凡例">
+              {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
+                <>
+                  <span className="gp-legend-item">
+                    <LegendSwatch kind="circle" color="var(--p3-primary)" />
+                    <span><MathInline tex={analysis.primaryRep.texLabel} /> 系（4点）</span>
+                  </span>
+                  <span className="gp-legend-item">
+                    <LegendSwatch kind="diamond" color="var(--p3-rose)" />
+                    <span><MathInline tex={analysis.conjugateRep.texLabel} /> 系（4点）</span>
+                  </span>
+                </>
+              ) : analysis.kind === 'ramified' ? (
+                <span className="gp-legend-item">
+                  <LegendSwatch kind="square" color="var(--p3-amber)" />
+                  <span><MathInline tex="1+i" /> 系（4点）</span>
+                </span>
+              ) : (
+                <span className="gp-legend-item">
+                  <LegendSwatch kind="circle" color="var(--p3-muted)" />
+                  <span><MathInline tex="\mathbb{Z}[i]" /> の格子点</span>
+                </span>
+              )}
+              <span className="gp-legend-item">
+                <LegendSwatch
+                  kind="dashed"
+                  color={analysis.kind === 'inert' ? 'var(--p3-secondary)' : 'var(--p3-axis)'}
+                />
+                <span>円 <MathInline tex={`|z|=\\sqrt{${analysis.p}}`} /></span>
+              </span>
+            </div>
+          </PartThreePlotCard>
+
+          <PartThreePlotCard
+            heading={<><MathInline tex={`\\mathbb{F}_{${analysis.p}}`} /> 上の <MathInline tex={`t\\mapsto t^2+1\\bmod ${analysis.p}`} /></>}
+            note={
+              analysis.roots.length === 2
+                ? '2 根'
+                : analysis.roots.length === 1
+                  ? '重根 1 つ'
+                  : '根なし'
+            }
+          >
+            <ResidueModPSvg
+              analysis={analysis}
+              selectedT={selectedT}
+              onSelectT={handleSelectT}
+            />
+            <div className="gp-inspect-bar" aria-live="polite">
+              <span className="p3-mono">
+                t={selectedT}：{selectedT}²+1 ≡ {selectedResidue.value} (mod {analysis.p})
+              </span>
+              <span
+                className={`gp-inspect-detail ${
+                  selectedResidue.orbitId === 'primary'
+                    ? 'is-primary'
+                    : selectedResidue.orbitId === 'conjugate'
+                      ? 'is-rose'
+                      : selectedResidue.orbitId === 'ramified'
+                        ? 'is-amber'
+                        : 'is-violet'
+                }`}
+              >
+                {selectedResidue.isRoot ? '根（≡ 0）' : '非根（≠ 0）'}
+              </span>
+            </div>
+            <div className="gp-legend-custom" aria-label="右図の凡例">
+              {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
+                <>
+                  <span className="gp-legend-item">
+                    <LegendSwatch kind="circle" color="var(--p3-primary)" />
+                    <span>根 <MathInline tex={`t=${analysis.primaryRep.rootT}`} /></span>
+                  </span>
+                  <span className="gp-legend-item">
+                    <LegendSwatch kind="diamond" color="var(--p3-rose)" />
+                    <span>根 <MathInline tex={`t=${analysis.conjugateRep.rootT}`} /></span>
+                  </span>
+                </>
+              ) : analysis.kind === 'ramified' ? (
+                <span className="gp-legend-item">
+                  <LegendSwatch kind="square" color="var(--p3-amber)" />
+                  <span>重根 <MathInline tex="t=1" /></span>
+                </span>
+              ) : null}
+              <span className="gp-legend-item">
+                <LegendSwatch kind="circle" color="var(--p3-muted)" />
+                <span>非根</span>
+              </span>
+              <span className="gp-legend-item">
+                <LegendSwatch
+                  kind="ring"
+                  color={
+                    selectedResidue.orbitId
+                      ? orbitColorVar(selectedResidue.orbitId)
+                      : 'var(--p3-violet)'
+                  }
+                />
+                <span>選択中</span>
+              </span>
+            </div>
+          </PartThreePlotCard>
+        </PartThreeColumns>
+
+        <PartThreeColumns placement="bottom" ratio="1:1">
+          {/* 下段左：点と剰余 t の選択カード */}
+          <div className="p3-card">
+            <div className="p3-subhead">
+              <span>格子点と剰余 <MathInline tex="t" /> の選択</span>
+            </div>
+
+            <div className="p3-control-block">
+              <div className="p3-control-label">
+                <span>円上の格子点</span>
+                <span className="p3-mono">
+                  {selectedPoint ? selectedPoint.plainLabel : '未選択'}
+                </span>
+              </div>
+              {analysis.orbits.length > 0 ? (
+                analysis.orbits.map((orbit) => {
+                  const chipCls =
+                    orbit.orbitId === 'primary'
+                      ? 'gp-chip-primary'
+                      : orbit.orbitId === 'conjugate'
+                        ? 'gp-chip-rose'
+                        : 'gp-chip-amber';
+                  const labelCls =
+                    orbit.orbitId === 'primary'
+                      ? 'is-primary'
+                      : orbit.orbitId === 'conjugate'
+                        ? 'is-rose'
+                        : 'is-amber';
+                  const swatchKind =
+                    orbit.orbitId === 'primary'
+                      ? 'circle'
+                      : orbit.orbitId === 'conjugate'
+                        ? 'diamond'
+                        : 'square';
+                  return (
+                    <div key={orbit.orbitId} className="gp-orbit-group">
+                      <span className={`gp-orbit-label ${labelCls}`}>
+                        <LegendSwatch kind={swatchKind} color={orbitColorVar(orbit.orbitId)} />
+                        <span>t={orbit.rootT}</span>
+                      </span>
+                      <div
+                        className="p3-btn-row"
+                        role="group"
+                        aria-label={`軌道 ${orbit.rep.plainLabel} の格子点選択`}
+                      >
+                        {orbit.points.map((cp) => {
+                          const isSel = selectedPoint?.key === cp.key;
+                          return (
+                            <button
+                              key={cp.key}
+                              type="button"
+                              className={`p3-chip-btn is-sm ${chipCls}${isSel ? ' is-active' : ''}`}
+                              aria-pressed={isSel}
+                              onClick={() => handleSelectPoint(cp)}
+                            >
+                              {cp.plainLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                <p className="p3-help-note">
+                  <MathInline tex={`x^2+y^2=${analysis.p}`} /> の整数格子点はありません（0 点）。
+                </p>
+              )}
+            </div>
+
+            <div className="p3-control-block">
+              <label htmlFor={sliderTId} className="p3-control-label">
+                <span>剰余 <MathInline tex={`t\\in\\{0,\\dots,${analysis.p - 1}\\}`} /></span>
+                <span className="p3-mono">
+                  t = {selectedT}（{selectedResidue.isRoot ? '根' : '非根'}）
+                </span>
+              </label>
+              <input
+                id={sliderTId}
+                type="range"
+                className="p3-slider"
+                min={0}
+                max={analysis.p - 1}
+                step={1}
+                value={selectedT}
+                onChange={(e) => handleSelectT(Number.parseInt(e.target.value, 10))}
+              />
+              <div className="p3-btn-row" role="group" aria-label="剰余 t の増減と代表選択">
+                <button
+                  type="button"
+                  className="p3-chip-btn is-sm gp-action-btn"
+                  disabled={selectedT <= 0}
+                  aria-label="t を 1 減らす"
+                  onClick={() => handleSelectT(selectedT - 1)}
+                >
+                  −1
+                </button>
+                <button
+                  type="button"
+                  className="p3-chip-btn is-sm gp-action-btn"
+                  disabled={selectedT >= analysis.p - 1}
+                  aria-label="t を 1 増やす"
+                  onClick={() => handleSelectT(selectedT + 1)}
+                >
+                  +1
+                </button>
+                <button
+                  type="button"
+                  className={`p3-chip-btn is-sm${selectedT === 0 ? ' is-active' : ''}`}
+                  aria-pressed={selectedT === 0}
+                  onClick={() => handleSelectT(0)}
+                >
+                  t=0（非根）
+                </button>
+                {analysis.orbits.map((orbit) => {
+                  const chipCls =
+                    orbit.orbitId === 'primary'
+                      ? 'gp-chip-primary'
+                      : orbit.orbitId === 'conjugate'
+                        ? 'gp-chip-rose'
+                        : 'gp-chip-amber';
+                  return (
+                    <button
+                      key={`rtbtn-${orbit.rootT}`}
+                      type="button"
+                      className={`p3-chip-btn is-sm ${chipCls}${selectedT === orbit.rootT ? ' is-active' : ''}`}
+                      aria-pressed={selectedT === orbit.rootT}
+                      onClick={() => handleSelectT(orbit.rootT)}
+                    >
+                      t={orbit.rootT}（{analysis.kind === 'ramified' ? '重根' : '根'}）
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* 下段右：主要結果カード */}
+          <div className="p3-card">
+            <div className="p3-subhead">
+              <span>分解結果（<MathInline tex="R=\mathbb{Z}[i]" />）</span>
+              <span className={`p3-kind-tag ${kindTagClass}`}>{kindLabel}</span>
+            </div>
+
+            <dl className="p3-readout-list">
+              <div className="p3-readout-row">
+                <dt className="p3-readout-key">指数と個数 <MathInline tex="(e,f,g)" /></dt>
+                <dd className="gp-math-flow">
+                  <MathInline tex={`(e,f,g)=(${analysis.e},${analysis.f},${analysis.g}),`} />
+                  {analysis.kind === 'split' ? (
+                    <>
+                      <MathInline tex="\sum_{i=1}^{2}e_i f_i" />
+                      <MathInline tex={`=1\\cdot 1+1\\cdot 1=${analysis.efgSum}`} />
+                    </>
+                  ) : (
+                    <>
+                      <MathInline tex="\sum_{i=1}^{1}e_i f_i" />
+                      <MathInline tex={`=${analysis.e}\\cdot ${analysis.f}=${analysis.efgSum}`} />
+                    </>
+                  )}
+                </dd>
+              </div>
+
+              <div className="p3-readout-row">
+                <dt className="p3-readout-key">剰余環の分解</dt>
+                {analysis.kind === 'split' ? (
+                  <dd className="gp-math-flow">
+                    <MathInline tex={`\\mathbb{Z}[i]/${analysis.p}\\mathbb{Z}[i]`} />
+                    <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}[T]/(T^2+1)`} />
+                    <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}\\times\\mathbb{F}_{${analysis.p}}`} />
+                  </dd>
+                ) : analysis.kind === 'ramified' ? (
+                  <dd className="gp-math-flow is-amber">
+                    <MathInline tex="\mathbb{Z}[i]/2\mathbb{Z}[i]" />
+                    <MathInline tex="\cong \mathbb{F}_2[T]/((T-1)^2)" />
+                    <MathInline tex="\cong \mathbb{F}_2[\varepsilon]/(\varepsilon^2)" />
+                  </dd>
+                ) : (
+                  <dd className="gp-math-flow">
+                    <MathInline tex={`\\mathbb{Z}[i]/${analysis.p}\\mathbb{Z}[i]`} />
+                    <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}}[T]/(T^2+1)`} />
+                    <MathInline tex={`\\cong \\mathbb{F}_{${analysis.p}^2}`} />
+                  </dd>
+                )}
+              </div>
+
+              <div className="p3-readout-row">
+                <dt className="p3-readout-key">イデアル・元・ノルム</dt>
+                {analysis.kind === 'split' && analysis.primaryRep && analysis.conjugateRep ? (
+                  <>
+                    <dd className="gp-math-flow">
+                      <MathInline tex={`${analysis.p}R=(${analysis.primaryRep.texLabel})R`} />
+                      <MathInline tex={`\\cdot(${analysis.conjugateRep.texLabel})R`} />
+                    </dd>
+                    <dd className="gp-math-flow">
+                      <MathInline tex={`${analysis.p}=(${analysis.primaryRep.texLabel})(${analysis.conjugateRep.texLabel}),`} />
+                      <MathInline tex={`\\mathrm{N}(${analysis.p}R)=${analysis.p * analysis.p},`} />
+                      <MathInline tex={`\\mathrm{N}(\\mathfrak{p}_i)=${analysis.p}`} />
+                    </dd>
+                  </>
+                ) : analysis.kind === 'ramified' ? (
+                  <>
+                    <dd className="gp-math-flow is-amber">
+                      <MathInline tex="2R=\bigl((1+i)R\bigr)^2" />
+                    </dd>
+                    <dd className="gp-math-flow">
+                      <MathInline tex="2=-i(1+i)^2," />
+                      <MathInline tex="\mathrm{N}(2R)=4," />
+                      <MathInline tex="\mathrm{N}\bigl((1+i)R\bigr)=2" />
+                    </dd>
+                    <dd className="gp-readout-note">
+                      イデアルの等式では単元が吸収されますが、元の分解には単元 <MathInline tex="-i" /> が付きます。
+                    </dd>
+                  </>
+                ) : (
+                  <>
+                    <dd className="gp-math-flow">
+                      <MathInline tex={`${analysis.p}R`} />
+                      <span>は素イデアル（<MathInline tex={`${analysis.p}`} /> は素元）</span>
+                    </dd>
+                    <dd className="gp-math-flow">
+                      <MathInline tex={`\\mathrm{N}(${analysis.p}R)=${analysis.p}^2=${analysis.p * analysis.p}`} />
+                    </dd>
+                  </>
+                )}
+              </div>
+
+              <div className="p3-readout-row is-highlight">
+                <dt className="p3-readout-key">
+                  選択中の対応 <MathInline tex={`(${analysis.p},${formatIdealGenTex(selectedT)})`} />
+                </dt>
+                {selectedPoint && activeOrbit ? (
+                  <>
+                    <dd
+                      className={`gp-math-flow ${
+                        activeOrbit.orbitId === 'primary'
+                          ? 'is-primary'
+                          : activeOrbit.orbitId === 'conjugate'
+                            ? 'is-rose'
+                            : 'is-amber'
+                      }`}
+                    >
+                      <MathInline
+                        tex={`${selectedPoint.x}+${selectedT}\\cdot${selectedPoint.y < 0 ? `(${selectedPoint.y})` : selectedPoint.y}=${congValue}`}
+                      />
+                      <MathInline tex={`\\equiv 0\\pmod{${analysis.p}}`} />
+                    </dd>
+                    <dd className="gp-math-flow">
+                      <MathInline tex={`\\mathfrak{p}_{${selectedT}}=(${analysis.p},${formatIdealGenTex(selectedT)})`} />
+                      <MathInline tex={`=(${selectedPoint.texLabel})`} />
+                      {selectedPoint.key !== activeOrbit.rep.key ? (
+                        <MathInline tex={`=(${activeOrbit.rep.texLabel})`} />
+                      ) : null}
+                    </dd>
+                    <dd className="gp-readout-note">
+                      対応代表 <MathInline tex={activeOrbit.rep.texLabel} />。<MathInline tex={`i\\equiv ${selectedT}`} /> が成り立つのは素イデアル <MathInline tex={`\\mathfrak{p}_{${selectedT}}`} /> の剰余体 <MathInline tex={`R/\\mathfrak{p}_{${selectedT}}\\cong\\mathbb{F}_{${analysis.p}}`} /> です。
+                    </dd>
+                  </>
+                ) : (
+                  <>
+                    <dd className="gp-math-flow is-violet">
+                      <MathInline tex={`(${analysis.p},${formatIdealGenTex(selectedT)})`} />
+                      <span>は単位イデアル <MathInline tex="R" /> です。</span>
+                    </dd>
+                    {analysis.kind === 'inert' ? (
+                      <dd className="gp-readout-note">
+                        不活性な素イデアル <MathInline tex={`(${analysis.p})`} /> とは異なります。
+                      </dd>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            </dl>
+          </div>
+        </PartThreeColumns>
+      </PartThreeFigure>
+    </div>
   );
 }
