@@ -31,7 +31,7 @@ $\zeta(s)$の$\mathbb{C} \setminus \{1\}$への一意的解析接続、$\zeta(0)
 十分大きな$x$での片側上界から有理型積分の無極性を導く判定法、および$-\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1)$（$s \to 1$）。
 :::
 
-<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:seesaw-theta-chains..main-inequality-->[第52章](../outline.md#ch-seesaw-theta-chains)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
+<!--ref:landau-positivity#thm-35-2|第{n}章 定理 {n}.2-->[第35章 定理 35.2](./ch35-landau-positivity-and-oscillation.md#thm-35-2)<!--/ref-->は不連続な階段関数$\psi(x)$を扱ったが、<!--ch:mellin-->[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で見た通り指示関数のメリン変換$\frac{1}{s}$は垂直線上の減衰が遅く、<!--ch:seesaw-theta-chains..main-inequality-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)〜[第57章](../outline.md#ch-main-inequality)<!--/ch-->の解析的評価に乗りにくい。そこで$(y)_+ := \max(y, 0)$を用い、連続かつ折れ線状の重み$\bigl(\frac{x}{n} - 1\bigr)_+$による**平滑化素数冪和**
 
 $$
 S_1(x) := \sum_{n = 1}^{\infty} \Lambda(n)\left(\frac{x}{n} - 1\right)_+

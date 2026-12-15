@@ -4,7 +4,7 @@
 
 殻ごとに数え上げずに全係数が決まる理由は、<!--ch:modular-forms-theta-->[第46章](./ch46-lattice-theta-and-modular-forms.md)<!--/ch-->で偏角の原理（<!--ref:argument-products#thm-9-1|第{n}章 定理 {n}.1-->[第9章 定理 9.1](./ch09-argument-principle-and-rouche.md#thm-9-1)<!--/ref-->）から導いた$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$にある。格子と無関係に定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）を構成できれば、定数項$1$だけで$\theta_{E_8} = E_4$が従い、最短ベクトル$240$本の比較で残りの全係数が定まる。
 
-一方、重さ$12$で初めて**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が非零になると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の代数的保型形式と<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->のテータリフト鎖へつながる。
+一方、重さ$12$で初めて**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が非零になると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms-->[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の代数的保型形式と<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->のテータリフト鎖へつながる。
 
 ---
 
@@ -538,7 +538,7 @@ $$
 $S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決して線形独立にはならず、重さ$12$未満ではすべて$0$に潰れます。直交系や基底であることを仮定せず、内積の値から逆に非零性や比例関係を読み取るのが次節の要点です。
 :::
 
-なお後に<!--ch:seesaw-theta-chains-->[第52章](../outline.md#ch-seesaw-theta-chains)<!--/ch-->・<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->で現れるポアンカレ写像$\Pi$は別の群の保型形式空間どうしを結ぶ写像であり、本節の級数$P_m(\tau)$そのものではないが、対称性をもつ対象を構成して内積と組み合わせ、必要な情報を抽出する動機は共通している。
+なお後に<!--ch:seesaw-theta-chains-->[第52章](./ch52-theta-lifts-and-seesaw-duality.md)<!--/ch-->・<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->で現れるポアンカレ写像$\Pi$は別の群の保型形式空間どうしを結ぶ写像であり、本節の級数$P_m(\tau)$そのものではないが、対称性をもつ対象を構成して内積と組み合わせ、必要な情報を抽出する動機は共通している。
 
 ---
 

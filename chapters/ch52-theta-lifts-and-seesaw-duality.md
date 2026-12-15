@@ -2,9 +2,9 @@
 
 重み$\mu = \bigl(\frac{1}{16}, \frac{1}{8}\bigr)$をもつベクトル$f = (2, -1)$と、重み$\nu = \bigl(1, \frac{1}{2}\bigr)$をもつベクトル$g = (1, i)$を、$2 \times 2$の複素核$K = \begin{pmatrix} 1 & i \\ 2 & 1 - i \end{pmatrix}$で結び合わせてみよう。$f$を$K$によって順方向に送った像と$g$の$\nu$-内積も、$g$を複素共役核$\overline{K}$によって逆方向に送った像と$f$の$\mu$-内積も、どちらも同じ値$\frac{3(1 - i)}{16}$になる。
 
-なぜ一本の写像ではなく、二本のテータリフトの鎖を往復する必要があるのか。総定値なユニタリ群上の鎖では、リフトが有限集合上の重み付き和になるため、各段でテータ関数の原点微分の大きさと不活性素数での可除性（<!--ch:cm-theta-behrend-->[第50章](../outline.md#ch-cm-theta-behrend)<!--/ch-->）を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できる（次章<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->）。
+なぜ一本の写像ではなく、二本のテータリフトの鎖を往復する必要があるのか。総定値なユニタリ群上の鎖では、リフトが有限集合上の重み付き和になるため、各段でテータ関数の原点微分の大きさと不活性素数での可除性（<!--ch:cm-theta-behrend-->[第50章](./ch50-cm-theta-and-inert-divisibility.md)<!--/ch-->）を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できる（次章<!--ch:theta-lifts-->[第53章](../outline.md#ch-theta-lifts)<!--/ch-->）。
 
-本章の目標は、両者の長所を終点の同じグラム行列式に効かせるための等式——**保型シーソー恒等式**——を明確に据えることである。<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->で選んだ非干渉な許容データのもとで、有限和の随伴と分岐射影・定数吸収を本書で証明し、保型積分側の恒等式を適用して「下の鎖と上の鎖の一斉等式」を確立する。
+本章の目標は、両者の長所を終点の同じグラム行列式に効かせるための等式——**保型シーソー恒等式**——を明確に据えることである。<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->で選んだ非干渉な許容データのもとで、有限和の随伴と分岐射影・定数吸収を本書で証明し、保型積分側の恒等式を適用して「下の鎖と上の鎖の一斉等式」を確立する。
 
 ---
 
@@ -12,19 +12,19 @@
 ## §52.1 重み付きテータ核と随伴
 
 ::: prereq
-### ピーターソン内積とポアンカレ級数の係数抽出 | <!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](../outline.md#ch-lattice-theta-poincare)<!--/ref-->
+### ピーターソン内積とポアンカレ級数の係数抽出 | <!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](./ch47-lattice-theta-and-poincare-series.md#thm-47-4)<!--/ref-->
 第2変数線形のピーターソン内積とポアンカレ級数の再生核公式によるフーリエ係数の抽出。
 
-### 総定値ユニタリ群の類集合と代数的保型形式 | <!--ref:algebraic-automorphic-forms#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-2|定理 {n}.2-->[定理 49.2](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->
+### 総定値ユニタリ群の類集合と代数的保型形式 | <!--ref:algebraic-automorphic-forms#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-2|定理 {n}.2-->[定理 49.2](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-2)<!--/ref-->
 有限二重剰余類としての類集合と、代数的保型形式空間の安定化群固定ベクトルへの直和分解。
 
-### 安定化群の重み付き内積と格子テータ写像 | <!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-4|定理 {n}.4-->[定理 49.4](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->
+### 安定化群の重み付き内積と格子テータ写像 | <!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-49-4|定理 {n}.4-->[定理 49.4](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-4)<!--/ref-->
 安定化群の位数逆数を重みとする内積（第2変数線形）と$\mathbb{Z}[i]$上の格子テータ写像の例。
 :::
 
-<!--ref:algebraic-automorphic-forms#thm-49-4|第{n}章 定理 {n}.4-->[第49章 定理 49.4](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->では、$\mathbb{Z}[i]$上のエルミート格子$L_1, L_2$（$H_1 = \operatorname{diag}(1, 5),\ H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）に対して、重み$\mu = (\frac{1}{16}, \frac{1}{8})$を伴うテータ写像$\Theta(f) = \frac{1}{16}f_1\theta_{L_1} + \frac{1}{8}f_2\theta_{L_2}$を調べ、$f = (2, -1)$のとき定数項が$0$になり、$u = e(2\tau)$の係数が$\frac{1}{2}$（$2$倍して初項$1$）になることを確かめた。各格子$L_i$がノルム$n$を表す表現数を$r(L_i, n)$と書けば、$\Theta(f)$の第$n$フーリエ係数は、重み$\mu$のもとで定ベクトル$\bigl(r(L_1, n), r(L_2, n)\bigr)$と$f$の内積をとった値にほかならない。
+<!--ref:algebraic-automorphic-forms#thm-49-4|第{n}章 定理 {n}.4-->[第49章 定理 49.4](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-4)<!--/ref-->では、$\mathbb{Z}[i]$上のエルミート格子$L_1, L_2$（$H_1 = \operatorname{diag}(1, 5),\ H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）に対して、重み$\mu = (\frac{1}{16}, \frac{1}{8})$を伴うテータ写像$\Theta(f) = \frac{1}{16}f_1\theta_{L_1} + \frac{1}{8}f_2\theta_{L_2}$を調べ、$f = (2, -1)$のとき定数項が$0$になり、$u = e(2\tau)$の係数が$\frac{1}{2}$（$2$倍して初項$1$）になることを確かめた。各格子$L_i$がノルム$n$を表す表現数を$r(L_i, n)$と書けば、$\Theta(f)$の第$n$フーリエ係数は、重み$\mu$のもとで定ベクトル$\bigl(r(L_1, n), r(L_2, n)\bigr)$と$f$の内積をとった値にほかならない。
 
-係数を内積として読み取る視点は、ポアンカレ級数によって尖点形式のフーリエ係数を抽出した<!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](../outline.md#ch-lattice-theta-poincare)<!--/ref-->から一貫して続いている。標数$p$のステパノフ法（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）が1つの多項式環上で次数を比べたのに対し、数体上では$2$変数核で結ばれた2つの空間の間で内積を移し替える操作が要になる。まず有限集合の模型で、重み付き内積と核による順逆二つのリフトの関係を厳密に定めよう。
+係数を内積として読み取る視点は、ポアンカレ級数によって尖点形式のフーリエ係数を抽出した<!--ref:lattice-theta-poincare#thm-47-4|第{n}章 定理 {n}.4-->[第47章 定理 47.4](./ch47-lattice-theta-and-poincare-series.md#thm-47-4)<!--/ref-->から一貫して続いている。標数$p$のステパノフ法（<!--ch:stepanov-->[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）が1つの多項式環上で次数を比べたのに対し、数体上では$2$変数核で結ばれた2つの空間の間で内積を移し替える操作が要になる。まず有限集合の模型で、重み付き内積と核による順逆二つのリフトの関係を厳密に定めよう。
 
 <a id="def-52-1"></a>
 > **定義 52.1（有限重み付き内積と$2$変数核のリフト・逆向きリフト）**
@@ -53,7 +53,7 @@
 >
 >    によって定義する。
 
-<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->で定めた通り、本書の内積は一貫して第1変数が反線形・第2変数が線形である。この規約のもとでは、$L$の$\mathbb{C}$-線形性を保ったまま内積を移すため、逆向きリフトの核には複素共役が付く<!--mn:mn-52-1-->点に注意したい。
+<!--ref:algebraic-automorphic-forms#def-49-3|第{n}章 定義 {n}.3-->[第49章 定義 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-3)<!--/ref-->で定めた通り、本書の内積は一貫して第1変数が反線形・第2変数が線形である。この規約のもとでは、$L$の$\mathbb{C}$-線形性を保ったまま内積を移すため、逆向きリフトの核には複素共役が付く<!--mn:mn-52-1-->点に注意したい。
 
 ::: margin mn-52-1 | 第2変数線形内積と共役の位置 | 逆向きリフトの核には複素共役が付く
 $L$も$L^*$も$\mathbb{C}$-線形写像として定義されます。第1変数$\langle g, Lf\rangle_\nu$では$g$に共役が掛かる一方、$\langle L^* g, f\rangle_\mu$では$(L^* g)_i$全体に共役が掛かるため、$\overline{(L^* g)_i}$の核が$\overline{\overline{K_{ji}}} = K_{ji}$に戻るように$L^*$側の核へ$\overline{K_{ji}}$を入れておきます。
@@ -220,10 +220,10 @@ $$
 ## §52.2 双対対とシーソー原理
 
 ::: prereq
-### ポアソン和公式とテータ級数 | <!--ref:poisson-theta#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-fourier-series-poisson-and-theta.md#thm-19-2)<!--/ref-->・<!--ch:lattice-poisson-theta-->[第45章](../outline.md#ch-lattice-poisson-theta)<!--/ch-->
+### ポアソン和公式とテータ級数 | <!--ref:poisson-theta#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-fourier-series-poisson-and-theta.md#thm-19-2)<!--/ref-->・<!--ch:lattice-poisson-theta-->[第45章](./ch45-lattice-poisson-and-theta-series.md)<!--/ch-->
 ポアソン和公式と多変数格子テータ級数の基本性質。
 
-### CM体上のエルミート空間とユニタリ群 | <!--ch:hermitian-lattices-->[第48章](../outline.md#ch-hermitian-lattices)<!--/ch-->・<!--ref:algebraic-automorphic-forms#def-49-1|第{n}章 定義 {n}.1-->[第49章 定義 49.1](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->
+### CM体上のエルミート空間とユニタリ群 | <!--ch:hermitian-lattices-->[第48章](./ch48-hermitian-lattices-and-definite-unitary.md)<!--/ch-->・<!--ref:algebraic-automorphic-forms#def-49-1|第{n}章 定義 {n}.1-->[第49章 定義 49.1](./ch49-definite-unitary-and-algebraic-modular-forms.md#def-49-1)<!--/ref-->
 CM体上のエルミート形式・エルミート格子とユニタリ群の二重剰余類。
 
 ### 有限重み付き空間の随伴恒等式 | <!--ref:seesaw-theta-chains#def-52-1|定義 {n}.1-->[定義 52.1](#def-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-52-1|定理 {n}.1-->[定理 52.1](#thm-52-1)<!--/ref-->
@@ -377,10 +377,10 @@ $$
 ## §52.3 二本の鎖とポアンカレ写像
 
 ::: prereq
-### CM体の内在的複素共役とCMテータ核 | <!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](../outline.md#ch-cm-theta-behrend)<!--/ref-->
+### CM体の内在的複素共役とCMテータ核 | <!--ref:cm-fields-inert-primes#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-cm-fields-and-inert-primes.md#prop-43-1)<!--/ref-->・<!--ref:cm-theta-behrend#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-cm-theta-and-inert-divisibility.md#def-50-1)<!--/ref-->
 CM拡大$E/F$における内在的複素共役$\tau_E$と、補助組・CM型$\Phi$・テータ核の構成。
 
-### 許容データの存在と尺度の関係 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->
+### 許容データの存在と尺度の関係 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#thm-51-3|定理 {n}.3-->[定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->
 許容データ$D$の存在と、パラメータ$m, r, k, t, M, N$およびCM型$\Phi$の選択。
 
 ### 有限巡回作用の位数と冪 | <!--ref:dirichlet-characters#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-dirichlet-characters-and-l-functions.md#lem-37-1)<!--/ref-->
@@ -390,7 +390,7 @@ CM拡大$E/F$における内在的複素共役$\tau_E$と、補助組・CM型$\P
 有限次元正定値エルミート空間における反線形汎関数の一意な表現。
 :::
 
-ここからは有限集合の模型を離れ、実際の証明に使う二本の鎖の舞台と左端の写像を固定する。まず<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->（サーナウの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.eventually_exists_data`、解説[`[Rub26]`](../references/bibliography.md#bib-rub26) Step 11と照合）に基づき、固定した補助組$P = (q_0, d)$と$0 < \varepsilon < \frac{1}{100}$に対し、十分大きな自然数$x$に対して与えられる許容データ一式$D$（`New.Data`のすべての条件を満たす組）を$1$つ固定する。
+ここからは有限集合の模型を離れ、実際の証明に使う二本の鎖の舞台と左端の写像を固定する。まず<!--ref:behrend-iwasawa-tower#thm-51-3|第{n}章 定理 {n}.3-->[第51章 定理 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#thm-51-3)<!--/ref-->（サーナウの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.eventually_exists_data`、解説[`[Rub26]`](../references/bibliography.md#bib-rub26) Step 11と照合）に基づき、固定した補助組$P = (q_0, d)$と$0 < \varepsilon < \frac{1}{100}$に対し、十分大きな自然数$x$に対して与えられる許容データ一式$D$（`New.Data`のすべての条件を満たす組）を$1$つ固定する。
 
 このデータ$D$には次の整数・数体パラメータが組み込まれている。$m$は$\sqrt{x}$以上の最小の$2$冪（$x \ge 2$より$m$は正の偶数）、$r$は$x^5$以上の最小の$3$冪であり、$k := r + 1 - m > 0$、$t := 5r$とおく。また円分CM体$E$（最大総実部分体$F = E^+$）とそのCM型$\Phi$（$f := \#\Phi$）、および相異なる完全分解素数$p_0, p_1, N$の分解$M := p_0 p_1 = \alpha\overline{\alpha}$（$\pi_M = \alpha$）、$N = \beta\overline{\beta}$（`D.piN` $= \beta$）が定まっている。
 
@@ -420,7 +420,7 @@ $$
 
 とくに$j = 0$では$a = 1, \dots, m - 1$に対する$(-1)^a$が並び、$m$が正の偶数ゆえ負符号がちょうど$m/2 \ge 1$個現れて$Y_0$は不定値空間になる。これに対し$j = m - 1$および$j = m$ではすべての$a \le m - 1 \le j$に対して$a \le j$が成り立つため、すべての符号が$+1$となり、$Y_{m-1}$と$Y_m$はともに標準正定値空間である（したがって「途中の$Y_j$がすべて不定値である」とは言えない）。
 
-尺度の式だけを確認するため、<!--ch:behrend-iwasawa-tower-->[第51章](../outline.md#ch-behrend-iwasawa-tower)<!--/ch-->の参考尺度$x = 5$（ここでは許容データの存在条件ではなく単なる尺度代入の例にすぎない）に数値を当てはめると、$m = 4,\ r = 6561,\ k = 6558,\ t = 32805$となる。このとき$a \in \{1, 2, 3\}$に対する$(-1)^{a + \min(a, j)}$は各$j$で次のように変化し、負符号の個数は$j = 0, 1, 2, 3, 4$で順に$2, 1, 1, 0, 0$となる。
+尺度の式だけを確認するため、<!--ch:behrend-iwasawa-tower-->[第51章](./ch51-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->の参考尺度$x = 5$（ここでは許容データの存在条件ではなく単なる尺度代入の例にすぎない）に数値を当てはめると、$m = 4,\ r = 6561,\ k = 6558,\ t = 32805$となる。このとき$a \in \{1, 2, 3\}$に対する$(-1)^{a + \min(a, j)}$は各$j$で次のように変化し、負符号の個数は$j = 0, 1, 2, 3, 4$で順に$2, 1, 1, 0, 0$となる。
 
 | 段$j$ | $a = 1$ | $a = 2$ | $a = 3$ | $Y_j$の負符号数 | 空間の定値性 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -430,7 +430,7 @@ $$
 | $3$ | $+1$ | $+1$ | $+1$ | $0$ | 標準正定値 |
 | $4$ | $+1$ | $+1$ | $+1$ | $0$ | 標準正定値 |
 
-ここで総定値空間と不定値空間における保型形式の本質的な違いを確認しておこう。総正定値な$X_j$（および終点$Y_m$）では、<!--ref:algebraic-automorphic-forms#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->の通り無限素点のユニタリ群がコンパクトであるため、固定レベルの代数的保型形式は有限個の二重剰余類上のベクトル値関数（本質的に有限集合上の関数）に帰着し、内積も有限和で計算できる。これに対し不定値空間$Y_0$では無限素点の群$\mathrm{U}(Y_0)_\infty$が非コンパクトであり、指定した離散系列型の保型形式がなす空間が$\mathbb{C}$上有限次元であっても、各元は連続変数の商空間上で定義された関数<!--mn:mn-52-3-->であるため、その内積や周期には商空間上の連続積分が必要になる。
+ここで総定値空間と不定値空間における保型形式の本質的な違いを確認しておこう。総正定値な$X_j$（および終点$Y_m$）では、<!--ref:algebraic-automorphic-forms#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-1)<!--/ref-->の通り無限素点のユニタリ群がコンパクトであるため、固定レベルの代数的保型形式は有限個の二重剰余類上のベクトル値関数（本質的に有限集合上の関数）に帰着し、内積も有限和で計算できる。これに対し不定値空間$Y_0$では無限素点の群$\mathrm{U}(Y_0)_\infty$が非コンパクトであり、指定した離散系列型の保型形式がなす空間が$\mathbb{C}$上有限次元であっても、各元は連続変数の商空間上で定義された関数<!--mn:mn-52-3-->であるため、その内積や周期には商空間上の連続積分が必要になる。
 
 ::: margin mn-52-3 | 有限次元空間と有限集合上の関数の違い | 連続変数の商空間上で定義された関数
 有限次元ベクトル空間だからといって、ただちに有限集合上の重み付き和になるわけではありません。$Y_0$上の離散系列形式は微分方程式や重みの条件で次元が有限に抑えられていますが、関数自体は連続変数の商空間上で定義されているため、内積や周期は積分として測られます。
@@ -501,10 +501,10 @@ $$
 ## §52.4 合成を比べる恒等式
 
 ::: prereq
-### CMテータの原点微分と整性 | <!--ref:cm-theta-behrend#def-50-2|第{n}章 定義 {n}.2-->[第50章 定義 50.2](../outline.md#ch-cm-theta-behrend)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-1|定理 {n}.1-->[定理 50.1](../outline.md#ch-cm-theta-behrend)<!--/ref-->
+### CMテータの原点微分と整性 | <!--ref:cm-theta-behrend#def-50-2|第{n}章 定義 {n}.2-->[第50章 定義 50.2](./ch50-cm-theta-and-inert-divisibility.md#def-50-2)<!--/ref-->・<!--ref:cm-theta-behrend#thm-50-1|定理 {n}.1-->[定理 50.1](./ch50-cm-theta-and-inert-divisibility.md#thm-50-1)<!--/ref-->
 CM正規形での原点微分と、分母素数を避けたときの$p$進整性の制御。
 
-### 許容データの分解素数とCM型 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->・<!--ref:behrend-iwasawa-tower#prop-51-2|命題 {n}.2-->[命題 51.2](../outline.md#ch-behrend-iwasawa-tower)<!--/ref-->
+### 許容データの分解素数とCM型 | <!--ref:behrend-iwasawa-tower#def-51-3|第{n}章 定義 {n}.3-->[第51章 定義 51.3](./ch51-behrend-sphere-and-iwasawa-tower.md#def-51-3)<!--/ref-->・<!--ref:behrend-iwasawa-tower#prop-51-2|命題 {n}.2-->[命題 51.2](./ch51-behrend-sphere-and-iwasawa-tower.md#prop-51-2)<!--/ref-->
 分解素数$M = p_0 p_1,\ N = \beta\overline{\beta}$、CM型$\Phi$（$f = \#\Phi$）、および大きさの条件。
 
 ### 多段合成の随伴とシーソー原理 | <!--ref:seesaw-theta-chains#thm-52-1|定理 {n}.1-->[定理 52.1](#thm-52-1)<!--/ref-->・<!--ref:seesaw-theta-chains#prop-52-1|命題 {n}.1-->[命題 52.1](#prop-52-1)<!--/ref-->
@@ -557,7 +557,7 @@ $\xi$を重み$0$の$\mathrm{U}(1)$保型指標とする。有限素点の集合
 >
 >      が成り立つ。
 
-定理 52.2 の証明の道筋は、§52.1〜§52.2で組んだ有限模型の構造を保型積分へ押し広げたものである。終点$\mathcal{A}(Y_m)$の任意の試験形式との内積をとり、下の鎖$\iota_\xi$を定理 52.1 (2)と同様に逆順の随伴で$Y_0$へ戻したうえで、ベッセル周期(52.6)の積分を各段で順次開展する。すると外側の連続な実積分が定数$c_{\mathrm{ss}}$（および局所テータ因子の積）を切り出し、有限素点側の安定化群の重み$\operatorname{vol}(K)/\#\Gamma_i$（<!--ref:algebraic-automorphic-forms#thm-49-3|第{n}章 定理 {n}.3-->[第49章 定理 49.3](../outline.md#ch-algebraic-automorphic-forms)<!--/ref-->）を伴う有限類和が、$2$段ずつ束ねた上段$X_0 \to \cdots \to X_m$の平行移動テンソルの有限一次結合$\Psi_\xi$へ集約される。
+定理 52.2 の証明の道筋は、§52.1〜§52.2で組んだ有限模型の構造を保型積分へ押し広げたものである。終点$\mathcal{A}(Y_m)$の任意の試験形式との内積をとり、下の鎖$\iota_\xi$を定理 52.1 (2)と同様に逆順の随伴で$Y_0$へ戻したうえで、ベッセル周期(52.6)の積分を各段で順次開展する。すると外側の連続な実積分が定数$c_{\mathrm{ss}}$（および局所テータ因子の積）を切り出し、有限素点側の安定化群の重み$\operatorname{vol}(K)/\#\Gamma_i$（<!--ref:algebraic-automorphic-forms#thm-49-3|第{n}章 定理 {n}.3-->[第49章 定理 49.3](./ch49-definite-unitary-and-algebraic-modular-forms.md#thm-49-3)<!--/ref-->）を伴う有限類和が、$2$段ずつ束ねた上段$X_0 \to \cdots \to X_m$の平行移動テンソルの有限一次結合$\Psi_\xi$へ集約される。
 
 ただし実際の証明では、再生核公式や無限次元の交換を安易に自動成立と仮定することはできない。非コンパクトな商空間上の多段テータ積分が各段で絶対収束すること、そして局所テータ級数の貼り合わせから生じる分母が$q$と$\overline{\pi_M}$以外に出ず、すべての複素埋め込み（体自己同型$\sigma$）のもとでも係数絶対和が$M^{3 f m n_m^2}$を超えないことの厳密な制御が別途必要になる。
 
