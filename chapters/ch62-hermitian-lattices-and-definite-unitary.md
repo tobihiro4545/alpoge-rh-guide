@@ -1,8 +1,8 @@
 # 第<!--chnum:hermitian-lattices-->62<!--/chnum-->章 CM体上のエルミート格子と属——二つの双対格子と$p$進局所同型
 
-<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、空間の次元$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と原点ベクトルが与える定数項$1$の両方から$\theta_{E_8} = E_4$に確定して全殻の格子点数が決まる様子を見た。
+<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->（第XI部）では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、空間の次元$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と定数項$1$から$\theta_{E_8} = E_4$に確定して全殻の格子点数が決まり、さらに<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->でピーターソン内積による係数抽出ができる様子を見た。しかし<!--ch:cm-fields-inert-primes..hecke-l-functions-->[第55章](./ch55-cm-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で学んだCM体上の素数の分解・不活性を格子の側に映して後のテータリフトへ進むには、実格子ではなくCM体上のエルミート格子を舞台に据える必要がある。
 
-では、同じ対称性と行列式をもつ別の格子を並べたとき、形を変えても同じ格子しか現れないのだろうか。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つのエルミート行列が定める形式を比べてみよう。
+そこで第XII部では、同じ対称性と行列式をもつCM体上の格子を並べたとき、形を変えても同じ格子しか現れないのか、それとも異なる格子が共存し得るのかを問う。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つのエルミート行列が定める形式を比べてみよう。
 
 $$
 \begin{aligned}
@@ -20,7 +20,7 @@ $$
 
 となるため、$z_2 = 0$なら偶数、$z_2 \ne 0$なら$\frac{5}{2}$以上となって値$1$を決して表さない。同じ行列式をもつことは、$\mathbb{Z}[i]^2$上で同じ整数値を表すことも、$\mathbb{Z}[i]$-基底変換で移り合うことも保証しないのである。
 
-ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、次の<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で有限集合上の関数として保型形式を組むことはできない。本章ではCM体上の総正定値エルミート格子とその局所同型・属を定式化し、固定した属および合同レベルの類数が必ず**有限**に収まることを証明する。
+ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で有限集合上の関数として保型形式と内積を組むことはできない。本章ではCM体上の総正定値エルミート格子とその二つの双対格子を定式化し、$\mathbb{Z}_p$上の局所同型と属・法$N$の合同レベル構造の基底非依存性および共通整性・行列式不変性を証明したうえで、$H_1$と$H_2$が実際に同じ属に属しながら大域非同型となる例を構成する。属の類数や自己同型群の有限性の一般証明とこの例がちょうど$2$類に尽きる決定は次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->で行う。
 
 ---
 
@@ -54,6 +54,8 @@ $$
 $$
 
 が成り立つ。とくに$\iota \mapsto \iota \circ \tau_E$は$2d_0$個の埋め込み集合の全単射であるため、全$\alpha \in E$で$\operatorname{Tr}_{E/\mathbb{Q}}(\tau_E(\alpha)) = \operatorname{Tr}_{E/\mathbb{Q}}(\alpha)$である。
+
+複素空間上で内積を定めるとき、通常の転置積$z_1 w_1 + z_2 w_2$では非零ベクトル$(1, i)$自身の値が$1^2 + i^2 = 0$と潰れてしまうため、一方に複素共役を付けたエルミート対称性が必要になる。またCM体$E$の最大総実部分体$F$では、たとえば$F = \mathbb{Q}(\sqrt{2})$の$1 + \sqrt{2}$が一方の実埋め込みで正でも共役な埋め込み$1 - \sqrt{2} < 0$では負になり得る。そこで$F$の**すべての**実埋め込みで正値となるように、次の通り総正定値エルミート形式とユニタリ群を定める。
 
 <a id="def-62-1"></a>
 > **定義 62.1（CM体上の総正定値エルミート形式・随伴写像・ユニタリ群）**
@@ -97,7 +99,7 @@ $$
 
 ### $\mathcal{O}_E$-格子と二つの双対格子
 
-次に$(V, h)$の中に格子を入れる。<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->の$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般の$\mathcal{O}_E$では有限生成部分加群が$\mathcal{O}_E$-自由基底を持つとは限らないため、$\mathcal{O}_E$-自由性を仮定せず格子を定義する。
+次に$(V, h)$の中に格子を入れる。<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->の$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般の$\mathcal{O}_E$では有限生成部分加群が$\mathcal{O}_E$-自由基底を持つとは限らないため、$\mathcal{O}_E$-自由性を仮定せず格子を定義する。また$E = \mathbb{Q}(i)$の標準形式$h(x, y) = \overline{x}y$と格子$L = \mathbb{Z}[i]$でも、$h(x, 1) \in \mathbb{Z}[i]$が要求する$x \in \mathbb{Z}[i]$に対し、有理トレース$\operatorname{Tr}_{E/\mathbb{Q}}(\overline{x}) = 2\operatorname{Re}(x) \in \mathbb{Z}$は$x = \frac{1}{2}$まで許すため、$h$に関する双対とトレース形式に関する双対は一致せず両者を区別して定義する必要がある。
 
 <a id="def-62-2"></a>
 > **定義 62.2（$\mathcal{O}_E$-格子・二つの双対格子・等長同型と自己同型群）**
@@ -251,7 +253,7 @@ $\mathcal{O}_E$の整基底、$\mathcal{O}_E$-格子$L$の自由$\mathbb{Z}$-基
 
 ### $p$進整数環$\mathbb{Z}_p$と有限分岐の逆極限
 
-冒頭の$H_1, H_2$のように、任意の素数冪$p^m$を法として格子が同型になるかを調べるには、各素数$p$で全指数$m \in \mathbb{N}$の剰余情報を一つに束ねた標数$0$の整域——**$p$進整数環**$\mathbb{Z}_p$——の上で線形代数を組むのが見通しよい。
+冒頭の$H_1, H_2$のように、任意の素数冪$p^m$を法とする合同変換が存在するかを調べるには注意が要る。実際$H_1, H_2$を結ぶ変換では分母$3$が法$2^m, 5^m$では可逆でも法$3^m$では破綻し、$p = 3$だけ分母$7$の別の変換へ交代させる必要がある。このように各素数$p$ごとに全指数$m \in \mathbb{N}$の剰余情報を一つに束ねた標数$0$の整域——**$p$進整数環**$\mathbb{Z}_p$——の上で線形代数を組むのが見通しよい。
 
 <a id="def-62-3"></a>
 > **定義 62.3（$p$進整数環$\mathbb{Z}_p$と一般線形群$\mathrm{GL}_r(\mathbb{Z}_p)$）**
@@ -308,7 +310,7 @@ $m \in \mathbb{N}$を固定する。$k' \ge k \ge m$で$\rho_{k', m}(I_{k'}) = \
 
 ### 局所同型・格子の属・法$N$の合同レベル構造
 
-以上の準備のもとで局所同型と属を定式化する。$(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間（$r = 2d_0 n$）、$(\omega_1, \dots, \omega_{2d_0})$を$\mathcal{O}_E$の固定した整基底（$\mathbb{Z}$-基底）とする。$V$内に**参照$\mathcal{O}_E$-格子**$L_0 \subset V$とその$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$を$1$つ固定し、<!--ref:hermitian-lattices#thm-62-1|§{n}.1 定理 {n}.1-->[§62.1 定理 62.1](#thm-62-1)<!--/ref--> (3)により$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$（したがって$c_0 B(L_0, L_0) \subseteq \mathbb{Z}$）を満たす正整数$c_0 \in \mathbb{N}$を固定する。
+以上の準備のもとで局所同型と属を定式化する。$(V, h)$をCM体$E/F$上の$n$次元総正定値エルミート空間（$r = 2d_0 n$）、$(\omega_1, \dots, \omega_{2d_0})$を$\mathcal{O}_E$の固定した整基底（$\mathbb{Z}$-基底）とする。一般の$\mathcal{O}_E$-格子は$\mathcal{O}_E$-自由基底を持たない場合もあるため、<!--ref:hermitian-lattices#thm-62-1|§{n}.1 定理 {n}.1-->[§62.1 定理 62.1](#thm-62-1)<!--/ref--> (2)で常に保証される階数$r$の$\mathbb{Z}$-基底の上で、有理トレース形式と$\mathcal{O}_E$-乗法作用を並べた行列組によって格子の構造を記録する。$V$内に**参照$\mathcal{O}_E$-格子**$L_0 \subset V$とその$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_r)$を$1$つ固定し、<!--ref:hermitian-lattices#thm-62-1|§{n}.1 定理 {n}.1-->[§62.1 定理 62.1](#thm-62-1)<!--/ref--> (3)により$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$（したがって$c_0 B(L_0, L_0) \subseteq \mathbb{Z}$）を満たす正整数$c_0 \in \mathbb{N}$を固定する。
 
 任意の$\mathcal{O}_E$-格子$L \subset V$とその$\mathbb{Z}$-基底$\mathcal{W} = (w_1, \dots, w_r)$に対し、以下では記号を簡潔に統一し、$3$種類の$r \times r$表現行列$G, M_s, H_t$を次で定める（参照組$(L_0, \mathcal{U})$に対応する行列には添字$0$を付けて$G_0, M_{0, s}, H_{0, t} \in M_r(\mathbb{Z})$と記す）：
 
@@ -528,7 +530,9 @@ $$
 \end{aligned}
 $$
 
-となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。同じ属に異なる類が並ぶ現象は1801年のガウスの二元二次形式の表にも見られる（章末余白コラム参照）。なお<!--ex:hermitian-class-finiteness#exr-63-2|第{n}章 問題 {n}.2-->[第63章 問題 63.2](../exercises/ex63.md#exr-63-2)<!--/ex-->では$\operatorname{Gen}(L_1)$がこの$2$類に尽きることと自己同型群の位数を求め、この例を<!--ch:algebraic-automorphic-forms-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->へ引き継ぐ。
+となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。
+
+こうして$\mathbb{Z}_p$上の局所同型をすべての素数$p$で保ちながら大域的には同型でない$2$つの格子$L_1, L_2 \in \operatorname{Gen}(L_1)$が得られた。では同じ属$\operatorname{Gen}(L_0)$の中には一般に何個の類が存在し得るのだろうか。$L_1, L_2$の属には第$3$・第$4$の格子、あるいは無限個の類が潜んでいないと言い切れるだろうか。次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->では正定値整対称行列の簡約法によって任意の属の類数および自己同型群の有限性を<!--ref:hermitian-class-finiteness#sec-63-3|§{n}.3-->[§63.3](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-3)<!--/ref-->で証明したうえで、<!--ref:hermitian-class-finiteness#sec-63-4|§{n}.4-->[§63.4](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-4)<!--/ref-->（<!--ref:hermitian-class-finiteness#prop-63-2|命題 {n}.2-->[命題 63.2](./ch63-hermitian-reduction-and-class-finiteness.md#prop-63-2)<!--/ref-->）において$\operatorname{Gen}(L_1)$がこの$L_1, L_2$のちょうど$2$類に尽きることと自己同型群の位数$16, 8$を決定し、続く<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の保型形式の舞台へ引き継ぐ。
 
 ---
 
@@ -538,3 +542,30 @@ $$
 ---
 
 <a id="col-62-01"></a>
+::: info 章末余白コラム：「十進の無限桁」に生まれる零因子——なぜ素数ごとに$p$進環を作るのか
+<!--ref:hermitian-lattices#def-62-3|§{n}.2 定義 {n}.3-->[§62.2 定義 62.3](#def-62-3)<!--/ref-->では素数$p$を固定して$p$進整数環$\mathbb{Z}_p$を作った。もし代わりに普段使い慣れた$10$進法の桁を無限に左へ伸ばし、合成数$10^m$を法とする整合列の環
+
+$$
+\mathbb{Z}_{10} := \left\{(x_m)_{m=1}^\infty \in \prod_{m=1}^\infty (\mathbb{Z}/10^m\mathbb{Z}) : x_{m+1} \equiv x_m \pmod{10^m}\ (\forall m \in \mathbb{N})\right\}
+$$
+
+を作ったらどうなるだろうか。実はこの環$\mathbb{Z}_{10}$は<!--ref:hermitian-lattices#lem-62-1|§{n}.2 補題 {n}.1-->[§62.2 補題 62.1](#lem-62-1)<!--/ref--> (1)の整域性を満たさず、$0$でない元どうしの積が$0$になる。
+
+その非自明な零因子は<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->の中国剰余定理からすぐに見つかる。各$m \in \mathbb{N}$に対し$\gcd(2^m, 5^m) = 1$ゆえ、連立合同式
+
+$$
+e_m \equiv 1 \pmod{2^m}, \qquad e_m \equiv 0 \pmod{5^m}
+$$
+
+を満たす剰余類$e_m \in \mathbb{Z}/10^m\mathbb{Z}$がただ$1$つ定まる。$m = 1, 2, 3, 4, 5$で代表元を順に計算すると、$e_1 = 5,\ e_2 = 25,\ e_3 = 625,\ e_4 = 0625,\ e_5 = 90625$となる（たとえば$e_4 = 625 = 16 \cdot 39 + 1 \equiv 1 \pmod{16}$かつ$625 \equiv 0 \pmod{625}$であり、$90625 = 32 \cdot 2832 + 1 \equiv 1 \pmod{32}$かつ$5^5 \cdot 29 = 90625 \equiv 0 \pmod{3125}$である）。しかも$e_{m+1} \bmod{10^m}$も同じ法$2^m$・$5^m$の合同式を満たすため、解の一意性から自動的に整合条件$e_{m+1} \equiv e_m \pmod{10^m}$が成り立ち、元$e := (e_m)_{m=1}^\infty \in \mathbb{Z}_{10}$が得られる。
+
+この元$e$と$1 - e = (1 - e_m)_{m=1}^\infty$（最初の$5$段の下位桁は順に$6,\ 76,\ 376,\ 9376,\ 09376$）はいずれも$0$ではない。ところが全$m \in \mathbb{N}$で$e_m \equiv 0 \pmod{5^m}$かつ$1 - e_m \equiv 0 \pmod{2^m}$が成り立つため、積は$e_m(1 - e_m) \equiv 0 \pmod{10^m}$となる。実際$m = 4$でも$625 \times 9376 = 5860000 \equiv 0 \pmod{10^4}$であり、$\mathbb{Z}_{10}$の内部で
+
+$$
+e(1 - e) = 0
+$$
+
+という零因子関係が成立してしまう。
+
+より一般に各成分を$\bmod\,2^m$と$\bmod\,5^m$の対へ写せば$\mathbb{Z}_{10} \cong \mathbb{Z}_2 \times \mathbb{Z}_5$となり、上の$e$は$(1, 0)$に、$1 - e$は$(0, 1)$に対応する。環に零因子があると分数体を作れず、たとえば<!--ref:hermitian-lattices#thm-62-2|§{n}.3 定理 {n}.2-->[§62.3 定理 62.2](#thm-62-2)<!--/ref--> (1)の証明でトレース行列$T$を標数$0$の体$\mathbb{Q}_p$上の可逆行列として$h$の座標を復元する計算もそのままでは通らなくなる。素数$p$ごとに$\mathbb{Z}_p$を切り離すのは、各素数の冪だけを束ねて整域と分数体$\mathbb{Q}_p$を保つためなのである。
+:::
