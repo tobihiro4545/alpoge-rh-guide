@@ -141,6 +141,10 @@ $$
 
 $u := \frac{T}{c} > 0$に対し$\frac{\pi}{2} - \arctan u = \arctan\!\left(\frac{1}{u}\right) = \arctan\!\left(\frac{c}{T}\right) \le \min\!\left(\frac{\pi}{2},\, \frac{c}{T}\right)$（$x \ge 0$で$\arctan x \le x$）ゆえ、$\lvert I(1; c, T) - \frac{1}{2}\rvert = \frac{1}{\pi}\arctan\!\left(\frac{c}{T}\right) \le \min\!\left(\frac{1}{2},\, \frac{c}{\pi T}\right)$となる。$\blacksquare$
 
+### ディリクレ級数への総和と打ち切りペロン公式
+
+単一の比$y = x/n$に対する打ち切り誤差が$y^c\min\!\bigl(1, \frac{1}{\pi T\lvert\log y\rvert}\bigr)$（$y = 1$では$\min\!\bigl(\frac{1}{2}, \frac{c}{\pi T}\bigr)$）で抑えられたいま、これに係数$a_n$や$\Lambda(n)$を掛けてすべての$n \ge 1$にわたり足し上げたとき、分母$\lvert\log(x/n)\rvert$が縮む$n \approx x$の近傍と無限和の尾部を合わせた総誤差はどう評価できるだろうか。
+
 いま証明した<!--ref:perron-distributions#lem-26-1|補題 {n}.1-->[補題 26.1](#lem-26-1)<!--/ref-->を一般の絶対収束ディリクレ級数と$-\frac{\zeta'(s)}{\zeta(s)}$へ流し込めば、**打ち切りペロン公式**が「任意の範囲で一様な定量評価」と「固定点・素数冪不含コンパクト区間上の精密評価」の両面で直ちに得られる！
 
 <a id="thm-26-1"></a>

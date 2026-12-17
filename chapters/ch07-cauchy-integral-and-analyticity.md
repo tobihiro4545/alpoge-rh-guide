@@ -245,7 +245,11 @@ $$
 
 ここで重要な確認をしておこう。スリット平面$\mathbb{C} \setminus (-\infty, 0]$は$c = 1$を中心とする星形領域であった。実際、任意の$z \in \mathbb{C} \setminus (-\infty, 0]$に対して、もし線分$[1, z]$上の点$(1-t) + tz$（$t \in (0, 1]$）が$(-\infty, 0]$に入ったとすれば、虚部が$0$ゆえ$\operatorname{Im}(z) = 0$、よって$z > 0$となり矛盾するからである。
 
-さらに本書では、第II部後半の留数計算や偏角の原理（<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->・<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->）、第III部のハンケル積分路や零点の計数（<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）、そして第IV部・第V部の明示公式を通じて「長方形の積分路を横や縦にずらす」「分岐切断の周りを鍵穴型の路で回り込む」「大きな円弧やハンケル路を縮めたり膨らませたりする」といった**積分路の連続変形**を縦横無尽に使いこなす。その際、折れ角を持つ曲線どうしでも間に$C^2$級や$C^1$級の滑らかなホモトピーを仮定せずに済むよう、単に**連続写像によるホモトピー**のもとで線積分の不変性を証明しておこう。
+### 周回路の連続変形と単連結領域
+
+<!--ref:cauchy-integral#thm-7-2|定理 {n}.2-->[定理 7.2](#thm-7-2)<!--/ref-->により開円板やスリット平面などの星形領域では原始関数から閉曲線積分が$0$になることが分かったが、特異点を除いた領域のように全体としては星形でない一般の開集合$\Omega$でも、$\Omega$の内部で積分路を動かす限り積分値は変わらないだろうか。
+
+本書では、第II部後半の留数計算や偏角の原理（<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->・<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->）、第III部のハンケル積分路や零点の計数（<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）、そして第IV部・第V部の明示公式を通じて「長方形の積分路を横や縦にずらす」「分岐切断の周りを鍵穴型の路で回り込む」「大きな円弧やハンケル路を縮めたり膨らませたりする」といった**積分路の連続変形**を縦横無尽に使いこなす。その際、折れ角を持つ曲線どうしでも間に$C^2$級や$C^1$級の滑らかなホモトピーを仮定せずに済むよう、単に**連続写像によるホモトピー**のもとで線積分の不変性を証明しておこう。
 
 <a id="thm-7-3"></a>
 > **定理 7.3（周回路の連続変形定理と単連結領域）**

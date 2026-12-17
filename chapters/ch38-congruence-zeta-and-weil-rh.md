@@ -4,7 +4,7 @@
 
 なぜ一般の種数$g$でも最初の$g$項だけから、すべての拡大体$\mathbb{F}_{q^n}$上の有理点個数$N_n$が定まるのか。そして主項$q^n + 1$からの誤差$N_n - (q^n + 1)$が平方根スケール$q^{n/2}$に収まることは、なぜゼータ関数の非自明零点が臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことと厳密に同値になるのか。この$2$つの問いを解くことが、第VII部「曲線で平方根誤差を作る」の目標である**ヴェイユ予想の特別な場合**（曲線版リーマン予想）の証明へとつながっていく。
 
-対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->）である。これまでに<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->で無限遠点の個数分類を確立し、前章で点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:closed-points-euler-product#def-37-1|第{n}章 §{n}.1 定義 {n}.1-->[第37章 §37.1 定義 37.1](./ch37-rational-points-and-congruence-euler-product.md#def-37-1)<!--/ref-->）と閉点オイラー積（<!--ref:closed-points-euler-product#lem-37-1|§{n}.2 補題 {n}.1-->[§37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-38-1|§{n}.1-->[§38.1](#sec-38-1)<!--/ref-->では、有理性と関数等式を出発点に、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-38-1|定理 {n}.1-->[定理 38.1](#thm-38-1)<!--/ref-->）を証明する。
+対象とするのは、奇素数冪$q$の有限体$\mathbb{F}_q$上で無平方非定数多項式$f(x)$が定める二重被覆$C\colon y^2 = f(x)$の滑らかな射影モデル（<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->）である。これまでに<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->で無限遠点の個数分類を確立し、前章で点個数列$\{N_n\}_{n=1}^\infty$を束ねる**合同ゼータ関数**$Z(C, u) := \exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$（<!--ref:closed-points-euler-product#def-37-1|第{n}章 §{n}.1 定義 {n}.1-->[第37章 §37.1 定義 37.1](./ch37-rational-points-and-congruence-euler-product.md#def-37-1)<!--/ref-->）ならびに閉点の軌道分解とオイラー積（<!--ref:closed-points-euler-product#lem-37-1|§{n}.2 補題 {n}.1-->[§37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-2|§{n}.3 補題 {n}.2-->[§37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref-->）を得た。本章の<!--ref:congruence-zeta#sec-38-1|§{n}.1-->[§38.1](#sec-38-1)<!--/ref-->では、有理性と関数等式を出発点に、分子多項式$P(u)$の次数$2g$・整数係数・逆根の対とニュートンの恒等式（<!--ref:congruence-zeta#thm-38-1|定理 {n}.1-->[定理 38.1](#thm-38-1)<!--/ref-->）を証明する。
 
 続く<!--ref:congruence-zeta#sec-38-2|§{n}.2-->[§38.2](#sec-38-2)<!--/ref-->では$E$の$N_1 = 9$から$N_2 = 27$が再現されることを検算して複素変数$s$での極・零点を$\zeta(s)$と対照し、<!--ref:congruence-zeta#sec-38-3|§{n}.3-->[§38.3](#sec-38-3)<!--/ref-->で曲線版リーマン予想・ハッセ＝ヴェイユ境界・$n$に依らない定数$C_0$の平方根誤差という$3$条件の同値性（<!--ref:congruence-zeta#thm-38-2|定理 {n}.2-->[定理 38.2](#thm-38-2)<!--/ref-->）を証明する。この同値性により、粗い定数の平方根評価さえ全拡大体で示せば、ヴェイユ予想の特別な場合が直ちに従う。
 
@@ -25,7 +25,7 @@
 ### リーマンの対称形関数等式と射影直線のゼータ関数 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->
 $\xi(s) = \xi(1 - s)$の鏡像対称性と、$Z_{\mathbb{P}^1}(u) = \frac{1}{(1 - u)(1 - qu)}$の明示式。
 
-### 滑らかな射影モデル・合同ゼータ関数と閉点展開の整数性 | <!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#def-37-1|第{n}章 §{n}.1 定義 {n}.1-->[第37章 §37.1 定義 37.1](./ch37-rational-points-and-congruence-euler-product.md#def-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-1|§{n}.2 補題 {n}.1-->[§37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->
+### 滑らかな射影モデル・合同ゼータ関数と閉点展開の整数性 | <!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#def-37-1|第{n}章 §{n}.1 定義 {n}.1-->[第37章 §37.1 定義 37.1](./ch37-rational-points-and-congruence-euler-product.md#def-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-2|§{n}.3 補題 {n}.2-->[§37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref-->
 $C$の滑らかな射影幾何学的既約性、$Z(C, u)$の$D(0, \frac{1}{q})$上での正則性、$Z(C, 0) = 1$、およびべき級数係数の整数性。
 :::
 
@@ -60,7 +60,7 @@ $$
 
 という対称関係が成り立つ。$u = q^{-s}$と置けば変換$u \mapsto \frac{1}{qu}$は$q^{-s} \mapsto q^{s - 1}$すなわち$s \mapsto 1 - s$の反転（<!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->）に相当する。
 
-一般の種数$g \ge 0$を持つ滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$では、この有理性と関数等式がリーマン＝ロッホの定理を用いて証明される。<!--ref:curve-models-zeta#sec-36-1|第{n}章 §{n}.1-->[第36章 §36.1](./ch36-curves-and-closed-points.md#sec-36-1)<!--/ref-->で確かめたとおり、奇素数冪$q$の有限体$\mathbb{F}_q$上の無平方非定数多項式$f(x)$に対する二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$（<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->）はこの条件（滑らかな射影幾何学的既約曲線、種数$g = \lfloor(\deg f - 1)/2\rfloor$）を満たす。本書ではリーマン＝ロッホの定理の証明には立ち入らず、**セーレン・ハーヴェ・ハンセン**（Søren Have Hansen）の解説書 *Rational Points on Curves over Finite Fields* の Theorem 2.4（[`[Han96]`](../references/bibliography.md#bib-han96)）をこの曲線$C$に適用して次の**$2$つの性質**を用い、曲線版リーマン予想は仮定しない。
+一般の種数$g \ge 0$を持つ滑らかな射影幾何学的既約曲線$C/\mathbb{F}_q$では、この有理性と関数等式がリーマン＝ロッホの定理を用いて証明される。奇素数冪$q$の有限体$\mathbb{F}_q$上の無平方非定数多項式$f(x)$に対する二重被覆$y^2 = f(x)$の射影モデル$C$（<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->）は、<!--ref:curve-models-zeta#sec-36-2|第{n}章 §{n}.2-->[第36章 §36.2](./ch36-curves-and-closed-points.md#sec-36-2)<!--/ref-->の定義 36.1 直後で整理・証明したとおり、種数$g = \lfloor(\deg f - 1)/2\rfloor$の滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1）であり、かつ任意の拡大体上で既約（幾何学的既約）であるから、この条件を満たす。本書ではリーマン＝ロッホの定理の証明には立ち入らず、**セーレン・ハーヴェ・ハンセン**（Søren Have Hansen）の解説書 *Rational Points on Curves over Finite Fields* の Theorem 2.4（[`[Han96]`](../references/bibliography.md#bib-han96)）をこの曲線$C$に適用して次の**$2$つの性質**を用い、曲線版リーマン予想は仮定しない。
 
 1. **有理性**
    種数$g \in \mathbb{Z}_{\ge 0}$の有限体$\mathbb{F}_q$上の滑らかな射影幾何学的既約曲線$C$に対して、ある多項式$P(u) \in \mathbb{C}[u]$が存在し、$D(0, \frac{1}{q})$上で
@@ -82,7 +82,7 @@ $$
 この有理性表示と関数等式さえあれば、分子$P(u)$の次数が$2g$であること、係数がすべて整数であること、逆根が積$q$の対になること、そして$N_n$と$P(u)$の係数を結ぶニュートンの恒等式は、すべて**既習の複素解析と代数の道具から直接証明できる**<!--mn:mn-38-1-->。
 
 ::: margin mn-38-1 | リーマン＝ロッホの役割と本節の証明 | 既習の複素解析と代数の道具から直接証明できる
-リーマン＝ロッホの定理から有理性と関数等式を導く部分はハンセンに譲ります。一方、分子$P(u)$の諸性質や<!--ref:congruence-zeta#sec-38-3|§{n}.3-->[§38.3](#sec-38-3)<!--/ref-->の同値性は、複素解析と代数に<!--ref:closed-points-euler-product#lem-37-1|第{n}章 §{n}.2 補題 {n}.1-->[第37章 §37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref--> (3)の非負整数性を合わせて本書で証明します。
+リーマン＝ロッホの定理から有理性と関数等式を導く部分はハンセンに譲ります。一方、分子$P(u)$の諸性質や<!--ref:congruence-zeta#sec-38-3|§{n}.3-->[§38.3](#sec-38-3)<!--/ref-->の同値性は、複素解析と代数に<!--ref:closed-points-euler-product#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref--> (3)の非負整数性を合わせて本書で証明します。
 :::
 
 実際、<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の楕円曲線$E/\mathbb{F}_5$（$q = 5,\ g = 1$）で得た展開$Z(E, u) = 1 + 9u + 54u^2 + \cdots$に分母$(1 - u)(1 - 5u) = 1 - 6u + 5u^2$を掛けてみると、
@@ -136,7 +136,7 @@ $$
 >
 >    が成り立つ。
 
-**証明.** **(1)** <!--ref:closed-points-euler-product#lem-37-1|第{n}章 §{n}.2 補題 {n}.1-->[第37章 §37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref--> (1)より$Z(C, 0) = 1$であるから、有理性表示に$u = 0$を代入して$c_0 = P(0) = (1 - 0)(1 - 0)Z(C, 0) = 1$を得る。
+**証明.** **(1)** <!--ref:closed-points-euler-product#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref--> (1)より$Z(C, 0) = 1$であるから、有理性表示に$u = 0$を代入して$c_0 = P(0) = (1 - 0)(1 - 0)Z(C, 0) = 1$を得る。
 
 次に関数等式$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$に有理性表示を代入する。$u \notin \{0, 1, \frac{1}{q}\}$に対して左辺の分母は
 
@@ -172,7 +172,7 @@ $$
 
 となる。両辺の$u$のべきは有限和であり、右辺には$k = 0$の項として$c_0 q^g u^{2g} = q^g u^{2g}$（係数$q^g \ne 0$）がただ$1$つ現れる。円環$\mathbb{C} \setminus \{0\}$上のローラン展開の一意性（<!--ref:residues#thm-9-1|第{n}章 §{n}.1 定理 {n}.1-->[第9章 §9.1 定理 9.1](./ch09-laurent-series-and-residues.md#thm-9-1)<!--/ref--> (3)、あるいは両辺に$u^D$を掛けた多項式の係数比較）により、右辺に負べき（$2g - k < 0$）が残らないことと最高次数の比較から$D = 2g$が確定する。さらに$u^{2g - k}$の係数を比較すれば、すべての$0 \le k \le 2g$で$c_{2g - k} = q^{g - k} c_k$、とくに$k = 0$で$c_{2g} = q^g$を得る。よって$g = 0$では$D = 0$かつ$P(0) = 1$より$P(u) = 1$である。
 
-**(2)** <!--ref:closed-points-euler-product#lem-37-1|第{n}章 §{n}.2 補題 {n}.1-->[第37章 §37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref--> (3)より、$D(0, \frac{1}{q})$上で$Z(C, u) = \sum_{k=0}^\infty Z_k u^k$（$Z_k \in \mathbb{Z}_{\ge 0}$）と展開できる。したがって同じ円板$D(0, \frac{1}{q})$上で
+**(2)** <!--ref:closed-points-euler-product#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref--> (3)より、$D(0, \frac{1}{q})$上で$Z(C, u) = \sum_{k=0}^\infty Z_k u^k$（$Z_k \in \mathbb{Z}_{\ge 0}$）と展開できる。したがって同じ円板$D(0, \frac{1}{q})$上で
 
 $$
 \begin{aligned}
@@ -273,8 +273,8 @@ $\exp$の周期$2\pi i$、偏角の主値$\operatorname{Arg} z$、および$q^{-
 ### 完備化ゼータの極・明示公式とリーマン予想の誤差同値 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->・<!--ref:explicit-formula#thm-27-1|第{n}章 §{n}.2 定理 {n}.1-->[第27章 §27.2 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref-->・<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->
 $\pi^{-s/2}\Gamma(s/2)\zeta(s)$の$s = 0, 1$での単純極、$\psi_0(x)$の対称切断明示公式、およびリーマン予想と平方根誤差の同値性。
 
-### 既約多項式による拡大体・二重被覆の直接計数と閉点オイラー積 | <!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-1|§{n}.2 補題 {n}.1-->[§37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->
-$2$次既約多項式による$\mathbb{F}_{q^2}$の構成、$\mathbb{F}_5, \mathbb{F}_{25}$上の楕円曲線$y^2 = x^3 + x + 1$の直接計数$N_1 = 9, N_2 = 27$、および閉点オイラー積と係数の非負整数性。
+### 既約多項式による拡大体・二重被覆の直接計数と閉点オイラー積 | <!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-1|§{n}.2 補題 {n}.1-->[§37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-2|§{n}.3 補題 {n}.2-->[§37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref-->
+$2$次既約多項式による$\mathbb{F}_{q^2}$の構成、$\mathbb{F}_5, \mathbb{F}_{25}$上の楕円曲線$y^2 = x^3 + x + 1$の直接計数$N_1 = 9, N_2 = 27$、フロベニウス軌道数$B_d$と閉点オイラー積および係数の非負整数性。
 
 ### 分子多項式$P(u)$の対称性・逆根とニュートンの恒等式 | <!--ref:congruence-zeta#thm-38-1|§{n}.1 定理 {n}.1-->[§38.1 定理 38.1](#thm-38-1)<!--/ref-->
 $P(u)$の次数$2g$・係数対称性・逆根分解$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u)$と点個数公式・ニュートンの恒等式。
@@ -361,9 +361,9 @@ $$
 
 ここで$P(1) \ne 0$かつ$P(1/q) \ne 0$を確かめよう。もし$P(1) = 0$または$P(1/q) = 0$であったとすると、<!--ref:congruence-zeta#thm-38-1|§{n}.1 定理 {n}.1-->[§38.1 定理 38.1](#thm-38-1)<!--/ref--> (1)の多項式関数等式$P(1) = q^g P(1/q)$により$P(1) = P(1/q) = 0$と両方が零になる。$q \ge 3$ゆえ$1 \ne \frac{1}{q}$であるから、$P(u)$は$(1 - u)(1 - qu)$で割り切れ、$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$は**多項式**になる。
 
-なお$f$の$x = 0$での値を考えると、$C(\mathbb{F}_{q^2})$内に周期$d_0 \in \{1, 2\}$の軌道が存在する。実際、定数項$f(0) \in \mathbb{F}_q$に対し、$f(0) = 0$または$f(0) \in (\mathbb{F}_q^\times)^2$ならば$C^{\mathrm{aff}}(\mathbb{F}_q)$に点（周期$d_0 = 1$の軌道、$B_1 \ge 1$）が存在する。一方、$f(0) \in \mathbb{F}_q^\times \setminus (\mathbb{F}_q^\times)^2$（非零非平方元）のときは$Y^2 - f(0) \in \mathbb{F}_q[Y]$が既約ゆえ、$2$次拡大体$\mathbb{F}_{q^2} \cong \mathbb{F}_q[Y]/(Y^2 - f(0))$内で根$y_0 \in \mathbb{F}_{q^2} \setminus \mathbb{F}_q$がとれて$(0, y_0) \in C^{\mathrm{aff}}(\mathbb{F}_{q^2})$が周期$d_0 = 2$の軌道（$B_2 \ge 1$）を与える。
+なお$f$の$x = 0$での値を考えると、<!--ref:closed-points-euler-product#lem-37-1|第{n}章 §{n}.2 補題 {n}.1-->[第37章 §37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->の軌道分解において$C(\mathbb{F}_{q^2})$内に最小周期$d_0 \in \{1, 2\}$の軌道が存在する。実際、定数項$f(0) \in \mathbb{F}_q$に対し、$f(0) = 0$または$f(0) \in (\mathbb{F}_q^\times)^2$ならば$C^{\mathrm{aff}}(\mathbb{F}_q)$に点（周期$d_0 = 1$の軌道、$B_1 \ge 1$）が存在する。一方、$f(0) \in \mathbb{F}_q^\times \setminus (\mathbb{F}_q^\times)^2$（非零非平方元）のときは$Y^2 - f(0) \in \mathbb{F}_q[Y]$が既約ゆえ、$2$次拡大体$\mathbb{F}_{q^2} \cong \mathbb{F}_q[Y]/(Y^2 - f(0))$内で根$y_0 \in \mathbb{F}_{q^2} \setminus \mathbb{F}_q$がとれて$(0, y_0) \in C^{\mathrm{aff}}(\mathbb{F}_{q^2})$が周期$d_0 = 2$の軌道（$B_2 \ge 1$）を与える。
 
-いずれの場合も、<!--ref:closed-points-euler-product#lem-37-1|第{n}章 §{n}.2 補題 {n}.1-->[第37章 §37.2 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref--> (2)の閉点オイラー積の中に$d_0 \in \{1, 2\}$の因子$(1 - u^{d_0})^{-1} = \sum_{m=0}^\infty u^{m d_0}$が含まれる。同補題 (3)の有限積$\Pi_M(u) = (1 - u^{d_0})^{-1}\widetilde{\Pi}_M(u)$では残りの積$\widetilde{\Pi}_M(u)$の係数が定数項$1$を含めすべて非負であるから、任意の$m \in \mathbb{N}$に対し$M := m d_0$をとれば$Z_{m d_0} \ge 1 > 0$が従う。任意に高い次数で正の係数が現れるため$Z(C, u)$は多項式ではあり得ず、矛盾が生じる。
+いずれの場合も、<!--ref:closed-points-euler-product#lem-37-2|第{n}章 §{n}.3 補題 {n}.2-->[第37章 §37.3 補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref--> (2)の閉点オイラー積の中に$d_0 \in \{1, 2\}$の因子$(1 - u^{d_0})^{-1} = \sum_{m=0}^\infty u^{m d_0}$が含まれる。同補題 (3)の有限積$\Pi_M(u) = (1 - u^{d_0})^{-1}\widetilde{\Pi}_M(u)$では残りの積$\widetilde{\Pi}_M(u)$の係数が定数項$1$を含めすべて非負であるから、任意の$m \in \mathbb{N}$に対し$M := m d_0$をとれば$Z_{m d_0} \ge 1 > 0$が従う。任意に高い次数で正の係数が現れるため$Z(C, u)$は多項式ではあり得ず、矛盾が生じる。
 
 ゆえに$P(1) \ne 0$かつ$P(1/q) \ne 0$が確定する。さらに$1 \ne \frac{1}{q}$ゆえ分母の$2$因子$1 - q^{-s}$と$1 - q^{1 - s}$は同時に零にならず、かつ$\frac{d}{ds}(q^{-s}) = -(\log q)q^{-s} \ne 0$から各因子の零点は$1$位であるため、$s = \frac{2\pi i k}{\log q}$および$s = 1 + \frac{2\pi i k}{\log q}$（$k \in \mathbb{Z}$）はすべて$\zeta_C(s)$の$1$位の極である。これは数論側において、$\zeta(s)$自身が$s = 0$で正則（$\zeta(0) = -\frac{1}{2}$）である一方、無限素点因子を掛けた$\pi^{-s/2}\Gamma(s/2)\zeta(s)$が$s = 0, 1$に単純極を持つこと（<!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->）に対応する（対称形関数等式の確認は<!--ex:congruence-zeta#exr-38-3|問題 {n}.3-->[問題 38.3](../exercises/ex38.md#exr-38-3)<!--/ex-->）。
 

@@ -11,6 +11,13 @@
 <a id="sec-23-1"></a>
 ## §23.1 コンパクト台バンプ関数と対称軟化子$\rho_\varepsilon$の構成
 
+::: prereq
+### チェビシェフ関数$\psi(x)$ | <!--ref:prime-map#def-3-1|第{n}章 §{n}.1 定義 {n}.1-->[第3章 §3.1 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->
+素数冪$x = p^k$で$\Lambda(p^k) = \log p$の不連続な跳びを持つ階段関数$\psi(x) = \sum_{n \le x}\Lambda(n)$。
+### メリン反転公式の成立条件 | <!--ref:mellin#thm-22-1|第{n}章 §{n}.2 定理 {n}.1-->[第22章 §22.2 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref-->
+重み$w$の鉛直積分復元に要る連続・有界性と縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$（不連続な階段重みでは破綻するため、本節でコンパクト台$C^\infty$級窓と軟化子を構成する）。
+:::
+
 階段関数$\psi(x)$は素数冪の点$x = p^k$で不連続な跳びを持つ。しかし、このギザギザした関数を直接いじる代わりに、微小幅$\varepsilon > 0$の滑らかな「ブラシ（軟化子）」で階段を優しく撫でてみよう。すると階段は無限回微分可能（$C^\infty$級）な坂道へと変わり、しかも極限$\varepsilon \to 0+$をとれば、**元の関数が連続な場所では元の値へ、跳びの点では左右極限の平均$\frac{1}{2}(F(x+) + F(x-))$へと収束する**。
 
 まず、有限区間の外で恒等的に$0$でありながら実数全体で$C^\infty$級になる関数を作る際、なぜ多項式の貼り合わせでは駄目なのかを2つの身近な例で確かめよう。
@@ -494,7 +501,18 @@ $$
 2. 右パネルでは垂直位置$c \in \{0.5, 1.5\}$、縦軸（対数・線形）、横軸（$[0, 120]$・$[-120, 120]$）を切り替え、メリン核$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$と生のペロン核$1/\lvert c + it\rvert$を比較しよう。減衰が始まる目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$（$1/\varepsilon > 120$のとき、たとえば$\varepsilon = 0.005$では表示範囲外となるため数値欄のみ表示）が$\varepsilon$に反比例して広がる不確定性双対を実感できる（各値は64点ガウス＝ルジャンドル求積による浮動小数点近似であり、<!--ref:mollifiers-smoothed-primes#thm-23-1|定理 {n}.1-->[定理 23.1](#thm-23-1)<!--/ref-->・<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref-->の厳密な証明に代わるものではない）。
 :::
 
-ここで冒頭の$x = 8 = 2^3$の素数冪和にもう一度戻ろう。区間$[7.5, 8.5]$のような小さな区間に台を持つ滑らかな局所窓$w(n/x)$を用いれば、$x = 1$では$\sum_{n=2}^\infty \Lambda(n)w(n) = \Lambda(8)w(8) = (\log 2)w(8)$のように有限個の素数冪だけを取り出せる一方、<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) によってそれは直線$\operatorname{Re}(s) = c > 1$上の絶対収束積分$\frac{1}{2\pi i}\int_{(c)} (-\zeta'(s)/\zeta(s))\widetilde{w}(s)x^s\,ds$として完全に表現された。
+ここで冒頭の$x = 8 = 2^3$の素数冪和にもう一度戻ろう。<!--ref:mollifiers-smoothed-primes#lem-23-1|補題 {n}.1-->[補題 23.1](#lem-23-1)<!--/ref--> (3) により台が区間$\left[\frac{15}{16}, \frac{17}{16}\right]$に収まり$w(1) = 1$を満たす滑らかな局所窓$w \in C_c^\infty((0, \infty))$を選ぶと、$\frac{n}{8} \in \left[\frac{15}{16}, \frac{17}{16}\right] \iff 7.5 \le n \le 8.5$を満たす整数は$n = 8$に限られる。したがって$x = 8$のまま<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) を適用すれば、累積階段の左右極限を軟化子で平均した<!--ref:mollifiers-smoothed-primes#sec-23-2|§{n}.2-->[§23.2](#sec-23-2)<!--/ref-->の$\psi_\varepsilon(8) = \log 420 + \frac{1}{2}\log 2$とは異なり、$8$における階段の跳びそのものが直線$\operatorname{Re}(s) = c > 1$上の絶対収束積分
+
+$$
+\begin{aligned}
+\sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{8}\right)
+&= \Lambda(8)\,w(1) \\
+&= \log 2 \\
+&= \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,8^s\,ds
+\end{aligned}
+$$
+
+として対応づけられる。
 
 残された問いは次の2つに分かれる。まず空間側で見たとき、滑らかな窓$w(\cdot/x)$を当てて素数冪ごとの和を取り出す操作は「階段$\psi(x)$の微分」としてどう理解でき、加法座標と対数座標では許容される試験関数の広がりがどう違うのか——これを次章（<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->）で定式化する。そして複素平面側で積分路を左へ移動して極や零点の寄与を取り出したとき、素数冪の和とゼータ零点の和を結ぶ双対公式はどのような姿をとるのか——これを<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で証明する。
 
