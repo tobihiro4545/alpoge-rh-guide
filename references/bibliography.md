@@ -104,7 +104,7 @@
     - テータ関数を扱う著作。
 49. <a id="bib-mel1910"></a>**`[Mel1910]`** **ヤルマル・メリン**（Hjalmar Mellin）, *"Abriss einer einheitlichen Theorie der Gamma- und der hypergeometrischen Funktionen"*, *Mathematische Annalen* **68** (1910), 305–337（https://doi.org/10.1007/BF01475775 ）.
     - 一連の論文の書誌は https://mathshistory.st-andrews.ac.uk/Extras/Mellin_publications/ を参照。
-50. <a id="bib-cah1894"></a>**`[Cah1894]`** **ウジェーヌ・カーエン**（Eugène Cahen）, *"Sur la fonction $\zeta(s)$ de Riemann et sur des fonctions analogues"*, *Annales scientifiques de l'École normale supérieure*, 3e série, **11** (1894), 75–164（https://www.numdam.org/articles/10.24033/asens.401/ ）.
+50. <a id="bib-cah1894"></a>**`[Cah1894]`** **ウジェーヌ・カエン**（Eugène Cahen）, *"Sur la fonction $\zeta(s)$ de Riemann et sur des fonctions analogues"*, *Annales scientifiques de l'École normale supérieure*, 3e série, **11** (1894), 75–164（https://www.numdam.org/articles/10.24033/asens.401/ ）.
 51. <a id="bib-hr1915"></a>**`[HR1915]`** **G. H. Hardy & Marcel Riesz**, *The General Theory of Dirichlet's Series*, Cambridge University Press, 1915（https://assets.cambridge.org/97811074/93872/frontmatter/9781107493872_frontmatter.pdf ）.
     - ディリクレ級数の理論を扱った著作。
 52. <a id="bib-wei1952"></a>**`[Wei1952]`** **アンドレ・ヴェイユ**（André Weil）, *"Sur les « formules explicites » de la théorie des nombres premiers"*, *Communications du Séminaire mathématique de l'Université de Lund*, tome supplémentaire (1952), 252–265.
@@ -253,10 +253,10 @@
    - 解析的基礎（部分和分、ペロン公式、明示公式、RHの同値条件など）の現代的標準テキスト。
 4. <a id="bib-ik04"></a>**`[IK04]`** **Henryk Iwaniec & Emmanuel Kowalski**, *Analytic Number Theory*, American Mathematical Society Colloquium Publications Vol. 53 (2004).
    - 古典解析的整数論からステパノフ法（Ch. 11）、保型形式・$L$関数論・指数和までを結ぶ大学院レベルの標準的総合書。
-5. <a id="bib-bom00"></a>**`[Bom00]`** **Enrico Bombieri**, *"Problems of the Millennium: The Riemann Hypothesis"*, Clay Mathematics Institute (2000).
+5. <a id="bib-bom00"></a>**`[Bom00]`** **Enrico Bombieri**, [*"Problems of the Millennium: The Riemann Hypothesis"*](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf), Clay Mathematics Institute (2000).
    - CMI ミレニアム懸賞問題としての公式問題解説。
-6. <a id="bib-sug"></a>**解析学基礎・複素解析・フーリエ解析**:
-   - **`[Sug]`** 杉浦光夫『解析入門 I・II』（東京大学出版会）
+6. **解析学基礎・複素解析・フーリエ解析**:
+   - <a id="bib-sug"></a>**`[Sug]`** 杉浦光夫『解析入門 I・II』（東京大学出版会）
    - <a id="bib-rud76"></a>**`[Rud76]`** Walter Rudin, *Principles of Mathematical Analysis* (3rd ed.)
    - <a id="bib-ss03-fa"></a>**`[SS03-FA]`** Elias M. Stein & Rami Shakarchi, *Fourier Analysis: An Introduction* (Princeton Lectures in Analysis I, 2003)
    - <a id="bib-ss03-ca"></a>**`[SS03-CA]`** Elias M. Stein & Rami Shakarchi, *Complex Analysis* (Princeton Lectures in Analysis II, 2003)
@@ -345,11 +345,11 @@
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
-1. <a id="bib-riemirror"></a>**`[RieMirror]`** **コミュニティミラー**: `Tomodovodoo/Riemann`（GitHub）
+1. <a id="bib-riemirror"></a>**`[RieMirror]`** **コミュニティミラー**: [`Tomodovodoo/Riemann`](https://github.com/Tomodovodoo/Riemann)（GitHub）
    - 元アーカイブの Lean 4 ソースツリー（約1,740万行・175,000超モジュール）のミラー。
 2. <a id="bib-leancomm26"></a>**`[LeanComm26]`** **Lean コミュニティ検証・整理リポジトリ**: https://github.com/leanprover-community/riemann-hypothesis
    - Lean コミュニティにより公開された検証・整理用リポジトリ。
-3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
+3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: [`nasqret/riemann-rev`](https://github.com/nasqret/riemann-rev)（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
 4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
    - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
@@ -410,7 +410,7 @@
    - 原版ゼータ専用解説 v2（2026年12月9日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf ）は (M) を H0〜H12 へ帰着し、短縮版解説 v1.5.15（2026年12月11日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf ）は3定理の証明を Lean に依拠する。
 2. <a id="bib-ask26"></a>**`[Ask26]`** **Leonidas Askianakis（Stanford University）**, *"Recombining earlier mathematics in an AI-assisted proof: The Alpöge–Claude Lean proof of the Riemann hypothesis"*, **arXiv:2612.00887**（2026年12月1日公開）
    - 形式証明の主要ステップを逆向きに辿って58個の鍵ステップを監査した論文。Behrend の1946年の球面構成の算術的変奏による岩澤塔（Iwasawa tower）の選択など、既存手法の再結合構造を分析。一方で人間の数学的理解・総合的な査読整理は継続課題であることも指摘。
-3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: `ArtificialZeng/riemann-hypothesis-auditing`（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
+3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: [`ArtificialZeng/Riemann-hypothesis-Auditing`](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing)（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
 
 ---
 

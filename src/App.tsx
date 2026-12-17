@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent
+} from 'react';
 import type { ActiveBibOrigin } from './components/BibBacklinks';
 import { BookPageView } from './components/BookPageView';
 import { Header } from './components/Header';
@@ -49,9 +56,72 @@ type PendingScrollAction =
       anchorId: string;
       instant?: boolean;
       highlight?: boolean;
+      isResizeResync?: boolean;
+      focusTarget?: boolean;
       requestId: number;
     }
   | { kind: 'scrollY'; pageId: string; scrollY: number; instant?: boolean; requestId: number };
+
+interface ActiveCitationSession {
+  pageId: string;
+  anchorId: string;
+  element: HTMLElement | null;
+  lastWidth: number;
+  lastTargetScrollY: number | null;
+  suppressScrollUntil: number;
+  awaitingResyncScroll: boolean;
+  shouldFocus: boolean;
+  resizeTimerId: number | null;
+  cleanupListeners: (() => void) | null;
+  onCancelScroll: (() => void) | null;
+}
+
+const INTERACTION_EVENTS: ReadonlyArray<keyof WindowEventMap> = [
+  'wheel',
+  'touchstart',
+  'touchmove',
+  'pointerdown',
+  'keydown',
+  'click'
+];
+
+const MODIFIER_KEYS = new Set(['Control', 'Meta', 'Shift', 'Alt', 'AltGraph', 'OS']);
+const ZOOM_KEYS = new Set(['+', '=', '-', '_', '0', ';']);
+const ZOOM_CODES = new Set([
+  'Equal',
+  'Minus',
+  'Digit0',
+  'NumpadAdd',
+  'NumpadSubtract',
+  'Numpad0'
+]);
+
+function isNonNavigationInteraction(event: Event): boolean {
+  if (event.type === 'keydown') {
+    const e = event as KeyboardEvent;
+    if (MODIFIER_KEYS.has(e.key)) return true;
+    return (
+      (e.ctrlKey || e.metaKey) &&
+      !e.altKey &&
+      (ZOOM_KEYS.has(e.key) || ZOOM_CODES.has(e.code))
+    );
+  }
+  if (event.type === 'wheel') {
+    return (event as WheelEvent).ctrlKey;
+  }
+  return false;
+}
+
+function addInteractionListeners(onInteract: (event: Event) => void): () => void {
+  for (const ev of INTERACTION_EVENTS) {
+    window.addEventListener(ev, onInteract, { passive: true, capture: true });
+  }
+  return () => {
+    for (const ev of INTERACTION_EVENTS) {
+      window.removeEventListener(ev, onInteract, { capture: true });
+    }
+  };
+}
 
 let cachedBibBacklinks: BibBacklinksMap | null = null;
 let inFlightBibBacklinks: Promise<BibBacklinksMap> | null = null;
@@ -86,6 +156,7 @@ function escapeAttrSelectorValue(value: string): string {
 }
 
 function isLayoutContainerVisible(el: HTMLElement): boolean {
+  if (!el.isConnected) return false;
   const inlineMargin = el.closest<HTMLElement>('.inline-margin-only');
   if (inlineMargin) {
     return window.getComputedStyle(inlineMargin).display !== 'none';
@@ -292,9 +363,153 @@ export function App() {
 
   const proseRef = useRef<HTMLElement>(null);
   const highlightCleanupRef = useRef<(() => void) | null>(null);
+  const activeCitationSessionRef = useRef<ActiveCitationSession | null>(null);
+
+  const endCitationSession = useCallback((cancelPendingScroll = false) => {
+    const session = activeCitationSessionRef.current;
+    if (!session) return;
+    if (session.resizeTimerId !== null) {
+      window.clearTimeout(session.resizeTimerId);
+      session.resizeTimerId = null;
+    }
+    session.cleanupListeners?.();
+    session.cleanupListeners = null;
+    const cancelScroll = session.onCancelScroll;
+    session.onCancelScroll = null;
+    activeCitationSessionRef.current = null;
+    if (cancelPendingScroll) {
+      cancelScroll?.();
+      setPendingScroll((prev) => (prev?.kind === 'anchor' && prev.isResizeResync ? null : prev));
+    }
+  }, []);
+
+  const ensureCitationSession = useCallback(
+    (
+      pageId: string,
+      anchorId: string,
+      reuseExisting: boolean,
+      shouldFocus = false
+    ): ActiveCitationSession => {
+      const existing = activeCitationSessionRef.current;
+      if (reuseExisting && existing && existing.pageId === pageId && existing.anchorId === anchorId) {
+        return existing;
+      }
+
+      endCitationSession();
+
+      const session: ActiveCitationSession = {
+        pageId,
+        anchorId,
+        element: null,
+        lastWidth: window.innerWidth,
+        lastTargetScrollY: null,
+        suppressScrollUntil: 0,
+        awaitingResyncScroll: true,
+        shouldFocus,
+        resizeTimerId: null,
+        cleanupListeners: null,
+        onCancelScroll: null
+      };
+
+      const onUserInteract = (event: Event) => {
+        if (activeCitationSessionRef.current !== session) return;
+        if (isNonNavigationInteraction(event)) return;
+        endCitationSession(true);
+      };
+
+      const onScroll = () => {
+        if (activeCitationSessionRef.current !== session) return;
+        if (window.innerWidth !== session.lastWidth) return;
+        if (session.awaitingResyncScroll) return;
+        if (performance.now() < session.suppressScrollUntil) return;
+        if (session.lastTargetScrollY === null) return;
+        const maxScrollY = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const expectedY = Math.min(session.lastTargetScrollY, maxScrollY);
+        if (Math.abs(window.scrollY - expectedY) <= 48) {
+          return;
+        }
+        const el = session.element;
+        if (
+          el &&
+          isLayoutContainerVisible(el) &&
+          el.getClientRects().length > 0 &&
+          !isMarginItemPendingPosition(el)
+        ) {
+          const currentTop = el.getBoundingClientRect().top;
+          const desiredOffset = getDesiredAnchorOffset('citation');
+          const elDocTop = currentTop + window.scrollY;
+          const clampedTargetScrollY = Math.min(
+            maxScrollY,
+            Math.max(0, elDocTop - desiredOffset)
+          );
+          const expectedTop = elDocTop - clampedTargetScrollY;
+          if (Math.abs(currentTop - expectedTop) <= 32) {
+            session.lastTargetScrollY = Math.round(clampedTargetScrollY);
+            return;
+          }
+        }
+        endCitationSession(true);
+      };
+
+      const onWidthMaybeChanged = () => {
+        if (activeCitationSessionRef.current !== session) return;
+        const nextWidth = window.innerWidth;
+        if (nextWidth === session.lastWidth) return;
+        session.lastWidth = nextWidth;
+        session.awaitingResyncScroll = true;
+
+        if (session.element && !isLayoutContainerVisible(session.element)) {
+          highlightCleanupRef.current?.();
+          highlightCleanupRef.current = null;
+          session.element = null;
+        }
+
+        if (session.resizeTimerId !== null) {
+          window.clearTimeout(session.resizeTimerId);
+        }
+        session.resizeTimerId = window.setTimeout(() => {
+          session.resizeTimerId = null;
+          if (activeCitationSessionRef.current !== session) return;
+          setPendingScroll({
+            kind: 'anchor',
+            pageId: session.pageId,
+            anchorId: session.anchorId,
+            instant: true,
+            highlight: true,
+            isResizeResync: true,
+            focusTarget: session.shouldFocus,
+            requestId: nextScrollRequestId()
+          });
+        }, 80);
+      };
+
+      const removeInteraction = addInteractionListeners(onUserInteract);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onWidthMaybeChanged, { passive: true });
+      window.addEventListener('orientationchange', onWidthMaybeChanged, { passive: true });
+
+      session.cleanupListeners = () => {
+        removeInteraction();
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onWidthMaybeChanged);
+        window.removeEventListener('orientationchange', onWidthMaybeChanged);
+      };
+
+      activeCitationSessionRef.current = session;
+      return session;
+    },
+    [endCitationSession, nextScrollRequestId]
+  );
 
   const flashHighlight = useCallback(
-    (target: HTMLElement, kind: ResolvedAnchorTarget['highlightKind']) => {
+    (
+      target: HTMLElement,
+      kind: ResolvedAnchorTarget['highlightKind'],
+      onExpire?: () => void
+    ) => {
       if (kind === 'none') return;
       highlightCleanupRef.current?.();
       highlightCleanupRef.current = null;
@@ -309,6 +524,7 @@ export function App() {
         target.classList.remove(cls);
         target.removeAttribute('data-citation-highlighted');
         highlightCleanupRef.current = null;
+        onExpire?.();
       }, 2800);
 
       highlightCleanupRef.current = () => {
@@ -322,10 +538,11 @@ export function App() {
 
   useEffect(() => {
     return () => {
+      endCitationSession();
       highlightCleanupRef.current?.();
       highlightCleanupRef.current = null;
     };
-  }, []);
+  }, [endCitationSession]);
 
   const activePage = useMemo(
     () =>
@@ -457,18 +674,71 @@ export function App() {
   }, [tocCollapsed]);
 
   useEffect(() => {
+    const session = activeCitationSessionRef.current;
+    if (session && session.pageId !== activePage.id) {
+      endCitationSession();
+    }
+  }, [activePage.id, endCitationSession]);
+
+  useEffect(() => {
     if (!pendingScroll) return;
     if (pendingScroll.pageId !== activePage.id) {
       setPendingScroll(null);
       return;
     }
-    if (!isPageContentReady) return;
+    if (!isPageContentReady) {
+      if (pendingScroll.kind === 'anchor' && pendingScroll.focusTarget) {
+        const pendingRequestId = pendingScroll.requestId;
+        return addInteractionListeners((event) => {
+          if (isNonNavigationInteraction(event)) return;
+          setPendingScroll((prev) =>
+            prev &&
+            prev.kind === 'anchor' &&
+            prev.requestId === pendingRequestId &&
+            prev.focusTarget
+              ? { ...prev, focusTarget: false }
+              : prev
+          );
+        });
+      }
+      return;
+    }
+
+    const isCitationTrackable =
+      pendingScroll.kind === 'anchor' &&
+      Boolean(pendingScroll.highlight) &&
+      pendingScroll.anchorId.startsWith('cit-');
+
+    if (!isCitationTrackable) {
+      endCitationSession();
+    }
+
+    if (pendingScroll.kind === 'anchor' && pendingScroll.isResizeResync) {
+      const existing = activeCitationSessionRef.current;
+      if (
+        !existing ||
+        existing.pageId !== activePage.id ||
+        existing.anchorId !== pendingScroll.anchorId
+      ) {
+        setPendingScroll(null);
+        return;
+      }
+    }
 
     if (pendingScroll.kind === 'top') {
       scrollWindowTo(0, Boolean(pendingScroll.instant));
       setPendingScroll(null);
       return;
     }
+
+    const session = isCitationTrackable
+      ? ensureCitationSession(
+          activePage.id,
+          pendingScroll.anchorId,
+          Boolean(pendingScroll.isResizeResync),
+          Boolean(pendingScroll.focusTarget)
+        )
+      : null;
 
     let cancelled = false;
     let userInteracted = false;
@@ -479,6 +749,22 @@ export function App() {
     let fontTimeout = 0;
     let settleCleanup: (() => void) | undefined;
     let removeInteractionListeners: (() => void) | undefined;
+    let sessionCancelRef: (() => void) | null = null;
+
+    const isAborted = () =>
+      cancelled ||
+      userInteracted ||
+      Boolean(session && activeCitationSessionRef.current !== session);
+
+    const detachActiveListeners = () => {
+      settleCleanup?.();
+      settleCleanup = undefined;
+      removeInteractionListeners?.();
+      removeInteractionListeners = undefined;
+      if (session && session.onCancelScroll === sessionCancelRef) {
+        session.onCancelScroll = null;
+      }
+    };
 
     const cleanupAll = () => {
       cancelled = true;
@@ -487,52 +773,104 @@ export function App() {
       window.clearTimeout(timer);
       window.clearTimeout(settleTimer);
       window.clearTimeout(fontTimeout);
-      settleCleanup?.();
-      settleCleanup = undefined;
-      removeInteractionListeners?.();
-      removeInteractionListeners = undefined;
+      detachActiveListeners();
     };
 
     const finish = () => {
       if (cancelled) return;
-      settleCleanup?.();
-      settleCleanup = undefined;
-      removeInteractionListeners?.();
-      removeInteractionListeners = undefined;
+      detachActiveListeners();
       setPendingScroll(null);
     };
 
-    const onUserInteract = () => {
+    if (session) {
+      sessionCancelRef = () => {
+        userInteracted = true;
+        finish();
+      };
+      session.onCancelScroll = sessionCancelRef;
+    }
+
+    const onUserInteract = (event: Event) => {
+      if (isNonNavigationInteraction(event)) return;
       userInteracted = true;
       finish();
     };
 
     const attachInteractionListeners = () => {
-      const events: Array<keyof WindowEventMap> = [
-        'wheel',
-        'touchstart',
-        'pointerdown',
-        'keydown'
-      ];
-      for (const ev of events) {
-        window.addEventListener(ev, onUserInteract, { passive: true });
-      }
-      removeInteractionListeners = () => {
-        for (const ev of events) {
-          window.removeEventListener(ev, onUserInteract);
-        }
-      };
+      if (session || removeInteractionListeners) return;
+      removeInteractionListeners = addInteractionListeners(onUserInteract);
     };
 
     if (pendingScroll.kind === 'anchor') {
-      const { anchorId, highlight } = pendingScroll;
+      const { anchorId, highlight, isResizeResync, focusTarget } = pendingScroll;
       const useInstant = Boolean(pendingScroll.instant);
       let retries = 0;
       let everOpenedDetails = false;
       let prevMarginTop: string | null = null;
 
+      const applyFocusForResolved = (resolved: ResolvedAnchorTarget) => {
+        if (!focusTarget || isAborted()) return;
+        const target = resolved.highlightTarget;
+        if (!(target instanceof HTMLAnchorElement) || !target.hasAttribute('data-citation-link')) {
+          return;
+        }
+        if (
+          !isLayoutContainerVisible(target) ||
+          target.getClientRects().length === 0 ||
+          (resolved.inMarginDesktop && isMarginItemPendingPosition(target))
+        ) {
+          return;
+        }
+        const activeEl = document.activeElement;
+        if (activeEl === target) return;
+        const isBodyOrNone =
+          !activeEl ||
+          activeEl === document.body ||
+          activeEl === document.documentElement;
+        const isHiddenActive =
+          activeEl instanceof HTMLElement &&
+          (!activeEl.isConnected ||
+            !isLayoutContainerVisible(activeEl) ||
+            activeEl.getClientRects().length === 0);
+        if (!isBodyOrNone && !isHiddenActive) {
+          return;
+        }
+        target.focus({ preventScroll: true });
+      };
+
+      const applyHighlightForResolved = (
+        resolved: ResolvedAnchorTarget,
+        preserveIfSame: boolean
+      ) => {
+        if (!highlight || resolved.highlightKind === 'none') return;
+        if (preserveIfSame && session && session.element === resolved.highlightTarget) {
+          return;
+        }
+        flashHighlight(
+          resolved.highlightTarget,
+          resolved.highlightKind,
+          session
+            ? () => {
+                if (activeCitationSessionRef.current === session) {
+                  endCitationSession();
+                }
+              }
+            : undefined
+        );
+        if (session) {
+          session.element = resolved.highlightTarget;
+        }
+      };
+
+      const recordProgrammaticScroll = (targetTop: number, instant: boolean) => {
+        if (!session || activeCitationSessionRef.current !== session) return;
+        session.lastTargetScrollY = instant ? window.scrollY : targetTop;
+        session.awaitingResyncScroll = false;
+        session.suppressScrollUntil = performance.now() + (instant ? 60 : 700);
+      };
+
       const runAnchorJump = () => {
-        if (cancelled || userInteracted) return;
+        if (isAborted()) return;
         const resolved = resolveAnchorTargets(anchorId);
         if (!resolved) {
           if (retries < 20) {
@@ -540,7 +878,12 @@ export function App() {
             raf2 = window.requestAnimationFrame(runAnchorJump);
             return;
           }
-          scrollWindowTo(0, useInstant);
+          if (!isResizeResync) {
+            scrollWindowTo(0, useInstant);
+          }
+          if (session && activeCitationSessionRef.current === session) {
+            endCitationSession();
+          }
           finish();
           return;
         }
@@ -573,9 +916,9 @@ export function App() {
         }
 
         const initialTargetTop = scrollToResolvedTarget(resolved, useInstant);
-        if (highlight) {
-          flashHighlight(resolved.highlightTarget, resolved.highlightKind);
-        }
+        recordProgrammaticScroll(initialTargetTop, useInstant);
+        applyHighlightForResolved(resolved, Boolean(isResizeResync));
+        applyFocusForResolved(resolved);
 
         const needsSettle =
           useInstant ||
@@ -592,13 +935,17 @@ export function App() {
 
         if (!useInstant) {
           settleTimer = window.setTimeout(() => {
-            if (cancelled || userInteracted) return;
+            if (isAborted()) return;
+            if (session?.awaitingResyncScroll) return;
             const fresh = resolveAnchorTargets(anchorId);
             if (fresh && fresh.scrollTarget.getClientRects().length > 0) {
               const freshTargetTop = getResolvedTargetTop(fresh);
               if (Math.abs(freshTargetTop - initialTargetTop) > 12) {
-                scrollToResolvedTarget(fresh, true);
+                const updatedTop = scrollToResolvedTarget(fresh, true);
+                recordProgrammaticScroll(updatedTop, true);
               }
+              applyHighlightForResolved(fresh, true);
+              applyFocusForResolved(fresh);
             }
             finish();
           }, 280);
@@ -623,17 +970,22 @@ export function App() {
         };
         settleCleanup = stopSettling;
 
-        const recheckTarget = () => {
-          if (cancelled || userInteracted) return;
+        const recheckTarget = (): boolean => {
+          if (isAborted()) return false;
+          if (session?.awaitingResyncScroll) return false;
           const fresh = resolveAnchorTargets(anchorId);
-          if (!fresh) return;
-          openAncestorDetails(fresh.scrollTarget);
+          if (!fresh) return false;
+          if (openAncestorDetails(fresh.scrollTarget)) {
+            return true;
+          }
           if (fresh.inMarginDesktop && isMarginItemPendingPosition(fresh.scrollTarget)) {
-            return;
+            return false;
           }
           if (fresh.scrollTarget.getClientRects().length === 0) {
-            return;
+            return false;
           }
+          applyHighlightForResolved(fresh, true);
+          applyFocusForResolved(fresh);
           const desiredOffset = getDesiredAnchorOffset(fresh.highlightKind);
           const currentTop = fresh.scrollTarget.getBoundingClientRect().top;
           const targetScrollTop = getResolvedTargetTop(fresh);
@@ -646,28 +998,34 @@ export function App() {
           const rectDrift = Math.abs(currentTop - desiredOffset);
 
           if (rectDrift > 4 && scrollDelta > 4) {
-            scrollToResolvedTarget(fresh, true);
+            const updatedTop = scrollToResolvedTarget(fresh, true);
+            recordProgrammaticScroll(updatedTop, true);
           }
+          return false;
         };
 
         const scheduleQuietFinish = () => {
           window.clearTimeout(quietTimer);
           if (!fontsDone) return;
           quietTimer = window.setTimeout(() => {
-            if (cancelled || userInteracted) return;
+            if (isAborted()) return;
             recheckTarget();
             finish();
           }, 220);
         };
 
         const scheduleRecheck = () => {
-          if (cancelled || userInteracted) return;
+          if (isAborted()) return;
           window.cancelAnimationFrame(adjustRaf);
           adjustRaf = window.requestAnimationFrame(() => {
-            if (cancelled || userInteracted) return;
+            if (isAborted()) return;
             adjustRaf = window.requestAnimationFrame(() => {
-              if (cancelled || userInteracted) return;
-              recheckTarget();
+              if (isAborted()) return;
+              const opened = recheckTarget();
+              if (opened) {
+                scheduleRecheck();
+                return;
+              }
               scheduleQuietFinish();
             });
           });
@@ -697,14 +1055,14 @@ export function App() {
         }
 
         maxTimer = window.setTimeout(() => {
-          if (cancelled || userInteracted) return;
+          if (isAborted()) return;
           recheckTarget();
           finish();
         }, 1400);
 
         if (!fontsDone && typeof document.fonts?.ready?.then === 'function') {
           const onFontsReady = () => {
-            if (cancelled || userInteracted || fontsDone) return;
+            if (isAborted() || fontsDone) return;
             fontsDone = true;
             window.clearTimeout(fontTimeout);
             scheduleRecheck();
@@ -717,9 +1075,9 @@ export function App() {
       };
 
       raf1 = window.requestAnimationFrame(() => {
-        if (cancelled) return;
+        if (isAborted()) return;
         raf2 = window.requestAnimationFrame(() => {
-          if (cancelled) return;
+          if (isAborted()) return;
           if (useInstant) {
             runAnchorJump();
           } else {
@@ -749,7 +1107,14 @@ export function App() {
     });
 
     return cleanupAll;
-  }, [pendingScroll, activePage.id, isPageContentReady, flashHighlight]);
+  }, [
+    pendingScroll,
+    activePage.id,
+    isPageContentReady,
+    flashHighlight,
+    endCitationSession,
+    ensureCitationSession
+  ]);
 
   const handleNavigatePage = useCallback(
     (
@@ -833,7 +1198,7 @@ export function App() {
   );
 
   const handleNavigateFromBibliography = useCallback(
-    (entry: BibBacklinkEntry, bibKey?: string) => {
+    (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => {
       const targetPage = BOOK_PAGE_MAP[entry.pageId];
       if (!targetPage || !isPublicStatus(targetPage.status)) {
         return;
@@ -868,6 +1233,7 @@ export function App() {
         anchorId: entry.id,
         instant: isCrossPage,
         highlight: true,
+        focusTarget: Boolean(focusTarget),
         requestId: nextScrollRequestId()
       });
     },
@@ -895,37 +1261,42 @@ export function App() {
     [handleNavigatePage]
   );
 
-  const handleReturnToReading = useCallback(() => {
-    if (!returnLocation) return;
-    const saved = returnLocation;
-    setReturnLocation(null);
-    clearShareQueryParams();
+  const handleReturnToReading = useCallback(
+    (e: ReactMouseEvent<HTMLButtonElement>) => {
+      if (!returnLocation) return;
+      const saved = returnLocation;
+      setReturnLocation(null);
+      clearShareQueryParams();
 
-    const isCrossPage = saved.pageId !== activePage.id;
-    if (isCrossPage) {
-      setLoadStatus((prev) => (prev?.error ? null : prev));
-      setActivePageId(saved.pageId);
-    }
+      const isCrossPage = saved.pageId !== activePage.id;
+      if (isCrossPage) {
+        setLoadStatus((prev) => (prev?.error ? null : prev));
+        setActivePageId(saved.pageId);
+      }
 
-    if (saved.anchorId) {
-      setPendingScroll({
-        kind: 'anchor',
-        pageId: saved.pageId,
-        anchorId: saved.anchorId,
-        instant: isCrossPage,
-        highlight: saved.anchorId.startsWith('cit-') || saved.anchorId.startsWith('bib-'),
-        requestId: nextScrollRequestId()
-      });
-    } else {
-      setPendingScroll({
-        kind: 'scrollY',
-        pageId: saved.pageId,
-        scrollY: saved.scrollY,
-        instant: isCrossPage,
-        requestId: nextScrollRequestId()
-      });
-    }
-  }, [activePage.id, nextScrollRequestId, returnLocation]);
+      if (saved.anchorId) {
+        const focusTarget = saved.anchorId.startsWith('cit-') && e.detail === 0;
+        setPendingScroll({
+          kind: 'anchor',
+          pageId: saved.pageId,
+          anchorId: saved.anchorId,
+          instant: isCrossPage,
+          highlight: saved.anchorId.startsWith('cit-') || saved.anchorId.startsWith('bib-'),
+          focusTarget,
+          requestId: nextScrollRequestId()
+        });
+      } else {
+        setPendingScroll({
+          kind: 'scrollY',
+          pageId: saved.pageId,
+          scrollY: saved.scrollY,
+          instant: isCrossPage,
+          requestId: nextScrollRequestId()
+        });
+      }
+    },
+    [activePage.id, nextScrollRequestId, returnLocation]
+  );
 
   const handleRetryLoad = useCallback(() => {
     setLoadStatus(null);

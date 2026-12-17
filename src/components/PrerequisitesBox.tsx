@@ -46,16 +46,31 @@ export function PrerequisitesBox({
   const cardRef = useRef<HTMLDivElement>(null);
   const lastHandledTokenRef = useRef<number | undefined>(undefined);
   const hasInteractedExpandRef = useRef(false);
+  const onExpandChangeRef = useRef(onExpandChange);
+  onExpandChangeRef.current = onExpandChange;
 
   useLayoutEffect(() => {
     if (!autoExpandAnchorId || autoExpandToken === undefined) return;
     if (lastHandledTokenRef.current === autoExpandToken) return;
     const matchedId = findPrerequisiteItemIdByAnchor(items, autoExpandAnchorId);
     if (!matchedId) return;
-    if (!isPrerequisitesContainerVisible(cardRef.current)) return;
 
-    lastHandledTokenRef.current = autoExpandToken;
-    setOpenIds((prev) => (prev[matchedId] ? prev : { ...prev, [matchedId]: true }));
+    const tryAutoExpand = (): boolean => {
+      if (lastHandledTokenRef.current === autoExpandToken) return true;
+      if (!isPrerequisitesContainerVisible(cardRef.current)) return false;
+
+      lastHandledTokenRef.current = autoExpandToken;
+      setOpenIds((prev) => (prev[matchedId] ? prev : { ...prev, [matchedId]: true }));
+      onExpandChangeRef.current?.();
+      return true;
+    };
+
+    if (tryAutoExpand()) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      tryAutoExpand();
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [autoExpandAnchorId, autoExpandToken, items]);
 
   useLayoutEffect(() => {

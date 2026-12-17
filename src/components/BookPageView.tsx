@@ -42,7 +42,11 @@ interface BookPageViewProps {
     originMeta?: NavigationOriginMeta
   ) => void;
   onNavigateSource: (ref: PrerequisiteSourceRef) => void;
-  onNavigateFromBibliography?: (entry: BibBacklinkEntry, bibKey?: string) => void;
+  onNavigateFromBibliography?: (
+    entry: BibBacklinkEntry,
+    bibKey?: string,
+    focusTarget?: boolean
+  ) => void;
 }
 
 export function BookPageView({
@@ -159,9 +163,9 @@ export function BookPageView({
   );
 
   const handleBacklinkJump = useCallback(
-    (entry: BibBacklinkEntry, bibKey?: string) => {
+    (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => {
       if (onNavigateFromBibliography) {
-        onNavigateFromBibliography(entry, bibKey);
+        onNavigateFromBibliography(entry, bibKey, focusTarget);
         return;
       }
       onNavigatePage(entry.pageId, entry.id, true, bibKey);
@@ -291,8 +295,8 @@ export function BookPageView({
 
         {isBibliography && (
           <p className="bib-backlinks-guide" data-bib-backlinks-guide="true">
-            各文献の冒頭にある<strong>↑</strong>や<strong>a, b, c…</strong>
-            をクリック・タップすると、その資料を引用している本文・演習・注釈の該当箇所へ直接移動できます。
+            各文献の引用先が1か所なら<strong>↑</strong>と章節名、複数なら<strong>a, b, c…</strong>
+            から本文の引用箇所へ移動でき、件数のボタンで章・節別に選べます。
           </p>
         )}
 

@@ -26,7 +26,7 @@ export interface ActiveBibOrigin {
 export interface BibBacklinksContextValue {
   backlinksByBibId: BibBacklinksMap;
   activeOrigin: ActiveBibOrigin | null;
-  onJumpToCitation: (entry: BibBacklinkEntry, bibKey?: string) => void;
+  onJumpToCitation: (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => void;
 }
 
 const EMPTY_BACKLINKS: BibBacklinksMap = {};
@@ -41,7 +41,7 @@ export function BibBacklinksProvider({
 }: {
   backlinksByBibId?: BibBacklinksMap;
   activeOrigin: ActiveBibOrigin | null;
-  onJumpToCitation: (entry: BibBacklinkEntry, bibKey?: string) => void;
+  onJumpToCitation: (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => void;
   children: ReactNode;
 }) {
   const value = useMemo<BibBacklinksContextValue>(
@@ -98,6 +98,7 @@ interface BibBacklinksInlineProps {
   panelId: string;
   isExpanded: boolean;
   onToggleExpand: () => void;
+  onClose?: () => void;
 }
 
 export function BibBacklinksInline({
@@ -105,7 +106,8 @@ export function BibBacklinksInline({
   bibKey,
   panelId,
   isExpanded,
-  onToggleExpand
+  onToggleExpand,
+  onClose
 }: BibBacklinksInlineProps) {
   const ctx = useBibBacklinks();
   if (!ctx) return null;
@@ -148,7 +150,7 @@ export function BibBacklinksInline({
           onClick={(e) => {
             if (!isPlainNavigationClick(e)) return;
             e.preventDefault();
-            ctx.onJumpToCitation(entry, bibKey);
+            ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
           }}
         >
           <span className="bib-backlink-arrow" aria-hidden="true">
@@ -190,7 +192,7 @@ export function BibBacklinksInline({
           onClick={(e) => {
             if (!isPlainNavigationClick(e)) return;
             e.preventDefault();
-            ctx.onJumpToCitation(foldedOriginEntry, bibKey);
+            ctx.onJumpToCitation(foldedOriginEntry, bibKey, e.detail === 0);
           }}
         >
           <span className="bib-backlink-letter-code">{foldedOriginLetter}</span>
@@ -227,7 +229,7 @@ export function BibBacklinksInline({
             onClick={(e) => {
               if (!isPlainNavigationClick(e)) return;
               e.preventDefault();
-              ctx.onJumpToCitation(entry, bibKey);
+              ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
             }}
           >
             <span className="bib-backlink-letter-code">{letter}</span>
@@ -250,6 +252,16 @@ export function BibBacklinksInline({
               : `全${entries.length}件の引用箇所（章・節）を表示`
         }
         onClick={onToggleExpand}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && isExpanded) {
+            e.preventDefault();
+            if (onClose) {
+              onClose();
+            } else if (!e.repeat) {
+              onToggleExpand();
+            }
+          }
+        }}
       >
         {isExpanded
           ? '閉じる ▴'
@@ -444,7 +456,7 @@ export function BibBacklinksPanel({
             <button
               type="button"
               className="bib-backlinks-panel-origin-btn"
-              onClick={() => ctx.onJumpToCitation(originItem.entry, bibKey)}
+              onClick={(e) => ctx.onJumpToCitation(originItem.entry, bibKey, e.detail === 0)}
             >
               ↩ 元の箇所（{originItem.letter}: {formatCitationFullLocation(originItem.entry)}）
             </button>
@@ -491,7 +503,7 @@ export function BibBacklinksPanel({
                     onClick={(e) => {
                       if (!isPlainNavigationClick(e)) return;
                       e.preventDefault();
-                      ctx.onJumpToCitation(entry, bibKey);
+                      ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
                     }}
                   >
                     <span className="bib-backlinks-chip-letter">{letter}</span>

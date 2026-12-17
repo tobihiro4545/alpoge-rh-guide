@@ -155,6 +155,15 @@ function CitationRefLink({
   );
 }
 
+function InlineAnchorTarget({ id }: { id: string }) {
+  const scope = useContext(CitationRenderScopeContext);
+  if (scope === 'table-cell-label') {
+    return null;
+  }
+  const domId = scope === 'margin-inline' ? `${id}--inline` : id;
+  return <span id={domId} className="inline-anchor-target" />;
+}
+
 interface BibEntryParagraphProps {
   block: Extract<MarkdownBlock, { type: 'paragraph' }>;
   bibAnchorIds: string[];
@@ -200,6 +209,7 @@ function BibEntryParagraph({
             panelId={`bib-panel-${blockBibId}`}
             isExpanded={Boolean(expandedBibIds[blockBibId])}
             onToggleExpand={() => toggleBibPanel(blockBibId)}
+            onClose={() => closeBibPanel(blockBibId)}
           />
         )}
         {renderInlineTokens(
@@ -216,6 +226,7 @@ function BibEntryParagraph({
                 panelId={`bib-panel-${bibId}`}
                 isExpanded={Boolean(expandedBibIds[bibId])}
                 onToggleExpand={() => toggleBibPanel(bibId)}
+                onClose={() => closeBibPanel(bibId)}
               />
             )
         )}
@@ -314,7 +325,7 @@ export function renderInlineTokens(
             </Fragment>
           );
         }
-        return <span key={idx} id={tok.id} className="inline-anchor-target" />;
+        return <InlineAnchorTarget key={idx} id={tok.id} />;
       case 'marginRef': {
         const num = marginNotesById?.[tok.noteId]?.markerNumber ?? tok.markerNumber;
         return (
