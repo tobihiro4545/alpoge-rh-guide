@@ -258,7 +258,7 @@ $$
 
 本書の旅は大きく9つの部（第IX部の末尾に<!--ch:epilogue-->[終章](../outline.md#ch-epilogue)<!--/ch-->を含む）に分かれており、さらに部とは別に<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->が置かれている。
 
-- **第I部：素数の階段とゼータ関数の誕生**（<!--ch:arithmetic-abel..zeta-wall-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
+- **第I部：素数の階段とゼータ関数の誕生**（<!--ch:preface..zeta-wall-->[序文](./ch00-preface.md)〜[第4章](./ch04-log-derivative-and-real-wall.md)<!--/ch-->）
 
   算術の基本定理・アーベルの部分和分・チェビシェフ関数$\psi(x)$から始め、オイラー積と$\zeta(2)=\pi^2/6$を経て、実軸$s=1$の壁に出会う。
 - **第II部：複素平面への船出と零点の姿**（<!--ch:complex-powers..zeros-->[第5章](./ch05-holomorphic-and-complex-powers.md)〜[第16章](./ch16-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）
@@ -299,6 +299,8 @@ $$
   :::
 
 なお、本書ではルベーグ積分を前提としないため、<!--ch:identity-continuation-->[第7章](./ch07-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:improper-schwartz..mellin-->[第17章](./ch17-improper-integrals-and-schwartz-space.md)〜[第20章](./ch20-mellin-transform-and-smoothing.md)<!--/ch-->で使う広義積分と極限の交換定理も巻末補遺へ逃がさず本編の中で基礎から厳密に証明し、<!--ch:appendix-->[巻末補遺](../outline.md#ch-appendix)<!--/ch-->では一般的な専門書における標準的定義（ルベーグ積分・超関数・スキーム・アデール保型表現）との対応を解説する。
+
+広大な登山地図を見渡したところで、もう一度足元の小さな数へ立ち返ろう。$1$から$12$までの自然数を並べると、素数は$2, 3, 5, 7, 11$の$5$個であり、素数計数関数$\pi(12) = 5$はこの$5$個だけを数えて最後の$12$を数え飛ばしてしまう。しかし掛け算の目で見直せば、その数え飛ばした$12$の中にも$2$や$3$といった素数が隠れている。数を掛け算で素数へ分解するとき、そこにはどんな規則があり、それを素数を数えることへどう結びつけられるのだろうか。続く<!--ch:arithmetic-abel-->[第1章](./ch01-arithmetic-and-abel-summation.md)<!--/ch-->では、この$12$という一つの数から最初の一歩を踏み出す。
 
 ---
 

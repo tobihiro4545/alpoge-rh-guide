@@ -767,7 +767,7 @@ $\zeta(s)$の非自明零点に対するRH、および$q' = 1$を特別な場合
 $m R \le f a(\log b)^5$の導出から、全ディリクレ$L$関数のGRHおよびRHへの到達。
 :::
 
-### 全体マップ（序文から本編の到達点まで）
+### 全体マップ（<!--chtext:preface-->序文<!--/chtext-->から本編の到達点まで）
 
 ここまでで、<!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->から<!--ch:main-inequality-->[第57章](./ch57-main-inequality-and-completion.md)<!--/ch-->までの数学的本編と、本章における原版ゼータ経路との対比が揃った。全体の論理構造を見渡すため、各段階で本書が自力で証明した核と、正確な適用条件のもとで用いた文献の証明済み定理、ならびに本章で仮定からの含意として辿った比較経路の役割分担を表にまとめる<!--mn:mn-58-4-->。
 
@@ -777,7 +777,7 @@ $m R \le f a(\log b)^5$の導出から、全ディリクレ$L$関数のGRHおよ
 
 | 範囲 | 中心対象 | 本書で証明した論理の核 | 適用した文献定理・比較経路の仮定 | 後続への出力 |
 | :--- | :--- | :--- | :--- | :--- |
-| <!--ch:preface-->[序文](./ch00-preface.md)<!--/ch-->・第I〜III部（<!--ch:arithmetic-abel..pnt-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->） | 複素解析・$\zeta(s)$・明示公式 | 解析接続、$\xi(s) = \xi(1 - s)$、アダマール積、明示公式、素数定理 | 主に古典解析的基礎を本書内で構成（[`[Rie1859]`](../references/bibliography.md#bib-rie1859) 原論文対照） | RH定式化と古典手法の限界 |
+| 第I〜III部（<!--ch:preface..pnt-->[序文](./ch00-preface.md)〜[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->） | 複素解析・$\zeta(s)$・明示公式 | 解析接続、$\xi(s) = \xi(1 - s)$、アダマール積、明示公式、素数定理 | 主に古典解析的基礎を本書内で構成（[`[Rie1859]`](../references/bibliography.md#bib-rie1859) 原論文対照） | RH定式化と古典手法の限界 |
 | 第IV部（<!--ch:polynomial-rings..stepanov-->[第26章](./ch26-ideals-and-polynomial-rings.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->） | 有限体と二重被覆曲線 | 有限体構造、ハッセ微分、ステパノフの補助多項式法による二重被覆の曲線RH | [`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 射影モデル、[`[Han96]`](../references/bibliography.md#bib-han96) Thm. 2.4 有理性・関数等式を適用 | 標数$p$での重複度法の原型 |
 | 第V部（<!--ch:landau-positivity..dirichlet-grh-->[第35章](./ch35-landau-positivity-and-oscillation.md)〜[第41章](./ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->） | 片側帰着と$L(s, \chi)$ | ランダウ定理、長い窓帰着、非主指標の$L(1, \chi) \ne 0$、相互法則、$R_{q_0}(x)$帰着 | [`[Ser26]`](../references/bibliography.md#bib-ser26) 二次ひねり同時非消滅を適用 | 二本の帰着定理（<!--chtext:smoothed-reduction-->第36章<!--/chtext-->と<!--chtext:dirichlet-grh-->第41章<!--/chtext-->） |
 | 第VI〜VII部（<!--ch:number-fields..algebraic-automorphic-forms-->[第42章](./ch42-number-fields-and-inert-primes.md)〜[第49章](./ch49-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->） | 数体・格子・保型形式 | 素イデアル分解、CM体、ポアソン反転、零点の位数公式、エルミート格子の類数有限性、二重剰余類集合・安定化群の有限性、直和分解・質量内積 | [`[Milne20]`](../references/bibliography.md#bib-milne20) 円分体次数、[`[Paulin]`](../references/bibliography.md#bib-paulin) Thm. 10.7.2・[`[RV99]`](../references/bibliography.md#bib-rv99) Thm. 7-19 関数等式を適用（[`[GV]`](../references/bibliography.md#bib-gv) Def. 3.4, Prop. 2.3, Lem. 2.4 は照合のみ） | 不活性素数と代数的保型形式の舞台 |
@@ -789,7 +789,7 @@ $m R \le f a(\log b)^5$の導出から、全ディリクレ$L$関数のGRHおよ
 
 上の表に沿って、各部の工夫が次の難問をどう切り開いたかを歴史とあわせて振り返ろう。
 
-第I〜III部（<!--ch:arithmetic-abel..pnt-->[第1章](./ch01-arithmetic-and-abel-summation.md)〜[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）では、1859年のリーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)に至る複素解析・関数等式・明示公式と素数定理を築いた上で、古典的無零点領域では臨界線$\sigma = \frac{1}{2}$に届かない壁を見極めた。
+第I〜III部（<!--ch:preface..pnt-->[序文](./ch00-preface.md)〜[第25章](./ch25-pnt-and-classical-wall.md)<!--/ch-->）では、1859年のリーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)に至る複素解析・関数等式・明示公式と素数定理を築いた上で、古典的無零点領域では臨界線$\sigma = \frac{1}{2}$に届かない壁を見極めた。
 
 第IV部（<!--ch:polynomial-rings..stepanov-->[第26章](./ch26-ideals-and-polynomial-rings.md)〜[第34章](./ch34-stepanov-method-proof.md)<!--/ch-->）では有限体上の曲線へ舞台を移した。標数$p$でも零点の重複度を測れるハッセ微分作用素は1936年に**ヘルムート・ハッセ**（Helmut Hasse）が導入したものであり（[`[Has1936]`](../references/bibliography.md#bib-has1936)、<!--ch:hasse-derivatives-->[第32章](./ch32-character-sums-and-hasse-derivatives.md)<!--/ch-->）、これとは別に1969年に**セルゲイ・ステパノフ**（S. A. Stepanov）は素体上の超楕円曲線に対して補助多項式により有理点誤差の平方根評価を与えた（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。
 
