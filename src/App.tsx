@@ -354,6 +354,7 @@ export function App() {
         anchorId: initialShareTarget.citeId,
         instant: true,
         highlight: true,
+        focusTarget: initialShareTarget.citeId.startsWith('cit-'),
         requestId: 1
       };
     }
