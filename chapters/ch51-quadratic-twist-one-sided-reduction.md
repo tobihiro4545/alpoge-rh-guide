@@ -4,7 +4,7 @@
 
 <!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単独の帰着（平滑化残差$G(x)$）をそのまま一般の法$q$へ移そうとすると、$2$つの壁に突き当たる。第$1$に、$\zeta(s)$では実区間$(0, 1)$上で$\zeta(\sigma) < 0$と実零点の不在が既知であったのに対し、一般のディリクレ指標$\psi \bmod q$では実区間$(\beta, 1)$上に実零点がないことを事前に仮定できない。もし収束軸$\sigma_c \in (\beta, 1)$におけるメリン変換の実極が正の留数をもち$+\infty$へ発散する向きであれば非負尾部積分の挙動と矛盾しないため、仮に$L(\sigma_c, \psi) = 0$が起きたときに差の積分が必ず$-\infty$へ発散する符号構造を作らなければならない。第$2$に、後の第X部以降で虚$2$次体$\mathbb{Q}(\sqrt{-d})$の素数分解と結びつけるため、[`[Ser26]`](../references/bibliography.md#bib-ser26)は合同条件$n \equiv 1 \pmod q$に素数$d \equiv 7 \pmod 8$（$\gcd(q, d) = 1$）の原始実奇指標$\chi_{-d}$による因子$1 - \chi_{-d}(n)$を掛け合わせる。ただし対数微分の差をとると、調べたい点$\rho$でひねり側$L(s, \psi\chi_{-d})$も同時に零になれば留数が相殺してしまうため、先に$\beta$と候補零点の高さ$H_0$を定めてからひねり側が同時に消えない素数$d$を選ぶ順序が必要になる。
 
-**第IX部「ひねった和に目標を移す」**を締めくくる本章では、$3$つの節でこの片側帰着を完成させる。<!--ref:quadratic-twist-reduction#sec-51-1|§{n}.1-->[§51.1](#sec-51-1)<!--/ref-->で二重フィルタ付き重み$\lambda(n)$と残差$R_q(x)$を導入して$s = 1$の極消去を設計し、<!--ref:quadratic-twist-reduction#sec-51-2|§{n}.2-->[§51.2](#sec-51-2)<!--/ref-->でメリン型積分表示と留数公式を証明して留数の符号を確定する。最後に<!--ref:quadratic-twist-reduction#sec-51-3|§{n}.3-->[§51.3](#sec-51-3)<!--/ref-->で外部定理としての同時非消滅定理とランダウの正値性定理を結び、補助法$q_0 = 18480 q'$における片側上界$R_{q_0}(x) \le x^{\beta - 1}$からディリクレGRHと本家RHへ帰着させる。
+**第IX部「ひねった和に目標を移す」**を締めくくる本章では、$4$つの節でこの片側帰着を完成させる。<!--ref:quadratic-twist-reduction#sec-51-1|§{n}.1-->[§51.1](#sec-51-1)<!--/ref-->で二重フィルタ付き重み$\lambda(n)$と残差$R_q(x)$を導入して$s = 1$の極消去を設計し、<!--ref:quadratic-twist-reduction#sec-51-2|§{n}.2-->[§51.2](#sec-51-2)<!--/ref-->でメリン型積分表示と留数公式を証明して留数の符号を確定する。続く<!--ref:quadratic-twist-reduction#sec-51-3|§{n}.3-->[§51.3](#sec-51-3)<!--/ref-->で外部定理としての同時非消滅定理とメリン版ランダウ正値性定理を結び、一般の補助法$q_0$（$8 \mid q_0$）における片側上界$R_{q_0}(x) \le x^{\beta - 1}$から法$q_0$の全指標の無零点半平面$\operatorname{Re}(s) > \beta$（$s \ne 1$）を導く。最後に<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](#sec-51-4)<!--/ref-->で任意の対象法$q'$に対して補助法$q_0 = 18480 q'$と基準類$d_0 = q_0/2 - 1$を選び、ディリクレGRHと本家RHをこの片側上界へ帰着させるとともに、後続の第X部〜第XV部が供給すべき不等式の量化順序と数体への橋渡しを確定する。
 
 <a id="sec-51-1"></a>
 ## §51.1 素数冪の重みと残差
@@ -136,15 +136,15 @@ $$
 >    $$
 >
 >    とおく。
-> 2. すべての実数$x \ge 1$に対し、重み$\lambda(n) = \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod q}$を用いて、**二次ひねり残差**$R_q(x)$を
+> 2. すべての実数$x \ge 1$に対し、重み$\lambda(n) = \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod q}$（法$q$を明示するときは$\lambda_q(n)$とも記す）を用いて、**二次ひねり残差**$R_q(x)$を
 >
 >    $$
 >    R_q(x) := \sum_{1 \le n \le x} \lambda(n)\left(\frac{1}{n} - \frac{1}{x}\right) - \frac{\log x}{\varphi(q)} - c_q
 >    $$
 >
->    と定める（$c_q$および$R_q(x)$は$q$だけでなく固定した素数$d$にも依存する）。
+>    と定める（$\lambda(n) = \lambda_q(n)$、$c_q$および$R_q(x)$は法$q$だけでなく固定した素数$d$にも依存する）。
 
-変数と記号の役割をここで明確に区別しておこう。<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](#def-51-1)<!--/ref-->で固定するパラメータは法$q \in \mathbb{N}$と素数$d \equiv 7 \pmod 8$（$\gcd(q, d) = 1$）であり、動かす変数は自然数$n \in \mathbb{N}$、複素数$s \in \mathbb{C}$、および実数$x \ge 1$である（後の<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で離散尺度$x \in \mathbb{N}$と区別するときは連続実変数を$u \ge 1$と書く）。添字に$d$を省いて書いていても、$\lambda(n),\ H(s),\ c_q,\ R_q(x)$はいずれも$q$だけでなく素数$d$に依存する。また本書に現れる似た名前の記号とは役割が異なる：
+変数と記号の役割をここで明確に区別しておこう。<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](#def-51-1)<!--/ref-->で固定するパラメータは法$q \in \mathbb{N}$と素数$d \equiv 7 \pmod 8$（$\gcd(q, d) = 1$）であり、動かす変数は自然数$n \in \mathbb{N}$、複素数$s \in \mathbb{C}$、および実数$x \ge 1$である（後の<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で離散尺度$x \in \mathbb{N}$と区別するときは連続実変数を$u \ge 1$と書く）。単独の法$q$を固定している間は重みを$\lambda(n)$と略記するが、後の<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](#sec-51-4)<!--/ref-->や<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->のように複数の法を区別するときなど、法$q$を明示する際には$\lambda_q(n)$とも記す。添字に$d$を省いて書いていても、$\lambda(n)$および$\lambda_q(n)$、ならびに$H(s),\ c_q,\ R_q(x)$はいずれも法$q$だけでなく固定した素数$d$にも依存する。また本書に現れる似た名前の記号とは役割が異なる：
 
 - **$G(x)$**（<!--ref:smoothed-reduction#def-43-1|第{n}章 定義 {n}.1-->[第43章 定義 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#def-43-1)<!--/ref-->）は指標ひねりも合同条件も入れない$\zeta(s)$単独の平滑化残差であり、重みが$(x/n - 1)_+$（尺度$x$倍）の関数である（ガウス和$G(\chi)$とも異なる）。
 - **$R_q(x)$**（<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](#def-51-1)<!--/ref-->）は固定した$(q, d)$に対する単一尺度の二重フィルタ付き残差であり、重み$(1/n - 1/x)$をとって$O_{q, d}(1 + \log x)$の尺度に抑えた関数である（<!--ch:riemann-prime-formula-->[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->のリーマン近似関数$R(x)$とは別物である）。
@@ -331,11 +331,11 @@ $$
 ### 除去可能特異点と有理型一致の定理 | <!--ref:residues#thm-9-2|第{n}章 §{n}.2 定理 {n}.2-->[第9章 §9.2 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->・<!--ref:argument-products#prop-10-1|第{n}章 §{n}.1 命題 {n}.1-->[第10章 §10.1 命題 10.1](./ch10-argument-principle-and-rouche.md#prop-10-1)<!--/ref-->
 単純極の主要部分離と、開領域で一致する有理型関数の大域的一致。
 
-### メリン版ランダウ正値性定理と有限区間の切り分け | <!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->・<!--ref:landau-positivity#cor-42-1|§{n}.2 系 {n}.1-->[§42.2 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->
-有限な収束軸$\sigma_c \in \mathbb{R}$での実点正則延長不可能性と、有限区間$[1, X_0]$の積分が整関数となること。
+### メリン版ランダウ正値性定理と有限区間の切り分け | <!--ref:landau-positivity#def-42-1|第{n}章 §{n}.1 定義 {n}.1-->[第42章 §42.1 定義 42.1](./ch42-landau-positivity-and-oscillation.md#def-42-1)<!--/ref-->・<!--ref:landau-positivity#thm-42-1|定理 {n}.1-->[定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->・<!--ref:landau-positivity#cor-42-1|§{n}.2 系 {n}.1-->[§42.2 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->
+収束軸$\sigma_c$の定義、有限な収束軸$\sigma_c \in \mathbb{R}$での実点正則延長不可能性、および有限区間$[1, X_0]$の積分が整関数となること。
 
-### 誘導指標とディリクレGRHの半平面帰着 | <!--ref:dirichlet-characters#thm-44-2|第{n}章 §{n}.3 定理 {n}.2-->[第44章 §44.3 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->・<!--ref:dirichlet-grh#thm-50-1|第{n}章 §{n}.2 定理 {n}.1-->[第50章 §50.2 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->
-誘導指標と元の指標の$\operatorname{Re}(s) > 0\ (s \ne 1)$での零点一致、および$\beta \in (\frac{1}{2}, 1)$ごとの無零点条件とGRHの同値性。
+### 閉半平面$\operatorname{Re}(s) \ge 1$におけるディリクレ$L$関数の無零点性 | <!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->
+任意の法$q_0$のディリクレ指標$\psi \bmod q_0$に対し、閉半平面$\operatorname{Re}(s) \ge 1$（主指標では$s \ne 1$）に$L(s, \psi)$の零点が存在しないこと。
 
 ### 二次ひねりの非主指標性と$R_q(x)$のメリン表示・留数 | <!--ref:quadratic-twist-reduction#lem-51-1|§{n}.1 補題 {n}.1-->[§51.1 補題 51.1](#lem-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#prop-51-1|§{n}.2 命題 {n}.1-->[§51.2 命題 51.1](#prop-51-1)<!--/ref-->
 $\psi\chi_{-d}$の非主指標性、$I_q(s)$のメリン表示、$s = 1$の除去可能性、および$s_0 \notin \{0, 1\}$での留数公式。
@@ -472,7 +472,28 @@ $$
 
 を得る。各項は正則点$\rho \ne 1$における零点の位数（非負整数）ゆえ、すべての$\psi \bmod q_0$で$\operatorname{ord}_\rho(L(\cdot, \psi)) = 0$、すなわち$L(\rho, \psi) \ne 0$となる。$\blacksquare$
 
-<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](#thm-51-2)<!--/ref-->を補助法$q_0 = 18480 q'$と基準類$d_0 = q_0/2 - 1$に適用すれば、任意の対象法$q'$の指標に対する無零点性が従い、ディリクレGRHとリーマン予想が片側評価へ帰着される。
+---
+
+<a id="sec-51-4"></a>
+## §51.4 補助法$q_0 = 18480 q'$の選択と後続章が供給する片側上界
+
+::: prereq
+### 長い窓区間の片側上界による$\zeta(s)$の無零点帰着 | <!--ref:smoothed-reduction#thm-43-1|第{n}章 §{n}.3 定理 {n}.1-->[第43章 §43.3 定理 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#thm-43-1)<!--/ref-->
+$\zeta(s)$単独の平滑化残差$G(x)$に対し、任意に大きい$Y$の長い窓区間$[Y, Y^{3/2}]$内での片側上界から無零点半平面を導く帰着。
+
+### 誘導指標・算術級数定理と実奇指標$\chi_{-d}$ | <!--ref:dirichlet-characters#thm-44-2|第{n}章 §{n}.3 定理 {n}.2-->[第44章 §44.3 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->・<!--ref:primes-in-progressions#thm-47-1|第{n}章 §{n}.1 定理 {n}.1-->[第47章 §47.1 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 §{n}.3 系 {n}.1-->[第48章 §48.3 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->
+誘導指標と導手の一意性、既約剰余類内の素数の無限性、および素数$d \equiv 7 \pmod 8$に対する$\chi_{-d}(2) = 1$と奇素数$p$での$\chi_{-d}(p) = \left(\frac{-d}{p}\right)$。
+
+### ディリクレ$L$関数の零点一致とGRHの右半平面帰着 | <!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|§{n}.2 定義 {n}.1-->[§50.2 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->・<!--ref:dirichlet-grh#thm-50-1|定理 {n}.1-->[定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->
+誘導指標と原始指標の$\operatorname{Re}(s) > 0\ (s \ne 1)$における零点一致、ディリクレGRH（$q' = 1$でRHを含む）の定義、および$\beta \in (\frac{1}{2}, 1)$ごとの右半平面無零点条件との同値性。
+
+### 二次ひねり残差$R_q(x)$と一般の補助法$q_0$での片側帰着 | <!--ref:quadratic-twist-reduction#def-51-1|§{n}.1 定義 {n}.1-->[§51.1 定義 51.1](#def-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#prop-51-1|§{n}.2 命題 {n}.1-->[§51.2 命題 51.1](#prop-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#thm-51-1|§{n}.3 定理 {n}.1-->[§51.3 定理 51.1](#thm-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](#thm-51-2)<!--/ref-->
+重み$\lambda_q(n)$と残差$R_q(x)$、メリン変換$I_q(s)$と留数公式、二次ひねり族の同時非消滅、および$8 \mid q_0$なる補助法$q_0$での片側上界による無零点帰着。
+:::
+
+前節の<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](#thm-51-2)<!--/ref-->によって、たとえば$q_0 = 8,\ d_0 = 7$のように$8 \mid q_0$かつ$d_0 \equiv 7 \pmod 8,\ \gcd(d_0, q_0) = 1$を満たす補助法$q_0$であれば、各素数$d \equiv d_0 \pmod{q_0}$ごとの片側上界$R_{q_0}(x) \le x^{\beta - 1}$（$x \ge X_d$）から、法$q_0$の全指標$\psi \bmod q_0$について$\operatorname{Re}(s) > \beta$（$s \ne 1$）での無零点性が導かれることが分かった。しかし、<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->で定めたディリクレGRHの対象法$q' \in \mathbb{N}$は、$\zeta(s)$に対応する$q' = 1$や奇素数法$q' = 3, 5$のように$8$の倍数とは限らない。さらに第X部〜第XV部で虚$2$次体と円分CM体の上にテータリフト鎖を組む段階では、単に$8 \mid q_0$であるだけでなく、$16 = 2^4$および小素数$3, 5, 7, 11$をすべて含み（すなわち$18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$で割り切れ）、かつ$q_0$の全素因数が虚$2$次体で分解するような$q'$の倍数$q_0$と基準類$d_0$を一律に選んでおく必要がある。また、これ以降$30$章にわたる構成の途中で目標を見失わないよう、「何を先に固定し、どの素数$d$ごとにどの連続変数$u$の範囲で何を示せば帰着が完結するのか」という設計図をここで確定しておきたい。
+
+そこで<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](#thm-51-2)<!--/ref-->を補助法$q_0 = 18480 q'$と基準類$d_0 = q_0/2 - 1$に適用し、誘導指標の零点一致で元の法$q'$へ引き戻せば、任意の対象法$q'$の指標に対する無零点性が従い、ディリクレGRHとリーマン予想が片側評価へ帰着される。
 
 <a id="cor-51-1"></a>
 > **系 51.1（補助法$q_0 = 18480 q'$への適用とディリクレGRH・リーマン予想の帰着）**
@@ -496,9 +517,9 @@ $18480 = 16 \times 1155 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ゆえ$8 \mid q_0
 
 ### 後続章が供給すべき片側不等式と数体への橋渡し
 
-<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](#cor-51-1)<!--/ref-->が要求する設定を小さな法で確認しよう。$q' = 1$（リーマンゼータ関数$\zeta(s)$）なら$q_0 = 18480$、$d_0 = 9239$（最小の素数例そのもの）である。$q' = 2$では$q_0 = 36960$、$d_0 = 18479 = 17 \times 1087$と$d_0$自身は合成数になるが、$\gcd(d_0, q_0) = 1$ゆえ剰余類$d \equiv d_0 \pmod{q_0}$には無数の素数（たとえば$18479 + 36960 = 55439$）が含まれる。
+<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](#cor-51-1)<!--/ref-->が要求する設定を小さな法で確認しよう。$q' = 1$（リーマンゼータ関数$\zeta(s)$）なら$q_0 = 18480$、$d_0 = 9239$（最小の素数例そのもの）である。$q' = 2$では$q_0 = 36960$、$d_0 = 18479 = 17 \times 1087$と$d_0$自身は合成数になるが、$\gcd(d_0, q_0) = 1$と算術級数定理（<!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->）により剰余類$d \equiv d_0 \pmod{q_0}$には無数の素数（たとえば$18479 + 36960 = 55439$）が含まれる。
 
-<!--ch:number-fields..grh-rh-completion-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が最終的に供給すべきただ$1$つの目標を、<!--ref:grh-rh-completion#thm-81-1|第{n}章 §{n}.1 定理 {n}.1-->[第81章 §81.1 定理 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-1)<!--/ref-->と同じ記号（後の離散尺度$x \in \mathbb{N}$と区別するため連続実変数を$u \in \mathbb{R}$と記す）で書き留めておく。目標の法$q' \in \mathbb{N}$ごとに$q_0 := 18480 q'$、$d_0 := q_0/2 - 1$と定め、任意に$\beta \in (\frac{1}{2}, 1)$を固定する。$q$と素数$d \equiv 7 \pmod 8$（$\gcd(q, d) = 1$）の双方に依存する定数$c_q = H(1)$と残差
+<!--ch:number-fields..grh-rh-completion-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が最終的に供給すべきただ$1$つの目標を、<!--ref:grh-rh-completion#thm-81-1|第{n}章 §{n}.1 定理 {n}.1-->[第81章 §81.1 定理 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-1)<!--/ref-->と同じ記号（後の離散尺度$x \in \mathbb{N}$と区別するため連続実変数を$u \in \mathbb{R}$と記す）で書き留めておく。目標の法$q' \in \mathbb{N}$ごとに$q_0 := 18480 q'$、$d_0 := q_0/2 - 1$と定め、任意に$\beta \in (\frac{1}{2}, 1)$を固定する。$q$と素数$d \equiv 7 \pmod 8$（$\gcd(q, d) = 1$）の双方に依存する重み$\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod q}$（<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](#def-51-1)<!--/ref-->で法$q$を明示した記法）と定数$c_q = H(1)$、および残差
 
 $$
 R_q(u) = \sum_{1 \le n \le u} \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod q}\left(\frac{1}{n} - \frac{1}{u}\right) - \frac{\log u}{\varphi(q)} - c_q
@@ -516,7 +537,9 @@ $$
 1. **選ぶ順序と片側評価だけで足りる仕組み**
    $\operatorname{Re}(\rho) > \frac{1}{2}$なる非自明零点の候補$\rho$に対し、まず$\frac{1}{2} < \beta < \operatorname{Re}(\rho)$と高さ$H_0 = \lvert\operatorname{Im}(\rho)\rvert \ge 0$を決める。次に外部定理（<!--ref:quadratic-twist-reduction#thm-51-1|定理 {n}.1-->[定理 51.1](#thm-51-1)<!--/ref-->）により、高さ$0$を含む箱領域$\{\operatorname{Re}(s) \ge \beta,\ \lvert\operatorname{Im}(s)\rvert \le H_0\}$でひねり側が同時に消えない素数$d \equiv d_0 \pmod{q_0}$を$1$つ選び、その$d$に対する閾値$X_d$だけを使う（$X_d$をすべての$d$に一様にする必要はない）。$u \ge X_d$での片側上界は$A(u) := u^\beta - u R_{q_0}(u)$の尾部を非負にし、$\operatorname{Re}(s) > 1$の等式$\int_1^\infty A(u)u^{-s - 1}\,du = \frac{1}{s - \beta} - I_{q_0}(s)$へランダウの正値性定理を当てると、$s = 1$は除去済みかつ$(\beta, 1)$の実極$\sigma_c$では$N_{\mathrm{tw}}(\sigma_c) = 0$により右辺が$\sigma \to \sigma_c+$で$-\infty$へ発散して矛盾するため、$I_{q_0}(s)$は$\operatorname{Re}(s) > \beta$で正則になる。ゆえに候補点$\rho$で$N_{\mathrm{un}}(\rho) = N_{\mathrm{tw}}(\rho) = 0$が従う。
 2. **<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->での帰還と数体への必要性**
-   <!--ref:grh-rh-completion#thm-81-1|第{n}章 §{n}.1 定理 {n}.1-->[第81章 §81.1 定理 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-1)<!--/ref-->でこの片側上界が確立されたあと、<!--ref:grh-rh-completion#sec-81-2|§{n}.2-->[§81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->〜<!--ref:grh-rh-completion#sec-81-3|§{n}.3-->[§81.3](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3)<!--/ref-->は誘導と鏡像対称性（<!--ref:dirichlet-grh#thm-50-1|第{n}章 定理 {n}.1-->[第50章 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->）でディリクレGRHへ戻り、とくに$q' = 1$（$L(s, \chi_{0, 18480})$から$5$個の有限因子を外して$\zeta(s)$）からリーマン予想を導き、さらに第XVII部（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->以降）で<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->・<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の素数の誤差の問いへ帰る。では、その上界$R_{q_0}(u) \le u^{\beta - 1}$をどうやって作るのか。<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->末で見た通り有理整数$\mathbb{Z}$のままでは有限体のフロベニウス法を移せない。ここで$\lambda(n)$の中で正の重み$2\log p$を担う素数は$\chi_{-d}(p) = \left(\frac{-d}{p}\right) = -1$のものに限られ、$\chi_{-d}(p) = +1$の素数（<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->で確かめる通り$q_0$の素因数はすべてここに入る）では重みが$0$になり、$p = d$は$q_0 > 4$かつ$4 \mid q_0$ゆえ$d \not\equiv 1 \pmod{q_0}$・$d^2 \equiv 1 \pmod{q_0}$から$\lambda(d) = 0,\ \lambda(d^2) = \log d$となる。$\mathbb{Q}$に$\sqrt{-d}$を付け加えた虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の整数環へ移れば、符号$\chi_{-d}(p) = +1, -1, 0$は素数が**分解・不活性・分岐**する算術的振る舞いとして読み直され、この不活性素数が第XIII部（<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->）でテータ級数の高階微分に高い可除性を生む源泉になる。
+   <!--ref:grh-rh-completion#thm-81-1|第{n}章 §{n}.1 定理 {n}.1-->[第81章 §81.1 定理 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-1)<!--/ref-->でこの片側上界$R_{q_0}(u) \le u^{\beta - 1}$に到達したあと、<!--ref:grh-rh-completion#sec-81-2|§{n}.2-->[§81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->の確認を経て<!--ref:grh-rh-completion#sec-81-3|§{n}.3-->[§81.3](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3)<!--/ref-->（<!--ref:grh-rh-completion#thm-81-2|定理 {n}.2-->[定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->）で本節の<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](#cor-51-1)<!--/ref-->を適用し、誘導と鏡像対称性（<!--ref:dirichlet-grh#thm-50-1|第{n}章 定理 {n}.1-->[第50章 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->）からディリクレGRHと$q' = 1$（$L(s, \chi_{0, 18480})$から$5$個の有限因子を外した$\zeta(s)$）のリーマン予想を導いて、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->および第XVII部（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->以降）で<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->・<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の素数の誤差へ帰る。では、その上界$R_{q_0}(u) \le u^{\beta - 1}$をどうやって作るのか。<!--ref:stepanov#sec-41-4|第{n}章 §{n}.4-->[第41章 §41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->で見た通り有理整数$\mathbb{Z}$のままでは有限体のフロベニウス法を移せない。ここで重み$\lambda_{q_0}(n)$の中で正の重み$2\log p$を担う素数は<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->より$\chi_{-d}(p) = \left(\frac{-d}{p}\right) = -1$のものに限られ、$\chi_{-d}(p) = +1$の素数（<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->で確かめる通り$q_0$の素因数はすべてここに入る）では重みが$0$になり、$p = d$は$q_0 > 4$かつ$4 \mid q_0$ゆえ$d \equiv \frac{q_0}{2} - 1 \not\equiv 1 \pmod{q_0}$・$d^2 \equiv (\frac{q_0}{2} - 1)^2 = q_0(\frac{q_0}{4} - 1) + 1 \equiv 1 \pmod{q_0}$から$\lambda_{q_0}(d) = 0,\ \lambda_{q_0}(d^2) = \log d$となる。
+
+具体的な数で確かめておこう。$q' = 1,\ q_0 = 18480,\ d = 9239$のとき、$q_0$を割る素数$p \in \{2, 3, 5, 7, 11\}$では$9239 \equiv 7 \pmod 8$より$\chi_{-9239}(2) = +1$、奇素数$p \in \{3, 5, 7, 11\}$でも$-9239 = 1 - 9240 \equiv 1 \pmod p$より$\chi_{-9239}(p) = \left(\frac{1}{p}\right) = +1$となり、一方$p = d = 9239$では$9239^2 = (9240 - 1)^2 = 18480 \times 4619 + 1 \equiv 1 \pmod{18480}$から$\lambda_{18480}(9239) = 0,\ \lambda_{18480}(9239^2) = \log 9239$となる。さらに<!--ref:quadratic-twist-reduction#sec-51-1|§{n}.1-->[§51.1](#sec-51-1)<!--/ref-->で試した小さな素数$d = 7$に戻って$\mathbb{Q}$に$\sqrt{-7}$を付け加えた世界を覗くと、$\chi_{-7}(2) = +1$であった素数$2$は半整数を用いて$2 = \frac{1 + \sqrt{-7}}{2}\cdot\frac{1 - \sqrt{-7}}{2}$と$2$つの因子に分解し、$\chi_{-7}(7) = 0$の素数$7$は$7 = -(\sqrt{-7})^2$と平方の形になり、これに対して重み$2$を担った$\chi_{-7}(3) = -1$の素数$3$は$(2a + b)^2 + 7b^2 = 12$を満たす整数$a, b \in \mathbb{Z}$が存在しないため$\frac{2a + b + b\sqrt{-7}}{2}$の積へ分解できず素のまま残る。一般の虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の整数環へ移れば、この符号$\chi_{-d}(p) = +1, -1, 0$は素数が**分解・不活性・分岐**する算術的振る舞いとして読み直され、割れないまま残る不活性素数こそが第XIII部（<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->）でテータ級数の高階微分に高い可除性を生む源泉になる。
 
 ::: tip ここを覚えておこう（後の章への伏線）：第IX部から第X部「数体で素数を分ける」へ
 本章で**第IX部「ひねった和に目標を移す」**が完了しました。次章<!--ch:number-fields-->[第52章](./ch52-number-fields-and-inert-primes.md)<!--/ch-->からは**第X部「数体で素数を分ける」**（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）へ進み、まず代数体と整数環$\mathcal{O}_K$・基本判別式$\Delta = -d$を築いてから、上の不活性条件と補助法$18480 \mid q_0$の分解法則を確立し、さらに第XI部以降の格子・テータリフト鎖へと繋いでいきます。
@@ -524,8 +547,8 @@ $$
 
 ---
 
-<a id="sec-51-4"></a>
-## §51.4 演習問題
+<a id="sec-51-5"></a>
+## §51.5 演習問題
 
 ---
 
