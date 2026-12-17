@@ -188,7 +188,7 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 ### 多項式の次数公式と有限体の乗法群の巡回性 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:finite-fields#lem-33-2|第{n}章 §{n}.2 補題 {n}.2-->[第33章 §33.2 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->
 多項式の積の次数公式、および拡大体$\mathbb{F}_{q^n}$の乗法群$\mathbb{F}_{q^n}^\times$が位数$q^n - 1$の巡回群であること。
 
-### アフィン曲線の非特異性と二重被覆の2枚チャートモデル | <!--ref:curve-models-zeta#lem-36-1|§{n}.1 補題 {n}.1-->[§36.1 補題 36.1](#lem-36-1)<!--/ref-->・<!--ref:curve-models-zeta#def-36-1|定義 {n}.1-->[定義 36.1](#def-36-1)<!--/ref-->
+### アフィン曲線の非特異性と二重被覆の2枚チャートモデル | <!--ref:curve-models-zeta#lem-36-1|§{n}.1 補題 {n}.1-->[§36.1 補題 36.1](#lem-36-1)<!--/ref-->・<!--ref:curve-models-zeta#def-36-1|§{n}.2 定義 {n}.1-->[§36.2 定義 36.1](#def-36-1)<!--/ref-->
 無平方多項式の非特異性、および反転多項式$\widetilde{f}(W) = W^{2m}f(W^{-1})$による無限遠チャート$U_\infty$と$N_n = N_n^{\mathrm{aff}} + N_n^\infty$の定義。
 :::
 

@@ -14,7 +14,7 @@
 ## §46.1 非実指標での非消滅
 
 ::: prereq
-### メルテンスの非負三角多項式 | <!--ref:pnt#lem-30-1|第{n}章 §{n}.1 補題 {n}.1-->[第30章 §30.1 補題 30.1](./ch30-pnt-and-classical-wall.md#lem-30-1)<!--/ref-->・<!--ref:pnt#thm-30-1|定理 {n}.1-->[定理 30.1](./ch30-pnt-and-classical-wall.md#thm-30-1)<!--/ref-->
+### メルテンスの非負三角多項式 | <!--ref:pnt#lem-30-1|第{n}章 §{n}.1 補題 {n}.1-->[第30章 §30.1 補題 30.1](./ch30-pnt-and-classical-wall.md#lem-30-1)<!--/ref-->・<!--ref:pnt#thm-30-1|§{n}.2 定理 {n}.1-->[§30.2 定理 30.1](./ch30-pnt-and-classical-wall.md#thm-30-1)<!--/ref-->
 すべての実数$\theta \in \mathbb{R}$に対して$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$が成り立つこと。
 
 ### 複素指数関数の絶対値・群指標・法$q$のディリクレ指標 | <!--ref:complex-powers#prop-6-2|第{n}章 §{n}.3 命題 {n}.2-->[第6章 §6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->・<!--ref:dirichlet-characters#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref-->・<!--ref:dirichlet-characters#def-44-2|§{n}.2 定義 {n}.2-->[§44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->
@@ -67,7 +67,7 @@ $n^{-\sigma - it} = n^{-\sigma}e^{-it\log n}$において虚部を$t \mapsto 2t$
 
 **証明.** **(1)** $\chi^2$と$\overline{\chi}$が周期$q$・完全乗法性・$\gcd(n, q) > 1$で$0$・$\gcd(n, q) = 1$で非零という法$q$のディリクレ指標の条件（<!--ref:dirichlet-characters#def-44-2|第{n}章 定義 {n}.2-->[第44章 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->）を満たすことは、積と複素共役がそれぞれ乗法的であることから定義から順に確かめられる。
 
-次に、$\gcd(n, q) > 1$を満たす整数$n$では常に$\chi(n) = 0 \in \mathbb{R}$であり、$\overline{\chi(n)} = 0 = \chi(n)$および$\chi^2(n) = 0 = \chi_0(n)$が成り立つ。他方、$\gcd(n, q) = 1$のときは<!--ref:dirichlet-characters#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref-->と<!--ref:dirichlet-characters#def-44-2|定義 {n}.2-->[定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->より$\chi(n)^{\varphi(q)} = 1$（$q = 1$でも$\varphi(1) = 1$で成立）であるから、$\lvert\chi(n)\rvert = 1$であり、$\overline{\chi(n)} = \chi(n)^{-1}$かつ$\chi_0(n) = 1$が成り立つ。
+次に、$\gcd(n, q) > 1$を満たす整数$n$では常に$\chi(n) = 0 \in \mathbb{R}$であり、$\overline{\chi(n)} = 0 = \chi(n)$および$\chi^2(n) = 0 = \chi_0(n)$が成り立つ。他方、$\gcd(n, q) = 1$のときは<!--ref:dirichlet-characters#lem-44-1|第{n}章 §{n}.1 補題 {n}.1-->[第44章 §44.1 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref-->と<!--ref:dirichlet-characters#def-44-2|§{n}.2 定義 {n}.2-->[§44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->より$\chi(n)^{\varphi(q)} = 1$（$q = 1$でも$\varphi(1) = 1$で成立）であるから、$\lvert\chi(n)\rvert = 1$であり、$\overline{\chi(n)} = \chi(n)^{-1}$かつ$\chi_0(n) = 1$が成り立つ。
 
 絶対値$1$の複素数$z \in \mathbb{C}$（$\lvert z\rvert = 1$）に対しては、$\overline{z} = z^{-1}$ゆえ
 
