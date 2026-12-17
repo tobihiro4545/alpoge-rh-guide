@@ -1,12 +1,12 @@
 # 第<!--chnum:main-inequality-->80<!--/chnum-->章 三定理の結合と主要不等式$(\star)$——合計残差の二尺度分解
 
-1859年11月、**ベルンハルト・リーマン**（Bernhard Riemann）は論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)（pp. 671–680；<!--ref:riemann-1859#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-reading-riemann-1859.md#sec-28-1)<!--/ref-->参照）の中で、$s = \frac{1}{2} + it$に対応する完備化関数$\xi(t)$（本書の記号では$\Xi(t) = \xi(\frac{1}{2} + it)$）のすべての零点$t$が実数であろうという予想を記した。これを現代の複素変数$s$へ翻訳すると、ゼータ関数$\zeta(s)$の非自明零点がすべて臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶという主張になる。数値計算でどれほど多くの零点が臨界線上にあると確かめても、無限に続く残りすべての零点に対する保証にはならない。
+<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の終わりに到達した地点を確かめよう。固定した許容データと標的空間$\mathcal{H}_0$に対し、<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->（<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->）は$\mathcal{H}_0$から抽出した$n$本の一次独立列$y$に対してグラム行列式の対数上界$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$と同時整化指数の対数上界$\delta = 10 d_T\log(1 + 2b^2)\,\mathcal{E}_0$を与え、<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->（<!--ref:arithmetic-lower-bound#thm-79-3|定理 {n}.3-->[定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->）はその同じ列$y$と同じ対$(c, \delta)$に対して算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$を築いた。
 
-零点を1つずつ追う代わりに、**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明[`[Alp26]`](../references/bibliography.md#bib-alp26)および、それを短縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン**[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説v1.5.15）では、ある有限次元複素内積空間の一次独立列から定まるグラム行列式の評価に問いを移す。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓による経路（<!--ch:long-window-comparison-->[第83章](./ch83-long-window-comparison.md)<!--/ch-->で対比する）とは異なり、本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の二次ひねり経路を辿る。
+しかし、この$2$本の不等式を並べただけでは、まだ第IX部末尾の<!--ref:quadratic-twist-reduction#sec-51-4|第{n}章 §{n}.4-->[第51章 §51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->（<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）が求める単一法$q_0$の残差評価$R_{q_0}(u) \le u^{\beta - 1}$へ直ちに渡せるわけではない。第1に、独立列の本数は$(1 - 4/b^2)d_T \le n \le d_T$としか保証されないため、上界と下界をそのまま突き合わせても主項の差$(n - d_T)h_{\mathrm{main}}$が残り、$h_{\mathrm{main}}$が十分大きいか非負であることを確かめない限りこの差を捨てられない。第2に、そこから合計残差$R$の片側上界を引き出せたとしても、$R$はなおレベル$q_1$の剰余類$\Phi_a$と$2$つの尺度$x, x_1$が絡み合った和であり、法$q_0$の単一残差$R_{q_0}(x)$と補助尺度$x_1$の項をずれなく切り離さなければならない。
 
-この経路で比べるのはベクトル1本ずつの長さではない。複素空間におけるグラム行列式は複素外積ノルムの二乗（実$2n$次元体積の二乗ではない；<!--ref:covolume-simultaneous-index#sec-74-1|第{n}章 §{n}.1-->[第74章 §74.1](./ch74-gram-determinant-and-simultaneous-index.md#sec-74-1)<!--/ref-->）であり、抽出した列$y$の制限テータリフト像$\Theta_1 y$について全$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\det G_\sigma(y) \le \exp(c)$を満たすグラム行列式の対数の上界パラメータ$c$（<!--ref:covolume-simultaneous-index#def-74-2|同章 定義 {n}.2-->[同章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->）と、すべての有限集合$U \subset \mathcal{P}$にわたる同時整化指数の対数和$\sum_{\ell \in U} e_\ell \log\ell$の上界$\delta$（<!--ref:covolume-simultaneous-index#def-74-3|定義 {n}.3-->[定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->）を用い、$c + 2\delta$を上下から突き合わせる。
+本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の経路（解説はルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版v1.5.15）に沿って議論を進める。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓経路との対比は、第XVI部の<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->で扱う。
 
-さらに、この比較から素数冪和の残差へ戻る段階では絶対値による両側評価ではなく片側の上界だけで足り、しかも$\zeta(s)$自身の零点を調べるためにも補助法$18480$と素数$d$の二次ひねりが関わる。本章では[`[Ser26]`](../references/bibliography.md#bib-ser26)から用いる定理群および無条件の対数任意冪誤差評価を土台として受け取り、三定理の結合、二尺度分解、および実数変数への直接補間を本書で証明することで、<!--ref:grh-rh-completion#sec-81-2|第{n}章 §{n}.2-->[第81章 §81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->においてディリクレ$L$関数の一般化リーマン予想（GRH）とリーマン予想（RH）への帰着を完結させる。
+ここで考える問いは二つある。第1の問いは、余次元$d_T - n$に伴う主項の符号をどう制御して主要不等式$(\star)$を導くかである。第2の問いは、レベル$q_1$の合計残差$R$から非単元や未知定数の誤差を残さずに単一法$q_0$の残差$R_{q_0}(x)$をどう抜き出すかである。まず<!--ref:main-inequality#sec-80-1|§{n}.1-->[§80.1](#sec-80-1)<!--/ref-->〜<!--ref:main-inequality#sec-80-2|§{n}.2-->[§80.2](#sec-80-2)<!--/ref-->で主項の非負性と$mR \le 128\mathcal{E}$を確立し、続く<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->〜<!--ref:main-inequality#sec-80-4|§80.4-->[§80.4](#sec-80-4)<!--/ref-->で二尺度分解公式を証明して、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の実数補間とGRH・RH完結へ渡す土台を完成させる。
 
 ---
 
@@ -14,7 +14,7 @@
 ## §80.1 補助尺度条件と余体積主項$h_{\mathrm{main}}$の非負性
 
 ::: prereq
-### オイラー定数・実非主指標と周期因子 | <!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->・<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->・<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->
+### オイラー定数・実非主指標と周期因子 | <!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->・<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ref:cm-theta-behrend#sec-66-2|第{n}章 §{n}.2-->[第66章 §66.2](./ch66-cm-theta-and-inert-divisibility.md#sec-66-2)<!--/ref-->・<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->
 オイラー定数$\gamma_{\mathrm{E}}$、実非主指標の$L(1, \chi_K) > 0$、周期因子$\Omega$の定義、および体判別式$d_E$が非零整数である性質。
 
 ### 許容データの条件と存在 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#prop-69-1|命題 {n}.1-->[命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
@@ -41,7 +41,7 @@
 
 ここで$18480 \mid q_0$を満たす正整数$q_0 \in \mathbb{N}$と、$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たす素数$d \in \mathcal{P}$を1組とり、組$P = (q_0, d)$として固定する。また後の冪調整に用いる指数幅として、実数$0 < \varepsilon < \frac{1}{100}$を1つ固定する。
 
-一般の許容データ（`New.Data`）全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->が供給する標準列に限るのは、2つの理由による。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるためである。第2に、十分大きな自然数$x$（とくに$x^\varepsilon \ge 128$をも満たす閾値以上）では、<!--ref:admissible-data-scales#prop-69-1|第{n}章 命題 {n}.1-->[第69章 命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref-->および同章の追加尺度条件により、標準列が次の尺度条件を満たすからである：
+一般の許容データ（`New.Data`）全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->が供給する標準列に限るのは、2つの理由による。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるためである。第2に、十分大きな自然数$x$（とくに$x^\varepsilon \ge 128$を満たす閾値以上）では、<!--ref:admissible-data-scales#prop-69-1|第{n}章 命題 {n}.1-->[第69章 命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref--> (1), (2)（式`(69.1)`の$\log b \in [x^\varepsilon, x^\varepsilon + 1]$から$x^\varepsilon \le \log b \le 2x^\varepsilon$および$\log b \ge 128$が従う）および<!--ref:admissible-data-scales#def-69-1|同章 定義 {n}.1-->[同章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref--> (3)（分解素数対$p_0, p_1 \in [b^{10}, b^{11}]$）によって、標準列が次の尺度条件を確実に満たすからである：
 
 $$
 \begin{aligned}
@@ -139,7 +139,7 @@ $$
 
 となる。
 
-次に無限側の項$s_\infty(y) = \log(y!) + y\log\bigl(\frac{M}{\Omega}\bigr)$を下から評価する。$y \in \mathbb{N}$より$y! \ge 1$、したがって$\log(y!) \ge 0$である。一方、<!--ref:gram-upper-bound#def-75-1|定義 {n}.1-->[定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref--> (2)（および<!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->）の通り、正の実数量$\Omega$はオイラー定数$\gamma_{\mathrm{E}}$（<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->）および$L(1, \chi_K) > 0$（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->）を用いて
+次に無限側の項$s_\infty(y) = \log(y!) + y\log\bigl(\frac{M}{\Omega}\bigr)$を下から評価する。$y \in \mathbb{N}$より$y! \ge 1$、したがって$\log(y!) \ge 0$である。一方、<!--ref:gram-upper-bound#def-75-1|定義 {n}.1-->[定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref--> (2)（および<!--ref:cm-theta-behrend#sec-66-2|第{n}章 §{n}.2-->[第66章 §66.2](./ch66-cm-theta-and-inert-divisibility.md#sec-66-2)<!--/ref-->）の通り、正の実数量$\Omega$はオイラー定数$\gamma_{\mathrm{E}}$（<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->）および$L(1, \chi_K) > 0$（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->）を用いて
 
 $$
 \Omega = \frac{2\pi}{\mathrm{rd}_E}\exp\!\left(\gamma_{\mathrm{E}} - \operatorname{Re}\frac{L'(1, \chi_K)}{L(1, \chi_K)}\right)
@@ -176,13 +176,27 @@ $$
 <a id="sec-80-2"></a>
 ## §80.2 定理A・定理B・定理Cの結合と主要不等式$(\star)$
 
-補題 80.1 で主項の非負性が押さえられたので、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->（定理C）を同じ独立列$y$上で結合する。比較できるのは、同じ格子構造・同じ内積・同じ$n$本の一次独立列$y$と同じ組$(c, \delta)$を両定理へ渡し、$c$単独ではなく$2\delta$を加えた共通量$c + 2\delta$を挟み込むからである。
+::: prereq
+### 許容データの存在と尺度条件 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#prop-69-1|命題 {n}.1-->[命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
+$P = (q_0, d)$と$0 < \varepsilon < \frac{1}{100}$を固定したときの許容データの存在、$\log b \in [x^\varepsilon, x^\varepsilon + 1]$、および誤差尺度$\mathcal{E} = \mathcal{E}_0\log b = f a(\log b)^4 > 0$。
+
+### 独立列の抽出と余体積・同時整化指数の解析的上界 | <!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->・<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->・<!--ref:covolume-simultaneous-index#def-74-3|定義 {n}.3-->[定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->・<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-2|定理 {n}.2-->[定理 75.2](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-2)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->
+$\bigl(1 - \frac{4}{b^2}\bigr)d_T \le n \le d_T$を満たす一次独立な$n$本の列$y$の存在と、同じ$y$に対する$\operatorname{CovolumeLe}(y, c)$・$\operatorname{IndexLe}(y, \delta)$（$c = n(h_{\mathrm{main}} - mR + \mathcal{E}),\ \delta = 10 d_T\log(1 + 2b^2)\,\mathcal{E}_0$、定理A＋B）。
+
+### グラム行列式の算術的下界 | <!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->
+同じ許容データ・同じ一次独立列$y$・同じ組$(c, \delta)$に対する算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）。
+
+### 余体積主項$h_{\mathrm{main}}$の非負性 | <!--ref:main-inequality#lem-80-1|§{n}.1 補題 {n}.1-->[§80.1 補題 80.1](#lem-80-1)<!--/ref-->
+閾値$X_0(P, \varepsilon)$以上のすべての自然数$x \ge X_0$に対する非負性$h_{\mathrm{main}} \ge 0$。
+:::
+
+<!--ref:main-inequality#lem-80-1|補題 {n}.1-->[補題 80.1](#lem-80-1)<!--/ref-->で主項の非負性が押さえられたので、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->（定理A＋B）と<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->（定理C）を結合する。ここで比較が成立する要点は、別の列や別のパラメータを並べるのではなく、<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->が存在を保証した**同じ許容データ・同じ$n$本の一次独立列$y$・同じ対$(c, \delta)$**をそのまま<!--ref:arithmetic-lower-bound#thm-79-3|定理 {n}.3-->[定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->へ渡し、$c$単独ではなく$2\delta$を加えた共通量$c + 2\delta$を上下から挟み込む点にある。
 
 この結合から導かれるのが、[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.star_inequality`に対応する次の**主要不等式$(\star)$**である。
 
 <a id="thm-80-1"></a>
 > **定理 80.1（主要不等式$(\star)$）**
-> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき閾値$X_0' = X_0'(P, \varepsilon) \in \mathbb{N}$を、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->・<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->・補題 80.1 の各閾値および$x^\varepsilon \ge 128$を満たすように十分大きくとると、すべての自然数$x \ge X_0'$に対する許容データについて
+> $18480 \mid q_0$なる正整数$q_0$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の組$P = (q_0, d)$、および$0 < \varepsilon < \frac{1}{100}$を固定する。このとき閾値$X_0' = X_0'(P, \varepsilon) \in \mathbb{N}$を、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->・<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->・<!--ref:main-inequality#lem-80-1|補題 {n}.1-->[補題 80.1](#lem-80-1)<!--/ref-->の各閾値および$x^\varepsilon \ge 128$を満たすように十分大きくとると、すべての自然数$x \ge X_0'$に対する許容データについて
 >
 > $$
 > mR \le 128\mathcal{E} \le f a (\log b)^5
@@ -198,7 +212,7 @@ $$
 \left(1 - \frac{4}{b^2}\right)d_T \le n \le d_T
 $$
 
-を満たす。さらに同じ列$y$に対し、
+を満たす。さらにこの同じ許容データの同じ列$y$に対し、
 
 $$
 \begin{aligned}
@@ -207,7 +221,7 @@ c &:= n(h_{\mathrm{main}} - mR + \mathcal{E}), \\
 \end{aligned}
 $$
 
-とおくと、<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$（グラム行列式の対数の上界）および<!--ref:covolume-simultaneous-index#def-74-3|定義 {n}.3-->[定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$（同時整化指数の対数の上界）がともに成立する。
+とおくと、<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->の$\operatorname{CovolumeLe}(y, c)$（グラム行列式の対数の上界）および<!--ref:covolume-simultaneous-index#def-74-3|定義 {n}.3-->[定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->の$\operatorname{IndexLe}(y, \delta)$（同時整化指数の対数の上界）がともに成立する。なお<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->の段階では$h_{\mathrm{main}} - mR + \mathcal{E}$の符号がまだ定まっていないため係数$n$を保ったまま受け取っていたことに注意する。
 
 この同じ独立列$y$と同じ対$(c, \delta)$へ<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->（定理C）を適用すると、$x \ge X_0'$のもとで
 
@@ -226,13 +240,13 @@ n m R
 \end{aligned}
 $$
 
-を得る。ここで$n = d_T$とは仮定していないが、$n \le d_T$から$n - d_T \le 0$であり、補題 80.1 より$h_{\mathrm{main}} \ge 0$、さらに$\mathcal{E} = f a (\log b)^4 > 0$であるから、余次元項は非正$(n - d_T)(h_{\mathrm{main}} + \mathcal{E}) \le 0$である。これを落とせば、
+を得る。ここで$n = d_T$とは仮定していないが、$n \le d_T$から$n - d_T \le 0$であり、<!--ref:main-inequality#lem-80-1|補題 {n}.1-->[補題 80.1](#lem-80-1)<!--/ref-->より$h_{\mathrm{main}} \ge 0$、さらに$\mathcal{E} = f a (\log b)^4 > 0$（したがって$h_{\mathrm{main}} + \mathcal{E} > 0$）が確かめられたので、ここで初めて余次元項が非正$(n - d_T)(h_{\mathrm{main}} + \mathcal{E}) \le 0$であると確定し、この項を落として
 
 $$
 n m R \le d_T\bigl(4\mathcal{E} + 20\log(1 + 2b^2)\,\mathcal{E}_0\bigr)
 $$
 
-が従う。
+を導ける。
 
 続いて$d_T$を$n$で抑える。$x^\varepsilon \ge 128$より$\log b \ge x^\varepsilon \ge 128$、すなわち$b \ge e^{128} > 3$であるから、$b^2 > 8$すなわち$\frac{4}{b^2} < \frac{1}{2}$となる。したがって$1 - \frac{4}{b^2} > \frac{1}{2}$であり、$d_T > 0$と合わせて
 
@@ -264,7 +278,7 @@ $$
 
 が導かれる。最後に$\log b \ge 128$と$\mathcal{E} = f a (\log b)^4 > 0$より$128\mathcal{E} \le (\log b)\mathcal{E} = f a (\log b)^5$が従い、式`(80.1)`の全体が証明された。$\blacksquare$
 
-式`(80.1)`には絶対値記号$\lvert R\rvert$が現れず、また証明のどこでも$R \ge 0$を仮定していない。この純粋に片側の上界$mR \le 128\mathcal{E}$こそが、<!--ref:grh-rh-completion#sec-81-2|第{n}章 §{n}.2-->[第81章 §81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->でランダウの正値性論法と噛み合う向きに一致する。結合の全体構造は<!--ref:main-inequality#fig-80-01|静止図 {n}.1-->[静止図 80.1](#fig-80-01)<!--/ref-->にまとめた。
+式`(80.1)`には絶対値記号$\lvert R\rvert$が現れず、また証明のどこでも$R \ge 0$を仮定していない。この純粋に片側の上界$mR \le 128\mathcal{E}$こそが、<!--ref:quadratic-twist-reduction#sec-51-4|第{n}章 §{n}.4-->[第51章 §51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->（<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）および<!--ref:grh-rh-completion#sec-81-2|第{n}章 §{n}.2-->[第81章 §81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->でランダウの正値性論法と噛み合う向きに一致する。結合の全体構造は<!--ref:main-inequality#fig-80-01|静止図 {n}.1-->[静止図 80.1](#fig-80-01)<!--/ref-->にまとめた。
 
 <a id="fig-80-01"></a>
 ::: figure fig-80-01 静止図 80.1：同じ独立列に対する上下界の結合と指数補正
@@ -280,21 +294,21 @@ $$
 ### ルジャンドル記号と基本判別式 | <!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->・<!--ref:prime-splitting-quadratic#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-prime-splitting-and-quadratic-laws.md#def-54-2)<!--/ref-->
 奇素数に対するルジャンドル記号$\left(\frac{n}{p}\right)$と、2次体の基本判別式$\Delta$に付随する記号$\chi_\Delta$の定義。
 
-### 二次ひねり残差$R_q(u)$と定数$c_q$ | <!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#prop-51-1|命題 {n}.1-->[命題 51.1](./ch51-quadratic-twist-one-sided-reduction.md#prop-51-1)<!--/ref-->
-素数$d \equiv 7 \pmod 8$と$\gcd(q, d) = 1$に対する対数微分結合の定数$c_q = H(1) \in \mathbb{R}$、および残差$R_q(u)$の定義。
+### 二次ひねり残差$R_q(u)$と定数$c_q$ | <!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#prop-51-1|命題 {n}.1-->[命題 51.1](./ch51-quadratic-twist-one-sided-reduction.md#prop-51-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->
+素数$d \equiv 7 \pmod 8$と$\gcd(q, d) = 1$に対する定数$c_q = H(1) \in \mathbb{R}$、法を添えた重み$\lambda_q(\nu)$および残差$R_q(u)$の定義。
 
 ### 合計残差$R$と主要不等式$(\star)$ | <!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->・<!--ref:main-inequality#thm-80-1|§{n}.2 定理 {n}.1-->[§80.2 定理 80.1](#thm-80-1)<!--/ref-->
 合計残差$R = \sum_{\tau \in \Phi_a} \bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$の定義と、片側上界$mR \le f a (\log b)^5$。
 :::
 
-<!--ref:main-inequality#thm-80-1|定理 {n}.1-->[定理 80.1](#thm-80-1)<!--/ref-->で得たのは、まだレベル$q_1$の剰余類$\tau \in \Phi_a$と2つの尺度$x, x_1$が絡み合った合計残差$R$の上界である。<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側帰着（<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->）へ渡すには、$R$から単一法$q_0$・小尺度$x$の残差$R_{q_0}(x)$と補助尺度$x_1$の残差$R_{q_0}(x_1), R_1(x_1)$を切り出す必要がある。本節ではその翻訳公式を整えたうえで、小さな有限模型で式がどう噛み合うかを手計算で確かめる。
+<!--ref:main-inequality#thm-80-1|定理 {n}.1-->[定理 80.1](#thm-80-1)<!--/ref-->で得たのは、まだレベル$q_1$の剰余類$\tau \in \Phi_a$と2つの尺度$x, x_1$が絡み合った合計残差$R$の上界である。<!--ref:quadratic-twist-reduction#sec-51-3|第{n}章 §{n}.3-->[第51章 §51.3](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)<!--/ref-->の<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->およびそれを具体化した<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->の<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->が求める単一法$q_0$の残差へ渡すには、$R$から小尺度$x$の残差$R_{q_0}(x)$と補助尺度$x_1$の残差$R_{q_0}(x_1), R_1(x_1)$を切り出す必要がある。本節ではその翻訳公式を整えたうえで、小さな有限模型で式がどう噛み合うかを手計算で確かめる。
 
 ### 法付き重み$\lambda_q(\nu)$と残差$R_q(u)$の切り捨て和
 
-本節から先では、$q = 1$と$q = q_0$の2種類の残差が同じ式に同時に登場する。固定組$P = (q_0, d)$では$18480 \mid q_0$かつ$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$ゆえ$d \equiv 7 \pmod 8$および$\gcd(q_0, d) = \gcd(1, d) = 1$が満たされ、$K := \mathbb{Q}(\sqrt{-d})$の指標は$\chi_K = \chi_{-d}$に一致する。そこで<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->の記号を拡張し、二つの法を添字で明示して区別する<!--mn:mn-80-2-->。
+本節から先では、$q = 1$と$q = q_0$の2種類の残差が同じ式に同時に登場する。固定組$P = (q_0, d)$では$18480 \mid q_0$かつ$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$ゆえ$d \equiv 7 \pmod 8$および$\gcd(q_0, d) = \gcd(1, d) = 1$が満たされ、$K := \mathbb{Q}(\sqrt{-d})$の指標は$\chi_K = \chi_{-d}$に一致する。そこで<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref--> (2)および<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->で定めた法付き記法に従い、二つの法を添字で明示して区別する<!--mn:mn-80-2-->。
 
-::: margin mn-80-2 | 法を添えた重み記号の導入 | 二つの法を添字で明示して区別する
-<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では法$q$を固定して$\lambda(n)$と記しましたが、二尺度分解ではレベル$1$の和（全素数冪$\lambda_1(\nu)$）とレベル$q_0$の和（合同類$\nu \equiv 1 \pmod{q_0}$に絞った$\lambda_{q_0}(\nu)$）が同じ展開に並びます。添字$q \in \{1, q_0\}$を明記することで、どの段階で合同条件が入ったかを追跡しやすくします。
+::: margin mn-80-2 | 法を添えた重みの使い分け | 二つの法を添字で明示して区別する
+<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->および<!--ref:quadratic-twist-reduction#sec-51-4|§{n}.4-->[§51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->では、法$q$を固定する場面では$\lambda(n)$と略記しつつ、複数の法を並べる場面向けに$\lambda_q(n)$も定義しました。二尺度分解ではレベル$1$の和（全素数冪$\lambda_1(\nu)$）とレベル$q_0$の和（合同類$\nu \equiv 1 \pmod{q_0}$に絞った$\lambda_{q_0}(\nu)$）が同じ展開に並ぶため、つねに添字$q \in \{1, q_0\}$を付けてどちらの合同条件かを見失わないようにします。
 :::
 
 すなわち、$q \in \{1, q_0\}$に対して非負の重みを
@@ -303,15 +317,15 @@ $$
 \lambda_q(\nu) := \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\mathbf{1}_{\nu \equiv 1 \pmod q} \qquad (\nu \in \mathbb{N})
 $$
 
-と定め、<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->の定数$c_q := H(1) \in \mathbb{R}$（$q, d$に依存）を用いて、任意の実数$u > 0$に対し
+とし、<!--ref:quadratic-twist-reduction#def-51-1|定義 {n}.1-->[定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->の定数$c_q := H(1) \in \mathbb{R}$（$q, d$に依存）を用いて、任意の実数$u \ge 1$に対し
 
 $$
 R_q(u) := \sum_{1 \le \nu \le u} \lambda_q(\nu)\left(\frac{1}{\nu} - \frac{1}{u}\right) - \frac{\log u}{\varphi(q)} - c_q
 $$
 
-とする（$0 < u < 1$では空和を$0$と規約し、また$\varphi(1) = 1$である）。
+を再確認しておく（$\varphi(1) = 1$である）。
 
-ここで実数$r \in \mathbb{R}$の正部分$(r)_+ := \max(r, 0)$を用い、$0 < z \le a$（実際に使うのは$z = x$と$z = x_1$であり、ともに$z \ge 1$）をとる。$\nu > z$では$\frac{a}{\nu} - \frac{a}{z} < 0$ゆえ$\bigl(\frac{a}{\nu} - \frac{a}{z}\bigr)_+ = 0$であり、端点$\nu = z$でも値が$0$となって消える。したがって和の上限を$a$まで延ばしても値が変わらず、次を得る：
+ここで実数$r \in \mathbb{R}$の正部分$(r)_+ := \max(r, 0)$を用い、$1 \le z \le a$（実際に使うのは$z = x$と$z = x_1$であり、許容データではともに$1 \le z \le a$）をとる。$\nu > z$では$\frac{a}{\nu} - \frac{a}{z} < 0$ゆえ$\bigl(\frac{a}{\nu} - \frac{a}{z}\bigr)_+ = 0$であり、端点$\nu = z$でも値が$0$となって消える。したがって和の上限を$a$まで延ばしても値が変わらず、次を得る：
 
 $$
 \begin{aligned}
@@ -444,7 +458,7 @@ $\gcd(\nu, q_1) > 1$とする。$\nu$が素数冪でなければ$\Lambda(\nu) = 
 
 ### 二尺度分解公式と単一残差$R_{q_0}(x)$の上界
 
-補題 80.2 により、合計残差$R$は$R_{q_0}(x)$、$R_{q_0}(x_1)$、$R_1(x_1)$の3項へ厳密に分解される。次の定理はサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.Data.totalRemainder_eq`および`New.Data.primeRemainder_le`に対応する。
+<!--ref:main-inequality#lem-80-2|補題 {n}.2-->[補題 80.2](#lem-80-2)<!--/ref-->により、合計残差$R$は$R_{q_0}(x)$、$R_{q_0}(x_1)$、$R_1(x_1)$の3項へ厳密に分解される。次の定理はサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.Data.totalRemainder_eq`および`New.Data.primeRemainder_le`に対応する。
 
 <a id="thm-80-2"></a>
 > **定理 80.2（合計残差$R$の二尺度分解と単一残差$R_{q_0}(x)$の上界）**
@@ -466,7 +480,7 @@ $\gcd(\nu, q_1) > 1$とする。$\nu$が素数冪でなければ$\Lambda(\nu) = 
 
 **証明.**
 **(1)**
-まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算する。<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->では、$1 \le \nu \le a$と$\tau \in \Phi_a$の組について、$\gcd(\nu, q_1) = 1$かつ$-\nu\tau \bmod q_1 \in T$（すなわち$\tau \in A_\nu$）のときは重み$\kappa(-\nu\tau) = b = \frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のときは基準重み$\frac{a}{x_1}$が入る（非単元では補題 80.2 (2)の$\lambda_1(\nu) = 0$により項が消える）。
+まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算し、**非単元・未知定数$c_{q_0}$・未知定数$c_1$と主項対数**がどの順番で消えるかを段階ごとに追う。<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->では、$1 \le \nu \le a$と$\tau \in \Phi_a$の組について、$\gcd(\nu, q_1) = 1$かつ$-\nu\tau \bmod q_1 \in T$（すなわち$\tau \in A_\nu$）のときは重み$\kappa(-\nu\tau) = b = \frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のときは基準重み$\frac{a}{x_1}$が入る（非単元$\gcd(\nu, q_1) > 1$では<!--ref:main-inequality#lem-80-2|補題 {n}.2-->[補題 80.2](#lem-80-2)<!--/ref--> (2)により$\lambda_1(\nu) = 0$であり、さらに$q_0 \mid q_1$より$\nu \not\equiv 1 \pmod{q_0}$ゆえ$\lambda_{q_0}(\nu) = 0$となって両辺から消える）。
 
 そこで$z \in \{x, x_1\}$に対して切り捨て因子を
 
@@ -474,7 +488,7 @@ $$
 w_z(\nu) := \left(\frac{a}{\nu} - \frac{a}{z}\right)_+
 $$
 
-と略記する。各$\nu \in \{1, \dots, a\}$について、まず全$\tau \in \Phi_a$（$D_s$個）を基準重み$\frac{a}{x_1}$で足し、次に$\tau \in A_\nu$の分だけ差$w_x(\nu) - w_{x_1}(\nu)$を補うと、補題 80.2 (2)の等式$\lambda_1(\nu)\#A_\nu = \#T\,\lambda_{q_0}(\nu)$より
+と略記する。各$\nu \in \{1, \dots, a\}$について、まず全$\tau \in \Phi_a$（$D_s$個）を基準重み$\frac{a}{x_1}$で足し、次に$\tau \in A_\nu$の分だけ差$w_x(\nu) - w_{x_1}(\nu)$を補うと、<!--ref:main-inequality#lem-80-2|補題 {n}.2-->[補題 80.2](#lem-80-2)<!--/ref--> (2)の等式$\lambda_1(\nu)\#A_\nu = \#T\,\lambda_{q_0}(\nu)$より
 
 $$
 \begin{aligned}
@@ -488,17 +502,20 @@ $$
 
 となる。
 
-許容データでは$1 \le x \le x_1 \le a$であるから、<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->で導いた切り捨て和の変換式を$z = x$および$z = x_1$に代入すると、定数$c_{q_0}$が$\#T(c_{q_0} - c_{q_0}) = 0$と相殺し、
+許容データでは$1 \le x \le x_1 \le a$であるから、<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->で導いた切り捨て和の変換式を$z = x$および$z = x_1$に代入すると、
 
 $$
 \begin{aligned}
 \sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)
 &= a D_s\bigl(R_1(x_1) + \log x_1 + c_1\bigr) \\
+&\quad + a\#T\left(R_{q_0}(x) + \frac{\log x}{\varphi(q_0)} + c_{q_0}\right) \\
+&\quad - a\#T\left(R_{q_0}(x_1) + \frac{\log x_1}{\varphi(q_0)} + c_{q_0}\right) \\
+&= a D_s\bigl(R_1(x_1) + \log x_1 + c_1\bigr) \\
 &\quad + a\#T\left(R_{q_0}(x) - R_{q_0}(x_1) + \frac{\log x - \log x_1}{\varphi(q_0)}\right)
 \end{aligned}
 $$
 
-が得られる。
+となり、第2・第3項の間で未知定数$c_{q_0}$が$a\#T(c_{q_0} - c_{q_0}) = 0$と相殺する。
 
 一方、基準の主要項$s_{\mathrm{main}}$は<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref--> (3)より
 
@@ -509,7 +526,15 @@ s_{\mathrm{main}} &= a\left(\log\frac{a}{\bar{\kappa}} + c_1\right), \\
 \end{aligned}
 $$
 
-である。ここで$T$上で$\kappa(\sigma) = \frac{a}{x}$、$\Phi \setminus T$上で$\kappa(\sigma) = \frac{a}{x_1}$であり、<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (4)より$\#\Phi = \varphi(q_1) = f = D_s\,\varphi(q_0)$かつ$\#\Phi_a = D_s$であるから、
+である。ここで$T$上で$\kappa(\sigma) = \frac{a}{x}$（したがって$\log\frac{a}{\kappa(\sigma)} = \log x$）、$\Phi \setminus T$上で$\kappa(\sigma) = \frac{a}{x_1}$（したがって$\log\frac{a}{\kappa(\sigma)} = \log x_1$）であり、<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (4)より$\#\Phi = \varphi(q_1) = f = D_s\,\varphi(q_0)$かつ$\#\Phi_a = D_s$であるから、
+
+$$
+\log\frac{a}{\bar{\kappa}}
+= \frac{1}{f}\sum_{\sigma \in \Phi} \log\frac{a}{\kappa(\sigma)}
+= \frac{1}{f}\bigl(\#T\log x + (f - \#T)\log x_1\bigr)
+$$
+
+となる。$D_s/f = 1/\varphi(q_0)$を用いて整理すれば、
 
 $$
 \begin{aligned}
@@ -522,16 +547,16 @@ $$
 \end{aligned}
 $$
 
-となる。$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$から$\#\Phi_a\,s_{\mathrm{main}}$を引くと、$\log x_1$、$\log x$、および$c_1$の項がすべて相殺して式`(80.2)`を得る。
+を得る。定義$R = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr) = \sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau) - \#\Phi_a\,s_{\mathrm{main}}$に沿って差し引くと、$a D_s c_1$、$a D_s\log x_1$、および$a\frac{\#T}{\varphi(q_0)}(\log x - \log x_1)$がすべて1項残らず相殺し、式`(80.2)`が導かれる。
 
 **(2)**
-<!--ref:main-inequality#thm-80-1|定理 {n}.1-->[定理 80.1](#thm-80-1)<!--/ref-->の式`(80.1)`と式`(80.2)`を結び、$a > 0,\ m > 0$で割ると、
+<!--ref:main-inequality#thm-80-1|定理 {n}.1-->[定理 80.1](#thm-80-1)<!--/ref-->の式`(80.1)`より$mR \le f a (\log b)^5$である。ここへ式`(80.2)`を代入し、両辺を正数$m a > 0$で割ると、
 
 $$
 \#T\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + D_s R_1(x_1) \le \frac{f(\log b)^5}{m}
 $$
 
-となる。許容データ（<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->）は$\#T\log b \ge D_s > 0$（とくに$\#T > 0$かつ$\frac{D_s}{\#T} \le \log b$）を満たすため、正数$\#T$で両辺を割り、$f = D_s\,\varphi(q_0)$と$\frac{D_s}{\#T} \le \log b$を用いれば、
+となる。さらに許容データ（<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref--> (2)の式`(69.2)`）は$\#T\log b \ge D_s > 0$（とくに$\#T > 0$かつ$\frac{D_s}{\#T} \le \log b$）を満たすため、正数$\#T$で両辺を割り、$f = D_s\,\varphi(q_0)$と$\frac{D_s}{\#T} \le \log b$（および$\log b > 0$）を用いれば、
 
 $$
 \begin{aligned}
@@ -544,7 +569,18 @@ $$
 
 が得られ、式`(80.3)`が証明された。$\blacksquare$
 
-式`(80.3)`の右辺を眺めてみよう。第1項は$m \ge \sqrt{x}$と$\log b \le 2x^\varepsilon$によって$O(x^{-1/2 + 6\varepsilon})$へと減衰する。これに対し、残る2つの項$\lvert R_{q_0}(x_1)\rvert$と$\lvert R_1(x_1)\rvert$には絶対値が付いている。次節（<!--ref:grh-rh-completion#sec-81-1|第{n}章 §{n}.1-->[第81章 §81.1](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-1)<!--/ref-->）では、$x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor$という巨大な第2尺度を活かして無条件の対数任意冪評価から$\lvert R_{q_0}(x_1)\rvert \le x^{-2}$および$\lvert R_1(x_1)\rvert \le x^{-2}$を得て、係数$\log b \le 2x^\varepsilon$付きの項も$(\log b)\lvert R_1(x_1)\rvert \le 2x^{\varepsilon - 2}$へと押し潰す。
+ここで<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->の小さな有限模型（$q_0 = 3,\ q_1 = 9,\ d = 11,\ \Phi_a = \{1, 4, 7\},\ T = \{2, 8\},\ x = 4,\ x_1 = a = 12,\ D_s = 3,\ \#T = 2,\ f = 6,\ \varphi(3) = 2$）へ一度戻り、非単元と定数項・対数項の消去が式`(80.2)`の右辺でどう動くかを直接確かめておこう。まず非単元$\nu = 3, 9$は$\left(\frac{3}{11}\right) = +1$により$\lambda_1 = \lambda_3 = 0$となって両辺から消える。また定義通りに
+
+$$
+\begin{aligned}
+R_3(4) &= -\frac{\log 4}{2} - c_3, \\
+R_3(12) &= \frac{5}{42}\log 7 - \frac{\log 12}{2} - c_3
+\end{aligned}
+$$
+
+を差$R_3(4) - R_3(12)$に入れると未知定数$-c_3 + c_3 = 0$が直ちに消え、さらに基準主項和$D_s s_{\mathrm{main}} = 12(2\log 12 + \log 4 + 3c_1)$を加えると、$c_1$の係数は$12(-3 + 3) = 0$、$\log 4$の係数は$12(-2\cdot\frac{1}{2} + 1) = 0$、$\log 12$の係数は$12(2\cdot\frac{1}{2} - 3 + 2) = 0$と一斉に打ち消し合う。その結果、たとえば$\nu = 7$（$\lambda_3(7) = 2\log 7$で唯一の$R_3(12)$寄与項$\frac{5}{42}\log 7$を与える）が式`(80.2)`の右辺和へ運ぶ係数も$12(-2 + 3)\cdot\frac{5}{42} = \frac{10}{7}$となり、<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->で直接足した寄与$\frac{10}{7}\log 7$をぴったり再現する（残る$\nu = 2, 8, 11$も含めた全項の一致と、逆に非単元消滅を壊した$q_1 = 21$での破綻は<!--ex:main-inequality#exr-80-2|問題 {n}.2-->[問題 80.2](../exercises/ex80.md#exr-80-2)<!--/ex-->で試す）。
+
+式`(80.3)`が零点と素数の問いへどう繋がるかも見極めておこう。右辺の第1項は$m \ge \sqrt{x}$と$\log b \le 2x^\varepsilon$によって$64\varphi(q_0)x^{-1/2 + 6\varepsilon}$以下となり、$\varepsilon \in \bigl(0, \frac{1}{100}\bigr)$を小さく選べば（任意の$\beta \in \bigl(\frac{1}{2}, 1\bigr)$に対して$6\varepsilon < \beta - \frac{1}{2}$となるようにとれば）、第1項の指数$-\frac{1}{2} + 6\varepsilon$を$-\frac{1}{2}$に上からいくらでも近づけて$\beta - 1$未満に収められる。ただし$\varepsilon = 0$として厳密な$O(x^{-1/2})$が出るわけではなく、これだけでは残りの2項もまだ抑えていない。<!--ref:quadratic-twist-reduction#sec-51-4|第{n}章 §{n}.4-->[第51章 §51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->の<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->による片側帰着を発動させるには、なお2つの問いが残っている。第1に、絶対値付きの残り2項$\lvert R_{q_0}(x_1)\rvert$と$(\log b)\lvert R_1(x_1)\rvert$を、GRHを仮定しない無条件評価だけでどう押し潰すのか。第2に、自然数$x \in \mathbb{N}$上で得た上界をすべての十分大きな実数$u \ge X_d$へとどう補間し、前置定数を$1$に吸収してGRHとRHへ結びつけるのか。次章<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、まず<!--ref:grh-rh-completion#sec-81-1|§{n}.1-->[§81.1](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-1)<!--/ref-->で第2尺度項の消去と実数への補間を行って$R_{q_0}(u) \le u^{\beta - 1}$を導き、続く<!--ref:grh-rh-completion#sec-81-2|§{n}.2-->[§81.2](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2)<!--/ref-->〜<!--ref:grh-rh-completion#sec-81-3|§{n}.3-->[§81.3](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3)<!--/ref-->で対象法$q'$への引き戻しとGRH・RHへの帰着を完結させる。
 
 ---
 
@@ -554,3 +590,40 @@ $$
 ---
 
 <a id="col-80-01"></a>
+::: info 章末余白コラム：二つの切り捨て窓の差は何を消しているのか——原点付近の平坦化と定数項の消滅
+<!--ref:main-inequality#thm-80-2|定理 {n}.2-->[定理 80.2](#thm-80-2)<!--/ref-->の証明で、$R_{q_0}(x) - R_{q_0}(x_1)$をとると未知定数$c_{q_0}$が消えることは、定義式の上では$+c_{q_0}$と$-c_{q_0}$の相殺として一瞬で確かめられる。しかし重み関数の側から見直すと、そこには微積分だけのきれいな理由が隠れている。
+
+$1 \le x < x_1$を固定し、連続変数$t > 0$に対して2つの切り捨て窓の差
+
+$$
+W_{x, x_1}(t) := \left(\frac{1}{t} - \frac{1}{x}\right)_+ - \left(\frac{1}{t} - \frac{1}{x_1}\right)_+
+$$
+
+を考えてみよう。単独の窓$\bigl(\frac{1}{t} - \frac{1}{z}\bigr)_+$は$t \to 0+$で$\frac{1}{t}$と同じ速さで発散するため広義積分$\int_0^z \bigl(\frac{1}{t} - \frac{1}{z}\bigr)\,dt$は収束せず、離散和でも調和級数$\sum_{1 \le n \le z}\bigl(\frac{1}{n} - \frac{1}{z}\bigr) = \log z + (\gamma_{\mathrm{E}} - 1) + O(1/z)$（<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->）のように、原点付近の小さい$n$のずれに由来する定数項$\gamma_{\mathrm{E}} - 1$がつねに生き残る。残差$R_{q_0}(z)$の定義に入る定数$c_{q_0}$も、素数冪和の原点近くでの振る舞いがもたらす同じ型の定数項である。
+
+ところが差$W_{x, x_1}(t)$を作ると、領域ごとに姿が一変する：
+
+$$
+W_{x, x_1}(t) = \begin{cases}
+-\left(\dfrac{1}{x} - \dfrac{1}{x_1}\right) & (0 < t \le x), \\[6pt]
+-\left(\dfrac{1}{t} - \dfrac{1}{x_1}\right) & (x < t \le x_1), \\[6pt]
+0 & (t > x_1).
+\end{cases}
+$$
+
+注目すべきは初期区間$0 < t \le x$である。ここでは両方の正部分が同時に正になるため、**発散していた$\frac{1}{t}$どうしが恒等的に打ち消し合い、原点付近の重みが定数$-\bigl(\frac{1}{x} - \frac{1}{x_1}\bigr)$へと完全に平坦化される**。その結果、$t = 0$の側まで含めた積分$\int_0^{x_1} W_{x, x_1}(t)\,dt$が有限に収束する。
+
+<!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->の模型の数値$x = 4,\ x_1 = 12$で実際に手を動かして計算してみよう。$0 < t \le 4$上で$W_{4, 12}(t) = -\bigl(\frac{1}{4} - \frac{1}{12}\bigr) = -\frac{1}{6}$と一定値になるから、
+
+$$
+\begin{aligned}
+\int_0^{12} W_{4, 12}(t)\,dt
+&= 4\cdot\left(-\frac{1}{6}\right) - \int_4^{12}\left(\frac{1}{t} - \frac{1}{12}\right)dt \\
+&= -\frac{2}{3} - \left(\log\frac{12}{4} - \frac{12 - 4}{12}\right) \\
+&= -\frac{2}{3} - \left(\log 3 - \frac{2}{3}\right) \\
+&= -\log 3 = \log 4 - \log 12
+\end{aligned}
+$$
+
+となり、有理数の端数$-\frac{2}{3}$と$+\frac{2}{3}$（一般の$1 \le x < x_1$でも$-1 + \frac{x}{x_1}$と$+1 - \frac{x}{x_1}$）までちょうど相殺して、定数項$0$の純粋な対数差$\log x - \log x_1$だけが残る。離散の素数冪和に引き戻せば、小さな$\nu$が背負っていた誤差定数は平坦化された範囲$1 \le \nu \le x$から一斉に消え、残る$\log x - \log x_1$は直後に基準主項和$\#\Phi_a\,s_{\mathrm{main}}$へ吸収される。定数$c_{q_0}$の正体も数値も知らぬまま二尺度差で消せる背後には、この原点付近の平坦化があるのである。
+:::
