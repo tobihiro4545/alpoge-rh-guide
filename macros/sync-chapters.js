@@ -166,6 +166,111 @@ function applyTemplate(template, entry) {
     .replace(/\{exFile\}/g, entry.exPath ? path.posix.basename(entry.exPath) : '');
 }
 
+const VAR_CLOSE_RE = /<!--\/(chtext|chnum|ch|ref|ex)-->/y;
+const VAR_OPEN_PREFIX_RE = /<!--(chtext|chnum|ch|ref|ex):/y;
+const VAR_OPEN_PATTERNS = {
+  ch: /<!--ch:([^>\s]+)-->/y,
+  chtext: /<!--chtext:([^>\s]+)-->/y,
+  chnum: /<!--chnum:([a-z0-9-]+)-->/y,
+  ref: /<!--ref:([^|>]+?)(?:\|([^>]*?))?-->/y,
+  ex: /<!--ex:([^|>]+?)(?:\|([^>]*?))?-->/y
+};
+
+function validateVariableComments(content, relFile) {
+  const norm = relFile.replace(/\\/g, '/');
+  const errors = [];
+  let openTag = null;
+  let pos = 0;
+  let line = 1;
+  let lineScanPos = 0;
+
+  function lineAt(index) {
+    while (lineScanPos < index) {
+      if (content.charCodeAt(lineScanPos) === 10) {
+        line += 1;
+      }
+      lineScanPos += 1;
+    }
+    return line;
+  }
+
+  while (pos < content.length) {
+    const idx = content.indexOf('<!--', pos);
+    if (idx === -1) break;
+
+    VAR_CLOSE_RE.lastIndex = idx;
+    const closeMatch = VAR_CLOSE_RE.exec(content);
+    if (closeMatch) {
+      const kind = closeMatch[1];
+      const tagLine = lineAt(idx);
+      const raw = closeMatch[0];
+      if (!openTag) {
+        errors.push(`${norm}:${tagLine}: unmatched closing tag ${raw}`);
+      } else if (openTag.kind !== kind) {
+        errors.push(
+          `${norm}:${tagLine}: mismatched closing tag ${raw} (expected <!--/${openTag.kind}--> for ${openTag.raw} opened at line ${openTag.line})`
+        );
+        openTag = null;
+      } else {
+        openTag = null;
+      }
+      pos = idx + raw.length;
+      continue;
+    }
+
+    VAR_OPEN_PREFIX_RE.lastIndex = idx;
+    const openPrefix = VAR_OPEN_PREFIX_RE.exec(content);
+    if (openPrefix) {
+      const kind = openPrefix[1];
+      const tagLine = lineAt(idx);
+      const nextCommentIdx = content.indexOf('<!--', idx + 4);
+      const closeCommentIdx = content.indexOf('-->', idx + 4);
+
+      if (closeCommentIdx === -1 || (nextCommentIdx !== -1 && nextCommentIdx < closeCommentIdx)) {
+        const snippetEnd = Math.min(
+          content.length,
+          nextCommentIdx !== -1 ? nextCommentIdx : content.length,
+          idx + 60
+        );
+        const snippet = content.slice(idx, snippetEnd).replace(/\r?\n[\s\S]*$/, '');
+        errors.push(
+          `${norm}:${tagLine}: unclosed variable opening comment "${snippet}" (missing "-->")`
+        );
+        pos = idx + 4;
+        continue;
+      }
+
+      const re = VAR_OPEN_PATTERNS[kind];
+      re.lastIndex = idx;
+      const openMatch = re.exec(content);
+      if (openMatch && openMatch.index === idx && idx + openMatch[0].length === closeCommentIdx + 3) {
+        const raw = openMatch[0];
+        if (openTag) {
+          errors.push(
+            `${norm}:${openTag.line}: unclosed ${openTag.raw} before ${raw} at line ${tagLine}`
+          );
+        }
+        openTag = { kind, line: tagLine, raw };
+        pos = idx + raw.length;
+        continue;
+      }
+
+      pos = closeCommentIdx + 3;
+      continue;
+    }
+
+    pos = idx + 4;
+  }
+
+  if (openTag) {
+    errors.push(
+      `${norm}:${openTag.line}: unclosed ${openTag.raw} (missing <!--/${openTag.kind}--> before end of file)`
+    );
+  }
+
+  return errors;
+}
+
 function processContent(content, fromFile) {
   const ctx = fromFile;
   let out = content;
@@ -496,23 +601,36 @@ function checkEditorialCitationLabels(content, relFile) {
 
 function main() {
   const files = collectTargetFiles();
-  const outOfSync = [];
-  const bareWarnings = [];
-  const marginErrors = [];
-  const editorialErrors = [];
-  let updatedCount = 0;
+  const loadedFiles = [];
+  const tagErrors = [];
 
   for (const rel of files) {
     const abs = path.join(ROOT, rel);
     const original = fs.readFileSync(abs, 'utf8');
+    tagErrors.push(...validateVariableComments(original, rel));
+    loadedFiles.push({ rel, abs, original });
+  }
+
+  if (tagErrors.length > 0) {
+    console.error('Variable comment tag errors found:');
+    tagErrors.forEach(e => console.error('  ' + e));
+    process.exit(1);
+  }
+
+  const outOfSync = [];
+  const pendingWrites = [];
+  const bareWarnings = [];
+  const marginErrors = [];
+  const editorialErrors = [];
+
+  for (const { rel, abs, original } of loadedFiles) {
     const synced = processContent(original, rel);
 
     if (synced !== original) {
       if (CHECK_ONLY) {
         outOfSync.push(rel);
       } else {
-        fs.writeFileSync(abs, synced, 'utf8');
-        updatedCount += 1;
+        pendingWrites.push({ abs, synced });
       }
     }
     bareWarnings.push(...checkBareChapterRefs(synced, rel));
@@ -542,6 +660,14 @@ function main() {
     console.error('Files out of sync with macros/chapters.json:');
     outOfSync.forEach(f => console.error('  ' + f));
     process.exit(1);
+  }
+
+  let updatedCount = 0;
+  if (!CHECK_ONLY) {
+    for (const { abs, synced } of pendingWrites) {
+      fs.writeFileSync(abs, synced, 'utf8');
+      updatedCount += 1;
+    }
   }
 
   if (CHECK_ONLY) {
