@@ -1,5 +1,25 @@
 # 第<!--chnum:fourier-->20<!--/chnum-->章 近似単位元とフーリエ反転公式——畳み込みと$L^2$内積の保存
 
+<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->で私たちは、シュワルツ空間$\mathcal{S}(\mathbb{R})$の上でフーリエ変換$\mathcal{F}$が$\mathcal{S}(\mathbb{R})$自身の中へ写ること（<!--ref:improper-schwartz#thm-19-1|第{n}章 定理 {n}.1-->[第19章 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->）と、ガウス関数の自己双対性およびスケール変換$\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$（<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->）を証明した。
+
+では、関数$f(x)$を周波数成分$\widehat{f}(y) = \int_{-\infty}^\infty f(t)e^{-2\pi i t y}\,dt$へ分解したあと、波の積分$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$から元の$f(x)$をそのまま復元できるだろうか。無限に長い棒の熱伝導を調べたフーリエの1822年著書（[`[Fou1822]`](../references/bibliography.md#bib-fou1822)）以来の基本問題だが、右辺へ$\widehat{f}(y)$の定義式を直接代入した$2$重積分
+
+$$
+\int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t) e^{2\pi i (x - t) y}\,dt\right)dy
+$$
+
+は、被積分関数の絶対値が$\lvert f(t)\rvert$となって$y$に依らないため、$f(t) \ne 0$なる点があれば$\int_{-\infty}^\infty \lvert f(t)\rvert\,dy = +\infty$と発散する。したがってそのままでは<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->（フビニ型順序交換）を使えない。
+
+この壁を越えるのが、前章の末尾で取り出したガウスの重みによる「ぼかし（正則化）」である。周波数側にガウス減衰因子$e^{-\pi \varepsilon^2 y^2}$（$\varepsilon > 0$）を掛けて絶対収束させた積分
+
+$$
+I_\varepsilon(x) := \int_{-\infty}^{\infty} \widehat{f}(y) e^{-\pi \varepsilon^2 y^2} e^{2\pi i x y}\,dy
+$$
+
+を仲立ちにすれば、固定した$\varepsilon > 0$のもとで順序交換が安全に許され、空間側では幅$\varepsilon$の狭幅ガウス核$K_\varepsilon(x) = \varepsilon^{-1}e^{-\pi x^2/\varepsilon^2}$による移動平均$(f \star K_\varepsilon)(x)$に変わる。まず<!--ref:fourier#sec-20-1|§{n}.1-->[§20.1](#sec-20-1)<!--/ref-->で畳み込みと$K_\varepsilon$の極限を確かめたうえで、<!--ref:fourier#sec-20-2|§{n}.2-->[§20.2](#sec-20-2)<!--/ref-->で$\varepsilon \to 0+$から**フーリエ反転公式**を証明して$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$の全単射性を確立し、<!--ref:fourier#sec-20-3|§{n}.3-->[§20.3](#sec-20-3)<!--/ref-->で内積と$L^2$エネルギーを保つ**パーセバルの等式**と**プランシュレル等式**を証明する。
+
+---
+
 <a id="sec-20-1"></a>
 ## §20.1 畳み込みとガウス近似単位元$K_\varepsilon$
 
@@ -14,44 +34,9 @@ $f \in \mathcal{S}(\mathbb{R})$に対する$\widehat{f} \in \mathcal{S}(\mathbb{
 $\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$。
 :::
 
-なぜフーリエ反転公式の直接証明でフビニの定理が使えなかったのかを思い出そう。問題は「周波数$y$の積分$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$の中に$\widehat{f}(y) = \int f(t)e^{-2\pi i t y}\,dt$を代入したとき、$y$方向の絶対積分が発散する」ことにあった。
+正則化積分$I_\varepsilon(x) = \int_{-\infty}^\infty \widehat{f}(y)e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}\,dy$の両辺で$\varepsilon \to 0+$の極限をとる見通しを確認しよう。任意の$f \in \mathcal{S}(\mathbb{R})$（より広く、有界連続で$f, \widehat{f}$がともに絶対可積分な関数）に対し、周波数側では$\lvert\widehat{f}(y)e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}\rvert \le \lvert\widehat{f}(y)\rvert$ゆえ<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (1) で$\lim_{\varepsilon\to 0+} I_\varepsilon(x) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$となる。一方、固定した$\varepsilon > 0$では$h(y) := e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}$が急減少して$2$重積分が絶対収束するため、<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->より$\widehat{h}(t) = K_\varepsilon(x - t)$（$K_\varepsilon(u) := \varepsilon^{-1}e^{-\pi u^2/\varepsilon^2}$）が現れ、$I_\varepsilon(x)$は空間側の移動平均$\int_{-\infty}^\infty f(t)K_\varepsilon(x - t)\,dt$へ移る。
 
-では、周波数側に**ガウスの減衰因子$e^{-\pi \varepsilon^2 y^2}$**（$\varepsilon > 0$）をそっと掛けて、
-
-$$
-I_\varepsilon(x) := \int_{-\infty}^{\infty} \widehat{f}(y) e^{-\pi \varepsilon^2 y^2} e^{2\pi i x y}\,dy
-$$
-
-を計算したらどうなるだろうか。任意の$f \in \mathcal{S}(\mathbb{R})$（あるいはもっと広く、$\mathbb{R}$上で有界かつ連続で$\int\lvert f\rvert < \infty$かつ$\int\lvert\widehat{f}\rvert < \infty$を満たす関数）に対して、
-1. まず$\varepsilon \to 0+$の極限では、$\bigl\lvert \widehat{f}(y) e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y}\bigr\rvert \le \lvert \widehat{f}(y)\rvert$であり$\int_{-\infty}^\infty \lvert \widehat{f}(y)\rvert\,dy < \infty$ゆえ、<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (1) によって直ちに
-
-   $$
-   \lim_{\varepsilon \to 0+} I_\varepsilon(x)
-   = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy
-   $$
-
-   が成り立つ！
-2. 一方、固定した$\varepsilon > 0$のもとでは、$h(y) := e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y}$自身が$y$に関して急減少するため、2重積分は**完全に絶対収束**する。しかも**乗算公式**$\int \widehat{f}(y)h(y)\,dy = \int f(t)\widehat{h}(t)\,dt$で$h$のフーリエ変換をとると、<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->から$\widehat{h}(t) = K_\varepsilon(x - t)$（$K_\varepsilon(u) := \varepsilon^{-1}e^{-\pi u^2/\varepsilon^2}$）が現れて
-
-   $$
-   \begin{aligned}
-   I_\varepsilon(x)
-   &= \int_{-\infty}^{\infty} f(t) K_\varepsilon(x - t)\,dt \\
-   &= (f \star K_\varepsilon)(x)
-   \end{aligned}
-   $$
-
-   となる！ そして$\varepsilon \to 0+$で幅$\varepsilon$のガウス核$K_\varepsilon$は点$x$の重みだけを切り出す**近似単位元**（approximate identity）として振る舞い、$f$の有界性と連続性から$I_\varepsilon(x) \to f(x)$に収束する。
-
-すなわち、$\lim_{\varepsilon\to 0+} I_\varepsilon(x)$を2通りの道から計算するだけで、
-
-$$
-f(x) = \lim_{\varepsilon \to 0+} I_\varepsilon(x) = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy
-$$
-
-と反転公式が鮮やかに落ちるのである！
-
-この筋道を1行の飛躍もなく仕上げるため、まず**連続畳み込み**と**ガウス近似単位元**の性質を定式化・証明しよう。記号については本書の規約に従い、ディリクレ畳み込み$*$と明確に区別して連続畳み込みには$\star$を用いる。
+この空間側の移動平均が$\varepsilon \to 0+$で何を返すか、不連続点を含む簡単な例で試してみよう。単位階段$f(t) = \mathbf{1}_{[0, \infty)}(t)$に対し原点$x = 0$で積分を計算すると、$K_\varepsilon$は偶関数かつ全面積$1$なので$\int_{-\infty}^\infty \mathbf{1}_{[0, \infty)}(t)K_\varepsilon(-t)\,dt = \int_{-\infty}^0 K_\varepsilon(u)\,du = \frac{1}{2}$となり、跳びの両側の平均$\frac{1}{2}(1 + 0)$をそのまま返す。もちろん連続な点では周囲の重みが一点$f(x)$へ収束する。この操作を**連続畳み込み**（convolution）と**ガウス近似単位元**（Gaussian approximate identity）として正確に定式化しよう（ディリクレ畳み込み$*$と区別し、連続畳み込みには$\star$を用いる）。
 
 <a id="def-20-1"></a>
 > **定義 20.1（連続畳み込みとガウス近似単位元）**
@@ -182,7 +167,27 @@ $$
 <a id="sec-20-2"></a>
 ## §20.2 積の積分交換と$\mathcal{S}(\mathbb{R})$上のフーリエ反転公式
 
-これでいよいよ、フーリエ解析の最高峰の1つ**フーリエ反転公式**を証明できる。
+::: prereq
+### 広義リーマン積分の極限交換とフビニ型順序交換 | <!--ref:improper-integrals-fubini#thm-18-2|第{n}章 §{n}.3 定理 {n}.2-->[第18章 §18.3 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->
+優収束型極限交換（<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->）および絶対収束下の$2$重積分交換（<!--ref:improper-integrals-fubini#lem-18-1|補題 {n}.1-->[補題 18.1](./ch18-improper-integrals-and-fubini.md#lem-18-1)<!--/ref-->）。
+
+### フーリエ変換の基本対称性とガウス関数のスケール変換 | <!--ref:improper-schwartz#thm-19-2|第{n}章 §{n}.2 定理 {n}.2-->[第19章 §19.2 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->
+$\mathcal{S}(\mathbb{R})$の不変性と変調・スケーリング・共役反転公式（<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->）、および$\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$。
+
+### ガウス近似単位元による連続関数への収束 | <!--ref:fourier#lem-20-1|§{n}.1 補題 {n}.1-->[§20.1 補題 20.1](#lem-20-1)<!--/ref-->
+ガウス核$K_\varepsilon$の面積$1$性・尾部集中と、有界な区分的連続関数に対する$\lim_{\varepsilon\to 0+}(f \star K_\varepsilon)(x)$。
+:::
+
+これでいよいよ、フーリエ反転公式を証明できる。ただし<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) が課す「$f$の有界連続性」と「$f, \widehat{f}$双方の絶対可積分性」を外すとどうなるかを確認しておこう。たとえば閉区間$\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$の指示関数である不連続な矩形窓$r(x) = \mathbf{1}_{[-1/2, 1/2]}(x)$を直接積分すると$\widehat{r}(y) = \frac{\sin(\pi y)}{\pi y}$（$y = 0$で$1$）となるが、互いに素な各区間$\bigl[k + \frac{1}{6}, k + \frac{5}{6}\bigr]$（$k = 0, 1, \dots, N - 1$、長さ$\frac{2}{3}$）上で$\lvert\sin(\pi y)\rvert \ge \frac{1}{2}$かつ$0 < y < k + 1$であることから、任意の$N \in \mathbb{N}$に対し$\int_0^N \lvert\widehat{r}(y)\rvert\,dy \ge \sum_{k=0}^{N-1}\frac{2}{3}\cdot\frac{1/2}{\pi(k+1)} = \frac{1}{3\pi}\sum_{m=1}^N \frac{1}{m}$となり、調和級数の発散により$\widehat{r}$は絶対可積分でなくこの定理の仮定から外れる。また両端$x = \pm\frac{1}{2}$における$r$の定義上の値はともに$1$であるが、左端$x = -\frac{1}{2}$の左極限は$0$・右極限は$1$であるのに対し、右端$x = \frac{1}{2}$の左極限は$1$・右極限は$0$である。この両端に対し、偶なガウス核の対称性$K_\varepsilon(-u) = K_\varepsilon(u)$と変数変換（左端は$v = \bigl(t + \frac{1}{2}\bigr)/\varepsilon$、右端は$v = \bigl(\frac{1}{2} - t\bigr)/\varepsilon$）および半直線積分$\int_0^\infty e^{-\pi v^2}\,dv = \frac{1}{2}$を用いれば、
+
+$$
+\begin{aligned}
+(r \star K_\varepsilon)\Bigl(-\frac{1}{2}\Bigr) &= \int_{-1/2}^{1/2} K_\varepsilon\Bigl(-\frac{1}{2} - t\Bigr)\,dt = \int_0^{1/\varepsilon} e^{-\pi v^2}\,dv \xrightarrow{\varepsilon \to 0+} \int_0^{\infty} e^{-\pi v^2}\,dv = \frac{1}{2}, \\
+(r \star K_\varepsilon)\Bigl(\frac{1}{2}\Bigr) &= \int_{-1/2}^{1/2} K_\varepsilon\Bigl(\frac{1}{2} - t\Bigr)\,dt = \int_0^{1/\varepsilon} e^{-\pi v^2}\,dv \xrightarrow{\varepsilon \to 0+} \int_0^{\infty} e^{-\pi v^2}\,dv = \frac{1}{2}
+\end{aligned}
+$$
+
+となり、いずれも定義上の値$1$ではなく左右の平均$\frac{1}{2}$が近似単位元の極限として現れる。この区別を押さえたうえで、反転公式と$\mathcal{S}(\mathbb{R})$上の全単射性を一挙に証明しよう。
 
 <a id="thm-20-1"></a>
 > **定理 20.1（フーリエ乗算公式・反転公式・$\mathcal{S}(\mathbb{R})$上の全単射性）**
@@ -232,7 +237,9 @@ $$
 \end{aligned}
 $$
 
-**(2)** 点$x \in \mathbb{R}$と$\varepsilon > 0$を固定し、補助関数$h(y) := e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y} \in \mathcal{S}(\mathbb{R})$をとる。変調則（<!--ref:improper-schwartz#thm-19-1|第{n}章 定理 {n}.1-->[第19章 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref--> (4)）と<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref--> (2)（$a = \varepsilon^2$）より、$h$のフーリエ変換は
+**(2)** 証明は$2$段階に分かれる。まず$\varepsilon > 0$を固定したまま積の順序交換で両辺を結び、次に$\varepsilon_n \to 0+$の極限を周波数側・空間側それぞれの独立した根拠でとる。
+
+第$1$段階として、点$x \in \mathbb{R}$と$\varepsilon > 0$を固定し、補助関数$h(y) := e^{-\pi\varepsilon^2 y^2} e^{2\pi i x y} \in \mathcal{S}(\mathbb{R})$をとる。変調則（<!--ref:improper-schwartz#thm-19-1|第{n}章 定理 {n}.1-->[第19章 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref--> (4)）と<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref--> (2)（$a = \varepsilon^2$）より、$h$のフーリエ変換は
 
 $$
 \begin{aligned}
@@ -259,7 +266,7 @@ $$
 左辺は「周波数側に幅$1/\varepsilon$のガウス減衰窓$e^{-\pi\varepsilon^2 y^2}$を乗せた積分」、右辺は「空間側を幅$\varepsilon$のガウス近似単位元で撫でた畳み込み平均」です。乗算公式によってこの2つが常にぴったり等しくなり、あとは$\varepsilon \to 0+$の極限を左右別々にとるだけで反転公式が生まれます。
 :::
 
-ここで任意の零列$\varepsilon_n \to 0+$に対して両辺の極限をとる。左辺の被積分関数は$\bigl\lvert\widehat{f}(y)e^{-\pi\varepsilon_n^2 y^2}e^{2\pi i x y}\bigr\rvert \le \lvert\widehat{f}(y)\rvert$で上から抑えられ、仮定より$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert\,dy < \infty$、かつ各有界閉区間$[-R, R]$上で$e^{-\pi\varepsilon_n^2 y^2} \to 1$が一様収束するから、<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (1) により左辺は$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$へ収束する。一方右辺は、$f$が有界かつ連続であることから<!--ref:fourier#lem-20-1|補題 {n}.1-->[補題 20.1](#lem-20-1)<!--/ref--> (3) により$f(x)$へ収束する。ゆえに両辺が一致し、反転公式を得る。
+第$2$段階として、任意の零列$\varepsilon_n \to 0+$に対し両辺の極限を別々にとる。左辺（周波数側）の被積分関数は$\bigl\lvert\widehat{f}(y)e^{-\pi\varepsilon_n^2 y^2}e^{2\pi i x y}\bigr\rvert \le \lvert\widehat{f}(y)\rvert$で上から抑えられ、仮定より$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert\,dy < \infty$、かつ各有界閉区間$[-R, R]$上で$e^{-\pi\varepsilon_n^2 y^2} \to 1$が一様収束するから、<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (1) により左辺は$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$へ収束する。一方右辺（空間側）は、$f$が有界かつ連続であることから<!--ref:fourier#lem-20-1|補題 {n}.1-->[補題 20.1](#lem-20-1)<!--/ref--> (3) により$f(x)$へ収束する。ゆえに両辺が一致し、反転公式を得る。
 
 **(3)** 任意の$f \in \mathcal{S}(\mathbb{R})$に対し、<!--ref:improper-schwartz#thm-19-1|第{n}章 定理 {n}.1-->[第19章 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref--> (3) より$\mathcal{F}f = \widehat{f} \in \mathcal{S}(\mathbb{R})$、および反転$(D_{-1}\mathcal{F})f(x) = \widehat{f}(-x) = \mathcal{F}^{-1}f(x)$も$\mathcal{S}(\mathbb{R})$に属する。(2) を書き換えれば
 
@@ -304,7 +311,18 @@ $\widehat{\overline{g}}(y) = \overline{\widehat{g}(-y)}$（<!--ref:improper-schw
 
 空間側$f(x)$と周波数側$\widehat{f}(y)$が1対1に結びついた今、もう1つ自然な問いが浮かぶ。関数を波に分解したとき、**元の信号の「全エネルギー」$\int_{-\infty}^\infty \lvert f(x)\rvert^2\,dx$と、周波数スペクトルの「全エネルギー」$\int_{-\infty}^\infty \lvert\widehat{f}(y)\rvert^2\,dy$は等しいのだろうか**。また、2つの関数$f, g$の内積（直交性や重なり具合）はフーリエ変換前後で保存されるのだろうか。
 
-私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる！ これが**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、後のメリン＝パーセバル公式（<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->）の直接の土台となるとともに、内積や2乗平均を双対側と結びつける見方として、第VIII部（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）の2次モーメント評価とも概念的に通じている。
+私たちの正規化$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$のもとでは、余分な定数倍すら一切現れず、これらが完璧に等号で結ばれる。たとえば<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->のガウス関数$g_a(x) = e^{-\pi a x^2}$（$a > 0$）と$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$で試してみよう。<!--ref:improper-schwartz#lem-19-1|第{n}章 補題 {n}.1-->[第19章 補題 19.1](./ch19-improper-integrals-and-schwartz-space.md#lem-19-1)<!--/ref-->と変数変換から、空間側と周波数側の$2$乗積分は
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty} \lvert g_a(x)\rvert^2\,dx
+&= \int_{-\infty}^{\infty} e^{-2\pi a x^2}\,dx = \frac{1}{\sqrt{2a}}, \\
+\int_{-\infty}^{\infty} \lvert\widehat{g_a}(y)\rvert^2\,dy
+&= \frac{1}{a}\int_{-\infty}^{\infty} e^{-2\pi y^2/a}\,dy = \frac{1}{a}\sqrt{\frac{a}{2}} = \frac{1}{\sqrt{2a}}
+\end{aligned}
+$$
+
+となり、ぴったり同じ値に一致する。この一般的な保存則が**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->のメリン＝パーセバル公式の直接の土台となる。
 
 <a id="thm-20-2"></a>
 > **定理 20.2（パーセバルの等式とプランシュレル等式）**
@@ -375,9 +393,11 @@ $$
    $\mathcal{S}(\mathbb{R})$関数の周期和$\sum_{m\in\mathbb{Z}} f(x+m)$のフーリエ係数が$\widehat{f}(n)$であることからポアソン和公式が成り立ち、とくにガウス関数の自己双対性（<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->）を放り込むことで**ヤコビのテータ反転公式**$\theta(1/t) = \sqrt{t}\,\theta(t)$が誕生します。
 2. **メリン反転と平滑化（<!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->）**
    対数座標$x = e^u$で変数変換するだけで、フーリエ反転公式（<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref-->）とパーセバル等式（<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref-->）がそのまま**メリン反転公式**と**メリン＝パーセバル公式**へ変身し、素数和の平滑化表示を駆動します。
-3. **2次モーメント評価との概念的類似（第VIII部・<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）**
+3. **2次モーメント評価との概念的類似（第XIV部・<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）**
    実直線上のプランシュレル等式をそのまま適用するわけではありませんが、空間側の2乗平均と双対側の2乗平均を結びつける発想は、有限次元空間上の二本のテータリフト鎖における2次モーメント評価とも概念的に響き合います。
 :::
+
+これで実数直線$\mathbb{R}$上の連続な周波数$y \in \mathbb{R}$を通じた分解・反転・内積保存は完結した（対数座標$x = e^u$へ移せば、<!--ch:mellin..weil-explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で$-\zeta'(s)/\zeta(s)$から滑らかな素数冪和を取り戻す道具になる）。しかし整数論で現れる和$\sum_{n=1}^\infty n^{-s}$やテータ級数$\sum_{n\in\mathbb{Z}} e^{-\pi n^2 t}$は、連続な直線全体ではなく**離散的な整数点$n \in \mathbb{Z}$の上の和**である。連続のフーリエ変換をどうやって整数点の和同士の交換法則へ結びつければよいだろうか。この問いに答えるのが次章（<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->）の周期化とポアソン和公式である。
 
 ---
 

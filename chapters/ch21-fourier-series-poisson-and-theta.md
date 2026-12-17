@@ -18,15 +18,15 @@ $$
 
 が立ち現れる。
 
-さらにこのポアソン和公式に、<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->で証明したばかりのガウス関数$f(x) = e^{-\pi t x^2}$を放り込むと、空間側の指数$-t$が周波数側の指数$-1/t$へと反転する**ヤコビのテータ変換公式**
+さらにこのポアソン和公式に、<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->で証明したガウス関数$f(x) = e^{-\pi t x^2}$を放り込むと、空間側の指数$-t$が周波数側の指数$-1/t$へと反転する**ヤコビのテータ変換公式**
 
 $$
 \theta\!\left(\frac{1}{t}\right) = \sqrt{t}\,\theta(t)
 $$
 
-（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第2証明で$\xi(s) = \xi(1 - s)$を一撃で生み出し、第V部（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）のディリクレ$L$関数の対称性を支え、さらには第VII部（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）の格子テータ級数を経て第VIII部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）でレヴェント・アルポゲの連鎖テータリフトを支える**黄金の反転対称性**にほかならない。
+（ただし$\theta(t) := \sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}$）が導かれる。これこそが、<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->のリーマン1859年論文第$2$証明で$\xi(s) = \xi(1 - s)$を生み出し、さらに指標付きの和や高次元格子のテータ級数へと広がる対称性の原点である。
 
-まず<!--ref:poisson-theta#sec-21-1|§{n}.1-->[§21.1](#sec-21-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-21-2|§{n}.2-->[§21.2](#sec-21-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-21-3|§{n}.3-->[§21.3](#sec-21-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**および$t \to 0+,\ t \to \infty$の精密な漸近評価を確立しよう。
+まず<!--ref:poisson-theta#sec-21-1|§{n}.1-->[§21.1](#sec-21-1)<!--/ref-->で、ポアソン和公式のみならず後の章で周期階段・のこぎり波を扱う際にも必須となる**フーリエ級数の中点収束定理（ディリクレ＝ジョルダンの定理）**と$C^2$級関数の一様絶対収束を完全証明する。次に<!--ref:poisson-theta#sec-21-2|§{n}.2-->[§21.2](#sec-21-2)<!--/ref-->で周期化による**ポアソン和公式**を$\mathcal{S}(\mathbb{R})$および緩やかな減衰条件のもとで完全証明し、<!--ref:poisson-theta#sec-21-3|§{n}.3-->[§21.3](#sec-21-3)<!--/ref-->で**ヤコビのテータ関数と反転公式**、ならびに正整数和だけを取り出したときに現れる境界項と$t \to 0+,\ t \to \infty$の精密評価を確立しよう。
 
 ---
 
@@ -268,17 +268,19 @@ $$
 2. ディリクレ核部分和$S_N$とチェザロ（フェイェール）平均$\sigma_N$を重ね合わせ・切り替え、さらにディリクレ核$D_N(u)$と非負のフェイェール核$K_N^{\mathrm{F}}(u)$を比較して、非負核の平準化でオーバーシュートが消滅する対比を観察しよう。
 :::
 
+ここで$2$つの収束の役割の違いを整理しておこう。のこぎり波$\widetilde{B}_1(x) = \{x\} - \frac{1}{2}$のように跳びを持つ関数では、整数点$x \in \mathbb{Z}$における元の定義値$\widetilde{B}_1(x) = -\frac{1}{2}$と、対称部分和の極限である中点$0$とが食い違う（この「跳びの点で中点が返る」性質は、<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の対称軟化子や<!--ch:perron-distributions..explicit-formula-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->で素数階段を中点規約$\psi_0(x)$として復元する場面に直結する）。これに対して次節の**ポアソン和公式**では、シュワルツ空間$\mathcal{S}(\mathbb{R})$（または適度に減衰する$C^2$級関数）を整数平行移動で足し上げた**滑らかな周期化関数$F \in C^2(\mathbb{R})$**に<!--ref:poisson-theta#thm-21-1|定理 {n}.1-->[定理 21.1](#thm-21-1)<!--/ref--> (2) を適用するため、打ち切り順序に依らない絶対・一様収束としてすべての点$x$（とくに$x = 0$）で元の値そのものとの等号が得られる。
+
 ---
 
 <a id="sec-21-2"></a>
 ## §21.2 周期化とポアソン和公式の完全証明
 
 ::: prereq
-### 無限級数と広義リーマン積分の項別積分交換 | <!--ref:improper-integrals-fubini#cor-18-1|第{n}章 §{n}.3 系 {n}.1-->[第18章 §18.3 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->
-各項の絶対積分の総和が有限かつコンパクト上の一様収束のもとでの$\int \sum = \sum \int$。
+### 関数項級数のM判定法と項別微積分 | <!--ref:zeta-euler#thm-4-1|第{n}章 §{n}.1 定理 {n}.1-->[第4章 §4.1 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->
+M判定法による絶対一様収束、項別積分・項別微分、および$\alpha > 1$に対する$\sum_{n=1}^\infty n^{-\alpha} < \infty$（<!--ref:zeta-euler#lem-4-1|補題 {n}.1-->[補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->）。
 
 ### シュワルツ空間の性質とフーリエ変換 | <!--ref:improper-schwartz#thm-19-1|第{n}章 §{n}.1 定理 {n}.1-->[第19章 §19.1 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->
-$f \in \mathcal{S}(\mathbb{R})$に対する$\widehat{f} \in \mathcal{S}(\mathbb{R})$と平行移動・変調・スケーリング則。
+$f \in \mathcal{S}(\mathbb{R})$の急減少性およびスケーリング則・平行移動則。
 
 ### 滑らかな周期関数のフーリエ展開 | <!--ref:poisson-theta#thm-21-1|§{n}.1 定理 {n}.1-->[§21.1 定理 21.1](#thm-21-1)<!--/ref-->
 $C^2$級周期$1$関数のフーリエ級数が元の関数へ絶対一様収束すること。
@@ -317,7 +319,7 @@ $$
 
 がすべての$x \in \mathbb{R}$で成り立ち、$x = 0$とおけばポアソン和公式が得られる！
 
-この証明をあらゆる場面で安心して使えるように、シュワルツ空間$f \in \mathcal{S}(\mathbb{R})$だけでなく、もう少し緩い「適度に減衰する$C^2$級関数」（たとえば演習問題やゼータの一般議論で登場する$(a^2 + x^2)^{-1}$のような関数！）にまで一括で適用できる形で定式化・証明しておこう。
+この証明をあらゆる場面で安心して使えるように、シュワルツ空間$f \in \mathcal{S}(\mathbb{R})$だけでなく、もう少し緩い「適度に減衰する$C^2$級関数」にまで一括で適用できる形で定式化・証明しておこう。もし無限遠での減衰が$(1 + x^2)^{-1/2} \approx \lvert x\rvert^{-1}$止まりだと整数点の和$\sum_{m\in\mathbb{Z}} f(x + m)$が調和級数$\sum \lvert m\rvert^{-1}$と同様に発散しかねないため、指数にわずかな余裕$\delta > 0$を付けて$(1 + x^2)^{-1/2 - \delta}$を仮定する。これだけでたとえば$(a^2 + x^2)^{-1}$のような関数（$\delta = \frac{1}{2}$）もすべて射程に入る。
 
 <a id="thm-21-2"></a>
 > **定理 21.2（ポアソン和公式と周期化展開）**
@@ -405,6 +407,9 @@ $$
 ## §21.3 ヤコビのテータ関数と反転対称性$\theta(1/t)=\sqrt{t}\theta(t)$
 
 ::: prereq
+### 一致の定理 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->
+正の実軸上で証明した$\theta(1/t) = \sqrt{t}\,\theta(t)$を複素右半平面$\operatorname{Re}(w) > 0$へ延ばすための根拠。
+
 ### ガウス関数の自己双対性とスケール変換 | <!--ref:improper-schwartz#thm-19-2|第{n}章 §{n}.2 定理 {n}.2-->[第19章 §19.2 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->
 $g_t(x) = e^{-\pi t x^2}$のフーリエ変換が$\widehat{g_t}(y) = t^{-1/2}e^{-\pi y^2 / t}$であること。
 
@@ -520,7 +525,16 @@ $$
 
 <!--ref:poisson-theta#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref-->の(3)にある評価$\theta(t) = \frac{1}{\sqrt{t}} + O\bigl(t^{-1/2}e^{-\pi/t}\bigr)$が、いかに恐ろしい破壊力を持っているかを味わってみよう。
 
-もし$t = 0.1$のとき$\theta(0.1)$を直接計算しようとすれば、十数個の項を足さなければ精度が出ない。しかし反転公式$\theta(0.1) = \sqrt{10}\,\theta(10)$を使えば、$e^{-10\pi} \approx 2.27 \times 10^{-14}$であるため、なんと**たった1項だけ**計算した主項$\sqrt{10} \approx 3.16227766016838$と$\theta(0.1)$との差$2\sqrt{10}e^{-10\pi} + \cdots$はすでに約$1.44 \times 10^{-13}$にまで収まっているのである！ しかもこの$\frac{1}{\sqrt{t}}$という主部こそが、リーマンが1859年論文で$\int_0^1 \frac{\theta(t)-1}{2}t^{s/2 - 1}\,dt$を計算したときに「極項$\frac{1}{s - 1}$と$-\frac{1}{s}$」を吐き出す正体なのである。
+もし$t = 0.1$のとき$\theta(0.1)$を直接計算しようとすれば、十数個の項を足さなければ精度が出ない。しかし反転公式$\theta(0.1) = \sqrt{10}\,\theta(10)$を使えば、$e^{-10\pi} \approx 2.27 \times 10^{-14}$であるため、なんと**たった$1$項だけ**計算した主項$\sqrt{10} \approx 3.16227766016838$と$\theta(0.1)$との差$2\sqrt{10}e^{-10\pi} + \cdots$はすでに約$1.44 \times 10^{-13}$にまで収まっている！
+
+ここで$1$つ、整数論で実際に使うときに必ず押さえておきたい計算を確かめよう。$\theta(t) = 1 + 2\sum_{n=1}^\infty e^{-\pi n^2 t}$がこれほど簡潔な等式$\theta(t) = \frac{1}{\sqrt{t}}\theta(1/t)$を満たすのは、**$n = 0$の項（値$1$）と正負の対$\pm n$（係数$2$）を合わせた整数全体$\mathbb{Z}$**で和をとっているからである。では、$\zeta(s) = \sum_{n=1}^\infty n^{-s}$と結びつけるために$n = 0$の項を落とした片側和$\frac{\theta(t) - 1}{2} = \sum_{n=1}^\infty e^{-\pi n^2 t}$だけを見ると、反転公式はどう変わるだろうか（なお1859年のリーマン原論文<!--ref:riemann-1859#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-reading-riemann-1859.md#sec-28-1)<!--/ref-->はこの片側テータ和を$\psi(x)$と記しており、本書のチェビシェフ関数$\psi(x)$と記号が衝突するため、本書では常に$\frac{1}{2}(\theta(t) - 1)$と書き分ける）。$\theta(t) = \frac{1}{\sqrt{t}}\theta(1/t)$の両辺から$1$を引いて$2$で割ると、
+
+$$
+\frac{\theta(t) - 1}{2}
+= \frac{1}{\sqrt{t}}\,\frac{\theta(1/t) - 1}{2} + \frac{1}{2\sqrt{t}} - \frac{1}{2}
+$$
+
+となり、両辺の$n = 0$項が欠けた分だけ**余分な境界項$+\frac{1}{2\sqrt{t}} - \frac{1}{2}$**が現れる。さきの$t = 0.1$で検算すれば、第$1$項$\sqrt{10}\,\frac{\theta(10) - 1}{2} \approx 7.18 \times 10^{-14}$はほぼ消えており、まさにこの余り項$\frac{\sqrt{10} - 1}{2} \approx 1.0811388\dots$が片側和の主部を担っている。そして<!--ref:riemann-1859#thm-28-1|第{n}章 定理 {n}.1-->[第28章 定理 28.1](./ch28-reading-riemann-1859.md#thm-28-1)<!--/ref-->で$(0, 1]$上に$t^{s/2 - 1}$を掛けて積分したとき、この$\frac{1}{2\sqrt{t}} - \frac{1}{2}$が$\frac{1}{s - 1} - \frac{1}{s}$を吐き出し、$\zeta(s)$の$s = 1$の極とその鏡像の正体になるのだ。
 
 <a id="fig-21-02"></a>
 ::: figure fig-21-02 対話型図解 21.2：ポアソン和公式の双対格子和とヤコビのテータ反転
@@ -528,15 +542,17 @@ $$
 2. シフト$x \in [0, 1]$を動かして、$0 < x < 1$では双対側に$\cos(2\pi n x)$因子が現れて正負の項が打ち消し合いながら周期和$F_t(x) = \sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2}$の極限に一致する様子と、$t$が小さいほど$F_t(x)$が定数$1/\sqrt{t}$へ平坦化する挙動を観察しよう（なお$x = 0, 1$では$\cos(2\pi n x)$因子はすべて$1$となり無限和はいずれも$\theta(t)$に一致するが、$x = 1$の空間側有限打切り和は$x = 0$の有限和と必ずしも同じではない）。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：テータ反転公式は第III部から第VIII部まで3度主役になる
-本章の<!--ref:poisson-theta#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref-->は、本書後半のクライマックスへ向けた最大の伏線です。
-1. **1859年リーマン論文の第2証明（<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->）**
-   $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、極項$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出して関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
-2. **ディリクレ$L$関数の関数等式（第V部・<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）**
+::: tip ここを覚えておこう（後の章への伏線）：何を足す対象が変わるかで$3$度主役になるテータ反転
+本章の<!--ref:poisson-theta#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref-->は、何を足し上げるかに応じて第V部から第XV部まで形を変えながら$3$度主役になります。
+1. **整数$\mathbb{Z}$上のガウス和：1859年リーマン論文の第2証明（第V部・<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->）**
+   $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、上の境界項から$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出し、関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
+2. **周期的指標$\chi(n)$付きの整数和：ディリクレ$L$関数の関数等式（第IX部・<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）**
    <!--ref:poisson-theta#thm-21-2|定理 {n}.2-->[定理 21.2](#thm-21-2)<!--/ref--> (4)（シフト・変調付きポアソン和公式）とガウス和$G(\chi)$を組み合わせることで、原始指標$\chi \bmod q$に付随するテータ級数$\theta(t, \chi)$の反転公式が得られ、ディリクレ$L$関数$L(s, \chi)$の関数等式が証明されます。
-3. **格子テータ級数とアルポゲの連鎖テータリフト（第VII部・<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->、第VIII部・<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
-   1次元格子$\mathbb{Z}$上のテータ関数$\theta(t)$を正定値格子・エルミート格子上のテータ級数へ一般化したものも、第VII部（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）の多次元ポアソン和公式によって同じ原理で変換法則を満たし、第VIII部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）における連鎖テータリフトの土台になります。
+3. **高次元格子上のベクトル和：格子テータ級数と連鎖テータリフト（第XI部・<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->、第XII部・<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->、第XIV部〜第XV部・<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
+   $1$次元格子$\mathbb{Z}$上の和を正定値格子・エルミート格子上のベクトル和へ一般化したものも、第XI部（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）の多次元ポアソン和公式によって双対格子の和へ移り、第XIV部〜第XV部における連鎖テータリフトの土台になります。
 :::
+
+ここまで私たちは、実数直線$(\mathbb{R}, +)$の**足し算**のもとでフーリエ反転公式と整数点のポアソン和公式を完成させた。しかし、素数分布を支配するディリクレ級数$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \Lambda(n)n^{-s}$が住んでいるのは、足し算ではなく正の実軸$(\mathbb{R}_{>0}, \times)$の**掛け算**と複素べき$x^s$の世界である。次章（<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->）では対数座標$x = e^u$によってフーリエ反転公式を掛け算の世界の**メリン反転公式**へと翻訳し、素数階段$\psi(x)$を滑らかな窓で戻す準備へ進む。
 
 ---
 

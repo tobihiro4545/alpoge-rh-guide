@@ -1,24 +1,10 @@
 # 第<!--chnum:improper-schwartz-->19<!--/chnum-->章 シュワルツ空間$\mathcal{S}(\mathbb{R})$とガウス関数——滑らかさ・急減少と自己双対性
 
-<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->で私たちは、ルベーグ積分を仮定せず大学初年次の微積分学だけで無限積分の極限交換と順序交換を保証する2本の定理（<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->・<!--ref:improper-integrals-fubini#thm-18-2|定理 {n}.2-->[定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->）を確立し、シュワルツ関数のフーリエ変換$\widehat{f}$が再びシュワルツ関数になる舞台**シュワルツ空間$\mathcal{S}(\mathbb{R})$**を手に入れた。
+<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->で私たちは、ルベーグ積分を仮定せず大学初年次の微積分学だけで無限積分の極限交換と順序交換を保証する$2$本の定理（<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->・<!--ref:improper-integrals-fubini#thm-18-2|定理 {n}.2-->[定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->）を確立した。これにより、有界閉区間での一様収束と無限遠での可積分優関数さえ揃えば、広義リーマン積分の極限・微分・順序交換を安心して実行できる。
 
-関数$f(x)$を周波数成分$\widehat{f}(y) = \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$へ分解したとき、波の積分から元の$f(x)$を復元できるだろうか。無限に長い棒の熱の広がりを扱ったフーリエも1822年刊行の著書（[`[Fou1822]`](../references/bibliography.md#bib-fou1822)）で初期の温度分布を波から復元する問題に直面したが、収束の厳密な基礎はまだなかった。シュワルツ関数に対するガウス近似によって本書で証明するのは、その復元を表す等式、すなわち
+ところが、素数の階段を「波（周波数）」へ分解し、逆に波の積分から元の関数を復元するという第IV部本来の課題に進むと、新たな壁が現れる。関数$f(x)$のフーリエ変換$\widehat{f}(y) := \int_{-\infty}^\infty f(x)e^{-2\pi i x y}\,dx$を作ったとき、元の関数$f(x)$に「絶対可積分である」と課しただけでは、変換先の$\widehat{f}(y)$が絶対可積分にならないばかりか、微分可能性や減衰の速さも失われて次の一手（反転公式やポアソン和公式）に必要な優関数が取れなくなってしまうのだ。では、空間側と周波数側を行き来するたびに性質が落ちないよう、あらかじめどのような関数空間を舞台に選んでおけばよいのだろうか。
 
-$$
-f(x) = \int_{-\infty}^{\infty} \widehat{f}(y) e^{2\pi i x y}\,dy
-$$
-
-という**フーリエ反転公式**（Fourier inversion formula）である。もしこれが証明できれば、フーリエ変換$\mathcal{F}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$は単なる線型写像ではなく、構造を丸ごと保存する**全単射**であり、空間側と周波数側が完全に1対1で対応する「双対の鏡」になる。さらにこの反転公式こそが、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式やテータ変換、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->のメリン反転公式を通じて、最終的に素数の階段とゼータ零点を結びつける核心である。
-
-ところが、反転公式を正面から計算しようとすると、いきなり壁にぶつかる。右辺の$\int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$に$\widehat{f}(y) = \int_{-\infty}^\infty f(t)e^{-2\pi i t y}\,dt$をそのまま代入すると、
-
-$$
-\int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t) e^{2\pi i (x - t) y}\,dt\right)dy
-$$
-
-という2重積分になるが、被積分関数の絶対値は$\lvert f(t)\rvert$であり、$f(t) \ne 0$なる点では$y$について積分すると$\int_{-\infty}^\infty \lvert f(t)\rvert\,dy = +\infty$と発散してしまう（したがって$f \not\equiv 0$である限り絶対積分が収束しない）！ そのためそのままではフビニの定理（<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->）が使えない。
-
-この壁を突破する鮮やかなアイデアが、**ガウス関数による「ぼかし（正則化）」**である。まず<!--ref:improper-schwartz#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->で、複素線積分の長方形周回路（<!--ref:cauchy-integral#thm-7-2|第{n}章 定理 {n}.2-->[第7章 定理 7.2](./ch07-cauchy-integral-and-analyticity.md#thm-7-2)<!--/ref-->）を用いて、ガウス関数$g(x) = e^{-\pi x^2}$がフーリエ変換しても完全に同じ形に戻る**自己双対性**$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$を完全証明する。続いて<!--ref:fourier#sec-20-1|第{n}章 §{n}.1-->[第20章 §20.1](./ch20-fourier-transform-and-inversion.md#sec-20-1)<!--/ref-->で、周波数側に減衰因子$e^{-\pi \varepsilon^2 y^2}$を掛けてフビニの定理を安全に発動し、空間側に現れる幅$\varepsilon$の鋭い釣鐘**ガウス近似単位元**（Gaussian approximate identity）の極限$\varepsilon \to 0+$をとることで、**フーリエ反転公式**を1行の濁りもなく証明する。最後に<!--ref:fourier#sec-20-3|第{n}章 §{n}.3-->[第20章 §20.3](./ch20-fourier-transform-and-inversion.md#sec-20-3)<!--/ref-->で、空間と周波数の間で内積と$L^2$エネルギーが完全に保存される**パーセバルの等式**と**プランシュレル等式**を証明しよう。
+本章ではこの問いに答えるため、<!--ref:improper-schwartz#sec-19-1|§{n}.1-->[§19.1](#sec-19-1)<!--/ref-->で「任意の階数の導関数にどんな多項式を掛けても有界である」という**シュワルツ空間**$\mathcal{S}(\mathbb{R})$を導入し、微分と多項式乗算がフーリエ変換で入れ替わることで$\mathcal{S}(\mathbb{R})$がフーリエ変換のもとで自分自身へ写る（$\mathcal{F}(\mathcal{S}(\mathbb{R})) \subset \mathcal{S}(\mathbb{R})$）ことを完全証明する。続いて<!--ref:improper-schwartz#sec-19-2|§{n}.2-->[§19.2](#sec-19-2)<!--/ref-->では、$\mathcal{S}(\mathbb{R})$の最も基本的な具体例である**ガウス関数**$g(x) = e^{-\pi x^2}$を取り上げ、<!--ch:cauchy-integral-->[第7章](./ch07-cauchy-integral-and-analyticity.md)<!--/ch-->の複素長方形周回路によってそのフーリエ変換が自分自身$\widehat{g}(y) = e^{-\pi y^2}$に一致する**自己双対性**とスケール変換公式を証明し、次章（<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）の反転公式を駆動する狭幅の「ぼかし核」を手に入れる。
 
 ---
 
@@ -41,13 +27,14 @@ $$
 \widehat{f}(y) := \int_{-\infty}^{\infty} f(x) e^{-2\pi i x y}\,dx
 $$
 
-を定めたとき、次章以降でやりたいのは「周波数側$\widehat{f}(y)$を足し戻して元の$f(x)$を復元する（フーリエ反転公式）」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する（ポアソン和公式）」といった操作である。ところがここで$1$つの大問題が生じる。もし$f(x)$が単に絶対可積分であるにすぎない場合、そのフーリエ変換$\widehat{f}(y)$は必ずしも絶対可積分になるとは限らないのだ。たとえば不連続な矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$は絶対可積分だが、そのフーリエ変換は$y = 0$で$\widehat{f}(0) = 2$、$y \ne 0$で$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$となる。この関数は各区間$[n/2, (n+1)/2]$（$n \in \mathbb{N}$）上の絶対値の積分が$\frac{2}{\pi^2(n+1)}$以上で下から抑えられ調和級数により発散するため、**$\widehat{f}(y)$自身が絶対可積分ではなくなってしまう**！
+を定めたとき、次章以降でやりたいのは「周波数側$\widehat{f}(y)$を足し戻して元の$f(x)$を復元する」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する」といった操作である。そのためにまず、関数にどんな性質を課せば**微分しても多項式を掛けても$\mathbb{R}$上で積分可能なままであり、変換先でも同じ性質が返ってくるのか**を見極めたい。片方の性質だけでは困る次の$2$つの具体例を比べてみよう。
 
-- たとえば跳び（不連続点）を持つ矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$では、$\widehat{f}(0) = 2$、$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$（$y \ne 0$）となり、高周波での減衰は$O(\lvert y\rvert^{-1})$にとどまる。
-- 連続だが角（$C^1$でない折れ目）を持つ三角窓$\Delta(x) := \max(0, 1 - \lvert x\rvert)$では、$\widehat{\Delta}(0) = 1$、$\widehat{\Delta}(y) = \bigl(\frac{\sin(\pi y)}{\pi y}\bigr)^2$（$y \ne 0$）となり、減衰は$O(\lvert y\rvert^{-2})$に改善する。
-- さらに$f$がコンパクト台を持つ$C^k$級関数（$f \in C_c^k(\mathbb{R})$）である場合、より一般に$f \in C^k(\mathbb{R})$かつ$f, f', \dots, f^{(k)}$がすべて絶対可積分で、$\lvert x\rvert \to \infty$で$f^{(j)}(x) \to 0$（$0 \le j \le k - 1$）を満たす場合には、部分積分を$k$回繰り返すことで境界項が消え、$\widehat{f}(y) = O(\lvert y\rvert^{-k})$と速く減衰する。
+1. **減衰は最高だが滑らかでない例（矩形窓と三角窓）**
+   不連続な矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$は$[-1, 1]$の外で$0$ゆえどんな$x^m$を掛けても可積分だが、端点の跳びのため部分積分ができず、そのフーリエ変換は$y = 0$で$\widehat{f}(0) = 2$、$y \ne 0$で$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$となる。この関数は各区間$[n/2, (n+1)/2]$（$n \in \mathbb{N}$）上の絶対値積分が$\frac{2}{\pi^2(n+1)}$以上で下から抑えられ調和級数により発散するため、**$\widehat{f}(y)$自身が絶対可積分ではなくなってしまう**。また連続だが折れ目を持つ三角窓$\Delta(x) := \max(0, 1 - \lvert x\rvert)$でも、$\widehat{\Delta}(0) = 1$、$\widehat{\Delta}(y) = \bigl(\frac{\sin(\pi y)}{\pi y}\bigr)^2$（$y \ne 0$）と$O(\lvert y\rvert^{-2})$の減衰にとどまり、$y^2\widehat{\Delta}(y)$はもはや可積分ではない。
+2. **滑らかだが減衰が遅い例**
+   逆に$h(x) := \frac{1}{1 + x^2}$は$C^\infty(\mathbb{R})$に属し$\int_{-\infty}^\infty h(x)\,dx = \pi < \infty$だが、$\widehat{h}(y)$を$y$で$1$回微分しようとして積分記号下に$-2\pi i x$を出した途端、$\int_{-\infty}^\infty \frac{\lvert x\rvert}{1 + x^2}\,dx = +\infty$と発散してしまい、<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (2) が要求する偏導関数側の可積分優関数を取れない（実際、<!--ex:fourier#exr-20-1|第{n}章 問題 {n}.1-->[第20章 問題 20.1](../exercises/ex20.md#exr-20-1)<!--/ex-->で見るように$\widehat{h}(y) = \pi e^{-2\pi \lvert y\rvert}$は原点$y = 0$に尖点を持ち、微分可能性を失う）。
 
-つまり、**「空間側での滑らかさ（微分可能性の階数）」が「周波数側での無限遠減衰の速さ」に翻訳され、逆に「空間側での無限遠減衰の速さ（$x^m$を掛けても可積分）」が「周波数側での微分可能性の階数」に翻訳される**<!--mn:mn-19-1-->。
+一方、もし$f \in C^k(\mathbb{R})$かつ$f, f', \dots, f^{(k)}$がすべて絶対可積分で$\lvert x\rvert \to \infty$において$f^{(j)}(x) \to 0$（$0 \le j \le k - 1$）を満たすならば、部分積分を$k$回繰り返すことで境界項が消え、$\widehat{f}(y) = O(\lvert y\rvert^{-k})$と速く減衰する。つまり、**「空間側での滑らかさ（微分可能性の階数）」が「周波数側での無限遠減衰の速さ」に翻訳され、逆に「空間側での無限遠減衰の速さ（$x^m$を掛けても可積分）」が「周波数側での微分可能性の階数」に翻訳される**<!--mn:mn-19-1-->。そこで「すべての導関数$f^{(k)}(x)$にどんなべき$x^m$を掛けても有界である」と課せば、後で見る不等式$(1 + x^2)\lvert x^m f^{(k)}(x)\rvert \le \sup\lvert x^m f^{(k)}\rvert + \sup\lvert x^{m+2} f^{(k)}\rvert$から$x^m f^{(k)}(x)$の絶対可積分性まで一斉に従うのである。
 
 ::: margin mn-19-1 | なぜ$C^\infty$かつ急減少を両方要求するのか | 空間側での滑らかさ
 「滑らかさ（$C^k$）」と「無限遠の減衰（$x^{-m}$）」がフーリエ変換によってちょうど逆に入れ替わります。もし片方だけを制限すると、フーリエ変換で写した先の空間が元の空間より狭くなったり広くなったりして対称性が崩れます。両方をまとめて**無限回（$\forall m, k \ge 0$）**課した空間こそが、フーリエ変換で自分自身へぴったり写り合う理想の舞台$\mathcal{S}(\mathbb{R})$です。
@@ -215,21 +202,19 @@ $$
 変調は$\int f(x)e^{2\pi i h x}e^{-2\pi i x y}\,dx = \int f(x)e^{-2\pi i x(y - h)}\,dx = \widehat{f}(y - h)$。スケーリングは$a > 0$のとき$u = ax$（$dx = a^{-1}du$）で積分の向きはそのまま、$a < 0$のとき$u = ax$（$dx = a^{-1}du = -\lvert a\rvert^{-1}du$）で積分の上下限が$\infty$から$-\infty$へ反転するため符号が打ち消し合い、いずれの場合も$\frac{1}{\lvert a\rvert}\widehat{f}\bigl(\frac{y}{a}\bigr)$となる。最後の共役は積分の複素共役をとれば$\overline{e^{-2\pi i x y}} = e^{-2\pi i x(-y)}$ゆえ$\overline{\widehat{f}(-y)}$を得る<!--mn:mn-19-3-->。$\blacksquare$
 
 ::: margin mn-19-3 | 2π のついた正規化がなぜ美しいのか | スケーリング
-フーリエ変換の指数に$e^{-2\pi i x y}$と$2\pi$を含めたことで、平行移動$f_h \leftrightarrow e^{-2\pi i h y}\widehat{f}$の指数とスケーリング則の対称性がきれいになり、さらに次章以降で$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$やポアソン和公式$\sum f(n) = \sum \widehat{f}(n)$に一切の$\sqrt{2\pi}$や$(2\pi)^{-1}$の余分な係数が付かなくなります。
+フーリエ変換の指数に$e^{-2\pi i x y}$と$2\pi$を含めたことで、平行移動$f_h \leftrightarrow e^{-2\pi i h y}\widehat{f}$の指数とスケーリング則の対称性がきれいになり、さらに次節（<!--ref:improper-schwartz#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref-->）で示す$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$や<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式$\sum f(n) = \sum \widehat{f}(n)$に一切の$\sqrt{2\pi}$や$(2\pi)^{-1}$の余分な係数が付かなくなります。
 :::
 
 <!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref-->の(4)にあるスケーリング則$\widehat{D_a f}(y) = \frac{1}{\lvert a\rvert}\widehat{f}\bigl(\frac{y}{a}\bigr)$は、波の解析において極めて重要な直観を表している。空間側で関数$f(ax)$（$a > 1$）のように横幅を$\frac{1}{a}$倍にぎゅっと**縮めて**狭い領域に閉じ込めると、周波数側では$y/a$となってグラフが横に$a$倍に**広がる**。逆に空間側でゆっくり広がる波を作ると、周波数側では原点近くに鋭く集中する。この「位置の局在と周波数の広がりの反比例」と「滑らかさ$\leftrightarrow$減衰の双対性」を、以下の対話型図解で確認しておこう。
 
 <a id="fig-19-01"></a>
 ::: figure fig-19-01 対話型図解 19.1：滑らかさと無限遠減衰のフーリエ双対性
-1. 不連続な矩形窓$\mathbf{1}_{[-a, a]}(x)$（$O(\lvert y\rvert^{-1})$減衰）、折れ目のある三角窓$\max(0, 1 - \lvert x\rvert/a)$（$O(\lvert y\rvert^{-2})$減衰）、および$\mathcal{S}(\mathbb{R})$に属するガウス関数$e^{-\pi a x^2}$・1次エルミート×ガウス関数$2\pi x e^{-\pi a x^2}$を切り替え、空間側の滑らかさが周波数側の減衰速度を決める様子を比較しよう。なお$f(x) = 2\pi x e^{-\pi a x^2}$のフーリエ像$(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}$は純虚関数のため、線形プロットでは虚部$\operatorname{Im}\widehat{f}(y)$を描画している。
+1. 不連続な矩形窓$\mathbf{1}_{[-a, a]}(x)$（$O(\lvert y\rvert^{-1})$減衰）、折れ目のある三角窓$\max(0, 1 - \lvert x\rvert/a)$（$O(\lvert y\rvert^{-2})$減衰）、および$\mathcal{S}(\mathbb{R})$に属するガウス関数$e^{-\pi a x^2}$・1次エルミート×ガウス関数$2\pi x e^{-\pi a x^2}$を切り替え、空間側の滑らかさが周波数側の減衰速度を決める様子を比較しよう。なおガウス系$2$種のフーリエ像は次節の<!--ref:improper-schwartz#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref-->と<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref--> (2) から導かれ、とくに$f(x) = 2\pi x e^{-\pi a x^2}$のフーリエ像$(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}$は純虚関数のため、線形プロットでは虚部$\operatorname{Im}\widehat{f}(y)$を描画している。
 2. パラメータ$a \in [0.25, 4.0]$を動かして、スケーリング則$\widehat{D_a f}(y) = \frac{1}{\lvert a\rvert}\widehat{f}(y/a)$による空間幅と周波数幅の反比例関係を観察しよう。半幅を表す矩形窓・三角窓では$a$の増加で空間側が拡幅・周波数側が縮小し、指数係数を表すガウス系2種では$a$の増加で空間側が縮小・周波数側が拡幅する。
 3. 冪指数$k \in \{0, 1, 2, 3\}$の重み付き裾野$\lvert y\rvert^k\lvert\widehat{f}(y)\rvert$や対数減衰プロットを確かめよう。矩形窓の$k \ge 2$や三角窓の$k = 3$では$\widehat{f}(y)$の零点列上で$0$をとりつつ振幅が非有界に増大して$\sup_{y\in\mathbb{R}}\lvert y\rvert^k\lvert\widehat{f}(y)\rvert = \infty$となり（$+\infty$への極限ではない）、一方$\mathcal{S}(\mathbb{R})$の2関数では任意の$k$で有界に抑えられる。なお有限区間上の数値描画は直観の確認であり、全実軸上の<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref-->の証明に代わるものではない。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：シュワルツ空間$\mathcal{S}(\mathbb{R})$が第III部全体を貫く共通舞台になる
-本章で築いた3つの柱（<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->、<!--ref:improper-integrals-fubini#thm-18-2|定理 {n}.2-->[定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->、<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref-->）は、第III部すべての定理を駆動するエンジンです。<!--ch:improper-schwartz..fourier-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->ではガウス関数$e^{-\pi x^2}$の自己双対性と反転公式を証明して$\mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$が全単射であることを示し、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の関数を周期化してポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:distributions-weil..weil-explicit-formula-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では、$\mathcal{S}(\mathbb{R})$を試験関数として受け取る連続線形汎関数こそが「緩増加超関数$\mathcal{S}'(\mathbb{R})$」の正体であり、素数の階段$\psi(x)$を微分したスパイク列$\sum \Lambda(n)\delta_n$もこの双対性の上で明示公式へと化けます。
-:::
+<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref-->によって、$\mathcal{S}(\mathbb{R})$の関数はフーリエ変換しても$\mathcal{S}(\mathbb{R})$の外へ出ないことが確定した。しかしここまでの議論は抽象的な閉包性であり、まだ具体的な$\mathcal{S}(\mathbb{R})$の関数を$1$つもフーリエ変換していない。そこで次節では、$\mathcal{S}(\mathbb{R})$の中で最も基本的な関数であるガウス関数$e^{-\pi x^2}$のフーリエ変換を直接計算し、この空間に具体的な「自己双対の核」が住んでいることを確かめよう。
 
 ---
 
@@ -237,11 +222,14 @@ $$
 ## §19.2 長方形周回路によるガウス関数$e^{-\pi x^2}$の自己双対性
 
 ::: prereq
-### 星形領域におけるコーシーの積分定理 | <!--ref:cauchy-integral#thm-7-2|第{n}章 §{n}.2 定理 {n}.2-->[第7章 §7.2 定理 7.2](./ch07-cauchy-integral-and-analyticity.md#thm-7-2)<!--/ref-->
-整関数$e^{-\pi z^2}$の長方形周回路に沿う複素線積分が$0$になること。
+### 星形領域におけるコーシーの積分定理とML評価 | <!--ref:cauchy-integral#thm-7-2|第{n}章 §{n}.2 定理 {n}.2-->[第7章 §7.2 定理 7.2](./ch07-cauchy-integral-and-analyticity.md#thm-7-2)<!--/ref-->
+整関数$e^{-\pi z^2}$の長方形周回路に沿う複素線積分が$0$になること、および線積分のML評価（<!--ref:cauchy-integral#lem-7-1|補題 {n}.1-->[補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->）。
+
+### ガンマ関数の相補公式と特殊値 | <!--ref:gamma-function#thm-12-3|第{n}章 §{n}.3 定理 {n}.3-->[第12章 §12.3 定理 12.3](./ch12-gamma-function-and-reflection.md#thm-12-3)<!--/ref-->
+$\Gamma(1/2) = \sqrt{\pi}$（ガウス積分をガンマ関数から導く方法1で使用）。
 
 ### 広義リーマン積分の積分記号下微分 | <!--ref:improper-integrals-fubini#thm-18-1|第{n}章 §{n}.1 定理 {n}.1-->[第18章 §18.1 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->
-優関数のもとでの広義積分の連続性とパラメータ微分（ガウス積分の初等証明で使用）。
+優関数のもとでの広義積分の連続性とパラメータ微分（ガウス積分の初等証明・方法2で使用）。
 
 ### シュワルツ空間とフーリエ変換の対称性 | <!--ref:improper-schwartz#thm-19-1|第{n}章 §{n}.1 定理 {n}.1-->[第19章 §19.1 定理 19.1](#thm-19-1)<!--/ref-->
 フーリエ変換の定義（<!--ref:improper-schwartz#def-19-1|定義 {n}.1-->[定義 19.1](#def-19-1)<!--/ref-->）とスケーリング則・平行移動則。
@@ -445,13 +433,19 @@ $$
 
 を得る。$\blacksquare$
 
-<!--ref:improper-schwartz#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref-->のスケール変換の式$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$をじっくり眺めてみよう。もし$a$を大きくして$g_a(x)$を原点付近の狭い幅に**ぎゅっと押し縮める**と、$\widehat{g_a}(y)$の指数は$-\pi y^2/a$と緩やかになって周波数側では**横に大きく広がる**。逆に$a = \varepsilon^2$（$\varepsilon \to 0+$）を周波数側に置いた関数$h_\varepsilon(y) = e^{-\pi\varepsilon^2 y^2}$のフーリエ変換をとると、空間側では面積$1$を保ったまま幅$\varepsilon$に急峻に尖る関数
+<!--ref:improper-schwartz#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref-->のスケール変換の式$\widehat{g_a}(y) = a^{-1/2}e^{-\pi y^2/a}$を、具体的な数値で試してみよう。$a = 1$では$\widehat{e^{-\pi x^2}}(y) = e^{-\pi y^2}$と完全に同じ形に戻る。一方$a = \varepsilon^2$（たとえば$\varepsilon = 0.1,\ a = 0.01$）にとると、周波数側で$h_{0.1}(y) = e^{-0.01\pi y^2}$と横に広くゆるやかに広がる重みのフーリエ変換が、空間側では中心値$10$・幅$0.1$程度に鋭く尖りながら全面積$\int_{-\infty}^\infty K_{0.1}(x)\,dx = 1$を保つ関数
 
 $$
 K_\varepsilon(x) := \frac{1}{\varepsilon}e^{-\pi x^2 / \varepsilon^2}
 $$
 
-へと変身する！ この「幅$\varepsilon$で鋭く尖り、面積は常に$1$の釣鐘」こそが、次節でフーリエ反転公式を1発で引き出す秘密兵器である。
+へと変身する。この「幅$\varepsilon$で鋭く尖り、面積は常に$1$の釣鐘」こそが、次章（<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）でフーリエ反転公式を証明する鍵である。
+
+::: tip ここを覚えておこう（後の章への伏線）：シュワルツ空間$\mathcal{S}(\mathbb{R})$とガウス関数が第IV部を貫く
+<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->の極限・順序交換定理と本章の$\mathcal{S}(\mathbb{R})$・ガウス自己双対性は、第IV部の以降の展開を支える共通の土台になります。<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->では$K_\varepsilon$を用いてフーリエ反転公式と$L^2$内積保存を示し、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の周期化とガウス関数からポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:mellin..weil-explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では、対数変数変換によって素数階段の平滑化和をメリン反転で戻し、$\mathcal{S}(\mathbb{R})$を試験関数に取る緩増加超関数$\mathcal{S}'(\mathbb{R})$の上で明示公式を定式化します。
+:::
+
+もっとも、本章で証明したのは「$\mathcal{F}$が$\mathcal{S}(\mathbb{R})$を$\mathcal{S}(\mathbb{R})$の中へ写すこと（$\mathcal{F}(\mathcal{S}(\mathbb{R})) \subset \mathcal{S}(\mathbb{R})$）」と「ガウス関数族の具体的な変換」までである。任意の$f \in \mathcal{S}(\mathbb{R})$について、分解された波$\widehat{f}(y)$から元の$f(x)$を本当に取り戻せるのか、また空間側と周波数側のエネルギーは保存されるのかという問いはまだ残っている。次章（<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）では、いま作った狭幅の釣鐘$K_\varepsilon$を使ってこのフーリエ反転公式を証明する。
 
 ---
 
@@ -461,3 +455,27 @@ $$
 ---
 
 <a id="col-19-01"></a>
+::: info 章末余白コラム：フーリエ変換で形が変わらない関数はガウス関数だけか——固有値$1, -i, -1, i$の循環
+<!--ref:improper-schwartz#thm-19-2|定理 {n}.2-->[定理 19.2](#thm-19-2)<!--/ref-->で見たように、ガウス関数$f_0(x) := e^{-\pi x^2}$は$\widehat{f_0} = f_0$を満たす。では、フーリエ変換しても「元の関数と同じ形（定数倍）」に戻る関数は$f_0$だけだろうか。既習の<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref-->を使って、小さな計算を手で試してみよう。
+
+まず$f_1(x) := x e^{-\pi x^2}$に<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref--> (2)（$m = 1$）を適用すると、$(\widehat{f_0})'(y) = -2\pi i\,\widehat{f_1}(y)$である。左辺は$f_0'(y) = -2\pi y e^{-\pi y^2}$に等しいから、両辺を$-2\pi i$で割れば
+
+$$
+\widehat{f_1}(y) = -i\,y e^{-\pi y^2} = (-i) f_1(y)
+$$
+
+となり、$f_1$もまた固有値$-i$で同じ形に戻る！ 次に$x^2 f_0(x)$を試すと、今度は$2$回微分より$f_0''(y) = (4\pi^2 y^2 - 2\pi)e^{-\pi y^2} = -4\pi^2\,\widehat{x^2 f_0}(y)$となるため、$\widehat{x^2 f_0}(y) = \bigl(-y^2 + \frac{1}{2\pi}\bigr)e^{-\pi y^2}$と余分な定数項が現れ、単独では定数倍にならない。そこで定数項がちょうど釣り合うように$f_2(x) := (4\pi x^2 - 1)e^{-\pi x^2}$を組んでみると、
+
+$$
+\begin{aligned}
+\widehat{f_2}(y)
+&= 4\pi\left(-y^2 + \frac{1}{2\pi}\right)e^{-\pi y^2} - e^{-\pi y^2} \\
+&= -(4\pi y^2 - 1)e^{-\pi y^2} \\
+&= (-1) f_2(y)
+\end{aligned}
+$$
+
+と見事に固有値$-1$の固有関数が生まれる。同様に$f_3(x) := (4\pi x^3 - 3x)e^{-\pi x^2}$では$f_0'''(y) = (-8\pi^3 y^3 + 12\pi^2 y)e^{-\pi y^2} = 8\pi^3 i\,\widehat{x^3 f_0}(y)$から$\widehat{f_3} = (+i) f_3$が得られる（これは<!--ex:improper-schwartz#exr-19-1|問題 {n}.1-->[問題 19.1](../exercises/ex19.md#exr-19-1)<!--/ex--> (2) で扱うエルミート多項式$\mathrm{He}_k(\sqrt{2\pi}\,x)e^{-\pi x^2}$の定数倍の系列である）。
+
+なぜこうした対称な多項式×ガウス関数の系列が次々と固有関数になるのか。<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](#thm-19-1)<!--/ref--> (1), (2) を見ると、$2$階微分作用素$-\frac{d^2}{dx^2}$と乗算作用素$4\pi^2 x^2$はフーリエ変換の前後でちょうど役割を入れ替える：$\widehat{-f''}(y) = 4\pi^2 y^2\widehat{f}(y)$かつ$\widehat{4\pi^2 x^2 f}(y) = -(\widehat{f})''(y)$である。したがって両者を対称に足した微分作用素$(Lf)(x) := -f''(x) + 4\pi^2 x^2 f(x)$は$\widehat{Lf} = L\widehat{f}$とフーリエ変換に可換になり、その固有関数たちが自然とフーリエ変換の固有関数にもなるのだ。固有値が$1, -i, -1, i$と$1$の$4$乗根を巡回する理由は、次章（<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref--> (3)）で一般の$f \in \mathcal{S}(\mathbb{R})$に対し$\mathcal{F}^4 = \mathrm{id}$を証明すればはっきりと見える。また$\widehat{f_2} = -f_2$を<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式へ入れれば$\sum_{n\in\mathbb{Z}}(4\pi n^2 - 1)e^{-\pi n^2} = -\sum_{n\in\mathbb{Z}}(4\pi n^2 - 1)e^{-\pi n^2}$、すなわち$\sum_{n\in\mathbb{Z}}(4\pi n^2 - 1)e^{-\pi n^2} = 0$（<!--ex:poisson-theta#exr-21-4|第{n}章 問題 {n}.4-->[第21章 問題 21.4](../exercises/ex21.md#exr-21-4)<!--/ex--> (1)）が一瞬で得られる点も面白い。
+:::
