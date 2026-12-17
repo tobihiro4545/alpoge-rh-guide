@@ -127,7 +127,7 @@ const LEGACY_V5_CHAPTER_SHARE_MAP: Readonly<Record<string, LegacyChapterShareEnt
   'distributions-weil': { ch: 22, s: [1, 2, ['weil-explicit-formula', 1], 4], col: 'weil-explicit-formula' },
   'perron-distributions': { ch: 23, s: [1, 2, 3, 4] },
   'explicit-formula': { ch: 24, s: [1, 2, 3, 4] },
-  'riemann-1859': { ch: 25, s: [1, 2, 3, ['riemann-prime-formula', 2], 4], col: 'riemann-prime-formula' },
+  'riemann-1859': { ch: 25, s: [1, 2, 3, ['riemann-prime-formula', 3], 4], col: 'riemann-prime-formula' },
   pnt: { ch: 26, s: [1, 3, ['zero-free-classical-wall', 1], 4] },
   'polynomial-rings': { ch: 27, s: [1, 2, 3, 4, 6] },
   'finite-fields': { ch: 28, s: [1, 2, 3, 4] },
@@ -293,6 +293,42 @@ export function isPlainNavigationClick(event: {
   );
 }
 
+// v6試案（版パラメータなし）で共有された URL のうち、節追加により同一ページ内で節 ID が衝突する旧節の互換表
+const LEGACY_V6_DRAFT_SECTION_SHIFTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  'weil-explicit-formula': { 'sec-25-3': 'sec-25-4' },
+  'riemann-prime-formula': { 'sec-29-2': 'sec-29-3', 'sec-29-3': 'sec-29-4' },
+  'closed-points-euler-product': { 'sec-37-3': 'sec-37-4' },
+  'l1-nonvanishing': { 'sec-46-4': 'sec-46-5' },
+  'quadratic-twist-reduction': { 'sec-51-4': 'sec-51-5' },
+  'prime-ideal-factorization': { 'sec-53-3': 'sec-53-4' },
+  'prime-splitting-quadratic': { 'sec-54-4': 'sec-54-5' },
+  'hermitian-class-finiteness': { 'sec-63-4': 'sec-63-5' },
+  'admissible-data-scales': { 'sec-69-3': 'sec-69-4' },
+  'doubling-rallis': { 'sec-76-4': 'sec-76-5' }
+};
+
+function resolveLegacyV6DraftSectionShift(
+  page: BookPageNavItem,
+  sectionId: string
+): { pageId: string; sectionId: string } | undefined {
+  if (!Object.prototype.hasOwnProperty.call(LEGACY_V6_DRAFT_SECTION_SHIFTS, page.id)) {
+    return undefined;
+  }
+  const pageShifts = LEGACY_V6_DRAFT_SECTION_SHIFTS[page.id];
+  if (!Object.prototype.hasOwnProperty.call(pageShifts, sectionId)) {
+    return undefined;
+  }
+  const targetSectionId = pageShifts[sectionId];
+  if (
+    targetSectionId &&
+    targetSectionId !== sectionId &&
+    page.sections.some((s) => s.id === targetSectionId)
+  ) {
+    return { pageId: page.id, sectionId: targetSectionId };
+  }
+  return undefined;
+}
+
 function resolveConflictingLegacyV5ShareTarget(
   page: BookPageNavItem,
   sectionId: string
@@ -303,6 +339,24 @@ function resolveConflictingLegacyV5ShareTarget(
     (legacyTarget.pageId !== page.id || legacyTarget.sectionId !== sectionId)
   ) {
     return legacyTarget;
+  }
+  return undefined;
+}
+
+function resolveConflictingLegacyShareTarget(
+  page: BookPageNavItem,
+  sectionId: string,
+  rawEdition = ''
+): { pageId: string; sectionId: string } | undefined {
+  if (rawEdition === CURRENT_SHARE_EDITION) {
+    return undefined;
+  }
+  const legacyV5Target = resolveConflictingLegacyV5ShareTarget(page, sectionId);
+  if (legacyV5Target) {
+    return legacyV5Target;
+  }
+  if (!rawEdition) {
+    return resolveLegacyV6DraftSectionShift(page, sectionId);
   }
   return undefined;
 }
@@ -375,7 +429,7 @@ export function buildPublicShareUrl(pageId?: string, sectionId?: string): string
   if (sectionId) {
     const validSection = page.sections.find((s) => s.id === sectionId);
     if (validSection) {
-      const editionSuffix = resolveConflictingLegacyV5ShareTarget(page, validSection.id)
+      const editionSuffix = resolveConflictingLegacyShareTarget(page, validSection.id)
         ? `&${SHARE_EDITION_PARAM}=${CURRENT_SHARE_EDITION}`
         : '';
       return `${baseUrl}?page=${encodeURIComponent(page.id)}&section=${encodeURIComponent(validSection.id)}${editionSuffix}`;
@@ -405,11 +459,13 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
   if (rawSection) {
     const rawEdition = params.get(SHARE_EDITION_PARAM)?.trim() ?? '';
     if (page.sections.some((s) => s.id === rawSection)) {
-      if (rawEdition !== CURRENT_SHARE_EDITION) {
-        const conflictingLegacyTarget = resolveConflictingLegacyV5ShareTarget(page, rawSection);
-        if (conflictingLegacyTarget) {
-          return conflictingLegacyTarget;
-        }
+      const conflictingLegacyTarget = resolveConflictingLegacyShareTarget(
+        page,
+        rawSection,
+        rawEdition
+      );
+      if (conflictingLegacyTarget) {
+        return conflictingLegacyTarget;
       }
       return { pageId: page.id, sectionId: rawSection };
     }
