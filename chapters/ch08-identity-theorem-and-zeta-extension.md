@@ -28,7 +28,7 @@
 
 さて、いよいよ本章でゼータ関数にとって最も重要な定理——**一致の定理**——に到達する。実数の世界では「$(1, \infty)$上で同じ値でも$(0, 1)$上で違う$C^\infty$級関数」がいくらでも作れたが、正則関数の世界ではそのような継ぎ接ぎは一切許されない。
 
-もっとも、正則関数であっても飛び飛びの点で一致するだけでは足りない。たとえば整関数$\sin(\pi z)$と定数関数$0$はすべての整数$z \in \mathbb{Z}$で値が一致するが、$\mathbb{Z}$には有限の集積点が存在しないため両者は等しくない。これに対して点列$z_n = 2 + \frac{1}{n}\ (n \in \mathbb{N})$のように領域の内点$a = 2$へ集積する点列上で一致していれば、$a$の周りのテイラー係数がすべて縛られ、全体が完全に一致してしまう。この「集積点1つから領域全体への拘束」を定式化したものが次の定理である。
+もっとも、正則関数であっても飛び飛びの点で一致するだけでは足りない。たとえば整関数$\sin(\pi z)$と定数関数$0$はすべての整数$z \in \mathbb{Z}$で値が一致するが、$z = \frac{1}{2}$では$\sin\frac{\pi}{2} = 1 \ne 0$となって一致しない（$\mathbb{Z}$は$\mathbb{C}$内に集積点を持たないため、直後の一致の定理の仮定を満たさない）。これに対して点列$z_n = 2 + \frac{1}{n}\ (n \in \mathbb{N})$のように領域の内点$a = 2$へ集積する点列上で一致していれば、$a$の周りのテイラー係数がすべて縛られ、全体が完全に一致してしまう。この「集積点1つから領域全体への拘束」を定式化したものが次の定理である。
 
 <a id="thm-8-1"></a>
 > **定理 8.1（一致の定理と零点の孤立性）**
@@ -435,7 +435,7 @@ $$
 
 一方、<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref--> (1)より$(1, \infty)$上で$\zeta_+(s) = \sum_{n=1}^\infty n^{-s}$が成り立つため、まず半平面$\{\operatorname{Re}(s) > 1\}$上で一致の定理（<!--ref:identity-continuation#thm-8-1|定理 {n}.1-->[定理 8.1](#thm-8-1)<!--/ref-->）を適用すると$\operatorname{Re}(s) > 1$全体でも$\zeta_+(s) = \sum_{n=1}^\infty n^{-s}$と一致する。次に定義域を$\Omega_+ = \Omega \setminus \{1\}$へ広げるが、その際$\Omega_+$が連結開集合（領域）であることが不可欠になる。実際、任意の2点$z_1, z_2 \in \Omega_+$は、線分$[z_1, z_2]$が$1$を通らなければそのまま、通るなら$\varepsilon \in \bigl(0, \min(1, \lvert z_1 - 1\rvert, \lvert z_2 - 1\rvert)\bigr)$をとり$D(1, \varepsilon)$内の部分を半径$\varepsilon$の小半円で迂回する連続曲線で$\Omega_+$内に結べる（弧状連結な開集合が2つの交わらない非空開集合に分割されると、曲線による引き戻しが$[0, 1]$の連結性に反するため、$\Omega_+$は連結である）。そして半直線$(1, \infty)$（あるいは$\{\operatorname{Re}(s) > 1\}$）は$\Omega_+$の内部に集積点を持つため、もう一度<!--ref:identity-continuation#thm-8-1|定理 {n}.1-->[定理 8.1](#thm-8-1)<!--/ref-->を適用すれば、$\Omega_+$上の正則関数として$(1, \infty)$（または$\operatorname{Re}(s) > 1$）上で$\sum_{n=1}^\infty n^{-s}$と一致する延長は$\zeta_+(s)$に限られることが従う。$\blacksquare$
 
-ここで、3つの関数の定義域と性質の違いをはっきり区別しておこう。元のディリクレ級数$\sum_{n=1}^\infty n^{-s}$とオイラー積が意味を持つのは$\operatorname{Re}(s) > 1$に限られ、他方で積分$I(s) = \int_1^\infty \{x\}x^{-s-1}\,dx$自体は$\operatorname{Re}(s) > 0$の全域で正則であるが、$\zeta_+(s) = \frac{s}{s - 1} - sI(s)$の右辺第1項には$s = 1$に単純極が残るため、延長$\zeta_+(s)$が正則である舞台は$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$となる（さらに虚軸や負の実部$\operatorname{Re}(s) \le 0$まで延びた$\mathbb{C} \setminus \{1\}$全域の解析接続は<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分を用いて構成する）。
+ここで、3つの表示・関数の有効範囲と性質の違いをはっきり区別しておこう。本書で元のディリクレ級数$\sum_{n=1}^\infty n^{-s}$とオイラー積の両方について絶対収束による$\zeta(s)$の表示を保証した範囲は$\operatorname{Re}(s) > 1$であり、他方で積分$I(s) = \int_1^\infty \{x\}x^{-s-1}\,dx$自体は$\operatorname{Re}(s) > 0$の全域で正則であるが、$\zeta_+(s) = \frac{s}{s - 1} - sI(s)$の右辺第1項には$s = 1$に単純極が残るため、延長$\zeta_+(s)$が正則である舞台は$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$となる（さらに虚軸や負の実部$\operatorname{Re}(s) \le 0$まで延びた$\mathbb{C} \setminus \{1\}$全域の解析接続は<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分を用いて構成する）。
 
 小数部分$\{x\}$の積分表示と一致の定理により、実軸を分断していた$s = 1$は平面上で回り込んで反対側へ渡れるたった1つの穴となった<!--mn:mn-8-5-->。これにより臨界帯$0 < \operatorname{Re}(s) < 1$も定義域に入り、元の級数$\sum_{n=1}^\infty n^{-s}$が正の項ばかりで$+\infty$へ発散する$s = \frac{1}{2}$でも、一意な延長$\zeta_+(s)$に代入すれば
 $$
@@ -453,7 +453,7 @@ $$
 つまり$\zeta(s)$は$s = 1$の周りで$\frac{1}{s-1} + \gamma_{\mathrm{E}} + O(s-1)$と振る舞います。
 :::
 
-これで$\zeta(s)$は$s = 1$に1位の極を持つ正則関数として$\operatorname{Re}(s) > 0$（$s \ne 1$）へ渡れたが、同時に新しい問いも生まれる——「特異点$s = 1$のように穴が空いた点や、今後出会う$\zeta(s)$の零点の周りを積分路が一周するとき、積分の値はどれだけの量を拾い上げるのか？」。続く<!--ch:residues..infinite-products-->[第9章](./ch09-laurent-series-and-residues.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->では、孤立特異点での跳びを測る**留数定理**、境界一周の積分から内部の零点と極の個数差を数える**偏角原理**、そして零点から関数を組み立てる**無限積**の理論を築き、<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で$\zeta(s)$を$\mathbb{C} \setminus \{1\}$全域の有理型関数へと解き放つ準備を整える。
+これで$\zeta(s)$は$\operatorname{Re}(s) > 0$（$s \ne 1$）上で正則かつ$s = 1$に1位の極を持つ関数として壁を越えたが、同時に新しい問いも生まれる——「極$s = 1$のように穴が空いた点の周りを積分路が一周するとき、積分はどれだけの量を拾い上げるのか。また今後出会う$\zeta(s)$の零点では$\zeta(s)$自身は正則ゆえ、そのまま周回積分しても$0$になって零点の情報は出てこないが、どうすれば積分で零点を捉えられるのか？」。実はそのためにこそ、後で導関数を関数自身で割った**対数微分$\frac{\zeta'(s)}{\zeta(s)}$**をとり、零点を極の留数として浮かび上がらせる発想が鍵になる。続く<!--ch:residues..infinite-products-->[第9章](./ch09-laurent-series-and-residues.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->では、孤立特異点の寄与を測る**留数定理**、対数微分の境界一周積分から内部の零点と極の個数差を数える**偏角原理**、そして零点から関数を組み立てる**無限積**の理論を築き、<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で$\zeta(s)$を$\mathbb{C} \setminus \{1\}$全域の有理型関数へと解き放つ準備を整える。
 
 
 <a id="fig-08-01"></a>
