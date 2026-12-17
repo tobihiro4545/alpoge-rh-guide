@@ -18,7 +18,7 @@
 ### 素数$d \equiv 7 \pmod 8$の虚$2$次体での分解法則 | <!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->
 $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{2, d\}$は$\chi_{-d}(p) = \left(\frac{p}{d}\right)$で定まり、$q_0$の各素因数が$K$で分解すること。
 
-### 周期尺度$J$と原点微分の付値下界 | <!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->・<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->
+### 周期尺度$J$と原点微分の付値下界 | <!--ref:cm-theta-behrend#sec-66-2|第{n}章 §{n}.2-->[第66章 §66.2](./ch66-cm-theta-and-inert-divisibility.md#sec-66-2)<!--/ref-->・<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->
 変数スケーリングの周期尺度$J$と$\lvert J\rvert^2 = 1/\Omega$に使う量$\Omega$（CM周期$\Omega_0$とは別）、および非分解素数でのCMテータ原点微分の付値下界。
 
 ### 円分CM体のレベル構造と繊維 | <!--ref:behrend-iwasawa-tower#def-68-1|第{n}章 定義 {n}.1-->[第68章 定義 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#def-68-1)<!--/ref-->
@@ -53,7 +53,7 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 >    と定める（全$\tau \in \Phi$で$\kappa(\tau) \ge \frac{a}{x_1}$である）。また$\gcd(\nu, q_1) = 1$のとき$-\nu\tau \in \Phi$は法$q_1$の積$-\nu\tau \bmod q_1$を表し、$\gcd(\nu, q_1) > 1$のときの$-\nu$倍の作用は恒等写像（$-\nu\tau := \tau$）と約束する。
 >
 > 2. **ジェット量$s_\infty$・有限素数冪和$s_{\mathrm{fin}}$と主量$h_{\mathrm{main}}$**
->    <!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->の周期尺度$J$に対し$\lvert J\rvert^2 = 1/\Omega$に使う正の実数量$\Omega := \exp\bigl(\gamma_{\mathrm{E}} - \operatorname{Re}\frac{L'(1, \chi_K)}{L(1, \chi_K)}\bigr)\frac{2\pi}{\mathrm{rd}_E} > 0$（CM周期$\Omega_0$とは別）に対して、`New.Data.jetSize`を
+>    <!--ref:cm-theta-behrend#sec-66-2|第{n}章 §{n}.2-->[第66章 §66.2](./ch66-cm-theta-and-inert-divisibility.md#sec-66-2)<!--/ref-->の周期尺度$J$に対し$\lvert J\rvert^2 = 1/\Omega$に使う正の実数量$\Omega := \exp\bigl(\gamma_{\mathrm{E}} - \operatorname{Re}\frac{L'(1, \chi_K)}{L(1, \chi_K)}\bigr)\frac{2\pi}{\mathrm{rd}_E} > 0$（CM周期$\Omega_0$とは別）に対して、`New.Data.jetSize`を
 >
 >    $$
 >    s_\infty(j) := \log(j!) + j\log\!\left(\frac{M}{\Omega}\right) \qquad (j \in \mathbb{N})
@@ -298,7 +298,7 @@ $\operatorname{CovolumeLe}(y, c)$からの共役グラム行列式上界$\lvert\
 ### 出発側整形式と同時整化指数 | <!--ref:covolume-simultaneous-index#def-74-3|第{n}章 §{n}.4 定義 {n}.3-->[第74章 §74.4 定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->
 出発側整形式$S_{\mathbb{Z}}$と全許容捻りに対する$\operatorname{IndexLe}(y, \delta)$の定義。
 
-### 合計残差と正規化因子 | <!--ref:gram-upper-bound#def-75-1|§{n}.1 定義 {n}.1-->[§75.1 定義 75.1](#def-75-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-1|定理 {n}.1-->[定理 75.1](#thm-75-1)<!--/ref-->
+### 合計残差と正規化因子 | <!--ref:gram-upper-bound#def-75-1|§{n}.1 定義 {n}.1-->[§75.1 定義 75.1](#def-75-1)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-1|§{n}.2 定理 {n}.1-->[§75.2 定理 75.1](#thm-75-1)<!--/ref-->
 合計残差$R$と誤差尺度$\mathcal{E}_0, \mathcal{E}$、および$c_{\mathrm{B}}$による利得項の相殺。
 :::
 

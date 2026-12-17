@@ -14,7 +14,7 @@
 ### 円分CM体 $E$・CM型 $\Phi$ と整テータ関数 $\Theta_f$ | <!--ref:cm-theta-behrend#def-66-1|第{n}章 §{n}.1 定義 {n}.1-->[第66章 §66.1 定義 66.1](./ch66-cm-theta-and-inert-divisibility.md#def-66-1)<!--/ref-->
 $q_1$の定義、非分解素数に対する$p \nmid q_1$、および$\Phi$の複素共役対代表。
 
-### 原点微分のスケーリング則と正規化CMテータ級数の整性 | <!--ref:cm-theta-behrend#thm-66-1|第{n}章 §{n}.3 定理 {n}.1-->[第66章 §66.3 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](./ch66-cm-theta-and-inert-divisibility.md#prop-66-2)<!--/ref-->
+### 原点微分のスケーリング則と正規化CMテータ級数の整性 | <!--ref:cm-theta-behrend#thm-66-1|第{n}章 §{n}.3 定理 {n}.1-->[第66章 §66.3 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref-->・<!--ref:cm-theta-behrend#prop-66-2|§{n}.4 命題 {n}.2-->[§66.4 命題 66.2](./ch66-cm-theta-and-inert-divisibility.md#prop-66-2)<!--/ref-->
 $\mathbb{C}_p$上の原点微分公式`(66.1)`とスケーリング則、および`standardData`に対する原点微分の$p$進評価。
 :::
 
@@ -227,7 +227,7 @@ $$
 ### 円分CM体 $E$ と多変数原点微分公式 | <!--ref:cm-theta-behrend#def-66-1|第{n}章 §{n}.1 定義 {n}.1-->[第66章 §66.1 定義 66.1](./ch66-cm-theta-and-inert-divisibility.md#def-66-1)<!--/ref-->・<!--ref:cm-theta-behrend#thm-66-1|§{n}.3 定理 {n}.1-->[§66.3 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref-->
 標準エルミート空間とCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$、および形式べき級数の原点微分公式`(66.1)`。
 
-### CM正規形と非干渉座標集合での付値下界 | <!--ref:inert-prime-divisibility#prop-67-1|§{n}.1 命題 {n}.1-->[§67.1 命題 67.1](#prop-67-1)<!--/ref-->・<!--ref:inert-prime-divisibility#thm-67-1|定理 {n}.1-->[定理 67.1](#thm-67-1)<!--/ref-->
+### CM正規形と非干渉座標集合での付値下界 | <!--ref:inert-prime-divisibility#prop-67-1|§{n}.1 命題 {n}.1-->[§67.1 命題 67.1](#prop-67-1)<!--/ref-->・<!--ref:inert-prime-divisibility#thm-67-1|§{n}.2 定理 {n}.1-->[§67.2 定理 67.1](#thm-67-1)<!--/ref-->
 非分解素数における正規形$W\exp(\cdots)$と、ルジャンドル公式から導かれる非干渉集合上の付値下界。
 :::
 

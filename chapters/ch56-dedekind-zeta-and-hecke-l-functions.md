@@ -184,7 +184,7 @@ $\zeta(s)$の$\mathbb{C} \setminus \{1\}$への接続（$s = 1$の留数$1$）�
 ### $2$次体の基本判別式$\Delta$と素数分解法則 | <!--ref:prime-splitting-quadratic#def-54-2|第{n}章 §{n}.3 定義 {n}.2-->[第54章 §54.3 定義 54.2](./ch54-prime-splitting-and-quadratic-laws.md#def-54-2)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-2|定理 {n}.2-->[定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref-->
 $\chi_\Delta(p)$（$\mathbb{N}$への完全乗法的拡張）と$\mathbb{Q}(\sqrt{D})$の素数分解法則。
 
-### ガウス整数環の計数とデデキントゼータ | <!--ref:dedekind-hecke#lem-56-1|§{n}.1 補題 {n}.1-->[§56.1 補題 56.1](#lem-56-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-56-1|定理 {n}.1-->[定理 56.1](#thm-56-1)<!--/ref-->
+### ガウス整数環の計数とデデキントゼータ | <!--ref:dedekind-hecke#lem-56-1|§{n}.1 補題 {n}.1-->[§56.1 補題 56.1](#lem-56-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-56-1|§{n}.2 定理 {n}.1-->[§56.2 定理 56.1](#thm-56-1)<!--/ref-->
 $a_{\mathbb{Q}(i)}(n) = r_2(n)/4$、および$\zeta_K(s)$のオイラー積。
 :::
 

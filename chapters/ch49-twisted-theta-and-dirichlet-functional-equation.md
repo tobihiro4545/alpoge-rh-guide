@@ -6,7 +6,7 @@
 
 第$2$は**$q = 1$と$q > 1$における原点項と極の有無の違い**である。$q = 1$の自明指標$\chi_{0, 1} \equiv 1$（すなわち$\zeta(s)$）では$n = 0$の項が$1$として残るため$\theta(t) - 1$をとる必要があり、そこから$s = 0, 1$の単純極$\frac{1}{s(s - 1)}$が生じた。これに対し$q > 1$の原始指標では$\chi(0) = 0$によって$n = 0$の項が最初から消えており、$\theta(t, \chi)$が$t \to \infty$と$t \to 0+$の両端で指数減衰するため、完備化$L$関数$\xi(s, \chi)$は極を持たない**整関数**になる。
 
-本章では<!--ref:twisted-theta-functional-eq#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->〜<!--ref:twisted-theta-functional-eq#sec-49-2|§{n}.2-->[§49.2](#sec-49-2)<!--/ref-->でパリティ$\mathfrak{a}$と根数$\varepsilon(\chi)$を導入して原始指標のテータ反転公式を証明し、<!--ref:twisted-theta-functional-eq#sec-49-3|§{n}.3-->[§49.3](#sec-49-3)<!--/ref-->で完備化関数等式$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$と非原始指標・零点配置への帰結を閉じる。
+本章では<!--ref:twisted-theta-functional-eq#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->〜<!--ref:twisted-theta-functional-eq#sec-49-2|§{n}.2-->[§49.2](#sec-49-2)<!--/ref-->でパリティ$\mathfrak{a}$と根数$\varepsilon(\chi)$を導入して原始指標のテータ反転公式を証明し、<!--ref:twisted-theta-functional-eq#sec-49-3|§{n}.3-->[§49.3](#sec-49-3)<!--/ref-->で原始指標の完備化と関数等式$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$までを確立する。その結果を使い、非原始指標も含めた零点配置は次章<!--ref:dirichlet-grh#sec-50-1|§{n}.1-->[§50.1](./ch50-gauss-sums-and-dirichlet-grh.md#sec-50-1)<!--/ref-->（<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->）で調べる。
 
 ---
 
@@ -265,7 +265,7 @@ $\theta(t) - 1$のメリン変換による$q = 1$の極分離と対称表示。
 ### 閉半平面$\operatorname{Re}(s) \ge 1$における非主指標$L(s, \chi)$の無零点性 | <!--ref:l1-nonvanishing#thm-46-2|第{n}章 §{n}.4 定理 {n}.2-->[第46章 §46.4 定理 46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#thm-46-2)<!--/ref-->
 非主指標に対する$\operatorname{Re}(s) \ge 1$での$L(s, \chi) \ne 0$。
 
-### 指標付きテータ反転公式と端の指数減衰 | <!--ref:twisted-theta-functional-eq#def-49-1|§{n}.1 定義 {n}.1-->[§49.1 定義 49.1](#def-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#prop-49-1|命題 {n}.1-->[命題 49.1](#prop-49-1)<!--/ref-->
+### 指標付きテータ反転公式と端の指数減衰 | <!--ref:twisted-theta-functional-eq#def-49-1|§{n}.1 定義 {n}.1-->[§49.1 定義 49.1](#def-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#prop-49-1|§{n}.2 命題 {n}.1-->[§49.2 命題 49.1](#prop-49-1)<!--/ref-->
 $\mathfrak{a}$・$\varepsilon(\chi)$・$\theta(t, \chi)$の反転公式と指数減衰評価。
 :::
 
@@ -422,7 +422,7 @@ $$
 - **次章（<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）と<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の役割**
   次章（<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）で誘導指標を含む零点配置と非実指標の鏡像対称性を整理してディリクレ$L$関数の**一般化リーマン予想（GRH）**と右半平面無零点条件の同値性を定式化し、続く<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->の$(1 - \chi_{-d}(n))$と$n \equiv 1 \pmod q$による実重み残差の片側上界へ帰着させます。
 - **第XI部および第XIV〜XV部への接続**
-  <!--ref:twisted-theta-functional-eq#sec-49-1|§{n}.1-->[§49.1](#sec-49-1)<!--/ref-->の指標付きテータ反転を導いたポアソン和公式は、第XI部（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）で多変数へ拡張され、格子テータ級数の反転を導きます。この反転が第XIV〜XV部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）の連鎖テータリフトを支えます。
+  <!--ref:twisted-theta-functional-eq#sec-49-2|§{n}.2-->[§49.2](#sec-49-2)<!--/ref-->（<!--ref:twisted-theta-functional-eq#prop-49-1|命題 {n}.1-->[命題 49.1](#prop-49-1)<!--/ref-->）の指標付きテータ反転を導いたポアソン和公式は、第XI部（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）で多変数へ拡張され、格子テータ級数の反転を導きます。この反転が第XIV〜XV部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）の連鎖テータリフトを支えます。
 :::
 
 ---
