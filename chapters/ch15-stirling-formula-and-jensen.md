@@ -348,7 +348,7 @@ $f$を原点を含む大きい円板上で正則とし、$f(0) \ne 0$とする�
 $$
 \log|f(0)| = \frac{1}{2\pi}\int_0^{2\pi} \log|f(R e^{i\theta})|\,d\theta
 $$
-が成り立つ。では、円板$D(0, R)$の中に零点$a$（$0 < |a| < R$）が入っていたらどうなるか。たとえば$f(z) = z - 1$を$R = 2$で調べると、$|f(0)| = 1$ゆえ$\log|f(0)| = 0$であるのに対し円周$|z| = 2$上では$|2e^{i\theta} - 1|$は$1$から$3$まで動くため、対数平均は$\log 2 > 0$となる。一方、同じ関数$f(z) = z - 1$を$R = 1$で調べると零点$b = 1$がちょうど境界$|z| = 1$上に乗り、$\theta = 0$で$\log|e^{i\theta} - 1| \to -\infty$となるにもかかわらず、対数平均は$0 = \log|f(0)| + \log(1/1)$に一致する。
+が成り立つ。では、円板$D(0, R)$の中に零点$a$（$0 < |a| < R$）が入っていたらどうなるか。たとえば$f(z) = z - 1$を$R = 2$で調べると、$|f(0)| = 1$ゆえ$\log|f(0)| = 0$であるのに対し、円周$|z| = 2$上では$|2e^{i\theta} - 1| = 2|1 - e^{-i\theta}/2|$（$1$から$3$まで動く）より$\log|2e^{i\theta} - 1| = \log 2 + \operatorname{Re}\operatorname{Log}(1 - e^{-i\theta}/2)$となり、第$2$項は$\theta \mapsto 2\pi - \theta$によって$D(0, 2)$上正則な$\operatorname{Log}(1 - z/2)$の単位円周平均$\operatorname{Re}\operatorname{Log} 1 = 0$に帰着して消えるため、対数平均は$\log 2 > 0$となる。一方、同じ関数$f(z) = z - 1$を$R = 1$で調べると零点$b = 1$がちょうど境界$|z| = 1$上に乗り、$\theta = 0$で$\log|e^{i\theta} - 1| \to -\infty$となるにもかかわらず、対数平均は$0 = \log|f(0)| + \log(1/1)$に一致する。
 
 <!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（<!--ref:argument-products#thm-10-1|定理 {n}.1-->[定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->）では$f'/f$を積分するため境界上の零点が$1/(z - b)$の極を作って積分を阻み、内部の零点個数を測るにも境界の位相回転を精密に追う必要があった。これに対し、対数絶対値$\log|f|$を用いるイェンセンの公式では境界零点が弱い対数特異性にとどまり、しかも位相を追わずに増大度の上界だけから零点個数を上から抑えられる。
 
@@ -500,7 +500,7 @@ $$
 $$
 n_f(r) \le \frac{1}{\log 2}\log\frac{M_f(2r)}{|f(0)|}
 $$
-は驚くほど強力である。$f(0) \ne 0$かつ$\alpha > 0$のとき、半径$2r$の円周上の最大値について$M_f(2r) \le C\exp(A r^\alpha)$（$r \ge 1$）が成り立つならば、半径$r$内の零点個数は$n_f(r) = O_{f, C, A}(r^\alpha)$に抑えられることが即座に従うからである（<!--ex:stirling-jensen#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex--> (1)）。たとえば次章では、位数$1$以下の整関数に対するこの上界が零点逆数和の収束$\sum |a_k|^{-2} < \infty$と$1$次標準積$P(z)$の絶対収束を保証し、さらに<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では垂直線$2 + iT$付近の円板へイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点回数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
+は驚くほど強力である。$f(0) \ne 0$かつ$\alpha > 0$のとき、半径$2r$の円周上の最大値について$M_f(2r) \le C\exp(A r^\alpha)$（$r \ge 1$）が成り立つならば、半径$r$内の零点個数は$n_f(r) = O_{f, C, A}(r^\alpha)$に抑えられることが即座に従うからである（<!--ex:stirling-jensen#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex--> (1)）。たとえば次章では、位数$1$以下の整関数に対するこの上界が零点逆数和の収束$\sum |a_k|^{-2} < \infty$と$1$次標準積$P(z)$の絶対収束を保証し、さらに<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では実軸上で$\operatorname{Re}\zeta(\sigma + iT)$と一致する正則関数$g_T(z) = \frac{1}{2}\bigl(\zeta(z + iT) + \zeta(z - iT)\bigr)$に中心$2$の円板上でイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点個数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
 
 ただし、ここで$1$つの問題がまだ残っている。イェンセンの公式で零点の個数$n_f(r)$を抑えて標準積$P(z)$を組めても、$f(z) = e^{g(z)}z^m P(z)$の前面に付く**零点を持たない因子$e^{g(z)}$**の正体はまだ決まらない。たとえば<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で見た通り$e^{z^2}$のような余計な因子を掛けても零点の位置は変わらないからである。増大度の上界だけから$g(z)$を高々$1$次の多項式$A + Bz$へ閉じ込めるにはどうすればよいか――それが次章の課題である。
 
