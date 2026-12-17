@@ -1,4 +1,4 @@
-# 第<!--chnum:riemann-prime-formula-->29<!--/chnum-->章 リーマンの素数計数公式と$R(x)$——8ページの設計図と167年の課題
+# 第<!--chnum:riemann-prime-formula-->29<!--/chnum-->章 リーマンの素数計数公式と$R(x)$——原論文の設計図と167年の課題
 
 前章<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->では、リーマンの1859年原論文の記号対照表（<!--ref:riemann-1859#table-28-1|第{n}章 §{n}.1 の記号対照表-->[第28章 §28.1 の記号対照表](./ch28-reading-riemann-1859.md#table-28-1)<!--/ref-->）とテータ変換による関数等式の第2証明に続き、<!--ref:riemann-1859#lem-28-1|補題 {n}.1-->[補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref-->で素数冪計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$と$\pi_0(x)$・$\psi_0(x)$の翻訳関係を確かめ、$x = 8$の具体計算まで見届けた。しかし同時に、<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の$\psi_0(t)$の明示公式をそのまま補題の積分$\int_2^x \frac{\psi_0(t)}{t(\log t)^2}\,dt$へ差し込むと、素数冪の跳び点を含む区間での非一様収束と下端$t = 2$の境界定数という壁に突き当たることも分かった。
 

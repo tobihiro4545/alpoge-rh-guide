@@ -1,4 +1,4 @@
-# <!--chtext:epilogue-->終章<!--/chtext--> リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内
+# <!--chtext:epilogue-->終章<!--/chtext--> リーマン予想の先に残る問い——双子素数と読書案内
 
 奇素数を小さい順に並べると、$3, 5, 7, 11, 13, 17, 19$と続く。$20$以下の素数は$2$を含めてちょうど$\pi(20) = 8$個あり、その中に$(3, 5)$、$(5, 7)$、$(11, 13)$、$(17, 19)$のように差がちょうど$2$で隣り合う**双子素数**（twin primes）の始点$n$が$4$個（$n = 3, 5, 11, 17$）も顔を出す。
 
@@ -300,7 +300,7 @@ $$
 ここで用語の落とし穴に注意しよう。偶奇障壁でいう「偶奇」とは、重複度を込めた**素因数の個数**$\Omega(n) := \sum_{p \in \mathcal{P}} \nu_p(n)$（<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->の$p$進指数$\nu_p(n)$の総和、$\Omega(1) := 0$）の偶奇を指し、**リウヴィル関数**（Liouville function）$\lambda(n) := (-1)^{\Omega(n)}$の符号が核心になる。この意味での偶奇は二で割った余りとは異なる<!--mn:mn-90-4-->。
 
 ::: margin mn-90-4 | 偶奇障壁における偶奇の意味 | この意味での偶奇は二で割った余りとは異なる
-篩法で区別しにくい「偶奇」とは、整数$n$自身が偶数か奇数か（$n \bmod 2$）ではなく、素因数の個数$\Omega(n)$の偶奇です。素数は$\Omega(p) = 1$で奇、$2$素数の積は$\Omega(p_1 p_2) = 2$で偶となるため、素因数の個数の偶奇に反応しない量を見分ける難しさがここにあります。
+篩法で区別しにくい「偶奇」とは、整数$n$自身が偶数か奇数か（$n \bmod 2$）ではなく、素因数の個数$\Omega(n)$の偶奇です。素数は$\Omega(p) = 1$で奇、$2$素数の積は$\Omega(p_1 p_2) = 2$で偶となるため、素因数の個数の偶奇を検出できない情報だけで両者を見分ける難しさがここにあります。
 :::
 
 定理を証明する前に、$x = 20$までを手で並べて様子を確かめよう。$1 \le n \le 20$の各整数について$\Omega(n)$と$\lambda(n) = (-1)^{\Omega(n)}$、および二つの非負重み$w_+(n) := 1 + \lambda(n),\ w_-(n) := 1 - \lambda(n)$を計算すると次の表になる。
@@ -544,11 +544,11 @@ RHと平方根誤差の同値性、補助法$q_0 = 18480 q'$と非負重みか�
 
 <!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->でも、$s = 1$の値を問わず開臨界帯$0 < \operatorname{Re}(s) < 1$の零点だけを扱う`IsDedekindZeta`の命題と、極を除いた整関数$(s - 1)\zeta_F(s)$の$\operatorname{Re}(s) > 0$全域（$s = 1$の非零性や$\operatorname{Re}(s) \ge 1$の無零点性を含む）を扱う命題とでは範囲が異なっていた。こうした定義と計算の確かめ方を先の専門書・原典へつなぐため、分野ごとの読書案内を記しておこう（書誌リンクは[参考文献一覧](../references/bibliography.md)に直結している）。
 
-まず、<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->や<!--ch:explicit-formula..zero-free-classical-wall-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で扱った零点の位置と素数・算術級数の誤差を深めるには、**ハロルド・エドワーズ**（Harold M. Edwards）[`[Edw74]`](../references/bibliography.md#bib-edw74)で1859年論文の数値計算とリーマン＝ジーゲル公式を追い、**エドワード・ティッチマーシュ**（E. C. Titchmarsh）[`[Tit86]`](../references/bibliography.md#bib-tit86)へ進むのがよい。
+まず、<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->や<!--ch:explicit-formula..zero-free-classical-wall-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で扱った零点の位置と素数計数の誤差を深めるには、**ハロルド・エドワーズ**（Harold M. Edwards）[`[Edw74]`](../references/bibliography.md#bib-edw74)で1859年論文の数値計算とリーマン＝ジーゲル公式を追い、**エドワード・ティッチマーシュ**（E. C. Titchmarsh）[`[Tit86]`](../references/bibliography.md#bib-tit86)へ進むのがよい。
 
 [`[Tit86]`](../references/bibliography.md#bib-tit86)では、臨界線上の$\zeta(s)$自体の増大度を測る**リンデレーフ予想**（Lindelöf hypothesis：すべての$\varepsilon > 0$に対し$\zeta\bigl(\frac{1}{2} + it\bigr) = O_\varepsilon\bigl((\lvert t\rvert + 2)^\varepsilon\bigr)$、[`[Tit86]`](../references/bibliography.md#bib-tit86) §13.2）と、逆数$1/\zeta(s)$の係数和であるメビウス和評価「すべての$\varepsilon > 0$に対し$M(x) = O_\varepsilon(x^{1/2+\varepsilon})$」がRHと同値になる**リトルウッド**（J. E. Littlewood）の同値定理（[`[Tit86]`](../references/bibliography.md#bib-tit86) §14.25）を区別して読もう。後者で$M(x) = O_\varepsilon(x^{1/2+\varepsilon})$からRHを出す逆向きは部分和分だけで$1/\zeta(s)$の正則性が従う一方、RHから$M(x)$の評価を導く順向きは<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の積分路移動だけでは済まず、$\delta > 0$を固定してRHから$\sigma \ge \frac{1}{2} + \delta$における縦線評価$1/\zeta(\sigma + it) \ll_{\delta, \varepsilon} (\lvert t\rvert + 2)^\varepsilon$を引き出したうえでペロン積分を$\operatorname{Re}(s) = \frac{1}{2} + \delta$へ移す手順を確かめよう。
 
-また<!--ref:epilogue#sec-90-4|§{n}.4-->[§90.4](#sec-90-4)<!--/ref-->で見た篩の偶奇障壁が実際の篩法でどう現れるかは、**ハロルド・ダヴェンポート**（Harold Davenport）[`[Dav00]`](../references/bibliography.md#bib-dav00)および**ヘンリク・イワニエツ＝エマニュエル・コワルスキー**（Henryk Iwaniec and Emmanuel Kowalski）[`[IK04]`](../references/bibliography.md#bib-ik04)の篩法の章を開き、セルバーグの上界篩で双子素数の上界$O\bigl(x/(\log x)^2\bigr)$を導く計算を追うと、なぜ同じ枠組みから下界が出ないのかが式で見えてくる。
+ディリクレ指標や算術級数の素数を深めるには、**ハロルド・ダヴェンポート**（Harold Davenport）[`[Dav00]`](../references/bibliography.md#bib-dav00)が標準的な一冊となる。また<!--ref:epilogue#sec-90-4|§{n}.4-->[§90.4](#sec-90-4)<!--/ref-->で見た篩の偶奇障壁が実際の篩法でどう現れるかは、**ヘンリク・イワニエツ＝エマニュエル・コワルスキー**（Henryk Iwaniec and Emmanuel Kowalski）[`[IK04]`](../references/bibliography.md#bib-ik04) Ch. 6を開き、セルバーグの上界篩で双子素数の上界$O\bigl(x/(\log x)^2\bigr)$を導く計算を追うと、なぜ同じ枠組みから下界が出ないのかが式で見えてくる。
 
 次に、<!--ch:frobenius-function-field..stepanov-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で曲線の点数を数えた経験を高次元多様体のヴェイユ予想へ広げるなら、**ペーター・ロケット**（Peter Roquette）[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1でアルティンが1921年の学位論文で行った$2$次関数体ゼータ零点の検算例を追い、**ビョルン・プーネン**（Bjorn Poonen）[`[Poo17]`](../references/bibliography.md#bib-poo17) §§7.4–7.5およびドリーニュ[`[Del74]`](../references/bibliography.md#bib-del74) 定理 (1.6)に進んでみよう。$\mathbb{F}_p$上の$2$次曲面（たとえば$\mathbb{P}^3$内の$x_0 x_3 - x_1 x_2 = 0$）の$\mathbb{F}_{p^n}$-有理点個数を$(p^n + 1)^2$と数えて母関数$Z(X, u)$が有理式にまとまる様子を手計算すると、曲線から高次元への見通しが掴みやすい。
 

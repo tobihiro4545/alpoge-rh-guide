@@ -89,7 +89,7 @@
 | 第V部 | 第26章 | 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価 | `chapters/ch26-perron-formula-and-horizontal-contours.md` |
 | 第V部 | 第27章 | 素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ | `chapters/ch27-explicit-formula-and-spectrum.md` |
 | 第V部 | 第28章 | 1859年リーマン原論文を読む——テータ変換による関数等式と$\Pi_0(x)$の積分表示 | `chapters/ch28-reading-riemann-1859.md` |
-| 第V部 | 第29章 | リーマンの素数計数公式と$R(x)$——8ページの設計図と167年の課題 | `chapters/ch29-riemann-explicit-formula-and-gram-series.md` |
+| 第V部 | 第29章 | リーマンの素数計数公式と$R(x)$——原論文の設計図と167年の課題 | `chapters/ch29-riemann-explicit-formula-and-gram-series.md` |
 | 第V部 | 第30章 | 直線$\operatorname{Re}(s)=1$の無零点領域と誤差項付き素数定理の証明 | `chapters/ch30-pnt-and-classical-wall.md` |
 | 第V部 | 第31章 | 無零点半平面と素数誤差の同値性——フォン・コッホの定理と「古典的手法の壁」 | `chapters/ch31-zero-free-equivalence-and-classical-wall.md` |
 | 第VI部 | 第32章 | 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ | `chapters/ch32-ideals-and-polynomial-rings.md` |
@@ -150,7 +150,7 @@
 | 第XVII部 | 第87章 | 算術級数の素数分布と平方根誤差——局所零点評価からペロン積分・直交分解へ | `chapters/ch87-consequences-for-primes.md` |
 | 第XVII部 | 第88章 | 有限アーベル拡大のデデキントゼータと短区間の素数——ルジャンドル予想の壁 | `chapters/ch88-abelian-fields-and-short-interval-primes.md` |
 | 第XVII部 | 第89章 | 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人 | `chapters/ch89-conductor-uniformity-and-primality-witnesses.md` |
-| 第XVII部 | 終章 | リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内 | `chapters/ch90-beyond-riemann-hypothesis.md` |
+| 第XVII部 | 終章 | リーマン予想の先に残る問い——双子素数と読書案内 | `chapters/ch90-beyond-riemann-hypothesis.md` |
 | 補遺 | 巻末補遺 | 初等的定義から専門書の標準的定義への架け橋 | `chapters/appendix.md` |
 
 ### 4.2 論理依存グラフ（DAG）
@@ -845,7 +845,7 @@ flowchart TD
   - **§28.4 演習問題（全2問）**＋**章末余白コラム（`col-28-01`）**：自己双対点$x = 1$での微分――テータ反転から電卓なしで出る級数恒等式。
 
 <a id="ch-riemann-prime-formula"></a>
-#### 第29章 リーマンの素数計数公式と$R(x)$——8ページの設計図と167年の課題
+#### 第29章 リーマンの素数計数公式と$R(x)$——原論文の設計図と167年の課題
 - **ファイル**: `chapters/ch29-riemann-explicit-formula-and-gram-series.md` / `exercises/ex29.md`
 - **動機**: 前章の積分表示へ$\psi_0(t)$の明示公式を直接入れる際に生じる非一様収束と下端定数の障害を回避するため、ラプラス積分$\frac{1}{\log n}=\int_0^\infty n^{-v}\,dv$と第26〜27章のペロン公式・対称極限を用いて重み付き階段和$A_v(x)$から$\Pi_0(x)$のリーマン明示公式を全$x>1$で厳密に証明する。さらに有限和のメビウス反転近似とは区別して**グラム級数$R(x)$**の収束と滑らかさを確立し、原論文の総括と167年越しのミッシングリンクを整理したうえで、$\operatorname{Re}(\rho)=1$上の零点を排除して素数定理を無条件で証明する次章へ進む。
 - **節構成**:
@@ -1527,7 +1527,7 @@ flowchart TD
   - **§89.6 演習問題（全4問）**＋**章末余白コラム（`col-89-01`）**：小さな証人と素数判定の三つの道——ミラー、ラビン、AKS法（アンケニー1952年、ミラー1976年、ラビン1980年、AKS法2002年公表・2004年刊行・2019年訂正の位置づけ）。
 
 <a id="ch-epilogue"></a>
-#### 終章 リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内
+#### 終章 リーマン予想の先に残る問い——双子素数と読書案内
 - **ファイル**: `chapters/ch90-beyond-riemann-hypothesis.md` / `exercises/ex90.md`
 - **動機（段階4-総括）**: 序章・第1章で掲げた素数の問いへ立ち返り、第81・87〜89章の到達点（固定法算術級数・有限アーベル拡大・全奇素数の$n_p\le C_2(\log p)^2$・全奇合成数の$\ell\le C_3(\log n)^2$）から、なお未解決としてそびえる数学の山脈を厳密に仕分ける。ディリクレGRHの射程がわずか$3$次の実$3$次体$\mathbb{Q}(\sqrt[3]{2})$の非可換障壁で止まることを初等証明し、2026年12月公表の後続ERH形式記録を比較検証したうえで、原始根・単純零点・GUE・BSD予想、ルジャンドルの対数隙間と双子素数・ゴールドバッハを阻む篩の偶奇障壁を証明付きで切り分け、全17部の旅を未来の読書案内へつなぐ。
 - **節構成**:

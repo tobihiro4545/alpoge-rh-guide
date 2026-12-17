@@ -206,7 +206,7 @@ $$
 によって**正則超関数**（regular distribution）$T_f \in \mathcal{D}'(\mathbb{R})$が定まる。ここで$L^2$内積と異なり$f$に複素共役を掛けないのは、写像$f \mapsto T_f$を$\mathbb{C}$-線形に保ち、かつ超関数微分$\langle T_f', \varphi\rangle := -\langle T_f, \varphi'\rangle$を部分積分の形のまま扱うためである<!--mn:mn-A-2-->。
 
 ::: margin mn-A-2 | 双線形と半双線形の規約 | を部分積分の形のまま扱うためである
-半双線形ペアリング（片方に複素共役を入れる規約）を採る流儀も可能ですが、その場合はスカラー倍や微分の随伴公式に共役が入ります。本書の<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->および標準的な超関数論ではペアリング$\langle T, \varphi\rangle$を純粋に複素双線形にとります。
+半双線形ペアリング（片方に複素共役を入れる規約）を採る流儀も可能ですが、その場合は一方の変数のスカラー倍に複素共役が現れます。本書の<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->および標準的な超関数論ではペアリング$\langle T, \varphi\rangle$を純粋に複素双線形にとります。
 :::
 
 同じ超関数を定める局所可積分関数がa.e.の意味でただ一つに決まることを示すため、前節の軟化子とルベーグ微分定理を組み合わせて次の基本定理を証明しよう。
@@ -384,7 +384,7 @@ $d \ge 4$の曲線$y^2 = f(x)$では、$Y^2 Z^{d-2} = Z^d f(X/Z)$による平面
 
 <!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->のハッセ微分についても、曲線への移行に伴う注意をここで明確にしておこう。<!--ref:hasse-derivatives#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->では$1$変数関数体$K(X)$（$K = \overline{\mathbb{F}}_q$）における点$a \in K$の局所環$\mathcal{O}_a$を扱い、極大イデアル$\mathfrak{m}_a = (X - a)\mathcal{O}_a$が単一の生成元$X - a$で生成されるため、$X - a$に関するハッセ微分$D^{(k)}R(a) = 0$（$0 \le k < M$）がそのまま$\operatorname{ord}_a(R) \ge M$（すなわち$R \in \mathfrak{m}_a^M$）と同値になった。
 
-では係数体を$K = \overline{\mathbb{F}}_q$へ拡大したアフィン座標環$R_{0, K} := K[x, y]/(y^2 - f(x))$をとり、曲線$C_K\colon y^2 = f(x)$の幾何学的な点$P = (a, b) \in C_K(K)$の局所環$\mathcal{O}_{C_K, P} := (R_{0, K})_{\mathfrak{m}_P}$（極大イデアル$\mathfrak{m}_{P, 0} := (x - a, y - b)R_{0, K}$に属さない、すなわち点$P$で消えない元$s \notin \mathfrak{m}_{P, 0}$を分母とする分数$r/s$の環；$\mathcal{O}_{C_K, P}$の極大イデアルを$\mathfrak{m}_P := (x - a, y - b)\mathcal{O}_{C_K, P}$と書く）ではどうなるだろうか。$b \ne 0$の非分岐点では$y + b \notin \mathfrak{m}_{P, 0}$ゆえ$y + b \in \mathcal{O}_{C_K, P}^\times$であり、関係式$y^2 - b^2 = f(x) - f(a)$から$y - b = \frac{f(x) - f(a)}{y + b} \in (x - a)\mathcal{O}_{C_K, P}$となるため、$\mathfrak{m}_P = (x - a)\mathcal{O}_{C_K, P}$と生成され、$x - a$がそのまま局所座標（**一様化元**）になる（<!--ref:stepanov#thm-41-1|第{n}章 定理 {n}.1-->[第41章 定理 41.1](./ch41-stepanov-method-proof.md#thm-41-1)<!--/ref-->が$f(x_0) \ne 0$の点に限定して$x$のハッセ微分を適用したのはこのためである）。
+では係数体を$K = \overline{\mathbb{F}}_q$へ拡大したアフィン座標環$R_{0, K} := K[x, y]/(y^2 - f(x))$をとり、曲線$C_K\colon y^2 = f(x)$の幾何学的な点$P = (a, b) \in C_K(K)$の局所環$\mathcal{O}_{C_K, P} := (R_{0, K})_{\mathfrak{m}_{P, 0}}$（極大イデアル$\mathfrak{m}_{P, 0} := (x - a, y - b)R_{0, K}$に属さない、すなわち点$P$で消えない元$s \notin \mathfrak{m}_{P, 0}$を分母とする分数$r/s$の環；$\mathcal{O}_{C_K, P}$の極大イデアルを$\mathfrak{m}_P := (x - a, y - b)\mathcal{O}_{C_K, P}$と書く）ではどうなるだろうか。$b \ne 0$の非分岐点では$y + b \notin \mathfrak{m}_{P, 0}$ゆえ$y + b \in \mathcal{O}_{C_K, P}^\times$であり、関係式$y^2 - b^2 = f(x) - f(a)$から$y - b = \frac{f(x) - f(a)}{y + b} \in (x - a)\mathcal{O}_{C_K, P}$となるため、$\mathfrak{m}_P = (x - a)\mathcal{O}_{C_K, P}$と生成され、$x - a$がそのまま局所座標（**一様化元**）になる（<!--ref:stepanov#thm-41-1|第{n}章 定理 {n}.1-->[第41章 定理 41.1](./ch41-stepanov-method-proof.md#thm-41-1)<!--/ref-->が$f(x_0) \ne 0$の点に限定して$x$のハッセ微分を適用したのはこのためである）。
 
 これに対し**分岐点**$b = 0$（$f(a) = 0$）では、$f$の無平方性から$f(x) = (x - a)u(x)$（$u(a) = f'(a) \ne 0$、よって$u(x) \in \mathcal{O}_{C_K, P}^\times$）と書けるため、$x - a = u(x)^{-1}y^2 \in (y)\mathcal{O}_{C_K, P}$が成り立つ。したがってまず$\varpi_P := y$が極大イデアル$\mathfrak{m}_P = (x - a, y)\mathcal{O}_{C_K, P} = (y)\mathcal{O}_{C_K, P}$の生成元（一様化元）になり、そのことから
 

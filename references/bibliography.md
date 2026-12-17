@@ -352,7 +352,7 @@
 3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: [`nasqret/riemann-rev`](https://github.com/nasqret/riemann-rev)（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
 4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
-   - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
+   - Claude との協力により元の巨大証明を整理・圧縮したバージョン（空白・コメントを除いた数で readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
    - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
    - 重みと余り項の定義: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L43-L66
    - 二次ひねりの同時非消滅: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L800
@@ -398,7 +398,7 @@
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
    - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査に先立つ公式案内の3条件（§4(a)–(c)）として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。さらに授賞基準 §4(d) では、これら事前の3点とは別に、公式問題文の問いに満足に答えていると CMI が判断することも求めている。
-4. <a id="bib-suterh26"></a>**`[SutERH26]`** **Andrew Sutherland (MIT)**, [The extended Riemann hypothesis](https://math.mit.edu/~drew/erh/index.html), 2026年12月12日.
+4. <a id="bib-suterh26"></a>**`[SutERH26]`** **Andrew Sutherland (MIT)**, [The extended Riemann hypothesis](https://math.mit.edu/~drew/erh/index.html), 2026年12月12日公開、12月14日01:05 UTC更新.
    - `openai/math` family 384（`[OAI26]`）の5命題に対する検査記録を読める（11月の原版検査ログ`[Sut26]`とは別の資料であり、別の検証として [OpenAI ERH Lean Check](https://mrubinst.github.io/openai-erh-lean-check/) も併記する）。
 5. <a id="bib-sutzeros26"></a>**`[SutZeros26]`** **Andrew Sutherland (MIT)**, [project-zeros](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html), 2026年12月13日.
    - Alpöge・匿名共同研究者・Claudeによる4命題の検査記録を読める（11月の原版`[Alp26]`や`[OAI26]`とは別の資料群で、[一覧](https://math.mit.edu/~drew/alpoge-anon-claude/)および[デデキントゼータ](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ExtendedRiemannHypothesis.lean)・[アルティンの正則性](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ArtinHolomorphy.lean)の定式化を確認できる）。

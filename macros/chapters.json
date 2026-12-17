@@ -28,7 +28,7 @@
   { "id": "perron-distributions", "kind": "chapter", "stem": "perron-formula-and-horizontal-contours", "status": "ai-reviewed", "title": "鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価" },
   { "id": "explicit-formula", "kind": "chapter", "stem": "explicit-formula-and-spectrum", "status": "ai-reviewed", "title": "素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ" },
   { "id": "riemann-1859", "kind": "chapter", "stem": "reading-riemann-1859", "status": "ai-reviewed", "title": "1859年リーマン原論文を読む——テータ変換による関数等式と$\\Pi_0(x)$の積分表示" },
-  { "id": "riemann-prime-formula", "kind": "chapter", "stem": "riemann-explicit-formula-and-gram-series", "status": "ai-reviewed", "title": "リーマンの素数計数公式と$R(x)$——8ページの設計図と167年の課題" },
+  { "id": "riemann-prime-formula", "kind": "chapter", "stem": "riemann-explicit-formula-and-gram-series", "status": "ai-reviewed", "title": "リーマンの素数計数公式と$R(x)$——原論文の設計図と167年の課題" },
   { "id": "pnt", "kind": "chapter", "stem": "pnt-and-classical-wall", "status": "ai-reviewed", "title": "直線$\\operatorname{Re}(s)=1$の無零点領域と誤差項付き素数定理の証明" },
   { "id": "zero-free-classical-wall", "kind": "chapter", "stem": "zero-free-equivalence-and-classical-wall", "status": "ai-reviewed", "title": "無零点半平面と素数誤差の同値性——フォン・コッホの定理と「古典的手法の壁」" },
   { "id": "polynomial-rings", "kind": "chapter", "stem": "ideals-and-polynomial-rings", "status": "ai-reviewed", "title": "環・イデアルと多項式環の一意分解——素体$\\mathbb{F}_p$から$4$元体$\\mathbb{F}_4$へ" },
@@ -89,6 +89,6 @@
   { "id": "unconditional-consequences", "kind": "chapter", "stem": "consequences-for-primes", "status": "writing", "title": "算術級数の素数分布と平方根誤差——局所零点評価からペロン積分・直交分解へ" },
   { "id": "abelian-dedekind-short-intervals", "kind": "chapter", "stem": "abelian-fields-and-short-interval-primes", "status": "writing", "title": "有限アーベル拡大のデデキントゼータと短区間の素数——ルジャンドル予想の壁" },
   { "id": "least-nonresidue-primality", "kind": "chapter", "stem": "conductor-uniformity-and-primality-witnesses", "status": "writing", "title": "導手に一様な指標和——最小平方非剰余と素数判定の小さな証人" },
-  { "id": "epilogue", "kind": "epilogue", "label": "終章", "stem": "beyond-riemann-hypothesis", "status": "writing", "title": "リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内" },
+  { "id": "epilogue", "kind": "epilogue", "label": "終章", "stem": "beyond-riemann-hypothesis", "status": "writing", "title": "リーマン予想の先に残る問い——双子素数と読書案内" },
   { "id": "appendix", "kind": "appendix", "code": "A", "label": "巻末補遺", "file": "appendix.md", "exFile": "ex-appendix.md", "status": "writing", "title": "初等的定義から専門書の標準的定義への架け橋" }
 ]
