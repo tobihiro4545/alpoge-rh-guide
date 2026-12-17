@@ -15,7 +15,7 @@ g_n(x) := \begin{cases}
 \end{cases}
 $$
 
-と定め、$\varphi := \mathbf{1}_{[0, 1/2)}$とおく。ノルム$\lVert h\rVert_2 := \bigl(\int_0^1 \lvert h(x)\rvert^2\,dx\bigr)^{1/2}$について$\lVert g_n - \varphi\rVert_2^2 = \frac{1}{3n}$を示して$\{g_n\}$が$L^2$ノルムのコーシー列であることを確かめ、さらに$\int_0^1 \lvert g(x) - \varphi(x)\rvert^2\,dx = 0$を満たす連続関数$g \in C([0, 1])$は存在しないことを連続性から初等的に証明せよ。
+と定め、$\varphi := \mathbf{1}_{[0, 1/2)}$とおく。$C([0, 1])$上でノルム（区分的連続関数上では半ノルム）を定める$\lVert h\rVert_2 := \bigl(\int_0^1 \lvert h(x)\rvert^2\,dx\bigr)^{1/2}$について$\lVert g_n - \varphi\rVert_2^2 = \frac{1}{3n}$を示して$\{g_n\}$が$L^2$ノルムのコーシー列であることを確かめ、さらに$\int_0^1 \lvert g(x) - \varphi(x)\rvert^2\,dx = 0$を満たす連続関数$g \in C([0, 1])$は存在しないことを連続性から初等的に証明せよ。
 
 (2) 関数$f(x) := \frac{\sin x}{x}$（$x \ge \pi$）について、部分積分により広義リーマン積分$\lim_{R \to \infty}\int_\pi^R \frac{\sin x}{x}\,dx$が有限値に収束することを示し、一方で$\int_\pi^\infty \frac{\lvert\sin x\rvert}{x}\,dx = +\infty$、すなわち$f \notin L^1((\pi, \infty))$を証明せよ。
 
@@ -89,20 +89,20 @@ $$
 
 (1) 任意の$f \in L^1_{\mathrm{loc}}(\mathbb{R})$が定める<!--ref:appendix#thm-A-2|{label} 定理 {n}.2-->[巻末補遺 定理 A.2](../chapters/appendix.md#thm-A-2)<!--/ref-->の正則超関数$T_f \in \mathcal{D}'(\mathbb{R})$について、次の2点を証明せよ。
 - (a) ディラック超関数$\delta_0 \in \mathcal{D}'(\mathbb{R})$（$\langle\delta_0, \varphi\rangle := \varphi(0)$）は、どのような$f \in L^1_{\mathrm{loc}}(\mathbb{R})$に対しても$\delta_0 = T_f$と表せない。
-- (b) $f(x) := e^x \in L^1_{\mathrm{loc}}(\mathbb{R})$は$T_f \in \mathcal{D}'(\mathbb{R})$を定めるが、<!--ref:distributions-weil#def-24-2|第{n}章 定義 {n}.2-->[第24章 定義 24.2](../chapters/ch24-distributions-and-weil-explicit-formula.md#def-24-2)<!--/ref-->の緩増加超関数空間$\mathcal{S}'(\mathbb{R})$上の連続線形汎関数へ延長できない。
+- (b) $f(x) := e^x \in L^1_{\mathrm{loc}}(\mathbb{R})$は$T_f \in \mathcal{D}'(\mathbb{R})$を定めるが、シュワルツ空間$\mathcal{S}(\mathbb{R})$上の連続線形汎関数（<!--ref:distributions-weil#def-24-2|第{n}章 定義 {n}.2-->[第24章 定義 24.2](../chapters/ch24-distributions-and-weil-explicit-formula.md#def-24-2)<!--/ref-->の緩増加超関数空間$\mathcal{S}'(\mathbb{R})$の元）へ延長できない。
 
-(2) フォン・マンゴルト関数$a_n := \Lambda(n)$が定める離散測度$\mu = \sum_{n=1}^\infty \Lambda(n)\delta_n$と右連続階段$A(t) := \psi(t) = \sum_{1 \le n \le t}\Lambda(n)$を区間$[1, 3]$上で考える。関数$f_0(t) := t^2$と、$t = 2$のみ値を変えた$f_1(t)$（$t \ne 2$で$t^2$、$f_1(2) := 0$）に対して、$\int_1^3 f_j(t)\,dt$、$\int_{(1, 3]} f_j(t)\,d\mu(t)$、$\int_{[1, 3]} f_j(t)\,d\mu(t)$の値をそれぞれ求めよ（さらに$a_1$のみ一般の値に変えたときの$\int_{[1, 3]} - \int_{(1, 3]}$の差も述べよ）。また階段状の試験関数$h(t) := \mathbf{1}_{[2, 3]}(t)$と分割$1 = t_0 < t_1 < \cdots < t_N = 3$（各$k = 1, \dots, N - 1$で$t_k \notin \mathbb{Z}$かつ$t_{r-1} < 2 < t_r$）に対し、リーマン＝スティルチェス和$\sum_{k=1}^N h(\xi_k)\bigl(\psi(t_k) - \psi(t_{k-1})\bigr)$が代表点$\xi_r \in [t_{r-1}, t_r]$の選び方でどの2つの値の間を動くかを示し、$\int_{(1, 3]} h(t)\,d\mu(t)$と比べよ。
+(2) フォン・マンゴルト関数$a_n := \Lambda(n)$が定める離散測度$\mu = \sum_{n=1}^\infty \Lambda(n)\delta_n$と右連続階段$A(t) := \psi(t) = \sum_{1 \le n \le t}\Lambda(n)$を区間$[1, 3]$上で考える。関数$f_0(t) := t^2$と、$t = 2$のみ値を変えた$f_1(t)$（$t \ne 2$で$t^2$、$f_1(2) := 0$）に対して、$\int_1^3 f_j(t)\,dt$、$\int_{(1, 3]} f_j(t)\,d\mu(t)$、$\int_{[1, 3]} f_j(t)\,d\mu(t)$の値をそれぞれ求めよ（さらに$a_1$のみ一般の値に変えたときの$\int_{[1, 3]} - \int_{(1, 3]}$の差も述べよ）。また階段状の試験関数$h(t) := \mathbf{1}_{[2, 3]}(t)$と分割幅$\max_{1 \le k \le N}(t_k - t_{k-1}) < 1$を満たす分割$1 = t_0 < t_1 < \cdots < t_N = 3$（各$k = 1, \dots, N - 1$で$t_k \notin \mathbb{Z}$かつ$t_{r-1} < 2 < t_r$；よって$1 \le r < N$）に対し、リーマン＝スティルチェス和$\sum_{k=1}^N h(\xi_k)\bigl(\psi(t_k) - \psi(t_{k-1})\bigr)$が代表点$\xi_r \in [t_{r-1}, t_r]$の選び方でどの$2$つの値を取りうるかを示し、分割幅$\to 0$で一意な極限をもたないことを確かめた上で$\int_{(1, 3]} h(t)\,d\mu(t)$と比べよ。
 
 ::: details ヒント
-(1) (a) $\psi(0) = 1$・台$[-1, 1]$のテスト関数を$k$倍に縮めた$\psi(kx)$に優収束定理を適用します。(b) <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の$\rho_1 \in C_c^\infty(\mathbb{R})$を平行移動した$\varphi_j(x) := e^{-j/2}\rho_1(x - j)$について半ノルム$p_{m, k}(\varphi_j)$と$\langle T_f, \varphi_j\rangle$を比較します。
+(1) (a) $\eta_0(0) = 1$・台$[-1, 1]$のテスト関数を$k$倍に縮めた$\eta_0(kx)$に優収束定理を適用します。(b) <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の$\rho_1 \in C_c^\infty(\mathbb{R})$を平行移動した$\varphi_j(x) := e^{-j/2}\rho_1(x - j)$について半ノルム$p_{m, k}(\varphi_j)$と$\langle T_f, \varphi_j\rangle$を比較します。
 
 (2) $\Lambda(1) = 0,\ \Lambda(2) = \log 2,\ \Lambda(3) = \log 3$を用います。$k = r$番目の小区間$[t_{r-1}, t_r]$では$\psi$が$t = 2$で跳躍$\log 2$をもち、同じ点$2$で$h$も不連続になるため、$\xi_r < 2$か$\xi_r \ge 2$かで和の値が変わります。
 :::
 
 ::: details 解答
-**(1)** **(a)** $\delta_0 = T_f$となる$f \in L^1_{\mathrm{loc}}(\mathbb{R})$が存在したと仮定する。<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の対称軟化子$\rho_1 \in C_c^\infty(\mathbb{R})$（$\rho_1 \ge 0$、$\operatorname{supp}\rho_1 \subseteq [-1, 1]$）をとると、原点での値$\rho_1(0) > 0$（偶性・単調減少性または$\rho_1(x_0) > 0$なる点への平行移動でとれる）を用いて$\psi(x) := \rho_1(x)/\rho_1(0) \in \mathcal{D}(\mathbb{R})$（$\psi(0) = 1$、$0 \le \psi \le M_0 := \lVert\psi\rVert_\infty$、$\operatorname{supp}\psi \subseteq [-1, 1]$）が構成できる。各整数$k \ge 1$に対し$\varphi_k(x) := \psi(kx) \in \mathcal{D}(\mathbb{R})$とおけば、$\langle\delta_0, \varphi_k\rangle = \psi(0) = 1$である。
+**(1)** **(a)** $\delta_0 = T_f$となる$f \in L^1_{\mathrm{loc}}(\mathbb{R})$が存在したと仮定する。<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref--> (2)の明示式$\rho_1(x) = \eta(1 - x^2)/I_\beta \in C_c^\infty(\mathbb{R})$（$\rho_1 \ge 0$、$\operatorname{supp}\rho_1 = [-1, 1]$）をとると$\rho_1(0) = e^{-1}/I_\beta > 0$であるから、$\eta_0(x) := \rho_1(x)/\rho_1(0) \in \mathcal{D}(\mathbb{R})$（$\eta_0(0) = 1$、$0 \le \eta_0 \le M_0 := \lVert\eta_0\rVert_\infty$、$\operatorname{supp}\eta_0 = [-1, 1]$）が構成できる。各整数$k \ge 1$に対し$\varphi_k(x) := \eta_0(kx) \in \mathcal{D}(\mathbb{R})$とおけば、$\langle\delta_0, \varphi_k\rangle = \eta_0(0) = 1$である。
 
-一方、すべての$k \ge 1$で$\operatorname{supp}\varphi_k \subseteq [-1/k, 1/k] \subseteq [-1, 1]$ゆえ$\lvert f(x)\varphi_k(x)\rvert \le M_0\lvert f(x)\rvert\mathbf{1}_{[-1, 1]}(x) \in L^1(\mathbb{R})$であり、かつすべての$x \ne 0$（よってa.e.）で$k > \lvert x\rvert^{-1}$とすれば$\varphi_k(x) = 0$となる。したがって優収束定理により
+一方、すべての$k \ge 1$で$\operatorname{supp}\varphi_k = [-1/k, 1/k] \subseteq [-1, 1]$ゆえ$\lvert f(x)\varphi_k(x)\rvert \le M_0\lvert f(x)\rvert\mathbf{1}_{[-1, 1]}(x) \in L^1(\mathbb{R})$であり、かつすべての$x \ne 0$（よってa.e.）で$k > \lvert x\rvert^{-1}$とすれば$\varphi_k(x) = 0$となる。したがって優収束定理により
 
 $$
 1 = \langle\delta_0, \varphi_k\rangle = \langle T_f, \varphi_k\rangle = \int_{\mathbb{R}} f(x)\varphi_k(x)\,dx \xrightarrow{k \to \infty} 0
@@ -110,25 +110,25 @@ $$
 
 という矛盾を得る。ゆえに$\delta_0$は正則超関数ではない。
 
-**(b)** $e^x$は連続ゆえ$L^1_{\mathrm{loc}}(\mathbb{R})$に属し、定理A.2(1)から$T_f \in \mathcal{D}'(\mathbb{R})$である。いま<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の$\rho_1 \in C_c^\infty(\mathbb{R})$（$\rho_1 \ge 0$、$\operatorname{supp}\rho_1 \subseteq [-1, 1]$、$\int_{-1}^1 \rho_1(t)\,dt = 1$）を用いて、各整数$j \in \mathbb{N}$に対し
+**(b)** $e^x$は連続ゆえ$L^1_{\mathrm{loc}}(\mathbb{R})$に属し、定理A.2(1)から$T_f \in \mathcal{D}'(\mathbb{R})$である。いま<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の$\rho_1 \in C_c^\infty(\mathbb{R})$（$\rho_1 \ge 0$、$\operatorname{supp}\rho_1 = [-1, 1]$、$\int_{-1}^1 \rho_1(t)\,dt = 1$）を用いて、各整数$j \in \mathbb{N}$に対し
 
 $$
 \varphi_j(x) := e^{-j/2}\rho_1(x - j) \in \mathcal{D}(\mathbb{R}) \subset \mathcal{S}(\mathbb{R})
 $$
 
-と定める。$\operatorname{supp}\varphi_j \subseteq [j - 1, j + 1]$上で$\lvert x\rvert \le j + 1$が成り立つから、任意の非負整数$m, k \in \mathbb{Z}_{\ge 0}$に対して半ノルムは
+と定める。$\operatorname{supp}\varphi_j = [j - 1, j + 1]$上で$1 + \lvert x\rvert \le j + 2$が成り立つから、<!--ref:distributions-weil#def-24-2|第{n}章 定義 {n}.2-->[第24章 定義 24.2](../chapters/ch24-distributions-and-weil-explicit-formula.md#def-24-2)<!--/ref-->の任意の非負整数$m, k \in \mathbb{Z}_{\ge 0}$に対して半ノルムは
 
 $$
-p_{m, k}(\varphi_j) = \sup_{x \in [j - 1, j + 1]}\bigl\lvert x^m \varphi_j^{(k)}(x)\bigr\rvert \le (j + 1)^m e^{-j/2} \lVert\rho_1^{(k)}\rVert_\infty \xrightarrow{j \to \infty} 0
+p_{m, k}(\varphi_j) = \sup_{x \in [j - 1, j + 1]} (1 + \lvert x\rvert)^m \bigl\lvert\varphi_j^{(k)}(x)\bigr\rvert \le (j + 2)^m e^{-j/2} \lVert\rho_1^{(k)}\rVert_\infty \xrightarrow{j \to \infty} 0
 $$
 
-となり、<!--ref:distributions-weil#def-24-2|第{n}章 定義 {n}.2-->[第24章 定義 24.2](../chapters/ch24-distributions-and-weil-explicit-formula.md#def-24-2)<!--/ref-->の意味で$\varphi_j \xrightarrow{\mathcal{S}} 0$である。もし$T_f$が$\widetilde{T} \in \mathcal{S}'(\mathbb{R})$へ延長できたなら、列連続性により$\langle\widetilde{T}, \varphi_j\rangle \to 0$となるはずである。ところが$[j - 1, j + 1]$上で$e^x \ge e^{j - 1}$かつ$\rho_1 \ge 0$ゆえ
+となり、$\varphi_j \xrightarrow{\mathcal{S}} 0$である。もし$T_f$が$\widetilde{T} \in \mathcal{S}'(\mathbb{R})$へ延長できたなら、列連続性により$\langle\widetilde{T}, \varphi_j\rangle \to 0$となるはずである。ところが$[j - 1, j + 1]$上で$e^x \ge e^{j - 1}$かつ$\rho_1 \ge 0$ゆえ
 
 $$
 \langle T_f, \varphi_j\rangle = \int_{j - 1}^{j + 1} e^x e^{-j/2}\rho_1(x - j)\,dx \ge e^{j/2 - 1}\int_{-1}^1 \rho_1(t)\,dt = e^{j/2 - 1} \xrightarrow{j \to \infty} +\infty
 $$
 
-となって矛盾する。よって$T_{e^x}$は$\mathcal{S}'(\mathbb{R})$へ延長できない。
+となって矛盾する。よって$T_{e^x}$は$\mathcal{S}'(\mathbb{R})$の元へ延長できない。
 
 **(2)** 一点集合$\{2\}$のルベーグ測度は$0$であるため、$\int_1^3 f_0(t)\,dt = \int_1^3 f_1(t)\,dt = \bigl[\frac{t^3}{3}\bigr]_1^3 = \frac{26}{3}$と一致する。これに対し、$\Lambda(1) = 0,\ \Lambda(2) = \log 2,\ \Lambda(3) = \log 3$を用いると、半開区間$(1, 3]$に含まれる整数は$n = 2, 3$であるから
 
@@ -141,7 +141,7 @@ $$
 
 となり、$t = 2$の一点の変更で積分の値が$4\log 2$だけ変わる。また$\Lambda(1) = 0$のため$[1, 3]$と$(1, 3]$で値は変わらず$\int_{[1, 3]} f_0\,d\mu = 4\log 2 + 9\log 3$、$\int_{[1, 3]} f_1\,d\mu = 9\log 3$であるが、一般に$n = 1$に質量$a_1$が載っていれば$\int_{[1, 3]} f_j\,d\mu - \int_{(1, 3]} f_j\,d\mu = a_1 f_j(1) = a_1$だけの差が生じる。
 
-次に$h(t) = \mathbf{1}_{[2, 3]}(t)$と与えられた分割を考える。$t_k \notin \mathbb{Z}$（$1 \le k \le N - 1$）より分点が整数と重ならず、$k < r$では$[t_{k-1}, t_k] \subset [1, 2)$ゆえ$h(\xi_k) = 0$、$k > r$では$[t_{k-1}, t_k] \subset (2, 3]$ゆえ$h(\xi_k) = 1$となって
+次に$h(t) = \mathbf{1}_{[2, 3]}(t)$と与えられた分割を考える。分割幅$\max_{1 \le k \le N}(t_k - t_{k-1}) < 1$と$t_{r-1} < 2$から$t_r < t_{r-1} + 1 < 3 = t_N$となるため$1 \le r < N$であり、$2 \in (t_{r-1}, t_r)$と$3 \in (t_{N-1}, 3]$は別の小区間に含まれる。また$t_k \notin \mathbb{Z}$（$1 \le k \le N - 1$）より分点が整数と重ならず、$k < r$では$[t_{k-1}, t_k] \subset [1, 2)$ゆえ$h(\xi_k) = 0$、$k > r$では$[t_{k-1}, t_k] \subset (2, 3]$ゆえ$h(\xi_k) = 1$となって
 
 $$
 \sum_{k = r + 1}^N h(\xi_k)\bigl(\psi(t_k) - \psi(t_{k-1})\bigr) = \psi(3) - \psi(t_r) = \log 3
@@ -152,11 +152,11 @@ $$
 $$
 \sum_{k=1}^N h(\xi_k)\bigl(\psi(t_k) - \psi(t_{k-1})\bigr) = \begin{cases}
 \log 3 & (\xi_r < 2), \\
-\log 2 + \log 3 & (\xi_r \ge 2)
+\log 2 + \log 3 = \log 6 & (\xi_r \ge 2)
 \end{cases}
 $$
 
-となり、分割幅をどれだけ小さくしても$\log 3$と$\log 6$の間で振動してリーマン＝スティルチェス和は収束しない。他方、<!--ref:appendix#sec-A-2|{label} §{n}.2-->[巻末補遺 §A.2](../chapters/appendix.md#sec-A-2)<!--/ref-->の式$\text{(A.1)}$のルベーグ＝スティルチェス積分は有界ボレル関数$h$に対しても曖昧さなく定まり、
+となる。したがって分割幅$\max_{1 \le k \le N}(t_k - t_{k-1}) < 1$をどれだけ小さくしても代表点$\xi_r$の選び方で$\log 3$と$\log 6$の$2$値を取りうるため、リーマン＝スティルチェス和は分割幅$\to 0$で一意な極限をもたない。他方、<!--ref:appendix#sec-A-2|{label} §{n}.2-->[巻末補遺 §A.2](../chapters/appendix.md#sec-A-2)<!--/ref-->の式$\text{(A.1)}$のルベーグ＝スティルチェス積分は有界ボレル関数$h$に対しても曖昧さなく定まり、
 
 $$
 \int_{(1, 3]} h(t)\,d\mu(t) = \Lambda(2)h(2) + \Lambda(3)h(3) = \log 2 + \log 3 = \log 6
@@ -170,7 +170,7 @@ $$
 <a id="exr-A-3"></a>
 ### 問題 A.3（$\mathbb{F}_5$上の$4$次二重被覆$y^2 = 2x^4 + 1$の無限遠解消・跡公式と次数$2$閉点）
 
-$\mathbb{F}_5$上の多項式$f(x) := 2x^4 + 1 \in \mathbb{F}_5[x]$が定める<!--ref:curve-models-zeta#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](../chapters/ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->の滑らかな射影曲線$C$（$d = 4,\ g = 1,\ m = 2$；係数符号の異なる曲線は<!--ex:curve-models-zeta#exr-36-1|第{n}章 問題 {n}.1-->[第36章 問題 36.1](./ex36.md#exr-36-1)<!--/ex-->を参照）について、次の問いに答えよ。
+$\mathbb{F}_5$上の多項式$f(x) := 2x^4 + 1 \in \mathbb{F}_5[x]$が定める<!--ref:curve-models-zeta#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](../chapters/ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->の滑らかな射影曲線$C$（$d = 4,\ g = 1,\ m = 2$；定数項の異なる曲線$y^2 = 2(x^4 - 1)$は<!--ex:curve-models-zeta#exr-36-1|第{n}章 問題 {n}.1-->[第36章 問題 36.1](./ex36.md#exr-36-1)<!--/ex-->を参照）について、次の問いに答えよ。
 
 (1) $f(x)$が$\mathbb{F}_5[x]$で無平方であることを示し、平面射影閉包$Y^2 Z^2 - 2X^4 - Z^4 = 0 \subset \mathbb{P}^2_{\mathbb{F}_5}$の無限遠点$[0 : 1 : 0]$がアフィン座標$Y = 1$で特異点となる一方、<!--ref:appendix#sec-A-3|{label} §{n}.3-->[巻末補遺 §A.3](../chapters/appendix.md#sec-A-3)<!--/ref-->の無限遠チャート$U_\infty = \operatorname{Spec} R_\infty$の$w = 0$上は非特異であり、極大イデアル$\mathfrak{m}_\infty := (w, z^2 - 2) \subset R_\infty$が剰余体$\kappa(P_\infty) \cong \mathbb{F}_{25}$をもつただ$1$つの次数$2$閉点$P_\infty$を定め、$N_1^\infty = 0,\ N_2^\infty = 2$となることを示せ。
 
@@ -179,7 +179,7 @@ $\mathbb{F}_5$上の多項式$f(x) := 2x^4 + 1 \in \mathbb{F}_5[x]$が定める<
 ::: details ヒント
 (1) $f'(x) = 3x^3$との最大公約数を調べ、$Y = 1$での変数$\tilde{x} = X/Y,\ \tilde{z} = Z/Y$で定義式の$1$階偏微分が$(0, 0)$で消えることを確かめます。$U_\infty$は$z^2 = w^4 + 2$となります。
 
-(2) $\mathbb{F}_{25} = \{a + b\theta : a, b \in \mathbb{F}_5\}$（$\theta^2 = 2$）では$(a + b\theta)^4$が$a^2 \bmod 5$と$b^2 \bmod 5$だけに依るため、$a = 0$と$a^2, b^2 \in \{1, 4\}$の組に分けると手計算が速く進みます。
+(2) $\mathbb{F}_{25} = \{a + b\theta : a, b \in \mathbb{F}_5\}$（$\theta^2 = 2$）では$(a + b\theta)^4$自体は$(1 \pm \theta)^4 \equiv 2 \pm 2\theta \pmod 5$のように$a^2, b^2$だけでは決まりませんが、ノルム$\mathrm{N}\bigl(2(a + b\theta)^4 + 1\bigr) \bmod 5$は$a^2 \bmod 5$と$b^2 \bmod 5$だけで決まります。$b = 0$（$x \in \mathbb{F}_5$）、$a = 0$（$b \in \mathbb{F}_5^\times$）、および$a^2, b^2 \in \{1, 4\}$の組に分けると手計算が速く進みます。
 :::
 
 ::: details 解答
@@ -261,9 +261,9 @@ $$
 
 が成り立つ。両辺に$\prod_{\mathfrak{p}} \lvert\beta\rvert_{\mathfrak{p}}$を掛ければ$\lvert\beta\rvert_\infty \prod_{\mathfrak{p}} \lvert\beta\rvert_{\mathfrak{p}} = 1$（よって全$\alpha \in \mathbb{Q}(i)^\times$で積公式）を得る。$\alpha = 2 + i$では$\mathfrak{p}_5 = (2 + i)$のみ$\operatorname{ord}_{\mathfrak{p}_5}(2 + i) = 1$で他は$0$ゆえ、もし通常の絶対値$\lvert 2 + i\rvert_{\mathbb{C}} = \sqrt{5}$を使うと積は$\sqrt{5} \cdot \frac{1}{5} = \frac{1}{\sqrt{5}} \ne 1$となり積公式が崩れる。
 
-次にイデール列$x^{(k)} \in \mathbb{A}_{\mathbb{Q}}^\times$（$x^{(k)}_{p_k} = p_k$、$v \ne p_k$で$x^{(k)}_v = 1$）を調べる。$\mathbb{A}_{\mathbb{Q}}$における単位元$1 = (1)_v$の任意の基本開近傍は、無限素点$\infty$を含む有限素点集合$S$と各$v \in S$の$1 \in U_v \subseteq \mathbb{Q}_v$を用いて$W = \prod_{v \in S} U_v \times \prod_{p \notin S} \mathbb{Z}_p$と書ける。$S$が有限であるため、十分大きいすべての$k$で$p_k \notin S$となり、そのとき$v \in S$では$x^{(k)}_v = 1 \in U_v$、$p = p_k$では$p_k \in \mathbb{Z}_{p_k}$、それ以外の$p \notin S$では$1 \in \mathbb{Z}_p$となって$x^{(k)} \in W$に入る。ゆえに$\mathbb{A}_{\mathbb{Q}}$からの部分空間位相では$x^{(k)} \to 1$と収束する。一方、イデール位相の開集合$U_{\mathrm{id}} := \mathbb{R}^\times \times \prod_p \mathbb{Z}_p^\times$は$1$の開近傍であるが、すべての$k \ge 1$について$\lvert x^{(k)}_{p_k}\rvert_{p_k} = p_k^{-1} \ne 1$（すなわち$x^{(k)}_{p_k} \notin \mathbb{Z}_{p_k}^\times$）ゆえ$x^{(k)} \notin U_{\mathrm{id}}$である。したがってイデール位相の開集合$U_{\mathrm{id}}$は$\mathbb{A}_{\mathbb{Q}}$の部分空間位相では開でなく、イデール位相は部分空間位相より真に細かい（同様の議論は一般の数体$K$でも成り立つ）。
+次にイデール列$x^{(k)} \in \mathbb{A}_{\mathbb{Q}}^\times$（$x^{(k)}_{p_k} = p_k$、$v \ne p_k$で$x^{(k)}_v = 1$）を調べる。まず定義A.2(2)の埋め込み$x \mapsto (x, x^{-1}) \in \mathbb{A}_{\mathbb{Q}} \times \mathbb{A}_{\mathbb{Q}}$と第$1$射影の連続性により包含写像$\mathbb{A}_{\mathbb{Q}}^\times \hookrightarrow \mathbb{A}_{\mathbb{Q}}$は連続であるため、部分空間位相の開集合はすべてイデール位相でも開である。一方、$\mathbb{A}_{\mathbb{Q}}$における単位元$1 = (1)_v$の任意の基本開近傍は、すべての無限素点（ここでは$\infty$）を含む有限個の素点の集合$S$と各$v \in S$の$1 \in U_v \subseteq \mathbb{Q}_v$を用いて$W = \prod_{v \in S} U_v \times \prod_{p \notin S} \mathbb{Z}_p$と書ける。$S$が有限であるため、十分大きいすべての$k$で$p_k \notin S$となり、そのとき$v \in S$では$x^{(k)}_v = 1 \in U_v$、$p = p_k$では$p_k \in \mathbb{Z}_{p_k}$、それ以外の$p \notin S$では$1 \in \mathbb{Z}_p$となって$x^{(k)} \in W$に入る。ゆえに$\mathbb{A}_{\mathbb{Q}}$からの部分空間位相では$x^{(k)} \to 1$と収束する。しかしイデール位相の開集合$U_{\mathrm{id}} := \mathbb{R}^\times \times \prod_p \mathbb{Z}_p^\times$は$1$の開近傍であるにもかかわらず、すべての$k \ge 1$について$\lvert x^{(k)}_{p_k}\rvert_{p_k} = p_k^{-1} \ne 1$（すなわち$x^{(k)}_{p_k} \notin \mathbb{Z}_{p_k}^\times$）ゆえ$x^{(k)} \notin U_{\mathrm{id}}$である。したがってイデール位相の開集合$U_{\mathrm{id}}$は$\mathbb{A}_{\mathbb{Q}}$の部分空間位相では開でなく、イデール位相は部分空間位相より真に細かい（同様の議論は一般の数体$K$でも成り立つ）。
 
-**(2)** <!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](../chapters/ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref--> (3)より$X_{K_0}$は属$\operatorname{Gen}(L_0)$内の大域等長同型類集合と一対一に対応する。いま$L_0 = \mathbb{Z}[i]$は単項イデアル整域であるため、$E = \mathbb{Q}(i)$内の任意の$\mathbb{Z}[i]$-格子$L$は$L = \alpha\mathbb{Z}[i]$（$\alpha \in E^\times$）と書ける。さらに$L \in \operatorname{Gen}(\mathbb{Z}[i])$ならば各素数$p$で$L_p = g_p L_{0, p}$（$g_p \in G_p$）ゆえ、$h(\alpha, \alpha) = \alpha\overline{\alpha} \in \mathbb{Q}^\times$の任意の$p$進付値が$0$（すなわち$\alpha\overline{\alpha} \in \mathbb{Q}^\times \cap \bigcap_p \mathbb{Z}_p^\times = \{\pm 1\}$）となり、正定値性から$\alpha\overline{\alpha} = 1$、よって$\alpha \in G(\mathbb{Q})$で$L = \alpha L_0 \cong L_0$が従う。したがって$\#X_{K_0} = 1$であり、代表元$g_1 = 1$の安定化群は$\Gamma_1 = \operatorname{Aut}(\mathbb{Z}[i]) = \{u \in \mathbb{Z}[i]^\times : \overline{u}u = 1\} = \{\pm 1, \pm i\}$（位数$4$）である。<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](../chapters/ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->より$M(K_0, \rho_m) \cong \mathbb{C}^{\Gamma_1}$であり、$i^m = 1 \iff 4 \mid m$（このとき$(-1)^m = 1$も成立）であるから、
+**(2)** <!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](../chapters/ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref--> (3)より$X_{K_0}$は属$\operatorname{Gen}(L_0)$内の大域等長同型類集合と一対一に対応する。いま$L_0 = \mathbb{Z}[i]$は単項イデアル整域であるため、$E = \mathbb{Q}(i)$内の任意の$\mathbb{Z}[i]$-格子$L$は$L = \alpha\mathbb{Z}[i]$（$\alpha \in E^\times$）と書ける。さらに$L \in \operatorname{Gen}(\mathbb{Z}[i])$ならば各素数$p$で$L_p = g_p L_{0, p}$（$g_p \in G_p$）ゆえ、局所的に$g_p^{-1}\alpha \in \mathbb{Z}_p[i]^\times$（$\mathbb{Z}_p[i] := \mathbb{Z}[i] \otimes_{\mathbb{Z}} \mathbb{Z}_p$の単元）となり、$g_p\overline{g_p} = 1$と合わせてノルム$\alpha\overline{\alpha} = (g_p^{-1}\alpha)\overline{(g_p^{-1}\alpha)} \in \mathbb{Z}_p^\times$が各素数$p$で単元になる。よって$\alpha\overline{\alpha} \in \mathbb{Q}^\times \cap \bigcap_p \mathbb{Z}_p^\times = \{\pm 1\}$となり、正定値性から$\alpha\overline{\alpha} = 1$、よって$\alpha \in G(\mathbb{Q})$で$L = \alpha L_0 \cong L_0$が従う。したがって$\#X_{K_0} = 1$であり、代表元$g_1 = 1$の安定化群は$\Gamma_1 = \operatorname{Aut}(\mathbb{Z}[i]) = \{u \in \mathbb{Z}[i]^\times : \overline{u}u = 1\} = \{\pm 1, \pm i\}$（位数$4$）である。<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](../chapters/ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->より$M(K_0, \rho_m) \cong \mathbb{C}^{\Gamma_1}$であり、$i^m = 1 \iff 4 \mid m$（このとき$(-1)^m = 1$も成立）であるから、
 
 $$
 \dim_{\mathbb{C}} M(K_0, \rho_m) = \begin{cases}
@@ -274,13 +274,13 @@ $$
 
 を得る。
 
-最後に一般の$(G, K, \rho_\infty)$に対する内積の一致を示す。有限アデール群の分解$G_f = \bigsqcup_{i=1}^t G(F) g_i K$に対応して、アデール群全体は$G(\mathbb{A}_F) = \bigsqcup_{i=1}^t G(F)(G_\infty \times g_i K)$と互いに素な開集合に直和分解される。$\gamma \in G(F)$と$(g_\infty, g_i k) \in G_\infty \times g_i K$について$\gamma(g_\infty, g_i k) \in G_\infty \times g_i K$となるのは$\gamma g_i k \in g_i K$すなわち$\gamma \in \Gamma_i = G(F) \cap g_i K g_i^{-1}$のときに限られ、さらに$G(F) \hookrightarrow G_\infty$が単射ゆえ$\Gamma_i$の左乗算は$G_\infty \times g_i K$上に不動点をもたずに作用する。よって商空間は直和分解
+最後に一般の$(G, K, \rho_\infty)$に対する内積の一致を示す。有限アデール群の分解$G_f = \bigsqcup_{i=1}^t G(F) g_i K$に対応して、アデール群全体は$G(\mathbb{A}_F) = \bigsqcup_{i=1}^t G(F)(G_\infty \times g_i K)$と互いに素な開集合に直和分解される。$\gamma \in G(F)$と$(g_\infty, g_i k) \in G_\infty \times g_i K$について$\gamma(g_\infty, g_i k) \in G_\infty \times g_i K$となるのは$\gamma g_i k \in g_i K$すなわち$\gamma \in \Gamma_i = G(F) \cap g_i K g_i^{-1}$のときに限られ、さらに$G(F) \hookrightarrow G_\infty$が単射ゆえ$\Gamma_i$の非恒等元$\gamma \in \Gamma_i \setminus \{1\}$は$\gamma_\infty \ne 1_\infty$となって$G_\infty \times g_i K$上に固定点をもたない。よって商空間は直和分解
 
 $$
 G(F)\backslash G(\mathbb{A}_F) \cong \bigsqcup_{i=1}^t \Gamma_i \backslash (G_\infty \times g_i K)
 $$
 
-をもち、不変測度$dg_f$のもとで$g_i K$の体積が$\operatorname{vol}(g_i K) = \operatorname{vol}(K)$（$\int_{K_0} dg_f = 1$という正規化のもとで<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](../chapters/ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の$\operatorname{vol}(K)$と一致する）、$\operatorname{vol}(G_\infty) = 1$である。ここで$\rho_\infty$がユニタリ表現ゆえ任意の$g_\infty \in G_\infty$と$k \in K$に対し、
+をもち、離散群$G(F)$に数え上げ測度を入れて定めた$G(F)\backslash G(\mathbb{A}_F)$の商測度$dg$のもとで、不変測度$dg_f$による$g_i K$の体積が$\operatorname{vol}(g_i K) = \operatorname{vol}(K)$（$\int_{K_0} dg_f = 1$という正規化のもとで<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](../chapters/ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の$\operatorname{vol}(K)$と一致する）、$\operatorname{vol}(G_\infty) = 1$である。ここで$\rho_\infty$がユニタリ表現ゆえ任意の$g_\infty \in G_\infty$と$k \in K$に対し、
 
 $$
 \begin{aligned}
@@ -290,7 +290,7 @@ $$
 \end{aligned}
 $$
 
-となって被積分関数は各直和成分$G_\infty \times g_i K$上で定数になる。したがって各成分の積分を$\#\Gamma_i$対$1$の被覆で割って足し合わせれば
+となって被積分関数は各直和成分$G_\infty \times g_i K$上で定数になる。したがって各成分上の商測度による積分を、固定点をもたない有限群$\Gamma_i$による$\#\Gamma_i$対$1$の被覆で割って足し合わせれば
 
 $$
 \begin{aligned}
