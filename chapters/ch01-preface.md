@@ -6,7 +6,7 @@ $1, 2, 3, 4, 5, \dots$と続く自然数は、私たちが最も慣れ親しん�
 
 だからといって、素数はただ無秩序に散らばっているわけではない。個々の素数がいつ現れるかは捉えがたいのに、「ある数までに素数が何個現れたか」を数え、何万、何億というスケールで遠目から眺めると、その増え方はまるで精密な設計図に従うかのように1本の滑らかな曲線にピタリと寄り添う。近くでは気まぐれに見えるのに、遠くでは驚くほど美しい秩序が浮かび上がる。この「ミクロのカオスとマクロの秩序」が数学者を惹きつけてやまない素数の魅力であり、その秘密を解く鍵が**リーマンゼータ関数**（Riemann zeta function）である。そして、素数分布における誤差の限界を言い当てた命題こそが、1859年に**ベルンハルト・リーマン**（Bernhard Riemann）が短い論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）に記した**リーマン予想**（Riemann hypothesis）にほかならない。
 
-167年にわたり数学界最大の難問であり続けたこの予想は、2026年11月、**レヴェント・アルポゲ**（Levent Alpöge）らによる形式証明の公開と計算機による検証の完了によって歴史的な転換点を迎えた。現在も人間が読める形への書き直しと数学的検証が進められているこの証明の頂まで、本書は大学初年次の微積分・線形代数・集合と位相だけを出発点とし、必要な道具はそのつど基礎から組み立てながら、読者が数式を一行ずつ自分の手で追って登り切るための専門書である。1859年のリーマン原論文の読解から、2026年の証明の核心と形式検証の意味まで、論理の飛躍なく一歩ずつ辿っていく。
+167年にわたり数学界最大の難問であり続けたこの予想は、2026年11月、**レヴェント・アルポゲ**（Levent Alpöge）らによる形式証明の公開と計算機による検証の完了によって歴史的な転換点を迎えた。現在も人間が読める形への書き直しと数学的検証が進められているこの証明の頂まで、本書は大学初年次の微積分・線形代数・集合と位相だけを出発点とし、複素解析・フーリエ解析・有限体・代数体・テータ級数といった骨格となる道具はそのつど基礎から組み立てて一行ずつ自分の手で追えるようにする一方、後半で専門的な外部定理や形式証明済みの補助定理を文献から借りる箇所では、出典・仮定の照合・適用範囲を本文中で明示しながら登り切るための専門書である。1859年のリーマン原論文の読解から、2026年の証明の核心と形式検証の意味まで、自力で示した部分と文献から借りた入力の境目を曖昧にせず一歩ずつ辿っていく。
 
 ---
 
@@ -110,7 +110,7 @@ $$
 
 素数が無限にあることは分かった。では、素数は数直線の上でどのように並んでいるのだろうか。
 
-小さな数を見てみると、$(3,5)$、$(5,7)$、$(11,13)$、$(17,19)$、$(29,31)$、$(41,43)$のように差が$2$しか離れていない**双子素数**（twin primes）が頻繁に顔を出す。差が$2$の素数の組が無限に存在するかという**双子素数予想**（twin prime conjecture）は、現代でも未解決の難問である。
+小さな数を見てみると、$(3,5)$、$(5,7)$、$(11,13)$、$(17,19)$、$(29,31)$、$(41,43)$のように差が$2$しか離れていない**双子素数**（twin primes）が頻繁に顔を出す。差が$2$の素数の組が無限に存在するかという**双子素数予想**（twin prime conjecture）は、現代でも未解決の難問である（なぜ素数の総数を数える評価だけでは隣り合う素数の組の無限性に届かないのかは、最後の<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で改めて見極める）。
 
 その一方で、連続する合成数ばかりが並んで素数が1つも現れない区間である**素数砂漠**（prime desert）を、好きなだけ長く作り出すこともできる。これはユークリッドの定理と同じくらい初等的に証明できる事実である。
 
@@ -184,7 +184,9 @@ $$
 
 この表には、思わず息を呑むような2つの事実が隠れている。
 
-1つ目は**$\operatorname{Li}(x)$の圧倒的な精度**である。$1$億（$10^8$）までの素数は$5,761,455$個あるが、$\frac{x}{\log x}$が約$33$万個もずれているのに対し、$\operatorname{Li}(x)$とのズレはわずか**$753$個**（相対誤差$0.013\%$程度）にすぎない。
+1つ目は**$\operatorname{Li}(x)$の圧倒的な精度**である。たとえば$x = 10^2 = 100$の行を見ると、実際の素数の個数$\pi(100) = 25$（<!--ex:preface#exr-1-1|問題 {n}.1-->[問題 1.1](../exercises/ex01.md#exr-1-1)<!--/ex-->で$100$以下の素数を書き出して確かめる）に対して$100/\log 100 \approx 21.71$、$\operatorname{Li}(100) \approx 29.08$である。そして$1$億（$10^8$）まで広げると、素数は$5,761,455$個あり、$\frac{x}{\log x}$が約$33$万個もずれているのに対し、$\operatorname{Li}(x)$とのズレはわずか**$753$個**（相対誤差$0.013\%$程度）にすぎない。
+
+ここで一度立ち止まって、**「比が$1$に近づくこと」と「差が小さいこと」は全く別の問題である**ことを小さな計算で確かめておこう。たとえば$x$に対して$x + x^{3/4}$を比べると、比は$\frac{x + x^{3/4}}{x} = 1 + x^{-1/4}$となり、$x \to \infty$で確かに$1$に近づく。ところが両者の差$(x + x^{3/4}) - x = x^{3/4}$を$\sqrt{x}\log x = x^{1/2}\log x$で割ると、$\frac{x^{1/4}}{\log x} \to +\infty$となってしまい、差は$\sqrt{x}\log x$よりはるかに大きく膨らむ（実際、$x = 10^8$でも$\sqrt{x} = 10^4$に対し$x^{3/4} = 10^6$と$100$倍の開きがある）。したがって以後の探求では、**「比$\pi(x)/\operatorname{Li}(x)$は$1$に近づくか」**と**「差$\pi(x) - \operatorname{Li}(x)$はどこまで大きくなれるか」**という$2$つの異なる問いを切り分けて進める必要がある。
 
 2つ目は**誤差と$\sqrt{x}$の比較**である。表の$10^1 \le x \le 10^8$のどの行を見ても、誤差$\lvert\operatorname{Li}(x)-\pi(x)\rvert$は$\sqrt{x}$より小さく収まっている。なぜここに平方根の指数$\frac{1}{2}$が現れるのか、その直感を与える発見的な確率模型として、1936年に**ハラルド・クラメール**（Harald Cramér）が導入したランダム模型（[`[Cra36]`](../references/bibliography.md#bib-cra36)）を見てみよう。$\frac{1}{\log 2} \approx 1.4427 > 1$は確率にならないため$n = 2$は確定的に選ばれるものとし、$n \ge 3$の各整数が独立に確率$p_n = \frac{1}{\log n} \in (0, 1)$で選ばれる模型を考える。$x$以下で選ばれる個数を$S(x)$とおくと、期待値の線形性から期待値は$\mathbb{E}[S(x)] = \operatorname{Li}(x) + O(1) \sim \frac{x}{\log x}$となり、独立な確率変数の分散の加法性から標準偏差は$\sigma(x) \sim \sqrt{x / \log x}$となる<!--mn:mn-1-7-->。$\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ漸近的なオーダーが異なるが、対数因子を無視して$x$のべき乗の指数に注目すると$\frac{1}{2}$が現れる。もちろん実際の素数はサイコロを振って決まるわけではなく、この確率模型はあくまで発見的な直感にすぎないが、決定論的な素数の世界でも誤差の上界が対数因子を除いて$x^{1/2}$のスケール以下に抑えられることを主張するのが、後述するリーマン予想なのである。
 
@@ -198,7 +200,7 @@ $$
 一方、**大数の法則**は比$S(x)/\mathbb{E}[S(x)]$が$1$に収束すること、**中心極限定理**（非同一分布に対するリンデベルグ＝フェラー型）は正規化した揺らぎ$(S(x)-\mathbb{E}[S(x)])/\sigma(x)$が標準正規分布に法則収束することを述べる定理であり、期待値や標準偏差そのものの算出原理とは区別されます。また実際の素数には「$2$より大きい偶数は素数でない」といった相関があるため、確率模型の直感と素数自身の数学的定理は厳格に区別する必要があります。
 :::
 
-ただし注意しよう。上の表のような数値実験は私たちの直感を導く大切な道標ではあるが、**数学の証明の代わりには一切ならない**。本書のオフセット付き対数積分$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$では、小さな$x = 2, 3, 5, 7$において$\pi(x) > \operatorname{Li}(x)$（たとえば$\pi(2) = 1 > 0 = \operatorname{Li}(2)$）となったあと、$x \ge 8$からは表の$10^8$に至るまで一貫して$\pi(x) < \operatorname{Li}(x)$が続く。さらにコーシーの主値による対数積分$\operatorname{li}(x) = \operatorname{Li}(x) + \operatorname{li}(2)$（$\operatorname{li}(2) \approx 1.04516$）で比較すると、$x = 2$の時点から$\pi(2) = 1 < \operatorname{li}(2)$であり、$2 \le x \le 10^{19}$のすべての実数$x$で例外なく$\pi(x) < \operatorname{li}(x)$が成り立つことが証明されている（[`[But18]`](../references/bibliography.md#bib-but18)）。それにもかかわらず、1914年に**ジョン・エデンサー・リトルウッド**（J. E. Littlewood）は、$x \to \infty$において差$\pi(x) - \operatorname{li}(x)$と$\pi(x) - \operatorname{Li}(x)$の符号がいずれも無限回逆転する<!--mn:mn-1-8-->ことを証明した（[`[Lit1914]`](../references/bibliography.md#bib-lit1914)）。これが**リトルウッドの定理**であり、有限のデータだけを見て不等式を信じることの危うさを素数の世界は鮮烈に突きつける。
+ただし注意しよう。上の表のような数値実験は私たちの直感を導く大切な道標ではあるが、**数学の証明の代わりには一切ならない**。どれほど巨大な一例や有限区間を確かめても、その先の数で振る舞いが覆る可能性は否定できないからである。実際、本書のオフセット付き対数積分$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$では、小さな$x = 2, 3, 5, 7$において$\pi(x) > \operatorname{Li}(x)$（たとえば$\pi(2) = 1 > 0 = \operatorname{Li}(2)$）となったあと、$x \ge 8$からは表の$10^8$に至るまで一貫して$\pi(x) < \operatorname{Li}(x)$が続く。さらにコーシーの主値による対数積分$\operatorname{li}(x) = \operatorname{Li}(x) + \operatorname{li}(2)$（$\operatorname{li}(2) \approx 1.04516$）で比較すると、$x = 2$の時点から$\pi(2) = 1 < \operatorname{li}(2)$であり、$2 \le x \le 10^{19}$のすべての実数$x$で例外なく$\pi(x) < \operatorname{li}(x)$が成り立つことが証明されている（[`[But18]`](../references/bibliography.md#bib-but18)）。それにもかかわらず、1914年に**ジョン・エデンサー・リトルウッド**（J. E. Littlewood）は、$x \to \infty$において差$\pi(x) - \operatorname{li}(x)$と$\pi(x) - \operatorname{Li}(x)$の符号がいずれも無限回逆転する<!--mn:mn-1-8-->ことを証明した（[`[Lit1914]`](../references/bibliography.md#bib-lit1914)）。これが**リトルウッドの定理**であり、有限のデータだけを見て不等式を信じることの危うさを素数の世界は鮮烈に突きつける。
 
 ::: margin mn-1-8 | 数値実験の戒めとスキューズ数 | 差$\pi(x) - \operatorname{li}(x)$と$\pi(x) - \operatorname{Li}(x)$の符号がいずれも無限回逆転する
 リトルウッド（[`[Lit1914]`](../references/bibliography.md#bib-lit1914)）は、ある定数$c > 0$が存在して、$\pi(x) - \operatorname{li}(x) > c\frac{\sqrt{x}}{\log x}\log\log\log x$となる任意に大きな$x$と、$\pi(x) - \operatorname{li}(x) < -c\frac{\sqrt{x}}{\log x}\log\log\log x$となる任意に大きな$x$がともに存在することを示しました。振幅$\frac{\sqrt{x}}{\log x}\log\log\log x$は$x \to \infty$で$+\infty$へ発散するため、定数$\operatorname{li}(x) - \operatorname{Li}(x) = \operatorname{li}(2) \approx 1.04516$の差は十分大きな$x$での符号逆転に影響せず、$\pi(x) - \operatorname{Li}(x)$も無限回符号を変えます。
@@ -211,29 +213,23 @@ $$
 上限$X$を$30$から$10^5$まで対数スケールで拡大・縮小し、階段関数$\pi(x)$が$\operatorname{Li}(x)$に吸い寄せられる様子と誤差$\operatorname{Li}(x)-\pi(x)$の$\sqrt{x}$スケールとの比較を観察する。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：「比が1に近づく」ことと「誤差の上界」、そして滑らかな重み付き素数冪和への帰着
+なお、上の表と対話型図解では$8 \le x \le 10^8$で正の値として見やすいよう近似値から素数個数を引いた$\operatorname{Li}(x) - \pi(x)$を並べているが、以降の本文（<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の誤差項$E_\pi(x) := \pi(x) - \operatorname{Li}(x)$など）では実際の個数から近似値を引いた$\pi(x) - \operatorname{Li}(x)$を標準にとるため、図・表と本文では差の符号が逆になる。
+
+::: tip ここを覚えておこう（後の章への伏線）：「比が1に近づく」ことと「差の上界」、そして片側評価という発想
 この表の背後には、これから本書で取り組む**2つの段階の定理**が隠れています。
 
 1. **比の極限（素数定理）**
 
-   $\lim_{x\to\infty}\frac{\pi(x)}{\operatorname{Li}(x)} = 1$、すなわち$\pi(x)\sim \frac{x}{\log x}$が成り立つこと。1896年に**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が独立に証明した大定理であり（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）、本書では<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->で証明します。ただし「比が$1$に近づく」だけでは、誤差$\pi(x)-\operatorname{Li}(x)$が$x^{0.99}$程度まで膨らむ可能性を否定できません。
-2. **誤差の上界（リーマン予想の核心）と重み付き素数冪和への帰着**
+   $\lim_{x\to\infty}\frac{\pi(x)}{\operatorname{Li}(x)} = 1$、すなわち$\pi(x)\sim \frac{x}{\log x}$が成り立つこと。1896年に**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が独立に証明した大定理であり（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）、本書では<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->で証明します。ただし先ほどの$x + x^{3/4}$の例で見た通り、「比が$1$に近づく」だけでは差$\pi(x)-\operatorname{Li}(x)$が$\sqrt{x}\log x$より大きく膨らむ可能性を否定できません。
+2. **差の上界（リーマン予想との同値）と片側評価という発想**
 
-   $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$<!--mn:mn-1-9-->が成り立つこと、すなわち誤差の大きさが**対数因子を除いて平方根$\sqrt{x}=x^{1/2}$のスケール以下に上から抑えられる**こと（指数に注目した形では、任意の$\varepsilon > 0$に対して$\pi(x)-\operatorname{Li}(x) = O_\varepsilon(x^{1/2+\varepsilon})$が成り立つこととも同値になります）。これがなぜ1859年にリーマンが予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に同値になるのかを<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で証明します。
+   $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$<!--mn:mn-1-9-->が成り立つこと、すなわち「ある所から先のすべての$x$について、差の絶対値が同じ定数倍の$\sqrt{x}\log x$以下にずっと抑えられる」ことです。これがなぜ1859年にリーマンが予想した「ゼータ関数のすべての非自明零点の実部が$\frac{1}{2}$であること」と完全に同値になるのかを<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で証明します。
 
    ::: margin mn-1-9 | 漸近記号と上界の意味 | $\pi(x)-\operatorname{Li}(x) = O(\sqrt{x}\log x)$
-   直前の$f(x) \sim g(x)$は比の極限$\lim_{x\to\infty} f(x)/g(x) = 1$（漸近同値）を表します。これに対し$f(x) = O(g(x))$（$g(x) > 0$）は、十分大きいすべての$x$に対してある絶対定数$C > 0$で$\lvert f(x)\rvert \le C g(x)$と**上から抑えられること（上界）**を意味し、誤差が常に$\sqrt{x}\log x$程度の大きさであり続けるという意味ではありません。
-
-   また$O_\varepsilon(x^{1/2+\varepsilon})$のように添字$\varepsilon$を付けた記号は、上界の定数$C = C(\varepsilon) > 0$が$\varepsilon$に依存してよい（ただし$x$には依らない）ことを明示します。これらの漸近記号の厳密な定義は<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で導入します。
+   直前の$f(x) \sim g(x)$は比の極限$\lim_{x\to\infty} f(x)/g(x) = 1$（漸近同値）を表します。これに対し$f(x) = O(g(x))$（$g(x) > 0$）は、十分大きいすべての$x$に対してある絶対定数$C > 0$で$\lvert f(x)\rvert \le C g(x)$と**上から抑えられること（上界）**を意味し、誤差が常に$\sqrt{x}\log x$程度の大きさであり続けるという意味ではありません。これらの漸近記号の厳密な定義は<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で導入します。
    :::
 
-   さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->では、境目$x$で不連続に打ち切る$\pi(x)$の代わりに、**フォン・マンゴルト関数**（von Mangoldt function）$\Lambda(n)$（$n = p^k$のとき$\log p$、それ以外で$0$）にコンパクト台を持つ滑らかな一般の重み関数$w \in C_c^\infty((0,\infty))$を掛けた素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$と主項$\widetilde{w}(1)X := \bigl(\int_0^\infty w(u)\,du\bigr)X$を扱います。恒等的に$0$の重み$w \equiv 0$では自明に誤差も$0$になるため重み関数の条件が不可欠ですが、たとえば$(0,\infty)$上のコンパクト台を持つ滑らかな関数$w \in C_c^\infty((0,\infty))$の全体にわたって、任意の$\varepsilon > 0$に対し（定数が$w$と$\varepsilon$に依存してよい評価として）$\sum_{n=1}^\infty \Lambda(n)w(n/X) = \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$が成り立てばリーマン予想が導かれます。
-
-   また固定した非負かつ恒等的に$0$でないコンパクト台の滑らかな重み$w \in C_c^\infty((0,\infty))$に対しても、そのメリン変換$\widetilde{w}(s) = \int_0^\infty w(u)u^{s-1}\,du$が対象領域$\operatorname{Re}(s) > \frac{1}{2}$に零点を持たないという条件のもとでは、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理により、任意の$\varepsilon > 0$に対し上からの**片側評価**$\sum_{n=1}^\infty \Lambda(n)w(n/X) \le \widetilde{w}(1)X + O_{w,\varepsilon}(X^{1/2+\varepsilon})$が成立することから$\operatorname{Re}(s) > \frac{1}{2}$における$\zeta(s)$の無零点性を導く条件付き議論が成り立ちます（この条件付き議論は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->で扱います）。
-
-   これに対し本書後半の2種類の片側帰着は、<!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で整える平滑化の考え方やメリン変換を活かしつつも、上のコンパクト台の滑らかな重み$w$そのものや軟化子の幅最適化を使うわけではありません。
-
-   <!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では$\zeta(s)$単独に対する原版解説（[`[Rub26]`](../references/bibliography.md#bib-rub26)）に沿って重み$(x/n - 1)_+$の残差$G(x) = \sum_{n=1}^\infty \Lambda(n)(x/n - 1)_+ - x\log x + (1 + \gamma_{\mathrm{E}})x$を任意に大きな$Y$の長い窓区間$[Y, Y^{3/2}]$上で評価する帰着を、また本書の主経路となる<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->と<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って合同類$n \equiv 1 \pmod q$と二次指標因子$1 - \chi_{-d}(n)$でねじった実重み残差$R_q(x)$を十分大きなすべての実数$x$で評価する帰着を定式化します。
+   リトルウッドの定理で見たように実際の差は正負の両側に振れるため、一見すると上からも下からも評価しなければ零点の位置は縛れないように思えます。ところが、境目$x$で鋭く打ち切る代わりに素数冪へ適切な重みを付け、その重みと評価する範囲に条件を整えると、**上からの片側評価だけ**から零点の位置を制限できることが分かります。なぜ片側だけで足りるのかという仕組みは<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->で証明し、滑らかな窓を通した素数冪和の基礎（<!--ref:mollifiers-smoothed-primes#sec-23-3|第{n}章 §{n}.3-->[第23章 §23.3](./ch23-mollifiers-and-smoothed-prime-sums.md#sec-23-3)<!--/ref-->、固定した窓が零点を取りこぼし得る条件の検算は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->）を経て、本論で使う2種類の片側帰着の正確な条件を<!--ref:smoothed-reduction#sec-43-1|第{n}章 §{n}.1-->[第43章 §43.1](./ch43-landau-theorem-and-smoothed-reduction.md#sec-43-1)<!--/ref-->（原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の長い窓の経路）および<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->〜<!--ref:quadratic-twist-reduction#sec-51-3|§{n}.3-->[§51.3](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)<!--/ref-->（短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の主経路）で確定します。
 :::
 
 ---
@@ -254,51 +250,80 @@ $$
    リーマンと**ハンス・フォン・マンゴルト**（Hans von Mangoldt）の明示公式により、ゼータ関数の零点$\rho=\beta+i\gamma$は、素数の揺らぎを合成する波の「振幅を決める指数（$\beta$）と周波数（$\gamma$）」そのものであることが判明する。
 4. **幾何・合同式・数体を貫く共通言語**（<!--ch:curve-models-zeta..congruence-zeta,dirichlet-l-continuation,dedekind-hecke..hecke-l-functions,theta-kernels-seesaw..grh-rh-completion-->[第36章](./ch36-curves-and-closed-points.md)〜[第38章](./ch38-congruence-zeta-and-weil-rh.md)・[第45章](./ch45-dirichlet-l-and-prime-sums.md)・[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)・[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->・<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）
 
-   ゼータ関数は、対象の世界を広げるにつれて、有限体上の曲線に付随する「合同ゼータ関数」、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）が導入した合同式の「ディリクレ$L$関数」、**リヒャルト・デデキント**（Richard Dedekind）や**エーリッヒ・ヘッケ**（Erich Hecke）が築いた数体の「デデキントゼータ・ヘッケ$L$関数」へと自在に姿を変える。この合同ゼータ関数については、**アンドレ・ヴェイユ**（André Weil）が一般の滑らかな射影曲線に対するリーマン予想を証明し、**セルゲイ・ステパノフ**（Sergei Stepanov）が初等的な別証明の手法を開いた（本書のステパノフ法で扱う対象は後の第IV部参照）。そして最後には、テータリフトの連鎖を通じて、こうして広がったゼータの仲間（ヘッケ$L$関数）の特殊値と高さの評価が、ディリクレ$L$関数のGRHと本家$\zeta(s)$のリーマン予想の証明そのものを支えることになる。
+   ゼータ関数は、対象の世界を広げるにつれて、有限体上の曲線に付随する「合同ゼータ関数」、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）が導入した合同式の「ディリクレ$L$関数」、**リヒャルト・デデキント**（Richard Dedekind）や**エーリッヒ・ヘッケ**（Erich Hecke）が築いた数体の「デデキントゼータ・ヘッケ$L$関数」へと自在に姿を変える。この合同ゼータ関数については、**アンドレ・ヴェイユ**（André Weil）が一般の滑らかな射影曲線に対するリーマン予想を証明し、**セルゲイ・ステパノフ**（Sergei Stepanov）が初等的な別証明の手法を開いた（本書のステパノフ法で扱う対象は後の第VII部参照）。そして最後には、こうして広がったゼータの仲間（ヘッケ$L$関数）の値が、あとで見る箱の体積を下から支えることで、ディリクレ$L$関数に対する**一般化リーマン予想**（generalized Riemann hypothesis; GRH）と本家$\zeta(s)$のリーマン予想の証明そのものを結び合わせることになる。
 
-本書の旅は大きく9つの部（第IX部の末尾に<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を含む）に分かれており、さらに部とは別に<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->が置かれている。
+本書の旅は、序章に続く**17の部**（第XVII部の末尾に<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を置く）と、標準的専門書への架け橋となる<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->から構成され、大きく**4つの流れ**で進んでいく。各部が前の部からどの問いを受け取り、次に何を残すかを見渡しておこう。
 
-- **第I部：素数の階段とゼータ関数の誕生**（<!--ch:preface..zeta-wall-->[第1章](./ch01-preface.md)〜[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->）
+**第1の流れ：素数の誤差を零点の問いへ移し、古典論の到達点と同値性を見極める（第I部〜第V部）**
 
-  算術の基本定理・アーベルの部分和分・チェビシェフ関数$\psi(x)$から始め、オイラー積と$\zeta(2)=\pi^2/6$を経て、実軸$s=1$の壁に出会う。
-- **第II部：複素平面への船出と零点の姿**（<!--ch:complex-powers..zeros-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）
+- **第I部　数えるものを選ぶ**（<!--ch:preface..zeta-wall-->[第1章](./ch01-preface.md)〜[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->）
 
-  この登山に必要な複素解析（複素べき、コーシーの積分定理・公式、一致の定理、留数定理、偏角原理、ガンマ関数、アダマール積）を基礎から手に入れ、$s=1$の壁を越えて関数等式を証明し、リーマン予想を厳密に定式化する。
-- **第III部：明示公式・1859年原論文の読解・古典の壁**（<!--ch:improper-integrals-fubini..zero-free-classical-wall-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）
+  素数だけを$1$個ずつ数えると飛ばされる$12 = 2^2 \times 3$のような合成数から、素数の情報を拾って$\zeta(s)$と結ぶにはどうすればよいだろうか。素数の冪にも対数の重みを付けた階段を作れば級数と直結できるが、実数$s > 1$だけを動かしているうちは$s = 1$の発散に阻まれて個々の段差を取り戻せない。
+- **第II部　複素関数の零点を読む**（<!--ch:complex-powers..infinite-products-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->）
 
-  広義リーマン積分の極限交換定理、フーリエ変換、ポアソン和公式、メリン変換、平滑化と超関数を道具として構築し、明示公式を証明する。そのうえで<!--ch:riemann-1859..riemann-prime-formula-->[第28章](./ch28-reading-riemann-1859.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->では1859年のリーマン原論文全文を通しで読み解き、<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で素数定理を証明するとともに「なぜ古典的解析では$\operatorname{Re}(s)=\frac{1}{2}$に届かないのか」の壁を確認する。
-- **第IV部：有限体と曲線上のリーマン予想**（<!--ch:polynomial-rings..stepanov-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）
+  変数を複素数へ広げると、領域の境界を一周積分するだけで内部の零点（値が$0$になる点）を数え、関数を積に戻せるのはなぜだろうか。複素微分と線積分の基礎から$\sin\pi z$でその仕組みを確かめると、同じ方法を$\zeta(s)$に使うには$\operatorname{Re}(s) \le 1$へ関数を一意に延ばす手がかりがまだ足りないことに気づく。
+- **第III部　ゼータの対称性と零点**（<!--ch:gamma-function..zeros-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）
 
-  古典的解析の壁を越える設計図を求めて別世界へ渡り、環・イデアルと多項式環の一意分解から有限体$\mathbb{F}_q$・フロベニウス写像・多項式環のゼータ関数へと基礎から築く（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）。対象は一般の代数曲線すべてではなく奇標数の有限体上で無平方な非定数多項式$f(x)$が定める$y^2 = f(x)$の滑らかな射影モデルに絞り、その性質と種数にはプーネン[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1、合同ゼータ関数の有理性・関数等式にはハンセン[`[Han96]`](../references/bibliography.md#bib-han96) 定理2.4を用いる（<!--ch:curve-models-zeta..congruence-zeta-->[第36章](./ch36-curves-and-closed-points.md)〜[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->）。そこからハッセ微分と補助多項式による**ステパノフ法**（Stepanov's method）でこの曲線に対するリーマン予想（ハッセ＝ヴェイユ境界）を初等的に証明し、整数$\mathbb{Z}$へそのまま移せない壁を見極める（<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）。
-- **第V部：片側帰着とディリクレ$L$関数**（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）
+  ガンマ関数を補って$\zeta(s)$を全平面へ延ばし、直線$\operatorname{Re}(s) = \frac{1}{2}$を鏡とする対称性を導けば、零点はすべてその線の上に並ぶと言えるだろうか。左右対称な組のまま線から外れる配置もあり得るため、零点の総数を数えても「すべてが直線上にある」とは決まらず、零点が素数の階段をどう揺らすかもまだ分からない。
+- **第IV部　滑らかな窓で階段を戻す**（<!--ch:improper-integrals-fubini..weil-explicit-formula-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）
 
-  再び整数の世界へ戻り、素数誤差の上からの評価だけで零点を臨界線へ閉じ込める帰着を整える。ランダウの正値性定理と誤差の両方向振動を示し（<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->）、まず$\zeta(s)$単独に対する原版解説（[`[Rub26]`](../references/bibliography.md#bib-rub26)）に沿った長い窓区間$[Y, Y^{3/2}]$での残差$G(x)$の片側帰着を証明する（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）。続いてディリクレ指標の導手と周期、ディリクレ$L$関数の解析接続と素数和分解、算術級数定理、原始指標のガウス和と関数等式を確立し（<!--ch:dirichlet-characters..twisted-theta-functional-eq-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）、短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って二次指標因子$1 - \chi_{-d}(n)$と合同類$n \equiv 1 \pmod q$でねじった実重み残差$R_q(x)$の十分大きな全実数$x$での片側上界から、ディリクレ$L$関数の一般化リーマン予想（GRH、法$1$の指標の$L$関数が$\zeta(s)$なので本家リーマン予想も含む）を導く帰着を用意する（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）。
-- **第VI部：数体・CM体とヘッケ$L$関数**（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）
+  零点という「波のリスト」から、素数の階段を逆算で復元するにはどうすればよいだろうか。積分の順序交換を正当化し、階段の角を滑らかな窓で丸めれば素数冪の和を零点の波の和で表せるが、窓を外して鋭い段差そのものに戻そうとすると無限和がそのままでは収束しない。
+- **第V部　鋭い階段と古典論の到達点**（<!--ch:perron-distributions..zero-free-classical-wall-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）
 
-  有限体の重複度に代わる仕組みを整数上に築くための算術的舞台を用意する。代数体（とくに2次体）の整数環と素イデアル分解、CM体と「不活性素数」、デデキントゼータ関数とヘッケ$L$関数を導入し、後に使う可除性と$L$値の言語を整える（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）。
-- **第VII部：格子テータ級数と二つの保型形式**（<!--ch:lattice-poisson-theta..mass-inner-product-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）
+  波を有限の高さで打ち切って誤差を抑えれば、鋭い階段と素数の誤差はどこまで捉えられるだろうか。1859年リーマン原論文の読解と素数定理（<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）を経て、**<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->でリーマン予想と素数誤差の平方根評価が両方向に同値であること**を証明するが、$s = 1$の近くから零点を押し返す古典的な不等式では$\operatorname{Re}(s) = \frac{1}{2}$に届かない壁も見えてくる。
 
-  2平方和を出発点に、多変数ポアソン和公式から格子テータ級数の反転を導く。さらに、$E_8$格子の最短ベクトルを、座標がすべて整数の$112$本とすべて半整数の$128$本に分けて数え（<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->）、モジュラー群の基本領域と零点を数える公式からモジュラー形式の有限次元性を証明したうえで（<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->）、アイゼンシュタイン級数による$E_8$格子の点数の決定とポアンカレ級数との内積による尖点形式のフーリエ係数の抽出へ進む（<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）。続いて舞台をCM体上の正定値エルミート格子と類数有限性へ移し（<!--ch:hermitian-lattices..hermitian-class-finiteness-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->）、総定値ユニタリ群上の代数的保型形式を組み立てる（<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）。古典モジュラー形式が上半平面上の正則関数から出発するのに対し、総定値ユニタリ群は無限遠素点でコンパクトなため、代数的保型形式は有限な類集合$X$上の線形代数（自明な1次元の重み・固定レベルなら$\mathbb{C}^X$、一般の重みなら各代表のレベル構造も保つ安定化群の固定部分空間の直和）として定義される。上半平面の関数と有限集合上の関数はどう結びつくのか。両者の出発点を別々に学んだうえで、格子テータ級数が両者を結びつける構造を見極める。
-- **第VIII部：連鎖テータリフトと主要不等式**（<!--ch:cm-theta-behrend..long-window-comparison-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）
+**第2の流れ：有限体上の曲線で平方根誤差を作り、整数における片側帰着の条件を確定する（第VI部〜第IX部）**
 
-  原版（[`[Alp26]`](../references/bibliography.md#bib-alp26)）の構想を圧縮した短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を主経路とし、解説・構造分析資料（[`[Rub26]`](../references/bibliography.md#bib-rub26)・[`[Ask26]`](../references/bibliography.md#bib-ask26)）も参照しながら証明の本丸を追う。CM正規形とテータ関数の原点微分による不活性素数での可除性、ベーレントの球面配置による非干渉パラメータの選択を確認したのち（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）、二本のテータリフト鎖とシーソー恒等式・ポアンカレ級数を組む（<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）。
+- **第VI部　有限体で素数を数え直す**（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）
 
-  続いて二次モーメントを用いて平行移動した像から多数の一次独立なベクトルを選び出す定理B（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）、短い像と同時整化指数によるグラム行列式の解析的上界である定理A（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）、エルミート空間の二重化とラリス内積公式（<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->）に基づく高さと積公式からの算術的下界である定理C（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）へ進む。
+  整数の壁へ挑む前に、平方根誤差を自分の手で確かめられる「有限の模型」を作れないだろうか。$4$で割った余りでは割り算ができない失敗から有限個の要素で四則演算が閉じる世界（有限体）を作り、これ以上割れない多項式を素数の仲間として数えるが、この単純な模型にはまだ未知の零点の大きさを抑える難所が現れない。
+- **第VII部　曲線で平方根誤差を作る**（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）
 
-  補助データの存在や保型モーメント評価、ラリス内積公式、長さ・高さの評価には[`[Ser26]`](../references/bibliography.md#bib-ser26)・[`[Alp26]`](../references/bibliography.md#bib-alp26)の結果を用い、定理B・定理A・定理Cから主要不等式$(\star)$と残差$R_q(x)$の評価を経てディリクレGRH・リーマン予想を導く部分を本書で証明する（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）。<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->では原版ゼータ解説（[`[Rub26]`](../references/bibliography.md#bib-rub26)）の主要不等式$(M)$・長い窓の経路と比較し、証明全体の成り立ちを振り返る。
-- **第IX部：形式検証とリーマン予想のその先**（<!--ch:lean-verification..least-nonresidue-primality,epilogue-->[第84章](./ch84-lean-formal-verification.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)・[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）
+  奇素数をもとにした有限体の上で$y^2 = f(x)$の形の曲線の点を数えると、主項からのズレを平方根のスケールで抑えられるだろうか。曲線の解で何度も$0$になる補助多項式を組む**ステパノフ法**（Stepanov's method）で曲線版のリーマン予想を証明できるが、多項式の次数で零点の個数を縛る決め手は整数$\mathbb{Z}$にはそのまま移せない。
+- **第VIII部　正値性と素数の分布**（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）
 
-  2026年11月20日、数論学者レヴェント・アルポゲは内部版Claudeとの協働により、リーマン予想およびディリクレ$L$関数$L(s,\chi)$に対するGRH（あらゆる一般の$L$関数に対する予想ではない）の証明を約1,700万行の原版Lean 4コードとして公開し（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、翌11月21日にはこの原版に対するLean FRO・Mathlib Initiativeの公式Leanカーネルおよび標準公理上での**形式検証**（formal verification）完了声明が出された（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）。さらに11月25日公開の短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）と原版のそれぞれに対し、独立した複数の証明チェッカー等による個別検算も報告されている（[`[Sut26]`](../references/bibliography.md#bib-sut26)）。
+  素数の誤差は正負の両側に揺れるのに、重み付きの和を**上からしか抑えられないとき、なぜ零点の位置を縛れるのだろうか**。項の符号が揃う性質から片側評価で足りる理由を示し、割り算の余りごとに素数が無限にあることも証明するが、余りごとに素数を分けられただけでは誤差を平方根まで抑える保証は得られない。
+- **第IX部　ひねった和に目標を移す**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）
 
-  一方で、クレイ数学研究所の2026年12月4日の声明（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）等に基づき整理すると、2026年12月15日時点でも、人間が読める形への書き直しと数学的検証が進められている段階にあり<!--mn:mn-1-10-->、学術誌での論文査読・出版の完了は確認されておらず、ミレニアム懸賞問題の正式認定も別の段階としてまだ行われていない。そこで<!--ch:lean-verification..verification-stages-->[第84章](./ch84-lean-formal-verification.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->では命題定義の監査と独立チェッカーの仕組み（原版と短縮版それぞれの検算対象の違いを含む）、およびLean検査・人間の理解・学術誌査読・賞の認定という段階の違いを掘り下げる。続く<!--ch:unconditional-consequences..abelian-dedekind-short-intervals-->[第87章](./ch87-consequences-for-primes.md)〜[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->ではディリクレGRHとリーマン予想から導かれる素数分布（算術級数や2次体を含む）の平方根誤差評価とルジャンドル予想など短区間に残る壁を確かめ、<!--ch:least-nonresidue-primality-->[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->では導手に一様な指標和評価から最小平方非剰余や素数判定の小さな証人へと展開する。末尾の<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->では、今回の証明から従う範囲（2次体のデデキントゼータなど）に加え、高次のデデキントゼータ等を一括りに未解決とはせずそれぞれ独自の射程と検証段階を持つ別の後続研究があること、さらに一般の保型$L$関数に対するGRHや双子素数予想などは別の問題として残ることを切り分けて今後の数学を展望する。
+  すべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
 
-  ::: margin mn-1-10 | 検証区分の整理 | 2026年12月15日時点でも、人間が読める形への書き直しと数学的検証が進められている段階にあり
-  2026年12月15日時点の状況は、対象と各段階を厳密に区別して把握する必要があります。まず原版の**形式証明の公開**（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、原版に対する**公式Lean 4カーネルによる機械検証**（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)・[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）、および11月25日公開の短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）と原版のそれぞれに対する**独立した証明チェッカーによる検証**（[`[Sut26]`](../references/bibliography.md#bib-sut26)）は完了しています。
+**第3の流れ：数体と格子の対称性から独立な像の体積を上下で挟み、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
+
+- **第X部　数体で素数を分ける**（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）
+
+  <!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の和に現れる素数を、単なる余りではなく「広げた数の世界（たとえば虚数単位$i$を加えた世界）でさらに割れるか、割れないまま残るか」の違いで読み直せないだろうか。広げた数の世界（数体）とそのゼータ・ヘッケ$L$関数で素数を役割ごとに仕分けるが、割れないまま残る素数の性質をどうやって大きさの比較へ変えるかが次に残る。
+- **第XI部　格子から係数を取り出す**（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）
+
+  平面や空間に規則正しく並んだ点（格子）を距離ごとに数えて波の式にまとめると、なぜ内積をとるだけで欲しい$1$つの係数を抜き出せるのだろうか。波の対称性から関数空間が有限次元に縛られる仕組みを確かめるが、高次元の格子をいくつも束ねるとき、対称性の多い格子を他と同じ重みで$1$回ずつ数えてよいのかという問いが生じる。
+- **第XII部　格子の対称性と内積**（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）
+
+  どの素数で見ても同じ形に見える格子の仲間が有限種類に収まることを確かめ、それぞれの対称性の個数で重みを調整すれば、有限個の格子の集まりでどんな内積が作れるだろうか。こうして有限個の格子の上の関数と連続的な波を結ぶ舞台が整うが、そこから素数ごとの「割り切れやすさ」を引き出す操作がまだ足りない。
+- **第XIII部　可除性の得と損**（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）
+
+  第VII部の補助多項式の代わりに格子の波を何回も微分した値を使えば、第X部で割れないまま残った素数で何度も割り切れる性質を取り出せるだろうか。高階の微分で大きな「割り切れやすさ」の利得が生まれる一方、選ぶ点の座標が重なると利得が消えてしまうため、衝突を抑える配置を工夫しても、取り出した矢印たちが潰れずに残るかはまだ分からない。
+- **第XIV部　独立な像と体積の上限**（<!--ch:theta-kernels-seesaw..gram-upper-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）
+
+  **同じ向きの矢印ばかりではいくら長くても面積や体積を作れない**ように、格子から写した矢印（ベクトル）たちが独立な向きを張ることはどう保証できるだろうか。平均とばらつきの評価で独立な矢印の本数を確保し、短い矢印に選び直して「素数で割り切れる分」をくくり出すと箱の体積を素数和つきの式で**上から**抑えられるが、体積が$0$に近づき得る限り素数和はまだ縛れない。
+- **第XV部　体積の下限から零点へ**（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）
+
+  第XIV部と同じ矢印たちが張る$0$でない体積を、「$0$でない整数の絶対値は$1$以上である」という事実とヘッケ$L$関数の値で**下からも**測れないだろうか。**同じ体積を上下から測って比べることで余計な共通項を消し去り、文献の諸定理を入力として<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数のGRHと法$1$の素数のリーマン予想を導いて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻る**が、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
+
+**第4の流れ：証明の版と形式検証の意味を確かめ、素数の問いへ帰る（第XVI部〜第XVII部）**
+
+- **第XVI部　証明の版と検証**（<!--ch:original-main-inequality-cells..verification-stages-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->）
+
+  計算機が膨大なコードを検査して「証明が通った」と出力したとき、検査された式が私たちの考えたリーマン予想そのものであることや、人間の理解・論文査読・懸賞問題の認定との違いはどう確かめればよいだろうか。長い窓の別経路とも比べながら命題の定義と使用公理を確かめ、計算機による**形式検証**（formal verification）の完了と、人間が読める形への書き直しや学術誌の査読・懸賞問題の正式認定とが別々の段階にあること<!--mn:mn-1-10-->を切り分けたうえで、元の素数の問いへ立ち返る。
+
+  ::: margin mn-1-10 | 検証区分の整理 | 人間が読める形への書き直しや学術誌の査読・懸賞問題の正式認定とが別々の段階にあること
+  2026年12月15日時点の状況は、対象と各段階を厳密に区別して把握する必要があります。まず2026年11月20日の原版**形式証明の公開**（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、翌11月21日の原版に対する**公式Lean 4カーネルによる機械検証**（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)・[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）、および11月25日公開の短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）と原版のそれぞれに対する**独立した証明チェッカーによる検証**（[`[Sut26]`](../references/bibliography.md#bib-sut26)）は完了しています。
 
   これとは別に、**人間が読める形への書き直しと数学的検証**（原版・短縮版それぞれの解説を進めるMichael Rubinstein の資料[`[Rub26]`](../references/bibliography.md#bib-rub26)や、原版の主要ステップを逆向きに辿ったLeonidas Askianakis の構造監査[`[Ask26]`](../references/bibliography.md#bib-ask26)など）は進行中ですが、**学術誌での論文査読**や出版の完了は確認されていません。さらに**クレイ数学研究所**（CMI）による**ミレニアム懸賞問題の正式認定**・賞金授与は別の段階であり、2026年12月4日の声明でも計算機による形式検証と人間による数学的理解・規定上の要件とを区別したうえで、正式認定はまだ行っていません（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）。詳細は「[参考文献 §C](../references/bibliography.md#sec-bib-c)」を参照してください。
   :::
+- **第XVII部　素数の問いに帰る**（<!--ch:unconditional-consequences..least-nonresidue-primality,epilogue-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)・[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）
 
-なお、本書ではルベーグ積分を前提としないため、<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:improper-integrals-fubini..mollifiers-smoothed-primes-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で使う広義積分と極限の交換定理も巻末補遺へ逃がさず本編の中で基礎から厳密に証明し、<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->では一般的な専門書における標準的定義（ルベーグ積分・超関数・スキーム・アデール保型表現）との対応を解説する。
+  文献の諸定理を入力とした<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の結論（リーマン予想とディリクレ$L$関数のGRH）を使うと、最初の「素数を数える問い」に戻ったとき何がどこまで分かり、それでも何が届かないまま残るのだろうか。**<!--ch:unconditional-consequences..least-nonresidue-primality-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->で割り算の余りごとや広げた数の世界での素数を平方根誤差つきで数え直し**、隣り合う平方数の間の素数といった短い区間の壁や素数判定の手がかりを見極めたのち、<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で後続研究の射程と双子素数予想などの未解決問題を展望する。
+
+なお、本書ではルベーグ積分を前提とせず、<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:improper-integrals-fubini..mollifiers-smoothed-primes-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で使う広義積分と極限の交換定理も本編の中で基礎から証明する。一方で、第VII部で扱う曲線の滑らかなモデルと種数（[`[Poo06]`](../references/bibliography.md#bib-poo06)）や合同ゼータ関数の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）、ならびに第XIII部〜第XV部で補助データの存在や内積・平均・大きさの評価を入力として借りる箇所（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、そのつど出典・仮定・適用範囲を本文中で明示し、<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->では初等的な定義と一般的な専門書の標準的定義との対応を解説する。
 
 広大な登山地図を見渡したところで、もう一度足元の小さな数へ立ち返ろう。$1$から$12$までの自然数を並べると、素数は$2, 3, 5, 7, 11$の$5$個であり、素数計数関数$\pi(12) = 5$はこの$5$個だけを数えて最後の$12$を数え飛ばしてしまう。しかし掛け算の目で見直せば、その数え飛ばした$12$の中にも$2$や$3$といった素数が隠れている。数を掛け算で素数へ分解するとき、そこにはどんな規則があり、それを素数を数えることへどう結びつけられるのだろうか。続く<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->では、この$12$という一つの数から最初の一歩を踏み出す。
 

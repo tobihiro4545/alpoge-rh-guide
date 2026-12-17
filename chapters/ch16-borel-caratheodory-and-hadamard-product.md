@@ -1,6 +1,6 @@
 # 第<!--chnum:hadamard-product-->16<!--/chnum-->章 整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理
 
-<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->で複素スターリング公式とイェンセンの公式を手に入れ、関数の増大度から零点の個数を縛る用意が整った。いよいよ本章では、複素解析における最も美しい因数分解定理――**ジャック・アダマール**（Jacques Hadamard）の**アダマール分解定理**（Hadamard factorization theorem）を証明する。
+<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->で複素スターリング公式とイェンセンの公式を手に入れ、関数の増大度から零点の個数を縛る用意が整った。しかし前章の最後に残った通り、イェンセンの公式だけでは零点を持たない因子$e^{g(z)}$が$e^{z^2}$のように勝手に暴れる可能性をまだ排除できない。いよいよ本章では、複素解析における最も美しい因数分解定理――**ジャック・アダマール**（Jacques Hadamard）の**アダマール分解定理**（Hadamard factorization theorem）を証明してこの壁を突破する。
 
 零でない多項式は、重複度込みの根$a_1, \dots, a_n$が分かれば定数倍$c$を除いて$c\prod_{k=1}^n (z - a_k)$と一意に復元できる。では整関数$\xi(s)$をすべての非自明零点$\rho$から同じように無限積で組み上げたいとき、何が立ちはだかるのだろうか。
 
@@ -8,7 +8,7 @@
 
 第$2$に、無限個の零点$a_1, a_2, \dots$を並べたとき、$\sum |a_k|^{-1} = \infty$では任意の固定$z \ne 0$に対して個別の$1$次因子$1 - z/a_k$の絶対収束条件$\sum_k |z/a_k| < \infty$が破れる。零点$a = \pm n$を組にまとめた正弦型$\prod_{n=1}^\infty (1 - z^2/n^2)$のように順序や組の取り方次第で収束する場合もあるが、素朴な無限積$\prod_k (1 - z/a_k)$は収束が保証されない（たとえば<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->の$1/\Gamma(z)$に対応する$a_k = -k$では、$z = \frac{1}{2}$のとき$\prod_{k=1}^N \bigl(1 + \frac{1}{2k}\bigr) \ge 1 + \frac{1}{2}\sum_{k=1}^N \frac{1}{k} \to +\infty$と発散する）。そこで各因子に収束調整$e^{z/a_k}$を掛けて$1$次の項を相殺する**一次標準因子**$E_1(w) = (1 - w)e^w$を導入すれば、**位数$1$以下**の整関数に対してイェンセンの公式が保証する零点密度のもとで無限積は必ず各コンパクト集合上で因子別に絶対収束かつ広義一様収束し、しかも零点から離れた「安全な円周」の上では下からも評価できる。
 
-この$2$つの壁を突破して得られるアダマール分解定理は、次章（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）で$\xi(s)$の無限積表示と$\zeta'(s)/\zeta(s)$の部分分数展開（負号をつけて$-\zeta'(s)/\zeta(s)$として素数和と結びつける展開）を導き、さらに第III部の**明示公式**（素数の分布とゼータ零点を直接結ぶ公式）へと直結する。<!--ref:hadamard-product#sec-16-1|§{n}.1-->[§16.1](#sec-16-1)<!--/ref-->で**シュワルツの補題**とボレル＝カラテオドリの補題を、<!--ref:hadamard-product#sec-16-2|§{n}.2-->[§16.2](#sec-16-2)<!--/ref-->で整関数の**位数**と標準積を、<!--ref:hadamard-product#sec-16-3|§{n}.3-->[§16.3](#sec-16-3)<!--/ref-->で位数$1$以下の整関数に対するアダマール分解定理を完全証明する。
+この$2$つの壁を突破して得られるアダマール分解定理は、次章（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）で$\xi(s)$の無限積表示と$\zeta'(s)/\zeta(s)$の部分分数展開（負号をつけて$-\zeta'(s)/\zeta(s)$として素数和と結びつける展開）を導き、さらに第IV部〜第V部の**明示公式**（素数の分布とゼータ零点を直接結ぶ公式；<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->・<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->）へと直結する。<!--ref:hadamard-product#sec-16-1|§{n}.1-->[§16.1](#sec-16-1)<!--/ref-->で**シュワルツの補題**とボレル＝カラテオドリの補題を、<!--ref:hadamard-product#sec-16-2|§{n}.2-->[§16.2](#sec-16-2)<!--/ref-->で整関数の**位数**と標準積を、<!--ref:hadamard-product#sec-16-3|§{n}.3-->[§16.3](#sec-16-3)<!--/ref-->で位数$1$以下の整関数に対するアダマール分解定理を完全証明する。
 
 ---
 
@@ -26,9 +26,9 @@
 最大値の原理。
 :::
 
-まず、中心での値$f(0)$と円周上の実部の上界$A_f(R) := \max_{|z| = R}\operatorname{Re} f(z)$から、内側の円板上で関数全体の絶対値と高階導関数を縛る仕組みを直感的に掴もう。
+まず、中心での値$f(0)$と円周上の実部の上界$A_f(R) := \max_{|z| = R}\operatorname{Re} f(z)$から、内側の円板上で関数全体の絶対値と高階導関数を縛る仕組みを直感的に掴もう。たとえば<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で比較した$e^{z^2}\sin(\pi z)$（位数$2$）と$e^{az + b}\sin(\pi z)$（位数$1$）はまったく同じ零点集合$\mathbb{Z}$を持つが、零点のない因子を指数関数$e^{g(z)}$で書いたとき$|e^{g(z)}| = e^{\operatorname{Re} g(z)}$となるため、増大度の上界から直接得られるのは「$|g(z)|$ではなく実部$\operatorname{Re} g(z)$の上界」だけである。
 
-実関数なら、$\cos(e^{t^2})$のように値が$[-1, 1]$に有界であっても、振動がどれほど速くても構わないから導関数の増大は何も縛られない。一方、**正則関数**$f = u + iv$でも、定数関数$f(z) \equiv iM$（$M \in \mathbb{R}$）を考えれば$A_f(R) = 0$のまま$|f(z)| = |M|$をいくらでも大きくできるため、実部の上界$A_f(R)$だけでは$|f(z)|$自体は抑えられない。しかし$u$と$v$はコーシー＝リーマンの方程式$\partial_x u = \partial_y v,\ \partial_y u = -\partial_x v$で固く結ばれているため、中心値$f(0)$と実部の上界$A_f(R)$を合わせれば、原点からのズレ$f(z) - f(0)$の虚部だけが勝手に大きく揺れることはできず、内側の円板$|z| \le r < R$上の$|f(z)|$とすべての高階導関数が制御される<!--mn:mn-16-1-->。
+では、実部の上界だけで$g(z)$そのものを縛れるのか。実関数なら、$\cos(e^{t^2})$のように値が$[-1, 1]$に有界であっても、振動がどれほど速くても構わないから導関数の増大は何も縛られない。一方、**正則関数**$f = u + iv$でも、定数関数$f(z) \equiv iM$（$M \in \mathbb{R}$）を考えれば$A_f(R) = 0$のまま$|f(z)| = |M|$をいくらでも大きくできるため、実部の上界$A_f(R)$だけでは$|f(z)|$自体は抑えられない。しかし$u$と$v$はコーシー＝リーマンの方程式$\partial_x u = \partial_y v,\ \partial_y u = -\partial_x v$で固く結ばれているため、中心値$f(0)$と実部の上界$A_f(R)$を合わせれば、原点からのズレ$f(z) - f(0)$の虚部だけが勝手に大きく揺れることはできず、内側の円板$|z| \le r < R$上の$|f(z)|$とすべての高階導関数が制御される<!--mn:mn-16-1-->。
 
 ::: margin mn-16-1 | 中心値と実部の上界が要る理由 | 中心値$f(0)$と実部の上界$A_f(R)$を合わせれば
 純虚数の定数$f(z) \equiv iM$は$\operatorname{Re} f \equiv 0$ゆえ$A_f(R) = 0$ですが、$|f(z)| = |M|$は任意に大きくなり得ます。そのため絶対値$|f(z)|$を抑えるには$A_f(R)$だけでなく中心値$f(0)$の情報も不可欠です。一方、$g(z) := f(z) - f(0)$と中心で値を差し引くと$g(0) = 0$かつ$\operatorname{Re} g \le A_f(R) - \operatorname{Re} f(0)$となり、下の補助写像とシュワルツの補題によって、内側の円板$|z| \le r < R$上での$|g(z)|$の変動幅と高階導関数が一斉に抑えられます。
@@ -414,8 +414,10 @@ $R \to \infty$（$r \ge R \to \infty$）で右辺は$0$へ収束するため$g^{
 
 なお**位数$1$以下の仮定を外すと定理の結論は保てない**。位数$2$の$e^{z^2}$は零点を持たないのに$e^{A + Bz}$の形に書けない。また位数$2$の$\sin(\pi z^2)$は非零零点が$\pm\sqrt{n}, \pm i\sqrt{n}$（$n \in \mathbb{N}$）で$\sum |a_k|^{-2} = 4\sum_{n=1}^\infty \frac{1}{n}$が発散する。このとき$w \to 0$で$E_1(w) - 1 = -\frac{w^2}{2} + O(|w|^3)$なので、固定した$z \ne 0$に対し$w = z/a_k$で$\sum_k |E_1(z/a_k) - 1| = \infty$となり、$1$次標準積は**絶対収束しない**（一方、各$n$の$4$個の$E_1$を組にすると$\prod_{\varepsilon \in \{\pm 1, \pm i\}} E_1\bigl(\frac{z}{\varepsilon\sqrt{n}}\bigr) = 1 - \frac{z^4}{n^2}$となり、この順に群にすれば収束する）。すなわち位数$2$では逆数$2$乗和の収束（標準積の絶対収束）や指数多項式が$1$次以下となる保証が失われる（<!--ex:hadamard-product#exr-16-4|問題 {n}.4-->[問題 16.4](../exercises/ex16.md#exr-16-4)<!--/ex-->）。
 
+逆に言えば、定理の証明で「位数$\le 1$」という増大度の仮定が効いたのはちょうど次の$2$か所である。第$1$に、イェンセンの不等式から零点個数を$n_f(r) \le K r^{5/4}$と抑え、標準積$P(z)$の絶対収束と安全な円周上の下界を得た点。第$2$に、商$e^{g(z)}$の実部増大$\operatorname{Re} g(z) \le C_4 r^{3/2}$へボレル＝カラテオドリの補題を適用し、$r \to \infty$で$k \ge 2$の高階導関数$g^{(k)}(0) = 0$を導いて指数因子を$e^{A + Bz}$に閉じ込めた点である。さらにこの因子分解の対数微分$f'/f$をとると定数$A$は消えて$1$次係数$B$と零点和$\sum_k \bigl(\frac{1}{z - a_k} + \frac{1}{a_k}\bigr)$だけが残る――次章ではいよいよこの分解定理を$\xi(s)$に適用し、非自明零点たちの無限積と個数公式へ進む。
+
 ::: tip ここを覚えておこう（後の章への伏線）：$\xi(s)$のアダマール積と明示公式への橋渡し
-<!--ref:hadamard-product#thm-16-1|定理 {n}.1-->[定理 16.1](#thm-16-1)<!--/ref-->は、1859年のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）で対称な零点を組にした積表示が詳しい証明なしに用いられた箇所へ現代的な裏付けを与えます。次章（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）では、オイラー積分による初等的な上下評価と関数等式を用いて$\xi(s)$の位数が$1$であることを示し（<!--ref:zeros#lem-17-1|補題 {n}.1-->[補題 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#lem-17-1)<!--/ref-->；前章のスターリング公式は増大度の直観と零点個数公式$N(T)$の主部導出に用います）、$\xi(s) = e^{A + Bs}\prod_\rho\bigl(1 - \frac{s}{\rho}\bigr)e^{s/\rho}$と$\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開を導きます。この展開へ負号をつけた$-\frac{\zeta'(s)}{\zeta(s)}$が、第III部の明示公式と素数定理の出発点になります。
+<!--ref:hadamard-product#thm-16-1|定理 {n}.1-->[定理 16.1](#thm-16-1)<!--/ref-->は、1859年のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）で対称な零点を組にした積表示が詳しい証明なしに用いられた箇所へ現代的な裏付けを与えます。次章（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）では、オイラー積分による初等的な上下評価と関数等式を用いて$\xi(s)$の位数が$1$であることを示し（<!--ref:zeros#lem-17-1|補題 {n}.1-->[補題 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#lem-17-1)<!--/ref-->；前章のスターリング公式は増大度の直観と零点個数公式$N(T)$の主部導出に用います）、$\xi(s) = e^{A + Bs}\prod_\rho\bigl(1 - \frac{s}{\rho}\bigr)e^{s/\rho}$と$\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開を導きます。この展開へ負号をつけた$-\frac{\zeta'(s)}{\zeta(s)}$が、第IV部の平滑化明示公式（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）や第V部の古典的明示公式・素数定理（<!--ch:explicit-formula..pnt-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）の出発点になります。
 :::
 
 ---

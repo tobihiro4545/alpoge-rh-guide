@@ -1,8 +1,8 @@
 # 第<!--chnum:functional-equation-->14<!--/chnum-->章 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密
 
-<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分$H(s)$によってゼータ関数$\zeta(s)$を$\mathbb{C} \setminus \{1\}$へ一意に解析接続し、負の整数値$\zeta(-n) = (-1)^n \frac{B_{n+1}}{n+1}$と自明な零点$\zeta(-2k) = 0$を手に入れた。
+<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でハンケル積分$H(s)$によってゼータ関数$\zeta(s)$を$\mathbb{C} \setminus \{1\}$へ一意に解析接続し、負の整数値$\zeta(-n) = (-1)^n \frac{B_{n+1}}{n+1}$と自明な零点$\zeta(-2k) = 0$を手に入れた。だがそこには、次のような問いがすぐ残った。負の偶数$s = -2k$は本当に単純零点なのか、$\operatorname{Re}(s) < 0$にこれ以外の零点は一切ないのか、そして$\zeta(-1) = -\frac{1}{12}$や$\zeta(-3) = \frac{1}{120}$がなぜ右半平面の$\zeta(2) = \frac{\pi^2}{6}$や$\zeta(4) = \frac{\pi^4}{90}$と同じ有理数構造に結びつくのか。
 
-では、右半平面$\operatorname{Re}(s) > 1$と左半平面$\operatorname{Re}(s) < 0$の$\zeta(s)$を結ぶ等式の両端に、たとえば$s = 2$での$\zeta(2) = \frac{\pi^2}{6}$と$1 - s = -1$での解析接続の値$\zeta(-1) = -\frac{1}{12}$（発散級数の通常の和ではない）がなぜ並んで現れるのだろうか。交代級数の形式計算からオイラーが予見した$s$と$1 - s$のつながり（[`[Eul1749]`](../references/bibliography.md#bib-eul1749)）を、本章では1859年のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）の第$1$証明の道筋に沿って厳密に確かめる。あわせて、右半平面のオイラー積に対し左半平面には負の偶数の自明な零点$\zeta(-2k) = 0$が並び$s = 1$だけに極があるという左右の歪みを消す**完備化**（completion）とは何かを明らかにする。
+交代級数の形式計算からオイラーが予見した$s$と$1 - s$のつながり（[`[Eul1749]`](../references/bibliography.md#bib-eul1749)）を、本章では1859年のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）の第$1$証明の道筋に沿って厳密に確かめ、これらの問いに一挙に答える。あわせて、右半平面のオイラー積に対し左半平面には負の偶数の自明な零点$\zeta(-2k) = 0$が並び$s = 1$だけに極があるという左右の歪みを消す**完備化**（completion）とは何かを明らかにする。
 
 この章の主役は$2$つの定理である。第$1$に、ハンケル路の外円を無限大へ膨らませて虚軸上の極$\pm 2\pi i k$の留数を残らず拾い上げることで、$\zeta(s)$と$\zeta(1 - s)$を直結する**リーマンの非対称形関数等式**を証明する。これによって、左半平面$\operatorname{Re}(s) < 0$の零点が単純な自明な零点$-2, -4, \dots$に限られることと、オイラーの正偶数公式$\zeta(2k) = (-1)^{k-1}\frac{(2\pi)^{2k}B_{2k}}{2(2k)!}$が一気に確定する。
 
@@ -12,7 +12,7 @@ $$
 $$
 を導入する。$\xi(s)$は極も自明な零点もすべて相殺した**整関数**となり、美しい鏡像対称性$\xi(s) = \xi(1 - s)$および$\xi(\overline{s}) = \overline{\xi(s)}$を満たす。この対称性のおかげで、素数の謎を握るすべての非自明零点は閉帯$0 \le \operatorname{Re}(s) \le 1$に閉じ込められ、臨界線$\operatorname{Re}(s) = \frac{1}{2}$を挟む$4$つ組対称配置に従うことが確定するのである！
 
-<!--ref:functional-equation#sec-14-1|§{n}.1-->[§14.1](#sec-14-1)<!--/ref-->で外円展開と非対称形関数等式を、<!--ref:functional-equation#sec-14-2|§{n}.2-->[§14.2](#sec-14-2)<!--/ref-->で完備化関数$\xi(s)$と対称形関数等式を証明し、<!--ref:functional-equation#sec-14-3|§{n}.3-->[§14.3](#sec-14-3)<!--/ref-->で「なぜ$\pi^{-s/2}\Gamma(s/2)$という因子が有限素数のオイラー積を完備化するのか」という数論的な意味と、次章以降の展望を掘り下げる。
+<!--ref:functional-equation#sec-14-1|§{n}.1-->[§14.1](#sec-14-1)<!--/ref-->で外円展開と非対称形関数等式を、<!--ref:functional-equation#sec-14-2|§{n}.2-->[§14.2](#sec-14-2)<!--/ref-->で完備化関数$\xi(s)$と対称形関数等式を証明し、<!--ref:functional-equation#sec-14-3|§{n}.3-->[§14.3](#sec-14-3)<!--/ref-->で「なぜ$\pi^{-s/2}\Gamma(s/2)$という因子が有限素数のオイラー積を完備化するのか」という数論的な意味と、鏡像対称性だけでは臨界線上に零点を縛りきれない理由を確かめて次章以降の成長度解析へつなぐ。
 
 ---
 
@@ -36,7 +36,7 @@ $\operatorname{Re}(s) > 1$における$\zeta(s) = \sum_{n=1}^\infty n^{-s} \ne 0
 ハンケル積分$H(s)$の定義（<!--ref:continuation#def-13-1|定義 {n}.1-->[定義 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#def-13-1)<!--/ref-->）、$\zeta(s) = \Gamma(1 - s)H(s)$（<!--ref:continuation#thm-13-1|定理 {n}.1-->[定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->）、および$\zeta(-2k) = 0$。
 :::
 
-<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の<!--ref:continuation#fig-13-01|対話型図解 {n}.1-->[対話型図解 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#fig-13-01)<!--/ref-->で観察した実験を定理へ変えよう。小円半径$r \in (0, 2\pi)$で定義されたハンケル積分$H(s)$と、巨大な外円半径$R_N := (2N + 1)\pi$を組み合わせると、その間にある被積分関数$\frac{(-z)^{s - 1}}{e^z - 1}$の極は虚軸上の$\pm 2\pi i k$（$k = 1, \dots, N$）だけである。外円半径$R_N = (2N + 1)\pi$はちょうど隣り合う極$2\pi i N$と$2\pi i (N + 1)$の真中を通るため、外円上で分母$e^z - 1$が$0$に近づくのを防ぎ、$\left|\frac{1}{e^z - 1}\right| < 2$という$N$に依らない絶対定数で一様に抑えられる。
+<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の<!--ref:continuation#fig-13-01|対話型図解 {n}.1-->[対話型図解 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#fig-13-01)<!--/ref-->で観察した実験を定理へ変えよう。小円半径$r \in (0, 2\pi)$で定義されたハンケル積分$H(s)$に対し、まず最小の外円半径$R_1 := 3\pi$をとって考えてみると、小円と外円の間に捕まる$\frac{(-z)^{s - 1}}{e^z - 1}$の極は最初の共役対$z = \pm 2\pi i$の$2$個だけである。一般に巨大な外円半径$R_N := (2N + 1)\pi$を組み合わせると、その間にある極は虚軸上の$\pm 2\pi i k$（$k = 1, \dots, N$）だけになり、外円半径$R_N = (2N + 1)\pi$はちょうど隣り合う極$2\pi i N$と$2\pi i (N + 1)$の真中を通るため、外円上で分母$e^z - 1$が$0$に近づくのを防ぎ、$\left|\frac{1}{e^z - 1}\right| < 2$という$N$に依らない絶対定数で一様に抑えられる。こうして$N \to \infty$で拾い上げた$\pm 2\pi i k$の留数和が、そっくりそのままディリクレ級数$\zeta(1 - s) = \sum_{k=1}^\infty k^{s - 1}$に姿を変えるのである。
 
 <a id="lem-14-1"></a>
 > **補題 14.1（外円$|z| = (2N + 1)\pi$上における$\frac{1}{e^z - 1}$の一様有界性）**
@@ -236,8 +236,8 @@ $$
 $$
 という完璧な左右対称の式が現れる！
 
-さらに驚くべきことに、この組合せ$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)\zeta(s)$は「極と自明な零点の整理」まで自動でやってのける<!--mn:mn-14-3-->：
-- 負の偶数$s = -2k$（$k \in \mathbb{N}$）では、$\zeta(s)$の$1$位の自明な零点と$\Gamma(s/2)$の$1$位の極が**$1$対$1$にぶつかって互いに相殺し**、正則で$0$でない有限値へ変わる。
+このように、$s \leftrightarrow 1 - s$の対称性は$\zeta(s)$単独では成り立たず（左半平面には自明な零点があり右半平面には$s = 1$の極があるため）、$\Gamma_\mathbb{R}(s) := \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$を添えて初めて現れる。さらに驚くべきことに、この組合せ$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)\zeta(s)$は「極と自明な零点の整理」まで自動でやってのける<!--mn:mn-14-3-->：
+- 負の偶数$s = -2k$（$k \in \mathbb{N}$）では、$\zeta(s)$の$1$位の自明な零点と$\Gamma(s/2)$の$1$位の極が**$1$対$1$にぶつかって互いに相殺し**、正則で$0$でない有限値へ変わる。たとえば$s = -2 + h$（$h \to 0$）と近づけると$\Gamma(s/2) = \Gamma(-1 + h/2) = -\frac{2}{h} + O(1)$である一方$\zeta(-2 + h) = \zeta'(-2)h + O(h^2)$となるため、積$\Gamma(s/2)\zeta(s)$では$1/h$と$h$がちょうど打ち消し合い、関数等式から$\xi(-2) = \xi(3) = \frac{3}{2\pi}\zeta(3) > 0$と確かめられる。
 - 残る極は$\zeta(s)$の$s = 1$（単純極）と$\Gamma(s/2)$の$s = 0$（単純極）の$2$個だけだが、対称多項式$\frac{1}{2}s(s - 1)$を掛けさえすればその$2$個の極もきれいに包み込まれて、**$\mathbb{C}$全体の整関数**$\xi(s)$が完成する！
 
 ::: margin mn-14-3 | $\Gamma(s/2)$の極と自明な零点の1対1相殺 | 極と自明な零点の整理
@@ -335,10 +335,30 @@ $$
 2. $s$を臨界線$\operatorname{Re}(s) = \frac{1}{2}$上へ重ねると$1 - s = \overline{s}$となり、$\Xi(t) = \xi\bigl(\frac{1}{2} + it\bigr)$が実数値の偶関数となる観察を定理の結論と結びつけて確認しよう。
 :::
 
+しかし、ここで自然な疑問が生じる。美しい対称性$\xi(s) = \xi(1 - s)$と$\xi(\overline{s}) = \overline{\xi(s)}$を手に入れただけで、「すべての非自明零点は臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に乗らざるを得ない」とまで言えるのだろうか。答えは**否**である。たとえば臨界線から外れた仮想の零点$\rho_0 = \frac{3}{4} + it$（$t > 0$）と、その反射像を含む$4$点組$\bigl\{\frac{3}{4} \pm it,\ \frac{1}{4} \pm it\bigr\}$を根に持つ$4$次多項式
+$$
+Q(s) := \left(\left(s - \frac{1}{2}\right)^2 - \left(\frac{1}{4} + it\right)^2\right)\left(\left(s - \frac{1}{2}\right)^2 - \left(\frac{1}{4} - it\right)^2\right)
+$$
+を作ると、展開係数はすべて実数かつ$\bigl(s - \frac{1}{2}\bigr)^2$の偶関数なので$Q(1 - s) = Q(s)$と$Q(\overline{s}) = \overline{Q(s)}$の両方を満たすが、根の実部は$\frac{1}{4}$と$\frac{3}{4}$であって臨界線上にはない。つまり反射対称性だけでは臨界線外の$4$点組を排除できないのである。
+
 ---
 
 <a id="sec-14-3"></a>
 ## §14.3 有限素数と「無限素点」の調和――なぜ$\pi^{-s/2}\Gamma(s/2)$が現れるのか
+
+::: prereq
+### 実区間$(0, 1)$上の符号 | <!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->
+すべての$x \in (0, 1)$に対する$\zeta(x) < 0$。
+
+### オイラー積と無零点領域 | <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
+$\operatorname{Re}(s) > 1$における$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$と$\zeta(s) \ne 0$。
+
+### ガンマ関数の積分表示 | <!--ref:gamma-function#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->
+$\operatorname{Re}(w) > 0$における積分表示$\Gamma(w) = \int_0^\infty e^{-u} u^{w - 1}\,du$。
+
+### $\xi(s)$の整関数性と対称性 | <!--ref:functional-equation#thm-14-2|§{n}.2 定理 {n}.2-->[§14.2 定理 14.2](#thm-14-2)<!--/ref-->
+$\xi(s)$の整関数性、$\xi(s) = \xi(1 - s)$、および$\xi(\overline{s}) = \overline{\xi(s)}$。
+:::
 
 ここで<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->で掲げた疑問に立ち返ろう。なぜ$\operatorname{Re}(s) > 1$で素数の積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$として与えられるゼータ関数の対称性を取り出すのに、素数とは一見無関係な$\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$という超越関数が必要になるのだろうか。
 
@@ -352,16 +372,18 @@ $$
 $$
 となる！ すなわち、$\Gamma_\mathbb{R}(s) := \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$は$\operatorname{Re}(s) > 0$において**実数直線$\mathbb{R}$上のガウス関数$e^{-\pi x^2}$のメリン変換**として表される。
 
-**ジョン・テイト**（John Tate）の1950年学位論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）や大域体の保型論に代表される現代の数論の視点で見ると、有理数体$\mathbb{Q}$の「大きさの測り方（絶対値）」は、素数$p = 2, 3, 5, \dots$ごとに定まる$p$進絶対値（**有限素点**）と、通常の実数としての実絶対値$|x|$（**無限素点**）が対等に並んでいる。
-- $\operatorname{Re}(s) > 1$におけるオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は各有限素点の局所因子だけを掛け合わせたものであり、実数方向の「無限素点」の因子を含まない。そこに無限素点を代表するガウス関数$e^{-\pi x^2}$（フーリエ変換しても自分自身に戻る自己双対性を持つ；厳密な証明は<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->の先取りである）のメリン変換$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$を添えて**完備化**した積$\Gamma_\mathbb{R}(s)\zeta(s)$は、$s \leftrightarrow 1 - s$の鏡像対称性を持ち、$s = 0, 1$にのみ単純極を持つ（逆に、$\Gamma_\mathbb{R}(s)\zeta(s)$が$s = -2k$で正則かつ非零である一方で$\Gamma_\mathbb{R}(s)$が$s = -2k$に単純極を持つため、$\Gamma_\mathbb{R}(s)$を欠く$\zeta(s)$には自明な零点$-2, -4, \dots$が現れて左右非対称になる）。
+**ジョン・テイト**（John Tate）の1950年学位論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）や大域体の保型論に代表される現代の数論の視点で見ると、有理数体$\mathbb{Q}$の「大きさの測り方（絶対値）」は、素数$p = 2, 3, 5, \dots$ごとに定まる$p$進絶対値（**有限素点**）と、通常の実数としての実絶対値$|x|$（**無限素点**）が対等に並んでいる。ここで整数$12 = 2^2 \cdot 3$で小さな数値実験をしてみよう。素数$p$で何回割り切れるかを指数$v_p(m)$とし$p$進絶対値を$|m|_p := p^{-v_p(m)}$と測ると、$|12|_2 = 2^{-2} = \frac{1}{4}$、$|12|_3 = 3^{-1} = \frac{1}{3}$、$p \ge 5$で$|12|_p = 1$となり、通常の実絶対値$|12|_\infty = 12$とすべて掛け合わせると$12 \cdot \frac{1}{4} \cdot \frac{1}{3} = 1$に釣り合う。すべての有限素点と無限素点を並べて初めて大域的な釣り合いが現れるのだ。
+- $\operatorname{Re}(s) > 1$におけるオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は各有限素点の局所因子だけを掛け合わせたものであり、実数方向の「無限素点」の因子を含まない。そこに無限素点を代表するガウス関数$e^{-\pi x^2}$（フーリエ変換しても自分自身に戻る自己双対性を持つ；厳密な証明は第IV部の<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->で与える）のメリン変換$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)$を添えて**完備化**した積$\Gamma_\mathbb{R}(s)\zeta(s)$は、$s \leftrightarrow 1 - s$の鏡像対称性を持ち、$s = 0, 1$にのみ単純極を持つ（逆に、$\Gamma_\mathbb{R}(s)\zeta(s)$が$s = -2k$で正則かつ非零である一方で$\Gamma_\mathbb{R}(s)$が$s = -2k$に単純極を持つため、$\Gamma_\mathbb{R}(s)$を欠く$\zeta(s)$には自明な零点$-2, -4, \dots$が現れて左右非対称になる）。
 - さらに、$\Gamma_\mathbb{R}(s)\zeta(s)$に残る$s = 0, 1$の$2$つの単純極を対称多項式$\frac{1}{2}s(s - 1)$で取り除いたものが整関数$\xi(s) = \frac{1}{2}s(s - 1)\Gamma_\mathbb{R}(s)\zeta(s)$であり、極も自明な零点もすべて除かれたうえで対称性$\xi(s) = \xi(1 - s)$を保つ大域対象となるのである。
 
-さらに<!--ref:functional-equation#thm-14-2|定理 {n}.2-->[定理 14.2](#thm-14-2)<!--/ref-->と$\operatorname{Re}(s) > 1$のオイラー積による無零点性を合わせれば、整関数$\xi(s)$の零点（すなわち$\zeta(s)$の自明でない零点、<!--ex:functional-equation#exr-14-3|問題 {n}.3-->[問題 14.3](../exercises/ex14.md#exr-14-3)<!--/ex-->）はすべて**閉帯$0 \le \operatorname{Re}(s) \le 1$**に閉じ込められる。変換$s \mapsto 1 - s$は中心$s = \frac{1}{2}$に関する**点対称**、$s \mapsto \overline{s}$は実軸に関する**鏡映**、両者の合成$s \mapsto 1 - \overline{s}$は臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関する**鏡映**を与える。さらに<!--ex:functional-equation#exr-14-3|問題 {n}.3-->[問題 14.3](../exercises/ex14.md#exr-14-3)<!--/ex--> (3)で示すように実軸上ではすべての$x \in \mathbb{R}$で$\xi(x) > 0$となって零点が存在しない（すなわち$\operatorname{Im}(\rho) \ne 0$）ため、非自明零点は臨界線外では相異なる$4$点組$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$をなし、臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$上では$1 - \rho = \overline{\rho} \ne \rho$となって相異なる$2$点組$\{\rho, \overline{\rho}\}$へ退化する。左右の境界$\operatorname{Re}(s) = 0, 1$上に零点がないことは第III部（素数定理）で証明する（開帯$0 < \operatorname{Re}(s) < 1$を**臨界帯**、中央の鏡$\operatorname{Re}(s) = \frac{1}{2}$を**臨界線**と呼び、閉帯と区別する）。
+さらに<!--ref:functional-equation#thm-14-2|定理 {n}.2-->[定理 14.2](#thm-14-2)<!--/ref-->と$\operatorname{Re}(s) > 1$のオイラー積による無零点性を合わせれば、整関数$\xi(s)$の零点（すなわち$\zeta(s)$の自明でない零点、<!--ex:functional-equation#exr-14-3|問題 {n}.3-->[問題 14.3](../exercises/ex14.md#exr-14-3)<!--/ex-->）はすべて**閉帯$0 \le \operatorname{Re}(s) \le 1$**に閉じ込められる。変換$s \mapsto 1 - s$は中心$s = \frac{1}{2}$に関する**点対称**、$s \mapsto \overline{s}$は実軸に関する**鏡映**、両者の合成$s \mapsto 1 - \overline{s}$は臨界線$\operatorname{Re}(s) = \frac{1}{2}$に関する**鏡映**を与える。また実軸上ではすべての$x \in \mathbb{R}$で$\xi(x) > 0$となるため（実際、$x > 1$では各因子が正、$x = 1$では$\xi(1) = \frac{1}{2} > 0$、$x \in (0, 1)$では$\frac{1}{2}x(x - 1) < 0$と<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref--> (3)の$\zeta(x) < 0$から正、さらに$x \le 0$は$\xi(x) = \xi(1 - x) > 0$で直ちに従う；細部は<!--ex:functional-equation#exr-14-3|問題 {n}.3-->[問題 14.3](../exercises/ex14.md#exr-14-3)<!--/ex--> (3)）、$\operatorname{Im}(\rho) \ne 0$が成り立ち、非自明零点は臨界線外では相異なる$4$点組$\{\rho, 1 - \rho, \overline{\rho}, 1 - \overline{\rho}\}$をなし、臨界線$\operatorname{Re}(\rho) = \frac{1}{2}$上では$1 - \rho = \overline{\rho} \ne \rho$となって相異なる$2$点組$\{\rho, \overline{\rho}\}$へ退化する。左右の境界$\operatorname{Re}(s) = 0, 1$上に零点がないことは第V部（<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）で証明する（開帯$0 < \operatorname{Re}(s) < 1$を**臨界帯**、中央の鏡$\operatorname{Re}(s) = \frac{1}{2}$を**臨界線**と呼び、閉帯と区別する）。
+
+こうして非自明零点の配置と$4$つ組対称性は確定したが、先ほどの$Q(s)$の例で見た通り、対称性だけでは臨界線外の零点を排除できない。素数分布を本当に支配するのは零点の「高さごとの個数」と「$\xi(s)$の零点積」であり、そのためにはまず$\xi(s)$の増大度を測り（<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->のスターリング公式）、円周上の増大度から零点の個数を上から抑える（同じくイェンセンの公式）必要がある。
 
 ::: tip ここを覚えておこう（後の章への伏線）：整関数$\xi(s)$から零点積・明示公式・リーマン予想へ
 本章で完成した整関数$\xi(s)$と関数等式は、ここから本書全体を貫く背骨になります：
 1. <!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->〜<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では、$\xi(s)$にスターリング公式とアダマール分解定理を適用してすべての非自明零点の無限積$\xi(s) = e^{A + Bs}\prod_\rho(1 - s/\rho)e^{s/\rho}$と零点個数公式$N(T)$を導き、リーマン予想を定式化します。
-2. 第III部（<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->・<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->）では、いま直感に触れたガウス関数$e^{-\pi x^2}$とヤコビのテータ関数$\theta(x) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 x}$の反転公式から$\xi(s) = \xi(1 - s)$を導く**リーマンの第$2$証明**（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）を厳密に読み解きます。
+2. 第IV部の<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->および第V部の<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->では、いま直感に触れたガウス関数$e^{-\pi x^2}$とヤコビのテータ関数$\theta(x) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 x}$の反転公式から$\xi(s) = \xi(1 - s)$を導く**リーマンの第$2$証明**（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）を厳密に読み解きます。
 :::
 
 ---
@@ -386,7 +408,7 @@ $$
 
 #### 2. 1859年リーマン原論文の複素積分と、本書の現代的再構成
 
-この予見を複素解析の定理へ昇華させたのが、1859年11月のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）である。リーマンは$\int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$から正の実軸を回り込む複素積分へ移って$\zeta(s)$を$\mathbb{C} \setminus \{1\}$へ解析接続し、さらに積分路を外側へ広げて虚軸上の極の留数和から関数等式を導いた（直後にテータ関数による第$2$証明も与えており、両者は第III部で詳しく読む）。
+この予見を複素解析の定理へ昇華させたのが、1859年11月のリーマン原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）である。リーマンは$\int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$から正の実軸を回り込む複素積分へ移って$\zeta(s)$を$\mathbb{C} \setminus \{1\}$へ解析接続し、さらに積分路を外側へ広げて虚軸上の極の留数和から関数等式を導いた（直後にテータ関数による第$2$証明も与えており、両者は第V部の<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で詳しく読む）。
 
 もっとも1859年論文は凝縮された短い論考であり、対数枝の切断領域、外円の一様有界性、巻き数や極限操作の細部は多くが行間に委ねられていた。前章と本章で、メリン積分の剰余評価、単連結領域$\Omega_N$内の閉曲線の巻き数計算、外円上での実部別の一様評価を明示して組み上げた証明は、リーマンの着想に基づく**現代的な再構成**である。オイラーの1749年の予見、リーマンの1859年の議論、そして本書の現代的厳密化という$3$つの時代と論証の層を区別して捉えることが大切である。
 :::

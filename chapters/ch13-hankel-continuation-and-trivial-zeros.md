@@ -1,18 +1,18 @@
 # 第<!--chnum:continuation-->13<!--/chnum-->章 壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点
 
-<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$は$s = 1$の壁を越えて穿孔右半平面$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ一意に解析接続され、<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->で相棒となる$\Gamma(s)$の解析接続・無零点性・相補公式・倍数公式も揃った。
+<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$は$s = 1$の壁を越えて穿孔右半平面$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ一意に解析接続され、<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->では相棒となる$\Gamma(s)$の解析接続・無零点性・相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$・倍数公式が揃った。
 
 しかし、$\operatorname{Re}(s) = 0$というもう$1$枚の壁がまだ立ちはだかっている。部分和分から導いた積分表示$\zeta(s) = \frac{s}{s - 1} - s\int_1^\infty \{x\}x^{-s - 1}\,dx$では、$\operatorname{Re}(s) \le 0$に踏み込むと各区間$[k + \frac{1}{2}, k + 1)$（$k \in \mathbb{N}$）上で$\{x\} \ge \frac{1}{2}$かつ$\lvert x^{-s - 1}\rvert = x^{-\operatorname{Re}(s) - 1} \ge (k + 1)^{-1}$となるため、各区間の絶対値積分の和が$\sum_{k=1}^\infty \frac{1}{4(k + 1)} = +\infty$で下から抑えられてこの積分の絶対収束が失われる（もっとも、部分積分を繰り返して左方向へ一段ずつ延ばすこともできるが、全平面を一息に見通す式にはなりにくい）。私たちは$\zeta(s)$を$\operatorname{Re}(s) \le 0$まで一気に押し広げて**全平面$\mathbb{C}$上の有理型関数**として確定し、左半平面で$\zeta(s)$がどんな値をとるのか――そして「$1 + 2 + 3 + \cdots = -\frac{1}{12}$」と俗に言われる謎めいた負の整数値の正体――を突き止めたい。
 
-手がかりは<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->で扱った$\Gamma(s) = \int_0^\infty e^{-t} t^{s - 1}\,dt$にある。$\operatorname{Re}(s) > 1$のとき各$n \in \mathbb{N}$に対して置換$u = nt$を行えば$\Gamma(s)n^{-s} = \int_0^\infty e^{-nt} t^{s - 1}\,dt$となり、これを$n = 1, 2, 3, \dots$で足し上げると等比級数$\sum_{n=1}^\infty e^{-nt} = \frac{1}{e^t - 1}$が顔を出して、
+手がかりは<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->の冒頭で見た$\Gamma(s) = \int_0^\infty e^{-t} t^{s - 1}\,dt$と等比級数の組合せにある。$\operatorname{Re}(s) > 1$のとき各$n \in \mathbb{N}$に対して$\Gamma(s)n^{-s} = \int_0^\infty e^{-nt} t^{s - 1}\,dt$となり、和と積分の交換を正当化できれば、等比級数$\sum_{n=1}^\infty e^{-nt} = \frac{1}{e^t - 1}$によって
 $$
 \Gamma(s)\zeta(s) = \int_0^\infty \frac{t^{s - 1}}{e^t - 1}\,dt
 $$
-というたった$1$本の積分へ凝縮される。しかしこの実積分は$t \to 0+$で分母$e^t - 1 \sim t$が$0$になるせいで、被積分関数の絶対値が$t^{\operatorname{Re}(s) - 2}$のように振る舞い、やはり$\operatorname{Re}(s) > 1$でしか絶対収束しない。
+というたった$1$本の積分へ凝縮される。しかしこの実積分もまた、$t \to 0+$で分母$e^t - 1 \sim t$が$0$になるせいで被積分関数の絶対値が$t^{\operatorname{Re}(s) - 2}$のように振る舞い、やはり$\operatorname{Re}(s) > 1$でしか絶対収束しない。
 
-どうすれば$t = 0$の壁を消せるだろうか。答えは**「実軸上の$t = 0$を踏むのをやめ、複素平面から小さな円で原点をくるりと迂回する」**ことにある。正の実軸に沿って切り込みを入れ、上岸から原点へ近づいて小円で回り込み、下岸から無限遠へ戻る**ハンケル路**（Hankel contour）をとれば、複素積分はすべての$s \in \mathbb{C}$で収束する**整関数**$H(s)$へ生まれ変わる。しかもこのハンケル積分$H(s)$は、次章の**リーマンの関数等式**をも一撃で生み出す二刀流の鍵になる。
+どうすれば$t = 0$の壁を消せるだろうか。答えは**「実軸上の$t = 0$を踏むのをやめ、複素平面から小さな円で原点をくるりと迂回する」**ことにある。正の実軸に沿って切り込みを入れ、上岸から原点へ近づいて小円で回り込み、下岸から無限遠へ戻る**ハンケル路**（Hankel contour）をとれば、複素積分はすべての$s \in \mathbb{C}$で収束する**整関数**$H(s)$へ生まれ変わる。しかもそこへ前章の相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$が噛み合うことで$\zeta(s) = \Gamma(1 - s)H(s)$が得られ、このハンケル積分$H(s)$は次章の**リーマンの関数等式**をも生み出す二刀流の鍵になる。
 
-本章では<!--ref:continuation#sec-13-1|§{n}.1-->[§13.1](#sec-13-1)<!--/ref-->で**メリン積分表示**とハンケル路の設計を、<!--ref:continuation#sec-13-2|§{n}.2-->[§13.2](#sec-13-2)<!--/ref-->で全平面への一意的な有理型解析接続を、<!--ref:continuation#sec-13-3|§{n}.3-->[§13.3](#sec-13-3)<!--/ref-->で**ベルヌーイ数**を通じた負の整数値$\zeta(-n)$と**自明な零点**$\zeta(-2k) = 0$を完全証明する。
+本章では<!--ref:continuation#sec-13-1|§{n}.1-->[§13.1](#sec-13-1)<!--/ref-->で**メリン積分表示**の正当化とハンケル路の設計を、<!--ref:continuation#sec-13-2|§{n}.2-->[§13.2](#sec-13-2)<!--/ref-->で全平面への一意的な有理型解析接続を、<!--ref:continuation#sec-13-3|§{n}.3-->[§13.3](#sec-13-3)<!--/ref-->で**ベルヌーイ数**を通じた負の整数値$\zeta(-n)$と**自明な零点**$\zeta(-2k) = 0$を完全証明する。
 
 ---
 
@@ -79,15 +79,20 @@ $$
 $$
 (-z)^{s - 1} := \exp\bigl((s - 1)\operatorname{Log}(-z)\bigr)
 $$
-を考える（$-z \in \mathbb{C} \setminus (-\infty, 0]$に対する主値対数$\operatorname{Log}(-z) = \log|z| + i\operatorname{Arg}(-z)$、$\operatorname{Arg}(-z) \in (-\pi, \pi)$を用いる）。なぜ$z^{s - 1}$ではなく$(-z)^{s - 1}$を使うのか。それは、正の実軸に沿って切り込みを入れると$-z$は負の実軸を避けるので、切り込みの上岸・原点周りの小円・下岸に沿った$1$本の道の上で偏角$\operatorname{Arg}(-z)$が$-\pi$から$+\pi$へ連続に滑らかにつながるからである！ 正の実数$t > 0$と小角$\delta \in (0, \frac{\pi}{2})$で具体的に追うと次の通りである：
+を考える（$-z \in \mathbb{C} \setminus (-\infty, 0]$に対する主値対数$\operatorname{Log}(-z) = \log|z| + i\operatorname{Arg}(-z)$、$\operatorname{Arg}(-z) \in (-\pi, \pi)$を用いる）。なぜ$z^{s - 1}$ではなく$(-z)^{s - 1}$を使うのか。<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->の鍵穴積分で$z$自体の偏角を$[0, 2\pi)$にとる流儀とは異なり、正の実軸に沿って切り込みを入れて$-z$の主値を使えば、$-z$は負の実軸を避けるので、切り込みの上岸・原点周りの小円・下岸に沿った$1$本の道の上で偏角$\operatorname{Arg}(-z)$が$-\pi$から$+\pi$へ連続に滑らかにつながるからである！ 正の実数$t > 0$と小角$\delta \in (0, \frac{\pi}{2})$で具体的に追うと次の通りである：
 - **上岸**（$z = t e^{i\delta}$）
-  $-z = t e^{i(-\pi + \delta)}$（第$3$象限）ゆえ$\operatorname{Arg}(-z) = -\pi + \delta \to -\pi$。
+  $-z = t e^{i(-\pi + \delta)}$（第$3$象限）ゆえ$\operatorname{Arg}(-z) = -\pi + \delta \to -\pi$、したがって$(-z)^{s - 1} \to t^{s - 1}e^{-i\pi(s - 1)}$。
 - **原点周りの正向き円周**（$z = r e^{i\theta},\ \theta \in (0, 2\pi)$）
   $-z = r e^{i(\theta - \pi)}$で$\theta - \pi \in (-\pi, \pi)$ゆえ$\operatorname{Arg}(-r e^{i\theta}) = \theta - \pi$となり、$\theta \to 0+$で$-\pi$、$\theta \to 2\pi-$で$+\pi$へ連続に繋がる。
 - **下岸**（$z = t e^{-i\delta}$）
-  $-z = t e^{i(\pi - \delta)}$（第$2$象限）ゆえ$\operatorname{Arg}(-z) = \pi - \delta \to +\pi$。
+  $-z = t e^{i(\pi - \delta)}$（第$2$象限）ゆえ$\operatorname{Arg}(-z) = \pi - \delta \to +\pi$、したがって$(-z)^{s - 1} \to t^{s - 1}e^{+i\pi(s - 1)}$。
 
-そして上岸（$\infty \to r$）と下岸（$r \to \infty$）の寄与を足し合わせると、向きの違いから係数の差$e^{i\pi(s - 1)} - e^{-i\pi(s - 1)} = 2i\sin(\pi(s - 1)) = -2i\sin(\pi s)$が現れ、ちょうどオイラーの相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$が噛み合う仕組みになっている<!--mn:mn-13-1-->！
+上岸は$\infty \to r$の向き、下岸は$r \to \infty$の向きに進むため、両岸の寄与を足し合わせると
+$$
+-\int_r^\infty \frac{t^{s - 1}e^{-i\pi(s - 1)}}{e^t - 1}\,dt + \int_r^\infty \frac{t^{s - 1}e^{i\pi(s - 1)}}{e^t - 1}\,dt
+= \bigl(e^{i\pi(s - 1)} - e^{-i\pi(s - 1)}\bigr)\int_r^\infty \frac{t^{s - 1}}{e^t - 1}\,dt
+$$
+となり、$e^{i\pi(s - 1)} - e^{-i\pi(s - 1)} = 2i\sin(\pi(s - 1)) = -2i\sin(\pi s)$が現れて、ちょうどオイラーの相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$が噛み合う仕組みになっている<!--mn:mn-13-1-->！
 
 ::: margin mn-13-1 | 定義冒頭の負号と半径$r < 2\pi$の理由 | オイラーの相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$が噛み合う仕組みになっている
 上岸（向き$\infty \to r$・偏角$-\pi$）と下岸（向き$r \to \infty$・偏角$+\pi$）の係数の和は$e^{i\pi(s-1)} - e^{-i\pi(s-1)} = 2i\sin(\pi(s - 1)) = -2i\sin(\pi s)$と負符号を伴います。そのため定義冒頭に負号$-\frac{1}{2\pi i}$を置くことで直線部の係数が正の$+\frac{\sin(\pi s)}{\pi}$になります。また$e^z - 1 = 0 \iff z \in 2\pi i\mathbb{Z}$なので、原点の次の極$\pm 2\pi i$を避けるため$0 < r < 2\pi$にとります。
@@ -166,13 +171,13 @@ $$
 $\operatorname{Re}(s) > 1$のメリン積分表示とハンケル積分$H^{(r)}(s)$（<!--ref:continuation#def-13-1|定義 {n}.1-->[定義 13.1](#def-13-1)<!--/ref-->）。
 :::
 
-いまや準備は整った。$H^{(r)}(s)$が半径$r \in (0, 2\pi)$に依らない**$\mathbb{C}$上の整関数**$H(s)$であることを示せば、$\operatorname{Re}(s) > 1$で成り立つ恒等式$H(s) = \frac{\sin(\pi s)}{\pi}\Gamma(s)\zeta(s) = \frac{1}{\Gamma(1 - s)}\zeta(s)$を裏返した
+いまや準備は整った。ここで小円半径$r \in (0, 2\pi)$の果たす$3$つの役割を整理しておこう。まず任意の$r \in (0, 2\pi)$を$1$つ固定すれば（原点以外の最初の極$\pm 2\pi i$を避けるため$2\pi$未満にとる）、$H^{(r)}(s)$は$\mathbb{C}$上の整関数になる。次にコーシーの積分定理から$H^{(r)}(s)$は$r \in (0, 2\pi)$に依存せず、ただ$1$つの**$\mathbb{C}$上の整関数**$H(s)$を定める。最後に$\operatorname{Re}(s) > 1$のときに限って$r \to 0+$の極限をとると、小円積分が消えて恒等式$H(s) = \frac{\sin(\pi s)}{\pi}\Gamma(s)\zeta(s) = \frac{1}{\Gamma(1 - s)}\zeta(s)$が得られる。したがって、これを裏返した
 $$
 \zeta(s) := \Gamma(1 - s)H(s)
 $$
 によって、$\zeta(s)$が一挙に$\mathbb{C}$全体の有理型関数へ解析接続される！
 
-ここで読者が自然に抱くであろう疑問を先に確認しておこう。右辺の$\Gamma(1 - s)$はすべての正の整数$s = 1, 2, 3, \dots$で極を持つ。それなのに、なぜ$s = 1$の極だけが生き残り、$s = 2, 3, 4, \dots$の極はきれいに消えるのか。理由は、正の整数$m \ge 2$では$\operatorname{Re}(m) > 1$ですでに$\zeta(m)$が有限値として収束しているから$H(m) = \frac{1}{\Gamma(1 - m)}\zeta(m) = 0$（相補公式から$\frac{1}{\Gamma(1 - m)} = 0$）となり、$H(s)$の零点が$m \ge 2$における$\Gamma(1 - s)$の極をすべて打ち消すからである<!--mn:mn-13-3-->。一方$s = 1$だけは$\zeta(s)$自体が極を持っていた場所なので、$H(1) = -1 \ne 0$となって打ち消されず、$(s - 1)\Gamma(1 - s) \to -1$と掛け合わされて$\operatorname{Res}_{s=1}\zeta(s) = (-1)(-1) = +1$が正確に復元される。
+ここで読者が自然に抱くであろう疑問を先に確認しておこう。右辺の$\Gamma(1 - s)$はすべての正の整数$s = 1, 2, 3, \dots$で極を持つ。それなのに、なぜ$s = 1$の極だけが生き残り、$s = 2, 3, 4, \dots$の極はきれいに消えるのか。理由は、正の整数$m \ge 2$では$\operatorname{Re}(m) > 1$ですでに$\zeta(m)$が有限値として収束しているから$H(m) = \frac{1}{\Gamma(1 - m)}\zeta(m) = 0$（相補公式から$\frac{1}{\Gamma(1 - m)} = 0$）となり、$H(s)$の零点が$m \ge 2$における$\Gamma(1 - s)$の極をすべて打ち消すからである<!--mn:mn-13-3-->。たとえば$s = 2$では$\Gamma(1 - s)$が$s = 2$で$1$位の極を持つのに対し、$H(2) = 0$で相殺されて有限値$\zeta(2) = \frac{\pi^2}{6}$に落ち着く。一方$s = 1$だけは$\zeta(s)$自体が極を持っていた場所なので、$H(1) = -1 \ne 0$となって打ち消されず、$(s - 1)\Gamma(1 - s) \to -1$と掛け合わされて$\operatorname{Res}_{s=1}\zeta(s) = (-1)(-1) = +1$が正確に復元される。
 
 ::: margin mn-13-3 | 正の整数$m \ge 2$の極が消え$s = 1$だけが生き残る理由 | $H(s)$の零点が$m \ge 2$における$\Gamma(1 - s)$の極をすべて打ち消すからである
 $H(s)$は整数$m \ge 2$で必ず$0$になります（実際$\sin(\pi m) = 0$かつ$z = 0$の留数計算でも$(-z)^{m - 1}/(e^z - 1)$が$z = 0$で正則ゆえ留数は$0$です）。したがって各整数$m \ge 2$で$\Gamma(1 - s)$の$1$位の極と$H(s)$の零点が相殺して除去可能特異点になります。唯一$m = 1$だけは分母$e^z - 1$が原点に$1$位の零点を持つため被積分関数$1/(e^z - 1)$の$z = 0$での留数が$+1$となり、積分の前置係数$-\frac{1}{2\pi i}$の符号と合わせて$H(1) = -1 \ne 0$となることが、$\zeta(s)$の$s = 1$の極を生みます。
@@ -270,7 +275,7 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：ハンケル積分$H(s)$の2つの顔
-<!--ref:continuation#thm-13-1|定理 {n}.1-->[定理 13.1](#thm-13-1)<!--/ref-->の$\zeta(s) = \Gamma(1 - s)H(s)$には$2$つの使い方があります。第$1$に、$s = -n$（負の整数）では直線部が消えて原点$z = 0$の小円留数だけになり、次節で求める特殊値と自明な零点を生み出します。第$2$に、$\operatorname{Re}(s) < 0$では外円を無限大へ膨らませて虚軸上の極$\pm 2\pi i k$の留数を拾うことで、次章（<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）のリーマンの関数等式（そして第III部で読む1859年原論文の第$1$証明）が導かれます。
+<!--ref:continuation#thm-13-1|定理 {n}.1-->[定理 13.1](#thm-13-1)<!--/ref-->の$\zeta(s) = \Gamma(1 - s)H(s)$には$2$つの使い方があります。第$1$に、$s = -n$（負の整数）では直線部が消えて原点$z = 0$の小円留数だけになり、次節で求める特殊値と自明な零点を生み出します。第$2$に、$\operatorname{Re}(s) < 0$では外円を無限大へ膨らませて虚軸上の極$\pm 2\pi i k$の留数を拾うことで、次章（<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）のリーマンの関数等式、すなわち1859年原論文の第$1$証明を現代化した等式が導かれます（原論文全体の読解とテータ変換による第$2$証明は第V部の<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で扱います）。
 :::
 
 ---
@@ -280,7 +285,7 @@ $$
 
 ::: prereq
 ### テイラー展開と係数の一意性 | <!--ref:cauchy-integral#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref-->
-開円板$D(0, 2\pi)$上の正則関数のべき級数展開可能性と係数の一意性（<!--ref:complex-powers#thm-6-3|第{n}章 定理 {n}.3-->[第6章 定理 6.3](./ch06-holomorphic-and-complex-powers.md#thm-6-3)<!--/ref-->）。
+開円板$D(0, 2\pi)$上の正則関数のべき級数展開可能性と、項別微分・テイラー係数の一意性（<!--ref:complex-powers#thm-6-3|第{n}章 定理 {n}.3-->[第6章 定理 6.3](./ch06-holomorphic-and-complex-powers.md#thm-6-3)<!--/ref-->）。
 
 ### ローラン展開と留数 | <!--ref:residues#def-9-2|第{n}章 §{n}.2 定義 {n}.2-->[第9章 §9.2 定義 9.2](./ch09-laurent-series-and-residues.md#def-9-2)<!--/ref-->
 ローラン展開の一意性（<!--ref:residues#thm-9-1|定理 {n}.1-->[定理 9.1](./ch09-laurent-series-and-residues.md#thm-9-1)<!--/ref-->）と留数$c_{-1} = \frac{1}{2\pi i}\int_{C(0, r)} f(w)\,dw$。
@@ -433,7 +438,7 @@ $n = 0, 1, 3, 5$に<!--ref:continuation#lem-13-2|補題 {n}.2-->[補題 13.2](#l
 
 **(2)** 任意の$k \in \mathbb{N}$に対し$n = 2k$とおくと$n + 1 = 2k + 1 \ge 3$ゆえ<!--ref:continuation#lem-13-2|補題 {n}.2-->[補題 13.2](#lem-13-2)<!--/ref--> (2)より$B_{2k + 1} = 0$、よって$\zeta(-2k) = \frac{B_{2k + 1}}{2k + 1} = 0$である。$\blacksquare$
 
-なお$s = 0$は偶数だが$B_1 = -\frac{1}{2} \ne 0$ゆえ$\zeta(0) = -\frac{1}{2} \ne 0$であり、自明な零点ではない。こうして左半平面への道が完全に開かれた。すると次に問いたくなるのは、「では各$s = -2k$は本当に単純零点か」「$\operatorname{Re}(s) < 0$にこれ以外の零点は一切ないのか」「しかも$\zeta(-1), \zeta(-3)$がなぜ$\zeta(2), \zeta(4)$と同じ有理数構造に結びつくのか」という疑問である。これらのすべてを一気に結びつけるのが、次章（<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）の**リーマンの関数等式**である。
+こうして左半平面への道が完全に開かれた。得られた代表値を並べると$\zeta(0) = -\frac{1}{2}$、$\zeta(-1) = -\frac{1}{12}$、$\zeta(-2) = 0$であり、いずれも発散級数の和ではなく一意的な解析接続が与える確定値である（$s = 0$は偶数だが$B_1 = -\frac{1}{2} \ne 0$ゆえ自明な零点ではない）。またなぜ負の偶数で**自明な零点**が生じるのかを構造で振り返れば、$s = -n$が整数のときハンケル路の上岸と下岸の値が一致して直線部の積分が互いに打ち消し合い、$\zeta(-n)$は原点周りの小円留数――すなわち$\frac{z}{e^z - 1}$の展開係数$B_{n+1}$――だけを残すところへ、$\frac{z}{e^z - 1} + \frac{z}{2}$が偶関数であるため奇数次の$B_{2k+1}$（$k \ge 1$）がすべて$0$になるからであった。すると次に問いたくなるのは、「では各$s = -2k$は本当に単純零点か」「$\operatorname{Re}(s) < 0$にこれ以外の零点は一切ないのか」「しかも$\zeta(-1), \zeta(-3)$がなぜ$\zeta(2), \zeta(4)$と同じ有理数構造に結びつくのか」という疑問である。これらのすべてを一気に結びつけるのが、次章（<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）の**リーマンの関数等式**である。
 
 ---
 

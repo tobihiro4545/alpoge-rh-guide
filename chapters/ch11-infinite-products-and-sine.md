@@ -6,12 +6,12 @@
 $$
 \sin(\pi z) = \pi z \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)
 $$
-を複素解析として完全に正当化したい。しかしここには$3$つの大きな関門がある。
-第$1$の関門は**無限積の収束定義そのもの**である。たとえば$\prod_{n=1}^\infty \frac{1}{2}$は因子が$1$つも$0$でないのに部分積が$0$へ潰れてしまう。「積が$0$になるのは因子が$0$のときだけ」という多項式の常識を守るには、零因子が有限個にとどまり、それらをすべて取り去った尾部部分積が$0$でない有限値へ収束するときにだけ積が収束する（零因子があれば値は$0$）と定める必要がある。これに対し、無限個の因子が$0$ならどの尾部にも$0$が含まれるため発散とし、零因子が有限個の場合でもそれらを取り去った尾部の極限が$0$へ落ちる現象は**発散**と呼んで除外しなければならない。
-第$2$の関門は**対称な対の組み方**である。$\sin(\pi z)$の零点は$\mathbb{Z}$であり、正負を対に束ねた積$\prod_{n=1}^\infty (1 - z^2/n^2)$自体は絶対収束するため並べ替えも可能だが、これをばらした$1$次因子$1 - z/n$と$1 + z/n$に目を向けると事情が一変する。片側だけの積$\prod_{n=1}^\infty (1 - z/n)$は$z = 0$では全因子が$1$で収束するものの、$z \ne 0$では発散し、ばらした$1$次因子の並べ方や打ち切り方を無造作に崩すと、余分な指数因子$e^{cz}$が飛び出して収束先が変わることも、収束しなくなることもある。
-第$3$の関門は**無零点因子$e^{g(z)}$の排除**である。たとえば$e^{z^2}\sin(\pi z)$も、$\sin(\pi z)$とまったく同じ零点$\mathbb{Z}$・同じ重複度$1$・さらには原点での微分係数$\pi$までも共有している。どうして$e^{g(z)} \equiv 1$が確定できるのだろうか。
+を複素解析として完全に正当化したい。しかし無限個の零点を扱う場面では、有限次多項式にはなかった$3$つの大きな関門が現れる。
+第$1$の関門は**無限積の収束定義そのもの**である。たとえば$\prod_{n=1}^\infty \frac{1}{2}$は因子が$1$つも$0$でないのに部分積が$0$へ潰れてしまう。「積が$0$になるのは因子が$0$のときだけ」という多項式の原則を守るには、零因子が有限個にとどまり、それらを除いた尾部部分積が$0$でない有限値へ収束するときだけ収束と定める必要がある。
+第$2$の関門は**零点の対称な組み方**である。$\sin(\pi z)$の零点は$\mathbb{Z}$であり、正負を対に束ねた積$\prod_{n=1}^\infty (1 - z^2/n^2)$は絶対収束する一方、片側だけの$1$次因子を並べた$\prod_{n=1}^\infty (1 - z/n)$は$z \ne 0$で発散し、打ち切り幅の比を変えると余分な指数因子$e^{cz}$まで飛び出してしまう。
+第$3$の関門は**同じ零点を持つ$2$関数の識別**である。たとえば$e^{z^2}\sin(\pi z)$と$\sin(\pi z)$は、すべての整数$\mathbb{Z}$を$1$位の零点として共有し、さらに原点での微分係数までもともに$\pi$で一致するのに、$z = \frac{1}{2}$では$e^{1/4} \ne 1$という別々の値をとる。なぜ無限積の方から$\sin(\pi z)$そのものが確定し、$e^{g(z)} \equiv 1$が従うのだろうか。
 
-本章では<!--ref:infinite-products#sec-11-1|§{n}.1-->[§11.1](#sec-11-1)<!--/ref-->で**無限積の収束理論**と項別対数微分の定理を築き、<!--ref:infinite-products#sec-11-2|§{n}.2-->[§11.2](#sec-11-2)<!--/ref-->で半整数正方形の周回積分と留数定理から**$\pi\cot(\pi z)$の部分分数展開**を導く。そのうえで<!--ref:infinite-products#sec-11-3|§{n}.3-->[§11.3](#sec-11-3)<!--/ref-->で両者の対数微分を一致させて$e^{g(z)} = 1$を固定し、**正弦関数の無限積表示**・**ウォリスの積**・**バーゼル問題$\zeta(2) = \frac{\pi^2}{6}$の厳密別証**を完成させる。ここで鍛えた無限積の技法は、次章（<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->）の$1/\Gamma(s)$のワイエルシュトラス表示、そして<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->の**アダマール分解定理**へとそのまま引き継がれる。
+本章ではまず<!--ref:infinite-products#sec-11-1|§{n}.1-->[§11.1](#sec-11-1)<!--/ref-->で零への崩壊を防ぐ**無限積の収束理論**と項別対数微分を築き、続いて<!--ref:infinite-products#sec-11-2|§{n}.2-->[§11.2](#sec-11-2)<!--/ref-->で半整数辺の正方形周回路に留数定理を適用して**$\pi\cot(\pi z)$の部分分数展開**を導く。最後に<!--ref:infinite-products#sec-11-3|§{n}.3-->[§11.3](#sec-11-3)<!--/ref-->で両者の対数微分と原点での振る舞いを比較して$e^{g(z)} = 1$を完全に確定し、**正弦関数の無限積表示**・**ウォリスの積**・**バーゼル問題$\zeta(2) = \frac{\pi^2}{6}$の厳密別証**を完成させて、次章（<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->）の$1/\Gamma(s)$や<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->のアダマール分解定理へ繋ぐ。
 
 ---
 
@@ -44,7 +44,7 @@ $$
 別の$N_1 > N_0$をとっても$\prod_{n=N_0}^{N_1 - 1} a_n \ne 0$より収束性も値も不変です。収束積では$\prod_{n=1}^\infty a_n = 0 \iff \exists n,\ a_n = 0$が成り立ち、$a_N = Q_N / Q_{N-1} \to 1$ゆえ$a_n = 1 + u_n$と書いたとき$u_n \to 0$が必要条件です。
 :::
 
-無限積$\prod (1 + w_n)$の収束を調べる常套手段は、主値対数をとって$\sum \operatorname{Log}(1 + w_n)$という**無限級数**へ変換することである。$|w| \le \frac{1}{2}$の範囲では$\operatorname{Log}(1 + w) = w - \frac{w^2}{2} + \frac{w^3}{3} - \dots$の絶対値が$|w|$と同程度（$\frac{1}{2}|w| \le |\operatorname{Log}(1 + w)| \le \frac{3}{2}|w|$）に抑えられ、しかも線形近似$w$との差が$|w|^2$で抑えられる。実はこの$2$次誤差評価$|\operatorname{Log}(1 + w) - w| \le |w|^2$が、次章・第II部後半のガンマ積やアダマール積でも何度も切り札になる<!--mn:mn-11-2-->！
+無限積$\prod (1 + w_n)$の収束を調べる常套手段は、主値対数をとって$\sum \operatorname{Log}(1 + w_n)$という**無限級数**へ変換することである。$|w| \le \frac{1}{2}$の範囲では$\operatorname{Log}(1 + w) = w - \frac{w^2}{2} + \frac{w^3}{3} - \dots$の絶対値が$|w|$と同程度（$\frac{1}{2}|w| \le |\operatorname{Log}(1 + w)| \le \frac{3}{2}|w|$）に抑えられ、しかも線形近似$w$との差が$|w|^2$で抑えられる。実はこの$2$次誤差評価$|\operatorname{Log}(1 + w) - w| \le |w|^2$が、第III部へ進む次章（<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->）のガンマ積や<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->のアダマール分解定理でも何度も切り札になる<!--mn:mn-11-2-->。
 
 ::: margin mn-11-2 | 条件収束の微妙さ | $|\operatorname{Log}(1 + w) - w| \le |w|^2$
 実数でも$\prod_{n=1}^\infty \bigl(1 + \frac{(-1)^{n-1}}{n}\bigr)$は隣接$2$因子の積が$\frac{2k}{2k - 1}\cdot\frac{2k - 1}{2k} = 1$となって$1$へ収束します（対数展開で見ても、$\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}$の収束だけでなく$2$次項の和$\sum_{n=1}^\infty \frac{1}{n^2}$が収束することが効いています）。一方、$\sum_{n=2}^\infty \frac{(-1)^n}{\sqrt{n}}$は収束するのに、$\sum_{n=2}^\infty \log\bigl(1 + \frac{(-1)^n}{\sqrt{n}}\bigr)$では$2$次の項$-\frac{1}{2n}$の和が$-\infty$へ発散するため、$\prod_{n=2}^\infty \bigl(1 + \frac{(-1)^n}{\sqrt{n}}\bigr)$は$0$へ潰れて発散します（<!--ex:infinite-products#exr-11-1|問題 {n}.1-->[問題 11.1](../exercises/ex11.md#exr-11-1)<!--/ex-->）。
@@ -160,7 +160,7 @@ $$
 $$
 であり、周期性から$\sin(\pi w) = 0 \iff w \in \mathbb{Z}$である。よって$\cot(\pi w) = \frac{\cos(\pi w)}{\sin(\pi w)}$は$\mathbb{C} \setminus \mathbb{Z}$上で正則で、すべての整数点$w = n \in \mathbb{Z}$に単純極を持つ。
 
-各$N \in \mathbb{N}$に対し$R_N := N + \frac{1}{2}$とおき、$4$頂点$-R_N - iR_N \to R_N - iR_N \to R_N + iR_N \to -R_N + iR_N \to -R_N - iR_N$を反時計回りに巡る**半整数辺の正方形周回路**$\Gamma_N$をとろう。極が整数点$w \in \mathbb{Z}$に並んでいるので、辺が半整数$\pm (N + \frac{1}{2})$を通ればすべての極から距離$\frac{1}{2}$以上離れ、$\Gamma_N$上で$\cot(\pi w)$が$N$に依らない定数$2$で一様に抑えられる。
+各$N \in \mathbb{N}$に対し$R_N := N + \frac{1}{2}$とおき、$4$頂点$-R_N - iR_N \to R_N - iR_N \to R_N + iR_N \to -R_N + iR_N \to -R_N - iR_N$を反時計回りに巡る**半整数辺の正方形周回路**$\Gamma_N$をとろう。極が整数点$w \in \mathbb{Z}$に並んでいるので、辺が半整数$\pm (N + \frac{1}{2})$を通ればすべての極から距離$\frac{1}{2}$以上離れ、$\Gamma_N$上で$\cot(\pi w)$が$N$に依らない定数$2$で一様に抑えられる（このように固定の半整数だけで極を避けられるのは$\cot(\pi w)$の極の位置が$\mathbb{Z}$と最初から分かっているからであり、これに対し非自明零点の高さが未知の$\zeta'(s)/\zeta(s)$を積分する<!--ref:perron-distributions#sec-26-2|第{n}章 §{n}.2-->[第26章 §26.2](./ch26-perron-formula-and-horizontal-contours.md#sec-26-2)<!--/ref-->では、<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の零点密度をもとに零点のない高さ$T_*$を隙間から探索する必要が生じる）。
 
 <a id="lem-11-2"></a>
 > **補題 11.2（半整数辺の正方形周回路上における$\cot(\pi w)$の一様有界性）**
@@ -180,13 +180,13 @@ $$
 
 よって全$4$辺上で$|\cot(\pi w)| \le 2$である。$\blacksquare$
 
-ここで$z \in \mathbb{C} \setminus \mathbb{Z}$を固定して$\int_{\Gamma_N} \frac{\pi\cot(\pi w)}{w - z}\,dw$を考えようとすると、被積分関数が$\Gamma_N$上で$O_z(1/R_N)$なのに対し周長が$8R_N$あるため、単純なML評価は$O_z(1)$に留まり、そのままの上界からは積分の消失を結論できない。そこで**正と負の極を対にして相殺させる**ため、$\frac{1}{w - z} + \frac{1}{w + z} = \frac{2w}{w^2 - z^2}$……ではなく、奇関数である$\cot(\pi w)$に対して$z$の符号を対称に組んだ
+ここで$z \in \mathbb{C} \setminus \mathbb{Z}$を固定して$\int_{\Gamma_N} \frac{\pi\cot(\pi w)}{w - z}\,dw$を考えようとすると、被積分関数が$\Gamma_N$上で$O_z(1/R_N)$なのに対し周長が$8R_N$あるため、単純なML評価は$O_z(1)$に留まり、そのままの上界からは積分の消失を結論できない。そこで$z$と$-z$の符号を対称に引いて$1/w$程度の遅い減衰を相殺させる。実際、差をとれば$\frac{1}{w - z} - \frac{1}{w + z} = \frac{2z}{w^2 - z^2}$となって分子の$w$が消え、分母が$2$次の$w^2 - z^2$になるため、定数$2z$を除いた
 $$
 \Phi_z(w) := \frac{\pi\cot(\pi w)}{w^2 - z^2}
 $$
-を積分する<!--mn:mn-11-3-->。$\frac{2z}{w^2 - z^2} = \frac{1}{w - z} - \frac{1}{w + z}$のおかげで、分母が$2$次の$w^2 - z^2$になり、$\Gamma_N$上のML評価は$O_z(8R_N / R_N^2) = O_z(1/R_N) \to 0$となって極限が$0$へ消えることが直接確定する！ しかも正負の対を束ねる構造そのものが、部分分数和の中の$\pm n$を自動で$\frac{2z}{z^2 - n^2}$へまとめてくれるのである。
+を積分する<!--mn:mn-11-3-->。すると$\Gamma_N$上のML評価は$O_z(8R_N / R_N^2) = O_z(1/R_N) \to 0$となって極限が$0$へ消えることが直接確定し、しかも正負の極$\pm n$を対に束ねる構造そのものが部分分数和を絶対収束する$\frac{2z}{z^2 - n^2}$へまとめてくれるのである。
 
-::: margin mn-11-3 | 対称化が積分と級数の両方を収束させる | $\Phi_z(w) := \frac{\pi\cot(\pi w)}{w^2 - z^2}$
+::: margin mn-11-3 | 対称化が積分と級数の両方を収束させる | 正負の極$\pm n$を対に束ねる構造
 もし$\frac{\pi\cot(\pi w)}{w - z}$をそのまま使うと、単純なML評価だけでは$O_z(1)$の上界しか得られず積分の消失を直接結論できません（対称化を使わないと極の和も$\sum_{n \in \mathbb{Z}}\frac{1}{z - n}$となって非絶対収束の難しさが出ます）。分母を$w^2 - z^2$に揃えただけで、ML評価が$O_z(R_N^{-1}) \to 0$となって消失が即座に確定し、同時に$w = \pm n$が対になって絶対収束する$\frac{2z}{z^2 - n^2}$へ化けます。
 :::
 
@@ -350,8 +350,15 @@ $$
 2. $N = 5$に固定したまま$R$を$4$から$6$、$8$へと広げ、$|x| \to \infty$とすると$|P_5(x)| \to \infty$となって有界な$\sin(\pi x)$から大きく離れる様子を観察し、固定区間上で$N \to \infty$とする「広義一様収束」との違いを説明しよう。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：対の組み方と収束因子が$\Gamma$と$\xi$を組む
-<!--ref:infinite-products#thm-11-2|定理 {n}.2-->[定理 11.2](#thm-11-2)<!--/ref-->の証明で$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と対称に束ねたおかげです。片側だけの零点$-1, -2, \dots$に対する素朴な積$\prod_{n=1}^\infty (1 + z/n)$は、$z = 1$で部分積が$\prod_{n=1}^N \frac{n + 1}{n} = N + 1 \to \infty$と発散します。これを収束させる方法が指数因子$e^{-z/n}$を添えた$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（<!--ex:infinite-products#exr-11-1|問題 {n}.1-->[問題 11.1](../exercises/ex11.md#exr-11-1)<!--/ex-->）です。これが次章（<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->）の$1/\Gamma(s)$の無限積、さらに<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->のアダマール分解定理、そして<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の$\xi(s)$の零点積の原型です！
+::: tip ここを覚えておこう（後の章への伏線）：バーゼル第2証明の射程と、第II部から第III部への3つの問い
+<!--ref:zeta-euler#thm-4-4|第{n}章 定理 {n}.4-->[第4章 定理 4.4](./ch04-zeta-and-euler-product.md#thm-4-4)<!--/ref-->では有限次の多項式$P_m$と実三角関数の不等式だけで$\zeta(2) = \frac{\pi^2}{6}$を示したのに対し、上の第2証明は「無限積の対数微分・留数定理による部分分数展開・広義一様収束級数の項別微分」という複素解析の道具一式によって、$\sin(\pi z)$の無限積表示そのものから一挙に全偶数ゼータ値$\zeta(2k)$の道を開いた。また<!--ref:infinite-products#thm-11-2|定理 {n}.2-->[定理 11.2](#thm-11-2)<!--/ref-->で収束因子なしに$\sum_{n=1}^\infty \sup_{z \in K}|z^2/n^2| < \infty$が成り立ったのは、正負の零点を$\left(1 - \frac{z}{n}\right)\left(1 + \frac{z}{n}\right) = 1 - \frac{z^2}{n^2}$と対称に束ねたおかげである。片側だけの零点列$-1, -2, \dots$では素朴な積$\prod_{n=1}^\infty (1 + z/n)$が発散し、指数因子$e^{-z/n}$を添えた$\left(1 + \frac{z}{n}\right)e^{-z/n} = 1 + O_K(1/n^2)$（<!--ex:infinite-products#exr-11-1|問題 {n}.1-->[問題 11.1](../exercises/ex11.md#exr-11-1)<!--/ex-->）が要り、一般の整関数ではなお$e^{A + Bs}$のような指数因子も残り得る。この技法は次章（<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->）の$1/\Gamma(s)$の無限積、<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->のアダマール分解定理、そして<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の$\xi(s)$の零点積へ直結する。
+
+もっとも、第II部（<!--ch:complex-powers..infinite-products-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->）で複素解析の基礎をすべて築き終えた今でさえ、この無限積の方法をそのままリーマンゼータ関数$\zeta(s)$に当てはめて非自明零点の積を作ることはまだできない。そのためにはまだ**3つの鍵**が欠けているからである：
+1. **全平面への接続と極の解消**：$\zeta(s)$は<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で$\operatorname{Re}(s) > 0\ (s \ne 1)$までしか延びておらず、$s = 1$の極も残っているため、まず$\mathbb{C}$全体へ延ばした整関数$\xi(s)$を作る必要がある。
+2. **対称性の軸の確立**：$\sin(\pi z)$で$z \leftrightarrow -z$が果たした対称性に代わり、$\xi(s) = \xi(1 - s)$という関数等式を$\Gamma(s/2)$因子と合わせて証明しなければならない。
+3. **増大度の制御**：$e^{z^2}\sin(\pi z)$と$\sin(\pi z)$を見分けたように、$\xi(s)$の零点積に余計な高次指数因子$e^{c s^2}$などが混入しないよう、整関数の成長度（位数）を厳密に評価しなければならない。
+
+これら3つの課題を順に取り除き、ついに$\xi(s)$の零点積と非自明零点個数公式$N(T)$へ到達するのが、次章から始まる**第III部**（<!--ch:gamma-function..zeros-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）の舞台である。
 :::
 
 ---

@@ -1,10 +1,8 @@
 # 第<!--chnum:zeros-->17<!--/chnum-->章 臨界帯の幾何学とリーマン予想——$\xi(s)$の零点展開と個数公式$N(T)$
 
-ゼータ関数の零点は目に見えない。長方形の境界だけを見て、中にある零点を一つ残らず数えるにはどうすればよいか。その問いに答える舞台が、複素変数$s = \sigma + it$（$\sigma, t \in \mathbb{R}$）に対するリーマンのクシー関数
-$$
-\xi(s) = \frac12 s(s - 1)\pi^{-s/2}\Gamma\left(\frac s2\right)\zeta(s)
-$$
-である。<!--ch:complex-powers..hadamard-product-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->で揃えた複素解析の道具――とりわけ整関数$\xi(s)$の鏡像対称性と、スターリング公式・イェンセンの公式・アダマール分解定理――を用い、本章ではいよいよ**第II部の頂点**に登り切る。すなわち、$\xi(s)$をすべての非自明零点の無限積へ分解し、高さ$T$までの零点個数を$O(\log T)$の精度で数え上げる**リーマン＝フォン・マンゴルトの公式**を証明したうえで、**リーマン予想（RH）**を厳密に定式化する。<!--ref:zeros#sec-17-1|§{n}.1-->[§17.1](#sec-17-1)<!--/ref-->で閉帯への閉じ込めと$4$つ組対称性、<!--ref:zeros#sec-17-2|§{n}.2-->[§17.2](#sec-17-2)<!--/ref-->で$\kappa(\xi) = 1$・零点の無限性・$\zeta'/\zeta$の展開、<!--ref:zeros#sec-17-3|§{n}.3-->[§17.3](#sec-17-3)<!--/ref-->で零点個数公式$N(T)$と局所密度、<!--ref:zeros#sec-17-5|§{n}.5-->[§17.5](#sec-17-5)<!--/ref-->でハーディの$Z$関数とRHの定式化を扱う。
+<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->でアダマール分解定理を証明したことで、位数$1$以下の整関数を零点全体の無限積として組み立て、その対数微分を零点にわたる部分分数和へ展開できるようになった。これを<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で導入したリーマンの整関数$\xi(s)$に組み合わせれば、閉帯$0 \le \operatorname{Re}(s) \le 1$へ閉じ込められた$\zeta(s)$の非自明零点が、$\xi(s)$の実軸上の増大を支えるために無限個存在すると分かる。では、方程式を直接解いて座標を書き下せないその無限個の零点を、高さ$T$までに何個あるか一つ残らず数えるにはどうすればよいだろうか。さらに、帯を囲む長方形の外周に沿う偏角の変化から内部の総数$N(T)$が分かったとして、それだけで零点の場所まで決められるだろうか。外周の偏角変化が返すのは長方形内の重複度込みの合計個数だけであり、臨界線$\operatorname{Re}(s) = \frac12$上の$2$個の単純零点と、臨界線上の$2$重零点、あるいは臨界線の左右に対称に外れた零点の組を見分けることはできない。
+
+本章ではこの「零点の個数」と「零点の場所」を一続きの証明の中で切り分け、第III部「ゼータの対称性と零点」を完結させる。まず<!--ref:zeros#sec-17-2|§{n}.2-->[§17.2](#sec-17-2)<!--/ref-->までで非自明零点の対称性と閉帯への閉じ込め、$\xi(s)$の積展開・対数微分展開と零点の無限性を確立し、証明が途切れず接続する<!--ref:zeros#sec-17-3|§{n}.3-->[§17.3](#sec-17-3)<!--/ref-->からは、長方形の境界に沿う偏角変化を分解して高さ$T$までの零点総数$N(T)$と単位高さあたりの局所密度を数える段に入る。そのうえで最後に、臨界線上の零点を実関数の符号変化として捉える関数を導入し、すべての非自明零点が臨界線$\operatorname{Re}(s) = \frac12$上にあるというリーマン予想を厳密に定式化する。
 
 ---
 
@@ -339,8 +337,10 @@ $$
 
 第$2$式に$s = 0$を代入すると、$2$つの無限和はいずれも各項が$0$となって消え、$-1 - (-1) = 0$と相殺して$\frac{\zeta'(0)}{\zeta(0)} = \log(2\pi)$が復元される（<!--ex:functional-equation#exr-14-2|第{n}章 問題 {n}.2-->[第14章 問題 14.2](../exercises/ex14.md#exr-14-2)<!--/ex-->の検算）。各極の留数は$s = 1$で$-1$、$s = -2n$で$+1$、各非自明零点$\rho$で$+\operatorname{ord}_\rho(\zeta)$である。
 
+この留数配置を見れば、素数を数える将来の構図が一目で浮かぶ。正の実数$x > 1$に対して$F_x(s) := -\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}$を考えると、極$s = 1$における留数は$+x$となり、重複度$m_\rho := \operatorname{ord}_\rho(\xi)$を持つ各非自明零点$\rho = \beta + i\gamma$における留数は$-m_\rho\frac{x^\rho}{\rho}$となる。しかし、これだけで直ちに「$\psi(x) \approx x - \sum_\rho x^\rho/\rho$」と結論するわけにはいかない。<!--ref:zeros#thm-17-2|定理 {n}.2-->[定理 17.2](#thm-17-2)<!--/ref--> (1)が保証するのは$\tau > 1$に対する$\sum_\rho |\rho|^{-\tau} < \infty$までであり、現時点では重複度込みの項$\frac{x^\rho}{\rho}$の無限和が収束するかさえ未証明だからである。実際、任意の$x > 1$で$\sum_\rho |x^\rho/\rho| = +\infty$となって絶対収束しないこと、そして零点の隙間を通る横辺の評価を経て高さ対称に$|\gamma| \le T$で打ち切り、主項$x$から重複度込みの部分和$\sum_{|\gamma| \le T}\frac{x^\rho}{\rho}$を引いて$s = 0$と自明な零点の留数項を合わせた式が、$T \to \infty$で$\psi(x)$の階段（跳びの点では左右極限の平均）へ収束することは、後の<!--ref:perron-distributions#thm-26-3|第{n}章 定理 {n}.3-->[第26章 定理 26.3](./ch26-perron-formula-and-horizontal-contours.md#thm-26-3)<!--/ref-->および<!--ref:explicit-formula#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref-->で証明する事柄である。項を無造作に並べ替えられず高さ順に打ち切って足すほかない以上、まずは零点を高さに沿ってどう数え、横辺が零点にぶつからない隙間をどう見つけるかを固めなければならない。そこで<!--ref:zeros#sec-17-3|§{n}.3-->[§17.3](#sec-17-3)<!--/ref-->〜<!--ref:zeros#sec-17-4|§{n}.4-->[§17.4](#sec-17-4)<!--/ref-->では、高さ$T$までの零点総数と単位高さ区間あたりの局所密度を精密に数える。
+
 ::: tip ここを覚えておこう（後の章への伏線）：$-\zeta'/\zeta$の展開が明示公式と素数定理の要になる
-<!--ref:zeros#thm-17-2|定理 {n}.2-->[定理 17.2](#thm-17-2)<!--/ref-->の$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \sum_\rho(\frac{1}{s - \rho} + \frac{1}{\rho}) + \cdots$は、<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->の$\sum_{n=1}^\infty \Lambda(n)n^{-s}$（$\operatorname{Re}(s) > 1$）と表裏一体です。<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では滑らかな窓関数に対応する急減少な重みを掛けて積分路を左へ移し、**平滑化明示公式**を導きます。さらに<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->では鋭い打ち切りの重み$x^s/s$を用いて、$s = 1$から主項$x$、各$\rho$から振動項$-x^\rho/\rho$を取り出す**フォン・マンゴルトの明示公式**へ到達します。<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->では実部評価から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）と素数定理へ至ります。
+<!--ref:zeros#thm-17-2|定理 {n}.2-->[定理 17.2](#thm-17-2)<!--/ref-->の$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \sum_\rho(\frac{1}{s - \rho} + \frac{1}{\rho}) + \cdots$は、<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->の$\sum_{n=1}^\infty \Lambda(n)n^{-s}$（$\operatorname{Re}(s) > 1$）と表裏一体です。第IV部の<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では滑らかな窓関数に対応する急減少な重みを掛けて積分路を左へ移し、**平滑化明示公式**を導きます。さらに第V部の<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->では鋭い打ち切りの重み$x^s/s$を用いて、$s = 1$から主項$x$、各$\rho$から振動項$-x^\rho/\rho$を取り出す**フォン・マンゴルトの明示公式**へ到達します。<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->では実部評価から$\zeta(1 + it) \ne 0$（$t \in \mathbb{R} \setminus \{0\}$）と素数定理へ至ります。
 :::
 
 ---
@@ -349,20 +349,20 @@ $$
 ## §17.3 リーマン＝ジーゲル角$\vartheta_{\mathrm{RS}}(T)$と零点計数$N(T)$の偏角表示
 
 ::: prereq
-### $\zeta(s)$の級数と積分表示 | <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
-$\operatorname{Re}(s) > 1$のディリクレ級数と$\Omega_+$上の$\zeta(s) = \frac{s}{s - 1} - s I(s)$。
+### 一致の定理とオイラー積 | <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
+一致の定理（<!--ref:identity-continuation#thm-8-1|定理 {n}.1-->[定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）、$\operatorname{Re}(s) > 1$の無零点性および$\zeta(2) > 0$。
 
 ### 偏角の持ち上げと長方形の巻き数 | <!--ref:residues#prop-9-2|第{n}章 命題 {n}.2-->[第9章 命題 9.2](./ch09-laurent-series-and-residues.md#prop-9-2)<!--/ref-->
 連続偏角の持ち上げ（<!--ref:residues#lem-9-1|補題 {n}.1-->[補題 9.1](./ch09-laurent-series-and-residues.md#lem-9-1)<!--/ref-->）と正向き長方形の巻き数。
 
 ### 零点の孤立性と偏角の原理 | <!--ref:argument-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->
-コンパクト集合内の零点有限性（<!--ref:argument-products#lem-10-1|補題 {n}.1-->[補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->）と偏角変化による零点計数（<!--ref:argument-products#thm-10-1|定理 {n}.1-->[定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->）。
+コンパクト集合内の零点有限性（<!--ref:argument-products#lem-10-1|補題 {n}.1-->[補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->）と偏角変化による零点計数。
 
-### 対数ガンマ・スターリング・イェンセン | <!--ref:stirling-jensen#thm-15-2|第{n}章 定理 {n}.2-->[第15章 定理 15.2](./ch15-stirling-formula-and-jensen.md#thm-15-2)<!--/ref-->
-正則対数$L = \operatorname{Log}\Gamma$、複素スターリング公式（<!--ref:stirling-jensen#thm-15-1|定理 {n}.1-->[定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->）、境界零点込みの零点個数上界。
+### 正則対数ガンマ関数 | <!--ref:stirling-jensen#def-15-1|第{n}章 定義 {n}.1-->[第15章 定義 15.1](./ch15-stirling-formula-and-jensen.md#def-15-1)<!--/ref-->
+領域$U_0 := \mathbb{C} \setminus (-\infty, 0]$上の正則対数$L = \operatorname{Log}\Gamma$。
 
-### 閉帯への閉じ込めと実軸上の正値性 | <!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](#thm-17-1)<!--/ref-->
-非自明零点の$0 \le \beta \le 1$と全実数$x$での$\xi(x) > 0$。
+### 閉帯への閉じ込めと実軸上の正値性 | <!--ref:zeros#thm-17-1|§{n}.1 定理 {n}.1-->[§17.1 定理 17.1](#thm-17-1)<!--/ref-->
+非自明零点の$0 \le \beta \le 1$、鏡像対称性$\xi(1 - \overline{s}) = \overline{\xi(s)}$（<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->）、および全実数$x$での$\xi(x) > 0$。
 :::
 
 非自明零点が無限個存在することは分かったが、高さ$T$までの帯$0 \le \sigma \le 1,\ 0 < t \le T$には具体的に何個の零点が並んでいるのだろうか。1859年の原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）でリーマンは、その個数がおよそ$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$になることをわずか数行で予言した。なぜ$\log T$という対数因子が付いて、個々の間隔が単調に縮むわけではないものの、平均の零点間隔は高さが上がるほど少しずつ詰まっていくのだろうか。
@@ -373,13 +373,9 @@ $\operatorname{Re}(s) > 1$のディリクレ級数と$\Omega_+$上の$\zeta(s) =
 1. **$s(s - 1)$の偏角変化**
    折れ線路$\mathcal{L}_T$の始点$s = 2$で$s$と$s - 1$はいずれも正の実数（偏角$0$）であり、終点$s = \frac12 + iT$では$s = \frac12 + iT$と$s - 1 = -\frac12 + iT$の偏角がそれぞれ$\arctan(2T)$と$\pi - \arctan(2T)$になる。したがってどんなに$T$が大きくなっても、終点における$s$と$s - 1$の偏角の和はちょうど$\pi$になる（$N(T)$の定数$+1$の源）。
 2. **$\pi^{-s/2}\Gamma\bigl(\frac s2\bigr)$の偏角変化$\vartheta_{\mathrm{RS}}(T)$**
-   <!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->で学んだ複素スターリング公式を思い出すと、$\operatorname{Log}\Gamma(w)$は$\bigl(w - \frac12\bigr)\operatorname{Log} w - w + \frac12\log(2\pi) + O(1/|w|)$と展開される。終点$s = \frac12 + iT$に対応する$w = \frac14 + \frac{iT}{2}$の虚部は$\frac{T}{2}$であり、$\pi^{-s/2}$の寄与$-\frac{T}{2}\log\pi$も含めた累積偏角$\vartheta_{\mathrm{RS}}(T)$は、主な項$\frac{T}{2}\log\frac{T}{2\pi} - \frac{T}{2}$に定数項$-\frac\pi8$と誤差$O(1/T)$を加えた形になる。これこそが$N(T)$の主部を決定する原動力である。
+   正則対数$L = \operatorname{Log}\Gamma$を用いると、終点$s = \frac12 + iT$での累積偏角は$\vartheta_{\mathrm{RS}}(T) := \operatorname{Im} L\bigl(\frac14 + \frac{iT}{2}\bigr) - \frac{T}{2}\log\pi$で与えられる。次節では<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->の複素スターリング公式を用いてこの主部が$\frac{T}{2}\log\frac{T}{2\pi} - \frac{T}{2}$になることを示し、それが$N(T)$の主部を決定する。
 3. **$\zeta(s)$の偏角変化$\pi S(T)$**
-   では主役の$\zeta(s)$自身の偏角変化$\pi S(T)$は暴走しないのか。実は右辺$2 \to 2 + iT$では絶対収束級数の評価により$\operatorname{Re}\zeta(2 + it) \ge \frac14 > 0$と虚軸を跨げない。残る水平の上辺$2 + iT \to \frac12 + iT$では、開区間$(\frac12, 2)$内で$\operatorname{Re}\zeta(\sigma + iT) = 0$となる点の個数$q$（符号が変わらなくても数える）さえ抑えれば、それらで区切られた各開区間で偏角の純変化の絶対値は高々$\pi$に閉じ込められる。そして実軸上で$\operatorname{Re}\zeta(x + iT)$に一致する補助関数$g_T(z)$を使えば、<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->の**イェンセンの公式**が$q = O(\log T)$を保証してくれるのである<!--mn:mn-17-4-->。
-
-::: margin mn-17-4 | 実部の零点を正則関数で数える | 実軸上で$\operatorname{Re}\zeta(x + iT)$に一致する補助関数$g_T(z)$
-水平線分$[\frac12, 2]$上の関数$\sigma \mapsto \operatorname{Re}\zeta(\sigma + iT)$自体は実数値であり正則ではありませんが、共役対称性$\zeta(\overline{w}) = \overline{\zeta(w)}$のおかげで$g_T(z) := \frac12\bigl(\zeta(z + iT) + \zeta(z - iT)\bigr)$は$1 \pm iT$を除く$\mathbb{C} \setminus \{1 \pm iT\}$上で正則となり、実軸上（とくに$(0, 4)$）で$\operatorname{Re}\zeta(x + iT)$に一致します。$T > 4$なら極$1 \pm iT$が円板$D(2, 2)$の外に出るため、$D(2, 2)$上で正則な$g_T$にイェンセンの公式を適用して実部の零点の個数$q$を上から抑えられます。
-:::
+   残る$\zeta(s)$自身の$\mathcal{L}_T$に沿う偏角変化を$\pi S(T)$とおく。本節ではまず偏角の原理をこの$3$因子へ分解し、次の厳密な恒等式$N(T) = 1 + \frac1\pi\vartheta_{\mathrm{RS}}(T) + S(T)$を確立する（誤差項$S(T) = O(\log T)$の評価と$N(T)$の漸近公式は次節<!--ref:zeros#sec-17-4|§{n}.4-->[§17.4](#sec-17-4)<!--/ref-->で証明する）。
 
 以下$U_0 := \mathbb{C} \setminus (-\infty, 0]$上の正則対数ガンマを$L(s) := \operatorname{Log}\Gamma(s)$と略記し、主値角$\operatorname{Arg}$と連続偏角$\arg$を区別する。
 
@@ -463,12 +459,32 @@ $$
 
 **零点高さへの延長.** $T > 0$が零点の虚部なら、虚部の孤立性より十分小さい$\varepsilon > 0$で$(T - \varepsilon, T)$と$(T, T + \varepsilon)$に零点高さはなく、$S(T') = N(T') - 1 - \frac1\pi\vartheta_{\mathrm{RS}}(T')$。$N$の片側定数性と$\vartheta_{\mathrm{RS}}$の連続性から$S(T\pm) = N(T\pm) - 1 - \frac1\pi\vartheta_{\mathrm{RS}}(T)$が存在し、平均をとればすべての$T > 0$で成り立つ。$\blacksquare$
 
+<!--ref:zeros#lem-17-2|補題 {n}.2-->[補題 17.2](#lem-17-2)<!--/ref-->によって零点個数$N(T)$は$1 + \frac1\pi\vartheta_{\mathrm{RS}}(T) + S(T)$へ正確に分解された。しかしこの段階ではまだ、「$\vartheta_{\mathrm{RS}}(T)$が$T \to \infty$でどれほどの速さで増大するのか」「$\zeta$の偏角変動項$S(T)$が同じ規模で暴走して主部を打ち消したりしないか」が分かっていない。次節では複素スターリング公式とイェンセンの公式を投入してこの$2$つを解き明かす。
+
 ---
 
 <a id="sec-17-4"></a>
 ## §17.4 零点個数公式$N(T)$の証明と局所零点密度
 
-次に$S(T)$を抑える。水平線分$2 + iT \to \frac12 + iT$で$\operatorname{Re}\zeta(\sigma + iT)$が$q$回しか$0$にならなければ、各小区間で値は虚軸を跨げず偏角変化は高々$\pi$。実軸上で$\operatorname{Re}\zeta(x + iT)$と一致する正則関数$g_T(z) := \frac12(\zeta(z + iT) + \zeta(z - iT))$へイェンセンの公式を適用し$q = O(\log T)$を得る。
+::: prereq
+### $\zeta(s)$の積分表示と共役対称性 | <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
+$\operatorname{Re}(s) > 1$のディリクレ級数、$\Omega_+$上の$\zeta(s) = \frac{s}{s - 1} - s I(s)$、および$\zeta(\overline{w}) = \overline{\zeta(w)}$（<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->）。
+
+### 連続偏角の持ち上げ | <!--ref:residues#lem-9-1|第{n}章 補題 {n}.1-->[第9章 補題 9.1](./ch09-laurent-series-and-residues.md#lem-9-1)<!--/ref-->
+零点を通らない曲線に沿った連続偏角の持ち上げ。
+
+### 複素スターリング公式とイェンセンの公式 | <!--ref:stirling-jensen#thm-15-2|第{n}章 定理 {n}.2-->[第15章 定理 15.2](./ch15-stirling-formula-and-jensen.md#thm-15-2)<!--/ref-->
+$L = \operatorname{Log}\Gamma$の複素スターリング公式（<!--ref:stirling-jensen#thm-15-1|定理 {n}.1-->[定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->）と境界零点込みの零点個数上界。
+
+### 定義と厳密偏角表示 | <!--ref:zeros#lem-17-2|§{n}.3 補題 {n}.2-->[§17.3 補題 17.2](#lem-17-2)<!--/ref-->
+$\vartheta_{\mathrm{RS}}(T)$、$N(T)$、$S(T)$の定義（<!--ref:zeros#def-17-1|定義 {n}.1-->[定義 17.1](#def-17-1)<!--/ref-->）と等式$N(T) = 1 + \frac1\pi\vartheta_{\mathrm{RS}}(T) + S(T)$。
+:::
+
+まず前節で残した$2$つの問いの$1$つ目、$S(T)$の制御から片づけよう。右の鉛直線分$2 \to 2 + iT$上では絶対収束級数の評価により$\operatorname{Re}\zeta(2 + it) \ge \frac14 > 0$と虚軸を跨げない。残る水平線分$2 + iT \to \frac12 + iT$では、開区間$(\frac12, 2)$内で$\operatorname{Re}\zeta(\sigma + iT) = 0$となる点の個数$q$（符号が変わらなくても数える）さえ抑えれば、それらで区切られた各開区間で偏角の純変化の絶対値は高々$\pi$に閉じ込められる。そして実軸上で$\operatorname{Re}\zeta(x + iT)$に一致する補助関数$g_T(z) := \frac12(\zeta(z + iT) + \zeta(z - iT))$を使えば、<!--ch:stirling-jensen-->[第15章](./ch15-stirling-formula-and-jensen.md)<!--/ch-->の**イェンセンの公式**が$q = O(\log T)$を保証してくれるのである<!--mn:mn-17-4-->。もう$1$つの柱である$\vartheta_{\mathrm{RS}}(T)$の漸近は、<!--ref:stirling-jensen#thm-15-1|第{n}章 定理 {n}.1-->[第15章 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->（複素スターリング公式）を$w = \frac14 + \frac{iT}{2}$へ直接当てはめることで得られ、$N(T)$の主部が確定する。
+
+::: margin mn-17-4 | 実部の零点を正則関数で数える | 実軸上で$\operatorname{Re}\zeta(x + iT)$に一致する補助関数
+水平線分$[\frac12, 2]$上の関数$\sigma \mapsto \operatorname{Re}\zeta(\sigma + iT)$自体は実数値であり正則ではありませんが、共役対称性$\zeta(\overline{w}) = \overline{\zeta(w)}$のおかげで$g_T(z) := \frac12\bigl(\zeta(z + iT) + \zeta(z - iT)\bigr)$は$1 \pm iT$を除く$\mathbb{C} \setminus \{1 \pm iT\}$上で正則となり、実軸上（とくに$(0, 4)$）で$\operatorname{Re}\zeta(x + iT)$に一致します。$T > 4$なら極$1 \pm iT$が円板$D(2, 2)$の外に出るため、$D(2, 2)$上で正則な$g_T$にイェンセンの公式を適用して実部の零点の個数$q$を上から抑えられます。
+:::
 
 <a id="lem-17-3"></a>
 > **補題 17.3（偏角変動項の評価$S(T) = O(\log T)$）**
@@ -587,7 +603,9 @@ $$
 
 主部$f(T)$の微分$f'(T) = \frac{1}{2\pi}\log\frac{T}{2\pi}$が示唆する通り、広い区間$[T, 2T]$では$N(2T) - N(T) \sim \frac{T\log T}{2\pi}$（$T \to \infty$）となる。よって大きい$T$で$[T, 2T]$全体を代表する間隔の尺度は$\frac{2\pi}{\log T}$である（個々の隣り合う間隔は一定でなく、単位区間の漸近とも異なる）。
 
-零点表（[`[LMFDB]`](../references/bibliography.md#bib-lmfdb-zeta)）および`mpmath`の`zetazero`による数値照合では、$0 < T \le 50$に臨界線$\sigma = \frac12$上の$10$個の零点が確認される。最初の高さは$\gamma_1 \approx 14.135$、$10$番目の高さは$\gamma_{10} \approx 49.774$であり、途中の各高さは下の図解のボタンから個別に確認できる。$T = 50$における滑らかな主部$M(T) := f(T) + \frac78$の値は約$9.42278$（約$9.42$）である。もっとも、ここで確認したのは$0 < T \le 50$の$10$個に関する数値表の照合にとどまり、任意の高さでの振る舞いや、すべての非自明零点が臨界線上にあるというリーマン予想の断定とは明確に区別しなければならない。数値例だけではリーマン予想の証明にならないからである。
+零点表（[`[LMFDB]`](../references/bibliography.md#bib-lmfdb-zeta)）および`mpmath`の`zetazero`による数値照合では、$0 < T \le 50$に臨界線$\sigma = \frac12$上の$10$個の零点が確認される。最初の高さは$\gamma_1 \approx 14.135$、$10$番目の高さは$\gamma_{10} \approx 49.774$であり、途中の各高さは下の図解のボタンから個別に確認できる。$T = 50$における滑らかな主部$M(T) := f(T) + \frac78$の値は約$9.42278$（約$9.42$）である。もっとも、ここで確認したのは$0 < T \le 50$の$10$個に関する数値表の照合にとどまり、任意の高さでの振る舞いや、すべての非自明零点が臨界線上にあるというリーマン予想の断定とは明確に区別しなければならない。
+
+それだけではない。<!--ref:zeros#thm-17-3|定理 {n}.3-->[定理 17.3](#thm-17-3)<!--/ref-->で確立したのはあくまで帯$0 \le \sigma \le 1$全体の「重複度込みの総数$N(T)$」であり、外周の偏角変化だけでは、臨界線$\sigma = \frac12$上の$2$個の単純零点と、臨界線上の$2$重零点、さらには臨界線外に現れる共役対を区別することまではできない。すなわち、零点の「個数」は数え切ったが、それらの「場所」が本当にすべて$\operatorname{Re}(s) = \frac12$上にあるかという問いはまだ開いている。そこで次節では、臨界線上の零点そのものを捉える解析装置を導入し、リーマン予想を厳密に定式化する。
 
 <a id="fig-17-02"></a>
 ::: figure fig-17-02 対話型図解 17.2：零点個数階段$N(T)$とリーマン＝フォン・マンゴルトの理論曲線
@@ -608,7 +626,7 @@ $\Xi(t) = \xi(\frac12 + it)$が$\mathbb{R}$上で実数値の偶関数である�
 $4$つ組対称性と$\zeta(\frac12) < 0$（<!--ref:zeros#thm-17-1|定理 {n}.1-->[定理 17.1](#thm-17-1)<!--/ref-->）、零点の無限性、$\vartheta_{\mathrm{RS}}(t)$の滑らかさと奇関数性（<!--ref:zeros#def-17-1|定義 {n}.1-->[定義 17.1](#def-17-1)<!--/ref-->）。
 :::
 
-臨界線上の$\zeta(\frac12 + it)$は一般に複素数値だが、$\Xi(t) = \xi(\frac12 + it)$は実数値である。ただし$|\Gamma(\frac14 + \frac{it}{2})| \sim \sqrt{2\pi}\,(t/2)^{-1/4} e^{-\pi t/4}$（$t \to +\infty$、<!--ex:stirling-jensen#exr-15-1|第{n}章 問題 {n}.1-->[第15章 問題 15.1](../exercises/ex15.md#exr-15-1)<!--/ex-->）という指数減衰を含むため、たとえば$t = 30$では$|\Gamma(\frac14 + 15i)| \approx 7.45 \times 10^{-11}$、$\Xi(30) \approx -1.50 \times 10^{-8}$まで縮んでグラフが読みにくい。そこで**ゴッドフリー・ハロルド・ハーディ**（Godfrey Harold Hardy）に因む次の関数のように、指数減衰を切り離して位相の回転$e^{i\vartheta_{\mathrm{RS}}(t)}$だけを$\zeta(\frac12 + it)$に掛ける。
+臨界線上の$\zeta(\frac12 + it)$は一般に複素数値だが、$\Xi(t) = \xi(\frac12 + it)$は実数値である。ただし、$\xi(s)$とそこから生まれる$\Xi(t)$は臨界帯全体の零点を対称性の枠に収めるのに最適である一方、$|\Gamma(\frac14 + \frac{it}{2})| \sim \sqrt{2\pi}\,(t/2)^{-1/4} e^{-\pi t/4}$（$t \to +\infty$、<!--ex:stirling-jensen#exr-15-1|第{n}章 問題 {n}.1-->[第15章 問題 15.1](../exercises/ex15.md#exr-15-1)<!--/ex-->）という急激な指数減衰を含むため、たとえば$t = 30$では$|\Gamma(\frac14 + 15i)| \approx 7.45 \times 10^{-11}$、$\Xi(30) \approx -1.50 \times 10^{-8}$まで縮んでグラフが読みにくい。そこで**ゴッドフリー・ハロルド・ハーディ**（Godfrey Harold Hardy）に因む次の関数のように、指数減衰や負の前置因子を切り離して、$\left|\zeta\bigl(\frac12 + it\bigr)\right|$の大きさをそのまま保つ位相の回転$e^{i\vartheta_{\mathrm{RS}}(t)}$だけを$\zeta(\frac12 + it)$に掛ける。
 
 <a id="def-17-2"></a>
 > **定義 17.2（ハーディの$Z$関数）**
@@ -620,7 +638,7 @@ $4$つ組対称性と$\zeta(\frac12) < 0$（<!--ref:zeros#thm-17-1|定理 {n}.1-
 >
 > と定める。
 
-$2\pi$の整数倍の枝差は指数化すると消えるが、連続枝$L = \operatorname{Log}\Gamma$に基づく$\vartheta_{\mathrm{RS}}(t)$をとることで位相を実数として途切れず追える。言い換えれば、複素数$\zeta(\frac12 + it)$の絶対値$|\zeta(\frac12 + it)|$を保ったまま、$\vartheta_{\mathrm{RS}}(t)$だけ回して実軸の上へ真っ直ぐ引き戻す「回転装置」である。こうして臨界線$\operatorname{Re}(s) = \frac12$上の零点探索は、実数値関数$Z(t)$の実零点を探す$1$次元の問題へと姿を変える。もっとも、$Z(t)$の実変数探索が拾うのは臨界線上の零点のみであり、奇数位の零点ではグラフが横軸$t$を横切って符号を変える一方、偶数位の零点では横軸に接するだけで符号を変えない。
+$2\pi$の整数倍の枝差は指数化すると消えるが、連続枝$L = \operatorname{Log}\Gamma$に基づく$\vartheta_{\mathrm{RS}}(t)$をとることで位相を実数として途切れず追える。ここで$Z(t)$と$\xi(s)$・$\Xi(t)$の違いを明確に押さえておこう。第$1$に、$\xi(s)$が$\mathbb{C}$全体で定義された整関数であるのに対し、$Z(t)$は臨界線$\operatorname{Re}(s) = \frac12$上の実変数$t \in \mathbb{R}$だけを対象とする。第$2$に、$\Xi(t)$が$t$に応じて$e^{-\pi|t|/4}$で急減衰する重みを伴うのに対し、$Z(t)$は複素数$\zeta(\frac12 + it)$の絶対値$|\zeta(\frac12 + it)|$を$1$ミリも変えずに$\vartheta_{\mathrm{RS}}(t)$だけ回して実軸の上へ真っ直ぐ引き戻す「純粋な回転装置」である。こうして臨界線$\operatorname{Re}(s) = \frac12$上の零点探索は、実数値関数$Z(t)$の実零点を探す$1$次元の問題へと姿を変える。ただし第$3$に、$Z(t)$の実変数探索と符号反転が拾うのは臨界線上の奇数位の零点のみであり（偶数位の零点では横軸に接するだけで符号を変えず、そもそも臨界線外の零点には触れない）、$Z(t)$の実零点の観察と、$\xi(s)$のすべての零点に対する全称命題としてのリーマン予想とは役割が異なる。
 
 <a id="thm-17-4"></a>
 > **定理 17.4（ハーディの$Z$関数の実数値性・符号反転と重複度）**
@@ -702,10 +720,10 @@ $h$は$(t_0 - r, t_0 + r)$上$C^\infty$級かつ$h(t_0) \ne 0$であり、$t \ne
 
 (1)$\implies$(2)は自明。(2)のもとでは任意の$\rho \in Z_\xi$で$\operatorname{Re}(\rho) \le \frac12$かつ$1 - \rho \in Z_\xi$より$1 - \operatorname{Re}(\rho) \le \frac12$ゆえ(1)が従う。また$s = \frac12 + it$で$\operatorname{Re}(s) = \frac12 - \operatorname{Im}(t)$ゆえ$\operatorname{Re}(s) = \frac12 \iff t \in \mathbb{R}$となり(1)$\iff$(3)も成り立つ。
 
-最後に、有限の数値検証と一般の証明の違いを確認しておく。どれほど高い$T$まで零点が臨界線上にあると検証しても、零点は無限個続くため有限範囲の検算はRHの証明にならない（証明の検証状況の整理は<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->に譲る）。次部では零点の実部$\beta$が素数分布の誤差をどう支配するかを解き明かす。
+最後に、有限の数値検証と一般の証明の違いを確認しておく。どれほど高い$T$まで零点が臨界線上にあると検証しても、零点は無限個続くため有限範囲の検算はRHの証明にならない（証明の検証状況の整理は<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->に譲る）。さらに言えば、本章で得られた零点の無限積・$-\zeta'/\zeta$・個数公式$N(T)$を、素数の階段関数$\psi(x)$の誤差評価へ実際に結びつけるには、<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->のディリクレ級数を積分変換で裏返して無限和や広義積分の極限順序を安全に交換できなければならない。そこで次部からその解析基盤を築く。
 
-::: tip ここを覚えておこう（後の章への伏線）：第II部の完結から第III部へ
-本章で第II部「複素平面への船出と零点の姿」が完結しました。非自明零点の配置と計数公式は揃いましたが、「零点の実部が$\frac12$に揃うこと」と「素数を数えたときの誤差が対数因子を伴う平方根規模に収まること」を結ぶ橋はまだ架かっていません。次章（<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->）からは第III部「明示公式・1859年原論文の読解・古典の壁」へ進み、広義積分の極限交換・フーリエ変換・ポアソン和公式・メリン変換・シュワルツ超関数・ペロン公式を経て<!--ch:distributions-weil..weil-explicit-formula,explicit-formula-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)・[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式へ向かいます。
+::: tip ここを覚えておこう（後の章への伏線）：第III部の完結から第IV部・第V部へ
+本章で第III部「ゼータの対称性と零点」が完結しました。非自明零点の配置と計数公式$N(T)$は揃いましたが、「零点個数が分かったこと」と「$\psi(x) - x$を零点和$-\sum_\rho x^\rho/\rho$として厳密に復元すること」の間にはまだ積分の壁があります。まず次章（<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->）から**第IV部「滑らかな窓で階段を戻す」**へ進み、広義積分の極限交換・フビニの定理・フーリエ変換・ポアソン和公式・シュワルツ超関数を固めて<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->の平滑化明示公式を確立したうえで、続く**第V部「鋭い階段と古典論の到達点」**のペロン公式（<!--ch:perron-distributions..explicit-formula-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->）と素数定理（<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）へ向かいます。
 :::
 
 ---
@@ -721,11 +739,11 @@ $h$は$(t_0 - r, t_0 + r)$上$C^\infty$級かつ$h(t_0) \ne 0$であり、$t \ne
 
 1859年の原論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）で、リーマンは$\xi$の零点について、高さ$T$までの個数がおよそ$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$であること、零点全体から$\xi$が積に分解できること、そしてすべての零点が臨界線上にあるだろうという三つの見通しを述べた。本章は最初の二つを現代の言葉で証明し、三つ目を定式化した。
 
-$\xi$の積分解が1893年にアダマールによって確立された（[`[Had1893]`](../references/bibliography.md#bib-had1893)）のに続き、フォン・マンゴルトは1905年論文（[`[Man1905]`](../references/bibliography.md#bib-man1905)）で誤差評価$O(\log T)$を伴う零点個数公式に厳密な証明を与えた。もっとも<!--ref:zeros#sec-17-3|§{n}.3-->[§17.3](#sec-17-3)<!--/ref-->で採用した、正則な対数枝$\operatorname{Log}\Gamma$・偏角変動項$S(T)$・補助関数$g_T(z)$とイェンセンの公式による証明は現代的な標準再構成であり、1859年や1905年の原文の立て方とは区別して読む必要がある。
+$\xi$の積分解が1893年にアダマールによって確立された（[`[Had1893]`](../references/bibliography.md#bib-had1893)）のに続き、フォン・マンゴルトは1905年論文（[`[Man1905]`](../references/bibliography.md#bib-man1905)）で誤差評価$O(\log T)$を伴う零点個数公式に厳密な証明を与えた。もっとも<!--ref:zeros#sec-17-3|§{n}.3-->[§17.3](#sec-17-3)<!--/ref-->〜<!--ref:zeros#sec-17-4|§{n}.4-->[§17.4](#sec-17-4)<!--/ref-->で採用した、正則な対数枝$\operatorname{Log}\Gamma$・偏角変動項$S(T)$・補助関数$g_T(z)$とイェンセンの公式による証明は現代的な標準再構成であり、1859年や1905年の原文の立て方とは区別して読む必要がある。
 
 #### 2. ジーゲルが発掘したリーマンの手計算遺稿（1932年）
 
-ゲッティンゲン大学図書館所蔵のリーマンの遺稿（*Nachlaß*）を精査した**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の1932年独語論文（[`[Sie1932]`](../references/bibliography.md#bib-sie1932)、2018年英訳草稿PDFの24枚目参照）は、リーマンが複素積分の鞍点法に通じる漸近展開（のちにリーマン・ジーゲル公式と呼ばれる手法）を導き、初期零点の高さを数値的に手計算していたことを報告している。ジーゲルが報告するリーマンの計算値は$14.1386$だ。<!--ref:zeros#fig-17-02|図 {n}.2-->[図 17.2](#fig-17-02)<!--/ref-->の第$1$零点ボタンで読み取れる値$14.134725\ldots$とは約$0.0039$の差がある。近い値を求めることと、零点を一つも数え落としていないことの証明とは別の仕事だ。
+ゲッティンゲン大学図書館所蔵のリーマンの遺稿（*Nachlaß*）を精査した**カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）の1932年独語論文（[`[Sie1932]`](../references/bibliography.md#bib-sie1932)、2018年英訳草稿PDFの24枚目参照）は、リーマンが複素積分の鞍点法に通じる漸近展開（のちにリーマン・ジーゲル公式と呼ばれる手法）を導き、初期零点の高さを数値的に手計算していたことを報告している。ジーゲルが報告するリーマンの計算値は$14.1386$である。<!--ref:zeros#fig-17-02|図 {n}.2-->[図 17.2](#fig-17-02)<!--/ref-->の第$1$零点ボタンで読み取れる値$14.134725\ldots$とは約$0.0039$の差がある。近い値を求めることと、零点を一つも数え落としていないことの証明とは別の仕事である。
 
 なお<!--ref:zeros#sec-17-5|§{n}.5-->[§17.5](#sec-17-5)<!--/ref-->のハーディの$Z$関数による整理や<!--ex:zeros#exr-17-4|問題 {n}.4-->[問題 17.4](../exercises/ex17.md#exr-17-4)<!--/ex-->のオイラー＝マクローリン和公式による誤差保証付き計算は、当時の実際の手計算手順そのものではなく、現代の読者が少ない道具で再現できるよう組み立てた道筋である。
 :::

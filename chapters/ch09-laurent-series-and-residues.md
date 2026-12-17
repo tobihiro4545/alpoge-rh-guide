@@ -1,10 +1,10 @@
 # 第<!--chnum:residues-->9<!--/chnum-->章 特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算
 
-<!--ch:cauchy-integral-->[第7章](./ch07-cauchy-integral-and-analyticity.md)<!--/ch-->のコーシーの積分定理は、単連結領域上で正則な関数の周回積分が常に$0$になることを教えた。続く<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->では、$\zeta(s)$を$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へただ一通りに延長した。
+<!--ch:cauchy-integral-->[第7章](./ch07-cauchy-integral-and-analyticity.md)<!--/ch-->のコーシーの積分定理は、単連結領域上で正則な関数の周回積分が常に$0$になる一方、点$z = 0$のような特異点を跨いで積分路を動かすと積分値が跳び得ることを教えた。続く<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->では、$\zeta(s)$を$s = 1$に特異点を持つ領域$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へただ一通りに延長した。
 
-ここで2つの具体的な問いが生じる。第1に、**「穴（特異点）」を囲んで一周したとき、積分は何で決まるのか**。$\mathbb{C} \setminus \{0\}$で単位円$C(0, 1)$を一周すると$\frac{1}{z}$の積分は$2\pi i$を残すのに、$\frac{1}{z^2}$や$\frac{1}{z^3}$は$0$になるのはなぜか。第2に、広義積分$\int_0^\infty \frac{x^{s-1}}{1 + x}\,dx$は、$s = \frac{1}{2}$なら置換$t = \sqrt{x}$により$\int_0^\infty \frac{2\,dt}{1 + t^2} = [2\arctan t]_0^\infty = \pi$と初等的に求まるが、**一般の$0 < s < 1$（さらには$0 < \operatorname{Re}(s) < 1$）に対し、なぜ複素平面の穴をひと回りするだけで統一公式$\frac{\pi}{\sin\pi s}$が得られてしまうのか**。
+ここで2つの具体的な問いが生じる。第1に、**特異点を跨いで積分路を動かしたとき、その差は何で決まるのか**。$\mathbb{C} \setminus \{0\}$で単位円$C(0, 1)$を一周すると$\frac{1}{z}$の積分は$2\pi i$だけ跳ぶのに、$\frac{1}{z^2}$や$\frac{1}{z^3}$の周回積分は$0$のまま変わらないのはなぜか。第2に、広義積分$\int_0^\infty \frac{x^{s-1}}{1 + x}\,dx$は、$s = \frac{1}{2}$なら置換$t = \sqrt{x}$により$\int_0^\infty \frac{2\,dt}{1 + t^2} = [2\arctan t]_0^\infty = \pi$と初等的に求まるが、**一般の$0 < s < 1$（さらには$0 < \operatorname{Re}(s) < 1$）に対し、なぜ複素平面の穴をひと回りするだけで統一公式$\frac{\pi}{\sin\pi s}$が得られてしまうのか**。
 
-本章では、<!--ref:residues#sec-9-1|§{n}.1-->[§9.1](#sec-9-1)<!--/ref-->で円環領域上の**ローラン展開**を証明し、<!--ref:residues#sec-9-2|§{n}.2-->[§9.2](#sec-9-2)<!--/ref-->で孤立特異点を3つの型へ分類して**留数**の計算法を確立する。そして<!--ref:residues#sec-9-3|§{n}.3-->[§9.3](#sec-9-3)<!--/ref-->で**巻き数**を導入して**留数定理**を示し、<!--ref:residues#sec-9-4|§{n}.4-->[§9.4](#sec-9-4)<!--/ref-->で鍵穴周回路によって上記の積分公式を完全に導く。
+この謎を解くため、まず円環領域上の**ローラン展開**を証明して正べきと負べきの両側展開を手に入れ、負べきの性質から孤立特異点を3つの型へ分類して$-1$次の係数である**留数**の計算法を確立する。続いて閉曲線が特異点を何回回るかを数える**巻き数**を導入して**留数定理**を証明し、最後に鍵穴周回路によって上記の積分公式を導出する。
 
 ---
 
@@ -224,7 +224,12 @@ $\Omega_+$上の正則性と$\lim_{s \to 1}(s - 1)\zeta(s) = 1$。
 $D^*(a, R)$上の展開、半径独立性、一意性。
 :::
 
-実数関数では1点の周りに無数の不連続・発散の型が現れるが、複素正則関数が孤立した1点の周りでとり得る振る舞いは、ローラン展開の主要部の形によって**ちょうど3種類**に完全分類される。
+実数関数では1点の周りに無数の不連続・発散の型が現れるが、複素正則関数が孤立した1点の周りでとり得る振る舞いは、ローラン展開の主要部の形によって**ちょうど3種類**に完全分類される。実際、点$z = 0$の周りの次の3つの典型例を見比べると違いは一目瞭然である：
+- $\frac{\sin z}{z} = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \cdots$は負べきの項を1つも持たず、$z = 0$に値$1$を補うだけで整関数に直る（留数は$c_{-1} = 0$）。
+- $\frac{1}{z^2}$は負べきが$-2$次で止まり、$z \to 0$で絶対値が$\infty$へ発散する（これも$z^{-1}$の項はないため留数は$0$）。
+- $e^{1/z} = \sum_{n=0}^\infty \frac{1}{n!\,z^n} = 1 + \frac{1}{z} + \frac{1}{2!z^2} + \cdots$は負べきが無限に続き、$z = +r \to 0$で$+\infty$へ発散する一方、$z = -r \to 0$で$0$へ近づき、虚軸上では絶対値$1$のまま激しく回転する（留数は$c_{-1} = 1$）。
+
+この3つの違いを正確に定式化しよう。
 
 <a id="def-9-2"></a>
 > **定義 9.2（孤立特異点の3分類と留数）**
@@ -384,7 +389,11 @@ $\exp(z) = 1 \iff z \in 2\pi i\mathbb{Z}$。
 正則延長可能な特異点の除去可能性。
 :::
 
-単連結領域に有限個の孤立特異点があるときの閉曲線積分を留数で表す鍵が、回転回数を測る**巻き数**である。
+単連結領域に有限個の孤立特異点があるときの閉曲線積分を留数で表す鍵が、回転回数を測る**巻き数**である。たとえば点$a$の周りを反時計回りに$k \in \mathbb{Z}$周する円周$\gamma_k(t) = a + r e^{2\pi i k t}\ (t \in [0, 1])$に沿って積分すると、
+$$
+\frac{1}{2\pi i}\int_{\gamma_k} \frac{dz}{z - a} = \frac{1}{2\pi i}\int_0^1 \frac{2\pi i k r e^{2\pi i k t}}{r e^{2\pi i k t}}\,dt = k
+$$
+となり、線積分がそのまま回転回数$k$を取り出す。これを一般の区分的$C^1$級閉曲線へ拡張しよう。
 
 <a id="def-9-3"></a>
 > **定義 9.3（閉曲線の巻き数）**
@@ -469,6 +478,12 @@ $k \ge 2$の項は$\mathbb{C} \setminus \{a_j\}$に原始関数$\frac{(z - a_j)^
 
 単連結性を外すと反例がある：$\Omega = A(0; \frac{1}{2}, 2)$、$S = \emptyset$、$f(z) = \frac{1}{z}$、$\gamma = C(0, 1)$では右辺$0$に対し左辺$2\pi i$。
 
+また<!--ref:residues#thm-9-3|定理 {n}.3-->[定理 9.3](#thm-9-3)<!--/ref-->は、同じ関数でも**「何周回るか」**や**「特異点を跨いで道をどう動かしたか」**によって積分値がどう変わるかを正確に教えてくれる。たとえば点$a$に1位の極を持つ関数$f$の留数を$c_{-1} = \operatorname{Res}_{z=a} f(z)$とすると、$D^*(a, R)$内の円周を反時計回りに$1$周した積分は$2\pi i c_{-1}$、同じ円周を$2$周する閉曲線$\gamma_2$では$\operatorname{Ind}(\gamma_2, a) = 2$ゆえ$4\pi i c_{-1}$、逆向き（時計回り）の円周$-C(a, r)$では$-2\pi i c_{-1}$になる。さらに、始点$p$から終点$q$へ向かう2本の曲線$\sigma_{\mathrm{L}}$（$a$の左側を通る）と$\sigma_{\mathrm{R}}$（$a$の右側を通る）が、差$\sigma_{\mathrm{R}} - \sigma_{\mathrm{L}}$として点$a$を反時計回りに1回だけ囲み他の特異点を囲まないならば、
+$$
+\int_{\sigma_{\mathrm{R}}} f(z)\,dz - \int_{\sigma_{\mathrm{L}}} f(z)\,dz = \int_{\sigma_{\mathrm{R}} - \sigma_{\mathrm{L}}} f(z)\,dz = 2\pi i\operatorname{Res}_{z=a} f(z)
+$$
+が成り立つ。これが<!--ch:cauchy-integral-->[第7章](./ch07-cauchy-integral-and-analyticity.md)<!--/ch-->で残していた「特異点を跨いで積分路を変形したときに積分値がどれだけ跳ぶか」という問いへの完全な答えである。
+
 <!--ref:residues#thm-9-3|定理 {n}.3-->[定理 9.3](#thm-9-3)<!--/ref-->の威力をすぐ次の鍵穴路へ進む前に、半円周回路によるウォームアップで体感しておこう。$f(z) = \frac{1}{1 + z^2}$を上半平面と実軸で囲まれる半円盤の境界$\gamma_R$（区間$[-R, R]$と上半円弧$C_R^+$、$R > 1$）に沿って反時計回りに積分すると、$f$の孤立特異点は$1$位の極$z = \pm i$の2点である。<!--ref:residues#prop-9-2|命題 {n}.2-->[命題 9.2](#prop-9-2)<!--/ref-->により、$i$から上向き半直線$R_{i, \pi/2}$は円弧$C_R^+$（$z = R e^{i\theta},\ \theta \in [0, \pi]$）を内点$\theta_* = \frac{\pi}{2}$で$v'(\frac{\pi}{2}) = R > 0$の正符号に1回だけ横切るため$\operatorname{Ind}(\gamma_R, i) = 1$、$-i$から下向き半直線$R_{-i, -\pi/2}$は$\gamma_R$と交わらず$\operatorname{Ind}(\gamma_R, -i) = 0$である。<!--ref:residues#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref-->より$\operatorname{Res}_{z=i}\frac{1}{1 + z^2} = \frac{1}{2i}$であるから、$\int_{\gamma_R}\frac{dz}{1 + z^2} = 2\pi i \cdot \frac{1}{2i} = \pi$となる。上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため<!--mn:mn-9-5-->、対称極限$\lim_{R \to \infty}\int_{-R}^R \frac{dx}{1 + x^2} = \pi$を得る。さらに$\lvert x\rvert \ge 1$で$0 < \frac{1}{1 + x^2} \le \frac{1}{x^2}$より両側の広義積分$\int_{-\infty}^0$と$\int_0^\infty$がいずれも収束するから、広義実積分$\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$が極の留数計算一発で復元される。
 
 ::: margin mn-9-5 | 留数積分の見取り図 | 上半円弧$C_R^+$上の積分はML評価により$\left\lvert\int_{C_R^+}\frac{dz}{1 + z^2}\right\rvert \le \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$と消えるため
@@ -529,7 +544,7 @@ $$
 \end{aligned}
 $$
 
-**ステップ2（対数枝と留数定理）.** $\Omega := \mathbb{C} \setminus [0, +\infty)$は$-1$中心の星形領域（$t \in (0, 1]$で$(1-t)(-1)+tz \in [0, +\infty)$なら虚部$0$かつ$tz \ge 1 - t \ge 0$より$z \ge 0$で矛盾）ゆえ単連結（各閉曲線が$H(t, u) = (1-u)\gamma(t) - u$で$-1$へ縮む）。対数枝$\ell(z) := \log\lvert z\rvert + i\arg z = \operatorname{Log}(-z) + i\pi$（$0 < \arg z < 2\pi$）は<!--ref:complex-powers#thm-6-4|第{n}章 定理 {n}.4-->[第6章 定理 6.4](./ch06-holomorphic-and-complex-powers.md#thm-6-4)<!--/ref--> (3)より$\Omega$上正則。ゆえに$f(z) := \frac{\exp((s - 1)\ell(z))}{1 + z}$は$\Omega \setminus \{-1\}$上正則で、$\ell(-1) = i\pi$と<!--ref:residues#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref--> (3)より$\operatorname{Res}_{z=-1} f(z) = -e^{i\pi s}$。$\Gamma_{r, R, \delta} \subset \Omega \setminus \{-1\}$へ$\operatorname{Ind}(\Gamma_{r, R, \delta}, -1) = 1$と<!--ref:residues#thm-9-3|定理 {n}.3-->[定理 9.3](#thm-9-3)<!--/ref-->を適用すると、
+**ステップ2（対数枝と留数定理）.** $\Omega := \mathbb{C} \setminus [0, +\infty)$は$-1$中心の星形領域（$t \in (0, 1]$で$(1-t)(-1)+tz \in [0, +\infty)$なら虚部$0$かつ$tz \ge 1 - t \ge 0$より$z \ge 0$で矛盾）ゆえ単連結（各閉曲線が$H(t, u) = (1-u)\gamma(t) - u$で$-1$へ縮む）。ここで切断$[0, +\infty)$の上岸極限では$\arg z \to 0+$、反時計回りに1周した下岸極限では$\arg z \to 2\pi-$となるように、対数枝を$\ell(z) := \log\lvert z\rvert + i\arg z = \operatorname{Log}(-z) + i\pi$（$0 < \arg z < 2\pi$）と定める（<!--ref:complex-powers#thm-6-4|第{n}章 定理 {n}.4-->[第6章 定理 6.4](./ch06-holomorphic-and-complex-powers.md#thm-6-4)<!--/ref--> (3)より$\Omega$上正則）。ゆえに$f(z) := \frac{\exp((s - 1)\ell(z))}{1 + z}$は$\Omega \setminus \{-1\}$上正則で、$\ell(-1) = i\pi$と<!--ref:residues#prop-9-1|命題 {n}.1-->[命題 9.1](#prop-9-1)<!--/ref--> (3)より$\operatorname{Res}_{z=-1} f(z) = \exp\bigl((s - 1)i\pi\bigr) = -e^{i\pi s}$。$\Gamma_{r, R, \delta} \subset \Omega \setminus \{-1\}$へ$\operatorname{Ind}(\Gamma_{r, R, \delta}, -1) = 1$と<!--ref:residues#thm-9-3|定理 {n}.3-->[定理 9.3](#thm-9-3)<!--/ref-->を適用すると、
 $$
 \begin{aligned}
 &\int_{\gamma_+} f\,dz + \int_{C_R} f\,dz \\
@@ -541,7 +556,7 @@ $$
 **ステップ3（固定した$r, R$のもとで$\delta \to 0+$）.**
 - **両岸$\gamma_+, \gamma_-$**
 
-  上岸$\gamma_+$（$z = te^{i\delta}$）では指数因子$e^{is\delta}$、逆向きの下岸$\gamma_-$（$z = te^{i(2\pi-\delta)}$）では負符号と$e^{2\pi i s}e^{-is\delta}$が現れる：
+  上岸$\gamma_+$（$z = te^{i\delta}$、$t$は外向きに$r \to R$、$\arg z = \delta \to 0+$）では指数因子$e^{is\delta}$が現れる。一方、下岸$\gamma_-$（$z = te^{i(2\pi-\delta)}$、$t$は原点側へ逆向きに$R \to r$、$\arg z = 2\pi - \delta \to 2\pi-$）では、進路の逆転による負符号と偏角$2\pi$分の倍率$e^{2\pi i(s - 1)} = e^{2\pi i s}$に加え$e^{-is\delta}$が現れる：
   $$
   \begin{aligned}
   \int_{\gamma_+} f\,dz
@@ -550,7 +565,7 @@ $$
   &= -e^{2\pi i s}e^{-is\delta}\int_r^R \frac{t^{s-1}}{1 + t e^{-i\delta}}\,dt.
   \end{aligned}
   $$
-  コンパクト集合$[r, R] \times [0, \frac{\pi}{4}]$上で$\operatorname{Re}(1 + te^{\pm i\delta}) \ge 1$ゆえ分母は非零であり、被積分関数$(t, \delta) \mapsto \frac{t^{s-1}}{1 + te^{\pm i\delta}}$は連続かつ一様連続である。よって$\delta \to 0+$で$t \in [r, R]$に関し$g(t)$へ一様収束し、極限はそれぞれ$J_{r, R}$、$-e^{2\pi i s}J_{r, R}$となる。
+  コンパクト集合$[r, R] \times [0, \frac{\pi}{4}]$上で$\operatorname{Re}(1 + te^{\pm i\delta}) \ge 1$ゆえ分母は非零であり、被積分関数$(t, \delta) \mapsto \frac{t^{s-1}}{1 + te^{\pm i\delta}}$は連続かつ一様連続である。よって$\delta \to 0+$で$t \in [r, R]$に関し$g(t)$へ一様収束し、上岸と下岸の極限はそれぞれ$+J_{r, R}$、$-e^{2\pi i s}J_{r, R}$となって、合わせた極限に因子$1 - e^{2\pi i s}$がそのまま現れる。
 - **外円弧$C_R$と内円弧$C_r^-$**
 
   $z = \rho e^{i\theta}$（$\rho = R, r$）では$e^{(s-1)\ell(z)}dz = i\rho^s e^{is\theta}\,d\theta$、分母も$\lvert 1 + Re^{i\theta}\rvert \ge R - 1 > 0$・$\lvert 1 + re^{i\theta}\rvert \ge 1 - r > 0$より$[0, 2\pi]$上連続。時計回り$C_r^-$の負符号に注意すると、$\delta \to 0+$の極限$I_R := \lim_{\delta\to 0+}\int_{C_R} f\,dz$、$I_r := \lim_{\delta\to 0+}\int_{C_r^-} f\,dz$は
@@ -581,8 +596,14 @@ $$
 $$
 を得る。$\blacksquare$
 
-::: tip ここを覚えておこう（後の章への伏線）：留数定理と鍵穴路が支える後半の展開
-留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと分岐から係数差を取り出す仕組み）、<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。なお、本章の鍵穴路が$z^{s-1}$から係数$1 - e^{2\pi i s}$を取り出すのに対し、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路では$(-z)^{s-1}$を採り、上岸$\infty \to r$・下岸$r \to \infty$の合計から正規化前の係数$e^{i\pi(s-1)} - e^{-i\pi(s-1)} = -2i\sin(\pi s)$が生じます。
+冒頭に挙げた$s = \frac{1}{2}$で検算してみよう。$1 - e^{2\pi i(1/2)} = 1 - e^{i\pi} = 2$であり、右辺の留数寄与は$-2\pi i e^{i\pi/2} = 2\pi$であるから、商は$\frac{2\pi}{2} = \pi = \frac{\pi}{\sin(\pi/2)}$となり、実置換で求めた値と完全に一致する。
+
+::: tip ここを覚えておこう（後の章への伏線）：留数定理の2つの主戦場と分岐符号の注意
+留数定理が本書後半で担う役割は、大きく次の**2つの使い方**に分かれます。
+1. **零点・極の計数（$f'/f$の留数）**：対数微分$\frac{f'(z)}{f(z)}$を周回積分すると、重複度$m$の零点は留数$+m$、$m$位の極は留数$-m$として現れるため、境界一周の積分で内部の個数差を数えられます（次章<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理、および<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の零点計数関数$N(T)$）。
+2. **重み付き明示公式（$-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}$の留数）**：対数微分に重み$\frac{x^s}{s}$（あるいは滑らかな重み）を掛けて長方形路を積分すると、$s = 1$の極が主項$x$を、非自明零点$\rho$（重複度$m_\rho$）の極が波の項$-m_\rho\frac{x^\rho}{\rho}$を生みます（<!--ch:weil-explicit-formula..explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式）。
+
+また分岐切断を含む積分では、本章の鍵穴路が$z^{s-1}$から$1 - e^{2\pi i s}$を生む一方、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路では被積分関数に$(-z)^{s-1}$を採り、上岸$\infty \to r$・下岸$r \to \infty$という逆向きの経路と合わせて$-2i\sin(\pi s)$が生じます。符号や因子を結果だけ暗記するのではなく、「切断の置き方・上岸下岸の偏角・積分路の向き」の3点から毎回その場で組み立てる習慣を付けておきましょう。
 :::
 
 <a id="fig-09-01"></a>
@@ -593,6 +614,8 @@ $s \in [0.20, 0.80]$と$\Gamma_{r, R, \delta}$のパラメータ（$r \in [0.02,
 
 まず$r, R$を固定して$\delta$を$0.01$へ近づけ、両岸の積分の和が相殺せず$(1 - e^{2\pi i s})J_{r, R}$に近づく傾向を確かめよう。次に$r$を小さく$R$を大きくしながら$s$を$0.20$と$0.80$付近で変え、両円弧の減衰を$r^\sigma/(1-r)$・$R^\sigma/(R-1)$と見比べてみよう（数値表示は実験的確認、証明は<!--ref:residues#thm-9-4|定理 {n}.4-->[定理 9.4](#thm-9-4)<!--/ref-->による）。
 :::
+
+これで孤立特異点周りの局所解析（ローラン展開と留数定理）が完成した。では、$1$つの関数の零点や極そのものを直接数え上げるにはどうすればよいだろうか。続く<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->では、上の1つ目の道へ踏み込み、対数微分$f'/f$へ留数定理を適用することで「境界を1周するだけで内部の零点と極の個数差を読み取る」**偏角の原理**と**ルーシェの定理**を確立する。
 
 ---
 

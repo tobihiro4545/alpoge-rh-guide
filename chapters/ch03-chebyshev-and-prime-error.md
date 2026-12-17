@@ -1,8 +1,8 @@
 # 第<!--chnum:prime-map-->3<!--/chnum-->章 チェビシェフの階段と「誤差」という問い——素数分布の地図を描く
 
-<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で私たちは、算術の基本定理・メビウス反転・アーベルの部分和分という解析的整数論の3つの基礎道具を手に入れた。いよいよ本章では、これらを素数の数え上げへと実戦投入する。
+<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で私たちは、算術の基本定理・メビウス反転・アーベルの部分和分という解析的整数論の$3$つの基礎道具を手に入れ、$\sum_{1 \le n \le x}\log n = x\log x - x + O(\log x)$と$\log n = \sum_{d \mid n}\Lambda(d)$まで辿り着いた。しかし素数の個数$\pi(x)$がどれくらいの大きさで増えるのか、また$\log p$の重みから$\pi(x)$をどう取り戻すのかは、まだこれから示す課題である。いよいよ本章では、これらを素数の数え上げへと実戦投入する。
 
-素数を単純に$1$個ずつ数える$\pi(x)$の代わりに、素数$p$を$\log p$で重みづけし素数冪$p^k$も込めた**チェビシェフの階段関数**$\psi(x)$を主役に据えると、$\pi(x)$の真の増加オーダーが$\frac{x}{\log x}$に比例すること（**チェビシェフの不等式**）、そして素数の逆数和$\sum_{p\le x}\frac{1}{p}$が$\log\log x$の速さで発散すること（**メルテンスの初等評価**）が初等的な計算だけで次々と証明できる。そして最後に、平均$\psi(x)\sim x$の先にある「誤差$\psi(x) - x$の限界」という本書の到達目標を定め、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のゼータ関数へと乗り出す理由を明確にする。
+素数を単純に$1$個ずつ数える$\pi(x)$の代わりに、素数$p$を$\log p$で重みづけし素数冪$p^k$も込めた**チェビシェフの階段関数**$\psi(x)$を主役に据えると、$\pi(x)$を上下から$\frac{x}{\log x}$の正の定数倍で挟めること（**チェビシェフの不等式**）、そして素数の逆数和$\sum_{p\le x}\frac{1}{p}$が$\log\log x$の速さで発散すること（**メルテンスの初等評価**）が初等的な計算だけで次々と証明できる。さらに部分和分によって$\psi(x)$の誤差と$\pi(x)$の誤差を互いに翻訳したうえで、最後に平均$\psi(x)\sim x$の先にある「誤差$\psi(x) - x$の限界」という本書の到達目標を定め、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のゼータ関数へと乗り出す理由を明確にする。
 
 ---
 
@@ -40,7 +40,9 @@ $O(\cdot)$、$\ll$、$\asymp$、および$\sim$の定義と、添字なしの暗
 > \end{aligned}
 > $$
 
-$x < 2$では$\vartheta(x) = \psi(x) = 0$であり、たとえば$x = 10$では$2, 3, 5, 7$のほかに$2^2 = 4$, $2^3 = 8$, $3^2 = 9$が跳びに加わるため、
+$x < 2$では$\vartheta(x) = \psi(x) = 0$である。小さな値で$3$つの関数の違いを追いかけよう。$x = 7$までは素数$2, 3, 5, 7$により$\pi(7) = 4$、$\vartheta(7) = \log(2\cdot 3\cdot 5\cdot 7) = \log 210$である一方、$\psi(7)$には$4 = 2^2$の跳び$\log 2$も加わるため、<!--ex:preface#exr-1-4|第{n}章 問題 {n}.4-->[第1章 問題 1.4](../exercises/ex01.md#exr-1-4)<!--/ex-->で出会った最小公倍数$\operatorname{lcm}(1, \dots, 7) = 420$を用いて$\psi(7) = \log 420$となる。
+
+ここで$x = 8 = 2^3$をまたぐ瞬間を見てみよう。$8$は合成数なので$\pi(8) = 4$も$\vartheta(8) = \log 210$もまったく増えない。しかし<!--ref:arithmetic-abel#table-2-1|第{n}章 §{n}.2の表-->[第2章 §2.2の表](./ch02-arithmetic-and-abel-summation.md#table-2-1)<!--/ref-->で確かめた通り$8 = 2^3$は単一素数の冪であるため$\Lambda(8) = \log 2$が働き、最小公倍数が$420$から$840$へ$2$倍に増えて$\psi(8-) = \log 420$から$\psi(8) = \log 840$へと跳び上がる。続いて$9 = 3^2$で$3$倍の$2520$に増えたあと、異なる素数の積$10 = 2 \cdot 5$では$\Lambda(10) = 0$ゆえ増えず、$x = 10$では
 
 $$
 \begin{aligned}
@@ -49,7 +51,9 @@ $$
 \end{aligned}
 $$
 
-となる。なお、$x \ge 1$に対しては$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-3-1-->。ここで$\psi(x)$と$\vartheta(x)$の差は素数冪$p^k\ (k \ge 2)$の寄与だけなので、$x$に比べて極めて小さいことが直ちに分かる。
+となる。なお、$x \ge 1$に対しては$e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$という関係も成り立つ<!--mn:mn-3-1-->。
+
+ここで素数冪の寄与がどれほど大きくなれるかを見積もってみよう。$k \ge 2$に対して$p^k \le x$なら必ず$p^2 \le x$すなわち底の素数は$p \le \sqrt{x}$に限られる。しかも$1$つの底$p$から来る$k = 2, 3, \dots$の寄与を全部合わせても、$p^k \le x$なる最大の$k$は高々$\frac{\log x}{\log p}$なので、その寄与はせいぜい$\frac{\log x}{\log p}\cdot\log p = \log x$以下にしかならない。たとえば$x = 100$では素数自体は$\pi(100) = 25$個あるのに対し、$2$乗以上の冪が$100$以下に入る底は$\sqrt{100} = 10$以下の$2, 3, 5, 7$の$4$個だけであり、全体の寄与も$4\log 100 \le \sqrt{100}\log 100$以下に収まる。実際、$\psi(x)$と$\vartheta(x)$の差は次のように$x$に比べて極めて小さく抑えられる。
 
 ::: margin mn-3-1 | 計算例と性質 | $e^{\psi(x)} = \operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$
 $\operatorname{lcm}(1, 2, \dots, \lfloor x \rfloor)$の素因数分解において、各素数$p \le x$の指数は「$p^k \le x$を満たす最大の整数$k = \lfloor \log x / \log p \rfloor$」に一致します。
@@ -187,7 +191,7 @@ $n = p^k\ (k \ge 1)$のとき$\Lambda(n) = \log p$、それ以外で$0$をとる
 $\psi(x) = \sum_{p \le x} \lfloor \log x / \log p \rfloor \log p \le \pi(x)\log x$および$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$が成り立つ。
 :::
 
-では、これらチェビシェフの階段関数$\vartheta(x), \psi(x)$を使って、実際に素数の分布をどれほど精密に捕まえられるだろうか。チェビシェフが突破口にしたのは、実は素数表ではなく**階乗$n!$の素因数分解**だった。
+では、これらチェビシェフの階段関数$\vartheta(x), \psi(x)$を使って、実際に素数の分布をどれほど精密に捕まえられるだろうか。チェビシェフが突破口にしたのは、実は素数表ではなく**階乗$n!$の素因数分解**だった。小さな例$6! = 720 = 2^4 \cdot 3^2 \cdot 5$で$p = 2$の指数を数えてみよう。$1$から$6$までのうち$2$の倍数は$2, 4, 6$の$\lfloor 6/2\rfloor = 3$個あり、そのうち$4$の倍数である$4$だけがさらにもう$1$つ因子$2$を持つので$\lfloor 6/4\rfloor = 1$個を加えれば、合計$\nu_2(6!) = 3 + 1 = 4$と正確に求まる。一般の$n!$でも同じ数え方が成り立つ。
 
 <a id="lem-3-2"></a>
 > **補題 3.2（ルジャンドルの公式）**
@@ -480,7 +484,13 @@ $\operatorname{Li}(x) := \int_2^x \frac{dt}{\log t}\ (x \ge 2)$。
 >
 > が成り立つ。特に$\operatorname{Li}(x) \sim \frac{x}{\log x}$であり、したがって極限$\pi(x) \sim \operatorname{Li}(x)$は$\pi(x) \sim \frac{x}{\log x}$、$\vartheta(x) \sim x$、$\psi(x) \sim x$のいずれとも完全に同値である。
 
-**証明.** $x \ge 2$とする。<!--ex:preface#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->で導出した部分積分$\operatorname{Li}(x) = \frac{x}{\log x} - \frac{2}{\log 2} + \int_2^x \frac{dt}{(\log t)^2}$から出発し、残余積分にもう一度$(t)' = 1$として部分積分を行う：
+**証明.** $x \ge 2$とする。区間$[2, x]$上で$\left(\frac{t}{\log t}\right)' = \frac{1}{\log t} - \frac{1}{(\log t)^2}$、すなわち$\frac{1}{\log t} = \left(\frac{t}{\log t}\right)' + \frac{1}{(\log t)^2}$が成り立つから、両辺を$[2, x]$上で積分すると、まず$1$回目の部分積分として
+
+$$
+\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t} = \frac{x}{\log x} - \frac{2}{\log 2} + \int_2^x \frac{dt}{(\log t)^2}
+$$
+
+が得られる（これは<!--ex:preface#exr-1-5|第{n}章 問題 {n}.5-->[第1章 問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex--> (1)で確かめた等式そのものである）。ここから出発し、残余積分にもう一度$(t)' = 1$として部分積分を行う：
 
 $$
 \begin{aligned}
@@ -508,7 +518,7 @@ $$
 
 先ほど確認した$\log u < u$を$u = x^{1/6}$に適用すると$\log x = 6\log(x^{1/6}) < 6x^{1/6}$すなわち$(\log x)^3 < 216\sqrt{x}$であるから、$\sqrt{x} < \frac{216 x}{(\log x)^3}$となる。さらに$2 \le x \le 4$では両辺の項がすべて有界なので、定数項も含めて誤差は$O\left(\frac{x}{(\log x)^3}\right)$に収まる。両辺を$\frac{x}{\log x}$で割れば$\frac{\operatorname{Li}(x)}{x/\log x} = 1 + \frac{1}{\log x} + O\left(\frac{1}{(\log x)^2}\right) \to 1\ (x \to \infty)$を得る。$\blacksquare$
 
-なお、同じ部分積分を$N$回繰り返せば一般の漸近展開$\operatorname{Li}(x) = \frac{x}{\log x}\sum_{k=0}^{N-1}\frac{k!}{(\log x)^k} + O_N\left(\frac{x}{(\log x)^{N+1}}\right)$が得られ、<!--ref:preface#col-01-01|{label}の章末余白コラム-->[第1章の章末余白コラム](./ch01-preface.md#col-01-01)<!--/ref-->で触れたルジャンドルの定数の謎も明快に解ける（<!--ex:prime-map#exr-3-2|問題 {n}.2-->[問題 3.2](../exercises/ex03.md#exr-3-2)<!--/ex-->）。
+実際、<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->の表にあった$x = 100$（$\pi(100) = 25,\ \operatorname{Li}(100) \approx 29.08$）でみると、$100/\log 100 \approx 21.71$に次の項$100/(\log 100)^2 \approx 4.71$を加えただけで$26.42$まで近づく。なお、同じ部分積分を$N$回繰り返せば一般の漸近展開$\operatorname{Li}(x) = \frac{x}{\log x}\sum_{k=0}^{N-1}\frac{k!}{(\log x)^k} + O_N\left(\frac{x}{(\log x)^{N+1}}\right)$が得られ、<!--ref:preface#col-01-01|{label}の章末余白コラム-->[第1章の章末余白コラム](./ch01-preface.md#col-01-01)<!--/ref-->で触れたルジャンドルの定数の謎も明快に解ける（<!--ex:prime-map#exr-3-2|問題 {n}.2-->[問題 3.2](../exercises/ex03.md#exr-3-2)<!--/ex-->）。
 
 <a id="fig-03-01"></a>
 ::: figure fig-03-01 対話型図解 3.1：素数計数と近似の比とチェビシェフ帯
@@ -536,21 +546,35 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    ::: margin mn-3-4 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
    任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、$\log x$や$(\log x)^2$といった対数因子は$O_\varepsilon(x^\varepsilon)$に吸収されます。
 
-   後半の平滑化和でもこのべき評価を使います。<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->で予告した通り、<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->のコンパクト台の滑らかな重み$w \in C_c^\infty((0,\infty))$に対する和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$から主項$X\int_0^\infty w(u)\,du$を引いた誤差では、すべての$w \in C_c^\infty((0,\infty))$と任意の$\varepsilon > 0$にわたる$O_{w,\varepsilon}(X^{1/2+\varepsilon})$の両側評価がリーマン予想と同値になります。これに対し、非負かつ恒等的に$0$でない$w \in C_c^\infty((0,\infty))$を固定し、そのメリン変換$\widetilde{w}(s)$が$\operatorname{Re} s > 1/2$に零点を持たない場合は、$X$が十分大きいとき、任意の$\varepsilon > 0$に対する片側評価（誤差が上から$C_{w,\varepsilon}X^{1/2+\varepsilon}$以下）を仮定すれば、$\operatorname{Re} s > 1/2$で$\zeta(s)$は零点を持ちません（<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->）。一方、本編の帰着ではこの滑らかな$w$をそのまま使わず、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$に対し、各$1/2 < \theta < 1$での$x^\theta$の片側上界を使います。さらに<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->・<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、$(x/n - 1)_+$を$x$で割った重み$(1/n - 1/x)_+$に合同類条件と二次指標因子を掛けた残差$R_q(x)$に対し、各$1/2 < \beta < 1$について十分大きい実数$x$での$x^{\beta - 1}$（$x$で割った分だけ指数が$1$ずれたスケール）の上界を扱います。
+   このべき評価は<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で平滑化した素数冪和や、第VIII部・第IX部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で導入する片側帰着の残差でも中心的な役割を果たします（重み$w$に零点がない条件のもとでの片側帰着の例は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->で確認します）。
    :::
+
+では、$\psi(x)$の誤差評価から本当に$\pi(x)$の誤差評価が返ってくるのだろうか。<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->と<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->を組み合わせるだけで、その仕組みが$1$本の式で読み取れる。たとえば$\psi(t) = t + O\bigl(\sqrt{t}(\log t)^2\bigr)$が成り立つと仮定しよう。<!--ref:prime-map#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref--> (2)より$\psi(t) - \vartheta(t) \le \sqrt{t}\log t$であるから、誤差$E_\vartheta(t) := \vartheta(t) - t$もまた$E_\vartheta(t) = O\bigl(\sqrt{t}(\log t)^2\bigr)$（$t \ge 2$）を満たす。これを<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref--> (1)の$\pi(x) = \frac{\vartheta(x)}{\log x} + \int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt$へ代入し、<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明冒頭で導いた$\frac{x}{\log x} + \int_2^x \frac{dt}{(\log t)^2} = \operatorname{Li}(x) + \frac{2}{\log 2}$を用いれば、主項どうしが組み合わさって
+
+$$
+\pi(x) - \operatorname{Li}(x) = \frac{2}{\log 2} + \frac{E_\vartheta(x)}{\log x} + \int_2^x \frac{E_\vartheta(t)}{t(\log t)^2}\,dt
+$$
+
+が得られる。右辺の$2$つの誤差項を見比べてみよう。まず端点の項$\frac{E_\vartheta(x)}{\log x}$は$\log x$で$1$回割られるため$O(\sqrt{x}\log x)$になる。一方、積分の内部では分子の$(\log t)^2$と分母の$(\log t)^2$がちょうど約分されて消え、
+
+$$
+\int_2^x \frac{\lvert E_\vartheta(t)\rvert}{t(\log t)^2}\,dt = \int_2^x O(t^{-1/2})\,dt = O(\sqrt{x})
+$$
+
+となる。$O(\sqrt{x})$は端の$O(\sqrt{x}\log x)$より小さく吸収されるため、結果として対数因子が$1$つ取れた評価$\pi(x) - \operatorname{Li}(x) = O(\sqrt{x}\log x)$が従うのである（一般の指数$\alpha \in [\frac{1}{2}, 1)$での精密な検算は<!--ex:prime-map#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->で行い、逆向きの翻訳と合わせた完全な同値性は<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で確立する）。
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ$\pi(x)$ではなく$\psi(x)$が主戦場になるのか
 本書ではこれ以降、$\pi(x)$よりもチェビシェフの階段関数$\psi(x) = \sum_{n\le x}\Lambda(n)$を主な舞台として議論を進めます。その理由は次の3点にあります。
 
 1. **素数冪の誤差は平方根スケールに吸収される**
 
-   <!--ref:prime-map#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref-->より$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$ですから、対数因子を含む$O(\sqrt{x}(\log x)^2)$や任意の$\varepsilon > 0$に対する$O_\varepsilon(x^{1/2+\varepsilon})$の誤差評価（後の章でリーマン予想との同値性を示す対象）において、素数冪の混入によるズレはその誤差枠に収まります。
+   <!--ref:prime-map#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref-->より$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$ですから、対数因子を含む$O(\sqrt{x}(\log x)^2)$や任意の$\varepsilon > 0$に対する$O_\varepsilon(x^{1/2+\varepsilon})$の誤差評価（<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->でリーマン予想との同値性を示す対象）において、素数冪の混入によるズレはその誤差枠に収まります。
 2. **$\psi(x)$の誤差評価から$\pi(x)$の誤差評価が直ちに従う**
 
-   <!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->の部分和分を使うだけで、「もし$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが機械的に導けます（この翻訳は本書の<!--ex:prime-map#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->で実際に体験します）。
+   いま上で確認した通り、<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->と<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の計算だけで「$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが導けます（この翻訳は<!--ex:prime-map#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->で一般化し、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->の双方向同値$(\mathrm{E}_\psi) \iff (\mathrm{E}_\pi)$として再登場します）。
 3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
 
-   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->ではこの$\Lambda(n)$にコンパクト台の滑らかな重み$w$を掛けた平滑化素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$とメリン変換を整え、その発想を土台としつつ別の重みと正規化を用いて、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$を、<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の証明本編では合同類$n \equiv 1 \pmod q$と二次指標因子$1 - \chi_{-d}(n)$および重み$(1/n - 1/x)_+$を掛けた残差$R_q(x)$を最終的に評価します。
+   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で滑らかな重みを掛けた平滑化素数冪和の考え方を整えたあと、後半では異なる重みを付けた残差——<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の$G(x)$および<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の証明本編の$R_q(x)$——によって零点の位置を捉えます。
 :::
 
 「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。

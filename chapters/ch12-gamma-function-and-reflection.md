@@ -1,6 +1,8 @@
 # 第<!--chnum:gamma-function-->12<!--/chnum-->章 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
 
-<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で、$\operatorname{Re}(s) > 1$上のディリクレ級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$から出発したゼータ関数は、$s = 1$を越えて開半平面$\operatorname{Re}(s) > 0$（$s \ne 1$）まで解析接続された。さらに左半平面$\operatorname{Re}(s) \le 0$へ進み$\zeta(s)$の対称性を取り出す鍵は、階乗$n!$の間を埋めようとしたオイラーの論文（1729年執筆・1738年刊行、[`[Eul1729]`](../references/bibliography.md#bib-eul1729)）に現れる積分（直後に定める現代の記号では$n! = \Gamma(n + 1)$にあたる形）にある。階乗を補間するその積分が、なぜ各項$n^{-s}$を取り出す装置になるのだろうか。
+<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で、$\operatorname{Re}(s) > 1$上のディリクレ級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$から出発したゼータ関数は、部分和分によって$s = 1$の極を越え、開半平面$\operatorname{Re}(s) > 0$（$s \ne 1$）まで解析接続された。また直前の<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->では、無数の零点から整関数を組み立てるために一次収束因子$e^{-z/n}$を添えたワイエルシュトラス積を学び、$\sin(\pi z)$の無限積展開を証明した。
+
+ここからいよいよ**第III部「ゼータの対称性と零点」**に入る。私たちの次の目標は、$\operatorname{Re}(s) = 0$の壁を越えて$\zeta(s)$を$\mathbb{C} \setminus \{1\}$全体へ解析接続し、右半平面$\operatorname{Re}(s) > 1$と左半平面$\operatorname{Re}(s) < 0$を結びつける対称性――リーマンの関数等式――を取り出すことである。ところが部分和分による積分表示だけでは左半平面を一息に見渡せず、$\zeta(s)$単独では対称な形もまだ現れない。そこで登場するのが、階乗$n!$の間を埋めようとしたオイラーの論文（1729年執筆・1738年刊行、[`[Eul1729]`](../references/bibliography.md#bib-eul1729)）に起源を持つ積分（直後に定める現代の記号では$n! = \Gamma(n + 1)$にあたる形）である。階乗を補間するその積分が、なぜ各項$n^{-s}$を一つに束ねて$\zeta(s)$の左半平面を開く装置になるのだろうか。
 
 答えは、べきを$u^{s - 1}$と置いた積分に尺度$a > 0$を入れる変数変換の手計算にある。正の実数$a > 0$と$s > 0$に対し、積分$\int_0^\infty e^{-au} u^{s - 1}\,du$で$t = au$（$du = dt/a$）と置換すると
 $$
@@ -11,7 +13,11 @@ $$
 $$
 \Gamma(s) := \int_0^\infty e^{-t} t^{s - 1}\,dt
 $$
-が**ガンマ関数**（gamma function）である。この積分は以前の<!--ex:identity-continuation#exr-8-3|問題 {n}.3-->[問題 8.3](../exercises/ex08.md#exr-8-3)<!--/ex-->でも一度登場したが、本章では右半平面での性質を含め基礎から改めて本格的に扱う。自然数$n \in \mathbb{N}$に対し、$a = n$とおけば$\int_0^\infty e^{-nu} u^{s - 1}\,du = \Gamma(s)n^{-s}$となって$n^{-s}$の前に因子$\Gamma(s)$が付く。一方、$s$を$s/2$に替えて$a = \pi n^2$とおけば$\int_0^\infty e^{-\pi n^2 u} u^{s/2 - 1}\,du = \pi^{-s/2}\Gamma(s/2)\,n^{-s}$となり、$n^{-s}$の前に因子$\pi^{-s/2}\Gamma(s/2)$が現れる。また$s = 1, 2, 3$を計算すると$\Gamma(1) = 1$、部分積分で$\Gamma(2) = 1$、$\Gamma(3) = 2\Gamma(2) = 2$となり、$n \in \mathbb{N}$に対する階乗$(n - 1)!$を滑らかに補間する関数が現れる。
+が**ガンマ関数**（gamma function）である。この積分は以前の<!--ex:identity-continuation#exr-8-3|問題 {n}.3-->[問題 8.3](../exercises/ex08.md#exr-8-3)<!--/ex-->でも一度登場したが、本章では複素数$s$への解析接続を含め基礎から本格的に扱う。いま自然数$n \in \mathbb{N}$に対し$a = n$とおけば$\Gamma(s)n^{-s} = \int_0^\infty e^{-nu} u^{s - 1}\,du$となるため、$s > 1$（さらには$\operatorname{Re}(s) > 1$）で和と積分の順序を交換できることを次章で正当化できれば、
+$$
+\Gamma(s)\zeta(s) = \sum_{n=1}^\infty \int_0^\infty e^{-nu} u^{s - 1}\,du = \int_0^\infty \left(\sum_{n=1}^\infty e^{-nu}\right) u^{s - 1}\,du = \int_0^\infty \frac{u^{s - 1}}{e^u - 1}\,du
+$$
+と無限和が等比級数$\sum_{n=1}^\infty e^{-nu} = \frac{1}{e^u - 1}$で閉じて$1$本の積分へ凝縮される。さらに$s$を$s/2$に替えて$a = \pi n^2$とおけば$\int_0^\infty e^{-\pi n^2 u} u^{s/2 - 1}\,du = \pi^{-s/2}\Gamma(s/2)\,n^{-s}$となり、実素点因子$\pi^{-s/2}\Gamma(s/2)$の原型も現れる。なお$s = 1, 2, 3$を手計算すると$\Gamma(1) = 1$、部分積分で$\Gamma(2) = 1$、$\Gamma(3) = 2\Gamma(2) = 2$となり、$n \in \mathbb{N}$に対する階乗$(n - 1)!$を滑らかに補間する関数が見えてくる。
 
 本章の副題にある「無限素数を担う関数」の意味も確認しておこう。<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)のオイラー積$\zeta(s) = \prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$は、$\operatorname{Re}(s) > 1$ですべての素数$p = 2, 3, 5, \dots$にわたる無限積である。数論では普通の素数$p$に対応する尺度を有限素点と呼ぶが、「有限」は個数が有限という意味ではなく、普通の素数に対応する有限素点は無限個ある。一方、次章から<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で現れる$\pi^{-s/2}\Gamma(s/2)$は、実数の絶対値に対応する実素点（無限素点）の因子であり、オイラー積の中に混ぜるのではなく$\zeta(s)$の横に別に添えることで初めて$s \leftrightarrow 1 - s$の対称性が現れる<!--mn:mn-12-1-->。
 
@@ -19,7 +25,7 @@ $$
 数論では、有理数体$\mathbb{Q}$の絶対値として各素数$p$の$p$進絶対値（有限素点、無限個ある）と実数の通常絶対値（実素点・無限素点）を並べ、後者を比喩的に「無限素数」と呼ぶことがあります。$\zeta(s)$のオイラー積はすべての有限素点にわたる無限積であり、$\pi^{-s/2}\Gamma(s/2)$は実素点側の因子として別に添えます。
 :::
 
-本章では<!--ref:gamma-function#sec-12-1|§{n}.1-->[§12.1](#sec-12-1)<!--/ref-->で$\Gamma(s)$を$\mathbb{C}$へ有理型接続して極・留数・共役対称性を定め、<!--ref:gamma-function#sec-12-2|§{n}.2-->[§12.2](#sec-12-2)<!--/ref-->でガウスの極限公式から$1/\Gamma(s)$のワイエルシュトラス無限積・$\Gamma(s)$の無零点性・対数微分展開を導く。最後に<!--ref:gamma-function#sec-12-3|§{n}.3-->[§12.3](#sec-12-3)<!--/ref-->で、<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->の正弦無限積と合わせてオイラーの相補公式、$\Gamma(1/2) = \sqrt{\pi}$、およびルジャンドルの倍数公式を証明する。
+その準備をやり切るために、本章では次の$3$つを証明する。<!--ref:gamma-function#sec-12-1|§{n}.1-->[§12.1](#sec-12-1)<!--/ref-->で$\Gamma(s)$を$\mathbb{C}$へ有理型接続して極・留数・共役対称性を定め、<!--ref:gamma-function#sec-12-2|§{n}.2-->[§12.2](#sec-12-2)<!--/ref-->でガウスの極限公式から$1/\Gamma(s)$のワイエルシュトラス無限積・$\Gamma(s)$の無零点性・対数微分展開を導く。最後に<!--ref:gamma-function#sec-12-3|§{n}.3-->[§12.3](#sec-12-3)<!--/ref-->で、<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->の正弦無限積と合わせてオイラーの相補公式、$\Gamma(1/2) = \sqrt{\pi}$、およびルジャンドルの倍数公式を証明する。
 
 ---
 
@@ -515,13 +521,15 @@ $\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上の正則性、漸化式$\Gamma(s + 
 $1/\Gamma(s)$のワイエルシュトラス無限積、$\Gamma(s)$の無零点性、$\Gamma'(s)/\Gamma(s)$の部分分数展開。
 :::
 
-なぜ$1/\Gamma(s)$と$1/\Gamma(1 - s)$を掛け合わせると、$\sin(\pi s)/\pi$になるのだろうか。極と零点の位置を見比べてみよう。$W(s) = 1/\Gamma(s)$は$s = 0, -1, -2, \dots$に単純零点を持ち、反転した$W(1 - s) = 1/\Gamma(1 - s)$は$1 - s = 0, -1, -2, \dots$、すなわち**$s = 1, 2, 3, \dots$に単純零点**を持つ<!--mn:mn-12-5-->。すると$W(s)W(1 - s)$の零点集合は$0$以下の整数と正の整数がぴったり合わさった**整数全体$\mathbb{Z}$**となる。実際の証明では、まず$W(s)$と$W(-s)$の有限部分積の積$P_N(s)P_N(-s)$をとることで指数因子$e^{\pm\gamma_{\mathrm{E}} s}$と$e^{\mp s/n}$が有限段階で直接打ち消し合い、$-s^2\prod_{n=1}^N (1 - s^2/n^2)$から<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->の正弦無限積によって$W(s)W(-s) = -\frac{s}{\pi}\sin(\pi s)$が得られる。そのうえで$s \ne 0$で漸化式から従う$W(1 - s) = -\frac{W(-s)}{s}$を組み合わせ、$s = 0$は連続性で補うことで、目的の$W(s)W(1 - s) = \frac{\sin(\pi s)}{\pi}$が鮮やかに導かれる！
+なぜ$1/\Gamma(s)$と$1/\Gamma(1 - s)$を掛け合わせると、$\sin(\pi s)/\pi$になるのだろうか。極と零点の位置を見比べてみよう。$W(s) = 1/\Gamma(s)$は$s = 0, -1, -2, \dots$に単純零点を持ち、反転した$W(1 - s) = 1/\Gamma(1 - s)$は$1 - s = 0, -1, -2, \dots$、すなわち**$s = 1, 2, 3, \dots$に単純零点**を持つ<!--mn:mn-12-5-->。すると$W(s)W(1 - s)$の零点集合は$0$以下の整数と正の整数がぴったり合わさった**整数全体$\mathbb{Z}$**となる。
+
+もっとも、ここで注意が必要である。<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で見た$e^{z^2}\sin(\pi z)$のように、零点集合が一致するだけでは零点を持たない指数因子$e^{g(s)}$のズレを排除できない。実際の証明では、まず$W(s)$と$W(-s)$の有限部分積の積$P_N(s)P_N(-s)$をとることで指数因子$e^{\pm\gamma_{\mathrm{E}} s}$と$e^{\mp s/n}$が有限段階で直接打ち消し合い、$-s^2\prod_{n=1}^N (1 - s^2/n^2)$から<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->の正弦無限積によって$W(s)W(-s) = -\frac{s}{\pi}\sin(\pi s)$が得られる（こうして$e^{g(s)}$の曖昧さは最初から入り込まない）。そのうえで$s \ne 0$で漸化式から従う$W(1 - s) = -\frac{W(-s)}{s}$を組み合わせ、$s = 0$は連続性で補うことで、目的の$W(s)W(1 - s) = \frac{\sin(\pi s)}{\pi}$が鮮やかに導かれる！
 
 ::: margin mn-12-5 | 相補公式における極と零点のペアリング | $s = 1, 2, 3, \dots$に単純零点
 $\Gamma(s)$は非正整数$0, -1, -2, \dots$に$1$位の極を持ち、$\Gamma(1 - s)$はそれを$s = \frac{1}{2}$に関して折り返した正の整数$1, 2, 3, \dots$に$1$位の極を持ちます。互いに$1$点も重ならずに整数格子$\mathbb{Z}$全体を支え合うこの配置が、右辺$\frac{\pi}{\sin(\pi s)}$の極集合$\mathbb{Z}$と一致する理由です。
 :::
 
-そしてもう$1$つ、$s$を$2s$へ倍にする**ルジャンドルの倍数公式**（Legendre duplication formula）も不思議な規則性を持っている。$\Gamma(s)\Gamma(s + \frac{1}{2})$の極集合を見ると、$\Gamma(s)$が$0, -1, -2, \dots$に、$\Gamma(s + \frac{1}{2})$が$-\frac{1}{2}, -\frac{3}{2}, -\frac{5}{2}, \dots$に極を持つため、$2$つが噛み合って半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$（集合としては$\{0, -\frac{1}{2}, -1, -\frac{3}{2}, \dots\}$）を隙間なく埋め尽くす<!--mn:mn-12-6-->。これはまさに$\Gamma(2s)$の極集合に等しく、対数微分の級数和を比較するだけで、比$2^{2s}\Gamma(s)\Gamma(s + \frac{1}{2})/\Gamma(2s)$の対数微分（したがって導関数）が恒等的に$0$になることが分かり、その結果としてこの比自体が定数$2\sqrt{\pi}$に等しいことが直ちに証明できる。
+そしてもう$1$つ、$s$を$2s$へ倍にする**ルジャンドルの倍数公式**（Legendre duplication formula）も不思議な規則性を持っている。$\Gamma(s)\Gamma(s + \frac{1}{2})$の極集合を見ると、$\Gamma(s)$が$0, -1, -2, \dots$に、$\Gamma(s + \frac{1}{2})$が$-\frac{1}{2}, -\frac{3}{2}, -\frac{5}{2}, \dots$に極を持つため、$2$つが噛み合って半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$（集合としては$\{0, -\frac{1}{2}, -1, -\frac{3}{2}, \dots\}$）を隙間なく埋め尽くす<!--mn:mn-12-6-->。これはまさに$\Gamma(2s)$の極集合に等しい。ここでも「極が同じだから比が定数だ」と短絡することはできず、対数微分の級数和を比較することで比の対数微分が$\log 4$に等しいこと（したがって$2^{2s}\Gamma(s)\Gamma(s + \frac{1}{2})/\Gamma(2s)$の導関数が恒等的に$0$になること）を示し、最後に$s = \frac{1}{2}$を代入して定数$2\sqrt{\pi}$を決定するのである。
 
 ::: margin mn-12-6 | 整数格子と半整数格子の噛み合い | 半整数格子$\frac{1}{2}\mathbb{Z}_{\le 0}$
 $s = 1$では$\Gamma(1)\Gamma(3/2) = \frac{1}{2}\sqrt{\pi}$、$s = \frac{1}{2}$では$\Gamma(1/2)\Gamma(1) = \sqrt{\pi}$であり、どちらも$2^{1 - 2s}\sqrt{\pi}\,\Gamma(2s)$と一致します。実は一般の$m \in \mathbb{N}$に対するガウスの乗法公式$\prod_{j=0}^{m-1}\Gamma(s + j/m) = (2\pi)^{(m-1)/2} m^{1/2 - ms}\Gamma(ms)$の$m = 2$の場合がルジャンドルの倍数公式です。
@@ -671,8 +679,10 @@ C
 $$
 ゆえにすべての$s \in \Omega$で$F(s) = 2^{1 - 2s}\sqrt{\pi}$、すなわち$\Gamma(s)\Gamma\bigl(s + \frac{1}{2}\bigr) = 2^{1 - 2s}\sqrt{\pi}\,\Gamma(2s)$が成り立つ。$\blacksquare$
 
+いま得た結果を具体的な値で検算しておこう。<!--ref:gamma-function#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref--> (1)に$s = \frac{3}{2}$を代入すると$\Gamma\bigl(\frac{3}{2}\bigr)\Gamma\bigl(-\frac{1}{2}\bigr) = \frac{\pi}{\sin(3\pi/2)} = -\pi$であり、(2)と<!--ref:gamma-function#sec-12-1|§{n}.1-->[§12.1](#sec-12-1)<!--/ref-->の漸化式による$\Gamma\bigl(\frac{3}{2}\bigr) = \frac{1}{2}\Gamma\bigl(\frac{1}{2}\bigr) = \frac{\sqrt{\pi}}{2}$を合わせれば$\Gamma\bigl(-\frac{1}{2}\bigr) = -2\sqrt{\pi}$が得られる。これは$\Gamma\bigl(-\frac{1}{2} + 1\bigr) = \bigl(-\frac{1}{2}\bigr)\Gamma\bigl(-\frac{1}{2}\bigr)$と完全に一致する。こうして$\Gamma(s)$の道具立ては整ったが、冒頭で見た$\Gamma(s)\zeta(s) = \int_0^\infty \frac{u^{s-1}}{e^u - 1}\,du$は依然として$u \to 0+$の発散のため$\operatorname{Re}(s) > 1$にしか届かない。次章では複素積分で原点を迂回して$\zeta(s)$を左半平面へ押し広げ、そこへ相補公式$\frac{\sin(\pi s)}{\pi}\Gamma(s) = \frac{1}{\Gamma(1 - s)}$を噛み合わせる。
+
 ::: tip ここを覚えておこう（後の章への伏線）：相補公式と倍数公式がリーマンの関数等式を対称形へ変える
-<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1 - s)/2}\Gamma\bigl((1 - s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は第III部（<!--ch:improper-schwartz..fourier-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）のフーリエ解析の土台にもなります。
+<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1 - s)/2}\Gamma\bigl((1 - s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は第IV部（<!--ch:improper-schwartz..fourier-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）のフーリエ解析の土台にもなります。
 :::
 
 ---

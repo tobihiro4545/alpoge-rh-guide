@@ -4,11 +4,11 @@
 $$
 \xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma\left(\frac{s}{2}\right)\zeta(s)
 $$
-が整関数であり、対称形関数等式$\xi(s) = \xi(1 - s)$を満たすことが確定した。ここまでで、舞台となる関数$\xi(s)$そのものは完全に手に入った。
+が整関数であり、対称形関数等式$\xi(s) = \xi(1 - s)$を満たすことが確定した。しかし前章末の$4$点組の例で見た通り、鏡像対称性だけでは非自明零点の個数も臨界線外に外れないことも保証できない。ここまでで舞台となる関数$\xi(s)$そのものは手に入ったが、定量的な制御はまだ始まっていないのである。
 
-では次に何をしたいのか。目標は、$\xi(s)$をすべての非自明零点$\rho$の無限積へ分解し、零点たちが複素平面のどこにどれだけの密度で並んでいるかを制御することである。しかし、零点の情報だけから整関数を組み立てるには、すぐ次の**$2$つの定量的な橋渡し**が欠かせない。
+では次に何をしたいのか。目標は、$\xi(s)$をすべての非自明零点$\rho$の無限積へ分解し、零点たちが複素平面のどこにどれだけの密度で並んでいるかを制御することである。しかし、零点の配置や無限積を組み立てるには、互いに補い合う**$2$つの定量的な橋渡し**を同じ章で揃えておく必要がある。
 
-第$1$は、$\xi(s)$の部品である**$\Gamma(s/2)$の大きさ・位相の精密な評価**である。$\Gamma(s/2)$の大きさの漸近は$\xi(s)$の整関数としての位数の見通しを与え、他方で高い虚部$T$まで昇ったときの$\Gamma(\frac{1}{4} + \frac{iT}{2})$の位相の回転は$\pi^{-s/2}$の寄与と合わせた偏角増分として、それとは別の役割で非自明零点の個数$N(T)$の主部を決定する。こうした精密な漸近評価を与えるのが、実軸上の階乗近似$n! \sim \sqrt{2\pi n}\,(n/e)^n$を負の実軸を除く複素平面の角領域へ広げる**複素スターリング公式**である。
+第$1$は、$\xi(s)$の部品である**$\Gamma(s/2)$の大きさ・位相の精密な評価**である。実軸$x \to +\infty$での増大は$\xi(s)$の整関数としての位数の見通しを与え、他方で高い虚部$T$まで昇ったときの$\Gamma(\frac{1}{4} + \frac{iT}{2})$の位相の回転は$\pi^{-s/2}$の寄与と合わせた偏角増分として、それとは別の役割で非自明零点の個数$N(T)$の主部を決定する。こうした精密な漸近評価を与えるのが、実軸上の階乗近似$n! \sim \sqrt{2\pi n}\,(n/e)^n$を負の実軸を除く複素平面の角領域へ広げる**複素スターリング公式**である。
 
 第$2$は、**関数の「外側での増大度」と「内側にある零点の個数」を結びつける等式**である。零でない多項式なら、根を$1$個増やすごとに次数が$1$増え、大きな円周上の増大度と円内の零点個数がぴったり釣り合う。一般の関数$f$でも、半径$R > 0$の閉円板$\overline{D(0, R)}$を含む開近傍上で正則かつ$f(0) \ne 0$であれば、原点での値$|f(0)|$と円周上の対数平均$\frac{1}{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,d\theta$を測ることで、円内にある零点の重み付き個数が正確に読める。これが**イェンセンの公式**である。
 
@@ -312,7 +312,7 @@ $$
 $$
 以上で証明が終わる。$\blacksquare$
 
-この定理が実部$\sigma \in \mathbb{R}$を固定した垂直線$s = \sigma + it$上で$|t| \ge 1$が大きいときに何を引き起こすかを味わっておこう。$\operatorname{Log}(\sigma + it) = \log|s| + i\operatorname{Arg}(\sigma + it)$で$\operatorname{Arg}(\sigma + it) = \frac{\pi}{2}\operatorname{sgn}(t) - \frac{\sigma}{t} + O_\sigma(|t|^{-3})$だから、$L(\sigma + it)$の実部は$-\frac{\pi}{2}|t| + \bigl(\sigma - \frac{1}{2}\bigr)\log|t| + \frac{1}{2}\log(2\pi) + O_\sigma(|t|^{-1})$となり、**$|\Gamma(\sigma + it)|$はべき因子$|t|^{\sigma - 1/2}$を伴いつつ$e^{-\frac{\pi}{2}|t|}$の速さで急激に減衰する**（<!--ex:stirling-jensen#exr-15-1|問題 {n}.1-->[問題 15.1](../exercises/ex15.md#exr-15-1)<!--/ex-->）。一方で$L(\sigma + it)$の虚部（すなわち位相）は$t\log|t| - t + \frac{\pi}{2}\bigl(\sigma - \frac{1}{2}\bigr)\operatorname{sgn}(t) + O_\sigma(|t|^{-1})$と展開され、$t \to +\infty$では$+\infty$へ増加する一方、$t \to -\infty$では逆向きに$-\infty$へ減少する。さらに、対数微分は$|t| \ge 1$で
+この定理が実軸と垂直線上でどう働くかを見比べよう。まず正の実軸$s = x \to +\infty$上では$\operatorname{Arg}(x) = 0$ゆえ$L(x) = \bigl(x - \frac{1}{2}\bigr)\log x - x + \frac{1}{2}\log(2\pi) + O(x^{-1})$となり、$|\Gamma(x)|$は階乗型の$x^{x - 1/2}e^{-x}$で急増大する。これに対し、実部$\sigma \in \mathbb{R}$を固定した垂直線$s = \sigma + it$上で$|t| \ge 1$が大きくなるとどうなるか。$\operatorname{Log}(\sigma + it) = \log|s| + i\operatorname{Arg}(\sigma + it)$で$\operatorname{Arg}(\sigma + it) = \frac{\pi}{2}\operatorname{sgn}(t) - \frac{\sigma}{t} + O_\sigma(|t|^{-3})$だから、$L(\sigma + it)$の実部は$-\frac{\pi}{2}|t| + \bigl(\sigma - \frac{1}{2}\bigr)\log|t| + \frac{1}{2}\log(2\pi) + O_\sigma(|t|^{-1})$となり、**$|\Gamma(\sigma + it)|$はべき因子$|t|^{\sigma - 1/2}$を伴いつつ$e^{-\frac{\pi}{2}|t|}$の速さで急激に減衰する**（<!--ex:stirling-jensen#exr-15-1|問題 {n}.1-->[問題 15.1](../exercises/ex15.md#exr-15-1)<!--/ex-->）。一方で$L(\sigma + it)$の虚部（すなわち位相）は$t\log|t| - t + \frac{\pi}{2}\bigl(\sigma - \frac{1}{2}\bigr)\operatorname{sgn}(t) + O_\sigma(|t|^{-1})$と展開され、$t \to +\infty$では$+\infty$へ増加する一方、$t \to -\infty$では逆向きに$-\infty$へ減少する。さらに、対数微分は$|t| \ge 1$で
 $$
 \frac{\Gamma'(\sigma + it)}{\Gamma(\sigma + it)}
 = \log|t| + i\frac{\pi}{2}\operatorname{sgn}(t) + O_\sigma\left(\frac{1}{|t|}\right)
@@ -348,7 +348,9 @@ $f$を原点を含む大きい円板上で正則とし、$f(0) \ne 0$とする�
 $$
 \log|f(0)| = \frac{1}{2\pi}\int_0^{2\pi} \log|f(R e^{i\theta})|\,d\theta
 $$
-が成り立つ。では、円板$D(0, R)$の中に零点$a$（$0 < |a| < R$）が入っていたらどうなるか。たとえば$f(z) = z - a$（$R = 2,\ a = 1$）を見ると、$|f(0)| = 1$であるのに対し円周$|z| = 2$上では$|z - 1|$は$1$から$3$まで大きく動くため、対数平均が$\log|f(0)| = 0$より大きくなる。
+が成り立つ。では、円板$D(0, R)$の中に零点$a$（$0 < |a| < R$）が入っていたらどうなるか。たとえば$f(z) = z - 1$を$R = 2$で調べると、$|f(0)| = 1$ゆえ$\log|f(0)| = 0$であるのに対し円周$|z| = 2$上では$|2e^{i\theta} - 1|$は$1$から$3$まで動くため、対数平均は$\log 2 > 0$となる。一方、同じ関数$f(z) = z - 1$を$R = 1$で調べると零点$b = 1$がちょうど境界$|z| = 1$上に乗り、$\theta = 0$で$\log|e^{i\theta} - 1| \to -\infty$となるにもかかわらず、対数平均は$0 = \log|f(0)| + \log(1/1)$に一致する。
+
+<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（<!--ref:argument-products#thm-10-1|定理 {n}.1-->[定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->）では$f'/f$を積分するため境界上の零点が$1/(z - b)$の極を作って積分を阻み、内部の零点個数を測るにも境界の位相回転を精密に追う必要があった。これに対し、対数絶対値$\log|f|$を用いるイェンセンの公式では境界零点が弱い対数特異性にとどまり、しかも位相を追わずに増大度の上界だけから零点個数を上から抑えられる。
 
 この増え分をぴったり測る魔法の道具が、円周$|z| = R$上では絶対値が恒等的に$1$のまま、円の内部の零点$a$だけを正確に割り去る**ブラシュケ因子**（Blaschke factor）
 $$
@@ -498,7 +500,9 @@ $$
 $$
 n_f(r) \le \frac{1}{\log 2}\log\frac{M_f(2r)}{|f(0)|}
 $$
-は驚くほど強力である。$f(0) \ne 0$かつ$\alpha > 0$のとき、半径$2r$の円周上の最大値について$M_f(2r) \le C\exp(A r^\alpha)$（$r \ge 1$）が成り立つならば、半径$r$内の零点個数は$n_f(r) = O_{f, C, A}(r^\alpha)$に抑えられることが即座に従うからである（<!--ex:stirling-jensen#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex--> (1)）。たとえば次章では、これによって位数$1$以下の整関数の零点が密に詰まりすぎないことを保証し、さらに<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では垂直線$2 + iT$付近の円板へイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点回数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
+は驚くほど強力である。$f(0) \ne 0$かつ$\alpha > 0$のとき、半径$2r$の円周上の最大値について$M_f(2r) \le C\exp(A r^\alpha)$（$r \ge 1$）が成り立つならば、半径$r$内の零点個数は$n_f(r) = O_{f, C, A}(r^\alpha)$に抑えられることが即座に従うからである（<!--ex:stirling-jensen#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex--> (1)）。たとえば次章では、位数$1$以下の整関数に対するこの上界が零点逆数和の収束$\sum |a_k|^{-2} < \infty$と$1$次標準積$P(z)$の絶対収束を保証し、さらに<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では垂直線$2 + iT$付近の円板へイェンセンの公式を当てはめて$\operatorname{Re}\zeta(\sigma + iT)$の零点回数を$O(\log T)$に封じ、リーマン＝フォン・マンゴルトの公式の剰余項$S(T) = O(\log T)$を導き出す。
+
+ただし、ここで$1$つの問題がまだ残っている。イェンセンの公式で零点の個数$n_f(r)$を抑えて標準積$P(z)$を組めても、$f(z) = e^{g(z)}z^m P(z)$の前面に付く**零点を持たない因子$e^{g(z)}$**の正体はまだ決まらない。たとえば<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で見た通り$e^{z^2}$のような余計な因子を掛けても零点の位置は変わらないからである。増大度の上界だけから$g(z)$を高々$1$次の多項式$A + Bz$へ閉じ込めるにはどうすればよいか――それが次章の課題である。
 
 ::: tip ここを覚えておこう（後の章への伏線）：2つの定量的道具の合流先
 <!--ref:stirling-jensen#thm-15-2|定理 {n}.2-->[定理 15.2](#thm-15-2)<!--/ref-->（イェンセンの公式）は、次章（<!--ch:hadamard-product-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)<!--/ch-->）で**アダマール分解定理**を証明する際の直接の土台となります。続く<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では、$\xi(s)$の位数$1$自体はオイラー積分による$\Gamma$の初等的な上下評価・$\zeta$の評価・$\xi$の対称性を組み合わせて証明され、複素スターリング公式は正の実軸での増大の見通しを与える役割にとどまります（<!--ref:zeros#lem-17-1|補題 {n}.1-->[補題 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#lem-17-1)<!--/ref-->）。一方、<!--ref:stirling-jensen#thm-15-1|定理 {n}.1-->[定理 15.1](#thm-15-1)<!--/ref-->（複素スターリング公式）は<!--ref:zeros#thm-17-3|定理 {n}.3-->[定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref-->で$\vartheta_{\mathrm{RS}}(T) = \operatorname{Im}\bigl(\operatorname{Log}\Gamma(\frac{1}{4} + \frac{iT}{2})\bigr) - \frac{T}{2}\log\pi$を評価して$N(T)$の主部$\frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi}$を導くために用いられ（$\log\pi$の項は$\Gamma$単体の偏角からではなく$-\frac{T}{2}\log\pi$と合わせて現れます）、イェンセンの公式が誤差$S(T) = O(\log T)$を生み出します（$S(T)$の定量的評価の雛形は<!--ex:stirling-jensen#exr-15-4|問題 {n}.4-->[問題 15.4](../exercises/ex15.md#exr-15-4)<!--/ex-->）。

@@ -1,8 +1,8 @@
 # 第<!--chnum:zeta-wall-->5<!--/chnum-->章 対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ
 
-<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->で私たちは、実数$s > 1$の上で$\zeta(s)$のオイラー積を証明し、素数だけの無限積から$\pi^2/6$が湧き出す瞬間を目撃した。しかし、私たちの最大の目標は「素数分布の地図とその誤差$\psi(x) - x$」を解明することにある。はたして$\zeta(s)$は、あのギザギザなチェビシェフ階段$\psi(x)$とどのように直結しているのだろうか。
+<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->で私たちは、実数$s > 1$の上で$\zeta(s)$のオイラー積を証明し、素数だけの無限積から$\pi^2/6$が湧き出す瞬間を目撃した。しかし$\zeta(s) = \sum_{n=1}^\infty n^{-s}$の係数はどの自然数$n$でも$1$であり、素数も合成数も一様に混ざっていて、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の主役だったチェビシェフ階段$\psi(x) = \sum_{n \le x}\Lambda(n)$とはまだ結びついていない。はたして$\zeta(s)$から、どのようにして$\Lambda(n)$と誤差$\psi(x) - x$の情報を引き出せるのだろうか。
 
-その鍵を握るのが、<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で準備した2本の恒等式$\mu * \mathbf{1} = \delta_1$と$\log = \mathbf{1} * \Lambda$である。本章では、まず$\zeta(s)$の逆数と、**対数微分**（logarithmic derivative）$\frac{\zeta'(s)}{\zeta(s)}$の符号を反転させた$-\frac{\zeta'(s)}{\zeta(s)}$を計算し、さらにアーベルの部分和分を通じて$\zeta(s)$と誤差$\psi(x) - x$を1本の積分表示で直結する（§5.1〜§5.2）。続いて$s = 1$の壁の手前と向こう側（$s \in (0, 1)$）を覗き込み、実数軸上の極限だけではなぜ「素数定理の完全証明」や「誤差の波の解析」に届かないのかを見極めて、第II部（複素平面）への船出を決断する（§5.3〜§5.4）。
+その鍵を握るのが、<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で準備した$2$本の恒等式$\mu * \mathbf{1} = \delta_1$と$\log = \mathbf{1} * \Lambda$である。本章では、まず$1$つの素数のオイラー因子での計算を確かめたうえで、$\zeta(s)$の逆数と**対数微分**（logarithmic derivative）$\frac{\zeta'(s)}{\zeta(s)}$の符号を反転させた$-\frac{\zeta'(s)}{\zeta(s)}$を計算し、さらにアーベルの部分和分を通じて$\zeta(s)$と誤差$\psi(x) - x$を$1$本の積分表示で直結する（§5.1〜§5.2）。続いて$s = 1$の壁の手前と向こう側（$s \in (0, 1)$）を覗き込み、実数軸上の極限だけではなぜ「素数定理の完全証明」や「誤差の波の解析」に届かないのかを見極めて、第II部「複素関数の零点を読む」（<!--ch:complex-powers..infinite-products-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->）への船出を決断する（§5.3〜§5.4）。
 
 ---
 
@@ -21,6 +21,14 @@ $s > 1$に対するオイラー積表示、乗法的関数のオイラー積（<
 :::
 
 <!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->の冒頭で導いた2つの美しい数論的恒等式$\mu * \mathbf{1} = \delta_1$と$\log = \mathbf{1} * \Lambda$の出番が、ついにやってきた。<!--ref:zeta-euler#thm-4-2|第{n}章 定理 {n}.2-->[第4章 定理 4.2](./ch04-zeta-and-euler-product.md#thm-4-2)<!--/ref-->によってディリクレ畳み込みはディリクレ級数の積そのものに翻訳されるから、これら2本の恒等式をゼータ関数に適用すると、素数冪の階段$\psi(x)$を刻むフォン・マンゴルト関数$\Lambda(n)$が、$\zeta(s)$の対数微分$\frac{\zeta'(s)}{\zeta(s)}$の符号を反転させた$-\frac{\zeta'(s)}{\zeta(s)}$の係数として姿を現す。
+
+なぜ対数と微分をとると$\Lambda(n)$だけが抜き出されるのかを、まず素数$p = 2$のオイラー因子$f_2(s) := (1 - 2^{-s})^{-1}$（$s > 0$）だけで試してみよう。$\log f_2(s) = -\log(1 - 2^{-s})$を$s$で微分して符号を反転させると、$(2^{-s})' = -(\log 2)2^{-s}$より
+
+$$
+-\frac{f_2'(s)}{f_2(s)} = \frac{(\log 2)2^{-s}}{1 - 2^{-s}} = \frac{\log 2}{2^s} + \frac{\log 2}{4^s} + \frac{\log 2}{8^s} + \cdots
+$$
+
+となる。ここで$8^{-s}$（$8 = 2^3$）の係数を比べてみるとよい。$-\zeta'(s) = \sum_{n=1}^\infty (\log n)n^{-s}$における$8^{-s}$の係数は約数$2, 4, 8$の寄与が重なった$\log 8 = 3\log 2$（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->の$\sum_{d \mid 8}\Lambda(d) = 3\log 2$）であるのに対し、$\zeta(s)$で割った負の対数微分では$1$回分の跳び$\Lambda(8) = \log 2$だけが現れる。また$2$と$3$の$2$因子$f_2(s)f_3(s)$を掛けてから対数をとれば$\log f_2(s) + \log f_3(s)$と和に分かれるため、異なる素数の積である$6^{-s}$や$12^{-s}$の項は生まれず係数は$0 = \Lambda(12)$になる。この仕組みを一般の$\zeta(s)$全体（実数$s > 1$）で厳密に証明しよう。
 
 <a id="thm-5-1"></a>
 > **定理 5.1（$\zeta(s)$の逆数・対数微分・対数展開）**
@@ -123,6 +131,8 @@ $$
 
 その第1歩として、まずは実変数$s > 1$の舞台で、アーベルの部分和分（<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->）を使ってディリクレ級数$\sum a_n n^{-s}$を階段関数$A(x) = \sum_{n \le x} a_n$の積分に直結させよう。
 
+無限和に進む前に、有限の端点$X = 2$で部分和分（$f(x) = x^{-s}$）がどう働くかを確かめておくと見通しがよい。左辺の和$a_1 + a_2 2^{-s}$に対し、右辺は端点項$A(2)2^{-s} = (a_1 + a_2)2^{-s}$と区間$[1, 2)$上の定数$A(x) = a_1$の積分$s\int_1^2 a_1 x^{-s-1}\,dx = a_1(1 - 2^{-s})$の和となり、余分な$a_1 2^{-s}$が相殺して正確に一致する。したがって$X \to \infty$の極限がとれるかどうかは、右端点項$A(X)X^{-s}$が$0$に消えるかどうかに懸かっている。
+
 <a id="thm-5-2"></a>
 > **定理 5.2（ディリクレ級数の積分表示と$-\zeta'(s)/\zeta(s)$・誤差項の直結）**
 > 1. 任意の複素数列$\{a_n\}_{n=1}^\infty$とその部分和関数$A(x) := \sum_{1 \le n \le x} a_n$に対し、ある実数$\sigma \ge 0$と（$\{a_n\}$と$\sigma$に依存してよい）定数$C > 0$が存在して
@@ -189,22 +199,26 @@ $$
 -\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} = s \int_1^\infty \frac{\psi(x)}{x^{s+1}}\,dx
 $$
 
-が成り立つ。さらに$s > 1$に対して
+が成り立つ。さらに主項$x$に対応する積分を対数変換$x = e^u$（$u = \log x \ge 0$、よって$x^{-s-1}\,dx = e^{-su}\,du$）で計算すると、$s > 1$に対して
 
 $$
-s \int_1^\infty \frac{x}{x^{s+1}}\,dx = s \int_1^\infty x^{-s}\,dx = s\left[\frac{x^{1-s}}{1-s}\right]_1^\infty = \frac{s}{s - 1}
+\begin{aligned}
+s \int_1^\infty \frac{x}{x^{s+1}}\,dx
+&= s \int_1^\infty x^{-s}\,dx \\
+&= s \int_0^\infty e^{-(s-1)u}\,du = \frac{s}{s - 1}
+\end{aligned}
 $$
 
-を計算し、上の式から辺々を引けば、
+となる。積分の側で$\psi(x)$から主項$x$を差し引く操作が、左辺では$-\frac{\zeta'(s)}{\zeta(s)}$から$\frac{s}{s - 1} = 1 + \frac{1}{s - 1}$（$s = 1$の極を含む主項）を差し引く操作に対応しているのである。したがって上の式から辺々を引けば、
 
 $$
--\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1} = s \int_1^\infty \frac{\psi(x) - x}{x^{s+1}}\,dx \qquad (s > 1)
+-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1} = s \int_1^\infty \frac{\psi(x) - x}{x^{s+1}}\,dx = s \int_0^\infty \bigl(\psi(e^u) - e^u\bigr)e^{-su}\,du \qquad (s > 1)
 $$
 
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：メリン変換と「誤差の大きさ」が零点の位置を縛る仕組み
-<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref-->に現れた積分$\int_1^\infty \frac{\psi(x)}{x^{s+1}}\,dx$は、$0 < x < 1$では$0$に延長し$x \ge 1$では$f(x) = \psi(x)$とおいた関数に対して、フィンランドの数学者**ヤルマール・メリン**（Hjalmar Mellin）に因む通常の**メリン変換**（Mellin transform）$\int_0^\infty f(x) x^{z-1}\,dx$の変数を$z = -s$に取った形$\int_0^\infty f(x) x^{-s-1}\,dx$であり、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で本格的に導入します。
+<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref-->に現れた積分$\int_1^\infty \frac{\psi(x)}{x^{s+1}}\,dx$は、$0 < x < 1$では$0$に延長し$x \ge 1$では$f(x) = \psi(x)$とおいた関数に対して、フィンランドの数学者**ヤルマール・メリン**（Hjalmar Mellin）に因む標準的な**メリン変換**（Mellin transform）$\widetilde{f}(z) = \int_0^\infty f(x) x^{z-1}\,dx$（<!--ref:mellin#def-22-1|第{n}章 定義 {n}.1-->[第22章 定義 22.1](./ch22-mellin-transform-and-smoothing.md#def-22-1)<!--/ref-->）の規約において、引数を$z = -s$に取った値$\widetilde{f}(-s) = \int_1^\infty \psi(x) x^{-s-1}\,dx$に相当します。逆に左辺の$-\frac{\zeta'(s)}{\zeta(s)}$から階段$\psi(x)$を取り戻す逆変換が、第IV部〜第V部（<!--ch:mellin..explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->）の主役になります。
 
 いま実数$s > 1$に対して得られた等式
 
@@ -233,9 +247,6 @@ $$
 ::: prereq
 ### 定理 2.3（アーベルの部分和分） | <!--ref:arithmetic-abel#thm-2-3|第{n}章 §{n}.3 定理 {n}.3-->[第2章 §2.3 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->
 部分和関数$A(x) = \sum_{1 \le n \le x} a_n$と$f \in C^1([1, x])$に対する部分和分公式$\sum_{1 \le n \le x} a_n f(n) = A(x)f(x) - \int_1^x A(t)f'(t)\,dt$。
-
-### 問題 2.2（調和和の評価と$\gamma_{\mathrm{E}}$） | <!--ex:arithmetic-abel#exr-2-2|第{n}章 問題 {n}.2-->[第2章 問題 2.2](../exercises/ex02.md#exr-2-2)<!--/ex-->
-$a_n = 1$と$f(x) = 1/x$に対する部分和分による調和和の評価と、$\gamma_{\mathrm{E}} = 1 - \int_1^\infty \frac{\{x\}}{x^2}\,dx$の導出。
 
 ### 定理 5.2（ディリクレ級数の積分表示） | <!--ref:zeta-wall#thm-5-2|第{n}章 §{n}.2 定理 {n}.2-->[第5章 §5.2 定理 5.2](#thm-5-2)<!--/ref-->
 $A(x) = O(x^\sigma)$のもとで$\sum_{n=1}^\infty a_n n^{-s} = s\int_1^\infty \frac{A(x)}{x^{s+1}}\,dx\ (s > \sigma)$が成り立つ。
@@ -345,6 +356,8 @@ $$
 が証明された。
 
 **(3)** $0 < s < 1$とする。このとき$s - 1 < 0$かつ$s > 0$であるから第1項$\frac{s}{s-1}$は厳密に負である。一方、区間$(1, 2)$上で$\{x\} = x - 1 > 0$であるため$I(s) \ge \int_1^2 \frac{x-1}{x^{s+1}}\,dx > 0$であり、したがって$s I(s) > 0$である。ゆえに$\zeta(s) = \frac{s}{s-1} - s I(s) < 0$となる。$\blacksquare$
+
+たとえば$s = \frac{1}{2}$を代入すると$\zeta(1/2) = -1 - \frac{1}{2}I(1/2) < -1 < 0$である。元の級数$\sum_{n=1}^\infty \frac{1}{\sqrt{n}}$は正の無限大に発散していたのに対し、引き算で得た延長値では負の有限値になる。複素解析で全域へ延長した値も$s = \frac{1}{2}$ではこの負の値と一致し、後の章で再び検証する。
 
 <a id="fig-05-01"></a>
 ::: figure fig-05-01 対話型図解 5.1：区間$(0, 1)$での$\zeta(s)$の負値と$\zeta(s) - \frac{1}{s-1}$の連続性
@@ -493,11 +506,27 @@ $$
 
 が得られる（第1項では$t \ge 2$より$\log t \ge \log 2$かつ区間長$\sqrt{x} - 2 \le \sqrt{x}$を、第2項では$t \ge \sqrt{x}$より$\log t \ge \frac{1}{2}\log x$かつ区間長$x - \sqrt{x} \le x$を用いた）。右辺は$x \to \infty$で$0$に収束するため$\lim_{x\to\infty}\frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt = 0$である。また<!--ref:prime-map#lem-3-1|第{n}章 補題 {n}.1-->[第3章 補題 3.1](./ch03-chebyshev-and-prime-error.md#lem-3-1)<!--/ref--> (2)より$0 \le \frac{\psi(x) - \vartheta(x)}{x} \le \frac{\log x}{\sqrt{x}} \xrightarrow{x \to \infty} 0$である。よって$\lim_{x\to\infty}\left(\frac{\psi(x)}{x} - \frac{\pi(x)}{x/\log x}\right) = 0$が成り立ち、$\frac{\pi(x)}{x/\log x}$の上極限と下極限は$\frac{\psi(x)}{x}$のそれらに一致する。$\blacksquare$
 
-ここまで来て、私たちはついに**実軸上だけで扱ってきた方法の縁**に立った。これ以上先へ進むには、なぜ実数$s$のままでは次の一歩が踏み出しにくいのかをはっきりと理解しておく必要がある。ここまでの実軸上の解析には、次の**2つの大きな壁**がある。
+ここまで来て、私たちはついに**実軸上だけで扱ってきた方法の縁**に立った。これ以上先へ進むには、なぜ実数$s$のままでは次の一歩が踏み出しにくいのかをはっきりと理解しておく必要がある。
+
+まず<!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref-->がどんな意味の極限だったかを、<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref--> (2)の積分で覗いてみよう。両辺に$\frac{s - 1}{s}$を掛けて$x = e^u$（$u = \log x \ge 0,\ x^{-s-1}\,dx = e^{-su}\,du$）と置換すると、すべての$s > 1$に対して
+
+$$
+\frac{s - 1}{s}\left(-\frac{\zeta'(s)}{\zeta(s)}\right) = \int_0^\infty \frac{\psi(e^u)}{e^u}\,(s - 1)e^{-(s - 1)u}\,du
+$$
+
+と表せる。重み$w_s(u) := (s - 1)e^{-(s - 1)u}$は$u \ge 0$で正かつ積分$\int_0^\infty w_s(u)\,du = 1$を持つから、<!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref--> (1)は「$\frac{\psi(e^u)}{e^u}$を指数重み$(s - 1)e^{-(s - 1)u}$で平均した値が$s \to 1+$で$1$に近づく」ことを意味している。
+
+しかし平均が$1$に近づくだけでは、関数自身も$1$に収束するとは言えない。試しに$h(u) := 1 + \sin u$（$u \ge 0$）という振動する関数で同じ平均を計算してみよう。$a := s - 1 > 0$とおいて部分積分を$2$回行うと$\int_0^\infty (\sin u)e^{-au}\,du = \frac{1}{a^2 + 1}$であるから、
+
+$$
+\int_0^\infty (1 + \sin u)\,a e^{-au}\,du = 1 + \frac{a}{a^2 + 1} \xrightarrow{a \to 0+} 1 \qquad (s \to 1+)
+$$
+
+となる。平均は$1$に近づくのに、$1 + \sin u$自身は$0$と$2$の間をいつまでも振動し続ける。もちろん実際の$\psi(x)$は単調非減少関数なので$1 + \sin u$は素数階段の反例ではないが、「$s \to 1+$での平均極限だけからは関数自身の振動を排除できない」という推論の限界はここから一目で分かる。こうして実軸上の解析には、次の**2つの大きな壁**が残る。
 
 1. **「揺らぎ（波）」を直接分析しにくい壁**
 
-   <!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref-->が示したのは「$\psi(x)/x$が極限を持つならば$1$に限る」という片道（アーベル型）の制約にすぎず、ここでの$s \to 1+$での平均の極限だけから$\psi(x)/x$の点ごとの収束は言えない（$\psi(x)/x$が上下に振動し続ける可能性を排除できない）。実数$s > 1$全体での値から$\psi(x)$の情報が完全に失われるわけではないものの、固定した実数$s > 1$に対する重み$n^{-s}$は$n$について、積分核$x^{-s-1}$は$x$についていずれも正の単調減少関数であるため、$\psi(x)$自体は非減少であるものの主項$x$に対する誤差$\psi(x) - x$が持つ細かい増減を周波数ごとに分解して取り出すには向いていない。振動する誤差を正面から解析するには、次に見る複素変数の振動因子が極めて便利な道具となる。
+   <!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref-->が示したのは「$\psi(x)/x$が極限を持つならば$1$に限る」という片道（アーベル型）の制約にすぎず、上の指数平均の極限だけから$\psi(x)/x$の点ごとの収束は言えない。実数$s > 1$全体での値から$\psi(x)$の情報が完全に失われるわけではないものの、固定した実数$s > 1$に対する重み$n^{-s}$は$n$について、積分核$x^{-s-1}$は$x$についていずれも正の単調減少関数であるため、$\psi(x)$の主項$x$に対する誤差$\psi(x) - x$の細かい増減を周波数ごとに分解して取り出すには向いていない。振動する誤差を正面から解析するには、次に見る複素変数の振動因子$n^{-it}$が極めて便利な道具となる。
 2. **分断された実軸$s = 1$と「滑らかな延長」の一意性の欠如**
 
    <!--ref:zeta-wall#thm-5-3|定理 {n}.3-->[定理 5.3](#thm-5-3)<!--/ref-->では巧みな引き算によって$s \in (0, 1)$へ式を伸ばすことができたが、1次元の実数直線の上では、極を持つ点$s = 1$が領域を$(0, 1)$と$(1, \infty)$へ完全に分断している。さらに、極の主部$\frac{1}{s - 1}$を引いた残り$\zeta(s) - \frac{1}{s - 1}$について考えても、実関数としての滑らかさ（$C^\infty$級であること）だけを課したのでは延長の一意性は保証されない<!--mn:mn-5-3-->。各点で収束べき級数に展開できる「実解析的」な関数とは異なり、$C^\infty$級関数には$s \ge 1$で恒等的に$0$でありながら$s < 1$で$0$以外の値をとるものがいくらでも存在するため、$s > 1$での値だけからは$s < 1$側での滑らかな延長先をただ1通りに縛れないのである。
@@ -508,12 +537,12 @@ $$
 ところが複素解析（<!--ch:complex-powers..identity-continuation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->）に進むと、連結な開集合の**すべての点**で複素微分可能（正則）であることを課すだけで自動的に局所べき級数展開が可能になり、このような勝手な貼り合わせは一切不可能になります。
 :::
 
-しかし、変数$s$を実軸から**複素数$s = \sigma + it\ (\sigma, t \in \mathbb{R})$の2次元平面**へ解き放った瞬間、これら2つの壁を鮮やかに乗り越える道が開ける。
+しかし、変数$s$を実軸から**複素数$s = \sigma + it\ (\sigma, t \in \mathbb{R})$の2次元平面**へ解き放った瞬間、これら2つの壁に対応する課題がはっきりと切り分けられる。
 
-- **壁を迂回し、延長先をただ1通りに定める（<!--ch:complex-powers..functional-equation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）**
+- **一意な延長のために正則性を築く（第II部〜第III部：<!--ch:complex-powers..functional-equation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）**
 
-  2次元の複素平面では、$s = 1$は領域を分断する壁ではなく「ぐるりと回り込んで反対側へ渡れるたった1つの点」であり、$\mathbb{C} \setminus \{1\}$は連結な開集合になる。そして連結な開集合の全点で複素微分可能な関数（正則関数）には、小さな領域で値が決まれば延長先が存在する限りただ1通りにしか定まらないという驚異の剛性（**一致の定理**）が備わっている。<!--ch:continuation..functional-equation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->では、まずハンケル積分表示によって$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への正則な延長（$s = 1$では$1$位の極）を具体的に構成してその**存在**を示し、一致の定理によってその**一意性**を保証する。こうして定まった大域的な$\zeta(s)$の上に、**完璧な鏡像対称性（関数等式）**が姿を現す。
-- **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-prime-formula-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）**
+  2次元の複素平面では、$s = 1$は領域を分断する壁ではなく「ぐるりと回り込んで反対側へ渡れるたった1つの点」であり、$\mathbb{C} \setminus \{1\}$は連結な開集合になる。そして連結な開集合の全点で複素微分可能な関数（正則関数）には、小さな領域で値が決まれば延長先が存在する限りただ1通りにしか定まらないという驚異の剛性（**一致の定理**）が備わっている。まず<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で右半平面$\operatorname{Re}(s) > 0$への延長と一意性を示し、さらに<!--ch:continuation..functional-equation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->でハンケル積分表示によって$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への正則な延長（$s = 1$では$1$位の極）を具体的に構成する。こうして定まった大域的な$\zeta(s)$の上に、**完璧な鏡像対称性（関数等式）**が姿を現す。
+- **波を取り出して零点と誤差を結ぶ（<!--ch:complex-powers-->[第6章](./ch06-holomorphic-and-complex-powers.md)<!--/ch-->および第IV部〜第V部：<!--ch:fourier..riemann-prime-formula-->[第20章](./ch20-fourier-transform-and-inversion.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）**
 
   $s = \sigma + it$に対して$n^{-s}$を計算すると、
 
@@ -525,9 +554,9 @@ $$
   \end{aligned}
   $$
 
-  のように虚部$t$が**対数軸上の回転（波）**を生み出す。この振動する波の重みを備えた複素変数$s = \sigma + it$の上で複素積分（フーリエ・メリン解析）を用いることで、$\psi(x)$の階段から零点に対応する固有振動のスペクトルを明示的に切り出せるようになるのである。そして<!--ref:zeta-wall#thm-5-3|定理 {n}.3-->[定理 5.3](#thm-5-3)<!--/ref--> (3)で確かめた「実軸の$(0, 1)$には$\zeta(s)$の零点が1つもない」という事実は、素数の秘密を握る非自明零点たちがすべて**実軸から離れた虚数の海**に浮かんでいることを、すでに静かに予告している。
+  のように虚部$t$が**対数軸上の回転（波）**を生み出す。この振動因子を<!--ch:complex-powers-->[第6章](./ch06-holomorphic-and-complex-powers.md)<!--/ch-->で厳密に定義し、第IV部のフーリエ・メリン反転（<!--ch:fourier..mellin-->[第20章](./ch20-fourier-transform-and-inversion.md)〜[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->）と明示公式（<!--ch:weil-explicit-formula..riemann-prime-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）へ進むことで、$\psi(x)$の階段から零点に対応する固有振動のスペクトルを明示的に切り出せるようになる。また<!--ref:zeta-wall#thm-5-3|定理 {n}.3-->[定理 5.3](#thm-5-3)<!--/ref--> (3)で確かめた「実軸の$(0, 1)$には$\zeta(s)$の零点が1つもない」という事実は、素数の秘密を握る非自明零点たちがすべて**実軸から離れた虚数の海**に浮かんでいることを、すでに静かに予告している。
 
-さあ、第I部の準備は整った。<!--ch:complex-powers-->[第6章](./ch06-holomorphic-and-complex-powers.md)<!--/ch-->から始まる第II部では、この旅に欠かせない複素解析という船を自分たちの手で一から組み上げ、虚数の次元へと漕ぎ出していこう。
+ここで<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->で立てた$x + x^{3/4}$の例へ戻ってみよう。$x + x^{3/4}$を$x$で割った比は$1$に近づくから、<!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref-->と同じ平均極限では見分けがつかない。しかし差$x^{3/4}$を<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref--> (2)の積分に差し込むと$s\int_1^\infty x^{3/4 - s - 1}\,dx = \frac{s}{s - 3/4}$となって$s = \frac{3}{4} > \frac{1}{2}$で発散し、特異点の位置に差がそのまま露呈する。実際の素数階段$\psi(x)$では、複素平面に延ばした左辺$-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1}$の極が$s = \frac{1}{2}$の右側に一つでも存在しないことを言えるのか——それを見極めるため、ここで**第I部「数えるものを選ぶ」**を閉じ、<!--ch:complex-powers-->[第6章](./ch06-holomorphic-and-complex-powers.md)<!--/ch-->から始まる**第II部「複素関数の零点を読む」**へ漕ぎ出そう。
 
 ---
 
