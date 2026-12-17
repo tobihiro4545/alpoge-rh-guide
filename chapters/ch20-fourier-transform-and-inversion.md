@@ -36,7 +36,7 @@ $\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$。
 
 正則化積分$I_\varepsilon(x) = \int_{-\infty}^\infty \widehat{f}(y)e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}\,dy$の両辺で$\varepsilon \to 0+$の極限をとる見通しを確認しよう。任意の$f \in \mathcal{S}(\mathbb{R})$（より広く、有界連続で$f, \widehat{f}$がともに絶対可積分な関数）に対し、周波数側では$\lvert\widehat{f}(y)e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}\rvert \le \lvert\widehat{f}(y)\rvert$ゆえ<!--ref:improper-integrals-fubini#thm-18-1|第{n}章 定理 {n}.1-->[第18章 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref--> (1) で$\lim_{\varepsilon\to 0+} I_\varepsilon(x) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i x y}\,dy$となる。一方、固定した$\varepsilon > 0$では$h(y) := e^{-\pi\varepsilon^2 y^2}e^{2\pi i x y}$が急減少して$2$重積分が絶対収束するため、<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->より$\widehat{h}(t) = K_\varepsilon(x - t)$（$K_\varepsilon(u) := \varepsilon^{-1}e^{-\pi u^2/\varepsilon^2}$）が現れ、$I_\varepsilon(x)$は空間側の移動平均$\int_{-\infty}^\infty f(t)K_\varepsilon(x - t)\,dt$へ移る。
 
-この空間側の移動平均が$\varepsilon \to 0+$で何を返すか、不連続点を含む簡単な例で試してみよう。単位階段$f(t) = \mathbf{1}_{[0, \infty)}(t)$に対し原点$x = 0$で積分を計算すると、$K_\varepsilon$は偶関数かつ全面積$1$なので$\int_{-\infty}^\infty \mathbf{1}_{[0, \infty)}(t)K_\varepsilon(-t)\,dt = \int_{-\infty}^0 K_\varepsilon(u)\,du = \frac{1}{2}$となり、跳びの両側の平均$\frac{1}{2}(1 + 0)$をそのまま返す。もちろん連続な点では周囲の重みが一点$f(x)$へ収束する。この操作を**連続畳み込み**（convolution）と**ガウス近似単位元**（Gaussian approximate identity）として正確に定式化しよう（ディリクレ畳み込み$*$と区別し、連続畳み込みには$\star$を用いる）。
+この空間側の移動平均$\int_{-\infty}^\infty f(t)K_\varepsilon(x - t)\,dt$自体が$\varepsilon \to 0+$で何を返すか、不連続点を含む簡単な有界関数の例で試してみよう（単位階段$f(t) = \mathbf{1}_{[0, \infty)}(t)$は$\mathbb{R}$上で絶対可積分でないため$\widehat{f}$や$I_\varepsilon$は定義されないが、空間側の畳み込み積分だけはそのまま計算できる）。原点$x = 0$で計算すると、$K_\varepsilon$は偶関数かつ全面積$1$なので$\int_{-\infty}^\infty \mathbf{1}_{[0, \infty)}(t)K_\varepsilon(-t)\,dt = \int_{-\infty}^0 K_\varepsilon(u)\,du = \frac{1}{2}$となり、跳びの両側の平均$\frac{1}{2}(1 + 0)$をそのまま返す。一方、$f$が連続な点$x$では$K_\varepsilon(x - t)$の重みが$t = x$の近くへ集中するため、移動平均の値は$f(x)$へ収束する。この操作を**連続畳み込み**（convolution）と**ガウス近似単位元**（Gaussian approximate identity）として正確に定式化しよう（ディリクレ畳み込み$*$と区別し、連続畳み込みには$\star$を用いる）。
 
 <a id="def-20-1"></a>
 > **定義 20.1（連続畳み込みとガウス近似単位元）**
@@ -169,7 +169,7 @@ $$
 
 ::: prereq
 ### 広義リーマン積分の極限交換とフビニ型順序交換 | <!--ref:improper-integrals-fubini#thm-18-2|第{n}章 §{n}.3 定理 {n}.2-->[第18章 §18.3 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->
-優収束型極限交換（<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->）および絶対収束下の$2$重積分交換（<!--ref:improper-integrals-fubini#lem-18-1|補題 {n}.1-->[補題 18.1](./ch18-improper-integrals-and-fubini.md#lem-18-1)<!--/ref-->）。
+優収束型極限交換（<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->）、および局所有限格子の区分的連続性・両方向の局所一様尾部支配・反復絶対積分の有限性のもとでの無限領域上の$2$重積分交換（<!--ref:improper-integrals-fubini#thm-18-2|定理 {n}.2-->[定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->）。
 
 ### フーリエ変換の基本対称性とガウス関数のスケール変換 | <!--ref:improper-schwartz#thm-19-2|第{n}章 §{n}.2 定理 {n}.2-->[第19章 §19.2 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->
 $\mathcal{S}(\mathbb{R})$の不変性と変調・スケーリング・共役反転公式（<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->）、および$\widehat{e^{-\pi a x^2}}(y) = a^{-1/2}e^{-\pi y^2/a}$。
