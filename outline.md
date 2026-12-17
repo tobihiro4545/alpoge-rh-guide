@@ -1,9 +1,10 @@
 # リーマン予想の証明を理解するための教科書：全体アウトライン（outline.md）
 
-- **版**: v5.2（2026-12-15・ウェブ読み物版／1節1主要定理・つなぎの章を含む定理の意味づけと直観的噛み砕き・全9部65単位構成）
+- **版**: v5.3（2026-12-17・ウェブ読み物版／1節1主要定理・つなぎの章を含む定理の意味づけと直観的噛み砕き・全9部66単位構成）
 - **執筆・記号規則**: [AGENTS.md](AGENTS.md) / [NOTATION.md](NOTATION.md) / [references/bibliography.md](references/bibliography.md)
 - **v5.0 → v5.1 章番号対応（序文〜第44章・巻末補遺Aは不変）**: 旧45→新47・48、旧46→新45・46、旧47→新49、旧48→新50、旧49→新51・52、旧50→新53、旧51→新54・55、旧52→新56、旧53→新57、旧54→新58、旧55→新59、旧56→新60・61、旧終章（57）→新終章（62）。
 - **v5.1 → v5.2 章番号対応（序文〜第44章・巻末補遺Aは不変）**: 旧45・46→新45・46・47（旧45前半→新45、旧45後半＋旧46冒頭→新46、旧46後半→新47）、旧47〜61→新48〜62、旧終章（62）→新終章（63）。
+- **v5.2 → v5.3 章番号対応（巻末補遺Aは不変）**: 先頭に序章（`chapters/ch00-prologue.md`）を新設し、旧序文→新第1章（第I部編入）、旧第1〜62章→新第2〜63章、旧終章（63）→新終章（64）へ繰り下げ（全9部・序章＋第1〜63章＋終章＋巻末補遺Aの全66単位）。
 
 ---
 
@@ -12,14 +13,14 @@
 ### 1.1 目指すスタイル：「ギャップゼロ・直観的噛み砕き・1節1主要定理」のウェブ専門書
 本書は、大学学部の基礎科目（**線形代数・微分積分学・位相集合論**）を終えた読者が、行間の飛躍（ギャップ）に振り落とされることなく数式を自分の手で追いながら、最終的に**リーマン予想（RH）およびディリクレ$L$関数の一般化リーマン予想（GRH）の証明を完走する**ための日本語のウェブ専門読み物である。
 
-- **1セクション＝1つの主要な定理と適正粒度（注釈は文字数除外）**：各章は原則として**本編3〜4節（注釈除外で各節 6,000〜10,000字程度、目安上限 12,000字）＋演習問題節＋章末余白コラム**で構成し、注釈（`::: margin`）を除いた章全体で**20,000〜35,000字程度（目安上限 40,000字）**に収める。40,000字は厳格な天井ではなく目安であり、直観的な噛み砕き・具体例・余白コラムを充実させるために文字数を削ることは禁止する。定理・証明の本体が過密な場合は、説明を圧縮せず章や節を分割する。全構成は**全9部（序文＋第1〜62章＋終章）＋巻末補遺A（全65単位）**をとる。
+- **1セクション＝1つの主要な定理と適正粒度（注釈は文字数除外）**：各章は原則として**本編3〜4節（注釈除外で各節 6,000〜10,000字程度、目安上限 12,000字）＋演習問題節＋章末余白コラム**で構成し、注釈（`::: margin`）を除いた章全体で**20,000〜35,000字程度（目安上限 40,000字）**に収める。40,000字は厳格な天井ではなく目安であり、直観的な噛み砕き・具体例・余白コラムを充実させるために文字数を削ることは禁止する。定理・証明の本体が過密な場合は、説明を圧縮せず章や節を分割する。全構成は**全9部（序章＋第1〜63章＋終章）＋巻末補遺A（全66単位）**をとる。
 - **つなぎの章でも「定理の意味と展望」を厚く語る**：章分割によって基礎準備やつなぎを担う章が増えたとしても、無味乾燥な補題置き場にしない。「なぜこの道具がここで欲しくなったのか」「この定理は直観的に何を主張しており、これが成り立つと何が起きて先のゼータ関数や素数の謎にどう直結するのか」を章冒頭および各定理の前後で立体的に描写する。
 - **補遺へ証明を逃がさない本編自己完結原則**：読者が本文を上から順に読み進めるだけで証明を完走できるよう、本編の証明に必要な基礎命題や広義リーマン積分の極限交換定理等は巻末補遺へ逃がさず本編の該当章で証明する。巻末補遺（`chapters/appendix.md`）は一般的な専門書・大学院レベルの標準的定義との対応解説に専念する。
 - **文献結果の自然な明示と本書の証明との区別**：本書で証明せず文献の結果を用いる場合は、編集用の区分ラベルや記号を付さず、初出の本文で著者・文献名・文献キーへのリンク・具体的な定理／節／宣言名と適用範囲を自然な文で一度述べ、そこから本書が証明する内容を明確に区別する（再利用時は通常の定理番号や文献参照のみとする）。
 - **『虚数の情緒』の推進力 × 厳密な専門書**：知的好奇心と物語のドライブで読者を引っ張りつつ、証明に入ったら「明らか」「容易に分かる」でごまかさず、途中式や極限交換の根拠まで丁寧に導出する。
 - **傍流の剪定**：目標に直結しない枝葉（一般の等角写像論、古典的無零点領域の定数競争、GUEランダム行列統計の詳細など）は本編から外し、登山ルート（1859年リーマン原論文 $\to$ 素数定理と古典的手法の壁 $\to$ 有限体の合同ゼータとステパノフ法 $\to$ 2026年レヴェント・アルポゲの連鎖テータリフト証明 $\to$ Lean 4形式検証）に一点集中する。
 - **論理順序の厳守**：明示公式・フーリエ変換・超関数の議論の前に、必ず**複素解析・解析接続・関数等式**を配置する。
-- **各章の基本構成と図・演習の方針**：各章に動機と展望（定理の意味）・本文（直観的噛み砕き＋厳密証明）・ヒントと完全解答付きの演習・個人名を明記した章末余白コラムを置く。図は必要なときだけ設け、見方や仕組みの理解を助けるときは静止図、条件を変えた結果が直観を助けるときだけ対話図を選ぶ（未実装時は「（未実装）」と明記）。本文には演習の節見出しのみを置き、実際の演習は別冊から取り込んで表示するため、冒頭の要約・一覧は入れない。
+- **各章の基本構成と図・演習の方針**：序章には本編節・演習・章末余白コラムを置かず、制作の動機と本書の入口を簡潔に語る。第1章以降の各章には動機と展望（定理の意味）・本文（直観的噛み砕き＋厳密証明）・ヒントと完全解答付きの演習・個人名を明記した章末余白コラムを置く。図は必要なときだけ設け、見方や仕組みの理解を助けるときは静止図、条件を変えた結果が直観を助けるときだけ対話図を選ぶ（未実装時は「（未実装）」と明記）。本文には演習の節見出しのみを置き、実際の演習は別冊から取り込んで表示するため、冒頭の要約・一覧は入れない。
 
 ---
 
@@ -27,14 +28,14 @@
 
 リーマン予想が167年間「数学最大の難問」であり続けたのは、ゼータ関数が単なる素数計数の道具ではなく、現代数学の異なる分野を貫く中心軸だからである。本書では以下の**4つの段階**を節々で立体的に描き出す。
 
-1. **段階1：足し算の世界と掛け算の世界を結ぶ「ロゼッタ・ストーン」（<!--ch:zeta-euler..zeta-wall-->[第3章](./chapters/ch03-zeta-and-euler-product.md)〜[第4章](./chapters/ch04-log-derivative-and-real-wall.md)<!--/ch-->）**
+1. **段階1：足し算の世界と掛け算の世界を結ぶ「ロゼッタ・ストーン」（<!--ch:zeta-euler..zeta-wall-->[第4章](./chapters/ch04-zeta-and-euler-product.md)〜[第5章](./chapters/ch05-log-derivative-and-real-wall.md)<!--/ch-->）**
    - オイラー積$\sum_{n=1}^\infty n^{-s} = \prod_p (1-p^{-s})^{-1}$は、左辺の「連続・解析・足し算」と右辺の「離散・素数・掛け算」を1本の等号で直結する。さらに$\zeta(2)=\frac{\pi^2}{6}$を証明することで、「素数だけの無限積から円周率$\pi$が湧き出す」衝撃を体験し、対数微分$-\zeta'(s)/\zeta(s)$を通じて素数階段$\psi(x)$と直結する。
-2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..functional-equation-->[第11章](./chapters/ch11-gamma-function-and-reflection.md)〜[第13章](./chapters/ch13-functional-equation-and-xi.md)<!--/ch-->）**
+2. **段階2：ばらばらな「局所（全素数）」と「無限素数（実数）」が合流して生む大域的対称性（<!--ch:gamma-function..functional-equation-->[第12章](./chapters/ch12-gamma-function-and-reflection.md)〜[第14章](./chapters/ch14-functional-equation-and-xi.md)<!--/ch-->）**
    - なぜ$\zeta(s)$単体ではなく$\pi^{-s/2}\Gamma(s/2)$を掛けて$\xi(s)$を作ると、完璧な鏡像対称性$\xi(s)=\xi(1-s)$が現れるのか。すべての素数$p$の局所因子$(1-p^{-s})^{-1}$に実数（無限素数$\infty$）を担う$\Gamma$因子が合流した瞬間、初めて全体が対称性を結ぶという数論の真理を見る。
-3. **段階3：数の世界が奏でる「固有スペクトル」としての零点（<!--ch:explicit-formula..riemann-1859-->[第23章](./chapters/ch23-explicit-formula-and-spectrum.md)〜[第24章](./chapters/ch24-reading-riemann-1859.md)<!--/ch-->）**
+3. **段階3：数の世界が奏でる「固有スペクトル」としての零点（<!--ch:explicit-formula..riemann-1859-->[第24章](./chapters/ch24-explicit-formula-and-spectrum.md)〜[第25章](./chapters/ch25-reading-riemann-1859.md)<!--/ch-->）**
    - 明示公式によって、ゼータの零点$\rho=\beta+i\gamma$は素数分布の揺らぎを支配する固有振動（実部$\beta$が振幅の成長スケール$x^\beta$、虚部$\gamma$が対数軸の周波数）であることが判明する。リーマン予想は「数の世界に異常な共鳴がなく、最も調和の取れた平方根の揺らぎに収まっているか」という根本命題になる。
-4. **段階4：幾何・合同式・数体を貫く共通言語——そして仲間が本家を証明する（<!--ch:congruence-zeta,dirichlet-characters,dedekind-hecke,seesaw-theta-chains..main-inequality,epilogue-->[第31章](./chapters/ch31-congruence-zeta-and-weil-rh.md)・[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md)・[第44章](./chapters/ch44-dedekind-zeta-and-hecke-l-functions.md)・[第52章](./chapters/ch52-theta-lifts-and-seesaw-duality.md)〜[第57章](./chapters/ch57-main-inequality-and-completion.md)・[終章](#ch-epilogue)<!--/ch-->）**
-   - ゼータは有限体上の幾何学（合同ゼータ関数：<!--ch:congruence-zeta-->[第31章](./chapters/ch31-congruence-zeta-and-weil-rh.md)<!--/ch-->）、合同式（ディリクレ$L$関数：<!--ch:dirichlet-characters..dirichlet-grh-->[第37章](./chapters/ch37-dirichlet-characters-and-l-functions.md)〜[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）、代数体（デデキントゼータ・ヘッケ$L$関数：<!--ch:number-fields..dedekind-hecke-->[第42章](./chapters/ch42-number-fields-and-inert-primes.md)〜[第44章](./chapters/ch44-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->）へと姿を変えて現れる。そして<!--ch:seesaw-theta-chains..main-inequality-->[第52章](./chapters/ch52-theta-lifts-and-seesaw-duality.md)〜[第57章](./chapters/ch57-main-inequality-and-completion.md)<!--/ch-->のアルポゲの証明では、**ゼータの仲間であるヘッケ$L$関数の特殊値が高さ評価・積公式とともにグラム行列式の算術的下界を支え、解析的上界との比較からディリクレGRHと本家$\zeta(s)$のリーマン予想が導かれる**。
+4. **段階4：幾何・合同式・数体を貫く共通言語——そして仲間が本家を証明する（<!--ch:congruence-zeta,dirichlet-characters,dedekind-hecke,seesaw-theta-chains..main-inequality,epilogue-->[第32章](./chapters/ch32-congruence-zeta-and-weil-rh.md)・[第38章](./chapters/ch38-dirichlet-characters-and-l-functions.md)・[第45章](./chapters/ch45-dedekind-zeta-and-hecke-l-functions.md)・[第53章](./chapters/ch53-theta-lifts-and-seesaw-duality.md)〜[第58章](./chapters/ch58-main-inequality-and-completion.md)・[終章](#ch-epilogue)<!--/ch-->）**
+   - ゼータは有限体上の幾何学（合同ゼータ関数：<!--ch:congruence-zeta-->[第32章](./chapters/ch32-congruence-zeta-and-weil-rh.md)<!--/ch-->）、合同式（ディリクレ$L$関数：<!--ch:dirichlet-characters..dirichlet-grh-->[第38章](./chapters/ch38-dirichlet-characters-and-l-functions.md)〜[第42章](./chapters/ch42-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）、代数体（デデキントゼータ・ヘッケ$L$関数：<!--ch:number-fields..dedekind-hecke-->[第43章](./chapters/ch43-number-fields-and-inert-primes.md)〜[第45章](./chapters/ch45-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->）へと姿を変えて現れる。そして<!--ch:seesaw-theta-chains..main-inequality-->[第53章](./chapters/ch53-theta-lifts-and-seesaw-duality.md)〜[第58章](./chapters/ch58-main-inequality-and-completion.md)<!--/ch-->のアルポゲの証明では、**ゼータの仲間であるヘッケ$L$関数の特殊値が高さ評価・積公式とともにグラム行列式の算術的下界を支え、解析的上界との比較からディリクレGRHと本家$\zeta(s)$のリーマン予想が導かれる**。
 
 ---
 
@@ -42,1060 +43,1073 @@
 
 素数計数関数$\pi(x)$やチェビシェフ関数$\psi(x)$は不連続な**階段関数**であり、そのまま扱うと積分や極限交換が技術的に煩雑になる。本書ではこれを自然な3段階で整理する。
 
-1. **平滑化（重みつき積分平均）から入る（<!--ch:mellin-->[第20章](./chapters/ch20-mellin-transform-and-smoothing.md)<!--/ch-->）**：フォン・マンゴルト関数に滑らかな窓関数$w\in C_c^\infty(0,\infty)$を掛けた和$\sum \Lambda(n)w(n/X)$を考えると、メリン変換側が急減少して積分が**絶対収束**し、学部生でも非常に見通しよくヴェイユ型明示公式（<!--ch:distributions-weil-->[第21章](./chapters/ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）を追える。後半（<!--ch:smoothed-reduction,dirichlet-grh,seesaw-theta-chains..long-window-comparison-->[第36章](./chapters/ch36-landau-theorem-and-smoothed-reduction.md)・[第41章](./chapters/ch41-gauss-sums-and-dirichlet-grh.md)・[第52章](./chapters/ch52-theta-lifts-and-seesaw-duality.md)〜[第58章](./chapters/ch58-long-window-comparison.md)<!--/ch-->）の帰着やアルポゲの証明で扱う対象も、滑らかなコンパクト台の$w$そのものではないものの、異なる重みを付けた平滑化素数冪和である。
-2. **整理された言語としての超関数（<!--ch:distributions-weil-->[第21章](./chapters/ch21-distributions-and-weil-explicit-formula.md)<!--/ch-->）**：$\psi'(x)=\sum_{n=1}^\infty\Lambda(n)\delta_n$のように、「階段を微分すると素数冪の点に立ったスパイク列になる」直感を厳密化する言語としてシュワルツ超関数（$\mathcal{D}',\mathcal{S}'$）を導入する。
-3. **鋭い階段関数$\psi_0(x)$への着地（<!--ch:perron-distributions..riemann-1859-->[第22章](./chapters/ch22-perron-formula-and-horizontal-contours.md)〜[第24章](./chapters/ch24-reading-riemann-1859.md)<!--/ch-->）**：打ち切りペロンの公式と零点を避ける水平積分路評価を通じ、跳びの点では中点$\psi_0(x)$へ収束するフォン・マンゴルトの明示公式（<!--ch:explicit-formula-->[第23章](./chapters/ch23-explicit-formula-and-spectrum.md)<!--/ch-->）と1859年リーマン原論文の公式（<!--ch:riemann-1859-->[第24章](./chapters/ch24-reading-riemann-1859.md)<!--/ch-->）へ繋ぐ。
+1. **平滑化（重みつき積分平均）から入る（<!--ch:mellin-->[第21章](./chapters/ch21-mellin-transform-and-smoothing.md)<!--/ch-->）**：フォン・マンゴルト関数に滑らかな窓関数$w\in C_c^\infty(0,\infty)$を掛けた和$\sum \Lambda(n)w(n/X)$を考えると、メリン変換側が急減少して積分が**絶対収束**し、学部生でも非常に見通しよくヴェイユ型明示公式（<!--ch:distributions-weil-->[第22章](./chapters/ch22-distributions-and-weil-explicit-formula.md)<!--/ch-->）を追える。後半（<!--ch:smoothed-reduction,dirichlet-grh,seesaw-theta-chains..long-window-comparison-->[第37章](./chapters/ch37-landau-theorem-and-smoothed-reduction.md)・[第42章](./chapters/ch42-gauss-sums-and-dirichlet-grh.md)・[第53章](./chapters/ch53-theta-lifts-and-seesaw-duality.md)〜[第59章](./chapters/ch59-long-window-comparison.md)<!--/ch-->）の帰着やアルポゲの証明で扱う対象も、滑らかなコンパクト台の$w$そのものではないものの、異なる重みを付けた平滑化素数冪和である。
+2. **整理された言語としての超関数（<!--ch:distributions-weil-->[第22章](./chapters/ch22-distributions-and-weil-explicit-formula.md)<!--/ch-->）**：$\psi'(x)=\sum_{n=1}^\infty\Lambda(n)\delta_n$のように、「階段を微分すると素数冪の点に立ったスパイク列になる」直感を厳密化する言語としてシュワルツ超関数（$\mathcal{D}',\mathcal{S}'$）を導入する。
+3. **鋭い階段関数$\psi_0(x)$への着地（<!--ch:perron-distributions..riemann-1859-->[第23章](./chapters/ch23-perron-formula-and-horizontal-contours.md)〜[第25章](./chapters/ch25-reading-riemann-1859.md)<!--/ch-->）**：打ち切りペロンの公式と零点を避ける水平積分路評価を通じ、跳びの点では中点$\psi_0(x)$へ収束するフォン・マンゴルトの明示公式（<!--ch:explicit-formula-->[第24章](./chapters/ch24-explicit-formula-and-spectrum.md)<!--/ch-->）と1859年リーマン原論文の公式（<!--ch:riemann-1859-->[第25章](./chapters/ch25-reading-riemann-1859.md)<!--/ch-->）へ繋ぐ。
 
 ---
 
 ## 4. 章構成一覧・論理依存グラフ・道具の導入マップ
 
-### 4.1 全体構成（全9部：序文＋第1〜62章＋終章＋巻末補遺：全65単位）
+### 4.1 全体構成（全9部：序章＋第1〜63章＋終章＋巻末補遺：全66単位）
 
 | 部 | 章 | タイトル | 予定ファイル |
 | :--- | :--- | :--- | :--- |
-| 導入 | 序文 | なぜ数学者は素数に惹かれるのか | `chapters/ch00-preface.md` |
-| 第I部 | 第1章 | 素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う | `chapters/ch01-arithmetic-and-abel-summation.md` |
-| 第I部 | 第2章 | チェビシェフの階段と「誤差」という問い——素数分布の地図を描く | `chapters/ch02-chebyshev-and-prime-error.md` |
-| 第I部 | 第3章 | ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか | `chapters/ch03-zeta-and-euler-product.md` |
-| 第I部 | 第4章 | 対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ | `chapters/ch04-log-derivative-and-real-wall.md` |
-| 第II部 | 第5章 | 虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$ | `chapters/ch05-holomorphic-and-complex-powers.md` |
-| 第II部 | 第6章 | 複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす | `chapters/ch06-cauchy-integral-and-analyticity.md` |
-| 第II部 | 第7章 | 一致の定理とパラメータ積分——局所が全体を縛り上げ、$\zeta(s)$が壁を越える | `chapters/ch07-identity-theorem-and-zeta-extension.md` |
-| 第II部 | 第8章 | 特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算 | `chapters/ch08-laurent-series-and-residues.md` |
-| 第II部 | 第9章 | 境界を歩いて零点を数える——有理型関数・偏角の原理とルーシェの定理 | `chapters/ch09-argument-principle-and-rouche.md` |
-| 第II部 | 第10章 | 無限個の零点から関数を組む——無限積の収束理論と$\sin\pi z$の分解 | `chapters/ch10-infinite-products-and-sine.md` |
-| 第II部 | 第11章 | 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式 | `chapters/ch11-gamma-function-and-reflection.md` |
-| 第II部 | 第12章 | 壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点 | `chapters/ch12-hankel-continuation-and-trivial-zeros.md` |
-| 第II部 | 第13章 | 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密 | `chapters/ch13-functional-equation-and-xi.md` |
-| 第II部 | 第14章 | ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界 | `chapters/ch14-stirling-formula-and-jensen.md` |
-| 第II部 | 第15章 | 整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理 | `chapters/ch15-borel-caratheodory-and-hadamard-product.md` |
-| 第II部 | 第16章 | 臨界帯の幾何学とリーマン予想——$\xi(s)$の零点展開と個数公式$N(T)$ | `chapters/ch16-critical-strip-zeros-and-riemann-hypothesis.md` |
-| 第III部 | 第17章 | 無限積分を自在に操る——広義リーマン積分の極限交換とシュワルツ空間$\mathcal{S}(\mathbb{R})$ | `chapters/ch17-improper-integrals-and-schwartz-space.md` |
-| 第III部 | 第18章 | 波を分解するレンズ——ガウスの自己双対性とフーリエ反転公式 | `chapters/ch18-fourier-transform-and-inversion.md` |
-| 第III部 | 第19章 | 周期化が生む鏡——フーリエ級数・ポアソン和公式とヤコビのテータ反転 | `chapters/ch19-fourier-series-poisson-and-theta.md` |
-| 第III部 | 第20章 | 階段を滑らかに撫でる——対数スケールのメリン変換と平滑化素数和 | `chapters/ch20-mellin-transform-and-smoothing.md` |
-| 第III部 | 第21章 | 階段の微分と数のスペクトル——シュワルツ超関数とヴェイユ型平滑化明示公式 | `chapters/ch21-distributions-and-weil-explicit-formula.md` |
-| 第III部 | 第22章 | 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価 | `chapters/ch22-perron-formula-and-horizontal-contours.md` |
-| 第III部 | 第23章 | 素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ | `chapters/ch23-explicit-formula-and-spectrum.md` |
-| 第III部 | 第24章 | 1859年、リーマンの原論文を読み解く——8ページの設計図とミッシングリンク | `chapters/ch24-reading-riemann-1859.md` |
-| 第III部 | 第25章 | 素数定理の証明と「古典的手法の壁」 | `chapters/ch25-pnt-and-classical-wall.md` |
-| 第IV部 | 第26章 | 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ | `chapters/ch26-ideals-and-polynomial-rings.md` |
-| 第IV部 | 第27章 | 有限体$\mathbb{F}_q$の存在と一意性——分解体と乗法群の巡回構造 | `chapters/ch27-polynomial-rings-and-finite-fields.md` |
-| 第IV部 | 第28章 | 標数$p$のフロベニウス写像——固定体・軌道と$X^{q^n}-X$の既約分解 | `chapters/ch28-frobenius-orbits.md` |
-| 第IV部 | 第29章 | 多項式環のゼータ関数と平行世界の辞書——既約多項式定理と積公式 | `chapters/ch29-frobenius-and-polynomial-zeta.md` |
-| 第IV部 | 第30章 | 代数曲線の射影モデルと合同ゼータ関数——無限遠点と閉点オイラー積 | `chapters/ch30-curves-and-closed-points.md` |
-| 第IV部 | 第31章 | 合同ゼータの関数等式と曲線版リーマン予想——平方根誤差との同値性 | `chapters/ch31-congruence-zeta-and-weil-rh.md` |
-| 第IV部 | 第32章 | 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価 | `chapters/ch32-character-sums-and-hasse-derivatives.md` |
-| 第IV部 | 第33章 | 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る | `chapters/ch33-quadratic-twists-and-auxiliary-polynomials.md` |
-| 第IV部 | 第34章 | ステパノフ法の完結——単根での非零性・拡大体増幅と数体への壁 | `chapters/ch34-stepanov-method-proof.md` |
-| 第V部 | 第35章 | ランダウの正値性定理と素数誤差の両方向振動——片側評価が零点を縛る理由 | `chapters/ch35-landau-positivity-and-oscillation.md` |
-| 第V部 | 第36章 | 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化 | `chapters/ch36-landau-theorem-and-smoothed-reduction.md` |
-| 第V部 | 第37章 | 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造 | `chapters/ch37-dirichlet-characters-and-l-functions.md` |
-| 第V部 | 第38章 | ディリクレ$L$関数の解析接続と素数和の指標分解 | `chapters/ch38-dirichlet-l-and-prime-sums.md` |
-| 第V部 | 第39章 | なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明 | `chapters/ch39-nonvanishing-l1-and-dirichlet-theorem.md` |
-| 第V部 | 第40章 | ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式 | `chapters/ch40-gauss-sums-and-functional-equation.md` |
-| 第V部 | 第41章 | 一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着 | `chapters/ch41-gauss-sums-and-dirichlet-grh.md` |
-| 第VI部 | 第42章 | 代数体と代数的整数環——2次体と素イデアル一意分解の世界 | `chapters/ch42-number-fields-and-inert-primes.md` |
-| 第VI部 | 第43章 | 素数の分解法則とCM体——「不活性素数」の誕生 | `chapters/ch43-cm-fields-and-inert-primes.md` |
-| 第VI部 | 第44章 | 数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数 | `chapters/ch44-dedekind-zeta-and-hecke-l-functions.md` |
-| 第VII部 | 第45章 | 格子とポアソン和——テータ級数の反転と$E_8$の240本 | `chapters/ch45-lattice-poisson-and-theta-series.md` |
-| 第VII部 | 第46章 | モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る | `chapters/ch46-lattice-theta-and-modular-forms.md` |
-| 第VII部 | 第47章 | アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数 | `chapters/ch47-lattice-theta-and-poincare-series.md` |
-| 第VII部 | 第48章 | CM体上のエルミート格子——二つの双対と類数の有限性 | `chapters/ch48-hermitian-lattices-and-definite-unitary.md` |
-| 第VII部 | 第49章 | 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積 | `chapters/ch49-definite-unitary-and-algebraic-modular-forms.md` |
-| 第VIII部 | 第50章 | CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性 | `chapters/ch50-cm-theta-and-inert-divisibility.md` |
-| 第VIII部 | 第51章 | ベーレントの球面と補助データ——衝突する座標を半数以下に抑える | `chapters/ch51-behrend-sphere-and-iwasawa-tower.md` |
-| 第VIII部 | 第52章 | 二本のテータリフト鎖——シーソー恒等式とポアンカレ級数 | `chapters/ch52-theta-lifts-and-seesaw-duality.md` |
-| 第VIII部 | 第53章 | 二次モーメントと平行移動像の線形独立性（定理B） | `chapters/ch53-chained-theta-lifts-and-second-moment.md` |
-| 第VIII部 | 第54章 | 短い像と同時整化指数——グラム行列式の解析的上界（定理A） | `chapters/ch54-inert-factor-extraction-and-gram-upper-bound.md` |
-| 第VIII部 | 第55章 | エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ | `chapters/ch55-doubling-method-and-rallis-formula.md` |
-| 第VIII部 | 第56章 | 高さと積公式——グラム行列式の算術的下界（定理C） | `chapters/ch56-rallis-inner-product-and-lower-bound.md` |
-| 第VIII部 | 第57章 | 主要不等式$(\star)$からディリクレGRHとリーマン予想へ | `chapters/ch57-main-inequality-and-completion.md` |
-| 第VIII部 | 第58章 | 原版の主要不等式$(M)$と長い窓——ゼータ直接経路との比較と全論理の総括 | `chapters/ch58-long-window-comparison.md` |
-| 第IX部 | 第59章 | 証明支援系Lean 4と命題定義の監査——「何を証明したか」を自分の目で確かめる | `chapters/ch59-lean-formal-verification.md` |
-| 第IX部 | 第60章 | 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋 | `chapters/ch60-verification-stages.md` |
-| 第IX部 | 第61章 | 素数分布の平方根誤差——算術級数と2次体、ルジャンドル予想の壁 | `chapters/ch61-consequences-for-primes.md` |
-| 第IX部 | 第62章 | 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人 | `chapters/ch62-conductor-uniformity-and-primality-witnesses.md` |
-| 第IX部 | 終章 | リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内 | `chapters/ch63-beyond-riemann-hypothesis.md` |
+| 導入 | 序章 | なぜこの本を作ったのか | `chapters/ch00-prologue.md` |
+| 第I部 | 第1章 | なぜ数学者は素数に惹かれるのか | `chapters/ch01-preface.md` |
+| 第I部 | 第2章 | 素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う | `chapters/ch02-arithmetic-and-abel-summation.md` |
+| 第I部 | 第3章 | チェビシェフの階段と「誤差」という問い——素数分布の地図を描く | `chapters/ch03-chebyshev-and-prime-error.md` |
+| 第I部 | 第4章 | ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか | `chapters/ch04-zeta-and-euler-product.md` |
+| 第I部 | 第5章 | 対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ | `chapters/ch05-log-derivative-and-real-wall.md` |
+| 第II部 | 第6章 | 虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$ | `chapters/ch06-holomorphic-and-complex-powers.md` |
+| 第II部 | 第7章 | 複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす | `chapters/ch07-cauchy-integral-and-analyticity.md` |
+| 第II部 | 第8章 | 一致の定理とパラメータ積分——局所が全体を縛り上げ、$\zeta(s)$が壁を越える | `chapters/ch08-identity-theorem-and-zeta-extension.md` |
+| 第II部 | 第9章 | 特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算 | `chapters/ch09-laurent-series-and-residues.md` |
+| 第II部 | 第10章 | 境界を歩いて零点を数える——有理型関数・偏角の原理とルーシェの定理 | `chapters/ch10-argument-principle-and-rouche.md` |
+| 第II部 | 第11章 | 無限個の零点から関数を組む——無限積の収束理論と$\sin\pi z$の分解 | `chapters/ch11-infinite-products-and-sine.md` |
+| 第II部 | 第12章 | 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式 | `chapters/ch12-gamma-function-and-reflection.md` |
+| 第II部 | 第13章 | 壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点 | `chapters/ch13-hankel-continuation-and-trivial-zeros.md` |
+| 第II部 | 第14章 | 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密 | `chapters/ch14-functional-equation-and-xi.md` |
+| 第II部 | 第15章 | ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界 | `chapters/ch15-stirling-formula-and-jensen.md` |
+| 第II部 | 第16章 | 整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理 | `chapters/ch16-borel-caratheodory-and-hadamard-product.md` |
+| 第II部 | 第17章 | 臨界帯の幾何学とリーマン予想——$\xi(s)$の零点展開と個数公式$N(T)$ | `chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` |
+| 第III部 | 第18章 | 無限積分を自在に操る——広義リーマン積分の極限交換とシュワルツ空間$\mathcal{S}(\mathbb{R})$ | `chapters/ch18-improper-integrals-and-schwartz-space.md` |
+| 第III部 | 第19章 | 波を分解するレンズ——ガウスの自己双対性とフーリエ反転公式 | `chapters/ch19-fourier-transform-and-inversion.md` |
+| 第III部 | 第20章 | 周期化が生む鏡——フーリエ級数・ポアソン和公式とヤコビのテータ反転 | `chapters/ch20-fourier-series-poisson-and-theta.md` |
+| 第III部 | 第21章 | 階段を滑らかに撫でる——対数スケールのメリン変換と平滑化素数和 | `chapters/ch21-mellin-transform-and-smoothing.md` |
+| 第III部 | 第22章 | 階段の微分と数のスペクトル——シュワルツ超関数とヴェイユ型平滑化明示公式 | `chapters/ch22-distributions-and-weil-explicit-formula.md` |
+| 第III部 | 第23章 | 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価 | `chapters/ch23-perron-formula-and-horizontal-contours.md` |
+| 第III部 | 第24章 | 素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ | `chapters/ch24-explicit-formula-and-spectrum.md` |
+| 第III部 | 第25章 | 1859年、リーマンの原論文を読み解く——8ページの設計図とミッシングリンク | `chapters/ch25-reading-riemann-1859.md` |
+| 第III部 | 第26章 | 素数定理の証明と「古典的手法の壁」 | `chapters/ch26-pnt-and-classical-wall.md` |
+| 第IV部 | 第27章 | 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ | `chapters/ch27-ideals-and-polynomial-rings.md` |
+| 第IV部 | 第28章 | 有限体$\mathbb{F}_q$の存在と一意性——分解体と乗法群の巡回構造 | `chapters/ch28-polynomial-rings-and-finite-fields.md` |
+| 第IV部 | 第29章 | 標数$p$のフロベニウス写像——固定体・軌道と$X^{q^n}-X$の既約分解 | `chapters/ch29-frobenius-orbits.md` |
+| 第IV部 | 第30章 | 多項式環のゼータ関数と平行世界の辞書——既約多項式定理と積公式 | `chapters/ch30-frobenius-and-polynomial-zeta.md` |
+| 第IV部 | 第31章 | 代数曲線の射影モデルと合同ゼータ関数——無限遠点と閉点オイラー積 | `chapters/ch31-curves-and-closed-points.md` |
+| 第IV部 | 第32章 | 合同ゼータの関数等式と曲線版リーマン予想——平方根誤差との同値性 | `chapters/ch32-congruence-zeta-and-weil-rh.md` |
+| 第IV部 | 第33章 | 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価 | `chapters/ch33-character-sums-and-hasse-derivatives.md` |
+| 第IV部 | 第34章 | 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る | `chapters/ch34-quadratic-twists-and-auxiliary-polynomials.md` |
+| 第IV部 | 第35章 | ステパノフ法の完結——単根での非零性・拡大体増幅と数体への壁 | `chapters/ch35-stepanov-method-proof.md` |
+| 第V部 | 第36章 | ランダウの正値性定理と素数誤差の両方向振動——片側評価が零点を縛る理由 | `chapters/ch36-landau-positivity-and-oscillation.md` |
+| 第V部 | 第37章 | 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化 | `chapters/ch37-landau-theorem-and-smoothed-reduction.md` |
+| 第V部 | 第38章 | 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造 | `chapters/ch38-dirichlet-characters-and-l-functions.md` |
+| 第V部 | 第39章 | ディリクレ$L$関数の解析接続と素数和の指標分解 | `chapters/ch39-dirichlet-l-and-prime-sums.md` |
+| 第V部 | 第40章 | なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明 | `chapters/ch40-nonvanishing-l1-and-dirichlet-theorem.md` |
+| 第V部 | 第41章 | ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式 | `chapters/ch41-gauss-sums-and-functional-equation.md` |
+| 第V部 | 第42章 | 一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着 | `chapters/ch42-gauss-sums-and-dirichlet-grh.md` |
+| 第VI部 | 第43章 | 代数体と代数的整数環——2次体と素イデアル一意分解の世界 | `chapters/ch43-number-fields-and-inert-primes.md` |
+| 第VI部 | 第44章 | 素数の分解法則とCM体——「不活性素数」の誕生 | `chapters/ch44-cm-fields-and-inert-primes.md` |
+| 第VI部 | 第45章 | 数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数 | `chapters/ch45-dedekind-zeta-and-hecke-l-functions.md` |
+| 第VII部 | 第46章 | 格子とポアソン和——テータ級数の反転と$E_8$の240本 | `chapters/ch46-lattice-poisson-and-theta-series.md` |
+| 第VII部 | 第47章 | モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る | `chapters/ch47-lattice-theta-and-modular-forms.md` |
+| 第VII部 | 第48章 | アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数 | `chapters/ch48-lattice-theta-and-poincare-series.md` |
+| 第VII部 | 第49章 | CM体上のエルミート格子——二つの双対と類数の有限性 | `chapters/ch49-hermitian-lattices-and-definite-unitary.md` |
+| 第VII部 | 第50章 | 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積 | `chapters/ch50-definite-unitary-and-algebraic-modular-forms.md` |
+| 第VIII部 | 第51章 | CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性 | `chapters/ch51-cm-theta-and-inert-divisibility.md` |
+| 第VIII部 | 第52章 | ベーレントの球面と補助データ——衝突する座標を半数以下に抑える | `chapters/ch52-behrend-sphere-and-iwasawa-tower.md` |
+| 第VIII部 | 第53章 | 二本のテータリフト鎖——シーソー恒等式とポアンカレ級数 | `chapters/ch53-theta-lifts-and-seesaw-duality.md` |
+| 第VIII部 | 第54章 | 二次モーメントと平行移動像の線形独立性（定理B） | `chapters/ch54-chained-theta-lifts-and-second-moment.md` |
+| 第VIII部 | 第55章 | 短い像と同時整化指数——グラム行列式の解析的上界（定理A） | `chapters/ch55-inert-factor-extraction-and-gram-upper-bound.md` |
+| 第VIII部 | 第56章 | エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ | `chapters/ch56-doubling-method-and-rallis-formula.md` |
+| 第VIII部 | 第57章 | 高さと積公式——グラム行列式の算術的下界（定理C） | `chapters/ch57-rallis-inner-product-and-lower-bound.md` |
+| 第VIII部 | 第58章 | 主要不等式$(\star)$からディリクレGRHとリーマン予想へ | `chapters/ch58-main-inequality-and-completion.md` |
+| 第VIII部 | 第59章 | 原版の主要不等式$(M)$と長い窓——ゼータ直接経路との比較と全論理の総括 | `chapters/ch59-long-window-comparison.md` |
+| 第IX部 | 第60章 | 証明支援系Lean 4と命題定義の監査——「何を証明したか」を自分の目で確かめる | `chapters/ch60-lean-formal-verification.md` |
+| 第IX部 | 第61章 | 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋 | `chapters/ch61-verification-stages.md` |
+| 第IX部 | 第62章 | 素数分布の平方根誤差——算術級数と2次体、ルジャンドル予想の壁 | `chapters/ch62-consequences-for-primes.md` |
+| 第IX部 | 第63章 | 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人 | `chapters/ch63-conductor-uniformity-and-primality-witnesses.md` |
+| 第IX部 | 終章 | リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内 | `chapters/ch64-beyond-riemann-hypothesis.md` |
 | 補遺 | 巻末補遺 | 初等的定義から専門書の標準的定義への架け橋 | `chapters/appendix.md` |
 
 ### 4.2 論理依存グラフ（DAG）
 
 ```mermaid
 flowchart TD
-  C0["序文: 素数の謎と地図"]
-  C1["第1章: 算術の基本定理と部分和分"]
-  C2["第2章: チェビシェフ階段と誤差の問い"]
-  C3["第3章: ゼータとオイラー積"]
-  C4["第4章: 対数微分と実数s=1の壁"]
-  C5["第5章: 複素微分と複素べき"]
-  C6["第6章: コーシーの積分定理と公式"]
-  C7["第7章: 一致の定理と臨界帯への接続"]
-  C8["第8章: ローラン展開と留数定理"]
-  C9["第9章: 偏角の原理とルーシェの定理"]
-  C10["第10章: 無限積とsin(pi z)の分解"]
-  C11["第11章: ガンマ関数と相補公式"]
-  C12["第12章: ハンケル接続と自明零点"]
-  C13["第13章: リーマンの関数等式とxi(s)"]
-  C14["第14章: スターリングとイェンセン公式"]
-  C15["第15章: ボレル＝カラテオドリとアダマール積"]
-  C16["第16章: 零点個数N(T)とリーマン予想"]
-  C17["第17章: 広義積分の極限交換とS(R)"]
-  C18["第18章: フーリエ反転とプランシュレル"]
-  C19["第19章: ポアソン和とテータ反転"]
-  C20["第20章: メリン変換と平滑化素数和"]
-  C21["第21章: 超関数とヴェイユ型明示公式"]
-  C22["第22章: 打ち切りペロン公式と水平路評価"]
-  C23["第23章: マンゴルト明示公式と零点波形"]
-  C24["第24章: 1859年リーマン原論文"]
-  C25["第25章: 素数定理と古典的手法の壁"]
-  C26["第26章: 環・イデアルと多項式環の一意分解"]
-  C27["第27章: 有限体F_qの存在・一意性と巡回群"]
-  C28["第28章: フロベニウス写像と軌道・既約分解"]
-  C29["第29章: 多項式環ゼータと平行世界の辞書"]
-  C30["第30章: 曲線の射影モデルと合同ゼータ"]
-  C31["第31章: 合同ゼータ関数等式と曲線版RH"]
-  C32["第32章: ハッセ微分と重複度・次数評価"]
-  C33["第33章: 二次指標とステパノフ補助多項式"]
-  C34["第34章: ステパノフ法の完結と数体への壁"]
-  C35["第35章: ランダウの正値性定理と両方向振動"]
-  C36["第36章: 平滑化素数冪和と長い窓の片側帰着"]
-  C37["第37章: 指標直交性とディリクレ指標・導手"]
-  C38["第38章: ディリクレL解析接続と素数和分解"]
-  C39["第39章: L(1,chi)!=0と算術級数定理"]
-  C40["第40章: ガウス和・相互法則とL(s,chi)関数等式"]
-  C41["第41章: ディリクレGRHと二次ひねり片側帰着"]
-  C42["第42章: 代数体・2次体整数環と素イデアル分解"]
-  C43["第43章: 素数の分解法則・CM体と不活性素数"]
-  C44["第44章: デデキントゼータとヘッケL関数"]
-  C45["第45章: 格子とポアソン和・テータ反転とE_8"]
-  C46["第46章: 基本領域・モジュラー形式と零点公式"]
-  C47["第47章: アイゼンシュタイン級数・E_8の点数とポアンカレ級数"]
-  C48["第48章: CM体上のエルミート格子と類数有限性"]
-  C49["第49章: 総定値ユニタリ群と代数的保型形式"]
-  C50["第50章: CM正規形・テータ原点微分と可除性"]
-  C51["第51章: ベーレント球面と補助データの場所"]
-  C52["第52章: 二本のテータリフト鎖とシーソー恒等式"]
-  C53["第53章: 二次モーメントと線形独立性(定理B)"]
-  C54["第54章: 短い像・同時整化指数とグラム上界(定理A)"]
-  C55["第55章: 二重化法とラリス内積公式"]
-  C56["第56章: 高さと積公式・算術的下界(定理C)"]
-  C57["第57章: 主要不等式(*)とGRH・RHの完結"]
-  C58["第58章: 原版主要不等式(M)と全論理の総括"]
-  C59["第59章: Lean 4と命題定義の監査"]
-  C60["第60章: 独立チェッカーと公開検証の6段階"]
-  C61["第61章: 算術級数・2次体と短区間素数の壁"]
-  C62["第62章: 導手一様指標和・最小非剰余と素数判定証人"]
-  C63["終章: リーマン予想のその先と読書案内"]
+  C0["序章: 自分で理解するためAIに執筆を依頼した動機"]
+  C1["第1章: 素数の謎と地図"]
+  C2["第2章: 算術の基本定理と部分和分"]
+  C3["第3章: チェビシェフ階段と誤差の問い"]
+  C4["第4章: ゼータとオイラー積"]
+  C5["第5章: 対数微分と実数s=1の壁"]
+  C6["第6章: 複素微分と複素べき"]
+  C7["第7章: コーシーの積分定理と公式"]
+  C8["第8章: 一致の定理と臨界帯への接続"]
+  C9["第9章: ローラン展開と留数定理"]
+  C10["第10章: 偏角の原理とルーシェの定理"]
+  C11["第11章: 無限積とsin(pi z)の分解"]
+  C12["第12章: ガンマ関数と相補公式"]
+  C13["第13章: ハンケル接続と自明零点"]
+  C14["第14章: リーマンの関数等式とxi(s)"]
+  C15["第15章: スターリングとイェンセン公式"]
+  C16["第16章: ボレル＝カラテオドリとアダマール積"]
+  C17["第17章: 零点個数N(T)とリーマン予想"]
+  C18["第18章: 広義積分の極限交換とS(R)"]
+  C19["第19章: フーリエ反転とプランシュレル"]
+  C20["第20章: ポアソン和とテータ反転"]
+  C21["第21章: メリン変換と平滑化素数和"]
+  C22["第22章: 超関数とヴェイユ型明示公式"]
+  C23["第23章: 打ち切りペロン公式と水平路評価"]
+  C24["第24章: マンゴルト明示公式と零点波形"]
+  C25["第25章: 1859年リーマン原論文"]
+  C26["第26章: 素数定理と古典的手法の壁"]
+  C27["第27章: 環・イデアルと多項式環の一意分解"]
+  C28["第28章: 有限体F_qの存在・一意性と巡回群"]
+  C29["第29章: フロベニウス写像と軌道・既約分解"]
+  C30["第30章: 多項式環ゼータと平行世界の辞書"]
+  C31["第31章: 曲線の射影モデルと合同ゼータ"]
+  C32["第32章: 合同ゼータ関数等式と曲線版RH"]
+  C33["第33章: ハッセ微分と重複度・次数評価"]
+  C34["第34章: 二次指標とステパノフ補助多項式"]
+  C35["第35章: ステパノフ法の完結と数体への壁"]
+  C36["第36章: ランダウの正値性定理と両方向振動"]
+  C37["第37章: 平滑化素数冪和と長い窓の片側帰着"]
+  C38["第38章: 指標直交性とディリクレ指標・導手"]
+  C39["第39章: ディリクレL解析接続と素数和分解"]
+  C40["第40章: L(1,chi)!=0と算術級数定理"]
+  C41["第41章: ガウス和・相互法則とL(s,chi)関数等式"]
+  C42["第42章: ディリクレGRHと二次ひねり片側帰着"]
+  C43["第43章: 代数体・2次体整数環と素イデアル分解"]
+  C44["第44章: 素数の分解法則・CM体と不活性素数"]
+  C45["第45章: デデキントゼータとヘッケL関数"]
+  C46["第46章: 格子とポアソン和・テータ反転とE_8"]
+  C47["第47章: 基本領域・モジュラー形式と零点公式"]
+  C48["第48章: アイゼンシュタイン級数・E_8の点数とポアンカレ級数"]
+  C49["第49章: CM体上のエルミート格子と類数有限性"]
+  C50["第50章: 総定値ユニタリ群と代数的保型形式"]
+  C51["第51章: CM正規形・テータ原点微分と可除性"]
+  C52["第52章: ベーレント球面と補助データの場所"]
+  C53["第53章: 二本のテータリフト鎖とシーソー恒等式"]
+  C54["第54章: 二次モーメントと線形独立性(定理B)"]
+  C55["第55章: 短い像・同時整化指数とグラム上界(定理A)"]
+  C56["第56章: 二重化法とラリス内積公式"]
+  C57["第57章: 高さと積公式・算術的下界(定理C)"]
+  C58["第58章: 主要不等式(*)とGRH・RHの完結"]
+  C59["第59章: 原版主要不等式(M)と全論理の総括"]
+  C60["第60章: Lean 4と命題定義の監査"]
+  C61["第61章: 独立チェッカーと公開検証の6段階"]
+  C62["第62章: 算術級数・2次体と短区間素数の壁"]
+  C63["第63章: 導手一様指標和・最小非剰余と素数判定証人"]
+  C64["終章: リーマン予想のその先と読書案内"]
   CA["巻末補遺: 専門書の標準定義との架橋"]
 
-  C0 --> C1 --> C2 --> C3 --> C4 --> C5 --> C6 --> C7 --> C8 --> C9 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15 --> C16
-  C7 --> C11
-  C8 --> C11
-  C9 --> C11
-  C9 --> C13
-  C10 --> C15
-  C9 --> C16
-  C12 --> C16
-  C13 --> C16
-  C14 --> C16
-  C6 --> C17 --> C18 --> C19
-  C8 --> C20
-  C17 --> C20 --> C21 --> C22 --> C23
-  C18 --> C20
-  C16 --> C21
-  C16 --> C22
-  C16 --> C23
-  C13 --> C24
-  C19 --> C24
-  C23 --> C24
-  C2 --> C25
-  C4 --> C25
-  C16 --> C25
-  C23 --> C25
-  C1 --> C26 --> C27 --> C28 --> C29 --> C30 --> C31 --> C32 --> C33 --> C34
-  C25 --> C26
-  C28 --> C32
-  C27 --> C33
-  C7 --> C35
-  C16 --> C35
-  C23 --> C35
-  C25 --> C35 --> C36
-  C20 --> C36
-  C21 --> C36
-  C3 --> C37 --> C38 --> C39 --> C40 --> C41
-  C27 --> C37
-  C7 --> C38
-  C35 --> C39
-  C19 --> C40
-  C35 --> C41
-  C36 --> C41
-  C26 --> C42 --> C43 --> C44
-  C27 --> C42
+  C0 --> C1 --> C2 --> C3 --> C4 --> C5 --> C6 --> C7 --> C8 --> C9 --> C10 --> C11 --> C12 --> C13 --> C14 --> C15 --> C16 --> C17
+  C8 --> C12
+  C9 --> C12
+  C10 --> C12
+  C10 --> C14
+  C11 --> C16
+  C10 --> C17
+  C13 --> C17
+  C14 --> C17
+  C15 --> C17
+  C7 --> C18 --> C19 --> C20
+  C9 --> C21
+  C18 --> C21 --> C22 --> C23 --> C24
+  C19 --> C21
+  C17 --> C22
+  C17 --> C23
+  C17 --> C24
+  C14 --> C25
+  C20 --> C25
+  C24 --> C25
+  C3 --> C26
+  C5 --> C26
+  C17 --> C26
+  C24 --> C26
+  C2 --> C27 --> C28 --> C29 --> C30 --> C31 --> C32 --> C33 --> C34 --> C35
+  C26 --> C27
+  C29 --> C33
+  C28 --> C34
+  C8 --> C36
+  C17 --> C36
+  C24 --> C36
+  C26 --> C36 --> C37
+  C21 --> C37
+  C22 --> C37
+  C4 --> C38 --> C39 --> C40 --> C41 --> C42
+  C28 --> C38
+  C8 --> C39
+  C36 --> C40
+  C20 --> C41
+  C36 --> C42
+  C37 --> C42
+  C27 --> C43 --> C44 --> C45
   C28 --> C43
-  C40 --> C43
-  C39 --> C44
+  C29 --> C44
   C41 --> C44
-  C18 --> C45
-  C19 --> C45
-  C44 --> C45
-  C9 --> C46
-  C10 --> C46
-  C45 --> C46 --> C47
+  C40 --> C45
+  C42 --> C45
+  C19 --> C46
+  C20 --> C46
+  C45 --> C46
   C10 --> C47
-  C43 --> C48
-  C45 --> C48
-  C47 --> C49
-  C48 --> C49
-  C32 --> C50
-  C34 --> C50
-  C43 --> C50
-  C45 --> C50
-  C49 --> C50 --> C51 --> C52 --> C53 --> C54
-  C47 --> C52
-  C49 --> C52
-  C34 --> C53
-  C41 --> C54
-  C44 --> C55
-  C52 --> C55 --> C56
-  C42 --> C56
-  C50 --> C56
-  C53 --> C56
-  C54 --> C56
-  C41 --> C57
-  C53 --> C57
+  C11 --> C47
+  C46 --> C47 --> C48
+  C11 --> C48
+  C44 --> C49
+  C46 --> C49
+  C48 --> C50
+  C49 --> C50
+  C33 --> C51
+  C35 --> C51
+  C44 --> C51
+  C46 --> C51
+  C50 --> C51 --> C52 --> C53 --> C54 --> C55
+  C48 --> C53
+  C50 --> C53
+  C35 --> C54
+  C42 --> C55
+  C45 --> C56
+  C53 --> C56 --> C57
+  C43 --> C57
+  C51 --> C57
   C54 --> C57
-  C56 --> C57 --> C58
-  C36 --> C58
-  C16 --> C59
-  C41 --> C59
-  C57 --> C59 --> C60
-  C58 --> C60
-  C25 --> C61
-  C41 --> C61
-  C44 --> C61
-  C57 --> C61
-  C14 --> C62
-  C21 --> C62
-  C40 --> C62
-  C57 --> C62
-  C61 --> C62
-  C60 --> C63
-  C61 --> C63
+  C55 --> C57
+  C42 --> C58
+  C54 --> C58
+  C55 --> C58
+  C57 --> C58 --> C59
+  C37 --> C59
+  C17 --> C60
+  C42 --> C60
+  C58 --> C60 --> C61
+  C59 --> C61
+  C26 --> C62
+  C42 --> C62
+  C45 --> C62
+  C58 --> C62
+  C15 --> C63
+  C22 --> C63
+  C41 --> C63
+  C58 --> C63
   C62 --> C63
-  C17 --> CA
-  C21 --> CA
-  C30 --> CA
+  C61 --> C64
+  C62 --> C64
+  C63 --> C64
+  C18 --> CA
+  C22 --> CA
   C31 --> CA
-  C44 --> CA
-  C49 --> CA
-  C52 --> CA
+  C32 --> CA
+  C45 --> CA
+  C50 --> CA
+  C53 --> CA
 ```
 
 ### 4.3 未習の道具のオンデマンド導入マップ
 
 | 新しく導入する道具 | 導入する章 | 欲しくなる必然的な理由と意味 |
 | :--- | :--- | :--- |
-| 数論的関数・ディリクレ畳み込み・部分和分 | 第1章 | 素因数分解の積を和へ翻訳し、離散の階段を積分で扱うため |
-| チェビシェフ階段$\psi(x)$・初等上下界 | 第2章 | $\pi(x)$の粗い平均サイズと誤差の問いを立てるため |
-| ディリクレ級数の一様収束・オイラー積 | 第3章 | 実数$s>1$で素数の積を解析関数に翻訳し$\zeta(2)=\pi^2/6$を得るため |
-| $-\zeta'(s)/\zeta(s)$のメリン表示・実数$s=1$の壁 | 第4章 | $\zeta(s)$と$\psi(x)$を直結し、複素化が不可欠な理由を見るため |
-| 複素微分・べき級数・複素対数の枝・複素べき$n^{-s}$ | 第5章 | 虚数$it$による波と回転を生み出すため |
-| グルサの補題・コーシーの積分定理と積分公式 | 第6章 | 特異点を迂回する積分路変形と正則関数の解析性を得るため |
-| 一致の定理・モレラ・ワイエルシュトラス・広義積分正則性 | 第7章 | $\zeta(s)$を$s=1$の壁を越えて$\operatorname{Re}(s)>0$へ一意延長するため |
-| ローラン展開・特異点分類・巻き数・留数定理 | 第8章 | 特異点周りの積分を留数和で代数的に計算するため |
-| 有理型関数・偏角の原理・ルーシェの定理 | 第9章 | 境界の巻き数だけで内部の零点と極を数え、摂動不変性を得るため |
-| 無限積の収束理論・$\pi\cot\pi z$・$\sin\pi z$積表示 | 第10章 | 無限個の零点から関数を組む法則を確立し相補公式へ繋ぐため |
-| $\Gamma(s)$の有理型接続・ワイエルシュトラス積・相補公式 | 第11章 | 無限素数因子$\Gamma(s/2)$の解析的武器を揃えるため |
-| ハンケル路・$\zeta(s)$全域接続・ベルヌーイ数・自明零点 | 第12章 | $\zeta(s)$を$\mathbb{C}\setminus\{1\}$全域へ延ばし負整数値と自明零点を確定するため |
-| 外円留数和・非対称/対称関数等式・$\xi(s)=\xi(1-s)$ | 第13章 | 有限素点と無限素点の合流による臨界線の鏡像対称性を確立するため |
-| 複素スターリング公式・ブラシュケ因子・イェンセンの公式 | 第14章 | $\Gamma(s/2)$の増大度と円周上の最大値による零点個数上界を得るため |
-| シュワルツの補題・ボレル＝カラテオドリ・アダマール分解 | 第15章 | 無零点因子$e^{g(z)}$を$e^{A+Bz}$へ縛り整関数を零点積に分解するため |
-| $\xi(s)$の零点展開・$N(T)$と$S(T)=O(\log T)$・RH定式化 | 第16章 | 臨界帯の零点密度を測りリーマン予想を厳密定式化するため |
-| 広義リーマン積分の優収束・フビニ交換定理・$\mathcal{S}(\mathbb{R})$ | 第17章 | ルベーグ積分なしで無限積分とフーリエ解析の舞台を保証するため |
-| ガウス自己双対性・フーリエ反転公式・プランシュレル等式 | 第18章 | 波の分解と反転を完全証明しポアソン和・メリン変換へ渡すため |
-| フーリエ級数・ポアソン和公式・テータ変換$\theta(1/t)=\sqrt{t}\theta(t)$ | 第19章 | 周期化を通じて格子和と双対格子和を結ぶ黄金の反転式を得るため |
-| メリン変換・バンプ関数・対称軟化子・平滑化素数和 | 第20章 | 掛け算を足し算に直し階段を滑らかに撫でて絶対収束表示を得るため |
-| シュワルツ超関数$\mathcal{D}',\mathcal{S}'$・ヴェイユ型明示公式 | 第21章 | スパイク列微分$\psi'=\sum\Lambda(n)\delta_n$と平滑化明示公式を確立するため |
-| 不連続積分・打ち切りペロン公式・水平積分路評価 | 第22章 | 鋭い階段$\psi_0(x)$へ戻り零点の隙間を通る高さ$T_k$を選ぶため |
-| フォン・マンゴルト型明示公式と零点スペクトル | 第23章 | 素数の揺らぎが零点の実部$\beta$と虚部$\gamma$の波で書けることを示すため |
-| リーマン1859年論文の記号対照・テータ第2証明・$R(x)$ | 第24章 | 歴史的原典全8ページを現代の厳密さで通し読解するため |
-| $\zeta(1+it)\ne 0$・古典的無零点領域・素数定理と限界 | 第25章 | 素数定理を完全証明し、古典的手法が$\frac{1}{2}$に届かない壁を見抜くため |
-| 可換環・イデアル・分数体・$\mathbb{F}[T]$の一意分解・$\mathbb{F}_4$ | 第26章 | 整数$\mathbb{Z}$に似た多項式環の一意分解世界を公理から築くため |
-| 標数$p$二項公式・分解体・$F^\times$巡回性・$\mathbb{F}_q$一意性 | 第27章 | 有限体の構造定理と原始元による具体的な扱いを確立するため |
-| フロベニウス写像・固定体・$X^{q^n}-X$既約分解 | 第28章 | 標数$p$特有の写像と既約多項式の軌道分解を掴むため |
-| $\mathbb{F}_q[T]$のゼータ・既約多項式計数・積公式・関数体辞書 | 第29章 | 多項式環で平方根誤差を直証し、数体$\mathbb{Q}$との対応と差異を見抜くため |
-| 奇標数二重被覆の2枚チャート・滑らかな射影モデル・合同ゼータ$Z(C,u)$ | 第30章 | 2枚チャートで有理点を数え、`[Poo06]`による滑らかな射影モデル上で閉点オイラー積の母関数にまとめるため |
-| 有理性・関数等式・$P(u)$の逆根対称性・べき和公式・曲線版RH同値 | 第31章 | `[Han96]`による有理性・関数等式を用いて平方根誤差と曲線版RHの同値性を導くため |
-| ハッセ微分作用素$D^{(k)}$・局所環$\mathcal{O}_a$・次数評価 | 第32章 | 標数$p$でも消えない重複度測度と補間多項式の次数上界を用意するため |
-| 二次指標$\chi_2$・二次ひねり相補性・ステパノフ補助多項式の係数組 | 第33章 | 点個数を指標和に直し、重複度条件を満たす非零の係数組を線形代数で構成するため |
-| 単根展開の非零性・拡大体増幅・数体との構造対比 | 第34章 | 奇標数・無平方$f$の$y^2=f(x)$の滑らかな射影モデル（`[Poo06]`）に対し`[Han96]`の有理性・関数等式を用いてハッセ＝ヴェイユ境界を導き、$\mathbb{Z}$への移植の壁を見極めるため |
-| 有限収束軸のランダウ正値性定理（級数・メリン版）・$\Omega_\pm$振動 | 第35章 | 第25章の両側同値を片側評価へ強め、零点の実部が両方向振動を生むことを示すため |
-| 平滑化残差$G(x)$・高階微分尾部評価・長い窓$[Y,Y^{3/2}]$帰着 | 第36章 | $\theta\in[\frac{1}{2},1)$に対する長い窓での上界$C x^\theta$から$\operatorname{Re}(s)>\theta$の無零点性を導くため |
-| 指標直交関係・導手$f$・原始指標と周期$\operatorname{lcm}(f,\operatorname{rad}(q))$ | 第37章 | $\gcd(a,q)=1$の合同類を仕分け、見かけの法$q$・導手$f$・最小正周期を区別して整理するため |
-| $\operatorname{Re}(s)>1$のオイラー積・$\operatorname{Re}(s)>0$接続・$s=1$近傍の正則対数枝 | 第38章 | 非主指標の$L$関数を$\operatorname{Re}(s)>0$へ延ばし、素数和分解と対数の枝に$L(1,\chi)\ne 0$が要る理由を見るため |
-| 複素$3,4,1$積不等式・実指標$\mathbf{1}*\chi$のランダウ非消滅 | 第39章 | すべての非主指標で$L(1,\chi)\ne 0$を証明し算術級数定理を完結するため |
-| 原始指標のガウス和$\lvert G(\chi)\rvert=\sqrt{q}$・平方剰余相互法則・関数等式 | 第40章 | 指標付きテータ反転から原始指標の完備化$L$関数の関数等式（$q=1$の極は別扱い）を確立するため |
-| ディリクレGRH定式化・$n\equiv 1\pmod q$と$\chi_{-d}$のフィルタ・片側帰着 | 第41章 | $d$にも依存する二次ひねり残差の十分大きなすべての実数$x$での片側上界から全$\beta\in(\frac{1}{2},1)$の$\operatorname{Re}(s)>\beta$無零点性へ帰着するため |
-| 代数的整数・2次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K$と基本判別式$\Delta$・素イデアル分解 | 第42章 | $0,1$を除く無平方$D$と$\Delta$を区別し、元の分解破綻を越えて素イデアルと絶対ノルムを築くため |
-| 分解・不活性・分岐法則・CM体・相対不活性素数 | 第43章 | 整数上で高い可除性を生み出す舞台となる「不活性素数」とCM対称性を用意するため |
-| デデキントゼータ$\zeta_K(s)$・$\zeta(s)L(s,\chi_\Delta)$分解・無限型を含むヘッケ量指標 | 第44章 | 2次体の分解公式を示し、無限型も持つヘッケ量指標とヘッケ$L$関数を導入するため |
-| ユークリッド格子の余体積と双対格子$L^\vee$・多変数ポアソン和・格子テータ反転・$E_8$格子 | 第45章 | 多変数ポアソン和から格子テータ級数の反転公式を導き、偶自己双対格子$E_8$の最短ベクトル$240$本を直接数え上げるため |
-| $\mathrm{SL}_2(\mathbb{Z})$の基本領域と安定化群・モジュラー形式と尖点形式・零点の位数公式 | 第46章 | 基本領域上の軌道と境界周回積分から零点の位数公式を証明し、$M_k(\mathrm{SL}_2(\mathbb{Z}))$の有限次元性と$\dim M_4=1$を導くため |
-| アイゼンシュタイン級数$E_k$・判別式形式$\Delta$・ピーターソン内積・ポアンカレ級数の開展 | 第47章 | $\theta_{E_8}=E_4$から$E_8$の点数$240\sigma_3(n)$を決定し、ピーターソン内積とポアンカレ級数の開展でフーリエ係数を抽出するため |
-| CM体上の正定値エルミート形式・トレース双対とエルミート双対・格子の属と類数有限性 | 第48章 | CM体上のエルミート格子に二つの双対を定め、正定値性の簡約により格子の類数有限性を証明するため |
-| 総定値ユニタリ群・代数的保型形式$\bigoplus_{x\in X} W^{\Gamma_x}$・質量重み付き内積 | 第49章 | 固定レベルで有限軌道集合$X$上の直和へ縮退する代数的保型形式と重み付き内積を定式化し古典モジュラー形式と対比するため |
-| CM正規形と周期・CMテータ原点高階微分・不活性素数での付値下界 | 第50章 | 正規化後の指定の原点微分の$p$進整性と不活性素数での付値下界を得るため |
-| ベーレントの球面格子点補題・無限素点を含む補助データの非干渉配置 | 第51章 | 1946年の3項等差数列回避の球面構成と今回の拡張を分け、体の拡大と場所が干渉しない補助データを選ぶため |
-| 2変数テータ核・双対対のシーソー恒等式・二本のテータリフト鎖 | 第52章 | 総定値な上段$X$と必ずしも総定値でない下段$Y$の鎖を、$X_0$から$Y_0$へのポアンカレ写像$\Pi$と保型シーソー恒等式で結ぶため |
-| $\Pi$の平行移動・射影の一次評価・二次モーメントと独立列抽出（定理B） | 第53章 | `[Ser26]`の一次評価と二次モーメント上界から貪欲法で十分な次元を張り多数の独立列（定理B）を抽出するため |
-| グラム行列式とアダマール不等式・同時整化指数・短い像の解析的上界（定理A） | 第54章 | 合計残差$R$と正規化で像の長さと同時整化指数を制御する文献の定理Aから独立列のグラム行列式上界を導くため |
-| エルミート空間の二重化$V\oplus(-V)$・二重化ゼータ積分・ラリス内積公式 | 第55章 | 安定範囲・局所条件つきの単独のラリス内積公式と、捻りによる行列式比にレベル因子を除いたヘッケ$L$値の比が現れる`[Ser26]`の公式を分けて導入するため |
-| 基底補充列と行列式比・代数的数の高さと数体の積公式・算術的下界（定理C） | 第56章 | 行列式比・非アルキメデス加法付値の下界・正規化を揃えた積公式と`[Ser26]`の高さ評価から算術的下界（定理C）を導くため |
-| 主要不等式$(\star)$・合計残差$R$の二尺度分解・実数$x$への補間移行 | 第57章 | 文献の諸定理から$(\star)$と二尺度分解・実数$x$への補間を導き、ディリクレGRHとRHへの帰着を本書で完結させるため |
-| 原版主要不等式$(M)$・余体積主項$H_{\mathrm{main}}$相殺・証明全体の依存関係マップ | 第58章 | 原版`[Rub26]`の$\zeta(s)$直接経路と`[Ser26]`経路を厳密比較し、証明全体の依存関係と典拠を総括するため |
-| 依存型理論・全関数化仕様監査・Mathlib/`Main.lean`/`Statements.lean`照合 | 第59章 | 形式命題の定義・仮定・量化範囲を数学的命題と自分の目で照合するため |
-| 信頼計算基盤（TCB）・`#print axioms`・独立チェッカーと`con-ron`・公開検証6段階 | 第60章 | カーネル・仕様・実行環境を分け、証明検査と命題照合という作業および公開検証6段階を区別するため |
-| 固定法の算術級数平方根誤差・2次体デデキントゼータRH・短区間素数評価の限界 | 第61章 | 固定法と$\gcd(a,q)=1$での素数誤差、2次体デデキントゼータRH、短区間十分条件とルジャンドル予想の壁を見るため |
-| 原始指標の導手一様平滑化明示公式・最小平方非剰余とMiller型証人評価 | 第62章 | Lamzouri・Li・Soundararajanの明示公式で原始指標の導手に一様な平滑化和を扱い、最小平方非剰余と奇合成数の小さな証人評価を導くため |
+| （制作の動機・本書の読み方） | 序章 | 私がリーマン予想を自分で理解するためにAIへ執筆を依頼した理由を示し、同じ思いの読者へ最初の問いを手渡すため |
+| 素数・$\pi(x)$・オフセット付き対数積分$\operatorname{Li}(x)$ | 第1章 | 素数の無限性・素数砂漠と$\operatorname{Li}(x)$によるマクロな秩序を掴むため |
+| 数論的関数・ディリクレ畳み込み・部分和分 | 第2章 | 素因数分解の積を和へ翻訳し、離散の階段を積分で扱うため |
+| チェビシェフ階段$\psi(x)$・初等上下界 | 第3章 | $\pi(x)$の粗い平均サイズと誤差の問いを立てるため |
+| ディリクレ級数の一様収束・オイラー積 | 第4章 | 実数$s>1$で素数の積を解析関数に翻訳し$\zeta(2)=\pi^2/6$を得るため |
+| $-\zeta'(s)/\zeta(s)$のメリン表示・実数$s=1$の壁 | 第5章 | $\zeta(s)$と$\psi(x)$を直結し、複素化が不可欠な理由を見るため |
+| 複素微分・べき級数・複素対数の枝・複素べき$n^{-s}$ | 第6章 | 虚数$it$による波と回転を生み出すため |
+| グルサの補題・コーシーの積分定理と積分公式 | 第7章 | 特異点を迂回する積分路変形と正則関数の解析性を得るため |
+| 一致の定理・モレラ・ワイエルシュトラス・広義積分正則性 | 第8章 | $\zeta(s)$を$s=1$の壁を越えて$\operatorname{Re}(s)>0$へ一意延長するため |
+| ローラン展開・特異点分類・巻き数・留数定理 | 第9章 | 特異点周りの積分を留数和で代数的に計算するため |
+| 有理型関数・偏角の原理・ルーシェの定理 | 第10章 | 境界の巻き数だけで内部の零点と極を数え、摂動不変性を得るため |
+| 無限積の収束理論・$\pi\cot\pi z$・$\sin\pi z$積表示 | 第11章 | 無限個の零点から関数を組む法則を確立し相補公式へ繋ぐため |
+| $\Gamma(s)$の有理型接続・ワイエルシュトラス積・相補公式 | 第12章 | 無限素数因子$\Gamma(s/2)$の解析的武器を揃えるため |
+| ハンケル路・$\zeta(s)$全域接続・ベルヌーイ数・自明零点 | 第13章 | $\zeta(s)$を$\mathbb{C}\setminus\{1\}$全域へ延ばし負整数値と自明零点を確定するため |
+| 外円留数和・非対称/対称関数等式・$\xi(s)=\xi(1-s)$ | 第14章 | 有限素点と無限素点の合流による臨界線の鏡像対称性を確立するため |
+| 複素スターリング公式・ブラシュケ因子・イェンセンの公式 | 第15章 | $\Gamma(s/2)$の増大度と円周上の最大値による零点個数上界を得るため |
+| シュワルツの補題・ボレル＝カラテオドリ・アダマール分解 | 第16章 | 無零点因子$e^{g(z)}$を$e^{A+Bz}$へ縛り整関数を零点積に分解するため |
+| $\xi(s)$の零点展開・$N(T)$と$S(T)=O(\log T)$・RH定式化 | 第17章 | 臨界帯の零点密度を測りリーマン予想を厳密定式化するため |
+| 広義リーマン積分の優収束・フビニ交換定理・$\mathcal{S}(\mathbb{R})$ | 第18章 | ルベーグ積分なしで無限積分とフーリエ解析の舞台を保証するため |
+| ガウス自己双対性・フーリエ反転公式・プランシュレル等式 | 第19章 | 波の分解と反転を完全証明しポアソン和・メリン変換へ渡すため |
+| フーリエ級数・ポアソン和公式・テータ変換$\theta(1/t)=\sqrt{t}\theta(t)$ | 第20章 | 周期化を通じて格子和と双対格子和を結ぶ黄金の反転式を得るため |
+| メリン変換・バンプ関数・対称軟化子・平滑化素数和 | 第21章 | 掛け算を足し算に直し階段を滑らかに撫でて絶対収束表示を得るため |
+| シュワルツ超関数$\mathcal{D}',\mathcal{S}'$・ヴェイユ型明示公式 | 第22章 | スパイク列微分$\psi'=\sum\Lambda(n)\delta_n$と平滑化明示公式を確立するため |
+| 不連続積分・打ち切りペロン公式・水平積分路評価 | 第23章 | 鋭い階段$\psi_0(x)$へ戻り零点の隙間を通る高さ$T_k$を選ぶため |
+| フォン・マンゴルト型明示公式と零点スペクトル | 第24章 | 素数の揺らぎが零点の実部$\beta$と虚部$\gamma$の波で書けることを示すため |
+| リーマン1859年論文の記号対照・テータ第2証明・$R(x)$ | 第25章 | 歴史的原典全8ページを現代の厳密さで通し読解するため |
+| $\zeta(1+it)\ne 0$・古典的無零点領域・素数定理と限界 | 第26章 | 素数定理を完全証明し、古典的手法が$\frac{1}{2}$に届かない壁を見抜くため |
+| 可換環・イデアル・分数体・$\mathbb{F}[T]$の一意分解・$\mathbb{F}_4$ | 第27章 | 整数$\mathbb{Z}$に似た多項式環の一意分解世界を公理から築くため |
+| 標数$p$二項公式・分解体・$F^\times$巡回性・$\mathbb{F}_q$一意性 | 第28章 | 有限体の構造定理と原始元による具体的な扱いを確立するため |
+| フロベニウス写像・固定体・$X^{q^n}-X$既約分解 | 第29章 | 標数$p$特有の写像と既約多項式の軌道分解を掴むため |
+| $\mathbb{F}_q[T]$のゼータ・既約多項式計数・積公式・関数体辞書 | 第30章 | 多項式環で平方根誤差を直証し、数体$\mathbb{Q}$との対応と差異を見抜くため |
+| 奇標数二重被覆の2枚チャート・滑らかな射影モデル・合同ゼータ$Z(C,u)$ | 第31章 | 2枚チャートで有理点を数え、`[Poo06]`による滑らかな射影モデル上で閉点オイラー積の母関数にまとめるため |
+| 有理性・関数等式・$P(u)$の逆根対称性・べき和公式・曲線版RH同値 | 第32章 | `[Han96]`による有理性・関数等式を用いて平方根誤差と曲線版RHの同値性を導くため |
+| ハッセ微分作用素$D^{(k)}$・局所環$\mathcal{O}_a$・次数評価 | 第33章 | 標数$p$でも消えない重複度測度と補間多項式の次数上界を用意するため |
+| 二次指標$\chi_2$・二次ひねり相補性・ステパノフ補助多項式の係数組 | 第34章 | 点個数を指標和に直し、重複度条件を満たす非零の係数組を線形代数で構成するため |
+| 単根展開の非零性・拡大体増幅・数体との構造対比 | 第35章 | 奇標数・無平方$f$の$y^2=f(x)$の滑らかな射影モデル（`[Poo06]`）に対し`[Han96]`の有理性・関数等式を用いてハッセ＝ヴェイユ境界を導き、$\mathbb{Z}$への移植の壁を見極めるため |
+| 有限収束軸のランダウ正値性定理（級数・メリン版）・$\Omega_\pm$振動 | 第36章 | 第26章の両側同値を片側評価へ強め、零点の実部が両方向振動を生むことを示すため |
+| 平滑化残差$G(x)$・高階微分尾部評価・長い窓$[Y,Y^{3/2}]$帰着 | 第37章 | $\theta\in[\frac{1}{2},1)$に対する長い窓での上界$C x^\theta$から$\operatorname{Re}(s)>\theta$の無零点性を導くため |
+| 指標直交関係・導手$f$・原始指標と周期$\operatorname{lcm}(f,\operatorname{rad}(q))$ | 第38章 | $\gcd(a,q)=1$の合同類を仕分け、見かけの法$q$・導手$f$・最小正周期を区別して整理するため |
+| $\operatorname{Re}(s)>1$のオイラー積・$\operatorname{Re}(s)>0$接続・$s=1$近傍の正則対数枝 | 第39章 | 非主指標の$L$関数を$\operatorname{Re}(s)>0$へ延ばし、素数和分解と対数の枝に$L(1,\chi)\ne 0$が要る理由を見るため |
+| 複素$3,4,1$積不等式・実指標$\mathbf{1}*\chi$のランダウ非消滅 | 第40章 | すべての非主指標で$L(1,\chi)\ne 0$を証明し算術級数定理を完結するため |
+| 原始指標のガウス和$\lvert G(\chi)\rvert=\sqrt{q}$・平方剰余相互法則・関数等式 | 第41章 | 指標付きテータ反転から原始指標の完備化$L$関数の関数等式（$q=1$の極は別扱い）を確立するため |
+| ディリクレGRH定式化・$n\equiv 1\pmod q$と$\chi_{-d}$のフィルタ・片側帰着 | 第42章 | $d$にも依存する二次ひねり残差の十分大きなすべての実数$x$での片側上界から全$\beta\in(\frac{1}{2},1)$の$\operatorname{Re}(s)>\beta$無零点性へ帰着するため |
+| 代数的整数・2次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K$と基本判別式$\Delta$・素イデアル分解 | 第43章 | $0,1$を除く無平方$D$と$\Delta$を区別し、元の分解破綻を越えて素イデアルと絶対ノルムを築くため |
+| 分解・不活性・分岐法則・CM体・相対不活性素数 | 第44章 | 整数上で高い可除性を生み出す舞台となる「不活性素数」とCM対称性を用意するため |
+| デデキントゼータ$\zeta_K(s)$・$\zeta(s)L(s,\chi_\Delta)$分解・無限型を含むヘッケ量指標 | 第45章 | 2次体の分解公式を示し、無限型も持つヘッケ量指標とヘッケ$L$関数を導入するため |
+| ユークリッド格子の余体積と双対格子$L^\vee$・多変数ポアソン和・格子テータ反転・$E_8$格子 | 第46章 | 多変数ポアソン和から格子テータ級数の反転公式を導き、偶自己双対格子$E_8$の最短ベクトル$240$本を直接数え上げるため |
+| $\mathrm{SL}_2(\mathbb{Z})$の基本領域と安定化群・モジュラー形式と尖点形式・零点の位数公式 | 第47章 | 基本領域上の軌道と境界周回積分から零点の位数公式を証明し、$M_k(\mathrm{SL}_2(\mathbb{Z}))$の有限次元性と$\dim M_4=1$を導くため |
+| アイゼンシュタイン級数$E_k$・判別式形式$\Delta$・ピーターソン内積・ポアンカレ級数の開展 | 第48章 | $\theta_{E_8}=E_4$から$E_8$の点数$240\sigma_3(n)$を決定し、ピーターソン内積とポアンカレ級数の開展でフーリエ係数を抽出するため |
+| CM体上の正定値エルミート形式・トレース双対とエルミート双対・格子の属と類数有限性 | 第49章 | CM体上のエルミート格子に二つの双対を定め、正定値性の簡約により格子の類数有限性を証明するため |
+| 総定値ユニタリ群・代数的保型形式$\bigoplus_{x\in X} W^{\Gamma_x}$・質量重み付き内積 | 第50章 | 固定レベルで有限軌道集合$X$上の直和へ縮退する代数的保型形式と重み付き内積を定式化し古典モジュラー形式と対比するため |
+| CM正規形と周期・CMテータ原点高階微分・不活性素数での付値下界 | 第51章 | 正規化後の指定の原点微分の$p$進整性と不活性素数での付値下界を得るため |
+| ベーレントの球面格子点補題・無限素点を含む補助データの非干渉配置 | 第52章 | 1946年の3項等差数列回避の球面構成と今回の拡張を分け、体の拡大と場所が干渉しない補助データを選ぶため |
+| 2変数テータ核・双対対のシーソー恒等式・二本のテータリフト鎖 | 第53章 | 総定値な上段$X$と必ずしも総定値でない下段$Y$の鎖を、$X_0$から$Y_0$へのポアンカレ写像$\Pi$と保型シーソー恒等式で結ぶため |
+| $\Pi$の平行移動・射影の一次評価・二次モーメントと独立列抽出（定理B） | 第54章 | `[Ser26]`の一次評価と二次モーメント上界から貪欲法で十分な次元を張り多数の独立列（定理B）を抽出するため |
+| グラム行列式とアダマール不等式・同時整化指数・短い像の解析的上界（定理A） | 第55章 | 合計残差$R$と正規化で像の長さと同時整化指数を制御する文献の定理Aから独立列のグラム行列式上界を導くため |
+| エルミート空間の二重化$V\oplus(-V)$・二重化ゼータ積分・ラリス内積公式 | 第56章 | 安定範囲・局所条件つきの単独のラリス内積公式と、捻りによる行列式比にレベル因子を除いたヘッケ$L$値の比が現れる`[Ser26]`の公式を分けて導入するため |
+| 基底補充列と行列式比・代数的数の高さと数体の積公式・算術的下界（定理C） | 第57章 | 行列式比・非アルキメデス加法付値の下界・正規化を揃えた積公式と`[Ser26]`の高さ評価から算術的下界（定理C）を導くため |
+| 主要不等式$(\star)$・合計残差$R$の二尺度分解・実数$x$への補間移行 | 第58章 | 文献の諸定理から$(\star)$と二尺度分解・実数$x$への補間を導き、ディリクレGRHとRHへの帰着を本書で完結させるため |
+| 原版主要不等式$(M)$・余体積主項$H_{\mathrm{main}}$相殺・証明全体の依存関係マップ | 第59章 | 原版`[Rub26]`の$\zeta(s)$直接経路と`[Ser26]`経路を厳密比較し、証明全体の依存関係と典拠を総括するため |
+| 依存型理論・全関数化仕様監査・Mathlib/`Main.lean`/`Statements.lean`照合 | 第60章 | 形式命題の定義・仮定・量化範囲を数学的命題と自分の目で照合するため |
+| 信頼計算基盤（TCB）・`#print axioms`・独立チェッカーと`con-ron`・公開検証6段階 | 第61章 | カーネル・仕様・実行環境を分け、証明検査と命題照合という作業および公開検証6段階を区別するため |
+| 固定法の算術級数平方根誤差・2次体デデキントゼータRH・短区間素数評価の限界 | 第62章 | 固定法と$\gcd(a,q)=1$での素数誤差、2次体デデキントゼータRH、短区間十分条件とルジャンドル予想の壁を見るため |
+| 原始指標の導手一様平滑化明示公式・最小平方非剰余とMiller型証人評価 | 第63章 | Lamzouri・Li・Soundararajanの明示公式で原始指標の導手に一様な平滑化和を扱い、最小平方非剰余と奇合成数の小さな証人評価を導くため |
 | ルベーグ積分・シュワルツ超関数・スキーム・イデール／アデール | 巻末補遺（§A.1〜§A.4） | 本書の初等的定義から一般的な大学院・専門書の標準的定義へ橋渡しするため |
 
 ---
 
 ## 5. 各章の詳細シラバス
 
-### 導入・第I部：素数の階段とゼータの誕生
+### 導入
+
+<a id="ch-prologue"></a>
+#### 序章 なぜこの本を作ったのか
+- **ファイル**: `chapters/ch00-prologue.md`（本編節・演習・コラムなし）
+- **動機**: 私がリーマン予想を自分の頭で理解するためにAIへ執筆を依頼した理由と、一行ずつ確かめながら読み進める姿勢を語り、同じ思いを持つ読者を次章の素数の計数へ案内する。
+
+---
+
+### 第I部：素数の階段とゼータの誕生
 
 <a id="ch-preface"></a>
-#### 序文 なぜ数学者は素数に惹かれるのか
-- **ファイル**: `chapters/ch00-preface.md` / `exercises/ex00.md`
+#### 第1章 なぜ数学者は素数に惹かれるのか
+- **ファイル**: `chapters/ch01-preface.md` / `exercises/ex01.md`
 - **動機**: 自然数の掛け算の「原子」である素数のミクロのカオスとマクロの秩序を提示し、1859年のリーマン論文から2026年のアルポゲの形式証明までを一本の幹で辿る全体登山地図を示す。
 - **節構成**:
-  - **§0.1 数の「原子」と無限性——ユークリッドの証明を味わい直す**：素数・$\pi(x)$の定義とユークリッドの定理（`thm-0-1`）の完全証明。
-  - **§0.2 ミクロのカオスとマクロの秩序——「数える」から「誤差を見る」へ**：双子素数・素数砂漠、`fig-00-02`（バーコード）、$\pi(10^k)$と$\operatorname{Li}(10^k)$の数値比較表、`fig-00-01`（ズームアウトする階段）。
-  - **§0.3 なぜゼータ関数なのか——1859年から2026年へ至る本書の登山地図**：ゼータの4つの意義と全9部の構成、2026年11月証明の検証段階の整理。
-  - **§0.4 演習問題**＋**章末余白コラム（`col-00-01`）**：ユークリッド『原論』の構成とガウス1849年エンケ宛書簡。
+  - **§1.1 数の「原子」と無限性——ユークリッドの証明を味わい直す**：素数・$\pi(x)$の定義とユークリッドの定理（`thm-1-1`）の完全証明。
+  - **§1.2 ミクロのカオスとマクロの秩序——「数える」から「誤差を見る」へ**：双子素数・素数砂漠、`fig-01-02`（バーコード）、$\pi(10^k)$と$\operatorname{Li}(10^k)$の数値比較表、`fig-01-01`（ズームアウトする階段）。
+  - **§1.3 なぜゼータ関数なのか——1859年から2026年へ至る本書の登山地図**：ゼータの4つの意義と全9部の構成、2026年11月証明の検証段階の整理。
+  - **§1.4 演習問題**＋**章末余白コラム（`col-01-01`）**：ユークリッド『原論』の構成とガウス1849年エンケ宛書簡。
 
 <a id="ch-arithmetic-abel"></a>
-#### 第1章 素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う
-- **ファイル**: `chapters/ch01-arithmetic-and-abel-summation.md` / `exercises/ex01.md`
+#### 第2章 素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う
+- **ファイル**: `chapters/ch02-arithmetic-and-abel-summation.md` / `exercises/ex02.md`
 - **動機**: 素因数分解の一意性を土台に掛け算の性質を数論的関数とディリクレ畳み込みへ写し、不連続な離散和を滑らかな積分へ変換するアーベルの部分和分を確立する。
 - **節構成**:
-  - **§1.1 算術の基本定理——素因数分解はなぜただ一通りなのか**：ベズー・ユークリッドの補題、算術の基本定理（`thm-1-1`）の完全証明。
-  - **§1.2 数論的関数とディリクレ畳み込み——掛け算を足し算に翻訳する**：$\mu(n), \Lambda(n)$、ディリクレ畳み込み、メビウス反転公式と$\log = \mathbf{1}*\Lambda$（`thm-1-2`）の完全証明。
-  - **§1.3 漸近記号とアーベルの部分和分——階段を滑らかな積分で扱う**：漸近記号$O,\ll,o,\sim,\Omega_\pm$、アーベルの部分和分公式（`thm-1-3`）、階段スティルチェス積分、`fig-01-01`（面積分解としてのアーベルの部分和分）、$\log(n!)$の漸近評価。
-  - **§1.4 演習問題**＋**章末余白コラム（`col-01-01`）**：メビウス（1832年）の反転公式とアーベル（1826年）の部分和分。
+  - **§2.1 算術の基本定理——素因数分解はなぜただ一通りなのか**：ベズー・ユークリッドの補題、算術の基本定理（`thm-2-1`）の完全証明。
+  - **§2.2 数論的関数とディリクレ畳み込み——掛け算を足し算に翻訳する**：$\mu(n), \Lambda(n)$、ディリクレ畳み込み、メビウス反転公式と$\log = \mathbf{1}*\Lambda$（`thm-2-2`）の完全証明。
+  - **§2.3 漸近記号とアーベルの部分和分——階段を滑らかな積分で扱う**：漸近記号$O,\ll,o,\sim,\Omega_\pm$、アーベルの部分和分公式（`thm-2-3`）、階段スティルチェス積分、`fig-02-01`（面積分解としてのアーベルの部分和分）、$\log(n!)$の漸近評価。
+  - **§2.4 演習問題**＋**章末余白コラム（`col-02-01`）**：メビウス（1832年）の反転公式とアーベル（1826年）の部分和分。
 
 <a id="ch-prime-map"></a>
-#### 第2章 チェビシェフの階段と「誤差」という問い——素数分布の地図を描く
-- **ファイル**: `chapters/ch02-chebyshev-and-prime-error.md` / `exercises/ex02.md`
+#### 第3章 チェビシェフの階段と「誤差」という問い——素数分布の地図を描く
+- **ファイル**: `chapters/ch03-chebyshev-and-prime-error.md` / `exercises/ex03.md`
 - **動機**: 素数1個に1を足す$\pi(x)$から対数重み付きチェビシェフ階段$\vartheta(x), \psi(x)$へ移り、初等的な上下界とメルテンス評価を証明したうえで、「平均の先の誤差」という本書の中心的問いを立てる。
 - **節構成**:
-  - **§2.1 三つの素数階段$\pi(x), \vartheta(x), \psi(x)$——素数定理の同値な姿**：$\vartheta(x),\psi(x)$の定義、差の評価、素数定理の3形態同値性（`thm-2-1`）の完全証明。
-  - **§2.2 中心二項係数とチェビシェフの不等式——初等手法が捉えた素数の帯**：ルジャンドルの公式、中心二項係数$\binom{2n}{n}$によるチェビシェフの不等式$c_1 x \le \psi(x) \le c_2 x$（`thm-2-2`）の完全証明。
-  - **§2.3 メルテンスの初等評価——素数の逆数和は$\log\log x$の速さで発散する**：$\sum_{p\le x}\frac{\log p}{p} = \log x + O(1)$および$\sum_{p\le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$（`thm-2-3`）の完全証明。
-  - **§2.4 「平均」の先の「誤差」という問い——$\operatorname{Li}(x)$からリーマン予想へ**：$\operatorname{Li}(x)$の漸近展開（`thm-2-4`）、`fig-02-01`（精度レースとチェビシェフ帯）、誤差の問いの提示。
-  - **§2.5 演習問題**＋**章末余白コラム（`col-02-01`）**：チェビシェフはなぜ$n!$と$\log p$に目をつけたのか（1848–1852年）。
+  - **§3.1 三つの素数階段$\pi(x), \vartheta(x), \psi(x)$——素数定理の同値な姿**：$\vartheta(x),\psi(x)$の定義、差の評価、素数定理の3形態同値性（`thm-3-1`）の完全証明。
+  - **§3.2 中心二項係数とチェビシェフの不等式——初等手法が捉えた素数の帯**：ルジャンドルの公式、中心二項係数$\binom{2n}{n}$によるチェビシェフの不等式$c_1 x \le \psi(x) \le c_2 x$（`thm-3-2`）の完全証明。
+  - **§3.3 メルテンスの初等評価——素数の逆数和は$\log\log x$の速さで発散する**：$\sum_{p\le x}\frac{\log p}{p} = \log x + O(1)$および$\sum_{p\le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$（`thm-3-3`）の完全証明。
+  - **§3.4 「平均」の先の「誤差」という問い——$\operatorname{Li}(x)$からリーマン予想へ**：$\operatorname{Li}(x)$の漸近展開（`thm-3-4`）、`fig-03-01`（精度レースとチェビシェフ帯）、誤差の問いの提示。
+  - **§3.5 演習問題**＋**章末余白コラム（`col-03-01`）**：チェビシェフはなぜ$n!$と$\log p$に目をつけたのか（1848–1852年）。
 
 <a id="ch-zeta-euler"></a>
-#### 第3章 ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか
-- **ファイル**: `chapters/ch03-zeta-and-euler-product.md` / `exercises/ex03.md`
+#### 第4章 ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか
+- **ファイル**: `chapters/ch04-zeta-and-euler-product.md` / `exercises/ex04.md`
 - **動機（段階1前半）**: 実数$s>1$で$\zeta(s)=\sum n^{-s}$を導入し、素因数分解の一意性を解析の言葉であるオイラー積へ翻訳する。さらに$\zeta(2)=\pi^2/6$を証明し、素数と円周率が繋がる奇跡を体験する。
 - **節構成**:
-  - **§3.1 ゼータ級数の収束と一様収束——無限和の極限と微積分を交換するために**：ディリクレ級数と$\zeta(s)$、積分比較、ワイエルシュトラスのM判定法と項別微積分（`thm-3-1`）。
-  - **§3.2 ディリクレ級数の項別微分と畳み込み積——数論的演算を関数の積へ移す**：$C^\infty$性、項別微分、ディリクレ畳み込み積公式（`thm-3-2`）。
-  - **§3.3 オイラー積——素因数分解の一意性を解析の言葉に翻訳する**：$\zeta(s)=\prod_p(1-p^{-s})^{-1}$（`thm-3-3`）、乗法的関数、$\sum_p 1/p=\infty$の別証、`fig-03-01`（有限オイラー積と発散）。
-  - **§3.4 $\zeta(2) = \frac{\pi^2}{6}$——素数だけの積から円周率が湧き出す瞬間**：$\cot^2$有限和によるバーゼル問題の完全証明（`thm-3-4`）と$\prod_p(1-p^{-2})^{-1}=\pi^2/6$の意義。
-  - **§3.5 演習問題**＋**章末余白コラム（`col-03-01`）**：オイラーがバーゼル問題と「篩」の計算からオイラー積を掴んだ1730年代の発見劇。
+  - **§4.1 ゼータ級数の収束と一様収束——無限和の極限と微積分を交換するために**：ディリクレ級数と$\zeta(s)$、積分比較、ワイエルシュトラスのM判定法と項別微積分（`thm-4-1`）。
+  - **§4.2 ディリクレ級数の項別微分と畳み込み積——数論的演算を関数の積へ移す**：$C^\infty$性、項別微分、ディリクレ畳み込み積公式（`thm-4-2`）。
+  - **§4.3 オイラー積——素因数分解の一意性を解析の言葉に翻訳する**：$\zeta(s)=\prod_p(1-p^{-s})^{-1}$（`thm-4-3`）、乗法的関数、$\sum_p 1/p=\infty$の別証、`fig-04-01`（有限オイラー積と発散）。
+  - **§4.4 $\zeta(2) = \frac{\pi^2}{6}$——素数だけの積から円周率が湧き出す瞬間**：$\cot^2$有限和によるバーゼル問題の完全証明（`thm-4-4`）と$\prod_p(1-p^{-2})^{-1}=\pi^2/6$の意義。
+  - **§4.5 演習問題**＋**章末余白コラム（`col-04-01`）**：オイラーがバーゼル問題と「篩」の計算からオイラー積を掴んだ1730年代の発見劇。
 
 <a id="ch-zeta-wall"></a>
-#### 第4章 対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ
-- **ファイル**: `chapters/ch04-log-derivative-and-real-wall.md` / `exercises/ex04.md`
+#### 第5章 対数微分と実数$s = 1$の壁——ゼータと素数階段の直結から複素平面へ
+- **ファイル**: `chapters/ch05-log-derivative-and-real-wall.md` / `exercises/ex05.md`
 - **動機（段階1後半）**: $-\zeta'(s)/\zeta(s)$とメリン積分表示によって$\zeta(s)$と$\psi(x)$を直結する一方、実軸上では$s=1$の壁を越えても素数の「波」を取り出せないことを突き止め、複素平面への必然性を導く。
 - **節構成**:
-  - **§4.1 $\zeta(s)$の逆数と対数微分——素数階段の重み$\Lambda(n)$を取り出す**：$1/\zeta(s)=\sum\mu(n)n^{-s}$、$-\zeta'(s)/\zeta(s)=\sum\Lambda(n)n^{-s}$、$\log\zeta(s)$（`thm-4-1`）の完全証明。
-  - **§4.2 ディリクレ級数のメリン積分表示——$\zeta(s)$と誤差$\psi(x) - x$の直結**：部分和分による$-\zeta'(s)/\zeta(s)=s\int_1^\infty\psi(x)x^{-s-1}\,dx$および$\psi(x)-x$との直結（`thm-4-2`）。
-  - **§4.3 実数$s > 0$への延長と$s = 1$の特異点——壁の手前と向こう側**：$\zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{x\}x^{-s-1}\,dx$（`thm-4-3`）、$\gamma_{\mathrm{E}}$の出現、`fig-04-01`（$(0,1)$での負値と滑らかな接続）。
-  - **§4.4 チェビシェフの1848年定理と実数解析の限界——なぜ虚数が必要なのか**：$\pi(x)/(x/\log x)$の極限が存在すれば$1$に限ること（`thm-4-4`）の証明と、実数軸だけでは波が見えない理由。
-  - **§4.5 演習問題**＋**章末余白コラム（`col-04-01`）**：ディリクレ（1837年）の$s\to 1+$極限法とチェビシェフ（1848年）の第1論文。
+  - **§5.1 $\zeta(s)$の逆数と対数微分——素数階段の重み$\Lambda(n)$を取り出す**：$1/\zeta(s)=\sum\mu(n)n^{-s}$、$-\zeta'(s)/\zeta(s)=\sum\Lambda(n)n^{-s}$、$\log\zeta(s)$（`thm-5-1`）の完全証明。
+  - **§5.2 ディリクレ級数のメリン積分表示——$\zeta(s)$と誤差$\psi(x) - x$の直結**：部分和分による$-\zeta'(s)/\zeta(s)=s\int_1^\infty\psi(x)x^{-s-1}\,dx$および$\psi(x)-x$との直結（`thm-5-2`）。
+  - **§5.3 実数$s > 0$への延長と$s = 1$の特異点——壁の手前と向こう側**：$\zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{x\}x^{-s-1}\,dx$（`thm-5-3`）、$\gamma_{\mathrm{E}}$の出現、`fig-05-01`（$(0,1)$での負値と滑らかな接続）。
+  - **§5.4 チェビシェフの1848年定理と実数解析の限界——なぜ虚数が必要なのか**：$\pi(x)/(x/\log x)$の極限が存在すれば$1$に限ること（`thm-5-4`）の証明と、実数軸だけでは波が見えない理由。
+  - **§5.5 演習問題**＋**章末余白コラム（`col-05-01`）**：ディリクレ（1837年）の$s\to 1+$極限法とチェビシェフ（1848年）の第1論文。
 
 ---
 
 ### 第II部：複素平面への船出と零点の姿
 
 <a id="ch-complex-powers"></a>
-#### 第5章 虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$
-- **ファイル**: `chapters/ch05-holomorphic-and-complex-powers.md` / `exercises/ex05.md`
+#### 第6章 虚数の次元へ漕ぎ出す——複素微分・べき級数と「波」を生む複素べき$n^{-s}$
+- **ファイル**: `chapters/ch06-holomorphic-and-complex-powers.md` / `exercises/ex06.md`
 - **動機**: 複素微分と正則関数の概念を築き、収束べき級数・複素対数の枝を経て、$n^{-\sigma-it}=n^{-\sigma}e^{-it\log n}$に「回転（波）」が宿る仕組みを厳密に定義する。
 - **節構成**:
-  - **§5.1 複素平面の領域と複素微分——全方向からの極限が一致する条件**：開円板・開集合・領域と折れ線連結性（`lem-5-1`）、複素微分可能性・正則関数と基本法則。
-  - **§5.2 コーシー＝リーマンの方程式——正則性を偏微分で捉える**：コーシー＝リーマンの方程式（`thm-5-1`）、導関数が零の定数判定（`prop-5-1`）。
-  - **§5.3 べき級数の正則性と複素指数関数——オイラーの公式を厳密に築く**：コーシー＝アダマールの収束半径公式（`thm-5-2`）、べき級数の項別微分と正則性（`thm-5-3`）、複素指数・三角関数とオイラーの公式。
-  - **§5.4 複素対数の枝と複素べき$n^{-s}$——虚数が「波」を生む瞬間**：スリット平面上の複素対数の主値と枝（`thm-5-4`）、$a^s$と$n^{-s}$の性質、`fig-05-01`（$n^{-\sigma-it}$の回転ベクトルとDomain Coloring入門）、明示公式への伏線。
-  - **§5.5 演習問題**＋**章末余白コラム（`col-05-01`）**：複素平面の発見からリーマン1851年学位論文の幾何学的視点へ。
+  - **§6.1 複素平面の領域と複素微分——全方向からの極限が一致する条件**：開円板・開集合・領域と折れ線連結性（`lem-6-1`）、複素微分可能性・正則関数と基本法則。
+  - **§6.2 コーシー＝リーマンの方程式——正則性を偏微分で捉える**：コーシー＝リーマンの方程式（`thm-6-1`）、導関数が零の定数判定（`prop-6-1`）。
+  - **§6.3 べき級数の正則性と複素指数関数——オイラーの公式を厳密に築く**：コーシー＝アダマールの収束半径公式（`thm-6-2`）、べき級数の項別微分と正則性（`thm-6-3`）、複素指数・三角関数とオイラーの公式。
+  - **§6.4 複素対数の枝と複素べき$n^{-s}$——虚数が「波」を生む瞬間**：スリット平面上の複素対数の主値と枝（`thm-6-4`）、$a^s$と$n^{-s}$の性質、`fig-06-01`（$n^{-\sigma-it}$の回転ベクトルとDomain Coloring入門）、明示公式への伏線。
+  - **§6.5 演習問題**＋**章末余白コラム（`col-06-01`）**：複素平面の発見からリーマン1851年学位論文の幾何学的視点へ。
 
 <a id="ch-cauchy-integral"></a>
-#### 第6章 複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす
-- **ファイル**: `chapters/ch06-cauchy-integral-and-analyticity.md` / `exercises/ex06.md`
+#### 第7章 複素線積分とコーシーの積分公式——特異点を避けて積分路を自由に動かす
+- **ファイル**: `chapters/ch07-cauchy-integral-and-analyticity.md` / `exercises/ex07.md`
 - **動機**: 複素線積分の理論をグルサの補題から完全に構築し、特異点を跨がない限り積分路を動かせる自由と、1回複素微分可能なら無限回微分できべき級数展開できるという正則関数の奇跡を証明する。
 - **節構成**:
-  - **§6.1 複素線積分とグルサの補題——三角形の周回積分はなぜゼロになるのか**：区分的$C^1$級曲線、ML評価、グルサの補題（`thm-6-1`）の完全証明。
-  - **§6.2 星形領域におけるコーシーの積分定理と周回路の連続変形**：星形領域の原始関数と積分定理（`thm-6-2`）、長方形・鍵穴・ハンケル路の連続変形定理（`thm-6-3`）、単連結領域上の対数の枝、`fig-06-01`（特異点を跨がない周回路変形）。
-  - **§6.3 コーシーの積分公式——境界の1周が内部のすべての値を決定する**：なぜ$1/(w-z)$を掛けて一周すると内部の点$z$の値が再現されるのかの幾何学的直観・小円収縮のイメージ・具体例と完全証明（`thm-6-4`）。
-  - **§6.4 正則関数のべき級数展開とリウヴィルの定理——開集合の各点で1回複素微分できれば無限回微分できる**：正則関数の解析性・高階導関数公式・コーシーの評価式（`thm-6-5`）とリウヴィルの定理（`cor-6-2`）。
-  - **§6.5 演習問題**＋**章末余白コラム（`col-06-01`）**：コーシーの「積分路の自由」（1825年）とグルサ（1900年）による$f'$連続性仮定の除去。
+  - **§7.1 複素線積分とグルサの補題——三角形の周回積分はなぜゼロになるのか**：区分的$C^1$級曲線、ML評価、グルサの補題（`thm-7-1`）の完全証明。
+  - **§7.2 星形領域におけるコーシーの積分定理と周回路の連続変形**：星形領域の原始関数と積分定理（`thm-7-2`）、長方形・鍵穴・ハンケル路の連続変形定理（`thm-7-3`）、単連結領域上の対数の枝、`fig-07-01`（特異点を跨がない周回路変形）。
+  - **§7.3 コーシーの積分公式——境界の1周が内部のすべての値を決定する**：なぜ$1/(w-z)$を掛けて一周すると内部の点$z$の値が再現されるのかの幾何学的直観・小円収縮のイメージ・具体例と完全証明（`thm-7-4`）。
+  - **§7.4 正則関数のべき級数展開とリウヴィルの定理——開集合の各点で1回複素微分できれば無限回微分できる**：正則関数の解析性・高階導関数公式・コーシーの評価式（`thm-7-5`）とリウヴィルの定理（`cor-7-2`）。
+  - **§7.5 演習問題**＋**章末余白コラム（`col-07-01`）**：コーシーの「積分路の自由」（1825年）とグルサ（1900年）による$f'$連続性仮定の除去。
 
 <a id="ch-identity-continuation"></a>
-#### 第7章 一致の定理とパラメータ積分——局所が全体を縛り上げ、$\zeta(s)$が壁を越える
-- **ファイル**: `chapters/ch07-identity-theorem-and-zeta-extension.md` / `exercises/ex07.md`
+#### 第8章 一致の定理とパラメータ積分——局所が全体を縛り上げ、$\zeta(s)$が壁を越える
+- **ファイル**: `chapters/ch08-identity-theorem-and-zeta-extension.md` / `exercises/ex08.md`
 - **動機**: 実解析の「継ぎ接ぎ自由な$C^\infty$級関数」とは対照的に、正則関数はたった1つの集積点上の値だけで領域全体がただ1通りにロックされる（一致の定理）。この剛性と広義積分正則性を手にして、実数$s=1$の壁を越えて臨界帯$\operatorname{Re}(s)>0\ (s\ne 1)$へ$\zeta(s)$をただ一通りに解析接続する。
 - **節構成**:
-  - **§7.1 一致の定理と最大値の原理——解析接続が「ただ一通り」に決まる理由**：実関数との対比、一致の定理・零点の孤立性（`thm-7-1`）と最大値の原理（`thm-7-2`）。
-  - **§7.2 モレラの定理とワイエルシュトラスの収束定理——正則関数の一様極限はなぜ正則なのか**：$\sqrt{x^2+1/n}\to\lvert x\rvert$との対比、モレラの定理と広義一様収束極限の正則性・項別微分（`thm-7-3`）。
-  - **§7.3 パラメータ付き広義積分の正則性——ルベーグ積分なしで極限交換を正当化する**：極限交換の落とし穴と可積分優関数$M_K(t)$の意味、完全証明（`thm-7-4`）。
-  - **§7.4 ディリクレ級数の正則性と$\zeta(s)$の$\operatorname{Re}(s) > 0$への一意的解析接続**：複素$\zeta(s)$のオイラー積・無零点性と$\Omega_+=\{\operatorname{Re}(s)>0\}\setminus\{1\}$への一意的接続（`thm-7-5`）、`fig-07-01`（$s=1$の迂回と$\operatorname{Re}(s)>0$への延長）。
-  - **§7.5 演習問題**＋**章末余白コラム（`col-07-01`）**：ワイエルシュトラスの一様収束と円板鎖による解析接続の誕生。
+  - **§8.1 一致の定理と最大値の原理——解析接続が「ただ一通り」に決まる理由**：実関数との対比、一致の定理・零点の孤立性（`thm-8-1`）と最大値の原理（`thm-8-2`）。
+  - **§8.2 モレラの定理とワイエルシュトラスの収束定理——正則関数の一様極限はなぜ正則なのか**：$\sqrt{x^2+1/n}\to\lvert x\rvert$との対比、モレラの定理と広義一様収束極限の正則性・項別微分（`thm-8-3`）。
+  - **§8.3 パラメータ付き広義積分の正則性——ルベーグ積分なしで極限交換を正当化する**：極限交換の落とし穴と可積分優関数$M_K(t)$の意味、完全証明（`thm-8-4`）。
+  - **§8.4 ディリクレ級数の正則性と$\zeta(s)$の$\operatorname{Re}(s) > 0$への一意的解析接続**：複素$\zeta(s)$のオイラー積・無零点性と$\Omega_+=\{\operatorname{Re}(s)>0\}\setminus\{1\}$への一意的接続（`thm-8-5`）、`fig-08-01`（$s=1$の迂回と$\operatorname{Re}(s)>0$への延長）。
+  - **§8.5 演習問題**＋**章末余白コラム（`col-08-01`）**：ワイエルシュトラスの一様収束と円板鎖による解析接続の誕生。
 
 <a id="ch-residues"></a>
-#### 第8章 特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算
-- **ファイル**: `chapters/ch08-laurent-series-and-residues.md` / `exercises/ex08.md`
+#### 第9章 特異点を回り、留数を拾う——ローラン展開・留数定理と実積分の計算
+- **ファイル**: `chapters/ch09-laurent-series-and-residues.md` / `exercises/ex09.md`
 - **動機**: 孤立特異点の周囲での振る舞いをローラン展開で分類し、「なぜ周回積分では$-1$次の係数（留数）だけが生き残るのか」という本質を押さえたうえで留数定理を証明し、実積分の難問や鍵穴周回路の反射積分を一気に計算する。
 - **節構成**:
-  - **§8.1 円環領域のローラン展開——負べきの項が特異点の正体を暴く**：$n=-1$だけが原始関数を持たない理由とローラン展開の存在・一意性（`thm-8-1`）。
-  - **§8.2 孤立特異点の分類と極の位数——除去可能特異点・極・真性特異点**：3分類の幾何イメージとリーマンの除去可能特異点定理（`thm-8-2`）、留数公式（`prop-8-1`）。
-  - **§8.3 巻き数と留数定理**：巻き数と半直線横断法（`lem-8-1`, `prop-8-2`）、留数定理（`thm-8-3`）の完全証明と$\int_{-\infty}^\infty \frac{dx}{1+x^2}=\pi$のウォームアップ例。
-  - **§8.4 鍵穴周回路による実積分の計算**：鍵穴路による$\int_0^\infty \frac{x^{s-1}}{1+x}\,dx = \frac{\pi}{\sin\pi s}$（`thm-8-4`）、`fig-08-01`（鍵穴周回路と極の留数）。
-  - **§8.5 演習問題**＋**章末余白コラム（`col-08-01`）**：コーシーの留数計算（1826年）——実積分の難問を複素平面の穴拾いに変えた技。
+  - **§9.1 円環領域のローラン展開——負べきの項が特異点の正体を暴く**：$n=-1$だけが原始関数を持たない理由とローラン展開の存在・一意性（`thm-9-1`）。
+  - **§9.2 孤立特異点の分類と極の位数——除去可能特異点・極・真性特異点**：3分類の幾何イメージとリーマンの除去可能特異点定理（`thm-9-2`）、留数公式（`prop-9-1`）。
+  - **§9.3 巻き数と留数定理**：巻き数と半直線横断法（`lem-9-1`, `prop-9-2`）、留数定理（`thm-9-3`）の完全証明と$\int_{-\infty}^\infty \frac{dx}{1+x^2}=\pi$のウォームアップ例。
+  - **§9.4 鍵穴周回路による実積分の計算**：鍵穴路による$\int_0^\infty \frac{x^{s-1}}{1+x}\,dx = \frac{\pi}{\sin\pi s}$（`thm-9-4`）、`fig-09-01`（鍵穴周回路と極の留数）。
+  - **§9.5 演習問題**＋**章末余白コラム（`col-09-01`）**：コーシーの留数計算（1826年）——実積分の難問を複素平面の穴拾いに変えた技。
 
 <a id="ch-argument-products"></a>
-#### 第9章 境界を歩いて零点を数える——有理型関数・偏角の原理とルーシェの定理
-- **ファイル**: `chapters/ch09-argument-principle-and-rouche.md` / `exercises/ex09.md`
-- **動機**: 方程式の解を具体的に求められなくても、「境界を1周したときの偏角の回転数」だけで内部の零点と極の個数を厳密に数え上げる偏角の原理と、小さな摂動で零点個数が変わらないルーシェの定理を確立する。第16章の零点個数公式$N(T)$と第23章の明示公式で非自明零点の個数と留数を数える直接の土台である。
+#### 第10章 境界を歩いて零点を数える——有理型関数・偏角の原理とルーシェの定理
+- **ファイル**: `chapters/ch10-argument-principle-and-rouche.md` / `exercises/ex10.md`
+- **動機**: 方程式の解を具体的に求められなくても、「境界を1周したときの偏角の回転数」だけで内部の零点と極の個数を厳密に数え上げる偏角の原理と、小さな摂動で零点個数が変わらないルーシェの定理を確立する。第17章の零点個数公式$N(T)$と第24章の明示公式で非自明零点の個数と留数を数える直接の土台である。
 - **節構成**:
-  - **§9.1 有理型関数と対数微分の留数**：有理型関数と位数（`def-9-1`）、$f'/f$が零点を$+m$・極を$-m$の留数として吐き出す探知機になる仕組み（`lem-9-1`）、有理型関数の演算と一致の定理（`prop-9-1`）。
-  - **§9.2 偏角の原理——境界を一周すれば内部の零点と極が数えられる**：像曲線$f\circ\gamma$の原点周りの巻き数としての直観と偏角の原理（`thm-9-1`）、`fig-09-01`（偏角原理の巻き数カウンタ）。
-  - **§9.3 ルーシェの定理——犬の散歩と解析接続の安定性**：主役に引かれたリードが$\lvert g\rvert < \lvert f\rvert$の揺らぎで原点を跨がない幾何イメージとルーシェの定理（`thm-9-2`）。
-  - **§9.4 演習問題**＋**章末余白コラム（`col-09-01`）**：シュトゥルムの実根計数からコーシー・ルーシェの複素巻き数幾何へ。
+  - **§10.1 有理型関数と対数微分の留数**：有理型関数と位数（`def-10-1`）、$f'/f$が零点を$+m$・極を$-m$の留数として吐き出す探知機になる仕組み（`lem-10-1`）、有理型関数の演算と一致の定理（`prop-10-1`）。
+  - **§10.2 偏角の原理——境界を一周すれば内部の零点と極が数えられる**：像曲線$f\circ\gamma$の原点周りの巻き数としての直観と偏角の原理（`thm-10-1`）、`fig-10-01`（偏角原理の巻き数カウンタ）。
+  - **§10.3 ルーシェの定理——犬の散歩と解析接続の安定性**：主役に引かれたリードが$\lvert g\rvert < \lvert f\rvert$の揺らぎで原点を跨がない幾何イメージとルーシェの定理（`thm-10-2`）。
+  - **§10.4 演習問題**＋**章末余白コラム（`col-10-01`）**：シュトゥルムの実根計数からコーシー・ルーシェの複素巻き数幾何へ。
 
 <a id="ch-infinite-products"></a>
-#### 第10章 無限個の零点から関数を組む——無限積の収束理論と$\sin\pi z$の分解
-- **ファイル**: `chapters/ch10-infinite-products-and-sine.md` / `exercises/ex10.md`
-- **動機**: 有限次の多項式は零点から因数分解できるが、無限個の零点を持つ関数では「積が0へ潰れない収束規約」と「残る無零点因子$e^{g(z)}$をどう確定するか」が問題になる。ここで複素無限積の基礎理論を築き、$\pi\cot(\pi z)$の部分分数展開を経てオイラーの正弦無限積$\sin\pi z = \pi z\prod_{n=1}^\infty(1-z^2/n^2)$を厳密に証明する。直後の第11章（ガンマ関数の相補公式）と第15章（アダマール分解定理）への架け橋となる章である。
+#### 第11章 無限個の零点から関数を組む——無限積の収束理論と$\sin\pi z$の分解
+- **ファイル**: `chapters/ch11-infinite-products-and-sine.md` / `exercises/ex11.md`
+- **動機**: 有限次の多項式は零点から因数分解できるが、無限個の零点を持つ関数では「積が0へ潰れない収束規約」と「残る無零点因子$e^{g(z)}$をどう確定するか」が問題になる。ここで複素無限積の基礎理論を築き、$\pi\cot(\pi z)$の部分分数展開を経てオイラーの正弦無限積$\sin\pi z = \pi z\prod_{n=1}^\infty(1-z^2/n^2)$を厳密に証明する。直後の第12章（ガンマ関数の相補公式）と第16章（アダマール分解定理）への架け橋となる章である。
 - **節構成**:
-  - **§10.1 無限積の収束理論と項別対数微分**：$0$へ潰れる積を発散と除外する理由（`def-10-1`）、主値対数近似（`lem-10-1`）、正則関数の無限積の収束・重複度・項別対数微分（`thm-10-1`）。
-  - **§10.2 余接関数$\pi\cot\pi z$の部分分数展開**：単純和$\sum\frac{1}{z-n}$が発散し対称ペア$\frac{2z}{z^2-n^2}$なら絶対収束する仕組みと正方形周回路評価（`lem-10-2`, `prop-10-1`）。
-  - **§10.3 正弦関数の無限積表示$\sin\pi z = \pi z\prod_{n=1}^\infty(1-z^2/n^2)$とウォリス積**：対数微分の積分から未定定数$e^C=1$を確定する完全証明（`thm-10-2`）、ウォリス積・バーゼル問題別証（`cor-10-1`）、`fig-10-01`（正弦関数と有限積の実軸上の比較と零点）。
-  - **§10.4 演習問題**＋**章末余白コラム（`col-10-01`）**：オイラーの無限次因数分解への疑問とワイエルシュトラスの決着。
+  - **§11.1 無限積の収束理論と項別対数微分**：$0$へ潰れる積を発散と除外する理由（`def-11-1`）、主値対数近似（`lem-11-1`）、正則関数の無限積の収束・重複度・項別対数微分（`thm-11-1`）。
+  - **§11.2 余接関数$\pi\cot\pi z$の部分分数展開**：単純和$\sum\frac{1}{z-n}$が発散し対称ペア$\frac{2z}{z^2-n^2}$なら絶対収束する仕組みと正方形周回路評価（`lem-11-2`, `prop-11-1`）。
+  - **§11.3 正弦関数の無限積表示$\sin\pi z = \pi z\prod_{n=1}^\infty(1-z^2/n^2)$とウォリス積**：対数微分の積分から未定定数$e^C=1$を確定する完全証明（`thm-11-2`）、ウォリス積・バーゼル問題別証（`cor-11-1`）、`fig-11-01`（正弦関数と有限積の実軸上の比較と零点）。
+  - **§11.4 演習問題**＋**章末余白コラム（`col-11-01`）**：オイラーの無限次因数分解への疑問とワイエルシュトラスの決着。
 
 <a id="ch-gamma-function"></a>
-#### 第11章 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
-- **ファイル**: `chapters/ch11-gamma-function-and-reflection.md` / `exercises/ex11.md`
+#### 第12章 無限素数を担う関数——ガンマ関数$\Gamma(s)$の解析接続・無限積・相補公式
+- **ファイル**: `chapters/ch12-gamma-function-and-reflection.md` / `exercises/ex12.md`
 - **動機（段階2前半）**: $\zeta(s)$の関数等式で「実素点（無限素数）」の因子を担うパートナー$\Gamma(s)$の解析的理論を完成させる。オイラー積分を漸化式で全平面へ接続し、ガウスの極限公式と$1/\Gamma(s)$のワイエルシュトラス無限積から$\Gamma(s)$の無零点性を示し、前章の$\sin\pi s$と合流させて相補公式・倍数公式を導く。
 - **節構成**:
-  - **§11.1 $\Gamma(s)$の有理型解析接続と極の留数**：右半平面積分（`lem-11-1`）と漸化式による$\mathbb{C}\setminus\{0,-1,-2,\dots\}$への有理型接続・留数$\frac{(-1)^n}{n!}$（`thm-11-1`）。
-  - **§11.2 $1/\Gamma(s)$のワイエルシュトラス無限積と$\Gamma(s)$の無零点性**：$(1-t/N)^N\to e^{-t}$によるガウスの極限公式（`lem-11-2`, `prop-11-1`）と$1/\Gamma(s)=se^{\gamma_{\mathrm{E}}s}\prod_{n=1}^\infty(1+s/n)e^{-s/n}$・無零点性（`thm-11-2`）、`fig-11-01`（$\Gamma(s)$の極と$1/\Gamma(s)$の零点構造）。
-  - **§11.3 相補公式$\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s}$とルジャンドルの倍数公式**：$\Gamma(s)$と$\Gamma(1-s)$の極の合流と相補公式・$\Gamma(1/2)=\sqrt{\pi}$・倍数公式（`thm-11-3`）の完全証明。
-  - **§11.4 演習問題**＋**章末余白コラム（`col-11-01`）**：オイラー（1729年）による階乗の補間からガウス・ワイエルシュトラスの積表示へ。
+  - **§12.1 $\Gamma(s)$の有理型解析接続と極の留数**：右半平面積分（`lem-12-1`）と漸化式による$\mathbb{C}\setminus\{0,-1,-2,\dots\}$への有理型接続・留数$\frac{(-1)^n}{n!}$（`thm-12-1`）。
+  - **§12.2 $1/\Gamma(s)$のワイエルシュトラス無限積と$\Gamma(s)$の無零点性**：$(1-t/N)^N\to e^{-t}$によるガウスの極限公式（`lem-12-2`, `prop-12-1`）と$1/\Gamma(s)=se^{\gamma_{\mathrm{E}}s}\prod_{n=1}^\infty(1+s/n)e^{-s/n}$・無零点性（`thm-12-2`）、`fig-12-01`（$\Gamma(s)$の極と$1/\Gamma(s)$の零点構造）。
+  - **§12.3 相補公式$\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s}$とルジャンドルの倍数公式**：$\Gamma(s)$と$\Gamma(1-s)$の極の合流と相補公式・$\Gamma(1/2)=\sqrt{\pi}$・倍数公式（`thm-12-3`）の完全証明。
+  - **§12.4 演習問題**＋**章末余白コラム（`col-12-01`）**：オイラー（1729年）による階乗の補間からガウス・ワイエルシュトラスの積表示へ。
 
 <a id="ch-continuation"></a>
-#### 第12章 壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点
-- **ファイル**: `chapters/ch12-hankel-continuation-and-trivial-zeros.md` / `exercises/ex12.md`
+#### 第13章 壁の向こうの全域へ——ハンケル積分表示・ベルヌーイ数と自明な零点
+- **ファイル**: `chapters/ch13-hankel-continuation-and-trivial-zeros.md` / `exercises/ex13.md`
 - **動機（段階2中盤）**: 実積分$\int_0^\infty \frac{t^{s-1}}{e^t-1}\,dt$は$t\to 0+$の発散ゆえ$\operatorname{Re}(s)>1$でしか収束しないが、複素平面の正の実軸に分岐切断を入れて原点を迂回するハンケル路$\mathcal{H}_r$へ移すと、$\zeta(s)$は一気に$\mathbb{C}\setminus\{1\}$全域へ解き放たれる。さらに負の整数点で直線積分が消えて小円の留数計算に化けることから、$\zeta(-1)=-\frac{1}{12}$などの厳密値と自明な零点$\zeta(-2k)=0$が現れる仕組みを味わう。
 - **節構成**:
-  - **§12.1 メリン積分とハンケル路の設計**：$\Gamma(s)\zeta(s)=\int_0^\infty \frac{t^{s-1}}{e^t-1}\,dt$（`lem-12-1`）の導出と$\operatorname{Re}(s)\le 1$の発散の壁、原点を迂回するハンケル路$\mathcal{H}_r$の設計（`def-12-1`）。
-  - **§12.2 ハンケル積分表示と$\zeta(s)$の全平面有理型接続**：$H(s)$の整関数性と$\zeta(s)=\Gamma(1-s)H(s)$による$\mathbb{C}\setminus\{1\}$への一意的有理型接続（`thm-12-1`）、`fig-12-01`（ハンケル路の変形と極$\pm 2\pi i k$の拾い上げ）。
-  - **§12.3 負の整数値・ベルヌーイ数と自明な零点**：$\zeta(-n)=(-1)^n\frac{B_{n+1}}{n+1}$および自明な零点$\zeta(-2k)=0$（`def-12-2`, `lem-12-2`, `thm-12-2`）の完全証明と発散級数和との違い。
-  - **§12.4 演習問題**＋**章末余白コラム（`col-12-01`）**：発散級数で値を予見したオイラー（1749年）とハンケル（1864年）の迂回積分。
+  - **§13.1 メリン積分とハンケル路の設計**：$\Gamma(s)\zeta(s)=\int_0^\infty \frac{t^{s-1}}{e^t-1}\,dt$（`lem-13-1`）の導出と$\operatorname{Re}(s)\le 1$の発散の壁、原点を迂回するハンケル路$\mathcal{H}_r$の設計（`def-13-1`）。
+  - **§13.2 ハンケル積分表示と$\zeta(s)$の全平面有理型接続**：$H(s)$の整関数性と$\zeta(s)=\Gamma(1-s)H(s)$による$\mathbb{C}\setminus\{1\}$への一意的有理型接続（`thm-13-1`）、`fig-13-01`（ハンケル路の変形と極$\pm 2\pi i k$の拾い上げ）。
+  - **§13.3 負の整数値・ベルヌーイ数と自明な零点**：$\zeta(-n)=(-1)^n\frac{B_{n+1}}{n+1}$および自明な零点$\zeta(-2k)=0$（`def-13-2`, `lem-13-2`, `thm-13-2`）の完全証明と発散級数和との違い。
+  - **§13.4 演習問題**＋**章末余白コラム（`col-13-01`）**：発散級数で値を予見したオイラー（1749年）とハンケル（1864年）の迂回積分。
 
 <a id="ch-functional-equation"></a>
-#### 第13章 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密
-- **ファイル**: `chapters/ch13-functional-equation-and-xi.md` / `exercises/ex13.md`
+#### 第14章 臨界線を映す鏡——リーマンの関数等式と「無限素数」$\Gamma$因子の秘密
+- **ファイル**: `chapters/ch14-functional-equation-and-xi.md` / `exercises/ex14.md`
 - **動機（段階2後半）**: ハンケル路を外円$\lvert z\rvert=(2N+1)\pi$で閉じて$e^z-1$の極$\pm 2\pi i k$を拾い上げることで、左半平面の$\zeta(s)$と右半平面の$\zeta(1-s)$を結ぶ**リーマンの関数等式**を証明する。さらに$\pi^{-s/2}\Gamma(s/2)$を掛けた完備化関数$\xi(s)$が完璧な鏡像対称性$\xi(s)=\xi(1-s)$を結び、臨界線$\operatorname{Re}(s)=\frac{1}{2}$上にすべての非自明零点が並ぶはずだというリーマン予想の舞台が整う意味を立体的に描き出す。
 - **節構成**:
-  - **§13.1 外円展開とリーマンの非対称形関数等式**：$R_N=(2N+1)\pi$で分母$e^z-1$が0から離れる仕組み（`lem-13-1`）、外円積分の消滅から導く非対称形関数等式と自明な零点の単純性（`thm-13-1`）。
-  - **§13.2 完備化関数$\xi(s)$と鏡像対称性**：対称形関数等式$\xi(s)=\xi(1-s)$・共役対称性・$\Xi(t)$の実数値偶関数性（`thm-13-2`）、`fig-13-01`（$\xi(s)=\xi(1-s)$の鏡像対称性マップ）。
-  - **§13.3 有限素数と「無限素点」の調和——なぜ$\pi^{-s/2}\Gamma(s/2)$が現れるのか**：各素数$p$の有限素点と無限素点$\pi^{-s/2}\Gamma(s/2)$の合流の意味。
-  - **§13.4 演習問題**＋**章末余白コラム（`col-13-01`）**：1859年のリーマンによる第1証明と現代数論における完備化$L$関数の対称性。
+  - **§14.1 外円展開とリーマンの非対称形関数等式**：$R_N=(2N+1)\pi$で分母$e^z-1$が0から離れる仕組み（`lem-14-1`）、外円積分の消滅から導く非対称形関数等式と自明な零点の単純性（`thm-14-1`）。
+  - **§14.2 完備化関数$\xi(s)$と鏡像対称性**：対称形関数等式$\xi(s)=\xi(1-s)$・共役対称性・$\Xi(t)$の実数値偶関数性（`thm-14-2`）、`fig-14-01`（$\xi(s)=\xi(1-s)$の鏡像対称性マップ）。
+  - **§14.3 有限素数と「無限素点」の調和——なぜ$\pi^{-s/2}\Gamma(s/2)$が現れるのか**：各素数$p$の有限素点と無限素点$\pi^{-s/2}\Gamma(s/2)$の合流の意味。
+  - **§14.4 演習問題**＋**章末余白コラム（`col-14-01`）**：1859年のリーマンによる第1証明と現代数論における完備化$L$関数の対称性。
 
 <a id="ch-stirling-jensen"></a>
-#### 第14章 ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界
-- **ファイル**: `chapters/ch14-stirling-formula-and-jensen.md` / `exercises/ex14.md`
-- **動機**: 整関数$\xi(s)$を「零点たちの無限積」へ分解し（第15章）、さらに高さ$T$までの零点個数$N(T)$を数える（第16章）には、2つの強力な定量的物差しが要る。1つは「$\Gamma(s)$が複素平面の遠くでどの速さで成長・減衰・回転するか」を測る**複素スターリング公式**、もう1つは「円周上の絶対値の最大値だけで内部の零点個数を上から抑え込む」**イェンセンの公式**である。両者がなぜ必要でどう働くかを噛み砕きながら完全証明する。
+#### 第15章 ガンマ関数の漸近解析とイェンセンの公式——複素スターリング評価と零点個数の上界
+- **ファイル**: `chapters/ch15-stirling-formula-and-jensen.md` / `exercises/ex15.md`
+- **動機**: 整関数$\xi(s)$を「零点たちの無限積」へ分解し（第16章）、さらに高さ$T$までの零点個数$N(T)$を数える（第17章）には、2つの強力な定量的物差しが要る。1つは「$\Gamma(s)$が複素平面の遠くでどの速さで成長・減衰・回転するか」を測る**複素スターリング公式**、もう1つは「円周上の絶対値の最大値だけで内部の零点個数を上から抑え込む」**イェンセンの公式**である。両者がなぜ必要でどう働くかを噛み砕きながら完全証明する。
 - **節構成**:
-  - **§14.1 対数ガンマ関数とオイラー＝マクローリンの和公式**：台形公式の端数補正から$\operatorname{Log}\Gamma(s)$の積分表示が現れる幾何イメージ（`def-14-1`, `lem-14-1`）。
-  - **§14.2 複素スターリング公式と$\Gamma'/\Gamma$の評価**：$\operatorname{Log}\Gamma(s)=(s-\frac{1}{2})\log s - s + \frac{1}{2}\log(2\pi) + O_\delta(\lvert s\rvert^{-1})$（`thm-14-1`）の完全証明と虚軸方向の指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$の意味。
-  - **§14.3 イェンセンの公式と零点個数の上界**：ブラシュケ因子による零点割り算の幾何学（`lem-14-2`）、イェンセンの公式と$n_f(r)\le \frac{1}{\log(R/r)}\log\frac{M_f(R)}{\lvert f(0)\rvert}$（`thm-14-2`）、`fig-14-01`（イェンセンの公式と零点密度・増大度の釣り合い）。
-  - **§14.4 演習問題**＋**章末余白コラム（`col-14-01`）**：ド・モアブルとスターリングの定数$\sqrt{2\pi}$（1730年）とイェンセンの1899年論文。
+  - **§15.1 対数ガンマ関数とオイラー＝マクローリンの和公式**：台形公式の端数補正から$\operatorname{Log}\Gamma(s)$の積分表示が現れる幾何イメージ（`def-15-1`, `lem-15-1`）。
+  - **§15.2 複素スターリング公式と$\Gamma'/\Gamma$の評価**：$\operatorname{Log}\Gamma(s)=(s-\frac{1}{2})\log s - s + \frac{1}{2}\log(2\pi) + O_\delta(\lvert s\rvert^{-1})$（`thm-15-1`）の完全証明と虚軸方向の指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$の意味。
+  - **§15.3 イェンセンの公式と零点個数の上界**：ブラシュケ因子による零点割り算の幾何学（`lem-15-2`）、イェンセンの公式と$n_f(r)\le \frac{1}{\log(R/r)}\log\frac{M_f(R)}{\lvert f(0)\rvert}$（`thm-15-2`）、`fig-15-01`（イェンセンの公式と零点密度・増大度の釣り合い）。
+  - **§15.4 演習問題**＋**章末余白コラム（`col-15-01`）**：ド・モアブルとスターリングの定数$\sqrt{2\pi}$（1730年）とイェンセンの1899年論文。
 
 <a id="ch-hadamard-product"></a>
-#### 第15章 整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理
-- **ファイル**: `chapters/ch15-borel-caratheodory-and-hadamard-product.md` / `exercises/ex15.md`
+#### 第16章 整関数を零点から組み立てる——ボレル＝カラテオドリの補題とアダマール分解定理
+- **ファイル**: `chapters/ch16-borel-caratheodory-and-hadamard-product.md` / `exercises/ex16.md`
 - **動機**: 零点が分かっても無零点因子$e^{g(z)}$（たとえば$e^{z^2}$）のせいで一般には因数分解が決まらない。1859年のリーマンが証明なしに前提とした$\xi(s)$の零点積展開を34年越しに正当化するため、「実部の片側上界だけで導関数を封じる」**ボレル＝カラテオドリの補題**と、一次標準因子$(1-w)e^w$を用いた**アダマール分解定理**を完全証明する。この分解こそが次章の$-\zeta'/\zeta$部分分数展開と第III部の明示公式を生み出す心臓部である。
 - **節構成**:
-  - **§15.1 シュワルツの補題とボレル＝カラテオドリの補題**：なぜ$\lvert e^{g(z)}\rvert = e^{\operatorname{Re}g(z)}$から「実部の片側上界」しか得られないのか、そしてメビウス変換とシュワルツの補題がなぜ実部上界を導関数上界へ変換するのか（`lem-15-1`, `prop-15-1`）。
-  - **§15.2 整関数の位数とワイエルシュトラスの一次標準因子**：単純積$\prod(1-z/a_k)$の発散を$E_1(w)=(1-w)e^w$の1次項相殺で$1-O(w^2)$へ変える発明と零点計数（`def-15-1`, `lem-15-2`）。
-  - **§15.3 位数1以下の整関数のアダマール分解定理**：鳩の巣原理による零点回避円周の選択と完全証明（`thm-15-1`）、`fig-15-01`（一次標準因子とアダマール標準積の収束）。
-  - **§15.4 演習問題**＋**章末余白コラム（`col-15-01`）**：1893年アダマールの整関数論文と「多項式の因数分解」の無限化。
+  - **§16.1 シュワルツの補題とボレル＝カラテオドリの補題**：なぜ$\lvert e^{g(z)}\rvert = e^{\operatorname{Re}g(z)}$から「実部の片側上界」しか得られないのか、そしてメビウス変換とシュワルツの補題がなぜ実部上界を導関数上界へ変換するのか（`lem-16-1`, `prop-16-1`）。
+  - **§16.2 整関数の位数とワイエルシュトラスの一次標準因子**：単純積$\prod(1-z/a_k)$の発散を$E_1(w)=(1-w)e^w$の1次項相殺で$1-O(w^2)$へ変える発明と零点計数（`def-16-1`, `lem-16-2`）。
+  - **§16.3 位数1以下の整関数のアダマール分解定理**：鳩の巣原理による零点回避円周の選択と完全証明（`thm-16-1`）、`fig-16-01`（一次標準因子とアダマール標準積の収束）。
+  - **§16.4 演習問題**＋**章末余白コラム（`col-16-01`）**：1893年アダマールの整関数論文と「多項式の因数分解」の無限化。
 
 <a id="ch-zeros"></a>
-#### 第16章 臨界帯の幾何学とリーマン予想——$\xi(s)$の零点展開と個数公式$N(T)$
-- **ファイル**: `chapters/ch16-critical-strip-zeros-and-riemann-hypothesis.md` / `exercises/ex16.md`
+#### 第17章 臨界帯の幾何学とリーマン予想——$\xi(s)$の零点展開と個数公式$N(T)$
+- **ファイル**: `chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` / `exercises/ex17.md`
 - **動機**: 前章までの道具を$\xi(s)$に総動員し、非自明零点の臨界帯への閉じ込め、$\xi(s)$の零点無限積と$-\zeta'(s)/\zeta(s)$の部分分数展開、高さ$T$までの零点個数公式$N(T)$を証明して、ついに**リーマン予想**を厳密に定式化する。
 - **節構成**:
-  - **§16.1 非自明零点の閉じ込めと4つ組対称性**：$0\le \beta\le 1$への閉じ込めと$\{\rho, 1-\rho, \overline{\rho}, 1-\overline{\rho}\}$の対称性（`thm-16-1`）、`fig-16-01`（零点の4つ組対称性と臨界線への退化）。
-  - **§16.2 $\xi(s)$のアダマール積と$\zeta'(s)/\zeta(s)$の部分分数展開**：$\xi(s)$の位数1証明（`lem-16-1`）、$\xi(s)=e^{A+Bs}\prod_\rho(1-s/\rho)e^{s/\rho}$、非自明零点の無限性、$\zeta'/\zeta$の部分分数展開（`thm-16-2`）。
-  - **§16.3 リーマン＝フォン・マンゴルトの零点個数公式$N(T)$と局所密度**：$\Gamma(s/2)$の偏角加速が零点密度$\frac{\log(T/2\pi)}{2\pi}$を生む直観、バックルント法による$S(T)=O(\log T)$と$N(T)$の完全証明（`def-16-1`, `lem-16-2`, `lem-16-3`, `thm-16-3`）、`fig-16-02`（$N(T)$の階段と理論曲線）。
-  - **§16.4 ハーディの$Z(t)$関数とリーマン予想の厳密な定式化**：$Z(t)$の実数値性・符号反転（`def-16-2`, `thm-16-4`）、リーマン予想（RH）と$\Theta$の厳密定義（`def-16-3`）、`fig-16-03`（ハーディ$Z(t)$のグラフ）。
-  - **§16.5 演習問題**＋**章末余白コラム（`col-16-01`）**：ジーゲルが発掘したリーマンの手計算遺稿（1932年）とフォン・マンゴルト（1905年）の$N(T)$証明。
+  - **§17.1 非自明零点の閉じ込めと4つ組対称性**：$0\le \beta\le 1$への閉じ込めと$\{\rho, 1-\rho, \overline{\rho}, 1-\overline{\rho}\}$の対称性（`thm-17-1`）、`fig-17-01`（零点の4つ組対称性と臨界線への退化）。
+  - **§17.2 $\xi(s)$のアダマール積と$\zeta'(s)/\zeta(s)$の部分分数展開**：$\xi(s)$の位数1証明（`lem-17-1`）、$\xi(s)=e^{A+Bs}\prod_\rho(1-s/\rho)e^{s/\rho}$、非自明零点の無限性、$\zeta'/\zeta$の部分分数展開（`thm-17-2`）。
+  - **§17.3 リーマン＝フォン・マンゴルトの零点個数公式$N(T)$と局所密度**：$\Gamma(s/2)$の偏角加速が零点密度$\frac{\log(T/2\pi)}{2\pi}$を生む直観、バックルント法による$S(T)=O(\log T)$と$N(T)$の完全証明（`def-17-1`, `lem-17-2`, `lem-17-3`, `thm-17-3`）、`fig-17-02`（$N(T)$の階段と理論曲線）。
+  - **§17.4 ハーディの$Z(t)$関数とリーマン予想の厳密な定式化**：$Z(t)$の実数値性・符号反転（`def-17-2`, `thm-17-4`）、リーマン予想（RH）と$\Theta$の厳密定義（`def-17-3`）、`fig-17-03`（ハーディ$Z(t)$のグラフ）。
+  - **§17.5 演習問題**＋**章末余白コラム（`col-17-01`）**：ジーゲルが発掘したリーマンの手計算遺稿（1932年）とフォン・マンゴルト（1905年）の$N(T)$証明。
 
 ---
 
 ### 第III部：明示公式・1859年原論文の読解・古典の壁
 
 <a id="ch-improper-schwartz"></a>
-#### 第17章 無限積分を自在に操る——広義リーマン積分の極限交換とシュワルツ空間$\mathcal{S}(\mathbb{R})$
-- **ファイル**: `chapters/ch17-improper-integrals-and-schwartz-space.md` / `exercises/ex17.md`
+#### 第18章 無限積分を自在に操る——広義リーマン積分の極限交換とシュワルツ空間$\mathcal{S}(\mathbb{R})$
+- **ファイル**: `chapters/ch18-improper-integrals-and-schwartz-space.md` / `exercises/ex18.md`
 - **動機**: 素数の階段を「波（周波数）」へ分解するフーリエ解析に踏み込む前に、ルベーグ積分を仮定せず大学初年次の微積分だけで自己完結できるよう、無限区間上の広義リーマン積分における極限交換・微分交換・フビニ型反復積分交換を正面から完全証明する。さらに無限遠でどんな多項式よりも速く減衰し何回微分しても壊れない理想的な試験関数の舞台——**シュワルツ空間$\mathcal{S}(\mathbb{R})$**——を導入し、なぜこの空間だとフーリエ変換が完全に閉じて双対性を保つのかを噛み砕く。
 - **節構成**:
-  - **§17.1 なぜ無限積分の極限交換は危険なのか——広義リーマン積分の優収束型極限交換定理**：単なる各点収束で積分値が逃げる反例と、局所可積分優関数による優収束型極限交換・積分記号下微分の完全証明（`thm-17-1`、ルベーグ積分との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.1 参照）。
-  - **§17.2 無限領域上のフビニ型積分順序交換定理**：$\int_a^\infty\int_c^\infty \lvert f(x,y)\rvert\,dy\,dx < \infty$型の区分的連続関数に対する広義リーマン積分の反復積分順序交換定理（`thm-17-2`）の完全証明。
-  - **§17.3 シュワルツ空間$\mathcal{S}(\mathbb{R})$とフーリエ変換の双対性**：$\mathcal{S}(\mathbb{R})$の定義、微分と多項式乗算の交換則、$\mathcal{S}(\mathbb{R})$がフーリエ変換で不変であること（`thm-17-3`）の完全証明、`fig-17-01`（減衰と滑らかさの双対性）。
-  - **§17.4 演習問題**＋**章末余白コラム（`col-17-01`）**：無限積分の厳密化の歴史と「良い関数空間」の追求。
+  - **§18.1 なぜ無限積分の極限交換は危険なのか——広義リーマン積分の優収束型極限交換定理**：単なる各点収束で積分値が逃げる反例と、局所可積分優関数による優収束型極限交換・積分記号下微分の完全証明（`thm-18-1`、ルベーグ積分との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.1 参照）。
+  - **§18.2 無限領域上のフビニ型積分順序交換定理**：$\int_a^\infty\int_c^\infty \lvert f(x,y)\rvert\,dy\,dx < \infty$型の区分的連続関数に対する広義リーマン積分の反復積分順序交換定理（`thm-18-2`）の完全証明。
+  - **§18.3 シュワルツ空間$\mathcal{S}(\mathbb{R})$とフーリエ変換の双対性**：$\mathcal{S}(\mathbb{R})$の定義、微分と多項式乗算の交換則、$\mathcal{S}(\mathbb{R})$がフーリエ変換で不変であること（`thm-18-3`）の完全証明、`fig-18-01`（減衰と滑らかさの双対性）。
+  - **§18.4 演習問題**＋**章末余白コラム（`col-18-01`）**：無限積分の厳密化の歴史と「良い関数空間」の追求。
 
 <a id="ch-fourier"></a>
-#### 第18章 波を分解するレンズ——ガウスの自己双対性とフーリエ反転公式
-- **ファイル**: `chapters/ch18-fourier-transform-and-inversion.md` / `exercises/ex18.md`
-- **動機**: フーリエ変換で関数を周波数スペクトルへ分解したあと、「もとの関数を間違いなく復元できる」ことを保証するのが**フーリエ反転公式**である。第6章の周回路シフトを使ってガウス関数$e^{-\pi x^2}$がフーリエ変換で自分自身に戻る自己双対性を示し、そのガウス核を近似単位元（ぼかしレンズ）として反転公式とエネルギー保存則（プランシュレル／パーセバル等式）を完全証明する。メリン変換・ポアソン和公式・明示公式すべてを駆動する解析のレンズである。
+#### 第19章 波を分解するレンズ——ガウスの自己双対性とフーリエ反転公式
+- **ファイル**: `chapters/ch19-fourier-transform-and-inversion.md` / `exercises/ex19.md`
+- **動機**: フーリエ変換で関数を周波数スペクトルへ分解したあと、「もとの関数を間違いなく復元できる」ことを保証するのが**フーリエ反転公式**である。第7章の周回路シフトを使ってガウス関数$e^{-\pi x^2}$がフーリエ変換で自分自身に戻る自己双対性を示し、そのガウス核を近似単位元（ぼかしレンズ）として反転公式とエネルギー保存則（プランシュレル／パーセバル等式）を完全証明する。メリン変換・ポアソン和公式・明示公式すべてを駆動する解析のレンズである。
 - **節構成**:
-  - **§18.1 長方形周回路によるガウス関数$e^{-\pi x^2}$の自己双対性**：第6章の長方形路平行移動により$\widehat{e^{-\pi x^2}}(y)=e^{-\pi y^2}$およびガウス積分$\int_{-\infty}^\infty e^{-\pi x^2}\,dx=1$（`thm-18-1`）を完全証明。
-  - **§18.2 ガウス近似単位元とフーリエ反転公式**：畳み込みの交換とガウスのぼかし極限による$\mathcal{S}(\mathbb{R})$上のフーリエ反転公式（`thm-18-2`）の完全証明、`fig-18-01`（ガウス窓幅と周波数広がりの不確定性）。
-  - **§18.3 プランシュレル等式とパーセバルの等式**：$\int f(x)\overline{g(x)}\,dx = \int \widehat{f}(y)\overline{\widehat{g}(y)}\,dy$および$L^2$ノルム保存（`thm-18-3`）の完全証明。
-  - **§18.4 演習問題**＋**章末余白コラム（`col-18-01`）**：フーリエの1807年熱伝導論文と解析学における反転公式の誕生。
+  - **§19.1 長方形周回路によるガウス関数$e^{-\pi x^2}$の自己双対性**：第7章の長方形路平行移動により$\widehat{e^{-\pi x^2}}(y)=e^{-\pi y^2}$およびガウス積分$\int_{-\infty}^\infty e^{-\pi x^2}\,dx=1$（`thm-19-1`）を完全証明。
+  - **§19.2 ガウス近似単位元とフーリエ反転公式**：畳み込みの交換とガウスのぼかし極限による$\mathcal{S}(\mathbb{R})$上のフーリエ反転公式（`thm-19-2`）の完全証明、`fig-19-01`（ガウス窓幅と周波数広がりの不確定性）。
+  - **§19.3 プランシュレル等式とパーセバルの等式**：$\int f(x)\overline{g(x)}\,dx = \int \widehat{f}(y)\overline{\widehat{g}(y)}\,dy$および$L^2$ノルム保存（`thm-19-3`）の完全証明。
+  - **§19.4 演習問題**＋**章末余白コラム（`col-19-01`）**：フーリエの1807年熱伝導論文と解析学における反転公式の誕生。
 
 <a id="ch-poisson-theta"></a>
-#### 第19章 周期化が生む鏡——フーリエ級数・ポアソン和公式とヤコビのテータ反転
-- **ファイル**: `chapters/ch19-fourier-series-poisson-and-theta.md` / `exercises/ex19.md`
-- **動機**: 不連続関数の周期波での振る舞い（跳びの点の中点収束）を押さえたうえで、関数を整数点ごとに足し上げる周期化から**ポアソン和公式**を証明し、ヤコビのテータ変換公式$\theta(1/t)=\sqrt{t}\theta(t)$を導く。ここで手にするテータ変換こそが、第24章のリーマン原論文第2証明・第40章のディリクレ$L$関数・第45章の格子テータ級数へ一直線に繋がる黄金の鍵である。
+#### 第20章 周期化が生む鏡——フーリエ級数・ポアソン和公式とヤコビのテータ反転
+- **ファイル**: `chapters/ch20-fourier-series-poisson-and-theta.md` / `exercises/ex20.md`
+- **動機**: 不連続関数の周期波での振る舞い（跳びの点の中点収束）を押さえたうえで、関数を整数点ごとに足し上げる周期化から**ポアソン和公式**を証明し、ヤコビのテータ変換公式$\theta(1/t)=\sqrt{t}\theta(t)$を導く。ここで手にするテータ変換こそが、第25章のリーマン原論文第2証明・第41章のディリクレ$L$関数・第46章の格子テータ級数へ一直線に繋がる黄金の鍵である。
 - **節構成**:
-  - **§19.1 フーリエ級数とディリクレ＝ジョルダンの定理（中点収束）**：周期1の区分的$C^1$級関数に対するディリクレ核・フェイェール核と中点収束定理（`thm-19-1`）の完全証明、`fig-19-01`（ギブズ現象と中点収束）。
-  - **§19.2 周期化とポアソン和公式の完全証明**：$\mathcal{S}(\mathbb{R})$関数の周期化$\sum_{n\in\mathbb{Z}}f(x+n)$に対するポアソン和公式$\sum_{n\in\mathbb{Z}}f(n)=\sum_{n\in\mathbb{Z}}\widehat{f}(n)$（`thm-19-2`）の完全証明。
-  - **§19.3 ヤコビのテータ関数と反転対称性$\theta(1/t)=\sqrt{t}\theta(t)$**：ガウス関数へのポアソン和公式適用による$\theta(1/t)=\sqrt{t}\theta(t)$（`thm-19-3`）の導出と$t\to 0+$挙動、`fig-19-02`（空間と周波数の双対スパイク）。
-  - **§19.4 演習問題**＋**章末余白コラム（`col-19-01`）**：ディリクレの1829年厳密証明とヤコビの楕円関数から生まれたテータ変換。
+  - **§20.1 フーリエ級数とディリクレ＝ジョルダンの定理（中点収束）**：周期1の区分的$C^1$級関数に対するディリクレ核・フェイェール核と中点収束定理（`thm-20-1`）の完全証明、`fig-20-01`（ギブズ現象と中点収束）。
+  - **§20.2 周期化とポアソン和公式の完全証明**：$\mathcal{S}(\mathbb{R})$関数の周期化$\sum_{n\in\mathbb{Z}}f(x+n)$に対するポアソン和公式$\sum_{n\in\mathbb{Z}}f(n)=\sum_{n\in\mathbb{Z}}\widehat{f}(n)$（`thm-20-2`）の完全証明。
+  - **§20.3 ヤコビのテータ関数と反転対称性$\theta(1/t)=\sqrt{t}\theta(t)$**：ガウス関数へのポアソン和公式適用による$\theta(1/t)=\sqrt{t}\theta(t)$（`thm-20-3`）の導出と$t\to 0+$挙動、`fig-20-02`（空間と周波数の双対スパイク）。
+  - **§20.4 演習問題**＋**章末余白コラム（`col-20-01`）**：ディリクレの1829年厳密証明とヤコビの楕円関数から生まれたテータ変換。
 
 <a id="ch-mellin"></a>
-#### 第20章 階段を滑らかに撫でる——対数スケールのメリン変換と平滑化素数和
-- **ファイル**: `chapters/ch20-mellin-transform-and-smoothing.md` / `exercises/ex20.md`
-- **動機**: 掛け算の世界を足し算に写す対数スケール$x=e^u$でメリン変換を導入し、滑らかな窓関数$w\in C_c^\infty(0,\infty)$で撫でた平滑化素数冪和の絶対収束ペロン表示を確立する。ここで学ぶ平滑化の考え方は第21章の明示公式に直結し、さらに後半（第36章・第41章・第52〜58章）で異なる重みを付けた平滑化素数冪和を扱う際の基礎にもなる。
+#### 第21章 階段を滑らかに撫でる——対数スケールのメリン変換と平滑化素数和
+- **ファイル**: `chapters/ch21-mellin-transform-and-smoothing.md` / `exercises/ex21.md`
+- **動機**: 掛け算の世界を足し算に写す対数スケール$x=e^u$でメリン変換を導入し、滑らかな窓関数$w\in C_c^\infty(0,\infty)$で撫でた平滑化素数冪和の絶対収束ペロン表示を確立する。ここで学ぶ平滑化の考え方は第22章の明示公式に直結し、さらに後半（第37章・第42章・第53〜59章）で異なる重みを付けた平滑化素数冪和を扱う際の基礎にもなる。
 - **節構成**:
-  - **§20.1 対数スケール$x=e^u$とメリン反転・パーセバル公式**：フーリエ反転公式の変数変換によるメリン反転公式とメリン＝パーセバル公式（`thm-20-1`）、$\widetilde{e^{-x}}(s)=\Gamma(s)$の完全証明。
-  - **§20.2 バンプ関数と対称軟化子の構成**：$C_c^\infty(\mathbb{R})$に属する明示的バンプ関数と対称軟化子$\eta_\varepsilon$の構成、跳びの点での中点収束（`thm-20-2`）の完全証明。
-  - **§20.3 平滑化素数和と絶対収束ペロン表示**：部分積分による$\widetilde{w}(\sigma+it)\ll_{\sigma,k}(\lvert t\rvert+1)^{-k}$の急減少評価と絶対収束表示$\sum a_n w(n/x)=\frac{1}{2\pi i}\int_{(c)}F(s)\widetilde{w}(s)x^s\,ds$（`thm-20-3`）の完全証明、`fig-20-01`（軟化子バンド幅とメリン急減少の双対）。
-  - **§20.4 演習問題**＋**章末余白コラム（`col-20-01`）**：メリン（1896–1902年）の積分変換と現代数論の「平滑化」技法。
+  - **§21.1 対数スケール$x=e^u$とメリン反転・パーセバル公式**：フーリエ反転公式の変数変換によるメリン反転公式とメリン＝パーセバル公式（`thm-21-1`）、$\widetilde{e^{-x}}(s)=\Gamma(s)$の完全証明。
+  - **§21.2 バンプ関数と対称軟化子の構成**：$C_c^\infty(\mathbb{R})$に属する明示的バンプ関数と対称軟化子$\eta_\varepsilon$の構成、跳びの点での中点収束（`thm-21-2`）の完全証明。
+  - **§21.3 平滑化素数和と絶対収束ペロン表示**：部分積分による$\widetilde{w}(\sigma+it)\ll_{\sigma,k}(\lvert t\rvert+1)^{-k}$の急減少評価と絶対収束表示$\sum a_n w(n/x)=\frac{1}{2\pi i}\int_{(c)}F(s)\widetilde{w}(s)x^s\,ds$（`thm-21-3`）の完全証明、`fig-21-01`（軟化子バンド幅とメリン急減少の双対）。
+  - **§21.4 演習問題**＋**章末余白コラム（`col-21-01`）**：メリン（1896–1902年）の積分変換と現代数論の「平滑化」技法。
 
 <a id="ch-distributions-weil"></a>
-#### 第21章 階段の微分と数のスペクトル——シュワルツ超関数とヴェイユ型平滑化明示公式
-- **ファイル**: `chapters/ch21-distributions-and-weil-explicit-formula.md` / `exercises/ex21.md`
-- **動機（段階3前半）**: 「階段関数$\psi(x)$を微分すると素数冪に立ったデルタ関数のスパイク列$\sum \Lambda(n)\delta_n$になる」という直感を**シュワルツ超関数**の言葉で厳密化し、直後の**ヴェイユ型平滑化明示公式**を絶対収束のまま積分路を動かすだけで1行の濁りもなく証明する。ここで初めて「素数の和」と「ゼータ零点の和」が等号で結ばれ、第36章・第41章・第57〜58章の平滑化帰着法に直結する武器が完成する。
+#### 第22章 階段の微分と数のスペクトル——シュワルツ超関数とヴェイユ型平滑化明示公式
+- **ファイル**: `chapters/ch22-distributions-and-weil-explicit-formula.md` / `exercises/ex22.md`
+- **動機（段階3前半）**: 「階段関数$\psi(x)$を微分すると素数冪に立ったデルタ関数のスパイク列$\sum \Lambda(n)\delta_n$になる」という直感を**シュワルツ超関数**の言葉で厳密化し、直後の**ヴェイユ型平滑化明示公式**を絶対収束のまま積分路を動かすだけで1行の濁りもなく証明する。ここで初めて「素数の和」と「ゼータ零点の和」が等号で結ばれ、第37章・第42章・第58〜59章の平滑化帰着法に直結する武器が完成する。
 - **節構成**:
-  - **§21.1 シュワルツ超関数$\mathcal{D}'(\mathbb{R})$とディラックのデルタ**：試験関数上の連続線形汎関数としての超関数、正則超関数、超関数微分と$H'=\delta_0$（`thm-21-1`）。
-  - **§21.2 緩増加超関数$\mathcal{S}'(\mathbb{R})$と素数階段の微分公式**：$\mathcal{S}'(\mathbb{R})$上のフーリエ変換、$\psi'(x)=\sum\Lambda(n)\delta_n$、および超関数版ポアソン和公式（`thm-21-2`、一般の$L^1_{\mathrm{loc}}$埋め込みとの対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.2 参照）。
-  - **§21.3 ヴェイユ型平滑化明示公式の完全証明**：$w\in C_c^\infty(0,\infty)$に対する平滑化明示公式（`thm-21-3`）を絶対収束のまま積分路を左へ移して完全証明し、$\sum_\rho \widetilde{w}(\rho)$がなぜ素数の揺らぎを表すのかを解剖、`fig-21-01`（平滑化明示公式の両辺数値一致）。
-  - **§21.4 演習問題**＋**章末余白コラム（`col-21-01`）**：ローラン・シュワルツの超関数（1945–1950年）とアンドレ・ヴェイユの明示公式（1952年）。
+  - **§22.1 シュワルツ超関数$\mathcal{D}'(\mathbb{R})$とディラックのデルタ**：試験関数上の連続線形汎関数としての超関数、正則超関数、超関数微分と$H'=\delta_0$（`thm-22-1`）。
+  - **§22.2 緩増加超関数$\mathcal{S}'(\mathbb{R})$と素数階段の微分公式**：$\mathcal{S}'(\mathbb{R})$上のフーリエ変換、$\psi'(x)=\sum\Lambda(n)\delta_n$、および超関数版ポアソン和公式（`thm-22-2`、一般の$L^1_{\mathrm{loc}}$埋め込みとの対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.2 参照）。
+  - **§22.3 ヴェイユ型平滑化明示公式の完全証明**：$w\in C_c^\infty(0,\infty)$に対する平滑化明示公式（`thm-22-3`）を絶対収束のまま積分路を左へ移して完全証明し、$\sum_\rho \widetilde{w}(\rho)$がなぜ素数の揺らぎを表すのかを解剖、`fig-22-01`（平滑化明示公式の両辺数値一致）。
+  - **§22.4 演習問題**＋**章末余白コラム（`col-22-01`）**：ローラン・シュワルツの超関数（1945–1950年）とアンドレ・ヴェイユの明示公式（1952年）。
 
 <a id="ch-perron-distributions"></a>
-#### 第22章 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価
-- **ファイル**: `chapters/ch22-perron-formula-and-horizontal-contours.md` / `exercises/ex22.md`
+#### 第23章 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価
+- **ファイル**: `chapters/ch23-perron-formula-and-horizontal-contours.md` / `exercises/ex23.md`
 - **動機**: 平滑化された窓$w$を外し、ぎざぎざの鋭い階段関数$\psi_0(x)$そのものに対する明示公式へ到達するためには、不連続な指示関数を切り出す**打ち切りペロン公式**と、$\zeta'(s)/\zeta(s)$の極（非自明零点）を避けて水平線を安全に渡るための定量評価が要る。なぜこの2つの道具が不可欠で、どう組み合わせれば極限$T\to\infty$が制御できるかを丁寧に準備するつなぎの章である。
 - **節構成**:
-  - **§22.1 不連続積分と打ち切りペロン公式の完全証明**：$\frac{1}{2\pi i}\int_{(c)}\frac{y^s}{s}\,ds$の不連続値と誤差評価付き打ち切りペロン公式（`thm-22-1`）の完全証明、`fig-22-01`（打ち切り高さ$T$によるペロン積分の振動）。
-  - **§22.2 零点の隙間を通る「良い高さ$T$」と水平路上の$-\zeta'/\zeta$評価**：第16章の局所密度$O(\log T)$を用いて零点から$\gg (\log T)^{-1}$離れた高さ$T_k$を選び、水平線上で$-\frac{\zeta'(\sigma+iT_k)}{\zeta(\sigma+iT_k)}\ll (\log T_k)^2$を示す（`thm-22-2`）。
-  - **§22.3 左垂直線上の積分評価と打ち切り明示公式**：$\sigma=-M$（奇負整数半直線）の遠方評価と有界高さ打ち切り明示公式（`thm-22-3`）の完全証明。
-  - **§22.4 演習問題**＋**章末余白コラム（`col-22-01`）**：オスカー・ペロン（1908年）の積分公式と零点回避の職人芸。
+  - **§23.1 不連続積分と打ち切りペロン公式の完全証明**：$\frac{1}{2\pi i}\int_{(c)}\frac{y^s}{s}\,ds$の不連続値と誤差評価付き打ち切りペロン公式（`thm-23-1`）の完全証明、`fig-23-01`（打ち切り高さ$T$によるペロン積分の振動）。
+  - **§23.2 零点の隙間を通る「良い高さ$T$」と水平路上の$-\zeta'/\zeta$評価**：第17章の局所密度$O(\log T)$を用いて零点から$\gg (\log T)^{-1}$離れた高さ$T_k$を選び、水平線上で$-\frac{\zeta'(\sigma+iT_k)}{\zeta(\sigma+iT_k)}\ll (\log T_k)^2$を示す（`thm-23-2`）。
+  - **§23.3 左垂直線上の積分評価と打ち切り明示公式**：$\sigma=-M$（奇負整数半直線）の遠方評価と有界高さ打ち切り明示公式（`thm-23-3`）の完全証明。
+  - **§23.4 演習問題**＋**章末余白コラム（`col-23-01`）**：オスカー・ペロン（1908年）の積分公式と零点回避の職人芸。
 
 <a id="ch-explicit-formula"></a>
-#### 第23章 素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ
-- **ファイル**: `chapters/ch23-explicit-formula-and-spectrum.md` / `exercises/ex23.md`
+#### 第24章 素数が奏でるスペクトル——フォン・マンゴルトの明示公式と零点波形の重ね合わせ
+- **ファイル**: `chapters/ch24-explicit-formula-and-spectrum.md` / `exercises/ex24.md`
 - **動機（段階3後半）**: 前章の打ち切り明示公式で$T_k\to\infty$の極限を厳密に取り、ついに**フォン・マンゴルトの明示公式**を完成させる。素数の階段$\psi_0(x)$の誤差が「非自明零点$\rho=\beta+i\gamma$の奏でる波$-x^\rho/\rho$の無限和」として書き表される瞬間を味わい、なぜ実部$\beta$が振幅・虚部$\gamma$が周波数なのかをスペクトル解析の視点から徹底解剖する。
 - **節構成**:
-  - **§23.1 自明零点の留数和と定数項$-\log(2\pi)$の確定**：左半平面の$s=-2n$の寄与$-\frac{1}{2}\log(1-x^{-2})$と$s=0$の留数$-\frac{\zeta'(0)}{\zeta(0)}=-\log(2\pi)$の計算（`lem-23-1`）。
-  - **§23.2 フォン・マンゴルトの明示公式の完全証明**：対称和$\sum_{\lvert\gamma\rvert<T}\frac{x^\rho}{\rho}$の極限収束と$\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log 2\pi-\frac{1}{2}\log(1-x^{-2})$（`thm-23-1`）の完全証明。
-  - **§23.3 零点のスペクトル解剖——実部$\beta$は振幅、虚部$\gamma$は周波数**：$x^\rho = x^\beta e^{i\gamma\log x}$の波形の重ね合わせとリーマン予想の音響学的意味、`fig-23-01`（零点波形の重ね合わせと$\beta,\gamma$スライダー）。
-  - **§23.4 演習問題**＋**章末余白コラム（`col-23-01`）**：ハンス・フォン・マンゴルトが$\Pi_0(x)$から$\psi_0(x)$へ視点を移して掴んだ1895年の完全証明。
+  - **§24.1 自明零点の留数和と定数項$-\log(2\pi)$の確定**：左半平面の$s=-2n$の寄与$-\frac{1}{2}\log(1-x^{-2})$と$s=0$の留数$-\frac{\zeta'(0)}{\zeta(0)}=-\log(2\pi)$の計算（`lem-24-1`）。
+  - **§24.2 フォン・マンゴルトの明示公式の完全証明**：対称和$\sum_{\lvert\gamma\rvert<T}\frac{x^\rho}{\rho}$の極限収束と$\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log 2\pi-\frac{1}{2}\log(1-x^{-2})$（`thm-24-1`）の完全証明。
+  - **§24.3 零点のスペクトル解剖——実部$\beta$は振幅、虚部$\gamma$は周波数**：$x^\rho = x^\beta e^{i\gamma\log x}$の波形の重ね合わせとリーマン予想の音響学的意味、`fig-24-01`（零点波形の重ね合わせと$\beta,\gamma$スライダー）。
+  - **§24.4 演習問題**＋**章末余白コラム（`col-24-01`）**：ハンス・フォン・マンゴルトが$\Pi_0(x)$から$\psi_0(x)$へ視点を移して掴んだ1895年の完全証明。
 
 <a id="ch-riemann-1859"></a>
-#### 第24章 1859年、リーマンの原論文を読み解く——8ページの設計図とミッシングリンク
-- **ファイル**: `chapters/ch24-reading-riemann-1859.md` / `exercises/ex24.md`
-- **動機**: 第1〜23章で構築した現代の道具を総動員し、1859年のリーマン原論文全8ページを記号の対照・テータ関数による関数等式の第2証明・$\Pi_0(x)$と$R(x)$の公式まで完全に読み解く。
+#### 第25章 1859年、リーマンの原論文を読み解く——8ページの設計図とミッシングリンク
+- **ファイル**: `chapters/ch25-reading-riemann-1859.md` / `exercises/ex25.md`
+- **動機**: 第2〜24章で構築した現代の道具を総動員し、1859年のリーマン原論文全8ページを記号の対照・テータ関数による関数等式の第2証明・$\Pi_0(x)$と$R(x)$の公式まで完全に読み解く。
 - **節構成**:
-  - **§24.1 原論文の記号と現代記号の完全対照表**：リーマンの$f(x)=\Pi(x)$、リーマンの$\psi(x)=\frac{1}{2}(\theta(x)-1)$、$\xi(t)$の記号整理。
-  - **§24.2 テータ変換による関数等式の第2証明（原論文前半）**：第19章のテータ変換$\theta(1/t)=\sqrt{t}\theta(t)$とメリン変換による$\pi^{-s/2}\Gamma(s/2)\zeta(s)$の対称表示（`thm-24-1`）の完全証明（第52〜57章への最大伏線）。
-  - **§24.3 $\Pi_0(x)$の明示公式とリーマンの近似関数$R(x)$（原論文後半）**：$\log\zeta(s)$のメリン表示と対称ペアリングによる$\Pi_0(x)$の公式およびメビウス反転による$R(x)$（`thm-24-2`）の導出、`fig-24-01`（$\operatorname{Li}(x)$ vs $R(x)$精度比較）。
-  - **§24.4 原論文の総括と167年残されたミッシングリンク**：リーマンが示したこと・後世が埋めたこと・*sehr wahrscheinlich*の問いの整理。
-  - **§24.5 演習問題**＋**章末余白コラム（`col-24-01`）**：32歳のリーマンがベルリン・アカデミー会員就任記念に書いた「未完の設計図」（1859年）。
+  - **§25.1 原論文の記号と現代記号の完全対照表**：リーマンの$f(x)=\Pi(x)$、リーマンの$\psi(x)=\frac{1}{2}(\theta(x)-1)$、$\xi(t)$の記号整理。
+  - **§25.2 テータ変換による関数等式の第2証明（原論文前半）**：第20章のテータ変換$\theta(1/t)=\sqrt{t}\theta(t)$とメリン変換による$\pi^{-s/2}\Gamma(s/2)\zeta(s)$の対称表示（`thm-25-1`）の完全証明（第53〜58章への最大伏線）。
+  - **§25.3 $\Pi_0(x)$の明示公式とリーマンの近似関数$R(x)$（原論文後半）**：$\log\zeta(s)$のメリン表示と対称ペアリングによる$\Pi_0(x)$の公式およびメビウス反転による$R(x)$（`thm-25-2`）の導出、`fig-25-01`（$\operatorname{Li}(x)$ vs $R(x)$精度比較）。
+  - **§25.4 原論文の総括と167年残されたミッシングリンク**：リーマンが示したこと・後世が埋めたこと・*sehr wahrscheinlich*の問いの整理。
+  - **§25.5 演習問題**＋**章末余白コラム（`col-25-01`）**：32歳のリーマンがベルリン・アカデミー会員就任記念に書いた「未完の設計図」（1859年）。
 
 <a id="ch-pnt"></a>
-#### 第25章 素数定理の証明と「古典的手法の壁」
-- **ファイル**: `chapters/ch25-pnt-and-classical-wall.md` / `exercises/ex25.md`
-- **動機**: 直線$\operatorname{Re}(s)=1$上に零点が存在しないことを数行の三角不等式で証明し、第2章からの宿題である**素数定理**を完結させるとともに、なぜ古典的手法では$\operatorname{Re}(s)=\frac{1}{2}$へ届かないのかという構造的壁を見抜く。
+#### 第26章 素数定理の証明と「古典的手法の壁」
+- **ファイル**: `chapters/ch26-pnt-and-classical-wall.md` / `exercises/ex26.md`
+- **動機**: 直線$\operatorname{Re}(s)=1$上に零点が存在しないことを数行の三角不等式で証明し、第3章からの宿題である**素数定理**を完結させるとともに、なぜ古典的手法では$\operatorname{Re}(s)=\frac{1}{2}$へ届かないのかという構造的壁を見抜く。
 - **節構成**:
-  - **§25.1 $\zeta(1+it)\ne 0$と古典的無零点領域**：$3+4\cos\theta+\cos 2\theta \ge 0$による$\zeta(1+it)\ne 0$および$\sigma \ge 1 - \frac{c}{\log(\lvert t\rvert+2)}$（`thm-25-1`）の完全証明、`fig-25-01`（3点の係数釣り合いと$\sigma=1$の極押し出し）。
-  - **§25.2 素数定理の完全証明（誤差項付き）**：打ち切り明示公式と無零点領域の最適結合による$\psi(x)=x+O(x\exp(-c\sqrt{\log x}))$、$\pi(x)=\operatorname{Li}(x)+O(x\exp(-c'\sqrt{\log x}))$（`thm-25-2`）の完全証明。
-  - **§25.3 条件付き評価と「古典的手法の壁」**：RH仮定下の$O(\sqrt{x}\log x)$評価（`thm-25-3`）の証明と、局所不等式・凸性評価が原理的に$\frac{1}{2}$に届かない構造的限界の解析、`fig-25-02`（無条件誤差バンド vs RH誤差バンド）。
-  - **§25.4 演習問題**＋**章末余白コラム（`col-25-01`）**：1896年の奇跡——アダマール、ド・ラ・ヴァレ・プサン、メルテンスの着想。
+  - **§26.1 $\zeta(1+it)\ne 0$と古典的無零点領域**：$3+4\cos\theta+\cos 2\theta \ge 0$による$\zeta(1+it)\ne 0$および$\sigma \ge 1 - \frac{c}{\log(\lvert t\rvert+2)}$（`thm-26-1`）の完全証明、`fig-26-01`（3点の係数釣り合いと$\sigma=1$の極押し出し）。
+  - **§26.2 素数定理の完全証明（誤差項付き）**：打ち切り明示公式と無零点領域の最適結合による$\psi(x)=x+O(x\exp(-c\sqrt{\log x}))$、$\pi(x)=\operatorname{Li}(x)+O(x\exp(-c'\sqrt{\log x}))$（`thm-26-2`）の完全証明。
+  - **§26.3 条件付き評価と「古典的手法の壁」**：RH仮定下の$O(\sqrt{x}\log x)$評価（`thm-26-3`）の証明と、局所不等式・凸性評価が原理的に$\frac{1}{2}$に届かない構造的限界の解析、`fig-26-02`（無条件誤差バンド vs RH誤差バンド）。
+  - **§26.4 演習問題**＋**章末余白コラム（`col-26-01`）**：1896年の奇跡——アダマール、ド・ラ・ヴァレ・プサン、メルテンスの着想。
 
 ---
 
 ### 第IV部：有限体と曲線上のリーマン予想
 
 <a id="ch-polynomial-rings"></a>
-#### 第26章 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ
-- **ファイル**: `chapters/ch26-ideals-and-polynomial-rings.md` / `exercises/ex26.md`
+#### 第27章 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ
+- **ファイル**: `chapters/ch27-ideals-and-polynomial-rings.md` / `exercises/ex27.md`
 - **動機**: 古典的手法の壁を越えるヒントは、「別の世界で既にリーマン予想が解かれている」という驚くべき事実にあった。その別世界の舞台である多項式環$\mathbb{F}[T]$と有限体をゼロから築くため、抽象代数を未習の読者に向けて$\mathbb{Z}/n\mathbb{Z}$の実験から可換環・イデアル・分数体を導入し、なぜ多項式環にも整数と同じ「素因数分解の一意性」が成り立つのか、そしてそこからどうして$4$元体$\mathbb{F}_4$が生まれるのかを体験する。
 - **節構成**:
-  - **§26.1 環とイデアル**：$\mathbb{Z}/n\mathbb{Z}$の実験から出発する可換環・単元・整域・体・環準同型およびイデアル・単項イデアル・剰余環・素イデアル・極大イデアルの基礎。
-  - **§26.2 準同型定理・分数体と極大イデアル**：環の準同型定理と整域の分数体$\operatorname{Frac}(R)$の構成、剰余環の整域性・体性と素イデアル・極大イデアルの同値性、および素体$\mathbb{F}_p$の確立。
-  - **§26.3 多項式の割り算・根とユークリッド互除法**：多項式環$\mathbb{F}[T]$の形式的定義・既約多項式・素元、次数公式・割り算の原理・根の個数上界・単項イデアル性とユークリッド互除法・ベズーの等式。
-  - **§26.4 $\mathbb{F}[T]$の一意分解と$4$元体$\mathbb{F}_4$の構成**：既約性・素元性・極大イデアル・剰余環体性の同値と$\mathbb{F}[T]$の算術の基本定理の完全証明、$\mathbb{F}_4=\mathbb{F}_2[T]/(T^2+T+1)$の構成と可約法との対比、`fig-26-01`（既約法と可約法の剰余環$\mathbb{F}_p[T]/(f(T))$の対比）。
-  - **§26.5 演習問題（全4問）**＋**章末余白コラム（`col-26-01`）**：デデキントのイデアルとシュタイニッツの抽象体論（1910年）——整数と多項式を貫く公理化。
+  - **§27.1 環とイデアル**：$\mathbb{Z}/n\mathbb{Z}$の実験から出発する可換環・単元・整域・体・環準同型およびイデアル・単項イデアル・剰余環・素イデアル・極大イデアルの基礎。
+  - **§27.2 準同型定理・分数体と極大イデアル**：環の準同型定理と整域の分数体$\operatorname{Frac}(R)$の構成、剰余環の整域性・体性と素イデアル・極大イデアルの同値性、および素体$\mathbb{F}_p$の確立。
+  - **§27.3 多項式の割り算・根とユークリッド互除法**：多項式環$\mathbb{F}[T]$の形式的定義・既約多項式・素元、次数公式・割り算の原理・根の個数上界・単項イデアル性とユークリッド互除法・ベズーの等式。
+  - **§27.4 $\mathbb{F}[T]$の一意分解と$4$元体$\mathbb{F}_4$の構成**：既約性・素元性・極大イデアル・剰余環体性の同値と$\mathbb{F}[T]$の算術の基本定理の完全証明、$\mathbb{F}_4=\mathbb{F}_2[T]/(T^2+T+1)$の構成と可約法との対比、`fig-27-01`（既約法と可約法の剰余環$\mathbb{F}_p[T]/(f(T))$の対比）。
+  - **§27.5 演習問題（全4問）**＋**章末余白コラム（`col-27-01`）**：デデキントのイデアルとシュタイニッツの抽象体論（1910年）——整数と多項式を貫く公理化。
 
 <a id="ch-finite-fields"></a>
-#### 第27章 有限体$\mathbb{F}_q$の存在と一意性——分解体と乗法群の巡回構造
-- **ファイル**: `chapters/ch27-polynomial-rings-and-finite-fields.md` / `exercises/ex27.md`
+#### 第28章 有限体$\mathbb{F}_q$の存在と一意性——分解体と乗法群の巡回構造
+- **ファイル**: `chapters/ch28-polynomial-rings-and-finite-fields.md` / `exercises/ex28.md`
 - **動機**: 前章で作った$\mathbb{F}_4$は例外ではなく、任意の素数べき$q=p^r$に対して位数$q$の有限体$\mathbb{F}_q$が存在し、しかも同型を除いてただ一つに決まる。この存在・一意性定理と「任意の有限体の乗法群$F^\times$は巡回群である」という極めて強い構造定理を、分解体の構成と素数標数の二項公式を通じて初等的に完全証明する。
 - **節構成**:
-  - **§27.1 標数$p$の二項公式と分解体の構成**：有限体の素数標数・素数べき位数$q=p^r$、形式微分による単純根判定、標数$p$の$p^m$乗二項公式と$X^q-X$の完全分解体の逐次構成。
-  - **§27.2 有限体の乗法群$F^\times$の巡回性**：乗法位数と約数$d\mid(q-1)$に対する位数$d$の元の個数公式$N_{F^\times}(d)=\varphi(d)$による任意の有限体の乗法群$F^\times$の巡回性と原始元の存在の完全証明。
-  - **§27.3 有限体$\mathbb{F}_q$の存在・一意性と原始元の最小多項式・任意次数既約多項式**：有限体$\mathbb{F}_q$の存在・同型を除く一意性、原始元の最小多項式による表示、任意次数の既約多項式の存在の完全証明と$\mathbb{F}_4,\mathbb{F}_9$の具体例、`fig-27-01`（$\mathbb{F}_q^\times$の巡回構造と原始元）。
-  - **§27.4 演習問題（全4問）**＋**章末余白コラム（`col-27-01`）**：ガロア1830年の「虚の根」とムーア1893年発表・1896年公刊の一意性定理。
+  - **§28.1 標数$p$の二項公式と分解体の構成**：有限体の素数標数・素数べき位数$q=p^r$、形式微分による単純根判定、標数$p$の$p^m$乗二項公式と$X^q-X$の完全分解体の逐次構成。
+  - **§28.2 有限体の乗法群$F^\times$の巡回性**：乗法位数と約数$d\mid(q-1)$に対する位数$d$の元の個数公式$N_{F^\times}(d)=\varphi(d)$による任意の有限体の乗法群$F^\times$の巡回性と原始元の存在の完全証明。
+  - **§28.3 有限体$\mathbb{F}_q$の存在・一意性と原始元の最小多項式・任意次数既約多項式**：有限体$\mathbb{F}_q$の存在・同型を除く一意性、原始元の最小多項式による表示、任意次数の既約多項式の存在の完全証明と$\mathbb{F}_4,\mathbb{F}_9$の具体例、`fig-28-01`（$\mathbb{F}_q^\times$の巡回構造と原始元）。
+  - **§28.4 演習問題（全4問）**＋**章末余白コラム（`col-28-01`）**：ガロア1830年の「虚の根」とムーア1893年発表・1896年公刊の一意性定理。
 
 <a id="ch-frobenius-orbits"></a>
-#### 第28章 標数$p$のフロベニウス写像——固定体・軌道と$X^{q^n}-X$の既約分解
-- **ファイル**: `chapters/ch28-frobenius-orbits.md` / `exercises/ex28.md`
+#### 第29章 標数$p$のフロベニウス写像——固定体・軌道と$X^{q^n}-X$の既約分解
+- **ファイル**: `chapters/ch29-frobenius-orbits.md` / `exercises/ex29.md`
 - **動機**: 標数$p$の体では二項展開の中間項がすべて消え、$(x+y)^p=x^p+y^p$という加法を保つ性質が成り立つ。この$p$乗写像・$q$乗写像（フロベニウス写像）を体一般の単射性から有限体上の自己同型（全単射）として捉え直し、固定体による部分体の決定と$X^{q^n}-X$の既約多項式分解を$\mathbb{F}_4,\mathbb{F}_9$における軌道から基礎体$\mathbb{F}_2,\mathbb{F}_3$上の既約多項式を列挙する計算とともに体得する。
 - **節構成**:
-  - **§28.1 $p$乗・$q$乗フロベニウス写像の単射性と有限体での可逆性**：絶対フロベニウス$\varphi_p(x)=x^p$と$q$乗フロベニウス$\mathrm{Frob}_q(x)=x^q$、体上での単射性・有限体での全単射（自己同型）性と無限体$\mathbb{F}_p(T)$での非全射反例。
-  - **§28.2 固定体による部分体決定と$X^{q^n}-X$の既約分解**：固定体による部分体の一意決定、フロベニウス軌道と最小多項式、$X^{q^n}-X$のモニック既約分解と次数公式$q^n=\sum_{d\mid n}d\,I_q(d)$の完全証明、`fig-28-01`（フロベニウス軌道・固定体と$X^{q^n}-X$分解）。
-  - **§28.3 $\mathbb{F}_4,\mathbb{F}_9$での軌道分解と基礎体$\mathbb{F}_2,\mathbb{F}_3$上の既約多項式の手計算**：$\mathbb{F}_4,\mathbb{F}_9$におけるフロベニウス軌道から、基礎体$\mathbb{F}_2,\mathbb{F}_3$上の既約多項式（特に2次既約多項式）を具体的に列挙・手計算。
-  - **§28.4 演習問題（全4問）**＋**章末余白コラム（`col-28-01`）**：フロベニウスによる素数べきの合同関係・置換群の研究から有限体自己同型という呼称への定着。
+  - **§29.1 $p$乗・$q$乗フロベニウス写像の単射性と有限体での可逆性**：絶対フロベニウス$\varphi_p(x)=x^p$と$q$乗フロベニウス$\mathrm{Frob}_q(x)=x^q$、体上での単射性・有限体での全単射（自己同型）性と無限体$\mathbb{F}_p(T)$での非全射反例。
+  - **§29.2 固定体による部分体決定と$X^{q^n}-X$の既約分解**：固定体による部分体の一意決定、フロベニウス軌道と最小多項式、$X^{q^n}-X$のモニック既約分解と次数公式$q^n=\sum_{d\mid n}d\,I_q(d)$の完全証明、`fig-29-01`（フロベニウス軌道・固定体と$X^{q^n}-X$分解）。
+  - **§29.3 $\mathbb{F}_4,\mathbb{F}_9$での軌道分解と基礎体$\mathbb{F}_2,\mathbb{F}_3$上の既約多項式の手計算**：$\mathbb{F}_4,\mathbb{F}_9$におけるフロベニウス軌道から、基礎体$\mathbb{F}_2,\mathbb{F}_3$上の既約多項式（特に2次既約多項式）を具体的に列挙・手計算。
+  - **§29.4 演習問題（全4問）**＋**章末余白コラム（`col-29-01`）**：フロベニウスによる素数べきの合同関係・置換群の研究から有限体自己同型という呼称への定着。
 
 <a id="ch-frobenius-function-field"></a>
-#### 第29章 多項式環のゼータ関数と平行世界の辞書——既約多項式定理と積公式
-- **ファイル**: `chapters/ch29-frobenius-and-polynomial-zeta.md` / `exercises/ex29.md`
+#### 第30章 多項式環のゼータ関数と平行世界の辞書——既約多項式定理と積公式
+- **ファイル**: `chapters/ch30-frobenius-and-polynomial-zeta.md` / `exercises/ex30.md`
 - **動機**: $\mathbb{F}_q[T]$のモニック多項式を「自然数」、モニック既約多項式を「素数」に見立ててゼータ関数を組むと、有理式$\frac{1}{1-qu}$にまとまり、リーマン予想の類似と平方根誤差付きの「既約多項式版・素数定理」を初等的に証明できる。さらに無限遠素点$\infty$を補った積公式と完備化関数等式を確立し、数体$\mathbb{Q}$と関数体$\mathbb{F}_q(T)$の「平行世界の辞書」と3つの本質的差異を見抜く。
 - **節構成**:
-  - **§29.1 モニック多項式のオイラー積とアフィン・ゼータ関数**：$\mathbb{F}_q[T]$のアフィン・ゼータ関数$Z_{\mathbb{F}_q[T]}(u)=\frac{1}{1-qu}$・$\zeta_{\mathbb{F}_q[T]}(s)=\frac{1}{1-q^{1-s}}$のモニック既約多項式オイラー積と有理型解析接続。
-  - **§29.2 メビウス反転による既約多項式個数公式と平方根誤差**：対数微分とメビウス反転による個数公式$I_q(d)=\frac{1}{d}\sum_{k\mid d}\mu(k)q^{d/k}$、漸近主項$q^d/d$との比較検証表、および一様平方根誤差評価$\lvert I_q(d)-q^d/d\rvert\le \frac{2}{d}q^{d/2}$の完全証明。
-  - **§29.3 無限遠素点・積公式と完備化ゼータの関数等式**：有限素点と無限遠素点$\infty$の付値による$\mathbb{F}_q(T)$の積公式、無限遠因子を補った完備化ゼータ$Z_{\mathbb{P}^1}(u),\widehat{\zeta}_{\mathbb{F}_q(T)}(s),\xi_{\mathbb{F}_q(T)}(s)$の関数等式の完全証明。
-  - **§29.4 数体$\mathbb{Q}$と関数体$\mathbb{F}_q(T)$の対応と3つの本質的差異**：$\mathbb{Q}$と$\mathbb{F}_q(T)$の対応整理と、定数体$\mathbb{F}_q$の有無・ノルムの離散べき構造・素数標数と大域的な$q$乗写像という3つの本質的差異。
-  - **§29.5 演習問題（全4問）**＋**章末余白コラム（`col-29-01`）**：アルティン1921年学位論文と1924年論文——2次関数体のゼータにリーマン予想を見た日。
+  - **§30.1 モニック多項式のオイラー積とアフィン・ゼータ関数**：$\mathbb{F}_q[T]$のアフィン・ゼータ関数$Z_{\mathbb{F}_q[T]}(u)=\frac{1}{1-qu}$・$\zeta_{\mathbb{F}_q[T]}(s)=\frac{1}{1-q^{1-s}}$のモニック既約多項式オイラー積と有理型解析接続。
+  - **§30.2 メビウス反転による既約多項式個数公式と平方根誤差**：対数微分とメビウス反転による個数公式$I_q(d)=\frac{1}{d}\sum_{k\mid d}\mu(k)q^{d/k}$、漸近主項$q^d/d$との比較検証表、および一様平方根誤差評価$\lvert I_q(d)-q^d/d\rvert\le \frac{2}{d}q^{d/2}$の完全証明。
+  - **§30.3 無限遠素点・積公式と完備化ゼータの関数等式**：有限素点と無限遠素点$\infty$の付値による$\mathbb{F}_q(T)$の積公式、無限遠因子を補った完備化ゼータ$Z_{\mathbb{P}^1}(u),\widehat{\zeta}_{\mathbb{F}_q(T)}(s),\xi_{\mathbb{F}_q(T)}(s)$の関数等式の完全証明。
+  - **§30.4 数体$\mathbb{Q}$と関数体$\mathbb{F}_q(T)$の対応と3つの本質的差異**：$\mathbb{Q}$と$\mathbb{F}_q(T)$の対応整理と、定数体$\mathbb{F}_q$の有無・ノルムの離散べき構造・素数標数と大域的な$q$乗写像という3つの本質的差異。
+  - **§30.5 演習問題（全4問）**＋**章末余白コラム（`col-30-01`）**：アルティン1921年学位論文と1924年論文——2次関数体のゼータにリーマン予想を見た日。
 
 <a id="ch-curve-models-zeta"></a>
-#### 第30章 代数曲線の射影モデルと合同ゼータ関数——無限遠点と閉点オイラー積
-- **ファイル**: `chapters/ch30-curves-and-closed-points.md` / `exercises/ex30.md`
+#### 第31章 代数曲線の射影モデルと合同ゼータ関数——無限遠点と閉点オイラー積
+- **ファイル**: `chapters/ch31-curves-and-closed-points.md` / `exercises/ex31.md`
 - **動機（段階4-1前半）**: 多項式環から一歩踏み出し、奇標数の有限体上で無平方非定数多項式$f(x)$が定める二重被覆$y^2=f(x)$に対し、2枚のアフィンチャート（アフィン側と無限遠側）で有理点を重複なく数える。2枚の貼り合わせが滑らかな射影モデル$C$を与える事実と$g$が種数であることは代数幾何の結果（`[Poo06]`）に基づき、拡大体$\mathbb{F}_{q^n}$における有理点個数$N_n$を$\mathbb{F}_5,\mathbb{F}_{25}$で手計算したうえで、母関数である合同ゼータ関数$Z(C,u)$とその閉点オイラー積表示を確立する。
 - **節構成**:
-  - **§30.1 奇標数の二重被覆$y^2=f(x)$と2枚チャートによる有理点の計数**：奇標数・無平方非定数$f(x)$に対するアフィンチャートと無限遠チャート$(w,z)$を導入して有理点を重複なく数える枠組みを定め、2枚の貼り合わせが滑らかな射影モデル$C$を与える事実は`[Poo06]`を用いる（一般スキームとの対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.3 参照）。
-  - **§30.2 無限遠点の個数分類と種数$g$**：$g=\lfloor(\deg f-1)/2\rfloor$が$C$の種数であることは`[Poo06]`に基づき、$d=\deg f$の偶奇と最高次係数の平方性による無限遠点個数$N_n^\infty\in\{0,1,2\}$の完全分類と$N_n=N_n^{\mathrm{aff}}+N_n^\infty$を証明。
-  - **§30.3 $\mathbb{F}_5,\mathbb{F}_{25}$上の有理点数え上げと合同ゼータ関数の定義**：$\mathbb{F}_5,\mathbb{F}_{25}$上の具体例による$N_n$数え上げ、合同ゼータ関数$Z(C,u)=\exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$と$\zeta_C(s)=Z(C,q^{-s})$の定義・収束性。
-  - **§30.4 フロベニウス閉点軌道とオイラー積表示**：フロベニウス作用による閉点軌道分解と閉点オイラー積表示$Z(C,u)=\prod_P(1-u^{\deg P})^{-1}$の初等的完全証明。
-  - **§30.5 演習問題（全4問）**＋**章末余白コラム（`col-30-01`）**：射影幾何の無限遠点からF. K. シュミット（1931年）の関数体ゼータ定式化へ。
+  - **§31.1 奇標数の二重被覆$y^2=f(x)$と2枚チャートによる有理点の計数**：奇標数・無平方非定数$f(x)$に対するアフィンチャートと無限遠チャート$(w,z)$を導入して有理点を重複なく数える枠組みを定め、2枚の貼り合わせが滑らかな射影モデル$C$を与える事実は`[Poo06]`を用いる（一般スキームとの対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.3 参照）。
+  - **§31.2 無限遠点の個数分類と種数$g$**：$g=\lfloor(\deg f-1)/2\rfloor$が$C$の種数であることは`[Poo06]`に基づき、$d=\deg f$の偶奇と最高次係数の平方性による無限遠点個数$N_n^\infty\in\{0,1,2\}$の完全分類と$N_n=N_n^{\mathrm{aff}}+N_n^\infty$を証明。
+  - **§31.3 $\mathbb{F}_5,\mathbb{F}_{25}$上の有理点数え上げと合同ゼータ関数の定義**：$\mathbb{F}_5,\mathbb{F}_{25}$上の具体例による$N_n$数え上げ、合同ゼータ関数$Z(C,u)=\exp\bigl(\sum_{n=1}^\infty \frac{N_n}{n}u^n\bigr)$と$\zeta_C(s)=Z(C,q^{-s})$の定義・収束性。
+  - **§31.4 フロベニウス閉点軌道とオイラー積表示**：フロベニウス作用による閉点軌道分解と閉点オイラー積表示$Z(C,u)=\prod_P(1-u^{\deg P})^{-1}$の初等的完全証明。
+  - **§31.5 演習問題（全4問）**＋**章末余白コラム（`col-31-01`）**：射影幾何の無限遠点からF. K. シュミット（1931年）の関数体ゼータ定式化へ。
 
 <a id="ch-congruence-zeta"></a>
-#### 第31章 合同ゼータの関数等式と曲線版リーマン予想——平方根誤差との同値性
-- **ファイル**: `chapters/ch31-congruence-zeta-and-weil-rh.md` / `exercises/ex31.md`
+#### 第32章 合同ゼータの関数等式と曲線版リーマン予想——平方根誤差との同値性
+- **ファイル**: `chapters/ch32-congruence-zeta-and-weil-rh.md` / `exercises/ex32.md`
 - **動機（段階4-1後半）**: 合同ゼータ関数$Z(C,u)$は有理関数であるとともに$s\leftrightarrow 1-s$の対称性（関数等式）をもち、その分子多項式$P(u)$の零点の逆数（逆根$\alpha_j$）が有理点個数$N_n$の揺らぎをすべて支配する。`[Han96]` Theorem 2.4のうち有理性と関数等式の部分だけを用いたうえで、分子多項式の逆根対称性・ニュートン恒等式によるべき和表示・曲線版リーマン予想とハッセ＝ヴェイユ平方根誤差$\lvert N_n-(q^n+1)\rvert\le 2g q^{n/2}$の3条件同値性を初等的に完全証明する。
 - **節構成**:
-  - **§31.1 有理性・関数等式と分子多項式$P(u)$の逆根対称性**：`[Han96]` Theorem 2.4のうち有理性$Z(C,u)=\frac{P(u)}{(1-u)(1-qu)}$と関数等式だけを用い、関数等式から分子の次数$\deg P=2g$と$P(u)=\prod_{j=1}^{2g}(1-\alpha_j u)$の逆根対称性$\alpha_j\leftrightarrow q/\alpha_j$を自力で完全証明。
-  - **§31.2 ニュートンの恒等式と有理点個数のべき和表示**：対数微分比較とニュートンの恒等式による有理点個数公式$N_n=q^n+1-\sum_{j=1}^{2g}\alpha_j^n$の初等的完全証明。
-  - **§31.3 曲線版リーマン予想とハッセ＝ヴェイユ平方根誤差の3条件同値**：全逆根$\lvert\alpha_j\rvert=\sqrt{q}$・$\zeta_C(s)$の零点$\operatorname{Re}(s)=\frac{1}{2}$・全$n\ge 1$での平方根誤差$\lvert N_n-(q^n+1)\rvert\le 2g q^{n/2}$の3条件同値性の初等的完全証明、`fig-31-01`（楕円曲線とハッセ境界・逆根共役対）。
-  - **§31.4 演習問題（全4問）**＋**章末余白コラム（`col-31-01`）**：ヴェイユ1940年ルーアン書簡の「三言語の文章」。
+  - **§32.1 有理性・関数等式と分子多項式$P(u)$の逆根対称性**：`[Han96]` Theorem 2.4のうち有理性$Z(C,u)=\frac{P(u)}{(1-u)(1-qu)}$と関数等式だけを用い、関数等式から分子の次数$\deg P=2g$と$P(u)=\prod_{j=1}^{2g}(1-\alpha_j u)$の逆根対称性$\alpha_j\leftrightarrow q/\alpha_j$を自力で完全証明。
+  - **§32.2 ニュートンの恒等式と有理点個数のべき和表示**：対数微分比較とニュートンの恒等式による有理点個数公式$N_n=q^n+1-\sum_{j=1}^{2g}\alpha_j^n$の初等的完全証明。
+  - **§32.3 曲線版リーマン予想とハッセ＝ヴェイユ平方根誤差の3条件同値**：全逆根$\lvert\alpha_j\rvert=\sqrt{q}$・$\zeta_C(s)$の零点$\operatorname{Re}(s)=\frac{1}{2}$・全$n\ge 1$での平方根誤差$\lvert N_n-(q^n+1)\rvert\le 2g q^{n/2}$の3条件同値性の初等的完全証明、`fig-32-01`（楕円曲線とハッセ境界・逆根共役対）。
+  - **§32.4 演習問題（全4問）**＋**章末余白コラム（`col-32-01`）**：ヴェイユ1940年ルーアン書簡の「三言語の文章」。
 
 <a id="ch-hasse-derivatives"></a>
-#### 第32章 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価
-- **ファイル**: `chapters/ch32-character-sums-and-hasse-derivatives.md` / `exercises/ex32.md`
+#### 第33章 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価
+- **ファイル**: `chapters/ch33-character-sums-and-hasse-derivatives.md` / `exercises/ex33.md`
 - **動機**: 有限体上の曲線で根の重複度を測ろうとすると、通常の高階微分$(d/dX)^k$は$k\ge p$で係数$k!$が$0$になって消滅してしまう。この標数$p$特有の罠を回避し、$k!$で割った二項係数$\binom{j}{k}$を最初から組み込んだ「ハッセ微分作用素$D^{(k)}$」を定義して、有理関数局所環$\mathcal{O}_a$への拡張、重複度特徴づけ、そしてステパノフ法の核となる多項式$f^k D^{(k)}(f^e)/f^e$の次数上界を完全証明する。
 - **節構成**:
-  - **§32.1 ハッセ微分$D^{(k)}$の定義とライプニッツ則・$q$乗則**：シフト展開係数によるハッセ微分$D^{(k)}F(X)=[T^k]F(X+T)$（$j\ge k$のとき$D^{(k)}X^j=\binom{j}{k}X^{j-k}$、$j<k$のとき$0$）の定義、線形性・ライプニッツ則・反復合成則・$q$乗則の完全証明、`fig-32-01`（通常反復微分とハッセ微分）。
-  - **§32.2 形式べき級数と局所環$\mathcal{O}_a$上の有理関数ハッセ微分**：点$a$で分母が消えない正則有理関数の局所環$\mathcal{O}_a$と形式べき級数展開へのハッセ微分$D^{(k)}$の一意拡張および基本法則。
-  - **§32.3 零点重複度の特徴づけと$f^k D^{(k)}(f^e)/f^e$の多項式次数上界**：点$a$での重複度$m$以上と$D^{(k)}F(a)=0\ (0\le k<m)$の同値性、および$e=(q-1)/2$に対する$U_k(X)=f^k D^{(k)}(f^e)/f^e$の多項式性と次数上界$\deg U_k\le k(\deg f-1)$の完全証明。
-  - **§32.4 演習問題（全4問）**＋**章末余白コラム（`col-32-01`）**：1936年『クレレ誌』第175巻のハッセとタイヒミュラーの2論文。
+  - **§33.1 ハッセ微分$D^{(k)}$の定義とライプニッツ則・$q$乗則**：シフト展開係数によるハッセ微分$D^{(k)}F(X)=[T^k]F(X+T)$（$j\ge k$のとき$D^{(k)}X^j=\binom{j}{k}X^{j-k}$、$j<k$のとき$0$）の定義、線形性・ライプニッツ則・反復合成則・$q$乗則の完全証明、`fig-33-01`（通常反復微分とハッセ微分）。
+  - **§33.2 形式べき級数と局所環$\mathcal{O}_a$上の有理関数ハッセ微分**：点$a$で分母が消えない正則有理関数の局所環$\mathcal{O}_a$と形式べき級数展開へのハッセ微分$D^{(k)}$の一意拡張および基本法則。
+  - **§33.3 零点重複度の特徴づけと$f^k D^{(k)}(f^e)/f^e$の多項式次数上界**：点$a$での重複度$m$以上と$D^{(k)}F(a)=0\ (0\le k<m)$の同値性、および$e=(q-1)/2$に対する$U_k(X)=f^k D^{(k)}(f^e)/f^e$の多項式性と次数上界$\deg U_k\le k(\deg f-1)$の完全証明。
+  - **§33.4 演習問題（全4問）**＋**章末余白コラム（`col-33-01`）**：1936年『クレレ誌』第175巻のハッセとタイヒミュラーの2論文。
 
 <a id="ch-quadratic-twists-auxiliary"></a>
-#### 第33章 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る
-- **ファイル**: `chapters/ch33-quadratic-twists-and-auxiliary-polynomials.md` / `exercises/ex33.md`
+#### 第34章 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る
+- **ファイル**: `chapters/ch34-quadratic-twists-and-auxiliary-polynomials.md` / `exercises/ex34.md`
 - **動機**: ステパノフ法の前半戦として、奇素数冪$q$の有限体上で二重被覆$y^2=f(x)$の有理点個数を二次指標和$S_n(f)=\sum_{x\in\mathbb{F}_{q^n}}\chi_{2,n}(f(x))$および各体ごとにその体の非平方元$c$を選ぶ二次ひねり曲線$y^2=cf(x)$との相補性で書き直す。そのうえで、点集合$\mathcal{X}_+,\mathcal{X}_-$を同時に対象とせず符号ごとに個別に扱い、前章のハッセ微分を用いて本章で構成する縮約多項式と線形代数の「未知数$U>$方程式数$E$」により、対応する集合の各点において高い重複度$m\approx\sqrt{q}$で消える「2ブロック補助多項式」の零でない係数組を符号ごとに別にとれることを保証する。
 - **節構成**:
-  - **§33.1 有限体上の二次指標$\chi_2$とオイラーの規準**：奇素数冪$q$に対する$\mathbb{F}_q,\mathbb{F}_{q^n}$の整数値二次指標$\chi_2,\chi_{2,n}$と、$a=0$も含めて$a^{(q-1)/2}=\chi_2(a)\cdot 1_{\mathbb{F}_q}$を与えるオイラーの規準・基本性質の完全証明。
-  - **§33.2 二重被覆の点個数表示と二次ひねり恒等式**：$\mathcal{X}_0,\mathcal{X}_+,\mathcal{X}_-$への分割によるアフィン点数表示$N_1^{\mathrm{aff}}=q+S_1(f)$と射影点数$N_1$の区別、および非平方元$c$による二次ひねり$y^2=cf(x)$との点個数相補性（$N_1+N_1^{(c)}=2(q+1)$）の完全証明。
-  - **§33.3 符号ごとの2ブロック補助多項式と$\mathbb{F}_5$の手計算**：符号ごとに$P(X)=A(X,X^q)+f(X)^e B_0(X,X^q)$と置く設計と$\mathbb{F}_5$での具体手計算。
-  - **§33.4 ハッセ微分による縮約多項式と未知数・方程式数評価$U>E$**：ハッセ微分による重複度条件の線形方程式化と、$q\ge 9,\ m=\lfloor\sqrt{q}\rfloor,\ a=e=(q-1)/2,\ b=\lceil m/2\rceil+2d+2$における未知数$U=2ab>$方程式数の上限$E=m(a+b-1)+(d-1)m(m-1)/2$から、零でない係数組が存在することの証明（構成した多項式自体が多項式として非零であることは第34章§34.1で示す）。
-  - **§33.5 演習問題（全4問）**＋**章末余白コラム（`col-33-01`）**：トゥエ＝ジーゲルの補助多項式法（ディオファントス近似）から有限体への架橋前史。
+  - **§34.1 有限体上の二次指標$\chi_2$とオイラーの規準**：奇素数冪$q$に対する$\mathbb{F}_q,\mathbb{F}_{q^n}$の整数値二次指標$\chi_2,\chi_{2,n}$と、$a=0$も含めて$a^{(q-1)/2}=\chi_2(a)\cdot 1_{\mathbb{F}_q}$を与えるオイラーの規準・基本性質の完全証明。
+  - **§34.2 二重被覆の点個数表示と二次ひねり恒等式**：$\mathcal{X}_0,\mathcal{X}_+,\mathcal{X}_-$への分割によるアフィン点数表示$N_1^{\mathrm{aff}}=q+S_1(f)$と射影点数$N_1$の区別、および非平方元$c$による二次ひねり$y^2=cf(x)$との点個数相補性（$N_1+N_1^{(c)}=2(q+1)$）の完全証明。
+  - **§34.3 符号ごとの2ブロック補助多項式と$\mathbb{F}_5$の手計算**：符号ごとに$P(X)=A(X,X^q)+f(X)^e B_0(X,X^q)$と置く設計と$\mathbb{F}_5$での具体手計算。
+  - **§34.4 ハッセ微分による縮約多項式と未知数・方程式数評価$U>E$**：ハッセ微分による重複度条件の線形方程式化と、$q\ge 9,\ m=\lfloor\sqrt{q}\rfloor,\ a=e=(q-1)/2,\ b=\lceil m/2\rceil+2d+2$における未知数$U=2ab>$方程式数の上限$E=m(a+b-1)+(d-1)m(m-1)/2$から、零でない係数組が存在することの証明（構成した多項式自体が多項式として非零であることは第35章§35.1で示す）。
+  - **§34.5 演習問題（全4問）**＋**章末余白コラム（`col-34-01`）**：トゥエ＝ジーゲルの補助多項式法（ディオファントス近似）から有限体への架橋前史。
 
 <a id="ch-stepanov"></a>
-#### 第34章 ステパノフ法の完結——単根での非零性・拡大体増幅と数体への壁
-- **ファイル**: `chapters/ch34-stepanov-method-proof.md` / `exercises/ex34.md`
-- **動機**: 前章で得た非零の係数組が定める補助多項式$P(X)$が、多項式としても零にならないことはまだ確認していない。無平方多項式$f$の単根における消滅位数の剰余構造から$P(X)\not\equiv 0$を示し、二次指標和の初等平方根評価$\lvert S_1(f)\rvert\le (8d+6)\sqrt{q}$を経て全拡大体$\mathbb{F}_{q^n}$での$n\to\infty$増幅を行う。これにより、第30章の滑らかな射影モデル（`[Poo06]`）および§31.1で用いた`[Han96]` Theorem 2.4の有理性・関数等式に基づき、**奇標数・無平方な任意次数$d\ge 1$の$f$に対する$y^2=f(x)$の滑らかな射影モデルの曲線版リーマン予想（ハッセ＝ヴェイユ境界）**を導く。最後に「なぜこの有限体の手法をそのまま整数$\mathbb{Z}$へ移せないのか」を整理し、後半の数体・保型形式ルートへの見取り図を示す。
+#### 第35章 ステパノフ法の完結——単根での非零性・拡大体増幅と数体への壁
+- **ファイル**: `chapters/ch35-stepanov-method-proof.md` / `exercises/ex35.md`
+- **動機**: 前章で得た非零の係数組が定める補助多項式$P(X)$が、多項式としても零にならないことはまだ確認していない。無平方多項式$f$の単根における消滅位数の剰余構造から$P(X)\not\equiv 0$を示し、二次指標和の初等平方根評価$\lvert S_1(f)\rvert\le (8d+6)\sqrt{q}$を経て全拡大体$\mathbb{F}_{q^n}$での$n\to\infty$増幅を行う。これにより、第31章の滑らかな射影モデル（`[Poo06]`）および§32.1で用いた`[Han96]` Theorem 2.4の有理性・関数等式に基づき、**奇標数・無平方な任意次数$d\ge 1$の$f$に対する$y^2=f(x)$の滑らかな射影モデルの曲線版リーマン予想（ハッセ＝ヴェイユ境界）**を導く。最後に「なぜこの有限体の手法をそのまま整数$\mathbb{Z}$へ移せないのか」を整理し、後半の数体・保型形式ルートへの見取り図を示す。
 - **節構成**:
-  - **§34.1 無平方多項式の単根展開と補助多項式の非恒等零性**：無平方多項式$f$の単根における局所消滅位数の$\bmod\,q$比較から、前章の非零係数組が定める補助多項式$P(X)$が多項式として非零であることを完全証明。
-  - **§34.2 二次指標和の初等平方根評価とパラメータの釣り合い**：重複度と次数上界の比較および二次ひねり相補性から、すべての奇素数冪$q$・次数$d\ge 1$の無平方多項式$f$に対し$\lvert S_1(f)\rvert\le (8d+6)\sqrt{q}$を完全証明、`fig-34-01`（ステパノフ法のパラメータ$m,b$の釣り合い）。
-  - **§34.3 ヴェイユ予想の特別な場合を証明する——拡大体での評価から鋭い境界へ**：奇標数・無平方な任意次数$d\ge 1$の$f$に対する$y^2=f(x)$の滑らかな射影モデル（第30章、`[Poo06]`）について、平方根評価を全拡大体$\mathbb{F}_{q^n}$へ適用し、§31.1で用いた`[Han96]` Theorem 2.4の有理性・関数等式および第31章のべき和公式と組み合わせた増幅により$\lvert N_n-(q^n+1)\rvert\le 2g q^{n/2}$を証明（一般の代数曲線や`[Poo06]`・`[Han96]`から用いた命題自体の証明までは主張しない）。
-  - **§34.4 なぜ有限体の式をそのまま整数$\mathbb{Z}$へ移植できないのか**：有限体の各点で成り立つ$x^q=x$が$\mathbb{Z}$の全点では成立せず、$\mathbb{Z}[X]$上でも形式的に定義できるハッセ微分と次数の制約を同じ形では点数の上界に使えない理由を整理し、後半（第VI〜VIII部）のCM体の不活性素数・グラム行列式・CMテータ原点微分への見取り図を示す。
-  - **§34.5 演習問題（全4問）**＋**章末余白コラム（`col-34-01`）**：ステパノフ1969年原論文とボンビエリ1973年ブルバキ講演。
+  - **§35.1 無平方多項式の単根展開と補助多項式の非恒等零性**：無平方多項式$f$の単根における局所消滅位数の$\bmod\,q$比較から、前章の非零係数組が定める補助多項式$P(X)$が多項式として非零であることを完全証明。
+  - **§35.2 二次指標和の初等平方根評価とパラメータの釣り合い**：重複度と次数上界の比較および二次ひねり相補性から、すべての奇素数冪$q$・次数$d\ge 1$の無平方多項式$f$に対し$\lvert S_1(f)\rvert\le (8d+6)\sqrt{q}$を完全証明、`fig-35-01`（ステパノフ法のパラメータ$m,b$の釣り合い）。
+  - **§35.3 ヴェイユ予想の特別な場合を証明する——拡大体での評価から鋭い境界へ**：奇標数・無平方な任意次数$d\ge 1$の$f$に対する$y^2=f(x)$の滑らかな射影モデル（第31章、`[Poo06]`）について、平方根評価を全拡大体$\mathbb{F}_{q^n}$へ適用し、§32.1で用いた`[Han96]` Theorem 2.4の有理性・関数等式および第32章のべき和公式と組み合わせた増幅により$\lvert N_n-(q^n+1)\rvert\le 2g q^{n/2}$を証明（一般の代数曲線や`[Poo06]`・`[Han96]`から用いた命題自体の証明までは主張しない）。
+  - **§35.4 なぜ有限体の式をそのまま整数$\mathbb{Z}$へ移植できないのか**：有限体の各点で成り立つ$x^q=x$が$\mathbb{Z}$の全点では成立せず、$\mathbb{Z}[X]$上でも形式的に定義できるハッセ微分と次数の制約を同じ形では点数の上界に使えない理由を整理し、後半（第VI〜VIII部）のCM体の不活性素数・グラム行列式・CMテータ原点微分への見取り図を示す。
+  - **§35.5 演習問題（全4問）**＋**章末余白コラム（`col-35-01`）**：ステパノフ1969年原論文とボンビエリ1973年ブルバキ講演。
 
 ---
 
 ### 第V部：片側帰着とディリクレ$L$関数
 
 <a id="ch-landau-positivity"></a>
-#### 第35章 ランダウの正値性定理と素数誤差の両方向振動——片側評価が零点を縛る理由
-- **ファイル**: `chapters/ch35-landau-positivity-and-oscillation.md` / `exercises/ex35.md`
-- **動機**: 第25章では$\zeta(s)$の零点実部と素数誤差の**両側評価**が同値であることを示したが、証明では上側だけ（あるいは下側だけ）の**片側評価**から零点を臨界線側へ制限したい。誤差が正負どちらにも振動する（$\Omega_\pm$振動）ため、有限の収束軸に対する**ランダウの正値性定理**を級数版とメリン積分版の双方で完全証明することで、第25章の両側同値を片側評価との同値へと強める（片側化する）。
+#### 第36章 ランダウの正値性定理と素数誤差の両方向振動——片側評価が零点を縛る理由
+- **ファイル**: `chapters/ch36-landau-positivity-and-oscillation.md` / `exercises/ex36.md`
+- **動機**: 第26章では$\zeta(s)$の零点実部と素数誤差の**両側評価**が同値であることを示したが、証明では上側だけ（あるいは下側だけ）の**片側評価**から零点を臨界線側へ制限したい。誤差が正負どちらにも振動する（$\Omega_\pm$振動）ため、有限の収束軸に対する**ランダウの正値性定理**を級数版とメリン積分版の双方で完全証明することで、第26章の両側同値を片側評価との同値へと強める（片側化する）。
 - **節構成**:
-  - **§35.1 非負係数ディリクレ級数の有限収束軸とランダウの正値性定理**：有限の収束軸（収束横座標$\sigma_c\in\mathbb{R}$）を持つ非負係数のディリクレ級数が実点$s=\sigma_c$を越えて正則に解析接続できないことのテイラー展開二重和非負組み替えによる完全証明、`fig-35-01`（ランダウの定理のテイラー円板と実特異点）。
-  - **§35.2 非負関数メリン積分版の正値性定理と十分大きなすべての実数$x$での切り分け**：有限の収束軸$\sigma_c\in\mathbb{R}$に対し、十分大きなすべての実数$x\ge x_0$で定符号となる関数のメリン積分版正値性定理と、有限区間$[1,x_0]$の整関数切り分けの完全証明。
-  - **§35.3 零点が強制する$\psi(x)-x$の$\Omega_\pm$振動と片側同値条件（第25章の片側化）**：$\Theta=\sup_\rho\operatorname{Re}(\rho)$に対する$\psi(x)-x=\Omega_\pm(x^{\Theta-\varepsilon})$の両方向振動と、第25章で示した両側同値を片側評価との同値へ強めるRH片側同値条件の完全証明。
-  - **§35.4 演習問題（全4問）**＋**章末余白コラム（`col-35-01`）**：ランダウ1905年論文とリトルウッド1914年符号逆転の区別。
+  - **§36.1 非負係数ディリクレ級数の有限収束軸とランダウの正値性定理**：有限の収束軸（収束横座標$\sigma_c\in\mathbb{R}$）を持つ非負係数のディリクレ級数が実点$s=\sigma_c$を越えて正則に解析接続できないことのテイラー展開二重和非負組み替えによる完全証明、`fig-36-01`（ランダウの定理のテイラー円板と実特異点）。
+  - **§36.2 非負関数メリン積分版の正値性定理と十分大きなすべての実数$x$での切り分け**：有限の収束軸$\sigma_c\in\mathbb{R}$に対し、十分大きなすべての実数$x\ge x_0$で定符号となる関数のメリン積分版正値性定理と、有限区間$[1,x_0]$の整関数切り分けの完全証明。
+  - **§36.3 零点が強制する$\psi(x)-x$の$\Omega_\pm$振動と片側同値条件（第26章の片側化）**：$\Theta=\sup_\rho\operatorname{Re}(\rho)$に対する$\psi(x)-x=\Omega_\pm(x^{\Theta-\varepsilon})$の両方向振動と、第26章で示した両側同値を片側評価との同値へ強めるRH片側同値条件の完全証明。
+  - **§36.4 演習問題（全4問）**＋**章末余白コラム（`col-36-01`）**：ランダウ1905年論文とリトルウッド1914年符号逆転の区別。
 
 <a id="ch-smoothed-reduction"></a>
-#### 第36章 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化
-- **ファイル**: `chapters/ch36-landau-theorem-and-smoothed-reduction.md` / `exercises/ex36.md`
+#### 第37章 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化
+- **ファイル**: `chapters/ch37-landau-theorem-and-smoothed-reduction.md` / `exercises/ex37.md`
 - **動機**: ランダウの定理をそのまま使うには「十分大きなすべての実数$x$」での片側評価が要るが、もし平滑化素数冪和の残差$G(x)$に対して「任意に大きい$Y$について、長い窓区間$[Y, Y^{3/2}]$の内部だけ」で片側上界が得られた場合はどうだろうか。メリン変換の高階微分$F^{(k)}(\sigma_0)$によって対数窓$[U,3U/2]$の外を指数的に切り落とす技術と中心移動・コーシー評価を証明し、原版解説`[Rub26]`が用いる$\zeta(s)$単体の長い窓片側帰着を完成させる。
 - **節構成**:
-  - **§36.1 平滑化残差$G(x)$のメリン変換$F(s)$と$s=1$極相殺・十分大きなすべての実数$x$での片側帰着**：$\zeta(s)$単体に対する平滑化素数冪和残差$G(x)$のメリン変換極構造と、十分大きなすべての実数$x$での片側上界からの無零点帰着。
-  - **§36.2 長い窓$[Y,Y^{3/2}]$と高階微分によるガンマ積分の指数尾部評価**：対数窓$[U,3U/2]$（$U=\log Y$）外を封じるメリン高階微分$F^{(k)}(\sigma_0)$とガンマ積分の指数尾部評価の完全証明、`fig-36-01`（仮想零点モデルと対数窓$[U,3U/2]$の片側上界）。
-  - **§36.3 長い窓区間の片側上界からの無零点帰着（中心移動とコーシー評価）**：$\theta\in[\frac{1}{2},1)$に対し、任意に大きい$Y$の長い窓区間$[Y,Y^{3/2}]$内のすべての実数$x$で片側上界$G(x)\le C x^\theta$が成り立つとき、展開中心の移動とコーシーの評価式から$\operatorname{Re}(s)>\theta$における無零点性を導く完全証明。
-  - **§36.4 演習問題（全4問）**＋**章末余白コラム（`col-36-01`）**：高階微分による局所化と2026年証明における2つの帰着（長い窓`[Rub26]`と十分大きなすべての実数$x$での評価`[Ser26]`）。
+  - **§37.1 平滑化残差$G(x)$のメリン変換$F(s)$と$s=1$極相殺・十分大きなすべての実数$x$での片側帰着**：$\zeta(s)$単体に対する平滑化素数冪和残差$G(x)$のメリン変換極構造と、十分大きなすべての実数$x$での片側上界からの無零点帰着。
+  - **§37.2 長い窓$[Y,Y^{3/2}]$と高階微分によるガンマ積分の指数尾部評価**：対数窓$[U,3U/2]$（$U=\log Y$）外を封じるメリン高階微分$F^{(k)}(\sigma_0)$とガンマ積分の指数尾部評価の完全証明、`fig-37-01`（仮想零点モデルと対数窓$[U,3U/2]$の片側上界）。
+  - **§37.3 長い窓区間の片側上界からの無零点帰着（中心移動とコーシー評価）**：$\theta\in[\frac{1}{2},1)$に対し、任意に大きい$Y$の長い窓区間$[Y,Y^{3/2}]$内のすべての実数$x$で片側上界$G(x)\le C x^\theta$が成り立つとき、展開中心の移動とコーシーの評価式から$\operatorname{Re}(s)>\theta$における無零点性を導く完全証明。
+  - **§37.4 演習問題（全4問）**＋**章末余白コラム（`col-37-01`）**：高階微分による局所化と2026年証明における2つの帰着（長い窓`[Rub26]`と十分大きなすべての実数$x$での評価`[Ser26]`）。
 
 <a id="ch-dirichlet-characters"></a>
-#### 第37章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
-- **ファイル**: `chapters/ch37-dirichlet-characters-and-l-functions.md` / `exercises/ex37.md`
+#### 第38章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
+- **ファイル**: `chapters/ch38-dirichlet-characters-and-l-functions.md` / `exercises/ex38.md`
 - **動機（段階4-2序）**: $\gcd(a,q)=1$を満たす合同式$n\equiv a\pmod q$ごとに素数を仕分け、さらに2026年証明では不活性素数を抽出するフィルタの役目も担う**ディリクレ指標**の基礎を固める。有限アーベル群の基礎から出発して部分群からの指標延長により$\lvert\widehat{G}\rvert=\lvert G\rvert$を証明し、第1・第2直交関係と$\gcd(a,q)=1$での合同類の指示関数検出、見かけの法$q$・誘導元の原始指標を定める**導手$f$**・$\mathbb{Z}$上の関数としての**最小正周期$\operatorname{lcm}(f,\operatorname{rad}(q))$**の違いを整理する。
 - **節構成**:
-  - **§37.1 既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$と部分群からの指標延長**：有限アーベル群の定義、部分群からの指標延長補題と双対群の位数一致$\lvert\widehat{G}\rvert=\lvert G\rvert$の完全証明。
-  - **§37.2 第1・第2直交関係と合同類の指示関数検出**：第1・第2直交関係と、$\gcd(a,q)=1$の条件のもとで$\frac{1}{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\chi(n)$が合同類$n\equiv a\pmod q$の指示関数を与えることの完全証明、`fig-37-01`（法4・法3の素数レースと直交検出）。
-  - **§37.3 ディリクレ指標の導手$f$・原始指標と周期$\operatorname{lcm}(f,\operatorname{rad}(q))$**：法$q$のディリクレ指標の縮約による導手$f$と原始指標の一意決定、および導手$f$とは一般に異なる最小正周期$\operatorname{lcm}(f,\operatorname{rad}(q))$の特徴づけ。
-  - **§37.4 演習問題（全4問）**＋**章末余白コラム（`col-37-01`）**：ディリクレ1837年論文§10の1の冪根直交性。
+  - **§38.1 既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$と部分群からの指標延長**：有限アーベル群の定義、部分群からの指標延長補題と双対群の位数一致$\lvert\widehat{G}\rvert=\lvert G\rvert$の完全証明。
+  - **§38.2 第1・第2直交関係と合同類の指示関数検出**：第1・第2直交関係と、$\gcd(a,q)=1$の条件のもとで$\frac{1}{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\chi(n)$が合同類$n\equiv a\pmod q$の指示関数を与えることの完全証明、`fig-38-01`（法4・法3の素数レースと直交検出）。
+  - **§38.3 ディリクレ指標の導手$f$・原始指標と周期$\operatorname{lcm}(f,\operatorname{rad}(q))$**：法$q$のディリクレ指標の縮約による導手$f$と原始指標の一意決定、および導手$f$とは一般に異なる最小正周期$\operatorname{lcm}(f,\operatorname{rad}(q))$の特徴づけ。
+  - **§38.4 演習問題（全4問）**＋**章末余白コラム（`col-38-01`）**：ディリクレ1837年論文§10の1の冪根直交性。
 
 <a id="ch-dirichlet-l-continuation"></a>
-#### 第38章 ディリクレ$L$関数の解析接続と素数和の指標分解
-- **ファイル**: `chapters/ch38-dirichlet-l-and-prime-sums.md` / `exercises/ex38.md`
+#### 第39章 ディリクレ$L$関数の解析接続と素数和の指標分解
+- **ファイル**: `chapters/ch39-dirichlet-l-and-prime-sums.md` / `exercises/ex39.md`
 - **動機（段階4-2前半）**: ディリクレ指標の直交性を用いて素数を合同類へ分解すると、解析の主役として**ディリクレ$L$関数$L(s,\chi)$**が姿を現す。$\operatorname{Re}(s)>1$でのオイラー積と対数微分を確立したうえで、非主指標$\chi\ne\chi_0$の係数部分和が周期性から常に有界になることとアーベル部分和分により、$\operatorname{Re}(s)>0$全域への正則解析接続を証明する。さらに$\gcd(a,q)=1$の素数和を指標平均で表し、$s=1$近傍における正則対数の枝と主指標の極、および非主指標で$L(1,\chi)\ne 0$が必要となる箇所を整理する。
 - **節構成**:
-  - **§38.1 $L(s,\chi)$のオイラー積（$\operatorname{Re}(s)>1$）・対数微分と主指標の分解**：$\operatorname{Re}(s)>1$における$L(s,\chi)=\sum\chi(n)n^{-s}$のオイラー積表示、$-L'(s,\chi)/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}$、主指標$\chi_0$および非原始指標の有限オイラー因子分解。
-  - **§38.2 非主指標の部分和有界性と$\operatorname{Re}(s)>0$への正則接続**：$\chi\ne\chi_0$の$\sum_{n\le N}\chi(n)$有界性とアーベル部分和分による$\operatorname{Re}(s)>0$への正則解析接続（第7章の広義積分正則性適用）の完全証明。
-  - **§38.3 算術級数の素数和の指標平均表示と素数冪寄与の一様上界**：$\gcd(a,q)=1$のもとで$\operatorname{Re}(s)>1$における$\sum_{p\equiv a\pmod q}\frac{1}{p^s}$と$\sum_{p\equiv a\pmod q}\frac{\log p}{p^s}$の双方を指標平均で表し、2乗以上の素数冪からの寄与の一様上界を証明。
-  - **§38.4 $s=1$近傍の正則対数の枝と主指標の極・$L(1,\chi)\ne 0$の必要箇所**：$s=1$近傍における正則対数の枝の取り方、主指標$L(s,\chi_0)$の$s=1$における1位の極の振る舞い、および非主指標で$L(1,\chi)\ne 0$が必要となる箇所の整理。
-  - **§38.5 演習問題（全4問）**＋**章末余白コラム（`col-38-01`）**：ディリクレ級数の条件収束帯とアーベル部分和分の威力。
+  - **§39.1 $L(s,\chi)$のオイラー積（$\operatorname{Re}(s)>1$）・対数微分と主指標の分解**：$\operatorname{Re}(s)>1$における$L(s,\chi)=\sum\chi(n)n^{-s}$のオイラー積表示、$-L'(s,\chi)/L(s,\chi)=\sum\Lambda(n)\chi(n)n^{-s}$、主指標$\chi_0$および非原始指標の有限オイラー因子分解。
+  - **§39.2 非主指標の部分和有界性と$\operatorname{Re}(s)>0$への正則接続**：$\chi\ne\chi_0$の$\sum_{n\le N}\chi(n)$有界性とアーベル部分和分による$\operatorname{Re}(s)>0$への正則解析接続（第8章の広義積分正則性適用）の完全証明。
+  - **§39.3 算術級数の素数和の指標平均表示と素数冪寄与の一様上界**：$\gcd(a,q)=1$のもとで$\operatorname{Re}(s)>1$における$\sum_{p\equiv a\pmod q}\frac{1}{p^s}$と$\sum_{p\equiv a\pmod q}\frac{\log p}{p^s}$の双方を指標平均で表し、2乗以上の素数冪からの寄与の一様上界を証明。
+  - **§39.4 $s=1$近傍の正則対数の枝と主指標の極・$L(1,\chi)\ne 0$の必要箇所**：$s=1$近傍における正則対数の枝の取り方、主指標$L(s,\chi_0)$の$s=1$における1位の極の振る舞い、および非主指標で$L(1,\chi)\ne 0$が必要となる箇所の整理。
+  - **§39.5 演習問題（全4問）**＋**章末余白コラム（`col-39-01`）**：ディリクレ級数の条件収束帯とアーベル部分和分の威力。
 
 <a id="ch-primes-in-progressions"></a>
-#### 第39章 なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明
-- **ファイル**: `chapters/ch39-nonvanishing-l1-and-dirichlet-theorem.md` / `exercises/ex39.md`
-- **動機（段階4-2中盤）**: 算術級数$a\pmod q$（$\gcd(a,q)=1$）に素数が無限に存在することを示す最大の難関は、$L(1,\chi)\ne 0$の証明である。非実指標（$\chi^2\ne\chi_0$）は$3+4\cos\theta+\cos 2\theta\ge 0$の積不等式で処理できるが、実非主指標（$\chi^2=\chi_0$）はそうはいかない。ここでは第35章で証明した**ランダウの正値性定理**を$\zeta(s)L(s,\chi)$（係数$\mathbf{1}*\chi\ge 0$）に適用する証明で実指標の壁を越え、ディリクレの算術級数定理を完全証明する。
+#### 第40章 なぜ$L(1,\chi)$はゼロにならないのか——ディリクレの算術級数定理の完全証明
+- **ファイル**: `chapters/ch40-nonvanishing-l1-and-dirichlet-theorem.md` / `exercises/ex40.md`
+- **動機（段階4-2中盤）**: 算術級数$a\pmod q$（$\gcd(a,q)=1$）に素数が無限に存在することを示す最大の難関は、$L(1,\chi)\ne 0$の証明である。非実指標（$\chi^2\ne\chi_0$）は$3+4\cos\theta+\cos 2\theta\ge 0$の積不等式で処理できるが、実非主指標（$\chi^2=\chi_0$）はそうはいかない。ここでは第36章で証明した**ランダウの正値性定理**を$\zeta(s)L(s,\chi)$（係数$\mathbf{1}*\chi\ge 0$）に適用する証明で実指標の壁を越え、ディリクレの算術級数定理を完全証明する。
 - **節構成**:
-  - **§39.1 非実指標における$3,4,1$積不等式と$L(1,\chi)\ne 0$**：$3+4\cos\theta+\cos 2\theta\ge 0$から導かれる$L(s,\chi_0)^3\lvert L(s,\chi)\rvert^4\lvert L(s,\chi^2)\rvert\ge 1$による非実指標の$L(1,\chi)\ne 0$完全証明。
-  - **§39.2 実非主指標における$\mathbf{1}*\chi$の非負性とランダウの定理による非消滅**：$f=\mathbf{1}*\chi\ge 0$かつすべての正整数$m$に対する$f(m^2)\ge 1$から$\zeta(s)L(s,\chi)=\sum f(n)n^{-s}$の収束軸が$\frac{1}{2}$以上（かつ$1$以下）で有限となる一方、もし$L(1,\chi)=0$ならば$\zeta(s)$の極が打ち消されて$\zeta(s)L(s,\chi)$が$\operatorname{Re}(s)>0$全域で正則となり第35章のランダウ正値性定理と矛盾することから$L(1,\chi)\ne 0$を示し、実軸上の連続性から$L(1,\chi)>0$を導く完全証明。
-  - **§39.3 算術級数定理の完結とディリクレ密度$1/\varphi(q)$**：$\gcd(a,q)=1$のもとで実数$s\downarrow 1$における$\sum_{p\equiv a\pmod q}p^{-s}=\frac{1}{\varphi(q)}\log\frac{1}{s-1}+O(1)$と算術級数内の素数無限性・ディリクレ密度$1/\varphi(q)$の完全証明。
-  - **§39.4 有限の打切りと二つの極限**：法$4$の有限打切り重み比（$N=100000$でも$R_-(1;100000)\approx 0.5759$と偏りが残る具体例）を踏まえ、$\gcd(a,q)=1$に対するメルテンス型評価$\sum_{p\le N,\,p\equiv a\pmod q}\frac{1}{p}=\frac{1}{\varphi(q)}\log\log N+O_q(1)$と、$\lim_{N\to\infty}\lim_{s\to 1+} R_a(s;q,N)=\lim_{s\to 1+}\lim_{N\to\infty} R_a(s;q,N)=\frac{1}{\varphi(q)}$の極限順序一致（命題39.2）を証明。
-  - **§39.5 演習問題（全4問）**＋**章末余白コラム（`col-39-01`）**：ディリクレ1837年論文§11の類数言及・1838–39年研究と、ランダウ1905年の一般定理（本書の証明はその応用）の区別。
+  - **§40.1 非実指標における$3,4,1$積不等式と$L(1,\chi)\ne 0$**：$3+4\cos\theta+\cos 2\theta\ge 0$から導かれる$L(s,\chi_0)^3\lvert L(s,\chi)\rvert^4\lvert L(s,\chi^2)\rvert\ge 1$による非実指標の$L(1,\chi)\ne 0$完全証明。
+  - **§40.2 実非主指標における$\mathbf{1}*\chi$の非負性とランダウの定理による非消滅**：$f=\mathbf{1}*\chi\ge 0$かつすべての正整数$m$に対する$f(m^2)\ge 1$から$\zeta(s)L(s,\chi)=\sum f(n)n^{-s}$の収束軸が$\frac{1}{2}$以上（かつ$1$以下）で有限となる一方、もし$L(1,\chi)=0$ならば$\zeta(s)$の極が打ち消されて$\zeta(s)L(s,\chi)$が$\operatorname{Re}(s)>0$全域で正則となり第36章のランダウ正値性定理と矛盾することから$L(1,\chi)\ne 0$を示し、実軸上の連続性から$L(1,\chi)>0$を導く完全証明。
+  - **§40.3 算術級数定理の完結とディリクレ密度$1/\varphi(q)$**：$\gcd(a,q)=1$のもとで実数$s\downarrow 1$における$\sum_{p\equiv a\pmod q}p^{-s}=\frac{1}{\varphi(q)}\log\frac{1}{s-1}+O(1)$と算術級数内の素数無限性・ディリクレ密度$1/\varphi(q)$の完全証明。
+  - **§40.4 有限の打切りと二つの極限**：法$4$の有限打切り重み比（$N=100000$でも$R_-(1;100000)\approx 0.5759$と偏りが残る具体例）を踏まえ、$\gcd(a,q)=1$に対するメルテンス型評価$\sum_{p\le N,\,p\equiv a\pmod q}\frac{1}{p}=\frac{1}{\varphi(q)}\log\log N+O_q(1)$と、$\lim_{N\to\infty}\lim_{s\to 1+} R_a(s;q,N)=\lim_{s\to 1+}\lim_{N\to\infty} R_a(s;q,N)=\frac{1}{\varphi(q)}$の極限順序一致（命題40.2）を証明。
+  - **§40.5 演習問題（全4問）**＋**章末余白コラム（`col-40-01`）**：ディリクレ1837年論文§11の類数言及・1838–39年研究と、ランダウ1905年の一般定理（本書の証明はその応用）の区別。
 
 <a id="ch-gauss-sums-functional-eq"></a>
-#### 第40章 ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式
-- **ファイル**: `chapters/ch40-gauss-sums-and-functional-equation.md` / `exercises/ex40.md`
-- **動機**: ディリクレ$L$関数を臨界線の向こう側まで延ばし関数等式を結ぶには、有限体のフーリエ変換に相当する**ガウス和$G(\chi)$**が不可欠である。原始指標に対するガウス和の可分離性と絶対値$\lvert G(\chi)\rvert=\sqrt{q}$を完全証明し、その副産物としてガウス自身による奇素数の平方剰余の相互法則と補充法則を導いたうえで、第19章のポアソン和公式から原始指標に限る指標付きテータ反転と完備化$L$関数$\xi(s,\chi)$の関数等式（$q=1$の極の扱いを含む）を確立する。
+#### 第41章 ガウス和・平方剰余の相互法則とディリクレ$L$関数の関数等式
+- **ファイル**: `chapters/ch41-gauss-sums-and-functional-equation.md` / `exercises/ex41.md`
+- **動機**: ディリクレ$L$関数を臨界線の向こう側まで延ばし関数等式を結ぶには、有限体のフーリエ変換に相当する**ガウス和$G(\chi)$**が不可欠である。原始指標に対するガウス和の可分離性と絶対値$\lvert G(\chi)\rvert=\sqrt{q}$を完全証明し、その副産物としてガウス自身による奇素数の平方剰余の相互法則と補充法則を導いたうえで、第20章のポアソン和公式から原始指標に限る指標付きテータ反転と完備化$L$関数$\xi(s,\chi)$の関数等式（$q=1$の極の扱いを含む）を確立する。
 - **節構成**:
-  - **§40.1 原始指標のガウス和の可分離性と絶対値公式$\lvert G(\chi)\rvert=\sqrt{q}$**：原始指標に対する全整数$n$での分離公式$G(n,\chi)=\overline{\chi(n)}G(\chi)$と$\lvert G(\chi)\rvert=\sqrt{q}$の完全証明、`fig-40-01`（ガウス和の複素平面ベクトル和と半径$\sqrt{q}$）。
-  - **§40.2 二次ガウス和による奇素数の平方剰余の相互法則と補充法則**：$G(\chi_p)^2=(-1)^{(p-1)/2}p$を用いた奇素数の平方剰余の相互法則および第1・第2補充法則の完全証明。
-  - **§40.3 原始指標の指標付きテータ反転公式**：原始指標$\chi$に限り、パリティ$\mathfrak{a}\in\{0,1\}$に応じた指標付きテータ反転公式と指数減衰を完全証明。
-  - **§40.4 メリン変換による完備化$\xi(s,\chi)$の関数等式**：メリン変換により原始指標の完備化$\xi(s,\chi)=\varepsilon(\chi)\xi(1-s,\overline{\chi})$の解析接続と関数等式を完全証明（$q=1$の極は別扱いとし、非原始指標では有限因子が現れることを明記）。
-  - **§40.5 演習問題（全4問）**＋**章末余白コラム（`col-40-01`）**：ガウス1801〜1811年のガウス和符号決定。
+  - **§41.1 原始指標のガウス和の可分離性と絶対値公式$\lvert G(\chi)\rvert=\sqrt{q}$**：原始指標に対する全整数$n$での分離公式$G(n,\chi)=\overline{\chi(n)}G(\chi)$と$\lvert G(\chi)\rvert=\sqrt{q}$の完全証明、`fig-41-01`（ガウス和の複素平面ベクトル和と半径$\sqrt{q}$）。
+  - **§41.2 二次ガウス和による奇素数の平方剰余の相互法則と補充法則**：$G(\chi_p)^2=(-1)^{(p-1)/2}p$を用いた奇素数の平方剰余の相互法則および第1・第2補充法則の完全証明。
+  - **§41.3 原始指標の指標付きテータ反転公式**：原始指標$\chi$に限り、パリティ$\mathfrak{a}\in\{0,1\}$に応じた指標付きテータ反転公式と指数減衰を完全証明。
+  - **§41.4 メリン変換による完備化$\xi(s,\chi)$の関数等式**：メリン変換により原始指標の完備化$\xi(s,\chi)=\varepsilon(\chi)\xi(1-s,\overline{\chi})$の解析接続と関数等式を完全証明（$q=1$の極は別扱いとし、非原始指標では有限因子が現れることを明記）。
+  - **§41.5 演習問題（全4問）**＋**章末余白コラム（`col-41-01`）**：ガウス1801〜1811年のガウス和符号決定。
 
 <a id="ch-dirichlet-grh"></a>
-#### 第41章 一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着
-- **ファイル**: `chapters/ch41-gauss-sums-and-dirichlet-grh.md` / `exercises/ex41.md`
-- **動機（段階4-2後半）**: ディリクレ$L$関数の一般化リーマン予想（GRH）を厳密に定式化し（$q=1$として本家RHを含む）、サーナウ短縮版`[Ser26]`がとる帰着路線を確立する。すなわち、指定合同類に属する素数$d$の原始実二次指標$\chi_{-d}$によるフィルタ$(1-\chi_{-d}(n))$と合同類条件$n\equiv 1\pmod q$を組み合わせた実重み残差（残差と定数は$d$にも依存）を導入する。そのうえで、二次ひねり族の零点密度評価を用いて指定合同類の中から$d$を選ぶことによる二次ひねりの非消滅と実極の留数の符号を確認し、第35章のメリン版ランダウ定理により、**十分大きなすべての実数$x$**での片側上界から任意の$\beta\in(\frac{1}{2},1)$に対する$\operatorname{Re}(s)>\beta$の無零点性（したがってディリクレGRHと本家RH）が従うことを証明する。
+#### 第42章 一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着
+- **ファイル**: `chapters/ch42-gauss-sums-and-dirichlet-grh.md` / `exercises/ex42.md`
+- **動機（段階4-2後半）**: ディリクレ$L$関数の一般化リーマン予想（GRH）を厳密に定式化し（$q=1$として本家RHを含む）、サーナウ短縮版`[Ser26]`がとる帰着路線を確立する。すなわち、指定合同類に属する素数$d$の原始実二次指標$\chi_{-d}$によるフィルタ$(1-\chi_{-d}(n))$と合同類条件$n\equiv 1\pmod q$を組み合わせた実重み残差（残差と定数は$d$にも依存）を導入する。そのうえで、二次ひねり族の零点密度評価を用いて指定合同類の中から$d$を選ぶことによる二次ひねりの非消滅と実極の留数の符号を確認し、第36章のメリン版ランダウ定理により、**十分大きなすべての実数$x$**での片側上界から任意の$\beta\in(\frac{1}{2},1)$に対する$\operatorname{Re}(s)>\beta$の無零点性（したがってディリクレGRHと本家RH）が従うことを証明する。
 - **節構成**:
-  - **§41.1 ディリクレ$L$関数の臨界帯零点とGRHの定式化（原始指標への帰着と$q=1$）**：非自明零点の臨界帯への閉じ込め、原始指標への帰着、および$q=1$の特別場合として本家$\zeta(s)$のRHを含むディリクレGRHの厳密定式化。
-  - **§41.2 素数冪の重み$\lambda(n)$と残差$R_q(x)$の定義**：基本判別式$\Delta=-d$（素数$d\equiv 7\pmod 8$）の実二次指標$\chi_{-d}$によるフィルタ$(1-\chi_{-d}(n))$と合同類条件$n\equiv 1\pmod q$を組み合わせた非負の素数冪重み$\lambda(n)$、極を除いた$L$関数$L^*_\chi(s)$、および$H(s), c_q, R_q(x)$（$q$と$d$に依存）の定義。
-  - **§41.3 ディリクレ級数表示・メリン型積分と極の留数の符号**：非負重み$\lambda(n)$のディリクレ級数表示、残差$R_q(x)$のメリン型積分表示、および$s=1$の極の除去と非自明零点に由来する極の留数の符号解析。
-  - **§41.4 二次ひねりの非消滅と十分大きなすべての実数$x$での片側上界による$\operatorname{Re}(s)>\beta$無零点帰着**：任意の$\frac{1}{2}<\beta<1$に対し、二次ひねり族の零点密度評価を用いて指定された合同類の中から素数$d$を選ぶ二次ひねりの非消滅と実極の留数の符号を確認し、$d$に依存する定数と残差に対する十分大きなすべての実数$x$での片側上界から第35章メリン版ランダウ定理により$\operatorname{Re}(s)>\beta$の無零点性（全$\beta\in(\frac{1}{2},1)$と関数等式からGRH）を導く帰着定理（第36章の`[Rub26]`長い窓帰着との構造差を明記）。
-  - **§41.5 演習問題（全4問）**＋**章末余白コラム（`col-41-01`）**：二次ひねり族の零点密度評価によって指定合同類から例外的な素数$d$を避ける考え方。
+  - **§42.1 ディリクレ$L$関数の臨界帯零点とGRHの定式化（原始指標への帰着と$q=1$）**：非自明零点の臨界帯への閉じ込め、原始指標への帰着、および$q=1$の特別場合として本家$\zeta(s)$のRHを含むディリクレGRHの厳密定式化。
+  - **§42.2 素数冪の重み$\lambda(n)$と残差$R_q(x)$の定義**：基本判別式$\Delta=-d$（素数$d\equiv 7\pmod 8$）の実二次指標$\chi_{-d}$によるフィルタ$(1-\chi_{-d}(n))$と合同類条件$n\equiv 1\pmod q$を組み合わせた非負の素数冪重み$\lambda(n)$、極を除いた$L$関数$L^*_\chi(s)$、および$H(s), c_q, R_q(x)$（$q$と$d$に依存）の定義。
+  - **§42.3 ディリクレ級数表示・メリン型積分と極の留数の符号**：非負重み$\lambda(n)$のディリクレ級数表示、残差$R_q(x)$のメリン型積分表示、および$s=1$の極の除去と非自明零点に由来する極の留数の符号解析。
+  - **§42.4 二次ひねりの非消滅と十分大きなすべての実数$x$での片側上界による$\operatorname{Re}(s)>\beta$無零点帰着**：任意の$\frac{1}{2}<\beta<1$に対し、二次ひねり族の零点密度評価を用いて指定された合同類の中から素数$d$を選ぶ二次ひねりの非消滅と実極の留数の符号を確認し、$d$に依存する定数と残差に対する十分大きなすべての実数$x$での片側上界から第36章メリン版ランダウ定理により$\operatorname{Re}(s)>\beta$の無零点性（全$\beta\in(\frac{1}{2},1)$と関数等式からGRH）を導く帰着定理（第37章の`[Rub26]`長い窓帰着との構造差を明記）。
+  - **§42.5 演習問題（全4問）**＋**章末余白コラム（`col-42-01`）**：二次ひねり族の零点密度評価によって指定合同類から例外的な素数$d$を避ける考え方。
 
 ---
 
 ### 第VI部：数体・CM体とヘッケ$L$関数
 
 <a id="ch-number-fields"></a>
-#### 第42章 代数体と代数的整数環——2次体と素イデアル一意分解の世界
-- **ファイル**: `chapters/ch42-number-fields-and-inert-primes.md` / `exercises/ex42.md`
+#### 第43章 代数体と代数的整数環——2次体と素イデアル一意分解の世界
+- **ファイル**: `chapters/ch43-number-fields-and-inert-primes.md` / `exercises/ex43.md`
 - **動機**: ステパノフ法の重複度に匹敵する仕組みを整数上に作る舞台——代数体とその整数環$\mathcal{O}_K$——を構築する。$0,1$を除く無平方整数$D$に対する2次体$\mathbb{Q}(\sqrt{D})$の整数環の基底と基本判別式$\Delta$（$D$と$\Delta$は別記号）を$D\bmod 4$で完全に決定し、$\mathbb{Z}[\sqrt{-5}]$などで起きる「元の素因数分解の破綻」を見たうえで、それを救済する**イデアルと素イデアル一意分解**および絶対ノルムを確立する。
 - **節構成**:
-  - **§42.1 代数的整数の和と積**：代数体の拡大次数、モニック版ガウスの補題、行列式を用いた代数的整数の環構造の完全証明。
-  - **§42.2 トレースと整基底**：トレース・ノルム・判別式の基本性質と、整数環$\mathcal{O}_K$における整基底の存在証明。
-  - **§42.3 2次体の整数環と基本判別式**：$0,1$を除く無平方整数$D$に対し、$D\equiv 2,3\pmod 4$（基本判別式$\Delta=4D$）と$D\equiv 1\pmod 4$（基本判別式$\Delta=D$）での2次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K$と整基底決定の完全証明（記号$D$と$\Delta$の区別を明記）、`fig-42-01`（虚2次体$D=-1,-3,-5$の整数環を同じ縮尺で比べ、$D=-5$でノルム$2$と$3$の円に格子点がないことを確かめる静止図）。
-  - **§42.4 元の分解とイデアル**：$\mathbb{Z}[\sqrt{-5}]$で元$6$の既約分解が一意でないこと、イデアルの積、デデキント環、整数環のデデキント性と有限剰余環・逆イデアルの構成（補題42.2）。
-  - **§42.5 素イデアル分解と絶対ノルム**：逆イデアルを用いた整数環$\mathcal{O}_K$での素イデアル一意分解の証明と具体例の確認、絶対ノルム$\mathrm{N}(\mathfrak{a})$の乗法性、中国剰余定理（CRT）および単項イデアルのノルム公式の証明。
-  - **§42.6 演習問題（全4問）**＋**章末余白コラム（`col-42-01`）**：クンマー（1846〜1847年）の理想数とデデキント（1871年）のイデアル。
+  - **§43.1 代数的整数の和と積**：代数体の拡大次数、モニック版ガウスの補題、行列式を用いた代数的整数の環構造の完全証明。
+  - **§43.2 トレースと整基底**：トレース・ノルム・判別式の基本性質と、整数環$\mathcal{O}_K$における整基底の存在証明。
+  - **§43.3 2次体の整数環と基本判別式**：$0,1$を除く無平方整数$D$に対し、$D\equiv 2,3\pmod 4$（基本判別式$\Delta=4D$）と$D\equiv 1\pmod 4$（基本判別式$\Delta=D$）での2次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K$と整基底決定の完全証明（記号$D$と$\Delta$の区別を明記）、`fig-43-01`（虚2次体$D=-1,-3,-5$の整数環を同じ縮尺で比べ、$D=-5$でノルム$2$と$3$の円に格子点がないことを確かめる静止図）。
+  - **§43.4 元の分解とイデアル**：$\mathbb{Z}[\sqrt{-5}]$で元$6$の既約分解が一意でないこと、イデアルの積、デデキント環、整数環のデデキント性と有限剰余環・逆イデアルの構成（補題43.2）。
+  - **§43.5 素イデアル分解と絶対ノルム**：逆イデアルを用いた整数環$\mathcal{O}_K$での素イデアル一意分解の証明と具体例の確認、絶対ノルム$\mathrm{N}(\mathfrak{a})$の乗法性、中国剰余定理（CRT）および単項イデアルのノルム公式の証明。
+  - **§43.6 演習問題（全4問）**＋**章末余白コラム（`col-43-01`）**：クンマー（1846〜1847年）の理想数とデデキント（1871年）のイデアル。
 
 <a id="ch-cm-fields-inert-primes"></a>
-#### 第43章 素数の分解法則とCM体——「不活性素数」の誕生
-- **ファイル**: `chapters/ch43-cm-fields-and-inert-primes.md` / `exercises/ex43.md`
+#### 第44章 素数の分解法則とCM体——「不活性素数」の誕生
+- **ファイル**: `chapters/ch44-cm-fields-and-inert-primes.md` / `exercises/ex44.md`
 - **動機**: 有理素数$p$は2次体$\mathbb{Q}(\sqrt{D})$（$D\ne 0,1$は無平方整数）の整数環に入ると「分解・不活性・分岐」の3通りの運命を辿る。この2次体の分解法則を$D$とは区別した基本判別式$\Delta$の二次指標$\chi_\Delta(p)$で完全に記述し、さらに総実体上の総虚2次拡大である**CM体（虚数乗法体）**とその内在的複素共役を導入して、第VIII部で高い可除性を生み出す**不活性素数**を用意する。
 - **節構成**:
-  - **§43.1 ガウス整数と素イデアル分解**：ガウス整数環$\mathbb{Z}[i]$における$2, 3, 5$の分解、分岐指数と剰余次数（定義43.1）、基本等式$\sum e_i f_i = [K:\mathbb{Q}]$と単生成整数環の分解定理（定理43.1）、`fig-43-01`（対話図：ガウス整数環$\mathbb{Z}[i]$で素数$p$を替え、$x^2+y^2=p$の整数点と$t^2+1\equiv 0\pmod p$の根の対応から分解・不活性・分岐を見る）。
-  - **§43.2 2次体の分解法則と補助法**：$0,1$を除く無平方整数$D$の2次体$\mathbb{Q}(\sqrt{D})$における基本判別式$\Delta$の二次指標$\chi_\Delta(p)$（定義43.2）による分解（$1$）・不活性（$-1$）・分岐（$0$）法則（定理43.2、$p=2$の扱いを含む）と補助法（系43.1、$d=9239,\ q_0=18480$の例）。
-  - **§43.3 CM体と複素共役**：総実体$F$上の総虚2次拡大$E/F$（CM体）の定義と内在的複素共役$\tau_E$（定義43.3、命題43.1）、一般の総虚体とCM体の違い。
-  - **§43.4 円分体での素数の分解**：円分体$K_m=\mathbb{Q}(e(1/m))$の拡大次数と整数環は文献の結果を用いたうえで、円分体における素数の分解法則（定理43.3）を証明。
-  - **§43.5 相対不活性とフロベニウス**：CM拡大$E/F$における相対不活性素数と剰余体のフロベニウス写像（定義43.4、定理43.4、$q=\mathrm{N}\mathfrak{p}$乗写像と$q=2, 4$の例）。
-  - **§43.6 演習問題（全4問）**＋**章末余白コラム（`col-43-01`）**：格子の虚数乗法と、1955年の東京で交わったヴェイユ、志村、谷山の研究。
+  - **§44.1 ガウス整数と素イデアル分解**：ガウス整数環$\mathbb{Z}[i]$における$2, 3, 5$の分解、分岐指数と剰余次数（定義44.1）、基本等式$\sum e_i f_i = [K:\mathbb{Q}]$と単生成整数環の分解定理（定理44.1）、`fig-44-01`（対話図：ガウス整数環$\mathbb{Z}[i]$で素数$p$を替え、$x^2+y^2=p$の整数点と$t^2+1\equiv 0\pmod p$の根の対応から分解・不活性・分岐を見る）。
+  - **§44.2 2次体の分解法則と補助法**：$0,1$を除く無平方整数$D$の2次体$\mathbb{Q}(\sqrt{D})$における基本判別式$\Delta$の二次指標$\chi_\Delta(p)$（定義44.2）による分解（$1$）・不活性（$-1$）・分岐（$0$）法則（定理44.2、$p=2$の扱いを含む）と補助法（系44.1、$d=9239,\ q_0=18480$の例）。
+  - **§44.3 CM体と複素共役**：総実体$F$上の総虚2次拡大$E/F$（CM体）の定義と内在的複素共役$\tau_E$（定義44.3、命題44.1）、一般の総虚体とCM体の違い。
+  - **§44.4 円分体での素数の分解**：円分体$K_m=\mathbb{Q}(e(1/m))$の拡大次数と整数環は文献の結果を用いたうえで、円分体における素数の分解法則（定理44.3）を証明。
+  - **§44.5 相対不活性とフロベニウス**：CM拡大$E/F$における相対不活性素数と剰余体のフロベニウス写像（定義44.4、定理44.4、$q=\mathrm{N}\mathfrak{p}$乗写像と$q=2, 4$の例）。
+  - **§44.6 演習問題（全4問）**＋**章末余白コラム（`col-44-01`）**：格子の虚数乗法と、1955年の東京で交わったヴェイユ、志村、谷山の研究。
 
 <a id="ch-dedekind-hecke"></a>
-#### 第44章 数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数
-- **ファイル**: `chapters/ch44-dedekind-zeta-and-hecke-l-functions.md` / `exercises/ex44.md`
-- **動機（段階4-3）**: 素イデアルの一意分解によって、任意の代数体$K$にも非零整イデアルを数え上げる**デデキントゼータ関数$\zeta_K(s)$**が定義できる。$0,1$を除く無平方整数$D$の2次体$\mathbb{Q}(\sqrt{D})$（基本判別式$\Delta$）で$\zeta_{\mathbb{Q}(\sqrt{D})}(s)=\zeta(s)L(s,\chi_\Delta)$と分解することを完全証明したうえで、第55〜56章（ラリス内積公式と定理C）でグラム行列式の算術的下界を支える**ヘッケ量指標とヘッケ$L$関数**を導入する。
+#### 第45章 数体が奏でるゼータの仲間たち——デデキントゼータ関数とヘッケ$L$関数
+- **ファイル**: `chapters/ch45-dedekind-zeta-and-hecke-l-functions.md` / `exercises/ex45.md`
+- **動機（段階4-3）**: 素イデアルの一意分解によって、任意の代数体$K$にも非零整イデアルを数え上げる**デデキントゼータ関数$\zeta_K(s)$**が定義できる。$0,1$を除く無平方整数$D$の2次体$\mathbb{Q}(\sqrt{D})$（基本判別式$\Delta$）で$\zeta_{\mathbb{Q}(\sqrt{D})}(s)=\zeta(s)L(s,\chi_\Delta)$と分解することを完全証明したうえで、第56〜57章（ラリス内積公式と定理C）でグラム行列式の算術的下界を支える**ヘッケ量指標とヘッケ$L$関数**を導入する。
 - **節構成**:
-  - **§44.1 デデキントゼータと素イデアル**：$\mathbb{Z}[i]$の単項性と単元（補題44.1）、非零整イデアルを走るデデキントゼータ関数$\zeta_K(s)=\sum_{\mathfrak{a}\ne 0}\mathrm{N}(\mathfrak{a})^{-s}$の定義（定義44.1）と素イデアル・オイラー積表示の証明（定理44.1）。
-  - **§44.2 2次指標と二平方和公式**：基本判別式$\Delta$の原始二次指標$\chi_\Delta$（補題44.2）、2次体における分解公式$\zeta_K(s)=\zeta(s)L(s,\chi_\Delta)$と二平方和公式の証明（定理44.2）。
-  - **§44.3 ヘッケ量指標と無限位数**：一般の数体上のユニタリなヘッケ量指標の無限型・導手の定義（定義44.2）と無限位数の具体例（命題44.1）。
-  - **§44.4 ヘッケ$L$関数と関数等式**：ヘッケ$L$関数$L(s,\psi_{\mathrm{H}})$の定義と収束・オイラー積（定義44.3、命題44.2）、完備化と原始指標の関数等式（定理44.3、イデール類群上の表現との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.4 参照）。
-  - **§44.5 演習問題（全4問）**＋**章末余白コラム（`col-44-01`）**：ヘッケと量指標（ヘッケの1917年の仕事と1918・1920年の量指標）。
+  - **§45.1 デデキントゼータと素イデアル**：$\mathbb{Z}[i]$の単項性と単元（補題45.1）、非零整イデアルを走るデデキントゼータ関数$\zeta_K(s)=\sum_{\mathfrak{a}\ne 0}\mathrm{N}(\mathfrak{a})^{-s}$の定義（定義45.1）と素イデアル・オイラー積表示の証明（定理45.1）。
+  - **§45.2 2次指標と二平方和公式**：基本判別式$\Delta$の原始二次指標$\chi_\Delta$（補題45.2）、2次体における分解公式$\zeta_K(s)=\zeta(s)L(s,\chi_\Delta)$と二平方和公式の証明（定理45.2）。
+  - **§45.3 ヘッケ量指標と無限位数**：一般の数体上のユニタリなヘッケ量指標の無限型・導手の定義（定義45.2）と無限位数の具体例（命題45.1）。
+  - **§45.4 ヘッケ$L$関数と関数等式**：ヘッケ$L$関数$L(s,\psi_{\mathrm{H}})$の定義と収束・オイラー積（定義45.3、命題45.2）、完備化と原始指標の関数等式（定理45.3、イデール類群上の表現との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.4 参照）。
+  - **§45.5 演習問題（全4問）**＋**章末余白コラム（`col-45-01`）**：ヘッケと量指標（ヘッケの1917年の仕事と1918・1920年の量指標）。
 
 ---
 
 ### 第VII部：格子テータ級数と二つの保型形式
 
 <a id="ch-lattice-poisson-theta"></a>
-#### 第45章 格子とポアソン和——テータ級数の反転と$E_8$の240本
-- **ファイル**: `chapters/ch45-lattice-poisson-and-theta-series.md` / `exercises/ex45.md`
+#### 第46章 格子とポアソン和——テータ級数の反転と$E_8$の240本
+- **ファイル**: `chapters/ch46-lattice-poisson-and-theta-series.md` / `exercises/ex46.md`
 - **動機**: 2平方和の個数問題を出発点に、「格子点の長さを数え上げる母関数がなぜ深い反転対称性を持つのか」を問う。基本平行多面体の体積（余体積）と双対格子$L^\vee$を整え、多変数ポアソン和公式を完全証明して格子テータ級数$\theta_L(\tau)$と双対格子のテータ級数$\theta_{L^\vee}(\tau)$を結ぶ反転公式を導いたうえで、偶自己双対（ユニモジュラー）格子$E_8$を導入し、最短ベクトル$240$本を直接数え上げる。
 - **節構成**:
-  - **§45.1 格子の体積と双対**：2平方和の問題と$\mathbb{Z}^2$格子から出発し、$\mathbb{R}^n$のフルランク格子$L$、基本平行多面体の体積（余体積$\operatorname{vol}(L)$）の基底不変性、およびユークリッド双対格子$L^\vee$の基本性質を証明。
-  - **§45.2 多変数ポアソン和**：第18〜19章の1次元フーリエ解析をシュワルツ空間$\mathcal{S}(\mathbb{R}^n)$とフルランク格子$L$へ拡張し、格子周期化と双対格子$L^\vee$上のフーリエ展開から多変数ポアソン和公式$\sum_{x\in L}f(x)=\operatorname{vol}(L)^{-1}\sum_{y\in L^\vee}\widehat{f}(y)$を完全証明。
-  - **§45.3 テータ級数の反転**：上半平面$\mathbb{H}$上の格子テータ級数$\theta_L(\tau)=\sum_{x\in L}e^{\pi i\tau\lVert x\rVert^2}$の正則性を示し、多変数ガウス核へのポアソン和公式と一致の定理から反転公式$\theta_L(-1/\tau)=\operatorname{vol}(L)^{-1}(\tau/i)^{n/2}\theta_{L^\vee}(\tau)$を完全証明。
-  - **§45.4 $E_8$の最短ベクトル**：整格子・偶格子・自己双対格子の関係と偶格子の周期性$\theta_L(\tau+1)=\theta_L(\tau)$を示したうえで、$8$次元格子$E_8$を構成して偶性・自己双対性（$E_8^\vee=E_8,\ \operatorname{vol}(E_8)=1$）を証明し、長さの二乗$2$の最短ベクトルが整数座標型$112$本と半整数座標型$128$本の計$240$本であることを直接計数するとともに、$\theta_{E_8}(\tau+1)=\theta_{E_8}(\tau)$と$\theta_{E_8}(-1/\tau)=\tau^4\theta_{E_8}(\tau)$を導出。
-  - **§45.5 演習問題（全4問）**＋**章末余白コラム（`col-45-01`）**：格子点とテータ関数（オイラーの平方和研究とヤコビのテータ関数から$E_8$格子へ）。
+  - **§46.1 格子の体積と双対**：2平方和の問題と$\mathbb{Z}^2$格子から出発し、$\mathbb{R}^n$のフルランク格子$L$、基本平行多面体の体積（余体積$\operatorname{vol}(L)$）の基底不変性、およびユークリッド双対格子$L^\vee$の基本性質を証明。
+  - **§46.2 多変数ポアソン和**：第19〜20章の1次元フーリエ解析をシュワルツ空間$\mathcal{S}(\mathbb{R}^n)$とフルランク格子$L$へ拡張し、格子周期化と双対格子$L^\vee$上のフーリエ展開から多変数ポアソン和公式$\sum_{x\in L}f(x)=\operatorname{vol}(L)^{-1}\sum_{y\in L^\vee}\widehat{f}(y)$を完全証明。
+  - **§46.3 テータ級数の反転**：上半平面$\mathbb{H}$上の格子テータ級数$\theta_L(\tau)=\sum_{x\in L}e^{\pi i\tau\lVert x\rVert^2}$の正則性を示し、多変数ガウス核へのポアソン和公式と一致の定理から反転公式$\theta_L(-1/\tau)=\operatorname{vol}(L)^{-1}(\tau/i)^{n/2}\theta_{L^\vee}(\tau)$を完全証明。
+  - **§46.4 $E_8$の最短ベクトル**：整格子・偶格子・自己双対格子の関係と偶格子の周期性$\theta_L(\tau+1)=\theta_L(\tau)$を示したうえで、$8$次元格子$E_8$を構成して偶性・自己双対性（$E_8^\vee=E_8,\ \operatorname{vol}(E_8)=1$）を証明し、長さの二乗$2$の最短ベクトルが整数座標型$112$本と半整数座標型$128$本の計$240$本であることを直接計数するとともに、$\theta_{E_8}(\tau+1)=\theta_{E_8}(\tau)$と$\theta_{E_8}(-1/\tau)=\tau^4\theta_{E_8}(\tau)$を導出。
+  - **§46.5 演習問題（全4問）**＋**章末余白コラム（`col-46-01`）**：格子点とテータ関数（オイラーの平方和研究とヤコビのテータ関数から$E_8$格子へ）。
 
 <a id="ch-modular-forms-theta"></a>
-#### 第46章 モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る
-- **ファイル**: `chapters/ch46-lattice-theta-and-modular-forms.md` / `exercises/ex46.md`
+#### 第47章 モジュラー群の基本領域——零点を数えてモジュラー形式の次元を測る
+- **ファイル**: `chapters/ch47-lattice-theta-and-modular-forms.md` / `exercises/ex47.md`
 - **動機**: 前章で$\theta_{E_8}(\tau)$が満たした$\tau\mapsto\tau+1$と$\tau\mapsto -1/\tau$の対称性は、上半平面$\mathbb{H}$に作用するモジュラー群$\mathrm{SL}_2(\mathbb{Z})$全体を生成する。基本領域$\mathcal{F}$と安定化群の構造を決定し、重さ$k$のモジュラー形式・無限遠での正則性・尖点形式を定めて$\theta_{E_8}\in M_4(\mathrm{SL}_2(\mathbb{Z}))$を確認したうえで、軌道ごとの零点の数え分けと境界上の小円弧に沿う対数微分の周回積分から**零点の位数公式**を導き、モジュラー形式空間の有限次元性と$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$を証明する。
 - **節構成**:
-  - **§46.1 モジュラー群と基本領域**：上半平面$\mathbb{H}$への$\mathrm{SL}_2(\mathbb{Z})$作用、生成元$T,S$、基本領域$\mathcal{F}$の被覆性と内部非同値性、および境界上の同値対と楕円点$i,\ \rho=e^{2\pi i/3}$の安定化群を完全証明、`fig-46-01`（静止図：$\mathrm{SL}_2(\mathbb{Z})$の基本領域で対になる辺と、§46.4で用いる対数微分の周回積分方向）。
-  - **§46.2 変換則と尖点形式**：重さ$k$の変換則、$u=e^{2\pi i\tau}$展開による無限遠点での正則性と消滅条件からモジュラー形式空間$M_k(\mathrm{SL}_2(\mathbb{Z}))$と尖点形式空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$を定義し、第45章の反転則から$\theta_{E_8}\in M_4(\mathrm{SL}_2(\mathbb{Z}))$および偶自己双対格子の階数が$8$の倍数になることを確認。
-  - **§46.3 軌道と零点の位数**：零点位数の$\mathrm{SL}_2(\mathbb{Z})$軌道不変性を示し、基本領域の内点・境界辺上の対点・楕円点$i,\rho$における軌道ごとの零点の数え分けと、境界上の零点および楕円点を迂回する小円弧の角度寄与を整理。
-  - **§46.4 零点公式と有限次元性**：基本領域境界（`fig-46-01`）に沿う対数微分$f'/f$の周回積分（第9章の偏角の原理）から零点の位数公式$\operatorname{ord}_\infty(f)+\frac{1}{2}\operatorname{ord}_i(f)+\frac{1}{3}\operatorname{ord}_\rho(f)+\sum'_{[p]}\operatorname{ord}_p(f)=\frac{k}{12}$を完全証明し、$M_k(\mathrm{SL}_2(\mathbb{Z}))$の有限次元性・低重み空間の構造と$\theta_{E_8}\ne 0$を合わせた$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$を証明。
-  - **§46.5 演習問題（全4問）**＋**章末余白コラム（`col-46-01`）**：基本領域の境界（分数で数える零点と、ヴィットの二つの格子からミルナーの平坦トーラスへ）。問46.4では、$E_8\oplus E_8$と$D_{16}^+$の最短ベクトルで非直交グラフが異なるのに重さ$8$の次元上界によりテータ級数が一致することを証明する。
+  - **§47.1 モジュラー群と基本領域**：上半平面$\mathbb{H}$への$\mathrm{SL}_2(\mathbb{Z})$作用、生成元$T,S$、基本領域$\mathcal{F}$の被覆性と内部非同値性、および境界上の同値対と楕円点$i,\ \rho=e^{2\pi i/3}$の安定化群を完全証明、`fig-47-01`（静止図：$\mathrm{SL}_2(\mathbb{Z})$の基本領域で対になる辺と、§47.4で用いる対数微分の周回積分方向）。
+  - **§47.2 変換則と尖点形式**：重さ$k$の変換則、$u=e^{2\pi i\tau}$展開による無限遠点での正則性と消滅条件からモジュラー形式空間$M_k(\mathrm{SL}_2(\mathbb{Z}))$と尖点形式空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$を定義し、第46章の反転則から$\theta_{E_8}\in M_4(\mathrm{SL}_2(\mathbb{Z}))$および偶自己双対格子の階数が$8$の倍数になることを確認。
+  - **§47.3 軌道と零点の位数**：零点位数の$\mathrm{SL}_2(\mathbb{Z})$軌道不変性を示し、基本領域の内点・境界辺上の対点・楕円点$i,\rho$における軌道ごとの零点の数え分けと、境界上の零点および楕円点を迂回する小円弧の角度寄与を整理。
+  - **§47.4 零点公式と有限次元性**：基本領域境界（`fig-47-01`）に沿う対数微分$f'/f$の周回積分（第10章の偏角の原理）から零点の位数公式$\operatorname{ord}_\infty(f)+\frac{1}{2}\operatorname{ord}_i(f)+\frac{1}{3}\operatorname{ord}_\rho(f)+\sum'_{[p]}\operatorname{ord}_p(f)=\frac{k}{12}$を完全証明し、$M_k(\mathrm{SL}_2(\mathbb{Z}))$の有限次元性・低重み空間の構造と$\theta_{E_8}\ne 0$を合わせた$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$を証明。
+  - **§47.5 演習問題（全4問）**＋**章末余白コラム（`col-47-01`）**：基本領域の境界（分数で数える零点と、ヴィットの二つの格子からミルナーの平坦トーラスへ）。問47.4では、$E_8\oplus E_8$と$D_{16}^+$の最短ベクトルで非直交グラフが異なるのに重さ$8$の次元上界によりテータ級数が一致することを証明する。
 
 <a id="ch-lattice-theta-poincare"></a>
-#### 第47章 アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数
-- **ファイル**: `chapters/ch47-lattice-theta-and-poincare-series.md` / `exercises/ex47.md`
+#### 第48章 アイゼンシュタイン級数とポアンカレ級数——$E_8$の点数とフーリエ係数
+- **ファイル**: `chapters/ch48-lattice-theta-and-poincare-series.md` / `exercises/ex48.md`
 - **動機**: 前章で得た有限次元性と$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$を具体的な級数の構成と結びつけ、モジュラー形式が格子点の個数を決定する仕組みと内積で係数を抽出する方法を学ぶ。アイゼンシュタイン級数$E_k$のフーリエ展開と$\theta_{E_8}=E_4$から各整数$n\ge 1$について長さの二乗$2n$の$E_8$格子ベクトル数が$240\sigma_3(n)$本であることを決定し、判別式形式$\Delta$および双曲面積に基づくピーターソン内積（第2変数線形）を導入したうえで、ポアンカレ級数$P_m$を構成し、基本領域の開展（unfolding）によってフーリエ係数を取り出す公式を証明する。
 - **節構成**:
-  - **§47.1 $E_8$の点数と約数和**：偶数$k\ge 4$のアイゼンシュタイン級数$E_k(\tau)$のフーリエ展開を導出し、$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$から$\theta_{E_8}=E_4$を示して$n\ge 1$に対する長さの二乗$2n$の$E_8$格子ベクトル数が$240\sigma_3(n)$本となる公式を証明するとともに、判別式形式$\Delta=(E_4^3-E_6^2)/1728$と分解$M_k(\mathrm{SL}_2(\mathbb{Z}))=\mathbb{C}E_k\oplus S_k(\mathrm{SL}_2(\mathbb{Z}))$を確立（演習問題でラマヌジャンの$691$合同式も証明）。
-  - **§47.2 ピーターソン内積**：不変測度$dx\,dy/y^2$による基本領域$\mathcal{F}$の双曲面積$\pi/3$を計算し、尖点形式の減衰評価から$S_k(\mathrm{SL}_2(\mathbb{Z}))$上のピーターソン内積（第1変数反線形・第2変数線形）の収束・不変性・エルミート正定値性を完全証明。
-  - **§47.3 ポアンカレ級数の構成**：偶数$k>2,\ m\ge 1$に対し無限遠安定化群$\Gamma_\infty$の剰余類にわたるポアンカレ級数$P_m(\tau)$を構成し、広義一様絶対収束・重さ$k$の変換則・尖点性（$P_m\in S_k(\mathrm{SL}_2(\mathbb{Z}))$）を完全証明。
-  - **§47.4 開展と係数の抽出**：基本領域の軌道を縦帯へ貼り合わせる開展（unfolding）計算によって、第2変数線形のピーターソン内積$\langle P_m,f\rangle$が尖点形式$f$の第$m$フーリエ係数を取り出す再生核の公式を完全証明。
-  - **§47.5 演習問題（全4問）**＋**章末余白コラム（`col-47-01`）**：ピーターソンの足跡と、階数24の格子点の個数に現れる尖点形式。
+  - **§48.1 $E_8$の点数と約数和**：偶数$k\ge 4$のアイゼンシュタイン級数$E_k(\tau)$のフーリエ展開を導出し、$\dim M_4(\mathrm{SL}_2(\mathbb{Z}))=1$から$\theta_{E_8}=E_4$を示して$n\ge 1$に対する長さの二乗$2n$の$E_8$格子ベクトル数が$240\sigma_3(n)$本となる公式を証明するとともに、判別式形式$\Delta=(E_4^3-E_6^2)/1728$と分解$M_k(\mathrm{SL}_2(\mathbb{Z}))=\mathbb{C}E_k\oplus S_k(\mathrm{SL}_2(\mathbb{Z}))$を確立（演習問題でラマヌジャンの$691$合同式も証明）。
+  - **§48.2 ピーターソン内積**：不変測度$dx\,dy/y^2$による基本領域$\mathcal{F}$の双曲面積$\pi/3$を計算し、尖点形式の減衰評価から$S_k(\mathrm{SL}_2(\mathbb{Z}))$上のピーターソン内積（第1変数反線形・第2変数線形）の収束・不変性・エルミート正定値性を完全証明。
+  - **§48.3 ポアンカレ級数の構成**：偶数$k>2,\ m\ge 1$に対し無限遠安定化群$\Gamma_\infty$の剰余類にわたるポアンカレ級数$P_m(\tau)$を構成し、広義一様絶対収束・重さ$k$の変換則・尖点性（$P_m\in S_k(\mathrm{SL}_2(\mathbb{Z}))$）を完全証明。
+  - **§48.4 開展と係数の抽出**：基本領域の軌道を縦帯へ貼り合わせる開展（unfolding）計算によって、第2変数線形のピーターソン内積$\langle P_m,f\rangle$が尖点形式$f$の第$m$フーリエ係数を取り出す再生核の公式を完全証明。
+  - **§48.5 演習問題（全4問）**＋**章末余白コラム（`col-48-01`）**：ピーターソンの足跡と、階数24の格子点の個数に現れる尖点形式。
 
 <a id="ch-hermitian-lattices"></a>
-#### 第48章 CM体上のエルミート格子——二つの双対と類数の有限性
-- **ファイル**: `chapters/ch48-hermitian-lattices-and-definite-unitary.md` / `exercises/ex48.md`
+#### 第49章 CM体上のエルミート格子——二つの双対と類数の有限性
+- **ファイル**: `chapters/ch49-hermitian-lattices-and-definite-unitary.md` / `exercises/ex49.md`
 - **動機**: 古典的な$\mathrm{SL}_2(\mathbb{Z})$モジュラー形式の舞台を離れた先で、第VIII部の連鎖テータリフトを担う舞台——CM体上の正定値エルミート格子——を構築する。エルミート形式から生まれる「エルミート双対」と有理トレースから生まれる「トレース双対」の2種類の双対格子（差イデアルのずれを含む）を区別したうえで、素数冪の各法の合同による局所同型類（属）と大域的な等長類（類）を整理し、正定値整対称行列の簡約を軸に**格子の類数の有限性**を証明する。
 - **節構成**:
-  - **§48.1 エルミート形式と双対**：CM体$E/F$上の正定値エルミート形式（第1変数反線形・第2変数線形に統一）と$\mathcal{O}_E$-格子$L$を定義し、エルミート双対$L^{\vee,H}$と有理トレース双対$L^{\vee,\mathrm{Tr}}$の関係（差イデアルの寄与）を$\mathbb{Z}[i]$等の低次例で確認。
-  - **§48.2 素数冪から局所同型へ**：$p$進整数環$\mathbb{Z}_p$と有限分岐の性質を導入し、すべての素数$p$での局所同型によって格子の属（genus）$\operatorname{Gen}(L_0)$を定義。
-  - **§48.3 同じ属にある二つの格子**：局所同型と各素数冪を法とする合同との対応を整理し、ガウス整数環$\mathbb{Z}[i]$上の例を通じて同じ属にある二つの格子を具体的に比較。
-  - **§48.4 類数の有限性**：正定値性から各格子の自己同型群$\operatorname{Aut}(L)$の有限性を示し、有理トレースが定める正定値$\mathbb{Z}$-格子への忘却、射影による正定値整対称行列の簡約、および$\mathcal{O}_E$の乗法作用の有限性から、固定属のエルミート格子の類数有限性を証明。
-  - **§48.5 演習問題（全4問）**＋**章末余白コラム（`col-48-01`）**：ガウスの属の表とジーゲルの重み付き平均。
+  - **§49.1 エルミート形式と双対**：CM体$E/F$上の正定値エルミート形式（第1変数反線形・第2変数線形に統一）と$\mathcal{O}_E$-格子$L$を定義し、エルミート双対$L^{\vee,H}$と有理トレース双対$L^{\vee,\mathrm{Tr}}$の関係（差イデアルの寄与）を$\mathbb{Z}[i]$等の低次例で確認。
+  - **§49.2 素数冪から局所同型へ**：$p$進整数環$\mathbb{Z}_p$と有限分岐の性質を導入し、すべての素数$p$での局所同型によって格子の属（genus）$\operatorname{Gen}(L_0)$を定義。
+  - **§49.3 同じ属にある二つの格子**：局所同型と各素数冪を法とする合同との対応を整理し、ガウス整数環$\mathbb{Z}[i]$上の例を通じて同じ属にある二つの格子を具体的に比較。
+  - **§49.4 類数の有限性**：正定値性から各格子の自己同型群$\operatorname{Aut}(L)$の有限性を示し、有理トレースが定める正定値$\mathbb{Z}$-格子への忘却、射影による正定値整対称行列の簡約、および$\mathcal{O}_E$の乗法作用の有限性から、固定属のエルミート格子の類数有限性を証明。
+  - **§49.5 演習問題（全4問）**＋**章末余白コラム（`col-49-01`）**：ガウスの属の表とジーゲルの重み付き平均。
 
 <a id="ch-algebraic-automorphic-forms"></a>
-#### 第49章 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積
-- **ファイル**: `chapters/ch49-definite-unitary-and-algebraic-modular-forms.md` / `exercises/ex49.md`
-- **動機**: 第46〜47章のモジュラー形式が上半平面上の正則関数と変換則で定まるのに対し、すべての実素点で正定値な総定値ユニタリ群上でレベルと重み表現$W$を固定すると、保型形式はレベル構造つき格子の類の有限集合$X$上の対称性で記述される。この代数的保型形式の空間が安定化群の固定部分の直和$\bigoplus_{x\in X} W^{\Gamma_x}$となり（自明な1次元の重み$W=\mathbb{C}$では自然に$\mathbb{C}^X$と同一視できる）、安定化群の位数逆数による重み付き内積をもつこと、そして古典的モジュラー形式とテータ級数でどう結ばれるかを明らかにする。
+#### 第50章 総定値ユニタリ群上の代数的保型形式——対称性と重み付き内積
+- **ファイル**: `chapters/ch50-definite-unitary-and-algebraic-modular-forms.md` / `exercises/ex50.md`
+- **動機**: 第47〜48章のモジュラー形式が上半平面上の正則関数と変換則で定まるのに対し、すべての実素点で正定値な総定値ユニタリ群上でレベルと重み表現$W$を固定すると、保型形式はレベル構造つき格子の類の有限集合$X$上の対称性で記述される。この代数的保型形式の空間が安定化群の固定部分の直和$\bigoplus_{x\in X} W^{\Gamma_x}$となり（自明な1次元の重み$W=\mathbb{C}$では自然に$\mathbb{C}^X$と同一視できる）、安定化群の位数逆数による重み付き内積をもつこと、そして古典的モジュラー形式とテータ級数でどう結ばれるかを明らかにする。
 - **節構成**:
-  - **§49.1 総定値ユニタリ群**：実素点のユニタリ群$G(F_\sigma)$と対称領域の$1$点退化、法$N$の合同レベル構造における持ち上げの反例を確認し、局所ユニタリ群$G_p$・有限アデール群$G_f$・基準レベル$K_0$と主合同部分群$K_0(M)$による位相構成から二重剰余類集合$X_K=G(F)\backslash G_f/K$と安定化群$\Gamma_{g,K}$を定義（定義49.1、テンソル積表示との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.4 参照）。
-  - **§49.2 局所格子の貼り合わせ**：実素点群$G(F_\sigma)\cong\mathrm{U}(r)$のコンパクト性、安定化群$\Gamma_{g,K}=G(F)\cap gKg^{-1}$の共役性、局所格子の貼り合わせ$L_g=V\cap\prod_p g_p L_{0,p}$による剰余類集合$G_f/K_0$と属$\operatorname{Gen}(L_0)$の等変全単射、および任意レベル$K$での$X_K$と安定化群の有限性を証明（定理49.1）。さらに主合同レベル$K_0(N)$では各$p^v\parallel N$で局所等長同型へ持ち上げられる印だけに対応することを示し、$\mathbb{Z}[i]$上の$2$類$L_1,L_2$のアデール代表元を構成。
-  - **§49.3 代表元と固定ベクトル**：有限次元複素線形表現$(\rho,W)$に対する代数的保型形式空間$M(K,W)$と滑らかな形式空間$M^\infty(W)$を定義し（定義49.2）、評価写像による有限直和分解$M(K,W)\cong\bigoplus_{i=1}^t W^{\Gamma_i}$、代表変更の変換則、および自明な$1$次元表現$W=\mathbb{C}$での$\mathbb{C}^{X_K}$との自然な同一視を証明（定理49.2）。有限集合モデル$S_3\curvearrowright\{0,1\}^3$と標準$2$次元表現$W_{\mathrm{std}}$で軌道ごとの固定空間を計算。
-  - **§49.4 質量と重み付き内積**：$W$上の$G(F)$-不変な正定値エルミート内積（第$1$変数反線形・第$2$変数線形）と$\operatorname{vol}(K_0)=1$を固定し、一般のレベル$K\subset G_f$の体積因子$\operatorname{vol}(K)=[K:K\cap K_0]/[K_0:K\cap K_0]$（とくに$K\subseteq K_0$で$[K_0:K]^{-1}$）と$\frac{1}{\#\Gamma_i}$による質量重み付き内積を定義（定義49.3）。代表元不変性・正定値性および包含$K\subseteq K'$でのレベル精密化不変性から$M^\infty(W)$上の正定値エルミート内積への整合性を証明（定理49.3）。
-  - **§49.5 二つの保型形式の関係**：古典的モジュラー形式（第46〜47章）と総定値代数的保型形式を対比し、$2$類$L_1,L_2$の質量重み付きテータ写像$\Theta\colon M(K_0,\mathbb{C})\to\mathcal{O}(\mathbb{H})$を構成（定理49.4）。平行移動$\tau\mapsto\tau+1$、レベル$20$の反転$\tau\mapsto -\frac{1}{20\tau}$、および演習で導く$\begin{pmatrix}1 & 0 \\ 20 & 1\end{pmatrix}$の変換則と、定数形式に直交する$f_0=(2,-1)$の像における無限遠点$\infty$での定数項消滅および単射性を示す一方、$\Gamma_0(20)$全体の変換則や残りの尖点での振る舞いまでは扱わないことを明記。
-  - **§49.6 演習問題（全4問）**＋**章末余白コラム（`col-49-01`）**：代数的保型形式の発展（ガウス・ジーゲルの重み付き属からグロスによる総定値群上の定式化へ）に加え、$L_1,L_2$の格子の表現数の差から作る$2\Theta(f_0)$の係数$a_p$と、楕円曲線$C\colon y^2=x^3+x^2-x$の点数から得る$p+1-\#C(\mathbb{F}_p)$が$p=3,7$で一致することを確かめる（全ての良い素数での一致は扱わない）。
+  - **§50.1 総定値ユニタリ群**：実素点のユニタリ群$G(F_\sigma)$と対称領域の$1$点退化、法$N$の合同レベル構造における持ち上げの反例を確認し、局所ユニタリ群$G_p$・有限アデール群$G_f$・基準レベル$K_0$と主合同部分群$K_0(M)$による位相構成から二重剰余類集合$X_K=G(F)\backslash G_f/K$と安定化群$\Gamma_{g,K}$を定義（定義50.1、テンソル積表示との対応は<!--ch:appendix-->[巻末補遺](#ch-appendix)<!--/ch--> §A.4 参照）。
+  - **§50.2 局所格子の貼り合わせ**：実素点群$G(F_\sigma)\cong\mathrm{U}(r)$のコンパクト性、安定化群$\Gamma_{g,K}=G(F)\cap gKg^{-1}$の共役性、局所格子の貼り合わせ$L_g=V\cap\prod_p g_p L_{0,p}$による剰余類集合$G_f/K_0$と属$\operatorname{Gen}(L_0)$の等変全単射、および任意レベル$K$での$X_K$と安定化群の有限性を証明（定理50.1）。さらに主合同レベル$K_0(N)$では各$p^v\parallel N$で局所等長同型へ持ち上げられる印だけに対応することを示し、$\mathbb{Z}[i]$上の$2$類$L_1,L_2$のアデール代表元を構成。
+  - **§50.3 代表元と固定ベクトル**：有限次元複素線形表現$(\rho,W)$に対する代数的保型形式空間$M(K,W)$と滑らかな形式空間$M^\infty(W)$を定義し（定義50.2）、評価写像による有限直和分解$M(K,W)\cong\bigoplus_{i=1}^t W^{\Gamma_i}$、代表変更の変換則、および自明な$1$次元表現$W=\mathbb{C}$での$\mathbb{C}^{X_K}$との自然な同一視を証明（定理50.2）。有限集合モデル$S_3\curvearrowright\{0,1\}^3$と標準$2$次元表現$W_{\mathrm{std}}$で軌道ごとの固定空間を計算。
+  - **§50.4 質量と重み付き内積**：$W$上の$G(F)$-不変な正定値エルミート内積（第$1$変数反線形・第$2$変数線形）と$\operatorname{vol}(K_0)=1$を固定し、一般のレベル$K\subset G_f$の体積因子$\operatorname{vol}(K)=[K:K\cap K_0]/[K_0:K\cap K_0]$（とくに$K\subseteq K_0$で$[K_0:K]^{-1}$）と$\frac{1}{\#\Gamma_i}$による質量重み付き内積を定義（定義50.3）。代表元不変性・正定値性および包含$K\subseteq K'$でのレベル精密化不変性から$M^\infty(W)$上の正定値エルミート内積への整合性を証明（定理50.3）。
+  - **§50.5 二つの保型形式の関係**：古典的モジュラー形式（第47〜48章）と総定値代数的保型形式を対比し、$2$類$L_1,L_2$の質量重み付きテータ写像$\Theta\colon M(K_0,\mathbb{C})\to\mathcal{O}(\mathbb{H})$を構成（定理50.4）。平行移動$\tau\mapsto\tau+1$、レベル$20$の反転$\tau\mapsto -\frac{1}{20\tau}$、および演習で導く$\begin{pmatrix}1 & 0 \\ 20 & 1\end{pmatrix}$の変換則と、定数形式に直交する$f_0=(2,-1)$の像における無限遠点$\infty$での定数項消滅および単射性を示す一方、$\Gamma_0(20)$全体の変換則や残りの尖点での振る舞いまでは扱わないことを明記。
+  - **§50.6 演習問題（全4問）**＋**章末余白コラム（`col-50-01`）**：代数的保型形式の発展（ガウス・ジーゲルの重み付き属からグロスによる総定値群上の定式化へ）に加え、$L_1,L_2$の格子の表現数の差から作る$2\Theta(f_0)$の係数$a_p$と、楕円曲線$C\colon y^2=x^3+x^2-x$の点数から得る$p+1-\#C(\mathbb{F}_p)$が$p=3,7$で一致することを確かめる（全ての良い素数での一致は扱わない）。
 
 ---
 
 ### 第VIII部：連鎖テータリフトと主要不等式
 
 <a id="ch-cm-theta-behrend"></a>
-#### 第50章 CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性
-- **ファイル**: `chapters/ch50-cm-theta-and-inert-divisibility.md` / `exercises/ex50.md`
+#### 第51章 CM正規形とテータ関数の原点微分——不活性素数が生む高い可除性
+- **ファイル**: `chapters/ch51-cm-theta-and-inert-divisibility.md` / `exercises/ex51.md`
 - **動機**: ステパノフ法で多項式に高い重複度を与えたハッセ微分の役目を数体側で担うのが、周期尺度$J$で変数を正規化した**CMテータ関数の指定したデータに対する原点微分**の**$p$進整性と不活性素数での付値下界**である。サーナウらの短縮版形式証明`[Ser26]`（人間向け解説`[Rub26]`とは別）の標準空間・周期尺度・原点微分整性・CM正規形・高さ$1$列の損失付き下界を土台に、円分CM体とCM型の構成、ノルム変換、多変数原点微分の基本則、ルジャンドル公式、および非干渉座標集合での付値下界を本書で証明し、相手方向の衝突による損失と次章の疎配置条件の必然性を見極める。
 - **節構成**:
-  - **§50.1 CM正規形と周期**：$1$変数平行移動テータ模型の整関数性と項別微分を確認したうえで、`[Ser26]`の補助組$P=(q_0,d)$・円分CM体$E$・CM型$\Phi$・標準エルミート空間$V$と整テータ核$\Theta_f$を整え、非分解素数に対する$p\nmid q_1$や$E$のCM体構造を証明。さらに周期尺度$J$と$\Omega$を導入し、`[Ser26]`の絶対値公式$\lvert J\rvert^2=1/\Omega$からノルムスケーリング$\lvert\iota_K(u)J\rvert^2=\mathrm{N}_{K/\mathbb{Q}}(u)/\Omega$を証明。
-  - **§50.2 原点微分と整性**：$\mathbb{C}_p$の付値$v_p$・固定環準同型$\iota_p\colon\mathbb{C}\to\mathbb{C}_p$・多変数原点微分を定め、原点微分公式・斉次スケーリング則と全係数$p$整時の十分条件を証明。さらに`[Ser26]`による正規化CMテータ核の指定データ`standardData`の原点微分$p$進整性（基準スケールと斉次評価）を$\mathcal{O}_{\mathbb{C}_p}$係数多項式へ拡張し、展開係数すべての整性とは異なる点を明示。
-  - **§50.3 不活性素数での付値**：非分解素数に対する`[Ser26]`のCM正規形$F(\varpi z)=W(z)\exp(\cdots)$と相手$-p^e\tau\in\Phi$の構造を整理し、ルジャンドルの階乗付値公式と対数的桁和評価を証明したうえで、相手座標を含まない非干渉座標集合上で指数因子が消えること、多重添字についての付値下界を導き、特に$1$座標を$p$回微分すると下界が正になることを示す。
-  - **§50.4 相手のある微分と損失**：$d=9239,\ p=19$での具体計算と$2$変数形式べき級数模型の手計算で相手方向の微分が前置因子の分母由来の損失を生む仕組みを示し、`[Ser26]`の小行列式積評価を高さ$1$の列のみに具体化した損失付き付値下界とハッセ微分との対比を整理。さらに不活性素数$p=19$と$p=23$での衝突例（$\tau\equiv 1\pmod 3$）を通じて次章の疎配置条件へ橋渡し。
-  - **§50.5 演習問題（全4問）**＋**章末余白コラム（`col-50-01`）**：クロネッカーの青春の夢と高木貞治の類体論、チョウラとセルバーグによる$L(\frac{1}{2},\chi_{-163})$の符号確認と$4$倍の取り違えの逸話（整数演算と$2$回の部分和変形による$L(\frac{1}{2},\chi_{-163})>1/24$の検証を含む）、およびチョウラ＝セルバーグの公式から周期尺度$J$の絶対値公式へ繋がる系譜（`[Alp26]`・`[Ser26]`・`[Rub26]`の役割を区別）。
+  - **§51.1 CM正規形と周期**：$1$変数平行移動テータ模型の整関数性と項別微分を確認したうえで、`[Ser26]`の補助組$P=(q_0,d)$・円分CM体$E$・CM型$\Phi$・標準エルミート空間$V$と整テータ核$\Theta_f$を整え、非分解素数に対する$p\nmid q_1$や$E$のCM体構造を証明。さらに周期尺度$J$と$\Omega$を導入し、`[Ser26]`の絶対値公式$\lvert J\rvert^2=1/\Omega$からノルムスケーリング$\lvert\iota_K(u)J\rvert^2=\mathrm{N}_{K/\mathbb{Q}}(u)/\Omega$を証明。
+  - **§51.2 原点微分と整性**：$\mathbb{C}_p$の付値$v_p$・固定環準同型$\iota_p\colon\mathbb{C}\to\mathbb{C}_p$・多変数原点微分を定め、原点微分公式・斉次スケーリング則と全係数$p$整時の十分条件を証明。さらに`[Ser26]`による正規化CMテータ核の指定データ`standardData`の原点微分$p$進整性（基準スケールと斉次評価）を$\mathcal{O}_{\mathbb{C}_p}$係数多項式へ拡張し、展開係数すべての整性とは異なる点を明示。
+  - **§51.3 不活性素数での付値**：非分解素数に対する`[Ser26]`のCM正規形$F(\varpi z)=W(z)\exp(\cdots)$と相手$-p^e\tau\in\Phi$の構造を整理し、ルジャンドルの階乗付値公式と対数的桁和評価を証明したうえで、相手座標を含まない非干渉座標集合上で指数因子が消えること、多重添字についての付値下界を導き、特に$1$座標を$p$回微分すると下界が正になることを示す。
+  - **§51.4 相手のある微分と損失**：$d=9239,\ p=19$での具体計算と$2$変数形式べき級数模型の手計算で相手方向の微分が前置因子の分母由来の損失を生む仕組みを示し、`[Ser26]`の小行列式積評価を高さ$1$の列のみに具体化した損失付き付値下界とハッセ微分との対比を整理。さらに不活性素数$p=19$と$p=23$での衝突例（$\tau\equiv 1\pmod 3$）を通じて次章の疎配置条件へ橋渡し。
+  - **§51.5 演習問題（全4問）**＋**章末余白コラム（`col-51-01`）**：クロネッカーの青春の夢と高木貞治の類体論、チョウラとセルバーグによる$L(\frac{1}{2},\chi_{-163})$の符号確認と$4$倍の取り違えの逸話（整数演算と$2$回の部分和変形による$L(\frac{1}{2},\chi_{-163})>1/24$の検証を含む）、およびチョウラ＝セルバーグの公式から周期尺度$J$の絶対値公式へ繋がる系譜（`[Alp26]`・`[Ser26]`・`[Rub26]`の役割を区別）。
 
 <a id="ch-behrend-iwasawa-tower"></a>
-#### 第51章 ベーレントの球面と補助データ——衝突する座標を半数以下に抑える
-- **ファイル**: `chapters/ch51-behrend-sphere-and-iwasawa-tower.md` / `exercises/ex51.md`
-- **動機**: 第50章のCMテータ原点微分で可除性を同時に集めるには衝突の抑制が要る。不活性素数$p\le L$と$2e<\ell_0$の正奇数$e$で衝突座標数を$\#T$の半数以下に抑える疎集合$T\subseteq\Phi_-$を球面構成で作り、許容データの存在を導く。
+#### 第52章 ベーレントの球面と補助データ——衝突する座標を半数以下に抑える
+- **ファイル**: `chapters/ch52-behrend-sphere-and-iwasawa-tower.md` / `exercises/ex52.md`
+- **動機**: 第51章のCMテータ原点微分で可除性を同時に集めるには衝突の抑制が要る。不活性素数$p\le L$と$2e<\ell_0$の正奇数$e$で衝突座標数を$\#T$の半数以下に抑える疎集合$T\subseteq\Phi_-$を球面構成で作り、許容データの存在を導く。
 - **節構成**:
-  - **§51.1 球面と重み付き等差数列**：重み付き距離恒等式から内分点が開球に入ることを示し、$B$-進符号化の繰り上がり・法またぎを確認する。格子点球面から法$o$の重み付き線形関係を避ける集合と$3$項等差数列のベーレント下界を導く、`fig-51-01`（静止図：球面の狭義凸性と弦の内分点）。
-  - **§51.2 円分CM体と疎な無限素点**：円分CM体$E=K(e(1/q_1))$（円分体次数は`[Milne20]`を使用）と繊維$\Phi_\pm$の基本構造を示す。さらに$T\subseteq\Phi_-$と符号付き$3$時刻排除による上限$L$までの疎集合を定め、不活性素数$p\le L$の衝突回数を評価する。
-  - **§51.3 疎な無限素点集合の明示構成**：$2$進・$3$進の冪乗付値公式から、$g=1+3\ell_0 q_0$による像$T=\{-g^e\bmod q_1 : e\in S\}$の疎性を示す。$\ell=2$と奇素数$\ell\ge 3$での$3$時刻の一致を$3$冪・$2$冪因子と重み付き合同式で排除し、$x=5$で検算する。
-  - **§51.4 尺度と疎集合の個数**：固定した$(P,\varepsilon)$と$x$に対し許容データの尺度・重み$\kappa,\bar{\kappa}$・窓下端$\log N_-$を定める。基本尺度のオーダー評価と、十分大きな$x$での$b$の窓・個数条件$\#T\log b\ge D_s$・追加尺度条件を示す。
-  - **§51.5 分解素数と窓**：分解素数の積の単項化$M=\alpha\overline{\alpha}$と二平方和公式による$N=\beta\overline{\beta}$を本書で示す。短縮版`[Ser26]`のニューマンの積分路法に基づく窓の定理を文献結果として適用し、十分大きな$x$での許容データの存在を導く。
-  - **§51.6 演習問題（全4問）**＋**章末余白コラム（`col-51-01`）**：80年後の再登場——ベーレントの球面と二つの構成（ベーレント・シャピラの系譜と、原版`[Alp26]`の岩澤塔選択および短縮版`[Ser26]`の円分CM体構成の違い）。
+  - **§52.1 球面と重み付き等差数列**：重み付き距離恒等式から内分点が開球に入ることを示し、$B$-進符号化の繰り上がり・法またぎを確認する。格子点球面から法$o$の重み付き線形関係を避ける集合と$3$項等差数列のベーレント下界を導く、`fig-52-01`（静止図：球面の狭義凸性と弦の内分点）。
+  - **§52.2 円分CM体と疎な無限素点**：円分CM体$E=K(e(1/q_1))$（円分体次数は`[Milne20]`を使用）と繊維$\Phi_\pm$の基本構造を示す。さらに$T\subseteq\Phi_-$と符号付き$3$時刻排除による上限$L$までの疎集合を定め、不活性素数$p\le L$の衝突回数を評価する。
+  - **§52.3 疎な無限素点集合の明示構成**：$2$進・$3$進の冪乗付値公式から、$g=1+3\ell_0 q_0$による像$T=\{-g^e\bmod q_1 : e\in S\}$の疎性を示す。$\ell=2$と奇素数$\ell\ge 3$での$3$時刻の一致を$3$冪・$2$冪因子と重み付き合同式で排除し、$x=5$で検算する。
+  - **§52.4 尺度と疎集合の個数**：固定した$(P,\varepsilon)$と$x$に対し許容データの尺度・重み$\kappa,\bar{\kappa}$・窓下端$\log N_-$を定める。基本尺度のオーダー評価と、十分大きな$x$での$b$の窓・個数条件$\#T\log b\ge D_s$・追加尺度条件を示す。
+  - **§52.5 分解素数と窓**：分解素数の積の単項化$M=\alpha\overline{\alpha}$と二平方和公式による$N=\beta\overline{\beta}$を本書で示す。短縮版`[Ser26]`のニューマンの積分路法に基づく窓の定理を文献結果として適用し、十分大きな$x$での許容データの存在を導く。
+  - **§52.6 演習問題（全4問）**＋**章末余白コラム（`col-52-01`）**：80年後の再登場——ベーレントの球面と二つの構成（ベーレント・シャピラの系譜と、原版`[Alp26]`の岩澤塔選択および短縮版`[Ser26]`の円分CM体構成の違い）。
 
 <a id="ch-seesaw-theta-chains"></a>
-#### 第52章 二本のテータリフト鎖——シーソー恒等式とポアンカレ級数
-- **ファイル**: `chapters/ch52-theta-lifts-and-seesaw-duality.md` / `exercises/ex52.md`
-- **動機（段階4-4序）**: 総定値な上段$X_0\to\cdots\to X_m$の鎖では有限類和によりテータ原点微分と不活性素数の可除性（第50章）を制御できる一方、独立な形式を多数取り出しにくい。逆に不定値空間$Y_0$から始まる下段$Y_0\to\cdots\to Y_m$の鎖ではポアンカレ級数の平行移動で独立な形式を検出できる（第53章）。本書では有限重み付き空間の随伴・リース表現、有限シーソー恒等式、分岐出発形式の射影分解、および定数吸収を証明し、第51章の許容データのもとで`[Ser26]`の保型シーソー恒等式を適用する。捻り指標$\xi$にも出発形式$\varphi$にもよらない単一の非零定数$c_{\mathrm{ss}}\in\mathbb{C}^\times$を$z_\varphi=c_{\mathrm{ss}}^{-1}\Pi\varphi$へ吸収し、すべての許容捻りに共通の出発元から終点$Y_m$での一斉等式$\iota_\xi(z_\varphi)=B_{\xi,\Psi_\xi}\varphi$を確立する。
+#### 第53章 二本のテータリフト鎖——シーソー恒等式とポアンカレ級数
+- **ファイル**: `chapters/ch53-theta-lifts-and-seesaw-duality.md` / `exercises/ex53.md`
+- **動機（段階4-4序）**: 総定値な上段$X_0\to\cdots\to X_m$の鎖では有限類和によりテータ原点微分と不活性素数の可除性（第51章）を制御できる一方、独立な形式を多数取り出しにくい。逆に不定値空間$Y_0$から始まる下段$Y_0\to\cdots\to Y_m$の鎖ではポアンカレ級数の平行移動で独立な形式を検出できる（第54章）。本書では有限重み付き空間の随伴・リース表現、有限シーソー恒等式、分岐出発形式の射影分解、および定数吸収を証明し、第52章の許容データのもとで`[Ser26]`の保型シーソー恒等式を適用する。捻り指標$\xi$にも出発形式$\varphi$にもよらない単一の非零定数$c_{\mathrm{ss}}\in\mathbb{C}^\times$を$z_\varphi=c_{\mathrm{ss}}^{-1}\Pi\varphi$へ吸収し、すべての許容捻りに共通の出発元から終点$Y_m$での一斉等式$\iota_\xi(z_\varphi)=B_{\xi,\Psi_\xi}\varphi$を確立する。
 - **節構成**:
-  - **§52.1 重み付きテータ核と随伴**：有限重み付き内積（第$2$変数線形）と$2$変数核による順逆リフトを定め（定義52.1）、随伴恒等式・多段合成の順序反転・有限次元正定値エルミート空間のリース表現定理を証明（定理52.1）。連続商積分への橋渡しと第34章ステパノフ法との対比も整理。
-  - **§52.2 制限・拡張と有限シーソー恒等式**：部分集合上の制限と重み補正つき拡張の随伴関係、および共通領域$H'\times H$上の核の一致による有限シーソー恒等式を証明（命題52.1）。
-  - **§52.3 シンプレクティック空間と双対対**：シンプレクティック空間・群と双対対を定義し（定義52.2）、標準基底やCM体上のエルミート空間のテンソル積からの構成を確認したうえで、ヴェイユ表現`[Weil1964]`・ハウ双対対`[How79]`とクドラ`[Kud84]`のシーソー双対対・二つのテータ核の枠組みを整理。
-  - **§52.4 階数・符号と分岐出発形式**：第51章の許容データ$D$に対し、総正定値な上段$X_j$と不定値$Y_0$から標準正定値$Y_{m-1},Y_m$へ符号が変わる下段$Y_j$の階数・符号を整理し、有限位数中心作用$Z_w$の平均射影による直和分解を証明して（補題52.1）、分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$の意味を明確化。
-  - **§52.5 ベッセル周期とポアンカレ写像**：`[Ser26]`の主レベル離散系列空間$\mathcal{P}(Y_0)$の有限次元性とベッセル周期の収束を用いたうえで、定理52.1 (3)のリース表現からポアンカレ写像$\Pi_{g,t_0}$の存在・一意性と線形性を導き、選んだ組$(t_0,g)$でのポアンカレ級数表示$\Pi$（`[Ser26]`）を整理。
-  - **§52.6 合成を比べる恒等式**：許容捻り指標$\xi$（素点集合$Q$、ノルム積$q$）ごとの下の鎖$\iota_\xi$と上の鎖・制限込み合成リフト$B_{\xi,\Psi}$（上段全体で使う係数関数$\Psi$）を導入し、`fig-52-01`（静止図：二本のテータリフト鎖と終点での比較）を配置。$\xi$と出発形式$\varphi$によらぬ単一の非零定数$c_{\mathrm{ss}}$と係数関数$\Psi_\xi$の台・整性・上界を与える`[Ser26]`の保型シーソー恒等式（定理52.2）を据えたうえで、定数吸収$z_\varphi=c_{\mathrm{ss}}^{-1}\Pi\varphi$による全捻り一斉等式$\iota_\xi(z_\varphi)=B_{\xi,\Psi_\xi}\varphi$を本書で証明（定理52.3；非零性・単射性はこれだけでは従わないことも明記）。
-  - **§52.7 演習問題（全4問）**＋**章末余白コラム（`col-52-01`）**：双対対のシーソー原理——難しさはどこへ移ったのか（ヴェイユ`[Weil1964]`・ハウ`[How79]`・クドラ`[Kud84]`の系譜と、2026年証明における上段の整性・係数和評価と下段の独立性・二次モーメントの役割分担）。
+  - **§53.1 重み付きテータ核と随伴**：有限重み付き内積（第$2$変数線形）と$2$変数核による順逆リフトを定め（定義53.1）、随伴恒等式・多段合成の順序反転・有限次元正定値エルミート空間のリース表現定理を証明（定理53.1）。連続商積分への橋渡しと第35章ステパノフ法との対比も整理。
+  - **§53.2 制限・拡張と有限シーソー恒等式**：部分集合上の制限と重み補正つき拡張の随伴関係、および共通領域$H'\times H$上の核の一致による有限シーソー恒等式を証明（命題53.1）。
+  - **§53.3 シンプレクティック空間と双対対**：シンプレクティック空間・群と双対対を定義し（定義53.2）、標準基底やCM体上のエルミート空間のテンソル積からの構成を確認したうえで、ヴェイユ表現`[Weil1964]`・ハウ双対対`[How79]`とクドラ`[Kud84]`のシーソー双対対・二つのテータ核の枠組みを整理。
+  - **§53.4 階数・符号と分岐出発形式**：第52章の許容データ$D$に対し、総正定値な上段$X_j$と不定値$Y_0$から標準正定値$Y_{m-1},Y_m$へ符号が変わる下段$Y_j$の階数・符号を整理し、有限位数中心作用$Z_w$の平均射影による直和分解を証明して（補題53.1）、分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$の意味を明確化。
+  - **§53.5 ベッセル周期とポアンカレ写像**：`[Ser26]`の主レベル離散系列空間$\mathcal{P}(Y_0)$の有限次元性とベッセル周期の収束を用いたうえで、定理53.1 (3)のリース表現からポアンカレ写像$\Pi_{g,t_0}$の存在・一意性と線形性を導き、選んだ組$(t_0,g)$でのポアンカレ級数表示$\Pi$（`[Ser26]`）を整理。
+  - **§53.6 合成を比べる恒等式**：許容捻り指標$\xi$（素点集合$Q$、ノルム積$q$）ごとの下の鎖$\iota_\xi$と上の鎖・制限込み合成リフト$B_{\xi,\Psi}$（上段全体で使う係数関数$\Psi$）を導入し、`fig-53-01`（静止図：二本のテータリフト鎖と終点での比較）を配置。$\xi$と出発形式$\varphi$によらぬ単一の非零定数$c_{\mathrm{ss}}$と係数関数$\Psi_\xi$の台・整性・上界を与える`[Ser26]`の保型シーソー恒等式（定理53.2）を据えたうえで、定数吸収$z_\varphi=c_{\mathrm{ss}}^{-1}\Pi\varphi$による全捻り一斉等式$\iota_\xi(z_\varphi)=B_{\xi,\Psi_\xi}\varphi$を本書で証明（定理53.3；非零性・単射性はこれだけでは従わないことも明記）。
+  - **§53.7 演習問題（全4問）**＋**章末余白コラム（`col-53-01`）**：双対対のシーソー原理——難しさはどこへ移ったのか（ヴェイユ`[Weil1964]`・ハウ`[How79]`・クドラ`[Kud84]`の系譜と、2026年証明における上段の整性・係数和評価と下段の独立性・二次モーメントの役割分担）。
 
 <a id="ch-theta-lifts"></a>
-#### 第53章 二次モーメントと平行移動像の線形独立性（定理B）
-- **ファイル**: `chapters/ch53-chained-theta-lifts-and-second-moment.md` / `exercises/ex53.md`
+#### 第54章 二次モーメントと平行移動像の線形独立性（定理B）
+- **ファイル**: `chapters/ch54-chained-theta-lifts-and-second-moment.md` / `exercises/ex54.md`
 - **動機（段階4-4前編）**: $2$方向で$5$次元を張る模型を起点に、たとえ出発次元$d_X$が目標次元$d_T$より小さくても、少数の平行移動で目標空間$\mathcal{H}_0$のほぼ全次元を覆い任意の生成系から多数の一次独立列を抽出できるかを問う。一次評価・二次モーメント上界・分岐余次元評価の$3$種（次元評価を含む）は`[Ser26]`の結果を用い、そこから**定理B**を導く線形代数部分を本書で証明する。
 - **節構成**:
-  - **§53.1 トレースと直交射影**：トレース・ヒルベルト＝シュミット内積とノルム・直交射影を定め（定義53.1）、基底独立性・巡回性・コーシー＝シュワルツの不等式・ユニタリ不変性・射影の収縮性を証明（補題53.1）。$V=\mathbb{C}^2\to\mathcal{H}=\mathbb{C}^5$の模型で二次モーメント平均を手計算。
-  - **§53.2 良い型への射影と一次評価**：許容データ$D$の有限群$G=\prod_w\mathrm{GL}_r(\mathbb{F}_w)$のユニタリ表現$\rho$と良い型への中心直交射影$e_0$により目標形式空間$\mathcal{H}_0=e_0(\mathcal{H})$・尺度付きポアンカレ写像$B$・平行移動ポアンカレ写像$F_h=(\#G)e_0\rho(h)\Pi$を定義（定義53.2）。`[Ser26]`から$d_T>0$と全部分空間$U\subseteq V$一様の一次評価（定理53.1）を導入。
-  - **§53.3 二次モーメント上界と質量の消去**：`[Ser26]`の保型二次モーメント上界と目標次元上界（定理53.2 (1)）から共通因子$\operatorname{deg}\cdot\operatorname{mass}(E,r)$を消去し、正規化二次モーメント評価と$b^2\ge 72$での共通誤差$\varepsilon=(8b^2)^{-1}$による整理を本書で証明（定理53.2 (2)）。
-  - **§53.4 平均作用素と逆像の次元評価**：一般の有限次元内積空間上で平均作用素$A=\frac{1}{\#G}\sum_{h\in G}\rho(h)BB^*\rho(h)^*$を構成し、トレース巡回性・コーシー＝シュワルツの不等式・$e_0$の可換性から、任意の部分空間$W\subseteq\mathcal{H}_0$に対し逆像次元$\dim_{\mathbb{C}} F_h^{-1}(W)\le\frac{1+\alpha+3\varepsilon}{2}d_X$を満たす$h\in G$の存在を証明（定理53.3）。
-  - **§53.5 貪欲法による平行移動の選択**：商空間による和空間の次元増加公式（補題53.2）と貪欲法の反復により、残り割合の幾何級数減衰から$(\#I)\,d_X\le 5\,d_T\log(1+2b^2)$と次元下界$(1-2/b^2)d_T$を同時に満たす有限集合$I\subseteq G$の存在を証明（定理53.4）。
-  - **§53.6 分岐部分空間への制限と定理B**：分岐出発形式空間$S=\mathcal{A}_0^{\mathrm{ram}}(X_0)$への制限に伴う次元損失上界と任意の有限生成系からの一次独立列抽出を証明（補題53.3）。`[Ser26]`の余次元評価$d_X-\dim_{\mathbb{C}} S\le b^{-8}d_X$と正規化ポアンカレ写像$\mathfrak{p}_h=c_B c_{\mathrm{ss}}^{-1}(F_h\vert_S)$を合わせ、次元下界$(1-4/b^2)d_T$・個数上界・独立列抽出を与える**定理B**を証明（定理53.5）。
-  - **§53.7 演習問題（全4問）**＋**章末余白コラム（`col-53-01`）**：二次モーメントと消えない像——ペーリーとジグムントの不等式（`[PZ32]`のペーリー＝ジグムント不等式の導出と定理53.3のコーシー＝シュワルツ法との異同、第47章の古典ポアンカレ級数との対比）。
+  - **§54.1 トレースと直交射影**：トレース・ヒルベルト＝シュミット内積とノルム・直交射影を定め（定義54.1）、基底独立性・巡回性・コーシー＝シュワルツの不等式・ユニタリ不変性・射影の収縮性を証明（補題54.1）。$V=\mathbb{C}^2\to\mathcal{H}=\mathbb{C}^5$の模型で二次モーメント平均を手計算。
+  - **§54.2 良い型への射影と一次評価**：許容データ$D$の有限群$G=\prod_w\mathrm{GL}_r(\mathbb{F}_w)$のユニタリ表現$\rho$と良い型への中心直交射影$e_0$により目標形式空間$\mathcal{H}_0=e_0(\mathcal{H})$・尺度付きポアンカレ写像$B$・平行移動ポアンカレ写像$F_h=(\#G)e_0\rho(h)\Pi$を定義（定義54.2）。`[Ser26]`から$d_T>0$と全部分空間$U\subseteq V$一様の一次評価（定理54.1）を導入。
+  - **§54.3 二次モーメント上界と質量の消去**：`[Ser26]`の保型二次モーメント上界と目標次元上界（定理54.2 (1)）から共通因子$\operatorname{deg}\cdot\operatorname{mass}(E,r)$を消去し、正規化二次モーメント評価と$b^2\ge 72$での共通誤差$\varepsilon=(8b^2)^{-1}$による整理を本書で証明（定理54.2 (2)）。
+  - **§54.4 平均作用素と逆像の次元評価**：一般の有限次元内積空間上で平均作用素$A=\frac{1}{\#G}\sum_{h\in G}\rho(h)BB^*\rho(h)^*$を構成し、トレース巡回性・コーシー＝シュワルツの不等式・$e_0$の可換性から、任意の部分空間$W\subseteq\mathcal{H}_0$に対し逆像次元$\dim_{\mathbb{C}} F_h^{-1}(W)\le\frac{1+\alpha+3\varepsilon}{2}d_X$を満たす$h\in G$の存在を証明（定理54.3）。
+  - **§54.5 貪欲法による平行移動の選択**：商空間による和空間の次元増加公式（補題54.2）と貪欲法の反復により、残り割合の幾何級数減衰から$(\#I)\,d_X\le 5\,d_T\log(1+2b^2)$と次元下界$(1-2/b^2)d_T$を同時に満たす有限集合$I\subseteq G$の存在を証明（定理54.4）。
+  - **§54.6 分岐部分空間への制限と定理B**：分岐出発形式空間$S=\mathcal{A}_0^{\mathrm{ram}}(X_0)$への制限に伴う次元損失上界と任意の有限生成系からの一次独立列抽出を証明（補題54.3）。`[Ser26]`の余次元評価$d_X-\dim_{\mathbb{C}} S\le b^{-8}d_X$と正規化ポアンカレ写像$\mathfrak{p}_h=c_B c_{\mathrm{ss}}^{-1}(F_h\vert_S)$を合わせ、次元下界$(1-4/b^2)d_T$・個数上界・独立列抽出を与える**定理B**を証明（定理54.5）。
+  - **§54.7 演習問題（全4問）**＋**章末余白コラム（`col-54-01`）**：二次モーメントと消えない像——ペーリーとジグムントの不等式（`[PZ32]`のペーリー＝ジグムント不等式の導出と定理54.3のコーシー＝シュワルツ法との異同、第48章の古典ポアンカレ級数との対比）。
 
 <a id="ch-gram-upper-bound"></a>
-#### 第54章 短い像と同時整化指数——グラム行列式の解析的上界（定理A）
-- **ファイル**: `chapters/ch54-inert-factor-extraction-and-gram-upper-bound.md` / `exercises/ex54.md`
-- **動機（段階4-4中編）**: 第53章の定理Bは平行移動の集合$I\subseteq G$と和空間の次元$n\ge(1-4/b^2)d_{\mathrm{T}}$を確保するが、すでに抽出した任意の独立列に自動的に短さがつくわけではない。本章では、複素グラム行列式（実空間の余体積の二乗とは異なる複素外積ノルムの二乗）のアダマールの不等式、部分格子の指数公式、全**体自己同型$\sigma\in\operatorname{Aut}(\mathbb{C})$**に対する余体積上界$\operatorname{CovolumeLe}$からの共役上界、および有理正規化因子$c_{\mathrm{B}}$による局所素数和・利得の消去を本書で証明する。そのうえで、すべての$h\in G$・$\sigma\in\operatorname{Aut}(\mathbb{C})$で像の**二乗ノルムが$\exp(h_{\mathrm{main}}-mR+\mathcal{E})$以下**となる短い整形式が$S$を張ることと、各素数$\ell$・同型$\iota$に対しノルム積が$\ell$と互いに素な$m$重許容捻り$\xi$の像すべてを、その$\iota$ごとに共通の行列で同時に整化する対数的上界$\operatorname{IndexLe}$を与える`[Ser26]`の**定理A**（`[Rub26]` §12 定理12.1対応）を導入し、同じ集合$I$のもとで短い生成系へ張り直して独立列を取り直すことで、グラム行列式の解析的上界と同時整化指数上界を導く。
+#### 第55章 短い像と同時整化指数——グラム行列式の解析的上界（定理A）
+- **ファイル**: `chapters/ch55-inert-factor-extraction-and-gram-upper-bound.md` / `exercises/ex55.md`
+- **動機（段階4-4中編）**: 第54章の定理Bは平行移動の集合$I\subseteq G$と和空間の次元$n\ge(1-4/b^2)d_{\mathrm{T}}$を確保するが、すでに抽出した任意の独立列に自動的に短さがつくわけではない。本章では、複素グラム行列式（実空間の余体積の二乗とは異なる複素外積ノルムの二乗）のアダマールの不等式、部分格子の指数公式、全**体自己同型$\sigma\in\operatorname{Aut}(\mathbb{C})$**に対する余体積上界$\operatorname{CovolumeLe}$からの共役上界、および有理正規化因子$c_{\mathrm{B}}$による局所素数和・利得の消去を本書で証明する。そのうえで、すべての$h\in G$・$\sigma\in\operatorname{Aut}(\mathbb{C})$で像の**二乗ノルムが$\exp(h_{\mathrm{main}}-mR+\mathcal{E})$以下**となる短い整形式が$S$を張ることと、各素数$\ell$・同型$\iota$に対しノルム積が$\ell$と互いに素な$m$重許容捻り$\xi$の像すべてを、その$\iota$ごとに共通の行列で同時に整化する対数的上界$\operatorname{IndexLe}$を与える`[Ser26]`の**定理A**（`[Rub26]` §12 定理12.1対応）を導入し、同じ集合$I$のもとで短い生成系へ張り直して独立列を取り直すことで、グラム行列式の解析的上界と同時整化指数上界を導く。
 - **節構成**:
-  - **§54.1 グラム行列式とアダマールの不等式**：複素エルミート空間におけるグラム行列$G(v)$・混合グラム行列$G(u;v)$と複素外積ノルムの二乗を定め（定義54.1、実空間へ忘却した余体積の二乗との違いを明示）、小行列式展開・外積版コーシー＝シュワルツの不等式・線形従属判定・アダマールの不等式と等号条件を本書で証明（定理54.1）。アダマール1893年論文`[HadDet93]`の最大行列式上界が実数では$n=3$で等号不可能である一方、複素数では全次数で等号例があることも確認。
-  - **§54.2 部分格子の指数と整化**：自由$\mathbb{Z}$-加群の同階数部分格子に対し、整数列基本変形による上三角化と剰余群の完全代表系から指数公式$[L:L']=\lvert\det U\rvert$および実・複素変換則を本書で証明（命題54.1）。単一格子の整化と、次々節で扱う全許容捻りの同時整化の違いを対比。
-  - **§54.3 体自己同型の捻りと余体積上界**：`[Ser26]`の終点座標と固定した最終レベルでの類和を内積とする正定値有理対称行列$H\in M_K(\mathbb{Q})$により、制限リフト$\Theta_1=\iota_1\vert_{\mathcal{H}_0}$の座標を体自己同型$\sigma\in\operatorname{Aut}(\mathbb{C})$（指標の捻り$\xi$とは別）で捻った$\sigma$-捻りグラム行列$G_\sigma(y)$と余体積上界$\operatorname{CovolumeLe}(y,c)$を定義（定義54.2；非連続自己同型の存在は`[MilneFT22]`）。複素共役を挟む$\sigma'(w)=\overline{\sigma(\overline{w})}$と混合グラム行列から$\lvert\sigma(\det G_{\mathrm{id}}(y))\rvert\le\exp(c)$を本書で証明（補題54.1）。
-  - **§54.4 $\ell$進同型と同時整化指数**：抽象体同型$\iota\colon\mathbb{C}\xrightarrow{\sim}\overline{\mathbb{Q}_\ell}$（存在は`[MilneFT22]`）と付値環$\mathcal{O}_\iota$、および`[Ser26]`の出発側整形式$S_{\mathbb{Z}}$・標的側$\iota$-整性を整理し、$\gcd(\operatorname{normQ}(\xi),\ell)=1$なる全$m$重許容捻り$\xi$の像を共通の行列$u\in M_n(\mathcal{O}_\iota)$の行結合で同時に整化する条件（`Carries`）と対数的上界$\operatorname{IndexLe}(y,\delta)$を定義（定義54.3、$2$次元模型で確認）。
-  - **§54.5 局所素数和の分解と正規化因子**：許容データ$D$の重み$\kappa$・周期尺度$J$（$\lvert J\rvert^2=1/\Omega$）・ジェット量$s_\infty$・有限素数冪和$s_{\mathrm{fin}}$・主量$h_{\mathrm{main}}$・合計残差$R$（第41章の単一残差$R_q(x)$とは別）・誤差尺度$\mathcal{E}_0,\mathcal{E}$・局所素数和$s_\ell$・利得$g_\ell$・有理正規化因子$c_{\mathrm{B}}$を定義（定義54.4）。局所整除性損失$\varepsilon_\ell$と素数対数和の評価は`[Ser26]`を用い、局所素数和への分解・利得恒等式・$c_{\mathrm{B}}$による利得項の相殺と尺度吸収を本書で証明（定理54.2）。
-  - **§54.6 短い整形式への張り直しとグラム上界**：全$h\in G$・$\sigma\in\operatorname{Aut}(\mathbb{C})$で$\lVert\Theta_1(\mathfrak{p}_h\varphi)\rVert_\sigma^2\le\exp(h_{\mathrm{main}}-mR+\mathcal{E})$を満たす短い整形式集合$\mathcal{F}_{\mathrm{short}}\subseteq S_{\mathbb{Z}}$が$S$を張ることと、任意の$I\subseteq G$と$S_{\mathbb{Z}}$からの像に対する$\operatorname{IndexLe}$上界を与える**定理A**を`[Ser26]`から導入（定理54.3）。第53章の定理B（定理53.5）で確保した集合$I$と和空間次元$n\ge(1-4/b^2)d_{\mathrm{T}}$を保ったまま、$\mathcal{F}_{\mathrm{short}}$から有限生成系を切り出して独立列$y$を取り直し、アダマールの不等式と補題54.1により$\operatorname{CovolumeLe}(y, n(h_{\mathrm{main}}-mR+\mathcal{E}))$と共役グラム行列式上界を、定理54.3(2)と定理Bの個数評価により$\operatorname{IndexLe}(y,\delta)$をそれぞれ本書で証明（定理54.4；次元係数$n$を保って第56章へ渡す）。
-  - **§54.7 演習問題（全4問）**＋**章末余白コラム（`col-54-01`）**：行列式と体積——ミンコフスキーの格子点定理とディオファントス近似（`[Min1896]`に基づく平面の凸体定理の初等証明・開集合の境界反例とディリクレのディオファントス近似、本章のグラム上界と次章以降の算術的下界の対比）。
+  - **§55.1 グラム行列式とアダマールの不等式**：複素エルミート空間におけるグラム行列$G(v)$・混合グラム行列$G(u;v)$と複素外積ノルムの二乗を定め（定義55.1、実空間へ忘却した余体積の二乗との違いを明示）、小行列式展開・外積版コーシー＝シュワルツの不等式・線形従属判定・アダマールの不等式と等号条件を本書で証明（定理55.1）。アダマール1893年論文`[HadDet93]`の最大行列式上界が実数では$n=3$で等号不可能である一方、複素数では全次数で等号例があることも確認。
+  - **§55.2 部分格子の指数と整化**：自由$\mathbb{Z}$-加群の同階数部分格子に対し、整数列基本変形による上三角化と剰余群の完全代表系から指数公式$[L:L']=\lvert\det U\rvert$および実・複素変換則を本書で証明（命題55.1）。単一格子の整化と、次々節で扱う全許容捻りの同時整化の違いを対比。
+  - **§55.3 体自己同型の捻りと余体積上界**：`[Ser26]`の終点座標と固定した最終レベルでの類和を内積とする正定値有理対称行列$H\in M_K(\mathbb{Q})$により、制限リフト$\Theta_1=\iota_1\vert_{\mathcal{H}_0}$の座標を体自己同型$\sigma\in\operatorname{Aut}(\mathbb{C})$（指標の捻り$\xi$とは別）で捻った$\sigma$-捻りグラム行列$G_\sigma(y)$と余体積上界$\operatorname{CovolumeLe}(y,c)$を定義（定義55.2；非連続自己同型の存在は`[MilneFT22]`）。複素共役を挟む$\sigma'(w)=\overline{\sigma(\overline{w})}$と混合グラム行列から$\lvert\sigma(\det G_{\mathrm{id}}(y))\rvert\le\exp(c)$を本書で証明（補題55.1）。
+  - **§55.4 $\ell$進同型と同時整化指数**：抽象体同型$\iota\colon\mathbb{C}\xrightarrow{\sim}\overline{\mathbb{Q}_\ell}$（存在は`[MilneFT22]`）と付値環$\mathcal{O}_\iota$、および`[Ser26]`の出発側整形式$S_{\mathbb{Z}}$・標的側$\iota$-整性を整理し、$\gcd(\operatorname{normQ}(\xi),\ell)=1$なる全$m$重許容捻り$\xi$の像を共通の行列$u\in M_n(\mathcal{O}_\iota)$の行結合で同時に整化する条件（`Carries`）と対数的上界$\operatorname{IndexLe}(y,\delta)$を定義（定義55.3、$2$次元模型で確認）。
+  - **§55.5 局所素数和の分解と正規化因子**：許容データ$D$の重み$\kappa$・周期尺度$J$（$\lvert J\rvert^2=1/\Omega$）・ジェット量$s_\infty$・有限素数冪和$s_{\mathrm{fin}}$・主量$h_{\mathrm{main}}$・合計残差$R$（第42章の単一残差$R_q(x)$とは別）・誤差尺度$\mathcal{E}_0,\mathcal{E}$・局所素数和$s_\ell$・利得$g_\ell$・有理正規化因子$c_{\mathrm{B}}$を定義（定義55.4）。局所整除性損失$\varepsilon_\ell$と素数対数和の評価は`[Ser26]`を用い、局所素数和への分解・利得恒等式・$c_{\mathrm{B}}$による利得項の相殺と尺度吸収を本書で証明（定理55.2）。
+  - **§55.6 短い整形式への張り直しとグラム上界**：全$h\in G$・$\sigma\in\operatorname{Aut}(\mathbb{C})$で$\lVert\Theta_1(\mathfrak{p}_h\varphi)\rVert_\sigma^2\le\exp(h_{\mathrm{main}}-mR+\mathcal{E})$を満たす短い整形式集合$\mathcal{F}_{\mathrm{short}}\subseteq S_{\mathbb{Z}}$が$S$を張ることと、任意の$I\subseteq G$と$S_{\mathbb{Z}}$からの像に対する$\operatorname{IndexLe}$上界を与える**定理A**を`[Ser26]`から導入（定理55.3）。第54章の定理B（定理54.5）で確保した集合$I$と和空間次元$n\ge(1-4/b^2)d_{\mathrm{T}}$を保ったまま、$\mathcal{F}_{\mathrm{short}}$から有限生成系を切り出して独立列$y$を取り直し、アダマールの不等式と補題55.1により$\operatorname{CovolumeLe}(y, n(h_{\mathrm{main}}-mR+\mathcal{E}))$と共役グラム行列式上界を、定理55.3(2)と定理Bの個数評価により$\operatorname{IndexLe}(y,\delta)$をそれぞれ本書で証明（定理55.4；次元係数$n$を保って第57章へ渡す）。
+  - **§55.7 演習問題（全4問）**＋**章末余白コラム（`col-55-01`）**：行列式と体積——ミンコフスキーの格子点定理とディオファントス近似（`[Min1896]`に基づく平面の凸体定理の初等証明・開集合の境界反例とディリクレのディオファントス近似、本章のグラム上界と次章以降の算術的下界の対比）。
 
 <a id="ch-doubling-rallis"></a>
-#### 第55章 エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ
-- **ファイル**: `chapters/ch55-doubling-method-and-rallis-formula.md` / `exercises/ex55.md`
-- **動機（段階4-4後編・前段）**: 第54章の体自己同型$\sigma$による余体積上界とは別に、標的空間$\mathcal{H}_0$（次元$d_T:=\dim_{\mathbb{C}}\mathcal{H}_0>0$）の$d_T$本の正規直交基底の像が張る鎖のグラム行列式$Z(\xi)$の正値性と、次章で積公式へ代入する逆比$Z(1)/Z(\xi)$の分解を得るため、エルミート空間の**二重化法**（doubling method）を導入する。本書では二重化空間の幾何学、有限群の相関展開と指標対角化、真空和分母オイラー積の基礎体素点ごとの集約（分岐素点の例外を含む）、および比較作用素の圧縮行列式$D_j(\eta)$とグラム行列式$Z_j(\eta)$の積公式から逆比$Z(1)/Z(\xi)$を導く部分を証明する。一方、安定範囲$u>2n$でのラリス内積公式・条件`IsClean`と`IsSharp`による実積分とラリス級数への分離・$1$次元補助リフトの真空和公式・比較リフトへの因数分解（$z=1$の階数$2$周期計算は`[Rub26]` §14(4)）・比較作用素族の構成と係数$\rho_j(\eta)$の分解は`[Ser26]`の文献結果を用い、証明する箇所と文献に依拠する箇所を明確に分ける。
+#### 第56章 エルミート空間の二重化とラリス内積公式——テータリフトからヘッケ$L$値へ
+- **ファイル**: `chapters/ch56-doubling-method-and-rallis-formula.md` / `exercises/ex56.md`
+- **動機（段階4-4後編・前段）**: 第55章の体自己同型$\sigma$による余体積上界とは別に、標的空間$\mathcal{H}_0$（次元$d_T:=\dim_{\mathbb{C}}\mathcal{H}_0>0$）の$d_T$本の正規直交基底の像が張る鎖のグラム行列式$Z(\xi)$の正値性と、次章で積公式へ代入する逆比$Z(1)/Z(\xi)$の分解を得るため、エルミート空間の**二重化法**（doubling method）を導入する。本書では二重化空間の幾何学、有限群の相関展開と指標対角化、真空和分母オイラー積の基礎体素点ごとの集約（分岐素点の例外を含む）、および比較作用素の圧縮行列式$D_j(\eta)$とグラム行列式$Z_j(\eta)$の積公式から逆比$Z(1)/Z(\xi)$を導く部分を証明する。一方、安定範囲$u>2n$でのラリス内積公式・条件`IsClean`と`IsSharp`による実積分とラリス級数への分離・$1$次元補助リフトの真空和公式・比較リフトへの因数分解（$z=1$の階数$2$周期計算は`[Rub26]` §14(4)）・比較作用素族の構成と係数$\rho_j(\eta)$の分解は`[Ser26]`の文献結果を用い、証明する箇所と文献に依拠する箇所を明確に分ける。
 - **節構成**:
-  - **§55.1 二重化エルミート空間と等長写像のグラフ**：非退化エルミート空間$(V,h)$に対する二重化空間$(V^{\square},h^{\square})=V\oplus(-V)$・対角／反対角部分空間$V^\Delta,V^{-\Delta}$・全等方部分空間を定め（定義55.1）、対角双対分解・極大全等方次元$n$・等長写像のグラフ$\Gamma_+(g)=\Gamma_-(-g)$による特徴づけを本書で証明（命題55.1）。不定値空間での非グラフ極大全等方部分空間の具体例と、相対位置による商の縮約および$1$次元実素点での放物型安定化群$P$の伸縮計算も確認。
-  - **§55.2 有限群の相関展開と指標対角化**：巡回群$C_4$での畳み込み作用素と捻りによる固有値ずれを手計算したうえで、任意の有限群における右移動作用素の相対位置相関展開と、有限アーベル群での指標基底対角化および部分空間上のグラム行列式公式を本書で証明（定理55.1；非可換群では指標対角化が成り立たず、本番の鎖とも異なることを明記）。
-  - **§55.3 二重化ゼータ積分とラリス内積公式**：安定範囲$u>2n$における`[Ser26]`のジーゲル＝ヴェイユ公式と、非グラフ軌道を消す条件`IsClean`下のラリス内積公式（定理55.2）、および$S_0$外で整な有限アデール元（$S_0$内部に追加制約を課さない）での行列係数の指示関数化を与える条件`IsSharp`による実積分とラリス級数$\mathcal{R}y$への分離公式（定理55.3）を文献結果として導入（`[PSR87]`, `[Ral87]`の背景も補足）。
-  - **§55.4 補助リフトの真空和と部分ヘッケ$L$値**：$\mathrm{U}(1)$指標のベースチェンジ$\widetilde{\nu}$と$S\cup\tau_E(S)$を除く部分$L$関数$L^S(z,\nu)$（$z=1$では右極限）を定め、定数関数$1$の系列に対応する$n=1, u=2z$（$z>1$）の$1$次元補助リフトの真空和（`vacuumSum`）が$L^S(z,\nu^{-1})$と符号$s_w\in\{\pm 1\}$付きオイラー積の商に一致する`[Ser26]`の公式を導入（定理55.4）。さらに分母オイラー積の基礎体$F$の素点ごとの集約を本書で証明し（命題55.2）、分岐素点を除かない限り$\zeta_F^S(2z)$とは一致しないことと$\mathbb{Q}(i)$の$s=2$部分オイラー積比の手計算を確認。
-  - **§55.5 比較リフトと鎖のグラム行列式比**：標的空間$\mathcal{H}_0$の$d_T$本の正規直交基底での鎖のグラム行列式$Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$と、鎖の途中の矢印とは別に用意する$m$個の比較リフト$u_{j,\eta}\colon\mathcal{W}_j\to\mathcal{V}_{j,\eta}$（$\dim_{\mathbb{C}}\mathcal{W}_j=d_T$）のグラム行列式$Z_j(\eta)=\det(u_{j,\eta}^*u_{j,\eta})$を整理（標準類和内積とラリス公式の商積分規約の区別を明記）。部分$L$値比$\rho(\nu,\eta,z)$（$z\ge 2$の補助リフト二乗ノルム比と$z=1$の`[Rub26]` §14(4)の別処理）および交差因子$D_{ij}(\xi)$を定め、全許容捻り$\xi$での正値性$Z(\xi)>0,\ Z_j(\xi^j)>0$と因数分解$Z(\xi)/Z(1)=\bigl(q^{e/2}\prod_{i<j}D_{ij}(\xi)\bigr)^{d_T}\prod_j Z_j(\xi^j)/Z_j(1)$を与える`[Ser26]`の公式を導入（定理55.5）。
-  - **§55.6 比較作用素の積公式と逆比の帰結**：`[Ser26]`が構成する比較作用素$U_\eta$（$u_{j,\eta}^* U_\eta u_{j,\eta}=\rho_j(\eta)U^\circ$）に対し、像$\mathfrak{M}=\operatorname{im} u_{j,\eta}$への直交射影$P_\eta$による圧縮行列式$D_j(\eta)=\det(P_\eta U_\eta\vert_{\mathfrak{M}})$（交差因子$D_{ij}(\xi)$と区別）が$Z_j(\eta)D_j(\eta)=(\det U^\circ)\rho_j(\eta)^{d_T}$を満たすことを本書で証明（定理55.6）。さらに`[Ser26]`による$\rho_j(\eta)$の$q$冪と部分ヘッケ$L$値比への分解と定理55.5の逆比を結合し、次章の積公式へ渡す逆比$Z(1)/Z(\xi)=\bigl(q^{-e/2}\prod_{i<j}D_{ij}(\xi)^{-1}\prod_j\rho_j(\xi^j)^{-1}\bigr)^{d_T}\prod_j D_j(\xi^j)/D_j(1)$を本書で導出。
-  - **§55.7 演習問題（全4問）**＋**章末余白コラム（`col-55-01`）**：像は消えるか、体積はどこまで縮むか——ラリスの内積公式から2026年の行列式比へ（ラリス`[Ral84]`, `[Ral87]`・ピアテツキ＝シャピロ＝ラリス`[PSR87]`の非消滅理論から、`[Alp26]`・`[Ser26]`のグラム行列式比の定量化へ）。
+  - **§56.1 二重化エルミート空間と等長写像のグラフ**：非退化エルミート空間$(V,h)$に対する二重化空間$(V^{\square},h^{\square})=V\oplus(-V)$・対角／反対角部分空間$V^\Delta,V^{-\Delta}$・全等方部分空間を定め（定義56.1）、対角双対分解・極大全等方次元$n$・等長写像のグラフ$\Gamma_+(g)=\Gamma_-(-g)$による特徴づけを本書で証明（命題56.1）。不定値空間での非グラフ極大全等方部分空間の具体例と、相対位置による商の縮約および$1$次元実素点での放物型安定化群$P$の伸縮計算も確認。
+  - **§56.2 有限群の相関展開と指標対角化**：巡回群$C_4$での畳み込み作用素と捻りによる固有値ずれを手計算したうえで、任意の有限群における右移動作用素の相対位置相関展開と、有限アーベル群での指標基底対角化および部分空間上のグラム行列式公式を本書で証明（定理56.1；非可換群では指標対角化が成り立たず、本番の鎖とも異なることを明記）。
+  - **§56.3 二重化ゼータ積分とラリス内積公式**：安定範囲$u>2n$における`[Ser26]`のジーゲル＝ヴェイユ公式と、非グラフ軌道を消す条件`IsClean`下のラリス内積公式（定理56.2）、および$S_0$外で整な有限アデール元（$S_0$内部に追加制約を課さない）での行列係数の指示関数化を与える条件`IsSharp`による実積分とラリス級数$\mathcal{R}y$への分離公式（定理56.3）を文献結果として導入（`[PSR87]`, `[Ral87]`の背景も補足）。
+  - **§56.4 補助リフトの真空和と部分ヘッケ$L$値**：$\mathrm{U}(1)$指標のベースチェンジ$\widetilde{\nu}$と$S\cup\tau_E(S)$を除く部分$L$関数$L^S(z,\nu)$（$z=1$では右極限）を定め、定数関数$1$の系列に対応する$n=1, u=2z$（$z>1$）の$1$次元補助リフトの真空和（`vacuumSum`）が$L^S(z,\nu^{-1})$と符号$s_w\in\{\pm 1\}$付きオイラー積の商に一致する`[Ser26]`の公式を導入（定理56.4）。さらに分母オイラー積の基礎体$F$の素点ごとの集約を本書で証明し（命題56.2）、分岐素点を除かない限り$\zeta_F^S(2z)$とは一致しないことと$\mathbb{Q}(i)$の$s=2$部分オイラー積比の手計算を確認。
+  - **§56.5 比較リフトと鎖のグラム行列式比**：標的空間$\mathcal{H}_0$の$d_T$本の正規直交基底での鎖のグラム行列式$Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$と、鎖の途中の矢印とは別に用意する$m$個の比較リフト$u_{j,\eta}\colon\mathcal{W}_j\to\mathcal{V}_{j,\eta}$（$\dim_{\mathbb{C}}\mathcal{W}_j=d_T$）のグラム行列式$Z_j(\eta)=\det(u_{j,\eta}^*u_{j,\eta})$を整理（標準類和内積とラリス公式の商積分規約の区別を明記）。部分$L$値比$\rho(\nu,\eta,z)$（$z\ge 2$の補助リフト二乗ノルム比と$z=1$の`[Rub26]` §14(4)の別処理）および交差因子$D_{ij}(\xi)$を定め、全許容捻り$\xi$での正値性$Z(\xi)>0,\ Z_j(\xi^j)>0$と因数分解$Z(\xi)/Z(1)=\bigl(q^{e/2}\prod_{i<j}D_{ij}(\xi)\bigr)^{d_T}\prod_j Z_j(\xi^j)/Z_j(1)$を与える`[Ser26]`の公式を導入（定理56.5）。
+  - **§56.6 比較作用素の積公式と逆比の帰結**：`[Ser26]`が構成する比較作用素$U_\eta$（$u_{j,\eta}^* U_\eta u_{j,\eta}=\rho_j(\eta)U^\circ$）に対し、像$\mathfrak{M}=\operatorname{im} u_{j,\eta}$への直交射影$P_\eta$による圧縮行列式$D_j(\eta)=\det(P_\eta U_\eta\vert_{\mathfrak{M}})$（交差因子$D_{ij}(\xi)$と区別）が$Z_j(\eta)D_j(\eta)=(\det U^\circ)\rho_j(\eta)^{d_T}$を満たすことを本書で証明（定理56.6）。さらに`[Ser26]`による$\rho_j(\eta)$の$q$冪と部分ヘッケ$L$値比への分解と定理56.5の逆比を結合し、次章の積公式へ渡す逆比$Z(1)/Z(\xi)=\bigl(q^{-e/2}\prod_{i<j}D_{ij}(\xi)^{-1}\prod_j\rho_j(\xi^j)^{-1}\bigr)^{d_T}\prod_j D_j(\xi^j)/D_j(1)$を本書で導出。
+  - **§56.7 演習問題（全4問）**＋**章末余白コラム（`col-56-01`）**：像は消えるか、体積はどこまで縮むか——ラリスの内積公式から2026年の行列式比へ（ラリス`[Ral84]`, `[Ral87]`・ピアテツキ＝シャピロ＝ラリス`[PSR87]`の非消滅理論から、`[Alp26]`・`[Ser26]`のグラム行列式比の定量化へ）。
 
 <a id="ch-arithmetic-lower-bound"></a>
-#### 第56章 高さと積公式——グラム行列式の算術的下界（定理C）
-- **ファイル**: `chapters/ch56-rallis-inner-product-and-lower-bound.md` / `exercises/ex56.md`
-- **動機（段階4-4後編・本段）**: 第54章の解析的上界は$d_T$次元標的空間$\mathcal{H}_0$の$n$本部分系を測る一方、第55章の行列式比$Z(1)/Z(\xi)$は空間全体（終点空間は体積因子$\operatorname{vol}(U)$を掛けない標準類和内積規約）を測る。また高い可除性は$\ell$進絶対値の上界であり、求める下界とは向きが逆である。本章では基底補充によるグラム行列式比、有理数体と代数体の積公式、族の対数高さ上界$\mathrm{HeightLe}$の演算規則と非零定数族の結合不等式、共役合成$\iota'$を用いた抽象下界不等式、尺度不等式の検証と鎖の比の高さ上界$B_v$、および補助形式による基底補充から**定理C**を導く過程を本書で証明する。一方、体同型の延長は`[MilneFT22]`、標的格子の内積整性・正則捻り族の存在（各捻り$\xi_\iota$は$MN$と互いに素な$Q(\xi_\iota)$側で導手を変える一方、分岐対は捻る前の指標$\nu$が$S_M$で分岐する条件）・圧縮行列式やヘッケ$L$値比の高さ評価・補助形式による$\mathcal{H}_0$の生成は`[Ser26]`の文献結果を用い、証明する箇所と文献に依拠する箇所を明確に分ける。
+#### 第57章 高さと積公式——グラム行列式の算術的下界（定理C）
+- **ファイル**: `chapters/ch57-rallis-inner-product-and-lower-bound.md` / `exercises/ex57.md`
+- **動機（段階4-4後編・本段）**: 第55章の解析的上界は$d_T$次元標的空間$\mathcal{H}_0$の$n$本部分系を測る一方、第56章の行列式比$Z(1)/Z(\xi)$は空間全体（終点空間は体積因子$\operatorname{vol}(U)$を掛けない標準類和内積規約）を測る。また高い可除性は$\ell$進絶対値の上界であり、求める下界とは向きが逆である。本章では基底補充によるグラム行列式比、有理数体と代数体の積公式、族の対数高さ上界$\mathrm{HeightLe}$の演算規則と非零定数族の結合不等式、共役合成$\iota'$を用いた抽象下界不等式、尺度不等式の検証と鎖の比の高さ上界$B_v$、および補助形式による基底補充から**定理C**を導く過程を本書で証明する。一方、体同型の延長は`[MilneFT22]`、標的格子の内積整性・正則捻り族の存在（各捻り$\xi_\iota$は$MN$と互いに素な$Q(\xi_\iota)$側で導手を変える一方、分岐対は捻る前の指標$\nu$が$S_M$で分岐する条件）・圧縮行列式やヘッケ$L$値比の高さ評価・補助形式による$\mathcal{H}_0$の生成は`[Ser26]`の文献結果を用い、証明する箇所と文献に依拠する箇所を明確に分ける。
 - **節構成**:
-  - **§56.1 補充列と同じ基底で取る比**：$2$次元模型で欠けた次元と局所整化の仕組みを確かめ、終点空間の標準類和内積規約（第49章式(49.1)の体積因子や第55章ラリス公式の商積分規約とは別）と許容捻り$\xi$（`MFoldTwist`；$MN$と互いに素なノルム積$q(\xi)$）を整理したうえで、$Z(\xi)>0$から$\Theta_\xi$の単射性を確認し、任意の補充基底$w=(y,z)$に対する因数分解$G(\xi)=\det\operatorname{Gram}(w)\,Z(\xi)$と比$G(1)=G(\xi)Z(1)/Z(\xi)$を本書で証明（命題56.1）。
-  - **§56.2 積公式**：有理数体$\mathbb{Q}$および拡大次数$s=[K:\mathbb{Q}]$の代数体$K$に対する積公式（実埋め込み・代表複素埋め込みの二乗・素イデアル絶対ノルム、および全埋め込み$\tau_u,\kappa_{\ell,u}$による乗法形・対数形）を本書で証明し（補題56.1）、ガウス数体$\mathbb{Q}(i)$で分岐・不活性・分解の調和を手計算で確認。
-  - **§56.3 族の対数高さと結合不等式**：部分数体からの埋め込みを$\operatorname{Aut}(\mathbb{C})$や$\iota\colon\mathbb{C}\xrightarrow{\sim}\overline{\mathbb{Q}_\ell}$へ延長する存在は`[MilneFT22]`の結果を用いたうえで、族の対数高さ上界$\mathrm{HeightLe}(c,Y)$を定め（定義56.1；片側尺度でありヴェイユ高さと異なる点を$2,1/2$で確認）、基本演算規則（補題56.2）、定数族$1$の高さ非負性、および全$\sigma\in\operatorname{Aut}(\mathbb{C})$の一様上界との結合不等式$0\le A+c$を本書で証明（定理56.1；$(1-\sqrt{2})^n$で全共役上界の必然性を確認）。
-  - **§56.4 二つの整化とひとつの定数**：内積の第$1$変数共役線形性に伴う共役合成$\iota'(a)=\iota(\overline{a})$の相違を$\ell=5$の$2\pm i$で確かめ、$(\ell,\iota)$と$(\ell,\iota')$で別々の行結合行列$u,u'$をとりつつ同じ許容捻り$\xi_\iota$を適用する仕組みを整理。標的格子の内積整性は`[Ser26]`の`New.Data.targetLattice`を文献結果として用い、$\mathrm{CovolumeLe}(y,c)$・$\mathrm{IndexLe}(y,\delta)$と補充列の条件から定数族$G(1)$の両側評価と定理56.1により抽象下界不等式$0\le c+2\delta+n'(B_s+B_d)+B_v$を本書で証明（定理56.2）。
-  - **§56.5 捻りの選択と高さの見積もり**：有限アーベル群の指標和による単元抽出（$\ell\nmid M_G$での存在と$C_3,\ell=3$での反例；`[Rub26]` §14の動機小模型）を確認。正則捻り族$(\xi_\iota)_{\iota\in\mathcal{I}}$の存在（$\ell\nmid q(\xi_\iota)$かつ$MN$と互いに素な$Q(\xi_\iota)$側で導手を変える一方、分岐対$p=(\nu,z)$は捻る前の$\nu$が$S_M$のちょうど全素点で非自明という条件）と圧縮行列式$D_j$・比較定数比$\rho_j(\xi_\iota^j)^{-1}$・交差因子$D_{ij}(\xi_\iota)^{-1}$の評価は`[Ser26]`の結果を用い、十分大きな$x$での尺度不等式と前章の定理55.5・55.6から鎖の行列式逆比の高さ上界$B_v=d_T(b+\mathcal{E}-h_{\mathrm{main}})$を本書で証明（定理56.3）。
-  - **§56.6 補助形式の張る空間と定理Cの結合**：補助形式集合$\mathcal{A}_{\mathrm{aux}}$による$\mathcal{H}_0$の生成（$B_s=2x_1^2 b^2$・共通スカラー$\gamma(\xi)$と折り返し比因子$\mathrm{turnRatio}$）および$\lvert\gamma(\xi_\iota)\rvert^{-1}$の高さ評価は`[Ser26]`の文献結果を用い、補題56.2と尺度不等式から$B_d=b$を導出。$\mathcal{A}_{\mathrm{aux}}$からの基底補充と本数条件$(1-4/b^2)d_T\le n\le d_T$による$b^2$の相殺を通じ、定理56.2・56.3を結合して算術的下界$d_T(h_{\mathrm{main}}-3\mathcal{E})\le c+2\delta$（**定理C**）を本書で証明（定理56.4）。
-  - **§56.7 演習問題（全4問）**＋**章末余白コラム（`col-56-01`）**：積公式から体を捉え直す——アルティンとホワプルズの1945年論文（有理関数体の次数釣合いやステパノフ法との対比と、`[AW45]`のAxiom 1・Axiom 2aによる数体と有限体上関数体の特徴づけ）。
+  - **§57.1 補充列と同じ基底で取る比**：$2$次元模型で欠けた次元と局所整化の仕組みを確かめ、終点空間の標準類和内積規約（第50章式(50.1)の体積因子や第56章ラリス公式の商積分規約とは別）と許容捻り$\xi$（`MFoldTwist`；$MN$と互いに素なノルム積$q(\xi)$）を整理したうえで、$Z(\xi)>0$から$\Theta_\xi$の単射性を確認し、任意の補充基底$w=(y,z)$に対する因数分解$G(\xi)=\det\operatorname{Gram}(w)\,Z(\xi)$と比$G(1)=G(\xi)Z(1)/Z(\xi)$を本書で証明（命題57.1）。
+  - **§57.2 積公式**：有理数体$\mathbb{Q}$および拡大次数$s=[K:\mathbb{Q}]$の代数体$K$に対する積公式（実埋め込み・代表複素埋め込みの二乗・素イデアル絶対ノルム、および全埋め込み$\tau_u,\kappa_{\ell,u}$による乗法形・対数形）を本書で証明し（補題57.1）、ガウス数体$\mathbb{Q}(i)$で分岐・不活性・分解の調和を手計算で確認。
+  - **§57.3 族の対数高さと結合不等式**：部分数体からの埋め込みを$\operatorname{Aut}(\mathbb{C})$や$\iota\colon\mathbb{C}\xrightarrow{\sim}\overline{\mathbb{Q}_\ell}$へ延長する存在は`[MilneFT22]`の結果を用いたうえで、族の対数高さ上界$\mathrm{HeightLe}(c,Y)$を定め（定義57.1；片側尺度でありヴェイユ高さと異なる点を$2,1/2$で確認）、基本演算規則（補題57.2）、定数族$1$の高さ非負性、および全$\sigma\in\operatorname{Aut}(\mathbb{C})$の一様上界との結合不等式$0\le A+c$を本書で証明（定理57.1；$(1-\sqrt{2})^n$で全共役上界の必然性を確認）。
+  - **§57.4 二つの整化とひとつの定数**：内積の第$1$変数共役線形性に伴う共役合成$\iota'(a)=\iota(\overline{a})$の相違を$\ell=5$の$2\pm i$で確かめ、$(\ell,\iota)$と$(\ell,\iota')$で別々の行結合行列$u,u'$をとりつつ同じ許容捻り$\xi_\iota$を適用する仕組みを整理。標的格子の内積整性は`[Ser26]`の`New.Data.targetLattice`を文献結果として用い、$\mathrm{CovolumeLe}(y,c)$・$\mathrm{IndexLe}(y,\delta)$と補充列の条件から定数族$G(1)$の両側評価と定理57.1により抽象下界不等式$0\le c+2\delta+n'(B_s+B_d)+B_v$を本書で証明（定理57.2）。
+  - **§57.5 捻りの選択と高さの見積もり**：有限アーベル群の指標和による単元抽出（$\ell\nmid M_G$での存在と$C_3,\ell=3$での反例；`[Rub26]` §14の動機小模型）を確認。正則捻り族$(\xi_\iota)_{\iota\in\mathcal{I}}$の存在（$\ell\nmid q(\xi_\iota)$かつ$MN$と互いに素な$Q(\xi_\iota)$側で導手を変える一方、分岐対$p=(\nu,z)$は捻る前の$\nu$が$S_M$のちょうど全素点で非自明という条件）と圧縮行列式$D_j$・比較定数比$\rho_j(\xi_\iota^j)^{-1}$・交差因子$D_{ij}(\xi_\iota)^{-1}$の評価は`[Ser26]`の結果を用い、十分大きな$x$での尺度不等式と前章の定理56.5・56.6から鎖の行列式逆比の高さ上界$B_v=d_T(b+\mathcal{E}-h_{\mathrm{main}})$を本書で証明（定理57.3）。
+  - **§57.6 補助形式の張る空間と定理Cの結合**：補助形式集合$\mathcal{A}_{\mathrm{aux}}$による$\mathcal{H}_0$の生成（$B_s=2x_1^2 b^2$・共通スカラー$\gamma(\xi)$と折り返し比因子$\mathrm{turnRatio}$）および$\lvert\gamma(\xi_\iota)\rvert^{-1}$の高さ評価は`[Ser26]`の文献結果を用い、補題57.2と尺度不等式から$B_d=b$を導出。$\mathcal{A}_{\mathrm{aux}}$からの基底補充と本数条件$(1-4/b^2)d_T\le n\le d_T$による$b^2$の相殺を通じ、定理57.2・57.3を結合して算術的下界$d_T(h_{\mathrm{main}}-3\mathcal{E})\le c+2\delta$（**定理C**）を本書で証明（定理57.4）。
+  - **§57.7 演習問題（全4問）**＋**章末余白コラム（`col-57-01`）**：積公式から体を捉え直す——アルティンとホワプルズの1945年論文（有理関数体の次数釣合いやステパノフ法との対比と、`[AW45]`のAxiom 1・Axiom 2aによる数体と有限体上関数体の特徴づけ）。
 
 <a id="ch-main-inequality"></a>
-#### 第57章 主要不等式$(\star)$からディリクレGRHとリーマン予想へ
-- **ファイル**: `chapters/ch57-main-inequality-and-completion.md` / `exercises/ex57.md`
-- **動機（段階4-終結）**: `[Ser26]`（解説`[Rub26]`）の二次ひねり族の同時非消滅（第41章）、許容データの存在（第51章）、定理B・定理A・定理Cの保型・算術的結果（第53〜56章）、および無条件の対数任意冪誤差評価`New.eventually_abs_primeRemainder_le`を文献結果として受け取る。そのうえで、十分大きな尺度での主項非負性$h_{\mathrm{main}}\ge 0$、同じ一次独立列$y$に対するグラム行列式の対数の上界$c$と同時整化指数の対数の上界$\delta$の結合（$n\le d_T$では一般に非正の余り$(n-d_T)(h_{\mathrm{main}}+\mathcal{E})\le 0$を捨てる）による**主要不等式$(\star)$**、剰余類の逆像計数と合計残差$R$の二尺度分解、自然数点から実数点への直接補間、および第41章の片側帰着を本書で証明し、**ディリクレ$L$関数のGRHと$\zeta(s)$のRHへの帰着を完結**させる（全入力の自力証明、一般の代数体・保型$L$関数のGRH、および学術誌査読・CMI公式認定とは区別）。
+#### 第58章 主要不等式$(\star)$からディリクレGRHとリーマン予想へ
+- **ファイル**: `chapters/ch58-main-inequality-and-completion.md` / `exercises/ex58.md`
+- **動機（段階4-終結）**: `[Ser26]`（解説`[Rub26]`）の二次ひねり族の同時非消滅（第42章）、許容データの存在（第52章）、定理B・定理A・定理Cの保型・算術的結果（第54〜57章）、および無条件の対数任意冪誤差評価`New.eventually_abs_primeRemainder_le`を文献結果として受け取る。そのうえで、十分大きな尺度での主項非負性$h_{\mathrm{main}}\ge 0$、同じ一次独立列$y$に対するグラム行列式の対数の上界$c$と同時整化指数の対数の上界$\delta$の結合（$n\le d_T$では一般に非正の余り$(n-d_T)(h_{\mathrm{main}}+\mathcal{E})\le 0$を捨てる）による**主要不等式$(\star)$**、剰余類の逆像計数と合計残差$R$の二尺度分解、自然数点から実数点への直接補間、および第42章の片側帰着を本書で証明し、**ディリクレ$L$関数のGRHと$\zeta(s)$のRHへの帰着を完結**させる（全入力の自力証明、一般の代数体・保型$L$関数のGRH、および学術誌査読・CMI公式認定とは区別）。
 - **節構成**:
-  - **§57.1 三定理の結合と主要不等式$(\star)$**：組$P=(q_0,d)$（$18480\mid q_0$、素数$d\equiv q_0/2-1\pmod{q_0}$）と$\varepsilon\in(0,\frac{1}{100})$を固定し、数値模型で余次元項の符号を確認したうえで十分大きな尺度での主項非負性$h_{\mathrm{main}}\ge 0$を本書で証明（補題57.1）。同じ$n$本の一次独立列$y$に対する定理A＋Bのグラム行列式の対数の上界$c$および同時整化指数の対数の上界$\delta$と定理Cの下界$d_T(h_{\mathrm{main}}-3\mathcal{E})\le c+2\delta$を結合し、$n\le d_T$で一般に非正の余りを捨てて**主要不等式$(\star)$**（$mR\le 128\mathcal{E}\le f a(\log b)^5$）を本書で証明（定理57.1）、`fig-57-01`（静止図：同じ独立列$y$の制限像$\Theta_1 y$・同時整化指数と共通量$c+2\delta$の上下界結合、および一般の$n\le d_T$で非正の余りを捨てて片側上界$mR\le 128\mathcal{E}$を残す流れ）。
-  - **§57.2 法付き残差の切り捨て和と有限模型**：法$q\in\{1,q_0\}$を添えた非負重み$\lambda_q(\nu)$と残差$R_q(u)$の切り捨て和表示を整え、小さな有限模型（$q_0=3,\ q_1=9,\ d=11$）で逆像個数と直接和を手計算。
-  - **§57.3 剰余類の逆像計数と二尺度分解**：逆像集合$A_\nu=\{\tau\in\Phi_a : -\nu\tau\bmod q_1\in T\}$のシフト計数と非単元での重み消滅$\lambda_1(\nu)=0$を本書で証明（補題57.2）。これと主要不等式$(\star)$から合計残差$R$の二尺度分解と単一残差$R_{q_0}(x)$の上界を本書で証明（定理57.2）。
-  - **§57.4 無条件の対数冪評価と実数への補間**：`[Ser26]`の無条件の対数任意冪誤差評価`New.eventually_abs_primeRemainder_le`を素数$d\equiv 7\pmod 8$に限定して文献結果として用い、第2尺度$x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor$から十分大きな自然数$x$での冪上界を本書で証明（命題57.1）。さらに床関数による自然数点から実数点への直接補間評価（補題57.3）から、任意の$\beta\in(\frac{1}{2},1)$に対し十分大きなすべての実数$u\ge X_d$で$R_{q_0}(u)\le u^{\beta-1}$となる片側上界を本書で証明（定理57.3）。
-  - **§57.5 ディリクレ$L$関数のGRHとリーマン予想の帰着完結**：対象法$q'\in\mathbb{N}$に対する補助法$q_0=18480q'$・基準類$d_0=q_0/2-1$に属する素数$d$を零点候補の高さに応じて選ぶ理由、上からの片側評価の留数符号、主指標$L(s,\chi_{0,18480})$と$\zeta(s)$の臨界帯零点の一致、および関数等式の対称性を整理。`[Ser26]`の4種の文献結果と本書で証明した定理57.1〜57.3・第41章系41.1を結合し、ディリクレ$L$関数のGRHおよび$\zeta(s)$のRHへの帰着を完結（定理57.4；全入力の自力証明や一般の高次・保型GRH、学術誌査読・CMI公式認定とは区別）。
-  - **§57.6 演習問題（全4問）**＋**章末余白コラム（`col-57-01`）**：1859年の問いから2026年の形式証明へ（リーマン1859年論文からランダウ・ベーレント・ラリスを経て、2026年11月のアルポゲ`[Alp26]`・Lean FRO声明`[LeanFRO26]`・サーナウ短縮版`[Ser26]`、およびルビンスタイン解説`[Rub26]`・12月4日のCMI声明`[CMI26]`に至る流れ）。
+  - **§58.1 三定理の結合と主要不等式$(\star)$**：組$P=(q_0,d)$（$18480\mid q_0$、素数$d\equiv q_0/2-1\pmod{q_0}$）と$\varepsilon\in(0,\frac{1}{100})$を固定し、数値模型で余次元項の符号を確認したうえで十分大きな尺度での主項非負性$h_{\mathrm{main}}\ge 0$を本書で証明（補題58.1）。同じ$n$本の一次独立列$y$に対する定理A＋Bのグラム行列式の対数の上界$c$および同時整化指数の対数の上界$\delta$と定理Cの下界$d_T(h_{\mathrm{main}}-3\mathcal{E})\le c+2\delta$を結合し、$n\le d_T$で一般に非正の余りを捨てて**主要不等式$(\star)$**（$mR\le 128\mathcal{E}\le f a(\log b)^5$）を本書で証明（定理58.1）、`fig-58-01`（静止図：同じ独立列$y$の制限像$\Theta_1 y$・同時整化指数と共通量$c+2\delta$の上下界結合、および一般の$n\le d_T$で非正の余りを捨てて片側上界$mR\le 128\mathcal{E}$を残す流れ）。
+  - **§58.2 法付き残差の切り捨て和と有限模型**：法$q\in\{1,q_0\}$を添えた非負重み$\lambda_q(\nu)$と残差$R_q(u)$の切り捨て和表示を整え、小さな有限模型（$q_0=3,\ q_1=9,\ d=11$）で逆像個数と直接和を手計算。
+  - **§58.3 剰余類の逆像計数と二尺度分解**：逆像集合$A_\nu=\{\tau\in\Phi_a : -\nu\tau\bmod q_1\in T\}$のシフト計数と非単元での重み消滅$\lambda_1(\nu)=0$を本書で証明（補題58.2）。これと主要不等式$(\star)$から合計残差$R$の二尺度分解と単一残差$R_{q_0}(x)$の上界を本書で証明（定理58.2）。
+  - **§58.4 無条件の対数冪評価と実数への補間**：`[Ser26]`の無条件の対数任意冪誤差評価`New.eventually_abs_primeRemainder_le`を素数$d\equiv 7\pmod 8$に限定して文献結果として用い、第2尺度$x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor$から十分大きな自然数$x$での冪上界を本書で証明（命題58.1）。さらに床関数による自然数点から実数点への直接補間評価（補題58.3）から、任意の$\beta\in(\frac{1}{2},1)$に対し十分大きなすべての実数$u\ge X_d$で$R_{q_0}(u)\le u^{\beta-1}$となる片側上界を本書で証明（定理58.3）。
+  - **§58.5 ディリクレ$L$関数のGRHとリーマン予想の帰着完結**：対象法$q'\in\mathbb{N}$に対する補助法$q_0=18480q'$・基準類$d_0=q_0/2-1$に属する素数$d$を零点候補の高さに応じて選ぶ理由、上からの片側評価の留数符号、主指標$L(s,\chi_{0,18480})$と$\zeta(s)$の臨界帯零点の一致、および関数等式の対称性を整理。`[Ser26]`の4種の文献結果と本書で証明した定理58.1〜58.3・第42章系42.1を結合し、ディリクレ$L$関数のGRHおよび$\zeta(s)$のRHへの帰着を完結（定理58.4；全入力の自力証明や一般の高次・保型GRH、学術誌査読・CMI公式認定とは区別）。
+  - **§58.6 演習問題（全4問）**＋**章末余白コラム（`col-58-01`）**：1859年の問いから2026年の形式証明へ（リーマン1859年論文からランダウ・ベーレント・ラリスを経て、2026年11月のアルポゲ`[Alp26]`・Lean FRO声明`[LeanFRO26]`・サーナウ短縮版`[Ser26]`、およびルビンスタイン解説`[Rub26]`・12月4日のCMI声明`[CMI26]`に至る流れ）。
 
 <a id="ch-long-window-comparison"></a>
-#### 第58章 原版の主要不等式$(M)$と長い窓——ゼータ直接経路との比較と全論理の総括
-- **ファイル**: `chapters/ch58-long-window-comparison.md` / `exercises/ex58.md`
-- **動機（第VIII部の結び）**: 本書が第57章まで辿った短縮版経路（`[Ser26]`の文献定理を用いたディリクレGRHとRHへの帰着）とは独立に、ルビンスタインの原版ゼータ専用解説v2（2026年12月9日、`[Rub26]`）が扱う長い窓$[Z, Z^{3/2}]$上の**主要不等式$(M)$**と$\zeta(s)$単体への直接経路を比較する。原版の主要不等式$(M)$・評価B・評価Cおよび窓データ仮定$(\mathrm{H}12)$は文献の仮定として据え、その含意として四残差分解、共通主項相殺の骨格、各セルの原始指標展開と$u$平均恒等式、三段階の誤差評価、および長い窓からのRH導出を本書で証明したうえで、全9部中の第VIII部の結びとして序文からの全論理構造と文献依拠・仮定含意の区別を総括する（図は増やさない）。
+#### 第59章 原版の主要不等式$(M)$と長い窓——ゼータ直接経路との比較と全論理の総括
+- **ファイル**: `chapters/ch59-long-window-comparison.md` / `exercises/ex59.md`
+- **動機（第VIII部の結び）**: 本書が第58章まで辿った短縮版経路（`[Ser26]`の文献定理を用いたディリクレGRHとRHへの帰着）とは独立に、ルビンスタインの原版ゼータ専用解説v2（2026年12月9日、`[Rub26]`）が扱う長い窓$[Z, Z^{3/2}]$上の**主要不等式$(M)$**と$\zeta(s)$単体への直接経路を比較する。原版の主要不等式$(M)$・評価B・評価Cおよび窓データ仮定$(\mathrm{H}12)$は文献の仮定として据え、その含意として四残差分解、共通主項相殺の骨格、各セルの原始指標展開と$u$平均恒等式、三段階の誤差評価、および長い窓からのRH導出を本書で証明したうえで、全9部中の第VIII部の結びとして第1章からの全論理構造と文献依拠・仮定含意の区別を総括する（図は増やさない）。
 - **節構成**:
-  - **§58.1 原版の二行の表と四つの残差**：ひねり平滑化残差$G_\chi(y)$・四残差結合$R_{q, d}(x)$・商群$H = (\mathbb{Z}/4n\mathbb{Z})^\times/\{\pm 1\}$上の二行のセル表を定め（定義58.1）、$\#H = n$、偶素数・$q$の消滅と分岐素数$d$の振る舞い、および四残差分解$R_{q, d} = G + G_{\chi_q} - G_{\chi_d} - G_\eta$を本書で証明する（補題58.1）。小規模な具体例$(q, d) = (11, 1319)$・$n = 4$での手計算によりセル配置と重み$c(r)$を確認する。
-  - **§58.2 主要不等式$(M)$と共通主項の消去**：セル重み付き和$P_{u, t, j}$・主項$M_{u, t, j}$・正規化因子$B$を定め（定義58.2）、`[Rub26]`原版ゼータ解説v2（12月9日）のTheorem M・Corollary M9および`(III.364)`による主要不等式$(M)$の位置づけを仮定として整理する。格子平均傾斜$\mu_{\mathrm{CC}}$が上下の評価式から両辺相殺する構造を抽出した片側評価の骨格を本書で証明する（補題58.2）。
-  - **§58.3 セルの指標展開と$u$平均**：導手が$4nqd$を割る$4n$個の原始指標$\chi_{\xi, \ell, h}$による各セルの指示関数展開、残差$R_i(y)$への分離と主項$M_{u, t, j}$の誤差なし相殺、および指定セル$\mathcal{D}_u$の$u \in H$平均による$\frac{\delta b}{2}R_{q, d}(a_t/b)$への集約を本書で証明する（定理58.1）。一般の部分集合$T_2 \subseteq H$で雑音指標$\xi \ne \xi_0$を消すために$u$平均が必要となる理由を確認する。
-  - **§58.4 三段階の誤差評価と結合残差の抽出**：`[Rub26]`原版ゼータ解説v2の$(\mathrm{H}12)(\mathrm{b})$由来の評価BとTheorem III.2.1由来の評価Cを仮定し、非指定セルの誤差$o_\varepsilon(1)$、指定セルの重み摂動誤差$O(1/x)$、および尺度置換$\lvert R_{q, d}(a_t/b) - R_{q, d}(x)\rvert = O(\log x)$の三段階評価から結合残差$R_{q, d}(x)$を取り出す過程を本書で証明する（補題58.3）。
-  - **§58.5 長い窓からの帰着と短縮版経路との比較**：`[Rub26]`原版ゼータ解説v2の窓データ仮定$(\mathrm{H}12)$と主要不等式$(M)$からの含意として、長い窓$[Z, Z^{3/2}]$上の片側上界$G(x) \le x^{1/2 + (C_{\mathrm{abs}} + e_L + 8)\varepsilon}$と第36章定理36.1による$\zeta(s)$のRH導出を本書で証明する（定理58.2）。窓の穴をもつ連続関数の反例で固定関数$G(x)$への還元の必然性を確かめたうえで、第57章の短縮版経路（`[Ser26]`の文献定理を用いた帰着）との違いを残差規格化・評価区間・素数$d$の選択・主項相殺の4軸で比較する。
-  - **§58.6 本編の振り返りと論理構造の地図**：序文から第57章までの数学的本編および第58章の比較経路について、本書で証明した論理の核、第57章の短縮版等で適用した文献定理、および本章で仮定からの含意として辿った比較経路の仮定を1枚の表に総括する。全9部中の第VIII部の結びとして各部の工夫と歴史的系譜を振り返り、形式検証とGRHの帰結を扱う第IX部へ橋渡しする。
-  - **§58.7 演習問題（全4問）**＋**章末余白コラム（`col-58-01`）**：58個の推論を遡る——先行研究の再結合と人間による解読（アスキアナキス`[Ask26]`の58推論の分類と「局所導出52・未解決5・適用範囲訂正1」の意味の区別、およびベーレント球面を巡る整合設計の難しさ）。
+  - **§59.1 原版の二行の表と四つの残差**：ひねり平滑化残差$G_\chi(y)$・四残差結合$R_{q, d}(x)$・商群$H = (\mathbb{Z}/4n\mathbb{Z})^\times/\{\pm 1\}$上の二行のセル表を定め（定義59.1）、$\#H = n$、偶素数・$q$の消滅と分岐素数$d$の振る舞い、および四残差分解$R_{q, d} = G + G_{\chi_q} - G_{\chi_d} - G_\eta$を本書で証明する（補題59.1）。小規模な具体例$(q, d) = (11, 1319)$・$n = 4$での手計算によりセル配置と重み$c(r)$を確認する。
+  - **§59.2 主要不等式$(M)$と共通主項の消去**：セル重み付き和$P_{u, t, j}$・主項$M_{u, t, j}$・正規化因子$B$を定め（定義59.2）、`[Rub26]`原版ゼータ解説v2（12月9日）のTheorem M・Corollary M9および`(III.364)`による主要不等式$(M)$の位置づけを仮定として整理する。格子平均傾斜$\mu_{\mathrm{CC}}$が上下の評価式から両辺相殺する構造を抽出した片側評価の骨格を本書で証明する（補題59.2）。
+  - **§59.3 セルの指標展開と$u$平均**：導手が$4nqd$を割る$4n$個の原始指標$\chi_{\xi, \ell, h}$による各セルの指示関数展開、残差$R_i(y)$への分離と主項$M_{u, t, j}$の誤差なし相殺、および指定セル$\mathcal{D}_u$の$u \in H$平均による$\frac{\delta b}{2}R_{q, d}(a_t/b)$への集約を本書で証明する（定理59.1）。一般の部分集合$T_2 \subseteq H$で雑音指標$\xi \ne \xi_0$を消すために$u$平均が必要となる理由を確認する。
+  - **§59.4 三段階の誤差評価と結合残差の抽出**：`[Rub26]`原版ゼータ解説v2の$(\mathrm{H}12)(\mathrm{b})$由来の評価BとTheorem III.2.1由来の評価Cを仮定し、非指定セルの誤差$o_\varepsilon(1)$、指定セルの重み摂動誤差$O(1/x)$、および尺度置換$\lvert R_{q, d}(a_t/b) - R_{q, d}(x)\rvert = O(\log x)$の三段階評価から結合残差$R_{q, d}(x)$を取り出す過程を本書で証明する（補題59.3）。
+  - **§59.5 長い窓からの帰着と短縮版経路との比較**：`[Rub26]`原版ゼータ解説v2の窓データ仮定$(\mathrm{H}12)$と主要不等式$(M)$からの含意として、長い窓$[Z, Z^{3/2}]$上の片側上界$G(x) \le x^{1/2 + (C_{\mathrm{abs}} + e_L + 8)\varepsilon}$と第37章定理37.1による$\zeta(s)$のRH導出を本書で証明する（定理59.2）。窓の穴をもつ連続関数の反例で固定関数$G(x)$への還元の必然性を確かめたうえで、第58章の短縮版経路（`[Ser26]`の文献定理を用いた帰着）との違いを残差規格化・評価区間・素数$d$の選択・主項相殺の4軸で比較する。
+  - **§59.6 本編の振り返りと論理構造の地図**：第1章から第58章までの数学的本編および第59章の比較経路について、本書で証明した論理の核、第58章の短縮版等で適用した文献定理、および本章で仮定からの含意として辿った比較経路の仮定を1枚の表に総括する。全9部中の第VIII部の結びとして各部の工夫と歴史的系譜を振り返り、形式検証とGRHの帰結を扱う第IX部へ橋渡しする。
+  - **§59.7 演習問題（全4問）**＋**章末余白コラム（`col-59-01`）**：58個の推論を遡る——先行研究の再結合と人間による解読（アスキアナキス`[Ask26]`の58推論の分類と「局所導出52・未解決5・適用範囲訂正1」の意味の区別、およびベーレント球面を巡る整合設計の難しさ）。
 
 ---
 
 ### 第IX部：形式検証とリーマン予想のその先
 
 <a id="ch-lean-verification"></a>
-#### 第59章 証明支援系Lean 4と命題定義の監査——「何を証明したか」を自分の目で確かめる
-- **ファイル**: `chapters/ch59-lean-formal-verification.md` / `exercises/ex59.md`
-- **動機**: 膨大なLean 4コードがエラーなく通ったとしても、全関数化（$a/0=0$や発散級数の$\sum'=0$）の規約や量化の誤記によって意図と異なる命題にすり替わっていないかを自分の目で確かめる必要がある。本章ではサーナウ短縮版`[Ser26]`の読みやすい版（`grh/`、コミット`72fead102f663d5c7a407964a13dc0cf9d977207`、`leanprover/lean4:v4.35.0`；解説`[Rub26]` v1.5.15と照合）および固定版`[Mathlib435]`（コミット`56a005855ea17e0b0958f73ec801ae140b0a1679`）の定義と周辺定理の宣言を文献として参照しつつ、それらが本書の数学的命題と一致すること（命題59.1、定理59.1〜59.3）を紙の上で証明する。対象は宣言の読解と紙の上での命題同定（定義監査）および公開検証記録の整理であり、巨大証明全体のローカル再コンパイルや公式認定の報告ではない。
+#### 第60章 証明支援系Lean 4と命題定義の監査——「何を証明したか」を自分の目で確かめる
+- **ファイル**: `chapters/ch60-lean-formal-verification.md` / `exercises/ex60.md`
+- **動機**: 膨大なLean 4コードがエラーなく通ったとしても、全関数化（$a/0=0$や発散級数の$\sum'=0$）の規約や量化の誤記によって意図と異なる命題にすり替わっていないかを自分の目で確かめる必要がある。本章ではサーナウ短縮版`[Ser26]`の読みやすい版（`grh/`、コミット`72fead102f663d5c7a407964a13dc0cf9d977207`、`leanprover/lean4:v4.35.0`；解説`[Rub26]` v1.5.15と照合）および固定版`[Mathlib435]`（コミット`56a005855ea17e0b0958f73ec801ae140b0a1679`）の定義と周辺定理の宣言を文献として参照しつつ、それらが本書の数学的命題と一致すること（命題60.1、定理60.1〜60.3）を紙の上で証明する。対象は宣言の読解と紙の上での命題同定（定義監査）および公開検証記録の整理であり、巨大証明全体のローカル再コンパイルや公式認定の報告ではない。
 - **節構成**:
-  - **§59.1 依存型理論の最小読解と素数の無限性**：カリー＝ハワード対応（`P : Prop`、`h : P`、`→`、`∀`、`∃`、暗黙引数`{...}`・型クラス引数`[...]`・タクティクとカーネル、`[TPiL4]`・`[Mathlib20]`）の最小入門と、`[Mathlib435]`の`Nat.exists_infinite_primes`（`ℕ`は$0$始まり）の読解を行い、序文定理0.1との同値性を紙の上で証明する（命題59.1）。
-  - **§59.2 全関数化の規約とリーマンゼータ関数の定義監査**：`[Mathlib435]`のゼロ除算`a / 0 = 0`（`0⁻¹ = 0`）と発散級数`tsum`（`LSeries`）の既定値$0$による落とし穴（$s=\frac{3}{4}$の反例）を確認し、`riemannZeta`（`hurwitzZetaEven 0`の$s=0$での`Function.update`）および周辺定理群（`differentiableAt_riemannZeta`、`zeta_eq_tsum_one_div_nat_cpow`等）と`RiemannHypothesis`の宣言を照合したうえで、一致の定理により第12章定理12.1の$\zeta(s)$との一致と第16章定義16.3のRHとの同値性を紙の上で証明する（定理59.1）。
-  - **§59.3 ディリクレ指標と$L$関数の定義監査**：`[Mathlib435]`の`DirichletCharacter`（`MulChar (ZMod N) ℂ`、`[NeZero N]`、主指標`1`・誘導・導手・`IsPrimitive`）およびフルヴィッツゼータ有限線形結合による`DirichletCharacter.LFunction`の定義と周辺定理群（`LFunction_eq_LSeries`、`LFunction_modOne_eq`、`differentiableAt_LFunction`）を照合し、$\operatorname{Re}(s)>1$での級数検算と一致の定理により第38・40・41章の$L(s,\chi)$との一致を紙の上で証明する（定理59.2）。
-  - **§59.4 短縮版の4命題と5つの最終定理の照合**：`[Ser26]`読みやすい版の`grh/src/Statements.lean`（4命題）と`grh/src/Main.lean`（5つの最終定理）および`grh/src/New/Main.lean`（`New.zeros_on_line`・`New.zeta_zeros_on_line`が`New.grh`から関数等式による反射で導出する手順）を照合する。そのうえで、①`RiemannZetaZerosOnLine`と`RiemannHypothesis`・第16章定義16.3のRH（法$N=1$のディリクレGRH）との同値性、②ディリクレGRHの3表現（`DirichletLNonvanishingRightOfHalf`・`DirichletLZerosOnLine`・`PrimitiveDirichletLZerosOnLine`）が互いに同値で第41章定義41.1のディリクレGRHと同値であり法$N=1$でRHを含意すること（ここで同値性を示すのはディリクレGRHの3表現についてであり、RHからディリクレGRHへの逆向きの帰着は主張しない。非主指標の$s=1$非消滅は第39章命題39.1）、③`DirichletLNonvanishingRightOfHalf`からの循環なき導出構造を紙の上で証明する（定理59.3）。
-  - **§59.5 演習問題（全4問）**＋**章末余白コラム（`col-59-01`）**：統一数学ライブラリMathlibと定義監査の役割（デ・モウラによるLean開発とカルネイロ・ヘルツルによる`mathlib`分離`[Mathlib20]`、Lean 4版`[Mathlib435]`の周辺定理群による定義監査、`[Alp26]`・`[LeanFRO26]`・`[Ser26]`の`Statements.lean`・サザーランドら`[Sut26]`の位置づけ）。
+  - **§60.1 依存型理論の最小読解と素数の無限性**：カリー＝ハワード対応（`P : Prop`、`h : P`、`→`、`∀`、`∃`、暗黙引数`{...}`・型クラス引数`[...]`・タクティクとカーネル、`[TPiL4]`・`[Mathlib20]`）の最小入門と、`[Mathlib435]`の`Nat.exists_infinite_primes`（`ℕ`は$0$始まり）の読解を行い、第1章定理1.1との同値性を紙の上で証明する（命題60.1）。
+  - **§60.2 全関数化の規約とリーマンゼータ関数の定義監査**：`[Mathlib435]`のゼロ除算`a / 0 = 0`（`0⁻¹ = 0`）と発散級数`tsum`（`LSeries`）の既定値$0$による落とし穴（$s=\frac{3}{4}$の反例）を確認し、`riemannZeta`（`hurwitzZetaEven 0`の$s=0$での`Function.update`）および周辺定理群（`differentiableAt_riemannZeta`、`zeta_eq_tsum_one_div_nat_cpow`等）と`RiemannHypothesis`の宣言を照合したうえで、一致の定理により第13章定理13.1の$\zeta(s)$との一致と第17章定義17.3のRHとの同値性を紙の上で証明する（定理60.1）。
+  - **§60.3 ディリクレ指標と$L$関数の定義監査**：`[Mathlib435]`の`DirichletCharacter`（`MulChar (ZMod N) ℂ`、`[NeZero N]`、主指標`1`・誘導・導手・`IsPrimitive`）およびフルヴィッツゼータ有限線形結合による`DirichletCharacter.LFunction`の定義と周辺定理群（`LFunction_eq_LSeries`、`LFunction_modOne_eq`、`differentiableAt_LFunction`）を照合し、$\operatorname{Re}(s)>1$での級数検算と一致の定理により第39・41・42章の$L(s,\chi)$との一致を紙の上で証明する（定理60.2）。
+  - **§60.4 短縮版の4命題と5つの最終定理の照合**：`[Ser26]`読みやすい版の`grh/src/Statements.lean`（4命題）と`grh/src/Main.lean`（5つの最終定理）および`grh/src/New/Main.lean`（`New.zeros_on_line`・`New.zeta_zeros_on_line`が`New.grh`から関数等式による反射で導出する手順）を照合する。そのうえで、①`RiemannZetaZerosOnLine`と`RiemannHypothesis`・第17章定義17.3のRH（法$N=1$のディリクレGRH）との同値性、②ディリクレGRHの3表現（`DirichletLNonvanishingRightOfHalf`・`DirichletLZerosOnLine`・`PrimitiveDirichletLZerosOnLine`）が互いに同値で第42章定義42.1のディリクレGRHと同値であり法$N=1$でRHを含意すること（ここで同値性を示すのはディリクレGRHの3表現についてであり、RHからディリクレGRHへの逆向きの帰着は主張しない。非主指標の$s=1$非消滅は第40章命題40.1）、③`DirichletLNonvanishingRightOfHalf`からの循環なき導出構造を紙の上で証明する（定理60.3）。
+  - **§60.5 演習問題（全4問）**＋**章末余白コラム（`col-60-01`）**：統一数学ライブラリMathlibと定義監査の役割（デ・モウラによるLean開発とカルネイロ・ヘルツルによる`mathlib`分離`[Mathlib20]`、Lean 4版`[Mathlib435]`の周辺定理群による定義監査、`[Alp26]`・`[LeanFRO26]`・`[Ser26]`の`Statements.lean`・サザーランドら`[Sut26]`の位置づけ）。
 
 <a id="ch-verification-stages"></a>
-#### 第60章 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋
-- **ファイル**: `chapters/ch60-verification-stages.md` / `exercises/ex60.md`
-- **動機**: 前章で定義監査を終えたうえで、`grh/Challenge.lean`に$5$つの`by sorry`が置かれている理由を起点に「検証機械は何を保証し何を保証しないか」「形式検証と人間の理解・学術的評価はどう異なるか」を解明する。本書では検証の$3$条件（証明検査・公理制限・命題照合）の健全性と反例（命題60.1）、有限非循環宣言グラフの依存公理集合と到達可能性の一致（定理60.1）、一般二項関係の同値閉包と商写像の逆の不成立（命題60.2）、三値検査器の抽象模型における健全性・判定不能・再現性の区別（命題60.3）、および式(60.3)の全$x\ge 73.2$での成立から第25章定理25.3によりRHを導く逆向きを証明する。一方、`[Ser26]`のファイル配置・`[LeanRef]`の実装仕様、$5$定理の検算`[Sut26]`、RHに対する声明`[LeanFRO26]`、人間向け解説・検討`[Rub26]`・`[Ask26]`、規定・声明`[CMI26]`、1976年シェーンフェルトの評価は文献として区別し、公開検証の6段階（時間順・必須手順ではない本書の整理）を位置づける。
+#### 第61章 独立チェッカーと公開検証の6段階——機械検証と人間の理解の架け橋
+- **ファイル**: `chapters/ch61-verification-stages.md` / `exercises/ex61.md`
+- **動機**: 前章で定義監査を終えたうえで、`grh/Challenge.lean`に$5$つの`by sorry`が置かれている理由を起点に「検証機械は何を保証し何を保証しないか」「形式検証と人間の理解・学術的評価はどう異なるか」を解明する。本書では検証の$3$条件（証明検査・公理制限・命題照合）の健全性と反例（命題61.1）、有限非循環宣言グラフの依存公理集合と到達可能性の一致（定理61.1）、一般二項関係の同値閉包と商写像の逆の不成立（命題61.2）、三値検査器の抽象模型における健全性・判定不能・再現性の区別（命題61.3）、および式(61.3)の全$x\ge 73.2$での成立から第26章定理26.3によりRHを導く逆向きを証明する。一方、`[Ser26]`のファイル配置・`[LeanRef]`の実装仕様、$5$定理の検算`[Sut26]`、RHに対する声明`[LeanFRO26]`、人間向け解説・検討`[Rub26]`・`[Ask26]`、規定・声明`[CMI26]`、1976年シェーンフェルトの評価は文献として区別し、公開検証の6段階（時間順・必須手順ではない本書の整理）を位置づける。
 - **節構成**:
-  - **§60.1 五つの未証明宣言の謎——証明検査と命題照合の分離**：`[Ser26]`の`Challenge.lean`・`Main.lean`・`comparator.json`・`PrintAxioms.lean`の分離構造と`[LeanRef]`の`lake comparator`実装を参照し、量化や再定義の抜け道およびカーネルの定義上の一致と実装照合の違いを整理。型判断・定義上の一致と検証の$3$条件を定め（定義60.1）、$3$条件の健全性と各条件を$1$つ落とした反例を本書で証明（命題60.1）。
-  - **§60.2 信頼計算基盤と依存公理のグラフ**：`[LeanRef]`に基づき構文解析・精緻化・カーネル型検査の流れと`CollectAxioms.lean`の仕組みを確認し、信頼計算基盤（TCB）を本書の整理として$4$層（仕様と表示・論理仕様・実装・実行系）に区別。有限非循環宣言グラフ（DAG）と逆位相順序による再帰的依存公理集合を定め（定義60.2、式(60.1)）、逆位相順序の存在と到達可能公理集合（式(60.2)）との一致・下閉部分グラフへの制限不変性を本書で証明（定理60.1）。
-  - **§60.3 標準三公理と商関係の同値閉包**：`[LeanRef]`の標準$3$公理（`propext`・`Classical.choice`・`Quot.sound`）および`sorryAx`の位置づけを確認し、集合模型上で一般二項関係の同値閉包$\sim_r$の最小性、関係$r$上で値が一致する写像は同値閉包$\sim_r$でも値が一致すること、および商写像$\pi_0$の逆含意が「$r$自身が同値関係であること」と同値であることを本書で証明（命題60.2）。Lean内部の商型`Quot r`との違いや、大域的`axiom`・局所引数（型クラス引数・命題仮定）・`sorry`の区別を明確化。
-  - **§60.4 独立検査器と二版の検算記録**：共通仕様・書出し・独立検査器（`nanoda`・`con-leche`・`con-ron`・`lean4lean`と`--compare`・`lake comparator`）の役割を分け、三値検査器の抽象模型において連言検査器$C_{\mathrm{and}}$の誤受理領域、判定なし$\ne$拒否および拒否$\ne$偽、ならびに書出しバイト一致の再現性と正当性の非同値性を本書で証明（命題60.3）。これと区別して、実際の外部検証記録として、`[LeanFRO26]`のRH確認声明と、`[Sut26]`による同じ$5$定理の検算記録（原版`[Alp26]`・短縮版`[Ser26]`二版の検算ログ、未対応構文やメモリ上限の判定なし、課題比較）を精読。
-  - **§60.5 公開検証の六段階と素数分布への橋渡し**：時系列・必須の$6$手順ではなく役割を峻別する本書の整理として**公開検証の6段階**（形式コード公開・公式Leanカーネル検証・独立検査器検算と命題照合・人間の理解と数学的検証・学術誌の査読・CMIミレニアム懸賞問題審査）を位置づけ、`[Rub26]`・`[Ask26]`・`[CMI26]`を整理するとともに、CMI規定§4・§6が検討前に求める$3$条件（適格媒体での出版［緩和規定あり］・出版日から最低$2$年経過・世界の数学界での広い受容）と実際の授賞基準を区別。さらにシェーンフェルトの条件付き評価（式(60.3)）について、RHからの向きは1976年シェーンフェルトの定理10を引用し、すべての実数$x\ge 73.2$での成立からの逆向きを第25章定理25.3より本書で導出し（$x=2$の不成立も手計算）、`[Sut26]`の接続検算記録と区別して次章へ橋渡し。
-  - **§60.6 演習問題（全4問）**＋**章末余白コラム（`col-60-01`）**：機械は何を信頼しようとしたか——Automathから四色定理・ケプラー予想へ（ド・ブラウンのAutomath`[Auto12]`、ゴンティエらのCoqによる四色定理`[Gon08]`、ヘイルズらのFlyspeckによるケプラー予想`[Hal17]`から2026年の`[Alp26]`・`[Ser26]`へ）。
+  - **§61.1 五つの未証明宣言の謎——証明検査と命題照合の分離**：`[Ser26]`の`Challenge.lean`・`Main.lean`・`comparator.json`・`PrintAxioms.lean`の分離構造と`[LeanRef]`の`lake comparator`実装を参照し、量化や再定義の抜け道およびカーネルの定義上の一致と実装照合の違いを整理。型判断・定義上の一致と検証の$3$条件を定め（定義61.1）、$3$条件の健全性と各条件を$1$つ落とした反例を本書で証明（命題61.1）。
+  - **§61.2 信頼計算基盤と依存公理のグラフ**：`[LeanRef]`に基づき構文解析・精緻化・カーネル型検査の流れと`CollectAxioms.lean`の仕組みを確認し、信頼計算基盤（TCB）を本書の整理として$4$層（仕様と表示・論理仕様・実装・実行系）に区別。有限非循環宣言グラフ（DAG）と逆位相順序による再帰的依存公理集合を定め（定義61.2、式(61.1)）、逆位相順序の存在と到達可能公理集合（式(61.2)）との一致・下閉部分グラフへの制限不変性を本書で証明（定理61.1）。
+  - **§61.3 標準三公理と商関係の同値閉包**：`[LeanRef]`の標準$3$公理（`propext`・`Classical.choice`・`Quot.sound`）および`sorryAx`の位置づけを確認し、集合模型上で一般二項関係の同値閉包$\sim_r$の最小性、関係$r$上で値が一致する写像は同値閉包$\sim_r$でも値が一致すること、および商写像$\pi_0$の逆含意が「$r$自身が同値関係であること」と同値であることを本書で証明（命題61.2）。Lean内部の商型`Quot r`との違いや、大域的`axiom`・局所引数（型クラス引数・命題仮定）・`sorry`の区別を明確化。
+  - **§61.4 独立検査器と二版の検算記録**：共通仕様・書出し・独立検査器（`nanoda`・`con-leche`・`con-ron`・`lean4lean`と`--compare`・`lake comparator`）の役割を分け、三値検査器の抽象模型において連言検査器$C_{\mathrm{and}}$の誤受理領域、判定なし$\ne$拒否および拒否$\ne$偽、ならびに書出しバイト一致の再現性と正当性の非同値性を本書で証明（命題61.3）。これと区別して、実際の外部検証記録として、`[LeanFRO26]`のRH確認声明と、`[Sut26]`による同じ$5$定理の検算記録（原版`[Alp26]`・短縮版`[Ser26]`二版の検算ログ、未対応構文やメモリ上限の判定なし、課題比較）を精読。
+  - **§61.5 公開検証の六段階と素数分布への橋渡し**：時系列・必須の$6$手順ではなく役割を峻別する本書の整理として**公開検証の6段階**（形式コード公開・公式Leanカーネル検証・独立検査器検算と命題照合・人間の理解と数学的検証・学術誌の査読・CMIミレニアム懸賞問題審査）を位置づけ、`[Rub26]`・`[Ask26]`・`[CMI26]`を整理するとともに、CMI規定§4・§6が検討前に求める$3$条件（適格媒体での出版［緩和規定あり］・出版日から最低$2$年経過・世界の数学界での広い受容）と実際の授賞基準を区別。さらにシェーンフェルトの条件付き評価（式(61.3)）について、RHからの向きは1976年シェーンフェルトの定理10を引用し、すべての実数$x\ge 73.2$での成立からの逆向きを第26章定理26.3より本書で導出し（$x=2$の不成立も手計算）、`[Sut26]`の接続検算記録と区別して次章へ橋渡し。
+  - **§61.6 演習問題（全4問）**＋**章末余白コラム（`col-61-01`）**：機械は何を信頼しようとしたか——Automathから四色定理・ケプラー予想へ（ド・ブラウンのAutomath`[Auto12]`、ゴンティエらのCoqによる四色定理`[Gon08]`、ヘイルズらのFlyspeckによるケプラー予想`[Hal17]`から2026年の`[Alp26]`・`[Ser26]`へ）。
 
 <a id="ch-unconditional-consequences"></a>
-#### 第61章 素数分布の平方根誤差——算術級数と2次体、ルジャンドル予想の壁
-- **ファイル**: `chapters/ch61-consequences-for-primes.md` / `exercises/ex61.md`
-- **動機**: 第57章定理57.4で確立した$\zeta(s)$のRHとディリクレGRH（公開検証の6段階は第60章§60.5）を出発点に、素数分布の代表的な帰結とその限界を見極める。本書では非主指標の法$q$一様な局所零点個数・対数微分部分分数表示と$\sigma=\frac{1}{4}$折り返しのペロン積分、固定法での算術級数の平方根誤差、$2$次体のデデキントゼータRH、および大域誤差の差から従う短区間素数存在を直接証明する。さらに一般の$\mathbb{Q}$上の有限アーベル拡大については`[Sut17]`の$2$定理（クロネッカー＝ウェーバーの定理と原始指標積分解）、短区間については`[DGM15]` Theorem 1.1 を文献結果として用いたうえで、有限アーベル拡大のデデキントゼータRHと固定定数$C>1$での片側短区間$(x, x + C\sqrt{x}\log x)$内の素数存在を本書で導出し、非アーベル拡大や$x = O((\log q)^2)$の領域、およびルジャンドル予想に残る方法の限界を明確に区切る。
+#### 第62章 素数分布の平方根誤差——算術級数と2次体、ルジャンドル予想の壁
+- **ファイル**: `chapters/ch62-consequences-for-primes.md` / `exercises/ex62.md`
+- **動機**: 第58章定理58.4で確立した$\zeta(s)$のRHとディリクレGRH（公開検証の6段階は第61章§61.5）を出発点に、素数分布の代表的な帰結とその限界を見極める。本書では非主指標の法$q$一様な局所零点個数・対数微分部分分数表示と$\sigma=\frac{1}{4}$折り返しのペロン積分、固定法での算術級数の平方根誤差、$2$次体のデデキントゼータRH、および大域誤差の差から従う短区間素数存在を直接証明する。さらに一般の$\mathbb{Q}$上の有限アーベル拡大については`[Sut17]`の$2$定理（クロネッカー＝ウェーバーの定理と原始指標積分解）、短区間については`[DGM15]` Theorem 1.1 を文献結果として用いたうえで、有限アーベル拡大のデデキントゼータRHと固定定数$C>1$での片側短区間$(x, x + C\sqrt{x}\log x)$内の素数存在を本書で導出し、非アーベル拡大や$x = O((\log q)^2)$の領域、およびルジャンドル予想に残る方法の限界を明確に区切る。
 - **節構成**:
-  - **§61.1 算術級数の計数関数とディリクレ$L$関数の零点位置**：指標付きチェビシェフ関数$\psi(x,\chi)$と算術級数計数関数$\psi(x;q,a),\vartheta(x;q,a),\pi(x;q,a)$および$\operatorname{Li}(x)$を定め（定義61.1）、$q=4,\ x=20$で高次素数冪$9=3^2$による偏りを手計算。主指標の$\psi(x,\chi_0)$評価、非負三角多項式による$L(1+it,\chi)\ne 0$（実数$t\ne 0$）の再確認を含む非主指標の$\operatorname{Re}(s)\ge 1$無零点性、および第57章定理57.4からの$\rho=\frac{1}{2}+i\gamma$限定を本書で証明（命題61.1；非実指標では上下対称性を仮定しない）。
-  - **§61.2 法$q$に一様な局所零点個数と対数微分の部分分数表示**：関数等式を経由せず$\operatorname{Re}(s)>0$の積分表示と中心$s_0=2+iu$周りの五段階同心円（$1.95\to 1.90\to 1.85\to 1.80\to 1.75$）へイェンセンの公式・最大値の原理・ボレル＝カラテオドリの補題を適用し、非原始指標も含めて法$q$と虚部$u$に一様な局所零点個数$n_F(1.85)\ll D$、局所部分分数表示(61.1)、および$\operatorname{Re}(s)=\frac{1}{4}$上の対数微分評価を本書で証明（補題61.1）。
-  - **§61.3 ペロン積分と非主指標の素数冪和評価**：非実指標の非対称性に対応して両符号$\pm T$を同時に零点から離す高さ$T\in[X,X+1]$を選び、左端を$\sigma=\frac{1}{4}>0$で止める長方形周回路（$1/s$の極と誘導因子があれば生じる虚軸上の零点を回避）へ打ち切りペロン公式と留数定理を適用して、非主指標の法$q$依存込み平方根評価(61.2)（固定法で$O_q(\sqrt{x}(\log x)^2)$）を本書で証明（定理61.1）。
-  - **§61.4 直交分解と算術級数の平方根誤差**：指標の第$2$直交関係、高次素数冪評価、およびアーベルの部分和分を結合し、固定法$q$と$\gcd(a,q)=1$に対する$\psi(x;q,a),\vartheta(x;q,a),\pi(x;q,a)$の平方根誤差(61.3)を本書で証明（定理61.2）。漸近上界が有限点の順位や符号を決めない点と、素数$q$を大きくし$x=A(\log q)^2$（$A>0$固定）としたとき、項別の絶対値による上界では正値が保証されない点を確認し、次章の平滑化明示公式へ橋渡し。
-  - **§61.5 2次体から有限アーベル拡大のデデキントゼータ関数へ**：ガウス数体$\mathbb{Q}(i)$の素イデアル冪和$\Psi_{\mathbb{Q}(i)}(x)=\psi(x)+\psi(x,\chi_{-4})$および一般の固定した$2$次体$K$（基本判別式$\Delta$）の$\Psi_K(x)=\psi(x)+\psi(x,\chi_\Delta)$（$x\ge 1$）を確認して$x\ge 2$では定理61.1・61.2から平方根誤差$\Psi_K(x)=x+O_K(\sqrt{x}(\log x)^2)$を直接導き、第44章定理44.2から$2$次体のデデキントゼータRHと重複度等式を本書で証明（定理61.3 (1)）。一般の$\mathbb{Q}$上の有限アーベル拡大については`[Sut17]`の$2$定理（クロネッカー＝ウェーバーの定理 Lecture 20, Theorem 20.1 および円分体部分体の原始指標積分解 Lecture 19, Theorem 19.15）を文献結果として適用したうえで、$\mathbb{C}\setminus\{1\}$解析接続の一意性・$s=1$単純極・$\operatorname{Re}(s)>0$零点の臨界線閉じ込めと重複度等式を本書で証明（定理61.3 (2)）。円分体$K_8$で原始代表へ戻す必然性を確認し、非ガロア・非アーベル拡大や高次保型$L$関数とは射程を区別。
-  - **§61.6 短区間の素数とルジャンドル予想の壁**：大域平方根誤差の差から高次素数冪を除いた$\vartheta$の差分により、$C_0\sqrt{x}(\log x)^2\le h\le x$での開区間$(x,x+h)$内素数存在を本書で証明（命題61.2）。続いて`[DGM15]` Theorem 1.1 を文献結果として全実数$u\ge 2$の中心付き評価$\lvert p-u\rvert<R(u)$（式(61.4)、定理61.4 (1)）へ適用し、そこから固定した定数$C>1$と十分大きい全$x\ge x_0(C)$に対する片側開区間$(x,x+C\sqrt{x}\log x)$内の素数存在を本書で証明（定理61.4 (2)）。最後にルジャンドル予想の開区間$(n^2,(n+1)^2)$では保証半径比が$R(u_n)/w_n=\log n+2+O(n^{-1})$となり、明示公式の低い零点の項別絶対値上界も$O(n\log n)$へ膨らむという方法の限界（実際の誤差下界の証明ではない）を解析。
-  - **§61.7 演習問題（全4問）**＋**章末余白コラム（`col-61-01`）**：クラメールの確率模型と短区間素数の壁（`[Cra36]`の独立ベルヌーイ模型の規模見積もりと、決定論的な素数の整除制約および本章の定理との幅の差の区別）。
+  - **§62.1 算術級数の計数関数とディリクレ$L$関数の零点位置**：指標付きチェビシェフ関数$\psi(x,\chi)$と算術級数計数関数$\psi(x;q,a),\vartheta(x;q,a),\pi(x;q,a)$および$\operatorname{Li}(x)$を定め（定義62.1）、$q=4,\ x=20$で高次素数冪$9=3^2$による偏りを手計算。主指標の$\psi(x,\chi_0)$評価、非負三角多項式による$L(1+it,\chi)\ne 0$（実数$t\ne 0$）の再確認を含む非主指標の$\operatorname{Re}(s)\ge 1$無零点性、および第58章定理58.4からの$\rho=\frac{1}{2}+i\gamma$限定を本書で証明（命題62.1；非実指標では上下対称性を仮定しない）。
+  - **§62.2 法$q$に一様な局所零点個数と対数微分の部分分数表示**：関数等式を経由せず$\operatorname{Re}(s)>0$の積分表示と中心$s_0=2+iu$周りの五段階同心円（$1.95\to 1.90\to 1.85\to 1.80\to 1.75$）へイェンセンの公式・最大値の原理・ボレル＝カラテオドリの補題を適用し、非原始指標も含めて法$q$と虚部$u$に一様な局所零点個数$n_F(1.85)\ll D$、局所部分分数表示(62.1)、および$\operatorname{Re}(s)=\frac{1}{4}$上の対数微分評価を本書で証明（補題62.1）。
+  - **§62.3 ペロン積分と非主指標の素数冪和評価**：非実指標の非対称性に対応して両符号$\pm T$を同時に零点から離す高さ$T\in[X,X+1]$を選び、左端を$\sigma=\frac{1}{4}>0$で止める長方形周回路（$1/s$の極と誘導因子があれば生じる虚軸上の零点を回避）へ打ち切りペロン公式と留数定理を適用して、非主指標の法$q$依存込み平方根評価(62.2)（固定法で$O_q(\sqrt{x}(\log x)^2)$）を本書で証明（定理62.1）。
+  - **§62.4 直交分解と算術級数の平方根誤差**：指標の第$2$直交関係、高次素数冪評価、およびアーベルの部分和分を結合し、固定法$q$と$\gcd(a,q)=1$に対する$\psi(x;q,a),\vartheta(x;q,a),\pi(x;q,a)$の平方根誤差(62.3)を本書で証明（定理62.2）。漸近上界が有限点の順位や符号を決めない点と、素数$q$を大きくし$x=A(\log q)^2$（$A>0$固定）としたとき、項別の絶対値による上界では正値が保証されない点を確認し、次章の平滑化明示公式へ橋渡し。
+  - **§62.5 2次体から有限アーベル拡大のデデキントゼータ関数へ**：ガウス数体$\mathbb{Q}(i)$の素イデアル冪和$\Psi_{\mathbb{Q}(i)}(x)=\psi(x)+\psi(x,\chi_{-4})$および一般の固定した$2$次体$K$（基本判別式$\Delta$）の$\Psi_K(x)=\psi(x)+\psi(x,\chi_\Delta)$（$x\ge 1$）を確認して$x\ge 2$では定理62.1・62.2から平方根誤差$\Psi_K(x)=x+O_K(\sqrt{x}(\log x)^2)$を直接導き、第45章定理45.2から$2$次体のデデキントゼータRHと重複度等式を本書で証明（定理62.3 (1)）。一般の$\mathbb{Q}$上の有限アーベル拡大については`[Sut17]`の$2$定理（クロネッカー＝ウェーバーの定理 Lecture 20, Theorem 20.1 および円分体部分体の原始指標積分解 Lecture 19, Theorem 19.15）を文献結果として適用したうえで、$\mathbb{C}\setminus\{1\}$解析接続の一意性・$s=1$単純極・$\operatorname{Re}(s)>0$零点の臨界線閉じ込めと重複度等式を本書で証明（定理62.3 (2)）。円分体$K_8$で原始代表へ戻す必然性を確認し、非ガロア・非アーベル拡大や高次保型$L$関数とは射程を区別。
+  - **§62.6 短区間の素数とルジャンドル予想の壁**：大域平方根誤差の差から高次素数冪を除いた$\vartheta$の差分により、$C_0\sqrt{x}(\log x)^2\le h\le x$での開区間$(x,x+h)$内素数存在を本書で証明（命題62.2）。続いて`[DGM15]` Theorem 1.1 を文献結果として全実数$u\ge 2$の中心付き評価$\lvert p-u\rvert<R(u)$（式(62.4)、定理62.4 (1)）へ適用し、そこから固定した定数$C>1$と十分大きい全$x\ge x_0(C)$に対する片側開区間$(x,x+C\sqrt{x}\log x)$内の素数存在を本書で証明（定理62.4 (2)）。最後にルジャンドル予想の開区間$(n^2,(n+1)^2)$では保証半径比が$R(u_n)/w_n=\log n+2+O(n^{-1})$となり、明示公式の低い零点の項別絶対値上界も$O(n\log n)$へ膨らむという方法の限界（実際の誤差下界の証明ではない）を解析。
+  - **§62.7 演習問題（全4問）**＋**章末余白コラム（`col-62-01`）**：クラメールの確率模型と短区間素数の壁（`[Cra36]`の独立ベルヌーイ模型の規模見積もりと、決定論的な素数の整除制約および本章の定理との幅の差の区別）。
 
 <a id="ch-least-nonresidue-primality"></a>
-#### 第62章 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人
-- **ファイル**: `chapters/ch62-conductor-uniformity-and-primality-witnesses.md` / `exercises/ex62.md`
+#### 第63章 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人
+- **ファイル**: `chapters/ch63-conductor-uniformity-and-primality-witnesses.md` / `exercises/ex63.md`
 - **動機**: 前章の固定した法$q$に対する評価とは異なり、最小平方非剰余や素数判定では導手が動くときの**原始指標の導手に一様な評価**が問われる。Lamzouri・Li・Soundararajanの明示公式によって原始指標の導手に一様な平滑化素数和を扱い、アンケニー（Ankeny）の最小平方非剰余評価$n_p=O((\log p)^2)$およびMiller型素数判定における奇合成数の小さな証人に関するBachと同三者の評価を整理する（決定性多項式時間素数判定自体は2002年公表・2004年刊行のAKS法で別に無条件解決済みであることも区別する）。
 - **節構成**:
-  - **§62.1 導手に一様な平滑化**：第14・21・40章の解析接続・関数等式と明示公式を背景に、Lamzouri・Li・Soundararajanの明示公式を用いて原始指標の導手に一様な平滑化素数和の評価を導出。
-  - **§62.2 最小平方非剰余**：§62.1の原始指標の導手に一様な平滑化評価をルジャンドル記号に適用し、アンケニーによる最小平方非剰余の上界$n_p=O((\log p)^2)$をディリクレGRHのもとで導出（第57章の帰着と接続）。
-  - **§62.3 素数判定の小さい証人**：ディリクレGRHのもとで奇合成数$n$に対するMiller型の小さな証人が$O((\log n)^2)$以下に存在することを示し、アンケニーの流れを汲むBachおよびLamzouri・Li・Soundararajanの定数評価と、別経路で既に無条件解決済みのAKS法（2002年公表・2004年刊行）の位置づけを整理。
-  - **§62.4 演習問題（全4問）**＋**章末余白コラム（`col-62-01`）**：素数判定の歩み（アンケニー1952年、ミラー1976年、AKS素数判定法2002年公表・2004年刊行）。
+  - **§63.1 導手に一様な平滑化**：第15・22・41章の解析接続・関数等式と明示公式を背景に、Lamzouri・Li・Soundararajanの明示公式を用いて原始指標の導手に一様な平滑化素数和の評価を導出。
+  - **§63.2 最小平方非剰余**：§63.1の原始指標の導手に一様な平滑化評価をルジャンドル記号に適用し、アンケニーによる最小平方非剰余の上界$n_p=O((\log p)^2)$をディリクレGRHのもとで導出（第58章の帰着と接続）。
+  - **§63.3 素数判定の小さい証人**：ディリクレGRHのもとで奇合成数$n$に対するMiller型の小さな証人が$O((\log n)^2)$以下に存在することを示し、アンケニーの流れを汲むBachおよびLamzouri・Li・Soundararajanの定数評価と、別経路で既に無条件解決済みのAKS法（2002年公表・2004年刊行）の位置づけを整理。
+  - **§63.4 演習問題（全4問）**＋**章末余白コラム（`col-63-01`）**：素数判定の歩み（アンケニー1952年、ミラー1976年、AKS素数判定法2002年公表・2004年刊行）。
 
 <a id="ch-epilogue"></a>
 #### 終章 リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内
-- **ファイル**: `chapters/ch63-beyond-riemann-hypothesis.md` / `exercises/ex63.md`
+- **ファイル**: `chapters/ch64-beyond-riemann-hypothesis.md` / `exercises/ex64.md`
 - **動機（段階4-総括）**: 167年越しの頂上からなお未解決としてそびえる峰々を厳密に仕分け——ディリクレGRHから従う範囲・別系統の2026年後続研究が射程に入れた範囲・なお残る一般の高次／保型GRHや異なる困難を持つ予想を丁寧に見分け——、連鎖テータリフトの展望と専門書への読書案内で全9部の旅を締めくくる。
 - **節構成**:
-  - **§63.1 何が未解決なのか**：ディリクレGRHから従う範囲（2次体・固定法算術級数・最小非剰余等）、別系統の2026年後続研究の射程と検証段階（高次デデキントやアルティン原始根予想を一律未解決と括らず段階を区別）、なお未解決として残る一般の高次／保型$L$関数GRH、さらにBSD予想・単零点予想・GUE統計、短区間素数評価の限界に属するルジャンドル予想と篩の偶奇障壁に阻まれる双子素数・強いゴールドバッハ予想を区別して仕分け。
-  - **§63.2 テータリフトの展望**：連鎖テータリフトの枠組みが一般保型形式・ラングランズ計画に対して開く可能性（推測である旨明記）と、形式検証・AI時代の数学研究のこれから。
-  - **§63.3 167年の歩みと読書案内**：序文から第62章までの全9部登山ルートの総括と、読者が次の専門書へ進むための分野別読書案内。
-  - **§63.4 演習問題（全4問）**＋**終章末余白コラム（`col-63-01`）**：これからの数学（ヒルベルト1900年講演、ラングランズ1967年書簡、そして次の問いへ）。
+  - **§64.1 何が未解決なのか**：ディリクレGRHから従う範囲（2次体・固定法算術級数・最小非剰余等）、別系統の2026年後続研究の射程と検証段階（高次デデキントやアルティン原始根予想を一律未解決と括らず段階を区別）、なお未解決として残る一般の高次／保型$L$関数GRH、さらにBSD予想・単零点予想・GUE統計、短区間素数評価の限界に属するルジャンドル予想と篩の偶奇障壁に阻まれる双子素数・強いゴールドバッハ予想を区別して仕分け。
+  - **§64.2 テータリフトの展望**：連鎖テータリフトの枠組みが一般保型形式・ラングランズ計画に対して開く可能性（推測である旨明記）と、形式検証・AI時代の数学研究のこれから。
+  - **§64.3 167年の歩みと読書案内**：第1章から第63章までの全9部登山ルートの総括と、読者が次の専門書へ進むための分野別読書案内。
+  - **§64.4 演習問題（全4問）**＋**終章末余白コラム（`col-64-01`）**：これからの数学（ヒルベルト1900年講演、ラングランズ1967年書簡、そして次の問いへ）。
 
 ---
 
@@ -1106,10 +1120,10 @@ flowchart TD
 - **ファイル**: `chapters/appendix.md` / `exercises/ex-appendix.md`
 - **目的**: 本書では学部生が本編だけで証明を完走できるよう、ルベーグ積分やスキーム・アデール表現を仮定せず初等的・具体的な定義を採った。本編の証明自体は各章で完結しているため、巻末補遺は**「本書の初等的定義から一般的な大学院・専門書の標準的定義へ進んだ際の架け橋」**に専念する。
 - **節構成**:
-  - **§A.1 広義リーマン積分からルベーグ積分・$L^2(\mathbb{R})$への架け橋**：リーマン積分が極限・完備性で破綻する具体例、ルベーグ測度とa.e.概念、第17章の広義リーマン積分版極限交換定理と本来のルベーグ優収束・トネリ＝フビニ定理の仮定比較、および$\mathcal{S}(\mathbb{R})$から完備ヒルベルト空間$L^2(\mathbb{R})$上のフーリエ＝プランシュレル作用素への拡張。
-  - **§A.2 区分的連続関数から標準的シュワルツ超関数・ボレル測度への架け橋**：第21章の区分的連続関数埋め込みと本来の$L^1_{\mathrm{loc}}(\mathbb{R})$（a.e.同値類）埋め込みの対応、および第1章の部分和分と離散ボレル測度$\sum a_n\delta_n$のルベーグ＝スティルチェス積分の一致。
-  - **§A.3 曲線の滑らかな射影モデルからスキーム・エタールコホモロジーへの架け橋**：第30〜34章で扱った2枚チャート貼り合わせによる滑らかな射影モデル（通常の平面射影閉包自体は無限遠点で特異点を持ち滑らかとは限らない）やハッセ微分と、非特異射影曲線・スキーム・エタールコホモロジー（第30・31章で`[Poo06]`・`[Han96]`に基づき用いた射影モデル・有理性・関数等式の現代的背景）の対応。
-  - **§A.4 イデアルと有限集合$X_k$からイデール・アデール保型表現への架け橋**：第42〜44章の素イデアル・イデアル量指標とイデール類群$\mathbb{A}_K^\times/K^\times$上のヘッケ指標の対応、および第45〜56章のモジュラー形式・有限軌道集合$X$上の代数的保型形式（$\bigoplus_{x\in X} W^{\Gamma_x}$、自明な重みでは$\mathbb{C}^X$）・テータリフトとアデール商$G(F)\backslash G(\mathbb{A}_F)$上の保型表現・ヴェイユ表現の対応。
+  - **§A.1 広義リーマン積分からルベーグ積分・$L^2(\mathbb{R})$への架け橋**：リーマン積分が極限・完備性で破綻する具体例、ルベーグ測度とa.e.概念、第18章の広義リーマン積分版極限交換定理と本来のルベーグ優収束・トネリ＝フビニ定理の仮定比較、および$\mathcal{S}(\mathbb{R})$から完備ヒルベルト空間$L^2(\mathbb{R})$上のフーリエ＝プランシュレル作用素への拡張。
+  - **§A.2 区分的連続関数から標準的シュワルツ超関数・ボレル測度への架け橋**：第22章の区分的連続関数埋め込みと本来の$L^1_{\mathrm{loc}}(\mathbb{R})$（a.e.同値類）埋め込みの対応、および第2章の部分和分と離散ボレル測度$\sum a_n\delta_n$のルベーグ＝スティルチェス積分の一致。
+  - **§A.3 曲線の滑らかな射影モデルからスキーム・エタールコホモロジーへの架け橋**：第31〜35章で扱った2枚チャート貼り合わせによる滑らかな射影モデル（通常の平面射影閉包自体は無限遠点で特異点を持ち滑らかとは限らない）やハッセ微分と、非特異射影曲線・スキーム・エタールコホモロジー（第31・32章で`[Poo06]`・`[Han96]`に基づき用いた射影モデル・有理性・関数等式の現代的背景）の対応。
+  - **§A.4 イデアルと有限集合$X_k$からイデール・アデール保型表現への架け橋**：第43〜45章の素イデアル・イデアル量指標とイデール類群$\mathbb{A}_K^\times/K^\times$上のヘッケ指標の対応、および第46〜57章のモジュラー形式・有限軌道集合$X$上の代数的保型形式（$\bigoplus_{x\in X} W^{\Gamma_x}$、自明な重みでは$\mathbb{C}^X$）・テータリフトとアデール商$G(F)\backslash G(\mathbb{A}_F)$上の保型表現・ヴェイユ表現の対応。
   - **§A.5 演習問題（全4問）**＋**補遺末余白コラム（`col-A-01`）**：数学の「厳密化と抽象化の時代」が定式化をどう洗練させてきたか（リーマン・ルベーグ・グロタンディーク・ラングランズ）。
 
 ---
@@ -1117,8 +1131,8 @@ flowchart TD
 ## 6. 論理依存と構成の自己チェック
 
 - ✓ **論理循環ゼロ**：依存グラフのすべての有向辺が若い番号の章から大きい番号の章へ向かっており、循環は存在しない（巻末補遺は本編からの参照先の解説であり、本編のどの証明も補遺に依存しない）。
-- ✓ **全9部65単位の適正粒度・つなぎ章の意味づけ・本編自己完結**：全体を全9部（序文＋第1〜62章＋終章）＋巻末補遺Aの全65単位に再編し、第VII部（格子テータ級数と二つの保型形式：第45〜49章）・第VIII部（連鎖テータリフトと主要不等式：第50〜58章）・第IX部（形式検証とリーマン予想のその先：第59〜62章と終章）に整理することで、すべての章で「定理の意味・直観的噛み砕き」と「本書での証明と文献結果の区別」を十分に展開できる構成とした。
-- ✓ **複素解析・解析接続・関数等式の先行配置**：第5〜16章（複素解析・解析接続・関数等式・零点配置）を、第17〜25章（広義積分・フーリエ・メリン・超関数・明示公式・原論文・素数定理）より完全に前に配置した。第24章のテータ関数による関数等式の第2証明は振り返りであり循環しない。
-- ✓ **2系統帰着と文献結果の自然な区別**：原版`[Rub26]`の$\zeta(s)$単体に対する長い窓$[Y,Y^{3/2}]$の主要不等式$(M)$（第36・58章）と、短縮版`[Ser26]`のレベル$18480\mid q_0$・合同類$n\equiv 1\pmod{q_0}$・剰余類$d\equiv q_0/2-1\pmod{q_0}$の各素数$d$に対する実二次ひねり$\chi_{-d}$・合計残差$R$の二尺度分解を用いた各素数$d$ごとの十分大きいすべての実数$x$での残差の片側評価・主要不等式$(\star)$（第41・50〜57章）を混同せず明記した。文献に依拠する定理・構成（`[Poo06]`, `[Han96]`, `[Ser26]`, `[Rub26]`等）は編集用ラベルを用いず自然な記述と典拠で示し、文献の諸定理を用いた本書での帰着完結の範囲と明確に区別した。
-- ✓ **公開検証6段階と未解決問題の正確な仕分け**：第60章で形式公開・公式カーネル・独立チェッカー・人間解読・学術誌査読・CMI規定の6段階を区別し、第61〜62章で固定法と原始指標の導手に一様な評価・全点短区間評価とAKS法の位置づけを分け、終章（第63章）では後続研究の射程と残る一般保型GRH、短区間評価の問題（ルジャンドル予想）と篩の偶奇障壁（双子素数・強いゴールドバッハ予想）を正確に区別した。
-- ✓ **全65単位の基本構成と図解の厳選**：序文〜第62章・終章・巻末補遺（§A.1〜§A.5）のすべてに動機・章の内容に応じて分けた本文節・ヒントと解答付きの演習問題節（4問前後、本文には見出しのみを置き別冊から取り込むため冒頭の要約・一覧は入れない）・余白コラム（`col-N-01`）を位置づけた。第45章以降の図は静止図4点（`fig-46-01`, `fig-51-01`, `fig-52-01`, `fig-57-01`）の配置を予定し、必要な箇所に厳選した。
+- ✓ **全9部66単位の適正粒度・つなぎ章の意味づけ・本編自己完結**：全体を全9部（序章＋第1〜63章＋終章）＋巻末補遺Aの全66単位に再編し、第VII部（格子テータ級数と二つの保型形式：第46〜50章）・第VIII部（連鎖テータリフトと主要不等式：第51〜59章）・第IX部（形式検証とリーマン予想のその先：第60〜63章と終章）に整理することで、すべての章で「定理の意味・直観的噛み砕き」と「本書での証明と文献結果の区別」を十分に展開できる構成とした。
+- ✓ **複素解析・解析接続・関数等式の先行配置**：第6〜17章（複素解析・解析接続・関数等式・零点配置）を、第18〜26章（広義積分・フーリエ・メリン・超関数・明示公式・原論文・素数定理）より完全に前に配置した。第25章のテータ関数による関数等式の第2証明は振り返りであり循環しない。
+- ✓ **2系統帰着と文献結果の自然な区別**：原版`[Rub26]`の$\zeta(s)$単体に対する長い窓$[Y,Y^{3/2}]$の主要不等式$(M)$（第37・59章）と、短縮版`[Ser26]`のレベル$18480\mid q_0$・合同類$n\equiv 1\pmod{q_0}$・剰余類$d\equiv q_0/2-1\pmod{q_0}$の各素数$d$に対する実二次ひねり$\chi_{-d}$・合計残差$R$の二尺度分解を用いた各素数$d$ごとの十分大きいすべての実数$x$での残差の片側評価・主要不等式$(\star)$（第42・51〜58章）を混同せず明記した。文献に依拠する定理・構成（`[Poo06]`, `[Han96]`, `[Ser26]`, `[Rub26]`等）は編集用ラベルを用いず自然な記述と典拠で示し、文献の諸定理を用いた本書での帰着完結の範囲と明確に区別した。
+- ✓ **公開検証6段階と未解決問題の正確な仕分け**：第61章で形式公開・公式カーネル・独立チェッカー・人間解読・学術誌査読・CMI規定の6段階を区別し、第62〜63章で固定法と原始指標の導手に一様な評価・全点短区間評価とAKS法の位置づけを分け、終章（第64章）では後続研究の射程と残る一般保型GRH、短区間評価の問題（ルジャンドル予想）と篩の偶奇障壁（双子素数・強いゴールドバッハ予想）を正確に区別した。
+- ✓ **全66単位の基本構成と図解の厳選**：序章には本編節・演習・コラムを置かず制作の動機を語る導入とし、第1〜63章・終章・巻末補遺（§A.1〜§A.5）のすべてに動機・章の内容に応じて分けた本文節・ヒントと解答付きの演習問題節（4問前後、本文には見出しのみを置き別冊から取り込むため冒頭の要約・一覧は入れない）・余白コラム（`col-N-01`）を位置づけた。第46章以降の図は静止図4点（`fig-47-01`, `fig-52-01`, `fig-53-01`, `fig-58-01`）の配置を予定し、必要な箇所に厳選した。

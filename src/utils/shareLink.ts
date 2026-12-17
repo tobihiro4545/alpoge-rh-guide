@@ -1,5 +1,9 @@
 import { siteConfig } from '../config/siteConfig';
-import { BOOK_PAGES } from '../data/bookCatalog';
+import {
+  BOOK_PAGES,
+  DEFAULT_HOME_PAGE_ID,
+  PREFERRED_HOME_PAGE_ID
+} from '../data/bookCatalog';
 import { stripInlineMathForPlainTitle } from '../data/extractSections';
 import type { BookPageNavItem, SectionNavItem } from '../types/content';
 import { isPublicStatus } from './pageStatus';
@@ -35,42 +39,87 @@ const LEGACY_SECTION_SHARE_ALIASES = new Map<
   [
     'finite-fields',
     new Map([
-      ['sec-26-1', { pageId: 'polynomial-rings', sectionId: 'sec-26-1' }],
-      ['sec-26-2', { pageId: 'polynomial-rings', sectionId: 'sec-26-2' }],
-      ['sec-26-3', { pageId: 'polynomial-rings', sectionId: 'sec-26-3' }],
-      ['sec-26-4', { pageId: 'polynomial-rings', sectionId: 'sec-26-4' }],
-      ['sec-26-5', { pageId: 'finite-fields', sectionId: 'sec-27-1' }],
-      ['sec-26-6', { pageId: 'finite-fields', sectionId: 'sec-27-2' }],
-      ['sec-26-7', { pageId: 'finite-fields', sectionId: 'sec-27-3' }],
-      ['sec-26-8', { pageId: 'finite-fields', sectionId: 'sec-27-4' }],
-      ['col-26-01', { pageId: 'finite-fields', sectionId: 'col-27-01' }]
+      ['sec-26-1', { pageId: 'polynomial-rings', sectionId: 'sec-27-1' }],
+      ['sec-26-2', { pageId: 'polynomial-rings', sectionId: 'sec-27-2' }],
+      ['sec-26-3', { pageId: 'polynomial-rings', sectionId: 'sec-27-3' }],
+      ['sec-26-4', { pageId: 'polynomial-rings', sectionId: 'sec-27-4' }],
+      ['sec-26-5', { pageId: 'finite-fields', sectionId: 'sec-28-1' }],
+      ['sec-26-6', { pageId: 'finite-fields', sectionId: 'sec-28-2' }],
+      ['sec-26-7', { pageId: 'finite-fields', sectionId: 'sec-28-3' }],
+      ['sec-26-8', { pageId: 'finite-fields', sectionId: 'sec-28-4' }],
+      ['col-26-01', { pageId: 'finite-fields', sectionId: 'col-28-01' }]
     ])
   ],
   [
     'frobenius-function-field',
     new Map([
-      ['sec-27-1', { pageId: 'frobenius-orbits', sectionId: 'sec-28-1' }],
-      ['sec-27-2', { pageId: 'frobenius-orbits', sectionId: 'sec-28-2' }],
-      ['sec-27-3', { pageId: 'frobenius-function-field', sectionId: 'sec-29-1' }],
-      ['sec-27-4', { pageId: 'frobenius-orbits', sectionId: 'sec-28-3' }],
-      ['sec-27-5', { pageId: 'frobenius-function-field', sectionId: 'sec-29-3' }],
-      ['sec-27-6', { pageId: 'frobenius-function-field', sectionId: 'sec-29-4' }],
-      ['sec-27-7', { pageId: 'frobenius-function-field', sectionId: 'sec-29-5' }],
-      ['col-27-01', { pageId: 'frobenius-function-field', sectionId: 'col-29-01' }]
+      ['sec-27-1', { pageId: 'frobenius-orbits', sectionId: 'sec-29-1' }],
+      ['sec-27-2', { pageId: 'frobenius-orbits', sectionId: 'sec-29-2' }],
+      ['sec-27-3', { pageId: 'frobenius-function-field', sectionId: 'sec-30-1' }],
+      ['sec-27-4', { pageId: 'frobenius-orbits', sectionId: 'sec-29-3' }],
+      ['sec-27-5', { pageId: 'frobenius-function-field', sectionId: 'sec-30-3' }],
+      ['sec-27-6', { pageId: 'frobenius-function-field', sectionId: 'sec-30-4' }],
+      ['sec-27-7', { pageId: 'frobenius-function-field', sectionId: 'sec-30-5' }],
+      ['col-27-01', { pageId: 'frobenius-function-field', sectionId: 'col-30-01' }]
     ])
   ],
   [
     'congruence-zeta',
     new Map([
-      ['sec-28-1', { pageId: 'curve-models-zeta', sectionId: 'sec-30-1' }],
-      ['sec-28-2', { pageId: 'curve-models-zeta', sectionId: 'sec-30-3' }],
-      ['sec-28-3', { pageId: 'congruence-zeta', sectionId: 'sec-31-1' }],
-      ['sec-28-4', { pageId: 'congruence-zeta', sectionId: 'sec-31-3' }],
-      ['sec-28-5', { pageId: 'congruence-zeta', sectionId: 'sec-31-4' }],
-      ['col-28-01', { pageId: 'congruence-zeta', sectionId: 'col-31-01' }]
+      ['sec-28-1', { pageId: 'curve-models-zeta', sectionId: 'sec-31-1' }],
+      ['sec-28-2', { pageId: 'curve-models-zeta', sectionId: 'sec-31-3' }],
+      ['sec-28-3', { pageId: 'congruence-zeta', sectionId: 'sec-32-1' }],
+      ['sec-28-4', { pageId: 'congruence-zeta', sectionId: 'sec-32-3' }],
+      ['sec-28-5', { pageId: 'congruence-zeta', sectionId: 'sec-32-4' }],
+      ['col-28-01', { pageId: 'congruence-zeta', sectionId: 'col-32-01' }]
     ])
   ]
 ]);
+
+function getCurrentNumericChapter(page: BookPageNavItem): number | undefined {
+  if (page.kind === 'chapter') {
+    const parsed = Number.parseInt(page.badge, 10);
+    return Number.isFinite(parsed) && parsed >= 1 ? parsed : undefined;
+  }
+  if (page.kind === 'epilogue' && page.filePath) {
+    const match = page.filePath.match(/(?:^|\/)ch(\d+)-/);
+    if (match) {
+      const parsed = Number.parseInt(match[1], 10);
+      return Number.isFinite(parsed) && parsed >= 1 ? parsed : undefined;
+    }
+  }
+  return undefined;
+}
+
+function resolveShiftedV52SectionId(
+  page: BookPageNavItem,
+  rawSection: string
+): string | undefined {
+  const currentChapterNum = getCurrentNumericChapter(page);
+  if (currentChapterNum === undefined) {
+    return undefined;
+  }
+  const previousChapterNum = currentChapterNum - 1;
+
+  const secMatch = rawSection.match(/^sec-(\d+)-(\d+)$/);
+  if (secMatch && secMatch[1] === String(previousChapterNum)) {
+    const shiftedId = `sec-${currentChapterNum}-${secMatch[2]}`;
+    if (page.sections.some((s) => s.id === shiftedId)) {
+      return shiftedId;
+    }
+    return undefined;
+  }
+
+  const colMatch = rawSection.match(/^col-(\d{2,})-(\d+)$/);
+  if (colMatch && colMatch[1] === String(previousChapterNum).padStart(2, '0')) {
+    const shiftedId = `col-${String(currentChapterNum).padStart(2, '0')}-${colMatch[2]}`;
+    if (page.sections.some((s) => s.id === shiftedId)) {
+      return shiftedId;
+    }
+  }
+
+  return undefined;
+}
 
 const TEX_SYMBOL_MAP = new Map<string, string>([
   ['zeta', 'ζ'],
@@ -144,7 +193,7 @@ export function buildPublicShareUrl(pageId?: string, sectionId?: string): string
     }
   }
 
-  if (page.id === 'preface') {
+  if (page.id === PREFERRED_HOME_PAGE_ID) {
     return baseUrl;
   }
 
@@ -155,18 +204,23 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
   const params = new URLSearchParams(search);
   const rawPage = params.get('page')?.trim() ?? '';
   if (!rawPage) {
-    return { pageId: 'preface' };
+    return { pageId: DEFAULT_HOME_PAGE_ID };
   }
 
   const page = PUBLIC_BOOK_PAGE_MAP.get(rawPage);
   if (!page) {
-    return { pageId: 'preface' };
+    return { pageId: DEFAULT_HOME_PAGE_ID };
   }
 
   const rawSection = params.get('section')?.trim() ?? '';
   if (rawSection) {
     if (page.sections.some((s) => s.id === rawSection)) {
       return { pageId: page.id, sectionId: rawSection };
+    }
+
+    const shiftedSectionId = resolveShiftedV52SectionId(page, rawSection);
+    if (shiftedSectionId) {
+      return { pageId: page.id, sectionId: shiftedSectionId };
     }
 
     const legacyTarget = LEGACY_SECTION_SHARE_ALIASES.get(page.id)?.get(rawSection);
@@ -299,15 +353,18 @@ function getPageScopeLabels(page: BookPageNavItem): {
 }
 
 function buildTopShareOption(isUnpublishedCurrent: boolean): ShareOption {
-  const prefacePage = PUBLIC_BOOK_PAGE_MAP.get('preface');
+  const topPage =
+    PUBLIC_BOOK_PAGE_MAP.get(PREFERRED_HOME_PAGE_ID) ??
+    PUBLIC_BOOK_PAGE_MAP.get(DEFAULT_HOME_PAGE_ID);
+  const isPrologueTop = topPage?.id === PREFERRED_HOME_PAGE_ID;
   return {
     scope: 'top',
-    selectorLabel: '序文の先頭',
+    selectorLabel: isPrologueTop ? '序章の先頭' : 'サイトトップ',
     contextLabel: isUnpublishedCurrent
       ? 'サイトトップ（表示中の章は執筆中）'
       : 'サイトトップ',
-    targetLabel: prefacePage ? formatPageShortLabel(prefacePage) : '序文',
-    copyButtonLabel: '序文ページのURLをコピー',
+    targetLabel: topPage ? formatPageShortLabel(topPage) : '序章',
+    copyButtonLabel: isPrologueTop ? '序章ページのURLをコピー' : 'トップページのURLをコピー',
     url: buildPublicShareUrl(),
     text: sanitizeSharePlainText(siteConfig.shareText),
     nativeTitle: siteConfig.siteTitle
@@ -346,7 +403,7 @@ export function buildShareOptions(
     });
   }
 
-  if (publicPage.id !== 'preface') {
+  if (publicPage.id !== PREFERRED_HOME_PAGE_ID) {
     const { selectorLabel, contextLabel, copyButtonLabel } = getPageScopeLabels(publicPage);
     options.push({
       scope: 'page',

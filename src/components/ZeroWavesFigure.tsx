@@ -713,11 +713,11 @@ export function ZeroWavesFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 23.1：非自明零点の波形重ね合わせと (β, γ) のスペクトル解剖"
-      title="対話型図解 23.1：非自明零点の波形重ね合わせと (β, γ) のスペクトル解剖"
+      ariaLabel="対話型図解 24.1：非自明零点の波形重ね合わせと (β, γ) のスペクトル解剖"
+      title="対話型図解 24.1：非自明零点の波形重ね合わせと (β, γ) のスペクトル解剖"
       subtitle={
         <>
-          フォン・マンゴルトの明示公式（定理 23.1・命題 23.1）の各共役零点ペアの波形{' '}
+          フォン・マンゴルトの明示公式（定理 24.1・命題 24.1）の各共役零点ペアの波形{' '}
           <MathInline tex="W_\rho(x) = -\frac{2x^\beta}{|\rho|}\sin(\gamma\log x + \arctan(\beta/\gamma))" />{' '}
           を重ね合わせ、素数冪の跳びが浮かび上がる機構と、実部 <MathInline tex="\beta" />（振幅包絡線）および虚部{' '}
           <MathInline tex="\gamma" />（対数軸上の角周波数）の役割を観察します。
@@ -823,7 +823,7 @@ export function ZeroWavesFigure() {
           <MathInline tex="0 \le K \le 50" />；<MathInline tex="K=0" /> でも主項・定数項・自明零点項を含む）の可視化です。仮想異常零点のトグルは単一波形 <MathInline tex="W_{\rho_*}(x)" />{' '}
           だけを追加する教育用の簡易模型であり、実際の <MathInline tex="\zeta(s)" /> の対称な 4 つ組{' '}
           <MathInline tex="\{\rho_*, \overline{\rho_*}, 1-\rho_*, 1-\overline{\rho_*}\}" />{' '}
-          を構成するものではありません。また離散標本上の数値誤差は直感的確認のための指標であり、定理 23.1・命題 23.1 やリーマン予想の厳密な証明を代替しません。
+          を構成するものではありません。また離散標本上の数値誤差は直感的確認のための指標であり、定理 24.1・命題 24.1 やリーマン予想の厳密な証明を代替しません。
         </>
       }
     >

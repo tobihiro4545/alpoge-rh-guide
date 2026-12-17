@@ -7,6 +7,7 @@ import { siteConfig } from './config/siteConfig';
 import {
   BOOK_PAGES,
   BOOK_PAGE_MAP,
+  DEFAULT_HOME_PAGE_ID,
   getLoadedBookPageContent,
   loadBookPageContent
 } from './data/bookCatalog';
@@ -112,7 +113,7 @@ export function App() {
     () =>
       Object.prototype.hasOwnProperty.call(BOOK_PAGE_MAP, activePageId)
         ? BOOK_PAGE_MAP[activePageId]
-        : BOOK_PAGES[0],
+        : (BOOK_PAGE_MAP[DEFAULT_HOME_PAGE_ID] ?? BOOK_PAGES[0]),
     [activePageId]
   );
   const isActivePagePublic = isPublicStatus(activePage.status);
@@ -371,7 +372,7 @@ export function App() {
     ) => {
       const targetPage = Object.prototype.hasOwnProperty.call(BOOK_PAGE_MAP, pageId)
         ? BOOK_PAGE_MAP[pageId]
-        : BOOK_PAGES[0];
+        : (BOOK_PAGE_MAP[DEFAULT_HOME_PAGE_ID] ?? BOOK_PAGES[0]);
       const nextPageId = targetPage.id;
 
       clearShareQueryParams();
@@ -463,7 +464,7 @@ export function App() {
         onToggleTheme={toggleTheme}
         onChangeFontSize={setFontSize}
         onOpenMobileDrawer={() => setMobileDrawerOpen((prev) => !prev)}
-        onSelectHomeChapter={() => handleNavigatePage('preface')}
+        onSelectHomeChapter={() => handleNavigatePage(DEFAULT_HOME_PAGE_ID)}
       />
 
       <div className={`app-shell${tocCollapsed ? ' toc-collapsed' : ''}`}>

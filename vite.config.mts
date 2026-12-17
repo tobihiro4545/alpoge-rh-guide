@@ -38,7 +38,7 @@ const VIRTUAL_INDEX_ID = 'virtual:published-book-content';
 const RESOLVED_VIRTUAL_INDEX_ID = `\0${VIRTUAL_INDEX_ID}`;
 const VIRTUAL_PAGE_PREFIX = 'virtual:published-book-page/';
 const RESOLVED_VIRTUAL_PAGE_PREFIX = `\0${VIRTUAL_PAGE_PREFIX}`;
-const INITIAL_PAGE_ID = 'preface';
+const INITIAL_PAGE_ID = 'prologue';
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CHAPTERS_JSON_PATH = path.join(ROOT_DIR, 'macros', 'chapters.json');
 const CHAPTERS_DIR = path.join(ROOT_DIR, 'chapters');
@@ -46,54 +46,54 @@ const EXERCISES_DIR = path.join(ROOT_DIR, 'exercises');
 
 // 公開章の本文・演習から参照される図IDとコンポーネントの対応表（writing 章の専用図は公開されるまで一切 import されない）
 const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
-  'fig-00-01': ['InteractivePrimeStaircase'],
-  'fig-00-02': ['InteractivePrimeBarcode'],
-  'ch00-log-integral': ['LogIntegralFigure'],
-  'fig-01-01': ['ChapterOneFigures', 'AbelFigure'],
-  'fig-02-01': ['ChapterOneFigures', 'PrimeRaceFigure'],
-  'fig-03-01': ['ChapterTwoFigures', 'EulerProductFigure'],
-  'fig-04-01': ['ChapterTwoFigures', 'ZetaFigure'],
-  'fig-05-01': ['ComplexPowerFigure'],
-  'fig-06-01': ['ContourDeformationFigure'],
-  'fig-07-01': ['ZetaContinuationFigure'],
-  'fig-08-01': ['KeyholeResidueFigure'],
-  'fig-09-01': ['ChapterNineFigures', 'ArgumentPrincipleFigure'],
-  'fig-10-01': ['ChapterNineFigures', 'SineInfiniteProductFigure'],
-  'fig-11-01': ['GammaPolesFigure'],
-  'fig-12-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
-  'fig-13-01': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
-  'fig-14-01': ['JensenFigure'],
-  'fig-15-01': ['HadamardFigure'],
-  'fig-16-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
-  'fig-16-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
-  'fig-16-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure'],
-  'fig-17-01': ['FourierFigures', 'SchwartzSmoothnessDecayFigure'],
-  'fig-18-01': ['FourierFigures', 'GaussianUncertaintyInversionFigure'],
-  'fig-19-01': ['FourierFigures', 'GibbsMidpointConvergenceFigure'],
-  'fig-19-02': ['FourierFigures', 'PoissonThetaDualityFigure'],
-  'fig-20-01': ['MellinFigure', 'MellinFigure'],
-  'fig-21-01': ['WeilFigure', 'WeilFigure'],
-  'fig-22-01': ['PerronFigure', 'PerronFigure'],
-  'fig-23-01': ['ZeroWavesFigure', 'ZeroWavesFigure'],
-  'fig-24-01': ['PrimeEstimateFigures', 'RiemannRFigure'],
-  'fig-25-01': ['PrimeEstimateFigures', 'CosineZeroFreeFigure'],
-  'fig-25-02': ['PrimeEstimateFigures', 'PrimeErrorFigure'],
-  'fig-26-01': ['FiniteFieldFigures', 'QuotientRingTableFigure'],
-  'fig-27-01': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
-  'fig-28-01': ['FrobeniusFigure', 'FrobeniusFigure'],
-  'fig-31-01': ['EllipticCurveFigure', 'EllipticCurveFigure'],
-  'fig-32-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure'],
-  'fig-34-01': ['StepanovFigure', 'StepanovFigure'],
-  'fig-35-01': ['LandauFigures', 'LandauTaylorDiskFigure'],
-  'fig-36-01': ['LandauFigures', 'LandauZeroModelFigure'],
-  'fig-37-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
-  'fig-40-01': ['GaussSumFigure', 'GaussSumFigure'],
-  'fig-42-01': ['QuadraticLatticeFigure', 'QuadraticLatticeFigure'],
-  'fig-43-01': ['GaussianPrimesFigure', 'GaussianPrimesFigure'],
-  'fig-46-01': ['FundamentalDomainFigure', 'FundamentalDomainFigure'],
-  'fig-51-01': ['BehrendSphereFigure', 'BehrendSphereFigure'],
-  'fig-52-01': ['SeesawChainsFigure', 'SeesawChainsFigure'],
-  'fig-57-01': ['MainInequalityFigure', 'MainInequalityFigure']
+  'fig-01-01': ['InteractivePrimeStaircase'],
+  'fig-01-02': ['InteractivePrimeBarcode'],
+  'ch01-log-integral': ['LogIntegralFigure'],
+  'fig-02-01': ['ChapterOneFigures', 'AbelFigure'],
+  'fig-03-01': ['ChapterOneFigures', 'PrimeRaceFigure'],
+  'fig-04-01': ['ChapterTwoFigures', 'EulerProductFigure'],
+  'fig-05-01': ['ChapterTwoFigures', 'ZetaFigure'],
+  'fig-06-01': ['ComplexPowerFigure'],
+  'fig-07-01': ['ContourDeformationFigure'],
+  'fig-08-01': ['ZetaContinuationFigure'],
+  'fig-09-01': ['KeyholeResidueFigure'],
+  'fig-10-01': ['ChapterNineFigures', 'ArgumentPrincipleFigure'],
+  'fig-11-01': ['ChapterNineFigures', 'SineInfiniteProductFigure'],
+  'fig-12-01': ['GammaPolesFigure'],
+  'fig-13-01': ['ChapterElevenFigures', 'HankelContourPolesFigure'],
+  'fig-14-01': ['ChapterElevenFigures', 'XiSymmetryMapFigure'],
+  'fig-15-01': ['JensenFigure'],
+  'fig-16-01': ['HadamardFigure'],
+  'fig-17-01': ['ChapterThirteenFigures', 'ZeroQuadrupletSymmetryFigure'],
+  'fig-17-02': ['ChapterThirteenFigures', 'ZeroCountingStaircaseFigure'],
+  'fig-17-03': ['ChapterThirteenFigures', 'HardyZFunctionFigure'],
+  'fig-18-01': ['FourierFigures', 'SchwartzSmoothnessDecayFigure'],
+  'fig-19-01': ['FourierFigures', 'GaussianUncertaintyInversionFigure'],
+  'fig-20-01': ['FourierFigures', 'GibbsMidpointConvergenceFigure'],
+  'fig-20-02': ['FourierFigures', 'PoissonThetaDualityFigure'],
+  'fig-21-01': ['MellinFigure', 'MellinFigure'],
+  'fig-22-01': ['WeilFigure', 'WeilFigure'],
+  'fig-23-01': ['PerronFigure', 'PerronFigure'],
+  'fig-24-01': ['ZeroWavesFigure', 'ZeroWavesFigure'],
+  'fig-25-01': ['PrimeEstimateFigures', 'RiemannRFigure'],
+  'fig-26-01': ['PrimeEstimateFigures', 'CosineZeroFreeFigure'],
+  'fig-26-02': ['PrimeEstimateFigures', 'PrimeErrorFigure'],
+  'fig-27-01': ['FiniteFieldFigures', 'QuotientRingTableFigure'],
+  'fig-28-01': ['FiniteFieldFigures', 'MultiplicativeCycleFigure'],
+  'fig-29-01': ['FrobeniusFigure', 'FrobeniusFigure'],
+  'fig-32-01': ['EllipticCurveFigure', 'EllipticCurveFigure'],
+  'fig-33-01': ['HasseDerivativeFigure', 'HasseDerivativeFigure'],
+  'fig-35-01': ['StepanovFigure', 'StepanovFigure'],
+  'fig-36-01': ['LandauFigures', 'LandauTaylorDiskFigure'],
+  'fig-37-01': ['LandauFigures', 'LandauZeroModelFigure'],
+  'fig-38-01': ['PrimeRaceFigure', 'PrimeRaceFigure'],
+  'fig-41-01': ['GaussSumFigure', 'GaussSumFigure'],
+  'fig-43-01': ['QuadraticLatticeFigure', 'QuadraticLatticeFigure'],
+  'fig-44-01': ['GaussianPrimesFigure', 'GaussianPrimesFigure'],
+  'fig-47-01': ['FundamentalDomainFigure', 'FundamentalDomainFigure'],
+  'fig-52-01': ['BehrendSphereFigure', 'BehrendSphereFigure'],
+  'fig-53-01': ['SeesawChainsFigure', 'SeesawChainsFigure'],
+  'fig-58-01': ['MainInequalityFigure', 'MainInequalityFigure']
 };
 
 function extractUsedFigureIds(markdownSources: string[]): string[] {
@@ -117,8 +117,8 @@ function extractUsedFigureIds(markdownSources: string[]): string[] {
         continue;
       }
 
-      if (/^!\[[^\]]*\]\([^)]*ch00-log-integral\.svg[^)]*\)$/.test(normalized)) {
-        found.add('ch00-log-integral');
+      if (/^!\[[^\]]*\]\([^)]*ch01-log-integral\.svg[^)]*\)$/.test(normalized)) {
+        found.add('ch01-log-integral');
       }
     }
   }
@@ -148,7 +148,7 @@ function collectPublishedCatalog(): PublishedCatalog {
 
     if (entry.kind === 'preface') {
       fileName = `ch00-${entry.stem}.md`;
-      exFileName = 'ex00.md';
+      exFileName = entry.exFile || '';
     } else if (entry.kind === 'chapter') {
       chapterNum += 1;
       const pad = String(chapterNum).padStart(2, '0');
@@ -291,7 +291,9 @@ function publishedBookContentPlugin(): Plugin {
         }
 
         const publishedSections: Record<string, SectionNavItem[]> = {};
-        const hasPreloadedPreface = catalog.byId.has(INITIAL_PAGE_ID);
+        const preloadedPageId = catalog.byId.has(INITIAL_PAGE_ID)
+          ? INITIAL_PAGE_ID
+          : catalog.list[0]?.id;
 
         for (const page of catalog.list) {
           this.addWatchFile(page.chapterAbsPath);
@@ -303,22 +305,22 @@ function publishedBookContentPlugin(): Plugin {
         }
 
         const lines: string[] = [];
-        if (hasPreloadedPreface) {
+        if (preloadedPageId) {
           lines.push(
-            `import * as __prefacePage from ${JSON.stringify(`${VIRTUAL_PAGE_PREFIX}${INITIAL_PAGE_ID}`)};`
+            `import * as __initialPage from ${JSON.stringify(`${VIRTUAL_PAGE_PREFIX}${preloadedPageId}`)};`
           );
         }
 
         lines.push(`export const PUBLISHED_PAGE_SECTIONS = ${JSON.stringify(publishedSections)};`);
         lines.push(
-          hasPreloadedPreface
-            ? `export const PRELOADED_PAGE_CONTENTS = { ${JSON.stringify(INITIAL_PAGE_ID)}: __prefacePage };`
+          preloadedPageId
+            ? `export const PRELOADED_PAGE_CONTENTS = { ${JSON.stringify(preloadedPageId)}: __initialPage };`
             : 'export const PRELOADED_PAGE_CONTENTS = {};'
         );
 
         const loaderEntries = catalog.list.map((page) => {
-          if (page.id === INITIAL_PAGE_ID && hasPreloadedPreface) {
-            return `  ${JSON.stringify(page.id)}: () => Promise.resolve(__prefacePage)`;
+          if (page.id === preloadedPageId) {
+            return `  ${JSON.stringify(page.id)}: () => Promise.resolve(__initialPage)`;
           }
           return `  ${JSON.stringify(page.id)}: () => import(${JSON.stringify(`${VIRTUAL_PAGE_PREFIX}${page.id}`)})`;
         });

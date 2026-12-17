@@ -1,6 +1,6 @@
 /**
- * 第III部 対話型図解 21.1（ヴェイユ型平滑化明示公式）および
- * 対話型図解 23.1（非自明零点の波形重ね合わせ）で共用する数値計算モジュール。
+ * 第III部 対話型図解 22.1（ヴェイユ型平滑化明示公式）および
+ * 対話型図解 24.1（非自明零点の波形重ね合わせ）で共用する数値計算モジュール。
  *
  * 外部通信・重いトップレベル初期化を行わず、純粋な TypeScript（ES2020）で完結する。
  */
@@ -11,7 +11,7 @@ export interface PrimePower {
   lambda: number;
 }
 
-/** 図解 21.1 の素数側スパイク描画用の各点データ。 */
+/** 図解 22.1 の素数側スパイク描画用の各点データ。 */
 export interface WeilSpike {
   n: number;
   lambda: number;
@@ -270,7 +270,7 @@ export function primePowers(limit: number): { n: number; lambda: number }[] {
 }
 
 /**
- * フォン・マンゴルトの明示公式（第23章 命題 23.1 / 図解 23.1）における、
+ * フォン・マンゴルトの明示公式（第24章 命題 24.1 / 図解 24.1）における、
  * 共役な非自明零点 1 対 $\rho = \beta + i\gamma, \bar{\rho} = \beta - i\gamma$ の実振動波
  * $W_\rho(x) = -\left(\frac{x^\rho}{\rho} + \frac{x^{\bar{\rho}}}{\bar{\rho}}\right)
  *  = -\frac{2 x^\beta}{\sqrt{\beta^2 + \gamma^2}} \sin\!\left(\gamma \log x + \operatorname{atan2}(\beta, \gamma)\right)$
@@ -290,7 +290,7 @@ export function wave(x: number, beta: number, gamma: number): number {
 }
 
 /**
- * ヴェイユ型平滑化明示公式（第21章 定理 21.3 (2)）のガンマ項
+ * ヴェイユ型平滑化明示公式（第22章 定理 22.3 (2)）のガンマ項
  * $I_\Gamma(h) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \Phi\!\left(\frac{1}{2} - it\right)
  *   \left(\operatorname{Re}\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) - \log\pi\right) dt$
  * を、素数和や零点和に一切依存しない独立な実積分として精密評価する。
@@ -399,7 +399,7 @@ function computeGammaTerm(
 }
 
 /**
- * ヴェイユ型平滑化明示公式（第21章 定理 21.3 (2) / 図解 21.1）の両辺各項を独立に計算する。
+ * ヴェイユ型平滑化明示公式（第22章 定理 22.3 (2) / 図解 22.1）の両辺各項を独立に計算する。
  *
  * - 左辺 `prime`: $\sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}(h(\log n) + h(-\log n))$
  *   （バンプ窓は $n \le e^{|u_0| + w}$、ガウス窓 $h(u) = \exp(-((u - u_0)/w)^2)$ は $n \le e^{|u_0| + 6w}$ で打ち切り）
@@ -477,7 +477,7 @@ export function weilTerms(
   const waves: number[] = new Array(ZERO_HEIGHTS.length);
 
   if (kind === 'gaussian') {
-    // ガウス窓 h(u) = exp(-a(u - u0)^2) (a = 1/w^2) の閉形式 Φ(s)（第21章 問題 21.3）
+    // ガウス窓 h(u) = exp(-a(u - u0)^2) (a = 1/w^2) の閉形式 Φ(s)（第22章 問題 22.3）
     const scale = width * Math.sqrt(Math.PI);
     poles = 2 * scale * Math.exp((width * width) / 16) * Math.cosh(0.5 * u0);
 

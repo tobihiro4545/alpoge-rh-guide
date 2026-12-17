@@ -25,9 +25,9 @@ function loadChapters() {
     if (entry.kind === 'preface') {
       num = '0';
       pad = '00';
-      label = entry.label || '序文';
+      label = entry.label || '序章';
       chapterPath = `chapters/ch00-${entry.stem}.md`;
-      exPath = 'exercises/ex00.md';
+      exPath = entry.exFile ? `exercises/${entry.exFile}` : null;
     } else if (entry.kind === 'chapter') {
       chapterIdx += 1;
       num = String(chapterIdx);
@@ -78,7 +78,10 @@ function loadChapters() {
   return { list, map };
 }
 
-const { map: chapterMap } = loadChapters();
+const { list: chapterList, map: chapterMap } = loadChapters();
+const prefaceChapterPaths = new Set(
+  chapterList.filter(entry => entry.kind === 'preface').map(entry => entry.chapterPath)
+);
 const anchorCache = new Map();
 
 function getAnchors(relPath) {
@@ -160,7 +163,7 @@ function applyTemplate(template, entry) {
     .replace(/\{n\}/g, entry.num)
     .replace(/\{label\}/g, entry.label)
     .replace(/\{file\}/g, path.posix.basename(entry.chapterPath))
-    .replace(/\{exFile\}/g, path.posix.basename(entry.exPath));
+    .replace(/\{exFile\}/g, entry.exPath ? path.posix.basename(entry.exPath) : '');
 }
 
 function processContent(content, fromFile) {
@@ -198,6 +201,9 @@ function processContent(content, fromFile) {
   out = out.replace(/<!--ex:([^|>]+?)(?:\|([^>]*?))?-->([\s\S]*?)<!--\/ex-->/g, (_, target, tmpl) => {
     const [slug, anchor = ''] = target.trim().split('#');
     const entry = getEntry(slug, ctx);
+    if (!entry.exPath) {
+      throw new Error(`[${ctx}] Chapter "${slug}" has no exercise file`);
+    }
     const label = tmpl ? applyTemplate(tmpl, entry) : path.posix.basename(entry.exPath);
     const url = resolveLink(fromFile, entry.exPath, anchor, entry.outlineAnchor, ctx);
     return `<!--ex:${target}${tmpl !== undefined ? '|' + tmpl : ''}-->[${label}](${url})<!--/ex-->`;
@@ -390,8 +396,8 @@ function checkMarginAndPrereq(content, relFile) {
     i += 1;
   }
 
-  // 1. 序文に prereq がないことを確認 & prereq 各項目の記載元リンク検証
-  if (norm === 'chapters/ch00-preface.md' && prereqBlocks.length > 0) {
+  // 1. 序章に prereq がないことを確認 & prereq 各項目の記載元リンク検証
+  if (prefaceChapterPaths.has(norm) && prereqBlocks.length > 0) {
     errors.push(`${norm}:${prereqBlocks[0].line}: preface must not contain ::: prereq`);
   }
   for (const pb of prereqBlocks) {

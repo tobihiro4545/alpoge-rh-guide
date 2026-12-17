@@ -1072,7 +1072,7 @@ export function placeSpiralLabels(
 }
 
 /* ============================================================================
- * メインコンポーネント：対話型図解 5.1
+ * メインコンポーネント：対話型図解 6.1
  * ============================================================================ */
 
 export function ComplexPowerFigure() {
@@ -1549,11 +1549,11 @@ export function ComplexPowerFigure() {
     <section
       ref={figRef}
       className="cpf-fig"
-      aria-label="対話型図解 5.1：n のマイナス s 乗の回転ベクトルと Domain Coloring 入門"
+      aria-label="対話型図解 6.1：n のマイナス s 乗の回転ベクトルと Domain Coloring 入門"
     >
       <div className="cpf-fig-head">
         <h4 className="cpf-fig-title">
-          対話型図解 5.1：<MathInline tex="n^{-\sigma - it}" /> の回転ベクトルと Domain Coloring 入門
+          対話型図解 6.1：<MathInline tex="n^{-\sigma - it}" /> の回転ベクトルと Domain Coloring 入門
         </h4>
         <p className="cpf-fig-sub">
           複素べき <MathInline tex="n^{-s} = n^{-\sigma}e^{-it\log n}" /> では、実部{' '}
@@ -2956,7 +2956,7 @@ export function ComplexPowerFigure() {
       <p className="cpf-disclaimer">
         ※ 本図解が表示する有限部分和・解析接続値の数値近似（オイラー・マクローリン公式：補正の分割点はスライダーの項数{' '}
         <MathInline tex="N" /> とは別の固定値 <MathInline tex="40" />、ベルヌーイ数 <MathInline tex="B_{16}" /> まで）・色分け描画は直感的理解のための数値実験であり、厳密な数学的証明を代替しません。
-        複素対数の枝と複素べきの性質は本文の定理 5.4 および命題 5.3 に、
+        複素対数の枝と複素べきの性質は本文の定理 6.4 および命題 6.3 に、
         <MathInline tex="\zeta(s)" /> の解析接続の厳密な証明は後の章に拠ります。
       </p>
     </section>

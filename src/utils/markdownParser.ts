@@ -69,7 +69,7 @@ export type MarkdownBlock =
       titleTokens: InlineToken[];
       captionTokens: InlineToken[];
     }
-  | { type: 'svgFigure'; figureKey: 'ch00-log-integral'; alt: string }
+  | { type: 'svgFigure'; figureKey: 'ch01-log-integral'; alt: string }
   | { type: 'blockquote'; blocks: MarkdownBlock[] }
   | { type: 'table'; id?: string; headers: InlineToken[][]; rows: InlineToken[][][] }
   | { type: 'list'; ordered: boolean; start?: number; items: ListItemAst[] }
@@ -1171,10 +1171,10 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       pendingAnchor = undefined;
-      if (imgMatch[2].includes('ch00-log-integral.svg')) {
+      if (imgMatch[2].includes('ch01-log-integral.svg')) {
         rawBlocks.push({
           type: 'svgFigure',
-          figureKey: 'ch00-log-integral',
+          figureKey: 'ch01-log-integral',
           alt: imgMatch[1]
         });
       }

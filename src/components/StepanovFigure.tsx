@@ -166,7 +166,7 @@ function computeStepanovMetrics(q: OddPrime, d: DegreeD, m: number, b: number): 
 }
 
 /* ============================================================================
- * メイン図解コンポーネント（fig-34-01）
+ * メイン図解コンポーネント（fig-35-01）
  * ============================================================================ */
 
 export function StepanovFigure() {
@@ -327,8 +327,8 @@ export function StepanovFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図34.1 ステパノフ法のパラメータの釣り合い対話図解"
-      title={<>図 34.1　ステパノフ法のパラメータの釣り合い（<MathInline tex={`\\mathbb{F}_{${q}},\\; f(X)=X^{${d}}+1`} />）</>}
+      ariaLabel="図35.1 ステパノフ法のパラメータの釣り合い対話図解"
+      title={<>図 35.1　ステパノフ法のパラメータの釣り合い（<MathInline tex={`\\mathbb{F}_{${q}},\\; f(X)=X^{${d}}+1`} />）</>}
       subtitle={
         <>
           奇素数 <MathInline tex={`q = ${q}`} />・無平方多項式 <MathInline tex={`f(X) = X^{${d}} + 1`} />（<MathInline tex={`a = e = ${current.a}`} /> 固定）で重複度 <MathInline tex="m" /> と次数パラメータ <MathInline tex="b" /> を動かし、線形系の存在条件 <MathInline tex="U > E" /> と指標和の上界 <MathInline tex="B" /> の釣り合いを実測値 <MathInline tex="|S|" /> と比較します。
@@ -352,7 +352,7 @@ export function StepanovFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図は有限個の奇素数 q と f(X) = X^d + 1（1 ≤ d ≤ 8）に対する具体例の数値確認であり、一般的な証明の代わりにはなりません。厳密な証明は本文の定理 33.2・定理 34.1 を参照してください。"
+      disclaimer="注意：本図は有限個の奇素数 q と f(X) = X^d + 1（1 ≤ d ≤ 8）に対する具体例の数値確認であり、一般的な証明の代わりにはなりません。厳密な証明は本文の定理 34.2・定理 35.1 を参照してください。"
     >
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard

@@ -84,12 +84,12 @@ export function InteractivePrimeBarcode() {
     <div
       className="complex-lab prime-fig-lab"
       role="region"
-      aria-label="対話型図解 0.1：素数砂漠と双子素数の分布バーコード"
+      aria-label="対話型図解 1.1：素数砂漠と双子素数の分布バーコード"
     >
       <div className="complex-lab-head">
         <div>
           <h4 className="complex-lab-title">
-            対話型図解 0.1：素数砂漠と双子素数の分布バーコード
+            対話型図解 1.1：素数砂漠と双子素数の分布バーコード
           </h4>
           <p className="complex-lab-sub">
             連続する 200 個の整数区間 <MathInline tex={`[${stats.start},\\ ${stats.end}]`} />{' '}

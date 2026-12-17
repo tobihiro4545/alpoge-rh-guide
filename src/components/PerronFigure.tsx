@@ -44,7 +44,7 @@ const RIGHT_LOG_MAX = 1.2;
 const WIDE_RANGE: readonly [number, number] = [1.5, 16.4];
 const ZOOM13_RANGE: readonly [number, number] = [11.5, 14.5];
 
-/** x = 13.02 の振動尺度 1/|log(13.02/13)| ≈ 650.5（定理 22.1(1) の min 切替は 1/(π|log(13.02/13)|) ≈ 207） */
+/** x = 13.02 の振動尺度 1/|log(13.02/13)| ≈ 650.5（定理 23.1(1) の min 切替は 1/(π|log(13.02/13)|) ≈ 207） */
 const SCALE_1302 = 1 / Math.abs(Math.log(13.02 / 13));
 
 const PROBE_OPTIONS: readonly { readonly x: ProbeXOption; readonly label: string; readonly role: string }[] = [
@@ -532,7 +532,7 @@ export function PerronFigure() {
         <button
           type="button"
           className="p3-chip-btn is-reset"
-          aria-label="図 22.1 の設定を初期値に戻す"
+          aria-label="図 23.1 の設定を初期値に戻す"
           onClick={handleReset}
         >
           初期値に戻す
@@ -543,10 +543,10 @@ export function PerronFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 22.1：打ち切りペロン積分の高さ T による振動とギブズ現象"
+      ariaLabel="対話型図解 23.1：打ち切りペロン積分の高さ T による振動とギブズ現象"
       title={
         <>
-          対話型図解 22.1：打ち切りペロン積分の高さ <MathInline tex="T" /> による振動とギブズ現象
+          対話型図解 23.1：打ち切りペロン積分の高さ <MathInline tex="T" /> による振動とギブズ現象
         </>
       }
       subtitle={
@@ -567,21 +567,21 @@ export function PerronFigure() {
         <>
           右パネルで <MathInline tex="x = 12.5" /> と <MathInline tex="x = 13.0" /> の実誤差が非単調に振動しながら{' '}
           <MathInline tex="O(1/T)" /> 規模へ沈む一方、<MathInline tex="x = 13.02" /> は跳びに近く上界が緩い違いを比べよう。
-          なお <MathInline tex="1/\lvert\log(13.02/13)\rvert \approx 650.5" /> は振動の尺度であり（定理 22.1(1) の{' '}
+          なお <MathInline tex="1/\lvert\log(13.02/13)\rvert \approx 650.5" /> は振動の尺度であり（定理 23.1(1) の{' '}
           <MathInline tex="\min" /> 切替自体は <MathInline tex="1/(\pi\lvert\log(13.02/13)\rvert) \approx 207" />）、
           実誤差は非単調で <MathInline tex="c = 2.3,\, T = 15" /> のように約 <span className="p3-mono">0.039</span> まで小さくなる設定もある。
         </>,
         <>
           横座標 <MathInline tex="c" /> を <span className="p3-mono">1.05</span> と{' '}
           <span className="p3-mono">2.0</span> で動かし、積分値 <MathInline tex="P_T(x)" /> 自体の振る舞いと、
-          定理 22.1(1) の理論上界の尾部項（<MathInline tex="1/(c - 1)" /> を含む）の変化を対比しよう。
+          定理 23.1(1) の理論上界の尾部項（<MathInline tex="1/(c - 1)" /> を含む）の変化を対比しよう。
         </>
       ]}
       disclaimer={
         <>
           ※ <strong>数値計算・上界表示と証明の区別</strong>：本図の <MathInline tex="P_T(x)" /> は
           Euler-Maclaurin 公式（<MathInline tex="N=120,\, B_2\text{–}B_{18}" />）と Gauss-Legendre
-          求積による直接数値積分であり、定理 22.1(1) の理論上界{' '}
+          求積による直接数値積分であり、定理 23.1(1) の理論上界{' '}
           <MathInline tex="E_\Lambda(x, T)" /> は <MathInline tex="n \le 128" /> の有限和と{' '}
           <MathInline tex="n > 128" /> の積分尾部上界を浮動小数点で近似表示したものです
           （区間演算等による検証済み保証ではなく、厳密な数学的証明を代替しません）。
@@ -773,11 +773,11 @@ export function PerronFigure() {
                 type="checkbox"
                 className="p3-toggle-input"
                 checked={showBound}
-                aria-label="補題 22.1・定理 22.1(1) の理論誤差包絡線 ±E_Λ(x, T) を表示"
+                aria-label="補題 23.1・定理 23.1(1) の理論誤差包絡線 ±E_Λ(x, T) を表示"
                 onChange={(e) => setShowBound(e.target.checked)}
               />
               <span>
-                補題 22.1・定理 22.1(1) の理論誤差包絡線{' '}
+                補題 23.1・定理 23.1(1) の理論誤差包絡線{' '}
                 <MathInline tex="\pm E_\Lambda(x, T)" /> を表示
               </span>
             </label>
@@ -822,7 +822,7 @@ export function PerronFigure() {
             </div>
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                定理 22.1(1) 理論上界（浮動小数点近似）
+                定理 23.1(1) 理論上界（浮動小数点近似）
               </dt>
               <dd className="p3-readout-val is-amber">
                 {formatScientific(readout.bound.total, 3)}
@@ -868,7 +868,7 @@ export function PerronFigure() {
               </dd>
               <p className="p3-readout-sub">
                 振動の尺度 <MathInline tex="1/\lvert\log(13.02/13)\rvert" /> ≈{' '}
-                {SCALE_1302.toFixed(1)}（定理 22.1(1) の <MathInline tex="\min" /> 切替は{' '}
+                {SCALE_1302.toFixed(1)}（定理 23.1(1) の <MathInline tex="\min" /> 切替は{' '}
                 <MathInline tex="1/(\pi\lvert\log(13.02/13)\rvert) \approx 207" />）
               </p>
             </div>
@@ -878,7 +878,7 @@ export function PerronFigure() {
             <strong>収束と上界の観察：</strong>
             3 曲線はいずれも <MathInline tex="T" /> に対して単調減少ではなく振動しながら収束します。
             <MathInline tex="x = 13.02" /> は跳び <MathInline tex="x = 13" /> に近く理論上界が緩くなりますが、
-            <MathInline tex="1/\lvert\log(13.02/13)\rvert \approx 650.5" /> は振動の尺度であり（定理 22.1(1) の{' '}
+            <MathInline tex="1/\lvert\log(13.02/13)\rvert \approx 650.5" /> は振動の尺度であり（定理 23.1(1) の{' '}
             <MathInline tex="\min" /> 切替自体は <MathInline tex="1/(\pi\lvert\log(13.02/13)\rvert) \approx 207" />）、
             実誤差は非単調で <MathInline tex="c = 2.3,\, T = 15" /> のように約 0.039 まで小さくなる設定もあります。
             なお上界トグルをオンにしても、主曲線が見やすい縦軸範囲を保ったまま包絡線を表示します。

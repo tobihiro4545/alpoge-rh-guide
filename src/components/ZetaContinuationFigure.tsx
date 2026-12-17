@@ -1674,12 +1674,12 @@ export function ZetaContinuationFigure() {
     <section
       ref={rootRef}
       className="zcf-fig"
-      aria-label="対話型図解 7.1：特異点 s = 1 の迂回と半平面 Re(s) > 0 への ζ(s) の一意的解析接続"
+      aria-label="対話型図解 8.1：特異点 s = 1 の迂回と半平面 Re(s) > 0 への ζ(s) の一意的解析接続"
     >
       {/* ヘッダ（本文・目次の題に厳密一致） */}
       <div className="zcf-fig-head">
         <h4 className="zcf-fig-title">
-          対話型図解 7.1：特異点 <MathInline tex="s = 1" /> の迂回と半平面{' '}
+          対話型図解 8.1：特異点 <MathInline tex="s = 1" /> の迂回と半平面{' '}
           <MathInline tex="\operatorname{Re}(s) > 0" /> への <MathInline tex="\zeta(s)" /> の一意的解析接続
         </h4>
         <p className="zcf-fig-sub">
@@ -3320,7 +3320,7 @@ export function ZetaContinuationFigure() {
               </div>
 
               <div className="zcf-insight-box">
-                <strong>区間 <MathInline tex="(1, 2)" /> 内の集積点の意味（定理 7.1）：</strong>
+                <strong>区間 <MathInline tex="(1, 2)" /> 内の集積点の意味（定理 8.1）：</strong>
                 実軸区間 <MathInline tex="(1, 2)" /> 上の点列{' '}
                 <MathInline tex="a_n = 1.5 + \frac{0.35}{n}" /> は円板{' '}
                 <MathInline tex="D_0" /> の内点 <MathInline tex="s_0 = 1.5" /> に集積します。
@@ -3332,7 +3332,7 @@ export function ZetaContinuationFigure() {
               <div className="zcf-insight-box is-amber">
                 <strong>数値参照についての明記：</strong>
                 本図で上下の両経路の終点 <MathInline tex="s = 0.5" /> に表示される値は、
-                <MathInline tex="\Omega_+" /> 上で既に一価正則であることが定理 7.5 で保証された
+                <MathInline tex="\Omega_+" /> 上で既に一価正則であることが定理 8.5 で保証された
                 <strong>同一の関数</strong>（オイラー＝マクローリン評価および{' '}
                 <MathInline tex="\eta" /> 商）を参照したものです。各円板ごとに独立してべき級数を数値接続したものではありません。
               </div>
@@ -4036,7 +4036,7 @@ export function ZetaContinuationFigure() {
       <p className="zcf-disclaimer">
         ※ 本図解が表示する <MathInline tex="\zeta(s)" />・<MathInline tex="(s - 1)\zeta(s)" />・
         <MathInline tex="\eta(s)/(1 - 2^{1-s})" />{' '}
-        の数値および色相地図・曲線は、倍精度浮動小数点数による有限打ち切り近似（オイラー＝マクローリン公式および交代ゼータ商）を用いた数値実験であり、一致の定理（定理 7.1）、解析接続の正則性・一意性（定理 7.5）、および非自明零点の存在・位置の厳密な数学的証明を代替するものではありません。
+        の数値および色相地図・曲線は、倍精度浮動小数点数による有限打ち切り近似（オイラー＝マクローリン公式および交代ゼータ商）を用いた数値実験であり、一致の定理（定理 8.1）、解析接続の正則性・一意性（定理 8.5）、および非自明零点の存在・位置の厳密な数学的証明を代替するものではありません。
       </p>
     </section>
   );

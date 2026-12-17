@@ -1,5 +1,6 @@
 [
-  { "id": "preface", "kind": "preface", "label": "序文", "stem": "preface", "status": "verified", "title": "なぜ数学者は素数に惹かれるのか" },
+  { "id": "prologue", "kind": "preface", "label": "序章", "stem": "prologue", "status": "writing", "title": "なぜこの本を作ったのか" },
+  { "id": "preface", "kind": "chapter", "stem": "preface", "status": "verified", "title": "なぜ数学者は素数に惹かれるのか" },
   { "id": "arithmetic-abel", "kind": "chapter", "stem": "arithmetic-and-abel-summation", "status": "ai-reviewed", "title": "素因数分解から数論的関数と部分和分へ——離散の階段を積分で扱う" },
   { "id": "prime-map", "kind": "chapter", "stem": "chebyshev-and-prime-error", "status": "ai-reviewed", "title": "チェビシェフの階段と「誤差」という問い——素数分布の地図を描く" },
   { "id": "zeta-euler", "kind": "chapter", "stem": "zeta-and-euler-product", "status": "ai-reviewed", "title": "ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか" },

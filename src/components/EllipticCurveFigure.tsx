@@ -763,7 +763,7 @@ function InverseRootsMiniSvg({
 }
 
 /* ============================================================================
- * メイン図解コンポーネント（fig-31-01）
+ * メイン図解コンポーネント（fig-32-01）
  * ============================================================================ */
 
 export function EllipticCurveFigure() {
@@ -852,10 +852,10 @@ export function EllipticCurveFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図31.1 有限体上の楕円曲線とハッセ境界の対話型図解"
+      ariaLabel="図32.1 有限体上の楕円曲線とハッセ境界の対話型図解"
       title={
         <>
-          図 31.1　有限体 <MathInline tex={`\\mathbb{F}_{${prime}}`} /> 上の楕円曲線とハッセ境界
+          図 32.1　有限体 <MathInline tex={`\\mathbb{F}_{${prime}}`} /> 上の楕円曲線とハッセ境界
         </>
       }
       subtitle={
@@ -882,7 +882,7 @@ export function EllipticCurveFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図で扱う素数 p ∈ {5, 7, 11, 13, 17, 19, 23}・拡大次数 n ≤ 8 の小さな計算例の確認は、定理 31.1・定理 31.2 や曲線版リーマン予想の厳密な証明の代替にはなりません。"
+      disclaimer="注意：本図で扱う素数 p ∈ {5, 7, 11, 13, 17, 19, 23}・拡大次数 n ≤ 8 の小さな計算例の確認は、定理 32.1・定理 32.2 や曲線版リーマン予想の厳密な証明の代替にはなりません。"
     >
       {/* 上段：共有 1:1 グリッド（gap: 14px、狭幅時は上下同時一列化） */}
       <PartThreeColumns placement="top" ratio="1:1">
@@ -1037,7 +1037,7 @@ export function EllipticCurveFigure() {
                   setSelectedN(2);
                 }}
               >
-                問題31.1（p=7, a=6, b=0）
+                問題32.1（p=7, a=6, b=0）
               </button>
             </div>
             <p className="p3-help-note">

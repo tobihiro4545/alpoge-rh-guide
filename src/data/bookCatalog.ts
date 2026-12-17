@@ -26,6 +26,7 @@ interface RawChapterMeta {
 
 // 左目次で 15px 表示・幅 308px において折り返しや「...」省略を出さない短縮タイトル（全角13文字以内）
 const TOC_TITLES: Record<string, string> = {
+  prologue: 'なぜこの本を作ったのか',
   preface: 'なぜ素数に惹かれるのか',
   'arithmetic-abel': '算術の基本定理と部分和分',
   'prime-map': '素数階段と誤差という問い',
@@ -99,31 +100,31 @@ function getPartGroupInfo(
   chapterNumber: number
 ): { groupKey: TocGroupKey; groupLabel: string; groupTitle: string } {
   if (kind === 'preface') {
-    return { groupKey: 'intro', groupLabel: '導入', groupTitle: '素数の謎への招待' };
+    return { groupKey: 'intro', groupLabel: '導入', groupTitle: '制作の動機' };
   }
   if (kind === 'chapter') {
-    if (chapterNumber <= 4) {
+    if (chapterNumber <= 5) {
       return { groupKey: 'part-1', groupLabel: '第I部', groupTitle: '素数の階段とゼータの誕生' };
     }
-    if (chapterNumber <= 16) {
+    if (chapterNumber <= 17) {
       return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素平面への船出と零点の姿' };
     }
-    if (chapterNumber <= 25) {
+    if (chapterNumber <= 26) {
       return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: '明示公式と1859年原論文' };
     }
-    if (chapterNumber <= 34) {
+    if (chapterNumber <= 35) {
       return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '有限体と曲線上のリーマン予想' };
     }
-    if (chapterNumber <= 41) {
+    if (chapterNumber <= 42) {
       return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '片側帰着とディリクレL関数' };
     }
-    if (chapterNumber <= 44) {
+    if (chapterNumber <= 45) {
       return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体・CM体とヘッケL関数' };
     }
-    if (chapterNumber <= 49) {
+    if (chapterNumber <= 50) {
       return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: '格子テータ級数と二つの保型形式' };
     }
-    if (chapterNumber <= 58) {
+    if (chapterNumber <= 59) {
       return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '連鎖テータリフトと主要不等式' };
     }
     return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };
@@ -147,9 +148,9 @@ function buildBookPages(): BookPageNavItem[] {
 
     if (entry.kind === 'preface') {
       badge = '序';
-      label = entry.label || '序文';
+      label = entry.label || '序章';
       fileName = `ch00-${entry.stem}.md`;
-      exFileName = 'ex00.md';
+      exFileName = entry.exFile || '';
     } else if (entry.kind === 'chapter') {
       chapterNum += 1;
       const pad = String(chapterNum).padStart(2, '0');
@@ -225,6 +226,16 @@ export const BOOK_PAGES: BookPageNavItem[] = buildBookPages();
 export const BOOK_PAGE_MAP: Record<string, BookPageNavItem> = Object.fromEntries(
   BOOK_PAGES.map((p) => [p.id, p])
 );
+
+export const PREFERRED_HOME_PAGE_ID = 'prologue';
+
+export const DEFAULT_HOME_PAGE_ID: string =
+  (BOOK_PAGE_MAP[PREFERRED_HOME_PAGE_ID] &&
+  isPublicStatus(BOOK_PAGE_MAP[PREFERRED_HOME_PAGE_ID].status)
+    ? PREFERRED_HOME_PAGE_ID
+    : BOOK_PAGES.find((p) => isPublicStatus(p.status))?.id) ??
+  BOOK_PAGES[0]?.id ??
+  PREFERRED_HOME_PAGE_ID;
 
 const loadedPageCache = new Map<string, LoadedBookPageContent>();
 for (const [pageId, content] of Object.entries(PRELOADED_PAGE_CONTENTS)) {
@@ -350,7 +361,13 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
   if (exNumMatch) {
     const idx = Number(exNumMatch[1]);
     const matched = BOOK_PAGES[idx];
-    if (matched) return { kind: 'internal', pageId: matched.id, anchorId: rawAnchor || undefined };
+    if (matched?.exerciseFilePath) {
+      return {
+        kind: 'internal',
+        pageId: matched.id,
+        anchorId: rawAnchor || getExAnchor(matched.id)
+      };
+    }
   }
   const chSlugMatch = fileNameOnly.match(/^ch\d\d-(.+)\.md$/);
   if (chSlugMatch) {
