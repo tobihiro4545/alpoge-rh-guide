@@ -167,7 +167,7 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 >
 >    と記す。
 
-ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 36.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、本書では証明せず**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 の結果を用いる（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.3で整理する）。
+ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 36.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、本書では証明せず**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 の結果を用いる（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ref:appendix#sec-A-3|{label} §{n}.3-->[巻末補遺 §A.3](./appendix.md#sec-A-3)<!--/ref-->で整理する）。
 
 さらに<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の合同ゼータ関数を経て<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->で有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 36.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
 

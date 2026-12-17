@@ -2,7 +2,7 @@
 
 <!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で確立したメリン反転公式（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (2)）は、正の実軸上の重み関数$w(y)$を鉛直積分$\frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$で絶対収束のまま復元するために、空間側の連続性・有界性とメリン像の縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$を要求した。
 
-この要件を具体的な素数冪の点で見直してみよう。たとえば<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch--> §3.1 で調べた$x = 8 = 2^3$では、チェビシェフ関数$\psi(x) = \sum_{n \le x}\Lambda(n)$が$\psi(8-) = \log 420$から$\psi(8) = \log 840$へと$\Lambda(8) = \log 2$だけ垂直に跳ぶ。ここで$x$以下の素数冪だけを切り出そうとして生の階段重み$\mathbf{1}_{(0, 1]}(n/x)$を用いれば、そのメリン像$\frac{1}{s}$は縦方向に絶対可積分にならない。反対に、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->末尾で試した指数重み$e^{-n/x}$は絶対収束をもたらすものの、$n > x$の素数冪まで無限に混ぜてしまう。
+この要件を具体的な素数冪の点で見直してみよう。たとえば<!--ref:prime-map#sec-3-1|第{n}章 §{n}.1-->[第3章 §3.1](./ch03-chebyshev-and-prime-error.md#sec-3-1)<!--/ref-->で調べた$x = 8 = 2^3$では、チェビシェフ関数$\psi(x) = \sum_{n \le x}\Lambda(n)$が$\psi(8-) = \log 420$から$\psi(8) = \log 840$へと$\Lambda(8) = \log 2$だけ垂直に跳ぶ。ここで$x$以下の素数冪だけを切り出そうとして生の階段重み$\mathbf{1}_{(0, 1]}(n/x)$を用いれば、そのメリン像$\frac{1}{s}$は縦方向に絶対可積分にならない。反対に、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->末尾で試した指数重み$e^{-n/x}$は絶対収束をもたらすものの、$n > x$の素数冪まで無限に混ぜてしまう。
 
 では、**有限な区間の外では恒等的に$0$でありながら実数全体で無限回微分可能な窓関数と対称軟化子**を初等関数からどう構成できるだろうか。そしてそれらで階段$\psi(x)$を撫でた平滑化関数$\psi_\varepsilon(x)$は跳びの点で何に収束し、メリン変換$\widetilde{w}(s)$にどれほど速い縦方向減衰を与えて平滑化素数冪和の絶対収束表示を導くのか。本章でこれらを順に証明しよう。
 
