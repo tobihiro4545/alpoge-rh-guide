@@ -1,12 +1,14 @@
 # <!--chtext:epilogue-->終章<!--/chtext--> リーマン予想が解けた「その先」の数学——未解決の山脈と未来への読書案内
 
-奇素数を小さい順に並べると、$3, 5, 7, 11, 13, 17, 19$と続く。ここには$(3, 5)$、$(5, 7)$、$(11, 13)$、$(17, 19)$のように、差がちょうど$2$で隣り合う**双子素数**（twin primes）が次々に顔を出す。
+奇素数を小さい順に並べると、$3, 5, 7, 11, 13, 17, 19$と続く。$20$以下の素数は$2$を含めてちょうど$\pi(20) = 8$個あり、その中に$(3, 5)$、$(5, 7)$、$(11, 13)$、$(17, 19)$のように差がちょうど$2$で隣り合う**双子素数**（twin primes）の始点$n$が$4$個（$n = 3, 5, 11, 17$）も顔を出す。
 
-$20$以下の素数の総数$\pi(20) = 8$に限らず、一般の$x$に対して素数の個数$\pi(x)$を平方根程度の誤差$\operatorname{Li}(x) + O(\sqrt{x}\log x)$で読めるようになったのなら、隣り合う奇数の組$(n, n + 2)$が同時に素数になる現象も無数に捉えられるのではないか。あるいは逆に、なぜ零点の場所をすべて決めるだけでは双子素数の無限性に届かないのか。
+一般の$x$に対して素数の個数$\pi(x)$を平方根程度の誤差$\operatorname{Li}(x) + O(\sqrt{x}\log x)$で読めるようになったのなら、隣り合う奇数の組$(n, n + 2)$が同時に素数になる現象も無数に捉えられるのではないか。あるいは逆に、なぜ零点の実部$\operatorname{Re}(\rho) = \frac{1}{2}$をすべて押さえるだけでは双子素数の無限性に届かないのか。
 
-一つひとつの素数の総数を数える問いと、$n$と$n + 2$という二つの数が同時に素数になるかを問う二点相関の間には、本質的な溝がある。さらに同じ「リーマン予想の一般化」と呼ばれていても、ディリクレ$L$関数を越えた非可換な数体のデデキントゼータ関数、楕円曲線の$L$関数、あるいは零点の重複度や局所間隔の統計では、何がすでに検証され、何がまったく別の問いとして残るのかを厳密に切り分けなければならない。
+<!--ref:least-nonresidue-primality#thm-89-4|第{n}章 定理 {n}.4-->[第89章 定理 89.4](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-4)<!--/ref-->までで辿り着いたのは、ディリクレGRHと$\zeta(s)$のリーマン予想が、固定した法$q$の算術級数、$\mathbb{Q}$上の有限アーベル拡大のデデキントゼータ関数、そして絶対定数$C_2, C_3$によるすべての奇素数$p \ge 3$の最小平方非剰余$n_p \le C_2(\log p)^2$やすべての奇合成数$n \ge 9$の判定証人$\ell \le C_3(\log n)^2$までを射程へ収めるという到達点であった。
 
-2026年12月15日時点の整理として、本書が文献の諸定理と組み合わせて導いた射程と、2026年12月に別途公表された形式証明の記録、そして零点の実部だけでは解けない未解決の山脈を順に自分の手で確かめ、最後に全9部の旅を未来の読書案内へつなごう。
+しかし、素数がいくつあるかという問いと、$n$と$n + 2$という二つの数が同時に素数になるかを問う二点相関の間には、本質的な溝がある。さらに同じ「リーマン予想の一般化」と呼ばれていても、ディリクレ$L$関数を越えた有理数体上のアーベル拡大でない数体（正規閉包のガロア群が非可換な数体）のデデキントゼータ関数、楕円曲線の$L$関数、あるいは零点の重複度や局所間隔の統計では、本書から導かれる範囲と別の形式証明の公開命題として検証された範囲、そしてなお未解決の問いとして残るものを厳密に切り分けなければならない。
+
+2026年12月15日時点の整理として、本書が文献の諸定理と組み合わせて導いた射程と、2026年12月に別途公表された形式証明の記録、そして零点の実部だけでは解けない未解決の山脈を順に自分の手で確かめ、最後に全17部の旅を未来の読書案内へつなごう。
 
 ---
 
@@ -14,47 +16,44 @@ $20$以下の素数の総数$\pi(20) = 8$に限らず、一般の$x$に対して
 ## §90.1 ディリクレGRHの射程と実3次体$\mathbb{Q}(\sqrt[3]{2})$の非可換障壁
 
 ::: prereq
-### 一致の定理と逆ガンマ関数の整関数性 | <!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->
-連結開領域上で一致する正則関数の一意性、および$1/\Gamma(s)$が各非正整数に$1$位の零点を持つ整関数であること。
-
 ### 最小多項式の整性と複素埋め込みの延長 | <!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#sec-55-1|第{n}章 §{n}.1-->[第55章 §55.1](./ch55-cm-fields-and-inert-primes.md#sec-55-1)<!--/ref-->
-有理数のうちの代数的整数は$\mathbb{Z}$に限られること、および有限次拡大の複素埋め込みが拡大次数通りに延長されること。
+有理数のうちの代数的整数は$\mathbb{Z}$に限られること、有限次拡大の複素埋め込みが拡大次数通りに延長されること、およびCM体でない例としての$\mathbb{Q}(\sqrt[3]{2})$。
 
-### デデキントゼータと完備ヘッケ$L$関数の接続 | <!--ref:dedekind-hecke#thm-56-1|第{n}章 定理 {n}.1-->[第56章 定理 56.1](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-1)<!--/ref-->・<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->
-デデキントゼータ関数$\zeta_K(s)$の絶対収束域とオイラー積、および自明指標を含む完備ヘッケ$L$関数の有理型接続と極の位置。
+### 主要不等式からの帰着とアーベル拡大の分解 | <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->・<!--ref:abelian-dedekind-short-intervals#sec-88-2|第{n}章 §{n}.2-->[第88章 §88.2](./ch88-abelian-fields-and-short-interval-primes.md#sec-88-2)<!--/ref-->・<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->
+文献の諸定理と補助法$q_0 = 18480 q'$を経て得られるディリクレGRH・RH、ガロア拡大・アーベル拡大の定式化、および有限アーベル拡大への応用。
 
-### 主要不等式からの帰着とアーベル拡大の分解 | <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->・<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->
-文献の諸定理と補助法$q_0 = 18480 q'$を経て得られるディリクレGRH・RH、および有限アーベル拡大への応用。
+### 算術級数・最小平方非剰余・合成数判定への帰結 | <!--ref:unconditional-consequences#thm-87-2|第{n}章 定理 {n}.2-->[第87章 定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->・<!--ref:least-nonresidue-primality#thm-89-2|第{n}章 定理 {n}.2-->[第89章 定理 89.2](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-2)<!--/ref-->・<!--ref:least-nonresidue-primality#thm-89-4|定理 {n}.4-->[定理 89.4](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-4)<!--/ref-->
+固定した法$q$の算術級数評価、奇素数$p \ge 3$の最小平方非剰余$n_p \le C_2(\log p)^2$、および奇合成数$n \ge 9$の判定証人$\ell \le C_3(\log n)^2$。
 :::
 
 ### ディリクレGRHが届く範囲と実3次体$\mathbb{Q}(\sqrt[3]{2})$の壁
 
 まず、本書の推論が文献の諸定理と合わせて何を導いたかを正確に確認しよう。<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->は、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側帰着と、**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)を圧縮・再構成した**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説は**マイケル・ルビンスタイン** Michael Rubinstein[`[Rub26]`](../references/bibliography.md#bib-rub26) v1.5.15）の諸定理を土台とし、任意の法$q' \in \mathbb{N}$を$q_0 = 18480 q'$へ引き上げてすべてのディリクレ指標に対するディリクレGRHと$\zeta(s)$のRHを導いた。
 
-この結論から、<!--ref:unconditional-consequences#thm-87-2|第{n}章 定理 {n}.2-->[第87章 定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->では固定した法$q$における算術級数の平方根誤差評価が得られ、<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->ではクロネッカー＝ウェーバーの定理（[`[CFT20]`](../references/bibliography.md#bib-cft20) Chapter I, Theorem 4.16）を介して$\mathbb{Q}$上の任意の有限アーベル拡大のデデキントゼータRHが導かれた。さらに<!--ref:least-nonresidue-primality#thm-89-2|第{n}章 定理 {n}.2-->[第89章 定理 89.2](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-2)<!--/ref-->の奇素数$p$に対する最小平方非剰余の評価$n_p \ll (\log p)^2$と、<!--ref:least-nonresidue-primality#thm-89-4|定理 {n}.4-->[定理 89.4](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-4)<!--/ref-->による奇合成数$n$の小さな素数証人$\ell \le (\log n)^2$も、同じディリクレGRHの射程にある。
+この結論から、<!--ref:unconditional-consequences#thm-87-2|第{n}章 定理 {n}.2-->[第87章 定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->では固定した法$q$における算術級数の平方根誤差評価が得られ、<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->ではクロネッカー＝ウェーバーの定理（[`[CFT20]`](../references/bibliography.md#bib-cft20) Chapter I, Theorem 4.16）を介して$\mathbb{Q}$上の任意の有限アーベル拡大のデデキントゼータRHが導かれた。さらに絶対定数$C_2, C_3$について、<!--ref:least-nonresidue-primality#thm-89-2|第{n}章 定理 {n}.2-->[第89章 定理 89.2](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-2)<!--/ref-->ではすべての奇素数$p \ge 3$に対し最小平方非剰余が$n_p \le C_2(\log p)^2$で抑えられ、<!--ref:least-nonresidue-primality#thm-89-4|定理 {n}.4-->[定理 89.4](./ch89-conductor-uniformity-and-primality-witnesses.md#thm-89-4)<!--/ref-->ではすべての奇合成数$n \ge 9$に判定の証人$\ell \le C_3(\log n)^2$が存在することを示した。これとは別に[`[LLS16]`](../references/bibliography.md#bib-lls16)の係数$1$評価を合わせると、奇素数$p \ge 5$では同Corollary 1.1より$n_p < (\log p)^2$（例外は$p = 3$のみ）となり、奇合成数$n \ge 9$でも、$n \ge 3000$で$(\log n)^2$未満の素因数がなければ同Theorem 1.1 (2)と<!--ch:least-nonresidue-primality-->[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->の真部分群による議論から$\ell \le (\log n)^2$が得られ、あればその素因数自身が証人となり、残る$9 \le n < 3000$は有限計算で確かめられる。これらはいずれもディリクレGRHの射程にある。
 
-では、デデキントゼータ関数の積分解が止まる「アーベル拡大の境界」は、具体的にどの数体から先に現れるのだろうか。ここで初出となる体の対称性の言葉を、複素数体$\mathbb{C}$内の代数体に即して厳密に定めておく。
+では、デデキントゼータ関数の積分解が止まる「アーベル拡大の境界」は、具体的にどの数体から先に現れるのだろうか。<!--ref:abelian-dedekind-short-intervals#sec-88-2|第{n}章 §{n}.2-->[第88章 §88.2](./ch88-abelian-fields-and-short-interval-primes.md#sec-88-2)<!--/ref-->ですでに定めた通り、$2$次体$\mathbb{Q}(\sqrt{d})$や円分体$\mathbb{Q}(e(1/m))$は自身の共役をすべて含み、ガロア群が可換であるためアーベル拡大となった。たとえば$\mathbb{Q}(\sqrt{2})$は$X^2 - 2 = 0$の$2$根$\pm\sqrt{2}$をともに内に持つ。ところが$3$次体$K = \mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$に目を移すと、最小多項式$X^3 - 2$の$3$根のうち実根$\sqrt[3]{2}$しか含まず、非実根$\sqrt[3]{2}\omega, \sqrt[3]{2}\omega^2$を欠いている。このとき$K$の対称性を測るには、すべての共役を含む最小の正規拡大すなわち**正規閉包**（normal closure）へ拡げてみる必要がある。複素数体$\mathbb{C}$内の部分体としての正規性とアーベル性の定義を、以後の議論で使う埋め込みの言葉で再確認しておこう。
 
 <a id="def-90-1"></a>
-> **定義 90.1（正規拡大・ガロア群・有限アーベル拡大）**
-> $\mathbb{Q} \subseteq M \subset \mathbb{C}$を代数体とする。
+> **定義 90.1（$\mathbb{C}$内の正規拡大・ガロア群・有限アーベル拡大）**
+> $\mathbb{Q} \subseteq M \subset \mathbb{C}$を代数体とする（基礎事項は<!--ref:abelian-dedekind-short-intervals#sec-88-2|第{n}章 §{n}.2-->[第88章 §88.2](./ch88-abelian-fields-and-short-interval-primes.md#sec-88-2)<!--/ref-->も参照）。
 >
 > 1. **正規拡大とガロア拡大**
->    $M$のすべての複素埋め込み$\iota\colon M \hookrightarrow \mathbb{C}$に対して$\iota(M) = M$が成り立つとき、$M/\mathbb{Q}$を**正規拡大**（normal extension、標数$0$の有限次拡大では**ガロア拡大** Galois extensionともいう）と呼ぶ。
+>    $M$のすべての複素埋め込み$\iota\colon M \hookrightarrow \mathbb{C}$に対して$\iota(M) = M$が成り立つとき、$M/\mathbb{Q}$を**正規拡大**（normal extension、標数$0$の有限次拡大では**ガロア拡大** Galois extensionともいう）と呼ぶ。また$K \subseteq L \subset \mathbb{C}$が$K$のすべての複素埋め込みの像で生成される最小の正規拡大であるとき、$L$を$K$の**正規閉包**（normal closure）という。
 > 2. **ガロア群とアーベル拡大**
->    $M$上の$\mathbb{Q}$を各点固定する体自己同型全体のなす群を$\operatorname{Gal}(M/\mathbb{Q}) := \operatorname{Aut}(M/\mathbb{Q})$と書き、$M/\mathbb{Q}$の**ガロア群**（Galois group）という。$M/\mathbb{Q}$が有限次正規拡大であって$\operatorname{Gal}(M/\mathbb{Q})$が可換群（アーベル群）になるとき、$M$（およびその任意の部分体）を$\mathbb{Q}$上の有限**アーベル拡大**（abelian extension）と呼ぶ。
+>    $M$上の$\mathbb{Q}$を各点固定する体自己同型全体のなす群を$\operatorname{Gal}(M/\mathbb{Q}) := \operatorname{Aut}(M/\mathbb{Q})$と書き、$M/\mathbb{Q}$の**ガロア群**（Galois group）という。$M/\mathbb{Q}$が有限次正規拡大であって$\operatorname{Gal}(M/\mathbb{Q})$が可換群（アーベル群）になるとき、$M$およびその任意の部分体を$\mathbb{Q}$上の有限**アーベル拡大**（abelian extension）と呼ぶ。
 
 直ちに確かめられる通り、円分体$K_m = \mathbb{Q}(e(1/m))$は拡大次数$\varphi(m)$がどれほど大きくても、任意の埋め込みが$e(1/m)$を同じ$1$の原始$m$乗根$e(a/m) \in K_m$へ送るため正規拡大であり、そのガロア群は可換群$(\mathbb{Z}/m\mathbb{Z})^\times$に同型である。したがってたとえば$K_{18480}$は次数$\varphi(18480) = 3840$でもアーベル拡大であり、そのデデキントゼータ関数はディリクレ$L$関数の積へ分解する。
 
 これに対し、<!--ref:cm-fields-inert-primes#sec-55-1|第{n}章 §{n}.1-->[第55章 §55.1](./ch55-cm-fields-and-inert-primes.md#sec-55-1)<!--/ref-->でCM体でない実例として扱った$3$次体$K := \mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$は、拡大次数がわずか$3$であってもアーベル拡大の部分体にはならない。この事実を初等的に証明しよう。
 
 <a id="prop-90-1"></a>
-> **命題 90.1（$K = \mathbb{Q}(\sqrt[3]{2})$の非正規性・ガロア群$S_3$と非アーベル性）**
-> $\alpha_1 := \sqrt[3]{2} \in \mathbb{R}$、$\omega := e(1/3) = \frac{-1 + i\sqrt{3}}{2}$とおき、実$3$次体$K := \mathbb{Q}(\alpha_1)$と分解体$L := \mathbb{Q}(\alpha_1, \omega) \subset \mathbb{C}$を考える。
+> **命題 90.1（$K = \mathbb{Q}(\sqrt[3]{2})$の非正規性と正規閉包$L$のガロア群$S_3$）**
+> $\alpha_1 := \sqrt[3]{2} \in \mathbb{R}$、$\omega := e(1/3) = \frac{-1 + i\sqrt{3}}{2}$とおき、実$3$次体$K := \mathbb{Q}(\alpha_1)$とその正規閉包（最小分解体）$L := \mathbb{Q}(\alpha_1, \omega) \subset \mathbb{C}$を考える。
 >
 > 1. **既約性と非正規性**
 >    $X^3 - 2$は$\mathbb{Q}[X]$上既約であり、$[K : \mathbb{Q}] = 3$かつ$[L : \mathbb{Q}] = 6$である。また$K/\mathbb{Q}$は正規拡大ではない。
-> 2. **分解体のガロア群**
+> 2. **正規閉包のガロア群**
 >    $L/\mathbb{Q}$は正規拡大であり、$3$根の集合$\{\alpha_1, \alpha_2, \alpha_3\}$（$\alpha_2 := \alpha_1\omega,\ \alpha_3 := \alpha_1\omega^2$）への置換作用は群同型$\operatorname{Gal}(L/\mathbb{Q}) \cong S_3$（$3$次対称群）を誘導する。とくに$\operatorname{Gal}(L/\mathbb{Q})$は非可換である。
 > 3. **非アーベル性**
 >    $K$は$\mathbb{Q}$上のいかなる有限アーベル拡大の部分体でもない。
@@ -84,10 +83,10 @@ $$
 
 となるため、$\operatorname{Gal}(M/\mathbb{Q})$は可換になり得ない。よって$K$はいかなる有限アーベル拡大の部分体でもない。$\blacksquare$
 
-このように拡大次数が大きいこととガロア群の非可換性<!--mn:mn-90-1-->はまったく別の性質である。数論の分解式でいえば$\zeta_K(s) = \zeta(s)L(s, \rho_2)$と因数分解したとき、左側の$\zeta(s)$はすでに本書の射程に入る一方、右側の$L(s, \rho_2)$は$S_3$の$2$次元既約表現に付随する非アーベルなアルティン$L$関数であり、<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->が覆うディリクレ指標の族には含まれない。
+このように拡大次数が大きいこととガロア群の非可換性<!--mn:mn-90-1-->はまったく別の性質である。$K = \mathbb{Q}(\sqrt[3]{2})$自身は正規拡大ではないためガロア群をもたず、その対称性は正規閉包$L = \mathbb{Q}(\sqrt[3]{2}, \omega)$のガロア群$\operatorname{Gal}(L/\mathbb{Q}) \cong S_3$によって測られる。数論の分解式でいえば$\zeta_K(s) = \zeta(s)L(s, \rho_2)$と因数分解したとき、左側の$\zeta(s)$はすでに本書の射程に入る一方、右側の$L(s, \rho_2)$は$L/\mathbb{Q}$のガロア群$S_3$の$2$次元既約表現に付随する非アーベルなアルティン$L$関数であり、<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->が覆うディリクレ指標の族には含まれない。
 
 ::: margin mn-90-1 | 次数と非可換性の違い | 拡大次数が大きいこととガロア群の非可換性
-円分体$\mathbb{Q}(e(1/18480))$は$\mathbb{Q}$上$3840$次の巨大な体ですが、ガロア群$(\mathbb{Z}/18480\mathbb{Z})^\times$が可換なため<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->で扱えます。逆に$\mathbb{Q}(\sqrt[3]{2})$はわずか$3$次でも非アーベル分解体$L$に包まれており、ディリクレ指標だけでは分解できません。
+円分体$\mathbb{Q}(e(1/18480))$は$\mathbb{Q}$上$3840$次の巨大な体ですが、ガロア群$(\mathbb{Z}/18480\mathbb{Z})^\times$が可換なため<!--ref:abelian-dedekind-short-intervals#thm-88-1|第{n}章 定理 {n}.1-->[第88章 定理 88.1](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-1)<!--/ref-->で扱えます。逆に$\mathbb{Q}(\sqrt[3]{2})$はわずか$3$次でも正規拡大ではなく、最小の正規拡大である正規閉包$L = \mathbb{Q}(\sqrt[3]{2}, \omega)$のガロア群が非可換群$S_3$になるため、ディリクレ指標だけでは分解できません。
 :::
 
 ---
@@ -95,19 +94,30 @@ $$
 <a id="sec-90-2"></a>
 ## §90.2 全数体デデキントゼータの二つの公開命題と同値性
 
-前小節で確かめた通り、2026年11月に公開されたアルポゲらの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)から、直ちに一般の数体すべてのデデキントゼータ関数に対するリーマン予想（以下、数体のERHとも呼ぶ）が導かれるわけではない。ところが2026年12月に入ると、11月の成果とは別の系統・別の日付で、全数体のデデキントゼータ関数、有限位数のヘッケ$L$関数、およびアルティン$L$関数を直接の標的とする二つの形式証明記録が相次いで公表された。
+::: prereq
+### 一致の定理と逆ガンマ関数の整関数性 | <!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->
+連結開領域上で一致する正則関数の一意性、および$1/\Gamma(s)$が各非正整数に$1$位の零点を持つ整関数であること。
 
-機械的な検証報告を正しく読み解くには、二つの記録のファイル名、定式化の細部、および検証の範囲を混ぜずに点検する必要がある。まず第一の記録は、[`[OAI26]`](../references/bibliography.md#bib-oai26)（`openai/math`、2026年12月12日公開・論文日付12月11日、コミット版`0a7d702ba75d`）のfamily 384「The extended Riemann hypothesis for Dedekind zeta functions」である。
+### 完備ヘッケ$L$関数と無限位数指標の区別 | <!--ref:dedekind-hecke#thm-56-1|第{n}章 定理 {n}.1-->[第56章 定理 56.1](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-1)<!--/ref-->・<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->
+デデキントゼータ関数$\zeta_K(s)$の絶対収束域とオイラー積、自明指標を含む完備ヘッケ$L$関数の有理型接続と極の位置、および無限位数ヘッケ量指標の扱い。
 
-この記録の解説文書`lean/docs/384.md`と比較用ファイル`ComparatorChallenges/ExtendedRiemannHypothesis.lean`（第98〜111行）は、述語`IsDedekindZeta`と命題`ExtendedRiemannHypothesis`を定式化している。そこでは「任意の数体$K$と、$\mathbb{C} \setminus \{1\}$上で複素微分可能かつ$\operatorname{Re}(s) > 1$でデデキントゼータ関数$\zeta_K(s)$に一致する任意の全関数$Z\colon \mathbb{C} \to \mathbb{C}$に対し、開臨界帯$0 < \operatorname{Re}(s) < 1$内の$Z$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$を満たす」という全称命題が採用されている。
+### 非アーベル体・全関数化監査・公開検証段階 | <!--ref:epilogue#prop-90-1|§{n}.1 命題 {n}.1-->[§90.1 命題 90.1](#prop-90-1)<!--/ref-->・<!--ref:lean-verification#sec-84-2|第{n}章 §{n}.2-->[第84章 §84.2](./ch84-lean-formal-verification.md#sec-84-2)<!--/ref-->・<!--ref:verification-stages#sec-86-4|第{n}章 §{n}.4-->[第86章 §86.4](./ch86-verification-stages.md#sec-86-4)<!--/ref-->
+非可換な正規閉包を含む一般数体の例、Lean 4における全関数化の定義監査、および機械検証と査読・公式認定の段階区分。
+:::
 
-注意すべき点として、この比較用命題の文自体には「そのような解析接続$Z$が存在すること」の主張は含まれていない。また同じfamily 384の`HeckeArtin.lean`（第66行および第102行以降）には、有限個のオイラー因子を除いた場合も含めて二つの命題が置かれている。一方は有限位数のヘッケ指標に対する有理型接続の存在・開臨界帯内の正則性・開臨界帯零点の$\operatorname{Re}(s) = \frac{1}{2}$上への配置であり、もう一方は有限ガロア群の有限次元複素表現に対するアルティン$L$関数の有理型接続の存在と開臨界帯内の零点および極が$\operatorname{Re}(s) = \frac{1}{2}$上にあるという主張であって、後者の文だけでは開臨界帯に極がないことまでは否定していない。
+前節（<!--ref:epilogue#sec-90-1|§{n}.1-->[§90.1](#sec-90-1)<!--/ref-->）で確かめた通り、2026年11月に公開されたアルポゲらの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)から、直ちに一般の数体すべてのデデキントゼータ関数に対するリーマン予想（以下、数体のERHとも呼ぶ）が導かれるわけではない。ところが2026年12月に入ると、11月の成果とは別の系統・別の日付で、全数体のデデキントゼータ関数、有限位数のヘッケ$L$関数、およびアルティン$L$関数を直接の標的とする二つの形式証明記録が相次いで公表された。
+
+機械的な検証報告を正しく読み解くには、二つの記録のファイル名、定式化の細部、対象、および主張が成り立つ領域を混ぜずに点検する必要がある。まず第一の記録は、[`[OAI26]`](../references/bibliography.md#bib-oai26)（`openai/math`、2026年12月12日公開・論文日付12月11日、コミット版`0a7d702ba75d`）のfamily 384「The extended Riemann hypothesis for Dedekind zeta functions」である。
+
+この記録の解説文書`lean/docs/384.md`と比較用ファイル`ComparatorChallenges/ExtendedRiemannHypothesis.lean`（第98〜111行）は、述語`IsDedekindZeta`と命題`ExtendedRiemannHypothesis`を定式化している。そこでは「任意の数体$K$と、$\mathbb{C} \setminus \{1\}$上で複素微分可能かつ$\operatorname{Re}(s) > 1$でデデキントゼータ関数$\zeta_K(s)$に一致する任意の全関数$Z\colon \mathbb{C} \to \mathbb{C}$に対し、開臨界帯$0 < \operatorname{Re}(s) < 1$内の$Z$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$を満たす」という**全称命題**が採用されている。
+
+注意すべき点として、この比較用命題の文自体には「そのような解析接続$Z$が存在すること」の主張は含まれておらず、極$s = 1$における関数値$Z(1)$も制約されていない。また同じfamily 384の`HeckeArtin.lean`（第66行および第102行以降）には、有限個のオイラー因子を除いた場合も含めて二つの命題が置かれている。一方は有限位数のヘッケ指標に対する有理型接続の存在・開臨界帯内の正則性・開臨界帯零点の$\operatorname{Re}(s) = \frac{1}{2}$上への配置であり、もう一方は有限ガロア群の有限次元複素表現に対するアルティン$L$関数の有理型接続の存在と開臨界帯内の零点および極が$\operatorname{Re}(s) = \frac{1}{2}$上にあるという主張であって、後者の文だけでは直線$\operatorname{Re}(s) = \frac{1}{2}$上に極が存在しないこと（アルティンの正則性予想）までは除外していない。
 
 MITの**アンドリュー・サザーランド**（Andrew Sutherland）による2026年12月12日付の検証記録[`[SutERH26]`](../references/bibliography.md#bib-suterh26)は、これらfamily 384の5命題すべてが標準3公理（`propext`, `Classical.choice`, `Quot.sound`）のみに依存し、命題比較と独立証明チェッカーの再検査を通過したことを報告している。
 
-これとは別に第二の記録として、アルポゲ、匿名共同研究者、およびClaudeによる2026年12月7日公開の問題群に対して12月12日に検査側が受領した解答群を検証した、サザーランド`project-zeros`の2026年12月13日付検査報告[`[SutZeros26]`](../references/bibliography.md#bib-sutzeros26)（全体の一覧は12月14日更新）がある。こちらの`ExtendedRiemannHypothesis.lean`の`Statement`は「任意の数体$F$に対し、ある整関数$Z\colon \mathbb{C} \to \mathbb{C}$が存在して、$\operatorname{Re}(s) > 1$ならば$Z(s) = (s - 1)\zeta_F(s)$が成り立ち、$\operatorname{Re}(s) > 0$における$Z$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$を満たす」という極を除去した存在命題として書かれている。さらに同じ解答群に含まれる`ArtinHolomorphy.lean`の`ArtinLSeries.ArtinConjecture`は、非自明な既約複素表現に対するアルティン$L$関数が整関数へ解析接続されることを述べており、これらも機械検査を通過したと報告されている。
+これとは別に第二の記録として、アルポゲ、匿名共同研究者、およびClaudeによる2026年12月7日公開の問題群に対して12月12日に検査側が受領した解答群を検証した、サザーランド`project-zeros`の2026年12月13日付検査報告[`[SutZeros26]`](../references/bibliography.md#bib-sutzeros26)（全体の一覧は12月14日更新）がある。こちらの`ExtendedRiemannHypothesis.lean`の`Statement`は「任意の数体$F$に対し、ある整関数$Z\colon \mathbb{C} \to \mathbb{C}$が存在して、$\operatorname{Re}(s) > 1$ならば$Z(s) = (s - 1)\zeta_F(s)$が成り立ち、$\operatorname{Re}(s) > 0$における$Z$の零点はすべて$\operatorname{Re}(s) = \frac{1}{2}$を満たす」という、極を除去した**存在命題**として書かれている。さらに同じ解答群に含まれる`ArtinHolomorphy.lean`の`ArtinLSeries.ArtinConjecture`は、非自明な既約複素表現に対するアルティン$L$関数が整関数へ解析接続されること（極の不在そのもの）を直接述べており、これらも機械検査を通過したと報告されている。
 
-第一の記録の$Z$が$\zeta_K(s)$そのもの（$s = 1$での値は任意）を表すのに対し、第二の記録の$Z$は極を消した$(s - 1)\zeta_F(s)$の整関数延長を表すという違いがある。両者が開臨界帯$0 < \operatorname{Re}(s) < 1$の零点に関して同値であること、そして第一の記録の仮定を満たす解析接続$Z$自体が実際に存在することを、<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->を土台に自分の手で証明しよう。
+ここで、二つの記録の定式化がどこまで同じでどこから違うのかを、小さな試算で先に確かめよう。第一の記録`family 384`の述語`IsDedekindZeta`では$s = 1$の値が不問であるため、仮に$s = 1$だけ特別に$Z_0(1) := 0$（残りの$s \ne 1$では正規の解析接続$\zeta_K(s)$）とおいても、全関数$Z_0$は$\mathbb{C} \setminus \{1\}$で複素微分可能という仮定をそのまま通過する。すると$Z_0$は開臨界帯$0 < \operatorname{Re}(s) < 1$の仮定には影響しない一方、もし条件域を$\operatorname{Re}(s) > 0$全体へ拡げると$Z_0(1) = 0$が反例になってしまう。逆に第二の記録`project-zeros`の$Z$は、$(s - 1)\zeta_F(s)$の整関数延長として$s = 1$で留数$\kappa_F \ne 0$をとり、なおかつ$\operatorname{Re}(s) > 0$で零点を$\operatorname{Re}(s) = \frac{1}{2}$に限るため、開臨界帯$0 < \operatorname{Re}(s) < 1$の主張だけでなく古典的な$\operatorname{Re}(s) \ge 1$の無零点性までひとまとめに抱えている。この境界を切り分けた上で、第一の記録の仮定を満たす解析接続$Z$と第二の記録の整関数$Z^*$が実際に存在すること、および両者の真の同値範囲が開臨界帯$0 < \operatorname{Re}(s) < 1$にあることを、<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->を土台に自分の手で証明しよう。
 
 <a id="thm-90-1"></a>
 > **定理 90.1（デデキントゼータ関数の$\mathbb{C}\setminus\{1\}$接続の存在と二命題の開臨界帯同値性）**
@@ -167,7 +177,7 @@ $\mathbb{Q}(i)$上の無限位数ヘッケ量指標の例、および楕円曲�
 
 ### 素数法の原始根とホーリイの条件付き定理
 
-前節で触れたアルティン$L$関数の「正則性（極の不在）」とは別に、同じエミール・アルティンの名を冠したもう一つの有名な未解決予想——**アルティンの原始根予想**（Artin's primitive root conjecture）——がある。名前が同じであっても、前者が代数体上の$L$関数の極を問う問題であるのに対し、こちらは整数$g$が素数$p$を法として乗法群$\mathbb{F}_p^\times$を単独で生成する（すなわち$g \bmod p$が**原始根** primitive rootになる）素数がどれだけあるかを問う整数論の問題である。
+前節（<!--ref:epilogue#sec-90-1|§{n}.1-->[§90.1](#sec-90-1)<!--/ref-->）で登場した非アーベルなアルティン$L$関数（および<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->で見たその正則性問題）とは別に、同じエミール・アルティンの名を冠したもう一つの有名な未解決予想——**アルティンの原始根予想**（Artin's primitive root conjecture）——がある。名前が同じであっても、前者が代数体上の$L$関数の極を問う問題であるのに対し、こちらは整数$g$が素数$p$を法として乗法群$\mathbb{F}_p^\times$を単独で生成する（すなわち$g \bmod p$が**原始根** primitive rootになる）素数がどれだけあるかを問う整数論の問題である。
 
 まず手計算で雰囲気を掴もう。平方数$g = m^2$や$g = -1$は除外する（$g = -1$は$p \ge 5$で$(-1)^2 \equiv 1 \pmod p$となり位数$2 < p - 1$、平方数$g = m^2$は$p \nmid m$の奇素数で$g^{(p-1)/2} \equiv m^{p-1} \equiv 1 \pmod p$となり位数$\le \frac{p-1}{2}$）。そこで許される最小の正整数$g = 2$をとり、小さな奇素数$p$ごとに$\mathbb{F}_p^\times$での位数$\operatorname{ord}_{\mathbb{F}_p^\times}(2)$を計算してみる。
 
@@ -178,7 +188,7 @@ $\mathbb{Q}(i)$上の無限位数ヘッケ量指標の例、および楕円曲�
 - **$p = 43$（$q = 3$による脱落）**
   $p - 1 = 42 = 2 \cdot 3 \cdot 7$において、$2^7 = 128 \equiv -1 \pmod{43}$より$q = 2$では$2^{21} \equiv (-1)^3 = -1 \not\equiv 1$、$q = 7$でも$2^6 = 64 \equiv 21 \not\equiv 1$となる。ところが$q = 3$に対して$2^{14} = (2^7)^2 \equiv (-1)^2 = 1 \pmod{43}$となり、実際$20^3 = 8000 = 186 \cdot 43 + 2 \equiv 2 \pmod{43}$と$2$が法$43$の$3$乗数になっているため、位数は$14$にとどまり原始根にならない。
 
-この脱落の機構が、そのまま前節の数体$L_3 = \mathbb{Q}(e(1/3), \sqrt[3]{2})$へ直結する。任意の奇素数でこれを確かめる補題を証明しよう。
+この脱落の機構が、そのまま<!--ref:epilogue#sec-90-1|§{n}.1-->[§90.1](#sec-90-1)<!--/ref-->の数体$L_3 = \mathbb{Q}(e(1/3), \sqrt[3]{2})$へ直結する。任意の奇素数でこれを確かめる補題を証明しよう。
 
 <a id="lem-90-1"></a>
 > **補題 90.1（素数法における原始根判定と冪根分解条件）**
@@ -201,7 +211,7 @@ $q \mid (p - 1)$ゆえ$e := \frac{p - 1}{q} \in \mathbb{N}$とおくと、$\zeta
 **(b) $\implies$ (a)**
 $X^q - 1$が$\mathbb{F}_p$に相異なる$q$個の根を持つため、それらは位数$p - 1$の群$\mathbb{F}_p^\times$の元として$Y^q = 1$の解$q$個をなし、ラグランジュの定理より$q \mid (p - 1)$となる（<!--ref:dirichlet-characters#lem-44-1|第{n}章 補題 {n}.1-->[第44章 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref-->）。また$X^q - g$の$\mathbb{F}_p$上の根$x_0 = \gamma^{r_0}$が存在するため$g \equiv x_0^q \pmod p$となり、フェルマーの小定理（<!--ref:finite-fields#prop-33-1|第{n}章 命題 {n}.1-->[第33章 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref--> (3)）より$g^{(p - 1)/q} \equiv x_0^{p - 1} \equiv 1 \pmod p$を得る。$\blacksquare$
 
-補題 90.1 (2)(b)の「$\mathbb{F}_p[X]$内で$X^q - 1$と$X^q - g$がともに完全分解すること」は、代数的整数論の分解法則において、まさにクンマー拡大体$L_q := \mathbb{Q}(e(1/q), g^{1/q})$で素数$p$が完全分解することに対応している（$g = 2, q = 3$なら前節の$L = \mathbb{Q}(e(1/3), \sqrt[3]{2})$である）。各素数$q$ごとの除外割合を包除原理で足し上げる際、無限個の非アーベル体$L_k := \mathbb{Q}(e(1/k), g^{1/k})$（無平方$k \in \mathbb{N}$）における素数計数の誤差をすべて制御するために、それらのデデキントゼータ関数のリーマン予想が要請される。
+補題 90.1 (2)(b)の「$\mathbb{F}_p[X]$内で$X^q - 1$と$X^q - g$がともに完全分解すること」は、代数的整数論の分解法則において、まさにクンマー拡大体$L_q := \mathbb{Q}(e(1/q), g^{1/q})$で素数$p$が完全分解することに対応している（$g = 2, q = 3$なら<!--ref:epilogue#sec-90-1|§{n}.1-->[§90.1](#sec-90-1)<!--/ref-->の$L = \mathbb{Q}(e(1/3), \sqrt[3]{2})$である）。各素数$q$ごとの除外割合を包除原理で足し上げる際、無限個の非アーベル体$L_k := \mathbb{Q}(e(1/k), g^{1/k})$（無平方$k \in \mathbb{N}$）における素数計数の誤差をすべて制御するために、それらのデデキントゼータ関数のリーマン予想が要請される。
 
 この道筋を厳密に確立したのが、**クリストファー・ホーリイ**（Christopher Hooley）の1967年の定理[`[Hoo67]`](../references/bibliography.md#bib-hoo67)である（展開式の整理は**ピーター・モレー** Pieter Moreeの概説[`[Mor12]`](../references/bibliography.md#bib-mor12) 式(9)を参照）。同定理の正確な条件と結論は次の通りである：整数$g \ne -1$が平方数でなく、**すべての無平方正整数$k \in \mathbb{N}$に対する数体$L_k = \mathbb{Q}(e(1/k), g^{1/k})$のデデキントゼータ関数$\zeta_{L_k}(s)$がリーマン予想を満たすと仮定する**と、$g \bmod p$が原始根になる素数集合$\mathcal{P}_g := \{p \in \mathcal{P} : p \nmid g,\ \operatorname{ord}_{\mathbb{F}_p^\times}(g \bmod p) = p - 1\}$の素数全体に占める相対自然密度は
 
@@ -211,7 +221,7 @@ $$
 = \sum_{k=1}^\infty \frac{\mu(k)}{[L_k : \mathbb{Q}]} > 0 \tag{90.1}
 $$
 
-となる（一般には異なる素数$q$の条件が独立でないため単純な積$\prod_q \bigl(1 - \frac{1}{q(q - 1)}\bigr)$には一致しない場合があり、$g = 2$と$g = -3$の違いは<!--ex:epilogue#exr-90-3|問題 {n}.3-->[問題 90.3](../exercises/ex90.md#exr-90-3)<!--/ex-->で手計算する）。本書が<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->で導いたディリクレGRHは$k = 1, 2$にしか届かないが、前節で紹介した2026年12月の全数体デデキントゼータERHの結果を用いればホーリイの仮定がすべて満たされ、式(90.1)の正の自然密度の結論に届く。
+となる（一般には異なる素数$q$の条件が独立でないため単純な積$\prod_q \bigl(1 - \frac{1}{q(q - 1)}\bigr)$には一致しない場合があり、$g = 2$と$g = -3$の違いは<!--ex:epilogue#exr-90-3|問題 {n}.3-->[問題 90.3](../exercises/ex90.md#exr-90-3)<!--/ex-->で手計算する）。本書が<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->で導いたディリクレGRHがすべての許容底$g$に対して一様に保証できるのはアーベル拡大に限られるため一般には$k = 1, 2$の範囲までであり、たとえば$g = 8 = 2^3,\ k = 3$のように$g^{1/3} = 2 \in \mathbb{Q}$となって$L_3 = \mathbb{Q}(e(1/3))$がアーベル体へ縮退する例外的な組を除けば、一般の$k \ge 3$（$g = 2, k = 3$の$S_3$など）には届かない。これに対して前節で紹介した2026年12月の全数体デデキントゼータERHの結果を用いればホーリイの仮定がすべて満たされ、式(90.1)の正の自然密度の結論に届く。
 
 ただしここでも、同じ[`[OAI26]`](../references/bibliography.md#bib-oai26)の原稿集に収められた別の記録を混同してはならない。`overview.tex`に収録されたfamily 029（2026年10月の公表原稿）は、各許容整数$g$ごとに定数$c_g > 0$が存在して十分大きなすべての実数$x$で二倍区間$(x, 2x)$内に少なくとも$c_g x / (\log x)^2$個の$\mathcal{P}_g$の素数が存在するという無限性の主張を扱っている<!--mn:mn-90-2-->。素数定理によれば$\pi(2x) - \pi(x) \sim \frac{x}{\log x}$であるから、$c_g x / (\log x)^2$の下界は無限性の主張であっても正の自然密度(90.1)は保証せず、また前節で触れたfamily 384に対する12月の検査記録[`[SutERH26]`](../references/bibliography.md#bib-suterh26)をfamily 029へ流用することもできない。
 
@@ -226,9 +236,9 @@ $\pi(2x) - \pi(x)$が$x/\log x$の規模であるのに対し、$c_g x / (\log x
 1. **単純零点予想とGUE局所統計**
    <!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->では零点の重複度$\operatorname{ord}_\rho(\xi)$を込みにして計数したが、すべての非自明零点$\rho$に対して$\operatorname{ord}_\rho(\xi) = 1$（すなわち重根が一切ない）が成り立つかという**単純零点予想**（simple zero conjecture）は、RHから自動的に従う命題ではない。
 
-   さらに<!--ref:zeros#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref-->のリーマン＝フォン・マンゴルトの公式$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T)$によれば、高さ$T$付近の連続する正の零点虚部$0 < \gamma_1 \le \gamma_2 \le \cdots$の平均間隔はおよそ$\frac{2\pi}{\log(T/(2\pi))}$である。たとえば$T = 100$付近では$\log\frac{100}{2\pi} \approx 2.77$ゆえ平均間隔が約$2.27$となり、この値で割って正規化した隣接間隔分布や多点相関がランダム行列理論の**GUE**（ガウス・ユニタリ・アンサンブル、Gaussian Unitary Ensemble）の予測と一致するかという問いもまた、実部$\operatorname{Re}(\rho) = \frac{1}{2}$とは別の問題として残る。
+   さらに<!--ref:zeros#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref-->のリーマン＝フォン・マンゴルトの公式$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T)$の滑らかな主項を微分すれば、高さ$T$付近の連続する正の零点虚部$0 < \gamma_1 \le \gamma_2 \le \cdots$の巨視的な平均間隔の尺度はおよそ$\frac{2\pi}{\log(T/(2\pi))}$となる（たとえば$T = 100$付近では$\log\frac{100}{2\pi} \approx 2.77$ゆえ平均間隔が約$2.27$である）。これに対して個々の零点ごとの局所間隔$\gamma_{k+1} - \gamma_k$をこの平均尺度で割って正規化した分布や多点相関がランダム行列理論の**GUE**（ガウス・ユニタリ・アンサンブル、Gaussian Unitary Ensemble）の予測と一致するかという問いは、実部$\operatorname{Re}(\rho) = \frac{1}{2}$とは別の問題として残る。
 
-   **エマヌエル・カルネイロ**（Emanuel Carneiro）、**ヴァンダン・チャンディー**（Vorrapan Chandee）、**フリードリヒ・リットマン**（Friedrich Littmann）、**マイカ・ミリノヴィッチ**（Micah B. Milinovich）の論文[`[CCLM14]`](../references/bibliography.md#bib-cclm14)序論が整理している通り、二点相関の帯制限された情報だけでは単純零点性や局所統計の全体までは決定できない。最も単純な模型として、ある整関数$F(s)$に対して$F(s)^2$を作ってみれば、零点の位置$\{s \in \mathbb{C} : F(s) = 0\}$は$1$点も動かないにもかかわらず全零点の重複度が$2$倍になり、正規化された隣接間隔の半分が$0$に潰れて統計が一変することが直ちに分かる（<!--ex:epilogue#exr-90-2|問題 {n}.2-->[問題 90.2](../exercises/ex90.md#exr-90-2)<!--/ex-->）。
+   **エマヌエル・カルネイロ**（Emanuel Carneiro）、**ヴォラパン・チャンディー**（Vorrapan Chandee）、**フリードリヒ・リットマン**（Friedrich Littmann）、**マイカ・ミリノヴィッチ**（Micah B. Milinovich）の論文[`[CCLM14]`](../references/bibliography.md#bib-cclm14)序論が整理している通り、二点相関の帯制限された情報だけでは単純零点性や局所統計の全体までは決定できない。最も単純な模型として、ある整関数$F(s)$に対して$F(s)^2$を作ってみると、零点の集合$\{s \in \mathbb{C} : F(s) = 0\}$は$1$点も動かない。いま$0 < \gamma \le T$の零点が重複度込みで$M$個、相異なる高さとして$D$個（$1 \le D \le M$）あるとすれば、$F(s)^2$では同じ区間内に重複度込みで$2M$個・相異なる高さ$D$個の零点が並び、$2M - 1$個ある隣接間隔のうち$2M - D$個が$0$になる（$F$が単純零点のみをもつ$D = M$のときでも全体の$\frac{M}{2M - 1} > \frac{1}{2}$が$0$に潰れ、すでに$F$が重根を含む$D < M$なら潰れる割合$\frac{2M - D}{2M - 1}$はさらに増える）。この一例だけでも、零点の位置をすべて押さえるだけでは局所間隔の統計が一意に決まらないことが分かる（<!--ex:epilogue#exr-90-2|問題 {n}.2-->[問題 90.2](../exercises/ex90.md#exr-90-2)<!--/ex-->）。
 2. **BSD予想（バーチ＝スウィンナートン・ダイアー予想）**
    もう一つの大きな未解決問題が、**アンドリュー・ワイルズ**（Andrew Wiles）による公式問題解説[`[WilesBSD]`](../references/bibliography.md#bib-wilesbsd)に記された**バーチ＝スウィンナートン・ダイアー予想**（Birch and Swinnerton-Dyer conjecture、**BSD予想**）である。有理数体$\mathbb{Q}$上の楕円曲線$E$（たとえば<!--ref:mass-inner-product-theta#col-65-01|第{n}章 コラム-->[第65章 コラム](./ch65-mass-inner-product-and-genus-theta.md#col-65-01)<!--/ref-->で見た$y^2 = x^3 + x^2 - x$）に対し、各素数$p$での$\mathbb{F}_p$-有理点個数から組み立てるハッセ＝ヴェイユ$L$関数$L(E, s)$は、算術的な正規化では関数等式の中心と臨界線が$\operatorname{Re}(s) = 1$に置かれる（解析的正規化の$s \mapsto s + \frac{1}{2}$平行移動に相当する）。
 
@@ -240,7 +250,7 @@ $\pi(2x) - \pi(x)$が$x/\log x$の規模であるのに対し、$c_g x / (\log x
 
    を主張する（たとえば[`[LMFDB20]`](../references/bibliography.md#bib-lmfdb20)に収録された楕円曲線$y^2 = x^3 + x^2 - x$では$E(\mathbb{Q})$が有限群で$r = 0$、中心値も$L(E, 1) \ne 0$で零点位数$0$と一致する一方、有理点が無限にある曲線では$s = 1$が零点になる）。
 
-   ここで二つの混同を避けなければならない<!--mn:mn-90-3-->。第$1$に、$L(E, s)$は重さ$2$の尖点形式に対応する$\mathrm{GL}_2$の保型$L$関数であり（虚数乗法を持つ特別な楕円曲線であっても<!--ref:hecke-l-functions#prop-57-1|第{n}章 命題 {n}.1-->[第57章 命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->と同様の無限位数のヘッケ量指標となる）、本書のディリクレGRHからも前節の有限位数記録からもそのGRHは従わない。第$2$に、仮に$L(E, s)$のGRH（すべての臨界帯零点が$\operatorname{Re}(s) = 1$上にあること）が分かったとしても、中心点$s = 1$はもともと臨界線$\operatorname{Re}(s) = 1$の上にあるため、$\operatorname{ord}_{s=1} L(E, s)$が$0, 1, 2, \dots$のどの整数になるか、まして代数的階数$r$と等しいかは零点の実部だけでは一切決まらない。
+   ここで二つの混同を避けなければならない<!--mn:mn-90-3-->。第$1$に、$L(E, s)$は重さ$2$の尖点形式に対応する$\mathrm{GL}_2$の保型$L$関数であり（虚数乗法を持つ特別な楕円曲線であっても<!--ref:hecke-l-functions#prop-57-1|第{n}章 命題 {n}.1-->[第57章 命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->と同様の無限位数のヘッケ量指標となる）、本書のディリクレGRHからも<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->の有限位数記録からもそのGRHは従わない。第$2$に、仮に$L(E, s)$のGRH（すべての臨界帯零点が$\operatorname{Re}(s) = 1$上にあること）が分かったとしても、中心点$s = 1$はもともと臨界線$\operatorname{Re}(s) = 1$の上にあるため、$\operatorname{ord}_{s=1} L(E, s)$が$0, 1, 2, \dots$のどの整数になるか、まして代数的階数$r$と等しいかは零点の実部だけでは一切決まらない。
 
    ::: margin mn-90-3 | 中心点での位数と臨界線 | ここで二つの混同を避けなければならない
    BSD予想で問われる点$s = 1$（解析的正規化なら$s = \frac{1}{2}$）は、最初から臨界線そのものの上にあります。「臨界線から外れた零点がない」というGRHと、「臨界線のど真ん中の点$s = 1$で何回$0$になるか」というBSD予想は、測っている幾何学的対象が異なります。
@@ -254,24 +264,21 @@ $\pi(2x) - \pi(x)$が$x/\log x$の規模であるのに対し、$c_g x / (\log x
 ## §90.4 短区間の対数隙間と篩の偶奇障壁
 
 ::: prereq
-### メビウスの反転公式と級数尾部の積分比較 | <!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->・<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->
-ディリクレ畳み込みのメビウス反転$g = f * \mathbf{1} \iff f = g * \mu$、および$\sum_{r > R} r^{-2} \le R^{-1}$の積分・部分分数評価。
+### 素因数指数・ディリクレ畳み込み・部分和分 | <!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->・<!--ref:arithmetic-abel#prop-2-1|命題 {n}.1-->[命題 2.1](./ch02-arithmetic-and-abel-summation.md#prop-2-1)<!--/ref-->・<!--ref:arithmetic-abel#thm-2-2|定理 {n}.2-->[定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->・<!--ref:arithmetic-abel#thm-2-3|定理 {n}.3-->[定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->
+素因数分解指数の加法性$\nu_p(mn) = \nu_p(m) + \nu_p(n)$、メビウスの恒等式$\mathbf{1} * \mu = \delta_1$、反転公式$g = f * \mathbf{1} \iff f = g * \mu$と対数分解$\Lambda = -(\mu\log) * \mathbf{1}$、および小数部分$\{t\} = t - \lfloor t\rfloor$とアーベルの部分和分。
 
-### リウヴィル関数の完全乗法性と平方数の検出 | <!--ex:zeta-euler#exr-4-4|第{n}章 問題 {n}.4-->[第4章 問題 4.4](../exercises/ex04.md#exr-4-4)<!--/ex-->
-$\lambda(n) = (-1)^{\Omega(n)}$の完全乗法性、および約数和恒等式$\sum_{d \mid n} \lambda(d) = \mathbf{1}_{\square}(n)$。
+### チェビシェフ関数・完全乗法性・級数尾部・素数定理 | <!--ref:prime-map#def-3-1|第{n}章 定義 {n}.1-->[第3章 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->・<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->・<!--ref:zeta-euler#def-4-2|定義 {n}.2-->[定義 4.2](./ch04-zeta-and-euler-product.md#def-4-2)<!--/ref-->・<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->
+第2チェビシェフ関数$\psi(x) = \sum_{n \le x}\Lambda(n)$（$0 \le x < 2$で$\psi(x) = 0$）、尾部評価$\sum_{r > R} r^{-2} \le R^{-1}$、完全乗法的関数の定義、および$x \ge 2$に対する無条件の素数定理$\psi(x) = x + o(x)$。
 
-### メルテンス関数$M(x)$の無条件漸近評価 | <!--ex:zero-free-classical-wall#exr-31-1|第{n}章 問題 {n}.1-->[第31章 問題 31.1](../exercises/ex31.md#exr-31-1)<!--/ex-->
-無条件の素数定理の手法から導かれるメルテンス関数の漸近評価$M(x) = \sum_{n \le x} \mu(n) = o(x)$。
-
-### 算術級数と短区間における平方根誤差 | <!--ref:unconditional-consequences#thm-87-2|第{n}章 定理 {n}.2-->[第87章 定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->・<!--ref:abelian-dedekind-short-intervals#thm-88-2|第{n}章 定理 {n}.2-->[第88章 定理 88.2](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-2)<!--/ref-->
+### 算術級数と短区間における平方根誤差 | <!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->・<!--ref:unconditional-consequences#thm-87-2|定理 {n}.2-->[定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->・<!--ref:abelian-dedekind-short-intervals#thm-88-2|第{n}章 定理 {n}.2-->[第88章 定理 88.2](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-2)<!--/ref-->
 RH・ディリクレGRHのもとでの算術級数漸近公式と短区間素数存在評価、およびルジャンドル予想の区間幅との対比。
 :::
 
 ### ルジャンドル予想に残る対数因子と二点同時の素数条件
 
-素数分布そのものに視線を戻そう。冒頭で掲げた問いの一つは、素数の個数が平方根程度の精度で読めるのになぜ素数の並び方の予想がなお残るのか、であった。まず$1$点の存在を問う**ルジャンドル予想**（Legendre's conjecture：すべての自然数$n \in \mathbb{N}$に対して$n^2 < p < (n + 1)^2$を満たす素数$p$が存在するか）を振り返ると、<!--ref:abelian-dedekind-short-intervals#thm-88-2|第{n}章 定理 {n}.2-->[第88章 定理 88.2](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-2)<!--/ref-->で何が足りなかったかは定量的にはっきりしていた。
+素数分布そのものに視線を戻そう。冒頭で掲げた問いの一つは、素数の個数が平方根程度の精度で読めるのになぜ素数の並び方の予想がなお残るのか、であった。まず$1$点の存在を問う**ルジャンドル予想**（Legendre's conjecture：すべての自然数$n \in \mathbb{N}$に対して$n^2 < p < (n + 1)^2$を満たす素数$p$が存在するか）を振り返ると、<!--ref:abelian-dedekind-short-intervals#thm-88-2|第{n}章 定理 {n}.2-->[第88章 定理 88.2](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-2)<!--/ref-->で何が足りなかったかは量化条件を含めてはっきりしていた。
 
-<!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->のように単位高さあたり$O(\log T)$個の零点が密集するため、RH（およびドゥデク＝グルニエ＝モルテニの手法）を用いても、すべての$x$について区間$(x, x + h]$に素数が保証される幅は$h \ge c\sqrt{x}\log x$にとどまる。ところが$x = n^2$のとき次の平方数までの幅は$(n + 1)^2 - n^2 = 2n + 1 = 2\sqrt{x} + 1$しかなく、$h$に残る$\log x = 2\log n$の因子ひとつぶんだけ区間が狭いのである。
+<!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->のように単位高さあたり$O(\log T)$個の零点が密集するため、<!--ref:abelian-dedekind-short-intervals#thm-88-2|第{n}章 定理 {n}.2-->[第88章 定理 88.2](./ch88-abelian-fields-and-short-interval-primes.md#thm-88-2)<!--/ref--> (1)で全$u \ge 2$について中心区間$\lvert p - u\rvert < R(u)$（ドゥデク＝グルニエ＝モルテニの手法）を押さえても、また(2)で任意の固定定数$C > 1$と十分大きな$x \ge x_0(C)$に対して片側区間$(x, x + C\sqrt{x}\log x]$に素数を保証しても、幅の主導項に$\sqrt{x}\log x$の対数因子が残る。ところが$x = n^2$のとき次の平方数までの幅は$(n + 1)^2 - n^2 = 2n + 1 = 2\sqrt{x} + 1$しかなく、$n = 10$（$10^2 = 100$と$11^2 = 121$の間）の検算から一般の$n$まで一貫して、$\log x = 2\log n$の因子ひとつぶんだけ区間が狭いのである。
 
 これに対し、冒頭の双子素数予想や**強いゴールドバッハ予想**（strong Goldbach conjecture：$2$より大きいすべての偶数$2N \ge 4$が$2$つの素数の和$p_1 + p_2 = 2N$として表せるか）は、短い区間に$1$個の素数を探すルジャンドル予想とも質を異にする。なぜなら、これらは**二つの整数が同時に素数である**という二点相関を問うているからである。
 
@@ -284,13 +291,13 @@ G(2N) &:= \sum_{n = 1}^{2N - 1} \mathbf{1}_{\mathcal{P}}(n)\,\mathbf{1}_{\mathca
 \end{aligned}
 $$
 
-と表される（明示公式で扱いやすいフォン・マンゴルト積$\Lambda(n)\Lambda(n + 2)$へ移すときの$(7, 9)$や$(25, 27)$のような素数冪対の誤差は<!--ex:epilogue#exr-90-4|問題 {n}.4-->[問題 90.4](../exercises/ex90.md#exr-90-4)<!--/ex-->で評価する）。双子素数予想は$\lim_{x \to \infty} T_2(x) = \infty$、強いゴールドバッハ予想はすべての$N \ge 2$で$G(2N) \ge 1$を主張する。
+と表される（明示公式で扱いやすいフォン・マンゴルト積$\Lambda(n)\Lambda(n + 2)$へ移すときの$(7, 9)$や$(25, 27)$のような素数冪対の誤差は<!--ex:epilogue#exr-90-4|問題 {n}.4-->[問題 90.4](../exercises/ex90.md#exr-90-4)<!--/ex-->で評価する）。冒頭の$x = 20$の素数列へ戻れば、$20$以下の素数自体は$2, 3, 5, 7, 11, 13, 17, 19$の$\pi(20) = 8$個ある一方、双子素数の始点を数える$T_2(20)$は$n = 3, 5, 11, 17$の$4$個、ゴールドバッハ対を数える$G(20)$は$(3, 17), (7, 13), (13, 7), (17, 3)$の$4$通りである。双子素数予想は$\lim_{x \to \infty} T_2(x) = \infty$、強いゴールドバッハ予想はすべての$N \ge 2$で$G(2N) \ge 1$を主張する。
 
 ### 篩の偶奇障壁——$x = 20$の計算とリウヴィル模型
 
 なぜディリクレGRHによって任意の固定法$q$の算術級数で誤差$O_q(\sqrt{x}(\log x)^2)$（<!--ref:unconditional-consequences#thm-87-2|第{n}章 定理 {n}.2-->[第87章 定理 87.2](./ch87-consequences-for-primes.md#thm-87-2)<!--/ref-->）が従っても、$T_2(x) \to \infty$や$G(2N) \ge 1$がすぐには導けないのだろうか。その構造的な壁が**篩の偶奇障壁**（parity barrier in sieve theory）である。
 
-ここで一つの落とし穴に注意しよう。それは素因数の重複度込み個数$\Omega(n) = \sum_{p \in \mathcal{P}} \nu_p(n)$が偶数か奇数かを指し、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->の<!--ex:zeta-euler#exr-4-4|問題 {n}.4-->[問題 4.4](../exercises/ex04.md#exr-4-4)<!--/ex-->で導入したリウヴィル関数$\lambda(n) = (-1)^{\Omega(n)}$の符号が核心である。この意味での偶奇は二で割った余りとは異なる<!--mn:mn-90-4-->。
+ここで一つの落とし穴に注意しよう。それは素因数分解の重複度を込めた素因数の個数$\Omega(n) := \sum_{p \in \mathcal{P}} \nu_p(n)$（<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->の$p$進指数$\nu_p(n)$の総和、$\Omega(1) := 0$）が偶数か奇数かを指し、**リウヴィル関数**（Liouville function）$\lambda(n) := (-1)^{\Omega(n)}$の符号が核心になる。この意味での偶奇は二で割った余りとは異なる<!--mn:mn-90-4-->。
 
 ::: margin mn-90-4 | 偶奇障壁における偶奇の意味 | この意味での偶奇は二で割った余りとは異なる
 篩法で区別しにくい「偶奇」とは、整数$n$自身が偶数か奇数か（$n \bmod 2$）ではなく、素因子の個数$\Omega(n)$の偶奇です。素数は$\Omega(p) = 1$で奇、$2$素数の積は$\Omega(p_1 p_2) = 2$で偶となるため、素因数個数の偶奇に反応しない量を見分ける難しさがここにあります。
@@ -333,9 +340,25 @@ $$
 >    = \frac{x}{d} + o_d(x) \qquad (x \to \infty) \tag{90.2}
 >    $$
 >
->    が成り立つ（同じ式(90.2)は任意の算術級数$n \equiv a \pmod d$に対する固定法の篩でも主項の共通性を反映する）。
+>    が成り立つ（ここで示しているのは固定した$d$に対する倍数$d \mid n$の個数の主項一致であり、一般の剰余類や$d$について一様な評価ではない）。
 
-**証明.** **(1)** <!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->の<!--ex:zeta-euler#exr-4-4|問題 {n}.4-->[問題 4.4](../exercises/ex04.md#exr-4-4)<!--/ex--> (2)より、すべての$n \in \mathbb{N}$で$(\lambda * \mathbf{1})(n) = \mathbf{1}_{\square}(n)$（平方数なら$1$、そうでなければ$0$）が成り立つ。両辺にメビウスの反転公式（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref--> (1)）を適用すると
+**証明.** **(1)** まず$\lambda$の完全乗法性を確かめる。任意の$m, n \in \mathbb{N}$と各素数$p \in \mathcal{P}$に対し、<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->の指数加法性$\nu_p(mn) = \nu_p(m) + \nu_p(n)$が成り立ち（有限個の素数を除き値は$0$）、両辺を$p \in \mathcal{P}$にわたって和をとると$\Omega(mn) = \Omega(m) + \Omega(n)$を得る。したがって
+
+$$
+\lambda(mn) = (-1)^{\Omega(mn)} = (-1)^{\Omega(m)}(-1)^{\Omega(n)} = \lambda(m)\lambda(n)
+$$
+
+がすべての$m, n \in \mathbb{N}$について成り立ち（$\lambda(1) = (-1)^0 = 1$）、$\lambda$は<!--ref:zeta-euler#def-4-2|第{n}章 定義 {n}.2-->[第4章 定義 4.2](./ch04-zeta-and-euler-product.md#def-4-2)<!--/ref-->の意味で**完全乗法的**である。
+
+次に約数和$(\lambda * \mathbf{1})(n) = \sum_{d \mid n} \lambda(d)$を計算する。$n = 1$では$\lambda(1) = 1 = \mathbf{1}_{\square}(1)$である。$n > 1$の素因数分解を$n = \prod_{j=1}^k p_j^{e_j}$（相異なる素数$p_j$、$e_j \ge 1$）とおくと、$n$の正の約数$d$は$d = \prod_{j=1}^k p_j^{a_j}$（$0 \le a_j \le e_j$）と一意に表され、$\lambda$の完全乗法性から$\lambda(d) = \prod_{j=1}^k (-1)^{a_j}$となる。積の分配則により約数和を因数分解すれば
+
+$$
+(\lambda * \mathbf{1})(n)
+= \sum_{d \mid n} \lambda(d)
+= \prod_{j=1}^k \left(\sum_{a_j = 0}^{e_j} (-1)^{a_j}\right)
+$$
+
+を得る。ここで各因子$\sum_{a=0}^{e_j} (-1)^a$は$e_j$が偶数なら$1$、奇数なら$0$に等しいため、積が$1$になるのはすべての$e_j$が偶数のときすなわち$n$が平方数のときに限り、そうでなければ$0$になる。ゆえにすべての$n \in \mathbb{N}$で$(\lambda * \mathbf{1})(n) = \mathbf{1}_{\square}(n)$（平方数なら$1$、そうでなければ$0$）が成り立つ。両辺にメビウスの反転公式（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref--> (1)）を適用すると
 
 $$
 \lambda(n)
@@ -355,9 +378,58 @@ $$
 
 が従う。
 
-**(2)** <!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->の<!--ex:zero-free-classical-wall#exr-31-1|問題 {n}.1-->[問題 31.1](../exercises/ex31.md#exr-31-1)<!--/ex--> (1)で無条件に証明された通り$M(u) = o(u)$（$u \to \infty$）であり、また自明な三角不等式よりすべての$u \ge 1$で$\lvert M(u)\rvert \le u$である。任意の$\varepsilon > 0$をとる。
+**(2)** まず、<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->の畳み込みと無条件の素数定理から$M(u) = o(u)$（$u \to \infty$）を示す。$(\mu\log)(n) := \mu(n)\log n$とおくと、<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref--> (2)の$\Lambda(n) = -\sum_{d \mid n}\mu(d)\log d$は$\Lambda = -(\mu\log) * \mathbf{1}$と表せる。両辺に右から$\mu$を畳み込めば、<!--ref:arithmetic-abel#prop-2-1|第{n}章 命題 {n}.1-->[第2章 命題 2.1](./ch02-arithmetic-and-abel-summation.md#prop-2-1)<!--/ref-->の結合律・交換律と$\mathbf{1} * \mu = \delta_1$より$\mu\log = -\mu * \Lambda$、すなわち$\mu(n)\log n = -\sum_{d \mid n}\mu(d)\Lambda(n/d)$が成り立つ。実数$u \ge 1$に対し$n = dm$の組で和の順序を交換し、<!--ref:prime-map#def-3-1|第{n}章 定義 {n}.1-->[第3章 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->の$\psi(t) = \sum_{1 \le m \le t}\Lambda(m)$を用いれば、
 
-まず$\frac{1}{R} < \frac{\varepsilon}{2}$を満たす整数$R \ge 1$を一つ固定する。$u \to \infty$で$M(u)/u \to 0$ゆえ、ある閾値$U_0 \ge 1$が存在してすべての$u \ge U_0$で$\lvert M(u)\rvert < \frac{\varepsilon}{4} u$が成り立つ。
+$$
+\begin{aligned}
+\sum_{1 \le n \le u} \mu(n)\log n
+&= -\sum_{1 \le d \le u} \mu(d) \sum_{1 \le m \le u/d} \Lambda(m) \\
+&= -\sum_{1 \le d \le u} \mu(d)\,\psi\!\left(\frac{u}{d}\right)
+\end{aligned}
+$$
+
+を得る。また<!--ref:arithmetic-abel#prop-2-1|第{n}章 命題 {n}.1-->[第2章 命題 2.1](./ch02-arithmetic-and-abel-summation.md#prop-2-1)<!--/ref--> (2)より$1 = \sum_{1 \le n \le u}\delta_1(n) = \sum_{1 \le n \le u}\sum_{d \mid n}\mu(d) = \sum_{1 \le d \le u}\mu(d)\lfloor u/d\rfloor$であり、小数部分$0 \le \{u/d\} = \frac{u}{d} - \lfloor u/d\rfloor < 1$（<!--ref:arithmetic-abel#sec-2-3|第{n}章 §{n}.3-->[第2章 §2.3](./ch02-arithmetic-and-abel-summation.md#sec-2-3)<!--/ref-->）と$\lvert\mu(d)\rvert \le 1$から
+
+$$
+\begin{aligned}
+\left\lvert u\sum_{1 \le d \le u} \frac{\mu(d)}{d}\right\rvert
+&= \left\lvert 1 + \sum_{1 \le d \le u} \mu(d)\!\left\{\frac{u}{d}\right\}\right\rvert \\
+&\le 1 + \lfloor u\rfloor
+\end{aligned}
+$$
+
+が成り立つ。
+
+ここで$E(t) := \psi(t) - t$（$t \ge 1$）とおくと、上の和は$-\sum_{1 \le d \le u}\mu(d)\psi(u/d) = -u\sum_{1 \le d \le u}\frac{\mu(d)}{d} - \sum_{1 \le d \le u}\mu(d)E(u/d)$と分解される。<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref--> (1)より$t \ge 2$で$E(t) = o(t)$（$t \to \infty$）であるから、任意の$\varepsilon > 0$を一つ固定すると、ある閾値$Y = Y(\varepsilon) \ge 2$が存在してすべての$t \ge Y$で$\lvert E(t)\rvert \le \varepsilon t$が成り立つ。一方、<!--ref:prime-map#def-3-1|第{n}章 定義 {n}.1-->[第3章 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->より$0 \le t < 2$では$\psi(t) = 0$であり、任意の$t \in [1, Y]$で$0 \le \psi(t) \le \psi(Y)$ゆえ$\lvert E(t)\rvert \le \psi(Y) + Y$と初等的に有界である。
+
+そこで$u \ge \max(2, Y) = Y$をとり、$E(u/d)$の和を$1 \le d \le u/Y$と$u/Y < d \le u$に分ける。$1 \le d \le u/Y$では$u/d \ge Y$ゆえ$\lvert E(u/d)\rvert \le \varepsilon u/d$であり、$t \mapsto 1/t$の単調減少性から$\sum_{1 \le d \le u}\frac{1}{d} \le 1 + \int_1^u \frac{dt}{t} = 1 + \log u$となるため、寄与の絶対値は$\varepsilon u(1 + \log u)$以下である。また$u/Y < d \le u$では引数$u/d$が$[1, Y]$に入るため、寄与の絶対値は$\bigl(\psi(Y) + Y\bigr)\lfloor u\rfloor \le \bigl(\psi(Y) + Y\bigr)u = O_Y(u)$で抑えられる。ゆえに
+
+$$
+\left\lvert \sum_{1 \le n \le u} \mu(n)\log n \right\rvert
+\le 1 + \lfloor u\rfloor + \varepsilon u(1 + \log u) + \bigl(\psi(Y) + Y\bigr)u
+$$
+
+となる。両辺を$u\log u > 0$で割り、固定した$\varepsilon > 0$のもとで$u \to \infty$の上極限をとれば
+
+$$
+0 \le \limsup_{u \to \infty} \frac{1}{u\log u}\left\lvert \sum_{1 \le n \le u} \mu(n)\log n \right\rvert
+\le \varepsilon
+$$
+
+を得る。$\varepsilon > 0$は任意であるから$\varepsilon \to 0+$として$\sum_{1 \le n \le u}\mu(n)\log n = o(u\log u)$が従う。さらに$u \ge 2$に対し、<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref--> (2)を$m_0 = 1,\ a_n = 1,\ f(t) = \log t$（$A(t) = \lfloor t\rfloor$）へ適用すると$\sum_{1 \le n \le u}\log(u/n) = \lfloor u\rfloor\log u - \sum_{1 \le n \le u}\log n = \int_1^u \frac{\lfloor t\rfloor}{t}\,dt$となるから、$0 \le \lfloor t\rfloor \le t$と合わせて
+
+$$
+\begin{aligned}
+\left\lvert M(u)\log u - \sum_{1 \le n \le u} \mu(n)\log n \right\rvert
+&\le \sum_{1 \le n \le u} \log\!\left(\frac{u}{n}\right) \\
+&= \int_1^u \frac{\lfloor t\rfloor}{t}\,dt \\
+&\le u
+\end{aligned}
+$$
+
+となる。よって$\lvert M(u)\rvert \le \frac{1}{\log u}\bigl\lvert\sum_{1 \le n \le u}\mu(n)\log n\bigr\rvert + \frac{u}{\log u} = o(u)$となり、$M(u) = o(u)$が無条件に示された。ペロン積分路の移動による$M(u)$の定量評価は<!--ex:zero-free-classical-wall#exr-31-1|第{n}章 問題 {n}.1-->[第31章 問題 31.1](../exercises/ex31.md#exr-31-1)<!--/ex-->で扱ったが、ここでは定性的な相殺$M(u) = o(u)$だけで足り、また三角不等式よりすべての$u \ge 1$で$\lvert M(u)\rvert \le u$である。
+
+続いて$L(x) = o(x)$を導くため、改めて任意の$\varepsilon > 0$をとる。まず$\frac{1}{R} < \frac{\varepsilon}{2}$を満たす整数$R \ge 1$を一つ固定する。$u \to \infty$で$M(u)/u \to 0$ゆえ、ある閾値$U_0 \ge 1$が存在してすべての$u \ge U_0$で$\lvert M(u)\rvert < \frac{\varepsilon}{4} u$が成り立つ。
 
 ここで$x \ge R^2 U_0$となる任意の実数$x$をとると、$\sqrt{x} \ge R$であり、さらに$1 \le r \le R$を満たす各$r$について$\frac{x}{r^2} \ge \frac{x}{R^2} \ge U_0$となる。(1)の和を有限頭部$1 \le r \le R$と尾部$R < r \le \sqrt{x}$に分けると
 
@@ -382,7 +454,7 @@ $$
 
 となる。任意の$\varepsilon > 0$で十分大きなすべての$x$に対し$\lvert L(x)\rvert/x < \varepsilon$となるため、$L(x) = o(x)$が証明された。
 
-**(3)** 固定した$d \in \mathbb{N}$と$x \ge 1$に対し、$d \mid n$を満たす$1 \le n \le x$は$n = dm$（$1 \le m \le x/d$）と一意に表せる。<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->の<!--ex:zeta-euler#exr-4-4|問題 {n}.4-->[問題 4.4](../exercises/ex04.md#exr-4-4)<!--/ex--> (1)の完全乗法性より$\lambda(dm) = \lambda(d)\lambda(m)$ゆえ、
+**(3)** 固定した$d \in \mathbb{N}$と$x \ge 1$に対し、$d \mid n$を満たす$1 \le n \le x$は$n = dm$（$1 \le m \le x/d$）と一意に表せる。(1)で示した完全乗法性より$\lambda(dm) = \lambda(d)\lambda(m)$ゆえ、
 
 $$
 \begin{aligned}
@@ -406,8 +478,8 @@ $$
 ## §90.5 テータリフトの展望と未来への読書案内
 
 ::: prereq
-### 二次ひねり残差とディリクレGRHの片側帰着 | <!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->
-補助法$q_0 = 18480 q'$と二次指標$\chi_{-d}$による非負重み残差$R_{q_0}(x)$の片側上界からの帰着。
+### 二次ひねり残差の片側帰着と外部入力の切り分け | <!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->・<!--ref:grh-rh-completion#sec-81-3|第{n}章 §{n}.3-->[第81章 §81.3](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3)<!--/ref-->
+補助法$q_0 = 18480 q'$と非負の素数冪重みから作る二次ひねり残差$R_{q_0}(x)$の片側上界による帰着、および外部入力定理との切り分け。
 
 ### CMテータ原点微分の付値下界とベーレント球面 | <!--ref:inert-prime-divisibility#thm-67-1|第{n}章 定理 {n}.1-->[第67章 定理 67.1](./ch67-cm-normal-form-and-inert-divisibility.md#thm-67-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
 周期尺度$J$正規化による$p$進整性・不活性素数付値下界と、球面疎集合を用いた許容データの存在。
@@ -438,38 +510,53 @@ $$
 
 ### 人とAIによる検証の次の仕事
 
-研究の道具としての**証明支援系**（proof assistant）やAIとの協働に目を向けると、2026年11月〜12月の出来事は「自動証明が一つ通れば研究が終わる」のではなく、人と計算機の新たな分業が始まったことを示している。<!--ch:lean-verification..verification-stages-->[第84章](./ch84-lean-formal-verification.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->の視点と§90.1の実践から、次の仕事として少なくとも三つの課題が浮かぶ。
+研究の道具としての**証明支援系**（proof assistant）やAIとの協働に目を向けると、2026年11月〜12月の出来事は「自動証明が一つ通れば研究が終わる」のではなく、人と計算機の新たな分業が始まったことを示している。<!--ch:lean-verification..verification-stages-->[第84章](./ch84-lean-formal-verification.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->の視点と<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->の実践から、次の仕事として少なくとも三つの課題が浮かぶ。
 
 - **背景入力定理の形式化**
-  2026年11月〜12月の形式証明は標準3公理への依存を監査したものの、個々の命題を人間が読む際には既存の教科書定理との対応づけが欠かせない。たとえば本書第IV部で用いた射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）や有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）、あるいは<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->（[`[Paulin]`](../references/bibliography.md#bib-paulin), [`[RV99]`](../references/bibliography.md#bib-rv99)）のような標準定理の全体系を汎用ライブラリへ整備し続ける地道な形式化が必要である。
+  2026年11月〜12月の形式証明は標準3公理への依存を監査したものの、個々の命題を人間が読む際には既存の教科書定理との対応づけが欠かせない。たとえば本書第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）で用いた射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）や有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）、あるいは<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->（[`[Paulin]`](../references/bibliography.md#bib-paulin), [`[RV99]`](../references/bibliography.md#bib-rv99)）のような標準定理の全体系を汎用ライブラリへ整備し続ける地道な形式化が必要である。
 - **仮定・境界条件・原文比較の点検**
-  §90.1で実際に読み比べた通り、同じ「デデキントゼータのERH」であっても、[`[OAI26]`](../references/bibliography.md#bib-oai26)の`IsDedekindZeta`は解析接続の存在を仮定側に置いて$s = 1$の値を不問にする一方、[`[SutZeros26]`](../references/bibliography.md#bib-sutzeros26)の`Statement`は極を除去した整関数$(s - 1)\zeta_F(s)$の存在と$\operatorname{Re}(s) > 0$を主張する。また`HeckeArtin.lean`が開臨界帯内の極の位置を臨界線上に制限するだけで極の不在までは単独で述べないのに対し、`ArtinHolomorphy.lean`は整関数性を直接述べる。このようにLeanの型シグネチャと古典文献の定式化を一行ずつ照合し、暗黙の仮定や全関数化の規約を見落とさない仕事は、人間の数学者にしか担えない監査である（[`[Sut26]`](../references/bibliography.md#bib-sut26), [`[SutERH26]`](../references/bibliography.md#bib-suterh26)）。
+  <!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->で実際に読み比べた通り、同じ「デデキントゼータのERH」であっても、[`[OAI26]`](../references/bibliography.md#bib-oai26)の`IsDedekindZeta`は解析接続の存在を仮定側に置いて$s = 1$の値を不問にする一方、[`[SutZeros26]`](../references/bibliography.md#bib-sutzeros26)の`Statement`は極を除去した整関数$(s - 1)\zeta_F(s)$の存在と$\operatorname{Re}(s) > 0$を主張する。また`HeckeArtin.lean`が開臨界帯内の極の位置を臨界線上に制限するだけで極の不在までは単独で述べないのに対し、`ArtinHolomorphy.lean`は整関数性を直接述べる。このようにLeanの型シグネチャと古典文献の定式化を一行ずつ照合し、暗黙の仮定や全関数化の規約を見落とさない仕事は、人間の数学者にしか担えない監査である（[`[Sut26]`](../references/bibliography.md#bib-sut26), [`[SutERH26]`](../references/bibliography.md#bib-suterh26)）。
 - **巨大証明の圧縮と人間による査読・再構成**
   約1,700万行の原版[`[Alp26]`](../references/bibliography.md#bib-alp26)が約30万行の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)へ整理され、さらにルビンスタインの解説ノート[`[Rub26]`](../references/bibliography.md#bib-rub26)や**レオニダス・アスキアナキス**（Leonidas Askianakis）の58ステップ逆向き監査[`[Ask26]`](../references/bibliography.md#bib-ask26)へと凝縮されていく過程は、クレイ数学研究所の2026年12月4日声明[`[CMI26]`](../references/bibliography.md#bib-cmi26)が強調した「計算機による検証」と「人間の数学者による深い理解と査読」の距離を埋める営みにほかならない。
 
-### 9部を貫く一本の問いと未来への読書案内
+### 全17部を貫く問いと未来への読書案内
 
-ここで、<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->からここまで歩んできた全9部の道筋を、ただ一本の問いで結び直してみよう。その問いとは、「**素数という離散的な階段（足し算の世界）と、オイラー積（掛け算の世界）の間の翻訳機をどう設計すれば、すべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$に縛り上げる不等式が生まれるか**」という問いであった。
+ここで、<!--ch:prologue-->[序章](./ch00-prologue.md)<!--/ch-->と<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->から歩んできた全17部の道筋を、最初の疑問に戻って確かめ直そう。出発点にあったのは、リーマン予想に至る議論を「自分の頭で理解したい」という思いであった。まず知りたかったのは、素数を一つずつ数える$\pi(x)$や、オイラー積の対数微分で現れる重み$\log p$を素数冪$p^k$ごとに足す$\psi(x)$が、素数ごとの因子を掛け合わせる**積**$\prod_p (1 - p^{-s})^{-1}$とどうつながるのかということである。
 
-1. **足し算と掛け算の翻訳機を作る（<!--ch:arithmetic-abel..zero-free-classical-wall-->[第2章](./ch02-arithmetic-and-abel-summation.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）**
-   部分和分とオイラー積で素数階段と$\zeta(s)$を結び、複素解析のコーシー積分・一致の定理・留数・ガンマ関数・アダマール分解を経て、リーマンの関数等式と明示公式$\psi_0(x) = x - \sum_\rho \frac{x^\rho}{\rho} - \cdots$を手に入れた。しかし古典的な$3 + 4\cos\theta + \cos 2\theta \ge 0$のような局所不等式は$\operatorname{Re}(s) = 1$をわずかに押し込むのが限界であり、素数定理までは届いても臨界線$\operatorname{Re}(s) = \frac{1}{2}$には届かなかった。
-2. **別世界の完全証明と片側帰着（<!--ch:polynomial-rings..quadratic-twist-reduction-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
-   そこで有限体上の超楕円曲線という平行世界へ渡り、ハッセ微分と補助多項式によるステパノフ法で「重複度と次数を比べる」ことで曲線版リーマン予想の特別な場合を初等的に証明した。整数へ戻る橋としてランダウの正値性定理に基づく片側帰着を築き、補助法$q_0 = 18480 q'$と二次ひねり$\chi_{-d}$による非負重み残差$R_{q_0}(x)$の片側上界へ問題を変換した。
-3. **CM体の可除性・連鎖テータリフト・形式監査（<!--ch:number-fields..least-nonresidue-primality-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->）**
-   整数環に代えてCM体上のエルミート格子と総定値ユニタリ群上の代数的保型形式を組み立て、CMテータ原点微分の不活性素数での可除性、ベーレント球面による疎な座標配置、二本のテータリフト鎖のシーソー恒等式、定理B・定理A・定理Cの結合による主要不等式$(\star)$を経てディリクレGRH・RHへ到達し、さらにLean命題の監査と具体的な素数・非剰余への帰結までを辿り切った。
+そして、$\pi(x)$と$\operatorname{Li}(x)$の**比**$\pi(x)/\operatorname{Li}(x)$が$1$に近づく（大まかな増え方が揃う）だけでなく、素数計数の誤差である両者の**差**$\pi(x) - \operatorname{Li}(x)$を$O(\sqrt{x}\log x)$に抑えるには、なぜ$\zeta(s)$の非自明零点の実部がすべて$\frac{1}{2}$である必要があり、それをどう示すのかが問題になった。
 
-これから読者が本書の先にある専門書や原典へ踏み出すために、本書で手を動かした章・節から「何を読み、次に自分で何を計算してみるか」を分野別に挙げておく。書誌リンクは[参考文献一覧](../references/bibliography.md)の該当項目に直結している。
+1. **素数の計数と重み付き和を$\zeta(s)$の積と零点で表す（<!--ch:arithmetic-abel..zero-free-classical-wall-->[第2章](./ch02-arithmetic-and-abel-summation.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）**
+   オイラー積の対数微分と部分和分で素数の階段と$\zeta(s)$を結び、複素積分・一致の定理・留数・ガンマ関数・アダマール分解を経て、関数等式と明示公式$\psi_0(x) = x - \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho} - \log(2\pi) - \frac{1}{2}\log(1 - x^{-2})$（零点和は高さ$\lvert\gamma\rvert \le T$について対称な極限）を導いた。
 
-- **ゼータ関数・零点統計・篩法を深める**
-  <!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->や<!--ch:explicit-formula..zero-free-classical-wall-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で測った零点の高さと素数誤差の関係をさらに掘り下げたいなら、エドワーズ[`[Edw74]`](../references/bibliography.md#bib-edw74)で1859年論文の数値計算法を追い、ティッチマーシュ[`[Tit86]`](../references/bibliography.md#bib-tit86) §13.2・§14.25でリンデレーフ予想$\zeta(\frac{1}{2} + it) \ll_\varepsilon (\lvert t\rvert + 2)^\varepsilon$とメビウス和$M(x) = O_\varepsilon(x^{1/2+\varepsilon})$の同値性を、<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の水平積分路を$\sigma = \frac{1}{2} + \varepsilon$へ移す計算で自分の手で確かめてみよう。さらに§90.4で出会った篩の偶奇障壁が実戦の篩でどう現れるかは、ダヴェンポート[`[Dav00]`](../references/bibliography.md#bib-dav00)およびイワニエツ＝コワルスキー[`[IK04]`](../references/bibliography.md#bib-ik04)の篩法の章を開き、セルバーグの上界篩で双子素数の上界$O(x/(\log x)^2)$を導く計算を実際に書いてみると、なぜ下界が出ないのかが数式の感触として見えてくる。
-- **有限体上の曲線から高次元多様体のヴェイユ予想へ**
-  <!--ch:frobenius-function-field..stepanov-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で超楕円曲線の点数を数えた体験を広げたいなら、ロケット[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1でアルティンが1921年の学位論文で行った$2$次関数体ゼータ零点の検算例を追い、さらにプーネン[`[Poo17]`](../references/bibliography.md#bib-poo17) §§7.4–7.5およびドリーニュ[`[Del74]`](../references/bibliography.md#bib-del74) 定理 (1.6)に進んでみよう。手計算の課題として、$\mathbb{F}_p$上の$2$次曲面（たとえば$x_0 x_3 - x_1 x_2 = 0$の$\mathbb{P}^3$内射影モデル）の$\mathbb{F}_{p^n}$-有理点個数を$(p^n + 1)^2$と数えて母関数$Z(X, u)$がどう有理式にまとまるかを計算すれば、曲線から高次元への橋がぐっと身近になる。
-- **代数的整数論・類体論と二つの保型形式の標準文献**
-  <!--ch:number-fields..mass-inner-product-theta-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->と<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->の先に進むなら、ミルン[`[Milne20]`](../references/bibliography.md#bib-milne20)の整数環・単数群と類数公式、および類体論[`[CFT20]`](../references/bibliography.md#bib-cft20) Chapter I Theorem 4.16（クロネッカー＝ウェーバーの定理）を読み、本節で参照した<!--ref:epilogue#prop-90-1|命題 {n}.1-->[命題 90.1](#prop-90-1)<!--/ref-->の体$L = \mathbb{Q}(\sqrt[3]{2}, e(1/3))$において小さな素数$p = 5, 7, 13, 31$がどう素イデアル分解するかを手計算してみよう（$p = 31$では$4^3 = 64 \equiv 2 \pmod{31}$かつ$31 \equiv 1 \pmod 3$ゆえ完全分解し、$L_3$のオイラー因子が$(1 - 31^{-s})^{-6}$になる）。保型形式については、重さ$2k$の規約差に注意しながら[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4で上半平面の理論を深め、総定値群上の代数的保型形式の標準定義をグリーンバーグ＝ヴォイト[`[GV]`](../references/bibliography.md#bib-gv) Definition 2.2・Proposition 2.3で読むと<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の議論がそのまま現代論文の言葉へ翻訳される。
-- **2026年の形式証明と人間向け再構成の一次監査**
-  <!--ch:cm-theta-behrend..verification-stages-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->と§90.1の実践として、サーナウ短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Statements.lean`, `Main.lean`, `MainInequality.lean`）、ルビンスタインの短縮版解説v1.5.15と原版ゼータ解説v2[`[Rub26]`](../references/bibliography.md#bib-rub26)、そしてアスキアナキス[`[Ask26]`](../references/bibliography.md#bib-ask26)の逆向き監査論文を手元に並べて読もう。`Statements.lean`の型定義から`Main.lean`の結論、さらに`OneSidedBound.lean`へと逆向きに定義をたどり、仮定の量化順序が<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の式と一致するかを自分の手で照合することが、AI時代の数学を読む最も確かな作法になる。
+   <!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->では$3 + 4\cos\theta + \cos 2\theta \ge 0$から無零点領域$\beta < 1 - \frac{c_0}{\log(\lvert\gamma\rvert + 2)}$と誤差項付き素数定理を得て比$\pi(x)/\operatorname{Li}(x) \to 1$を示した。しかし、実軸上の点$\sigma > 1$における極$s = 1$の寄与と、異なる点$\sigma + i\gamma$における高さ$\gamma$の零点$\rho = \beta + i\gamma$の寄与および高さにつれて増える$O(\log(\lvert\gamma\rvert + 2))$の項を見比べるその見積りでは、$\lvert\gamma\rvert$とともに無零点幅が$0$へ縮むため、$\operatorname{Re}(s) = \frac{1}{2}$までは届かなかった（この種の手法一般の不可能性を断定するものではない）。
+2. **有限体上の曲線での試算と整数の片側目標（<!--ch:polynomial-rings..quadratic-twist-reduction-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
+   有限体上の多項式と曲線に移り、<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では奇標数の二重被覆$y^2 = f(x)$についてハッセ微分と補助多項式の次数比較（ステパノフ法）から全拡大体上の一様な平方根評価を示し、滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）と合同ゼータの有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）を外部入力に用いて曲線版リーマン予想とハッセ＝ヴェイユ境界を確かめた。整数では多項式の次数やフロベニウス写像による同じ手法が使えないため、<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では別にランダウの正値性定理を用い、補助法$q_0 = 18480 q'$と二次指標$\chi_{-d}$に対する残差$R_{q_0}(x)$の片側上界$R_{q_0}(u) \le u^{\beta - 1}$を目標に据えた。素数冪に掛ける重み$\Lambda(n)(1 - \chi_{-d}(n))\mathbf{1}_{n \equiv 1 \pmod{q_0}}$は非負でも主項を引いた残差$R_{q_0}(x)$（や後の合計残差$R$）自体の符号は不明だが、上から抑えて$u^{\beta - 1} - R_{q_0}(u) \ge 0$を作れば正値性からディリクレGRHとRHが従う。
+3. **同じ独立列のグラム行列式比較から素数計数の誤差へ戻る（<!--ch:number-fields..least-nonresidue-primality-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->）**
+   CM体上のエルミート格子と総定値ユニタリ群上の保型形式の空間で、テータリフトの鎖から取り出した同じ一次独立列のグラム行列式（複素外積のノルムの二乗）を、不活性素数での可除性による上界と内積公式・積公式による下界の両側から比較し、合計残差$R$を経て片側上界$R_{q_0}(u) \le u^{\beta - 1}$を導いた。これを<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の帰着へ戻すと、とくに$q' = 1$から$\zeta(s)$のRHと素数計数の誤差$\pi(x) - \operatorname{Li}(x) = O(\sqrt{x}\log x)$が得られる。さらに一般の$q' \in \mathbb{N}$を動かして得るすべてのディリクレ指標に対するGRHから、<!--ch:unconditional-consequences..least-nonresidue-primality-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->の算術級数や有限アーベル拡大、最小平方非剰余・判定証人の評価へと戻った。
 
-冒頭に並べた$3, 5, 7, 11, 13, 17, 19$の素数の列は、2000年以上前から何も変わらずそこに並んでいる。変わったのは、その列を複素平面の波として聴き取り、有限体の曲線に鏡像を見出し、CM体の格子とテータリフトで縛り上げ、計算機の型検査で一字ずつ確かめられるようになった私たちの眼のほうである。リーマン予想の先にそびえる非可換数体・統計・BSD予想・双子素数の山脈もまた、こうして次の世代の手計算と新しい道具を待っている。
+   なお、素数の問いへ戻るこの推論と、前提や検査の整理とは混ぜずに区別しておく。<!--ref:grh-rh-completion#sec-81-3|第{n}章 §{n}.3-->[第81章 §81.3](./ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3)<!--/ref-->で切り分けた通り、上の帰着は同時非消滅や保型モーメント・ラリス内積公式など[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部定理を入力として受け取った上で成り立つ。また<!--ch:original-main-inequality-cells..verification-stages-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->は、原版の長い窓経路との比較と、Lean 4の定義・非循環性・公開検証段階を独立に点検する章であった。
+
+この点検で確かめた通り、型検査器が行うのは**固定された定義と公理（標準3公理など）のもとで証明項が命題の型に合致するか**の検査であり、証明が意図した数学を表しているかまで自動的に保証するものではない。たとえば<!--ch:lean-verification-->[第84章](./ch84-lean-formal-verification.md)<!--/ch-->では、`a / 0 = 0`や総和可能でない場合に$0$を返す`tsum`は定義域外を既定値で埋める全関数規約にすぎないため、古典的な$\zeta(s)$との$s \ne 1$での一致は、`riemannZeta`の$\mathbb{C} \setminus \{1\}$上の正則性と$\operatorname{Re}(s) > 1$での級数表示から一致の定理によって別に証明した。あわせて`RiemannHypothesis`の定義では、負の偶数の自明零点$s = -2(n + 1)$（$n \in \mathbb{Z}_{\ge 0}$）を除く条件と、条件$s \ne 1$によって極$s = 1$を除く条件とがそれぞれ課されているかを人が点検した（`s ≠ 1`を欠けば$s = 1$の規約値次第で別の命題になる）。
+
+<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->でも、$s = 1$の値を問わず開臨界帯$0 < \operatorname{Re}(s) < 1$の零点だけを扱う`IsDedekindZeta`の命題と、極を除いた整関数$(s - 1)\zeta_F(s)$の$\operatorname{Re}(s) > 0$全域（$s = 1$の非零性や$\operatorname{Re}(s) \ge 1$の無零点性を含む）を扱う命題とでは範囲が異なっていた。こうした定義と計算の確かめ方を先の専門書・原典へつなぐため、分野ごとの読書案内を記しておこう（書誌リンクは[参考文献一覧](../references/bibliography.md)に直結している）。
+
+まず、<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->や<!--ch:explicit-formula..zero-free-classical-wall-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で扱った零点の位置と素数・算術級数の誤差を深めるには、**ハロルド・エドワーズ**（Harold M. Edwards）[`[Edw74]`](../references/bibliography.md#bib-edw74)で1859年論文の数値計算とリーマン＝ジーゲル公式を追い、**エドワード・ティッチマーシュ**（E. C. Titchmarsh）[`[Tit86]`](../references/bibliography.md#bib-tit86)へ進むのがよい。
+
+[`[Tit86]`](../references/bibliography.md#bib-tit86)では、臨界線上の$\zeta(s)$自体の増大度を測る**リンデレーフ予想**（Lindelöf hypothesis：すべての$\varepsilon > 0$に対し$\zeta\bigl(\frac{1}{2} + it\bigr) = O_\varepsilon\bigl((\lvert t\rvert + 2)^\varepsilon\bigr)$、[`[Tit86]`](../references/bibliography.md#bib-tit86) §13.2）と、逆数$1/\zeta(s)$の係数和であるメビウス和評価「すべての$\varepsilon > 0$に対し$M(x) = O_\varepsilon(x^{1/2+\varepsilon})$」がRHと同値になる**リトルウッド**（J. E. Littlewood）の同値定理（[`[Tit86]`](../references/bibliography.md#bib-tit86) §14.25）を区別して読もう。後者で$M(x) = O_\varepsilon(x^{1/2+\varepsilon})$からRHを出す逆向きは部分和分だけで$1/\zeta(s)$の正則性が従う一方、RHから$M(x)$の評価を導く順向きは<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の積分路移動だけでは済まず、$\delta > 0$を固定してRHから$\sigma \ge \frac{1}{2} + \delta$における縦線評価$1/\zeta(\sigma + it) \ll_{\delta, \varepsilon} (\lvert t\rvert + 2)^\varepsilon$を引き出したうえでペロン積分を$\operatorname{Re}(s) = \frac{1}{2} + \delta$へ移す手順を確かめよう。
+
+また<!--ref:epilogue#sec-90-4|§{n}.4-->[§90.4](#sec-90-4)<!--/ref-->で見た篩の偶奇障壁が実際の篩法でどう現れるかは、**ハロルド・ダヴェンポート**（Harold Davenport）[`[Dav00]`](../references/bibliography.md#bib-dav00)および**ヘンリク・イワニエツ＝エマニュエル・コワルスキー**（Henryk Iwaniec and Emmanuel Kowalski）[`[IK04]`](../references/bibliography.md#bib-ik04)の篩法の章を開き、セルバーグの上界篩で双子素数の上界$O\bigl(x/(\log x)^2\bigr)$を導く計算を追うと、なぜ同じ枠組みから下界が出ないのかが式で見えてくる。
+
+次に、<!--ch:frobenius-function-field..stepanov-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で曲線の点数を数えた経験を高次元多様体のヴェイユ予想へ広げるなら、**ペーター・ロケット**（Peter Roquette）[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1でアルティンが1921年の学位論文で行った$2$次関数体ゼータ零点の検算例を追い、**ビョルン・プーネン**（Bjorn Poonen）[`[Poo17]`](../references/bibliography.md#bib-poo17) §§7.4–7.5およびドリーニュ[`[Del74]`](../references/bibliography.md#bib-del74) 定理 (1.6)に進んでみよう。$\mathbb{F}_p$上の$2$次曲面（たとえば$\mathbb{P}^3$内の$x_0 x_3 - x_1 x_2 = 0$）の$\mathbb{F}_{p^n}$-有理点個数を$(p^n + 1)^2$と数えて母関数$Z(X, u)$が有理式にまとまる様子を手計算すると、曲線から高次元への見通しが掴みやすい。
+
+続いて代数的整数論・類体論と二つの保型形式については、<!--ch:number-fields..mass-inner-product-theta-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->と<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->を出発点に、**ジェームズ・ミルン**（James S. Milne）[`[Milne20]`](../references/bibliography.md#bib-milne20)の整数環・単数群と類数公式、および類体論[`[CFT20]`](../references/bibliography.md#bib-cft20) Chapter I Theorem 4.16（クロネッカー＝ウェーバーの定理）を読み、本章の<!--ref:epilogue#prop-90-1|§{n}.1 命題 {n}.1-->[§90.1 命題 90.1](#prop-90-1)<!--/ref-->で扱った正規閉包$L = \mathbb{Q}(\sqrt[3]{2}, e(1/3))$で素数$p = 5, 7, 13, 31$がどう素イデアル分解するかを計算してみよう（$p = 31$では$4^3 = 64 \equiv 2 \pmod{31}$かつ$31 \equiv 1 \pmod 3$ゆえ完全分解し、オイラー因子は$(1 - 31^{-s})^{-6}$になる）。保型形式は、重さ$2k$の規約差に注意しながら[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4で上半平面の理論を読み、総定値群上の代数的保型形式の標準定義を**マシュー・グリーンバーグ＝ジョン・ヴォイト**（Matthew Greenberg and John Voight）[`[GV]`](../references/bibliography.md#bib-gv) Definition 2.2・Proposition 2.3で照合すると<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の議論が現代論文の定式化とつながる。
+
+最後に、<!--ch:cm-theta-behrend..verification-stages-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->と<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->で行った型シグネチャと境界条件の照合を引き継ぐなら、サーナウ短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Statements.lean`, `Main.lean`, `MainInequality.lean`）、ルビンスタインの短縮版解説v1.5.15と原版ゼータ解説v2[`[Rub26]`](../references/bibliography.md#bib-rub26)、およびアスキアナキス[`[Ask26]`](../references/bibliography.md#bib-ask26)の逆向き監査論文を並べて読もう。`Statements.lean`の型定義から`Main.lean`の結論、さらに`OneSidedBound.lean`へと逆向きに定義をたどり、仮定の量化順序が<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の式と一致するかを自分の手で確かめることが、計算機検証の時代に数学を自分のものとして読む確かな習慣になる。
+
+冒頭で数えた$20$以下の素数$\pi(20) = 8$個と、その中の双子素数の始点$4$個（$n = 3, 5, 11, 17$）に戻ろう。素数がいくつあるかを数える$\pi(x)$については、[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部入力定理に基づく$\zeta(s)$のリーマン予想から、比$\pi(x)/\operatorname{Li}(x) \to 1$だけでなく素数計数の誤差が$\pi(x) - \operatorname{Li}(x) = O(\sqrt{x}\log x)$に収まることが言え、ディリクレGRHから固定法の算術級数の誤差や$\mathbb{Q}$上の有限アーベル拡大、奇素数の最小平方非剰余・奇合成数の小さな証人も導ける。一方、双子素数の始点$T_2(x)$が無数に続くかどうかは二点同時の素数条件であり、<!--ref:epilogue#sec-90-4|§{n}.4-->[§90.4](#sec-90-4)<!--/ref-->で証明したのは固定した$d$の倍数の主項だけでは素数を消す重みと残す重みを区別できないことに限られ、本書で得た一変数の評価からは二点の同時性までは導けていない。
+
+また、正規閉包のガロア群が非可換な数体（有理数体上のアーベル拡大でない数体）を含む全数体のデデキントゼータ関数については、本書から導かれる範囲とは別に<!--ref:epilogue#sec-90-2|§{n}.2-->[§90.2](#sec-90-2)<!--/ref-->で論じた二つの形式証明の公開命題があり、公開検証の段階を踏まえて本書の帰結とも未解決問題とも区別して位置づけられる。そのさらに先には、無限位数指標や高次保型$L$関数、零点の重複度と間隔統計、楕円曲線のBSD予想、短区間の対数因子ひとつぶんの隙間が未解決の問いとして残っている。
+
+同じ$20$以下の$8$個、始点$4$個を前にして、なぜ素数計数の誤差は零点の実部から抑えられ、どこから先が本書の評価だけでは届かないのかを、いま自分の言葉で説明できるだろうか。まだ曖昧な変形や確かめ足りない条件が残っていれば、いつでも立ち止まって途中の章へ戻り、式を一行ずつ追い直せばよい。<!--ch:prologue-->[序章](./ch00-prologue.md)<!--/ch-->に記した通り、目の前の式の変形から素数を数える最初の問いへ戻る道筋まで一つずつ納得し、リーマン予想を自分の頭で理解したいと思う人の手元で、この本がこれからも役に立つことを願っている。
 
 ---
 
@@ -482,11 +569,11 @@ $$
 ::: info 章末余白コラム：ヒルベルト第8問題とラングランズの手紙——ヴェイユの曲線から未来の読者へ
 1900年8月、パリの国際数学者会議で**ダフィット・ヒルベルト**（David Hilbert）が数学の将来に向けた問題群を提示した（当日の講演では時間の都合で一部のみが語られたが、のちに23の問題として公刊された[`[Hil00]`](../references/bibliography.md#bib-hil00)）。その公刊問題集の**第8問題（素数の問題）**を開くと、ヒルベルトはリーマンによる$\zeta(s)$の零点分布と素数計数公式の精密化を挙げた直後に、ゴールドバッハの問題（当時は$1$を素数に含める表現で書かれることもあったが、現在の$1 \notin \mathcal{P}$の規約のもとでは$2$より大きいすべての偶数を$2$個の素数の和で表す問いにあたる）と、差が$2$の素数対が無数に存在するかという問いを同じ問題の中に並べている。
 
-126年の時を経て、本編§90.4で確かめた通り、$\zeta(s)$の零点の実部を抑えることと、偶奇障壁の向こうにある二点相関の問いとは異なる困難を伴っていた。それでもヒルベルトが「素数の分布」という一つの見出しの下に両者を置いた直観は、足し算と掛け算が交差する数論の核心をまっすぐに射抜いていたといえる。
+126年の時を経て、本編<!--ref:epilogue#sec-90-4|§{n}.4-->[§90.4](#sec-90-4)<!--/ref-->で確かめた通り、$\zeta(s)$の零点の実部を抑えることと、偶奇障壁の向こうにある二点相関の問いとは異なる困難を伴っていた。それでもヒルベルトが「素数の分布」という一つの見出しの下に両者を置いた直観は、足し算と掛け算が交差する数論の核心をまっすぐに射抜いていたといえる。
 
-もう一つの道標が、1967年1月に**ロバート・ラングランズ**（Robert Langlands）が**アンドレ・ヴェイユ**（André Weil）へ宛てて書いた17ページの手紙[`[Lang67]`](../references/bibliography.md#bib-lang67)である。手紙の冒頭でラングランズは、ヘッケの$L$級数やアルティンの$L$級数など数論に現れるさまざまなオイラー積を挙げながら、それらを含むより一般的な「保型形式に付随するオイラー積」の理論とその間の対応が存在するのではないか、とヴェイユに問いかけた。本編§90.1の実$3$次体$\mathbb{Q}(\sqrt[3]{2})$に現れた$S_3$の$2$次元表現のアルティン$L$関数と保型形式との結びつきは、まさにこの手紙が切り拓いたプログラムの最初の試金石の一つであった。
+もう一つの道標が、1967年1月にラングランズがヴェイユへ宛てて書いた17ページの手紙[`[Lang67]`](../references/bibliography.md#bib-lang67)である。手紙の冒頭でラングランズは、ヘッケの$L$級数やアルティンの$L$級数など数論に現れるさまざまなオイラー積を挙げながら、それらを含むより一般的な「保型形式に付随するオイラー積」の理論とその間の対応が存在するのではないか、とヴェイユに問いかけた。本編<!--ref:epilogue#sec-90-1|§{n}.1-->[§90.1](#sec-90-1)<!--/ref-->の実$3$次体$\mathbb{Q}(\sqrt[3]{2})$の正規閉包に現れた$S_3$の$2$次元表現のアルティン$L$関数と保型形式との結びつきは、まさにこの手紙が切り拓いたプログラムの最初の試金石の一つであった。
 
-手紙の受け手であるヴェイユ自身は、1940年代に有限体上の任意の滑らかな射影曲線について合同ゼータ関数のリーマン予想を証明し、1949年の論文[`[Weil1949]`](../references/bibliography.md#bib-weil1949)でそれが高次元代数多様体へ一般化できること（ヴェイユ予想、のちに**ピエール・ドリーニュ** Pierre Deligne[`[Del74]`](../references/bibliography.md#bib-del74)が完成）を定式化した。本書第IV部では、文献[`[Poo06]`](../references/bibliography.md#bib-poo06)・[`[Han96]`](../references/bibliography.md#bib-han96)に基づく射影モデルと有理性・関数等式の土台の上で、奇標数上の超楕円曲線$y^2 = f(x)$という特別な場合にステパノフ法（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)・[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）を手計算から再現したにすぎない。
+手紙の受け手であるヴェイユ自身は、1940年代に有限体上の任意の滑らかな射影曲線について合同ゼータ関数のリーマン予想を証明し、1949年の論文[`[Weil1949]`](../references/bibliography.md#bib-weil1949)でそれが高次元代数多様体へ一般化できること（ヴェイユ予想、のちにドリーニュ[`[Del74]`](../references/bibliography.md#bib-del74)が完成）を定式化した。本書第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）では、文献[`[Poo06]`](../references/bibliography.md#bib-poo06)・[`[Han96]`](../references/bibliography.md#bib-han96)に基づく射影モデルと有理性・関数等式の土台の上で、奇標数上の超楕円曲線$y^2 = f(x)$という特別な場合にステパノフ法（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)・[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）を手計算から再現したにすぎない。
 
 有限体上の曲線でヴェイユが開いた扉から、高次元多様体、ディリクレGRH、そして未だ全貌を現さない一般のラングランズ対応と素数対の謎まで——数と関数の間を行き来する冒険は、これから本書を閉じる読者自身の手へと引き継がれる。
 :::
