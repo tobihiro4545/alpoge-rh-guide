@@ -1,6 +1,6 @@
 # 第<!--chnum:lean-verification-->84<!--/chnum-->章 証明支援系Lean 4と全関数化の規約——ゼータ関数とディリクレ$L$関数の定義監査
 
-もし形式化の途中で「絶対収束しない無限級数には値$0$を返す」という規約を置いたなら、級数の定義式に$s = \frac{3}{4}$を代入した瞬間にその値は$0$になる。実数$s = \frac{3}{4}$のときの$\sum_{n=1}^\infty n^{-3/4}$で、任意の自然数$M \in \mathbb{N}$に対して二進区間$M < n \le 2M$の部分和を下から評価しよう。
+<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->と前章（<!--ch:long-window-comparison-->[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で二つの帰着経路を比較し、形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理と紙の上の論証がどう噛み合うかを整理した。しかし「コンピュータ上で証明コードがエラーなく通った」という事実だけで本書の$\zeta(s)$やディリクレ$L$関数についての予想が示されたと言えるかどうかは、紙の複素解析だけでは判定できない。たとえば形式化の途中で「絶対収束しない無限級数には値$0$を返す」という規約を置いたなら、級数の定義式に$s = \frac{3}{4}$を代入した瞬間にその値は$0$になる。実数$s = \frac{3}{4}$のときの$\sum_{n=1}^\infty n^{-3/4}$で、任意の自然数$M \in \mathbb{N}$に対して二進区間$M < n \le 2M$の部分和を下から評価しよう。
 
 $$
 \begin{aligned}
@@ -14,13 +14,13 @@ $$
 
 したがって、コンピュータ上で証明コードがエラーなく通ったとしても、**その最終定理が解析接続された$\zeta(s)$とディリクレ$L$関数についてのリーマン予想（RH）・一般化リーマン予想（GRH）を述べているか**を、定義まで遡って確かめる必要がある。
 
-<!--ref:main-inequality#thm-80-1|第{n}章 定理 {n}.1-->[第80章 定理 80.1](./ch80-main-inequality-and-completion.md#thm-80-1)<!--/ref-->〜<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->の短縮版経路では、<!--ref:main-inequality#lem-80-1|補題 {n}.1-->[補題 80.1](./ch80-main-inequality-and-completion.md#lem-80-1)<!--/ref-->とグラム行列式の比較から主要不等式$mR \le f\,a(\log b)^5$を導き、合計残差$R$の二尺度分解を経て、補助法$q_0 = 18480 q'$と$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$の各素数$d$に対する片側評価$R_{q_0}(u) \le u^{\beta - 1}$から、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の帰着によってすべてのディリクレ指標のGRHとRHへ到達した。一方、<!--ref:original-main-inequality-cells#thm-82-1|第{n}章 定理 {n}.1-->[第82章 定理 82.1](./ch82-original-main-inequality-and-cell-expansion.md#thm-82-1)<!--/ref-->〜<!--ref:long-window-comparison#thm-83-1|第{n}章 定理 {n}.1-->[第83章 定理 83.1](./ch83-long-window-comparison.md#thm-83-1)<!--/ref-->では、<!--ref:original-main-inequality-cells#def-82-1|定義 {n}.1-->[定義 82.1](./ch82-original-main-inequality-and-cell-expansion.md#def-82-1)<!--/ref-->・<!--ref:original-main-inequality-cells#def-82-2|定義 {n}.2-->[定義 82.2](./ch82-original-main-inequality-and-cell-expansion.md#def-82-2)<!--/ref-->のセル重み付き和を介して原版の主要不等式$(M)$と窓データ仮定$(\mathrm{H12})$による長い窓経路を対比し、前章までで証明全体の数学的依存関係を総括した。
+まず<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->の素数無限性の証明を手がかりにLean 4の型表記を読む練習をし、続いてゼロ除算や発散級数にも既定値$0$を割り当てる「全関数化」の規約のもとで、ライブラリのゼータ関数とディリクレ$L$関数が本書の解析接続と一致することを一致の定理によって紙の上で証明する。
 
-第IX部では、この数学的成果が証明支援系**Lean 4**の上でどのように記述され検証されているかを読み解く。本章で精査する対象は、**ルーク・サーナウ**（Luke Sernau）による短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)のうち、`grh/`ディレクトリに置かれた読みやすい版（readable edition）である。解説としては**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)を参照し、**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)、ルビンスタインの原版ゼータ解説v2、および短縮版のcompact版とは区別して扱う。
+第XVI部の後半（本章〜<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->）では、この数学的成果が証明支援系**Lean 4**の上でどのように記述され検証されているかを読み解く。本章で精査する対象は、**ルーク・サーナウ**（Luke Sernau）による短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)のうち、`grh/`ディレクトリに置かれた読みやすい版（readable edition）である。解説としては**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)を参照し、**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)、ルビンスタインの原版ゼータ解説v2、および短縮版のcompact版とは区別して扱う。
 
 精査に用いる[`[Ser26]`](../references/bibliography.md#bib-ser26)はコミット`72fead102f663d5c7a407964a13dc0cf9d977207`に固定されている。同版の`grh/lean-toolchain`は`leanprover/lean4:v4.35.0`を指定し、`grh/lake-manifest.json`が参照する数学ライブラリ[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)はコミット`56a005855ea17e0b0958f73ec801ae140b0a1679`に固定されている。本章で記すファイルパス・宣言名・行番号は、すべてこの固定版の`grh/`とMathlibに対応する。
 
-なお本章で行うのは、①最小限の依存型理論の文法をもとに[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)および[`[Ser26]`](../references/bibliography.md#bib-ser26)のコード中の定義と定理の文面を照合する**定義監査**、②それらが本書の数学的命題と同値であることの**紙の上での証明**、および③公開されている検証記録の整理であり、著者らが公開した証明全体をローカル環境で再コンパイルして実行確認した報告ではない。コードの**宣言の抜粋**では前置きの変数宣言・周囲の名前空間・属性・証明本体などを省略しており、読解説明のために本書で自作した小例や数式とは明確に区別して扱う。
+なお本章で行うのは、①最小限の依存型理論の文法をもとに[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)の基礎定義（素数の無限性、`riemannZeta`、`RiemannHypothesis`、`DirichletCharacter`、`DirichletCharacter.LFunction`）を照合する**定義監査**と、②それらが本書の数学的命題と同値であることの**紙の上での証明**である（[`[Ser26]`](../references/bibliography.md#bib-ser26)本体の最終定理群と課題分離は次章の<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->で、公理グラフ・独立検査器と公開検証記録の整理は<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->で扱う）。いずれも公開されているコードと検証記録の精査であって、著者らが公開した証明全体をローカル環境で再コンパイルして実行確認した報告ではない。コードの**宣言の抜粋**では前置きの変数宣言・周囲の名前空間・属性・証明本体などを省略しており、読解説明のために本書で自作した小例や数式とは明確に区別して扱う。
 
 ---
 
@@ -127,7 +127,7 @@ theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
 
 **(2) $\implies$ (1)**：任意の有限部分集合$S \subset \mathcal{P}$をとる。$S = \emptyset$のときは$n := 0$に対して(2)を適用すれば素数$p \in \mathcal{P}$が存在し、$p \notin \emptyset$を満たす。$S \ne \emptyset$のときは有限集合の最大元$M := \max S \in \mathbb{N}$が存在するから、非負整数$n := M + 1 \in \mathbb{Z}_{\ge 0}$に対して(2)を適用する。すると$M + 1 \le p$なる素数$p \in \mathcal{P}$が得られる。任意の$q \in S$に対して$q \le M < M + 1 \le p$ゆえ$p \ne q$であり、したがって$p \notin S$が成り立つ。$\blacksquare$
 
-逆に、以下は定義監査の練習として考えた自作の誤記例であるが、量化子の順序を取り違えて`∃ p, ∀ n, n ≤ p ∧ Prime p`と書いてしまえば、どんな$p$に対しても$n = p + 1$で$p + 1 \le p$となり偽の命題へ化ける。また`n ≤ p ∧ Prime p`の連言を含意に替えたうえ不等号の向きも逆にして`p ≤ n → Prime p`と誤記したなら、$p = n + 1$をとるだけで仮定$n + 1 \le n$が偽になって常に真となる空虚な命題にすり替わり、連言だけを含意に替えた`n ≤ p → Prime p`でも素数の無限性は失われる（<!--ex:lean-verification#exr-84-1|問題 {n}.1-->[問題 84.1](../exercises/ex84.md#exr-84-1)<!--/ex-->）。このように、型が正しく通った後でも量化と結合子の意味を1つずつ点検する姿勢が定義監査の基本になる。
+逆に、以下は定義監査の練習として考えた自作の誤記例であるが、量化子の順序を取り違えて`∃ p, ∀ n, n ≤ p ∧ Prime p`と書いてしまえば、どんな$p$に対しても$n = p + 1$で$p + 1 \le p$となり偽の命題へ化ける。また`n ≤ p ∧ Prime p`の連言を含意に替えたうえ不等号の向きも逆にして`p ≤ n → Prime p`と誤記したなら、$p = n + 1$をとるだけで仮定$n + 1 \le n$が偽になって常に真となる空虚な命題にすり替わり、連言だけを含意に替えた`n ≤ p → Prime p`でも素数の無限性は失われる（<!--ex:lean-verification#exr-84-1|問題 {n}.1-->[問題 84.1](../exercises/ex84.md#exr-84-1)<!--/ex-->）。このように、型が正しく通った後でも量化と結合子の意味を1つずつ点検する姿勢が定義監査の基本になる。もっとも素数の無限性では自然数の加法や階乗や不等号がいずれも全域で定義されていたのに対し、解析学の除算や無限級数では定義域外や発散が生じるため、次節では全関数化の規約と$\zeta(s)$の定義監査へ進む。
 
 ---
 
@@ -284,7 +284,7 @@ $q > 1$の原始指標の$L(s, \chi)$の$\mathbb{C}$全域への整関数接続�
 
 短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の主役は単独の$\zeta(s)$ではなく、すべての法$N$のディリクレ指標にわたる$L$関数の族である。まず[`[Mathlib435]`](../references/bibliography.md#bib-mathlib435)がディリクレ指標をどう定義しているかを、`Mathlib/NumberTheory/DirichletCharacter/Basic.lean`（L39, L103–105, L114–115, L233, L245, L291）と`Mathlib/NumberTheory/MulChar/Basic.lean`（L73–74, L259–262）で照合しよう。
 
-`DirichletCharacter/Basic.lean` L39では、値域`R`・法`n`のディリクレ指標の型が次のように定義されている（以下では後述の`Statements.lean`に合わせて`R = ℂ`・法$N$として記す）。
+`DirichletCharacter/Basic.lean` L39では、値域`R`・法`n`のディリクレ指標の型が次のように定義されている（以下では次章で見る`Statements.lean`に合わせて`R = ℂ`・法$N$として記す）。
 
 ```lean
 abbrev DirichletCharacter (R : Type*) [CommMonoidWithZero R] (n : ℕ) := MulChar (ZMod n) R
@@ -351,13 +351,13 @@ $$
 - **L91–92 `LFunction_modOne_eq`**：法$N = 1$の指標`χ : DirichletCharacter ℂ 1`に対して`χ.LFunction = riemannZeta`（点ごとの値だけでなく関数自体が等しい）。
 - **L95–99 `differentiableAt_LFunction`**：`s ≠ 1 ∨ χ ≠ 1`という条件のもとで、`χ.LFunction`は点$s$において複素微分可能（正則）である。
 
-ここで2つの点に注意しよう。第1に、`differentiableAt_LFunction`には`χ.IsPrimitive`の仮定がなく、非原始指標に対しても非主指標（`χ ≠ 1`）なら$\mathbb{C}$全域で、主指標（`χ = 1`）なら$\mathbb{C} \setminus \{1\}$全体で正則になる。第2に、条件`s ≠ 1 ∨ χ ≠ 1`では論理和と論理積を取り違えてはならない<!--mn:mn-84-5-->。もし論理積`s ≠ 1 ∧ χ ≠ 1`で読めば、主指標`χ = 1`（とくに法$N = 1$の$\zeta(s)$）について$\mathbb{C} \setminus \{1\}$上の正則性が一切語られなくなってしまう。
+ここで2つの点に注意しよう。第1に、`differentiableAt_LFunction`には`χ.IsPrimitive`の仮定がなく、非原始指標に対しても非主指標（`χ ≠ 1`）なら$\mathbb{C}$全域で、主指標（`χ = 1`）なら$\mathbb{C} \setminus \{1\}$全体で正則になる。実際、<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1)の通り、誘導された非主指標に加わる有限個のオイラー因子は$\mathbb{C}$全域で正則であり、$\zeta(s)$に由来する$s = 1$の単純極は主指標`χ = 1`のときだけ現れる。第2に、条件`s ≠ 1 ∨ χ ≠ 1`では論理和と論理積を取り違えてはならない<!--mn:mn-84-5-->。もし論理積`s ≠ 1 ∧ χ ≠ 1`で読めば、主指標`χ = 1`（とくに法$N = 1$の$\zeta(s)$）について$\mathbb{C} \setminus \{1\}$上の正則性が一切語られなくなってしまう。
 
 ::: margin mn-84-5 | 論理和と論理積の取り違え | 論理和と論理積を取り違えてはならない
 非主指標`χ ≠ 1`では$s = 1$も正則点なので除外する必要がなく、主指標`χ = 1`のときだけ$s = 1$が極になるため除外します。「`χ = 1`かつ`s = 1`の組だけを除外する」こと（$\neg(\chi = 1 \land s = 1)$）は、古典論理のド・モルガンの法則により論理和`χ ≠ 1 ∨ s ≠ 1`と同値になります。
 :::
 
-紙の上で、この定義と本書の<!--ch:dirichlet-l-continuation,gauss-sums-functional-eq..twisted-theta-functional-eq,dirichlet-grh..quadratic-twist-reduction-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)・[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)・[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の$L(s, \chi)$が一致することを証明しよう。
+紙の上で、この定義と本書の<!--ch:dirichlet-l-continuation,twisted-theta-functional-eq,dirichlet-grh-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)・[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)・[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の$L(s, \chi)$が一致することを証明しよう。
 
 <a id="thm-84-2"></a>
 > **定理 84.2（Mathlibのディリクレ$L$関数と本書の解析接続の一致）**
@@ -376,6 +376,8 @@ $$
 
 よって$L_\chi(s)$と$L(s, \chi)$は領域$\Omega$上の正則関数であり、$\Omega$の内部の開集合$\{\operatorname{Re}(s) > 1\}$上で一致するから、<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->（一致の定理）により$\Omega$全域で$L_\chi(s) = L(s, \chi)$が成り立つ。$\blacksquare$
 
+ここで章冒頭の$s = \frac{3}{4}$の例と法$4$の具体例に戻ろう。絶対収束域の外では生の級数`LSeries`が発散和$s = \frac{3}{4}$だけでなく条件収束する$1 - \frac{1}{3} + \frac{1}{5} - \cdots$（<!--ex:lean-verification#exr-84-2|問題 {n}.2-->[問題 84.2](../exercises/ex84.md#exr-84-2)<!--/ex-->）でも既定値$0$へ潰れるのに対し、<!--ref:lean-verification#thm-84-1|定理 {n}.1-->[定理 84.1](#thm-84-1)<!--/ref-->と<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](#thm-84-2)<!--/ref-->により`riemannZeta`と`DirichletCharacter.LFunction`は本書の$\zeta(\frac{3}{4}) < 0$や$L(1, \chi_4) \ne 0$と同じ解析接続を表すことが確かめられた。これで素数の計数と零点を結ぶ基礎部品の監査は済んだが、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の最終定理ファイルはこれらの部品をどう組み合わせて5つの定理を主張し、なぜ循環や命題のすり替えが起きないのかという問いが次章（<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->）に残る。
+
 ---
 
 <a id="sec-84-4"></a>
@@ -391,5 +393,5 @@ $$
 
 統一ライブラリ上の既存の定義を最終定理の目標に据えることの最大の利点は、**周辺の基本定理群を通じた定義監査**が可能になる点にある。たとえば`riemannZeta`が本物のゼータ関数であることは、1行の定義式を眺めるだけでなく、`zeta_eq_tsum_one_div_nat_cpow`（絶対収束域の一致）と`differentiableAt_riemannZeta`（$\mathbb{C} \setminus \{1\}$上の正則性）という基本定理を一致の定理で突き合わせるだけで保証された。これは解析接続の具体的な実装がハンケル積分であろうとフルヴィッツゼータ経由であろうと揺るがない監査手法である。
 
-2026年11月20日に公開されたアルポゲらの原版形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)については、11月21日に公開された[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)が、同証明が追加公理なしでMathlibの`RiemannHypothesis`を証明していることを確認した共同声明を出している。続いて11月25日に公開されたサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、比較用の命題定義を収めた`Statements.lean`が`import Mathlib`のみに依存する独立モジュールとして切り出されており、原版と短縮版の双方に対する独立検証ログは**アンドリュー・サザーランド**（Andrew Sutherland）らによる[`[Sut26]`](../references/bibliography.md#bib-sut26)に記録されている。本編の巨大証明を一切読み込まずに命題の定義だけを切り離して監査できるこの構造が、次章で見る独立チェッカーと命題照合の前提を支えているのである。
+2026年11月20日に公開されたアルポゲらの原版形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)については、11月21日に公開された[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)が、同証明が追加公理なしでMathlibの`RiemannHypothesis`を証明していることを確認した共同声明を出している。続いて11月25日に公開されたサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、比較用の命題定義を収めた`Statements.lean`が`import Mathlib`のみに依存する独立モジュールとして切り出されており、原版と短縮版の双方に対する独立検証ログは**アンドリュー・サザーランド**（Andrew Sutherland）らによる[`[Sut26]`](../references/bibliography.md#bib-sut26)に記録されている。本編の巨大証明を一切読み込まずに命題の定義だけを切り離して監査できるこの構造が、続く<!--ch:final-theorems-statement-comparison..verification-stages-->[第85章](./ch85-final-theorems-and-statement-comparison.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->で見る命題照合と独立チェッカーの前提を支えているのである。
 :::

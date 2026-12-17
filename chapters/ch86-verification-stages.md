@@ -1,5 +1,13 @@
 # 第<!--chnum:verification-stages-->86<!--/chnum-->章 信頼計算基盤・独立検査器と公開検証の6段階——公理監査から人間の理解へ
 
+前章（<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->）で私たちは、**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、2026年11月25日公開）の`Statements.lean`と`Main.lean`を照合し、$5$つの`by sorry`を置いた課題ファイル`grh/Challenge.lean`を解答本体`grh/src/Main.lean`から切り離す構成において、証明検査・公理制限・命題照合の$3$条件が揃えば目標命題が真であることを抽象モデルで証明した（<!--ref:final-theorems-statement-comparison#prop-85-1|第{n}章 命題 {n}.1-->[第85章 命題 85.1](./ch85-final-theorems-and-statement-comparison.md#prop-85-1)<!--/ref-->）。
+
+しかし、ここにはまだ大きな疑問が残る。同じ配布ツリーのすぐ上に置かれた`Challenge.lean`に`sorry`が書かれていて本当によいのか。解答`Main.lean`が直接`Challenge`を読み込んでいなくても、補助定義や補題の深い連鎖の途中に`sorry`や追加公理が紛れ込んでいないとどう確かめられるのか。さらに型検査を行うカーネル自身のバグへの懸念や、「機械の検査を通過した」という公開記録が人間の数学的理解・学術誌の査読・懸賞審査とどう違うのかを見分けるには、抽象モデルの3条件の中身を実際の仕組みまで開いて見なければならない。
+
+本章では、まずLean 4のカーネルと**信頼計算基盤**（TCB：trusted computing base）の$4$層、宣言の依存公理グラフにおける到達可能性、および許可された標準$3$公理（とくに`Quot.sound`の片方向性）を確かめる（<!--ref:verification-stages#sec-86-1|§{n}.1-->[§86.1](#sec-86-1)<!--/ref-->〜<!--ref:verification-stages#sec-86-2|§{n}.2-->[§86.2](#sec-86-2)<!--/ref-->）。続いて三値の独立検査器と2026年11月の公開検算記録の読み方を整理し、機械検証と人間による理解・査読・賞の審査を分ける**公開検証の6段階**を峻別したうえで、最後にシェーンフェルトの条件付き評価における$\psi(100)$の1点検算を通じて、第XVII部（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->以降）が扱う素数分布全体の精度へ橋を架ける（<!--ref:verification-stages#sec-86-3|§{n}.3-->[§86.3](#sec-86-3)<!--/ref-->〜<!--ref:verification-stages#sec-86-4|§{n}.4-->[§86.4](#sec-86-4)<!--/ref-->）。
+
+---
+
 <a id="sec-86-1"></a>
 ## §86.1 信頼計算基盤と依存公理のグラフ
 
@@ -27,7 +35,7 @@ Lean公式リファレンスマニュアルの *Elaboration and Compilation* §�
 さらに、ここでよくある誤解を避けなければならない。「Leanの**信頼計算基盤**（TCB）は数千行のカーネルコードだけだ」と単純化して断定してはならないのである。<!--ref:final-theorems-statement-comparison#prop-85-1|第{n}章 命題 {n}.1-->[第85章 命題 85.1](./ch85-final-theorems-and-statement-comparison.md#prop-85-1)<!--/ref-->の$3$条件に加え、計算機検査から数学的結論への信頼に関わる要素を本書で整理すると、次の$4$つの層に分けられる。
 
 - **仕様と表示の層**
-  目標命題$P_0$が意図通りの数学的意味を持っているか（前章の定義監査）、また出力を読む人間向けの表示器が誤解なく型を表示しているか。
+  目標命題$P_0$が意図通りの数学的意味を持っているか（<!--ch:lean-verification..final-theorems-statement-comparison-->[第84章](./ch84-lean-formal-verification.md)〜[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->の定義・命題監査）、また出力を読む人間向けの表示器が誤解なく型を表示しているか。
 - **論理仕様の層**
   依存型理論の推論規則と採用した公理系自体が無矛盾であるか。
 - **実装の層**
@@ -108,6 +116,8 @@ $$
 
 第$2$に、`#print axioms`が`propext`・`Classical.choice`・`Quot.sound`だけを返したとしても、それは「$v$から到達可能な公理がこの$3$つに収まる」ことを報告するだけであり、この$3$公理が数学に必須の最小集合であることや、選んだ公理系自体の無矛盾性を保証するものではない<!--mn:mn-86-1-->。標準$3$公理はLeanやMathlibが採用している基準の公理集合であり、その無矛盾性への信頼は集合論や型理論のメタ数学的基盤に置かれている。
 
+では、このように`sorryAx`を含まないと確かめられた後に残る標準$3$公理そのものは数学的に何を仮定しているのだろうか。とくに商の公理`Quot.sound`が同値関係の仮定なしになぜ破綻しないのかを、次節で手計算と証明によって確かめる。
+
 ::: margin mn-86-1 | 依存公理集合と無矛盾性 | 選んだ公理系自体の無矛盾性を保証するものではない
 公理検査は「採用した基準集合以外の公理（たとえば`sorryAx`や未証明の仮定）への依存が残っていないか」を検出する手続きです。採用した公理そのものが互いに矛盾しないかどうかを証明する機構ではないため、この検査の基準として選んだ3公理自体への信頼は別途必要になります。
 :::
@@ -164,7 +174,7 @@ $$
 
 そのもとで$r$が同値関係（たとえば<!--ref:polynomial-rings#def-32-2|第{n}章 §{n}.1 定義 {n}.2-->[第32章 §32.1 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->の剰余環を定める合同関係）であれば、Leanでも同値関係を`Setoid`として与えた場合に逆向きの含意が定理`Quotient.exact`（固定版`v4.35.0`の`src/Init/Core.lean` L2208–2209、[`[LeanRef]`](../references/bibliography.md#bib-leanref)）として成り立つ。これに対して$3$元集合$X = \{0, 1, 2\}$上の非同値関係$r := \{(0, 1), (1, 2)\}$では、集合模型上で$\pi_0(0) = \pi_0(1) = \pi_0(2)$となるのに$(0, 2) \notin r$であり、逆向きの含意は一般には成り立たない。
 
-最後に、公理監査における用語の区別を明確にしておこう。`axiom`として宣言された命題は証明なしに環境へ追加された大域的前提であり、監査対象の宣言がそれに依存するときだけ`#print axioms`に出力される。これに対して定理`theorem`の型に含まれる型クラス引数（<!--ref:final-theorems-statement-comparison#sec-85-1|第{n}章 §{n}.1-->[第85章 §85.1](./ch85-final-theorems-and-statement-comparison.md#sec-85-1)<!--/ref-->の`[NeZero N]`のような非零性の証明や、<!--ref:lean-verification#sec-84-1|§{n}.1-->[§84.1](./ch84-lean-formal-verification.md#sec-84-1)<!--/ref-->の`[Field K]`のような演算データも持つ体構造）や、通常の含意による仮定（`χ.IsPrimitive → …`など）は、定理の型に束縛された局所的な引数や前件であって大域的公理ではない。
+最後に、公理監査における用語の区別を明確にしておこう。`axiom`として宣言された命題は証明なしに環境へ追加された大域的前提であり、監査対象の宣言がそれに依存するときだけ`#print axioms`に出力される。これに対して定理`theorem`の型に含まれる型クラス引数（<!--ref:final-theorems-statement-comparison#sec-85-1|第{n}章 §{n}.1-->[第85章 §85.1](./ch85-final-theorems-and-statement-comparison.md#sec-85-1)<!--/ref-->の`[NeZero N]`のような非零性の証明や、<!--ref:lean-verification#sec-84-1|第{n}章 §{n}.1-->[第84章 §84.1](./ch84-lean-formal-verification.md#sec-84-1)<!--/ref-->の`[Field K]`のような演算データも持つ体構造）や、通常の含意による仮定（`χ.IsPrimitive → …`など）は、定理の型に束縛された局所的な引数や前件であって大域的公理ではない。
 
 一方、`sorry`は新しい公理をその場で宣言するのではなく、固定版`v4.35.0`の`src/Init/Prelude.lean` L794（[`[LeanRef]`](../references/bibliography.md#bib-leanref)）に既存の公理`sorryAx`の使用へと展開される。そのため、監査対象の定理の依存経路上に$1$か所でも残っていれば`#print axioms`によって検出される。
 
@@ -174,10 +184,10 @@ $$
 ## §86.3 独立検査器と二版の検算記録
 
 ::: prereq
-### 二つの帰着経路と証明全体の骨格 | <!--ch:main-inequality..grh-rh-completion,original-main-inequality-cells..long-window-comparison-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)・[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->
-短縮版が辿る主要不等式$(\star)$の経路と、原版が辿る主要不等式$(M)$の経路、および全体依存構造の総括。
+### 二つの帰着経路と証明全体の骨格 | <!--ref:main-inequality#thm-80-1|第{n}章 §{n}.2 定理 {n}.1-->[第80章 §80.2 定理 80.1](./ch80-main-inequality-and-completion.md#thm-80-1)<!--/ref-->・<!--ref:grh-rh-completion#thm-81-2|第{n}章 §{n}.3 定理 {n}.2-->[第81章 §81.3 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->・<!--ref:long-window-comparison#thm-83-1|第{n}章 §{n}.2 定理 {n}.1-->[第83章 §83.2 定理 83.1](./ch83-long-window-comparison.md#thm-83-1)<!--/ref-->・<!--ref:long-window-comparison#sec-83-3|§{n}.3-->[§83.3](./ch83-long-window-comparison.md#sec-83-3)<!--/ref-->
+短縮版が辿る主要不等式$(\star)$とGRH・RHへの帰着、原版ゼータ解説が辿る主要不等式$(M)$の長い窓帰着、および全体依存構造の総括。
 
-### 最終定理と命題定義の照合 | <!--ref:lean-verification#thm-84-1|第{n}章 定理 {n}.1-->[第84章 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:final-theorems-statement-comparison#thm-85-1|第{n}章 定理 {n}.1-->[第85章 定理 85.1](./ch85-final-theorems-and-statement-comparison.md#thm-85-1)<!--/ref-->
+### 最終定理と命題定義の照合 | <!--ref:lean-verification#thm-84-1|第{n}章 §{n}.2 定理 {n}.1-->[第84章 §84.2 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:final-theorems-statement-comparison#thm-85-1|第{n}章 §{n}.2 定理 {n}.1-->[第85章 §85.2 定理 85.1](./ch85-final-theorems-and-statement-comparison.md#thm-85-1)<!--/ref-->
 Mathlibの`RiemannHypothesis`およびディリクレGRHを表す`Main.lean`・`Statements.lean`の型監査。
 
 ### 命題照合条件と依存公理集合 | <!--ref:final-theorems-statement-comparison#prop-85-1|第{n}章 §{n}.4 命題 {n}.1-->[第85章 §85.4 命題 85.1](./ch85-final-theorems-and-statement-comparison.md#prop-85-1)<!--/ref-->・<!--ref:verification-stages#thm-86-1|§{n}.1 定理 {n}.1-->[§86.1 定理 86.1](#thm-86-1)<!--/ref-->
@@ -220,7 +230,9 @@ Mathlibの`RiemannHypothesis`およびディリクレGRHを表す`Main.lean`・`
 
 ### 2026年11月の公式声明と独立検算記録の精読
 
-ここで、2026年11月に公開されたリーマン予想およびディリクレGRHの形式証明に対して報告されている外部の検証記録を、報告主体と確認範囲を厳密に区別しながら読み解こう（本書自身がLean一式を再コンパイルしたり独立に再検算したりしたわけではなく、読者にも実行は求めない）。
+公開されている記録を読む前に、形式証明の公開から社会的認定までを見分ける**公開検証の6段階**の枠組みを先に確認しておこう。それは、①**形式コードの公開**、②**公式Leanカーネルでの検証**、③**独立な検査器での検算と命題照合**、④**人間の理解と数学的検証**、⑤**学術誌の査読**、⑥**ミレニアム懸賞問題の審査**という$6$つの役割の区別である（ただし一列に進む時系列ではなく並行して進み得る）。
+
+この枠組みに照らすと、以下で精読する2026年11月の公開記録が扱うのは**①〜③の計算機検証の範囲**に限られ、④〜⑥（<!--ref:verification-stages#sec-86-4|§{n}.4-->[§86.4](#sec-86-4)<!--/ref-->で詳しく区別する）に踏み込むものではない。ここで報告主体と確認範囲・版・日付を厳密に区別しながら記録を読み解こう（本書自身がLean一式を再コンパイルしたり独立に再検算したりしたわけではなく、読者にも実行は求めない）。
 
 まず2026年11月21日、**Lean FRO and Mathlib Initiative**の共同声明[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)が公開された。同声明は、11月20日に公開された**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)について、ライブラリがエラーなくコンパイルされること、`Mathlib`に登録された`RiemannHypothesis`の主張（すなわちリーマン予想RH）と一致すること、および標準公理のみに基づく証明の妥当性を確認したと発表した。なおこの声明で確認対象として明示されたのは`RiemannHypothesis`の主張であり、同じ形でディリクレGRH全体に触れたとは言っていない。
 
@@ -267,6 +279,8 @@ $$
 
 となって先述の原版課題側（$51{,}692$宣言）および短縮版課題側（$52{,}173$宣言）の総数と一致する。この比較において、$4$つの定義と$5$つの定理の型、ならびに`riemannZeta`や`DirichletCharacter.LFunction`などの上位定義は一致した一方で、同名の$50{,}232$宣言のうち下層を含め$10{,}750$宣言には構造の変更から宇宙変数名の違いに至る相違が見られる。これは短縮版内部の`grh`と`grh-compact`の比較とは別の話であり、また$2$環境全体の同値を形式的に証明したわけでもない。<!--ch:lean-verification..final-theorems-statement-comparison-->[第84章](./ch84-lean-formal-verification.md)〜[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->が紙の上で定義監査を行ったのは短縮版`grh`の固定環境であるが、[`[Sut26]`](../references/bibliography.md#bib-sut26)によるこの上位定義の照合によって原版の課題側ともつながる。
 
+ここで、公的な共同声明[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)や体系的な独立検算記録[`[Sut26]`](../references/bibliography.md#bib-sut26)と、周辺のコミュニティ資料との役割も区別しておきたい。たとえば「分割アーカイブとして公開された原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の巨大なソースツリーを実際に開いてファイル構成やコード記述を閲覧するにはどこを見ればよいか」という問いには、原版ソースを閲覧するコミュニティのミラー[`[RieMirror]`](../references/bibliography.md#bib-riemirror)が対応する。また「多数のモジュールの中でどの宣言がどの構成要素に対応し、検査状況がどう整理されているかの見取り図をどう辿るか」という問いには、宣言地図・検査状況を読むための案内[`[RieRev]`](../references/bibliography.md#bib-rierev)が対応する。さらに「個別の論理分岐や定義の扱いに疑問点がないかを第三者がどう点検しているか」という問いには、個別の論点に関する第三者の監査[`[AuditRepo]`](../references/bibliography.md#bib-auditrepo)が対応する。これらはいずれも閲覧・案内・個別監査のための周辺資料であり、本書はこれらを数学的論証の根拠にも公式認定の根拠にもしない。
+
 さらに重要なのは、これほど多数の独立チェッカーや再検査のログが並んでも、それらを「複数の独立した数学的証明が得られた」と数えてはならないという点である。個々のログが証明検査と命題照合の両方を調べるわけではなく、各検査の分担を合わせても確かめられるのは、$1$つの形式証明体系の規則に沿った項の正当性と基準定義との機械的な整合までであり、人間の数学者による理解や学術誌の査読を置き換えるものではない。
 
 ---
@@ -281,8 +295,8 @@ $$
 ### リーマン予想と素数誤差の漸近的同値性 | <!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->
 フォン・コッホの定理の現代的定式化：$\psi(x) = x + O\bigl(\sqrt{x}(\log x)^2\bigr)$がリーマン予想と同値であること。
 
-### 主要不等式からの帰着と両経路の比較 | <!--ch:main-inequality..grh-rh-completion,original-main-inequality-cells..long-window-comparison-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)・[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->
-ディリクレGRHとRHへの帰着構造、および原版と短縮版の違い。
+### 主要不等式からの帰着と両経路の比較 | <!--ref:main-inequality#thm-80-1|第{n}章 §{n}.2 定理 {n}.1-->[第80章 §80.2 定理 80.1](./ch80-main-inequality-and-completion.md#thm-80-1)<!--/ref-->・<!--ref:grh-rh-completion#thm-81-2|第{n}章 §{n}.3 定理 {n}.2-->[第81章 §81.3 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->・<!--ref:original-main-inequality-cells#sec-82-2|第{n}章 §{n}.2-->[第82章 §82.2](./ch82-original-main-inequality-and-cell-expansion.md#sec-82-2)<!--/ref-->・<!--ref:long-window-comparison#thm-83-1|第{n}章 §{n}.2 定理 {n}.1-->[第83章 §83.2 定理 83.1](./ch83-long-window-comparison.md#thm-83-1)<!--/ref-->
+短縮版における主要不等式$(\star)$とディリクレGRH・RHへの帰着構造、および原版の主要不等式$(M)$と長い窓からの帰着経路。
 
 ### 命題照合と独立検査器の健全性 | <!--ref:final-theorems-statement-comparison#prop-85-1|第{n}章 §{n}.4 命題 {n}.1-->[第85章 §85.4 命題 85.1](./ch85-final-theorems-and-statement-comparison.md#prop-85-1)<!--/ref-->・<!--ref:verification-stages#prop-86-2|§{n}.3 命題 {n}.2-->[§86.3 命題 86.2](#prop-86-2)<!--/ref-->
 証明検査・公理制限・命題照合の$3$条件と、三値検査器における健全性の意味。
@@ -290,7 +304,7 @@ $$
 
 ### 公開検証の六段階を峻別する
 
-前節までに見た計算機検証はどれほど強力でも、それがそのまま数学界の合意や懸賞問題の解決認定に直結するわけではない。本書では、形式証明の公開から学術的な評価に至るまでの営みを次の**公開検証の6段階**として整理する。ただし、これは文書や発言がどの役割を語っているかを見分けるための読解上の区別であり、第$1$段階から第$6$段階へ一列に進む時系列の手順ではない（たとえば第$4$段階の人間の読解・再構成が第$3$段階や第$5$段階と並行して進むこともある）。
+前節までに見た計算機検証はどれほど強力でも、それがそのまま数学界の合意や懸賞問題の解決認定に直結するわけではない。<!--ref:verification-stages#sec-86-3|§{n}.3-->[§86.3](#sec-86-3)<!--/ref-->のログを読む前に掲げた**公開検証の6段階**を、それぞれの一次資料と制度上の区別に戻して整理しよう。繰り返しになるが、これは文書や発言がどの役割を語っているかを見分けるための読解上の区別であり、第$1$段階から第$6$段階へ一列に進む時系列の手順ではない（たとえば第$4$段階の人間の読解・再構成が第$3$段階や第$5$段階と並行して進むこともある）。
 
 1. **第1段階：形式コードの公開**
    原版[`[Alp26]`](../references/bibliography.md#bib-alp26)（2026年11月20日）や短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（同11月25日）のように、証明コードとビルド手順が公開され、第三者が入力ソースを参照できる段階。
@@ -357,10 +371,10 @@ $$
 
 となり、$x = 2$では式(86.3)が成り立たない。この計算が示すのは、式(86.3)が$x \ge 2$全域までは広がらないという事実であり、閾値$73.2$が最小値であることまでは主張しない。
 
-また<!--ref:prime-map#lem-3-1|第{n}章 §{n}.1 補題 {n}.1-->[第3章 §3.1 補題 3.1](./ch03-chebyshev-and-prime-error.md#lem-3-1)<!--/ref-->を用いれば$\psi(x) = \log\operatorname{lcm}(1, 2, \dots, \lfloor x\rfloor)$と書けるから、$x = 100$のような具体的な点では不等式(86.3)が成り立つことを、浮動小数点近似に頼らず初等的な素因数分解と対数評価だけで手計算検証できる（<!--ex:verification-stages#exr-86-3|問題 {n}.3-->[問題 86.3](../exercises/ex86.md#exr-86-3)<!--/ex-->）。もちろん有限個の点や有界区間での確認がRHの証明にならないのは<!--ref:zeros#sec-17-5|第{n}章 §{n}.5-->[第17章 §17.5](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#sec-17-5)<!--/ref-->で見た通りであるが、形式証明で得られた`RiemannHypothesis`を既知の明示的評価へそのまま接続できる点に、ライブラリ共通定義で形式化する意義が表れている。
+また<!--ref:prime-map#lem-3-1|第{n}章 §{n}.1 補題 {n}.1-->[第3章 §3.1 補題 3.1](./ch03-chebyshev-and-prime-error.md#lem-3-1)<!--/ref-->を用いれば$\psi(x) = \log\operatorname{lcm}(1, 2, \dots, \lfloor x\rfloor)$と書けるから、たとえば$x = 100$では$L_{100} = 2^6 \cdot 3^4 \cdot 5^2 \cdot 7^2 \cdot \prod_{11 \le p \le 97} p$となり、この$1$点における不等式(86.3)の成立を浮動小数点近似に頼らず初等的な素因数分解と対数評価だけで手計算検証できる（<!--ex:verification-stages#exr-86-3|問題 {n}.3-->[問題 86.3](../exercises/ex86.md#exr-86-3)<!--/ex-->）。しかし$x = 100$という有限点の確認はどれほど精密に確かめても有界範囲の検算にとどまり、無限遠$x \to \infty$にわたる素数分布全体の精度を保証しないのは<!--ref:zeros#sec-17-5|第{n}章 §{n}.5-->[第17章 §17.5](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#sec-17-5)<!--/ref-->で確認した通りである。対照的に、命題監査と3条件検査を経た`RiemannHypothesis`およびディリクレGRHは、すべての$x \ge 2$を貫く素数分布の平方根精度へ直結している。
 
-::: tip ここを覚えておこう（後の章への伏線）：標準のRHから具体的な素数分布へ
-本章で形式検証の仕組みと$6$つの検証段階を見渡したことで、第IX部の後半へ進む準備が整いました。次章（<!--ch:unconditional-consequences..abelian-dedekind-short-intervals-->[第87章](./ch87-consequences-for-primes.md)〜[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->）では、ディリクレ$L$関数のGRHから直ちに引き出せる固定した法$q$の算術級数$\psi(x; q, a)$の平方根誤差や$2$次体のデデキントゼータ関数のRHを導出し、さらに短区間における素数存在の「$\log x$因子の壁」を見極めます。
+::: tip ここを覚えておこう（後の章への伏線）：標準のRH・GRHから具体的な素数分布の全体精度へ
+本章で信頼計算基盤と公開検証の6段階を見渡し、$\psi(100)$の1点検算と大域的評価の差を確かめたことで、<!--ch:original-main-inequality-cells-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)<!--/ch-->から続いた第XVI部「証明の版と検証」が完結し、いよいよ最後の第XVII部「素数の問いに帰る」（<!--ch:unconditional-consequences..epilogue-->[第87章](./ch87-consequences-for-primes.md)〜[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）へ進む準備が整いました。次章の<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->では、$\psi(100)$のような単一の数列（$q = 1$）の一点確認から踏み出して、固定した法$q$の算術級数$\psi(x; q, a), \pi(x; q, a)$全体の平方根誤差を導き、さらに法$q$を動かしたときの限界を見定めます。続いて<!--ch:abelian-dedekind-short-intervals..least-nonresidue-primality-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->と<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->では、2次体・有限アーベル拡大のデデキントゼータ関数、短区間の素数に残る「$\log x$因子の壁」、導手に一様な小さな証人、そして残る未解決問題へと進みます。
 :::
 
 ---

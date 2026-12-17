@@ -1,10 +1,8 @@
 # 第<!--chnum:final-theorems-statement-comparison-->85<!--/chnum-->章 最終5定理の非循環導出と命題照合——課題モジュール分離と検証3条件の健全性
 
-<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->で私たちは、**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、2026年11月25日公開）にある命題定義ファイル`grh/src/Statements.lean`と最終定理ファイル`grh/src/Main.lean`を読み解き、そこに書かれた`RiemannHypothesis`やディリクレ$L$関数の無零点命題の型が、本書の<!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->および<!--ref:dirichlet-grh#thm-50-1|第{n}章 §{n}.2 定理 {n}.1-->[第50章 §50.2 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->の命題と整合することを確かめた。ところが同じ配布ツリーの$1$つ上の階層にある課題ファイル`grh/Challenge.lean`を開くと、同じ`riemannHypothesis`をはじめとする$5$個の定理すべてに、証明を省略する`by sorry`が置かれているのに出会う。短縮版の`Challenge.lean`にある$5$個の`sorry`は照合用の問題の穴であり、解答の依存公理は別に調べる。
+前章（<!--ch:lean-verification-->[第84章](./ch84-lean-formal-verification.md)<!--/ch-->）では、全関数化の規約のもとでも`Mathlib`の`riemannZeta`と`DirichletCharacter.LFunction`が本書の$\zeta(s)$・$L(s, \chi)$と一致することを確かめた。しかし部品の定義が正しくても、最終定理の文面で帯域の下端`0 < s.re`を`0 ≤ s.re`に誤記したり、極除外の選言`χ ≠ 1 ∨ s ≠ 1`を連言`χ ≠ 1 ∧ s ≠ 1`に変えて法$N = 1$（主指標`χ = 1`のみ）の主張を空虚にしてしまったりすれば、目標の予想には届かない。
 
-なぜ問題用紙の側に`sorry`を残してよいのか、そして「証明を機械で検査する」という営みは何を保証して何を保証しないのか。この問いに答えるには、まず**証明検査**（ある環境$\Gamma$の中で証明項$T$が型$P$をもつという推論$\Gamma \vdash T : P$を確かめること）、**公理制限**（$T$と$P$の依存公理が許可範囲に収まること）、および**命題照合**（その$P$が外部に固定された目標命題$P_0$と基準環境のもとで整合すること）の$3$つを切り分ける必要がある。なぜなら型検査器だけでは「どのファイルがどの公理を仮定しているか」「同じ定理名に弱い中身が差し替えられていないか」を見分けられないからである。
-
-本章の目標は、Lean 4のカーネルと**信頼計算基盤**（TCB：trusted computing base）の仕組みから始めて、依存公理のグラフと標準$3$公理、独立チェッカーによる検算記録の読み方、そして形式検証と人間の数学的理解・学術的評価を区別する**公開検証の6段階**を筋道立てて整理することにある。最後には冒頭の問いへ戻り、さらに短縮版の検算報告にも現れるシェーンフェルトの条件付き明示評価を通じて、次章（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->）の具体的な数論的帰結へ橋を架ける。
+本章では**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh/`、2026年11月25日公開）を取り上げ、まず`grh/src/Statements.lean`の$4$つの命題定義と`grh/src/Main.lean`の$5$つの最終定理を、$N = 1$・原始性・$s = 1$の検算を交えて$1$つずつ照合する（<!--ref:final-theorems-statement-comparison#sec-85-1|§{n}.1-->[§85.1](#sec-85-1)<!--/ref-->）。続いて右半平面の片側非消滅から関数等式による反射で臨界線上の命題へ渡る非循環の橋を確かめたうえで（<!--ref:final-theorems-statement-comparison#sec-85-2|§{n}.2-->[§85.2](#sec-85-2)<!--/ref-->）、照合用の$5$つの穴`by sorry`を置く課題ファイル`grh/Challenge.lean`と解答`grh/src/Main.lean`の経路を分け、証明検査・公理制限・命題照合の$3$条件を$1$つずつ除いたときに何が壊れるかを具体例で検算して健全性を証明する（<!--ref:final-theorems-statement-comparison#sec-85-3|§{n}.3-->[§85.3](#sec-85-3)<!--/ref-->〜<!--ref:final-theorems-statement-comparison#sec-85-4|§{n}.4-->[§85.4](#sec-85-4)<!--/ref-->）。
 
 ---
 
@@ -12,13 +10,13 @@
 ## §85.1 短縮版の4命題と5つの最終定理の原文照合
 
 ::: prereq
-### 完備化ゼータの対称性とリーマン予想 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#def-17-3|§{n}.5 定義 {n}.3-->[§17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->
-$\xi(s) = \xi(1 - s)$、非自明零点の閉じ込めと対称性$\rho \leftrightarrow 1 - \rho$、およびリーマン予想の定式化。
+### リーマン予想とディリクレ$L$関数のGRHの定式化 | <!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|第{n}章 §{n}.2 定義 {n}.1-->[第50章 §50.2 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->
+$\zeta(s)$のリーマン予想、およびディリクレ$L$関数の一般化リーマン予想（GRH）の定義。
 
 ### 非主指標の$s = 1$での非消滅 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->
 すべての非主指標$\chi \ne \chi_{0, N}$に対する$L(1, \chi) \ne 0$。
 
-### ディリクレ$L$関数の零点配置とGRHの同値条件 | <!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|定義 {n}.1-->[定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->・<!--ref:dirichlet-grh#thm-50-1|定理 {n}.1-->[定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->
+### ディリクレ$L$関数の零点配置とGRHの同値条件 | <!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->・<!--ref:dirichlet-grh#thm-50-1|§{n}.2 定理 {n}.1-->[§50.2 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->
 一般の指標と原始指標の有限オイラー因子関係・零点配置・共役対称性、および半平面無零点性$\operatorname{Re}(s) > \frac{1}{2}$との同値性。
 
 ### 主要不等式からの半平面非消滅の帰結 | <!--ref:grh-rh-completion#thm-81-2|第{n}章 §{n}.3 定理 {n}.2-->[第81章 §81.3 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->
@@ -65,13 +63,22 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
   fun N _ χ _ ↦ LFunction_eq_zero_re N χ
 ```
 
-まず`Main.lean`の5つの定理がどのように噛み合っているかを自分の目で検算しよう。
+まず`Statements.lean`に並んだ$4$つの定義の細部を、$N = 1$、原始性、$s = 1$の$3$つの境界例で1つずつ検算しておこう。
 
-1. **第1定理と第2定理**：第1定理`riemannHypothesis`の右辺は変換補題を適用した`New.zeta_zeros_on_line New.grh`であり、第2定理`riemannZeta_eq_zero_re`の右辺だけが`riemannHypothesis`である。これは`RiemannHypothesis`（<!--ref:lean-verification#sec-84-2|第{n}章 §{n}.2-->[第84章 §84.2](./ch84-lean-formal-verification.md#sec-84-2)<!--/ref-->）と`RiemannZetaZerosOnLine`が、定義を展開すると量化記号`∀`と暗黙・明示の仮定を含め型として一致する（定義的同値である）ため、第2定理では変換補題を挟まず`riemannHypothesis`をそのまま証明項として渡せるからである。
-2. **第3定理`LFunction_ne_zero_of_half_lt_re`**：この定理の証明項は`New.grh`そのものであり、**右半平面$\operatorname{Re}(s) > \frac{1}{2}$の非消滅定理**（ただし主指標$\chi = 1$のときだけ極$s = 1$を除外し、非主指標$\chi \ne 1$では$s = 1$の非消滅も含む形）を与える。本書では文献の諸結果を用いて<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->で臨界帯内の零点に関するディリクレGRHを導いたが、これを`DirichletLNonvanishingRightOfHalf`の右半平面非消滅へ読み替えるには、<!--ref:dirichlet-grh#thm-50-1|第{n}章 定理 {n}.1-->[第50章 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref--> (3)と、非主指標の$s = 1$における<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->も併せて用いる。
-3. **第4定理と第5定理**：`LFunction_eq_zero_re`は非原始指標を含む**すべての**法$N \ge 1$と**すべての**ディリクレ指標`χ`に対して、臨界帯$0 < \operatorname{Re}(s) < 1$の零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあることを主張する。すると第5定理`LFunction_eq_zero_re_of_isPrimitive`の証明項`fun N _ χ _ ↦ LFunction_eq_zero_re N χ`の意味が明快になる。
+- **$N = 1$を代入したとき**
+  $N = 1$は`[NeZero 1]`を満たし、<!--ref:lean-verification#sec-84-3|第{n}章 §{n}.3-->[第84章 §84.3](./ch84-lean-formal-verification.md#sec-84-3)<!--/ref-->で確認した通り`ZMod 1`の唯一のディリクレ指標は導手$1$の主指標`χ = 1`（よって`IsPrimitive`も満たす）であり、`LFunction χ`は`riemannZeta`に一致する。したがって後ろの$3$定義は法$N = 1$でそれぞれ$\zeta(s)$の$\operatorname{Re}(s) > \frac{1}{2}\ (s \ne 1)$における非消滅と開臨界帯$0 < \operatorname{Re}(s) < 1$での零点配置を述べる。一方、先頭の`RiemannZetaZerosOnLine`は開臨界帯を仮定せず負の偶数と$s = 1$だけを除外して$\mathbb{C}$全体の零点を扱う点に違いがある。
+- **原始性`χ.IsPrimitive`を外した場合**
+  `DirichletLZerosOnLine`では法$N = 6$の非原始指標（法$3$の指標から誘導される指標や主指標$\chi_{0, 6}$）のように導手$f < N$の指標も許される。しかし<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)の通り、誘導に伴って掛かる有限オイラー因子$(1 - \chi^*(p)p^{-s})$の零点はすべて虚軸$\operatorname{Re}(s) = 0$上に乗るため、開帯域`0 < s.re`かつ`s.re < 1`および右半平面`1 / 2 < s.re`には現れない。もし下端を`0 ≤ s.re`へ誤って広げれば、法$6$や法$12$の非原始指標や法$5$の偶原始指標の$s = 0$が反例になり命題が偽へ崩れる（<!--ex:final-theorems-statement-comparison#exr-85-1|問題 {n}.1-->[問題 85.1](../exercises/ex85.md#exr-85-1)<!--/ex-->）。
+- **$s = 1$の扱い**
+  `DirichletLNonvanishingRightOfHalf`は条件`1 / 2 < s.re`のもとで`χ ≠ 1 ∨ s ≠ 1`を仮定するため、$s = 1$に対しては主指標`χ = 1`だけを除外して極を避ける一方、非主指標`χ ≠ 1`（たとえば法$4$の$\chi_4$）については$L(1, \chi) \ne 0$の主張まで含んでいる。
 
-   無名関数の引数のうち先の`_`は型クラス引数`[NeZero N]`（`LFunction_eq_zero_re N χ`への適用時に型クラス推論で自動補完される）を受け取り、後の`_`は原始性の仮定`χ.IsPrimitive`を受け取る。つまり原始性の仮定を使わず捨てて第4定理をそのまま適用している<!--mn:mn-85-1-->だけである。原始指標だけの主張が一般の指標の主張の特別な場合に含まれるから、余分な仮定を捨てて直ちに証明が完了する。
+この$4$つの定義のうえで、`Main.lean`の$5$つの定理がどのように噛み合っているかを、**同じ型（定義上の一致）**、**別定理や変換補題の適用**、**紙での反射（数学的同値性の証明）**を切り分けながら順番に照合しよう。
+
+1. **第1定理`riemannHypothesis`（変換補題の適用）**：右辺は`New.zeta_zeros_on_line New.grh`であり、右半平面の仮定`New.grh`へ変換補題`New.zeta_zeros_on_line`を適用して導く。
+2. **第2定理`riemannZeta_eq_zero_re`（同じ型による直接受け渡し）**：右辺が`riemannHypothesis`そのものである。これは`RiemannHypothesis`（<!--ref:lean-verification#sec-84-2|第{n}章 §{n}.2-->[第84章 §84.2](./ch84-lean-formal-verification.md#sec-84-2)<!--/ref-->）と`RiemannZetaZerosOnLine`が、定義を展開すると量化記号`∀`と暗黙・明示の仮定を含めて完全に同じ型へ簡約される（定義上の一致、definitional equality）ため、別の定理を挟まず証明項をそのまま渡せるからである。
+3. **第3定理`LFunction_ne_zero_of_half_lt_re`（同じ型による直接受け渡し）**：証明項は`New.grh`そのものであり、**右半平面$\operatorname{Re}(s) > \frac{1}{2}$の非消滅定理**（ただし主指標$\chi = 1$のときだけ極$s = 1$を除外し、非主指標$\chi \ne 1$では$s = 1$の非消滅も含む形）を与える。本書では<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->で臨界帯内の零点に関するディリクレGRHを導いたが、これを`DirichletLNonvanishingRightOfHalf`の右半平面非消滅へ読み替えるには、<!--ref:dirichlet-grh#thm-50-1|第{n}章 定理 {n}.1-->[第50章 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref--> (3)に加えて、非主指標の$s = 1$における非消滅<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->を補う紙の上の証明が要る。
+4. **第4定理`LFunction_eq_zero_re`（変換補題の適用）**：`New.zeros_on_line New.grh`として、非原始指標を含む**すべての**法$N \ge 1$と**すべての**ディリクレ指標`χ`に対して臨界帯$0 < \operatorname{Re}(s) < 1$の零点が$\operatorname{Re}(s) = \frac{1}{2}$上にあることを導く。第1定理と第4定理で`New.grh`（右側$\operatorname{Re}(s) > \frac{1}{2}$）から左側$0 < \operatorname{Re}(s) < \frac{1}{2}$を排除して臨界線へ挟む作業は、定義展開では得られず関数等式による反射を要する（次節で紙の上でも確かめる）。
+5. **第5定理`LFunction_eq_zero_re_of_isPrimitive`（仮定を捨てる別定理適用）**：証明項は`fun N _ χ _ ↦ LFunction_eq_zero_re N χ`であり、無名関数の引数のうち先の`_`は型クラス引数`[NeZero N]`（`LFunction_eq_zero_re N χ`への適用時に型クラス推論で自動補完される）を受け取り、後の`_`は原始性の仮定`χ.IsPrimitive`を受け取る。つまり原始性の仮定を使わず捨てて第4定理をそのまま適用している<!--mn:mn-85-1-->だけである。原始指標だけの主張が一般の指標の主張の特別な場合に含まれるから、余分な仮定を捨てて直ちに証明が完了する。
 
    ::: margin mn-85-1 | 仮定を捨ててよい理由 | 原始性の仮定を使わず捨てて第4定理をそのまま適用している
    第4定理`LFunction_eq_zero_re`は原始性を仮定せずに全ディリクレ指標に対して成立しているため、原始指標に限定した命題はその系として従います。逆にもし原始指標版だけを先に証明したなら、有限個のオイラー因子が$\operatorname{Re}(s) > 0$で零にならないことを使って非原始指標版を導く手間が掛かります。
@@ -82,7 +89,18 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 <a id="sec-85-2"></a>
 ## §85.2 関数等式による反射と循環論法の不在
 
-残る最重要のチェックポイントは、`Main.lean`の証明項に現れる`New.zeros_on_line`と`New.zeta_zeros_on_line`が**何を前提にしており、同じ主張を循環させていないか**を確かめることである。固定版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`grh/src/New/Main.lean`では、L21–23で`variable (h : DirichletLNonvanishingRightOfHalf)`および`include h`が宣言されているため、L28–42の`New.zeros_on_line`とL47–65の`New.zeta_zeros_on_line`の双方に先頭の仮引数`h`が加わり、`Main.lean`でそこに`New.grh`が渡される仕組みになっている。以下では後の定理85.1(3)の紙の上での証明とは区別し、**実際の`New/Main.lean`が辿る手順**をそのまま追おう。
+::: prereq
+### ゼータ関数の関数等式と非自明零点の対称性 | <!--ref:continuation#thm-13-2|第{n}章 §{n}.3 定理 {n}.2-->[第13章 §13.3 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->・<!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#def-17-3|§{n}.5 定義 {n}.3-->[§17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->
+$\zeta(0) = -\frac{1}{2}$、$\xi(s) = \xi(1 - s)$、非自明零点の閉じ込めと対称性$\rho \leftrightarrow 1 - \rho$、およびリーマン予想の定式化。
+
+### 非主指標の$s = 1$非消滅・原始指標の関数等式とGRHの同値条件 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 §{n}.3 定理 {n}.1-->[第49章 §49.3 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->・<!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|§{n}.2 定義 {n}.1-->[§50.2 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->・<!--ref:dirichlet-grh#thm-50-1|定理 {n}.1-->[定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->
+非主指標の$L(1, \chi) \ne 0$、原始指標の関数等式、一般の指標と原始指標の有限オイラー因子関係・共役対称性、および半平面無零点性との同値性。
+
+### 基礎定義の監査と短縮版の命題・最終定理宣言 | <!--ref:lean-verification#thm-84-1|第{n}章 §{n}.2 定理 {n}.1-->[第84章 §84.2 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|§{n}.3 定理 {n}.2-->[§84.3 定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->・<!--ref:final-theorems-statement-comparison#sec-85-1|§{n}.1-->[§85.1](#sec-85-1)<!--/ref-->
+`riemannZeta`・`DirichletCharacter.LFunction`と本書の$\zeta(s)$・$L(s, \chi)$の一致、および`Statements.lean`と`Main.lean`の原文宣言。
+:::
+
+残る最重要のチェックポイントは、`Main.lean`の証明項に現れる`New.zeros_on_line`と`New.zeta_zeros_on_line`が**何を前提にしており、同じ主張を循環させていないか**を確かめることである。固定版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`grh/src/New/Main.lean`では、L21–23で`variable (h : DirichletLNonvanishingRightOfHalf)`および`include h`が宣言されているため、L28–42の`New.zeros_on_line`とL47–65の`New.zeta_zeros_on_line`の双方に先頭の仮引数`h`が加わり、`Main.lean`でそこに`New.grh`が渡される仕組みになっている。たとえば$\operatorname{Re}(s) = \frac{1}{4}$に仮に零点$s$があったとすると、右側$\operatorname{Re}(w) > \frac{1}{2}$の非消滅だけを述べる`h`は点$s$には直接使えないが、$1 - s$へ反射すれば$\operatorname{Re}(1 - s) = \frac{3}{4} > \frac{1}{2}$となって`h`に掛かる。以下では後の<!--ref:final-theorems-statement-comparison#thm-85-1|定理 {n}.1-->[定理 85.1](#thm-85-1)<!--/ref--> (3)の紙の上での証明とは区別し、**実際の`New/Main.lean`が辿る手順**をそのまま追おう。
 
 - **`New.zeros_on_line`（`New/Main.lean` L28–42）**
   仮引数`h : DirichletLNonvanishingRightOfHalf`のもとで、法$N \ge 1$、指標$\chi$、開帯$0 < \operatorname{Re}(s) < 1$内の点$s$で`DirichletCharacter.LFunction χ s = 0`を仮定する。この帯域条件から`s ≠ 1`かつ`1 - s ≠ 1`が従う。また正の実部に対する`Gammaℝ_ne_zero_of_re_pos`からガンマ因子が零にならないこと（`gammaFactor ≠ 0`）が分かるため、Mathlibの関数等式補題`gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`を適用して逆指標`χ⁻¹`の反射点での零点`DirichletCharacter.LFunction χ⁻¹ (1 - s) = 0`へ移す（紙の上では、`MulChar`の$0^{-1} = 0$による$\chi^{-1} = \overline{\chi}$と<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)の対応にあたる）。そのあとで仮定`h`を$(N, \chi, s)$と$(N, \chi^{-1}, 1 - s)$に**2回**適用して$\operatorname{Re}(s) \le \frac{1}{2}$および$\operatorname{Re}(1 - s) \le \frac{1}{2}$を得て、$\operatorname{Re}(s) = \frac{1}{2}$を挟み出す。
@@ -105,7 +123,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 > 2. **ディリクレGRHの3表現と本書のGRHとの同値性**
 >    `DirichletLNonvanishingRightOfHalf`、`DirichletLZerosOnLine`、および`PrimitiveDirichletLZerosOnLine`の3つの表現は互いに同値であり、いずれも<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->のディリクレ$L$関数の一般化リーマン予想（GRH）と同値である（とくにこれらから法$N = 1$のリーマン予想が従う）。さらに`DirichletLNonvanishingRightOfHalf`と<!--ref:dirichlet-grh#thm-50-1|第{n}章 定理 {n}.1-->[第50章 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref--> (3)の差である$s = 1,\ \chi \ne \chi_{0, N}$での非消滅$L(1, \chi) \ne 0$は、<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->で無条件に成立している。
 > 3. **循環なき導出構造**
->    `DirichletLNonvanishingRightOfHalf`を仮定すると、<!--ref:lean-verification#thm-84-1|第{n}章 定理 {n}.1-->[第84章 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->による関数の同定（法$N = 1$の$L(s, \chi_{0, 1}) = \zeta(s)$を含む）、関数等式と共役対称性、誘導指標の有限因子関係、および非自明零点の対称性（<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->、<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (1)〜(3)、<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)）を用いて、`DirichletLZerosOnLine`、`PrimitiveDirichletLZerosOnLine`、および`RiemannZetaZerosOnLine`（したがって`RiemannHypothesis`）が循環なく導かれる。
+>    `DirichletLNonvanishingRightOfHalf`を仮定すると、<!--ref:lean-verification#thm-84-1|第{n}章 定理 {n}.1-->[第84章 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->による関数の同定（法$N = 1$の$L(s, \chi_{0, 1}) = \zeta(s)$を含む）、関数等式と共役対称性、誘導指標の有限因子関係、および非自明零点の対称性（<!--ref:continuation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->、<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->、<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (1)〜(3)、<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->、<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)）を用いて、`DirichletLZerosOnLine`、`PrimitiveDirichletLZerosOnLine`、および`RiemannZetaZerosOnLine`（したがって`RiemannHypothesis`）が循環なく導かれる。
 
 **証明.** **(1)** `RiemannZetaZerosOnLine`は`RiemannHypothesis`の定義そのものを同じ型の量化順序と仮定で書き直した命題であるから、<!--ref:lean-verification#thm-84-1|第{n}章 定理 {n}.1-->[第84章 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref--> (2)により<!--ref:zeros#def-17-3|第{n}章 定義 {n}.3-->[第17章 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->と同値である。
 
@@ -117,15 +135,15 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 
 **(3)** `DirichletLNonvanishingRightOfHalf`を仮定する。任意の$N \in \mathbb{N}$、$\chi \bmod N$、および$0 < \operatorname{Re}(s) < 1$で$L(s, \chi) = 0$を満たす$s$をとる。$0 < \operatorname{Re}(s) < 1$より$s \ne 1$ゆえ、仮定から$\operatorname{Re}(s) \le \frac{1}{2}$を得る。
 
-一方、$\chi$を誘導する原始指標$\chi^* \bmod f$（$f \mid N$）と有限オイラー因子関係（<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)）を用いれば、帯域$0 < \operatorname{Re}(w) < 1$では有限因子が非零であるため$L(s, \chi^*) = 0$が従い、関数等式と共役対称性から$L(1 - s, \overline{\chi^*}) = 0$、さらに$\overline{\chi} \bmod N$の誘導元は$\overline{\chi^*} \bmod f$かつ$0 < \operatorname{Re}(1 - s) < 1$ゆえ$L(1 - s, \overline{\chi}) = 0$となる（ここで$\overline{\chi}$が`MulChar`の逆指標$\chi^{-1}$に一致する）。$1 - s \ne 1$に仮定を再適用すると$\operatorname{Re}(1 - s) \le \frac{1}{2}$すなわち$\operatorname{Re}(s) \ge \frac{1}{2}$を得て、$\operatorname{Re}(s) = \frac{1}{2}$（`DirichletLZerosOnLine`）およびその特別な場合である`PrimitiveDirichletLZerosOnLine`が従う。
+一方、$\chi$を誘導する原始指標$\chi^* \bmod f$（$f \mid N$）と有限オイラー因子関係（<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1), (3)）を用いれば、帯域$0 < \operatorname{Re}(w) < 1$では有限因子が非零であるため$L(s, \chi^*) = 0$が従い、原始指標の関数等式（<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (2)）と共役対称性から$L(1 - s, \overline{\chi^*}) = 0$、さらに$\overline{\chi} \bmod N$の誘導元は$\overline{\chi^*} \bmod f$かつ$0 < \operatorname{Re}(1 - s) < 1$ゆえ$L(1 - s, \overline{\chi}) = 0$となる（ここで$\overline{\chi}$が`MulChar`の逆指標$\chi^{-1}$に一致する）。$1 - s \ne 1$に仮定を再適用すると$\operatorname{Re}(1 - s) \le \frac{1}{2}$すなわち$\operatorname{Re}(s) \ge \frac{1}{2}$を得て、$\operatorname{Re}(s) = \frac{1}{2}$（`DirichletLZerosOnLine`）およびその特別な場合である`PrimitiveDirichletLZerosOnLine`が従う。
 
-最後に$\zeta(s)$の非自明零点$s$（$\zeta(s) = 0$、$s \notin \{-2k : k \in \mathbb{N}\}$、$s \ne 1$）をとる。<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (1)〜(3)より$0 \le \operatorname{Re}(s) \le 1$、$\xi(s) = 0$、および$\xi(1 - s) = \xi(s) = 0$であり、さらに$s \ne 0$（$\zeta(0) = -\frac{1}{2} \ne 0$）ゆえ$1 - s \ne 1$かつ$1 - s$も$\zeta$の非自明零点（とくに$\zeta(1 - s) = 0$）となる。
+最後に$\zeta(s)$の非自明零点$s$（$\zeta(s) = 0$、$s \notin \{-2k : k \in \mathbb{N}\}$、$s \ne 1$）をとる。<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (1)〜(3)より$0 \le \operatorname{Re}(s) \le 1$、$\xi(s) = 0$、および<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->による$\xi(1 - s) = \xi(s) = 0$であり、さらに$s \ne 0$（<!--ref:continuation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->の$\zeta(0) = -\frac{1}{2} \ne 0$）ゆえ$1 - s \ne 1$かつ$1 - s$も$\zeta$の非自明零点（とくに$\zeta(1 - s) = 0$）となる。
 
 <!--ref:lean-verification#thm-84-1|第{n}章 定理 {n}.1-->[第84章 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->のもとで法$N = 1$の指標$\chi_{0, 1}$に対する$L(w, \chi_{0, 1}) = \zeta(w)$（$w \ne 1$）を適用すると、$s \ne 1$に対する仮定から$\operatorname{Re}(s) \le \frac{1}{2}$、また$1 - s \ne 1$に対する仮定から$\operatorname{Re}(1 - s) \le \frac{1}{2}$すなわち$\operatorname{Re}(s) \ge \frac{1}{2}$が得られ、$\operatorname{Re}(s) = \frac{1}{2}$（`RiemannZetaZerosOnLine`）が従う。$\blacksquare$
 
 以上により、全関数化の規約のもとでもMathlibの`riemannZeta`と`DirichletCharacter.LFunction`がそれぞれの正則領域上で本書の$\zeta(s)$・$L(s, \chi)$と一致し、`Statements.lean`の4命題と`Main.lean`の5定理の文面が本書のリーマン予想（法$N = 1$）およびディリクレGRHと同値であること、さらに`New.grh`から他の最終定理が循環なく導かれることを紙の上で確かめた。
 
-しかし、**命題の型（看板）が正しいことと、その内部の証明`New.grh`が本当に無条件で通っていることの検査は別問題**である。たとえば証明の途中に未証明の仮定`sorry`が紛れ込んでいないか、標準外の公理が追加されていないか、さらに型検査器自身のバグがないかを確かめるにはどうすればよいか。次章（<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->）では、信頼計算基盤（TCB）の切り分け、公理監査`#print axioms`、独立チェッカーによる再検算、そして公開検証の6段階へと踏み込む。
+しかし、**命題の型（看板）が正しいことと、その内部の証明`New.grh`が本当に無条件で通っていることの検査は別問題**である。続く<!--ref:final-theorems-statement-comparison#sec-85-3|§{n}.3-->[§85.3](#sec-85-3)<!--/ref-->〜<!--ref:final-theorems-statement-comparison#sec-85-4|§{n}.4-->[§85.4](#sec-85-4)<!--/ref-->では、同じ配布ツリーに置かれた`grh/Challenge.lean`の$5$つの未証明宣言`by sorry`と解答本体`grh/src/Main.lean`がどう分離されているかを辿り、証明検査・公理制限・命題照合の$3$条件を抽象モデルで検証する（信頼計算基盤、公理監査`#print axioms`の依存グラフ、独立チェッカー、および公開検証の6段階は次章<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->で扱う）。
 
 ---
 
@@ -142,13 +160,13 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
 ### ディリクレ$L$関数の全域接続との一致 | <!--ref:dirichlet-grh#prop-50-1|第{n}章 §{n}.1 命題 {n}.1-->[第50章 §50.1 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|第{n}章 定理 {n}.2-->[第84章 定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->
 一般のディリクレ指標に対する$L(s, \chi)$の解析接続および零点配置と、Mathlibの`LFunction`との一致。
 
-### ディリクレGRHの同値表現 | <!--ref:dirichlet-grh#thm-50-1|第{n}章 §{n}.2 定理 {n}.1-->[第50章 §50.2 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->・<!--ref:final-theorems-statement-comparison#thm-85-1|第{n}章 定理 {n}.1-->[第85章 定理 85.1](#thm-85-1)<!--/ref-->
+### ディリクレGRHの同値表現 | <!--ref:dirichlet-grh#thm-50-1|第{n}章 §{n}.2 定理 {n}.1-->[第50章 §50.2 定理 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#thm-50-1)<!--/ref-->・<!--ref:final-theorems-statement-comparison#thm-85-1|§{n}.2 定理 {n}.1-->[§85.2 定理 85.1](#thm-85-1)<!--/ref-->
 ディリクレGRHの$3$つの表現の同値性と、法$1$の場合としてリーマン予想が含まれること。
 :::
 
 ### 課題モジュールと解答モジュールの実際の構造
 
-まず、サーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、コミット`72fead10`、2026年11月25日公開）におけるファイル配置の事実を確かめよう。命題の型定義を収めた`grh/src/Statements.lean`は`import Mathlib`のみを先頭に持ち、前章（<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->）で照合した$4$つの補助命題など、問題文となる定義を標準ライブラリの上だけに置く。
+まず、サーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（読みやすい版`grh`、コミット`72fead10`、2026年11月25日公開）におけるファイル配置の事実を確かめよう。命題の型定義を収めた`grh/src/Statements.lean`は`import Mathlib`のみを先頭に持ち、<!--ref:final-theorems-statement-comparison#sec-85-1|§{n}.1-->[§85.1](#sec-85-1)<!--/ref-->で照合した$4$つの補助命題など、問題文となる定義を標準ライブラリの上だけに置く。
 
 その`Statements`だけを取り込む`grh/Challenge.lean`では、最終目標となる$5$個の定理すべての本体が意図的に`by sorry`で書かれている。以下は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`grh/Challenge.lean`からの抜粋であり、比較すべき定理の型だけを提示するための宣言である。
 
@@ -206,23 +224,36 @@ $$
 
 同様のすり替えは、別環境における名前の再定義でも起こり得る。Leanでは同じ環境の中で既存の定数名を再び宣言することはできないが、もしMathlibの正規の定義を読み込まない別の環境を用意した仮想例として、独自に`def RiemannHypothesis : Prop := (0 : ℕ) = 0`と定めたなら、`theorem riemannHypothesis : RiemannHypothesis`という文字列の見かけを保ったまま自明な等式で型検査を通せてしまう（これは実ファイルを改ざんした事例ではなく、構造を説明するための仮想例である）。したがって定理名の文字列だけの一致は意味の保証にならない。
 
-第$2$に、型$P_0$を一切変えなくても、**未証明の公理を用いた場合**を考えよう。すでに環境$\Gamma$に宣言された`sorryAx`を証明項$T$に用いるか、目標命題$P_0$そのものを主張する新たな公理を宣言し、それを$T$として使えば、型検査器は$\Gamma \vdash T : P_0$を正しい推論として受理する。つまり「型検査を通った」という事実は、公理制限を伴わない限り、標準の前提だけから定理が導かれたことを意味しない。
+第$2$に、型$P_0$を一切変えなくても、**公理制限を外して未証明の公理を用いた場合**を考えよう。すでに環境$\Gamma$に宣言された`sorryAx`を証明項$T$に用いるか、目標命題$P_0$そのものを主張する新たな公理を宣言し、それを$T$として使えば、型検査器は$\Gamma \vdash T : P_0$を正しい推論として受理する。つまり「型検査を通った」という事実は、公理制限を伴わない限り、標準の前提だけから定理が導かれたことを意味しない。
 
-第$3$に、**カーネルにおける定義上の一致**、**照合器に要求する条件**、および**実際の比較ツールの実装**という$3$つの水準を厳密に区別しよう。
+第$3$に、**証明検査（型判断 $\Gamma \vdash T : P_0$）そのものを省いた場合**を考えよう。型$P_0$は基準と同じ`RiemannHypothesis`のまま据え置き、提出する証明項$T$にはたとえば`(0 : ℕ) = 0`の反射律の証明`rfl`だけを入れたとする。`rfl`が使う公理は空集合であり公理制限を完全に満たし、掲げた型$P_0$も命題照合を完全に満たす。しかし$T$が実際に型$P_0$を持つかを確かめる証明検査を外してしまえば、まったく無関係な真命題の証明項で目標定理が通ったことになり破綻する。
+
+第$4$に、**カーネルにおける定義上の一致**、**照合器に要求する条件**、および**実際の比較ツールの実装**という$3$つの水準を厳密に区別しよう。
 
 - **型検査カーネルの変換規則**
-  同一環境内のLeanのカーネルは、定義の展開や計算規則（簡約）によって同じ式へ帰着する型の間では、変換補題を挟まずに項を受け渡すことができる（定義上の一致、definitional equality）。前章（<!--ref:final-theorems-statement-comparison#sec-85-1|第{n}章 §{n}.1-->[第85章 §85.1](#sec-85-1)<!--/ref-->）で見た`Main.lean`の第$2$定理`riemannZeta_eq_zero_re`が`riemannHypothesis`をそのまま証明項として渡せているのは、この変換規則が働くからである。これに対し、<!--ref:lean-verification#prop-84-1|第{n}章 命題 {n}.1-->[第84章 命題 84.1](./ch84-lean-formal-verification.md#prop-84-1)<!--/ref-->や<!--ref:lean-verification#thm-84-1|定理 {n}.1-->[定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->で証明したような有限部分集合の構成や正則関数の一致の定理を用いる**数学的同値性**は定義展開だけでは一致せず、カーネルによる自動判定の対象ではない。
+  同一環境内のLeanのカーネルは、定義の展開や計算規則（簡約）によって同じ式へ帰着する型の間では、変換補題を挟まずに項を受け渡すことができる（定義上の一致、definitional equality）。<!--ref:final-theorems-statement-comparison#sec-85-1|§{n}.1-->[§85.1](#sec-85-1)<!--/ref-->で見た`Main.lean`の第$2$定理`riemannZeta_eq_zero_re`が`riemannHypothesis`をそのまま証明項として渡せているのは、この変換規則が働くからである。これに対し、<!--ref:lean-verification#prop-84-1|第{n}章 命題 {n}.1-->[第84章 命題 84.1](./ch84-lean-formal-verification.md#prop-84-1)<!--/ref-->や<!--ref:lean-verification#thm-84-1|定理 {n}.1-->[定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->で証明したような有限部分集合の構成や正則関数の一致の定理を用いる**数学的同値性**は定義展開だけでは一致せず、カーネルによる自動判定の対象ではない。
 - **比較ツールの実装と定義的同値の違い**
   一方で、別々に書き出された$2$つの環境を突き合わせる照合器は、カーネル一般の定義上の一致を還元計算で受け入れる検査とは限らず、実装上さらに厳しい一致を要求し得る。実際、固定版Lean `v4.35.0`に同梱された`lake comparator`のソースコード`src/lake/Lake/Check/Compare.lean`（[`[LeanRef]`](../references/bibliography.md#bib-leanref)）を見ると、`compareAt`（L67–87）は書き出された定理どうしの宣言種別を揃えたうえで、証明本体を除いた`cc.toConstantVal`と`sc.toConstantVal`（名前・宇宙変数リスト・型表現）が等しいかを`!=`で直接比較し、型に現れた定数をたどっていく。さらに`loop`（L34–59）では照合対象の定理・定義と通常の依存定数を区別し、通常の依存定数については宣言自体も再帰的に照合する。
 - **簡潔な実例**
   もし解答側が略記を別定義`def MyRH : Prop := RiemannHypothesis`で包んで`theorem riemannHypothesis : MyRH`と宣言したとすると、同一環境内のカーネルでは`MyRH`と`RiemannHypothesis`を定義上同じ型として扱えても、課題側`Challenge`の型表現`RiemannHypothesis`と解答側の型表現`MyRH`は`toConstantVal`レベルで異なるため、この照合に通る保証はない。これに対し、`grh/src/Main.lean`では定理の型表現そのものが`Statements.lean`の定義名と揃えられており、型の比較と`:=`の右側に置かれる同値変換の証明項とは役割が切り分けられている。
 
-いずれにせよ、機械的な照合が確かめられるのは「基準となる型表現$P_0$と整合していること」までであり、「$P_0$自体が意図した数学的命題を表しているか」を読む作業は<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->で終えておかなければならない。
+いずれにせよ、機械的な照合が確かめられるのは「基準となる型表現$P_0$と整合していること」までであり、「$P_0$自体が意図した数学的命題を表しているか」を読む作業は<!--ch:lean-verification-->[第84章](./ch84-lean-formal-verification.md)<!--/ch-->と本章の<!--ref:final-theorems-statement-comparison#sec-85-1|§{n}.1-->[§85.1](#sec-85-1)<!--/ref-->〜<!--ref:final-theorems-statement-comparison#sec-85-2|§{n}.2-->[§85.2](#sec-85-2)<!--/ref-->で行ったように定義まで遡って終えておかなければならない。
 
 ---
 
 <a id="sec-85-4"></a>
 ## §85.4 証明検査・公理制限・命題照合の抽象モデルと健全性
+
+::: prereq
+### カリー＝ハワード対応とカーネル型検査 | <!--ref:lean-verification#sec-84-1|第{n}章 §{n}.1-->[第84章 §84.1](./ch84-lean-formal-verification.md#sec-84-1)<!--/ref-->
+命題を型、証明を項とみなす対応と、タクティクが生成した証明項をカーネルが型検査する仕組み。
+
+### 基礎定義と最終$5$定理の紙の上での照合 | <!--ref:lean-verification#thm-84-1|第{n}章 §{n}.2 定理 {n}.1-->[第84章 §84.2 定理 84.1](./ch84-lean-formal-verification.md#thm-84-1)<!--/ref-->・<!--ref:lean-verification#thm-84-2|§{n}.3 定理 {n}.2-->[§84.3 定理 84.2](./ch84-lean-formal-verification.md#thm-84-2)<!--/ref-->・<!--ref:final-theorems-statement-comparison#thm-85-1|§{n}.2 定理 {n}.1-->[§85.2 定理 85.1](#thm-85-1)<!--/ref-->
+`Statements.lean`の$4$命題と`Main.lean`の$5$定理が本書のリーマン予想およびディリクレGRHと同値であることの照合。
+
+### 課題モジュールと解答モジュールの分離 | <!--ref:final-theorems-statement-comparison#sec-85-3|§{n}.3-->[§85.3](#sec-85-3)<!--/ref-->
+`grh/Challenge.lean`・`grh/src/Main.lean`・`grh/comparator.json`の分離構造と、$3$条件を欠いた場合の抜け道。
+:::
 
 以上の考察を、形式系に頼らない簡潔な集合論のモデルとして定式化し、$3$条件が揃ったときの健全性と、各条件を$1$つだけ落とした反例の構成を証明しよう。
 
@@ -283,7 +314,9 @@ $$
 - **条件（3）のみを欠く場合**
   $(\Gamma_0, a_0, P_1)$をとる。$\Gamma_0 \vdash a_0 : P_1$かつ$\operatorname{Ax}_{\Gamma_0}(a_0, P_1) = \{a_0\} \subseteq A_{\mathrm{perm}}$ゆえ（1）と（2）を満たすが、$P_1 \not\equiv_{\mathrm{def}} P_0$であるため（3）のみに反する。$\blacksquare$
 
-<!--ref:final-theorems-statement-comparison#prop-85-1|命題 {n}.1-->[命題 85.1](#prop-85-1)<!--/ref-->の条件に照らすと、`Challenge.lean`に$5$つの`sorry`が置かれた構成は、条件（3）の比較基準となる型$P_0$を解答側から切り離して提示する枠組みとして理解できる（実ファイルに対する具体的な検査記録は<!--ref:verification-stages#sec-86-3|第{n}章 §{n}.3-->[第86章 §86.3](./ch86-verification-stages.md#sec-86-3)<!--/ref-->で確認する）。一方、条件（2）の依存公理集合$\operatorname{Ax}_\Gamma(T, P)$はどのように計算され、そもそもその計算を実行するソフトウェア自体をどこまで信頼できるのだろうか。次節では、この信頼の構造と公理グラフの理論を厳密に調べる。
+<!--ref:final-theorems-statement-comparison#prop-85-1|命題 {n}.1-->[命題 85.1](#prop-85-1)<!--/ref-->の条件に照らすと、`grh/Challenge.lean`に$5$つの`by sorry`を置いた[`[Ser26]`](../references/bibliography.md#bib-ser26)の構成は、基準環境$\Gamma_0$（`Statements`）の上で比較対象$P_0$を固定し、それを読み込まない解答側`grh/src/Main.lean`に対する条件（3）を`grh/comparator.json`で機械的に確かめ、さらに`grh/scripts/PrintAxioms.lean`による条件（2）およびカーネル型検査の条件（1）と組み合わせる仕組みとして理解できる。そして<!--ref:final-theorems-statement-comparison#thm-85-1|定理 {n}.1-->[定理 85.1](#thm-85-1)<!--/ref-->により、これら$5$定理の型$P_0$は$N = 1$・$s = 1$・原始指標を含むすべてのディリクレ指標に対する本書のGRHおよびRHと同値であるから、$3$条件が揃えば素数分布へ渡す結論が定義のすり替えや未証明仮定から守られる。
+
+しかし、ここで$2$つの具体的な問いがまだ残る。第$1$に、条件（2）の依存公理集合$\operatorname{Ax}_\Gamma(T, P)$は複雑な定義と定理の連鎖の中でどうやって漏れなく計算されるのか。第$2$に、条件（1）〜（3）を実行するカーネルや照合ツール自身のバグに対して、公開されている独立検査器や検証記録はどのように信頼を支えているのか。次章（<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->）では、これらの信頼計算基盤（TCB）と公開検証の6段階を厳密に調べる。
 
 ---
 
@@ -293,3 +326,12 @@ $$
 ---
 
 <a id="col-85-01"></a>
+::: info 章末余白コラム：無限個の法を並べても空になる仮定——非空性の検算習慣
+<!--ref:final-theorems-statement-comparison#prop-85-1|命題 {n}.1-->[命題 85.1](#prop-85-1)<!--/ref-->の$3$条件をすべて満たし、しかも`Mathlib`の純正な`DirichletCharacter.LFunction`と`IsPrimitive`だけを用いて証明したとしても、「前提が絶対に成り立たない命題」を真の定理として通すことは防げない。その身近な例を、<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->および<!--ref:dirichlet-characters#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->で扱ったディリクレ指標の導手から作ってみよう。
+
+たとえば「$N \equiv 2 \pmod 4$を満たす任意の正整数$N$と、法$N$の任意の原始ディリクレ指標$\chi \bmod N$に対して、開臨界帯$0 < \operatorname{Re}(s) < 1$における$L(s, \chi)$のすべての零点$s$は$\operatorname{Re}(s) = \frac{1}{4}$を満たす」という命題を考える。法$N = 2, 6, 10, 14, \dots$は無限個あるため一見すると実質的な主張に見えるが、実際にはリーマン予想とも$L$関数の値とも無関係に真である。
+
+なぜかといえば、$N \equiv 2 \pmod 4$を満たす正整数は奇数の正整数$m$を用いて$N = 2m$と書け、$\gcd(2, m) = 1$と$\varphi(2) = 1$より既約剰余類群の還元写像$(\mathbb{Z}/2m\mathbb{Z})^\times \to (\mathbb{Z}/m\mathbb{Z})^\times$が群同型になるからである。たとえば$N = 2$では単元群が$\{1\}$のみで指標は法$1$から誘導された主指標に限られ、$N = 10$では$5$の倍数以外の奇数の剰余類$\{1, 3, 7, 9\}$がそのまま$(\mathbb{Z}/5\mathbb{Z})^\times$の$\{1, 3, 2, 4\}$に対応し、法$10$の指標はすべて法$5$の指標に$2$と互いに素の条件を重ねた誘導指標になる。したがって法$2m$のすべての指標は導手$f \mid m$をもち、$f \le m < 2m = N$ゆえ`χ.IsPrimitive`を満たす指標が$1$つも存在しない（空虚な真）。
+
+形式化された全称命題を読むときは、定義や型が純正であっても、すべての仮定を同時に満たす具体例（たとえば`PrimitiveDirichletLZerosOnLine`なら$N = 1$の主指標や$N = 4$の指標$\chi_4$）を手で$1$つ代入して空集合になっていないかを確かめる習慣が欠かせない。
+:::
