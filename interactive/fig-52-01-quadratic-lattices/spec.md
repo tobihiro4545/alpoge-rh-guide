@@ -81,7 +81,7 @@
 
 - [定義 52.3](../../chapters/ch52-number-fields-and-inert-primes.md#def-52-3)（虚$2$次体と基本判別式 $\Delta$）
 - [定理 52.1](../../chapters/ch52-number-fields-and-inert-primes.md#thm-52-1)（$2$次体の整基底 $(1, \omega)$ と判別式 $d_K = \Delta$）
-- [§53.1](../../chapters/ch52-number-fields-and-inert-primes.md#sec-53-1)（$\mathbb{Z}[\sqrt{-5}]$ のノルム $2, 3$ の元の非存在と $6$ の $2$ 通りの既約分解の実例）
+- [§53.1](../../chapters/ch53-ideals-and-prime-ideal-factorization.md#sec-53-1)（$\mathbb{Z}[\sqrt{-5}]$ のノルム $2, 3$ の元の非存在と $6$ の $2$ 通りの既約分解の実例）
 
 ---
 
