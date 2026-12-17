@@ -163,10 +163,13 @@ export function BibBacklinksInline({
   }
 
   const visibleEntries = entries.slice(0, INLINE_BACKLINK_LIMIT);
-  const remainingCount = Math.max(0, entries.length - INLINE_BACKLINK_LIMIT);
   const isOriginFolded = originIndex >= INLINE_BACKLINK_LIMIT;
   const foldedOriginEntry = isOriginFolded ? entries[originIndex] : undefined;
   const foldedOriginLetter = isOriginFolded ? formatBacklinkIndexLabel(originIndex) : undefined;
+  const remainingCount = Math.max(
+    0,
+    entries.length - visibleEntries.length - (foldedOriginEntry ? 1 : 0)
+  );
 
   return (
     <span
