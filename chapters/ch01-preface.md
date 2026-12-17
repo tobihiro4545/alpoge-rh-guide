@@ -186,9 +186,9 @@ $$
 
 この表には、思わず息を呑むような2つの事実が隠れている。
 
-1つ目は**$\operatorname{Li}(x)$の圧倒的な精度**である。たとえば$x = 10^2 = 100$の行を見ると、実際の素数の個数$\pi(100) = 25$（<!--ex:preface#exr-1-1|問題 {n}.1-->[問題 1.1](../exercises/ex01.md#exr-1-1)<!--/ex-->で$100$以下の素数を書き出して確かめる）に対して$100/\log 100 \approx 21.71$、$\operatorname{Li}(100) \approx 29.08$である。そして$1$億（$10^8$）まで広げると、素数は$5,761,455$個あり、$\frac{x}{\log x}$が約$33$万個もずれているのに対し、$\operatorname{Li}(x)$とのズレはわずか**$753$個**（相対誤差$0.013\%$程度）にすぎない。
+1つ目は**桁を上げたときに現れるオフセット付き$\operatorname{Li}(x)$の精度**である。どの範囲でも常に一方が他方より近いわけではなく、たとえば$x = 10^2 = 100$の行では、実際の素数の個数$\pi(100) = 25$（<!--ex:preface#exr-1-1|問題 {n}.1-->[問題 1.1](../exercises/ex01.md#exr-1-1)<!--/ex-->で$100$以下の素数を書き出して確かめる）との差の大きさは$100/\log 100 \approx 21.71$が約$3.29$、$\operatorname{Li}(100) \approx 29.08$が約$4.08$であり、むしろ$\frac{x}{\log x}$の方が近い。ところが$1$億（$10^8$）まで広げると状況は逆転し、素数$5,761,455$個に対して$\frac{x}{\log x}$が約$33$万個もずれる一方、オフセット付き$\operatorname{Li}(x)$とのズレはわずか**$753$個**（相対誤差$0.013\%$程度）に収まる。
 
-ここで一度立ち止まって、**「比が$1$に近づくこと」と「差が小さいこと」は全く別の問題である**ことを小さな計算で確かめておこう。たとえば$x$に対して$x + x^{3/4}$を比べると、比は$\frac{x + x^{3/4}}{x} = 1 + x^{-1/4}$となり、$x \to \infty$で確かに$1$に近づく。ところが両者の差$(x + x^{3/4}) - x = x^{3/4}$を$\sqrt{x}\log x = x^{1/2}\log x$で割ると、$\frac{x^{1/4}}{\log x} \to +\infty$となってしまい、差は$\sqrt{x}\log x$よりはるかに大きく膨らむ（実際、$x = 10^8$でも$\sqrt{x} = 10^4$に対し$x^{3/4} = 10^6$と$100$倍の開きがある）。したがって以後の探求では、**「比$\pi(x)/\operatorname{Li}(x)$は$1$に近づくか」**と**「差$\pi(x) - \operatorname{Li}(x)$はどこまで大きくなれるか」**という$2$つの異なる問いを切り分けて進める必要がある。
+ここで一度立ち止まって、**「比が$1$に近づくこと」と「差が小さいこと」は全く別の問題である**ことを小さな計算で確かめておこう。たとえば$x$に対して$x + x^{3/4}$を比べると、比は$\frac{x + x^{3/4}}{x} = 1 + x^{-1/4}$となり、$x \to \infty$で確かに$1$に近づく。ところが両者の差$(x + x^{3/4}) - x = x^{3/4}$を$\sqrt{x}\log x = x^{1/2}\log x$で割ると、$\frac{x^{1/4}}{\log x} \to +\infty$となってしまい、差は$\sqrt{x}\log x$よりはるかに大きく膨らむ（たとえば$x = 10^8$で$x^{3/4} = 10^6$を比べると、$\sqrt{x} = 10^4$だけとの比は$100$であるのに対し、$\sqrt{x}\log x \approx 1.84 \times 10^5$との比は約$5.43$であり、桁を上げるとこの比も限りなく大きくなる）。したがって以後の探求では、**「比$\pi(x)/\operatorname{Li}(x)$は$1$に近づくか」**と**「差$\pi(x) - \operatorname{Li}(x)$はどこまで大きくなれるか」**という$2$つの異なる問いを切り分けて進める必要がある。
 
 2つ目は**誤差と$\sqrt{x}$の比較**である。表の$10^1 \le x \le 10^8$のどの行を見ても、誤差$\lvert\operatorname{Li}(x)-\pi(x)\rvert$は$\sqrt{x}$より小さく収まっている。なぜここに平方根の指数$\frac{1}{2}$が現れるのか、その直感を与える発見的な確率模型として、1936年に**ハラルド・クラメール**（Harald Cramér）が導入したランダム模型（[`[Cra36]`](../references/bibliography.md#bib-cra36)）を見てみよう。$\frac{1}{\log 2} \approx 1.4427 > 1$は確率にならないため$n = 2$は確定的に選ばれるものとし、$n \ge 3$の各整数が独立に確率$p_n = \frac{1}{\log n} \in (0, 1)$で選ばれる模型を考える。$x$以下で選ばれる個数を$S(x)$とおくと、期待値の線形性から期待値は$\mathbb{E}[S(x)] = \operatorname{Li}(x) + O(1) \sim \frac{x}{\log x}$となり、独立な確率変数の分散の加法性から標準偏差は$\sigma(x) \sim \sqrt{x / \log x}$となる<!--mn:mn-1-7-->。$\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ漸近的なオーダーが異なるが、対数因子を無視して$x$のべき乗の指数に注目すると$\frac{1}{2}$が現れる。もちろん実際の素数はサイコロを振って決まるわけではなく、この確率模型はあくまで発見的な直感にすぎないが、決定論的な素数の世界でも誤差の上界が対数因子を除いて$x^{1/2}$のスケール以下に抑えられることを主張するのが、後述するリーマン予想なのである。
 
@@ -260,16 +260,16 @@ $$
 
 - **第I部　数えるものを選ぶ**（<!--ch:preface..zeta-wall-->[第1章](./ch01-preface.md)〜[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->）
 
-  素数だけを$1$個ずつ数えると飛ばされる$12 = 2^2 \times 3$のような合成数から、素数の情報を拾って$\zeta(s)$と結ぶにはどうすればよいだろうか。素数の冪にも対数の重みを付けた階段を作れば級数と直結できるが、実数$s > 1$だけを動かしているうちは$s = 1$の発散に阻まれて個々の段差を取り戻せない。
+  素数だけを$1$個ずつ数えると飛ばされる$12 = 2^2 \times 3$のような合成数から、素数の情報を拾って$\zeta(s)$と結ぶにはどうすればよいだろうか。素数の冪にも対数の重みを付けた階段を作れば級数と直結できるが、<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->のように実軸上の極限$s \to 1+$で重み付き平均を見ても、各$x$における主項からの誤差を直ちに押さえることはできない。
 - **第II部　複素関数の零点を読む**（<!--ch:complex-powers..infinite-products-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->）
 
-  変数を複素数へ広げると、領域の境界を一周積分するだけで内部の零点（値が$0$になる点）を数え、関数を積に戻せるのはなぜだろうか。複素微分と線積分の基礎から$\sin\pi z$でその仕組みを確かめると、同じ方法を$\zeta(s)$に使うには$\operatorname{Re}(s) \le 1$へ関数を一意に延ばす手がかりがまだ足りないことに気づく。
+  変数を複素数へ広げると、領域の境界を一周積分するだけで内部の零点（値が$0$になる点）を数え、関数を積に戻せるのはなぜだろうか。複素微分と線積分の基礎から$\sin\pi z$でその仕組みを確かめると、$\operatorname{Re}(s) > 0$（$s \ne 1$）まで一意に延ばした$\zeta(s)$に同じ方法を使うには、$\operatorname{Re}(s) \le 0$を含む全平面への延長や極の解消がまだ足りないことに気づく。
 - **第III部　ゼータの対称性と零点**（<!--ch:gamma-function..zeros-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）
 
   ガンマ関数を補って$\zeta(s)$を全平面へ延ばし、直線$\operatorname{Re}(s) = \frac{1}{2}$を鏡とする対称性を導けば、零点はすべてその線の上に並ぶと言えるだろうか。左右対称な組のまま線から外れる配置もあり得るため、零点の総数を数えても「すべてが直線上にある」とは決まらず、零点が素数の階段をどう揺らすかもまだ分からない。
 - **第IV部　滑らかな窓で階段を戻す**（<!--ch:improper-integrals-fubini..weil-explicit-formula-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）
 
-  零点という「波のリスト」から、素数の階段を逆算で復元するにはどうすればよいだろうか。積分の順序交換を正当化し、階段の角を滑らかな窓で丸めれば素数冪の和を零点の波の和で表せるが、窓を外して鋭い段差そのものに戻そうとすると無限和がそのままでは収束しない。
+  零点という「波のリスト」から、素数の階段を逆算で復元するにはどうすればよいだろうか。積分の順序交換を正当化し、階段の角を滑らかな窓で丸めれば素数冪の和を絶対収束する零点の波の和で表せるが、窓を外して鋭い段差そのものに戻そうとすると零点の無限和は絶対収束せず、高さについて対称に打ち切った極限として初めて収束する。
 - **第V部　鋭い階段と古典論の到達点**（<!--ch:perron-distributions..zero-free-classical-wall-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）
 
   波を有限の高さで打ち切って誤差を抑えれば、鋭い階段と素数の誤差はどこまで捉えられるだろうか。1859年リーマン原論文の読解と素数定理（<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）を経て、**<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->でリーマン予想と素数誤差の平方根評価が両方向に同値であること**を証明するが、$s = 1$の近くから零点を押し返す古典的な不等式では$\operatorname{Re}(s) = \frac{1}{2}$に届かない壁も見えてくる。
@@ -278,16 +278,16 @@ $$
 
 - **第VI部　有限体で素数を数え直す**（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）
 
-  整数の壁へ挑む前に、平方根誤差を自分の手で確かめられる「有限の模型」を作れないだろうか。$4$で割った余りでは割り算ができない失敗から有限個の要素で四則演算が閉じる世界（有限体）を作り、これ以上割れない多項式を素数の仲間として数えるが、この単純な模型にはまだ未知の零点の大きさを抑える難所が現れない。
+  整数の壁へ挑む前に、平方根誤差を自分の手で確かめられる「有限の模型」を作れないだろうか。$4$で割った余りでは$0$以外の元$2$にも逆元がないという失敗から、$0$以外のすべての元で割れる有限個の世界（有限体）を作り、これ以上割れない多項式を素数の仲間として数えるが、この単純な模型にはまだ未知の零点の大きさを抑える難所が現れない。
 - **第VII部　曲線で平方根誤差を作る**（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）
 
-  奇素数をもとにした有限体の上で$y^2 = f(x)$の形の曲線の点を数えると、主項からのズレを平方根のスケールで抑えられるだろうか。曲線の解で何度も$0$になる補助多項式を組む**ステパノフ法**（Stepanov's method）で曲線版のリーマン予想を証明できるが、多項式の次数で零点の個数を縛る決め手は整数$\mathbb{Z}$にはそのまま移せない。
+  $2$以外の素数をもとにした奇標数の有限体の上で、$1$次以上の式の$2$乗で割り切れない無平方かつ正次数の多項式$f(x)$が定める曲線$y^2 = f(x)$の点を数えると、主項からのズレを平方根のスケールで抑えられるだろうか。曲線の解で何度も$0$になる補助多項式を組む**ステパノフ法**（Stepanov's method）でこの曲線のリーマン予想を証明できるが、多項式の次数で零点の個数を縛る決め手は整数$\mathbb{Z}$にはそのまま移せない。
 - **第VIII部　正値性と素数の分布**（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）
 
-  素数の誤差は正負の両側に揺れるのに、重み付きの和を**上からしか抑えられないとき、なぜ零点の位置を縛れるのだろうか**。項の符号が揃う性質から片側評価で足りる理由を示し、割り算の余りごとに素数が無限にあることも証明するが、余りごとに素数を分けられただけでは誤差を平方根まで抑える保証は得られない。
+  素数の誤差は正負の両側に揺れるのに、重み付きの和を**上からしか抑えられないとき、なぜ零点の位置を縛れるのだろうか**。項の符号が揃う性質から片側評価で足りる理由を示し、割る数（法）と互いに素な余りごとに素数が無限にあることも証明するが（たとえば$4$で割って$2$余る素数は$2$だけである）、余りごとに素数を分けられただけでは誤差を平方根まで抑える保証は得られない。
 - **第IX部　ひねった和に目標を移す**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）
 
-  すべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
+  $\zeta(s)$とディリクレ$L$関数のすべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。法と互いに素な余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての実数$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
 
 **第3の流れ：数体と格子の対称性から独立な像の体積を上下で挟み、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
 
@@ -299,7 +299,7 @@ $$
   平面や空間に規則正しく並んだ点（格子）を距離ごとに数えて波の式にまとめると、なぜ内積をとるだけで欲しい$1$つの係数を抜き出せるのだろうか。波の対称性から関数空間が有限次元に縛られる仕組みを確かめるが、高次元の格子をいくつも束ねるとき、対称性の多い格子を他と同じ重みで$1$回ずつ数えてよいのかという問いが生じる。
 - **第XII部　格子の対称性と内積**（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）
 
-  どの素数で見ても同じ形に見える格子の仲間が有限種類に収まることを確かめ、それぞれの対称性の個数で重みを調整すれば、有限個の格子の集まりでどんな内積が作れるだろうか。こうして有限個の格子の上の関数と連続的な波を結ぶ舞台が整うが、そこから素数ごとの「割り切れやすさ」を引き出す操作がまだ足りない。
+  距離が正に定まる格子について、どの素数で見ても同じ形に見える仲間が有限種類に収まり対称性も有限個になることを確かめ、その個数で重みを調整すれば、有限個の格子の集まりでどんな内積が作れるだろうか。こうして有限個の格子の上の関数と連続的な波を結ぶ舞台が整うが、そこから素数ごとの「割り切れやすさ」を引き出す操作がまだ足りない。
 - **第XIII部　可除性の得と損**（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）
 
   第VII部の補助多項式の代わりに格子の波を何回も微分した値を使えば、第X部で割れないまま残った素数で何度も割り切れる性質を取り出せるだろうか。高階の微分で大きな「割り切れやすさ」の利得が生まれる一方、選ぶ点の座標が重なると利得が消えてしまうため、衝突を抑える配置を工夫しても、取り出した矢印たちが潰れずに残るかはまだ分からない。
@@ -308,7 +308,7 @@ $$
   **同じ向きの矢印ばかりではいくら長くても面積や体積を作れない**ように、格子から写した矢印（ベクトル）たちが独立な向きを張ることはどう保証できるだろうか。平均とばらつきの評価で独立な矢印の本数を確保し、短い矢印に選び直して「素数で割り切れる分」をくくり出すと箱の体積を素数和つきの式で**上から**抑えられるが、体積が$0$に近づき得る限り素数和はまだ縛れない。
 - **第XV部　体積の下限から零点へ**（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）
 
-  第XIV部と同じ矢印たちが張る$0$でない体積を、「$0$でない整数の絶対値は$1$以上である」という事実とヘッケ$L$関数の値で**下からも**測れないだろうか。**同じ体積を上下から測って比べることで余計な共通項を消し去り、文献の諸定理を入力として<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数のGRHと法$1$の素数のリーマン予想を導いて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻る**が、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
+  第XIV部と同じ矢印たちが張る$0$でない体積を、「$0$でない整数の絶対値は$1$以上である」という事実とヘッケ$L$関数の値で**下からも**測れないだろうか。**同じ体積を上下から測って比べることで余計な共通項を消し去り、文献の諸定理を入力として<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数のGRHとその法$1$の場合にあたる$\zeta(s)$のリーマン予想を導いて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻る**が、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
 
 **第4の流れ：証明の版と形式検証の意味を確かめ、素数の問いへ帰る（第XVI部〜第XVII部）**
 
@@ -323,9 +323,9 @@ $$
   :::
 - **第XVII部　素数の問いに帰る**（<!--ch:unconditional-consequences..least-nonresidue-primality,epilogue-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)・[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）
 
-  文献の諸定理を入力とした<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の結論（リーマン予想とディリクレ$L$関数のGRH）を使うと、最初の「素数を数える問い」に戻ったとき何がどこまで分かり、それでも何が届かないまま残るのだろうか。**<!--ch:unconditional-consequences..least-nonresidue-primality-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->で割り算の余りごとや広げた数の世界での素数を平方根誤差つきで数え直し**、隣り合う平方数の間の素数といった短い区間の壁や素数判定の手がかりを見極めたのち、<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で後続研究の射程と双子素数予想などの未解決問題を展望する。
+  文献の諸定理を入力とした<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の結論（$\zeta(s)$のリーマン予想とディリクレ$L$関数のGRH）を使うと、最初の「素数を数える問い」に戻ったとき何がどこまで分かり、それでも何が届かないまま残るのだろうか。**<!--ch:unconditional-consequences..least-nonresidue-primality-->[第87章](./ch87-consequences-for-primes.md)〜[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->で固定した法と互いに素な余りごとの素数や固定した$2$次体で素数にあたる素イデアルの冪を対数因子つきの平方根誤差で数え直し、円分体の部分体（$\mathbb{Q}$上の有限アーベル拡大）のデデキントゼータ関数についても$0 < \operatorname{Re}(s) < 1$の零点の実部がすべて$\frac{1}{2}$と分かることを確かめたうえで**、隣り合う平方数の間の素数といった短い区間の壁や奇合成数を判定する小さな証人の上界を見極め、<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で非アーベルな数体を含む後続研究の射程と双子素数予想などの未解決問題を展望する。
 
-なお、本書ではルベーグ積分を前提とせず、<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:improper-integrals-fubini..mollifiers-smoothed-primes-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で使う広義積分と極限の交換定理も本編の中で基礎から証明する。一方で、第VII部で扱う曲線の滑らかなモデルと種数（[`[Poo06]`](../references/bibliography.md#bib-poo06)）や合同ゼータ関数の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）、ならびに第XIII部〜第XV部で補助データの存在や内積・平均・大きさの評価を入力として借りる箇所（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、そのつど出典・仮定・適用範囲を本文中で明示し、<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->では初等的な定義と一般的な専門書の標準的定義との対応を解説する。
+なお、本書ではルベーグ積分を前提とせず、<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->や<!--ch:improper-integrals-fubini..mollifiers-smoothed-primes-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で使う広義積分と極限の交換定理も本編の中で基礎から証明する。一方で、第VII部で扱う曲線の滑らかなモデルと種数（[`[Poo06]`](../references/bibliography.md#bib-poo06)）や合同ゼータ関数の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）、第IX部・第XIII部〜第XV部で同時非消滅や補助データの存在、内積・平均・大きさの評価を入力として借りる箇所（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）、および第XVII部の応用などでは、そのつど出典・仮定・適用範囲を本文中で明示し、<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->では初等的な定義と一般的な専門書の標準的定義との対応を解説する。
 
 広大な登山地図を見渡したところで、もう一度足元の小さな数へ立ち返ろう。$1$から$12$までの自然数を並べると、素数は$2, 3, 5, 7, 11$の$5$個であり、素数計数関数$\pi(12) = 5$はこの$5$個だけを数えて最後の$12$を数え飛ばしてしまう。しかし掛け算の目で見直せば、その数え飛ばした$12$の中にも$2$や$3$といった素数が隠れている。数を掛け算で素数へ分解するとき、そこにはどんな規則があり、それを素数を数えることへどう結びつけられるのだろうか。続く<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->では、この$12$という一つの数から最初の一歩を踏み出す。
 
