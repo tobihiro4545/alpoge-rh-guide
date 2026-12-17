@@ -188,7 +188,11 @@ $\mathbb{F}_5$上の多項式$f(x) := 2x^4 + 1 \in \mathbb{F}_5[x]$が定める<
 次に平面射影閉包$F(X, Y, Z) := Y^2 Z^2 - 2X^4 - Z^4 = 0$を調べよう。$Z = 0$とおくと$-2X^4 = 0$より$X = 0$となり、無限遠の交点は$[0 : 1 : 0]$ただ$1$つである。アフィンチャート$Y = 1$（$\tilde{x} := X/Y,\ \tilde{z} := Z/Y$）では定義式は$\widetilde{F}(\tilde{x}, \tilde{z}) = \tilde{z}^2 - 2\tilde{x}^4 - \tilde{z}^4 = 0$となり、原点$(0, 0)$で
 
 $$
-\widetilde{F}(0, 0) = 0, \qquad \frac{\partial \widetilde{F}}{\partial \tilde{x}}(0, 0) = \left.-8\tilde{x}^3\right|_{(0, 0)} = 0, \qquad \frac{\partial \widetilde{F}}{\partial \tilde{z}}(0, 0) = \left.(2\tilde{z} - 4\tilde{z}^3)\right|_{(0, 0)} = 0
+\begin{aligned}
+\widetilde{F}(0, 0) &= 0, \\
+\frac{\partial \widetilde{F}}{\partial \tilde{x}}(0, 0) &= \left.-8\tilde{x}^3\right|_{(0, 0)} = 0, \\
+\frac{\partial \widetilde{F}}{\partial \tilde{z}}(0, 0) &= \left.(2\tilde{z} - 4\tilde{z}^3)\right|_{(0, 0)} = 0
+\end{aligned}
 $$
 
 がすべて消えるため特異点となる。
@@ -213,7 +217,7 @@ $$
 N_2 = 1 - \bigl((2 + i)^2 + (2 - i)^2\bigr) + 5^2 = 1 - (3 + 4i + 3 - 4i) + 25 = 20
 $$
 
-であり、命題A.1(2)の軌道公式$N_2 = B_1 + 2B_2$（$B_1 = N_1 = 2$）より次数$2$閉点の総数は$B_2 = \frac{20 - 2}{2} = 9$個となる。(1)で求めた通りこのうち$1$個が無限遠の閉点$P_\infty$であるから、残る$8$個がアフィン閉点である。
+であり、<!--ref:closed-points-euler-product#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](../chapters/ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref--> (2)および<!--ref:appendix#prop-A-1|{label} 命題 {n}.1-->[巻末補遺 命題 A.1](../chapters/appendix.md#prop-A-1)<!--/ref--> (2)の軌道公式$N_2 = B_1 + 2B_2$（$B_1 = N_1 = 2$）より次数$2$閉点の総数は$B_2 = \frac{20 - 2}{2} = 9$個となる。(1)で求めた通りこのうち$1$個が無限遠の閉点$P_\infty$であるから、残る$8$個がアフィン閉点である。
 
 $\mathbb{F}_{25} = \mathbb{F}_5(\theta)$（$\theta^2 = 2$）上で$N_2^{\mathrm{aff}}$を直接検算しよう。<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](../chapters/ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->の通り、$\xi = A + B\theta \in \mathbb{F}_{25}$に対しノルム$\mathrm{N}(\xi) := A^2 - 2B^2 \bmod 5$をとると、$y^2 = \xi$の解の個数は$\xi = 0$なら$1$個、$\mathrm{N}(\xi) \in \{1, 4\}$なら$2$個、$\mathrm{N}(\xi) \in \{2, 3\}$なら$0$個である。
 
@@ -236,20 +240,20 @@ $\mathbb{F}_{25} = \mathbb{F}_5(\theta)$（$\theta^2 = 2$）上で$N_2^{\mathrm{
 <a id="exr-A-4"></a>
 ### 問題 A.4（$\mathbb{Q}(i)$の積公式・イデール位相の細かさとアデール引き上げの内積照合）
 
-<!--ref:appendix#sec-A-4|{label} §{n}.4-->[巻末補遺 §A.4](../chapters/appendix.md#sec-A-4)<!--/ref-->のアデール・イデール理論および保型形式の引き上げに関して、次の問いに答えよ。
+<!--ref:appendix#sec-A-4|{label} §{n}.4-->[巻末補遺 §A.4](../chapters/appendix.md#sec-A-4)<!--/ref-->および<!--ref:appendix#sec-A-5|§{n}.5-->[§A.5](../chapters/appendix.md#sec-A-5)<!--/ref-->のアデール・イデール理論および保型形式の引き上げに関して、次の問いに答えよ。
 
 (1) ガウス数体$K = \mathbb{Q}(i)$（$\mathcal{O}_K = \mathbb{Z}[i]$）に対し、<!--ref:appendix#def-A-2|{label} 定義 {n}.2-->[巻末補遺 定義 A.2](../chapters/appendix.md#def-A-2)<!--/ref-->で定めた複素素点の正規化絶対値$\lvert\alpha\rvert_\infty = \lvert\alpha\rvert_{\mathbb{C}}^2$と有限素点の正規化絶対値$\lvert\alpha\rvert_{\mathfrak{p}} = \mathrm{N}(\mathfrak{p})^{-\operatorname{ord}_{\mathfrak{p}}(\alpha)}$がすべての$\alpha \in K^\times$で積公式$\lvert\alpha\rvert_\infty \prod_{\mathfrak{p}} \lvert\alpha\rvert_{\mathfrak{p}} = 1$を満たすことを$\mathbb{Z}[i]$の素イデアル分解から証明し、$\alpha = 2 + i$で$\lvert\alpha\rvert_{\mathbb{C}}$を用いると積が$1$にならないことも確かめよ。また有理数体$\mathbb{Q}$の素数列$p_1 < p_2 < \cdots$に対して、$p_k$成分だけ$p_k$、他の全素点成分を$1$としたイデール列$x^{(k)} \in \mathbb{A}_{\mathbb{Q}}^\times$を考えることにより、イデール群$\mathbb{A}_{\mathbb{Q}}^\times$の制限直積位相がアデール環$\mathbb{A}_{\mathbb{Q}}$からの部分空間位相より真に細かいことを証明せよ。
 
 (2) <!--ref:appendix#prop-A-2|{label} 命題 {n}.2-->[巻末補遺 命題 A.2](../chapters/appendix.md#prop-A-2)<!--/ref-->の設定で$F = \mathbb{Q},\ E = \mathbb{Q}(i),\ V = E,\ h(x, y) = \overline{x}y,\ L_0 = \mathbb{Z}[i]$とおく（ユニタリ群$G(\mathbb{Q}) = \{z \in \mathbb{Q}(i)^\times : \overline{z}z = 1\}$、$G_\infty = S^1$、基準レベル$K_0 = \prod_p G(\mathbb{Z}_p)$）。このとき<!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](../chapters/ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref--> (3)を用いて$\#X_{K_0} = 1$および安定化群$\Gamma_1 = \{\pm 1, \pm i\}$を導き、整数$m \in \mathbb{Z}$に対する無限成分表現$\rho_{\infty, m}(u) := u^m$（$W = \mathbb{C}$）の制限$\rho_m := \rho_{\infty, m}|_{G(\mathbb{Q})}$について$\dim_{\mathbb{C}} M(K_0, \rho_m)$を決定せよ。さらに一般の$(G, K, \rho_\infty)$（$\rho_\infty$はコンパクト群$G_\infty$のユニタリ表現）において、$G_\infty$のハール測度を全測度$1$、$G_f$のハール測度を$\int_{K_0} dg_f = 1$に正規化した積測度$dg = dg_\infty\,dg_f$のもとで、$f_1, f_2 \in M(K, W)$のアデール引き上げ$F_1, F_2$の商空間積分$\int_{G(F)\backslash G(\mathbb{A}_F)} \langle F_1(g), F_2(g)\rangle_W\,dg$が<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](../chapters/ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の質量重み付き内積$\langle f_1, f_2\rangle_K$に一致することを示せ。
 
 ::: details ヒント
-(1) $\alpha = \beta/\gamma$（$\beta, \gamma \in \mathbb{Z}[i] \setminus \{0\}$）に帰着し、$\beta\mathbb{Z}[i]$の絶対ノルム$\mathrm{N}(\beta\mathbb{Z}[i]) = \lvert\beta\rvert_{\mathbb{C}}^2$と<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->の乗法性を結びます。$x^{(k)}$は$\mathbb{A}_{\mathbb{Q}}$では任意の開基$\prod_{v \in S} U_v \times \prod_{p \notin S}\mathbb{Z}_p$に大きな$k$で入ります。
+(1) $\alpha = \beta/\gamma$（$\beta, \gamma \in \mathbb{Z}[i] \setminus \{0\}$）に帰着し、<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)の素イデアル一意分解と、<!--ref:prime-ideal-factorization#thm-53-2|定理 {n}.2-->[定理 53.2](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1), (2)の絶対ノルムの乗法性および単項イデアルのノルム公式$\mathrm{N}(\beta\mathbb{Z}[i]) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\beta)\rvert = \lvert\beta\rvert_{\mathbb{C}}^2$を結びます。$x^{(k)}$は$\mathbb{A}_{\mathbb{Q}}$では任意の開基$\prod_{v \in S} U_v \times \prod_{p \notin S}\mathbb{Z}_p$に大きな$k$で入ります。
 
 (2) $\mathbb{Z}[i]$が単項イデアル整域であることから$\operatorname{Gen}(\mathbb{Z}[i])$の各格子は$\alpha\mathbb{Z}[i]$と書けます。アデール商は$G(F)\backslash G(\mathbb{A}_F) = \bigsqcup_{i=1}^t \Gamma_i \backslash (G_\infty \times g_i K)$に分解し、$G(F) \hookrightarrow G_\infty$の単射性から$\Gamma_i$は$G_\infty \times g_i K$に自由に左作用します。
 :::
 
 ::: details 解答
-**(1)** 積公式の左辺は乗法的であるため、任意の$\alpha \in \mathbb{Q}(i)^\times$を$\alpha = \beta/\gamma$（$\beta, \gamma \in \mathbb{Z}[i] \setminus \{0\}$）と書いておけば、非零のガウス整数$\beta \in \mathbb{Z}[i] \setminus \{0\}$の場合に帰着する。<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->よりイデアル$\beta\mathbb{Z}[i]$は有限個の素イデアル積$\beta\mathbb{Z}[i] = \prod_{\mathfrak{p}} \mathfrak{p}^{\operatorname{ord}_{\mathfrak{p}}(\beta)}$と一意分解され、同定理(2)の絶対ノルムの乗法性と$\mathbb{Z}[i]$-格子としてのノルム公式$\mathrm{N}(\beta\mathbb{Z}[i]) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\beta)\rvert = \beta\overline{\beta} = \lvert\beta\rvert_{\mathbb{C}}^2 = \lvert\beta\rvert_\infty$より
+**(1)** 積公式の左辺は乗法的であるため、任意の$\alpha \in \mathbb{Q}(i)^\times$を$\alpha = \beta/\gamma$（$\beta, \gamma \in \mathbb{Z}[i] \setminus \{0\}$）と書いておけば、非零のガウス整数$\beta \in \mathbb{Z}[i] \setminus \{0\}$の場合に帰着する。<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)よりイデアル$\beta\mathbb{Z}[i]$は有限個の素イデアル積$\beta\mathbb{Z}[i] = \prod_{\mathfrak{p}} \mathfrak{p}^{\operatorname{ord}_{\mathfrak{p}}(\beta)}$と一意分解され（単元$\beta \in \mathbb{Z}[i]^\times$では空積$\mathbb{Z}[i]$）、<!--ref:prime-ideal-factorization#thm-53-2|定理 {n}.2-->[定理 53.2](../chapters/ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)の絶対ノルムの乗法性と同(2)の単項イデアルの絶対ノルム公式$\mathrm{N}(\beta\mathbb{Z}[i]) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\beta)\rvert = \beta\overline{\beta} = \lvert\beta\rvert_{\mathbb{C}}^2 = \lvert\beta\rvert_\infty$より
 
 $$
 \lvert\beta\rvert_\infty = \mathrm{N}(\beta\mathbb{Z}[i]) = \prod_{\mathfrak{p}} \mathrm{N}(\mathfrak{p})^{\operatorname{ord}_{\mathfrak{p}}(\beta)} = \prod_{\mathfrak{p}} \lvert\beta\rvert_{\mathfrak{p}}^{-1}
@@ -276,7 +280,7 @@ $$
 G(F)\backslash G(\mathbb{A}_F) \cong \bigsqcup_{i=1}^t \Gamma_i \backslash (G_\infty \times g_i K)
 $$
 
-をもち、不変測度$dg_f$のもとで$g_i K$の体積が$\operatorname{vol}(g_i K) = \operatorname{vol}(K)$（$\int_{K_0} dg_f = 1$という正規化のもとで定義 65.1 の$\operatorname{vol}(K)$と一致する）、$\operatorname{vol}(G_\infty) = 1$である。ここで$\rho_\infty$がユニタリ表現ゆえ任意の$g_\infty \in G_\infty$と$k \in K$に対し、
+をもち、不変測度$dg_f$のもとで$g_i K$の体積が$\operatorname{vol}(g_i K) = \operatorname{vol}(K)$（$\int_{K_0} dg_f = 1$という正規化のもとで<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](../chapters/ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の$\operatorname{vol}(K)$と一致する）、$\operatorname{vol}(G_\infty) = 1$である。ここで$\rho_\infty$がユニタリ表現ゆえ任意の$g_\infty \in G_\infty$と$k \in K$に対し、
 
 $$
 \begin{aligned}

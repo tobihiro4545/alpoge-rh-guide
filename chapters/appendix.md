@@ -2,7 +2,15 @@
 
 関数の値をたった一点だけ書き換えても、リーマン積分の値は変わらない。それなら、自然数の各点に重みを載せるアーベルの部分和分では何が起きるのだろうか。また、有限体の上の代数曲線で「一点」と見えていた場所は、基礎体を拡大したときにも一点のまま留まるのだろうか。
 
-本書の本編（<!--ch:arithmetic-abel..seesaw-theta-chains-->[第2章](./ch02-arithmetic-and-abel-summation.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->および<!--ch:second-moment-preimage..epilogue-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）における定理と証明は、すべて初等的な定義だけで完結しており、本補遺の一般理論を後から前提とすることは一切ない。本補遺は、<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->・<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->・<!--ch:improper-integrals-fubini..improper-schwartz-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->・<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->・<!--ch:curve-models-zeta..closed-points-euler-product-->[第36章](./ch36-curves-and-closed-points.md)〜[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->・<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->・<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->・<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で約束した通り、初等的な道具立てを専門書の標準的な言語へ接続し、より広い理論へ移ることで何が見えてくるかを具体的な手計算とともに確かめる。
+本書の本編（<!--ch:preface..epilogue-->[第1章](./ch01-preface.md)〜[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）では、大学初年次の微積分・線形代数・集合と位相を出発点とし、外部文献の結果を入力として用いる箇所でも出典・仮定・適用範囲を明示した上で証明を進めている。そのため、本編のどの証明も本補遺の一般理論を後から前提とはせず、補遺なしで通読できる。
+
+一方で、本編で用いる道具立ては大学院レベルの専門書で使われる標準的な概念と表裏一体をなしている。本補遺は全体を一気に通読する必要はなく、本編の各章から疑問が生じたときにいつでも引ける**4つのテーマ・5つの入口**として設計されている：
+
+- **<!--ref:appendix#sec-A-1|§{n}.1-->[§A.1](#sec-A-1)<!--/ref-->（広義リーマン積分からルベーグ積分・$L^2(\mathbb{R})$へ）**：<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->・<!--ch:improper-integrals-fubini..fourier-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->・<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->からの入口。
+- **<!--ref:appendix#sec-A-2|§{n}.2-->[§A.2](#sec-A-2)<!--/ref-->（区分的連続関数と部分和分からシュワルツ超関数・ボレル測度へ）**：<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->・<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->・<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->からの入口。
+- **<!--ref:appendix#sec-A-3|§{n}.3-->[§A.3](#sec-A-3)<!--/ref-->（二重被覆曲線の射影モデルからスキーム・エタールコホモロジーへ）**：<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->からの入口。
+- **<!--ref:appendix#sec-A-4|§{n}.4-->[§A.4](#sec-A-4)<!--/ref-->（イデアルとヘッケ量指標からアデール・イデール類群指標へ）**：<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->・<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->からの入口。
+- **<!--ref:appendix#sec-A-5|§{n}.5-->[§A.5](#sec-A-5)<!--/ref-->（有限集合$X_K$上の代数的保型形式からアデール保型表現・テータ核へ）**：<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->・<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->・<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->からの入口。
 
 ---
 
@@ -19,13 +27,13 @@ $\mathrm{PC}_{\mathrm{loc}}(I)$上の優収束定理と積分の順序交換定�
 ### シュワルツ空間上のフーリエ反転とプランシュレル等式 | <!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->・<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](./ch20-fourier-transform-and-inversion.md#thm-20-2)<!--/ref-->
 $\mathcal{S}(\mathbb{R})$上の自己同型写像としてのフーリエ変換（核$e(-x\xi)$）と等長性。
 
-### コンパクト台軟化子とエルミート内積の規約 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->・<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->
-対称軟化子$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$による平滑化、および第1変数反線形・第2変数線形の内積。
+### コンパクト台軟化子による平滑化 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->
+対称軟化子$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$による平滑化（エルミート内積は第1変数反線形・第2変数線形の規約をとる）。
 :::
 
 ### リーマン積分の二つの破綻——各点極限の振動と$L^2$ノルムの非完備性
 
-<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->では、関数族$\mathrm{PC}_{\mathrm{loc}}(I)$と局所一様尾部評価を組み合わせることで、広義リーマン積分のもとで極限交換と順序交換を正当化した。なぜそこまでの制限が必要だったのか、またリーマン積分がどこで破綻するのかを、二つの異なる反例で切り分けよう。
+<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->（<!--ref:identity-continuation#thm-8-4|定理 {n}.4-->[定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->）および<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->では、右へ逃げる箱$\mathbf{1}_{[n, n+1]}$や横に広がるテント$n^{-1}\max(0, 1 - \lvert x\rvert/n)$のように無限区間で面積が逃げ出す反例を踏まえ、関数族$\mathrm{PC}_{\mathrm{loc}}(I)$と局所一様尾部評価を組み合わせることで広義リーマン積分のもとでの極限交換と順序交換を正当化した。古典的なリーマン積分・関数列の一様収束・距離空間の完備化自体は**ウォルター・ルーディン**（Walter Rudin）の教科書[`[Rud76]`](../references/bibliography.md#bib-rud76)（*Principles of Mathematical Analysis* 第3版、Chapter 6 および Chapter 7）の枠組みに属するが、なぜあれほど細心の制約が必要だったのか、また有界区間$[0, 1]$の上ですらリーマン積分がどこで破綻するのかを、二つの異なる反例で切り分けよう。
 
 第一の破綻は**有界な関数列の各点極限**で起こる。$[0, 1] \cap \mathbb{Q} = \{q_1, q_2, \dots\}$と番号付けし、最初の$n$個だけに値$1$をとる指示関数$f_n := \mathbf{1}_{\{q_1, \dots, q_n\}}$を定める。
 
@@ -57,7 +65,7 @@ $$
 
 ### ルベーグ測度・可測関数と$L^1_{\mathrm{loc}}$・$L^2$空間
 
-これらの極限操作に耐える関数空間を作るには、定義域を細かい区間ではなく「可算加法的な測度が定まる集合族」で測り、面積$0$の集合上の違いを同一視する必要がある。テレンス・タオの教科書[`[Tao11]`](../references/bibliography.md#bib-tao11)（§1.4）およびジョン・ハンターの講義録[`[HunMT]`](../references/bibliography.md#bib-hunmt)（§3–§5）に沿った標準的定義を整理しよう。
+これらの極限操作に耐える関数空間を作るには、定義域を細かい区間ではなく「可算加法的な測度が定まる集合族」で測り、面積$0$の集合上の違いを同一視する必要がある。**テレンス・タオ**（Terence Tao）の教科書[`[Tao11]`](../references/bibliography.md#bib-tao11)（§1.4）および**ジョン・ハンター**（John K. Hunter）の講義録[`[HunMT]`](../references/bibliography.md#bib-hunmt)（§3–§5）に沿った標準的定義を整理しよう。
 
 <a id="def-A-1"></a>
 > **定義 A.1（ボレル集合・ルベーグ積分・零集合と$L^1_{\mathrm{loc}}, L^2$空間）**
@@ -77,7 +85,10 @@ $$
 >    $m(Z) = 0$を満たす可測集合$Z$を**零集合**といい、ある零集合の外側全体で成り立つ性質を**ほとんど至る所**（almost everywhere、**a.e.**と略記）成り立つという。$I$のすべてのコンパクト部分区間$K \subset I$に対して$\int_K \lvert f(x)\rvert\,dx < \infty$を満たす可測関数の同値類（a.e.で一致する関数を同一視する）の空間を$L^1_{\mathrm{loc}}(I)$、$\int_I \lvert f(x)\rvert\,dx < \infty$の空間を$L^1(I)$（ノルム$\lVert f\rVert_1 := \int_I \lvert f(x)\rvert\,dx$）、そして$\int_{\mathbb{R}} \lvert f(x)\rvert^2\,dx < \infty$の空間を$L^2(\mathbb{R})$と定める。<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の規約に合わせ、$L^2(\mathbb{R})$には第1変数反線形・第2変数線形の内積
 >
 >    $$
->    \langle f, g\rangle_{L^2} := \int_{\mathbb{R}} \overline{f(x)}\,g(x)\,dx, \qquad \lVert f\rVert_2 := \langle f, f\rangle_{L^2}^{1/2}
+>    \begin{aligned}
+>    \langle f, g\rangle_{L^2} &:= \int_{\mathbb{R}} \overline{f(x)}\,g(x)\,dx, \\
+>    \lVert f\rVert_2 &:= \langle f, f\rangle_{L^2}^{1/2}
+>    \end{aligned}
 >    $$
 >
 >    を入れる。
@@ -100,10 +111,14 @@ $$
 
 ### $\mathcal{S}(\mathbb{R})$の稠密性とフーリエ＝プランシュレル変換のユニタリ拡張
 
-<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->および<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](./ch20-fourier-transform-and-inversion.md#thm-20-2)<!--/ref-->では、シュワルツ空間$\mathcal{S}(\mathbb{R})$上のフーリエ変換$\mathcal{F}_0 f(\xi) := \widehat{f}(\xi) := \int_{\mathbb{R}} f(x)e(-x\xi)\,dx$（$e(t) = e^{2\pi it}$）が$\mathcal{S}(\mathbb{R})$上の全単射線形写像であり、さらに$\int_{\mathbb{R}} \widehat{f}(\xi)\overline{\widehat{g}(\xi)}\,d\xi = \int_{\mathbb{R}} f(x)\overline{g(x)}\,dx$を満たすことを証明した。定義A.1の第1変数反線形内積に合わせると、定理20.2の$f$と$g$の役割を入れ替えることで
+<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->のガウス関数を軸に、<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->および<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](./ch20-fourier-transform-and-inversion.md#thm-20-2)<!--/ref-->では、シュワルツ空間$\mathcal{S}(\mathbb{R})$上のフーリエ変換の反転公式とプランシュレル等式を証明した。そこで用いた周波数変数$y$を専門書の慣習に合わせて$\xi$と記すと、$\mathcal{F}_0 f(\xi) := \widehat{f}(\xi) := \int_{\mathbb{R}} f(x)e(-x\xi)\,dx$（$e(t) = e^{2\pi it}$）は前者の定理により$\mathcal{S}(\mathbb{R})$上の全単射線形写像であり、後者の定理により$\int_{\mathbb{R}} \widehat{f}(\xi)\overline{\widehat{g}(\xi)}\,d\xi = \int_{\mathbb{R}} f(x)\overline{g(x)}\,dx$を満たす。定義A.1の第1変数反線形内積に合わせると、この等式で$f$と$g$の役割を入れ替えることで
 
 $$
-\langle \mathcal{F}_0 f, \mathcal{F}_0 g\rangle_{L^2} = \int_{\mathbb{R}} \overline{\widehat{f}(\xi)}\,\widehat{g}(\xi)\,d\xi = \int_{\mathbb{R}} \overline{f(x)}\,g(x)\,dx = \langle f, g\rangle_{L^2} \qquad \bigl(f, g \in \mathcal{S}(\mathbb{R})\bigr)
+\begin{aligned}
+\langle \mathcal{F}_0 f, \mathcal{F}_0 g\rangle_{L^2}
+&= \int_{\mathbb{R}} \overline{\widehat{f}(\xi)}\,\widehat{g}(\xi)\,d\xi \\
+&= \int_{\mathbb{R}} \overline{f(x)}\,g(x)\,dx = \langle f, g\rangle_{L^2} \qquad \bigl(f, g \in \mathcal{S}(\mathbb{R})\bigr)
+\end{aligned}
 $$
 
 となる。$\mathcal{F}_0$を$L^2(\mathbb{R})$全体へ延ばすための最初の鍵は、$\mathcal{S}(\mathbb{R})$が$L^2(\mathbb{R})$の中で**稠密**（任意の$f \in L^2(\mathbb{R})$と$\varepsilon > 0$に対し$\lVert f - \varphi\rVert_2 < \varepsilon$となる$\varphi \in \mathcal{S}(\mathbb{R})$が存在する）であることを手計算の近似手続きで確かめることである。
@@ -131,19 +146,22 @@ $$
 > 2. すべての$f, g \in L^2(\mathbb{R})$に対してユニタリ等式
 >
 >    $$
->    \langle \mathcal{F}f, \mathcal{F}g\rangle_{L^2} = \langle f, g\rangle_{L^2}, \qquad \lVert\mathcal{F}f\rVert_2 = \lVert f\rVert_2
+>    \begin{aligned}
+>    \langle \mathcal{F}f, \mathcal{F}g\rangle_{L^2} &= \langle f, g\rangle_{L^2}, \\
+>    \lVert\mathcal{F}f\rVert_2 &= \lVert f\rVert_2
+>    \end{aligned}
 >    $$
 >
 >    が成り立つ。
 > 3. 逆写像$\mathcal{F}^{-1}\colon L^2(\mathbb{R}) \to L^2(\mathbb{R})$は$\mathcal{S}(\mathbb{R})$上の逆フーリエ変換$\mathcal{F}_0^{-1}$の連続拡張に一致し、とくに$f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})$ではa.e.の$\xi \in \mathbb{R}$で$\mathcal{F}f(\xi) = \int_{\mathbb{R}} f(x)e(-x\xi)\,dx$に等しい。
 
-**証明.** まず$f \in L^2(\mathbb{R})$に対し$\mathcal{S}(\mathbb{R})$の稠密性から$\lVert \varphi_n - f\rVert_2 \to 0$となる列$\{\varphi_n\}_{n=1}^\infty \subset \mathcal{S}(\mathbb{R})$をとる。$\mathcal{F}_0$の線形等長性から$\lVert\mathcal{F}_0\varphi_n - \mathcal{F}_0\varphi_m\rVert_2 = \lVert\varphi_n - \varphi_m\rVert_2 \to 0$（$n, m \to \infty$）となるため$\{\mathcal{F}_0\varphi_n\}$は$L^2(\mathbb{R})$のコーシー列であり、[`[HunMT]`](../references/bibliography.md#bib-hunmt)（定理 7.10）の完備性によって極限$F \in L^2(\mathbb{R})$が一意に定まる。
+**証明.** まず$f \in L^2(\mathbb{R})$の近似列から極限を一意に定め、線形性と等長性を確立する。$\mathcal{S}(\mathbb{R})$の稠密性から$\lVert \varphi_n - f\rVert_2 \to 0$となる列$\{\varphi_n\}_{n=1}^\infty \subset \mathcal{S}(\mathbb{R})$をとる。$\mathcal{F}_0$の線形等長性から$\lVert\mathcal{F}_0\varphi_n - \mathcal{F}_0\varphi_m\rVert_2 = \lVert\varphi_n - \varphi_m\rVert_2 \to 0$（$n, m \to \infty$）となるため$\{\mathcal{F}_0\varphi_n\}$は$L^2(\mathbb{R})$のコーシー列であり、[`[HunMT]`](../references/bibliography.md#bib-hunmt)（定理 7.10）の完備性によって極限$F \in L^2(\mathbb{R})$が一意に定まる。
 
 別の近似列$\{\psi_n\} \subset \mathcal{S}(\mathbb{R})$が$\lVert\psi_n - f\rVert_2 \to 0$を満たせば、$\lVert\mathcal{F}_0\varphi_n - \mathcal{F}_0\psi_n\rVert_2 = \lVert\varphi_n - \psi_n\rVert_2 \to 0$より極限は列の選び方に依らない。そこで$\mathcal{F}f := F$と定義すれば、$f = \varphi \in \mathcal{S}(\mathbb{R})$には定数近似列$\varphi_n \equiv \varphi$がとれて(1)が従い、$\alpha\varphi_n + \beta\psi_n$で極限をとることで$\mathcal{F}$の線形性と$\lVert\mathcal{F}f\rVert_2 = \lim_{n \to \infty}\lVert\mathcal{F}_0\varphi_n\rVert_2 = \lim_{n \to \infty}\lVert\varphi_n\rVert_2 = \lVert f\rVert_2$（よって$\mathcal{F}$の連続性と一意性、さらに単射性）を得る。
 
-また偏極恒等式$\langle u, v\rangle_{L^2} = \frac{1}{4}\sum_{k=0}^3 (-i)^k \lVert u + i^k v\rVert_2^2$に$\mathcal{F}$の線形等長性を代入すれば$\langle \mathcal{F}f, \mathcal{F}g\rangle_{L^2} = \langle f, g\rangle_{L^2}$となり(2)が成り立つ。さらに$\mathcal{F}_0^{-1}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$も全単射線形等長写像（$\langle \mathcal{F}_0^{-1}\varphi, \mathcal{F}_0^{-1}\psi\rangle_{L^2} = \langle \varphi, \psi\rangle_{L^2}$）であるから、まったく同じ構成で一意の連続線形等長写像$\mathcal{G}\colon L^2(\mathbb{R}) \to L^2(\mathbb{R})$へ延びる。
+次に内積の保存と全単射性（ユニタリ性）を導く。偏極恒等式$\langle u, v\rangle_{L^2} = \frac{1}{4}\sum_{k=0}^3 (-i)^k \lVert u + i^k v\rVert_2^2$に$\mathcal{F}$の線形等長性を代入すれば$\langle \mathcal{F}f, \mathcal{F}g\rangle_{L^2} = \langle f, g\rangle_{L^2}$となり(2)が成り立つ。さらに$\mathcal{F}_0^{-1}\colon \mathcal{S}(\mathbb{R}) \to \mathcal{S}(\mathbb{R})$も全単射線形等長写像（$\langle \mathcal{F}_0^{-1}\varphi, \mathcal{F}_0^{-1}\psi\rangle_{L^2} = \langle \varphi, \psi\rangle_{L^2}$）であるから、まったく同じ構成で一意の連続線形等長写像$\mathcal{G}\colon L^2(\mathbb{R}) \to L^2(\mathbb{R})$へ延びる。
 
-合成$\mathcal{G}\circ\mathcal{F}$および$\mathcal{F}\circ\mathcal{G}$は$L^2(\mathbb{R})$上の連続写像であって稠密部分空間$\mathcal{S}(\mathbb{R})$上で恒等写像に一致するから、$L^2(\mathbb{R})$全体で$\mathcal{G}\circ\mathcal{F} = \mathcal{F}\circ\mathcal{G} = \operatorname{id}_{L^2(\mathbb{R})}$となり、$\mathcal{F}$の全単射性と$\mathcal{F}^{-1} = \mathcal{G}$が示された。最後に$f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})$のとき、切断$f_R := f\mathbf{1}_{[-R, R]}$および上と同様の軟化近似列$\varphi_{R, \delta} \in \mathcal{S}(\mathbb{R})$は$L^1(\mathbb{R})$と$L^2(\mathbb{R})$の双方で$f$へ近づくように選べる。任意の$\psi \in \mathcal{S}(\mathbb{R})$との対に対し、$f \in L^1(\mathbb{R})$と$\psi \in L^1(\mathbb{R}) \cap L^\infty(\mathbb{R})$ゆえ$(x, \xi) \mapsto \overline{f(x)}e(x\xi)\psi(\xi)$は$L^1(\mathbb{R}^2)$に属し、フビニの定理（[`[HunMT]`](../references/bibliography.md#bib-hunmt) 定理 5.21）と(2)より
+合成$\mathcal{G}\circ\mathcal{F}$および$\mathcal{F}\circ\mathcal{G}$は$L^2(\mathbb{R})$上の連続写像であって稠密部分空間$\mathcal{S}(\mathbb{R})$上で恒等写像に一致するから、$L^2(\mathbb{R})$全体で$\mathcal{G}\circ\mathcal{F} = \mathcal{F}\circ\mathcal{G} = \operatorname{id}_{L^2(\mathbb{R})}$となり、$\mathcal{F}$の全単射性と$\mathcal{F}^{-1} = \mathcal{G}$が示された。最後に$L^1(\mathbb{R}) \cap L^2(\mathbb{R})$上の積分表示を確かめる。$f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})$のとき、任意の$\psi \in \mathcal{S}(\mathbb{R})$との対に対し、$f \in L^1(\mathbb{R})$と$\psi \in L^1(\mathbb{R}) \cap L^\infty(\mathbb{R})$ゆえ$(x, \xi) \mapsto \overline{f(x)}e(x\xi)\psi(\xi)$は$L^1(\mathbb{R}^2)$に属し、フビニの定理（[`[HunMT]`](../references/bibliography.md#bib-hunmt) 定理 5.21）と(2)より
 
 $$
 \int_{\mathbb{R}} \overline{\mathcal{F}f(\xi)}\,\psi(\xi)\,d\xi = \langle \mathcal{F}f, \psi\rangle_{L^2} = \langle f, \mathcal{F}_0^{-1}\psi\rangle_{L^2} = \int_{\mathbb{R}} \overline{\left(\int_{\mathbb{R}} f(x)e(-x\xi)\,dx\right)}\psi(\xi)\,d\xi
@@ -151,7 +169,7 @@ $$
 
 となるため、$\psi$として任意区間の軟化指示関数をとること（次節の定理A.2と同型の議論）により$\mathcal{F}f(\xi) = \int_{\mathbb{R}} f(x)e(-x\xi)\,dx$ a.e.が従う。$\blacksquare$
 
-なお$L^2(\mathbb{R})$には$(1 + \lvert x\rvert)^{-1}$のように$L^1(\mathbb{R})$に属さない関数も多く含まれる。そうした一般の$f \in L^2(\mathbb{R})$では、各点の積分$\int_{\mathbb{R}} f(x)e(-x\xi)\,dx$が絶対収束するとは限らないため、定理A.1の意味での$L^2$極限$\lim_{R \to \infty}\mathcal{F}(f\mathbf{1}_{[-R, R]})$として理解しなければならない。
+なお$L^2(\mathbb{R})$には$(1 + \lvert x\rvert)^{-1}$のように$L^1(\mathbb{R})$に属さない関数も多く含まれ、また逆に矩形窓$\mathbf{1}_{[-1, 1]} \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})$のフーリエ変換$\frac{\sin(2\pi\xi)}{\pi\xi}$は$\lvert\xi\rvert \to \infty$で$L^1(\mathbb{R})$には入らず$L^2(\mathbb{R})$に留まる（<!--ex:appendix#exr-A-1|問題 {n}.1-->[問題 A.1](../exercises/ex-appendix.md#exr-A-1)<!--/ex--> (2)参照）。そうした一般の$f \in L^2(\mathbb{R})$では、各点の積分$\int_{\mathbb{R}} f(x)e(-x\xi)\,dx$が絶対収束するとは限らないため、定理A.1の意味での$L^2$極限$\lim_{R \to \infty}\mathcal{F}(f\mathbf{1}_{[-R, R]})$として理解しなければならない。こうして完備空間$L^2(\mathbb{R})$と優収束・フビニ・プランシュレル拡張の舞台を確認したところで、<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->および<!--ch:improper-integrals-fubini..fourier-->[第18章](./ch18-improper-integrals-and-fubini.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->（ならびに<!--ex:appendix#exr-A-1|問題 {n}.1-->[問題 A.1](../exercises/ex-appendix.md#exr-A-1)<!--/ex-->）の本編の積分・フーリエ解析へ安心して戻ることができる。
 
 ---
 
@@ -170,11 +188,14 @@ $C_c^\infty(\mathbb{R})$の近似単位元$\rho_\varepsilon$と畳み込みに�
 
 ### 緩増加超関数空間と非負ディリクレ級数・メリン積分の正値性 | <!--ref:distributions-weil#def-24-2|第{n}章 定義 {n}.2-->[第24章 定義 24.2](./ch24-distributions-and-weil-explicit-formula.md#def-24-2)<!--/ref-->・<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->
 半ノルム$p_{m, k}$による$\mathcal{S}'(\mathbb{R})$の定義、および非負係数ディリクレ級数に対するランダウの定理。
+
+### ボレル測度・ルベーグ積分と局所可積分空間 | <!--ref:appendix#def-A-1|§{n}.1 定義 {n}.1-->[§A.1 定義 A.1](#def-A-1)<!--/ref-->
+ルベーグ零集合、ほとんど至る所（a.e.）、および局所ルベーグ可積分関数空間$L^1_{\mathrm{loc}}(\mathbb{R})$。
 :::
 
 ### $L^1_{\mathrm{loc}}(\mathbb{R})$の正則超関数と単射性定理
 
-<!--ref:distributions-weil#def-24-1|第{n}章 定義 {n}.1-->[第24章 定義 24.1](./ch24-distributions-and-weil-explicit-formula.md#def-24-1)<!--/ref-->では、テスト関数空間$\mathcal{D}(\mathbb{R}) := C_c^\infty(\mathbb{R})$上に列収束$\varphi_j \xrightarrow{\mathcal{D}} \varphi$（ある共通の有界閉区間$[-R, R]$内にすべての$\operatorname{supp}\varphi_j$が収まり、各階導関数$\varphi_j^{(k)} \to \varphi^{(k)}$が一様収束する）を導入し、列連続な線形汎関数の全体を$\mathcal{D}'(\mathbb{R})$と定めた。ローラン・シュワルツの原著[`[Sch50]`](../references/bibliography.md#bib-sch50)で与えられる局所凸位相（LF位相）のもとでも、線形汎関数の連続性は列連続性と完全に一致するため、定義21.1は標準的なシュワルツ超関数の定義そのものである。
+<!--ref:distributions-weil#sec-24-1|第{n}章 §{n}.1-->[第24章 §24.1](./ch24-distributions-and-weil-explicit-formula.md#sec-24-1)<!--/ref-->では、$x = 8 = 2^3$を跨ぐ試験関数に対して$-\int_{7.5}^{8.5}\psi(x)\varphi'(x)\,dx = (\log 840 - \log 420)\varphi(8) = (\log 2)\varphi(8)$を計算し、$x = 8$一点の関数値を中点正規化に変えても跳びの重み$\Lambda(8) = \log 2$だけが拾われることを見た。<!--ref:distributions-weil#def-24-1|同章 定義 {n}.1-->[同章 定義 24.1](./ch24-distributions-and-weil-explicit-formula.md#def-24-1)<!--/ref-->では、テスト関数空間$\mathcal{D}(\mathbb{R}) := C_c^\infty(\mathbb{R})$上に列収束$\varphi_j \xrightarrow{\mathcal{D}} \varphi$（ある共通の有界閉区間$[-R, R]$内にすべての$\operatorname{supp}\varphi_j$が収まり、各階導関数$\varphi_j^{(k)} \to \varphi^{(k)}$が一様収束する）を導入し、列連続な線形汎関数の全体を$\mathcal{D}'(\mathbb{R})$と定めた。**ローラン・シュワルツ**（Laurent Schwartz）の原著[`[Sch50]`](../references/bibliography.md#bib-sch50)で与えられる局所凸位相（LF位相）のもとでも、線形汎関数の連続性は列連続性と完全に一致するため、<!--ref:distributions-weil#def-24-1|定義 {n}.1-->[定義 24.1](./ch24-distributions-and-weil-explicit-formula.md#def-24-1)<!--/ref-->は標準的なシュワルツ超関数の定義そのものである。
 
 <!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->では局所可積分性の仮定を簡明にするため$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$の関数だけを超関数に埋め込んだが、定義A.1で定めた一般の$f \in L^1_{\mathrm{loc}}(\mathbb{R})$に対しても、複素共役をとらない双線形ペアリング
 
@@ -203,7 +224,7 @@ $$
 
 となり$T_f \in \mathcal{D}'(\mathbb{R})$を得る。
 
-**(2)** すべての$\varphi \in \mathcal{D}(\mathbb{R})$で$\langle T_f, \varphi\rangle = 0$とする。任意の有界閉区間$[a, b]$（$a < b$）をとり、<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の対称軟化子$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$（$0 < \varepsilon < 1$、$\operatorname{supp}\rho_\varepsilon \subseteq [-\varepsilon, \varepsilon]$、$\rho_\varepsilon \ge 0$、$\int_{\mathbb{R}} \rho_\varepsilon\,dt = 1$）を用いて、指示関数$\mathbf{1}_{[a, b]}$の畳み込み
+**(2)** まず軟化指示関数を用いてすべての有界閉区間上の積分$\int_a^b f(x)\,dx = 0$を導き、続いてルベーグ微分定理でa.e.の点値へ落とし込む。すべての$\varphi \in \mathcal{D}(\mathbb{R})$で$\langle T_f, \varphi\rangle = 0$とする。任意の有界閉区間$[a, b]$（$a < b$）をとり、<!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 補題 {n}.1-->[第23章 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->の対称軟化子$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$（$0 < \varepsilon < 1$、$\operatorname{supp}\rho_\varepsilon \subseteq [-\varepsilon, \varepsilon]$、$\rho_\varepsilon \ge 0$、$\int_{\mathbb{R}} \rho_\varepsilon\,dt = 1$）を用いて、指示関数$\mathbf{1}_{[a, b]}$の畳み込み
 
 $$
 \varphi_\varepsilon(x) := (\mathbf{1}_{[a, b]} \star \rho_\varepsilon)(x) = \int_a^b \rho_\varepsilon(x - t)\,dt
@@ -217,7 +238,7 @@ $$
 0 = \lim_{\varepsilon \to 0^+} \int_{\mathbb{R}} f(x)\varphi_\varepsilon(x)\,dx = \int_a^b f(x)\,dx
 $$
 
-がすべての有界区間$[a, b]$で成り立つ。ここで任意の整数$N \in \mathbb{N}$に対し切断$f_N := f\mathbf{1}_{[-N, N]} \in L^1(\mathbb{R})$をとると、開区間$(-N, N)$の点$x$では十分小さい$r > 0$で$[x - r, x + r] \subset (-N, N)$ゆえ$\frac{1}{2r}\int_{x - r}^{x + r} f_N(t)\,dt = 0$となる。テレンス・タオ[`[Tao11]`](../references/bibliography.md#bib-tao11)（定理 1.6.11）の1変数ルベーグ微分定理によれば、任意の$g \in L^1(\mathbb{R})$に対してa.e.の$x \in \mathbb{R}$で$\lim_{r \to 0^+}\frac{1}{2r}\int_{x - r}^{x + r} g(t)\,dt = g(x)$が成り立つから、$f_N = 0$ a.e. on $(-N, N)$であり、$N \in \mathbb{N}$の可算合併をとって$f = 0$ a.e. on $\mathbb{R}$を得る。$\blacksquare$
+がすべての有界区間$[a, b]$で成り立つ。ここで任意の整数$N \in \mathbb{N}$に対し切断$f_N := f\mathbf{1}_{[-N, N]} \in L^1(\mathbb{R})$をとると、開区間$(-N, N)$の点$x$では十分小さい$r > 0$で$[x - r, x + r] \subset (-N, N)$ゆえ$\frac{1}{2r}\int_{x - r}^{x + r} f_N(t)\,dt = 0$となる。タオ[`[Tao11]`](../references/bibliography.md#bib-tao11)（定理 1.6.11）の1変数ルベーグ微分定理によれば、任意の$g \in L^1(\mathbb{R})$に対してa.e.の$x \in \mathbb{R}$で$\lim_{r \to 0^+}\frac{1}{2r}\int_{x - r}^{x + r} g(t)\,dt = g(x)$が成り立つから、$f_N = 0$ a.e. on $(-N, N)$であり、$N \in \mathbb{N}$の可算合併をとって$f = 0$ a.e. on $\mathbb{R}$を得る。$\blacksquare$
 
 ### 特異超関数と緩増加超関数$\mathcal{S}'(\mathbb{R})$の増大度条件
 
@@ -257,15 +278,26 @@ $$
 \int_{(y, x]} f(t)\,d\mu(t) = \sum_{y < n \le x} a_n f(n) = \int_{y+}^x f(t)\,dA(t) \tag{A.1}
 $$
 
-となる。半開区間$(y, x]$で左端$y$を除き右端$x$を含める理由は、$y, x \in \mathbb{N}$のとき境界の質量が変わるからである<!--mn:mn-A-3-->。もし閉区間$[y, x]$をとれば一点$\{y\}$の質量$\mu(\{y\}) = a_y = A(y) - A(y-)$が加わって和が$n = y$から始まり、逆に開区間$(y, x)$をとれば右端点$x$の質量$a_x f(x)$が落ちるためである。
+となる（リーマン＝スティルチェス積分の古典的定式化についてはルーディン[`[Rud76]`](../references/bibliography.md#bib-rud76) Chapter 6 を参照）。半開区間$(y, x]$で左端$y$を除き右端$x$を含める理由は、$y, x \in \mathbb{N}$のとき境界の質量が変わるからである<!--mn:mn-A-3-->。各整数点$n$には一点の**質量**（測度）$\mu(\{n\}) = a_n = A(n) - A(n-)$が集中しており、積分の計算では各点$n$の質量$a_n$に関数値$f(n)$を掛けた**寄与**$a_n f(n)$が加算される。したがって$y, x \in \mathbb{N}$（$y < x$）に対し両端の開閉を実際に動かすと、積分は次のように変わる：
+
+$$
+\begin{aligned}
+\int_{(y, x]} f(t)\,d\mu(t) &= \sum_{y < n \le x} a_n f(n), \\
+\int_{[y, x]} f(t)\,d\mu(t) &= \sum_{y \le n \le x} a_n f(n) = \int_{(y, x]} f(t)\,d\mu(t) + a_y f(y), \\
+\int_{(y, x)} f(t)\,d\mu(t) &= \sum_{y < n < x} a_n f(n) = \int_{(y, x]} f(t)\,d\mu(t) - a_x f(x), \\
+\int_{[y, x)} f(t)\,d\mu(t) &= \sum_{y \le n < x} a_n f(n) = \int_{(y, x]} f(t)\,d\mu(t) + a_y f(y) - a_x f(x).
+\end{aligned}
+$$
+
+たとえば$y = 1, x = 3$ととると、$(1, 3]$の積分は$a_2 f(2) + a_3 f(3)$であるのに対し、左端を閉じた$[1, 3]$では左端点$\{1\}$の質量$\mu(\{1\}) = a_1$に由来する寄与$a_1 f(1)$が加わり、逆に右端を開いた$(1, 3)$では右端点$\{3\}$の質量$\mu(\{3\}) = a_3$に対応する寄与$a_3 f(3)$が落ちて$a_2 f(2)$のみになる（$a_n = \Lambda(n)$とした具体的計算は<!--ex:appendix#exr-A-2|問題 {n}.2-->[問題 A.2](../exercises/ex-appendix.md#exr-A-2)<!--/ex--> (2)で確かめる）。
 
 ::: margin mn-A-3 | 半開区間が選ばれる理由 | 境界の質量が変わるからである
 右連続階段$A(t)$の跳躍点はちょうど整数点にあり、左端を除く半開区間$(y, x]$の測度だけが差$A(x) - A(y)$と厳密に一致します。したがって和分範囲$y < n \le x$は左開き・右閉じの半開区間と一対一に対応しています。
 :::
 
-これで最初の問いへの答えがはっきりする。関数$f$の値を整数の一点$n_0 \in (y, x] \cap \mathbb{N}$だけで$\Delta f(n_0)$だけ書き換えると、ルベーグ測度$m$では一点集合の測度が$m(\{n_0\}) = 0$ゆえ積分$\int_y^x f(t)\,dt$は微動だにしないのに対し、離散測度$\mu$では一点集合に質量$\mu(\{n_0\}) = a_{n_0}$が集中しているため、式$\text{(A.1)}$の積分は$a_{n_0}\Delta f(n_0)$だけ変化する。さらに古典的なリーマン＝スティルチェス和では$f$と$A$が同じ整数$n_0$で跳躍すると極限が存在しないが、式$\text{(A.1)}$の積分は有界ボレル関数$f$に対して一意に定まり、とくに$f \in C^1([y, x])$のときには定理24.1のジャンプ微分公式$(T_A)' = \sum_{n=1}^\infty a_n\delta_n$が定理2.3の部分和分を超関数微分の定義式へ直接結びつける（具体計算は<!--ex:appendix#exr-A-2|問題 {n}.2-->[問題 A.2](../exercises/ex-appendix.md#exr-A-2)<!--/ex--> (2)）。
+これで最初の問いへの答えがはっきりする。関数$f$の値を整数の一点$n_0 \in (y, x] \cap \mathbb{N}$だけで$\Delta f(n_0)$だけ書き換えると、ルベーグ測度$m$では一点集合の測度が$m(\{n_0\}) = 0$ゆえ積分$\int_y^x f(t)\,dt$は微動だにしないのに対し、離散測度$\mu$では一点集合に質量$\mu(\{n_0\}) = a_{n_0}$が集中しているため、式$\text{(A.1)}$の積分は寄与$a_{n_0}\Delta f(n_0)$だけ変化する。さらに古典的なリーマン＝スティルチェス和（[`[Rud76]`](../references/bibliography.md#bib-rud76) Chapter 6）では$f$と$A$が同じ整数$n_0$で跳躍すると極限が存在しないが、式$\text{(A.1)}$の積分は有界ボレル関数$f$に対して一意に定まり、とくに$f \in C^1([y, x])$のときには<!--ref:distributions-weil#thm-24-1|第{n}章 定理 {n}.1-->[第24章 定理 24.1](./ch24-distributions-and-weil-explicit-formula.md#thm-24-1)<!--/ref-->のジャンプ微分公式$(T_A)' = \sum_{n=1}^\infty a_n\delta_n$が<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->の部分和分を超関数微分の定義式へ直接結びつける（具体計算は<!--ex:appendix#exr-A-2|問題 {n}.2-->[問題 A.2](../exercises/ex-appendix.md#exr-A-2)<!--/ex--> (2)）。
 
-同様の統合は<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->の正値性定理にも現れる。同章では非負数列$a_n \ge 0$のディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$（<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->）と、$x \ge x_0$で非負な関数$B(x) \ge 0$のメリン積分$\int_{x_0}^\infty B(x)x^{-s-1}\,dx$（<!--ref:landau-positivity#cor-42-1|系 {n}.1-->[系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->）をそれぞれ別に扱ったが、前者は正測度$\nu_1 = \sum_{n=1}^\infty a_n \delta_n$、後者は連続密度をもつ正測度$d\nu_2(t) = B(t)t^{-1}\,dt$にほかならない。専門書では両者を$[1, \infty)$上の局所有限な正ボレル測度$\nu$のメリン＝スティルチェス積分$\int_{[1, \infty)} t^{-s}\,d\nu(t)$として統一し、前節のトネリの定理によって実軸上のテイラー展開と正値係数の項別積分を単一の枠組みで扱う（<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のように区間$[1, X_0]$の有限部分と尾部$(X_0, \infty)$を切り分ける操作も、正測度$\nu$の可算加法性による区間分解に対応する）。
+同様の統合は<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->の正値性定理にも現れる。同章では非負数列$a_n \ge 0$のディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$（<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->）と、$x \ge x_0$で非負な関数$B(x) \ge 0$のメリン積分$\int_{x_0}^\infty B(x)x^{-s-1}\,dx$（<!--ref:landau-positivity#cor-42-1|系 {n}.1-->[系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->）をそれぞれ別に扱ったが、前者は正測度$\nu_1 = \sum_{n=1}^\infty a_n \delta_n$、後者は連続密度をもつ正測度$d\nu_2(t) = B(t)t^{-1}\,dt$にほかならない。専門書では両者を$[1, \infty)$上の局所有限な正ボレル測度$\nu$のメリン＝スティルチェス積分$\int_{[1, \infty)} t^{-s}\,d\nu(t)$として統一し、前節のトネリの定理によって実軸上のテイラー展開と正値係数の項別積分を単一の枠組みで扱う（<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のように区間$[1, X_0]$の有限部分と尾部$(X_0, \infty)$を切り分ける操作も、正測度$\nu$の可算加法性による区間分解に対応する）。以上を踏まえて、<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->・<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->・<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->の本編へ戻ることができる。
 
 ---
 
@@ -276,8 +308,8 @@ $$
 ### 有限体の拡大・既約多項式とフロベニウス軌道 | <!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->
 位数$q^n$の有限体の構成・一意性と、$\mathbb{F}_q$上の既約多項式とフロベニウス軌道の対応。
 
-### 二重被覆曲線の射影モデルと閉点オイラー積 | <!--ref:curve-models-zeta#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->
-二枚のチャートによる曲線モデル$C$の定義、および軌道分解$N_n = \sum_{d \mid n} d\,B_d$とオイラー積。
+### 二重被覆曲線の射影モデル・閉点軌道とオイラー積 | <!--ref:curve-models-zeta#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->・<!--ref:closed-points-euler-product#lem-37-2|補題 {n}.2-->[補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref-->
+二枚のチャートによる曲線モデル$C$の定義、閉点のフロベニウス軌道分解$N_n = \sum_{d \mid n} d\,B_d$（補題 37.1）、および合同ゼータの収束・閉点オイラー積・展開係数の非負整数性（補題 37.2）。
 
 ### 合同ゼータの有理性・関数等式とハッセ微分 | <!--ref:congruence-zeta#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->
 超楕円曲線の分子多項式$P(u)$と関数等式、および$1$変数局所環の重複度とハッセ微分の対応。
@@ -288,9 +320,9 @@ $$
 
 ### アフィンスキーム$\operatorname{Spec} R$と二枚の貼り合わせ・$d = 4$の無限遠特異点
 
-<!--ch:curve-models-zeta..closed-points-euler-product-->[第36章](./ch36-curves-and-closed-points.md)〜[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->では奇素数冪$q$上の無平方多項式$f \in \mathbb{F}_q[x]$（$\deg f = d \ge 1$）に対して二枚のアフィン座標チャート$U_0, U_\infty$を貼り合わせ、滑らかな射影曲線$C$を具体的な点の集合として定式化した。しかし一般の代数幾何学では、座標の値の組$(x, y) \in \mathbb{F}_{q^n}^2$だけを並べる代わりに、座標環の素イデアル全体を空間の点とする**スキーム**の言葉を用いる。
+<!--ch:curve-models-zeta..closed-points-euler-product-->[第36章](./ch36-curves-and-closed-points.md)〜[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->では奇素数冪$q$上の無平方多項式$f \in \mathbb{F}_q[x]$（$\deg f = d \ge 1$）に対して二枚のアフィン座標チャート$U_0, U_\infty$を貼り合わせ、さらに<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->〜<!--ref:closed-points-euler-product#sec-37-2|§{n}.2-->[§37.2](./ch37-rational-points-and-congruence-euler-product.md#sec-37-2)<!--/ref-->では$\mathbb{F}_5$上の楕円曲線$E\colon y^2 = x^3 + x + 1$の有理点数$N_1 = 9,\ N_2 = 27$から$2$次拡大体で増えた$18$点が$B_2 = 9$組のフロベニウス軌道（次数$2$の閉点）をなすことを直接数えた。しかし一般の代数幾何学では、座標の値の組$(x, y) \in \mathbb{F}_{q^n}^2$だけを並べる代わりに、座標環の素イデアル全体を空間の点とする**スキーム**の言葉を用いる。
 
-単位元をもつ可換環$R$に対し、$R$の素イデアル全体の集合を**素スペクトル**$\operatorname{Spec} R$と書く。各イデアル$I \subseteq R$に対して$V(I) := \{\mathfrak{p} \in \operatorname{Spec} R : I \subseteq \mathfrak{p}\}$を閉集合と定め（ザリスキ位相）、元$h \in R$に対し主開集合を$D(h) := \operatorname{Spec} R \setminus V((h)) = \{\mathfrak{p} \in \operatorname{Spec} R : h \notin \mathfrak{p}\}$とおく。$h$の冪を分母とする局所化環$R_h := \{r/h^k : r \in R,\ k \ge 0\}$上の環準同型$R \to R_h$は素イデアルの引き戻しにより$D(h) \cong \operatorname{Spec} R_h$という位相同型を誘導し、開集合$D(h)$上の正則関数の環を$\mathcal{O}_{\operatorname{Spec} R}(D(h)) := R_h$と定めることで空間と関数環の組$(\operatorname{Spec} R, \mathcal{O}_{\operatorname{Spec} R})$、すなわち**アフィンスキーム**が定まる。
+単位元をもつ可換環$R$に対し、$R$の素イデアル全体の集合を**素スペクトル**$\operatorname{Spec} R$と書く。各イデアル$I \subseteq R$に対して$V(I) := \{\mathfrak{p} \in \operatorname{Spec} R : I \subseteq \mathfrak{p}\}$を閉集合と定め（ザリスキ位相）、元$h \in R$に対し主開集合を$D(h) := \operatorname{Spec} R \setminus V((h)) = \{\mathfrak{p} \in \operatorname{Spec} R : h \notin \mathfrak{p}\}$とおく。$h$の冪を分母とする局所化環$R_h := \{r/h^k : r \in R,\ k \ge 0\}$上の環準同型$R \to R_h$は素イデアルの引き戻しにより$D(h) \cong \operatorname{Spec} R_h$という位相同型を誘導し、開集合$D(h)$上の正則関数の環を$\mathcal{O}_{\operatorname{Spec} R}(D(h)) := R_h$と定めることで空間と関数環の組$(\operatorname{Spec} R, \mathcal{O}_{\operatorname{Spec} R})$、すなわち**アフィンスキーム**が定まる（アフィンスキームと主開集合に沿う貼り合わせの標準的な定式化については The Stacks Project [`[StacksSch]`](../references/bibliography.md#bib-stackssch) §26.5、Lemma 26.6.4 および §26.14 Lemmas 26.14.1–26.14.2 を参照）。
 
 これを<!--ref:curve-models-zeta#def-36-1|第{n}章 定義 {n}.1-->[第36章 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->と<!--ref:curve-models-zeta#prop-36-1|命題 {n}.1-->[命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->へ適用しよう。$g := \lfloor(d - 1)/2\rfloor$、$m := g + 1$、$\widetilde{f}(w) := w^{2m}f(1/w) \in \mathbb{F}_q[w]$とおき、二つの座標環
 
@@ -342,13 +374,13 @@ $d \ge 4$の曲線$y^2 = f(x)$では、$Y^2 Z^{d-2} = Z^d f(X/Z)$による平面
 
 しかも重なり$D_{U_0}(x) \cap D_{U_\infty}(w)$上の射は$x \mapsto a \ne 0$かつ$w \mapsto u \ne 0$に対応し、貼り合わせ同型$\vartheta$により$(a, b)$と$(a^{-1}, b a^{-m})$が同一視されるため、貼り合わせた集合はちょうど定義36.1の$C(\mathbb{F}_{q^n}) = C^{\mathrm{aff}}(\mathbb{F}_{q^n}) \sqcup C^\infty(\mathbb{F}_{q^n})$に一致する。
 
-**(2)** 極大イデアル$\mathfrak{m}_P \subset R_0$に対し$I_0 := \mathfrak{m}_P \cap \mathbb{F}_q[x]$をとる（$\mathfrak{m}_P \subset R_\infty$で$w \in \mathfrak{m}_P$なら、$R_\infty/(w) \cong \mathbb{F}_q[z]/(z^2 - \widetilde{f}(0))$は$2$次元$\mathbb{F}_q$-代数であり、$\kappa(P) = R_\infty/\mathfrak{m}_P$はこの環を極大イデアルで割った剰余体ゆえ、$z^2 - \widetilde{f}(0)$が分裂または重根をもつ場合の$1$次元を含め$\dim_{\mathbb{F}_q}\kappa(P) \le 2$）。もし$I_0 = (0)$と仮定すると、$x \notin \mathfrak{m}_P$ゆえ体$\kappa(P)$内で$\bar{x}$は逆元をもち、ある$A, B \in \mathbb{F}_q[x]$で$\bar{x}(A(\bar{x}) + B(\bar{x})\bar{y}) = 1$と書ける。
+**(2)** まず剰余体$\kappa(P)$が$\mathbb{F}_q$上有限次元の体になることを確かめ、次に$\mathbb{F}_q$-代数準同型$R_i \to \mathbb{F}_{q^n}$を$\kappa(P)$の定義多項式の根の$\mathrm{Frob}_q$-軌道へ帰着させる。極大イデアル$\mathfrak{m}_P \subset R_0$に対し$I_0 := \mathfrak{m}_P \cap \mathbb{F}_q[x]$をとる（$\mathfrak{m}_P \subset R_\infty$で$w \in \mathfrak{m}_P$なら、$R_\infty/(w) \cong \mathbb{F}_q[z]/(z^2 - \widetilde{f}(0))$は$2$次元$\mathbb{F}_q$-代数であり、$\kappa(P) = R_\infty/\mathfrak{m}_P$はこの環を極大イデアルで割った剰余体ゆえ、$z^2 - \widetilde{f}(0)$が分裂または重根をもつ場合の$1$次元を含め$\dim_{\mathbb{F}_q}\kappa(P) \le 2$）。もし$I_0 = (0)$と仮定すると、$x \notin \mathfrak{m}_P$ゆえ体$\kappa(P)$内で$\bar{x}$は逆元をもち、ある$A, B \in \mathbb{F}_q[x]$で$\bar{x}(A(\bar{x}) + B(\bar{x})\bar{y}) = 1$と書ける。
 
 そこで$1 - \bar{x}A(\bar{x}) = \bar{x}B(\bar{x})\bar{y}$の両辺を$2$乗し、$\bar{y}^2 = f(\bar{x})$を用いると$(1 - xA(x))^2 - x^2 B(x)^2 f(x) \in \mathfrak{m}_P \cap \mathbb{F}_q[x] = (0)$が従う。$x = 0$を代入すれば$1 = 0$となって矛盾するから$I_0 \ne (0)$であり、$\mathbb{F}_q[x]/I_0$は$\kappa(P)$の部分整域かつ有限次元$\mathbb{F}_q$-空間ゆえ体となり、$I_0$は零でない既約多項式$h(x)$で生成されて$\dim_{\mathbb{F}_q}\kappa(P) \le 2\deg h < \infty$を得る。
 
 したがって$\kappa(P)$は位数$q^e$（$e = [\kappa(P) : \mathbb{F}_q]$）の有限体である。任意の$\mathbb{F}_q$-代数準同型$\varphi\colon R_i \to \mathbb{F}_{q^n}$はその像が有限整域ゆえ体になり、$\ker\varphi$は極大イデアル$\mathfrak{m}_P$であって誘導される単射$\overline{\varphi}\colon \kappa(P) \hookrightarrow \mathbb{F}_{q^n}$をただ一つ定める。<!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref-->により$\kappa(P) \cong \mathbb{F}_{q^e}$は$e$次既約多項式$H(T) \in \mathbb{F}_q[T]$の商環$\mathbb{F}_q[T]/(H(T))$に同型であるため、単射$\overline{\varphi}$の組は$\mathbb{F}_{q^n}$内における$H(T) = 0$の根の選択と一対一に対応する。<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (3), (4)より$H(T)$の根は$e \mid n$のとき$\mathbb{F}_{q^n}$内にちょうど$e$個存在し、それらが$\mathrm{Frob}_q$の反復で移り合う$1$つの長さ$e$の軌道をなし、$e \nmid n$のときは$0$個である（$\varphi$を$R_i$の座標$(x, y)$または$(w, z)$で評価すれば、$\mathrm{Frob}_q$による置換が$\Phi_q$による座標の$q$乗に一致する）。$\blacksquare$
 
-これで冒頭の第二の問いが氷解する。スキーム$C$上の$1$つの閉点$P$（次数$e \ge 2$）は、基礎体$\mathbb{F}_q$の上では有理点を持たない（$e \nmid 1$）にもかかわらず閉点として厳然と存在し、拡大体$\mathbb{F}_{q^e}$の上へ移ると$e$個の互いに共役な有理点へと分裂する。補題37.1で「長さ$e$のフロベニウス軌道$1$組を閉点と呼ぶ」と約束した理由は、まさにスキーム$C$上の$1$点$P$に台をもつ$\operatorname{Spec}\mathbb{F}_{q^n} \to C$の射を軌道ごとに束ねて数えていたからである。
+これで冒頭の第二の問いが氷解する。スキーム$C$上の$1$つの閉点$P$（次数$e \ge 2$）は、基礎体$\mathbb{F}_q$の上では有理点を持たない（$e \nmid 1$）にもかかわらず閉点として厳然と存在し、拡大体$\mathbb{F}_{q^e}$の上へ移ると$e$個の互いに共役な有理点へと分裂する。<!--ref:closed-points-euler-product#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->で「長さ$e$のフロベニウス軌道$1$組を閉点と呼ぶ」と約束した理由は、まさにスキーム$C$上の$1$点$P$に台をもつ$\operatorname{Spec}\mathbb{F}_{q^n} \to C$の射を軌道ごとに束ねて計数公式$N_n = \sum_{d \mid n} d\,B_d$を立て、続く<!--ref:closed-points-euler-product#lem-37-2|補題 {n}.2-->[補題 37.2](./ch37-rational-points-and-congruence-euler-product.md#lem-37-2)<!--/ref--> (2)の閉点オイラー積$\prod_{P \in \lvert C\rvert}(1 - u^{\deg P})^{-1}$へつなげていたからである。
 
 <!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->のハッセ微分についても、曲線への移行に伴う注意をここで明確にしておこう。<!--ref:hasse-derivatives#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->では$1$変数関数体$K(X)$（$K = \overline{\mathbb{F}}_q$）における点$a \in K$の局所環$\mathcal{O}_a$を扱い、極大イデアル$\mathfrak{m}_a = (X - a)\mathcal{O}_a$が単一の生成元$X - a$で生成されるため、$X - a$に関するハッセ微分$D^{(k)}R(a) = 0$（$0 \le k < M$）がそのまま$\operatorname{ord}_a(R) \ge M$（すなわち$R \in \mathfrak{m}_a^M$）と同値になった。
 
@@ -370,17 +402,16 @@ $y^2 = f(x)$の分岐点$y = 0$は$x$座標への射影の臨界点であり、�
 
 最後に、曲線版リーマン予想が現代の代数幾何学でどのようなコホモロジー的定式化をもつかを整理し、本書が<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->〜<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で証明したことと一般論の境界をはっきりさせよう。
 
-ビョルン・プーネンの教科書[`[Poo17]`](../references/bibliography.md#bib-poo17)（§7.4–7.5）およびジェームズ・ミルンの講義録[`[MilneEC13]`](../references/bibliography.md#bib-milneec13)（v2.21）の枠組みにおいて、$\mathbb{F}_q$上の滑らかな射影幾何学的既約曲線$C$（種数$g$）と$q$と素な素数$\ell \ne p = \operatorname{char}(\mathbb{F}_q)$をとる。代数閉包$\overline{\mathbb{F}}_q$への基底変換$C_{\overline{\mathbb{F}}_q} := C \times_{\operatorname{Spec}\mathbb{F}_q}\operatorname{Spec}\overline{\mathbb{F}}_q$に対し、[`[MilneEC13]`](../references/bibliography.md#bib-milneec13) §14 Proposition 14.2 は有限ねじれ係数$\mu_{\ell^r}$に対するエタールコホモロジーが$i = 0, 1, 2$で階数$1, 2g, 1$の自由加群（$i > 2$で$0$）を与えることを示しており、逆極限と$\otimes_{\mathbb{Z}_\ell}\mathbb{Q}_\ell$による標準的な$\ell$進移行によって$\mathbb{Q}_\ell$-ベクトル空間$H^i_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$の次元は$i = 0, 1, 2$でそれぞれ$1, 2g, 1$（$i > 2$で$0$）となる。
+**ビョルン・プーネン**（Bjorn Poonen）の教科書[`[Poo17]`](../references/bibliography.md#bib-poo17)（§7.4–7.5）および**ジェームズ・ミルン**（James S. Milne）の講義録[`[MilneEC13]`](../references/bibliography.md#bib-milneec13)（v2.21）の枠組みにおいて、$\mathbb{F}_q$上の滑らかな射影幾何学的既約曲線$C$（種数$g$）と$q$と素な素数$\ell \ne p = \operatorname{char}(\mathbb{F}_q)$をとる。代数閉包$\overline{\mathbb{F}}_q$への基底変換$C_{\overline{\mathbb{F}}_q} := C \times_{\operatorname{Spec}\mathbb{F}_q}\operatorname{Spec}\overline{\mathbb{F}}_q$に対し、まずフロベニウス作用の向き——点の座標$q$乗と射の引き戻し——を厳密に区別しよう。
 
-ここでフロベニウス作用の向きには厳格な区別が必要である。基礎体$\mathbb{F}_q$上のスキーム$C$に対して構造層を$q$乗する相対フロベニウス射$F_{C/\mathbb{F}_q}\colon C \to C$を$\overline{\mathbb{F}}_q$へ基底変換して得られる$\overline{\mathbb{F}}_q$-射$F := F_{C/\mathbb{F}_q} \times_{\mathbb{F}_q} \operatorname{id}_{\overline{\mathbb{F}}_q}\colon C_{\overline{\mathbb{F}}_q} \to C_{\overline{\mathbb{F}}_q}$をとる（アフィン座標を$(x, y) \mapsto (x^q, y^q)$と移すが、$\overline{\mathbb{F}}_q$の係数自体は$q$乗しない点で、係数まで$q$乗する$C_{\overline{\mathbb{F}}_q}$の絶対フロベニウスの反復とは異なる）。この射$F$の引き戻し$F^*$が$H^i_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$上の**幾何フロベニウス**（geometric Frobenius）作用である。
-
-The Stacks Project[`[StacksFrob]`](../references/bibliography.md#bib-stacksfrob)（§64.3 Tag 03SL、定義 64.3.4・64.3.8および定理 64.3.9）が有限係数層に対して確立している通り、エタールコホモロジー上では$\overline{\mathbb{F}}_q$に$a \mapsto a^q$として働く算術フロベニウスのガロア作用が引き戻しと互いに逆の関係になる<!--mn:mn-A-6-->。この規約は$\ell$進コホモロジーでもそのまま保たれる。
+1. **点の$q$乗写像と相対フロベニウス射**：<!--ref:closed-points-euler-product#lem-37-1|第{n}章 補題 {n}.1-->[第37章 補題 37.1](./ch37-rational-points-and-congruence-euler-product.md#lem-37-1)<!--/ref-->で用いた座標の$q$乗写像$\Phi_q\colon (x, y) \mapsto (x^q, y^q)$は、$\mathbb{F}_q$-スキーム$C$上の各関数を$q$乗し基礎体$\mathbb{F}_q$の元を固定する**相対フロベニウス射**$F_{C/\mathbb{F}_q}\colon C \to C$に対応する。それを$\overline{\mathbb{F}}_q$へ基底変換した$\overline{\mathbb{F}}_q$-スキーム射$F := F_{C/\mathbb{F}_q} \times_{\mathbb{F}_q} \operatorname{id}_{\overline{\mathbb{F}}_q}\colon C_{\overline{\mathbb{F}}_q} \to C_{\overline{\mathbb{F}}_q}$は、$\overline{\mathbb{F}}_q$-有理点の座標を$(x, y) \mapsto (x^q, y^q)$と移す一方で$\overline{\mathbb{F}}_q$の係数自体は動かさず、$F^n$の固定点集合がちょうど$C(\mathbb{F}_{q^n})$に一致する。
+2. **射の引き戻し（幾何フロベニウス）と算術フロベニウスの逆関係**：この$\overline{\mathbb{F}}_q$-射$F$がエタールコホモロジーに反変的に誘導する**射の引き戻し**$F^*$が**幾何フロベニウス**（geometric Frobenius）作用である。一方、第2因子$\operatorname{Spec}\overline{\mathbb{F}}_q$側に$a \mapsto a^q$として働くガロア群の**算術フロベニウス**の作用と$F$を合成すると$C_{\overline{\mathbb{F}}_q}$全体の絶対フロベニウス射になり、その引き戻しはエタールサイト上で自明に働く。したがって The Stacks Project[`[StacksFrob]`](../references/bibliography.md#bib-stacksfrob)（§64.3 Tag 03SL、Definitions 64.3.4, 64.3.8 および Theorem 64.3.9）が有限ねじれ係数層に対して確立している通り、算術フロベニウスのガロア作用は幾何フロベニウスの引き戻しと互いに逆の関係になる<!--mn:mn-A-6-->。
 
 ::: margin mn-A-6 | フロベニウスの引き戻しの向き | 引き戻しと互いに逆の関係になる
 $C_{\overline{\mathbb{F}}_q}$上の絶対フロベニウスは基底変換前の空間全体で自明な引き戻しを誘導するため、基礎体の$q$乗写像を延ばした幾何フロベニウス$F^*$とガロア群の算術フロベニウスが互いに逆元として釣り合います。
 :::
 
-[`[MilneEC13]`](../references/bibliography.md#bib-milneec13) §27 Proposition 27.3・Lemma 27.5・Theorem 27.6 のレフシェッツのトレース公式によれば、$F^*$は$H^0$に$1$倍、$H^2$に$q$倍として作用し、$H^1$上の固有値を$\alpha_1, \dots, \alpha_{2g}$と記すとき、任意の$n \in \mathbb{N}$に対して
+ここで有限係数層の結果から$\mathbb{Q}_\ell$係数の公式へ進むために外部文献から借りる入力を明示しておこう。[`[StacksFrob]`](../references/bibliography.md#bib-stacksfrob) Theorem 64.3.9 が直接扱うのは有限ねじれ係数層であり、また[`[MilneEC13]`](../references/bibliography.md#bib-milneec13) §14 Proposition 14.2 も有限ねじれ係数$\mu_{\ell^r}$に対するエタールコホモロジーが$i = 0, 1, 2$で階数$1, 2g, 1$の自由$\mathbb{Z}/\ell^r\mathbb{Z}$-加群（$i > 2$で$0$）を与えることを述べている。そこから標数$0$の$\mathbb{Q}_\ell$-ベクトル空間$H^i_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell) := \bigl(\varprojlim_r H^i_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Z}/\ell^r\mathbb{Z})\bigr) \otimes_{\mathbb{Z}_\ell} \mathbb{Q}_\ell$の次元（$1, 2g, 1$）と幾何フロベニウス$F^*$の行列跡による点数表示へ移るには、逆極限と$\otimes_{\mathbb{Z}_\ell}\mathbb{Q}_\ell$をとる標準的な$\ell$進移行に加え、ポアンカレ双対性と跡写像を経由する[`[MilneEC13]`](../references/bibliography.md#bib-milneec13) §27（Proposition 27.3・Lemma 27.5・Theorem 27.6）のレフシェッツのトレース公式を入力として用いる。これによって$F^*$は$H^0$に$1$倍、$H^2$に$q$倍として作用し、$H^1$上の固有値を$\alpha_1, \dots, \alpha_{2g}$と記すとき、任意の$n \in \mathbb{N}$に対して
 
 $$
 N_n = \#C(\mathbb{F}_{q^n}) = \sum_{i=0}^2 (-1)^i \operatorname{Tr}\bigl((F^*)^n \mid H^i_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)\bigr) = 1 - \operatorname{Tr}\bigl((F^*)^n \mid H^1_{\mathrm{\acute{e}t}}(C_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)\bigr) + q^n \tag{A.2}
@@ -394,7 +425,7 @@ $$
 
 が得られる。ここで本質的に切り分けておくべきは、**トレース公式と純性の違い**である。トレース公式とポアンカレ双対性が与えるのは合同ゼータ関数$Z(C, u)$の有理性と関数等式までであり、固有値$\alpha_1, \dots, \alpha_{2g}$（$P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u)$の逆根）が代数的整数であって、しかも**すべての複素埋め込みのもとで複素絶対値$\lvert\alpha_j\rvert = q^{1/2}$をもつ**という主張（**純性**）はトレース公式だけからは出ない。
 
-本書の<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->（<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](./ch41-stepanov-method-proof.md#thm-41-2)<!--/ref-->）で与えた証明は、奇標数の二重被覆曲線$y^2 = f(x)$という具体的な族に対し、プーネン[`[Poo06]`](../references/bibliography.md#bib-poo06)とハンセン＝スティヒテノス[`[Han96]`](../references/bibliography.md#bib-han96)の議論に基づく有理性・関数等式とステパノフの補助多項式法を組み合わせて純性を導いたものであった。これに対し、アンドレ・ヴェイユによる一般曲線での原証明（[`[Weil1949]`](../references/bibliography.md#bib-weil1949)、[`[Poo17]`](../references/bibliography.md#bib-poo17) §7.5.1）は直積曲面$C \times C$上の交点理論を用いて任意の滑らかな射影曲線を扱い、さらにピエール・ドリーニュの1974年の定理（[`[Del74]`](../references/bibliography.md#bib-del74) Theorem (1.6)、[`[Poo17]`](../references/bibliography.md#bib-poo17) Theorem 7.4.1）は**任意次元の滑らかな射影多様体**$X/\mathbb{F}_q$において$H^i_{\mathrm{\acute{e}t}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$上の$F^*$の全固有値の複素絶対値が$q^{i/2}$となる純性を確立した。
+本書の<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->（<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](./ch41-stepanov-method-proof.md#thm-41-2)<!--/ref-->）で与えた証明は、奇標数の二重被覆曲線$y^2 = f(x)$という具体的な族に対し、プーネン[`[Poo06]`](../references/bibliography.md#bib-poo06)と**セーレン・ハーヴェ・ハンセン**（Søren Have Hansen）[`[Han96]`](../references/bibliography.md#bib-han96)の議論に基づく有理性・関数等式とステパノフの補助多項式法を組み合わせて純性を導いたものであった。これに対し、**アンドレ・ヴェイユ**（André Weil）による一般曲線での原証明（[`[Weil1949]`](../references/bibliography.md#bib-weil1949)、[`[Poo17]`](../references/bibliography.md#bib-poo17) §7.5.1）は直積曲面$C \times C$上の交点理論を用いて任意の滑らかな射影曲線を扱い、さらに**ピエール・ドリーニュ**（Pierre Deligne）の1974年の定理（[`[Del74]`](../references/bibliography.md#bib-del74) Theorem (1.6)、[`[Poo17]`](../references/bibliography.md#bib-poo17) Theorem 7.4.1）は**任意次元の滑らかな射影多様体**$X/\mathbb{F}_q$において$H^i_{\mathrm{\acute{e}t}}(X_{\overline{\mathbb{F}}_q}, \mathbb{Q}_\ell)$上の$F^*$の全固有値の複素絶対値が$q^{i/2}$となる純性を確立した。
 
 $\mathbb{F}_5$上の曲線$C\colon y^2 = 2x^4 + 1$（$d = 4,\ g = 1,\ m = 2$）で具体的に確かめよう。$\mathbb{F}_5^\times$の平方元は$\{1, 4\}$であり最高次係数$2$は非平方元ゆえ、無限遠チャート$w = 0, z^2 = 2$には$\mathbb{F}_5$-有理点がなく$N_1^\infty = 0$である。アフィン部分でも$x \in \mathbb{F}_5^\times$では$x^4 = 1$から$2x^4 + 1 = 3 \notin \{1, 4\}$で解がなく、$x = 0$の$y = \pm 1$のみが残り$N_1 = 2$となる。
 
@@ -404,37 +435,31 @@ $$
 N_2 = 1 - \bigl((2 + i)^2 + (2 - i)^2\bigr) + 25 = 1 - (3 + 4i + 3 - 4i) + 25 = 20
 $$
 
-が得られ、命題A.1(2)の軌道数え上げ公式$N_2 = B_1 + 2B_2$（$B_1 = N_1 = 2$）から次数$2$の閉点の総数は$B_2 = (20 - 2)/2 = 9$個となる（うち$1$個が無限遠$w = 0, z^2 = 2$の次数$2$閉点であり、残り$8$個がアフィン閉点である；$\mathbb{F}_{25}$上の直接計数による検算は<!--ex:appendix#exr-A-3|問題 {n}.3-->[問題 A.3](../exercises/ex-appendix.md#exr-A-3)<!--/ex-->で行う）。
+が得られ、命題A.1(2)の軌道数え上げ公式$N_2 = B_1 + 2B_2$（$B_1 = N_1 = 2$）から次数$2$の閉点の総数は$B_2 = (20 - 2)/2 = 9$個となる（うち$1$個が無限遠$w = 0, z^2 = 2$の次数$2$閉点であり、残り$8$個がアフィン閉点である；$\mathbb{F}_{25}$上の直接計数による検算は<!--ex:appendix#exr-A-3|問題 {n}.3-->[問題 A.3](../exercises/ex-appendix.md#exr-A-3)<!--/ex-->で行う）。こうしてスキーム論の閉点・一様化元・幾何フロベニウスの意味を確認した上で、<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の曲線版リーマン予想の議論へ戻ることができる。
 
 ---
 
 <a id="sec-A-4"></a>
-## §A.4 イデアルと有限集合$X_K$からイデール・アデール保型表現への架け橋
+## §A.4 イデアルとヘッケ量指標からアデール・イデール類群指標への架け橋
 
 ::: prereq
-### 素イデアル一意分解とCM体の内在的複素共役 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-55-1|第{n}章 命題 {n}.1-->[第55章 命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref-->
-整数環$\mathcal{O}_K$の素イデアル分解と絶対ノルム、およびCM体の最大総実部分体$F = E^+$と共役$\tau_E$。
+### 素イデアル一意分解・逆イデアルと中国剰余定理 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#prop-53-1|命題 {n}.1-->[命題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#prop-53-1)<!--/ref-->
+整数環$\mathcal{O}_K$の素イデアル一意分解（定理 53.1 (1)）、逆イデアルと整除関係（同(2)）、および中国剰余定理と素イデアル冪の互いの素性（命題 53.1 (1), (2)）。
 
-### ヘッケ量指標・ガウス整数上の例とヘッケ$L$関数 | <!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->
-原始ユニタリ・ヘッケ指標の無限型と導手、および$\mathbb{Q}(i)$の無限型$4$の例における値計算。
+### 絶対ノルムの乗法性と単項イデアルのノルム | <!--ref:prime-ideal-factorization#thm-53-2|第{n}章 定理 {n}.2-->[第53章 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
+イデアルの絶対ノルム$\mathrm{N}(\mathfrak{a}) = \#(\mathcal{O}_K/\mathfrak{a})$の乗法性（定理 53.2 (1)）と単項イデアルのノルム公式$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$（同(2)）。
 
-### 古典的モジュラー形式と総正定値エルミート空間 | <!--ref:modular-forms-theta#def-59-2|第{n}章 定義 {n}.2-->[第59章 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->・<!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->
-上半平面$\mathbb{H}$上の重さ$k$のモジュラー形式、および総正定値エルミート形式のユニタリ群$\mathrm{U}(V, h)$。
-
-### 総定値ユニタリ群上の代数的保型形式と有限分解 | <!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-2|定理 {n}.2-->[定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->
-重み表現$(\rho, W)$とレベル$K$の保型形式空間$M(K, W)$、および二重剰余類上の分解$M(K, W) \cong \bigoplus_{x \in X_K} W^{\Gamma_x}$。
-
-### エルミート格子のテータ生成関数と代数的テータリフト | <!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->・<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->
-有限集合$X_K$に値をもつテータ生成関数と古典的モジュラー形式への射影、および重み付き有限モデル。
+### ヘッケ量指標・ガウス整数上の例とヘッケ$L$関数 | <!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->・<!--ref:hecke-l-functions#thm-57-1|定理 {n}.1-->[定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->
+原始ユニタリ・ヘッケ量指標の無限型と導手、$\mathbb{Q}(i)$の無限型$4$の例における具体値計算、および完備化ヘッケ$L$関数の解析接続・関数等式。
 :::
 
 ### 数体の素点・正規化絶対値とアデール・イデールの制限直積位相
 
-<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->ではイデアルの上でヘッケ量指標を定義し、<!--ch:algebraic-automorphic-forms-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->では整基底による$\mathbb{Q}_p^R$の上で有限アデール群を構成した。これらを数体のすべての素点を対等に扱う標準的なアデール・イデール理論へ架橋しよう。
+<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->ではイデアルの上でヘッケ量指標を定義し、<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->のガウス数体$K = \mathbb{Q}(i)$上で無限型$4$の量指標$\psi_{\mathrm{H}}(\alpha\mathbb{Z}[i]) = (\alpha/\lvert\alpha\rvert)^4$（$\mathfrak{p}_5 = (2 + i)$で値$\frac{-7 + 24i}{25}$）を計算した上で、イデール類指標との対応および無限成分の逆符号則に触れた。本節では、その約束の土台である数体のすべての素点・アデール環・イデール群の標準的構成を与え、量指標との正確な対応と$\mathbb{Q}(i)$の検算までを結ぶ（<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の総定値ユニタリ群上の代数的保型形式の引き上げは次節<!--ref:appendix#sec-A-5|§{n}.5-->[§A.5](#sec-A-5)<!--/ref-->で扱う）。
 
-ローラン・ポーリンの講義録[`[Paulin]`](../references/bibliography.md#bib-paulin)（§10.1）に従い、拡大次数$m := [K : \mathbb{Q}] = r_1 + 2r_2$の代数体$K$に対して、その**素点**（place）の集合を次の2種類に分けて定める。
+**アレクサンダー・ポーリン**（Alexander Paulin）の講義録[`[Paulin]`](../references/bibliography.md#bib-paulin)（§10.1）に従い、拡大次数$m := [K : \mathbb{Q}] = r_1 + 2r_2$の代数体$K$に対して、その**素点**（place）の集合を次の2種類に分けて定める。
 
-1. **有限素点$v = \mathfrak{p}$**：整数環$\mathcal{O}_K$の非零素イデアル$\mathfrak{p}$に対し、剰余位数$q_{\mathfrak{p}} := \mathrm{N}(\mathfrak{p}) = \#(\mathcal{O}_K/\mathfrak{p})$と$\mathfrak{p}$-進付値$\operatorname{ord}_{\mathfrak{p}}(x) \in \mathbb{Z}$（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->の素イデアル分解指数）により、正規化絶対値を$\lvert x\rvert_{\mathfrak{p}} := q_{\mathfrak{p}}^{-\operatorname{ord}_{\mathfrak{p}}(x)}$（$\lvert 0\rvert_{\mathfrak{p}} := 0$）と定める。距離$d_{\mathfrak{p}}(x, y) := \lvert x - y\rvert_{\mathfrak{p}}$による$K$の完備化を$K_{\mathfrak{p}}$、その整数環を$\mathcal{O}_{\mathfrak{p}} := \{x \in K_{\mathfrak{p}} : \lvert x\rvert_{\mathfrak{p}} \le 1\}$、極大イデアルを$\mathfrak{p}\mathcal{O}_{\mathfrak{p}} = \varpi_{\mathfrak{p}}\mathcal{O}_{\mathfrak{p}}$（$\varpi_{\mathfrak{p}}$は$\operatorname{ord}_{\mathfrak{p}}(\varpi_{\mathfrak{p}}) = 1$の素元）、単元群を$\mathcal{O}_{\mathfrak{p}}^\times := \{x \in K_{\mathfrak{p}} : \lvert x\rvert_{\mathfrak{p}} = 1\}$とおく。
+1. **有限素点$v = \mathfrak{p}$**：整数環$\mathcal{O}_K$の非零素イデアル$\mathfrak{p}$に対し、剰余位数$q_{\mathfrak{p}} := \mathrm{N}(\mathfrak{p}) = \#(\mathcal{O}_K/\mathfrak{p})$（<!--ref:prime-ideal-factorization#thm-53-2|第{n}章 定理 {n}.2-->[第53章 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)）と$\mathfrak{p}$-進付値$\operatorname{ord}_{\mathfrak{p}}(x) \in \mathbb{Z}$（<!--ref:prime-ideal-factorization#thm-53-1|同章 定理 {n}.1-->[同章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1), (2)の素イデアル一意分解と逆イデアルにより非零元$x = a/b \in K^\times$に対して定まる分解指数）によって、正規化絶対値を$\lvert x\rvert_{\mathfrak{p}} := q_{\mathfrak{p}}^{-\operatorname{ord}_{\mathfrak{p}}(x)}$（$\lvert 0\rvert_{\mathfrak{p}} := 0$）と定める。距離$d_{\mathfrak{p}}(x, y) := \lvert x - y\rvert_{\mathfrak{p}}$による$K$の完備化を$K_{\mathfrak{p}}$、その整数環を$\mathcal{O}_{\mathfrak{p}} := \{x \in K_{\mathfrak{p}} : \lvert x\rvert_{\mathfrak{p}} \le 1\}$、極大イデアルを$\mathfrak{p}\mathcal{O}_{\mathfrak{p}} = \varpi_{\mathfrak{p}}\mathcal{O}_{\mathfrak{p}}$（$\varpi_{\mathfrak{p}}$は$\operatorname{ord}_{\mathfrak{p}}(\varpi_{\mathfrak{p}}) = 1$の素元）、単元群を$\mathcal{O}_{\mathfrak{p}}^\times := \{x \in K_{\mathfrak{p}} : \lvert x\rvert_{\mathfrak{p}} = 1\}$とおく。
 2. **無限素点$v \mid \infty$**：$r_1$個の実埋め込み$\sigma_v\colon K \hookrightarrow \mathbb{R}$には完備化$K_v \cong \mathbb{R}$と正規化絶対値$\lvert x\rvert_v := \lvert\sigma_v(x)\rvert_{\mathbb{R}}$を対応させる。また$r_2$組の共役な非実複素埋め込み$\{\tau_w, \overline{\tau}_w\}$には、**通常のユークリッド距離$\lvert z_1 - z_2\rvert_{\mathbb{C}}$による完備化**$K_w \cong \mathbb{C}$を与え、その一方、正規化絶対値は通常の絶対値の二乗$\lvert x\rvert_w := \lvert\tau_w(x)\rvert_{\mathbb{C}}^2 = \tau_w(x)\overline{\tau_w(x)}$と定める。
 
 複素素点で完備化に使う距離（$\lvert\cdot\rvert_{\mathbb{C}}$）と正規化絶対値（$\lvert\cdot\rvert_{\mathbb{C}}^2$）を分ける理由は2つある。二乗$\lvert\cdot\rvert_{\mathbb{C}}^2$は三角不等式を満たさない（因子$2$を伴う$\lvert z + w\rvert_{\mathbb{C}}^2 \le 2\lvert z\rvert_{\mathbb{C}}^2 + 2\lvert w\rvert_{\mathbb{C}}^2$しか成り立たない）ため位相と完備化には通常の距離を使う必要がある一方、絶対値の平方を正規化付値に採用する<!--mn:mn-A-7-->ことで共役2本分の埋め込みと$\mathbb{C} \cong \mathbb{R}^2$の面積倍率を正しく捉え、すべての$\alpha \in K^\times$に対する**積公式**$\prod_v \lvert\alpha\rvert_v = 1$（<!--ex:appendix#exr-A-4|問題 {n}.4-->[問題 A.4](../exercises/ex-appendix.md#exr-A-4)<!--/ex--> (1)）が成り立つ。
@@ -470,7 +495,7 @@ $$
 
 ### ヘッケ量指標からイデール類群指標へ——符号の向きとガウス整数の検算
 
-定義A.2の言葉を用いると、<!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->の原始ユニタリ・ヘッケ量指標$\psi_{\mathrm{H}}^*$がイデール類群の連続ユニタリ指標$\chi = \prod_v \chi_v\colon \mathbb{A}_K^\times / K^\times \to S^1$と完全に一致する仕組みと符号の向きが明らかになる。ここでは[`[Paulin]`](../references/bibliography.md#bib-paulin)（§10.1・§10.7）およびデヴィッド・ローリックの講義録[`[Rohr]`](../references/bibliography.md#bib-rohr)（Lecture 1 式 (1.10)、Lecture 2 式 (2.14) と Proposition 2.1）に沿って対応関係を確かめよう。
+定義A.2の言葉を用いると、<!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->の原始ユニタリ・ヘッケ量指標$\psi_{\mathrm{H}}^*$がイデール類群の連続ユニタリ指標$\chi = \prod_v \chi_v\colon \mathbb{A}_K^\times / K^\times \to S^1$と完全に一致する仕組みと符号の向きが明らかになる。ここでは[`[Paulin]`](../references/bibliography.md#bib-paulin)（§10.1・§10.7）および**デイヴィッド・ローリック**（David E. Rohrlich）の講義録[`[Rohr]`](../references/bibliography.md#bib-rohr)（Lecture 1 式 (1.10)、Lecture 2 式 (2.14) と Proposition 2.1）に沿って対応関係を確かめよう。
 
 連続性から、$\chi$の制限$\chi|_{\widehat{\mathcal{O}}_K^\times}$の核は開集合$1 \in \prod_{\mathfrak{p} \in S_0}(1 + \mathfrak{p}^{c_{\mathfrak{p}}}\mathcal{O}_{\mathfrak{p}}) \times \prod_{\mathfrak{p} \notin S_0}\mathcal{O}_{\mathfrak{p}}^\times$（$S_0$は有限集合）を含む。したがって有限個の**分岐**素イデアル$\mathfrak{p} \in S_0$を除くすべての$\mathfrak{p}$で$\chi_{\mathfrak{p}}|_{\mathcal{O}_{\mathfrak{p}}^\times} = 1$（**未分岐**）となり、各$\mathfrak{p}$での極小指数$c_{\mathfrak{p}} \ge 0$から導手$\mathfrak{f}_\chi := \prod_{\mathfrak{p}} \mathfrak{p}^{c_{\mathfrak{p}}}$が定まる。
 
@@ -488,7 +513,7 @@ $$
 1 = \chi(\alpha) = \chi_\infty(\alpha) \prod_{\mathfrak{p} \nmid \mathfrak{f}_\chi} \psi_{\mathrm{H}}^*(\mathfrak{p})^{\operatorname{ord}_{\mathfrak{p}}(\alpha)} = \chi_\infty(\alpha)\,\psi_{\mathrm{H}}^*(\alpha\mathcal{O}_K)
 $$
 
-を課すため、定義57.1の$\psi_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \psi_\infty(\alpha)$に合わせると無限素点では逆数として現れる<!--mn:mn-A-9-->。すなわち、[`[Rohr]`](../references/bibliography.md#bib-rohr) Lecture 1 式 (1.10) が明示している通り$\chi_\infty = \psi_\infty^{-1}$であり、さらに単元$u \in \mathcal{O}_K^\times$に対する整合条件（$(u\mathcal{O}_K) = \mathcal{O}_K$が変わらないこと）も主イデール$u \in K^\times$上の条件$1 = \chi(u) = \chi_\infty(u)\prod_{\mathfrak{p} \mid \mathfrak{f}_\chi}\chi_{\mathfrak{p}}(u)$へ一本化される。こうしてジョン・テイトの学位論文[`[Tat1950]`](../references/bibliography.md#bib-tat1950)のアデール調和解析がヘッケの$L$関数を統一的に扱い、<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->を介した<!--ref:epilogue#thm-90-1|{label} 定理 {n}.1-->[終章 定理 90.1](./ch90-beyond-riemann-hypothesis.md#thm-90-1)<!--/ref-->におけるデデキントゼータの二定式化の照合へもつながっていく。
+を課すため、定義57.1の$\psi_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \psi_\infty(\alpha)$に合わせると無限素点では逆数として現れる<!--mn:mn-A-9-->。すなわち、[`[Rohr]`](../references/bibliography.md#bib-rohr) Lecture 1 式 (1.10) が明示している通り$\chi_\infty = \psi_\infty^{-1}$であり、さらに単元$u \in \mathcal{O}_K^\times$に対する整合条件（$(u\mathcal{O}_K) = \mathcal{O}_K$が変わらないこと）も主イデール$u \in K^\times$上の条件$1 = \chi(u) = \chi_\infty(u)\prod_{\mathfrak{p} \mid \mathfrak{f}_\chi}\chi_{\mathfrak{p}}(u)$へ一本化される。こうして**ジョン・テイト**（John Tate）の学位論文[`[Tat1950]`](../references/bibliography.md#bib-tat1950)のアデール調和解析がヘッケの$L$関数を統一的に扱い、<!--ref:hecke-l-functions#thm-57-1|第{n}章 定理 {n}.1-->[第57章 定理 57.1](./ch57-hecke-characters-and-l-functions.md#thm-57-1)<!--/ref-->を介した<!--ref:epilogue#thm-90-1|{label} 定理 {n}.1-->[終章 定理 90.1](./ch90-beyond-riemann-hypothesis.md#thm-90-1)<!--/ref-->におけるデデキントゼータの二定式化の照合へもつながっていく。
 
 ::: margin mn-A-9 | 無限成分の符号の向き | 無限素点では逆数として現れる
 イデール類群上の指標$\chi$で「主イデール$\alpha$を掛けると積が$1$になる」という条件を課すと、$\psi_{\mathrm{H}}^*(\alpha\mathcal{O}_K) = \psi_\infty(\alpha)$を満たすには$\chi_{\mathfrak{p}}(\varpi_{\mathfrak{p}}) = \psi_{\mathrm{H}}^*(\mathfrak{p})$と組にして$\chi_\infty = \psi_\infty^{-1}$と置く必要があります。
@@ -508,17 +533,36 @@ $$
 \chi(\alpha_{\mathrm{prin}}) = \chi_\infty(2 + i)\,\chi_{\mathfrak{p}_5}(2 + i) = \frac{-7 - 24i}{25}\cdot\frac{-7 + 24i}{25} = \frac{49 + 576}{625} = 1
 $$
 
-となって主イデールの自明性が回復される（単元$u \in \{\pm 1, \pm i\}$でも$\chi_\infty(u) = u^{-4} = 1$である）。
+となって主イデールの自明性が回復される（単元$u \in \{\pm 1, \pm i\}$でも$\chi_\infty(u) = u^{-4} = 1$である）。この$\mathbb{Q}(i)$の検算（および<!--ex:appendix#exr-A-4|問題 {n}.4-->[問題 A.4](../exercises/ex-appendix.md#exr-A-4)<!--/ex--> (1)の積公式・イデール位相）を確かめたところで、<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->のヘッケ量指標の理論へ戻ることができる（一方、総定値ユニタリ群のアデール保型形式へ進む場合は次節<!--ref:appendix#sec-A-5|§{n}.5-->[§A.5](#sec-A-5)<!--/ref-->へ移る）。
+
+---
+
+<a id="sec-A-5"></a>
+## §A.5 有限集合$X_K$上の代数的保型形式からアデール保型表現への架け橋
+
+::: prereq
+### CM体の共役・古典的モジュラー形式と総正定値エルミート空間 | <!--ref:cm-fields-inert-primes#prop-55-1|第{n}章 命題 {n}.1-->[第55章 命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref-->・<!--ref:modular-forms-theta#def-59-2|第{n}章 定義 {n}.2-->[第59章 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->・<!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->
+CM体の最大総実部分体$F = E^+$と内在的複素共役$\tau_E$、上半平面$\mathbb{H}$上の重さ$k$のモジュラー形式$M_k(\mathrm{SL}_2(\mathbb{Z}))$、および総正定値エルミート形式のユニタリ群$\mathrm{U}(V, h)$。
+
+### 総定値ユニタリ群上の二重剰余類と代数的保型形式 | <!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#def-64-2|定義 {n}.2-->[定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-2|定理 {n}.2-->[定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->
+実素点コンパクト群$G_\infty$と二重剰余類$X_K = G(F)\backslash G_f/K$の有限性、重み表現$(\rho, W)$に対する空間$M(K, W)$、および有限直和分解$M(K, W) \cong \bigoplus_{x \in X_K} W^{\Gamma_x}$。
+
+### 質量重み付き内積・格子テータ写像とシンプレクティック双対対 | <!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->・<!--ref:mass-inner-product-theta#thm-65-2|定理 {n}.2-->[定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->・<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->・<!--ref:theta-kernels-seesaw#sec-70-3|§{n}.3-->[§70.3](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-3)<!--/ref-->
+安定化群の位数逆数を重みとする内積$\langle\cdot, \cdot\rangle_K$と格子テータ生成関数、有限重み付きモデル、およびエルミート空間のテンソル積上のシンプレクティック空間とシーソー双対対。
+
+### 数体の素点・アデール環と制限直積位相 | <!--ref:appendix#def-A-2|§{n}.4 定義 {n}.2-->[§A.4 定義 A.2](#def-A-2)<!--/ref-->
+数体の有限素点・無限素点における完備化と、制限直積によるアデール環$\mathbb{A}_F = \mathbb{A}_{F, \infty} \times \mathbb{A}_{F, f}$。
+:::
 
 ### テンソル積$E \otimes_{\mathbb{Q}} \mathbb{Q}_p$と総定値ユニタリ群のアデール保型形式・保型表現
 
-最後に<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の総定値ユニタリ群上の代数的保型形式を、アデール群$G(\mathbb{A}_F)$上の標準的な表現論へ接続しよう。まず<!--ref:algebraic-automorphic-forms#sec-64-1|第{n}章 §{n}.1-->[第64章 §64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-1)<!--/ref-->で整基底$\mathcal{U} = (u_1, \dots, u_R)$を用いて作った局所空間$V_p = \mathbb{Q}_p^R$は基底に依らないテンソル積$V \otimes_{\mathbb{Q}} \mathbb{Q}_p$の座標表示であり、同様に整数環の整基底から定めた$\mathbb{Q}_p$-代数$E_p$は$E \otimes_{\mathbb{Q}} \mathbb{Q}_p$に一致する。アンドリュー・サザーランドの講義録[`[Sut17]`](../references/bibliography.md#bib-sut17)（Lecture 13 Theorem 13.5）が示す通り、これは$p$の上にある$E$の素点$w \mid p$における完備化の直積への標準的な環同型
+<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->では、整基底による$\mathbb{Q}_p^R$の上で有限アデール群$G_f$を構成し、ガウス整数上の$2$類$L_1, L_2$（$\#\Gamma_1 = 16,\ \#\Gamma_2 = 8$）とベクトル${}^t(2, -1)$を用いた質量重み付き内積およびテータ写像$\Theta$を具体的に調べた。本節は同章および<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->・<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->からの入口として、総定値ユニタリ群上の代数的保型形式をアデール群$G(\mathbb{A}_F)$上の表現論へ接続する。まず<!--ref:algebraic-automorphic-forms#sec-64-1|第{n}章 §{n}.1-->[第64章 §64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-1)<!--/ref-->で整基底$\mathcal{U} = (u_1, \dots, u_R)$を用いて作った局所空間$V_p = \mathbb{Q}_p^R$は基底に依らないテンソル積$V \otimes_{\mathbb{Q}} \mathbb{Q}_p$の座標表示であり、同様に整数環の整基底から定めた$\mathbb{Q}_p$-代数$E_p$は$E \otimes_{\mathbb{Q}} \mathbb{Q}_p$に一致する。**アンドリュー・サザーランド**（Andrew V. Sutherland）の講義録[`[Sut17]`](../references/bibliography.md#bib-sut17)（Lecture 13 Theorem 13.5；<!--ref:prime-ideal-factorization#prop-53-1|第{n}章 命題 {n}.1-->[第53章 命題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#prop-53-1)<!--/ref-->の中国剰余定理の完備化版）が示す通り、これは$p$の上にある$E$の素点$w \mid p$における完備化の直積への標準的な環同型
 
 $$
 E_p \cong E \otimes_{\mathbb{Q}} \mathbb{Q}_p \cong \prod_{w \mid p} E_w
 $$
 
-を与える（<!--ref:algebraic-automorphic-forms#sec-64-2|第{n}章 §{n}.2-->[第64章 §64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-2)<!--/ref-->で$\mathbb{Q}_5[i] \cong \mathbb{Q}_5 \times \mathbb{Q}_5$に零因子が現れたのは、$5 = (2 + i)(2 - i)$で素点$w \mid 5$が$2$つに分かれるからにほかならない）。同様の同型を基礎総実体$F$の素点ごとに束ねることで、<!--ch:algebraic-automorphic-forms-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の有限アデール群$G_f$は標準定義$G(\mathbb{A}_{F, f}) = \prod^{\prime}_{v \nmid \infty} G(F_v)$と一致し、実素点成分のコンパクト群$G_\infty := \prod_{\sigma\colon F \hookrightarrow \mathbb{R}} G(F_\sigma) \cong \mathrm{U}(r)^d$（<!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref--> (1)）と合わせてアデール群$G(\mathbb{A}_F) := G_\infty \times G_f$が定まる。
+を与える（<!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->で$\mathbb{Q}_5[i] \cong \mathbb{Q}_5 \times \mathbb{Q}_5$に零因子$(i - \alpha)(i + \alpha) = 0$が現れたのは、$5 = (2 + i)(2 - i)$で素点$w \mid 5$が$2$つに分かれるからにほかならない）。同様の同型を基礎総実体$F$の素点ごとに束ねることで、<!--ch:algebraic-automorphic-forms-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->の有限アデール群$G_f$は標準定義$G(\mathbb{A}_{F, f}) = \prod^{\prime}_{v \nmid \infty} G(F_v)$と一致し、実素点成分のコンパクト群$G_\infty := \prod_{\sigma\colon F \hookrightarrow \mathbb{R}} G(F_\sigma) \cong \mathrm{U}(r)^d$（<!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref--> (1)）と合わせてアデール群$G(\mathbb{A}_F) := G_\infty \times G_f$が定まる。
 
 ここで<!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref-->の有限次元空間$M(K, W) \cong \bigoplus_{x \in X_K} W^{\Gamma_x}$（<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->）をアデール群$G(\mathbb{A}_F)$上の関数空間へ引き上げるとき、**重み表現$(\rho, W)$に対する不可欠な条件**が浮かび上がる。定義64.2では$(\rho, W)$を離散群$G(F)$の任意の有限次元複素表現として許したが、一般の離散群表現がコンパクト群$G_\infty$の連続表現へ延びるとは限らない。次の命題は、$\rho$が連続表現からの制限として与えられるときに限る<!--mn:mn-A-10-->ことを明示しつつ、アデール空間への同型を確立する。
 
@@ -567,18 +611,28 @@ $$
 
 となるため$f_F \in M(K, W)$である。さらに(3)から$F_{f_F}(g_\infty, g_f) = \rho_\infty(g_\infty)^{-1} F(1_\infty, g_f) = F(g_\infty, g_f)$、かつ$f_{F_f}(g_f) = \rho_\infty(1_\infty)^{-1} f(g_f) = f(g_f)$となるから、双方が互いに逆な線形同型を与える。$\blacksquare$
 
-ここで「固定レベル空間$M(K, W)$」「群$G(\mathbb{A}_F)$の表現」「既約保型表現」という3つの階層をはっきり区別しておこう。固定したレベルの空間$M(K, W) \cong \mathcal{A}(K, \rho_\infty)$の上には、一般の$h \in G_f$の右平行移動$F \mapsto F(\cdot h)$は**作用しない**（右不変性のレベルが$K$から共役群$h K h^{-1}$へずれるためであり、固定レベルで作用するのは両側$K$-不変なヘッケ環の元である）。一方、すべての開コンパクト部分群$K \subset G_f$にわたる合併空間$M^\infty(W) := \bigcup_K \mathcal{A}(K, \rho_\infty)$（あるいは双対空間の試験ベクトル$\ell \in W^\vee$とのペアリング$g \mapsto \ell(F(g))$により$L^2(G(F)\backslash G(\mathbb{A}_F))$内に埋め込んだスカラー関数空間）へ移れば、右平行移動によって$G(\mathbb{A}_F)$（および$G_f$）の表現が定まる。
+ここで「固定レベル空間$M(K, W)$」「群$G_f$・全群$G(\mathbb{A}_F)$の表現」「既約保型表現」という階層と作用の範囲を厳密に区別しよう。第一に、固定したレベルの空間$M(K, W) \cong \mathcal{A}(K, \rho_\infty)$の上には、一般の有限アデール元$h_f \in G_f$の右平行移動$F \mapsto F(\cdot h_f)$は**作用しない**（右不変性のレベルが$K$から共役群$h_f K h_f^{-1}$へずれるためであり、固定レベル上で閉じた作用を与えるのは両側$K$-不変なヘッケ環の元だけである）。第二に、すべての開コンパクト部分群$K \subset G_f$にわたる合併空間$M^\infty(W) := \bigcup_K \mathcal{A}(K, \rho_\infty)$へ移れば有限アデール群$G_f$の滑らかな右平行移動表現が得られるが、$W$-値関数$F \in M^\infty(W)$はなお命題A.2(3)の無限成分右同変性$F(g_\infty u_\infty, g_f) = \rho_\infty(u_\infty)^{-1} F(g_\infty, g_f)$に固定されているため、このままでは無限成分$u_\infty \in G_\infty$の自由な右移動表現にはなっていない。
 
-ベネディクト・グロス[`[Gro99]`](../references/bibliography.md#bib-gro99)やグリーンバーグ＝ヴォイト[`[GV]`](../references/bibliography.md#bib-gv)で扱う**代数的保型表現**とは、この商空間$L^2(G(F)\backslash G(\mathbb{A}_F))$内の右平行移動表現に現れる既約部分表現$\pi \cong \bigotimes'_v \pi_v$のことであり、固定レベル$K$と無限型$\rho_\infty$に対応する有限次元空間$M(K, W)$は、そのレベルと無限型に固定ベクトルをもつ複数の既約保型表現$\pi$の寄与をひとまとめに切り出した断面である（$1$次元ユニタリ群上の具体例と内積の比較は<!--ex:appendix#exr-A-4|問題 {n}.4-->[問題 A.4](../exercises/ex-appendix.md#exr-A-4)<!--/ex--> (2)で確かめる）。
+そこで全群$G(\mathbb{A}_F) = G_\infty \times G_f$が右移動$(R_{(u_\infty, h_f)}\phi)(g) := \phi\bigl(g(u_\infty, h_f)\bigr)$で作用する舞台を得るには、双対空間$W^\vee := \operatorname{Hom}_{\mathbb{C}}(W, \mathbb{C})$の線形汎関数$\ell \in W^\vee$とのペアリングによって定まるスカラー数値関数$\phi_{F, \ell}(g) := \ell(F(g))$（$F \in M^\infty(W)$）をとり、それらの有限線形結合が張る$L^2\bigl(G(F)\backslash G(\mathbb{A}_F)\bigr)$内の部分空間$\mathcal{A}_{\mathrm{scal}}(\rho_\infty) := \operatorname{Span}_{\mathbb{C}}\{\phi_{F, \ell} : F \in M^\infty(W),\ \ell \in W^\vee\}$を考える。実際、$R_{(u_\infty, h_f)}\phi_{F, \ell} = \phi_{R_{h_f}F,\, \rho_\infty^\vee(u_\infty)\ell}$となるため$\mathcal{A}_{\mathrm{scal}}(\rho_\infty)$は全群$G(\mathbb{A}_F)$の右移動で閉じる。しかし**固定した表現$(\rho_\infty, W)$からこうして切り出せるのは、無限成分の右$G_\infty$-作用が反傾表現$\rho_\infty^\vee$の同型成分に制限された関数空間に限られる**ことにも注意が要る。$L^2\bigl(G(F)\backslash G(\mathbb{A}_F)\bigr)$全体のスカラー値保型空間を尽くすにはすべての既約連続表現$\rho_\infty$にわたって動かす必要があり、**ベネディクト・グロス**（Benedict H. Gross）[`[Gro99]`](../references/bibliography.md#bib-gro99)や**マシュー・グリーンバーグ**（Matthew Greenberg）＝**ジョン・ヴォイト**（John Voight）[`[GV]`](../references/bibliography.md#bib-gv)で扱う**代数的保型表現**とは、この商空間内の右平行移動表現に現れる既約部分表現$\pi \cong \pi_\infty \otimes \bigotimes'_{v \nmid \infty} \pi_v$のうち無限成分が有限次元代数的（連続）表現に属するものである。したがって固定レベル$K$と無限型$\rho_\infty$の空間$M(K, W)$は、対応する無限型と$\pi_f^K \ne \{0\}$をもつ複数の既約保型表現$\pi$の寄与を有限次元の断面として切り出したものにほかならない（$1$次元ユニタリ群上の具体例と内積の比較は<!--ex:appendix#exr-A-4|問題 {n}.4-->[問題 A.4](../exercises/ex-appendix.md#exr-A-4)<!--/ex--> (2)で確かめる）。
 
-<!--ref:modular-forms-theta#def-59-2|第{n}章 定義 {n}.2-->[第59章 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->の古典的モジュラー形式$M_k(\mathrm{SL}_2(\mathbb{Z}))$と<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->の接続もこの視点から一望できる。$\mathrm{GL}_2$では強い近似定理に基づく分解$\mathrm{GL}_2(\mathbb{A}_{\mathbb{Q}}) = \mathrm{GL}_2(\mathbb{Q})\bigl(\mathrm{GL}_2(\mathbb{R})^+ \times \mathrm{GL}_2(\widehat{\mathbb{Z}})\bigr)$が成り立つため、無限素点$\mathrm{GL}_2(\mathbb{R})^+/\mathbb{R}_{>0}\mathrm{SO}(2) \cong \mathbb{H}$上の$\mathrm{SL}_2(\mathbb{Z})$-同変関数$1$本だけでアデール保型形式全体を表せたのに対し、総定値ユニタリ群では$G_\infty$がコンパクトで強い近似定理が成り立たないため、有限集合$X_K = G(F)\backslash G_f/K$（属の格子類）上の関数が本質的に必要となった。
+<!--ref:modular-forms-theta#def-59-2|第{n}章 定義 {n}.2-->[第59章 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->の古典的モジュラー形式$M_k(\mathrm{SL}_2(\mathbb{Z}))$と<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->の接続も、レベルと重さの条件を限定すると明瞭に見渡せる。古典的な最大レベル$\mathrm{GL}_2(\widehat{\mathbb{Z}})$（フルモジュラー群$\mathrm{SL}_2(\mathbb{Z})$）と正則整数重さ$k$の空間$M_k(\mathrm{SL}_2(\mathbb{Z}))$では、$\det\colon \mathrm{GL}_2(\widehat{\mathbb{Z}}) \twoheadrightarrow \widehat{\mathbb{Z}}^\times$の全射性と$\mathrm{SL}_2$に対する強い近似定理により単一の剰余類分解$\mathrm{GL}_2(\mathbb{A}_{\mathbb{Q}}) = \mathrm{GL}_2(\mathbb{Q})\bigl(\mathrm{GL}_2(\mathbb{R})^+ \times \mathrm{GL}_2(\widehat{\mathbb{Z}})\bigr)$が成り立つため、無限素点$\mathrm{GL}_2(\mathbb{R})^+/\mathbb{R}_{>0}\mathrm{SO}(2) \cong \mathbb{H}$上の$\mathrm{SL}_2(\mathbb{Z})$-同変正則関数$1$本だけでアデール保型形式を表せる（一般の合同レベル$K \subset \mathrm{GL}_2(\widehat{\mathbb{Z}})$でも単一成分に帰着するのは$\det(K) = \widehat{\mathbb{Z}}^\times$の場合に限られ、また無限素点にはマース形式のような非正則表現型も別に存在する）。これに対し総定値ユニタリ群では、$G_\infty$がコンパクトであって強い近似定理が成り立たないため、基準レベル$K_0$ですら複数の格子類からなる有限集合$X_{K_0} = G(F)\backslash G_f/K_0$（たとえば<!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->の$L_1, L_2$）上の関数が本質的に必要となったのである。
 
-また<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->（§70.3）で触れたように、シンプレクティック空間$\mathbb{W} = V \otimes_E V'$上のアデール的シュワルツ空間$\mathcal{S}(\mathbb{W}(\mathbb{A}_F))$にアンドレ・ヴェイユ[`[Weil1964]`](../references/bibliography.md#bib-weil1964)の表現$\omega_\psi$を作用させて和をとる2変数テータ核$\theta_\varphi(g, g') = \sum_{w \in \mathbb{W}(F)} (\omega_\psi(g, g')\varphi)(w)$は、双対対の理論（ロジャー・ハウ[`[How79]`](../references/bibliography.md#bib-how79)、スティーヴン・クドラ[`[Kud84]`](../references/bibliography.md#bib-kud84)）および<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->で扱うスティーヴン・ラリス[`[Ral84]`](../references/bibliography.md#bib-ral84)の二重化法における積分リフトの核である（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の交差シーソー図式では可換な斜めの組ごとの2つのテータ核を共通部分上で一致させる）。<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->で見た格子テータ級数や2026年の証明（アルポゲらの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)に始まり、ルーク・サーナウらの短縮版Lean 4形式化[`[Ser26]`](../references/bibliography.md#bib-ser26)とマイケル・ルビンスタインの短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)で確立された連鎖テータリフトの枠組み）は、アデール表現論が指し示すリフトと内積の構造を、有限集合$X_K$上の明示的な和と格子のテータ係数へ落とし込むことで、初等的な解析と形式検証の土俵へ運び込んだのである。
+また<!--ref:theta-kernels-seesaw#sec-70-3|第{n}章 §{n}.3-->[第70章 §70.3](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-3)<!--/ref-->で導入したシンプレクティック空間$(\mathbb{W}, B)$（$\mathbb{W} = V \otimes_E V'$）上のテータ核については、和をとる空間の選び方に厳格な注意が要る。シンプレクティック空間$\mathbb{W}$全体の上にはシュレーディンガー模型のシュワルツ空間は直接載らず、まず$\mathbb{W}$の**完全偏極**（complete polarization）$\mathbb{W} = \mathbb{X} \oplus \mathbb{Y}$（互いに相補的な極大全等方$F$-部分空間への直和分解、$\dim_F \mathbb{X} = \dim_F \mathbb{Y} = \frac{1}{2}\dim_F \mathbb{W}$）を$1$つ選ぶ必要がある。この偏極に付随するシュレーディンガー模型において、**ヴェイユ**（[`[Weil1964]`](../references/bibliography.md#bib-weil1964)）の表現$\omega_\psi$（一般にはメタプレクティック二重被覆上の表現、適切な分裂指標をとったユニタリ双対対では群の直積上の表現）は半分次元のラグランジュ部分空間上のシュワルツ＝ブリュア空間$\mathcal{S}\bigl(\mathbb{X}(\mathbb{A}_F)\bigr)$（たとえば<!--ref:doubling-rallis#sec-76-3|第{n}章 §{n}.3-->[第76章 §76.3](./ch76-doubling-method-and-rallis-formula.md#sec-76-3)<!--/ref-->の二重化模型における$\operatorname{Hom}_E(V, W)(\mathbb{A}_F)$）に作用し、$2$変数テータ核は試験関数$\varphi \in \mathcal{S}\bigl(\mathbb{X}(\mathbb{A}_F)\bigr)$に対して全空間$\mathbb{W}(F)$ではなく**極大全等方部分空間の有理点$x \in \mathbb{X}(F)$にわたって和をとる**
+
+$$
+\theta_\varphi(g, g') := \sum_{x \in \mathbb{X}(F)} \bigl(\omega_\psi(g, g')\varphi\bigr)(x)
+$$
+
+として定義される。この式が定める$\theta_\varphi(g, g')$は、双対対をなす$2$つの群それぞれの有理点に関して左不変な$2$変数の保型関数であり、一方の群上の保型形式を積分によって他方の群へ移す積分核を表している。
+
+この$\theta_\varphi(g, g')$が、**ロジャー・ハウ**（Roger Howe）[`[How79]`](../references/bibliography.md#bib-how79)と**スティーヴン・クドラ**（Stephen S. Kudla）[`[Kud84]`](../references/bibliography.md#bib-kud84)による双対対の理論、および<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->で扱う**スティーヴン・ラリス**（Stephen Rallis）[`[Ral84]`](../references/bibliography.md#bib-ral84)の二重化法における積分リフトの核である。とくに<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の交差シーソー図式では、可換な斜めの組ごとに定まる$2$つのテータ核を共通部分上で一致させることで内積を移し替える。また2026年の証明では、**レヴェント・アルポゲ**（Levent Alpöge）らの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)、ならびに**ルーク・サーナウ**（Luke Sernau）らの短縮版Lean 4形式化[`[Ser26]`](../references/bibliography.md#bib-ser26)と**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)において、連鎖テータリフトの枠組みが定式化された。<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->で見た格子テータ級数をはじめとする本書のテータ核は、このアデール表現論が指し示すリフトと内積の構造を有限集合$X_K$上の明示的な和と格子のテータ係数へ落とし込んだものである。
+
+これらの対応を見渡してから本編へ戻ると、各章の有限和が担う表現論的な意味がいっそう読みやすくなる。<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->では二重剰余類$X_K$上の質量重み付き内積と格子テータ写像がアデール保型形式の有限次元断面として見通せ、$1$次元ユニタリ群での具体例と内積の比較は<!--ex:appendix#exr-A-4|問題 {n}.4-->[問題 A.4](../exercises/ex-appendix.md#exr-A-4)<!--/ex--> (2)でも確かめられる。さらに<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->ではシンプレクティック双対対上のテータ核と交差シーソー図式による随伴等式の由来が、<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->では二重化空間の偏極からラリス内積公式へ至る道筋が明瞭になる。
 
 ---
 
-<a id="sec-A-5"></a>
-## §A.5 演習問題
+<a id="sec-A-6"></a>
+## §A.6 演習問題
 
 ---
 
@@ -586,11 +640,11 @@ $$
 ::: info 章末余白コラム：手計算の灯を消さないための抽象化——積分からEGA I、そしてラングランズの手紙へ
 現代数学の標準的な教科書を開くと、ボレル$\sigma$-加法族、超関数、スキーム、アデール群といった抽象的な定義が冒頭から並び、これから何を計算しようとしているのか見失いそうになることがある。しかし本書の補遺でたどってきた通り、それらの定義はいずれも「具体的な対象を手で計算して見つけた事実を、極限や係数体の拡大の向こう側でも壊さずに持ち運ぶため」に選び抜かれた器であった。
 
-解析学の側をふり返ろう。1854年、ベルンハルト・リーマンは三角級数の表現可能性を問う教授資格請求論文[`[Rie1854]`](../references/bibliography.md#bib-rie1854)において初めて積分の厳密な可積分条件を定式化したが、その枠組みは「各点極限で可積分性が壊れる」「二乗ノルムのもとで連続関数空間が閉じていない」という壁を抱えていた。1902年の学位論文『積分・長さ・面積』[`[Leb1902]`](../references/bibliography.md#bib-leb1902)でアンリ・ルベーグは定義域の区間分割ではなく値域側の分割と可算加法性へ発想を移し、点の集合としての大きさゼロを明確に切り離した。
+解析学の側をふり返ろう。1854年、**ベルンハルト・リーマン**（Bernhard Riemann）は三角級数の表現可能性を問う教授資格請求論文[`[Rie1854]`](../references/bibliography.md#bib-rie1854)において初めて積分の厳密な可積分条件を定式化したが、その枠組みは「各点極限で可積分性が壊れる」「二乗ノルムのもとで連続関数空間が閉じていない」という壁を抱えていた。1902年の学位論文『積分・長さ・面積』[`[Leb1902]`](../references/bibliography.md#bib-leb1902)で**アンリ・ルベーグ**（Henri Lebesgue）は定義域の区間分割ではなく値域側の分割と可算加法性へ発想を移し、点の集合としての大きさゼロを明確に切り離した。
 
-さらに1910年のミシェル・プランシュレル[`[Pla1910]`](../references/bibliography.md#bib-pla1910)は$L^2$完備性のうえでフーリエ変換をユニタリ対称性として完成させ、1950年から1951年にかけてローラン・シュワルツは主著『超関数論』[`[Sch50]`](../references/bibliography.md#bib-sch50)によって、各点の値を持たない階段関数の微分やディラックの質量$\delta_n$をも滑らかな試験関数とのペアリングという一つの舞台に統合した。
+さらに1910年の**ミシェル・プランシュレル**（Michel Plancherel）[`[Pla1910]`](../references/bibliography.md#bib-pla1910)は$L^2$完備性のうえでフーリエ変換をユニタリ対称性として完成させ、1950年から1951年にかけてシュワルツは主著『超関数論』[`[Sch50]`](../references/bibliography.md#bib-sch50)によって、各点の値を持たない階段関数の微分やディラックの質量$\delta_n$をも滑らかな試験関数とのペアリングという一つの舞台に統合した。
 
-代数学と数論の側でも同じ精神が貫かれている。1960年、アレクサンドル・グロタンディークはジャン・ディユドネの協力を得て『代数幾何学原論』第I部（EGA I）「スキームの言葉」[`[EGAI60]`](../references/bibliography.md#bib-egai60)を世に出した。可換環$R$の素イデアル全体$\operatorname{Spec} R$を幾何学的空間と見なすこの定義によって、有限体$\mathbb{F}_q$上で有理点としては姿を現さなかった次数$e$の閉点も、整数環$\mathbb{Z}[i]$の素イデアル分解も、拡大体や局所化に対応する射の引き戻しとして一点の曖昧さもなく扱えるようになった。
+代数学と数論の側でも同じ精神が貫かれている。1960年、**アレクサンドル・グロタンディーク**（Alexander Grothendieck）は**ジャン・ディユドネ**（Jean Dieudonné）の協力を得て『代数幾何学原論』I（EGA I）「スキームの言葉」[`[EGAI60]`](../references/bibliography.md#bib-egai60)を世に出した。可換環$R$の素イデアル全体$\operatorname{Spec} R$を幾何学的空間と見なすこの定義によって、有限体$\mathbb{F}_q$上で有理点としては姿を現さなかった次数$e$の閉点も、整数環$\mathbb{Z}[i]$の素イデアル分解も、拡大体や局所化に対応する射の引き戻しとして一点の曖昧さもなく扱えるようになった。
 
-そして1967年1月、ロバート・ラングランズがアンドレ・ヴェイユに宛てた有名な手紙[`[Lang67]`](../references/bibliography.md#bib-lang67)は、アデール環とイデール類群を舞台に、ヘッケの量指標や古典的モジュラー形式を統一的な保型表現と$L$関数の言葉へ織り上げた。そのアデール的双対対とテータ対応の枠組みがあったからこそ、2026年に完成した連鎖テータリフトの幾何学的・算術的構成も着想され、さらにそれを有限集合$X_K$と局所座標の言葉へ引き戻すことで誰の目にも確かめられる証明と形式検証が可能になったのである。抽象的な定義とは手計算を覆い隠す幕ではなく、$[0, 1]$の階段や$\mathbb{F}_5$の曲線や$\mathbb{Z}[i]$の素元で灯した小さな明かりを、数学全体の見取り図へとつなぎ止めるための架け橋なのである。
+そして1967年1月、**ロバート・ラングランズ**（Robert P. Langlands）がヴェイユに宛てた有名な手紙[`[Lang67]`](../references/bibliography.md#bib-lang67)は、アデール環とイデール類群を舞台に、ヘッケの量指標や古典的モジュラー形式を統一的な保型表現と$L$関数の言葉へ織り上げた。後年2026年11月の形式証明でも、アルポゲの概説ノート[`[Alp26]`](../references/bibliography.md#bib-alp26)は有限体上のステパノフ法の整数版代替としてユニタリ群間の連鎖テータリフトの戦略を提示しており、サーナウによる短縮版形式化[`[Ser26]`](../references/bibliography.md#bib-ser26)や**レオニダス・アスキアナキス**（Leonidas Askianakis）の監査研究[`[Ask26]`](../references/bibliography.md#bib-ask26)は、既存のテータ対応・ラリス内積公式・ベーレント構成などと有限集合$X_K$上の類和・局所条件を再結合して構築された論理構造を記録している。抽象的な定義とは手計算を覆い隠す幕ではなく、$[0, 1]$の階段や$\mathbb{F}_5$の曲線や$\mathbb{Z}[i]$の素元で灯した小さな明かりを、数学全体の見取り図へとつなぎ止めるための架け橋なのである。
 :::
