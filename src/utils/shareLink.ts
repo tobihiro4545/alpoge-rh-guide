@@ -24,6 +24,7 @@ export interface ShareOption {
 export interface InitialShareTarget {
   pageId: string;
   sectionId?: string;
+  citeId?: string;
 }
 
 const MAX_SHARE_TEXT_LENGTH = 110;
@@ -240,6 +241,57 @@ function resolveLegacyV5ShareTarget(
 
 const SHARE_EDITION_PARAM = 'edition';
 const CURRENT_SHARE_EDITION = '6';
+const SHARE_CITE_PARAM = 'cite';
+const MAX_CITE_ID_LENGTH = 96;
+const BIB_CITE_ID_RE = /^bib-[A-Za-z0-9_-]+$/;
+const POSITIVE_CITE_SEQ_RE = /^[1-9][0-9]{0,5}$/;
+
+export function isValidCiteAnchorForPage(pageId: string, anchorId: string): boolean {
+  if (!anchorId || anchorId.length > MAX_CITE_ID_LENGTH) {
+    return false;
+  }
+  if (!PUBLIC_BOOK_PAGE_MAP.has(pageId)) {
+    return false;
+  }
+  if (pageId === 'bibliography') {
+    return BIB_CITE_ID_RE.test(anchorId);
+  }
+  const prefix = `cit-${pageId}-`;
+  if (!anchorId.startsWith(prefix)) {
+    return false;
+  }
+  return POSITIVE_CITE_SEQ_RE.test(anchorId.slice(prefix.length));
+}
+
+export function buildCitationRelativeHref(pageId: string, anchorId?: string): string {
+  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  if (!page) {
+    return '#';
+  }
+  const encodedPage = encodeURIComponent(page.id);
+  if (anchorId && isValidCiteAnchorForPage(page.id, anchorId)) {
+    return `?page=${encodedPage}&${SHARE_CITE_PARAM}=${encodeURIComponent(anchorId)}`;
+  }
+  return `?page=${encodedPage}`;
+}
+
+export function isPlainNavigationClick(event: {
+  defaultPrevented: boolean;
+  button: number;
+  metaKey: boolean;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+}): boolean {
+  return (
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
+}
 
 function resolveConflictingLegacyV5ShareTarget(
   page: BookPageNavItem,
@@ -376,6 +428,11 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
     }
   }
 
+  const rawCite = params.get(SHARE_CITE_PARAM) ?? '';
+  if (rawCite && isValidCiteAnchorForPage(page.id, rawCite)) {
+    return { pageId: page.id, citeId: rawCite };
+  }
+
   return { pageId: page.id };
 }
 
@@ -388,13 +445,15 @@ export function clearShareQueryParams(): void {
     if (
       !url.searchParams.has('page') &&
       !url.searchParams.has('section') &&
-      !url.searchParams.has(SHARE_EDITION_PARAM)
+      !url.searchParams.has(SHARE_EDITION_PARAM) &&
+      !url.searchParams.has(SHARE_CITE_PARAM)
     ) {
       return;
     }
     url.searchParams.delete('page');
     url.searchParams.delete('section');
     url.searchParams.delete(SHARE_EDITION_PARAM);
+    url.searchParams.delete(SHARE_CITE_PARAM);
     const nextSearch = url.searchParams.toString();
     const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
     window.history.replaceState(window.history.state, '', nextUrl);

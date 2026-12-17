@@ -133,6 +133,7 @@
   z-index: 55;
   display: inline-flex;
   align-items: center;
+  max-width: calc(100vw - 24px);
   background-color: var(--bg-elevated);
   border: 1.5px solid var(--accent);
   border-radius: 999px;
@@ -148,6 +149,10 @@
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .return-toast-btn:hover {
@@ -1116,4 +1121,428 @@
   background-color: var(--badge-writing-bg);
   color: var(--badge-writing-text);
   border: 1px solid var(--badge-writing-border);
+}
+
+/* 参考文献 逆参照UI（Wikipedia 脚注風）および本文側アンカー強調 */
+.bib-backlinks-guide {
+  margin: 0 0 24px;
+  padding: 10px 14px;
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: calc(var(--font-size-body) * 0.85);
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+.bib-backlinks-guide strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.bib-entry-block {
+  border-radius: var(--radius-sm);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bib-backlinks-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 4px;
+  margin-right: 7px;
+  vertical-align: baseline;
+}
+
+.bib-backlink-arrow {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+  user-select: none;
+}
+
+.bib-backlink-single {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--accent);
+  font-size: 0.74em;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.bib-backlink-single:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
+.bib-backlink-single:focus-visible,
+.bib-backlink-letter:focus-visible,
+.bib-backlink-toggle:focus-visible,
+.bib-backlinks-chip:focus-visible,
+.bib-backlinks-panel-origin-btn:focus-visible,
+.bib-backlinks-panel-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bib-backlink-single-loc {
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.bib-backlink-single:hover .bib-backlink-single-loc {
+  color: var(--accent);
+}
+
+.bib-backlink-letter {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-width: 21px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sub);
+  color: var(--accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.bib-backlink-letter:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
+.bib-backlink-letter-code {
+  font-family: var(--font-mono);
+  font-style: italic;
+}
+
+.bib-backlink-origin-loc {
+  font-size: 0.92em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bib-backlink-single.is-origin,
+.bib-backlink-letter.is-origin,
+.bib-backlinks-chip.is-origin {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+[data-theme='dark'] .bib-backlink-single.is-origin,
+[data-theme='dark'] .bib-backlink-letter.is-origin,
+[data-theme='dark'] .bib-backlinks-chip.is-origin {
+  color: #0D1117;
+}
+
+.bib-backlink-single.is-origin .bib-backlink-arrow,
+.bib-backlink-single.is-origin .bib-backlink-single-loc,
+.bib-backlink-letter.is-origin .bib-backlink-letter-code,
+.bib-backlink-letter.is-origin .bib-backlink-origin-loc,
+.bib-backlinks-chip.is-origin .bib-backlinks-chip-letter,
+.bib-backlinks-chip.is-origin .bib-backlinks-chip-loc {
+  color: inherit;
+}
+
+.bib-backlink-single.is-origin:hover,
+.bib-backlink-letter.is-origin:hover,
+.bib-backlinks-chip.is-origin:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .bib-backlink-single.is-origin:hover,
+[data-theme='dark'] .bib-backlink-letter.is-origin:hover,
+[data-theme='dark'] .bib-backlinks-chip.is-origin:hover {
+  color: #0D1117;
+}
+
+.bib-backlink-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-sub);
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.55;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.bib-backlink-toggle:hover,
+.bib-backlink-toggle.is-open {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.bib-backlinks-panel {
+  margin: 10px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-sub);
+  overflow: hidden;
+  font-size: calc(var(--font-size-body) * 0.8);
+  line-height: 1.5;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.bib-backlinks-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bib-backlinks-panel-title {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.94em;
+}
+
+.bib-backlinks-panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.bib-backlinks-panel-origin-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+  font-size: 0.88em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bib-backlinks-panel-origin-btn:hover {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .bib-backlinks-panel-origin-btn:hover {
+  color: #0D1117;
+}
+
+.bib-backlinks-panel-close {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-sub);
+  font-size: 0.86em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bib-backlinks-panel-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bib-backlinks-panel-body {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bib-backlinks-group {
+  display: grid;
+  grid-template-columns: minmax(68px, auto) minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: start;
+}
+
+.bib-backlinks-group + .bib-backlinks-group {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bib-backlinks-group-chapter {
+  font-weight: 700;
+  color: var(--text-sub);
+  font-size: 0.92em;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+
+.bib-backlinks-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+}
+
+.bib-backlinks-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9em;
+  line-height: 1.45;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.bib-backlinks-chip:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.bib-backlinks-chip-letter {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.bib-backlinks-chip-loc {
+  color: inherit;
+}
+
+/* 本文中の引用戻り先アンカーと一時強調 */
+.citation-anchor-target {
+  display: inline;
+  scroll-margin-top: calc(var(--header-height) + 52px);
+}
+
+.citation-ref-link {
+  border-radius: 4px;
+  scroll-margin-top: calc(var(--header-height) + 52px);
+}
+
+@keyframes citationJumpFlash {
+  0% {
+    background-color: var(--bg-accent-soft);
+    box-shadow: 0 0 0 3px var(--bg-accent-soft), 0 0 0 5px var(--accent);
+  }
+  55% {
+    background-color: var(--bg-accent-soft);
+    box-shadow: 0 0 0 3px var(--bg-accent-soft), 0 0 0 4px var(--accent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes bibEntryJumpFlash {
+  0% {
+    background-color: var(--bg-accent-soft);
+    box-shadow: 0 0 0 4px var(--bg-accent-soft);
+  }
+  60% {
+    background-color: var(--bg-accent-soft);
+    box-shadow: 0 0 0 4px var(--bg-accent-soft);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.citation-ref-link.is-citation-highlight {
+  animation: citationJumpFlash 2.6s ease-out;
+}
+
+.citation-ref-link.is-citation-highlight .inline-code {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.bib-entry-block.is-bib-entry-highlight {
+  animation: bibEntryJumpFlash 2.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citation-ref-link.is-citation-highlight {
+    animation: none;
+    background-color: var(--bg-accent-soft);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .bib-entry-block.is-bib-entry-highlight {
+    animation: none;
+    background-color: var(--bg-accent-soft);
+  }
+}
+
+@media (pointer: coarse) {
+  .bib-backlink-letter,
+  .bib-backlink-toggle,
+  .bib-backlink-single {
+    min-height: 28px;
+    align-items: center;
+  }
+
+  .bib-backlinks-chip {
+    min-height: 30px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .return-toast {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .return-toast-btn {
+    padding: 8px 10px 8px 13px;
+    font-size: 12.5px;
+  }
+
+  .bib-backlinks-group {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .bib-backlinks-group-chapter {
+    padding-top: 0;
+  }
+
+  .bib-backlinks-panel-body {
+    max-height: 260px;
+    padding: 9px 10px;
+  }
 }

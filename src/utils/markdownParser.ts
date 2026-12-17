@@ -12,7 +12,13 @@ export type InlineToken =
   | { type: 'code'; value: string }
   | { type: 'strong'; children: InlineToken[] }
   | { type: 'em'; children: InlineToken[] }
-  | { type: 'link'; href: string; children: InlineToken[] }
+  | {
+      type: 'link';
+      href: string;
+      children: InlineToken[];
+      citationId?: string;
+      bibTargetId?: string;
+    }
   | { type: 'anchor'; id: string }
   | { type: 'marginRef'; noteId: string; markerNumber: number };
 
@@ -391,7 +397,7 @@ export function parseInlineTokens(raw: string): InlineToken[] {
 }
 
 function splitTableCells(line: string): string[] {
-  let trimmed = line.trim();
+  let trimmed = stripSyncComments(line).trim();
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
   if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
 

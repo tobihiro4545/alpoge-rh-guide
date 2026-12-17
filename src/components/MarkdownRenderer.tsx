@@ -1,4 +1,11 @@
-import { createContext, Fragment, useContext, type ReactNode } from 'react';
+import {
+  createContext,
+  Fragment,
+  useContext,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode
+} from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type {
   FigureComponentMap,
@@ -12,11 +19,57 @@ import {
   type MarkdownBlock
 } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
+import { buildCitationRelativeHref, isPlainNavigationClick } from '../utils/shareLink';
+import {
+  BibBacklinksInline,
+  BibBacklinksPanel,
+  extractBibKeyFromTokens
+} from './BibBacklinks';
 import { MarginNoteCard } from './MarginNoteCard';
 import { MathBlock, MathInline } from './Math';
 import { CalculationAccordion, CalloutNote, MathCard, ProofBlock } from './MathBlocks';
 import { PrerequisitesBox } from './PrerequisitesBox';
 import '../styles/md-table.css';
+
+export interface NavigationOriginMeta {
+  citationId?: string;
+  bibTargetId?: string;
+  citeText?: string;
+}
+
+export interface AutoExpandAnchorRequest {
+  anchorId: string;
+  token: number;
+}
+
+export type InternalNavigateHandler = (
+  pageId: string,
+  anchorId?: string,
+  targetDesc?: string,
+  originMeta?: NavigationOriginMeta
+) => void;
+
+export type CitationRenderScope =
+  | 'prose'
+  | 'margin-desktop'
+  | 'margin-inline'
+  | 'table-cell-label';
+
+const CitationRenderScopeContext = createContext<CitationRenderScope>('prose');
+
+export function CitationRenderScopeProvider({
+  scope,
+  children
+}: {
+  scope: CitationRenderScope;
+  children: ReactNode;
+}) {
+  return (
+    <CitationRenderScopeContext.Provider value={scope}>
+      {children}
+    </CitationRenderScopeContext.Provider>
+  );
+}
 
 const EMPTY_FIGURES: FigureComponentMap = {};
 const PageFiguresContext = createContext<FigureComponentMap>(EMPTY_FIGURES);
@@ -35,22 +88,184 @@ export function PageFiguresProvider({
   );
 }
 
+interface CitationRefLinkProps {
+  citationId: string;
+  bibTargetId?: string;
+  targetPageId: string;
+  anchorId?: string;
+  citeText: string;
+  onNavigateInternal: InternalNavigateHandler;
+  children: ReactNode;
+}
+
+function CitationRefLink({
+  citationId,
+  bibTargetId,
+  targetPageId,
+  anchorId,
+  citeText,
+  onNavigateInternal,
+  children
+}: CitationRefLinkProps) {
+  const scope = useContext(CitationRenderScopeContext);
+  const href = buildCitationRelativeHref(targetPageId, anchorId ?? bibTargetId);
+
+  const handleClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (!isPlainNavigationClick(e)) {
+      return;
+    }
+    e.preventDefault();
+    onNavigateInternal(targetPageId, anchorId, citeText || undefined, {
+      citationId,
+      bibTargetId,
+      citeText: citeText || undefined
+    });
+  };
+
+  if (scope === 'table-cell-label') {
+    return (
+      <a href={href} onClick={handleClick}>
+        {children}
+      </a>
+    );
+  }
+
+  const domAnchorId = scope === 'margin-inline' ? `${citationId}--inline` : citationId;
+
+  return (
+    <>
+      <span
+        id={domAnchorId}
+        className="citation-anchor-target"
+        data-citation-anchor={citationId}
+        data-citation-scope={scope}
+        aria-hidden="true"
+      />
+      <a
+        href={href}
+        className="citation-ref-link"
+        data-citation-link={citationId}
+        data-citation-scope={scope}
+        data-bib-target={bibTargetId}
+        onClick={handleClick}
+      >
+        {children}
+      </a>
+    </>
+  );
+}
+
+interface BibEntryParagraphProps {
+  block: Extract<MarkdownBlock, { type: 'paragraph' }>;
+  bibAnchorIds: string[];
+  currentPageId: string;
+  onNavigateInternal: InternalNavigateHandler;
+  onJumpMarginNote?: (noteId: string) => void;
+  marginNotesById?: Record<string, MarginNoteItem>;
+}
+
+function BibEntryParagraph({
+  block,
+  bibAnchorIds,
+  currentPageId,
+  onNavigateInternal,
+  onJumpMarginNote,
+  marginNotesById
+}: BibEntryParagraphProps) {
+  const [expandedBibIds, setExpandedBibIds] = useState<Record<string, boolean>>({});
+  const bibKey = extractBibKeyFromTokens(block.tokens);
+  const primaryBibId = bibAnchorIds[0];
+
+  const toggleBibPanel = (bibId: string) => {
+    setExpandedBibIds((prev) => ({ ...prev, [bibId]: !prev[bibId] }));
+  };
+
+  const closeBibPanel = (bibId: string) => {
+    setExpandedBibIds((prev) => (prev[bibId] ? { ...prev, [bibId]: false } : prev));
+  };
+
+  const blockBibId = block.id?.startsWith('bib-') ? block.id : undefined;
+
+  return (
+    <div
+      id={block.id}
+      className="prose-block bib-entry-block"
+      data-bib-entry={primaryBibId}
+    >
+      <p>
+        {blockBibId && (
+          <BibBacklinksInline
+            bibId={blockBibId}
+            bibKey={bibKey}
+            panelId={`bib-panel-${blockBibId}`}
+            isExpanded={Boolean(expandedBibIds[blockBibId])}
+            onToggleExpand={() => toggleBibPanel(blockBibId)}
+          />
+        )}
+        {renderInlineTokens(
+          block.tokens,
+          currentPageId,
+          onNavigateInternal,
+          onJumpMarginNote,
+          marginNotesById,
+          (bibId) =>
+            bibId === blockBibId ? null : (
+              <BibBacklinksInline
+                bibId={bibId}
+                bibKey={bibKey}
+                panelId={`bib-panel-${bibId}`}
+                isExpanded={Boolean(expandedBibIds[bibId])}
+                onToggleExpand={() => toggleBibPanel(bibId)}
+              />
+            )
+        )}
+      </p>
+      {bibAnchorIds.map(
+        (bibId) =>
+          expandedBibIds[bibId] && (
+            <BibBacklinksPanel
+              key={bibId}
+              bibId={bibId}
+              bibKey={bibKey}
+              panelId={`bib-panel-${bibId}`}
+              onClose={() => closeBibPanel(bibId)}
+            />
+          )
+      )}
+    </div>
+  );
+}
+
+function collectBibAnchorIdsFromTokens(tokens: InlineToken[], out: string[]): void {
+  for (const tok of tokens) {
+    if (tok.type === 'anchor' && tok.id.startsWith('bib-')) {
+      if (!out.includes(tok.id)) {
+        out.push(tok.id);
+      }
+    } else if (tok.type === 'strong' || tok.type === 'em' || tok.type === 'link') {
+      collectBibAnchorIdsFromTokens(tok.children, out);
+    }
+  }
+}
+
 interface MarkdownRendererProps {
   blocks: MarkdownBlock[];
   currentPageId: string;
   marginNotesById?: Record<string, MarginNoteItem>;
   onJumpMarginNote?: (noteId: string) => void;
-  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void;
+  onNavigateInternal: InternalNavigateHandler;
   onNavigateSourceRef?: (ref: PrerequisiteSourceRef) => void;
+  autoExpandAnchor?: AutoExpandAnchorRequest | null;
   groupExercises?: boolean;
 }
 
 export function renderInlineTokens(
   tokens: InlineToken[],
   currentPageId: string,
-  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void,
+  onNavigateInternal: InternalNavigateHandler,
   onJumpMarginNote?: (noteId: string) => void,
-  marginNotesById?: Record<string, MarginNoteItem>
+  marginNotesById?: Record<string, MarginNoteItem>,
+  renderBibAnchorSuffix?: (bibId: string) => ReactNode
 ): ReactNode {
   return tokens.map((tok, idx) => {
     switch (tok.type) {
@@ -72,7 +287,8 @@ export function renderInlineTokens(
               currentPageId,
               onNavigateInternal,
               onJumpMarginNote,
-              marginNotesById
+              marginNotesById,
+              renderBibAnchorSuffix
             )}
           </strong>
         );
@@ -84,11 +300,20 @@ export function renderInlineTokens(
               currentPageId,
               onNavigateInternal,
               onJumpMarginNote,
-              marginNotesById
+              marginNotesById,
+              renderBibAnchorSuffix
             )}
           </em>
         );
       case 'anchor':
+        if (renderBibAnchorSuffix && tok.id.startsWith('bib-')) {
+          return (
+            <Fragment key={idx}>
+              <span id={tok.id} className="inline-anchor-target" />
+              {renderBibAnchorSuffix(tok.id)}
+            </Fragment>
+          );
+        }
         return <span key={idx} id={tok.id} className="inline-anchor-target" />;
       case 'marginRef': {
         const num = marginNotesById?.[tok.noteId]?.markerNumber ?? tok.markerNumber;
@@ -115,7 +340,8 @@ export function renderInlineTokens(
                 currentPageId,
                 onNavigateInternal,
                 onJumpMarginNote,
-                marginNotesById
+                marginNotesById,
+                renderBibAnchorSuffix
               )}
             </a>
           );
@@ -130,9 +356,34 @@ export function renderInlineTokens(
                 currentPageId,
                 onNavigateInternal,
                 onJumpMarginNote,
-                marginNotesById
+                marginNotesById,
+                renderBibAnchorSuffix
               )}
             </span>
+          );
+        }
+        const renderedChildren = renderInlineTokens(
+          tok.children,
+          currentPageId,
+          onNavigateInternal,
+          onJumpMarginNote,
+          marginNotesById,
+          renderBibAnchorSuffix
+        );
+        if (tok.citationId) {
+          const citeText = inlineTokensToPlainText(tok.children).replace(/\s+/g, ' ').trim();
+          return (
+            <CitationRefLink
+              key={idx}
+              citationId={tok.citationId}
+              bibTargetId={tok.bibTargetId ?? resolved.anchorId}
+              targetPageId={targetPage.id}
+              anchorId={resolved.anchorId}
+              citeText={citeText}
+              onNavigateInternal={onNavigateInternal}
+            >
+              {renderedChildren}
+            </CitationRefLink>
           );
         }
         return (
@@ -144,13 +395,7 @@ export function renderInlineTokens(
               onNavigateInternal(targetPage.id, resolved.anchorId);
             }}
           >
-            {renderInlineTokens(
-              tok.children,
-              currentPageId,
-              onNavigateInternal,
-              onJumpMarginNote,
-              marginNotesById
-            )}
+            {renderedChildren}
           </a>
         );
       }
@@ -163,7 +408,7 @@ export function renderInlineTokens(
 export function renderCompactBlocks(
   blocks: MarkdownBlock[],
   currentPageId: string,
-  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void
+  onNavigateInternal: InternalNavigateHandler
 ): ReactNode {
   return blocks.map((blk, idx) => {
     switch (blk.type) {
@@ -249,6 +494,7 @@ export function MarkdownRenderer({
   onJumpMarginNote,
   onNavigateInternal,
   onNavigateSourceRef,
+  autoExpandAnchor,
   groupExercises = false
 }: MarkdownRendererProps) {
   const pageFigures = useContext(PageFiguresContext);
@@ -263,6 +509,7 @@ export function MarkdownRenderer({
           onJumpMarginNote={onJumpMarginNote}
           onNavigateInternal={onNavigateInternal}
           onNavigateSourceRef={onNavigateSourceRef}
+          autoExpandAnchor={autoExpandAnchor}
         />
       </li>
     ));
@@ -289,6 +536,7 @@ export function MarkdownRenderer({
               onJumpMarginNote={onJumpMarginNote}
               onNavigateInternal={onNavigateInternal}
               onNavigateSourceRef={onNavigateSourceRef}
+              autoExpandAnchor={autoExpandAnchor}
             />
           </div>
         )}
@@ -317,6 +565,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </div>
             </section>
@@ -379,6 +628,26 @@ export function MarkdownRenderer({
           }
 
           case 'paragraph': {
+            if (currentPageId === 'bibliography') {
+              const bibAnchorIds: string[] = [];
+              if (blk.id?.startsWith('bib-')) {
+                bibAnchorIds.push(blk.id);
+              }
+              collectBibAnchorIdsFromTokens(blk.tokens, bibAnchorIds);
+              if (bibAnchorIds.length > 0) {
+                return (
+                  <BibEntryParagraph
+                    key={idx}
+                    block={blk}
+                    bibAnchorIds={bibAnchorIds}
+                    currentPageId={currentPageId}
+                    onNavigateInternal={onNavigateInternal}
+                    onJumpMarginNote={onJumpMarginNote}
+                    marginNotesById={marginNotesById}
+                  />
+                );
+              }
+            }
             return (
               <div key={idx} id={blk.id} className="prose-block">
                 <p>
@@ -402,12 +671,16 @@ export function MarkdownRenderer({
                 className="inline-margin-only"
                 data-margin-anchor={!blk.sectionId ? blk.id : undefined}
               >
-                <PrerequisitesBox
-                  items={blk.items}
-                  currentPageId={currentPageId}
-                  onNavigateInternal={onNavigateInternal}
-                  onNavigateSource={onNavigateSourceRef}
-                />
+                <CitationRenderScopeProvider scope="margin-inline">
+                  <PrerequisitesBox
+                    items={blk.items}
+                    currentPageId={currentPageId}
+                    onNavigateInternal={onNavigateInternal}
+                    onNavigateSource={onNavigateSourceRef}
+                    autoExpandAnchorId={autoExpandAnchor?.anchorId}
+                    autoExpandToken={autoExpandAnchor?.token}
+                  />
+                </CitationRenderScopeProvider>
               </div>
             );
           }
@@ -417,12 +690,14 @@ export function MarkdownRenderer({
             if (!note) return null;
             return (
               <div key={idx} id={`inline-${note.id}`} className="inline-margin-only">
-                <MarginNoteCard
-                  note={note}
-                  inline
-                  currentPageId={currentPageId}
-                  onNavigate={onNavigateInternal}
-                />
+                <CitationRenderScopeProvider scope="margin-inline">
+                  <MarginNoteCard
+                    note={note}
+                    inline
+                    currentPageId={currentPageId}
+                    onNavigate={onNavigateInternal}
+                  />
+                </CitationRenderScopeProvider>
               </div>
             );
           }
@@ -452,6 +727,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </MathCard>
             );
@@ -467,6 +743,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </ProofBlock>
             );
@@ -499,6 +776,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </CalloutNote>
             );
@@ -524,6 +802,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </CalculationAccordion>
             );
@@ -588,6 +867,7 @@ export function MarkdownRenderer({
                   onJumpMarginNote={onJumpMarginNote}
                   onNavigateInternal={onNavigateInternal}
                   onNavigateSourceRef={onNavigateSourceRef}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
               </blockquote>
             );
@@ -626,13 +906,15 @@ export function MarkdownRenderer({
                             >
                               {headerTokens && headerTokens.length > 0 && (
                                 <span className="md-table-cell-label">
-                                  {renderInlineTokens(
-                                    headerTokens,
-                                    currentPageId,
-                                    onNavigateInternal,
-                                    onJumpMarginNote,
-                                    marginNotesById
-                                  )}
+                                  <CitationRenderScopeProvider scope="table-cell-label">
+                                    {renderInlineTokens(
+                                      headerTokens,
+                                      currentPageId,
+                                      onNavigateInternal,
+                                      onJumpMarginNote,
+                                      marginNotesById
+                                    )}
+                                  </CitationRenderScopeProvider>
                                 </span>
                               )}
                               <span className="md-table-cell-value">
