@@ -2,7 +2,7 @@
 
 $20$以下の奇素数を$4$で割った余りで分けると、$4k + 1$型は$3$個、$4k + 3$型は$4$個である一方、素数冪に重み$\Lambda(n)$を付けたチェビシェフ和では、$4k + 1$型に平方数$9 = 3^2 \equiv 1 \pmod 4$の寄与$\log 3$が加わる。集計の上限を$x = 100000$まで広げると、素数の個数は$4k + 1$型が$4783$個、$4k + 3$型が$4808$個と後者が多い一方、$\Lambda(n)$による重み付き和は約$50071.5130$と約$49968.9607$になり、大小が入れ替わる。
 
-**ルーク・サーナウ**（Luke Sernau）[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理を土台とする<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->の帰着によって、リーマンゼータ関数$\zeta(s)$のRHとディリクレ$L$関数$L(s, \chi)$のGRHが確立された。直前の<!--ref:verification-stages#sec-86-4|第{n}章 §{n}.4-->[第86章 §86.4](./ch86-verification-stages.md#sec-86-4)<!--/ref-->では検証段階とシェーンフェルトの条件付き評価を整理し、<!--ex:verification-stages#exr-86-3|問題 {n}.3-->[問題 86.3](../exercises/ex86.md#exr-86-3)<!--/ex-->でも$x = 100$を<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->の枠組みと照らし合わせたが、その対象は法$1$にあたる素数全体という$1$つの数列に限られていた。
+<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->では、**ルーク・サーナウ**（Luke Sernau）[`[Ser26]`](../references/bibliography.md#bib-ser26)の$4$種の外部入力を受け入れた本書での帰結として、リーマンゼータ関数$\zeta(s)$のRHとディリクレ$L$関数$L(s, \chi)$のGRHを導いた。また直前の<!--ref:verification-stages#sec-86-4|第{n}章 §{n}.4-->[第86章 §86.4](./ch86-verification-stages.md#sec-86-4)<!--/ref-->では、公式カーネルと独立検査器による形式検証を、人間による数学的検証、学術誌の査読、CMIの正式認定と区別して整理した。同節では**ローウェル・シェーンフェルト**（Lowell Schoenfeld）の条件付き評価も確認し、<!--ex:verification-stages#exr-86-3|問題 {n}.3-->[問題 86.3](../exercises/ex86.md#exr-86-3)<!--/ex-->でも$x = 100$を<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->の枠組みと照らし合わせたが、シェーンフェルトによる法$1$の評価の対象は素数全体という$1$つの数列に限られていた。
 
 これに対し、$\gcd(a, q) = 1$を満たす**固定した法$q$の算術級数**$p \equiv a \pmod q$については、<!--ref:primes-in-progressions#thm-47-1|第{n}章 §{n}.1 定理 {n}.1-->[第47章 §47.1 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->において実数極限$s \to 1+$から素数が無限に存在すること、ならびに素数逆数和の発散とディリクレ密度$\frac{1}{\varphi(q)}$という定性的な結論を無条件で得ている。
 
@@ -80,6 +80,17 @@ $$
 \end{aligned}
 $$
 
+この和に差を足し引きして半分にすれば、
+
+$$
+\begin{aligned}
+\psi(20; 4, 1) &= \frac{\psi(20, \chi_0) + \psi(20, \chi_{-4})}{2} = \log 3315, \\
+\psi(20; 4, 3) &= \frac{\psi(20, \chi_0) - \psi(20, \chi_{-4})}{2} = \log 4389
+\end{aligned}
+$$
+
+と元の剰余類ごとの和へ戻る。一般の$x \ge 2$でも$\psi(x; 4, 1)$と$\psi(x; 4, 3)$は$\frac{1}{2}\bigl(\psi(x, \chi_0) \pm \psi(x, \chi_{-4})\bigr)$と復元される。ここで$\psi(x, \chi_0) = \psi(x) - \lfloor\log x/\log 2\rfloor\log 2$であり、除かれる$2$の冪の寄与は高々$\log x$すなわち$O(\log x)$にすぎないため、主項$\frac{x}{2}$はこの$\psi(x, \chi_0)$から出る。したがって焦点は、残る差$\psi(x, \chi_{-4})$（一般の法$q$では非主指標$\chi \ne \chi_0$に対する$\psi(x, \chi)$）に、$L(s, \chi)$の零点からどの大きさまで上界を出せるかという問いへ絞られる。
+
 ### 歴史的系譜と$\operatorname{Re}(s) > 0$の零点位置
 
 歴史を振り返ると、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は1837年の論文[`[Dir1837]`](../references/bibliography.md#bib-dir1837)で、現代の書き方でいう非主指標の$L(1, \chi) \ne 0$にあたる非消滅を用いて算術級数の素数の無限性を確立した。続く1896年に**ジャック・アダマール**（Jacques Hadamard）[`[Had1896]`](../references/bibliography.md#bib-had1896)と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)がすべての実数$t \ne 0$に対する$\zeta(1 + it) \ne 0$から素数定理を証明し、さらにド・ラ・ヴァレ・プーサンは1899年の論文[`[dlVP1899]`](../references/bibliography.md#bib-dlvp1899)で無零点領域と誤差評価を定量的に精密化した。1901年には**ヘルゲ・フォン・コッホ**（Helge von Koch）[`[Koc1901]`](../references/bibliography.md#bib-koc1901)がRHのもとでの平方根誤差を導いた。
@@ -138,9 +149,11 @@ $\operatorname{Re}(s) > 1$上の逆数級数、$\lvert A_\chi(x)\rvert \le \frac
 ディリクレGRHによる$\operatorname{Re}(s) > 0$内の零点$\rho = \frac{1}{2} + i\gamma$の特定。
 :::
 
-次節のペロン積分と<!--ch:least-nonresidue-primality-->[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->の導手一様評価の双方で使うため、法$q$と虚部$u$に一様な**絶対定数**による局所評価を確立する。ここで何に困っているかを確認しておこう。
+<!--ref:unconditional-consequences#prop-87-1|前節の命題 {n}.1-->[前節の命題 87.1](#prop-87-1)<!--/ref--> (2)で、非主指標$L(s, \chi)$の$\operatorname{Re}(s) > 0$における零点がすべて$\rho = \frac{1}{2} + i\gamma$に並ぶことが分かった。<!--ref:unconditional-consequences#sec-87-3|次節 §{n}.3-->[次節 §87.3](#sec-87-3)<!--/ref-->の見通しを先に予告しておくと、半整数$X = \lfloor x\rfloor + \frac{1}{2}$に対する打ち切りペロン積分で$\bigl(-\frac{L'}{L}(s, \chi)\bigr)\frac{X^s}{s}$の積分路を左へ移すとき、重複度込みで数えた零点$\rho = \frac{1}{2} + i\gamma$の$1$個当たり留数項$-\frac{X^\rho}{\rho}$が現れ、実部$\operatorname{Re}(\rho) = \frac{1}{2}$によって分子の大きさが$\lvert X^\rho\rvert = X^{1/2} = \sqrt{X}$になる。
 
-<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->ではアダマール積と$\Gamma'/\Gamma$から局所部分分数展開を導いたが、非原始指標も含めて法$q$への依存を絶対定数で揃えたい場合、関数等式を経由せずに$\operatorname{Re}(s) > 0$内の積分表示だけで処理する方が見通しがよい。そこで中心$s_0 = 2 + iu$の周りで外側から順に半径を少しずつ縮める<!--mn:mn-87-2-->五段階の同心円$1.95 \to 1.90 \to 1.85 \to 1.80 \to 1.75$をとり、イェンセンの公式・最大値の原理・ボレル＝カラテオドリの補題を順につなぐ。なお(1)前半の零点個数上界と(2)の部分分数表示自体は絶対定数を含め**無条件かつ法$q$・虚部$u$に一様**であり、GRH（<!--ref:unconditional-consequences#prop-87-1|命題 {n}.1-->[命題 87.1](#prop-87-1)<!--/ref--> (2)）を使うのは、$\lvert\gamma - u\rvert \le 1$の零点を$\overline{D(s_0, 1.85)}$へ収める箇所と(3)の$\sigma = \frac{1}{4}$との実部距離$\frac{1}{2} - \frac{1}{4} = \frac{1}{4}$だけである。
+しかし、零点$1$個の寄与に$\sqrt{X}$が見えただけでは$\psi(x, \chi)$全体の上界はまだ出せない。積分路を実際に移して評価を閉じるには、高さ$u$の近くに零点が何個集まり得るかを抑えて零点から離れた打ち切り高さ$T$を選び、さらに水平辺や左端$\operatorname{Re}(s) = \frac{1}{4}$の上で$\frac{L'}{L}(s, \chi)$を抑える準備が要る。<!--ch:least-nonresidue-primality-->[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->の導手一様評価でも同じ局所評価を使うため、ここでは法$q$と虚部$u$に一様な**絶対定数**でこれらを用意したい。
+
+<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->ではアダマール積と$\Gamma'/\Gamma$から局所部分分数展開を導いたが、非原始指標も含めて法$q$への依存を絶対定数で揃えるには、関数等式を経由せずに$\operatorname{Re}(s) > 0$内の積分表示だけで処理する方が見通しがよい。以下では中心$s_0 = 2 + iu$の周りで外側から順に半径を少しずつ縮める<!--mn:mn-87-2-->五段階の同心円$1.95 \to 1.90 \to 1.85 \to 1.80 \to 1.75$をとり、イェンセンの公式・最大値の原理・ボレル＝カラテオドリの補題を順につなぐ（零点個数上界と部分分数表示そのものは無条件に進み、<!--ref:unconditional-consequences#prop-87-1|命題 {n}.1-->[命題 87.1](#prop-87-1)<!--/ref--> (2)のGRHは$\lvert\gamma - u\rvert \le 1$の零点を円板へ収める箇所と左端$\sigma = \frac{1}{4}$での距離評価にのみ使うことを証明の中で確かめる）。
 
 ::: margin mn-87-2 | 五段階の同心円半径の役割 | 外側から順に半径を少しずつ縮める
 半径$1.95$は$\operatorname{Re}(s_0 + z) \ge 0.05 > 0$を保つ外枠、$1.90$は零点因子を割っても分母が$0.05$以上離れる安全円、$1.85$は$\lvert\gamma - u\rvert \le 1$の零点をすべて囲う円、$1.80$と$1.75$は正則対数へボレル＝カラテオドリの補題を当てて$\sigma = \frac{1}{4}$（$z = -1.75$）へ届く半径です。
@@ -245,7 +258,7 @@ $$
 \end{aligned}
 $$
 
-が成り立つ（(1)の$m \ll D$と$D > 2$を用いた）。ここで$h(0) = 0$より$\operatorname{Re} h(0) = 0$であり、調和関数$\operatorname{Re} h$の最大値原理（あるいは定義そのもの）から$A_h(1.80) = \max_{\lvert z\rvert = 1.80}\operatorname{Re} h(z) \ge \operatorname{Re} h(0) = 0$が成り立つ。そこで$h$にボレル＝カラテオドリの補題（<!--ref:hadamard-product#prop-16-1|第{n}章 命題 {n}.1-->[第16章 命題 16.1](./ch16-borel-caratheodory-and-hadamard-product.md#prop-16-1)<!--/ref--> (2)、$k = 1,\ R = 1.80,\ r = 1.75$）を適用すると、$A_h(1.80) - \operatorname{Re} h(0) = A_h(1.80)$であるから、$\lvert z\rvert \le 1.75$のすべての$z$に対して
+が成り立つ（(1)の$m \ll D$と$D > 2$を用いた）。ここで$h(0) = 0$より$\operatorname{Re} h(0) = 0$であり、正則関数$e^{h(z)}$（$\lvert e^{h(z)}\rvert = e^{\operatorname{Re} h(z)}$）への最大値の原理（<!--ref:identity-continuation#thm-8-2|第{n}章 定理 {n}.2-->[第8章 定理 8.2](./ch08-identity-theorem-and-zeta-extension.md#thm-8-2)<!--/ref-->）、および次で用いるボレル＝カラテオドリの補題（<!--ref:hadamard-product#prop-16-1|第{n}章 命題 {n}.1-->[第16章 命題 16.1](./ch16-borel-caratheodory-and-hadamard-product.md#prop-16-1)<!--/ref-->）の前段から$A_h(1.80) := \max_{\lvert z\rvert = 1.80}\operatorname{Re} h(z) \ge \operatorname{Re} h(0) = 0$が成り立つ。そこで$h$に同命題(2)（$k = 1,\ R = 1.80,\ r = 1.75$）を適用すると、$A_h(1.80) - \operatorname{Re} h(0) = A_h(1.80)$であるから、$\lvert z\rvert \le 1.75$のすべての$z$に対して
 
 $$
 \left\lvert\frac{G'(z)}{G(z)}\right\rvert
@@ -510,11 +523,26 @@ $$
 
 なぜ$\psi, \vartheta$の誤差$O_q\bigl(\sqrt{x}(\log x)^2\bigr)$から$\pi$へ移ると対数因子が$1$つ減って$O_q\bigl(\sqrt{x}\log x\bigr)$になるのだろうか。上の部分和分では重み$g(t) = \frac{1}{\log t}$と導関数$g'(t) = -\frac{1}{t(\log t)^2}$が現れる。そのため境界項$\frac{\Delta_{q, a}(x)}{\log x}$では分母の$\log x$が誤差の$(\log x)^2$を$1$つ打ち消し、積分項$\int_2^x \frac{\Delta_{q, a}(t)}{t(\log t)^2}\,dt$では被積分関数の$(\log t)^2$どうしが完全に相殺して$O_q(\sqrt{x})$にまで下がるからである。また<!--ref:unconditional-consequences#thm-87-2|定理 {n}.2-->[定理 87.2](#thm-87-2)<!--/ref-->の結論(87.3)で暗黙定数に添字$q$が付くのは、主指標の$\omega(q)\log x$と式(87.2)の$\log\bigl(q(x + 3)\bigr)$をいずれも法$q$固定の$O_q\bigl(\sqrt{x}(\log x)^2\bigr)$へまとめたからであり、非主指標$1$本ごとの式(87.2)自体は前節まで**法$q$に一様な絶対定数**のまま保たれている。
 
-冒頭の数値例（$x = 100000,\ q = 4,\ \varphi(4) = 2$）へ戻ろう。素数の個数$\pi(100000; 4, a)$の共通主項$\frac{\operatorname{Li}(100000)}{\varphi(4)}$について、$\operatorname{Li}(100000) = \int_2^{100000}\frac{dt}{\log t}$は変数変換$t = e^u$により$\int_{\log 2}^{\log 100000}\frac{e^u}{u}\,du$となり、有界閉区間上で$\frac{e^u}{u} = \frac{1}{u} + \sum_{k=1}^\infty \frac{u^{k-1}}{k!}$を項別積分すれば値を追える。この半分は$\frac{\operatorname{Li}(100000)}{2} = 4814.38191863534\dots$、すなわち約$4814.38$であり、観測値$\pi(100000; 4, 1) = 4783$と$\pi(100000; 4, 3) = 4808$はこの共通主項約$4814.38$の周りに収まっている。
+冒頭の数値例（$x = 100000,\ q = 4,\ \varphi(4) = 2$）へ戻ろう。共通主項は、$\pi(100000; 4, a)$側が$\operatorname{Li}(100000) = \int_{\log 2}^{\log 100000}\frac{e^u}{u}\,du$（$t = e^u$と置換し有界閉区間上で$\frac{e^u}{u} = \frac{1}{u} + \sum_{k=1}^\infty \frac{u^{k-1}}{k!}$を項別積分すれば値を追える）の半分$\frac{\operatorname{Li}(100000)}{2} = 4814.38191863534\dots$（約$4814.38$）、$\psi(100000; 4, a)$側が$\frac{100000}{2} = 50000$である（なお$q = 1$の具体的な数値定数としては、<!--ref:verification-stages#sec-86-4|第{n}章 §{n}.4-->[第86章 §86.4](./ch86-verification-stages.md#sec-86-4)<!--/ref-->で紹介したシェーンフェルトの条件付き評価$\lvert\psi(x) - x\rvert < \frac{\sqrt{x}(\log x)^2}{8\pi}$、$x \ge 73.2$がこの位置にある）。観測値がそれぞれの共通主項の近くにあること自体は<!--ref:unconditional-consequences#thm-87-2|定理 {n}.2-->[定理 87.2](#thm-87-2)<!--/ref-->と整合するが、それだけでは冒頭で見た大小の逆転（$\pi$では$4783 < 4808$なのに$\psi$では約$50071.5130 > 49968.9607$）の理由は見えない。
 
-対して、重み$\Lambda(n)$を付けたチェビシェフ和$\psi(100000; 4, a)$の共通主項は$\frac{100000}{\varphi(4)} = 50000$であり、観測値$\psi(100000; 4, 1) \approx 50071.5130$と$\psi(100000; 4, 3) \approx 49968.9607$はこちらの共通主項$50000$の周りに収まっている。なお$q = 1$の具体的な数値定数としては、<!--ref:verification-stages#sec-86-4|第{n}章 §{n}.4-->[第86章 §86.4](./ch86-verification-stages.md#sec-86-4)<!--/ref-->で紹介した**ローウェル・シェーンフェルト**（Lowell Schoenfeld）の条件付き評価$\lvert\psi(x) - x\rvert < \frac{\sqrt{x}(\log x)^2}{8\pi}$（$x \ge 73.2$）がこの位置にある。
+そこで$a = 1$側から$a = 3$側を引いた差$\psi(100000; 4, 1) - \psi(100000; 4, 3) = \psi(100000, \chi_{-4})$を、指数$k$ごとに素数（$k = 1$）、奇素数の平方（$k = 2$）、奇素数の$3$乗以上（$k \ge 3$）の$3$つに分けて再計算してみよう。列挙にはエラトステネスの篩で$100000$以下の奇素数表を一度作れば十分であり、$k = 1$は全奇素数を$p \bmod 4$で振り分け、$k = 2$は$p \le \lfloor\sqrt{100000}\rfloor = 316$（$3 \le p \le 313$の$64$個）、$k \ge 3$は$p \le \lfloor 100000^{1/3}\rfloor = 46$（$3 \le p \le 43$の$13$個）について$p^k \le 100000$を拾えばよい。
 
-ここで$2$つの点を見落とさないようにしたい。第$1$に、<!--ref:unconditional-consequences#thm-87-2|定理 {n}.2-->[定理 87.2](#thm-87-2)<!--/ref-->が与えるのは漸近的な上界であり、有限の$x$における$a = 1$と$a = 3$の優劣や誤差の符号を決めるものではない（また$\psi(x; 4, 1)$には奇素数の平方$p^2 \equiv 1 \pmod 4$による$\approx \sqrt{x}$の偏りが乗る。詳細は<!--ex:unconditional-consequences#exr-87-1|問題 {n}.1-->[問題 87.1](../exercises/ex87.md#exr-87-1)<!--/ex-->で扱う）。
+- **素数（$k = 1$、$\vartheta$の差）**
+  $\vartheta(100000; 4, 1) - \vartheta(100000; 4, 3) \approx -205.30662454$であり、素数だけでは個数$\pi$と同じく$4k + 3$側が上回っている。
+- **奇素数の平方（$k = 2$）**
+  すべての奇素数で$p^2 \equiv 1 \pmod 4$となるため、$3 \le p \le 313$の寄与$\sum_{3 \le p \le 313}\log p \approx +293.54470875$はすべて$a = 1$側だけに加わる。
+- **奇素数の$3$乗以上（$k \ge 3$、符号付き）**
+  $3 \le p \le 43$に対する$p^k \le 100000$（$k \ge 3$）を符号$\chi_{-4}(p^k) = \chi_{-4}(p)^k$付きで足し合わせると（たとえば$p = 3$の$k = 3, \dots, 10$や$p = 11$の$k = 3, 4$は奇偶で打ち消し合う）、約$+14.31427011$となる。
+
+これら$3$つを丸める前に合算すると、
+
+$$
+\psi(100000; 4, 1) - \psi(100000; 4, 3) \approx +102.55235431
+$$
+
+となり、素数単独の負の差（約$-205.31$）を奇素数の平方の一方的な押し上げ（約$+293.54$）と$3$乗以上の寄与（約$+14.31$）が上回ることで$\psi$の大小が逆転していたことが分かる（小数第$8$位に丸めた$3$数をそのまま足すと丸め誤差で末位が$2$の$+102.55235432$になり、また冒頭の小数第$4$位表示どうしの差は$102.5523$となる点に注意されたい。一般の$x \ge 4$でこの高次素数冪の差が$\sqrt{x} + O(x^{1/3}\log x)$となる証明は<!--ex:unconditional-consequences#exr-87-1|問題 {n}.1-->[問題 87.1](../exercises/ex87.md#exr-87-1)<!--/ex-->で扱う）。
+
+以上の計算とあわせて、次の$2$点を見落とさないようにしたい。第$1$に、<!--ref:unconditional-consequences#thm-87-2|定理 {n}.2-->[定理 87.2](#thm-87-2)<!--/ref-->の漸近式が与えるのは誤差の大きさの上界であり、それ自体は有限の$x$における$a = 1$と$a = 3$の優劣や差の符号を決めるものではない。
 
 第$2$に、法$q$を動かしたときの誤差の依存性を整理しておこう。直交分解
 
@@ -547,7 +575,7 @@ $$
 
 それでもなお、たとえば大きな素数$q$に対して$x = A(\log q)^2$（$A > 0$は固定）をとると、主項$\frac{x}{q - 1} = \frac{A(\log q)^2}{q - 1}$は$q \to \infty$で$0$へ縮む一方、上の誤差の上界は$\asymp_A (\log q)^2\log\log q$となって主項を上回るため、この評価だけでは$\psi(x; q, a) > 0$を保証できない。その際、三角不等式から得た**誤差の上界**と**実際の誤差**を混同しないこと、また**$1$個の指標に対する和$\psi(x, \chi)$の評価**と**指標級数の平均**の評価を区別することが大切である。後の<!--ch:least-nonresidue-primality-->[第89章](./ch89-conductor-uniformity-and-primality-witnesses.md)<!--/ch-->の最小平方非剰余では単一の原始指標和を扱い、鋭い階段のペロン積分ではなく導手に一様な平滑化明示公式へ切り替えることで$x = O\bigl((\log q)^2\bigr)$の領域へ踏み込む。
 
-他方、ここまでの$q = 4$の計算で何度も顔を出したのが$9 = 3^2 \equiv 1 \pmod 4$であった。有理整数環$\mathbb{Z}$の中だけで数える限り、素数$3$そのものは$4k + 3$型にあるのに、その平方$9 = 3^2$は$4k + 1$型へ飛び移り、重み$\log 3$を$\psi(20; 4, 1)$へ上乗せした。では、$4$の倍数と関係の深いガウス整数環$\mathbb{Z}[i]$（$K = \mathbb{Q}(i)$の整数環）へ視野を広げ、有理数の算術級数ではなく$2$次体の素イデアル冪和を数えると、この「$9$の重み」はどう変わるだろうか。<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->ではまさにこの$9$の振る舞いを出発点として、$2$次体や一般の有限アーベル拡大におけるデデキントゼータ関数のRH、および短い区間に素数を捕まえる問題へ進む。
+他方、$q = 4$の差$\psi(x, \chi_{-4})$に$9 = 3^2$をはじめとする奇素数の平方$p^2 \equiv 1 \pmod 4$が繰り返し現れたのは、有理整数環$\mathbb{Z}$の中で素数冪を法$4$の剰余類ごとに切り分けていたからであった。では、基本判別式$\Delta = -4$をもち、素数の分解・不活性・分岐がこの実指標$\chi_{-4}$で定まるガウス数体$K = \mathbb{Q}(i)$（整数環$\mathbb{Z}[i]$）へ視野を広げ、有理数の算術級数ではなく$2$次体の素イデアル冪和を数えると、「$9$の重み」はどう変わるだろうか。<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->ではまさにこの$9$の振る舞いを出発点として、$2$次体や一般の有限アーベル拡大におけるデデキントゼータ関数のRH、および短い区間に素数を捕まえる問題へ進む。
 
 ---
 
