@@ -1,6 +1,6 @@
 # 第<!--chnum:dedekind-hecke-->56<!--/chnum-->章 デデキントゼータ関数と素イデアルのオイラー積——2次体の分解と二平方和公式
 
-<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->では任意の代数体$K$の整数環$\mathcal{O}_K$で素イデアル一意分解（<!--ref:prime-ideal-factorization#thm-53-1|定理 {n}.1-->[定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）を証明し、<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では基本等式$\sum e_i f_i = [K : \mathbb{Q}]$のもとで$2$次体の素数$p$が分解・不活性・分岐の$3$通りに分類されることと、CM体の内在的複素共役および相対不活性素数を確かめた。
+<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->では任意の代数体$K$の整数環$\mathcal{O}_K$で素イデアル一意分解（<!--ref:prime-ideal-factorization#thm-53-1|§{n}.2 定理 {n}.1-->[§53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）を証明し、<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では基本等式$\sum e_i f_i = [K : \mathbb{Q}]$のもとで$2$次体の素数$p$が分解・不活性・分岐の$3$通りに分類されることと、CM体の内在的複素共役および相対不活性素数を確かめた。
 
 この素イデアルの算術から、次の中心的な問いが立ち上がる。有理素数$p$の代わりに代数体$K$の非零素イデアル$\mathfrak{p}$全体を走るオイラー積——**デデキントゼータ関数**$\zeta_K(s)$——を組み立てたとき、$2$次体$\mathbb{Q}(\sqrt{D})$における分解・不活性・分岐の違いはオイラー因子をどう変え、なぜ整数$n$を二平方和$n = x^2 + y^2$で表す個数$r_2(n)$の数え上げが$\zeta(s)$とディリクレ$L$関数$L(s, \chi_{-4})$の積に出会うのか。
 
@@ -15,7 +15,7 @@
 ### 代数的整数とノルム・単元判定 | <!--ref:number-fields#def-52-1|第{n}章 §{n}.1 定義 {n}.1-->[第52章 §52.1 定義 52.1](./ch52-number-fields-and-inert-primes.md#def-52-1)<!--/ref-->・<!--ref:number-fields#prop-52-1|§{n}.2 命題 {n}.1-->[§52.2 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->
 代数的整数の定義、ノルム$\mathrm{N}_{K/\mathbb{Q}}(\alpha)$、および$\alpha \in \mathcal{O}_K$に対する$\alpha \in \mathcal{O}_K^\times \iff \mathrm{N}_{K/\mathbb{Q}}(\alpha) = \pm 1$。
 
-### $2$次体の整数環と単項イデアルの絶対ノルム | <!--ref:number-fields#thm-52-1|第{n}章 §{n}.3 定理 {n}.1-->[第52章 §52.3 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+### $2$次体の整数環と単項イデアルの絶対ノルム | <!--ref:number-fields#thm-52-1|第{n}章 §{n}.3 定理 {n}.1-->[第52章 §52.3 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|第{n}章 §{n}.3 定理 {n}.2-->[第53章 §53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
 $\mathcal{O}_{\mathbb{Q}(\sqrt{D})}$、イデアルの絶対ノルム、および$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$。
 :::
 
@@ -67,7 +67,7 @@ $$
 ### ディリクレ級数の正則性と無限積 | <!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:infinite-products#thm-11-1|第{n}章 §{n}.1 定理 {n}.1-->[第11章 §11.1 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->
 絶対収束半平面の正則性・$\zeta(s)$のオイラー積、および無限積の絶対・広義一様収束判定。
 
-### 素イデアル一意分解と絶対ノルムの乗法性 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+### 素イデアル一意分解と絶対ノルムの乗法性 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
 $\mathcal{O}_K$における非零真イデアルの素イデアル一意分解、および$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$。
 
 ### 素数上の素イデアルと基本等式 | <!--ref:prime-splitting-quadratic#def-54-1|第{n}章 §{n}.2 定義 {n}.1-->[第54章 §54.2 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-1|定理 {n}.1-->[定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref-->
@@ -79,7 +79,7 @@ $\mathbb{Z}[i]$における$n = 1, \dots, 5$のイデアル計数と$a_{\mathbb{
 
 補題 56.1 (2)で$n = 1, \dots, 5$のイデアルを見ると、$n = 1$は$\mathbb{Z}[i]$（$1$個）、$n = 2$は$(1 + i) = (1 - i)$（$1$個）、$n = 3$は$0$個、$n = 4$は$(2) = (1 + i)^2$（$1$個）、$n = 5$は$x^2 + y^2 = 5$の$8$解が相異なる共役素イデアル$(2 + i)$と$(2 - i)$に分かれて$a_{\mathbb{Q}(i)}(5) = 2$となる。
 
-一般の代数体$K$（次数$m := [K : \mathbb{Q}]$）でも、絶対ノルム$n$の非零整イデアル$\mathfrak{a} \subseteq \mathcal{O}_K$の個数を$a_K(n)$とおくと、$n = 1$では<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (2)より$\mathrm{N}(\mathfrak{a}) = 1 \iff \mathfrak{a} = \mathcal{O}_K$ゆえ$a_K(1) = 1$である。
+一般の代数体$K$（次数$m := [K : \mathbb{Q}]$）でも、絶対ノルム$n$の非零整イデアル$\mathfrak{a} \subseteq \mathcal{O}_K$の個数を$a_K(n)$とおくと、$n = 1$では<!--ref:prime-ideal-factorization#thm-53-2|第{n}章 §{n}.3 定理 {n}.2-->[第53章 §53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)より$\mathrm{N}(\mathfrak{a}) = 1 \iff \mathfrak{a} = \mathcal{O}_K$ゆえ$a_K(1) = 1$である。
 
 また非零素イデアル$\mathfrak{p}$は剰余環$\mathcal{O}_K/\mathfrak{p}$が有限体ゆえ一意な素数標数$p \in \mathcal{P}$をもち、<!--ref:prime-splitting-quadratic#def-54-1|第{n}章 定義 {n}.1-->[第54章 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref--> (1)より$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$（$\mathfrak{p} \mid p\mathcal{O}_K,\ \mathrm{N}(\mathfrak{p}) = p^{f_{\mathfrak{p}}}$）となる。したがって$n \ge 2$で$\mathrm{N}(\mathfrak{a}) = n$なる$\mathfrak{a} = \prod_i \mathfrak{p}_i^{k_i}$では各素数$p \mid n$の上にある高々$m$個の素イデアル（<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 定理 {n}.1-->[第54章 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)）と$1 \le k_i \le \nu_p(n)$しか現れないため、すべての$n \in \mathbb{N}$で$a_K(n) < \infty$である。
 
@@ -126,7 +126,7 @@ $$
 \le \left(1 - \frac{1}{p^\sigma}\right)^{-m}
 $$
 
-を得る。$\mathrm{N}(\mathfrak{a}) \le N$の非零整イデアルの素因子は$p \le N$なる素数の上にあるため、一意分解とノルム乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->）および$\zeta(\sigma)$のオイラー積（<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)）から
+を得る。$\mathrm{N}(\mathfrak{a}) \le N$の非零整イデアルの素因子は$p \le N$なる素数の上にあるため、一意分解とノルム乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)）および$\zeta(\sigma)$のオイラー積（<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)）から
 
 $$
 \begin{aligned}
@@ -266,7 +266,7 @@ $p = 2,\ 2 \nmid \Delta$（$\Delta_2 = 1$）では$\ell_j \equiv 1, 7 \pmod 8$�
 $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{N}(\mathfrak{p})^{-s})^{-2}$とするのは誤りです。オイラー積は相異なる素イデアルを$1$回ずつ走るため因子は$(1 - p^{-s})^{-1}$だけであり、$\chi_\Delta(p) = 0$で第$2$因子が$1$になることと対応します。
 :::
 
-また$n = \prod_{l=1}^t p_l^{k_l}$を素因数分解すると、相異なる素数$p$の上の素イデアルは互いに異なりそのノルムは$p$の冪であるため、素イデアル一意分解とノルムの乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->）により$\mathrm{N}(\mathfrak{a}) = n$は各$p_l$上の素イデアル冪積のノルムが$p_l^{k_l}$となることと同値であり、各素数$p_l$上の素イデアルの指数を独立に選べるから$a_K(n) = \prod_{l=1}^t a_K(p_l^{k_l})$となる。
+また$n = \prod_{l=1}^t p_l^{k_l}$を素因数分解すると、相異なる素数$p$の上の素イデアルは互いに異なりそのノルムは$p$の冪であるため、素イデアル一意分解とノルムの乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)）により$\mathrm{N}(\mathfrak{a}) = n$は各$p_l$上の素イデアル冪積のノルムが$p_l^{k_l}$となることと同値であり、各素数$p_l$上の素イデアルの指数を独立に選べるから$a_K(n) = \prod_{l=1}^t a_K(p_l^{k_l})$となる。
 
 素数冪$p^k$では、分解のとき$\mathfrak{p}_1^j \mathfrak{p}_2^{k - j}$（$0 \le j \le k$）の$k + 1$個、不活性のとき素イデアルの剰余次数が$2$（$\mathrm{N}(\mathfrak{p}) = p^2$）ゆえ偶数$k$に$1$個・奇数$k$に$0$個、分岐のとき$\mathfrak{p}^k$だけの$1$個であるから常に$a_K(p^k) = \sum_{j=0}^k \chi_\Delta(p)^j$に等しく、$\chi_\Delta$の完全乗法性から積を展開して$a_K(n) = \sum_{a \mid n}\chi_\Delta(a)$を得る。
 

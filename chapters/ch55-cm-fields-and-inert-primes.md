@@ -226,7 +226,7 @@ $m = 6$の円分体$K_6 = \mathbb{Q}(e(1/6)) = \mathbb{Q}(\sqrt{-3})$で$p = 2$�
 ### フロベニウス自己同型と固定体 | <!--ref:frobenius-orbits#prop-34-1|第{n}章 命題 {n}.1-->[第34章 命題 34.1](./ch34-frobenius-orbits.md#prop-34-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->
 有限体上の$q$乗写像の全単射性（とくに標数$2$での平方写像の全単射性）、および$\operatorname{Fix}_{\mathbb{F}_{q^2}}(\mathrm{Frob}_q) = \mathbb{F}_q$。
 
-### 素イデアル分解と2次体の分解法則 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 §{n}.3 定理 {n}.2-->[第54章 §54.3 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref-->
+### 素イデアル分解と2次体の分解法則 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#prop-53-1|命題 {n}.1-->[命題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#prop-53-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 §{n}.3 定理 {n}.2-->[第54章 §54.3 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref-->
 素イデアル分解の一意性・中国剰余定理、および$2$次体における素数の分解判定。
 
 ### CM体の内在的複素共役と円分体 | <!--ref:cm-fields-inert-primes#prop-55-1|§{n}.1 命題 {n}.1-->[§55.1 命題 55.1](#prop-55-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-55-1|§{n}.2 定理 {n}.1-->[§55.2 定理 55.1](#thm-55-1)<!--/ref-->
@@ -317,7 +317,7 @@ $\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\
 >
 >    が成り立つ。
 
-**証明.** **(1)** $\tau_E(\mathcal{O}_E) = \mathcal{O}_E$かつ$\tau_E|_{\mathcal{O}_F} = \operatorname{id}_{\mathcal{O}_F}$ゆえ$\tau_E(\mathfrak{p}\mathcal{O}_E) = \mathfrak{p}\mathcal{O}_E$である。$\mathfrak{p}\mathcal{O}_E = \prod_{i=1}^g \mathfrak{P}_i^{e_i}$に$\tau_E$を施せば$\mathfrak{p}\mathcal{O}_E = \prod_{i=1}^g \tau_E(\mathfrak{P}_i)^{e_i}$となり、素イデアル分解の一意性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）から$\tau_E$は$\{\mathfrak{P}_1, \dots, \mathfrak{P}_g\}$を置換する。とくに$g = 1$では$\tau_E(\mathfrak{P}) = \mathfrak{P}$となり、$\overline{\tau}_E$は良定義で$\kappa(\mathfrak{p})$を各点固定する体自己同型になる。
+**証明.** **(1)** $\tau_E(\mathcal{O}_E) = \mathcal{O}_E$かつ$\tau_E|_{\mathcal{O}_F} = \operatorname{id}_{\mathcal{O}_F}$ゆえ$\tau_E(\mathfrak{p}\mathcal{O}_E) = \mathfrak{p}\mathcal{O}_E$である。$\mathfrak{p}\mathcal{O}_E = \prod_{i=1}^g \mathfrak{P}_i^{e_i}$に$\tau_E$を施せば$\mathfrak{p}\mathcal{O}_E = \prod_{i=1}^g \tau_E(\mathfrak{P}_i)^{e_i}$となり、素イデアル分解の一意性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）から$\tau_E$は$\{\mathfrak{P}_1, \dots, \mathfrak{P}_g\}$を置換する。とくに$g = 1$では$\tau_E(\mathfrak{P}) = \mathfrak{P}$となり、$\overline{\tau}_E$は良定義で$\kappa(\mathfrak{p})$を各点固定する体自己同型になる。
 
 相対分解$\mathfrak{p}\mathcal{O}_E = \mathfrak{P}_1\mathfrak{P}_2$（$\mathfrak{P}_1 \ne \mathfrak{P}_2$）で仮に$\tau_E(\mathfrak{P}_1) = \mathfrak{P}_1$なら、中国剰余定理から$z \equiv 0 \pmod{\mathfrak{P}_1}$かつ$z \equiv 1 \pmod{\mathfrak{P}_2}$なる$z \in \mathcal{O}_E$をとると$\mathrm{N}_{E/F}(z) = z\,\tau_E(z) \in \mathfrak{P}_1 \cap \mathcal{O}_F = \mathfrak{p} \subseteq \mathfrak{P}_2$となる一方、$z \equiv \tau_E(z) \equiv 1 \pmod{\mathfrak{P}_2}$より$\mathrm{N}_{E/F}(z) \equiv 1 \pmod{\mathfrak{P}_2}$となって矛盾する。ゆえに$\tau_E(\mathfrak{P}_1) = \mathfrak{P}_2$である。
 

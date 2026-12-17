@@ -15,7 +15,7 @@
 ### 剰余環の演算と有限群の群指標 | <!--ref:polynomial-rings#def-32-2|第{n}章 §{n}.1 定義 {n}.2-->[第32章 §32.1 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->・<!--ref:dirichlet-characters#def-44-1|第{n}章 §{n}.1 定義 {n}.1-->[第44章 §44.1 定義 44.1](./ch44-dirichlet-characters-and-l-functions.md#def-44-1)<!--/ref-->
 イデアル・剰余環の演算、および有限アーベル群$G$の群指標$G \to \mathbb{C}^\times$。
 
-### イデアルの互いに素と素イデアル一意分解 | <!--ref:prime-ideal-factorization#def-53-2|第{n}章 §{n}.1 定義 {n}.2-->[第53章 §53.1 定義 53.2](./ch53-ideals-and-prime-ideal-factorization.md#def-53-2)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|§{n}.2 定理 {n}.1-->[§53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+### イデアルの互いに素と素イデアル一意分解 | <!--ref:prime-ideal-factorization#def-53-2|第{n}章 §{n}.1 定義 {n}.2-->[第53章 §53.1 定義 53.2](./ch53-ideals-and-prime-ideal-factorization.md#def-53-2)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|§{n}.2 定理 {n}.1-->[§53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
 イデアルの積・互いに素、素イデアル一意分解、および単項イデアルの絶対ノルム。
 
 ### 複素埋め込みの延長とCM体 | <!--ref:cm-fields-inert-primes#sec-55-1|第{n}章 §{n}.1-->[第55章 §55.1](./ch55-cm-fields-and-inert-primes.md#sec-55-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#def-55-1|定義 {n}.1-->[定義 55.1](./ch55-cm-fields-and-inert-primes.md#def-55-1)<!--/ref-->
@@ -107,7 +107,7 @@ $$
 
 なお$k_1 = 1$へ下げても、法を$\mathfrak{m} = (1 + i)^3$に強めて$u \equiv 1 \pmod{\mathfrak{m}}$を満たす単元を$u = 1$だけに絞れば原始量指標を作れる（<!--ex:hecke-l-functions#exr-57-1|問題 {n}.1-->[問題 57.1](../exercises/ex57.md#exr-57-1)<!--/ex-->）。
 
-次に、原始量指標$\psi_{\mathrm{H}}^*$をイデール類指標として読む手順を述べる（アデール・イデールや完備化の一般定義は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.4 へ譲る）。イデール群$\mathbb{A}_K^\times$からの連続準同型$\chi = \prod_v \chi_v\colon \mathbb{A}_K^\times \to S^1$が主イデール部分群$K^\times$上で自明（恒等的に$1$）であるとき、商群上の連続準同型$\mathbb{A}_K^\times / K^\times \to S^1$が誘導される。このように主イデール上自明な$\chi$（および対応する商群上の準同型）を**イデール類指標**（idele class character）という。
+次に、原始量指標$\psi_{\mathrm{H}}^*$をイデール類指標として読む手順を述べる（アデール・イデールや完備化の一般定義は<!--ref:appendix#sec-A-4|{label} §{n}.4-->[巻末補遺 §A.4](./appendix.md#sec-A-4)<!--/ref-->へ譲る）。イデール群$\mathbb{A}_K^\times$からの連続準同型$\chi = \prod_v \chi_v\colon \mathbb{A}_K^\times \to S^1$が主イデール部分群$K^\times$上で自明（恒等的に$1$）であるとき、商群上の連続準同型$\mathbb{A}_K^\times / K^\times \to S^1$が誘導される。このように主イデール上自明な$\chi$（および対応する商群上の準同型）を**イデール類指標**（idele class character）という。
 
 各非零素イデアル$\mathfrak{p}$に関する$K$の完備化を$K_{\mathfrak{p}}$、その整数環を$\mathcal{O}_{\mathfrak{p}}$と書くと、局所成分$\chi_{\mathfrak{p}}$は$K_{\mathfrak{p}}^\times$上の連続指標$\chi_{\mathfrak{p}}\colon K_{\mathfrak{p}}^\times \to S^1$である。ここで局所単元群は$\mathcal{O}_{\mathfrak{p}}^\times$、一様化元$\varpi_{\mathfrak{p}}$は$\mathcal{O}_{\mathfrak{p}}$の極大イデアルを生成する元であり、$\chi_{\mathfrak{p}}$が未分岐（$\mathcal{O}_{\mathfrak{p}}^\times$上で自明）ならば$\chi_{\mathfrak{p}}$は一様化元での値$\chi_{\mathfrak{p}}(\varpi_{\mathfrak{p}})$だけで決まる。分岐する素イデアルたちの冪積として$\chi$の導手$\mathfrak{f}_\chi$が定まり、$\mathfrak{p} \nmid \mathfrak{f}_\chi$は$\chi_{\mathfrak{p}}$が未分岐であることに対応する。
 
@@ -305,9 +305,9 @@ $$
 ::: info 章末余白コラム：エーリッヒ・ヘッケ——1917年のデデキントゼータ関数から量指標へ
 1870年代にデデキントはイデアル論とともに$\zeta_K(s)$を導入した（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。本編<!--ref:dedekind-hecke#sec-56-3|第{n}章 §{n}.3-->[第56章 §56.3](./ch56-dedekind-zeta-and-hecke-l-functions.md#sec-56-3)<!--/ref-->で扱った$2$次体では、$\zeta(s)L(s, \chi_\Delta)$という因数分解が関数等式への近道だった。では、この近道に頼らず、どんな数体にも通用する証明を与えられるだろうか。
 
-伝記資料[`[HeckeHist]`](../references/bibliography.md#bib-heckehist)および**ピエール・カルティエ**（Pierre Cartier）のゼータ関数史論考[`[Cart93]`](../references/bibliography.md#bib-cart93)（文献表 `[H1917]` と `[H1918-1920]`）が区別する通り、**エーリッヒ・ヘッケ**（Erich Hecke）はこれを$2$段階で解決した。まず**1917年**の論文（`[H1917]`）では$K$の実・複素埋め込み空間上の多変数テータ関数とポアソン和公式により、一般の代数体$K$の$\zeta_K(s)$の解析接続と関数等式を確立した。
+伝記資料[`[HeckeHist]`](../references/bibliography.md#bib-heckehist)および**ピエール・カルティエ**（Pierre Cartier）のゼータ関数史論考[`[Cart93]`](../references/bibliography.md#bib-cart93)（同論考の文献表で `[H1917]`・`[H1918-1920]` と記される）が区別する通り、**エーリッヒ・ヘッケ**（Erich Hecke）はこれを$2$段階で解決した。まず**1917年**の論文では$K$の実・複素埋め込み空間上の多変数テータ関数とポアソン和公式により、一般の代数体$K$の$\zeta_K(s)$の解析接続と関数等式を確立した。
 
-続いて**1918年と1920年の2論文**（`[H1918-1920]`）でヘッケは、生成元の無限埋め込みにおける偏角・大きさの連続因子（本編<!--ref:hecke-l-functions#def-57-1|§{n}.1 定義 {n}.1-->[§57.1 定義 57.1](#def-57-1)<!--/ref-->の無限型）を取り込んだ**量指標**（Größencharaktere）とその$L$関数を導入し、関数等式を証明した。本編で見た$\mathbb{Z}[i]$の$p = 5$の例では、$\zeta_{\mathbb{Q}(i)}(s)$が$(2 + i)$と$(2 - i)$を$1 + 1 = 2$と合算して区別できなかったのに対し、量指標は両者を$\frac{-7 \pm 24i}{25}$として分離し和を$-\frac{14}{25}$へ変えることで、角度方向の素イデアル分布まで解析可能にしたのである。
+続いて**1918年と1920年の2論文**でヘッケは、生成元の無限埋め込みにおける偏角・大きさの連続因子（本編<!--ref:hecke-l-functions#def-57-1|§{n}.1 定義 {n}.1-->[§57.1 定義 57.1](#def-57-1)<!--/ref-->の無限型）を取り込んだ**量指標**（Größencharaktere）とその$L$関数を導入し、関数等式を証明した。本編で見た$\mathbb{Z}[i]$の$p = 5$の例では、$\zeta_{\mathbb{Q}(i)}(s)$が$(2 + i)$と$(2 - i)$を$1 + 1 = 2$と合算して区別できなかったのに対し、量指標は両者を$\frac{-7 \pm 24i}{25}$として分離し和を$-\frac{14}{25}$へ変えることで、角度方向の素イデアル分布まで解析可能にしたのである。
 
 この枠組みは**1950年**のテイトの博士論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）でアデール・イデール上の調和解析へ統合され、定理 57.1 の現代的定式化へ受け継がれている。
 :::
