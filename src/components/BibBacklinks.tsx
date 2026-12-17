@@ -1,5 +1,6 @@
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -62,8 +63,6 @@ export function useBibBacklinks(): BibBacklinksContextValue | null {
   return useContext(BibBacklinksContext);
 }
 
-export const INLINE_BACKLINK_LIMIT = 6;
-
 export function getPageLabelForCitation(pageId: string): string {
   return BOOK_PAGE_MAP[pageId]?.label ?? pageId;
 }
@@ -123,6 +122,7 @@ export function BibBacklinksInline({
   if (entries.length === 1) {
     const entry = entries[0];
     const isOrigin = originIndex === 0;
+    const pageLabel = getPageLabelForCitation(entry.pageId);
     const fullLabel = formatCitationFullLocation(entry);
     return (
       <span
@@ -156,20 +156,15 @@ export function BibBacklinksInline({
           <span className="bib-backlink-arrow" aria-hidden="true">
             ↑
           </span>
-          <span className="bib-backlink-single-loc">{fullLabel}</span>
+          <span className="bib-backlink-single-loc">{pageLabel}</span>
         </a>
       </span>
     );
   }
 
-  const visibleEntries = entries.slice(0, INLINE_BACKLINK_LIMIT);
-  const isOriginFolded = originIndex >= INLINE_BACKLINK_LIMIT;
-  const foldedOriginEntry = isOriginFolded ? entries[originIndex] : undefined;
-  const foldedOriginLetter = isOriginFolded ? formatBacklinkIndexLabel(originIndex) : undefined;
-  const remainingCount = Math.max(
-    0,
-    entries.length - visibleEntries.length - (foldedOriginEntry ? 1 : 0)
-  );
+  const originEntry = originIndex >= 0 ? entries[originIndex] : undefined;
+  const originLetter = originIndex >= 0 ? formatBacklinkIndexLabel(originIndex) : undefined;
+  const originFullLabel = originEntry ? formatCitationFullLocation(originEntry) : undefined;
 
   return (
     <span
@@ -177,70 +172,6 @@ export function BibBacklinksInline({
       data-bib-backlinks={bibId}
       data-bib-backlinks-count={entries.length}
     >
-      <span className="bib-backlink-arrow" aria-hidden="true">
-        ↑
-      </span>
-
-      {foldedOriginEntry && foldedOriginLetter && (
-        <a
-          href={buildCitationRelativeHref(foldedOriginEntry.pageId, foldedOriginEntry.id)}
-          className="bib-backlink-letter is-origin is-origin-pinned"
-          data-bib-backlink={bibId}
-          data-bib-backlink-letter={foldedOriginLetter}
-          data-citation-target={foldedOriginEntry.id}
-          data-bib-origin="true"
-          aria-current="location"
-          title={`${foldedOriginLetter}: 元の引用箇所（${formatCitationFullLocation(foldedOriginEntry)}）へ戻る`}
-          aria-label={`元の引用箇所へ戻る（${foldedOriginLetter}）：${formatCitationFullLocation(foldedOriginEntry)}`}
-          onClick={(e) => {
-            if (!isPlainNavigationClick(e)) return;
-            e.preventDefault();
-            ctx.onJumpToCitation(foldedOriginEntry, bibKey, e.detail === 0);
-          }}
-        >
-          <span className="bib-backlink-letter-code">{foldedOriginLetter}</span>
-          <span className="bib-backlink-origin-loc">
-            {formatCitationFullLocation(foldedOriginEntry)}
-          </span>
-        </a>
-      )}
-
-      {visibleEntries.map((entry, idx) => {
-        const letter = formatBacklinkIndexLabel(idx);
-        const isOrigin = idx === originIndex;
-        const fullLabel = formatCitationFullLocation(entry);
-        return (
-          <a
-            key={entry.id}
-            href={buildCitationRelativeHref(entry.pageId, entry.id)}
-            className={`bib-backlink-letter${isOrigin ? ' is-origin' : ''}`}
-            data-bib-backlink={bibId}
-            data-bib-backlink-letter={letter}
-            data-citation-target={entry.id}
-            data-bib-origin={isOrigin ? 'true' : undefined}
-            aria-current={isOrigin ? 'location' : undefined}
-            title={
-              isOrigin
-                ? `${letter}: 元の引用箇所（${fullLabel}）へ戻る`
-                : `${letter}: ${fullLabel} へ移動`
-            }
-            aria-label={
-              isOrigin
-                ? `元の引用箇所へ戻る（${letter}）：${fullLabel}`
-                : `引用箇所へ移動（${letter}）：${fullLabel}`
-            }
-            onClick={(e) => {
-              if (!isPlainNavigationClick(e)) return;
-              e.preventDefault();
-              ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
-            }}
-          >
-            <span className="bib-backlink-letter-code">{letter}</span>
-            {isOrigin && <span className="bib-backlink-origin-loc">{fullLabel}</span>}
-          </a>
-        );
-      })}
-
       <button
         type="button"
         className={`bib-backlink-toggle${isExpanded ? ' is-open' : ''}`}
@@ -249,10 +180,13 @@ export function BibBacklinksInline({
         data-bib-backlinks-toggle={bibId}
         title={
           isExpanded
-            ? '引用箇所の一覧を閉じる'
-            : remainingCount > 0
-              ? `残り${remainingCount}件を含む全${entries.length}件の引用箇所を表示`
-              : `全${entries.length}件の引用箇所（章・節）を表示`
+            ? `引用箇所の一覧を閉じる（全${entries.length}か所）`
+            : `全${entries.length}か所の引用箇所を表示`
+        }
+        aria-label={
+          isExpanded
+            ? `引用箇所の一覧を閉じる（全${entries.length}か所）`
+            : `全${entries.length}か所の引用箇所を表示`
         }
         onClick={onToggleExpand}
         onKeyDown={(e) => {
@@ -266,12 +200,36 @@ export function BibBacklinksInline({
           }
         }}
       >
-        {isExpanded
-          ? '閉じる ▴'
-          : remainingCount > 0
-            ? `ほか${remainingCount}件 ▾`
-            : `${entries.length}箇所 ▾`}
+        <span className="bib-backlink-arrow" aria-hidden="true">
+          ↑
+        </span>
+        <span>{entries.length}か所</span>
+        <span className="bib-backlink-caret" aria-hidden="true">
+          {isExpanded ? '▴' : '▾'}
+        </span>
       </button>
+
+      {originEntry && originLetter && originFullLabel && (
+        <a
+          href={buildCitationRelativeHref(originEntry.pageId, originEntry.id)}
+          className="bib-backlink-origin is-origin"
+          data-bib-backlink={bibId}
+          data-bib-backlink-letter={originLetter}
+          data-citation-target={originEntry.id}
+          data-bib-origin="true"
+          aria-current="location"
+          title={`${originLetter}: 元の引用箇所（${originFullLabel}）へ戻る`}
+          aria-label={`元の引用箇所へ戻る（${originLetter}）：${originFullLabel}`}
+          onClick={(e) => {
+            if (!isPlainNavigationClick(e)) return;
+            e.preventDefault();
+            ctx.onJumpToCitation(originEntry, bibKey, e.detail === 0);
+          }}
+        >
+          <span aria-hidden="true">↩</span>
+          <span>元の箇所</span>
+        </a>
+      )}
     </span>
   );
 }
@@ -328,14 +286,8 @@ export function BibBacklinksPanel({
           : 0;
       const safeBottom = viewportHeight - Math.max(16, toastReserve);
 
-      const headEl = panelEl.querySelector<HTMLElement>('.bib-backlinks-panel-head');
-      const headHeight = headEl ? headEl.getBoundingClientRect().height : 40;
       const availableHeight = Math.max(64, safeBottom - safeTop);
-      const minVisibleHeight = Math.min(
-        rect.height,
-        availableHeight,
-        Math.max(Math.round(headHeight) + 64, 120)
-      );
+      const minVisibleHeight = Math.min(rect.height, availableHeight, 140);
 
       let delta = 0;
       if (rect.top < safeTop) {
@@ -403,12 +355,11 @@ export function BibBacklinksPanel({
     [handleCloseWithFocusRestore]
   );
 
-  const { groups, originItem } = useMemo(() => {
+  const groups = useMemo<ChapterCitationGroup[]>(() => {
     if (!entries || entries.length === 0) {
-      return { groups: [] as ChapterCitationGroup[], originItem: undefined as IndexedCitationItem | undefined };
+      return [];
     }
     const grouped: ChapterCitationGroup[] = [];
-    let foundOrigin: IndexedCitationItem | undefined;
 
     entries.forEach((entry, idx) => {
       const letter = formatBacklinkIndexLabel(idx);
@@ -417,9 +368,6 @@ export function BibBacklinksPanel({
         ctx?.activeOrigin?.bibId === bibId &&
         ctx?.activeOrigin?.citationId === entry.id;
       const item: IndexedCitationItem = { entry, letter, isOrigin };
-      if (isOrigin) {
-        foundOrigin = item;
-      }
 
       const last = grouped[grouped.length - 1];
       if (last && last.pageId === entry.pageId) {
@@ -433,12 +381,47 @@ export function BibBacklinksPanel({
       }
     });
 
-    return { groups: grouped, originItem: foundOrigin };
+    return grouped;
   }, [bibId, ctx?.activeOrigin, entries]);
 
   if (!ctx || !entries || entries.length <= 1) return null;
 
   const headingLabel = bibKey ? `${bibKey} の引用箇所一覧` : '引用箇所一覧';
+
+  const renderCitationLink = ({ entry, letter, isOrigin }: IndexedCitationItem) => {
+    const fullLabel = formatCitationFullLocation(entry);
+    const shortLoc = formatCitationShortLocation(entry);
+    return (
+      <a
+        key={entry.id}
+        href={buildCitationRelativeHref(entry.pageId, entry.id)}
+        className={`bib-backlinks-link${isOrigin ? ' is-origin' : ''}`}
+        data-bib-backlink={bibId}
+        data-bib-backlink-letter={letter}
+        data-citation-target={entry.id}
+        data-bib-origin={isOrigin ? 'true' : undefined}
+        aria-current={isOrigin ? 'location' : undefined}
+        title={
+          isOrigin
+            ? `${letter}: 元の引用箇所（${fullLabel}）へ戻る`
+            : `${letter}: ${fullLabel} へ移動`
+        }
+        aria-label={
+          isOrigin
+            ? `元の引用箇所へ戻る（${letter}）：${fullLabel}`
+            : `引用箇所へ移動（${letter}）：${fullLabel}`
+        }
+        onClick={(e) => {
+          if (!isPlainNavigationClick(e)) return;
+          e.preventDefault();
+          ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
+        }}
+      >
+        <span className="bib-backlinks-link-letter">{letter}</span>
+        {shortLoc && <span className="bib-backlinks-link-loc">{shortLoc}</span>}
+      </a>
+    );
+  };
 
   return (
     <div
@@ -446,78 +429,41 @@ export function BibBacklinksPanel({
       id={panelId}
       className="bib-backlinks-panel"
       role="region"
-      aria-label={`${headingLabel}（全${entries.length}件）`}
+      aria-label={`${headingLabel}（全${entries.length}か所）`}
       data-bib-backlinks-panel={bibId}
       onKeyDown={handlePanelKeyDown}
     >
-      <div className="bib-backlinks-panel-head">
-        <span className="bib-backlinks-panel-title">
-          引用箇所（全{entries.length}件）
-        </span>
-        <div className="bib-backlinks-panel-actions">
-          {originItem && (
-            <button
-              type="button"
-              className="bib-backlinks-panel-origin-btn"
-              onClick={(e) => ctx.onJumpToCitation(originItem.entry, bibKey, e.detail === 0)}
-            >
-              ↩ 元の箇所（{originItem.letter}: {formatCitationFullLocation(originItem.entry)}）
-            </button>
-          )}
-          <button
-            type="button"
-            className="bib-backlinks-panel-close"
-            onClick={handleCloseWithFocusRestore}
-            aria-label="引用箇所一覧を閉じる"
-          >
-            閉じる ×
-          </button>
-        </div>
-      </div>
-
       <div className="bib-backlinks-panel-body">
-        {groups.map((group, gIdx) => (
-          <div key={`${group.pageId}-${gIdx}`} className="bib-backlinks-group">
-            <span className="bib-backlinks-group-chapter">{group.pageLabel}</span>
-            <div className="bib-backlinks-group-items">
-              {group.items.map(({ entry, letter, isOrigin }) => {
-                const fullLabel = formatCitationFullLocation(entry);
-                const shortLoc = formatCitationShortLocation(entry);
-                return (
-                  <a
-                    key={entry.id}
-                    href={buildCitationRelativeHref(entry.pageId, entry.id)}
-                    className={`bib-backlinks-chip${isOrigin ? ' is-origin' : ''}`}
-                    data-bib-backlink={bibId}
-                    data-bib-backlink-letter={letter}
-                    data-citation-target={entry.id}
-                    data-bib-origin={isOrigin ? 'true' : undefined}
-                    aria-current={isOrigin ? 'location' : undefined}
-                    title={
-                      isOrigin
-                        ? `${letter}: 元の引用箇所（${fullLabel}）へ戻る`
-                        : `${letter}: ${fullLabel} へ移動`
-                    }
-                    aria-label={
-                      isOrigin
-                        ? `元の引用箇所へ戻る（${letter}）：${fullLabel}`
-                        : `引用箇所へ移動（${letter}）：${fullLabel}`
-                    }
-                    onClick={(e) => {
-                      if (!isPlainNavigationClick(e)) return;
-                      e.preventDefault();
-                      ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
-                    }}
-                  >
-                    <span className="bib-backlinks-chip-letter">{letter}</span>
-                    <span className="bib-backlinks-chip-loc">{shortLoc}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        {groups.map((group, gIdx) => {
+          const [firstItem, ...restItems] = group.items;
+          return (
+            <Fragment key={`${group.pageId}-${gIdx}`}>
+              {gIdx > 0 && ' '}
+              <span className="bib-backlinks-group">
+                <span className="bib-backlinks-group-lead">
+                  <span className="bib-backlinks-group-chapter">{group.pageLabel}</span>
+                  {firstItem && renderCitationLink(firstItem)}
+                </span>
+                {restItems.map((item) => (
+                  <Fragment key={item.entry.id}>
+                    {' '}
+                    {renderCitationLink(item)}
+                  </Fragment>
+                ))}
+              </span>
+            </Fragment>
+          );
+        })}
       </div>
+      <button
+        type="button"
+        className="bib-backlinks-panel-close"
+        onClick={handleCloseWithFocusRestore}
+        title="引用箇所一覧を閉じる"
+        aria-label="引用箇所一覧を閉じる"
+      >
+        ×
+      </button>
     </div>
   );
 }
