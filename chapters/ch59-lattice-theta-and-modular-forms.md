@@ -1,10 +1,10 @@
 # 第<!--chnum:modular-forms-theta-->59<!--/chnum-->章 モジュラー群の基本領域とモジュラー形式——変換則・格子テータと楕円点軌道
 
-<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->では、$8$次元の偶自己双対格子$E_8$において長さの二乗が$2$の最短ベクトルが$240$本であることを数えた（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->では、長さの二乗が$4$のベクトルが$2160$本であることも求めた）。では、すべての$n \in \mathbb{N}$について$B(x, x) = 2n$を満たす$E_8$の格子点個数を決定するにはどうすればよいだろうか。
+<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->では、$8$次元の偶自己双対格子$E_8$において長さの二乗が$2$の最短ベクトルが$240$本であることを数え、さらに<!--ref:lattice-poisson-theta#thm-58-4|定理 {n}.4-->[定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->でテータ級数$\theta_{E_8}(\tau)$の$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$を導いた（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->では、長さの二乗が$4$のベクトルが$2160$本であることも確認した）。
 
-別の見方から問いを立てよう。テータ級数$\theta_{E_8}(\tau) = 1 + 240u + 2160u^2 + \cdots$（$u = e(\tau) = e^{2\pi i\tau}$）には無限個のフーリエ係数が並んでいるのに、先頭の定数項$1$だけで残りの全係数が一意に決まってしまうのはなぜだろうか。
+しかし、周期$1$をもつ正則関数だけなら$1, u, u^2, \dots$（$u = e(\tau) = e^{2\pi i\tau}$）という無限個の波が自由に並び、係数$240, 2160, \dots$を縛ることはできない。では、周期$1$の対称性に反転$\tau \mapsto -1/\tau$を合わせると、上半平面$\mathbb{H}$全体で関数はどれほど狭い領域と変換則の制約を受けるのだろうか。
 
-手がかりは<!--ref:lattice-poisson-theta#thm-58-4|第{n}章 定理 {n}.4-->[第58章 定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->の$2$つの変換則$\theta_{E_8}(\tau + 1) = \theta_{E_8}(\tau)$および$\theta_{E_8}(-1/\tau) = \tau^4\theta_{E_8}(\tau)$にある。変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は群$\mathrm{PSL}_2(\mathbb{Z})$を、対応する標準行列は$\mathrm{SL}_2(\mathbb{Z})$を生成し、上半平面$\mathbb{H}$は閉基本領域$\mathcal{F}$の像で敷き詰められる。重さ$k \ge 0$のモジュラー形式が無限遠点で持てる零点の位数に上限があると分かれば、先頭の指定個数の係数が一致する$2$つの形式の差は恒等的に$0$となり、とくに$k = 4$では定数項$1$個だけで関数が決まって続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->での係数決定へつながる。
+本章では<!--ref:modular-forms-theta#sec-59-1|§{n}.1-->[§59.1](#sec-59-1)<!--/ref-->でこの$2$つの変換が生成する群$\mathrm{SL}_2(\mathbb{Z})$と基本領域$\mathcal{F}$による敷き詰めおよび境界の貼り合わせを証明し、<!--ref:modular-forms-theta#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->で無限遠点での正則性を備えた**モジュラー形式空間**$M_k$・$S_k$を定めて、任意の偶自己双対格子の階数が$8$の倍数になり$\theta_{E_8} \in M_4$に収まることを示す。さらに<!--ref:modular-forms-theta#sec-59-3|§{n}.3-->[§59.3](#sec-59-3)<!--/ref-->で基本領域の境界に現れる特別な固定点（楕円点$i, \rho$）の安定化群を分類し、変換則だけで関数値がゼロに強制される様子を確かめて、続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->の零点計数と空間次元の決定へ橋を架ける。
 
 ---
 
@@ -27,7 +27,7 @@ $$
 
 である。
 
-まず任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$と$\tau = x + iy \in \mathbb{H}$（$x \in \mathbb{R},\ y > 0$）に対し、分母$c\tau + d = (cx + d) + icy$は$c = 0$なら$ad = 1$より$d = \pm 1 \ne 0$、$c \ne 0$なら虚部$cy \ne 0$ゆえ常に$0$でない。さらに$(a\tau + b)\overline{(c\tau + d)}$の虚部は$(ad - bc)y = y > 0$に等しいから、商$\frac{a\tau + b}{c\tau + d}$は$\operatorname{Im}\!\left(\frac{a\tau + b}{c\tau + d}\right) = \frac{y}{\lvert c\tau + d\rvert^2} > 0$を満たし、再び$\mathbb{H}$に入る。
+まず任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$と$\tau = x + iy \in \mathbb{H}$（$x \in \mathbb{R},\ y > 0$）に対し、分母$c\tau + d = (cx + d) + icy$は$c = 0$なら$ad = 1$より$d = \pm 1 \ne 0$、$c \ne 0$なら虚部$cy \ne 0$ゆえ常に$0$でない。さらに$(a\tau + b)\overline{(c\tau + d)}$の虚部は$(ad - bc)y = y > 0$に等しいから、商$\frac{a\tau + b}{c\tau + d}$は$\operatorname{Im}\!\left(\frac{a\tau + b}{c\tau + d}\right) = \frac{y}{\lvert c\tau + d\rvert^2} > 0$を満たし、再び$\mathbb{H}$に入る。なお$\gamma$を$-\gamma$に替えると分子・分母の符号が揃って消えるため$\mathbb{H}$上の点としては同じ位置へ移るが、分母$c\tau + d$の符号は反転して変換則の奇数乗の効き方を変えるため、行列の群$\mathrm{SL}_2(\mathbb{Z})$と作用の群$\mathrm{PSL}_2(\mathbb{Z})$を区別しておく必要がある。
 
 <a id="def-59-1"></a>
 > **定義 59.1（モジュラー群の作用・生成元$T, S$と基本領域$\mathcal{F}$）**
@@ -285,7 +285,7 @@ $$
 
 (ii)$\implies$(iii)は$u \to 0$で有限極限$a_0$をもつことから十分小さい穿孔円板$0 < \lvert u\rvert \le e^{-2\pi Y_1}$上で極限値の絶対値$+ 1$（$\lvert a_0\rvert + 1$）以下となる。(iii)$\implies$(i)は$D^*(0, e^{-2\pi Y_1})$での有界性からリーマンの除去可能特異点定理（<!--ref:residues#thm-9-2|第{n}章 定理 {n}.2-->[第9章 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->(1)）を適用すれば従う。$\blacksquare$
 
-たとえば$f(\tau) := e(-\tau) = u^{-1}$は$\mathbb{H}$上正則で周期$1$をもつが、$S$による変換則を満たさず$\operatorname{Im}(\tau) \to +\infty$で発散する。格子テータ級数のように正則性と変換則に加え無限遠点での振る舞いまで整った関数を取り出すため、次の空間を定義する。
+たとえば$f(\tau) := e(-\tau) = u^{-1}$は$\mathbb{H}$上正則で周期$1$をもつが、$S$による変換則を満たさず$\operatorname{Im}(\tau) \to +\infty$で発散する。また変換則を満たす有理型関数を考えても、$u = 0$に極（負べきの項）を許すと任意の階数で自由度が増え続けて空間が無限次元になる。格子テータ級数のように正則性と変換則に加え無限遠点での振る舞いまで整った関数を取り出すため、次の空間を定義する。
 
 <a id="def-59-2"></a>
 > **定義 59.2（モジュラー形式空間$M_k$と尖点形式空間$S_k$）**
@@ -299,7 +299,7 @@ $$
 
 各条件が線形結合で保たれるため$M_k$は$\mathbb{C}$上のベクトル空間であり、定数項をとる線形写像$M_k \to \mathbb{C}$（$f \mapsto a_0 = f(\infty)$）の核として$S_k$は$M_k$内で余次元が高々$1$の部分空間をなす（有限次元性は<!--ref:valence-formula-eisenstein#sec-60-2|第{n}章 §{n}.2-->[第60章 §60.2](./ch60-valence-formula-and-eisenstein-series.md#sec-60-2)<!--/ref-->で証明する）。また$f_1 \in M_{k_1}$と$f_2 \in M_{k_2}$の積は$f_1 f_2 \in M_{k_1 + k_2}$となり、少なくとも一方が尖点形式なら$f_1 f_2 \in S_{k_1 + k_2}$である。
 
-次に<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数がこの空間に属することを確認する。次の定理は**ドン・ザギエ**（Don Zagier）の概説[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 に対応する結果である。ここでは<!--ref:lattice-poisson-theta#prop-58-3|第{n}章 命題 {n}.3-->[第58章 命題 58.3](./ch58-lattice-poisson-and-theta-series.md#prop-58-3)<!--/ref-->の反転公式から、標数$2$の交代形式の線形代数と$W(\tau) := (ST)\tau = -\frac{1}{\tau + 1}$の$3$回反復を用いて証明する。固定点$\rho = W(\rho)$を直接代入すると$\theta_L(\rho)$で割る議論になりがちだが、固定点では関数値が零になりうるため正当化できない<!--mn:mn-59-4-->。
+次に<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数がこの空間に属することを確認する。次の定理はザギエの概説[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 に対応する結果である。ここでは<!--ref:lattice-poisson-theta#prop-58-3|第{n}章 命題 {n}.3-->[第58章 命題 58.3](./ch58-lattice-poisson-and-theta-series.md#prop-58-3)<!--/ref-->の反転公式から、標数$2$の交代形式の線形代数と$W(\tau) := (ST)\tau = -\frac{1}{\tau + 1}$の$3$回反復を用いて証明する。固定点$\rho = W(\rho)$を直接代入すると$\theta_L(\rho)$で割る議論になりがちだが、固定点では関数値が零になりうるため正当化できない<!--mn:mn-59-4-->。
 
 ::: margin mn-59-4 | 固定点での零割りの回避 | 固定点では関数値が零になりうるため正当化できない
 実際、後の<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->(3)で証明する通り$\theta_{E_8}(\rho) = 0$となります。固定点で割らずに一般の$\tau \in \mathbb{H}$で$3$回反復し、すべての項が正になる点$\tau = i$を代入して$\theta_L(i) > 0$で割ります。こうすれば零で割る心配がありません。
@@ -377,20 +377,14 @@ $$
 ## §59.3 モジュラー群の固定部分群と楕円点$i, \rho$の軌道分類
 
 ::: prereq
-### 複素線積分とML評価 | <!--ref:cauchy-integral#def-7-1|第{n}章 §{n}.1 定義 {n}.1-->[第7章 §7.1 定義 7.1](./ch07-cauchy-integral-and-analyticity.md#def-7-1)<!--/ref-->・<!--ref:cauchy-integral#lem-7-1|補題 {n}.1-->[補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->
-区分的$C^1$級曲線に沿う複素線積分、逆向き曲線の符号反転、および弧長によるML評価。
-
-### 零点の位数と対数微分の留数 | <!--ref:argument-products#def-10-1|第{n}章 §{n}.1 定義 {n}.1-->[第10章 §10.1 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->・<!--ref:argument-products#lem-10-1|補題 {n}.1-->[補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->
-恒等的に零でない正則関数の局所因数分解、コンパクト集合上の零点の有限性、および$\operatorname{Res}_{z = a}(f'/f) = \operatorname{ord}_a(f)$。
-
-### 基本領域と境界同値分類 | <!--ref:modular-forms-theta#thm-59-1|§{n}.1 定理 {n}.1-->[§59.1 定理 59.1](#thm-59-1)<!--/ref-->
+### 基本領域と境界同値分類 | <!--ref:modular-forms-theta#def-59-1|§{n}.1 定義 {n}.1-->[§59.1 定義 59.1](#def-59-1)<!--/ref-->・<!--ref:modular-forms-theta#thm-59-1|定理 {n}.1-->[定理 59.1](#thm-59-1)<!--/ref-->
 $\mathcal{F}$による$\mathbb{H}$の被覆、内点の非同値性、および境界上の同値対と自己固定変換の分類。
 
-### モジュラー形式と$u$展開 | <!--ref:modular-forms-theta#lem-59-1|§{n}.2 補題 {n}.1-->[§59.2 補題 59.1](#lem-59-1)<!--/ref-->・<!--ref:modular-forms-theta#def-59-2|定義 {n}.2-->[定義 59.2](#def-59-2)<!--/ref-->
-重さ$k$の変換則と穿孔開円板上の正則展開$\widetilde{f}(u) = \sum_{n=0}^\infty a_n u^n$（$u = e(\tau)$）。
+### モジュラー形式の定義と$\theta_{E_8} \in M_4$ | <!--ref:modular-forms-theta#def-59-2|§{n}.2 定義 {n}.2-->[§59.2 定義 59.2](#def-59-2)<!--/ref-->・<!--ref:modular-forms-theta#thm-59-2|定理 {n}.2-->[定理 59.2](#thm-59-2)<!--/ref-->
+重さ$k$の変換則および偶自己双対格子の階数条件$8 \mid r$と$\theta_{E_8} \in M_4$。
 :::
 
-基本領域$\mathcal{F}$の境界に沿う周回積分で零点を数えるには、$\mathbb{H}$内の軌道と安定化群を確定し、$\mathbb{H}$内の零点位数の軌道不変性と無限遠点での位数を区別して零点の有限性を押さえたうえで、境界上の点を小円板でくりぬく準備を整える必要がある。
+基本領域$\mathcal{F}$の内点$\tau \in \mathcal{F}^\circ$が$\gamma = \pm I$でしか自分自身に戻らないのに対し、境界$\partial\mathcal{F}$の角にあたる点$i$や$\rho, \rho + 1$では非自明な変換が点を固定し、その周りの内角も$\frac{1}{2}$や$\frac{1}{3}$に縮む。この固定部分群の構造を軌道ごとに分類しよう。
 
 点$\tau \in \mathbb{H}$に対する**安定化群**（stabilizer）を$\Gamma_\tau := \{\gamma \in \mathrm{SL}_2(\mathbb{Z}) : \gamma\tau = \tau\}$、$\mathrm{PSL}_2(\mathbb{Z})$における**射影安定化群**（projective stabilizer）を
 
@@ -413,6 +407,16 @@ $$
 **証明.** **(1)** $\tau \in \mathcal{F}$に対し<!--ref:modular-forms-theta#thm-59-1|定理 {n}.1-->[定理 59.1](#thm-59-1)<!--/ref-->(2)から自己固定される類$[\gamma]$を読み取ればよい。さらに$(ST)^2 = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix} = T^{-1}S$より$[(ST)^2] = [T^{-1}S]$、$(ST^{-1})^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix} = -TS$より$[(ST^{-1})^2] = [TS]$である。
 
 **(2)** 定理 59.1(1)より任意の軌道は$\mathcal{F}$と交わるため、共役性と(1)および$T\rho = \rho + 1$から楕円点の軌道は$[i], [\rho]$に限られ、他の軌道については定理 59.1(2)より代表元が確定する。$\blacksquare$
+
+楕円点の存在がモジュラー形式の値にどう効くかを具体例で確かめよう。$\tau = i$は$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$で固定されるから、任意の$f \in M_k$に$f(Si) = i^k f(i)$を当てはめると$f(i) = i^k f(i)$となる。たとえば重さ$k = 6$では$i^6 = -1$ゆえ$f(i) = -f(i)$となり、**両辺を$f(i)$で約分することはできず、$f(i) = 0$が強制される**。同様に$\tau = \rho = e(1/3)$は$ST = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$で固定され、$\rho + 1 = -\rho^2$ゆえ$f \in M_4$では
+
+$$
+f(\rho) = (\rho + 1)^4 f(\rho) = (-\rho^2)^4 f(\rho) = \rho^2 f(\rho)
+$$
+
+となる。$\rho^2 \ne 1$であるから、任意の$f \in M_4$、とくに<!--ref:modular-forms-theta#thm-59-2|定理 {n}.2-->[定理 59.2](#thm-59-2)<!--/ref-->の$\theta_{E_8} \in M_4$は**$\theta_{E_8}(\rho) = \theta_{E_8}(\rho + 1) = 0$を必ず満たす**（だからこそ<!--ref:modular-forms-theta#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->で固定点$\rho$を避けて$\theta_L(i) > 0$を使ったのである）。
+
+こうして「変換則を満たす関数が境界の固定点でどう縛られるか」は見えたが、まだ謎が残る。$\theta_{E_8}$には強制された$\rho$以外の零点があるのか、また定数項$0$の重さ$4$モジュラー形式（尖点形式）が存在し得るのか。さらに、楕円点$i, \rho$で安定化群の位数が$e_i = 2, e_\rho = 3$へ増えるほど基本領域の角の割合が$\frac{1}{2}, \frac{1}{3}$に縮むこの現象は、次章<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で零点の重み$\frac{1}{2}, \frac{1}{3}$として空間の次元を確定するだけでなく、のちの第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）で対称性の多いエルミート格子を自己同型群の位数の逆数で重み付けする発想にも直結していく。
 
 ---
 

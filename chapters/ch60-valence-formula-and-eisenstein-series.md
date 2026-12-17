@@ -1,17 +1,28 @@
 # 第<!--chnum:valence-formula-eisenstein-->60<!--/chnum-->章 零点の位数公式とアイゼンシュタイン級数——空間の有限次元性と$E_8$の点数公式
 
-<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->では$8$次元の偶自己双対格子$E_8$について、長さの二乗が$2$の最短ベクトルを座標の組合せで数えて$240$本を得た。では長さの二乗が$4, 6, \dots, 2n$（$n \in \mathbb{N}$）の格子点は何本あるだろうか。実はすべての$n \ge 1$に対し、その本数は約数の$3$乗和$\sigma_3(n) = \sum_{d \mid n} d^3$の$240$倍、すなわち$n = 2$で$240(1^3 + 2^3) = 2160$本、$n = 3$で$240(1^3 + 3^3) = 6720$本になる。
+<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->では、$8$次元の偶自己双対格子$E_8$のテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属すること（<!--ref:modular-forms-theta#thm-59-2|定理 {n}.2-->[定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->）と、楕円点$\rho = e(1/3)$での変換則から$\theta_{E_8}(\rho) = 0$が強制されることを確かめた。しかし、$\theta_{E_8}(\tau) = 1 + 240u + 2160u^2 + \cdots$と同じ定数項$1$をもつ重さ$4$のモジュラー形式が他にも存在しないのかは、変換則と固定点の評価だけではまだ決められない。
 
-殻ごとに数え上げずに全係数が決まる理由は、<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で偏角の原理（<!--ref:argument-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->）から導いた$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$にある。格子と無関係に定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）を構成できれば、定数項$1$だけで$\theta_{E_8} = E_4$が従い、最短ベクトル$240$本の比較で残りの全係数が定まる。
+もし基本領域$\mathcal{F}$の境界を一周して零点の総数を数え上げ、重さ$k$の空間の自由度そのものを有限次元に縛り切れれば何が起こるだろうか。とくに$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$が従えば、格子とは独立に定義した定数項$1$の重さ$4$モジュラー形式（アイゼンシュタイン級数$E_4$）と$\theta_{E_8}$が恒等的に一致し、$n = 1$の$240$本や$n = 2$の$2160$本だけでなくすべての$n \in \mathbb{N}$に対する殻の点数$r_{E_8}(n) = 240\sigma_3(n)$が同時に決定される。
 
-一方、重さ$12$で初めて**尖点形式**（カスプ形式）の空間$S_k(\mathrm{SL}_2(\mathbb{Z}))$が非零になると、定数項だけでは形式を区別できない。後半では双曲面積に基づくピーターソン内積とポアンカレ級数$P_m$を構成し、基本領域を縦帯へ開展する積分で第$m$フーリエ係数を取り出す公式を証明する。この枠組みは<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の代数的保型形式と<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->のテータリフト鎖へつながる。
+本章では<!--ref:valence-formula-eisenstein#sec-60-1|§{n}.1-->[§60.1](#sec-60-1)<!--/ref-->〜<!--ref:valence-formula-eisenstein#sec-60-2|§{n}.2-->[§60.2](#sec-60-2)<!--/ref-->で境界上の小円弧が切り取る角度の割合から**零点の位数公式**と空間$M_k$・$S_k$の有限次元性を証明し、<!--ref:valence-formula-eisenstein#sec-60-3|§{n}.3-->[§60.3](#sec-60-3)<!--/ref-->でアイゼンシュタイン級数を構成して$E_8$格子の全殻点数公式を導く。さらに重さ$12$では定数項$0$の**尖点形式**$\Delta \in S_{12}$が現れて定数項だけでは形式が決まらなくなることを確認し、一般のフーリエ係数を取り出す次章<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の問いへとつなぐ。
 
 ---
 
 <a id="sec-60-1"></a>
 ## §60.1 尖点と楕円点における零点の位数と小円弧積分
 
-次に、恒等的に零でないモジュラー形式$f \in M_k$（$f \not\equiv 0$）に対して、$\mathbb{H}$内の各点における位数$\operatorname{ord}_{\tau_0}(f)$（<!--ref:argument-products#def-10-1|第{n}章 定義 {n}.1-->[第10章 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->(2)）と無限遠点の位数を定める<!--mn:mn-60-1-->。
+::: prereq
+### 複素線積分とML評価 | <!--ref:cauchy-integral#def-7-1|第{n}章 §{n}.1 定義 {n}.1-->[第7章 §7.1 定義 7.1](./ch07-cauchy-integral-and-analyticity.md#def-7-1)<!--/ref-->・<!--ref:cauchy-integral#lem-7-1|補題 {n}.1-->[補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->
+区分的$C^1$級曲線に沿う複素線積分、逆向き曲線の符号反転、および弧長によるML評価。
+
+### 零点の位数と対数微分の留数 | <!--ref:argument-products#def-10-1|第{n}章 §{n}.1 定義 {n}.1-->[第10章 §10.1 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->・<!--ref:argument-products#lem-10-1|補題 {n}.1-->[補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->
+恒等的に零でない正則関数の局所因数分解、コンパクト集合上の零点の有限性、および$\operatorname{Res}_{z = a}(f'/f) = \operatorname{ord}_a(f)$。
+
+### 基本領域・境界の貼り合わせとモジュラー形式 | <!--ref:modular-forms-theta#thm-59-1|第{n}章 §{n}.1 定理 {n}.1-->[第59章 §59.1 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->・<!--ref:modular-forms-theta#def-59-2|§{n}.2 定義 {n}.2-->[§59.2 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->
+$\mathcal{F}$による被覆と境界同値分類、および空間$M_k$・$S_k$の定義。
+:::
+
+<!--ref:argument-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->（偏角の原理）を基本領域$\mathcal{F}$に適用したいが、そのままでは$2$つの障害がある。第$1$に$\mathcal{F}$は上方（$\operatorname{Im}(\tau) \to +\infty$）へ非有界に伸びていること、第$2$に前章末尾で見た$\theta_{E_8}(\rho) = 0$のように零点が境界$\partial\mathcal{F}$上や角$i, \rho, \rho + 1$に乗りうることである。そこでまず、恒等的に零でないモジュラー形式$f \in M_k$（$f \not\equiv 0$）に対して$\mathbb{H}$内の各点における位数$\operatorname{ord}_{\tau_0}(f)$（<!--ref:argument-products#def-10-1|第{n}章 定義 {n}.1-->[第10章 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->(2)）と無限遠点の位数を定める<!--mn:mn-60-1-->。これにより、十分高い水平線より上では零点がなくなることを示して$\mathcal{F}$を有界に切り取れる。
 
 ::: margin mn-60-1 | 無限遠点の局所座標 | 無限遠点の位数を定める
 写像$u = e(\tau)$は幅$1$の半開帯$\{\tau \in \mathbb{H} : -\frac{1}{2} \le \operatorname{Re}(\tau) < \frac{1}{2}\}$を穿孔開円板$D^*(0, 1)$へ全単射で写し、無限遠点$\infty$に$u = 0$を補います。よって無限遠点での零点位数は$\widetilde{f}(u)$の$u = 0$における零点位数として定めます。
@@ -51,7 +62,7 @@ $$
 
 **(2)** $m_\infty := \operatorname{ord}_\infty(f)$に対し$D(0, 1)$上で$\widetilde{f}(u) = u^{m_\infty} g(u)$（$g$は正則かつ$g(0) \ne 0$）と書ける。ある$\delta_0 \in (0, e^{-2\pi})$に対し$\lvert u\rvert \le \delta_0$で$g(u) \ne 0$となるから、$Y_0 := -\frac{\log\delta_0}{2\pi} > 1$とおけば$\operatorname{Im}(\tau) \ge Y_0$で$f(\tau) \ne 0$である。さらに$\mathcal{F}_{Y_0}$は$\mathbb{H}$のコンパクト部分集合ゆえ、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(1)より$\mathcal{F}_{Y_0}$内の零点は有限個であり、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)と(1)から零点軌道も有限個である。$\blacksquare$
 
-続いて、境界上の点を小円板でくりぬいて迂回する際の極限公式と、$T, S$による境界の切り口の対応を示す。
+続いて第$2$の障害、すなわち境界$\partial\mathcal{F}$上の点を小円板でくりぬいて迂回する際の極限公式と、$T, S$による境界の切り口の対応を準備する。<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->より、位数$m$の零点$z_0$の近傍で$f'/f$は$\frac{m}{z - z_0} + \psi(z)$（$\psi$は正則）と書ける。反時計回りの全周（角度$2\pi$）なら<!--ref:cauchy-integral#lem-7-1|第{n}章 補題 {n}.1-->[第7章 補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->により$\frac{1}{2\pi i}\int \frac{m}{z - z_0}\,dz = m$を返すが、境界上の点$z_0$を領域の内側から**時計回り**に角度$\Delta\theta$だけ迂回する小円弧は、全周の割合$-\frac{\Delta\theta}{2\pi}$に対応する。たとえば垂直辺や点$i$のような半円迂回（$\Delta\theta = \pi$）は全周の半分$-\frac{1}{2}m$を、角$\rho$や$\rho + 1$の迂回（$\Delta\theta = \frac{\pi}{3}$）は全周の$\frac{1}{6}$にあたる$-\frac{1}{6}m$を切り出すことになる。これを厳密な誤差評価とともに定式化しよう。
 
 <a id="lem-60-2"></a>
 > **補題 60.2（時計回り小円弧極限と境界の切り口）**
@@ -116,7 +127,7 @@ $T$による左右縦辺の対と$S$による左右単位円半弧の逆向き�
 > \operatorname{ord}_\infty(f) + \frac{1}{2}\operatorname{ord}_i(f) + \frac{1}{3}\operatorname{ord}_\rho(f) + \sum_{[\tau]}^{\prime} \operatorname{ord}_\tau(f) = \frac{k}{12}. \tag{60.1}
 > $$
 >
-> ここで$\sum^{\prime}$は楕円点軌道$[i], [\rho]$を除く$\mathrm{SL}_2(\mathbb{Z}) \backslash \mathbb{H}$の各軌道$[\tau]$から代表元$\tau$を$1$つずつ選んでとる和（有限個を除き$0$）である。位数$e_\tau = \#\overline{\Gamma}_\tau$を用いれば、式 (60.1) は$\operatorname{ord}_\infty(f) + \sum_{[\tau] \in \mathrm{SL}_2(\mathbb{Z}) \backslash \mathbb{H}} \frac{\operatorname{ord}_\tau(f)}{e_\tau} = \frac{k}{12}$とも表される。
+> ここで$\sum^{\prime}$は楕円点軌道$[i], [\rho]$を除く$\mathrm{SL}_2(\mathbb{Z}) \backslash \mathbb{H}$の各軌道$[\tau]$から代表元$\tau$を$1$つずつ選んでとる和（有限個を除き$0$）である。位数$e_\tau = \#\overline{\Gamma}_\tau$を用いれば、式$(60.1)$は$\operatorname{ord}_\infty(f) + \sum_{[\tau] \in \mathrm{SL}_2(\mathbb{Z}) \backslash \mathbb{H}} \frac{\operatorname{ord}_\tau(f)}{e_\tau} = \frac{k}{12}$とも表される。
 
 **証明.** **ステップ1（切断高さ$Y$とくりぬき周回路$\Gamma_{Y, \varepsilon}$）.** <!--ref:valence-formula-eisenstein#lem-60-1|補題 {n}.1-->[補題 60.1](#lem-60-1)<!--/ref-->(2)の$Y := Y_0 > 1$を固定すると、$\operatorname{Im}(\tau) \ge Y$上で$f(\tau) \ne 0$（よって$0 < \lvert u\rvert \le e^{-2\pi Y}$で$\widetilde{f}(u) \ne 0$）である。有界凸開長方形$\Omega := \{\tau = x + iy : -1 < x < 1,\ \frac{1}{2} < y < Y + 1\}$は$\overline{\Omega} \subset \mathbb{H}$なる単連結領域であり、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(1)より零点集合$Z_f \cap \Omega$は有限である。
 
@@ -171,14 +182,14 @@ $$
 
 となる。
 
-**ステップ4（時計回り小円弧の寄与と極限）.** 各$z \in B_0$において$g(\tau) := \frac{f'(\tau)}{f(\tau)}$は<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(2)より$\operatorname{Res}_{\tau = z} g(\tau) = \operatorname{ord}_z(f)$をもつ。<!--ref:modular-forms-theta#sec-59-3|第{n}章 §{n}.3-->[第59章 §59.3](./ch59-lattice-theta-and-modular-forms.md#sec-59-3)<!--/ref-->で求めた各角度幅と補題 60.2(1)（重み$-\frac{\Delta\theta}{2\pi}$）を適用して$\varepsilon \to 0+$をとると、同じ軌道の点について合計した小円弧の寄与は
+**ステップ4（時計回り小円弧の寄与と極限）.** 各$z \in B_0$において$g(\tau) := \frac{f'(\tau)}{f(\tau)}$は<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(2)より$\operatorname{Res}_{\tau = z} g(\tau) = \operatorname{ord}_z(f)$をもつ。<!--ref:valence-formula-eisenstein#sec-60-1|§{n}.1-->[§60.1](#sec-60-1)<!--/ref-->で求めた各角度幅と補題 60.2(1)（重み$-\frac{\Delta\theta}{2\pi}$）を適用して$\varepsilon \to 0+$をとると、同じ軌道の点について合計した小円弧の寄与は
 - $z = i$（$\Delta\theta = \pi$、重み$-\frac{1}{2}$）：$-\frac{1}{2}\operatorname{ord}_i(f)$、
 - 両端$z = \rho,\ \rho + 1$（各$\Delta\theta = \frac{\pi}{3}$で重み$-\frac{1}{6}$、$\operatorname{ord}_{\rho + 1}(f) = \operatorname{ord}_\rho(f)$より両端の合計の重み$-\frac{1}{3}$）：$-\frac{1}{3}\operatorname{ord}_\rho(f)$、
 - 開縦辺・開半弧の通常の対（各$\Delta\theta = \pi$で重み$-\frac{1}{2}$、対の合計の重み$-1$）：$-\operatorname{ord}_z(f)$
 
-となる。ステップ1〜4を合わせて左辺へ移項すれば、<!--ref:modular-forms-theta#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lattice-theta-and-modular-forms.md#prop-59-1)<!--/ref-->(2)の軌道代表の分類より式 (60.1) が従う。$\blacksquare$
+となる。ステップ1〜4を合わせて左辺へ移項すれば、<!--ref:modular-forms-theta#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lattice-theta-and-modular-forms.md#prop-59-1)<!--/ref-->(2)の軌道代表の分類より式$(60.1)$が従う。$\blacksquare$
 
-式 (60.1) の右辺$\frac{k}{12}$は重さ$k$だけで決まり、左辺の$4$項はすべて非負である。このことから空間$M_k$の有限次元性と$\dim_{\mathbb{C}} M_4 = 1$が導かれる。
+式$(60.1)$の右辺$\frac{k}{12}$は重さ$k$だけで決まり、左辺の$4$項は非負整数の$\operatorname{ord}$に正の重み$1, \frac{1}{2}, \frac{1}{3}, 1$を掛けた和である。たとえば$k = 2$を入れると右辺は$\frac{1}{6}$になるが、左辺の各項は$0$か$\frac{1}{3}$以上しかとれないため非零形式は存在しない（$M_2 = \{0\}$）。また$k = 4$では右辺が$\frac{1}{3}$に抑えられるため$\operatorname{ord}_\infty(f) = 0$（定数項$a_0 \ne 0$）しか許されず、$2$つの形式の差をとって$a_0$を消すと零に潰れてしまう。こうして空間$M_k$の有限次元性と$\dim_{\mathbb{C}} M_4 = 1$が導かれる。
 
 <a id="thm-60-2"></a>
 > **定理 60.2（モジュラー形式の有限次元性・先頭係数による一意決定と$M_4 = \mathbb{C}\theta_{E_8}$）**
@@ -186,8 +197,10 @@ $$
 > 2. **先頭係数による一意決定と有限次元性**：任意の整数$k \ge 0$に対し、線形写像
 >
 >    $$
->    \Phi_k\colon M_k \to \mathbb{C}^{\lfloor k/12\rfloor + 1}, \qquad
->    \sum_{n=0}^\infty a_n u^n \longmapsto \bigl(a_0, a_1, \dots, a_{\lfloor k/12\rfloor}\bigr)
+>    \begin{aligned}
+>    \Phi_k\colon M_k &\to \mathbb{C}^{\lfloor k/12\rfloor + 1}, \\
+>    \sum_{n=0}^\infty a_n u^n &\longmapsto \bigl(a_0, a_1, \dots, a_{\lfloor k/12\rfloor}\bigr)
+>    \end{aligned}
 >    $$
 >
 >    は単射である。したがって$M_k$と$S_k$は有限次元複素ベクトル空間であり、
@@ -211,13 +224,13 @@ $$
 >
 >    が成り立つ。さらに$\theta_{E_8}$の$\mathbb{H}$上の零点集合は単一の軌道$[\rho]$（$\mathcal{F}$内では$\rho$と$\rho + 1$の$2$点）のみからなり、いずれも単純零点である（$\operatorname{ord}_\rho(\theta_{E_8}) = \operatorname{ord}_{\rho + 1}(\theta_{E_8}) = 1$）。
 
-**証明.** **(1)** $k < 0$で$0 \ne f \in M_k$があれば式 (60.1) の非負な左辺と$\frac{k}{12} < 0$が矛盾する。$k$が奇数のときは<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->(1)より$M_k = \{0\}$である。
+**証明.** **(1)** $k < 0$で$0 \ne f \in M_k$があれば式$(60.1)$の非負な左辺と$\frac{k}{12} < 0$が矛盾する。$k$が奇数のときは<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->(1)より$M_k = \{0\}$である。
 
-$k = 2$では右辺が$\frac{1}{6}$であるのに対し、左辺の各項は$0$か$\frac{1}{3}$以上ゆえ一致し得ず$M_2 = \{0\}$となる。また$k < 12$で$0 \ne f \in S_k$があれば$\operatorname{ord}_\infty(f) \ge 1 > \frac{k}{12}$となり式 (60.1) に反するため$S_k = \{0\}$である。
+$k = 2$では右辺が$\frac{1}{6}$であるのに対し、左辺の各項は$0$か$\frac{1}{3}$以上ゆえ一致し得ず$M_2 = \{0\}$となる。また$k < 12$で$0 \ne f \in S_k$があれば$\operatorname{ord}_\infty(f) \ge 1 > \frac{k}{12}$となり式$(60.1)$に反するため$S_k = \{0\}$である。
 
-**(2)** $f \in \ker\Phi_k$（$2$つの形式の先頭$\lfloor k/12\rfloor + 1$個の係数が一致すれば、その差は$\ker\Phi_k$に属する）をとる。もし$f \not\equiv 0$なら$\operatorname{ord}_\infty(f) \ge \left\lfloor\frac{k}{12}\right\rfloor + 1 > \frac{k}{12}$となり式 (60.1) の$\operatorname{ord}_\infty(f) \le \frac{k}{12}$に反するため$f \equiv 0$、よって$\Phi_k$は単射である。これより$\dim_{\mathbb{C}} M_k \le \lfloor k/12\rfloor + 1$が従い、$S_k$上では$a_0 = 0$ゆえ$(a_1, \dots, a_{\lfloor k/12\rfloor})\colon S_k \to \mathbb{C}^{\lfloor k/12\rfloor}$も単射となって$\dim_{\mathbb{C}} S_k \le \lfloor k/12\rfloor$を得る。
+**(2)** $f \in \ker\Phi_k$（$2$つの形式の先頭$\lfloor k/12\rfloor + 1$個の係数が一致すれば、その差は$\ker\Phi_k$に属する）をとる。もし$f \not\equiv 0$なら$\operatorname{ord}_\infty(f) \ge \left\lfloor\frac{k}{12}\right\rfloor + 1 > \frac{k}{12}$となり式$(60.1)$の$\operatorname{ord}_\infty(f) \le \frac{k}{12}$に反するため$f \equiv 0$、よって$\Phi_k$は単射である。これより$\dim_{\mathbb{C}} M_k \le \lfloor k/12\rfloor + 1$が従い、$S_k$上では$a_0 = 0$ゆえ$(a_1, \dots, a_{\lfloor k/12\rfloor})\colon S_k \to \mathbb{C}^{\lfloor k/12\rfloor}$も単射となって$\dim_{\mathbb{C}} S_k \le \lfloor k/12\rfloor$を得る。
 
-**(3)** $k = 0$では$1 \in M_0 \setminus \{0\}$と(2)より$M_0 = \mathbb{C}$である。$k = 4$では(2)より$\dim_{\mathbb{C}} M_4 \le 1$である一方、<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref--> より$\theta_{E_8} \in M_4$は$a_0(\theta_{E_8}) = 1 \ne 0$ゆえ非零であり、$\dim_{\mathbb{C}} M_4 = 1$かつ$M_4 = \mathbb{C}\,\theta_{E_8}$が確定する。また$\operatorname{ord}_\infty(\theta_{E_8}) = 0$を式 (60.1) へ代入すると
+**(3)** $k = 0$では$1 \in M_0 \setminus \{0\}$と(2)より$M_0 = \mathbb{C}$である。$k = 4$では(2)より$\dim_{\mathbb{C}} M_4 \le 1$である一方、<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref--> より$\theta_{E_8} \in M_4$は$a_0(\theta_{E_8}) = 1 \ne 0$ゆえ非零であり、$\dim_{\mathbb{C}} M_4 = 1$かつ$M_4 = \mathbb{C}\,\theta_{E_8}$が確定する。また$\operatorname{ord}_\infty(\theta_{E_8}) = 0$を式$(60.1)$へ代入すると
 
 $$
 \frac{1}{2}\operatorname{ord}_i(\theta_{E_8}) + \frac{1}{3}\operatorname{ord}_\rho(\theta_{E_8}) + \sum_{[\tau]}^{\prime} \operatorname{ord}_\tau(\theta_{E_8}) = \frac{1}{3}
@@ -225,10 +238,12 @@ $$
 
 となり、非負整数性から$\operatorname{ord}_\rho(\theta_{E_8}) = 1$、その他はすべて$0$と一意に決まる。補題 60.1(1)と<!--ref:modular-forms-theta#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lattice-theta-and-modular-forms.md#prop-59-1)<!--/ref-->(2)より$\mathbb{H}$上の零点は単一軌道$[\rho]$（すべて単純零点）に限られる。$\blacksquare$
 
-こうして章冒頭の問いに答えられた。$\theta_{E_8}$の変換則から基本領域の零点計数を経て$\dim_{\mathbb{C}} M_4 = 1$が従い、$\theta_{E_8}(\rho) = 0$という具体例は<!--ref:modular-forms-theta#sec-59-2|第{n}章 §{n}.2-->[第59章 §59.2](./ch59-lattice-theta-and-modular-forms.md#sec-59-2)<!--/ref-->で固定点での割り算を避けた理由も裏付ける。
+こうして<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の問い——「強制された$\rho$以外に$\theta_{E_8}$や定数項$0$の重さ$4$形式は零点を持てるのか」——に完全に答えられた。$\theta_{E_8}$の零点は単純零点$\rho, \rho + 1$の軌道$[\rho]$のみであり、$\dim_{\mathbb{C}} M_4 = 1$が確定した。しかし、$\theta_{E_8}$自身が張る$1$次元空間$M_4$の中で、私たちが実際に係数計算へ持ち込めるのは今のところ$\theta_{E_8}$ただ一つである。
+
+もし格子$E_8$とはまったく別の方法で、定数項$1$をもつ重さ$4$のモジュラー形式$F \in M_4$をもう一つ構成できれば、その瞬間に$\theta_{E_8} - F \in S_4 = \{0\}$から$\theta_{E_8} = F$が成り立ち、$E_8$のすべての殻の点数が$F$の係数として一斉に読み取れる。同章の次節<!--ref:valence-formula-eisenstein#sec-60-3|§{n}.3-->[§60.3](#sec-60-3)<!--/ref-->では、その相手となる**アイゼンシュタイン級数**を構成して$E_8$の全殻点数を決定する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：重さ$4$の$1$次元性から$E_8$の全係数と代数的保型形式へ
-次章<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->では、定数項$1$で重さ$4$のアイゼンシュタイン級数$E_4(\tau)$を構成します。<!--ref:valence-formula-eisenstein#thm-60-2|定理 {n}.2-->[定理 60.2](#thm-60-2)<!--/ref-->(3)より$\theta_{E_8} = E_4$が直ちに従い、$E_8$格子の長さの二乗$2n$のベクトル個数が$240\sigma_3(n)$本と確定します。さらに<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->〜<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
+次節<!--ref:valence-formula-eisenstein#sec-60-3|§{n}.3-->[§60.3](#sec-60-3)<!--/ref-->で構成する定数項$1$・重さ$4$のアイゼンシュタイン級数$E_4(\tau)$は、<!--ref:valence-formula-eisenstein#thm-60-2|定理 {n}.2-->[定理 60.2](#thm-60-2)<!--/ref-->(3)より直ちに$\theta_{E_8} = E_4$を与え、$E_8$格子の長さの二乗$2n$のベクトル個数を$240\sigma_3(n)$本と確定します。さらに第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）では、本章で扱った安定化群と有限次元空間の構造が総定値ユニタリ群上の代数的保型形式と対比されます。
 :::
 
 ---
@@ -240,8 +255,8 @@ $$
 ### 複素指数関数・正則関数列と余接関数の部分分数展開 | <!--ref:complex-powers#prop-6-2|第{n}章 §{n}.3 命題 {n}.2-->[第6章 §6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->・<!--ref:identity-continuation#thm-8-3|第{n}章 §{n}.2 定理 {n}.3-->[第8章 §8.2 定理 8.3](./ch08-identity-theorem-and-zeta-extension.md#thm-8-3)<!--/ref-->・<!--ref:infinite-products#prop-11-1|第{n}章 §{n}.2 命題 {n}.1-->[第11章 §11.2 命題 11.1](./ch11-infinite-products-and-sine.md#prop-11-1)<!--/ref-->
 $e(z)$の絶対値と周期性、広義一様収束する正則関数列の極限の正則性と項別微分、および$\pi\cot(\pi z)$の部分分数展開。
 
-### ゼータ級数の収束と正偶数の特殊値 | <!--ref:zeta-euler#lem-4-1|第{n}章 §{n}.1 補題 {n}.1-->[第4章 §4.1 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->・<!--ex:functional-equation#exr-14-1|第{n}章 問題 {n}.1-->[第14章 問題 14.1](../exercises/ex14.md#exr-14-1)<!--/ex-->
-実数$s$に対する級数$\sum_{n=1}^\infty n^{-s}$の収束判定（$s > 1$で収束、$s \le 1$で発散）、および$\zeta(6) = \pi^6/945$。
+### ゼータ級数の収束とベルヌーイ数・正偶数の特殊値 | <!--ref:zeta-euler#lem-4-1|第{n}章 §{n}.1 補題 {n}.1-->[第4章 §4.1 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->・<!--ref:continuation#lem-13-2|第{n}章 §{n}.3 補題 {n}.2-->[第13章 §13.3 補題 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#lem-13-2)<!--/ref-->・<!--ref:continuation#thm-13-2|定理 {n}.2-->[定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->・<!--ref:functional-equation#thm-14-1|第{n}章 §{n}.1 定理 {n}.1-->[第14章 §14.1 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->
+実数$s$に対する級数$\sum_{n=1}^\infty n^{-s}$の収束判定（$s > 1$で収束、$s \le 1$で発散）、ベルヌーイ数$B_6 = \frac{1}{42}$、$\zeta(-5) = -\frac{1}{252}$、および非対称形関数等式。
 
 ### 格子テータ級数と$E_8$格子 | <!--ref:lattice-poisson-theta#def-58-4|第{n}章 §{n}.4 定義 {n}.4-->[第58章 §58.4 定義 58.4](./ch58-lattice-poisson-and-theta-series.md#def-58-4)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-58-4|§{n}.5 定理 {n}.4-->[§58.5 定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->
 偶格子の殻計数関数$r_L(n)$と$\theta_L(\tau)$、および$E_8$格子の偶自己双対性と$r_{E_8}(1) = 240$。
@@ -249,15 +264,17 @@ $e(z)$の絶対値と周期性、広義一様収束する正則関数列の極�
 ### モジュラー形式と零点の位数公式 | <!--ref:modular-forms-theta#lem-59-1|第{n}章 §{n}.2 補題 {n}.1-->[第59章 §59.2 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->・<!--ref:modular-forms-theta#def-59-2|定義 {n}.2-->[定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->・<!--ref:modular-forms-theta#thm-59-2|定理 {n}.2-->[定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->・<!--ref:valence-formula-eisenstein#lem-60-1|§{n}.1 補題 {n}.1-->[§60.1 補題 60.1](#lem-60-1)<!--/ref-->・<!--ref:valence-formula-eisenstein#thm-60-1|§{n}.2 定理 {n}.1-->[§60.2 定理 60.1](#thm-60-1)<!--/ref-->
 $T, S$による変換則と$u = e(\tau)$展開の判定、$M_k$の積の性質、$\theta_{E_8} \in M_4$、零点位数の軌道不変性、および零点の位数公式。
 
-### モジュラー形式空間の次元上界と$M_4$ | <!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 §{n}.2 定理 {n}.2-->[第60章 §60.2 定理 60.2](#thm-60-2)<!--/ref-->
+### モジュラー形式空間の次元上界と$M_4$ | <!--ref:valence-formula-eisenstein#thm-60-2|§{n}.2 定理 {n}.2-->[§60.2 定理 60.2](#thm-60-2)<!--/ref-->
 整数$k \ge 0$に対する$M_k$の有限次元性と先頭$\lfloor k/12\rfloor + 1$係数による一意決定、$S_k = \{0\}$（$k < 12$）、および$\dim_{\mathbb{C}} M_4 = 1$。
 :::
 
-以下、本章では$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く（係数$a_f(n)$は<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の$a_n$と同じである）。また$n \in \mathbb{N}$と$r \in \mathbb{Z}_{\ge 0}$に対し、約数べき和を$\sigma_r(n) := \sum_{d \mid n} d^r$と定める。
+### アイゼンシュタイン級数の構成と周期格子和
 
-<!--ref:lattice-poisson-theta#def-58-4|第{n}章 定義 {n}.4-->[第58章 定義 58.4](./ch58-lattice-poisson-and-theta-series.md#def-58-4)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-58-4|定理 {n}.4-->[定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->および<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->より、偶格子$(L, B)$の二次形式$Q(x) = \frac{1}{2}B(x, x)$の殻計数関数$r_L(n) := \#\{x \in L : Q(x) = n\}$に対して$\theta_L(\tau) = 1 + \sum_{n=1}^\infty r_L(n)u^n$が定まり、とくに$\theta_{E_8} \in M_4$かつ$r_{E_8}(1) = 240$が成り立つ。
+以下、本節では$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く（係数$a_f(n)$は<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の$a_n$と同じである）。また$n \in \mathbb{N}$と$r \in \mathbb{Z}_{\ge 0}$に対し、約数べき和を$\sigma_r(n) := \sum_{d \mid n} d^r$と定める。
 
-$\dim_{\mathbb{C}} M_4 = 1$から$\theta_{E_8}$を特定するため、$(a\tau + b)^{-k}$を$(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$全体にわたって足し上げ、和の添字の入れ替えで$T, S$の変換則を保つ級数を構成する。この級数の構成と$E_8$への応用は、ザギエの講義録[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 直後およびミルンの講義録[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4（<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で注記した通り同書も変換則の指数を重さと呼び、Proposition 4.7 の$G_k$の添字が本書の$G_{2k}$に対応するだけである）に沿う。なお重さ$8$の級数$E_8(\tau)$は格子$E_8$とは別の対象である。
+$\dim_{\mathbb{C}} M_4 = 1$から$\theta_{E_8}$を特定するため、$(a\tau + b)^{-k}$を$(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$全体にわたって足し上げ、和の添字の入れ替えで$T, S$の変換則を保つ級数を構成する。この級数の構成と$E_8$格子への応用は、ザギエの講義録[`[ZagMF]`](../references/bibliography.md#bib-zagmf) Proposition 12 直後およびミルンの講義録[`[MilneMF]`](../references/bibliography.md#bib-milnemf) §§3–4（<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で注記した通り同書も変換則の指数を重さと呼び、Proposition 4.7 の$G_k$の添字が本書の$G_{2k}$に対応するだけである）に沿う。
+
+ここで記号の混同に注意しよう。**$8$次元格子$E_8$**に付随するテータ級数$\theta_{E_8}(\tau)$は重さ$8/2 = 4$の空間$M_4$に属して重さ$4$の正規化級数**$E_4(\tau)$**に一致する一方、重さ$8$の正規化アイゼンシュタイン級数**$E_8(\tau) \in M_8$**は格子$E_8$とは別の対象（$16$次元偶自己双対格子$E_8 \oplus E_8$などのテータ級数に対応する級数）である。
 
 <a id="def-60-1"></a>
 > **定義 60.1（アイゼンシュタイン級数$G_k(\tau)$と正規化級数$E_k(\tau)$）**
@@ -338,9 +355,11 @@ $$
 \end{aligned}
 $$
 
-となる。$z \in K$で$\lvert z \pm b\rvert \ge \lvert b\rvert - \max_{w \in K}\lvert w\rvert$および$k \ge 2$より$\sum_{b \in \mathbb{Z}}\lvert z + b\rvert^{-k}$も$K$上絶対かつ一様に収束するため、項の順序をまとめて$(-1)^{k - 1}(k - 1)!$で割れば、係数$\frac{-(2\pi i)^k}{(-1)^{k - 1}(k - 1)!} = \frac{(-2\pi i)^k}{(k - 1)!}$が得られて`(60.2)`が成立する。$\blacksquare$
+となる。$z \in K$で$\lvert z \pm b\rvert \ge \lvert b\rvert - \max_{w \in K}\lvert w\rvert$および$k \ge 2$より$\sum_{b \in \mathbb{Z}}\lvert z + b\rvert^{-k}$も$K$上絶対かつ一様に収束するため、項の順序をまとめて$(-1)^{k - 1}(k - 1)!$で割れば、係数$\frac{-(2\pi i)^k}{(-1)^{k - 1}(k - 1)!} = \frac{(-2\pi i)^k}{(k - 1)!}$が得られて式$(60.2)$が成立する。$\blacksquare$
 
-たとえば$k = 4$（$3$回微分）では、指数級数側の係数$-(2\pi i)^4 = -(2\pi)^4$を部分分数側の係数$(-1)^3 3! = -6$で割ると正になるため、`(60.2)`から$\sum_{b \in \mathbb{Z}}(z + b)^{-4} = \frac{(2\pi)^4}{6}\sum_{m=1}^\infty m^3 e(mz)$が得られる。
+たとえば$k = 4$（$3$回微分）では、指数級数側の係数$-(2\pi i)^4 = -(2\pi)^4$を部分分数側の係数$(-1)^3 3! = -6$で割ると正になるため、式$(60.2)$から$\sum_{b \in \mathbb{Z}}(z + b)^{-4} = \frac{(2\pi)^4}{6}\sum_{m=1}^\infty m^3 e(mz)$が得られる。
+
+### $E_8$の全殻点数公式と重さ$12$の尖点形式$\Delta$
 
 <a id="thm-60-3"></a>
 > **定理 60.3（アイゼンシュタイン級数・$E_8$の点数公式と判別式形式$\Delta$）**
@@ -416,13 +435,13 @@ $$
 
 を得る。
 
-任意の$r \in (0, 1)$に対して$\sum_{n=1}^\infty n^k r^n$は比の判定法（$\frac{(n + 1)^k r^{n + 1}}{n^k r^n} \to r < 1$）により収束する。各$n \in \mathbb{N}$で$n = am$となる組$(a, m)$は高々$n$個かつ$m^{k - 1} \le n^{k - 1}$ゆえ、$u = e(\tau)$で$\lvert u\rvert \le r$とおくと二重和の絶対値和は$\sum_{n=1}^\infty n^k r^n < \infty$で抑えられる。よって$n = am$で括り直せて`(60.3)`が従い、$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k r^n$からべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は$D(0, 1)$上正則である。<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->より$G_k, E_k \in M_k$であり、任意の$f \in M_k$は$f - a_f(0)E_k \in S_k$を満たし$\mathbb{C}E_k \cap S_k = \{0\}$（$a_{E_k}(0) = 1$）ゆえ$M_k = \mathbb{C}E_k \oplus S_k$となる。
+任意の$r \in (0, 1)$に対して$\sum_{n=1}^\infty n^k r^n$は比の判定法（$\frac{(n + 1)^k r^{n + 1}}{n^k r^n} \to r < 1$）により収束する。各$n \in \mathbb{N}$で$n = am$となる組$(a, m)$は高々$n$個かつ$m^{k - 1} \le n^{k - 1}$ゆえ、$u = e(\tau)$で$\lvert u\rvert \le r$とおくと二重和の絶対値和は$\sum_{n=1}^\infty n^k r^n < \infty$で抑えられる。よって$n = am$で括り直せて式$(60.3)$が従い、$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k r^n$からべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は$D(0, 1)$上正則である。<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->より$G_k, E_k \in M_k$であり、任意の$f \in M_k$は$f - a_f(0)E_k \in S_k$を満たし$\mathbb{C}E_k \cap S_k = \{0\}$（$a_{E_k}(0) = 1$）ゆえ$M_k = \mathbb{C}E_k \oplus S_k$となる。
 
 **(2)** <!--ref:lattice-poisson-theta#thm-58-4|第{n}章 定理 {n}.4-->[第58章 定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->および<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->・<!--ref:valence-formula-eisenstein#thm-60-2|定理 {n}.2-->[定理 60.2](#thm-60-2)<!--/ref-->(1), (3)より$\theta_{E_8} \in M_4$、$S_4 = \{0\}$、および$\dim_{\mathbb{C}} M_4 = 1$である。(1)より$E_4 \in M_4$かつ$a_{E_4}(0) = 1 = a_{\theta_{E_8}}(0)$ゆえ$\theta_{E_8} - E_4 \in S_4 = \{0\}$、すなわち$\mathbb{H}$全体で$\theta_{E_8}(\tau) = E_4(\tau)$が成り立つ。
 
-$D(0, 1)$上のべき級数係数の一意性から全$n \in \mathbb{N}$で$r_{E_8}(n) = c_4\sigma_3(n)$であり、$n = 1$で$\sigma_3(1) = 1$と$r_{E_8}(1) = 240$を比べれば$c_4 = 240$および`(60.4)`が定まる。さらに$c_4 = \frac{(2\pi)^4}{3!\,\zeta(4)} = 240$を解けば$\zeta(4) = \frac{\pi^4}{90}$も従う。
+$D(0, 1)$上のべき級数係数の一意性から全$n \in \mathbb{N}$で$r_{E_8}(n) = c_4\sigma_3(n)$であり、$n = 1$で$\sigma_3(1) = 1$と$r_{E_8}(1) = 240$を比べれば$c_4 = 240$および式$(60.4)$が定まる。さらに$c_4 = \frac{(2\pi)^4}{3!\,\zeta(4)} = 240$を解けば$\zeta(4) = \frac{\pi^4}{90}$も従う。
 
-**(3)** $k = 6$の係数へ<!--ex:functional-equation#exr-14-1|第{n}章 問題 {n}.1-->[第14章 問題 14.1](../exercises/ex14.md#exr-14-1)<!--/ex-->(2)（または<!--ex:infinite-products#exr-11-4|第{n}章 問題 {n}.4-->[第11章 問題 11.4](../exercises/ex11.md#exr-11-4)<!--/ex-->(3)）の$\zeta(6) = \frac{\pi^6}{945}$を代入すると、
+**(3)** $k = 6$の係数を得るため、<!--ref:continuation#lem-13-2|第{n}章 補題 {n}.2-->[第13章 補題 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#lem-13-2)<!--/ref--> (1)の$B_6 = \frac{1}{42}$と<!--ref:continuation#thm-13-2|定理 {n}.2-->[定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref--> (1)の$\zeta(-5) = -\frac{B_6}{6} = -\frac{1}{252}$を、<!--ref:functional-equation#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref--> (1)の$s = -5$における式$-\frac{1}{252} = \zeta(-5) = 2^{-5}\pi^{-6}\sin\bigl(-\frac{5\pi}{2}\bigr)\cdot 5!\,\zeta(6) = -\frac{120}{32\pi^6}\zeta(6)$へ代入すると、$\zeta(6) = \frac{32\pi^6}{120 \cdot 252} = \frac{\pi^6}{945}$が直ちに求まる。よって
 
 $$
 \begin{aligned}
@@ -446,7 +465,7 @@ E_6(\tau)^2
 \end{aligned}
 $$
 
-となり、$u$の係数の差は$720 - (-1008) = 1728$、$u^2$の係数の差は$179280 - 220752 = -41472 = -24 \times 1728$である。よって$1728$で割った$\Delta := (E_4^3 - E_6^2)/1728$は`(60.5)`を満たし、$\Delta \in S_{12} \setminus \{0\}$かつ$\operatorname{ord}_\infty(\Delta) = 1$である。
+となり、$u$の係数の差は$720 - (-1008) = 1728$、$u^2$の係数の差は$179280 - 220752 = -41472 = -24 \times 1728$である。よって$1728$で割った$\Delta := (E_4^3 - E_6^2)/1728$は式$(60.5)$を満たし、$\Delta \in S_{12} \setminus \{0\}$かつ$\operatorname{ord}_\infty(\Delta) = 1$である。
 
 <!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](#thm-60-2)<!--/ref-->(2)より$\dim_{\mathbb{C}} S_{12} \le 1$ゆえ$S_{12} = \mathbb{C}\Delta$、および(1)から$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$が従う。さらに<!--ref:valence-formula-eisenstein#thm-60-1|第{n}章 定理 {n}.1-->[第60章 定理 60.1](#thm-60-1)<!--/ref-->（零点の位数公式）を$k = 12$の$\Delta$へ適用すると、
 
@@ -460,9 +479,9 @@ $$
 
 となる。すでに$\operatorname{ord}_\infty(\Delta) = 1$であり、$\Delta$は$\mathbb{H}$上正則ゆえ残りの各位数は非負整数であるから、それらはすべて$0$でなければならない。したがって$\Delta$は$\mathcal{F}$上に零点をもたず、<!--ref:valence-formula-eisenstein#lem-60-1|第{n}章 補題 {n}.1-->[第60章 補題 60.1](#lem-60-1)<!--/ref-->(1)の軌道不変性から$\mathbb{H}$全体で$\Delta(\tau) \ne 0$である。$\blacksquare$
 
-公式`(60.4)`に$n = 2, 3$を代入すれば$r_{E_8}(2) = 240(1 + 2^3) = 2160$および$r_{E_8}(3) = 240(1 + 3^3) = 6720$が求まり、<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->の$2160$本が座標の組合せを数え直さずに再現された。
+公式$(60.4)$により、$n = 1$の最短ベクトル$240$本だけでなく、$n = 2$の$r_{E_8}(2) = 240(1 + 2^3) = 2160$本（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->の座標計数と一致する）、$n = 3$の$r_{E_8}(3) = 240(1 + 3^3) = 6720$本をはじめ、すべての正整数$n$の表現個数が一度に決定された。
 
-しかし定数項だけで全係数を決める手法は$S_k = \{0\}$の場合に限られる。重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$となるため、無限遠の定数項に加えて$u$の係数をもう$1$個知る必要がある（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:valence-formula-eisenstein#exr-60-5|問題 {n}.5-->[問題 60.5](../exercises/ex60.md#exr-60-5)<!--/ex-->で調べる）。ではモジュラー変換則と両立する方法で、任意の番号$m$のフーリエ係数$a_f(m)$をどう取り出せばよいだろうか。
+しかし定数項だけで全係数を決める手法は$S_k = \{0\}$の場合に限られる。重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$となるため、無限遠の定数項に加えて$u$の係数をもう$1$個知る必要がある（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:valence-formula-eisenstein#exr-60-5|問題 {n}.5-->[問題 60.5](../exercises/ex60.md#exr-60-5)<!--/ex-->で調べる）。より一般に任意の重さ$k$や任意の番号$m$について、モジュラー変換則と両立する方法でフーリエ係数$a_f(m)$を取り出すにはどうすればよいだろうか。それが次章<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の主題である。
 
 ---
 
@@ -472,3 +491,16 @@ $$
 ---
 
 <a id="col-60-01"></a>
+::: info 章末余白コラム：正方格子の$90^\circ$回転と六角格子の$120^\circ$回転——級数の和が自分で消える瞬間
+<!--ref:valence-formula-eisenstein#thm-60-1|定理 {n}.1-->[定理 60.1](#thm-60-1)<!--/ref-->や<!--ref:modular-forms-theta#sec-59-3|第{n}章 §{n}.3-->[第59章 §59.3](./ch59-lattice-theta-and-modular-forms.md#sec-59-3)<!--/ref-->の固定点計算は、$E_6(i) = 0$と$E_4(\rho) = 0$を半ば機械的に導いた。実はこの$2$つの零点は、アイゼンシュタイン級数$G_k(\tau) = \sum_{(a, b) \in \mathbb{Z}^2}^{\prime} (a\tau + b)^{-k}$を既習の$2$つの格子の上の和として眺めるだけで、ほとんど計算せずに見つかる。
+
+$\tau = i$を代入すると、和を走る点$z = ai + b$の集合は<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->のガウス整数格子$\mathbb{Z}[i] \setminus \{0\}$になる。$90^\circ$回転$z \mapsto iz$はこの集合を自分自身へ全単射で写すから、絶対収束する$k \ge 4$では和の並べ替えにより
+
+$$
+G_k(i) = \sum_{z \in \mathbb{Z}[i] \setminus \{0\}} \frac{1}{(iz)^k} = i^{-k} G_k(i)
+$$
+
+が成り立つ。$k = 6$では$i^{-6} = -1$となるため、たとえば最小の半径$1$にある$4$点$\{1, i, -1, -i\}$だけを集めても$1^{-6} + i^{-6} + (-1)^{-6} + (-i)^{-6} = 1 - 1 + 1 - 1 = 0$と互いに打ち消し合い、すべての$4$点軌道が$0$へ潰れて$G_6(i) = 0$（よって$E_6(i) = 0$）が直接に確かめられる。一方$k = 4$では$i^{-4} = +1$ゆえ消えず、半径$1$の$4$点から$+4$、対角の$4$点$\{\pm 1 \pm i\}$から$4\cdot(1 + i)^{-4} = -1$のように実数値を積み上げる。しかも<!--ref:valence-formula-eisenstein#thm-60-3|定理 {n}.3-->[定理 60.3](#thm-60-3)<!--/ref--> (3)の$\Delta(i) = (E_4(i)^3 - E_6(i)^2)/1728 = E_4(i)^3/1728 \ne 0$により$E_4(i) \ne 0$も確定する。
+
+立場がちょうど入れ替わるのが$\tau = \rho = e(1/3)$である。点$z = a\rho + b$の集合は<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の$A_2$格子に対応する六角格子$\mathbb{Z}[\rho] \setminus \{0\}$をなし、$120^\circ$回転$z \mapsto \rho z$のもとで閉じている。$k = 4$では$(\rho z)^{-4} = \rho^2 z^{-4}$が掛かるため、半径$1$の$6$点のうち$3$点組$\{1, \rho, \rho^2\}$だけを見ても$1 + \rho^2 + \rho = 0$と打ち消し合い、すべての$3$点軌道が消えて$G_4(\rho) = 0$（$E_4(\rho) = 0$）となる。これに対し$k = 6$では$(\rho z)^{-6} = z^{-6}$と符号が揃うため消えず、再び$\Delta(\rho) = -E_6(\rho)^2/1728 \ne 0$から$E_6(\rho) \ne 0$が従う。$4$回対称な正方格子では重さ$6$が、$6$回対称な六角格子では重さ$4$がそれぞれ回転対称性によって自ら消えるのである。
+:::

@@ -1,5 +1,13 @@
 # 第<!--chnum:lattice-theta-poincare-->61<!--/chnum-->章 ピーターソン内積とポアンカレ級数——基本領域の開展とフーリエ係数の抽出
 
+<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->では、重さ$4$のように尖点形式空間$S_k = \{0\}$となる重さでは定数項$1$だけで$\theta_{E_8} = E_4$が決まり、全係数が一斉に定まる様子を見た。しかし重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$と$1$次元の尖点形式空間$S_{12} = \mathbb{C}\Delta$が現れるため、無限遠の定数項を揃えただけでは形式を区別できず、第$m$フーリエ係数$a_f(m)$も決まらない。
+
+区間$[0, 1]$上のフーリエ級数なら単一波$e(mx)$との内積で係数$a_m$を抽出できた。では同じ発想で上半平面$\mathbb{H}$上の重さ$k$尖点形式$f \in S_k$から任意の係数$a_f(m)$を取り出すにはどうすればよいだろうか。単一波$e(m\tau)$は$\tau \mapsto -1/\tau$の変換則を満たさず、素朴な積分を$\mathbb{H}$全体に広げても周期像が無限に重なって発散する。本章は「欲しい番号$m$の単一波$e(m\tau)$をモジュラー群の剰余類にわたって足し上げて変換則を守る**ポアンカレ級数**$P_m \in S_k$を作り、群作用で不変な**ピーターソン内積**$\langle P_m, f\rangle$を基本領域$\mathcal{F}$から縦帯$\mathcal{U}$へ開展して第$m$係数$a_f(m)$だけを拾い出す」ことに焦点を絞る。この仕組みは、のちの第XIV部（<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）で保型周期を内積として読み替える発想の予行演習でもある。
+
+以下、本章を通じて$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く。
+
+---
+
 <a id="sec-61-1"></a>
 ## §61.1 ピーターソン内積
 
@@ -40,7 +48,7 @@ $$
 \end{aligned}
 $$
 
-となる。これと`(61.1)`から$\frac{dx'\,dy'}{(y')^2} = \frac{dx\,dy}{y^2}$が得られ、**双曲面積要素**$\frac{dx\,dy}{y^2}$は$\mathrm{SL}_2(\mathbb{R})$の作用で不変に保たれる。
+となる。これと式$(61.1)$から$\frac{dx'\,dy'}{(y')^2} = \frac{dx\,dy}{y^2}$が得られ、**双曲面積要素**$\frac{dx\,dy}{y^2}$は$\mathrm{SL}_2(\mathbb{R})$の作用で不変に保たれる。
 
 さらに整数$k \ge 0$と$f, g \in M_k$に対し$H_{f, g}(\tau) := \overline{f(\tau)}\,g(\tau)\,y^k$とおくと、任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$と$\tau \in \mathbb{H}$に対して
 
@@ -107,7 +115,7 @@ $$
 
 とくに$f \in S_k$ではべき級数展開$\widetilde{f}(u) = \sum_{n=1}^\infty a_f(n)u^n = u\,h(u)$により$h(u) := \sum_{n=1}^\infty a_f(n)u^{n - 1}$が$D(0, 1)$上で正則となる。$C_{f, y_0} := \max_{\lvert u\rvert \le r_0}\lvert h(u)\rvert \ge 0$とおけば、$y \ge y_0$で$\lvert f(\tau)\rvert = \lvert u\rvert\,\lvert h(u)\rvert \le C_{f, y_0}\,e^{-2\pi y}$が成り立つ。
 
-**(2)** 任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$と$\tau \in \mathbb{H}$に対し、`(61.1)`と変換則から
+**(2)** 任意の$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$と$\tau \in \mathbb{H}$に対し、式$(61.1)$と変換則から
 
 $$
 \begin{aligned}
@@ -117,7 +125,7 @@ $$
 \end{aligned}
 $$
 
-となり$\Gamma$不変性が成り立つ。$y_0 := \frac{\sqrt{3}}{2}$へ(1)を適用すると$\mathcal{F} \subset \{y \ge \frac{\sqrt{3}}{2}\}$上で$y^{k/2}\lvert f(\tau)\rvert \le C_{f, \sqrt{3}/2}\,y^{k/2}e^{-2\pi y}$となる。$m := \lceil k/2\rceil$をとると$e^{2\pi y} \ge \frac{(2\pi y)^{m + 1}}{(m + 1)!}$より$y^{k/2}e^{-2\pi y} \to 0$（$y \to +\infty$）ゆえ、連続関数$y \mapsto y^{k/2}e^{-2\pi y}$は$[\frac{\sqrt{3}}{2}, \infty)$上で有限の最大値をもつ。したがって定数$M_f \ge 0$が存在して$\mathcal{F}$上で$y^{k/2}\lvert f(\tau)\rvert \le M_f$となり、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)で任意の$\tau \in \mathbb{H}$を$\gamma\tau \in \mathcal{F}$へ移せば$\Gamma$不変性から`(61.2)`が$\mathbb{H}$全体で従う。$\blacksquare$
+となり$\Gamma$不変性が成り立つ。$y_0 := \frac{\sqrt{3}}{2}$へ(1)を適用すると$\mathcal{F} \subset \{y \ge \frac{\sqrt{3}}{2}\}$上で$y^{k/2}\lvert f(\tau)\rvert \le C_{f, \sqrt{3}/2}\,y^{k/2}e^{-2\pi y}$となる。$m := \lceil k/2\rceil$をとると$e^{2\pi y} \ge \frac{(2\pi y)^{m + 1}}{(m + 1)!}$より$y^{k/2}e^{-2\pi y} \to 0$（$y \to +\infty$）ゆえ、連続関数$y \mapsto y^{k/2}e^{-2\pi y}$は$[\frac{\sqrt{3}}{2}, \infty)$上で有限の最大値をもつ。したがって定数$M_f \ge 0$が存在して$\mathcal{F}$上で$y^{k/2}\lvert f(\tau)\rvert \le M_f$となり、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)で任意の$\tau \in \mathbb{H}$を$\gamma\tau \in \mathcal{F}$へ移せば$\Gamma$不変性から式$(61.2)$が$\mathbb{H}$全体で従う。$\blacksquare$
 
 <a id="def-61-1"></a>
 > **定義 61.1（ピーターソン内積）**
@@ -305,17 +313,17 @@ $S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決�
 ## §61.3 基本領域$\mathcal{F}$から垂直帯$\mathcal{U}$への開展公式
 
 ::: prereq
-### 一様収束級数の項別積分とガンマ積分 | <!--ref:zeta-euler#thm-4-1|第{n}章 §{n}.1 定理 {n}.1-->[第4章 §4.1 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->・<!--ref:gamma-function#lem-12-1|第{n}章 §{n}.1 補題 {n}.1-->[第12章 §12.1 補題 12.1](./ch12-gamma-function-and-reflection.md#lem-12-1)<!--/ref-->
-一様収束する連続関数列の有界閉区間上の項別積分と、$\int_0^\infty e^{-t} t^{k - 2}\,dt = \Gamma(k - 1)$。
+### 広義リーマン積分と絶対収束 | <!--ref:improper-integrals-fubini#def-18-1|第{n}章 §{n}.1 定義 {n}.1-->[第18章 §18.1 定義 18.1](./ch18-improper-integrals-and-fubini.md#def-18-1)<!--/ref-->
+無限区間上の広義リーマン積分の絶対収束と、絶対収束のもとでの単調性・極限移行。
 
-### 基本領域と尖点形式空間の有限次元性 | <!--ref:modular-forms-theta#thm-59-1|第{n}章 §{n}.1 定理 {n}.1-->[第59章 §59.1 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->・<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 §{n}.2 定理 {n}.2-->[第60章 §60.2 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->
-$\mathcal{F}$による被覆性と$\mathcal{F}^\circ$の非同値性、および$\dim_{\mathbb{C}} S_k \le \lfloor k/12\rfloor$と先頭$\lfloor k/12\rfloor + 1$係数による決定。
+### 基本領域の被覆性と内部の非同値性 | <!--ref:modular-forms-theta#thm-59-1|第{n}章 §{n}.1 定理 {n}.1-->[第59章 §59.1 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->
+$\mathcal{F}$による$\mathbb{H}$の被覆性と、$\tau \in \mathcal{F}^\circ$かつ$\gamma\tau \in \mathcal{F} \implies \gamma = \pm I$。
 
-### ピーターソン内積・大域有界評価とポアンカレ級数 | <!--ref:lattice-theta-poincare#lem-61-1|§{n}.1 補題 {n}.1-->[§61.1 補題 61.1](#lem-61-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-61-1|定理 {n}.1-->[定理 61.1](#thm-61-1)<!--/ref-->・<!--ref:lattice-theta-poincare#lem-61-2|§{n}.2 補題 {n}.2-->[§61.2 補題 61.2](#lem-61-2)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->
-ピーターソン内積の正定値性、$y^{k/2}\lvert f(\tau)\rvert \le M_f$、完全代表系$\mathcal{R}$、および$P_m$を定める級数の半帯領域上での一様収束と$P_m \in S_k$。
+### ピーターソン内積・右剰余類代表系と収束保証 | <!--ref:lattice-theta-poincare#def-61-1|§{n}.1 定義 {n}.1-->[§61.1 定義 61.1](#def-61-1)<!--/ref-->・<!--ref:lattice-theta-poincare#lem-61-2|§{n}.2 補題 {n}.2-->[§61.2 補題 61.2](#lem-61-2)<!--/ref-->・<!--ref:lattice-theta-poincare#def-61-2|定義 {n}.2-->[定義 61.2](#def-61-2)<!--/ref-->
+ピーターソン内積、完全代表系$\mathcal{R}$、およびポアンカレ級数$P_m$の定義。
 :::
 
-ポアンカレ級数$P_m$と尖点形式$f \in S_k$（偶数$k \ge 4$）の内積$\langle P_m, f\rangle$を計算しよう。<!--ref:lattice-theta-poincare#lem-61-2|補題 {n}.2-->[補題 61.2](#lem-61-2)<!--/ref-->の代表系$\mathcal{R}$により<!--ref:lattice-theta-poincare#def-61-2|定義 {n}.2-->[定義 61.2](#def-61-2)<!--/ref-->を展開し、各$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathcal{R}$で$f(\tau) = (c\tau + d)^{-k} f(\gamma\tau)$と`(61.1)`を用いると、
+ポアンカレ級数$P_m$と尖点形式$f \in S_k$（偶数$k \ge 4$）の内積$\langle P_m, f\rangle$を計算しよう。<!--ref:lattice-theta-poincare#lem-61-2|補題 {n}.2-->[補題 61.2](#lem-61-2)<!--/ref-->の代表系$\mathcal{R}$により<!--ref:lattice-theta-poincare#def-61-2|定義 {n}.2-->[定義 61.2](#def-61-2)<!--/ref-->を展開し、各$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathcal{R}$で$f(\tau) = (c\tau + d)^{-k} f(\gamma\tau)$と式$(61.1)$を用いると、
 
 $$
 \overline{(c\tau + d)^{-k} e(m\,\gamma\tau)}\,f(\tau)\,y^k
@@ -324,13 +332,13 @@ $$
 
 となり、$\mathbb{H}$上連続な周期$1$関数$\psi(z) := \overline{e(mz)}\,f(z)\bigl(\operatorname{Im}(z)\bigr)^k$の像$\psi(\gamma\tau)$にまとまる。
 
-基本領域$\mathcal{F}$上で$\sum_{\gamma \in \mathcal{R}}\psi(\gamma\tau)$を積分すると、各$\gamma(\mathcal{F})$を平行移動で折り返した小片たちが境界の面積$0$を除いて重複なく基本縦帯
+実直線上の$1$次元模型では、周期$1$区間上で平行移動の和を積分すると全実数の積分$\int_{-1/2}^{1/2}\bigl(\sum_{n \in \mathbb{Z}}\phi(x + n)\bigr)\,dx = \int_{-\infty}^\infty \phi(u)\,du$へ開ける。同様に基本領域$\mathcal{F}$上で$\sum_{\gamma \in \mathcal{R}}\psi(\gamma\tau)$を積分すると、各$\gamma(\mathcal{F})$を平行移動$T^{-n}$で折り返した小片たちが境界の面積$0$を除いて重複なく基本縦帯
 
 $$
 \mathcal{U} := \left\{z = x + iy \in \mathbb{H} : -\frac{1}{2} \le x \le \frac{1}{2},\ y > 0\right\}
 $$
 
-を埋め尽くす（**開展**、unfolding）。<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->は各軸に固定した局所有限な分割による長方形の区分的連続性を前提としており、円弧の境界をもつ像$\gamma(\mathcal{F})$の指示関数にはそのまま適用できないため、次の補題で広義リーマン積分の枠内で直接証明する。
+を埋め尽くす（**開展**、unfolding）。ただしここでは円弧境界をもつ像$\gamma(\mathcal{F})$が現れるうえ、$c \ne 0$の像$\gamma(\mathcal{F})$は測度$y^{-2}\,dx\,dy$が発散する実軸$y \to 0+$まで届いてしまう。そのため<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->を長方形分割のまま適用することはできず、有限切断$\mathcal{F}_Y$の上で有限個の像を折り畳んでから極限$Y \to +\infty$をとる手順で、広義リーマン積分の枠内で直接証明する。
 
 以下、双曲面積要素を$d\mu(z) := \frac{dx\,dy}{y^2}$（$z = x + iy$）と書き、$0 < a < b < \infty$のコンパクト長方形$\mathcal{U}_{a, b} := \{x + iy \in \mathcal{U} : a \le y \le b\}$による$\mathcal{U}$上の広義積分を
 
@@ -403,7 +411,7 @@ $$
 が成立する。
 
 **ステップ2（コンパクト長方形$\mathcal{U}_{a, b}$の有限被覆）.**
-任意の$0 < a < b < \infty$をとる。$\mathcal{U}_{a, b}$上の各点$z = x + iy$に対し、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)より$w := gz \in \mathcal{F}$なる$g = \begin{pmatrix} a_0 & b_0 \\ c_0 & d_0 \end{pmatrix} \in \Gamma$がとれる。`(61.1)`より$\frac{\sqrt{3}}{2} \le \operatorname{Im}(w) = \frac{y}{(c_0 x + d_0)^2 + c_0^2 y^2}$であり、$c_0 = 0$なら$\lvert d_0\rvert = 1$より$\operatorname{Im}(w) = y \le b$、$c_0 \ne 0$なら分母$\ge y^2$より$\operatorname{Im}(w) \le \frac{1}{y} \le \frac{1}{a}$であるから、$Y_{a, b} := \max\bigl(1, b, \frac{1}{a}\bigr)$とおけば常に$w \in \mathcal{F}_{Y_{a, b}}$となる。
+任意の$0 < a < b < \infty$をとる。$\mathcal{U}_{a, b}$上の各点$z = x + iy$に対し、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)より$w := gz \in \mathcal{F}$なる$g = \begin{pmatrix} a_0 & b_0 \\ c_0 & d_0 \end{pmatrix} \in \Gamma$がとれる。式$(61.1)$より$\frac{\sqrt{3}}{2} \le \operatorname{Im}(w) = \frac{y}{(c_0 x + d_0)^2 + c_0^2 y^2}$であり、$c_0 = 0$なら$\lvert d_0\rvert = 1$より$\operatorname{Im}(w) = y \le b$、$c_0 \ne 0$なら分母$\ge y^2$より$\operatorname{Im}(w) \le \frac{1}{y} \le \frac{1}{a}$であるから、$Y_{a, b} := \max\bigl(1, b, \frac{1}{a}\bigr)$とおけば常に$w \in \mathcal{F}_{Y_{a, b}}$となる。
 
 また$a \le y \le b$と$\lvert x\rvert \le \frac{1}{2}$から$c_0^2 a^2 \le \frac{2b}{\sqrt{3}}$および$(c_0 x + d_0)^2 \le \frac{2b}{\sqrt{3}}$が従うため、下段$(c_0, d_0) \in \mathbb{Z}^2$の候補は有限個に限られる。各$(c_0, d_0)$に固定した行列$g_{c_0, d_0} \in \Gamma$に対し<!--ref:lattice-theta-poincare#lem-61-2|補題 {n}.2-->[補題 61.2](#lem-61-2)<!--/ref-->(1)より$g = \pm T^m g_{c_0, d_0}$（$m \in \mathbb{Z}$）と書け、$\mathcal{U}_{a, b}$上での$\operatorname{Re}(g_{c_0, d_0} z)$の有界性と$\lvert\operatorname{Re}(g_{c_0, d_0} z) + m\rvert = \lvert\operatorname{Re}(gz)\rvert \le \frac{1}{2}$より$m$も有限通りに絞られる。よって$\mathcal{U}_{a, b}$を覆う行列$g$の有限集合$G_{a, b} \subset \Gamma$がとれる。
 
@@ -430,9 +438,9 @@ $$
 \le \frac{\pi}{3}\sum_{\gamma \in \mathcal{R} \setminus \mathcal{R}_0} \sup_{\tau \in \mathcal{F}_Y}\lvert\psi(\gamma\tau)\rvert
 $$
 
-は$\mathcal{R}_0$を増やすと$0$に収束する。よってすべての$Y \ge Y_{a, b}$で$\bigl\lvert\iint_{\mathcal{F}_Y} H_\Phi\,d\mu - \iint_{\mathcal{U}} \Phi\,d\mu\bigr\rvert \le \varepsilon$となり、$Y \to +\infty$をとれば$\Phi = \psi$から`(61.3)`が、$\Phi = \lvert\psi\rvert$から$\iint_{\mathcal{F}} H_{\lvert\psi\rvert}\,d\mu = \iint_{\mathcal{U}}\lvert\psi\rvert\,d\mu < \infty$が従う。とくに$\lvert H_\psi(\tau)\rvert \le H_{\lvert\psi\rvert}(\tau)$より$\iint_{\mathcal{F}}\lvert H_\psi(\tau)\rvert\,d\mu(\tau) \le \iint_{\mathcal{F}} H_{\lvert\psi\rvert}(\tau)\,d\mu(\tau) < \infty$（絶対収束）も成り立つ。$\blacksquare$
+は$\mathcal{R}_0$を増やすと$0$に収束する。よってすべての$Y \ge Y_{a, b}$で$\bigl\lvert\iint_{\mathcal{F}_Y} H_\Phi\,d\mu - \iint_{\mathcal{U}} \Phi\,d\mu\bigr\rvert \le \varepsilon$となり、$Y \to +\infty$をとれば$\Phi = \psi$から式$(61.3)$が、$\Phi = \lvert\psi\rvert$から$\iint_{\mathcal{F}} H_{\lvert\psi\rvert}\,d\mu = \iint_{\mathcal{U}}\lvert\psi\rvert\,d\mu < \infty$が従う。とくに$\lvert H_\psi(\tau)\rvert \le H_{\lvert\psi\rvert}(\tau)$より$\iint_{\mathcal{F}}\lvert H_\psi(\tau)\rvert\,d\mu(\tau) \le \iint_{\mathcal{F}} H_{\lvert\psi\rvert}(\tau)\,d\mu(\tau) < \infty$（絶対収束）も成り立つ。$\blacksquare$
 
-<!--ref:lattice-theta-poincare#lem-61-3|補題 {n}.3-->[補題 61.3](#lem-61-3)<!--/ref-->を$\langle P_m, f\rangle$へ適用する際、縦帯の底に近い領域での絶対可積分性<!--mn:mn-61-3-->は<!--ref:lattice-theta-poincare#lem-61-1|補題 {n}.1-->[補題 61.1](#lem-61-1)<!--/ref-->(2)の大域評価`(61.2)`によって保証される。これにより第$m$フーリエ係数の抽出公式と$S_k$の生成が同時に従う。
+<!--ref:lattice-theta-poincare#lem-61-3|補題 {n}.3-->[補題 61.3](#lem-61-3)<!--/ref-->を$\langle P_m, f\rangle$へ適用する際、縦帯の底に近い領域での絶対可積分性<!--mn:mn-61-3-->は<!--ref:lattice-theta-poincare#lem-61-1|補題 {n}.1-->[補題 61.1](#lem-61-1)<!--/ref-->(2)の大域評価である式$(61.2)$によって保証される。これにより第$m$フーリエ係数の抽出公式と$S_k$の生成が同時に従う。
 
 ::: margin mn-61-3 | 縦帯の底における収束の仕組み | 縦帯の底に近い領域での絶対可積分性
 基本領域$\mathcal{F}$は$y \ge \sqrt{3}/2$に浮いていますが、開展後の縦帯$\mathcal{U}$は実軸$y \to 0+$まで届きます。そこでは$e^{-2\pi m y} \to 1$となり指数減衰が効きませんが、$y^{k/2}\lvert f\rvert \le M_f$と測度$y^{-2}$を合わせた$y^{k/2 - 2}$が$k \ge 4$で非負べきになるため可積分性が保たれます。
@@ -442,6 +450,19 @@ $$
 
 <a id="sec-61-4"></a>
 ## §61.4 ポアンカレ級数によるフーリエ係数の抽出と$S_k$の生成
+
+::: prereq
+### 一様収束級数の項別積分とガンマ積分 | <!--ref:zeta-euler#thm-4-1|第{n}章 §{n}.1 定理 {n}.1-->[第4章 §4.1 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->・<!--ref:gamma-function#lem-12-1|第{n}章 §{n}.1 補題 {n}.1-->[第12章 §12.1 補題 12.1](./ch12-gamma-function-and-reflection.md#lem-12-1)<!--/ref-->
+一様収束する連続関数列の有界閉区間上の項別積分と、$\int_0^\infty e^{-t} t^{k - 2}\,dt = \Gamma(k - 1)$。
+
+### 尖点形式空間の有限次元性と判別式形式$\Delta$ | <!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 §{n}.2 定理 {n}.2-->[第60章 §60.2 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->・<!--ref:valence-formula-eisenstein#thm-60-3|§{n}.3 定理 {n}.3-->[§60.3 定理 60.3](./ch60-valence-formula-and-eisenstein-series.md#thm-60-3)<!--/ref-->
+$\dim_{\mathbb{C}} S_k \le \lfloor k/12\rfloor$、先頭$\lfloor k/12\rfloor + 1$係数による一意決定、および$S_{12} = \mathbb{C}\Delta$。
+
+### ピーターソン内積・ポアンカレ級数と開展公式 | <!--ref:lattice-theta-poincare#lem-61-1|§{n}.1 補題 {n}.1-->[§61.1 補題 61.1](#lem-61-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-61-1|定理 {n}.1-->[定理 61.1](#thm-61-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-61-2|§{n}.2 定理 {n}.2-->[§61.2 定理 61.2](#thm-61-2)<!--/ref-->・<!--ref:lattice-theta-poincare#lem-61-3|§{n}.3 補題 {n}.3-->[§61.3 補題 61.3](#lem-61-3)<!--/ref-->
+$y^{k/2}\lvert f(\tau)\rvert \le M_f$、ピーターソン内積の正定値性、$P_m \in S_k$と各高さでのフーリエ展開の一様収束、および$\mathcal{F}$から$\mathcal{U}$への開展公式。
+:::
+
+開展公式によって$\mathcal{F}$上の内積が幅$1$の縦帯$\mathcal{U}$上の積分に帰着すると、あとは横方向と縦方向を順に積分するだけで目的の係数が浮かび上がる。横方向$x \in [-\frac{1}{2}, \frac{1}{2}]$の積分では単一波$e(-mx)$と$e(nx)$の直交性$\int_{-1/2}^{1/2} e((n - m)x)\,dx = \delta_{m, n}$が第$m$項以外をすべて消し去り、残った単一項の縦方向$y \in (0, \infty)$の積分がガンマ因子を与えて抽出公式を閉じる。
 
 <a id="thm-61-3"></a>
 > **定理 61.3（ピーターソンの係数抽出公式と$S_k$の生成）**
@@ -471,7 +492,7 @@ $$
 \end{aligned}
 $$
 
-となる。また縦帯$\mathcal{U}$上では<!--ref:lattice-theta-poincare#lem-61-1|補題 {n}.1-->[補題 61.1](#lem-61-1)<!--/ref-->(2)の大域評価`(61.2)`（$y^{k/2}\lvert f(z)\rvert \le M_f$）より
+となる。また縦帯$\mathcal{U}$上では<!--ref:lattice-theta-poincare#lem-61-1|補題 {n}.1-->[補題 61.1](#lem-61-1)<!--/ref-->(2)の大域評価である式$(61.2)$（$y^{k/2}\lvert f(z)\rvert \le M_f$）より
 
 $$
 \begin{aligned}
@@ -483,7 +504,7 @@ $$
 
 であり、$k \ge 4$（$k/2 - 2 \ge 0$）と$m \ge 1$から$\iint_{\mathcal{U}}\lvert\psi(z)\rvert\,d\mu(z) < \infty$が従う。
 
-よって`(61.3)`を適用できる。各$y > 0$を固定すると<!--ref:lattice-theta-poincare#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->(2)により$f(x + iy) = \sum_{n=1}^\infty a_f(n)e^{-2\pi n y}e(nx)$が$x \in [-\frac{1}{2}, \frac{1}{2}]$上一様収束するため、まず$x$方向の積分だけを<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->で項別計算すると、$\int_{-1/2}^{1/2} e\bigl((n - m)x\bigr)\,dx = \delta_{m, n}$より
+よって式$(61.3)$を適用できる。各$y > 0$を固定すると<!--ref:lattice-theta-poincare#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->(2)により$f(x + iy) = \sum_{n=1}^\infty a_f(n)e^{-2\pi n y}e(nx)$が$x \in [-\frac{1}{2}, \frac{1}{2}]$上一様収束するため、まず$x$方向の積分だけを<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->で項別計算すると、$\int_{-1/2}^{1/2} e\bigl((n - m)x\bigr)\,dx = \delta_{m, n}$より
 
 $$
 \begin{aligned}
@@ -504,11 +525,11 @@ $$
 \end{aligned}
 $$
 
-となり`(61.4)`が示される。
+となり式$(61.4)$が示される。
 
-**(2)** $W := \operatorname{span}_{\mathbb{C}}\{P_1, \dots, P_d\} \subseteq S_k$とおく。$S_k$は有限次元（<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->(2)）かつ<!--ref:lattice-theta-poincare#thm-61-1|定理 {n}.1-->[定理 61.1](#thm-61-1)<!--/ref-->(2)より$\langle\cdot, \cdot\rangle$は正定値エルミート内積ゆえ、$W$の正規直交基底$e_1, \dots, e_r$（$0 \le r \le d$）をとれる。任意の$g \in S_k$に対し$h := g - \sum_{j=1}^r \langle e_j, g\rangle e_j \in S_k$とおくと、全$1 \le m \le d$で$\langle P_m, h\rangle = 0$が成り立つ。すると(1)の`(61.4)`と$h \in S_k$から$a_h(0) = a_h(1) = \cdots = a_h(d) = 0$が従い、<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->(2)より$h = 0$、すなわち$g \in W$となって$S_k = W$を得る。$\blacksquare$
+**(2)** $W := \operatorname{span}_{\mathbb{C}}\{P_1, \dots, P_d\} \subseteq S_k$とおく。$S_k$は有限次元（<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->(2)）かつ<!--ref:lattice-theta-poincare#thm-61-1|定理 {n}.1-->[定理 61.1](#thm-61-1)<!--/ref-->(2)より$\langle\cdot, \cdot\rangle$は正定値エルミート内積ゆえ、$W$の正規直交基底$e_1, \dots, e_r$（$0 \le r \le d$）をとれる。任意の$g \in S_k$に対し$h := g - \sum_{j=1}^r \langle e_j, g\rangle e_j \in S_k$とおくと、全$1 \le m \le d$で$\langle P_m, h\rangle = 0$が成り立つ。すると(1)の式$(61.4)$と$h \in S_k$から$a_h(0) = a_h(1) = \cdots = a_h(d) = 0$が従い、<!--ref:valence-formula-eisenstein#thm-60-2|第{n}章 定理 {n}.2-->[第60章 定理 60.2](./ch60-valence-formula-and-eisenstein-series.md#thm-60-2)<!--/ref-->(2)より$h = 0$、すなわち$g \in W$となって$S_k = W$を得る。$\blacksquare$
 
-具体的な重さで$\{P_m\}_{m \ge 1}$の振る舞いを確かめよう。重さ$k = 12$では<!--ref:valence-formula-eisenstein#thm-60-3|第{n}章 定理 {n}.3-->[第60章 定理 60.3](./ch60-valence-formula-and-eisenstein-series.md#thm-60-3)<!--/ref-->(3)より$S_{12} = \mathbb{C}\Delta$かつ$a_\Delta(1) = 1,\ a_\Delta(2) = -24$である。`(61.4)`に$f = \Delta,\ m = 1$を代入すれば$\langle P_1, \Delta\rangle = \frac{10!}{(4\pi)^{11}} > 0$となるから、無限級数の各項を直接計算することなく**$P_1 \ne 0$**および$S_{12} = \mathbb{C}P_1$が従う。
+具体的な重さで$\{P_m\}_{m \ge 1}$の振る舞いを確かめよう。重さ$k = 12$では<!--ref:valence-formula-eisenstein#thm-60-3|第{n}章 定理 {n}.3-->[第60章 定理 60.3](./ch60-valence-formula-and-eisenstein-series.md#thm-60-3)<!--/ref-->(3)より$S_{12} = \mathbb{C}\Delta$かつ$a_\Delta(1) = 1,\ a_\Delta(2) = -24$である。式$(61.4)$に$f = \Delta,\ m = 1$を代入すれば$\langle P_1, \Delta\rangle = \frac{10!}{(4\pi)^{11}} > 0$となるから、無限級数の各項を直接計算することなく**$P_1 \ne 0$**および$S_{12} = \mathbb{C}P_1$が従う。
 
 さらに$\dim_{\mathbb{C}} S_{12} = 1$より$P_2 = \lambda P_1$（$\lambda \in \mathbb{C}$）と表せるため、$\Delta$との内積で第$1$変数の反線形性を使うと
 
@@ -529,7 +550,9 @@ $$
 
 が得られる（重さ$16$での比例関係や、$2$次元となる最小の重さ$24$で$P_1, P_2$が線形独立になることは<!--ex:lattice-theta-poincare#exr-61-2|問題 {n}.2-->[問題 61.2](../exercises/ex61.md#exr-61-2)<!--/ex-->で調べる）。
 
-次章<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では舞台をCM体上の正定値エルミート格子へ移し、エルミート双対とトレース双対がどう関係し、固定した局所同型類（属）の中に等長類が有限個しかないと言えるのかを証明する。
+こうして、望む波$e(m\tau)$を群で平均して変換則を満たすポアンカレ級数$P_m$を作り、内積の開展によって係数汎関数$f \mapsto a_f(m)$を内積$\langle P_m, f\rangle$として表現する道筋が見えた。第XIV部（<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）で保型周期を内積で読み取る際には、ここで行った作業のまさに予行演習として同じ構造が再び現れる。ただしユニタリ群上の設定では、周期積分の収束・保型形式空間の有限次元性・表現ベクトルを保証する手続きがそちらの文脈で改めて必要になる。
+
+一方、第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）が$\mathbb{R}^r$上の単一の格子や上半平面$\mathbb{H}$上の内積を扱ったのに対し、次の第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）では舞台をCM体上の総正定値エルミート格子へ移す。次章<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では、同じ局所条件を満たす非同型な格子たちが有限個共存し得ること、そしてその有限集合上で内積を組む際に自己同型群の位数の逆数による重み付けがなぜ不可欠になるのかを問う。
 
 ---
 
@@ -540,7 +563,7 @@ $$
 
 <a id="col-61-01"></a>
 ::: info 章末余白コラム：内積が取り出す係数
-本章は$E_8$格子の長さの二乗$2n$のベクトル数を求める問い（二次形式による自然数の表現個数の問題）から出発し、尖点形式のフーリエ係数を内積で取り出す公式へ到達した。実はこの$2$つの主題は、ピーターソン自身の研究の歩みとも重なっている。
+第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）は$E_8$格子の長さの二乗$2n$のベクトル数を求める問い（二次形式による自然数の表現個数の問題）から出発し、本章で尖点形式のフーリエ係数を内積で取り出す公式へ到達した。実はこの$2$つの主題は、ピーターソン自身の研究の歩みとも重なっている。
 
 <!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で登場したヘッケは、ピーターソンの博士論文の指導教員でもある。ピーターソンはハンブルクで二次形式による自然数の表現を主題として**1925年**に博士号を取得し、のちに**1939年**の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)でモジュラー形式の空間に双曲面積に基づく内積を導入した。
 
