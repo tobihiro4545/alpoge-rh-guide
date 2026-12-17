@@ -1,5 +1,13 @@
 # 第<!--chnum:gram-upper-bound-->75<!--/chnum-->章 局所素数和の分解と短い整形式——グラム行列式の解析的上界（定理A）
 
+前章（<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->）では、$n$本のベクトル組$y$の大きさを測る$2$つの対数尺度を整えた。第$1$に、各列の$\sigma$-捻り二乗ノルム$\lVert \Theta_1 y_i\rVert_\sigma^2$を上から抑えれば、アダマールの不等式（<!--ref:covolume-simultaneous-index#thm-74-1|第{n}章 定理 {n}.1-->[第74章 定理 74.1](./ch74-gram-determinant-and-simultaneous-index.md#thm-74-1)<!--/ref-->）と<!--ref:covolume-simultaneous-index#lem-74-1|補題 {n}.1-->[補題 74.1](./ch74-gram-determinant-and-simultaneous-index.md#lem-74-1)<!--/ref-->によって全共役のグラム行列式$\lvert\sigma(\det G_{\mathrm{id}}(y))\rvert$が$\exp(c)$以下に収まる（$\operatorname{CovolumeLe}(y, c)$）。第$2$に、$\ell$と互いに素なすべての許容捻り$\xi$の像を各$\iota \mid \ell$で共通の行結合行列により整化する費用を$\operatorname{IndexLe}(y, \delta)$で測った。
+
+しかし前章までの道具だけでは、まだ肝心のベクトル組$y$が選ばれておらず、<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->（定理B）が保証した平行移動の集合$I \subseteq G$のもとで分岐出発空間$S$の勝手な基底から独立列を抜き出したのでは、歪んだ長いベクトルによってアダマール上界が膨らんでしまう。しかも、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->以来私たちが上から抑えたい二次ひねり素数冪和の残差が、まだ体積の上界$c$の中にどこにも現れていない。
+
+そこで本章では、第XIV部の締めくくりとして次の問いを解く：定理Bの同じ平行移動集合$I$を保ったまま、どの短い整形式の生成系から$n$本の一次独立列$y$を選び直せば、非分解素数の素数冪和が対数上界$c$の指数部に**負号付き**で引き出され、同時に整化費用$\delta$も許容規模に収まるだろうか。<!--ref:gram-upper-bound#sec-75-1|§{n}.1-->[§75.1](#sec-75-1)<!--/ref-->〜<!--ref:gram-upper-bound#sec-75-2|§{n}.2-->[§75.2](#sec-75-2)<!--/ref-->で有理正規化因子$c_{\mathrm{B}}$が局所素数和を指数部に組み込む仕組みを証明したうえで、<!--ref:gram-upper-bound#sec-75-3|§{n}.3-->[§75.3](#sec-75-3)<!--/ref-->で**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の**定理A**を導入し、短い独立列$y$の抽出とグラム行列式の解析的上界を完結させる。
+
+---
+
 <a id="sec-75-1"></a>
 ## §75.1 余体積主項$h_{\mathrm{main}}$・合計残差$R$と有理正規化因子$c_{\mathrm{B}}$
 
@@ -13,18 +21,26 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 ### 周期尺度$J$と原点微分の付値下界 | <!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->・<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->
 変数スケーリングの周期尺度$J$と$\lvert J\rvert^2 = 1/\Omega$に使う量$\Omega$（CM周期$\Omega_0$とは別）、および非分解素数でのCMテータ原点微分の付値下界。
 
+### 円分CM体のレベル構造と繊維 | <!--ref:behrend-iwasawa-tower#def-68-1|第{n}章 定義 {n}.1-->[第68章 定義 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#def-68-1)<!--/ref-->
+レベル$q_1 = D_s q_0$、CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$、および繊維$\Phi_\pm = \{\tau \in \Phi : \tau \equiv \pm 1 \pmod{q_0}\}$。
+
 ### 許容データと尺度パラメータ | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
 十分大きな$x$に対する許容データ$D$、疎集合$T \subseteq \Phi_-$、重み$\kappa$、尺度$x, x_1, b, a = xb$、および補助素数$N$。
+
+### 正規化ポアンカレ写像と$\sigma$-捻り二乗ノルム | <!--ref:theta-lifts#sec-73-2|第{n}章 §{n}.2-->[第73章 §73.2](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-2)<!--/ref-->・<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->
+正規化ポアンカレ写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1}(F_h|_S)$（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->では$c_B$と記した定数）と$\lVert \Theta_1 y\rVert_\sigma^2$の定義。
 :::
 
-なぜ<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->では正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化したポアンカレ写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ったのだろうか。正規化前の像の二乗ノルム上界に現れる正の素数和を、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で得た非分解素数ごとの可除性に基づく$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$によって打ち消し、指数部を$h_{\mathrm{main}} - m R$と誤差に整理するためである。
+なぜ<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->では正の有理定数$c_{\mathrm{B}}$（`invGainFactor`）を掛けて正規化したポアンカレ写像$\mathfrak{p}_h = c_{\mathrm{B}} c_{\mathrm{ss}}^{-1} (F_h|_S)$を使ったのだろうか。上段$m$段での高階微分から来るアルキメデス側の大きさ（階乗の対数$\log(j!)$由来）と、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で見た非分解素数ごとの可除性の利得（分母として割れる素数冪和）とを収支勘定すると、正規化後の二乗ノルム上界の指数部は次の$3$つの役割をもつ量に分かれる。
+
+第$1$は、全$\Phi$にわたるアルキメデス主項から微分方向の素数冪和を引いた余体積主項$h_{\mathrm{main}}$である。これは後の<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->（定理C）で下界側にも同じ形で現れ、比較時に基準項として相殺される。第$2$は、繊維$\Phi_a = \Phi_+ \subseteq \Phi$上で尺度$a$の素数冪和から期待主項$s_{\mathrm{main}}$を引いた合計残差$R$である。これが対数上界の中に**負号$-m R$**を伴って現れ、<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の$R_{q_0}(x)$へと戻る。第$3$は、可除性の目減りや丸め誤差を受け止める誤差尺度$\mathcal{E}_0, \mathcal{E}$であり、対数の多項式オーダーで主項より十分小さく保たれる。これらの正確な定義をまとめて確認しよう。
 
 <a id="def-75-1"></a>
 > **定義 75.1（ジェット量・有限素数和・主項および合計残差）**
 > <!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->のデータ$D$において、<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->の十分大きな自然数$x$に対する諸不変量を用いる（$(z)_+ := \max(z, 0)$）。
 >
 > 1. **CM型・重み$\kappa$および尺度パラメータ**
->    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（二次指標$\chi_K = \chi_{-d}$）、CM体$E$（根判別式$\mathrm{rd}_E > 0$）、CM型$\Phi$（$f := \#\Phi \in \mathbb{N}$）、$\Phi_a := \Phi_+$、および$T \subseteq \Phi_-$を固定する。整数尺度$1 \le x \le x_1 \le b$は$a := xb$、$a/x_1 \in \mathbb{N}$、$x^{99} \le b$、$\log b \ge 5$を満たし、$m \in \mathbb{N}$と$k := r + 1 - m \in \mathbb{N}$、レベル$M \in \mathbb{N}$、補助素数$N > x_1$が定まっている。重み$\kappa\colon \Phi \to \mathbb{N}$を
+>    虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（二次指標$\chi_K = \chi_{-d}$）、CM体$E$（レベル$q_1 \in \mathbb{N}$、根判別式$\mathrm{rd}_E > 0$）、CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$（$f := \#\Phi \in \mathbb{N}$）、繊維$\Phi_a := \Phi_+$、および疎集合$T \subseteq \Phi_-$を固定する。整数尺度$1 \le x \le x_1 \le b$は$a := xb$、$a/x_1 \in \mathbb{N}$、$x^{99} \le b$、$\log b \ge 5$を満たし、$m \in \mathbb{N}$と$k := r + 1 - m \in \mathbb{N}$、レベル$M \in \mathbb{N}$、補助素数$N > x_1$が定まっている。重み$\kappa\colon \Phi \to \mathbb{N}$を
 >
 >    $$
 >    \kappa(\tau) :=
@@ -34,7 +50,7 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 >    \end{cases}
 >    $$
 >
->    と定める（全$\tau \in \Phi$で$\kappa(\tau) \ge \frac{a}{x_1}$である）。
+>    と定める（全$\tau \in \Phi$で$\kappa(\tau) \ge \frac{a}{x_1}$である）。また$\gcd(\nu, q_1) = 1$のとき$-\nu\tau \in \Phi$は法$q_1$の積$-\nu\tau \bmod q_1$を表し、$\gcd(\nu, q_1) > 1$のときの$-\nu$倍の作用は恒等写像（$-\nu\tau := \tau$）と約束する。
 >
 > 2. **ジェット量$s_\infty$・有限素数冪和$s_{\mathrm{fin}}$と主量$h_{\mathrm{main}}$**
 >    <!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->の周期尺度$J$に対し$\lvert J\rvert^2 = 1/\Omega$に使う正の実数量$\Omega := \exp\bigl(\gamma_{\mathrm{E}} - \operatorname{Re}\frac{L'(1, \chi_K)}{L(1, \chi_K)}\bigr)\frac{2\pi}{\mathrm{rd}_E} > 0$（CM周期$\Omega_0$とは別）に対して、`New.Data.jetSize`を
@@ -49,7 +65,7 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 >    s_{\mathrm{fin}}(y, \tau) := \sum_{1 \le \nu \le a} \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\left(\frac{y}{\nu} - \kappa(-\nu\tau)\right)_+
 >    $$
 >
->    と定める（$\gcd(\nu, q_1) > 1$の素数冪では底が$q_1$を割る分解素数ゆえ$1 - \chi_K(\nu) = 0$であり、$-\nu$倍の作用は恒等写像と約束する）。さらに`New.Data.mainAmount`を
+>    と定める（$\gcd(\nu, q_1) > 1$の素数冪では底が$q_1$を割る分解素数ゆえ$1 - \chi_K(\nu) = 0$であり、規約通りに項が消える）。さらに`New.Data.mainAmount`を
 >
 >    $$
 >    h_{\mathrm{main}} := m k \sum_{\tau \in \Phi}\bigl(s_\infty(\kappa(\tau)) - s_{\mathrm{fin}}(\kappa(\tau), \tau)\bigr)
@@ -69,7 +85,9 @@ $K = \mathbb{Q}(\sqrt{-d})$で$p = 2$は分解、$p = d$は分岐、$p \notin \{
 >
 >    と定め、$\mathcal{E}_0 := f a (\log b)^3$、$\mathcal{E} := \mathcal{E}_0 \log b = f a (\log b)^4$と記す。
 
-ここで十分大きな$x$に対する$x^{99} \le b$、$\log b \ge 5$、$N > x_1$は<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->（式`(69.1)`と`(69.3)`）から直接導かれる。実際、$\log b \ge x^\varepsilon$は十分大きな$x$で$99\log x$および$5$を上回るため$x^{99} \le b$かつ$\log b \ge 5$が成り立つ。また各$\kappa(\tau) \ge \frac{a}{x_1} \ge \frac{b}{x_1}$と$\log x_1 = O(x^{\varepsilon/6})$、$\log b \ge x^\varepsilon$から十分大きな$x$で$\log\bar{\kappa} \ge \log b - \log x_1 \ge \frac{1}{2}\log b$となる。これと$M, \mathrm{rd}_E \ge 1$を式`(69.3)`に代入すれば、十分大きな$x$（$m \ge \sqrt{x}$）で
+ここで$h_{\mathrm{main}}$と$R$の符号の向きを確かめておこう。$h_{\mathrm{main}}$では最初から各$\tau \in \Phi$について$s_\infty(\kappa(\tau)) - s_{\mathrm{fin}}(\kappa(\tau), \tau)$と有限素数和が負号で引かれているのに対し、合計残差$R$では$\tau \in \Phi_a$について$+s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}$と有限素数和が正符号で置かれている。したがって正規化後の上界指数$h_{\mathrm{main}} - m R + \mathcal{E}$の中で$-m R$をとると、$s_{\mathrm{fin}}(a, \tau)$と$s_{\mathrm{fin}}(\kappa(\tau), \tau)$の双方に負号が揃い、次節の定理 75.1で$c_{\mathrm{B}}$の対数$-2\sum_{\ell \in P} g_\ell \log\ell$と一斉に噛み合う。
+
+なお十分大きな$x$に対する$x^{99} \le b$、$\log b \ge 5$、$N > x_1$は<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->（式`(69.1)`と`(69.3)`）から直接導かれる。実際、$\log b \ge x^\varepsilon$は十分大きな$x$で$99\log x$および$5$を上回るため$x^{99} \le b$かつ$\log b \ge 5$が成り立つ。また各$\kappa(\tau) \ge \frac{a}{x_1} \ge \frac{b}{x_1}$と$\log x_1 = O(x^{\varepsilon/6})$、$\log b \ge x^\varepsilon$から十分大きな$x$で$\log\bar{\kappa} \ge \log b - \log x_1 \ge \frac{1}{2}\log b$となる。これと$M, \mathrm{rd}_E \ge 1$を式`(69.3)`に代入すれば、十分大きな$x$（$m \ge \sqrt{x}$）で
 
 $$
 \log N \ge \left(\frac{m}{2} - \frac{15}{2}\right)\log b - (m - 1)\log(2\pi) > \log x_1
@@ -101,7 +119,11 @@ $$
 
 と定める。
 
-正の利得$g_\ell - \varepsilon_\ell > 0$のとき、評価から保証できる範囲で引き出す最大の整数冪をとるため床関数で整数へ切り下げる。たとえば$d = 9239$で不活性な素数$\ell = 19 \in P$に対し例示値$g_{19} = 2.7,\ \varepsilon_{19} = 0.4$なら$\lfloor 2.3\rfloor = 2$より$19^{-2} < 1$が掛かる。一方$g_N = 0$の補助素数$N$で$\varepsilon_N = 0.3$なら負の非整数に対する床関数は小さい整数へ丸める<!--mn:mn-75-1-->ため$\lfloor -0.3\rfloor = -1$、すなわち指数$+1$の$N^{+1} > 1$が掛かって分母を払う。丸めの結果$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$となり、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\sigma(c_{\mathrm{B}}) = c_{\mathrm{B}}$が不変に保たれる。
+たった$1$つの素数が$c_{\mathrm{B}}$を通じて指数部にどんな**負の寄与**を生むのかを、<!--ex:gram-upper-bound#exr-75-1|問題 {n}.1-->[問題 75.1](../exercises/ex75.md#exr-75-1)<!--/ex-->と同じ計算用の玩具模型（許容データ$D$の尺度条件からは外した小数値）で追ってみよう。$d = 7 \equiv 7 \pmod 8$（$K = \mathbb{Q}(\sqrt{-7})$、$\chi_{-7}$）、$\Phi = \{1, 3\} = (\mathbb{Z}/4\mathbb{Z})^\times$、$\Phi_a = \{1\}$、$T = \{3\}$、$x = 2,\ x_1 = 8,\ b = 12,\ a = xb = 24$とおくと、重みは$\kappa(1) = \frac{24}{8} = 3,\ \kappa(3) = 12$になる。この設定で不活性素数$\ell = 3$（$\chi_{-7}(3) = \left(\frac{3}{7}\right) = -1$）の寄与だけを取り出すと、$e = 1$では$-3 \cdot 1 \equiv 1 \pmod 4$ゆえ$\kappa(1) = 3$が効いて$\bigl(\frac{24}{3} - 3\bigr)_+ = 5$となり、$e \ge 2$では$3^e \ge 9 > 8$（$\frac{24}{3^e} < 3 \le \kappa$）で消えるから$s_3(24, 1) = 5$を得る。また$\kappa(\tau)$側では$s_3(3, 1) = (1 - 3)_+ = 0$、および$-3 \cdot 3 \equiv 3 \pmod 4$より$s_3(12, 3) = (4 - 12)_+ = 0$となるため、$\ell = 3$の利得は$g_3 = 5m$である。
+
+このとき$s_{\mathrm{fin}}(24, 1)$（したがって$R$）への$\ell = 3$の寄与は$\nu = 3$の項$\Lambda(3)\bigl(1 - \chi_{-7}(3)\bigr)\bigl(\frac{24}{3} - 3\bigr)_+ = (\log 3) \cdot 2 \cdot 5 = 10\log 3$であり、指数部$-m R$には$-10 m\log 3$として現れる。他方、$c_{\mathrm{B}}$に含まれる$\ell = 3$の因子は（損失・丸めを除いた主値で）$3^{-g_3} = 3^{-5m}$であり、二乗ノルム$\lVert \Theta_1(c_{\mathrm{B}}\widetilde{y})\rVert_\sigma^2 = c_{\mathrm{B}}^2 \lVert \Theta_1 \widetilde{y}\rVert_\sigma^2$では$2$乗されるため、対数は$2\log(3^{-5m}) = -10 m\log 3$とちょうど一致して負の寄与$-m R$側の$-10 m\log 3$を作り出す（残りの$\ell = 5$と分岐素数$\ell = 7$も含めた全素数の検算は<!--ex:gram-upper-bound#exr-75-1|問題 {n}.1-->[問題 75.1](../exercises/ex75.md#exr-75-1)<!--/ex--> (1)で行う）。
+
+現実の許容データで正の利得$g_\ell - \varepsilon_\ell > 0$があるときは、評価から保証できる範囲で引き出す最大の整数冪をとるため床関数で整数へ切り下げる。たとえば$d = 9239$で不活性な素数$\ell = 19 \in P$に対し例示値$g_{19} = 2.7,\ \varepsilon_{19} = 0.4$なら$\lfloor 2.3\rfloor = 2$より$19^{-2} < 1$が掛かる。一方$g_N = 0$の補助素数$N$で$\varepsilon_N = 0.3$なら負の非整数に対する床関数は小さい整数へ丸める<!--mn:mn-75-1-->ため$\lfloor -0.3\rfloor = -1$、すなわち指数$+1$の$N^{+1} > 1$が掛かって分母を払う。丸めの結果$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$となり、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\sigma(c_{\mathrm{B}}) = c_{\mathrm{B}}$が不変に保たれる。
 
 ::: margin mn-75-1 | 負の床関数と有理正規化因子 | 負の非整数に対する床関数は小さい整数へ丸める
 実数$t$に対する床関数は$t - 1 < \lfloor t\rfloor \le t$を満たすため、$t = -0.3$では$\lfloor -0.3\rfloor = -1$になります。よって$g_\ell - \varepsilon_\ell < 0$となる素数では$-\lfloor g_\ell - \varepsilon_\ell\rfloor$が正の整数になり、最大で$(\varepsilon_\ell + 1)\log\ell$の誤差が対数上界へ乗ります。
@@ -113,6 +135,24 @@ $$
 
 <a id="sec-75-2"></a>
 ## §75.2 局所素数和の分解恒等式と$c_{\mathrm{B}}$による利得の整合
+
+::: prereq
+### 算術の基本定理とフォン・マンゴルト関数 | <!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->・<!--ref:arithmetic-abel#def-2-2|定義 {n}.2-->[定義 2.2](./ch02-arithmetic-and-abel-summation.md#def-2-2)<!--/ref-->
+素数冪の一意表示と、素数冪$\nu = \ell^e$（$e \ge 1$）で$\Lambda(\nu) = \log\ell$・それ以外で$0$となるフォン・マンゴルト関数。
+
+### 保型シーソー恒等式 | <!--ref:seesaw-theta-chains#thm-71-1|第{n}章 定理 {n}.1-->[第71章 定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->
+上下$2$本のテータリフト鎖を結ぶ保型シーソー恒等式（定理 75.1の後の接続で用いる）。
+
+### 体自己同型の捻り二乗ノルム | <!--ref:covolume-simultaneous-index#def-74-2|第{n}章 §{n}.3 定義 {n}.2-->[第74章 §74.3 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->
+有理定数$c_{\mathrm{B}} \in \mathbb{Q}_{>0}$が不変に保たれる体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$による二乗ノルム$\lVert \Theta_1 y\rVert_\sigma^2$。
+
+### 主項・合計残差・局所素数和と有理正規化因子 | <!--ref:gram-upper-bound#sec-75-1|§{n}.1-->[§75.1](#sec-75-1)<!--/ref-->・<!--ref:gram-upper-bound#def-75-1|定義 {n}.1-->[定義 75.1](#def-75-1)<!--/ref-->
+$h_{\mathrm{main}}$、$R$、$\mathcal{E}_0, \mathcal{E}$、局所素数和$s_\ell(y, \tau)$、利得$g_\ell$、および有理正規化因子$c_{\mathrm{B}}$の定義。
+:::
+
+<!--ref:gram-upper-bound#sec-75-1|§{n}.1-->[§75.1](#sec-75-1)<!--/ref-->では、$1 \le \nu \le a$の素数冪を走る大域の和$s_{\mathrm{fin}}(y, \tau)$（これにより$h_{\mathrm{main}}$と$R$が定まる）と、素数$\ell \in P$ごとの局所和$s_\ell(y, \tau)$・利得$g_\ell$（これにより有理正規化因子$c_{\mathrm{B}}$が定まる）を別々に定義した。次の定理では、これら$2$つの系統を厳密な恒等式で互いに結び合わせる。
+
+なぜ$g_\ell$を$m\sum_{\tau \in \Phi_a} s_\ell(a, \tau) + m k\sum_{\tau \in \Phi} s_\ell(\kappa(\tau), \tau)$とおき、式(75.1)で係数$2$を掛けて$2\sum_{\ell \in P} g_\ell\log\ell$の形にまとめるのか。それは、正規化前の二乗ノルム上界の指数部に現れる滑らかな主量$m\,\#\Phi_a\,s_{\mathrm{main}} + m k\sum_{\tau \in \Phi} s_\infty(\kappa(\tau))$へ有理正規化因子$c_{\mathrm{B}}$を掛けた像の**二乗ノルム**$\lVert\Theta_1(c_{\mathrm{B}}\widetilde{y})\rVert_\sigma^2 = \exp(2\log c_{\mathrm{B}})\lVert\Theta_1\widetilde{y}\rVert_\sigma^2$をとると、$2\log c_{\mathrm{B}}$からちょうど$-2\sum_{\ell \in P} g_\ell\log\ell$が降りてくるからである。この係数$2$が$s_{\mathrm{fin}} = 2\sum_{\ell \in P} s_\ell\log\ell$の係数$2$と一致することで、素数和が$h_{\mathrm{main}} - m R$へ変換され、残る損失と尺度誤差が$\mathcal{E} = f a(\log b)^4$の内部に吸収される。
 
 <a id="thm-75-1"></a>
 > **定理 75.1（局所素数和分解・利得恒等式と正規化因子による消去）**
@@ -238,7 +278,7 @@ $$
 
 となるため、$\lVert\Theta_1(c_{\mathrm{B}}\widetilde{y})\rVert_\sigma^2 \le \exp(h_{\mathrm{main}} - m R + \mathcal{E})$が従う（$\Theta_1\widetilde{y} = 0$でも成立する）。$\blacksquare$
 
-定理 75.1 (3)の仮定に現れた正規化前の二乗ノルム上界は、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`で`span_isShort_ramifiedSourceForms_eq_top`と<!--ref:seesaw-theta-chains#thm-71-1|第{n}章 定理 {n}.1-->[第71章 定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->の保型シーソー恒等式・平行移動評価（`h_target`）から導かれ、$c_{\mathrm{B}}$倍と結合して次節の定理 75.2 (1)を与える。
+定理 75.1が本書内で完全に証明したのは、定義 75.1の局所素数和への分解、利得恒等式、および$c_{\mathrm{B}}$を掛けたときの指数相殺と誤差吸収という組み合わせ論的・解析的恒等式である。一方、<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->で手計算したのも、単一の不活性素数・高さ$1$の小行列式積に対する付値下界という特殊化に限られていた。したがって<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の例や定理 75.1の恒等式だけから一般の定理Aを導くことはできない。定理 75.1 (3)の仮定に現れた正規化前の二乗ノルム上界、上段$m$段の一般シューア多項式ジェット評価、分岐素数$d$・補助素数$N$を含む全素数での損失評価$\varepsilon_\ell$、ならびに<!--ref:seesaw-theta-chains#thm-71-1|第{n}章 定理 {n}.1-->[第71章 定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->の保型シーソー恒等式を介した全$h \in G,\ \sigma \in \operatorname{Aut}(\mathbb{C})$一様評価は、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`（内部で`span_isShort_ramifiedSourceForms_eq_top`と`h_target`を結合）および`New.Data.indexLe_normalizedPoincare`として外部から受け取り、次節の定理 75.2（定理A）にまとめる。
 
 ---
 
@@ -262,7 +302,7 @@ $\operatorname{CovolumeLe}(y, c)$からの共役グラム行列式上界$\lvert\
 合計残差$R$と誤差尺度$\mathcal{E}_0, \mathcal{E}$、および$c_{\mathrm{B}}$による利得項の相殺。
 :::
 
-ここまでで$c_{\mathrm{B}}$による正規化が、定理 75.1 (3)の仮定を満たす像の二乗ノルムを$\exp(h_{\mathrm{main}} - m R + \mathcal{E})$以下に抑える仕組みが見えた。続いて、サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`および`New.Data.indexLe_normalizedPoincare`（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15 §12 定理12.1にまとめられた定理A）を本書では証明せず用い、定理Bと組み合わせてグラム行列式の解析的上界（定理 75.3）を証明する。
+ここまでで$c_{\mathrm{B}}$による正規化が、定理 75.1 (3)の仮定を満たす像の二乗ノルムを$\exp(h_{\mathrm{main}} - m R + \mathcal{E})$以下に抑える仕組みが見えた。ただし、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の高さ$1$特殊化と定理 75.1だけでは$S$全体の生成や全許容捻りの同時整化までは届かないため、一般の保型・算術評価であるサーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.span_short_integralRamified_eq_top`および`New.Data.indexLe_normalizedPoincare`（ルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版解説v1.5.15 §12 定理12.1にまとめられた**定理A**）を本書では証明せず用い、定理Bと組み合わせてグラム行列式の解析的上界（定理 75.3）を証明する。
 
 <a id="thm-75-2"></a>
 > **定理 75.2（短い整形式による生成と同時整化指数の上界——定理A）**
@@ -302,7 +342,7 @@ $\operatorname{CovolumeLe}(y, c)$からの共役グラム行列式上界$\lvert\
 > <!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->および定義 75.1のデータ$D$（とくに$d_{\mathrm{T}} = \dim_{\mathbb{C}} \mathcal{H}_0 > 0,\ \log b \ge 5$）において、<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->（定理B）と定理 75.2（定理A）を用いれば、整数$n \in \mathbb{N}$と$\mathcal{H}_0$内の$\mathbb{C}$-線形独立な$n$組$y = (y_1, \dots, y_n) \in \mathcal{H}_0^n$が存在して次の$3$条件をすべて満たす。
 >
 > 1. **次元下界・上界**：$\left(1 - \dfrac{4}{b^2}\right)d_{\mathrm{T}} \le n \le d_{\mathrm{T}}$。
-> 2. **捻り余体積上界**：$c := n(h_{\mathrm{main}} - m R + \mathcal{E})$とおくとき$\operatorname{CovolumeLe}(y, c)$が成り立つ。とくに<!--ref:covolume-simultaneous-index#lem-74-1|第{n}章 補題 {n}.1-->[第74章 補題 74.1](./ch74-gram-determinant-and-simultaneous-index.md#lem-74-1)<!--/ref-->より、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して
+> 2. **捻り余体積上界**：$c := n(h_{\mathrm{main}} - m R + \mathcal{E})$とおくとき$\operatorname{CovolumeLe}(y, c)$が成り立つ（この段階では括弧内の符号が未定であるため、$n \le d_{\mathrm{T}}$を使って係数$n$を$d_{\mathrm{T}}$へ置き換えてはならない）。とくに<!--ref:covolume-simultaneous-index#lem-74-1|第{n}章 補題 {n}.1-->[第74章 補題 74.1](./ch74-gram-determinant-and-simultaneous-index.md#lem-74-1)<!--/ref-->より、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して
 >
 >    $$
 >    \bigl\lvert\sigma\bigl(\det G_{\mathrm{id}}(y)\bigr)\bigr\rvert \le \exp\bigl(n(h_{\mathrm{main}} - m R + \mathcal{E})\bigr)
@@ -351,7 +391,7 @@ $$
 
 となるため、$\operatorname{IndexLe}(y, \delta)$が成り立つ。$\blacksquare$
 
-ここで定理 75.3 (2)の$c = n(h_{\mathrm{main}} - m R + \mathcal{E})$において、$n \le d_{\mathrm{T}}$だからといって係数$n$を$d_{\mathrm{T}}$へ置き換えてはならない。この上界を導く段階では括弧内の符号を仮定しない<!--mn:mn-75-2-->ためである。係数$n$を保って<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の算術的下界と突き合わせ、<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で左辺へ$n m R$を移した後に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$を捨てる段階で初めて$n \le d_{\mathrm{T}}$が生きる。
+ここで定理 75.3 (2)の$c = n(h_{\mathrm{main}} - m R + \mathcal{E})$において、$n \le d_{\mathrm{T}}$だからといって係数$n$を$d_{\mathrm{T}}$へ置き換えてはならない。この上界を導く段階では括弧内の符号を仮定しない<!--mn:mn-75-2-->ためである。たとえば$n = 99 < 100 = d_{\mathrm{T}}$のとき括弧内が$-10 < 0$であれば、$99 \cdot (-10) = -990 > -1000 = 100 \cdot (-10)$となり、勝手に$d_{\mathrm{T}}$へ取り替えると上界が成り立たなくなる。係数$n$をそのまま保って<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の算術的下界と突き合わせ、<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で左辺へ$n m R$を移した後に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$を捨てる段階で初めて$n \le d_{\mathrm{T}}$が生きる。
 
 ::: margin mn-75-2 | 次元係数を保ったまま後続章へ渡す理由 | この上界を導く段階では括弧内の符号を仮定しない
 もし$h_{\mathrm{main}} - m R + \mathcal{E} < 0$であれば、$n$をそれより大きい$d_{\mathrm{T}}$に替えると右辺は小さくなり、上界の不等式が逆向きに壊れます。後の定理Cとの結合で左辺へ$n m R$を移し、右辺に$(n - d_{\mathrm{T}})(h_{\mathrm{main}} + \mathcal{E})$をまとめた上で、$h_{\mathrm{main}} + \mathcal{E} \ge 0$と$n \le d_{\mathrm{T}}$によりこの項を$0$以下として捨てます。
@@ -361,6 +401,10 @@ $$
 定理 75.3で得た$n$本の線形独立列$y$と自明な捻り$\Theta_1 y$だけでは、$\det G_{\mathrm{id}}(y)$の下界までは保証されません。$\operatorname{IndexLe}(y, \delta)$で制御した行列$u$は、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての非自明な$m$重許容捻り$\xi$の像$\Theta_\xi y$をも同時に整化**します。<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->では$n < d_{\mathrm{T}}$なら補充して$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->の二重化法とラリス内積公式によって非自明な捻りのグラム行列式比をヘッケ$L$値の比へ移し、積公式と高さ評価から算術的下界$d_{\mathrm{T}}(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）を組み立てます。
 :::
 
+第XIV部の到達点を冒頭の小さな例へ引き戻して見直そう。歪んだ整基底から抜き出した列を捨て、定理Bの平行移動集合$I$を保ったまま短い生成系$\mathcal{F}_{\mathrm{short}}$から選び直したことで、私たちが抑えたい合計残差$R$（<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の二次ひねり残差$R_{q_0}(x)$へ戻る量）が、ついに体積上界の指数$c = n(h_{\mathrm{main}} - m R + \mathcal{E})$の中に負号付きで現れた。もし$R$が過大なら、この$n$本の列$y$が張るグラム行列式は全共役で極端に小さくなるはずである。
+
+しかし<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->冒頭の$\det G = \sin^2 t \to 0+$が示した通り、上界だけでは列同士が平行に潰れて体積が$0$に近づいていないという保証はまだない。**いま選び出したこの同じ$n$本の独立列$y$に対して、グラム行列式を下（小さい側）からも制限する算術的下界を打ち立てられるだろうか。** この問いに答えるため、定理 75.3 (3)の同時整化指数$\operatorname{IndexLe}(y, \delta)$を携えて次章から**第XV部「体積の下限から零点へ」**（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）へ進む。
+
 ---
 
 <a id="sec-75-4"></a>
@@ -369,3 +413,28 @@ $$
 ---
 
 <a id="col-75-01"></a>
+::: info 章末余白コラム：最短の独立ベクトルを並べても整基底になるとは限らない——5次元で起きる逆転
+§75.3の$2$次元模型では、歪んだ基底$(1, 0)^{\mathsf{T}}, (1000, 1)^{\mathsf{T}}$を短い元$(1, 0)^{\mathsf{T}}, (0, 1)^{\mathsf{T}}$へ張り直すことで、元の整数格子$\mathbb{Z}^2$の基底もアダマールの等号も一挙に回復した。では一般に、ある格子$L \subset \mathbb{R}^d$の中で**最も短い線形独立な$d$本のベクトル**を選べば、いつも$L$全体の$\mathbb{Z}$-基底になるのだろうか。実は低次元では正しく見えるこの期待が、**次元$d = 5$で初めて裏切られる**。
+
+標準ユークリッド内積をもつ$\mathbb{R}^d$（$d \ge 2$）において、整数格子$\mathbb{Z}^d$に半整数ベクトル$v_* := \frac{1}{2}(1, 1, \dots, 1)^{\mathsf{T}}$を付け加えて生成される格子
+
+$$
+L_d := \mathbb{Z}^d + \mathbb{Z}v_*
+$$
+
+を手計算してみよう。標準基底$e_1, \dots, e_d$について$e_d = 2v_* - (e_1 + \cdots + e_{d-1})$と書けるから、$(e_1, \dots, e_{d-1}, v_*)$は$L_d$の$\mathbb{Z}$-基底をなす。また基底変換行列$U$は対角成分が$1, \dots, 1, 2$の上三角行列であり、<!--ref:covolume-simultaneous-index#prop-74-1|第{n}章 命題 {n}.1-->[第74章 命題 74.1](./ch74-gram-determinant-and-simultaneous-index.md#prop-74-1)<!--/ref-->により$\mathbb{Z}^d = U(L_d)$の指数は$[L_d : \mathbb{Z}^d] = 2$、$L_d$のグラム行列式は$\det G(e_1, \dots, e_{d-1}, v_*) = \frac{1}{4}$になる。
+
+ここで$L_d \setminus \{0\}$に属するベクトルの長さの二乗を、$2$つの剰余類に分けて比べる：
+- **整数点$m \in \mathbb{Z}^d \setminus \{0\}$**：少なくとも$1$つの座標が絶対値$1$以上の整数ゆえ$\lVert m\rVert^2 \ge 1$であり、最小値$1$は$\pm e_1, \dots, \pm e_d$の$2d$本だけで達成される。
+- **半整数点$v_* + m$（$m \in \mathbb{Z}^d$）**：各座標が$\frac{1}{2} + m_j \in \mathbb{Z} + \frac{1}{2}$であるから絶対値は少なくとも$\frac{1}{2}$以上になり、最小二乗ノルムは
+
+  $$
+  \lVert v_* + m\rVert^2 \ge d \cdot \left(\frac{1}{2}\right)^2 = \frac{d}{4}
+  $$
+
+  となる（等号は各座標が$\pm\frac{1}{2}$の$2^d$本で達成）。
+
+$d = 2, 3$では$\frac{d}{4} < 1$ゆえ$v_*$自身が最短であり、$d = 4$でも$\frac{4}{4} = 1$と並んで、たとえば$(e_1, e_2, e_3, v_*)$が二乗ノルムすべて$1$の$\mathbb{Z}$-基底になる。ところが**$d = 5$になると$\frac{5}{4} > 1$と大小が逆転する**。この結果、$L_5$の中で最も短い線形独立な$5$本をとると必ず整数軸の$\pm e_1, \dots, \pm e_5$（二乗ノルムすべて$1$、アダマール積$1$）しか選べないが、それらが$\mathbb{Z}$上で張るのは指数$2$の真部分格子$\mathbb{Z}^5 \subsetneq L_5$にとどまる。逆に$L_5$のどんな$\mathbb{Z}$-基底も半整数剰余類から少なくとも$1$本を含まざるを得ず、その基底ではアダマール積$\prod_{j=1}^5 \lVert b_j\rVert^2$が必ず$\frac{5}{4} > 1$以上へ跳ねる。
+
+「体の上で空間を張る最短の独立組」と「格子全体を$\mathbb{Z}$上で張る基底」とが高次元では一致しないというこの現象が、定理 75.2 (1)で短い整形式の集合$\mathcal{F}_{\mathrm{short}} \subseteq S_{\mathbb{Z}}$に$\mathbb{Z}$-基底ではなく$\operatorname{span}_{\mathbb{C}}(\mathcal{F}_{\mathrm{short}}) = S$だけを要求し、生じ得る指数のずれを$\operatorname{IndexLe}$側で引き受ける構造とも響き合っている。
+:::

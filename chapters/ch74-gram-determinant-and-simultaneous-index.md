@@ -13,9 +13,9 @@ $$
 
 角度が直角のとき（$t = \frac{\pi}{2}$）には$\det G$は最大値$1$をとる一方、$t \to 0+$で向きが揃うにつれて平行四辺形は潰れ、$\det G$はいくらでも$0$に近づく。各ベクトルの長さが$1$であるという情報だけでは、体積$\sqrt{\det G}$の上界が$1$であることは言えても、体積が$0$へ潰れないという下界は決して出てこないのである。
 
-<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->（定理B）は、少数の平行移動の集合$I$を選べば、分岐出発形式の像から$n \ge (1 - 4/b^2)d_{\mathrm{T}}$本の線形独立列を抜き出せることを保証した。しかし、ただ「像の次元が大きい」というだけでは、選んだベクトルの長さも、座標に現れる分母の大きさも制御されていない。
+<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->（定理B；同章では目標空間次元と独立列の本数を$d_T, r_I$と記したが、本章以降では$d_{\mathrm{T}}, n$と書く）は、少数の平行移動の集合$I$を選べば、分岐出発形式の像から$n \ge (1 - 4/b^2)d_{\mathrm{T}}$本の線形独立列を抜き出せることを保証した。しかし、ただ「像の次元が大きい」というだけでは、選んだベクトルの長さも座標に現れる分母の大きさも制御されていない。歪んだ長い基底を取れば長さの積はいくらでも大きくなり、さらに上の$\sin^2 t$の例の通り、一次独立性（$\det G > 0$）だけでは体積が$0$近くへ潰れることも防げないのである。
 
-同じ平行移動の集合$I$を保ったまま、すべての体自己同型のもとでの長さと全素数での分母を同時に抑えた短い生成系へと選び直すことで、グラム行列式の解析的な上界を得られるだろうか。本章では**ルーク・サーナウ**（Luke Sernau）による短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理Aと線形代数を結び、独立列のグラム行列式と同時整化指数の双方を定量的に制御する。この定理Aは**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26) §12 定理12.1に対応する。
+したがって体積の解析的な上限と算術的な下限を突き合わせるには、まず複素内積空間の$n$本の組$y$に対して「すべての体共役にわたる体積の上界」と「すべての素数・許容捻りにわたる分母払いの費用」をどの単位で測り、どう制御するかを定式化しておく必要がある。本章では体積を測る複素グラム行列式とアダマールの不等式（<!--ref:covolume-simultaneous-index#sec-74-1|§{n}.1-->[§74.1](#sec-74-1)<!--/ref-->）、部分格子の指数と分母払いに現れる二乗の単位（<!--ref:covolume-simultaneous-index#sec-74-2|§{n}.2-->[§74.2](#sec-74-2)<!--/ref-->）を確立したうえで、**ルーク・サーナウ**（Luke Sernau）の短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)に沿って体自己同型下の余体積上界$c$（<!--ref:covolume-simultaneous-index#sec-74-3|§{n}.3-->[§74.3](#sec-74-3)<!--/ref-->）と同時$\ell$進整化指数$\delta$（<!--ref:covolume-simultaneous-index#sec-74-4|§{n}.4-->[§74.4](#sec-74-4)<!--/ref-->）を定義し、次章<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で**定理A**（**マイケル・ルビンスタイン**［Michael Rubinstein］の短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26) §12 定理12.1）と結び合わせて短い独立列を選び直す準備を整える。
 
 ---
 
@@ -30,7 +30,7 @@ $$
 第$1$変数共役線形・第$2$変数線形の複素エルミート内積、正規直交基底の構成、および直交補空間の直交分解。
 :::
 
-<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->では実内積空間$(V, B)$上の格子の余体積を$\sqrt{\det G}$と定めたが、保型形式の空間は複素内積空間である。複素空間の$n$本のベクトルが張る体積の二乗を測るため、グラム行列と複素外積ノルムの関係を定義しよう。
+<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->では実内積空間$(V, B)$上の格子の余体積を$\sqrt{\det G}$と定めたが、保型形式の空間は高次元の複素内積空間である。ここでいきなり座標展開の小行列式和を書く前に、なぜ正方行列ではなく長方形の表現行列と混合グラム行列が要るのかを$2$つの点から確かめておこう。第$1$に、たとえば$\mathbb{C}^3$内の$2$本のベクトル$v_1 = (1, 0, 0)^{\mathsf{T}},\ v_2 = (0, 1, 1)^{\mathsf{T}}$を正規直交基底で並べると表現行列$M_v = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{pmatrix} \in M_{3, 2}(\mathbb{C})$は正方でないため単一の行列式がとれない。しかし$2 \times 2$小行列式をすべて集めると絶対値の二乗和が$1^2 + 1^2 + 0^2 = 2$となり、張る長方形の面積$\sqrt{2}$の二乗$\det G(v_1, v_2) = 2$に一致する。第$2$に、後の<!--ref:covolume-simultaneous-index#sec-74-3|§{n}.3-->[§74.3](#sec-74-3)<!--/ref-->で非連続な体自己同型を成分ごとに作用させると、複素共役と自己同型のずれから内積の左右に異なるベクトル組$u, v$が現れるため、一般の混合グラム行列$G(u; v)$が必要になる。これを一般的な設定で定義しよう。
 
 <a id="def-74-1"></a>
 > **定義 74.1（グラム行列・混合グラム行列と複素外積ノルム）**
@@ -161,7 +161,7 @@ $$
 
 次に不等式(74.3)と等号条件を示す。$v_1, \dots, v_n$が線形従属ならば、左辺は$0$で右辺は非負ゆえ(74.3)が成り立つ。このとき等号が成り立つのは右辺も$0$になるとき、すなわちある$j$で$v_j = 0$のときかつそのときに限る（対ごとに直交する非零ベクトル列は線形独立ゆえ等号条件と整合する）。
 
-残る$v_1, \dots, v_n$が線形独立の場合（全$v_j \ne 0$）には、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)の証明と同様に、$V_n := \operatorname{span}_{\mathbb{C}}(v_1, \dots, v_n)$の正規直交基底$(q_1, \dots, q_n)$をグラム＝シュミット直交化で構成する。$V_0 := \{0\}$、$V_{j-1} := \operatorname{span}_{\mathbb{C}}(v_1, \dots, v_{j-1})$とおき、$q_1 := \frac{v_1}{\lVert v_1\rVert}$から順に、直交射影$p_{j-1} := \sum_{i=1}^{j-1} \langle q_i, v_j\rangle q_i \in V_{j-1}$と直交成分$v_j^\perp := v_j - p_{j-1} \ne 0$を定め、$q_j := \frac{v_j^\perp}{\lVert v_j^\perp\rVert}$とおく。
+残る$v_1, \dots, v_n$が線形独立の場合（全$v_j \ne 0$）には、グラム行列式$\det G(v_1, \dots, v_n)$を各列の直交成分の長さの積へほどくのが転換点となる。そこで<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)の証明と同様に、$V_n := \operatorname{span}_{\mathbb{C}}(v_1, \dots, v_n)$の正規直交基底$(q_1, \dots, q_n)$をグラム＝シュミット直交化で構成する。$V_0 := \{0\}$、$V_{j-1} := \operatorname{span}_{\mathbb{C}}(v_1, \dots, v_{j-1})$とおき、$q_1 := \frac{v_1}{\lVert v_1\rVert}$から順に、直交射影$p_{j-1} := \sum_{i=1}^{j-1} \langle q_i, v_j\rangle q_i \in V_{j-1}$と直交成分$v_j^\perp := v_j - p_{j-1} \ne 0$を定め、$q_j := \frac{v_j^\perp}{\lVert v_j^\perp\rVert}$とおく。
 
 さらに<!--ref:second-moment-preimage#lem-72-1|第{n}章 補題 {n}.1-->[第72章 補題 72.1](./ch72-second-moment-and-preimage-dimension.md#lem-72-1)<!--/ref--> (3)により直交補空間$V_n^\perp$の正規直交基底$(q_{n+1}, \dots, q_N)$を補えば、最初の$n$個が$q_1, \dots, q_n$である$W$全体の正規直交基底$\mathcal{E} = (q_1, \dots, q_N)$が得られる。$\mathcal{E}$で表現すると$v_j$は$q_1, \dots, q_j$のみで表されるため、表現行列$M_v$は最初の$n$行が対角成分$r_{jj} = \lVert v_j^\perp\rVert > 0$の上三角行列$R$、残りの$N - n$行が零になる。よって(1)で$J = (1, \dots, n)$だけが残り、
 
@@ -210,7 +210,7 @@ $$
 
 ::: prereq
 ### 整数の除法の原理とベズーの補題 | <!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->
-補題 2.1の証明冒頭で示された任意の整数$a \in \mathbb{Z}$と自然数$d \in \mathbb{N}$に対する商・余り表示$a = qd + r$（$q, r \in \mathbb{Z},\ 0 \le r < d$）、および最大公約数のベズー表示。
+<!--ref:arithmetic-abel#lem-2-1|補題 {n}.1-->[補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->の証明冒頭で示された任意の整数$a \in \mathbb{Z}$と自然数$d \in \mathbb{N}$に対する商・余り表示$a = qd + r$（$q, r \in \mathbb{Z},\ 0 \le r < d$）、および最大公約数のベズー表示。
 
 ### エルミート格子の$\mathbb{Z}$-自由性と自由アーベル群の部分群 | <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->・<!--ref:hermitian-lattices#thm-62-1|第{n}章 定理 {n}.1-->[第62章 定理 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-1)<!--/ref-->
 総正定値エルミート空間内の$\mathcal{O}_E$-格子が有限階数の自由$\mathbb{Z}$-加群$\bigoplus_{a=1}^r \mathbb{Z} u_a$をなすこと、および階数$r$の自由$\mathbb{Z}$-加群の部分群が階数$k \le r$の自由$\mathbb{Z}$-加群になる性質。
@@ -285,7 +285,9 @@ $$
 
 命題 74.1は単一の部分格子の指数$[L : L']$を扱った。逆に、$\mathbb{Q}$上線形独立な有理ベクトル組$y_1, \dots, y_n \in \mathbb{Q}^n$をとり、その座標を行に並べた行列$Y \in M_n(\mathbb{Q})$（よって$\det Y \ne 0$）に、$u \in M_n(\mathbb{Z})$かつ$\det u \ne 0$なる整数行列を左から掛けて$u Y \in M_n(\mathbb{Z})$と整化する場合には、$\det(u Y) = (\det u)(\det Y)$が非零整数ゆえ$\lvert\det(u Y)\rvert \ge 1$となり、$\lvert\det u\rvert \ge \lvert\det Y\rvert^{-1}$という下界が現れる。
 
-これに対し<!--ref:covolume-simultaneous-index#sec-74-4|§{n}.4-->[§74.4](#sec-74-4)<!--/ref-->で定式化する同時整化指数`IndexLe`は、各素数$\ell$と各$\ell$進同型$\iota \mid \ell$ごとに行列$u \in M_n(\mathcal{O}_\iota)$を選び直せる一方、固定した$\iota$のもとでレベル積が$\ell$と互いに素なすべての許容捻りを共通の$u$で同時に整化する概念である。
+ここで、命題 74.1 (2)に現れた**指数の二乗**と、続く2つの対数尺度$c, \delta$の単位の違いを具体的な$2$次元の例で確かめておこう。標準エルミート内積を入れた$\mathbb{C}^2$で$y_1 = (\frac{1}{2}, 0)^{\mathsf{T}},\ y_2 = (0, \frac{1}{3})^{\mathsf{T}}$をとると、グラム行列式は$\det G(y_1, y_2) = \frac{1}{36}$で、その対数は$\log\det G(y_1, y_2) = -\log 36 = -2\log 6$である。一方、分母を払って$\mathbb{Z}^2$に収める対角整化行列$u = \operatorname{diag}(2, 3)$の行列式は$\lvert\det u\rvert = 6$、すなわち片側の対数は$\log\lvert\det u\rvert = \log 6$である。内積の両変数に$u$が掛かるため、命題 74.1 (2)より整化後のグラム行列式は$\det G(u y) = \lvert\det u\rvert^2 \det G(y) = 36 \cdot \frac{1}{36} = 1$となり、対数をとれば$0 = \log\det G(y) + 2\log\lvert\det u\rvert$が成り立つ。このように、次節の余体積上界$c$はグラム行列式そのもの（外積ノルムの二乗）の対数$\log\det G_\sigma(y)$の単位で測り、<!--ref:covolume-simultaneous-index#sec-74-4|§{n}.4-->[§74.4](#sec-74-4)<!--/ref-->の同時整化指数$\delta$は片側の整化行列式$\log\lvert\det u\rvert$（素数ごとの指数和$\sum e_\ell\log\ell$）の単位で測る。したがって後の<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で両者を同じグラム行列式の尺度へ揃えて突き合わせるとき、$\delta$側には指数$2$倍の$2\delta$が現れる。
+
+なお<!--ref:covolume-simultaneous-index#sec-74-4|§{n}.4-->[§74.4](#sec-74-4)<!--/ref-->で定式化する同時整化指数`IndexLe`は、各素数$\ell$と各$\ell$進同型$\iota \mid \ell$ごとに行列$u \in M_n(\mathcal{O}_\iota)$を選び直せる一方、固定した$\iota$のもとでレベル積が$\ell$と互いに素なすべての許容捻りを共通の$u$で同時に整化する概念である。
 
 ---
 
@@ -303,7 +305,7 @@ $$
 複素グラム行列式と混合グラム行列式の外積版コーシー＝シュワルツの不等式(74.2)。
 :::
 
-なぜ<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の固定内積だけでなく、連続とは限らない複素数体の全自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$を持ち出すのだろうか。それは<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式からグラム行列式の下界を引き出す際、全無限素点（ガロア共役）での絶対値上界と全有限素点での分母制御を同時に要するためである。
+なぜ<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の固定内積だけでなく、連続とは限らない複素数体の全自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$を持ち出すのだろうか。小さな数で確かめてみよう。代数的整数$\alpha_m := (1 - \sqrt{2})^{2m} = (3 - 2\sqrt{2})^m > 0$（$m \in \mathbb{N}$）は分母をもたない整数係数の数でありながら、$1 < \sqrt{2} < \frac{3}{2}$ゆえ$0 < 3 - 2\sqrt{2} < 1$となり、$m \to \infty$で通常の絶対値$\lvert\alpha_m\rvert$はいくらでも$0$に近づく。ところが共役写像$\sqrt{2} \mapsto -\sqrt{2}$を施した値は$(3 + 2\sqrt{2})^m > 1$と大きく育ち、積が$\alpha_m \cdot (3 + 2\sqrt{2})^m = 1$に保たれるため、**双方の埋め込みの上界が揃って初めて**$\alpha_m$の下界が出る。これと同じ理由で、<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式からグラム行列式の下界を引き出す際には、全無限素点（ガロア共役）での絶対値上界と全有限素点での分母制御が同時に必要になるのである。
 
 サーナウ[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`New.Data.targetLattice`, `New.TwistedLattice.normSqAt`, `New.TwistedLattice.CovolumeLe`）は各数体の追跡を省くため、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で座標を捻ったグラム行列式を一斉に抑える。<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下の鎖$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$へ制限した写像
 
@@ -313,11 +315,11 @@ $$
 
 を定め、とくに自明な捻り$\xi = 1$では$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す（終点空間の重み・レベル・中心指標は$\xi$に依存するが、記号$\mathcal{A}(Y_m)$では$\xi$を省略する）。
 
-<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の式`(65.1)`では固定レベル$U$の類和に$\operatorname{vol}(U)$を掛けたが、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`LevelForm.inner_eq_stdClassSum`, `inner_eq_valueCoord`, `normSqAt_targetLattice`）は安定化群の位数の逆数を掛けた類和自体を終点空間の内積とする（ここだけ固定した最終レベル$U$で同じ値のペアリングなら式`(50.1)`の右辺を$\operatorname{vol}(U)$で割った規約である）。<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->と同様に代表元ごとの値を並べ、重み表現である**ワイル加群**（Weyl module）の標準基底で像$\Theta_1 y \in \mathcal{A}(Y_m)$（$y \in \mathcal{H}_0$）を展開した座標列を$z(y) \in \mathbb{C}^K$とおく。最終レベルでは安定化群が自明（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`classAut_lastResidueLevel_eq_bot`）で重みが$1$となるため、この類和内積はワイル加群の有理グラム行列を対角に並べた正定値有理対称行列$H \in M_K(\mathbb{Q})$により$z(y')^* H z(y)$と表される。
+<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の式`(65.1)`では固定レベル$U$の類和に$\operatorname{vol}(U)$を掛けたが、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`LevelForm.inner_eq_stdClassSum`, `inner_eq_valueCoord`, `normSqAt_targetLattice`）は安定化群の位数の逆数を掛けた類和自体を終点空間の内積とする（ここだけ固定した最終レベル$U$で同じ値のペアリングなら式`(65.1)`の右辺を$\operatorname{vol}(U)$で割った規約である）。<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->と同様に代表元ごとの値を並べ、重み表現である**ワイル加群**（Weyl module）の標準基底で像$\Theta_1 y \in \mathcal{A}(Y_m)$（$y \in \mathcal{H}_0$）を展開した座標列を$z(y) \in \mathbb{C}^K$とおく。最終レベルでは安定化群が自明（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`classAut_lastResidueLevel_eq_bot`）で重みが$1$となるため、この類和内積はワイル加群の有理グラム行列を対角に並べた正定値有理対称行列$H \in M_K(\mathbb{Q})$により$z(y')^* H z(y)$と表される。
 
 <a id="def-74-2"></a>
 > **定義 74.2（$\sigma$-捻りグラム行列と余体積上界$\operatorname{CovolumeLe}$）**
-> <!--ch:behrend-iwasawa-tower..theta-lifts-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の許容データ$D$を固定する。$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$は分岐出発形式空間、$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$は標的空間（$d_{\mathrm{T}} := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）、$\mathfrak{p}_h\colon S \to \mathcal{H}_0$は正規化ポアンカレ写像、また$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$とする。
+> <!--ch:behrend-iwasawa-tower..theta-lifts-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の許容データ$D$を固定する。$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$は分岐出発形式空間、$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$は標的空間（$d_{\mathrm{T}} := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）、$\mathfrak{p}_h\colon S \to \mathcal{H}_0$は<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->で導入した有理定数（同章の$c_B$、次章では$c_{\mathrm{B}}$と書く）による正規化ポアンカレ写像、また$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$とする。
 >
 > 1. **自明な捻りの最終座標と重み行列$H$**
 >    各$y \in \mathcal{H}_0$に対し、像$\Theta_1 y \in \mathcal{A}(Y_m)$がとる標準座標の列ベクトルを$z(y) := \operatorname{coord}(\Theta_1 y) \in \mathbb{C}^K$（$K \in \mathbb{N}$）とおき、上の類和規約（$\operatorname{vol}(U)$を掛けない類和）による終点空間のエルミート内積を与える正定値有理対称行列を$H \in M_K(\mathbb{Q})$（$H^{\mathsf{T}} = H$）とする。
@@ -468,7 +470,13 @@ $$
 Y_\xi := \begin{pmatrix} 1/2 & 0 \\ 1/2 & 1/2 \end{pmatrix}
 $$
 
-（$\det Y_\xi = \frac{1}{4}$）に対し$u Y_\xi \in M_2(\mathcal{O}_\iota)$から$1 \ge 4\lvert\iota(\det u)\rvert_2$すなわち$e_2 \ge 2$が強制され、$u = 2I_2$で最小指数$e_2 = 2$になる。この「共通の$u$で同時に整化する」条件が、<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で基底補充列の行列式比をヘッケ$L$値の比へ結びつける算術的な要になる。
+（$\det Y_\xi = \frac{1}{4}$）に対し$u Y_\xi \in M_2(\mathcal{O}_\iota)$から$1 \ge 4\lvert\iota(\det u)\rvert_2$すなわち$e_2 \ge 2$が強制され、$u = 2I_2$で最小指数$e_2 = 2$になる。
+
+ではなぜ、無捻り像$\Theta_1 y$の分母だけを払うのではなく、$\gcd(\operatorname{normQ}(\xi), \ell) = 1$なる**すべての許容捻り$\xi$の像$\Theta_\xi y$を共通の行列$u$で同時に整化**し、しかも定義 74.3 (3)で**同じ素数$\ell$に共通の指数$e_\ell$**を置くのだろうか。第$1$に、無捻り像$\Theta_1 y$だけでは$\det G_{\mathrm{id}}(y) > 0$すらまだ分からず下界が出ないため、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で$\ell$と互いに素な非自明許容捻り$\xi$の像$\Theta_\xi y$と比べる必要がある。その比較を積公式に載せるには、同じ$u$が選んだ$\xi$にも効くことが不可欠である。
+
+第$2$に、後の<!--ref:arithmetic-lower-bound#sec-79-1|第{n}章 §{n}.1-->[第79章 §79.1](./ch79-rallis-inner-product-and-lower-bound.md#sec-79-1)<!--/ref-->でエルミート内積（第$1$変数共役線形・第$2$変数線形）のグラム行列に$\iota \mid \ell$を適用すると、第$2$変数のスカラーには$\iota$が掛かる一方、第$1$変数の複素共役スカラーには同じ素数$\ell$上の共役同型$\iota'(a) := \iota(\overline{a})$（$\iota' \mid \ell$）が掛かる。たとえば$\ell = 5$で$(2 + i)(2 - i) = 5$をとると$\lvert\iota(2 + i)\rvert_5 \cdot \lvert\iota'(2 + i)\rvert_5 = \frac{1}{5}$の一方が$\frac{1}{5}$、他方が$1$になり、$\lvert\iota(w)\rvert_\ell$と$\lvert\iota'(w)\rvert_\ell$は一般には等しくない。そのため<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->では$\iota$用の行結合行列$u \in M_n(\mathcal{O}_\iota)$と$\iota'$用の行結合行列$u' \in M_n(\mathcal{O}_{\iota'})$を別々に選ぶが、定義 74.3 (3)が同じ素数$\ell$の全$\tilde{\iota} \mid \ell$に共通の$e_\ell$を保証するため、双方の行列式の積は$\lvert\iota(\det u)\rvert_\ell\,\lvert\iota'(\det u')\rvert_\ell \ge \ell^{-2e_\ell}$で下から抑えられる。これが<!--ref:covolume-simultaneous-index#sec-74-2|§{n}.2-->[§74.2](#sec-74-2)<!--/ref-->で確かめた指数の二乗の単位とも噛み合い、<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の算術的下界に**$2\delta$**（$\delta$の$2$倍）を生む原因になる。
+
+こうして$n$本の組$y$を測る$2$つの物差し——全共役での余体積上界$c$と全捻り・全素数での同時整化指数$\delta$——が定まった。しかし本章ではまだ肝心の列$y$を選び出しておらず、抑えたい素数冪和も$c$の中に現れていない。<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->で確保した平行移動の集合$I$を保ったまま、どの生成系から$y$を選び直せば素数冪和の残差が$c$に負号付きで現れるのか。その答えとなる**定理A**の適用とグラム行列式の解析的上界を次章<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で完成させる。
 
 ---
 
@@ -548,5 +556,5 @@ $$
 
 （したがって$\bigl\lvert\alpha - \frac{p}{q}\bigr\rvert < \frac{1}{qN} \le \frac{1}{q^2}$）を得る。
 
-体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第VIII部の中心にも現れる。本章でアダマールの不等式と短い整形式によって張った$n$本の独立列のグラム行列式の上界は、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で数体の積公式とヘッケ$L$値から導かれる算術的下界と衝突し、最終的に素数和の残差を縛る主要不等式へと結晶していく。
+体積（行列式）の上界と格子の離散性がぶつかると非自明な数論的不等式が生まれるという構図は、形を変えて第XIV部から第XV部へ至る中心にも現れる。本章で準備したアダマールの不等式と全共役・全素数にわたる$2$つの計量（$\operatorname{CovolumeLe}$と$\operatorname{IndexLe}$）を受け、続く<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->ではまず短い整形式の集合$\mathcal{F}_{\mathrm{short}}$によって分岐出発空間$S$を張り（<!--ref:gram-upper-bound#thm-75-2|定理 {n}.2-->[定理 75.2](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-2)<!--/ref-->）、その正規化ポアンカレ像から$n$本の線形独立列$y$を選び直してグラム行列式の解析的上界を導く（<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->）。そしてこの同じ独立列$y$に対する上界が、第XV部（<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）で数体の積公式とヘッケ$L$値から導かれる算術的下界と<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で衝突し、素数冪和の残差を縛る主要不等式へと結晶していく。
 :::
