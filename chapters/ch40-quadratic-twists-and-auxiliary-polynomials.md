@@ -1,17 +1,10 @@
 # 第<!--chnum:quadratic-twists-auxiliary-->40<!--/chnum-->章 二次指標とステパノフの補助多項式——高い重複度を線形代数で作る
 
-第IV部「有限体と曲線上のリーマン予想」では、<!--ch:curve-models-zeta..closed-points-euler-product-->[第36章](./ch36-curves-and-closed-points.md)〜[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->と<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->を通じて有限体上の曲線$y^2 = f(x)$の有理点個数$N_n$を定め、すべての拡大次数$n \in \mathbb{N}$にわたる平方根誤差評価$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$が合同ゼータ関数版のリーマン予想および鋭いハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$と同値であること（<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->）を確かめた。また前章<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->では、標数$p$でも高階の重複度を判定できるハッセ微分作用素$D^{(k)}$を用意した。では、整数$\mathbb{Z}$に値をとる有理点個数と有限体$\mathbb{F}_q$上の多項式の微分はどう結びつき、未知の点個数そのものに依存せずに高い重複度を持つ補助多項式を線形代数で作るにはどう設計すればよいのだろうか。
+第VII部「曲線で平方根誤差を作る」では、<!--ch:curve-models-zeta..closed-points-euler-product-->[第36章](./ch36-curves-and-closed-points.md)〜[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->と<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->を通じて有限体上の曲線$y^2 = f(x)$の有理点個数$N_n$を定め、すべての拡大次数$n \in \mathbb{N}$にわたる平方根誤差評価$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$が合同ゼータ関数版のリーマン予想および鋭いハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$と同値であること（<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->）を確かめた。また前章<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->では、標数$p$でも高階の重複度を判定できるハッセ微分作用素$D^{(k)}$と$U_k(X)$の次数評価を用意した。では、整数$\mathbb{Z}$に値をとる有理点個数と有限体$\mathbb{F}_q$上の多項式の微分はどう結びつき、未知の点個数そのものに依存せずに高い重複度を持つ補助多項式を線形代数で作るにはどう設計すればよいのだろうか。
 
 対象とするのは、奇素数$p$と正の整数$r \in \mathbb{N}$が定める奇素数冪$q = p^r$、および次数$d \ge 1$の無平方多項式$f \in \mathbb{F}_q[X]$による**奇標数の二重被覆**$y^2 = f(x)$である。なお「超楕円曲線」は通常は種数$g \ge 2$（$d \ge 5$）の曲線を指し、$d = 1, 2$は種数$0$、$d = 3, 4$は種数$1$の曲線にあたる。種数$1$の曲線は$\mathbb{F}_q$-有理点を1つ基準点に指定して初めて楕円曲線となるため（$d = 3$では唯一の無限遠有理点を基準点にとれる）、基準点の存在を論じる前に$d = 3, 4$を楕円曲線と一括せず、本章では$d \ge 1$全体を指して「奇標数の二重被覆」と呼ぶ。
 
-**ステパノフ法**（Stepanov's method）による誤差評価の証明は、本章と次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の2章に分けて進める。本章ではまず、二次指標$\chi_2$とオイラーの規準を導入し（<!--ref:quadratic-twists-auxiliary#sec-40-1|§{n}.1-->[§40.1](#sec-40-1)<!--/ref-->）、有理点個数を二次指標和$S_n(f)$で表すとともに、非平方元による**二次ひねり**によって片側の上界が両側の評価へ転換される仕組みを証明する（<!--ref:quadratic-twists-auxiliary#sec-40-2|§{n}.2-->[§40.2](#sec-40-2)<!--/ref-->）。続いて基礎体$\mathbb{F}_q$を符号集合$\mathcal{X}_0, \mathcal{X}_+, \mathcal{X}_-$へ分け、2ブロック形の補助多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$を導入して小規模な手計算で仕組みを確かめたのち（<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->）、ハッセ微分による方程式数の上限$E$を評価し、未知数の個数$U$との比較$U > E$から高い重複度条件を満たす非零の係数組$(A, B_0) \ne (0, 0)$の存在を証明する（<!--ref:quadratic-twists-auxiliary#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->）。この1変数多項式$P(X)$自体が恒等零でないことの証明と平方根評価・ハッセ＝ヴェイユ境界の完結は次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で行う。
-
-本章から次章にかけて、どこまでが多項式の計算だけで進み、どこから滑らかな射影モデルや合同ゼータ関数の性質を使うかという道筋も整理しておく。
-
-1. **多項式の計算で得られるアフィン点個数の粗い上界**
-   アフィン有理点個数$N_n^{\mathrm{aff}} = q^n + S_n(f)$の表示（<!--ref:quadratic-twists-auxiliary#sec-40-2|§{n}.2-->[§40.2](#sec-40-2)<!--/ref-->）、符号ごとの補助多項式の導入と具体例（<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->）、ハッセ微分による方程式数の評価と非零係数組の構成（<!--ref:quadratic-twists-auxiliary#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->）は線形代数・多項式環・ハッセ微分のみで完結する。さらに次章の単根展開による$P(X) \ne 0$の証明（<!--ref:stepanov#sec-41-1|第{n}章 §{n}.1-->[第41章 §41.1](./ch41-stepanov-method-proof.md#sec-41-1)<!--/ref-->）と、二次指標和$S(f) := S_1(f)$および$N_1^{\mathrm{aff}}$に対する一様平方根評価$\lvert N_1^{\mathrm{aff}} - q\rvert = \lvert S_1(f)\rvert \le (8d + 6)\sqrt{q}$（<!--ref:stepanov#sec-41-2|第{n}章 §{n}.2-->[第41章 §41.2](./ch41-stepanov-method-proof.md#sec-41-2)<!--/ref-->、ならびに各拡大体$\mathbb{F}_{q^n}$上での一様評価$\lvert N_n^{\mathrm{aff}} - q^n\rvert = \lvert S_n(f)\rvert \le (8d + 6)q^{n/2}$）までも、<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->の射影モデルや<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->の合同ゼータ関数を使わずに導かれる。
-2. **滑らかな射影モデルと合同ゼータ関数の有理性・関数等式を使う段階**
-   無限遠点を補った射影有理点個数$N_n$の表示（<!--ref:quadratic-twists-auxiliary#thm-40-1|§{n}.2 定理 {n}.1-->[§40.2 定理 40.1](#thm-40-1)<!--/ref--> (2)）には<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->で導入した滑らかな射影モデル$C/\mathbb{F}_q$（<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->、種数$g = \lfloor(d - 1)/2\rfloor$；<!--ref:curve-models-zeta#prop-36-1|§{n}.3 命題 {n}.1-->[§36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->および[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1）を用い、さらに次章で全拡大体の評価から曲線版リーマン予想と鋭いハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$へ進む段階（<!--ref:stepanov#sec-41-3|第{n}章 §{n}.3-->[第41章 §41.3](./ch41-stepanov-method-proof.md#sec-41-3)<!--/ref-->、<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](./ch41-stepanov-method-proof.md#thm-41-2)<!--/ref--> (2)）では、これに加えて<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->の合同ゼータ関数の有理性・関数等式（<!--ref:congruence-zeta#thm-38-1|第{n}章 §{n}.1 定理 {n}.1-->[第38章 §38.1 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref-->、[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）を用いる。標数$2$の曲線や一般の代数曲線は本書の証明範囲に含めない。
+**ステパノフ法**（Stepanov's method）の証明は本章と次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の2章に分けて完結させる。まず本章では、二次指標とオイラーの規準で点個数を表し（<!--ref:quadratic-twists-auxiliary#sec-40-1|§{n}.1-->[§40.1](#sec-40-1)<!--/ref-->）、**二次ひねり**によって両側の誤差評価を符号集合$\mathcal{X}_\sigma$の上界へ帰着する（<!--ref:quadratic-twists-auxiliary#sec-40-2|§{n}.2-->[§40.2](#sec-40-2)<!--/ref-->）。続いて2ブロック形の補助多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$を導入して小規模例で動作を確認し（<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->）、ハッセ微分による方程式の次数縮約（<!--ref:quadratic-twists-auxiliary#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->）と次元比較$U > E$によって非零の係数組$(A, B_0) \ne (0, 0)$を構成する（<!--ref:quadratic-twists-auxiliary#sec-40-5|§{n}.5-->[§40.5](#sec-40-5)<!--/ref-->）。ここで線形代数・多項式環・ハッセ微分のみで完結するのは次章の$P(X) \ne 0$およびアフィン点数の一様評価$\lvert N_n^{\mathrm{aff}} - q^n\rvert \le (8d + 6)q^{n/2}$まで（<!--ref:stepanov#sec-41-1|第{n}章 §{n}.1-->[第41章 §41.1](./ch41-stepanov-method-proof.md#sec-41-1)<!--/ref-->〜<!--ref:stepanov#sec-41-2|§{n}.2-->[§41.2](./ch41-stepanov-method-proof.md#sec-41-2)<!--/ref-->）であり、無限遠点を補った射影点数$N_n$の表示（<!--ref:quadratic-twists-auxiliary#thm-40-1|§{n}.2 定理 {n}.1-->[§40.2 定理 40.1](#thm-40-1)<!--/ref--> (2)）には<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->の滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1）を、曲線版リーマン予想とハッセ＝ヴェイユ境界（<!--ref:stepanov#sec-41-3|第{n}章 §{n}.3-->[第41章 §41.3](./ch41-stepanov-method-proof.md#sec-41-3)<!--/ref-->）にはさらに<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）を用いる。標数$2$の曲線や一般の代数曲線は本書の証明範囲に含めない。
 
 歴史上の位置づけも区別しておく。**セルゲイ・ステパノフ**（Sergei Stepanov）の1969年原論文（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）は有限素体$\mathbb{F}_p$上の構成であり、1973年6月に講演され1974年に刊行された**エンリコ・ボンビエリ**（Enrico Bombieri）のブルバキ・セミナー講演録（[`[Bom1973]`](../references/bibliography.md#bib-bom1973), pp. 234–235）は、ステパノフの特殊例とW. シュミットの一般の場合を紹介したうえで、微分を避ける方法を示している。これに対し本章と次章で用いる2ブロック形$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$と明示パラメータは、大学初年次の線形代数とハッセ微分だけで完結するように組んだ本書の初等的再構成である。
 
@@ -46,7 +39,7 @@ $$
 
 ここで各$a \in \mathbb{F}_5$に対し、通常の**整数**値$\{-1, 0, 1\} \subset \mathbb{Z}$をとる記号$\chi_2(a)$を、$a = 0$のとき$0$、平方元$a \in \{1, 4\}$のとき$+1$、非平方元$a \in \{2, 3\}$のとき$-1$と約束しよう（一般の有限体$\mathbb{F}_q$での正確な定義は直後の定義 40.1 で行う）。すると整数$1 + \chi_2(a) \in \{0, 1, 2\} \subset \mathbb{Z}$は方程式$y^2 = a$の$\mathbb{F}_5$上の解の個数に一致する。同時に指数$e = \frac{5 - 1}{2} = 2$乗を計算すると、平方元では$1^2 \equiv 1,\ 4^2 \equiv 1$、非平方元では$2^2 \equiv 4 \equiv -1,\ 3^2 \equiv 4 \equiv -1 \pmod 5$となる。
 
-無平方多項式$f(x) = x^3 - x \in \mathbb{F}_5[x]$（$x(x - 1)(x + 1)$ゆえ重根を持たない）が定める楕円曲線$C_0 \colon y^2 = x^3 - x$と、非平方元$c = 2$を掛けた**二次ひねり**（quadratic twist）の曲線$C_0^{(2)} \colon y^2 = 2(x^3 - x)$について、各$x \in \mathbb{F}_5$上の解の個数を並べる。
+<!--ch:closed-points-euler-product..congruence-zeta-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)〜[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で扱った$x^3 + x + 1$は$\mathbb{F}_5$に根を持たなかったが、ここでは$f(x) = 0$・平方元・非平方元の$3$通りすべてを$1$つの表で観察できるよう、$x = 0, 1, 4$に根を持つ無平方多項式$f(x) = x^3 - x = x(x - 1)(x + 1) \in \mathbb{F}_5[x]$を選ぶ。この楕円曲線$C_0 \colon y^2 = x^3 - x$と、非平方元$c = 2$を掛けた**二次ひねり**（quadratic twist）の曲線$C_0^{(2)} \colon y^2 = 2(x^3 - x)$について、各$x \in \mathbb{F}_5$上の解の個数を並べる。
 
 | $x \in \mathbb{F}_5$ | $f(x)$ | $\chi_2(f(x))$ | $y^2 = f(x)$の解数 | $2f(x)$ | $\chi_2(2f(x))$ | $y^2 = 2f(x)$の解数 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -176,6 +169,8 @@ $$
 
 補題 40.1 (3)の注意として、もし$q$が偶数（標数$p = 2$）ならすべての元が$y \mapsto y^2$で$1$対$1$に写るため、解の個数は常に$1$個になり、二次指標$\chi_2$による符号の分解自体が成立しない。本章および次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で二重被覆$y^2 = f(x)$の点数を扱う際に**$q$が奇数**と仮定する理由はここにある。
 
+ここまでで整数値の二次指標$\chi_2$とオイラーの規準$f(x)^e = \chi_2(f(x)) \cdot 1_{\mathbb{F}_q}$が揃った。次節ではこれを用いて点個数$N_n$を指標和で書き表し、二次ひねりによる反転公式を確かめよう。
+
 ---
 
 <a id="sec-40-2"></a>
@@ -278,7 +273,7 @@ $$
 
 となる。これを$x \in \mathbb{F}_{q^n}$について和をとれば$S_n(cf) = (-1)^n S_n(f)$を得る。
 
-したがって(1)より$N_n^{\mathrm{aff}}(C^{(c)}) = q^n + (-1)^n S_n(f)$である。$n$が奇数ならば$N_n^{\mathrm{aff}}(C) + N_n^{\mathrm{aff}}(C^{(c)}) = 2q^n$となる。さらに無限遠点も$d$が奇数なら$1 + 1 = 2$であり、$d$が偶数なら$\chi_2(c a_d) = -\chi_2(a_d)$と$n$の奇偶性より$(-\chi_2(a_d))^n = -(\chi_2(a_d))^n$となるため、
+したがって(1)より$N_n^{\mathrm{aff}}(C^{(c)}) = q^n + (-1)^n S_n(f)$である。ここで次数$d = \deg f$の偶奇は無限遠点個数$N_n^\infty$の形を決め、拡大次数$n$の偶奇はひねりの符号反転$(-1)^n$を決める。実際、$n$が奇数ならば$N_n^{\mathrm{aff}}(C) + N_n^{\mathrm{aff}}(C^{(c)}) = 2q^n$となり、さらに無限遠点も$d$が奇数なら$1 + 1 = 2$、$d$が偶数なら$\chi_2(c a_d) = -\chi_2(a_d)$と$n$の奇偶性より$(-\chi_2(a_d))^n = -(\chi_2(a_d))^n$となるため、
 
 $$
 \bigl\{1 + (\chi_2(a_d))^n\bigr\} + \bigl\{1 + (-\chi_2(a_d))^n\bigr\} = 2
@@ -344,6 +339,8 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）
 ステパノフ法の核となる目標は、平方元を与える集合$\mathcal{X}_+(f)$の要素数$N_+(f)$を**片側（上側）から抑えること**である。任意の次数$d$の無平方多項式$f$に対して上界$N_+(f) \le \frac{q}{2} + C_d\sqrt{q}$が示せれば、それを$f$自身に当てて上界$S_1(f) \le d + 2C_d\sqrt{q}$を得ると同時に、二次ひねり$cf$に当てて$N_-(f) = N_+(cf)$を使えば下界$S_1(f) \ge -d - 2C_d\sqrt{q}$も直ちに従う（続く<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->〜<!--ref:quadratic-twists-auxiliary#sec-40-4|§{n}.4-->[§40.4](#sec-40-4)<!--/ref-->のように、固定した$f$に対して符号$\sigma = +1, -1$ごとに同じ型の補助多項式を構成して$N_+$と$N_-$をそれぞれ上から抑えても同じ両側評価に至る）。拡大体$\mathbb{F}_{q^n}$ごとにその体の非平方元$c_n \in \mathbb{F}_{q^n}^\times \setminus (\mathbb{F}_{q^n}^\times)^2$を選び直して適用すれば、偶数$n$では基礎体の$c$が平方元になる点も回避でき、定理 40.1 (2)と<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->を通じて次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で曲線版リーマン予想が導かれる。
 :::
+
+ここまでで、有理点個数の誤差評価は符号集合の要素数$N_\sigma$を上界で抑える問題へ帰着できた。後半（<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->〜<!--ref:quadratic-twists-auxiliary#sec-40-5|§{n}.5-->[§40.5](#sec-40-5)<!--/ref-->）では、$N_\sigma$の具体的な値を使わずに高い重複度を持つ補助多項式を線形代数で構成しよう。
 
 ---
 
@@ -447,6 +444,8 @@ P(X)
 $$
 
 となって、確かに$\mathcal{X}_+ = \{1, 4\}$の両方の元が重複度$m = 2$の根になっている。
+
+この計算で決定的に効いたのは、すべての$x \in \mathcal{X}_+$に共通して$x^5 = x$と$f(x)^2 = +1$が成り立つため、方程式の数$E = 6$が点集合$\mathcal{X}_+$の個数$N_+$や成分を知らなくても決まる点である（有理整数環$\mathbb{Z}$の素数集合には全点共通のこうした代数恒等式がないため、同じ仕掛けを$\mathbb{Z}$へ直接移すことはできない）。
 
 ---
 
@@ -589,14 +588,26 @@ $$
 
 で抑えられる。すべての非零項の次数がこの値以下であるから、$R_{k,\sigma} \ne 0$ならば$\deg R_{k,\sigma} \le a + b - 2 + k(d - 1)$が成り立つ。$\blacksquare$
 
+ここまでで$0 \le k < m$階すべての重複度条件$(D^{(k)}P)(x) = 0$が、次数の小さい縮約多項式$R_{k,\sigma}(X) = 0$へ押し込められた。次節では未知数の数$U$と方程式数の上限$E$を比較して、実際に非零解$(A, B_0) \ne (0, 0)$を取り出そう。
+
 ---
 
 <a id="sec-40-5"></a>
 ## §40.5 未知数と方程式の個数比較——補助多項式の線形代数構成
 
+::: prereq
+### 体上の同次連立1次方程式 | <!--ref:polynomial-rings#def-32-1|第{n}章 §{n}.1 定義 {n}.1-->[第32章 §32.1 定義 32.1](./ch32-ideals-and-polynomial-rings.md#def-32-1)<!--/ref-->
+体$\mathbb{F}_q$上の$U$個の未知数と$E$本の方程式からなる同次連立1次方程式では、$U > E$のとき常に非自明解が存在すること。
+
+### 符号集合・補助多項式と縮約多項式$R_{k,\sigma}$ | <!--ref:quadratic-twists-auxiliary#sec-40-2|§{n}.2-->[§40.2](#sec-40-2)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#sec-40-3|§{n}.3-->[§40.3](#sec-40-3)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#lem-40-2|§{n}.4 補題 {n}.2-->[§40.4 補題 40.2](#lem-40-2)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->
+$\mathcal{X}_\sigma$上での評価条件$(D^{(k)}P)(x) = 0$が$R_{k,\sigma}(X) = 0$（次数高々$a + b - 2 + k(d - 1)$）へ縮約されること、および重複度$m$の特徴づけ。
+:::
+
 ここで<!--ref:quadratic-twists-auxiliary#lem-40-2|補題 {n}.2-->[補題 40.2](#lem-40-2)<!--/ref-->による次数下降の効果を見極めよう。この時点では$P(X) = 0$の可能性もあり、$P(X) \ne 0$でもその次数は$D := a - 1 + q(b - 1) + ed$以下（$qb$のスケール）であるが、縮約多項式$R_{k,\sigma}(X)$の次数上界$a + b - 2 + k(d - 1)$では**$(X^q)^j$に由来する$qj$が$j$（最大$b - 1$）へ落ち、$f(X)^e$に由来する$ed$も次数評価に入らない**。結果として$0 \le k < m$全体の方程式の本数$E$は$m(a + b - 1) + (d - 1)\frac{m(m - 1)}{2}$本に収まる。
 
 ここで$d$を固定し$m \approx \sqrt{q}$、$b = \frac{m}{2} + O_d(1)$とおくと、未知数の個数$U = 2ab$と$E$の主項$\frac{1}{2}qm$は相殺し、残る$O_d(q)$の比較では2次の項$(d - 1)\frac{m(m - 1)}{2} = O_d(q)$も固定$d$で無視できない（実際、たとえば$q = 1009, d = 3, m = 31$で$b = 16$ととるだけでは$U = 16128 < E = 17019$となり条件が不足する）。主項が相殺した後の差$U - E$を次の定理で正確に計算し、$b$の具体的な選び方を決めよう。
+
+なおあらかじめ見極めておきたいのは、$U > E$が直接与えるのは2変数多項式の組$(A, B_0) \ne (0, 0)$の存在だけであり、$Y = X^q$を代入した1変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が恒等零に潰れない保証はまだ含まない点である。実際、一般には2変数式$Q(X, Y) = Y - X^q \ne 0$が代入$Y = X^q$で恒等零$Q(X, X^q) = 0$へ消えるように、次数制限$\deg_X < a,\ \deg_Y < b$の内側でも無平方でない例$f(X) = X^2$に対しては$A(X, Y) = Y,\ B_0(X, Y) = -X$（$(A, B_0) \ne (0, 0)$）が$f(X)^e = X^{q - 1}$ゆえ$P(X) = X^q - X^q = 0$と消えてしまう。それゆえ、まず本章では$f$の無平方性をまだ使わずに非零解$(A, B_0) \ne (0, 0)$の空間を線形代数で確保し、そのうえで次章で無平方性を使って$P(X) \ne 0$を証明するという2段階に分ける。
 
 <a id="thm-40-2"></a>
 > **定理 40.2（高い重複度条件を満たす補助多項式の構成）**
@@ -706,9 +717,9 @@ U - E
 \end{aligned}
 $$
 
-となり、すべての$q \ge 9$および$d \ge 1$について$U > E$が成り立つ。$\blacksquare$
+となり、すべての$q \ge 9$および$d \ge 1$について$U > E$が成り立つ（たとえば最小の$q = 9,\ d = 1$では$m = 3,\ a = 4,\ b = 6$となり、$U = 48 > E = 27$で$U - E = 21 \ge 1$を確かめられる）。$\blacksquare$
 
-ここで立ち止まって論理の現在地と次章への繋がりを確認しよう。<!--ref:quadratic-twists-auxiliary#thm-40-2|定理 {n}.2-->[定理 40.2](#thm-40-2)<!--/ref-->が条件$U > E$から保証したのは、縮約多項式$R_{k,\sigma}(X) = 0$（$0 \le k < m$）を満たす組$(A, B_0)$の解空間が$U - E \ge 1$以上の次元を持ち、したがって2変数の係数組として**非零の解$(A, B_0) \ne (0, 0)$が存在する**ことまでである。ここまでは$f$の無平方性すら使っていないが、$Y = X^q$を代入した1変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が恒等零$P(X) = 0$に潰れないことはまだ示されておらず、<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)の根の個数不等式もまだ適用できない。次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、まず<!--ref:stepanov#sec-41-1|§{n}.1-->[§41.1](./ch41-stepanov-method-proof.md#sec-41-1)<!--/ref-->で無平方多項式$f$の単根展開を用いて$P(X) \ne 0$と次数上界$\deg P \le D := a - 1 + q(b - 1) + ed$を証明し、続く<!--ref:stepanov#sec-41-2|§{n}.2-->[§41.2](./ch41-stepanov-method-proof.md#sec-41-2)<!--/ref-->で指標和の上界$B := 2\lfloor D/m\rfloor - q + d$と一様平方根評価を導いたうえで、<!--ref:stepanov#sec-41-3|§{n}.3-->[§41.3](./ch41-stepanov-method-proof.md#sec-41-3)<!--/ref-->の拡大体増幅によって曲線版リーマン予想とハッセ＝ヴェイユ境界の証明を完結させる。
+ここで立ち止まって論理の現在地と次章への繋がりを確認しよう。<!--ref:quadratic-twists-auxiliary#thm-40-2|定理 {n}.2-->[定理 40.2](#thm-40-2)<!--/ref-->が条件$U > E$から保証したのは、縮約多項式$R_{k,\sigma}(X) = 0$（$0 \le k < m$）を満たす組$(A, B_0)$の解空間が$U - E \ge 1$以上の次元を持ち、したがって2変数の係数組として**非零の解$(A, B_0) \ne (0, 0)$が存在する**ことまでである。先ほどの$f(X) = X^2$の例が示した通り、$Y = X^q$を代入した1変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が恒等零$P(X) = 0$に潰れないことはまだ示されておらず、<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)の根の個数不等式もまだ適用できない。次章<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、まず<!--ref:stepanov#sec-41-1|§{n}.1-->[§41.1](./ch41-stepanov-method-proof.md#sec-41-1)<!--/ref-->で無平方多項式$f$の単根展開を用いて$P(X) \ne 0$と次数上界$\deg P \le D := a - 1 + q(b - 1) + ed$を証明し、続く<!--ref:stepanov#sec-41-2|§{n}.2-->[§41.2](./ch41-stepanov-method-proof.md#sec-41-2)<!--/ref-->で指標和の上界$B := 2\lfloor D/m\rfloor - q + d$と一様平方根評価を導いたうえで、<!--ref:stepanov#sec-41-3|§{n}.3-->[§41.3](./ch41-stepanov-method-proof.md#sec-41-3)<!--/ref-->の拡大体増幅によって曲線版リーマン予想とハッセ＝ヴェイユ境界の証明を完結させる。
 
 ---
 

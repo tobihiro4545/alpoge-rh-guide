@@ -1,6 +1,6 @@
 # 第<!--chnum:stepanov-->41<!--/chnum-->章 ステパノフ法の完結——単根での非零性・拡大体増幅と数体への壁
 
-ヴェイユが曲線で証明したリーマン予想に、今度は多項式で挑もう。**第IV部「有限体と曲線上のリーマン予想」**（<!--ch:polynomial-rings..stepanov-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）を締めくくる本章では、奇素数冪$q = p^r \ge 3$（$p \ge 3,\ r \in \mathbb{N}$）と次数$d \ge 1$の無平方多項式$f \in \mathbb{F}_q[X]$が定める二重被覆$y^2 = f(x)$の滑らかな射影モデルに対し、**ヴェイユ予想の特別な場合**である曲線版リーマン予想とハッセ＝ヴェイユ境界を証明する（標数$2$や一般の代数曲線全体まで証明するものではない）。
+ヴェイユが曲線で証明したリーマン予想に、今度は多項式で挑もう。**第VII部「曲線で平方根誤差を作る」**（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）を締めくくる本章では、奇素数冪$q = p^r \ge 3$（$p \ge 3,\ r \in \mathbb{N}$）と次数$d \ge 1$の無平方多項式$f \in \mathbb{F}_q[X]$が定める二重被覆$y^2 = f(x)$の滑らかな射影モデルに対し、**ヴェイユ予想の特別な場合**である曲線版リーマン予想とハッセ＝ヴェイユ境界を証明する（標数$2$や一般の代数曲線全体まで証明するものではない）。
 
 前章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）では、整数値二次指標$\chi_2\colon \mathbb{F}_q \to \{-1, 0, 1\} \subset \mathbb{Z}$（<!--ref:quadratic-twists-auxiliary#def-40-1|第{n}章 §{n}.1 定義 {n}.1-->[第40章 §40.1 定義 40.1](./ch40-quadratic-twists-and-auxiliary-polynomials.md#def-40-1)<!--/ref-->）と$e := \frac{q - 1}{2}$を用い、基礎体$\mathbb{F}_q$を$\mathcal{X}_0 = \{x \in \mathbb{F}_q : f(x) = 0\}$、$\mathcal{X}_+ = \{x \in \mathbb{F}_q : \chi_2(f(x)) = +1\}$、$\mathcal{X}_- = \{x \in \mathbb{F}_q : \chi_2(f(x)) = -1\}$の3集合へ分割した。それぞれの要素数は$Z := \#\mathcal{X}_0 = R_0$、$N_+ := \#\mathcal{X}_+ = R_+$、$N_- := \#\mathcal{X}_- = R_-$であり、二次指標和は$S_1(f) = N_+ - N_-$と書ける。
 
@@ -10,7 +10,7 @@
 
 まず<!--ref:stepanov#sec-41-1|§{n}.1-->[§41.1](#sec-41-1)<!--/ref-->では単根展開の$\bmod\, q$次数分離によって$P(X) \ne 0$と$\deg P \le D$を示し（<!--ref:stepanov#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->）、<!--ref:stepanov#sec-41-2|§{n}.2-->[§41.2](#sec-41-2)<!--/ref-->で初等的な一様評価$\lvert S_1(f)\rvert \le (8d + 6)\sqrt{q}$を導く（<!--ref:stepanov#thm-41-1|定理 {n}.1-->[定理 41.1](#thm-41-1)<!--/ref-->）。ここまでは射影曲線モデルや合同ゼータ関数を使わず、多項式の計算だけで完結する。
 
-続く<!--ref:stepanov#sec-41-3|§{n}.3-->[§41.3](#sec-41-3)<!--/ref-->では<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->の滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）と<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）のもとで全拡大体$\mathbb{F}_{q^n}$の評価を増幅し、曲線版リーマン予想とハッセ＝ヴェイユ境界を完結させる（<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->）。最後に<!--ref:stepanov#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->で整数$\mathbb{Z}$への移植を阻む壁を整理し、第V部（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）以降の戦略へ橋を渡す。
+続く<!--ref:stepanov#sec-41-3|§{n}.3-->[§41.3](#sec-41-3)<!--/ref-->では<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->の滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）と<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4）のもとで全拡大体$\mathbb{F}_{q^n}$の評価を増幅し、曲線版リーマン予想とハッセ＝ヴェイユ境界を完結させる（<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->）。最後に<!--ref:stepanov#sec-41-4|§{n}.4-->[§41.4](#sec-41-4)<!--/ref-->で整数$\mathbb{Z}$への移植を阻む壁を整理し、第VIII部（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）以降の戦略へ橋を渡す。
 
 ---
 
@@ -122,6 +122,8 @@ $X = \alpha + T$とおいたあと、$\widetilde{A}(T, T^q)$と$f(\alpha + T)^e 
 :::
 
 最後に次数の上界は、$A(X, X^q) = \sum_{j=0}^{b-1} A_j(X) X^{qj}$の各非零項が次数$(a - 1) + q(b - 1)$以下、$f(X)^e B_0(X, X^q)$の各非零項が次数$ed + (a - 1) + q(b - 1)$以下であることから、$\deg P \le a - 1 + q(b - 1) + ed = D$を得る。$\blacksquare$
+
+ここまでで、$f$の無平方性と$(A, B_0) \ne (0, 0)$から常に$1$変数多項式$P(X) \ne 0$および次数上界$\deg P \le D$が従うことが証明できた。次節ではこれを<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)の根の個数不等式へ代入し、二次指標和の平方根評価を導く。
 
 ---
 
@@ -276,6 +278,8 @@ $$
 既定設定（$q = 1009,\ d = 3,\ m = 31,\ b = 24$）から成立域$U > E$の最小側（$b = 17$や$m = 26,\ b = 14$）へ動かすと上界$B$が縮む一方で、$B/\sqrt{q}$は種数由来の$2g = 2$より大きく残り、$U \le E$側ではこの方法の次元比較による保証が外れる様子を観察しよう（有限個の例に対する数値確認であり、一般の証明は<!--ref:quadratic-twists-auxiliary#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->・<!--ref:stepanov#thm-41-1|定理 {n}.1-->[定理 41.1](#thm-41-1)<!--/ref-->による）。
 :::
 
+ここまでで、任意の奇素数冪$q$と無平方多項式$f$に対して一様な粗い平方根評価$\lvert S_1(f)\rvert \le (8d + 6)\sqrt{q}$が得られた。次節ではこれをすべての拡大体$\mathbb{F}_{q^n}$へ増幅し、粗い定数$8d + 7$を鋭い種数定数$2g$へ研ぎ澄ませて曲線版リーマン予想を完結させる。
+
 ---
 
 <a id="sec-41-3"></a>
@@ -425,13 +429,9 @@ $$
 
 となる。$\blacksquare$
 
-これで、**ヴェイユ予想の特別な場合**を証明した。定理 41.2 が確立したのは、<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->の滑らかな射影モデル（[`[Poo06]`](../references/bibliography.md#bib-poo06)）と<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->の有理性・関数等式（[`[Han96]`](../references/bibliography.md#bib-han96)）に基づき、奇標数の有限体上で次数$d \ge 1$の無平方多項式$f$が定める二重被覆$y^2 = f(x)$の滑らかな射影モデルに対して成り立つリーマン予想（曲線版リーマン予想とハッセ＝ヴェイユ境界）である。
+これで、奇標数の有限体上で無平方多項式$f$（次数$d \ge 1$）が定める二重被覆$y^2 = f(x)$の滑らかな射影モデルに対し、**ヴェイユ予想の特別な場合**（曲線版リーマン予想とハッセ＝ヴェイユ境界）の証明が完結した（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->・[`[Poo06]`](../references/bibliography.md#bib-poo06) のモデル構成と<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->・[`[Han96]`](../references/bibliography.md#bib-han96) の有理性・関数等式に基づく）。
 
-ヴェイユ自身は高次元へ予想を広げる前に、標数$2$も含む有限体上の**任意の種数の滑らかな射影幾何学的既約曲線**に対するリーマン予想をすでに証明していた（[`[Poo17]`](../references/bibliography.md#bib-poo17) §7.5.1）。手計算の出発点だった$\mathbb{F}_5$上の$y^2 = x^3 + x + 1$に戻ってその発想をなぞってみると、無限遠点込みで数えた$9$点は、拡大体まで含めた曲線上の点のうち座標を$5$乗するフロベニウス写像$F$で動かない$F(P) = P$の点、すなわち直積上でグラフ$(P, F(P))$が対角線$(P, P)$と出会う$9$か所にほかならない。一般の曲線$C/\mathbb{F}_q$でも、座標を$q$乗する写像$F$の$n$回反復で動かない$F^n(P) = P$の個数$N_n$を、直積$C \times C$上のグラフ$(P, F^n(P))$と対角線$(P, P)$の交わりとして幾何学的に捉えるのがヴェイユの証明であった。
-
-これに対し本章のステパノフ法は、曲面$C \times C$上の交点理論を使わない。対象を奇標数の二重被覆に絞る代わりに、有理点の偏りを$1$変数補助多項式の根の高い重複度へ封じ込め、多項式の次数上界との比較から同じ平方根評価を初等的に引き出した。
-
-なお、滑らかな射影幾何学的既約曲線（$1$次元）なら一般にも、差$(q^n + 1) - N_n = \sum_{j=1}^{2g}\alpha_j^n$に現れる逆根の目標絶対値は$q^{1/2}$の$1$種類しかないため、全拡大体で差の絶対値を$n$に依らない定数倍の$q^{n/2}$で抑えれば、母関数の極と関数等式から$\lvert\alpha_j\rvert = q^{1/2}$が従う。そして上界を導く補助構成の側も、$1$変数多項式を関数体のリーマン＝ロッホ空間の元へ置き換える別立ての議論によって一般曲線へ拡張できる（章末余白コラムおよび[`[Bom1973]`](../references/bibliography.md#bib-bom1973)参照）。
+ヴェイユ自身は高次元へ予想を広げる前に、標数$2$も含む有限体上の**任意の種数の滑らかな射影幾何学的既約曲線**に対するリーマン予想をすでに証明していた（[`[Poo17]`](../references/bibliography.md#bib-poo17) §7.5.1）。手計算の出発点だった$\mathbb{F}_5$上の$y^2 = x^3 + x + 1$に戻ってその発想をなぞってみると、無限遠点込みで数えた$9$点は、拡大体まで含めた曲線上の点のうち座標を$5$乗するフロベニウス写像$F$で動かない$F(P) = P$の点、すなわち直積上でグラフ$(P, F(P))$が対角線$(P, P)$と出会う$9$か所にほかならない。一般の曲線$C/\mathbb{F}_q$でも、$F^n(P) = P$の個数$N_n$を直積$C \times C$上のグラフと対角線の交わりとして捉えたのがヴェイユの証明であったのに対し、本章のステパノフ法は奇標数の二重被覆に絞る代わりに対象の偏りを$1$変数補助多項式の高い重複度と次数比較だけで処理した。一般曲線へ補助多項式法を広げるには関数体のリーマン＝ロッホ空間へ置き換える（章末余白コラムおよび[`[Bom1973]`](../references/bibliography.md#bib-bom1973)参照）。
 
 一方、高次元の滑らかな射影多様体に対するヴェイユ予想（ドリーニュによってリーマン予想部分が証明されて完結し、プーネンの[`[Poo17]`](../references/bibliography.md#bib-poo17) Theorem 7.4.1・§7.5.7 に整理されている；本書の証明には使わない）では事情が変わる。まず射影平面$\mathbb{P}^2$の$\mathbb{F}_{q^n}$-有理点数を手で数えてみると、アフィン平面の$q^{2n}$点と無限遠直線$\mathbb{P}^1$の$q^n + 1$点の和から$N_n = q^{2n} + q^n + 1$となり、$1$（$i = 0$）と$q^{2n}$（$i = 4$）のあいだに中間スケールの層$q^n$（$i = 2$）がすでに現れる。
 
@@ -481,19 +481,17 @@ $$
 
 それでも、「高い可除性を備えた有限次元の補助構成を作り、解析的な上界と算術的な非零・下界を組み合わせて平方根スケールの評価を引き出す」という設計思想自体は形を変えて後続の章へ引き継がれる（なお閉点とフロベニウスの対応については<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->で案内する）。
 
-もう1つ、次章への直接の橋渡しとなるのは「片側評価」と「正値性」の結び付きである。前章と本章では、指標和$S_1(f)$の両側評価を符号ごとの集合$\mathcal{X}_+, \mathcal{X}_-$に対する片側の上界$N_\sigma \le \frac{q}{2} + O_d(\sqrt{q})$へ帰着させたうえで、誤差の母関数$R(u) = u P_C'(u)/P_C(u)$において「相異なる零点ごとに正の重複度$m_i \ge 1$がまとまるため極が打ち消し合って消えない」ことを決定打に用いた。無限個の非自明零点を持つ数論の世界では多項式分子$P_C(u)$は使えないが、次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->（以下、後続章の内容は予告であり証明は各章で行う）では、非負係数のディリクレ級数や非負関数のメリン変換の収束軸上で実特異点が消えないという**ランダウの正値性定理**によって同じ仕組みを解析的に実現し、リーマン予想を素数誤差の**片側評価**へ帰着させる。
+もう1つ、次章への直接の橋渡しとなるのは「片側評価」と「正値性」の結び付きである。<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で確立した古典的同値性は、$\lvert\psi(x) - x\rvert \le C x^{\Theta_0}(\log x)^2$という**両側からの絶対値評価**を仮定して無零点半平面$\operatorname{Re}(s) > \Theta_0$を導くものであった。有限体では二次ひねり$cf$によって$\pm S_n(f)$の符号を反転できるため、片側上界$N_\sigma \le \frac{q}{2} + O_d(\sqrt{q})$を示せば自動的に両側評価が得られたが、整数環$\mathbb{Z}$上の素数誤差には$1$本の式で符号を丸ごと裏返す単純な対称性がないうえ、後半の手法が直接生み出すのも和の**片側からの上界**だけである。では片側だけの評価$\psi(x) - x \le C x^{\Theta_0}$からどうやって反対側の零点振動まで封じるのか。答えは、差$C x^{\Theta_0} - (\psi(x) - x) \ge 0$という**非負（正値）**の関数を組み、非負係数を持つメリン変換・ディリクレ級数の収束軸上には必ず実特異点が現れるという**ランダウの正値性定理**を次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->で証明して「片側評価$\implies$両側振動なし$\implies$無零点領域」の扉を開くことにある。
 
-::: tip ここを覚えておこう（後の章への伏線）：第V部〜第VIII部への見取り図
-本章で第IV部が完結し、ここから第V部〜第VIII部へ進む全体の流れを予告として整理しておきます。
+::: tip ここを覚えておこう（後の章への伏線）：片側評価の理由から目標条件とその達成へ
+$\mathbb{F}_5$上の$P(X) = 2X(X - 1)^2(X - 4)^2$（<!--ref:quadratic-twists-auxiliary#sec-40-3|第{n}章 §{n}.3-->[第40章 §40.3](./ch40-quadratic-twists-and-auxiliary-polynomials.md#sec-40-3)<!--/ref-->）で確かめた「高い消失・$0$に潰れない保証・上界との比較」という骨格は、この先の整数の議論では次の$3$つの節目へとつながります（以下は予告であり、各結論の証明は該当章で行います）。
 
-1. **第V部（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）：片側評価への帰着とディリクレ$L$関数**
-   まず次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理で素数誤差の両側評価から片側評価へ踏み込み、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で長い窓区間$[Y, Y^{3/2}]$の残差$G(x)$評価による無零点帰着（[`[Rub26]`](../references/bibliography.md#bib-rub26)）を示します。続く<!--ch:dirichlet-characters..quadratic-twist-reduction-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->でディリクレ指標とディリクレ$L$関数・ガウス和・関数等式を築き、補助法$q$による合同類$n \equiv 1 \pmod q$と実二次指標$\chi_{-d}$のフィルタを組み合わせた残差$R_q(x)$の十分大きなすべての実数$x$での片側上界から、ディリクレGRH（対象族に導手$1$の自明な原始指標の$L$関数$\zeta(s)$が含まれるため本家リーマン予想も従う）を導く帰着（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を確立します。
-2. **第VI部（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）：数体・CM体とヘッケ$L$関数**
-   代数体・CM体と不活性素数、デデキントゼータ関数およびヘッケ$L$関数を整備します。
-3. **第VII部：格子テータ級数と二つの保型形式**
-   <!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->で多変数ポアソン和による格子テータ級数、モジュラー形式の基本領域と有限次元性、ポアンカレ級数との内積による尖点形式のフーリエ係数の取り出しを導入し、続く<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で正定値エルミート格子と総定値ユニタリ群上の代数的保型形式（自明な1次元の重みのときはレベルを固定すると有限な類集合上の複素数値関数）を整備します。
-4. **第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）：連鎖テータリフトと主要不等式（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）**
-   <!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->でCMテータ関数の原点高階微分による不活性素数での高い可除性とベーレントの球面補題による非干渉パラメータ配置を用意します。続く<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、二本のテータリフト鎖と二次モーメントによる平行移動像からの一次独立列の確保（定理B）、短い像と同時整化指数によるグラム行列式の解析的上界（定理A）、ラリス内積公式・ヘッケ$L$臨界値・高さと積公式による算術的下界（定理C）へ進みます。保型・高さの諸評価やラリス内積公式には[`[Ser26]`](../references/bibliography.md#bib-ser26)などの結果を用います。定理B・定理A・定理Cを組み合わせて主要不等式$(\star)$を導き、そこからディリクレGRHとRHを導く部分を本書で証明します。最後に<!--ch:long-window-comparison-->[第83章](./ch83-long-window-comparison.md)<!--/ch-->で原版経路$(M)$と対照します。
+1. **片側だけで足りる理由を探る（<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->）**
+   素数の誤差は正負の両側に揺れますが、次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->ではランダウの正値性定理により、上からの片側評価だけで零点の位置を縛れる理由を証明します。続く<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では長い窓区間$[Y, Y^{3/2}]$上の平滑化残差による別経路の片側帰着（[`[Rub26]`](../references/bibliography.md#bib-rub26)）も確かめます。
+2. **ひねった素数冪和の片側条件を作る（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
+   割り算の余りごとの素数を扱うディリクレ指標と関数等式を整えたうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って、特定の合同類と実二次指標でひねった素数冪残差$R_{q_0}(x)$が満たすべき片側上界の条件を確定します。
+3. **独立性と上限・下限から条件に届く（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
+   数体で割れないまま残る素数の可除性と格子の保型形式を舞台に、原版の形式証明・概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の諸評価を入力として用いながら、独立な像の本数を確保してそれらが張る体積の上限と下限を比べることで、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数の一般化リーマン予想とその法$1$（導手$1$の自明指標）の場合である$\zeta(s)$のリーマン予想へ帰着します。
 :::
 
 ---

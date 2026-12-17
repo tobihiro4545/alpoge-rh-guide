@@ -1,16 +1,12 @@
 # 第<!--chnum:polynomial-rings-->32<!--/chnum-->章 環・イデアルと多項式環の一意分解——素体$\mathbb{F}_p$から$4$元体$\mathbb{F}_4$へ
 
-<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で私たちは、三角不等式$3 + 4\cos\theta + \cos 2\theta \ge 0$とゼータ関数の部分分数展開を結びつけることで、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->以来の宿題であった**素数定理**（<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->）を無条件で証明した。しかし同時に、同じ枠組みのままでは無零点領域の幅が$\frac{c_0}{\log(\lvert t\rvert + 2)}$へと縮んでしまい、臨界線$\operatorname{Re}(s) = \frac{1}{2}$どころか固定幅の帯$\operatorname{Re}(s) > 1 - \varepsilon_0$にも届かないという**古典的手法の壁**（<!--ref:zero-free-classical-wall#sec-31-2|第{n}章 §{n}.2-->[第31章 §31.2](./ch31-zero-free-equivalence-and-classical-wall.md#sec-31-2)<!--/ref-->）にも直面した。
+<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で私たちは、三角不等式$3 + 4\cos\theta + \cos 2\theta \ge 0$とゼータ関数の部分分数展開を結びつけることで、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->以来の宿題であった**素数定理**（<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->）を無条件で証明した。しかし同時に、同じ枠組みのままでは無零点領域の幅が$\frac{c_0}{\log(\lvert t\rvert + 2)}$へと縮み、臨界線$\operatorname{Re}(s) = \frac{1}{2}$はおろか固定幅の帯$\operatorname{Re}(s) > 1 - \varepsilon_0$にさえ届かないという**古典的手法の壁**（<!--ref:zero-free-classical-wall#sec-31-2|第{n}章 §{n}.2-->[第31章 §31.2](./ch31-zero-free-equivalence-and-classical-wall.md#sec-31-2)<!--/ref-->）にも直面した。
 
-ここからは**第IV部「有限体と曲線上のリーマン予想」**（<!--ch:polynomial-rings..stepanov-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）へ入り、整数の世界を一歩離れて別の舞台からこの壁を見つめ直そう。この部では、**ヴェイユ予想の特別な場合を、自分の手で証明する**。整数の環$\mathbb{Z}$とよく似た構造を持ちながら、リーマン予想の類似物がすでに証明されている「平行世界」がある。有限個の元で四則演算が閉じる**有限体**と、その上の多項式環および代数曲線の世界である。
+そこでここからは**第VI部「有限体で素数を数え直す」**（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）へ入り、整数の世界を一歩離れて「素数」「オイラー積」「平方根誤差」を自分の手で構成して確かめられる近い舞台へ移ろう。整数環$\mathbb{Z}$とよく似た分解法則を持ちながら、有限個の元で四則演算が閉じる**有限体**と、その上の多項式環$\mathbb{F}_q[T]$の世界である。この舞台で既約多項式を数え直したうえで、続く**第VII部「曲線で平方根誤差を作る」**（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）では奇標数の有限体上の二重被覆曲線$y^2 = f(x)$の滑らかな射影モデルへ進み、ゼータ関数の零点と平方根誤差を初等的に証明する。
 
-証明するのはヴェイユ予想のうち**リーマン予想にあたる部分**で、対象は奇標数の有限体（奇素数を法とする素体を含む有限体）上で平方因子を持たない非定数多項式$f(x)$が定める曲線$y^2 = f(x)$の滑らかな射影モデルに限る。滑らかな射影モデルの性質にはプーネン[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1、合同ゼータ関数の有理性・関数等式にはハンセン[`[Han96]`](../references/bibliography.md#bib-han96) 定理2.4を用い、その証明には立ち入らない。それでも$f(x)$の次数を増やせば曲線の種数は際限なく大きくなるため、たった一例にとどまらない無限の曲線族を含んでいる。
+では、その平行世界の入口となる有限個の元からなる体とは、そもそもどうやって作るのだろうか。素数$p$を法とする剰余の算数$\mathbb{Z}/p\mathbb{Z}$を作れば、要素数$2, 3, 5, 7, \dots$の四則演算が閉じた世界が得られる。ところが「$4$個の元からなる四則演算の世界」を作ろうとして$4$で割った余り$\mathbb{Z}/4\mathbb{Z}$を考えると、$\overline{2} \cdot \overline{2} = \overline{0}$となって$\overline{0}$以外の数$\overline{2}$で割ることができなくなる。**$4$個の元からなる体（$0$以外のすべての元で割れる数の体系）は本当に作れるのだろうか。そのためには「$4$で割った余り」を何に置き換えればよいのか。**
 
-そのために<!--ch:frobenius-function-field..stepanov-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で有限体上の多項式環や代数曲線に付随するゼータ関数を築き、<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では有理点個数の誤差が平方根スケールに収まること（曲線版リーマン予想）を**ステパノフ法**（[`[Ste1969]`](../references/bibliography.md#bib-ste1969), [`[Bom1973]`](../references/bibliography.md#bib-bom1973), [`[IK04]`](../references/bibliography.md#bib-ik04)）によって初等的に証明する。さらに第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の仕事（[`[Alp26]`](../references/bibliography.md#bib-alp26)、現在も人間が読める形への書き直しと数学的検証が進められている、リーマン予想およびディリクレ$L$関数の一般化リーマン予想のLean 4形式証明）は、この議論の単純な移し替えではないが、非自明な補助対象を作り多数の条件を課すという点でステパノフ法と方法上の類似を持つ。
-
-では、その平行世界の入口となる有限個の元からなる体とは、そもそもどうやって作るのだろうか。素数$p$を法とする剰余の算数$\mathbb{Z}/p\mathbb{Z}$を作れば、要素数$2, 3, 5, 7, \dots$の四則演算が閉じた世界が得られる。ところが「$4$個の元からなる四則演算の世界」を作ろうとして$4$で割った余り$\mathbb{Z}/4\mathbb{Z}$を考えると、$\overline{2} \cdot \overline{2} = \overline{0}$となって$\overline{0}$以外の数$\overline{2}$で割ることができなくなる。**$4$個の元からなる体は本当に作れるのだろうか**。
-
-実数$\mathbb{R}$では解けない方程式$X^2 + 1 = 0$の解$i$を付け足して複素数$\mathbb{C}$を作ったのと同じ発想で、$\mathbb{F}_2$上で根を持たない多項式$T^2 + T + 1$の根を付け足すと、要素数$4$の体$\mathbb{F}_4$が誕生する。本章では抽象代数学を未習の読者を想定し、**環とイデアル**（<!--ref:polynomial-rings#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->）および**準同型定理・分数体と極大イデアル・素体$\mathbb{F}_p$**（<!--ref:polynomial-rings#sec-32-2|§{n}.2-->[§32.2](#sec-32-2)<!--/ref-->）を最小の公理から立ち上げ、続いて多項式環$\mathbb{F}[T]$の**割り算・根・ユークリッドの互除法**（<!--ref:polynomial-rings#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->）から**既約性と一意分解・$4$元体$\mathbb{F}_4$の構成**（<!--ref:polynomial-rings#sec-32-4|§{n}.4-->[§32.4](#sec-32-4)<!--/ref-->）までを証明する。素数や既約多項式から体を具体的に構成するところまでを本章でやり切り、一般の素数べき位数の有限体が存在するか、同じ位数に対して同型を除いて一意かという問いは、次章（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）への動機とする。
+実数$\mathbb{R}$では解けない方程式$X^2 + 1 = 0$の解$i$を付け足して複素数$\mathbb{C}$を作ったのと同じ発想で、$\mathbb{F}_2$上で根を持たない多項式$T^2 + T + 1$の根を付け足すと、要素数$4$の体$\mathbb{F}_4$が誕生する。本章では抽象代数学を未習の読者を想定し、**環とイデアル**（<!--ref:polynomial-rings#sec-32-1|§{n}.1-->[§32.1](#sec-32-1)<!--/ref-->）および**準同型定理・分数体・極大イデアルと有限整域の体性**（<!--ref:polynomial-rings#sec-32-2|§{n}.2-->[§32.2](#sec-32-2)<!--/ref-->）を最小の公理から立ち上げ、続いて多項式環$\mathbb{F}[T]$の**割り算・根・ユークリッドの互除法**（<!--ref:polynomial-rings#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->）から**既約性と一意分解**（<!--ref:polynomial-rings#sec-32-4|§{n}.4-->[§32.4](#sec-32-4)<!--/ref-->）、そして**$4$元体$\mathbb{F}_4$の明示的構成と可約商環の対比**（<!--ref:polynomial-rings#sec-32-5|§{n}.5-->[§32.5](#sec-32-5)<!--/ref-->）までをやり切る（章が長いため、基礎の一般論を閉じる<!--ref:polynomial-rings#sec-32-2|§{n}.2-->[§32.2](#sec-32-2)<!--/ref-->末尾に自然な中断・再開地点を設けている）。一般の素数べき位数の有限体が存在するか、同じ位数に対して同型を除いて一意かという問いは、次章（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）で引き取る。
 
 ---
 
@@ -118,9 +114,9 @@ $$
 
 となり仮定$1_S \ne 0_S$に矛盾する。したがって**体$K$から非自明環$S$への環準同型は必ず単射**であり、$\varphi(K) \subseteq S$は$K$と同型な$S$の部分体になる。
 
-さて、有限体の構成に向けて、冒頭の$\mathbb{Z}/5\mathbb{Z}$のような「余りの環」を一般の可換環$R$上で構成しよう。整数では「$5$で割り切れる数全体$5\mathbb{Z}$」を$0$と同一視することで$\mathbb{Z}/5\mathbb{Z}$を作った。では一般の可換環$R$において、「$0$とみなして折り畳んでも足し算・掛け算が壊れない部分集合$I \subseteq R$」はどのような条件を満たすべきだろうか。
+さて、有限体の構成に向けて、冒頭の$\mathbb{Z}/5\mathbb{Z}$のような「余りの環」を一般の可換環$R$上で構成しよう。整数の合同関係$a \equiv b \pmod 5$は「差$a - b$が$5$の倍数全体$I = 5\mathbb{Z}$に入る」という条件にほかならない。同様に一般の可換環$R$において、「差$a' - a = x$と$b' - b = y$が同じ部分集合$I \subseteq R$に入るとき、$0$とみなして折り畳んでも足し算・掛け算が壊れない条件」は何か。
 
-もし$x, y \in I$（つまり$0$とみなしたい元）であれば、まず同値関係と剰余類の加法・減法が定まるための前提として、$I$は$0_R$を含み、和$x + y$および差$x - y$について閉じていなければならない。この前提のもとで、$a' = a + x,\ b' = b + y$（$x, y \in I$）と代表元を取り替えたときの積の差を計算すると、
+まず同値関係と剰余類の加法・減法が代表元に依らず定まるため、$I$は$0_R$を含み和$x + y$と差$x - y$について閉じていなければならない。この前提のもとで、$a' = a + x,\ b' = b + y$（$x, y \in I$）と代表元を取り替えたときの積の差を計算すると、
 
 $$
 (a + x)(b + y) - ab = ay + bx + xy
@@ -165,16 +161,7 @@ $$
 >   - 任意の$a, b \in R$に対して$ab \in I \implies a \in I \text{ または } b \in I$が成り立つとき、$I$を**素イデアル**（prime ideal）という。
 >   - $I \subseteq J \subseteq R$を満たす$R$のイデアル$J$が$J = I$または$J = R$に限られるとき、$I$を**極大イデアル**（maximal ideal）という。
 
-定義 32.2で述べた「剰余環$R/I$の演算が代表元の選び方に依らないこと（良定義性）」と「$I = R$の判定」をその場で確かめておこう。まず$a - a = 0_R \in I$（反射律）、$a - b \in I \implies b - a = -(a - b) \in I$（対称律）、$a - b \in I$かつ$b - c \in I \implies a - c = (a - b) + (b - c) \in I$（推移律）ゆえ、$\sim$は$R$上の同値関係である。次に$a + I = a' + I$かつ$b + I = b' + I$とすると、$x := a' - a \in I,\ y := b' - b \in I$とおけて、
-
-$$
-\begin{aligned}
-(a' + b') - (a + b) &= x + y \in I, \\
-a'b' - ab &= ay + bx + xy \in I
-\end{aligned}
-$$
-
-が定義 32.2 の条件 2・3 から従う。よって$(a' + b') + I = (a + b) + I$かつ$a'b' + I = ab + I$であり、加法と乗法はともに代表元に依らない。結合律・交換律・分配律・単位元法則は$R$の法則からそのまま受け継がれ、自然な射影$\pi\colon R \to R/I$（$\pi(a) := a + I$）は$\pi(1_R) = 1_R + I$を満たす全射環準同型である。またイデアル$I \subseteq R$について、$1_R \in I$ならば任意の$r \in R$で$r = r\cdot 1_R \in I$となるから$I = R$である（より一般に$u \in I \cap R^\times$なら$1_R = u^{-1}u \in I \implies I = R$）。したがって
+定義 32.2で述べた「剰余環$R/I$の演算が代表元の選び方に依らないこと（良定義性）」と「$I = R$の判定」をその場で確かめておこう。まず$a - a = 0_R \in I$（反射律）、$a - b \in I \implies b - a = -(a - b) \in I$（対称律）、$a - b \in I$かつ$b - c \in I \implies a - c = (a - b) + (b - c) \in I$（推移律）ゆえ、$\sim$は$R$上の同値関係である。次に$a + I = a' + I$かつ$b + I = b' + I$とすると、$x := a' - a \in I,\ y := b' - b \in I$とおけ、和の差$(a' + b') - (a + b) = x + y \in I$と、直前で計算した積の差$a'b' - ab = ay + bx + xy \in I$が定義 32.2 の条件 2・3 から従うため、$(a' + b') + I = (a + b) + I$かつ$a'b' + I = ab + I$と良定義性が確定する。結合律・交換律・分配律・単位元法則は$R$の法則からそのまま受け継がれ、自然な射影$\pi\colon R \to R/I$（$\pi(a) := a + I$）は$\pi(1_R) = 1_R + I$を満たす全射環準同型である。またイデアル$I \subseteq R$について、$1_R \in I$ならば任意の$r \in R$で$r = r\cdot 1_R \in I$となるから$I = R$である（より一般に$u \in I \cap R^\times$なら$1_R = u^{-1}u \in I \implies I = R$）。したがって
 
 $$
 I \ne R \iff 1_R \notin I \iff 1_R + I \ne 0_R + I
@@ -301,10 +288,12 @@ $$
 | $\mathbb{Z}$での代表例 | $\mathbb{Z}/5\mathbb{Z} = \mathbb{F}_5$（有限体）、$\mathbb{Z}/4\mathbb{Z}$（体でない） | $\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$（有理数体・無限体） |
 | $\mathbb{F}[T]$での例 | $\mathbb{F}_2[T]/(T^2 + T + 1) = \mathbb{F}_4$（$4$元体） | $\operatorname{Frac}(\mathbb{F}[T]) = \mathbb{F}(T)$（有理関数体・無限体） |
 
-商環$R/I$と分数体$\operatorname{Frac}(R)$は互いに逆の操作ではない（$\pi\colon R \to R/I$と$\iota\colon R \to \operatorname{Frac}(R)$はいずれも$R$からの写像であり、一方は$I$を$0$に潰す全射、他方は逆元を補って埋め込む単射という異なる役割を担う）。この対比を頭に置いたうえで、商環$R/I$が「いつ整域になり、いつ体になるのか」をイデアル$I$の性質で特徴づける次の基本補題を証明しよう。とくに(2)の両方向（極大性 $\iff$ 体性）は、このあと素体$\mathbb{F}_p$や$4$元体$\mathbb{F}_4$、さらには次章で扱う一般の有限体を生み出す直接のエンジンになる。
+商環$R/I$と分数体$\operatorname{Frac}(R)$は互いに逆の操作ではない（$\pi\colon R \to R/I$と$\iota\colon R \to \operatorname{Frac}(R)$はいずれも$R$からの写像であり、一方は$I$を$0$に潰す全射、他方は逆元を補って埋め込む単射という異なる役割を担う）。
+
+この対比を頭に置いたうえで、商環$R/I$が「いつ整域になり、いつ体になるのか」をイデアル$I$の性質で特徴づける基本補題を証明しよう。あわせて**「有限個の元しか持たない整域は自動的に体になる」**という鋭い事実もここで示す。実際、無限整域$\mathbb{Z}$では$2$倍写像$x \mapsto 2x$は単射でも像$2\mathbb{Z}$が$1$を含まず全射にならず、有限でも零因子をもつ$\mathbb{Z}/4\mathbb{Z}$では$\overline{2}$倍写像が$\overline{2}\cdot\overline{0} = \overline{2}\cdot\overline{2} = \overline{0}$と潰れて単射にならない。ところが$\mathbb{Z}/5\mathbb{Z}$のように「有限」かつ「零因子がない」の両方が揃うと、非零元倍は有限集合から自分自身への単射ゆえ自動的に全射となり、必ず$1$に届くからである。この補題は直後の素体$\mathbb{F}_p$や$4$元体$\mathbb{F}_4$だけでなく、後の第X部（<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->）で代数体の整数環の剰余体$\mathcal{O}_K/\mathfrak{p}$を扱う際にも直接の根拠になる。
 
 <a id="lem-32-1"></a>
-> **補題 32.1（剰余環の整域性・体性と素イデアル・極大イデアルの同値性、および素体$\mathbb{F}_p$）**
+> **補題 32.1（剰余環の整域性・体性と素イデアル・極大イデアルの同値性、素体$\mathbb{F}_p$と有限整域の体性）**
 > 可換環$R$とそのイデアル$I \subseteq R$について、次が成り立つ。
 >
 > 1. **整域性と素イデアル**
@@ -317,6 +306,8 @@ $$
 >    (b) $\mathbb{Z}/n\mathbb{Z}$は整域である。
 >    (c) $n$は素数である。
 >    各素数$p \in \mathcal{P}$に対して体$\mathbb{Z}/p\mathbb{Z}$を$\mathbb{F}_p$と記し、位数$p$の**素体**（prime field）という。
+> 4. **有限整域の体性と有限剰余環をもつ素イデアル**
+>    任意の有限整域$D$（$\#D < \infty$）は体である。とくに可換環$R$の素イデアル$I$について剰余環$R/I$が有限集合ならば、$R/I$は体であり、$I$は$R$の極大イデアルである。
 
 **証明.** すでに確認した通り、$R/I$の乗法単位元$1_R + I$と零元$0_R + I = I$が等しくないこと（$1_R + I \ne 0_R + I$）は$1_R \notin I$すなわち$I \ne R$と厳密に同値である。
 
@@ -350,9 +341,13 @@ $$
 整域$\mathbb{Z}$の零イデアル$(0) = \{0\}$は$\mathbb{Z}/(0) \cong \mathbb{Z}$が整域なので素イデアルですが、$\mathbb{Z}$が体ではない（$(0) \subsetneq (2) \subsetneq \mathbb{Z}$がある）ので極大イデアルではありません。また$2$変数多項式環$\mathbb{Q}[X, Y]$では$(X)$は素イデアルですが$(X) \subsetneq X\mathbb{Q}[X, Y] + Y\mathbb{Q}[X, Y] \subsetneq \mathbb{Q}[X, Y]$ゆえ極大ではありません。しかし後の<!--ref:polynomial-rings#sec-32-4|§{n}.4-->[§32.4](#sec-32-4)<!--/ref-->で見る$\mathbb{F}[T]$では非零素イデアルがすべて極大イデアルになります。
 :::
 
-**(3)** $n \ge 2$とする。**(a) $\implies$ (b)**は「すべての体は整域である」ことから直ちに成り立つ。**(b) $\implies$ (c)**：$\mathbb{Z}/n\mathbb{Z}$が整域であるとき、もし$n$が合成数で$n = ab$（$2 \le a, b < n$）と分解されたなら、$\overline{a} \ne \overline{0}$かつ$\overline{b} \ne \overline{0}$であるにもかかわらず$\overline{a}\cdot\overline{b} = \overline{n} = \overline{0}$となり整域性に反する。$n \ge 2$ゆえ$n$は素数でなければならない。**(c) $\implies$ (a)**：$n = p \in \mathcal{P}$を素数とする。$\mathbb{Z}/p\mathbb{Z} = \mathbb{Z}/(p)$は$1 < p$ゆえ零環でなく（$\overline{1} \ne \overline{0}$）、任意の非零元$\overline{a} \ne \overline{0}$（すなわち$p \nmid a$）に対して$\gcd(a, p) = 1$が成り立つ。よって<!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref--> (1)のベズーの等式より$ax + py = 1$を満たす整数$x, y \in \mathbb{Z}$が存在し、$\mathbb{Z}/p\mathbb{Z}$において$\overline{a}\cdot\overline{x} = \overline{ax} = \overline{1 - py} = \overline{1}$となる。したがって$\mathbb{Z}/p\mathbb{Z}$は体である（なお素数$p$に対し$(p)$が極大イデアルであることを(2)で直接確かめてもよい）。$\blacksquare$
+**(3)** $n \ge 2$とする。**(a) $\implies$ (b)**は「すべての体は整域である」ことから直ちに成り立つ。**(b) $\implies$ (c)**：$\mathbb{Z}/n\mathbb{Z}$が整域であるとき、もし$n$が合成数で$n = ab$（$2 \le a, b < n$）と分解されたなら、$\overline{a} \ne \overline{0}$かつ$\overline{b} \ne \overline{0}$であるにもかかわらず$\overline{a}\cdot\overline{b} = \overline{n} = \overline{0}$となり整域性に反する。$n \ge 2$ゆえ$n$は素数でなければならない。**(c) $\implies$ (a)**：$n = p \in \mathcal{P}$を素数とする。$\mathbb{Z}/p\mathbb{Z} = \mathbb{Z}/(p)$は$1 < p$ゆえ零環でなく（$\overline{1} \ne \overline{0}$）、任意の非零元$\overline{a} \ne \overline{0}$（すなわち$p \nmid a$）に対して$\gcd(a, p) = 1$が成り立つ。よって<!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref--> (1)のベズーの等式より$ax + py = 1$を満たす整数$x, y \in \mathbb{Z}$が存在し、$\mathbb{Z}/p\mathbb{Z}$において$\overline{a}\cdot\overline{x} = \overline{ax} = \overline{1 - py} = \overline{1}$となる。したがって$\mathbb{Z}/p\mathbb{Z}$は体である（なお$\mathbb{Z}/p\mathbb{Z}$の整域性から下の(4)を使っても体性が従うし、$(p)$が極大イデアルであることを(2)で直接確かめてもよい）。
 
-補題 32.1 (3)により、素数$p$ごとの有限体$\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$が手に入った。しかし$\mathbb{Z}/n\mathbb{Z}$の世界で作れる有限体は素数位数の$\mathbb{F}_p$に限られる（たとえば$n = 4$や$n = 6$の$\mathbb{Z}/n\mathbb{Z}$は零因子を持つ環になり体ではない）。では、位数$4 = 2^2$や$8 = 2^3$や$9 = 3^2$といった**素数の冪の位数を持つ有限体**はどこにあるのか。それを生み出す舞台こそが、次節から築く**多項式環$\mathbb{F}[T]$**である。
+**(4)** $D$を有限整域とし、任意の非零元$a \in D \setminus \{0_D\}$をとる。左乗法写像$L_a\colon D \to D$を$L_a(x) := ax$で定める。もし$L_a(x) = L_a(y)$すなわち$ax = ay$ならば、$D$の整域性（乗法の簡約律）と$a \ne 0_D$より$x = y$となるため、$L_a$は単射である。ところが$D$は有限集合であるから、鳩の巣原理により$D$から自分自身への単射$L_a$は必ず全単射、とくに全射でなければならない。よって$1_D \in D$に対して$L_a(b) = 1_D$、すなわち$ab = 1_D$を満たす逆元$b \in D$が存在する。$1_D \ne 0_D$と合わせて$D$は体である。とくに可換環$R$の素イデアル$I$で$R/I$が有限集合ならば、(1)より$R/I$は有限整域となるため体であり、(2)より$I$は$R$の極大イデアルである。$\blacksquare$
+
+補題 32.1 (3)により、素数$p$ごとの有限体$\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$が手に入った。しかし$\mathbb{Z}/n\mathbb{Z}$で作れる有限体は素数位数の$\mathbb{F}_p$に限られ、たとえば$n = 4$や$n = 6$の$\mathbb{Z}/n\mathbb{Z}$は零因子を持って体にならない。では、位数$4 = 2^2$や$8 = 2^3$や$9 = 3^2$といった**素数べき位数の有限体**はどうやって作るのか。その舞台こそが、後半で築く**多項式環$\mathbb{F}[T]$**である。
+
+ここで一息つく読者は、<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](#lem-32-1)<!--/ref--> (2)の「$R/I$が体 $\iff I$が極大イデアル」という判定法だけを携えて<!--ref:polynomial-rings#sec-32-3|§{n}.3-->[§32.3](#sec-32-3)<!--/ref-->から再開すればよい。次節からは割られる環$R$を整数$\mathbb{Z}$から多項式環$\mathbb{F}[T]$に切り替え、$4$元体$\mathbb{F}_4$の構成へ向かう。
 
 ---
 
@@ -579,7 +574,7 @@ $$
   となる。仮定$P \mid fg$より左辺第$1$項は$P$で割り切れ、第$2$項も明らかに$P$で割り切れるため、$P \mid g$が従う。よって$P$は素元である<!--mn:mn-32-10-->。
 
   ::: margin mn-32-10 | 一般の環との違い | よって$P$は素元である
-  一般の整域では「既約元（それ以上分解できない元）」と「素元（積を割れば因子の一方を割る元）」は必ずしも一致しません。たとえば後に<!--ch:number-fields-->[第52章](./ch52-number-fields-and-inert-primes.md)<!--/ch-->で出会う環$\mathbb{Z}[\sqrt{-5}]$では、ノルム$N(a + b\sqrt{-5}) = a^2 + 5b^2$に対して$a^2 + 5b^2 = 2$となる整数$a, b$が存在しないことから$2$は既約元です（単元はノルム$1$の$\pm 1$のみ）。ところが$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}) = 6$となり、$2$は$1 \pm \sqrt{-5}$のどちらも割らないため素元ではありません。$\mathbb{F}[T]$で既約元と素元が完全に一致するのは、割り算の原理とユークリッドの互除法がベズーの等式を保証してくれるからです。
+  一般の整域では「既約元（それ以上分解できない元）」と「素元（積を割れば因子の一方を割る元）」は必ずしも一致しません。たとえば後に<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->で出会う環$\mathbb{Z}[\sqrt{-5}]$では、ノルム$N(a + b\sqrt{-5}) = a^2 + 5b^2$に対して$a^2 + 5b^2 = 2$となる整数$a, b$が存在しないことから$2$は既約元です（単元はノルム$1$の$\pm 1$のみ）。ところが$2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}) = 6$となり、$2$は$1 \pm \sqrt{-5}$のどちらも割らないため素元ではありません。$\mathbb{F}[T]$で既約元と素元が完全に一致するのは、割り算の原理とユークリッドの互除法がベズーの等式を保証してくれるからです。
   :::
 
 - **(b) $\implies$ (c)**
@@ -605,10 +600,20 @@ $f \in \mathbb{F}[T] \setminus \{0\}$に対し、$d := \deg f \in \mathbb{Z}_{\g
 **[分解の一意性と付値の加法性]**
 モニック既約多項式の積の個数に関する強い帰納法で一意性を示す。$f = c\,P_1 \cdots P_r = c'\,Q_1 \cdots Q_s$（$c, c' \in \mathbb{F}^\times$、$P_i, Q_j$はモニック既約多項式、必ずしも相異なるとは限らない）と$2$通りに表せたとする。両辺の最高次係数を比較すると、右辺・左辺ともモニック多項式の積はモニックであるため最高次係数は$c$と$c'$に等しく、よって$c = c'$である。そこで$c$で割って$P_1 \cdots P_r = Q_1 \cdots Q_s$とする。$r = 0$のときは左辺の次数が$0$、右辺の次数は$\sum_{j=1}^s \deg Q_j \ge s$ゆえ$s = 0$で一意に決まる。$r \ge 1$（したがって$s \ge 1$）のとき、$P_1 \mid Q_1 \cdots Q_s$である。既約多項式$P_1$は(1)により素元であるから、$s$に関する帰納法でユークリッドの補題を適用してある番号$j$に対し$P_1 \mid Q_j$となる。$Q_j = P_1 H$と書くとき、$Q_j$も既約で$\deg P_1 \ge 1$ゆえ$\deg H = 0$、しかも$P_1, Q_j$はともにモニックなので$H = 1$、すなわち$P_1 = Q_j$を得る。整域$\mathbb{F}[T]$の簡約律で両辺から$P_1 = Q_j$を約し、残る$r - 1$個の積に帰納法の仮定を適用すれば、$r = s$かつ因子の並べ替えを除いて$P_i$たちと$Q_j$たちが一致することがわかる。同じモニック既約因子をべきにまとめれば標準分解が一意に確定し、積$fg$の標準分解が$f$と$g$の分解の和指数で与えられることから$\nu_P(fg) = \nu_P(f) + \nu_P(g)$が従う。$\blacksquare$
 
+こうして「既約多項式$P(T) \in \mathbb{F}[T]$で割った商環$\mathbb{F}[T]/(P(T))$は、要素数$(\#\mathbb{F})^{\deg P}$の体になる」という製造装置が完成した。次節ではこれを$\mathbb{F}_2[T]$の$2$次多項式に適用し、冒頭に立てた$4$元体の問いへ決着をつけよう。
+
 ---
 
 <a id="sec-32-5"></a>
 ## §32.5 剰余環による$4$元体$\mathbb{F}_4$の構成と可約商環の零因子
+
+::: prereq
+### 素体$\mathbb{F}_p$と$2$次多項式の既約判定・互除法 | <!--ref:polynomial-rings#lem-32-1|§{n}.2 補題 {n}.1-->[§32.2 補題 32.1](#lem-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|§{n}.3 補題 {n}.2-->[§32.3 補題 32.2](#lem-32-2)<!--/ref-->
+素体$\mathbb{F}_2 = \mathbb{Z}/2\mathbb{Z}$の演算（$1 + 1 = 0$）、体上の$2$次多項式が既約であることと基礎体内に根を持たないことの同値性、およびユークリッドの互除法による逆元の計算。
+
+### 既約多項式による剰余体と元の標準表示 | <!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](#thm-32-1)<!--/ref-->
+$\deg P \ge 1$の多項式$P \in \mathbb{F}[T]$に対する「$P$が既約 $\iff \mathbb{F}[T]/(P(T))$が体」の同値性、および$\alpha = T + (P(T))$による剰余環の元の唯一表示$c_0 + c_1\alpha + \cdots + c_{d - 1}\alpha^{d - 1}$。
+:::
 
 ではいよいよ、冒頭に掲げた「$4$個の元からなる有限体$\mathbb{F}_4$を自分の手で作り上げる」という実験を、定理 32.1 の力で一気に実行してみよう！
 
@@ -681,7 +686,9 @@ $$
 既定の$\mathbb{F}_2[T]/(T^2 + T + 1)$と$\mathbb{F}_2[T]/(T^2 + T)$の対比で元$T$を選ぶと、乗法表では左の$T$の行に$1$が現れて逆元$T + 1$を持つのに対し、右では$T(T + 1) = 0$となって$1$が消え零因子が現れる。一方、加法表では左右が一致し、既約性と可約性の違いが乗法構造だけに現れることがわかる。
 :::
 
-本章で私たちが手に入れたのは、「素数$p$から素体$\mathbb{F}_p$を作り、さらに与えられた既約多項式$P(T) \in \mathbb{F}[T]$から剰余体$\mathbb{F}[T]/(P(T))$（とくに$\mathbb{F}_4$）を構成する」という具体的な製造装置である。しかしここで、次の$3$つの本質的な問いが自然に立ち現れる。第$1$に、任意の素数べき$p^r$（$r \in \mathbb{N}$）に対して位数$p^r$の体は必ず存在するのか。実際、<!--ex:polynomial-rings#exr-32-2|問題 {n}.2-->[問題 32.2](../exercises/ex32.md#exr-32-2)<!--/ex--> (3)で確かめるように、ユークリッド型の構成だけではいくらでも大きい次数の既約多項式があることは言えても、指定した次数$r$の既約多項式の存在までは保証できない。第$2$に、$6$個や$10$個のように素数べきでない有限位数の体はそもそも存在しないのか。第$3$に、同じ次数の既約多項式が複数あるとき（たとえば$\mathbb{F}_3[T]$の$2$次既約多項式$T^2 + 1$と$T^2 + T + 2$）、それらから作られる体はすべて同型になるのか。これらの問いを循環論法なしで一気に解き明かすのが、次章（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）の課題である。
+本章で私たちが手に入れたのは、「素数$p$から素体$\mathbb{F}_p$を作り、さらに与えられた既約多項式$P(T) \in \mathbb{F}[T]$から剰余体$\mathbb{F}[T]/(P(T))$（とくに$\mathbb{F}_4$）を構成する」という具体的な製造装置である。多項式環$\mathbb{F}_q[T]$では、こうして既約性を判定できるモニック既約多項式が整数の「素数」の役割を担い、第VI部の後半（<!--ch:frobenius-orbits..frobenius-function-field-->[第34章](./ch34-frobenius-orbits.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）ではまさにこれらの既約多項式を数えてゼータ関数と平方根誤差を導くことになる。
+
+しかしここで、次の$3$つの本質的な問いが自然に立ち現れる。第$1$に、任意の素数べき$p^r$（$r \in \mathbb{N}$）に対して位数$p^r$の体は必ず存在するのか。実際、<!--ex:polynomial-rings#exr-32-2|問題 {n}.2-->[問題 32.2](../exercises/ex32.md#exr-32-2)<!--/ex--> (3)で確かめるように、ユークリッド型の構成だけではいくらでも大きい次数の既約多項式があることは言えても、指定した次数$r$の既約多項式の存在までは保証できない。第$2$に、$6$個や$10$個のように素数べきでない有限位数の体はそもそも存在しないのか。第$3$に、同じ次数の既約多項式が複数あるとき（たとえば$\mathbb{F}_3[T]$の$2$次既約多項式$T^2 + 1$と$T^2 + T + 2$）、それらから作られる体はすべて同型になるのか。これらの問いを循環論法なしで一気に解き明かすのが、次章（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）の課題である。
 
 ---
 
@@ -702,5 +709,5 @@ $$
 
 一方、「体」という概念を現代的な公理系として明確に定式化する流れは19世紀末から20世紀初頭にかけて整えられた。**ハインリヒ・ウェーバー**（Heinrich Weber）は、数体・関数体・有限体といった具体的な対象を共通に扱うために抽象的な体の定義を提示した。これに対し、ドイツの数学者**エルンスト・シュタイニッツ**（Ernst Steinitz）は1910年に『クレレ誌』へ発表した記念碑的論文 *"Algebraische Theorie der Körper"*（[`[Ste1910]`](../references/bibliography.md#bib-ste1910)）において、数の具体的な構成からいったん離れて体の公理そのものを出発点に据え、素体・標数・超越拡大と代数拡大・分離性・代数的閉包に至る**抽象体論を一般的な理論として体系化した**（ウェーバーによる公理的定義の提示とシュタイニッツによる一般理論としての展開の区別については、[`[Roq10]`](../references/bibliography.md#bib-roq10) pp. 2–3 を参照）。
 
-本書の第IV部でも、まずは本章で具体的な環・イデアル・多項式環から$\mathbb{F}_p$と$\mathbb{F}_4$を手で構成し、続く<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->で抽象的な有限体の構造と一意性を証明する。具体的な構成と公理的な一般理論という両輪が揃って初めて、有限体から代数曲線・数体へと貫く後の議論が揺るぎない土台を得るのである。
+本書の第VI部でも、まずは本章で具体的な環・イデアル・多項式環から$\mathbb{F}_p$と$\mathbb{F}_4$を手で構成し、続く<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->で抽象的な有限体の構造と一意性を証明する。具体的な構成と公理的な一般理論という両輪が揃って初めて、有限体から代数曲線・数体へと貫く後の議論が揺るぎない土台を得るのである。
 :::

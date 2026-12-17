@@ -1,10 +1,10 @@
 # 第<!--chnum:frobenius-orbits-->34<!--/chnum-->章 標数$p$のフロベニウス写像——固定体・軌道と$X^{q^n}-X$の既約分解
 
-第IV部「有限体と曲線上のリーマン予想」の出発点となった<!--ch:polynomial-rings-->[第32章](./ch32-ideals-and-polynomial-rings.md)<!--/ch-->と<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->では、多項式環の一意分解と分解体を土台にして素数冪位数$q = p^r$の有限体$\mathbb{F}_q$の存在と一意性を確立し、その**乗法群$\mathbb{F}_q^\times$が巡回群になる**ことを証明した。非零元を原始元のべき乗として一列に並べる乗法群の視点は掛け算の構造を鮮やかに捉える一方、それだけでは足し算との関わりが見えにくく、<!--ref:finite-fields#sec-33-3|第{n}章 §{n}.3-->[第33章 §33.3](./ch33-polynomial-rings-and-finite-fields.md#sec-33-3)<!--/ref-->の$\mathbb{F}_9$で見たように既約多項式の根どうしを入れ替える体自身の対称性もまだ説明されていない。
+<!--ch:polynomial-rings-->[第32章](./ch32-ideals-and-polynomial-rings.md)<!--/ch-->と<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->では、多項式環の一意分解と分解体を土台にして素数冪位数$q = p^r$の有限体$\mathbb{F}_q$の存在と一意性を確立し、その**乗法群$\mathbb{F}_q^\times$が巡回群になる**ことを証明した。しかし<!--ref:finite-fields#sec-33-3|第{n}章 §{n}.3-->[第33章 §33.3](./ch33-polynomial-rings-and-finite-fields.md#sec-33-3)<!--/ref-->の$\mathbb{F}_9 = \mathbb{F}_3[T]/(T^2 + 1)$で見た通り、原始元$\gamma = 1 + \omega$を繰り返し掛ける操作は乗法だけを保って加法を壊すため、$\omega$と$2\omega$（$T^2 + 1$の根）や$1 + \omega$と$1 + 2\omega$（$T^2 + T + 2$の根）を対にする対称性も、$\mathbb{F}_3$の元を固定する仕組みも、掛け算だけでは説明できない。
 
-では、有限体において**加法と乗法の双方を同時に保つ対称性（体自己同型）**はどのような写像として現れ、拡大体$\mathbb{F}_{q^n}$の部分体の配置や多項式$X^{q^n} - X$の既約分解をどこまで決定するのだろうか。その鍵を握るのが、標数$p$の二項公式$(x + y)^p = x^p + y^p$から生まれる**フロベニウス写像**である。本章ではまず、無限体を含む標数$p$の任意の体で$p$乗写像$\varphi_p(x) = x^p$と$q$乗写像$\mathrm{Frob}_q(x) = x^q$が単射な体準同型となり、有限体上では自動的に全単射（体自己同型）となる一方、無限体$\mathbb{F}_p(T)$では全射にならないことを証明する（<!--ref:frobenius-orbits#sec-34-1|§{n}.1-->[§34.1](#sec-34-1)<!--/ref-->）。続いて拡大体$E = \mathbb{F}_{q^n}$上の$\sigma = \mathrm{Frob}_q$に対し、$\mathbb{F}_q$を含む$E$の部分体が正の約数$d \mid n$ごとに$\sigma^d$の**固定体**としてただ$1$つに決まること、さらに$E$内の$\sigma$による**フロベニウス軌道**が$\mathbb{F}_q[X]$の次数$d$が$n$を割るモニック既約多項式と$1$対$1$に対応して$X^{q^n} - X$の既約分解と次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$を与えることを証明する（<!--ref:frobenius-orbits#sec-34-2|§{n}.2-->[§34.2](#sec-34-2)<!--/ref-->）。そして<!--ref:frobenius-orbits#sec-34-3|§{n}.3-->[§34.3](#sec-34-3)<!--/ref-->では、小さな体$\mathbb{F}_4, \mathbb{F}_9$を素体上の拡大体として軌道分解する計算と、それら自身を基礎体にとった$2$次モニック既約多項式$6$個・$36$個の手計算を実行する。
+そこで第VI部の第$3$章となる本章では、**加法と乗法の両方を同時に保つ対称性（体自己同型）**が有限体の部分体や多項式$X^{q^n} - X$の既約分解をどこまで決定するのかを解き明かす。その鍵を握るのが、標数$p$の二項公式$(x + y)^p = x^p + y^p$から生まれる**フロベニウス写像**である。本章ではまず、無限体を含む標数$p$の任意の体で$p$乗写像$\varphi_p(x) = x^p$と$q$乗写像$\mathrm{Frob}_q(x) = x^q$が単射な体準同型となり、有限体上では自動的に全単射（体自己同型）となる一方、無限体$\mathbb{F}_p(T)$では全射にならないことを証明する（<!--ref:frobenius-orbits#sec-34-1|§{n}.1-->[§34.1](#sec-34-1)<!--/ref-->）。続いて拡大体$E = \mathbb{F}_{q^n}$上の$\sigma = \mathrm{Frob}_q$に対し、$\mathbb{F}_q$を含む$E$の部分体が正の約数$d \mid n$ごとに$\sigma^d$の**固定体**としてただ$1$つに決まること、さらに$E$内の$\sigma$による**フロベニウス軌道**が$\mathbb{F}_q[X]$の次数$d$が$n$を割るモニック既約多項式と$1$対$1$に対応して$X^{q^n} - X$の既約分解と次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$を与えることを証明する（<!--ref:frobenius-orbits#sec-34-2|§{n}.2-->[§34.2](#sec-34-2)<!--/ref-->）。そして<!--ref:frobenius-orbits#sec-34-3|§{n}.3-->[§34.3](#sec-34-3)<!--/ref-->では、小さな体$\mathbb{F}_4, \mathbb{F}_9$を素体上の拡大体として軌道分解する計算と、それら自身を基礎体にとった$2$次モニック既約多項式$6$個・$36$個の手計算を実行する。
 
-本章で軌道分解から証明する次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$は、次章（<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）で導入する多項式環$\mathbb{F}_q[T]$のゼータ関数のオイラー積および対数微分とそのまま結びつき、メビウス反転を通じて一般次数$d$の既約多項式個数公式と平方根誤差を導く出発点となる（次章の予告）。さらにフロベニウス軌道と既約因子の対応は<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で代数曲線の閉点と曲線版リーマン予想の証明を駆動し、第VI部（<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）以降で数体の素イデアル上の剰余体に現れる冪写像とも呼応することになる。
+本章の軌道分解が与える次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$は、次章（<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）で導入する多項式環$\mathbb{F}_q[T]$のゼータ関数の対数微分からも同じ形として現れ、メビウス反転を通じて既約多項式の個数と平方根誤差を導く土台になる。さらに軌道$1$本を$1$つの素因子と見る視点は、第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）で代数曲線の閉点と合同ゼータ関数を動かし、第X部（<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）で数体の素イデアル上の剰余体に現れる冪写像とも呼応する。
 
 ---
 
@@ -67,7 +67,7 @@ $$
 
 となる。$u > 1$より$p^k(u - 1) \ge 1$かつ$p^k \ge 1$であるから混合項$X^{p^k(u - 1)}Y^{p^k}$が$X^m + Y^m$と重なることはなく、その係数$u$は$p \nmid u$ゆえ$K$において$0$でないため、$(X + Y)^m \ne X^m + Y^m$である（有限体上の写像として見るときは、たとえば$\mathbb{F}_2$上で$x^3 = x$が恒等写像になって加法を保つことがある一方、$\mathbb{F}_4$上で$m = 3$に対して$(\omega + 1)^3 = (\omega^2)^3 = 1 \ne 0 = \omega^3 + 1^3$のように一般には加法を保たない）。$m = p^k$ではさらに$(xy)^{p^k} = x^{p^k} y^{p^k}$と$1^{p^k} = 1$が成り立つから、$\varphi_p$および$\mathrm{Frob}_q = \varphi_p^r$はいずれも体準同型である。
 
-しかし$r \ge 2$のとき、$\varphi_p$と$\mathrm{Frob}_q$の振る舞いは大きく異なる。$\mathbb{F}_4$上で基礎体$\mathbb{F}_4$の元$c = \omega$と$x = 1$をとると、$\varphi_2(\omega \cdot 1) = \omega^2 = \omega + 1 \ne \omega = \omega\,\varphi_2(1)$となり、$\varphi_2$は$\mathbb{F}_4$を動かしてしまい$\mathbb{F}_4$-線形ではない。一方、$q = 4$乗の$\mathrm{Frob}_4(x) = x^4$は<!--ref:finite-fields#prop-33-1|第{n}章 命題 {n}.1-->[第33章 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref--> (3)によってすべての$c \in \mathbb{F}_4$で$c^4 = c$を満たすため、$\mathbb{F}_{4^n}$上で$\mathrm{Frob}_4(cx) = c^4 x^4 = c\,\mathrm{Frob}_4(x)$となって$\mathbb{F}_4$-線形になる。$\varphi_p$は常に素体$\mathbb{F}_p$を固定し、$\mathrm{Frob}_q$は基礎体$\mathbb{F}_q$を固定するのである。
+しかし$r \ge 2$のとき、$\varphi_p$と$\mathrm{Frob}_q$の振る舞いは大きく異なる。$\mathbb{F}_4$上で基礎体$\mathbb{F}_4$の元$c = \omega$と$x = 1$をとると、$\varphi_2(\omega \cdot 1) = \omega^2 = \omega + 1 \ne \omega = \omega\,\varphi_2(1)$となり、$\varphi_2$は$\mathbb{F}_4$を動かしてしまい$\mathbb{F}_4$-線形ではない。一方、$q = 4$乗の$\mathrm{Frob}_4(x) = x^4$は<!--ref:finite-fields#prop-33-1|第{n}章 命題 {n}.1-->[第33章 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref--> (3)によってすべての$c \in \mathbb{F}_4$で$c^4 = c$を満たすため、$\mathbb{F}_{4^n}$上で$\mathrm{Frob}_4(cx) = c^4 x^4 = c\,\mathrm{Frob}_4(x)$となって$\mathbb{F}_4$-線形になる。まとめると、$q = p^r$の拡大体$\mathbb{F}_{q^n}$の上では、**$p$乗写像$\varphi_p$が固定するのは素体$\mathbb{F}_p$、$q$乗写像$\mathrm{Frob}_q = \varphi_p^r$が固定するのは基礎体$\mathbb{F}_q$、さらに$q^n$乗写像$\mathrm{Frob}_q^n = \varphi_p^{rn}$は拡大体$\mathbb{F}_{q^n}$のすべての元を固定して恒等写像になる**というように、べきの段階ごとに対象がはっきりと分かれる。
 
 さらに重要な問いを立てよう。体準同型$\varphi_p\colon K \to K$には**逆写像が存在するだろうか**。言い換えれば、標数$p$の体では任意の元$y \in K$が$p$乗根$y = x^p$を持つだろうか。実は、有限体では必ず逆写像が存在するのに対し、無限体になると一般には存在しない。この違いが有限体の剛性を生む。さらに標数$p$では通常の微分で$p$乗の情報が消えるため、後の章（<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->）では微分に細工が要ることになる。
 
@@ -133,7 +133,7 @@ $\varphi_p, \mathrm{Frob}_q$の体準同型性と、$\mathbb{F}_{q^n}$上での�
 
 有限体上では単射が自動的に全射になる（すなわちすべての元が$p$乗根を持つ**完全体**になる）ため、フロベニウス写像は逆向きにも辿れる**体自己同型**として振る舞う。では、この有限体上の$q$乗フロベニウス自己同型$\sigma := \mathrm{Frob}_q$は、拡大体$E = \mathbb{F}_{q^n}$の内部構造をどこまで決定するのだろうか。
 
-たとえば$\mathbb{F}_{16}$（位数$2^4$）の内部には位数$4$の部分体$\mathbb{F}_4$がいくつあるだろうか。有限体では、部分体の存在と一意性から多項式$X^{q^n} - X$の既約分解に至るまで、すべてがフロベニウス写像の**固定点**と**軌道**だけで統一的に決定される。次の主定理がこの事実を証明する。
+まず$\mathbb{F}_4 = \{0, 1, \omega, \omega + 1\}$（$\omega^2 = \omega + 1$）の上で$2$乗写像$\varphi_2(x) = x^2$が何をするか見てみよう。$0^2 = 0$と$1^2 = 1$は動かないため固定点の全体は素体$\mathbb{F}_2 = \{0, 1\}$を切り出し、残る$2$元は$\omega^2 = \omega + 1$と$(\omega + 1)^2 = \omega^2 + 1 = \omega$と互いに入れ替わって長さ$2$の軌道をなし、その$2$元から作った積$(X - \omega)(X - (\omega + 1)) = X^2 + X + 1 \in \mathbb{F}_2[X]$がちょうど既約$2$次多項式を与える。これと同じ仕組みが、たとえば$\mathbb{F}_{16}$（位数$2^4$）の内部にある部分体の配置や、一般の拡大体$E = \mathbb{F}_{q^n}$における多項式$X^{q^n} - X$の既約分解まで統一的に決定する。次の主定理がこの事実を証明する。
 
 <a id="thm-34-1"></a>
 > **定理 34.1（無条件：フロベニウス固定点・部分体の一意性・軌道と$X^{q^n} - X$の分解）**
@@ -182,7 +182,9 @@ $\varphi_p, \mathrm{Frob}_q$の体準同型性と、$\mathbb{F}_{q^n}$上での�
 >    \end{aligned}
 >    $$
 
-**証明.** **(1)** $\sigma^m\colon E \to E$は<!--ref:frobenius-orbits#prop-34-1|命題 {n}.1-->[命題 34.1](#prop-34-1)<!--/ref--> (1)より体準同型であるから、$0, 1 \in \operatorname{Fix}_E(\sigma^m)$、さらに任意の$x, y \in \operatorname{Fix}_E(\sigma^m)$に対して$\sigma^m(x - y) = x - y$、$\sigma^m(xy) = xy$、また$x \ne 0$ならば$\sigma^m(x^{-1}) = x^{-1}$となる。よって$\operatorname{Fix}_E(\sigma^m)$は$E$の部分体である。
+**証明.** *前半の(1)と(2)では、$\sigma^m$の固定点集合が基礎体や約数$d \mid n$ごとの部分体をただ$1$つに確定させることを、根の個数比較によって証明する。*
+
+**(1)** $\sigma^m\colon E \to E$は<!--ref:frobenius-orbits#prop-34-1|命題 {n}.1-->[命題 34.1](#prop-34-1)<!--/ref--> (1)より体準同型であるから、$0, 1 \in \operatorname{Fix}_E(\sigma^m)$、さらに任意の$x, y \in \operatorname{Fix}_E(\sigma^m)$に対して$\sigma^m(x - y) = x - y$、$\sigma^m(xy) = xy$、また$x \ne 0$ならば$\sigma^m(x^{-1}) = x^{-1}$となる。よって$\operatorname{Fix}_E(\sigma^m)$は$E$の部分体である。
 
 $\mathbb{F}_q$のすべての元$c$は<!--ref:finite-fields#prop-33-1|第{n}章 命題 {n}.1-->[第33章 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref--> (3)より$c^q = c$を満たすため$\sigma^m(c) = c$となり、$\mathbb{F}_q \subseteq \operatorname{Fix}_E(\sigma^m)$が従う。とくに$m = 1$では$\operatorname{Fix}_E(\sigma)$の元はすべて$X^q - X$の根であるから、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$\#\operatorname{Fix}_E(\sigma) \le q = \#\mathbb{F}_q$となり、$\operatorname{Fix}_E(\sigma) = \mathbb{F}_q$を得る。同じ議論を$\varphi_p$（$X^p - X$の根は高々$p$個）に適用すれば$\operatorname{Fix}_E(\varphi_p) = \mathbb{F}_p$も従う。
 
@@ -215,6 +217,8 @@ $E$の$q^n$個の元を$X^{q^d} - X$の根と$Q(X)$の根が分け合い、そ�
 :::
 
 包含関係については、もし$d_1 \mid d_2$ならば上の恒等式と同様に$X^{q^{d_1}} - X$が$X^{q^{d_2}} - X$を割り切るため$\operatorname{Fix}_E(\sigma^{d_1}) \subseteq \operatorname{Fix}_E(\sigma^{d_2})$である。逆に$\operatorname{Fix}_E(\sigma^{d_1}) \subseteq \operatorname{Fix}_E(\sigma^{d_2})$ならば、前者は後者の部分体ゆえ上で証明した次数条件により$d_1 \mid d_2$でなければならない。最後に一般の$m \in \mathbb{N}$に対して$g := \gcd(m, n)$とおくと、$g = um + vn$（$u, v \in \mathbb{Z}$；<!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->）と書け、$E$上$\sigma^n = \operatorname{id}_E$かつ$\sigma$は可逆ゆえ、任意の$\alpha \in \operatorname{Fix}_E(\sigma^m)$に対し$\sigma^g(\alpha) = (\sigma^m)^u((\sigma^n)^v(\alpha)) = \alpha$となる。逆に$g \mid m$より$\operatorname{Fix}_E(\sigma^g) \subseteq \operatorname{Fix}_E(\sigma^m)$が直ちに従うため、$\operatorname{Fix}_E(\sigma^m) = \operatorname{Fix}_E(\sigma^{\gcd(m, n)})$を得る。
+
+*後半の(3)と(4)では、視点を「固定点全体」から「個々の元$\alpha \in E$が$\sigma$で戻ってくる周期（軌道）」へ切り替え、$E$の軌道分割が$\mathbb{F}_q[X]$の既約分解と$1$対$1$に対応することを証明する。*
 
 **(3)** <!--ref:frobenius-orbits#prop-34-1|命題 {n}.1-->[命題 34.1](#prop-34-1)<!--/ref--> (2)より$\sigma^n = \operatorname{id}_E$ゆえ、任意の$\alpha \in E$に対して$\sigma^n(\alpha) = \alpha$であり、集合$\{k \in \mathbb{N} : \sigma^k(\alpha) = \alpha\}$は$n$を含むため空でなく、最小元$d := d(\alpha) \ge 1$が存在する。$n$を$d$で割って$n = q_0 d + r_0$（$0 \le r_0 < d$）とおくと、$\alpha = \sigma^n(\alpha) = \sigma^{r_0}((\sigma^d)^{q_0}(\alpha)) = \sigma^{r_0}(\alpha)$となるが、$d$の最小性から$r_0 = 0$、すなわち$d \mid n$でなければならない。また$0 \le j_1 < j_2 < d$に対してもし$\sigma^{j_1}(\alpha) = \sigma^{j_2}(\alpha)$なら、単射自己同型$\sigma^{j_1}$の逆を掛けて$\alpha = \sigma^{j_2 - j_1}(\alpha)$となり、$1 \le j_2 - j_1 < d$が$d$の最小性に反する。よって軌道$\mathcal{O}_q(\alpha) = \{\alpha, \sigma(\alpha), \dots, \sigma^{d-1}(\alpha)\}$は相異なる$d$個の元から成る。
 
@@ -271,11 +275,11 @@ $\mathbb{F}_4$上の$2$乗写像の全単射性、ならびにフロベニウス
 <!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref-->の軌道分解と次数恒等式を手で確かめるため、<!--ref:frobenius-orbits#sec-34-1|§{n}.1-->[§34.1](#sec-34-1)<!--/ref-->で用意した2つの小さな有限体$\mathbb{F}_4$と$\mathbb{F}_9$を、「素体上の拡大体として見る計算」と「それ自身を基礎体にとる計算」の2つの立場から比較しよう。まず$\mathbb{F}_4, \mathbb{F}_9$を基礎体である素体$\mathbb{F}_2, \mathbb{F}_3$上の$2$次拡大体（$n = 2$）として扱い、<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref--> (3), (4)の軌道積$P_\alpha(X) = \prod_{j=0}^{d-1}(X - \sigma^j(\alpha))$から基礎体上の既約分解を導く。
 
 **計算例 1（$\mathbb{F}_4 / \mathbb{F}_2$ の軌道分解：$q = 2, n = 2$）.**
-$\mathbb{F}_4 = \{0, 1, \omega, \omega + 1\}$（$\omega^2 = \omega + 1$）に絶対フロベニウス$\varphi_2(x) = x^2$を作用させると、$\varphi_2(0) = 0$、$\varphi_2(1) = 1$、$\varphi_2(\omega) = \omega^2 = \omega + 1$、$\varphi_2(\omega + 1) = \omega^2 + 1 = \omega$となる。したがって軌道と最小多項式は次の3組に分かれる：
+$\mathbb{F}_4 = \{0, 1, \omega, \omega + 1\}$（$\omega^2 = \omega + 1$）に絶対フロベニウス$\varphi_2(x) = x^2$を作用させると、$\varphi_2(0) = 0$、$\varphi_2(1) = 1$、$\varphi_2(\omega) = \omega^2 = \omega + 1$、$\varphi_2(\omega + 1) = \omega^2 + 1 = \omega$となる。したがって基礎体$\mathbb{F}_2$の上で軌道と最小多項式は次の$3$組に分かれる：
 - 長さ$1$の軌道（$\operatorname{Fix}_{\mathbb{F}_4}(\varphi_2) = \mathbb{F}_2$）：$\{0\}$（最小多項式$X$）、$\{1\}$（最小多項式$X - 1 = X + 1$）。
-- 長さ$2$の軌道：$\{\omega, \omega + 1\}$（最小多項式$(X - \omega)(X - \omega - 1) = X^2 + X + 1$）。
+- 長さ$2$の軌道：$\{\omega, \omega + 1\}$（$\omega \mapsto \omega^2 = \omega + 1 \mapsto \omega$という$2$周期の共役根$2$個から、ただ$1$本の既約$2$次式$(X - \omega)(X - \omega - 1) = X^2 + X + 1 \in \mathbb{F}_2[X]$ができる）。
 
-積をとると$\mathbb{F}_2[X]$（$1 = -1$）において
+ここで基礎体を$\mathbb{F}_2$から$\mathbb{F}_4$自身に替えると、フロベニウス写像は$\mathrm{Frob}_4(x) = x^4$に切り替わり、$\omega^4 = (\omega + 1)^2 = \omega$および$(\omega + 1)^4 = \omega + 1$となって$4$個の各点がすべて固定点（長さ$1$の軌道$4$本）になる点を見比べておこう。もとの基礎体$\mathbb{F}_2$に戻って積をとると$\mathbb{F}_2[X]$（$1 = -1$）において
 
 $$
 \begin{aligned}
@@ -285,7 +289,7 @@ X(X + 1)(X^2 + X + 1)
 \end{aligned}
 $$
 
-となり、<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref--> (4)の通り基礎体$\mathbb{F}_2$上の既約多項式が$\mathcal{I}_2(1) = \{X, X + 1\}$、$\mathcal{I}_2(2) = \{X^2 + X + 1\}$で尽くされ、次数恒等式も$2^2 = 1 \cdot I_2(1) + 2 \cdot I_2(2) = 1 \cdot 2 + 2 \cdot 1 = 4$と一致する。
+となり、<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref--> (4)の通り基礎体$\mathbb{F}_2$上の既約多項式が$\mathcal{I}_2(1) = \{X, X + 1\}$、$\mathcal{I}_2(2) = \{X^2 + X + 1\}$で尽くされる。また全$4$元の軌道サイズ分解$4 = 1 + 1 + 2$をそのまま既約因子の次数の和として読めば、$2^2 = 1 \cdot I_2(1) + 2 \cdot I_2(2) = 1 \cdot 2 + 2 \cdot 1 = 4$と次数恒等式$\sum_{d \mid n} d\,I_q(d) = q^n$が目の前に現れる。
 
 **計算例 2（$\mathbb{F}_9 / \mathbb{F}_3$ の軌道分解：$q = 3, n = 2$）.**
 $\mathbb{F}_9 = \{a + bj : a, b \in \mathbb{F}_3\}$（$j^2 = -1 = 2$）に$\varphi_3(x) = x^3$を作用させる。$a, b \in \mathbb{F}_3$に対して$a^3 = a,\ b^3 = b$であり、$j^3 = j^2 \cdot j = -j = 2j$ゆえ、
@@ -343,7 +347,7 @@ $$
 
 となる（展開すれば$(T - a)^2 = T^2 - 2aT + a^2 = T^2 + aT + a^2$ゆえ恒等式である）。したがって$T^2 + aT + b$が$\mathbb{F}_9[T]$で既約であるための必要十分条件は、判別式$\Delta := a^2 - b$が$\mathbb{F}_9$内の平方元でないことである。巡回群$\mathbb{F}_9^\times = \langle \gamma\rangle$（位数$8$、$\gamma = 1 + j$）では、非零平方元が偶数冪$1, \gamma^2, \gamma^4, \gamma^6$の4個、非平方元が奇数冪$\gamma = 1 + j,\ \gamma^3 = 1 + 2j,\ \gamma^5 = 2 + 2j,\ \gamma^7 = 2 + j$の4個であり、これに$0 = 0^2$を加えた$\mathbb{F}_9$の平方元は5個である。よって各$a \in \mathbb{F}_9$（9通り）に対し$b = a^2 - \Delta$を決める$\mathbb{F}_9$の非平方元$\Delta$が4通りずつ存在し、計$9 \times 4 = 36$個の既約多項式がすべて尽くされる。
 
-以上の手計算では、次数$d = 2$に対して全モニック多項式$q^2$個から可約式$q + \binom{q}{2}$個を直接差し引くことで$I_q(2) = \frac{q^2 - q}{2}$を得た。一般の合成数次数$n$になると約数ごとの軌道の差し引きは複雑になるが、<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref--> (4)ですでに証明した等式$q^n = \sum_{d \mid n} d\,I_q(d)$は任意の$n \in \mathbb{N}$に対する約数和の形をしている。次章（<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）では、この同じ等式が多項式環$\mathbb{F}_q[T]$のゼータ関数のオイラー積と対数微分から自然に現れることを確かめ、メビウスの反転公式（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->）によって任意の次数$d$に対する$I_q(d)$の一般公式と平方根誤差評価を証明する（次章の予告）。
+以上の手計算では、次数$d = 2$に対して全モニック多項式$q^2$個から可約式$q + \binom{q}{2}$個を直接差し引くことで$I_q(2) = \frac{q^2 - q}{2}$を得た。一般の合成数次数$n$になると約数ごとの軌道の差し引きは複雑になるが、本章で得た「長さ$d$のフロベニウス軌道$1$個を次数$d$の$1$つの素因子と見る」読み方こそが、次章（<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）の多項式環および第VII部（<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->）の代数曲線におけるオイラー積の正体になる。そして拡大体$\mathbb{F}_{q^n}$の元の軌道分割から得た等式$q^n = \sum_{d \mid n} d\,I_q(d)$が、次章ではゼータ関数の対数微分という級数側からも同じ形として現れる。この「二度数える一致」から、メビウス反転（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->）によって任意の次数$d$に対する既約多項式の個数公式$I_q(d)$と平方根誤差を導くのが次章の主題である。
 
 ---
 
@@ -364,5 +368,5 @@ $$
 
 この「素イデアルを法とした剰余体の上の冪写像が、根の置換の巡回軌道をつくる」という仕組みは、まさに本章で手を動かして確かめた小さい有限体の計算例そのものである。たとえば整数係数の多項式$X^2 + 1 \in \mathbb{Z}[X]$を素数$p = 3$を法として還元すると、<!--ref:frobenius-orbits#sec-34-3|§{n}.3-->[§34.3](#sec-34-3)<!--/ref-->の計算例2で扱った$\mathbb{F}_3[X]$の既約多項式$X^2 + 1$が得られる。その剰余体$\mathbb{F}_9 = \mathbb{F}_3[X]/(X^2 + 1)$の上で$3$乗写像$\varphi_3(x) = x^3$を作用させると、$2$つの根$j$と$2j = -j$は$j \leftrightarrow 2j$と互いに入れ替わって長さ$2$の軌道をなし、その軌道長$2$が$\bmod\,3$での既約因子の次数$2$と一致する。
 
-同様に、<!--ex:frobenius-orbits#exr-34-3|問題 {n}.3-->[問題 34.3](../exercises/ex34.md#exr-34-3)<!--/ex-->で扱う$X^3 - X - 1$を$\bmod\,3$で考えれば、剰余体$\mathbb{F}_{27} = \mathbb{F}_3[X]/(X^3 - X - 1)$の上で$3$乗写像が$\alpha \mapsto \alpha + 1 \mapsto \alpha + 2 \mapsto \alpha$という長さ$3$の巡回軌道を描き、また<!--ref:frobenius-orbits#sec-34-3|§{n}.3-->[§34.3](#sec-34-3)<!--/ref-->と<!--ex:frobenius-orbits#exr-34-1|問題 {n}.1-->[問題 34.1](../exercises/ex34.md#exr-34-1)<!--/ex-->の$\mathbb{F}_{16}$では、基礎体を$\mathbb{F}_2$から$\mathbb{F}_4$へ広げて写像を$x \mapsto x^2$からその$2$回合成$x \mapsto x^4$へ切り替えると、長さ$4$の軌道が長さ$2$の$2$軌道へ分裂して$4$次既約式が$2$つの$2$次既約式へ分解する。<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref-->で証明した軌道と既約分解の対応は、第VI部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で数体の素イデアルの分解法則と不活性素数を学ぶとき、数体と有限体を結ぶ橋として再び姿を現すことになる。
+同様に、<!--ex:frobenius-orbits#exr-34-3|問題 {n}.3-->[問題 34.3](../exercises/ex34.md#exr-34-3)<!--/ex-->で扱う$X^3 - X - 1$を$\bmod\,3$で考えれば、剰余体$\mathbb{F}_{27} = \mathbb{F}_3[X]/(X^3 - X - 1)$の上で$3$乗写像が$\alpha \mapsto \alpha + 1 \mapsto \alpha + 2 \mapsto \alpha$という長さ$3$の巡回軌道を描き、また<!--ref:frobenius-orbits#sec-34-3|§{n}.3-->[§34.3](#sec-34-3)<!--/ref-->と<!--ex:frobenius-orbits#exr-34-1|問題 {n}.1-->[問題 34.1](../exercises/ex34.md#exr-34-1)<!--/ex-->の$\mathbb{F}_{16}$では、基礎体を$\mathbb{F}_2$から$\mathbb{F}_4$へ広げて写像を$x \mapsto x^2$からその$2$回合成$x \mapsto x^4$へ切り替えると、長さ$4$の軌道が長さ$2$の$2$軌道へ分裂して$4$次既約式が$2$つの$2$次既約式へ分解する。<!--ref:frobenius-orbits#thm-34-1|定理 {n}.1-->[定理 34.1](#thm-34-1)<!--/ref-->で証明した軌道と既約分解の対応は、第X部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で数体の素イデアルの分解法則と不活性素数を学ぶとき、数体と有限体を結ぶ橋として再び姿を現すことになる。
 :::

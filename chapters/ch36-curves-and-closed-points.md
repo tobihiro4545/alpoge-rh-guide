@@ -1,10 +1,10 @@
 # 第<!--chnum:curve-models-zeta-->36<!--/chnum-->章 二重被覆曲線の滑らかな射影モデル——二枚のチャートと無限遠点・種数$g$
 
-第IV部「有限体と曲線上のリーマン予想」の前半（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）では、多項式環の一意分解（<!--ch:polynomial-rings-->[第32章](./ch32-ideals-and-polynomial-rings.md)<!--/ch-->）、有限体$\mathbb{F}_q$の存在と一意性（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）、標数$p$のフロベニウス写像（<!--ch:frobenius-orbits-->[第34章](./ch34-frobenius-orbits.md)<!--/ch-->）を築き、射影直線$\mathbb{P}^1$のゼータ関数が有理式$\frac{1}{(1 - u)(1 - qu)}$へ閉じること（<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->）を確かめた。
+第VI部「有限体と射影直線のゼータ」（<!--ch:polynomial-rings..frobenius-function-field-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->）では、多項式環の一意分解（<!--ch:polynomial-rings-->[第32章](./ch32-ideals-and-polynomial-rings.md)<!--/ch-->）、有限体$\mathbb{F}_q$の存在と一意性（<!--ch:finite-fields-->[第33章](./ch33-polynomial-rings-and-finite-fields.md)<!--/ch-->）、標数$p$のフロベニウス写像（<!--ch:frobenius-orbits-->[第34章](./ch34-frobenius-orbits.md)<!--/ch-->）を築き、射影直線$\mathbb{P}^1$のゼータ関数が有理式$\frac{1}{(1 - u)(1 - qu)}$へ閉じること（<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->）を確かめた。
 
-しかし射影直線$\mathbb{P}^1$の点個数は$q^n + 1$で誤差がなく、ゼータ関数にも零点が現れない。そこで本章からは対象を広げ、奇素数冪$q = p^r$（$p \ge 3$）の有限体$\mathbb{F}_q$上で平方因子を持たない非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める**二重被覆**$y^2 = f(x)$を主役に迎える。この曲線の「無限遠点」を含めた有理点はどのように構成して数えればよいのか。そして拡大体$\mathbb{F}_{q^n}$ごとの点個数列$\{N_n\}_{n=1}^\infty$を束ねたゼータ関数は、なぜ整数係数の展開と閉点オイラー積を持つのだろうか。
+しかし射影直線$\mathbb{P}^1$の点個数は$q^n + 1$で誤差がなく、ゼータ関数にも零点が現れない。そこで第VII部「曲線で平方根誤差を作る」（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）からは対象を広げ、奇素数冪$q = p^r$（$p \ge 3$）の有限体$\mathbb{F}_q$上で平方因子を持たない非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める**二重被覆**$y^2 = f(x)$を主役に迎える。この曲線の「無限遠点」を含めた有理点はどのように構成して数えればよいのか。そして拡大体$\mathbb{F}_{q^n}$ごとの点個数列$\{N_n\}_{n=1}^\infty$を束ねたゼータ関数は、なぜ閉点オイラー積を持ち、零点が臨界線上に並ぶのか。
 
-本章ではまず、アフィンと無限遠の$2$枚の座標（チャート）を貼り合わせて滑らかな射影モデル$C$を定め（<!--ref:curve-models-zeta#sec-36-1|§{n}.1-->[§36.1](#sec-36-1)<!--/ref-->）、無限遠点の個数分類と種数$g$の役割を整理する（<!--ref:curve-models-zeta#sec-36-3|§{n}.3-->[§36.3](#sec-36-3)<!--/ref-->）。続いて$\mathbb{F}_5, \mathbb{F}_{25}$上の直接計数を経て**合同ゼータ関数**$Z(C, u)$を定義し（<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->）、フロベニウス軌道（閉点）分解によって閉点オイラー積と展開係数の非負整数性を証明する（<!--ref:closed-points-euler-product#sec-37-2|第{n}章 §{n}.2-->[第37章 §37.2](./ch37-rational-points-and-congruence-euler-product.md#sec-37-2)<!--/ref-->）。この土台のうえで次章（<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->）では$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）の対称性と曲線版リーマン予想・平方根誤差評価との同値性を導き、<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法で誤差評価そのものを証明する。こうして、ヴェイユ予想の特別な場合を自分の手で証明することになる（本章では有理性・関数等式や誤差評価の証明には立ち入らない）。
+第VII部の冒頭である本章ではまず、アフィンと無限遠の$2$枚の座標（チャート）を貼り合わせて滑らかな射影モデル$C$を定め（<!--ref:curve-models-zeta#sec-36-1|§{n}.1-->[§36.1](#sec-36-1)<!--/ref-->・<!--ref:curve-models-zeta#sec-36-2|§{n}.2-->[§36.2](#sec-36-2)<!--/ref-->）、幾何学的既約性と無限遠点の個数分類・種数$g$の役割を整理する（<!--ref:curve-models-zeta#sec-36-3|§{n}.3-->[§36.3](#sec-36-3)<!--/ref-->）。次章（<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->）でこのモデルの有理点を$\mathbb{F}_5, \mathbb{F}_{25}$上で直接数え上げて**合同ゼータ関数**$Z(C, u)$と閉点オイラー積を築き、続く<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）の対称性と曲線版リーマン予想・平方根誤差評価との同値性を導いて、<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法で誤差評価そのものを証明する。こうして、ヴェイユ予想の特別な場合を自分の手で証明することになる（本章では閉点分解・有理性・誤差評価の証明には立ち入らない）。
 
 ---
 
@@ -22,9 +22,9 @@
 有限体上の絶対フロベニウス$\varphi_p$の全単射性、アフィン側の$Z_{\mathbb{F}_q[T]}(u) = \frac{1}{1 - qu}$と無限遠因子を補った$Z_{\mathbb{P}^1}(u) = \frac{1}{(1 - u)(1 - qu)}$および関数等式。
 :::
 
-これから私たちが主役として扱うのは、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の曲線$y^2 = f(x)$である。まずは曲線の滑らかさ（特異点がないこと）を保証するための代数的条件（$f(X)$が平方因子を持たないこと）を多項式環の微分で確かめよう。
+これから私たちが主役として扱うのは、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の曲線$y^2 = f(x)$である。しかしすべての多項式$f$で滑らかな曲線が得られるわけではない。たとえば$\mathbb{F}_5$上で$f_1(x) = x^3 - x^2 = x^2(x - 1)$のように平方因子を持つと、原点の点$(0, 0)$で偏導関数ベクトル$\bigl(-f_1'(0),\, 2\cdot 0\bigr) = (0, 0)$が消えて尖った特異点が生じてしまう。
 
-実数や複素数上の多項式と違い、標数$p$の体$\mathbb{F}_q$では$pX^{p-1} = 0$のように定数でない多項式の形式導関数が零になることがある。しかし$\mathbb{F}_q$上の絶対フロベニウス$\varphi_p$が全単射であるおかげで、$f(X)$と形式導関数$f'(X)$の最大公約多項式で平方因子の有無を判定できる。
+しかも標数$p$の体$\mathbb{F}_q$にはもう$1$つ落とし穴がある。たとえば$\mathbb{F}_5$上の$f_2(x) = x^5 - 1$は定数でないのに形式導関数$f_2'(x) = 5x^4 = 0$が恒等的に消えてしまい、実は$x^5 - 1 = (x - 1)^5$と$5$乗の形で重根を抱えている。それでも$\mathbb{F}_q$上の絶対フロベニウス$\varphi_p$が全単射であるおかげで、$f(X)$が平方因子を持たないことと$\gcd(f, f') = 1$が厳密に同値になり、すべての拡大体で重根と特異点を排除できる。このことを多項式環の微分で確かめよう。
 
 <a id="lem-36-1"></a>
 > **補題 36.1（無平方多項式の特徴づけとアフィン曲線の非特異性）**
@@ -69,6 +69,14 @@ $$
 
 <a id="sec-36-2"></a>
 ## §36.2 重み付き二枚貼り合わせによる滑らかな射影モデル
+
+::: prereq
+### 無平方性とアフィン曲線の非特異性 | <!--ref:curve-models-zeta#lem-36-1|§{n}.1 補題 {n}.1-->[§36.1 補題 36.1](#lem-36-1)<!--/ref-->
+$f(X)$の無平方性が$\gcd(f, f') = 1$および全拡大体$K \supseteq \mathbb{F}_q$上のアフィン曲線$y^2 = f(x)$の非特異性と同値であること。
+
+### 多項式環の一意分解・付値と分解体 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->
+$K[X]$の単元が$K^\times$であること、$K[X]$の一意分解と付値$\nu_P$、および分解体の構成と単純根判定。
+:::
 
 補題 36.1 により、平面上の**アフィン部分**$C^{\mathrm{aff}}(\mathbb{F}_{q^n}) := \{(x, y) \in \mathbb{F}_{q^n}^2 : y^2 = f(x)\}$はどの点でも滑らかである。では、このアフィン点数$N_n^{\mathrm{aff}} := \#C^{\mathrm{aff}}(\mathbb{F}_{q^n})$だけを数えて母関数
 
@@ -161,7 +169,7 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 
 ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 36.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、本書では証明せず**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 の結果を用いる（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.3で整理する）。
 
-さらに次章の<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->で合同ゼータ関数の有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 36.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
+さらに<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の合同ゼータ関数を経て<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->で有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 36.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
 
 任意の拡大体$K \supseteq \mathbb{F}_q$をとり、<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (1)により多項式$f(X) \in K[X]$の$K$上の分解体$L \supseteq K$をとる。$d = \deg f \ge 1$ゆえ$f(X)$は$L$内に根$\gamma_1 \in L$を持ち、<!--ref:curve-models-zeta#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (2)のベズー関係式$A(\gamma_1)f(\gamma_1) + B(\gamma_1)f'(\gamma_1) = 1$より$f'(\gamma_1) \ne 0$である。したがって<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (2)により$\gamma_1$は$f(X)$の単純根（$L[X]$の一意分解における因子$X - \gamma_1$の指数が$\nu_{X - \gamma_1}(f) = 1$）である。
 
@@ -184,7 +192,7 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 無平方多項式の非特異性、および反転多項式$\widetilde{f}(W) = W^{2m}f(W^{-1})$による無限遠チャート$U_\infty$と$N_n = N_n^{\mathrm{aff}} + N_n^\infty$の定義。
 :::
 
-<!--ref:curve-models-zeta#def-36-1|§{n}.2 定義 {n}.1-->[§36.2 定義 36.1](#def-36-1)<!--/ref-->で構成した$2$枚のチャート$U_0, U_\infty$の貼り合わせは、とくに$d \ge 4$において射影平面$\mathbb{P}^2$の通常の平面射影閉包$Y^2 Z^{d - 2} = \sum_{j=0}^d a_j X^j Z^{d - j}$が無限遠点$[0 : 1 : 0]$に特異点を持つ場合に対し、重み$m = \lceil d/2\rceil$の座標変換で無限遠をほぐした非特異モデルを与えている（$d = 1, 2, 3$では通常の平面射影閉包自体がすでに非特異である）。任意の$d \ge 1$に対してこの貼り合わせが滑らかな射影モデル$C/\mathbb{F}_q$を与え、$g = \lfloor(d - 1)/2\rfloor$がその**種数**となることは、[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 による（この種数$g$が、次章<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で合同ゼータ関数の分子次数$2g$と誤差評価の係数$2g$を決定することになる）。
+<!--ref:curve-models-zeta#def-36-1|§{n}.2 定義 {n}.1-->[§36.2 定義 36.1](#def-36-1)<!--/ref-->で構成した$2$枚のチャート$U_0, U_\infty$の貼り合わせは、とくに$d \ge 4$において射影平面$\mathbb{P}^2$の通常の平面射影閉包$Y^2 Z^{d - 2} = \sum_{j=0}^d a_j X^j Z^{d - j}$が無限遠点$[0 : 1 : 0]$に特異点を持つ場合に対し、重み$m = \lceil d/2\rceil$の座標変換で無限遠をほぐした非特異モデルを与えている（$d = 1, 2, 3$では通常の平面射影閉包自体がすでに非特異である）。任意の$d \ge 1$に対してこの貼り合わせが滑らかな射影モデル$C/\mathbb{F}_q$を与え、$g = \lfloor(d - 1)/2\rfloor$がその**種数**となることは、[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 による（この種数$g$が、<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の閉点オイラー積ののちに<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で合同ゼータ関数の分子次数$2g$と誤差評価の係数$2g$を決定することになる）。
 
 ここでは$w = 0$における無限遠チャート$U_\infty$の非特異性と、$\mathbb{F}_{q^n}$-有理な無限遠点の個数$N_n^\infty$が$d = \deg f$の偶奇・最高次係数$a_d$の平方性・拡大次数$n$だけで$0, 1, 2$のいずれかに決まることを初等的に証明しよう。
 
@@ -259,6 +267,8 @@ $$
 
 として求められる（$\mathbb{F}_5$上の$y^2 = 2(x^4 - 1)$における非特異性と$n = 1, 2$での無限遠点個数の変化は<!--ex:curve-models-zeta#exr-36-1|問題 {n}.1-->[問題 36.1](../exercises/ex36.md#exr-36-1)<!--/ex-->で扱う）。
 
+同じ種数$g = 1$の$\mathbb{F}_5$上曲線でも、たとえば$y^2 = x^3 + x + 1$（$d = 3$）ではすべての拡大体$\mathbb{F}_{5^n}$で無限遠点がちょうど$1$個であるのに対し、$y^2 = x^4 + 2$（$d = 4,\ a_4 = 1 \in (\mathbb{F}_5^\times)^2$）では常に$2$個、$y^2 = 2(x^4 - 1)$（$d = 4,\ a_4 = 2 \notin (\mathbb{F}_5^\times)^2$）では$\mathbb{F}_5$で$0$個・$\mathbb{F}_{25}$で$2$個と無限遠点の現れ方が分かれる。ここまでで滑らかな射影モデル$C$のすべての点$C(\mathbb{F}_{q^n}) = C^{\mathrm{aff}}(\mathbb{F}_{q^n}) \sqcup C^\infty(\mathbb{F}_{q^n})$を定義通り数えられるようになった。では、こうして得られる点個数列$\{N_n\}_{n=1}^\infty$を実際に$\mathbb{F}_5, \mathbb{F}_{25}$上で計算して束ねると、なぜ無限遠点まで含めた完全なオイラー積へと因数分解されるのだろうか。この問いを<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->で引き継ごう。
+
 ---
 
 <a id="sec-36-4"></a>
@@ -267,3 +277,14 @@ $$
 ---
 
 <a id="col-36-01"></a>
+::: info 章末余白コラム：座標を取り替えると「無限遠点」と$d = 3, 4$が入れ替わる
+本節の<!--ref:curve-models-zeta#table-36-1|表 {n}.1-->[表 36.1](#table-36-1)<!--/ref-->では、種数$g = 1$の曲線であっても$d = 3$（無限遠点$1$個）と$d = 4$（無限遠点$0$または$2$個）が別の行に分かれて見える。しかし重み付き座標変換$x = 2 + u^{-1},\ y = v u^{-2}$を具体的な$\mathbb{F}_5$上の曲線$C\colon y^2 = x^3 - x$に当ててみると、これらが同じ滑らかな射影曲線を異なる窓から眺めた姿にすぎないことが手計算で確かめられる。
+
+$f(x) = x^3 - x$に$x = 2 + u^{-1}$を代入する前に平行移動$x' = x - 2$を行うと、$\mathbb{F}_5$上では$6 \equiv 1,\ 11 \equiv 1$ゆえ$(x' + 2)^3 - (x' + 2) = x'^3 + x'^2 + x' + 1$となる。ここで$x' = u^{-1},\ y = v u^{-2}$とおいて$u^4$を掛ければ、$3$次式だった曲線は$4$次式
+
+$$
+v^2 = u^4 + u^3 + u^2 + u
+$$
+
+へ移る。$x = 2$（$x' = 0$）には$\mathbb{F}_5$-有理点$(x, y) = (2, \pm 1)$が$2$個あったが、新しい$u$座標ではこれが$u = \infty$へ送られ、反転チャート$w_2 = u^{-1},\ z_2 = v u^{-2}$で$z_2^2 = 1 + w_2 + w_2^2 + w_2^3$の$w_2 = 0$における$2$個の無限遠点$(w_2, z_2) = (0, \pm 1)$として現れる。逆に元の無限遠点$x = \infty$（$1$個）は新座標の有限点$(u, v) = (0, 0)$へ降りており、$\mathbb{F}_5$-有理点全体の個数も元の$7 + 1 = 8$個から新座標の$6 + 2 = 8$個へぴったり保存されている。重み$m = \lceil d/2 \rceil = 2$で貼り合わせたモデルは、こうして無限遠の座標軸の選び方によらない曲線の実体を切り出している。
+:::

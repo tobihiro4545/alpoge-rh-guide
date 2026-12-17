@@ -1,5 +1,9 @@
 # 第<!--chnum:closed-points-euler-product-->37<!--/chnum-->章 曲線の有理点と合同ゼータ関数——閉点のフロベニウス軌道とオイラー積
 
+<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->では、無平方多項式$f(x) \in \mathbb{F}_q[x]$が定める二重被覆$y^2 = f(x)$に重み付き無限遠チャート$U_\infty$を貼り合わせ、滑らかな射影モデル$C$と無限遠点数$N_n^\infty \in \{0, 1, 2\}$を定めた。これで有理点の集合$C(\mathbb{F}_{q^n})$自体は定義されたが、たとえば$N_1 = \#C(\mathbb{F}_q)$という$1$つの体上の点数だけを眺めていても、拡大体$\mathbb{F}_{q^n}$へ広げたときの誤差$N_n - (q^n + 1)$の振る舞いや、ゼータ関数の零点位置までは読み取れない。
+
+そこで本章では、$\mathbb{F}_5$上の楕円曲線$E\colon y^2 = x^3 + x + 1$の有理点数を$\mathbb{F}_5$だけでなく拡大体$\mathbb{F}_{25}$上でも手計算で追い（<!--ref:closed-points-euler-product#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->）、数列$\{N_n\}_{n=1}^\infty$を束ねる合同ゼータ関数$Z(C, u)$を定義する。続いて無限遠点まで含めた全有理点を$q$乗フロベニウス写像の軌道（閉点）へ分解することで、無限積表示（閉点オイラー積）とテイラー展開係数の非負整数性を証明しよう（<!--ref:closed-points-euler-product#sec-37-2|§{n}.2-->[§37.2](#sec-37-2)<!--/ref-->）。
+
 <a id="sec-37-1"></a>
 ## §37.1 有理点の数え上げと合同ゼータ
 
@@ -119,6 +123,8 @@ $$
 
 <!--ref:closed-points-euler-product#table-37-1|表 {n}.1-->[表 37.1](#table-37-1)<!--/ref-->より$f$は$\mathbb{F}_5$に根を持たない$3$次既約多項式（<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)）であり、<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (3), (4)から$\mathbb{F}_{25}$にも根を持たないため、実際<!--ref:closed-points-euler-product#table-37-2|表 {n}.2-->[表 37.2](#table-37-2)<!--/ref-->で$b \ne 0$において$\mathrm{N} = 0$は一度も現れなかった。同表より$b = \pm 1$から$3 \times 4 = 12$点、$b = \pm 2$から$1 \times 4 = 4$点が得られ、$b = 0$の$10$点と合わせて$N_2^{\mathrm{aff}} = 10 + 12 + 4 = 26$となる。無限遠点$N_2^\infty = 1$を加えれば、独立した直接計算によって**$N_2 = 27$**が定まる。
 
+この増加分$N_2 - N_1 = 27 - 9 = 18$点の内訳を覗くと、すでに綺麗な対称性が現れている。たとえば$x = 1$は$\mathbb{F}_5$では$f(1) = 3$のため解を持たなかったが、$\mathbb{F}_{25}$では$2$点$(1, 2\theta), (1, -2\theta)$が生まれ、フロベニウス写像$\Phi_5(x, y) = (x^5, y^5)$によって互いに移り合う$2$点組をなす。同様に$b \ne 0$から現れた$16$点も$(a + b\theta, y) \leftrightarrow (a - b\theta, y^5)$の$8$組に分かれるため、増えた$18$点はちょうど$9$組の長さ$2$の軌道に束ねられている。
+
 では、このようにして得られる数列$\{N_n\}_{n=1}^\infty$をすべて束ねて複素解析の土俵に載せる装置、すなわち**合同ゼータ関数**を定義しよう。これ以降の議論では、$u$は複素変数として用いる。なお無限遠素点を含めた代数関数体のゼータ関数の歴史的定式化は、1931年の**フリードリヒ・カール・シュミット**（Friedrich Karl Schmidt）に遡る（[`[Roq03]`](../references/bibliography.md#bib-roq03) §5.2.2）。
 
 <a id="def-37-1"></a>
@@ -175,7 +181,13 @@ $\mathbb{F}_{q^n}$上の$\mathrm{Frob}_q$の全単射性と$\mathrm{Frob}_q^n = 
 曲線$C$の座標貼り合わせと無限遠点数$N_n^\infty \le 2$、および合同ゼータ関数$Z(C, u)$の定義。
 :::
 
-<!--ref:closed-points-euler-product#def-37-1|§{n}.1 定義 {n}.1-->[§37.1 定義 37.1](#def-37-1)<!--/ref-->で$\sum N_n u^n$をそのまま使わず$\frac{1}{n}$を掛けて$\exp$に載せた理由は、有理点を「フロベニウス軌道」という対称な組にまとめると鮮やかに見えてくる。<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (3), (4)で見た通り、アフィン直線$\mathbb{A}^1$ではモニック既約多項式$P \in \mathcal{I}_q(d)$が長さ$d$のフロベニウス軌道$1$組に対応していた。曲線$C$でも各点$P \in C(\mathbb{F}_{q^n})$に$q$乗フロベニウス写像$\Phi_q$を反復作用させて得られる最小周期$d$の軌道$\{P, \Phi_q(P), \dots, \Phi_q^{d-1}(P)\}$を次数$d$の**閉点**（closed point；スキーム論における閉点との対応は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.3参照）としてまとめると、<!--ref:zeta-euler#thm-4-3|第{n}章 §{n}.3 定理 {n}.3-->[第4章 §4.3 定理 4.3](./ch04-zeta-and-euler-product.md#thm-4-3)<!--/ref-->のオイラー積や<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->の積公式と同じ形の**閉点オイラー積**が現れ、同時に$Z(C, u)$のべき級数展開の係数がすべて非負整数になることが次の補題で証明される。
+<!--ref:closed-points-euler-product#def-37-1|§{n}.1 定義 {n}.1-->[§37.1 定義 37.1](#def-37-1)<!--/ref-->で$\sum N_n u^n$をそのまま使わず$\frac{1}{n}$を掛けて$\exp$に載せた理由は、有理点を「フロベニウス軌道」という対称な組にまとめると鮮やかに見えてくる。<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (3), (4)で見た通り、アフィン直線$\mathbb{A}^1$ではモニック既約多項式$P \in \mathcal{I}_q(d)$が長さ$d$のフロベニウス軌道$1$組に対応していた。曲線$C$でも各点$P \in C(\mathbb{F}_{q^n})$に$q$乗フロベニウス写像$\Phi_q$を反復作用させて得られる最小周期$d$の軌道$\{P, \Phi_q(P), \dots, \Phi_q^{d-1}(P)\}$を次数$d$の**閉点**（closed point；スキーム論における閉点との対応は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.3参照）としてまとめると、その個数$B_d$を用いて$N_n = \sum_{d \mid n} d\,B_d$と書ける。すると指数の中身で$n = dk$とおいたとき
+
+$$
+\frac{d}{n} u^n = \frac{1}{k} u^{dk}
+$$
+
+となって$d$がちょうど打ち消し合い、対数級数$\sum_{k=1}^\infty \frac{u^{dk}}{k} = -\operatorname{Log}(1 - u^d)$を通して<!--ref:zeta-euler#thm-4-3|第{n}章 §{n}.3 定理 {n}.3-->[第4章 §4.3 定理 4.3](./ch04-zeta-and-euler-product.md#thm-4-3)<!--/ref-->や<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->と同じ形の**閉点オイラー積**へ変換され、同時に$Z(C, u)$のべき級数展開の係数がすべて非負整数になることが次の補題で証明される。
 
 <a id="lem-37-1"></a>
 > **補題 37.1（$Z(C, u)$の収束円板・閉点オイラー積と展開係数の非負整数性）**
@@ -200,9 +212,9 @@ $\mathbb{F}_{q^n}$上の$\mathrm{Frob}_q$の全単射性と$\mathrm{Frob}_q^n = 
 > 3. **テイラー係数の非負整数性**
 >    $D(0, \frac{1}{q})$上のべき級数展開を$Z(C, u) = \sum_{k=0}^\infty Z_k u^k$とおくと、すべての$k \in \mathbb{Z}_{\ge 0}$に対して$Z_k \in \mathbb{Z}_{\ge 0}$である。
 
-**証明.** **(1)** 各$x \in \mathbb{F}_{q^n}$に対して$y^2 = f(x)$の解が$y_0 \in \mathbb{F}_{q^n}$を持てば$y^2 - y_0^2 = (y - y_0)(y + y_0) = 0$ゆえ解は高々$2$個しか存在しないため、$N_n^{\mathrm{aff}} \le 2q^n$である。<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref--> (2)より$N_n^\infty \le 2$ゆえ$0 \le N_n \le 2q^n + 2 \le 4q^n$となる。よって$n \ge 1$に対し$\bigl(\frac{N_n}{n}\bigr)^{1/n} \le 4^{1/n} q \xrightarrow{n\to\infty} q$であり、$\limsup_{n\to\infty}\bigl(\frac{N_n}{n}\bigr)^{1/n} \le q$が成り立つから、コーシー＝アダマールの公式（<!--ref:complex-powers#thm-6-2|第{n}章 §{n}.3 定理 {n}.2-->[第6章 §6.3 定理 6.2](./ch06-holomorphic-and-complex-powers.md#thm-6-2)<!--/ref-->）より$L_C(u)$の収束半径は$\frac{1}{q}$以上である。したがって<!--ref:complex-powers#thm-6-3|第{n}章 定理 {n}.3-->[第6章 定理 6.3](./ch06-holomorphic-and-complex-powers.md#thm-6-3)<!--/ref-->により$L_C(u)$は$D(0, \frac{1}{q})$上正則、整関数$\exp$（<!--ref:complex-powers#def-6-3|第{n}章 定義 {n}.3-->[第6章 定義 6.3](./ch06-holomorphic-and-complex-powers.md#def-6-3)<!--/ref-->）との合成$Z(C, u) = \exp(L_C(u))$も$D(0, \frac{1}{q})$上正則であり、<!--ref:complex-powers#prop-6-2|第{n}章 命題 {n}.2-->[第6章 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref--> (1)より零点を持たず、$Z(C, 0) = \exp(0) = 1$である。
+**証明.** **(1)** 各$x \in \mathbb{F}_{q^n}$に対して$y^2 = f(x)$の解が$y_0 \in \mathbb{F}_{q^n}$を持てば$y^2 - y_0^2 = (y - y_0)(y + y_0) = 0$ゆえ解は高々$2$個しか存在しないため、$N_n^{\mathrm{aff}} \le 2q^n$である。<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref--> (2)より$N_n^\infty \le 2$ゆえ$0 \le N_n \le 2q^n + 2 \le 4q^n$となる。よって$n \ge 1$に対し$\bigl(\frac{N_n}{n}\bigr)^{1/n} \le 4^{1/n} q \xrightarrow{n\to\infty} q$であり、$\limsup_{n\to\infty}\bigl(\frac{N_n}{n}\bigr)^{1/n} \le q$が成り立つから、コーシー＝アダマールの公式（<!--ref:complex-powers#thm-6-2|第{n}章 §{n}.3 定理 {n}.2-->[第6章 §6.3 定理 6.2](./ch06-holomorphic-and-complex-powers.md#thm-6-2)<!--/ref-->）より$L_C(u)$の収束半径は$\frac{1}{q}$以上である。したがって<!--ref:complex-powers#thm-6-3|第{n}章 定理 {n}.3-->[第6章 定理 6.3](./ch06-holomorphic-and-complex-powers.md#thm-6-3)<!--/ref-->により$L_C(u)$は$D(0, \frac{1}{q})$上正則、整関数$\exp$（<!--ref:complex-powers#def-6-3|第{n}章 定義 {n}.3-->[第6章 定義 6.3](./ch06-holomorphic-and-complex-powers.md#def-6-3)<!--/ref-->）との合成$Z(C, u) = \exp(L_C(u))$も$D(0, \frac{1}{q})$上正則であり、<!--ref:complex-powers#prop-6-2|第{n}章 命題 {n}.2-->[第6章 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref--> (1)より零点を持たず、$Z(C, 0) = \exp(0) = 1$である。ここまでで(1)の収束円板$D(0, \frac{1}{q})$上の解析的性質がすべて閉じた。
 
-**(2)** 多項式$f, \widetilde{f}$の係数は$\mathbb{F}_q$に属するため、<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (1)より各係数$a_j$は$a_j^q = a_j$を満たす。また$\mathrm{Frob}_q\colon c \mapsto c^q$は体準同型であるから、$y^2 = f(x)$なら$(y^q)^2 = (y^2)^q = f(x)^q = f(x^q)$、$z^2 = \widetilde{f}(w)$なら$(z^q)^2 = \widetilde{f}(w^q)$が成り立つ。さらに$2$枚のチャートの移行写像$\tau(x, y) := (x^{-1}, y x^{-m})$（$x \ne 0$）と$\Phi_q$は
+**(2)** 次に軌道分解とオイラー積の証明へ進む。まず$\Phi_q$が射影モデル$C(\mathbb{F}_{q^n})$全体で全単射となることを確かめよう。多項式$f, \widetilde{f}$の係数は$\mathbb{F}_q$に属するため、<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (1)より各係数$a_j$は$a_j^q = a_j$を満たす。また$\mathrm{Frob}_q\colon c \mapsto c^q$は体準同型であるから、$y^2 = f(x)$なら$(y^q)^2 = (y^2)^q = f(x)^q = f(x^q)$、$z^2 = \widetilde{f}(w)$なら$(z^q)^2 = \widetilde{f}(w^q)$が成り立つ。さらに$2$枚のチャートの移行写像$\tau(x, y) := (x^{-1}, y x^{-m})$（$x \ne 0$）と$\Phi_q$は
 
 $$
 \begin{aligned}
@@ -213,7 +225,7 @@ $$
 \end{aligned}
 $$
 
-と可換である。よって$\Phi_q$は貼り合わせた集合$C(\mathbb{F}_{q^n})$上の写像として良定義であり、<!--ref:frobenius-orbits#prop-34-1|第{n}章 §{n}.1 命題 {n}.1-->[第34章 §34.1 命題 34.1](./ch34-frobenius-orbits.md#prop-34-1)<!--/ref--> (2)より各$\mathbb{F}_{q^n}$上の$\mathrm{Frob}_q$は全単射かつ$\mathrm{Frob}_q^n = \operatorname{id}_{\mathbb{F}_{q^n}}$であるため、$\Phi_q$も$C(\mathbb{F}_{q^n})$上の全単射であって$\Phi_q^n = \operatorname{id}_{C(\mathbb{F}_{q^n})}$を満たす。
+と可換である。よって$\Phi_q$は貼り合わせた集合$C(\mathbb{F}_{q^n})$上の写像として良定義であり、<!--ref:frobenius-orbits#prop-34-1|第{n}章 §{n}.1 命題 {n}.1-->[第34章 §34.1 命題 34.1](./ch34-frobenius-orbits.md#prop-34-1)<!--/ref--> (2)より各$\mathbb{F}_{q^n}$上の$\mathrm{Frob}_q$は全単射かつ$\mathrm{Frob}_q^n = \operatorname{id}_{\mathbb{F}_{q^n}}$であるため、$\Phi_q$も$C(\mathbb{F}_{q^n})$上の全単射であって$\Phi_q^n = \operatorname{id}_{C(\mathbb{F}_{q^n})}$を満たす（ここで$U_0$と$U_\infty$を合わせた射影集合全体への軌道作用が整った）。
 
 ここで$d := \min\{k \in \mathbb{N} : \Phi_q^k(P) = P\}$となる最小周期$d$が存在するのは、点$P \in C(\mathbb{F}_{q^n})$に対して$\Phi_q^n(P) = P$が成り立つからであり、軌道$\{P, \Phi_q(P), \dots, \Phi_q^{d-1}(P)\}$は相異なる$d$点からなる。$n$を$d$で割って$n = q_0 d + r_0$（$0 \le r_0 < d$）と書くと$P = \Phi_q^n(P) = \Phi_q^{r_0}(P)$となるため、$d$の最小性から$r_0 = 0$すなわち$d \mid n$が従い、逆に$\Phi_q^m(P) = P$となるのは$d \mid m$のときに限られる。また$d \mid n$に対し、点$P \in C(\mathbb{F}_{q^n})$が$\Phi_q^d(P) = P$を満たすことは、その各座標$c \in \mathbb{F}_{q^n}$が$c^{q^d} = c$を満たすこと、すなわち<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (1), (2)によって$\mathbb{F}_q$を含む$\mathbb{F}_{q^n}$内の位数$q^d$の唯一の部分体$K_d := \operatorname{Fix}_{\mathbb{F}_{q^n}}(\mathrm{Frob}_q^d)$に属することと同値である。
 
@@ -223,7 +235,7 @@ $$
 \psi_d := \overline{\mathrm{ev}}_\beta \circ (\overline{\mathrm{ev}}_\alpha)^{-1}\colon K_d \xrightarrow{\sim} \mathbb{F}_{q^d}
 $$
 
-は$\mathbb{F}_q$を点ごとに固定する体同型を与える。
+は$\mathbb{F}_q$を点ごとに固定する体同型を与える（これで曲線の方程式$y^2 = f(x)$の係数を変えずに$K_d$の点を$\mathbb{F}_{q^d}$へ移す足場ができた）。
 
 この$\psi_d$は$\mathbb{F}_q$に属する$f, \widetilde{f}$の各係数を固定し、さらに体同型としてチャートの貼り合わせ$\tau(x, y) = (x^{-1}, y x^{-m})$（$x \ne 0$）および$q$乗写像（$\psi_d(c^q) = \psi_d(c)^q$）をすべて保つ。ゆえに各座標へ$\psi_d$を施すことで、$C(\mathbb{F}_{q^n})$内で$\Phi_q^d(P) = P$を満たす点全体は$C(\mathbb{F}_{q^d})$と$\Phi_q$の作用を含めて$1$対$1$に対応する。したがって最小周期$d$の軌道の総数$B_d \in \mathbb{Z}_{\ge 0}$は$C(\mathbb{F}_{q^d})$上の最小周期$d$の軌道数に等しく、$d$を約数に持つ$n$の取り方に依らず一意に定まる。有限集合$C(\mathbb{F}_{q^n})$は周期が$n$を割り切る軌道へ互いに素に分割されるから、
 
@@ -231,7 +243,7 @@ $$
 N_n = \sum_{d \mid n} d\,B_d \qquad (\forall n \in \mathbb{N})
 $$
 
-を得る。とくに$d\,B_d \le N_d \le 4q^d$である（メビウス反転公式<!--ref:arithmetic-abel#thm-2-2|第{n}章 §{n}.2 定理 {n}.2-->[第2章 §2.2 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->より$B_d = \frac{1}{d}\sum_{k \mid d}\mu(k) N_{d/k}$とも表せる）。
+を得る。とくに$d\,B_d \le N_d \le 4q^d$である（メビウス反転公式<!--ref:arithmetic-abel#thm-2-2|第{n}章 §{n}.2 定理 {n}.2-->[第2章 §2.2 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->より$B_d = \frac{1}{d}\sum_{k \mid d}\mu(k) N_{d/k}$とも表せる）。ここまでで$n$に依存しない軌道数$B_d \in \mathbb{Z}_{\ge 0}$と計数恒等式$N_n = \sum_{d \mid n} d B_d$が確定した。続いてこの恒等式を級数に代入し、$D(0, \frac{1}{q})$上の閉点オイラー積へ変換しよう。
 
 ここで任意の$r \in (0, \frac{1}{q})$を固定し$\rho := qr \in (0, 1)$とおき、$\lvert u\rvert \le r$とする。$\lvert u^d\rvert \le r^d \le r < 1$（$\frac{1}{q} \le \frac{1}{3}$）であり、<!--ref:complex-powers#thm-6-4|第{n}章 §{n}.4 定理 {n}.4-->[第6章 §6.4 定理 6.4](./ch06-holomorphic-and-complex-powers.md#thm-6-4)<!--/ref--> (3)の主値対数の級数$-\operatorname{Log}(1 - u^d) = \sum_{k=1}^\infty \frac{u^{dk}}{k}$と$B_d \le \frac{4q^d}{d}$から、各$d \ge 1$に対して
 
@@ -306,7 +318,7 @@ $$
 <!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->で見た射影直線$\mathbb{P}^1$（その有理関数体が$\mathbb{F}_q(T)$）の積表示$(1 - u)^{-1}\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1}$では、次数$d$の素点$1$個が長さ$d$のフロベニウス軌道$1$組に対応します。本補題はその閉点オイラー積を曲線$C$へ一般化したものです。
 :::
 
-**(3)** (2)の有限積$\Pi_M(u) = \prod_{d=1}^M (1 - u^d)^{-B_d}$は$D(0, 1)$上で正則であり、各因子$(1 - u^d)^{-1} = \sum_{k=0}^\infty u^{dk}$はすべて非負整数係数のべき級数であるから、有限積$\Pi_M(u) = \sum_{k=0}^\infty c_{M, k} u^k$の係数もすべての$k \ge 0$で$c_{M, k} \in \mathbb{Z}_{\ge 0}$である。いま任意の$M \in \mathbb{N}$を固定し、差$L_C(u) - S_M(u) = \sum_{d=M+1}^\infty B_d\bigl(-\operatorname{Log}(1 - u^d)\bigr)$を考える。この級数は$D(0, \frac{1}{q})$上で正則であり、$\overline{D(0, r)}$上の絶対一様収束級数を$n = dk$（$d \ge M + 1,\ k \ge 1$ゆえ$n \ge M + 1$）ごとに束ねると係数$a_n := \frac{1}{n}\sum_{\substack{d \mid n \\ d > M}} d\,B_d$を用いて$L_C(u) - S_M(u) = \sum_{n=M+1}^\infty a_n u^n = u^{M+1} R_M(u)$と書ける（ここで$R_M(u) := \sum_{n=M+1}^\infty a_n u^{n - M - 1}$の収束半径も$\frac{1}{q}$以上ゆえ$R_M$は$D(0, \frac{1}{q})$上正則である）。また整関数$g(w) := \sum_{m=1}^\infty \frac{w^{m-1}}{m!}$をとると$\exp(w) = 1 + w\,g(w)$が成り立ち、$H_M(u) := R_M(u)\,g\bigl(u^{M+1} R_M(u)\bigr)$も$D(0, \frac{1}{q})$上正則である。ゆえに
+**(3)** 最後に無限積を有限次$M$で打ち切り、$u^M$までのテイラー係数が非負整数になることを確かめる。(2)の有限積$\Pi_M(u) = \prod_{d=1}^M (1 - u^d)^{-B_d}$は$D(0, 1)$上で正則であり、各因子$(1 - u^d)^{-1} = \sum_{k=0}^\infty u^{dk}$はすべて非負整数係数のべき級数であるから、有限積$\Pi_M(u) = \sum_{k=0}^\infty c_{M, k} u^k$の係数もすべての$k \ge 0$で$c_{M, k} \in \mathbb{Z}_{\ge 0}$である。いま任意の$M \in \mathbb{N}$を固定し、差$L_C(u) - S_M(u) = \sum_{d=M+1}^\infty B_d\bigl(-\operatorname{Log}(1 - u^d)\bigr)$を考える。この級数は$D(0, \frac{1}{q})$上で正則であり、$\overline{D(0, r)}$上の絶対一様収束級数を$n = dk$（$d \ge M + 1,\ k \ge 1$ゆえ$n \ge M + 1$）ごとに束ねると係数$a_n := \frac{1}{n}\sum_{\substack{d \mid n \\ d > M}} d\,B_d$を用いて$L_C(u) - S_M(u) = \sum_{n=M+1}^\infty a_n u^n = u^{M+1} R_M(u)$と書ける（ここで$R_M(u) := \sum_{n=M+1}^\infty a_n u^{n - M - 1}$の収束半径も$\frac{1}{q}$以上ゆえ$R_M$は$D(0, \frac{1}{q})$上正則である）。また整関数$g(w) := \sum_{m=1}^\infty \frac{w^{m-1}}{m!}$をとると$\exp(w) = 1 + w\,g(w)$が成り立ち、$H_M(u) := R_M(u)\,g\bigl(u^{M+1} R_M(u)\bigr)$も$D(0, \frac{1}{q})$上正則である。ゆえに
 
 $$
 \begin{aligned}
@@ -328,7 +340,7 @@ $$
 \end{aligned}
 $$
 
-となって、<!--ref:closed-points-euler-product#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->で計算した指数展開$1 + 9u + 54u^2 + \cdots$にぴったり一致する（この$2$通りの計算を$\mathbb{F}_3$上の別曲線で確かめる練習は<!--ex:closed-points-euler-product#exr-37-2|問題 {n}.2-->[問題 37.2](../exercises/ex37.md#exr-37-2)<!--/ex-->で扱う）。
+となって、<!--ref:closed-points-euler-product#sec-37-1|§{n}.1-->[§37.1](#sec-37-1)<!--/ref-->で計算した指数展開$1 + 9u + 54u^2 + \cdots$にぴったり一致する（この$2$通りの計算を$\mathbb{F}_3$上の別曲線で確かめる練習は<!--ex:closed-points-euler-product#exr-37-2|問題 {n}.2-->[問題 37.2](../exercises/ex37.md#exr-37-2)<!--/ex-->で扱う）。ただし$N_1 = 9,\ N_2 = 27$を求めただけでは、無限積$\prod_{d=1}^\infty (1 - u^d)^{-B_d}$の最初の$2$因子が見えたにすぎず、すべての$\mathbb{F}_{5^n}$の点個数や零点位置までは決まらない。この無限積が種数$g$次（楕円曲線なら$2$次）の有理式へぴたりと閉じ、$N_1$や最初の$g$項から全$N_n$が定まる仕組みを次章で解き明かそう。
 
 ::: tip ここを覚えておこう（後の章への伏線）：次章の有理式表示と整数係数性を支える2つの土台
 本章で証明した結果は、次章（<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->）の理論を組み立てるための直接の土台になります。
@@ -350,7 +362,7 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――無限遠素点とF. K. シュミット（1931年）の関数体ゼータ
 #### 1. アフィン座標に留まった初期の定式化と無限遠素点
 
-<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->の章末コラムで触れたように、**エミール・アルティン**（Emil Artin）は1924年の論文（[`[Art1924]`](../references/bibliography.md#bib-art1924)；[`[Roq18]`](../references/bibliography.md#bib-roq18)）において、多項式環$\mathbb{F}_p[T]$の$2$次拡大の整数環でイデアルを数えるアフィン型のゼータ関数を研究した。この設定では無限遠素点の局所因子（本章<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->の$N_n^\infty \in \{0, 1, 2\}$に対応する因子）が除外される。たとえば<!--ex:closed-points-euler-product#exr-37-1|問題 {n}.1-->[問題 37.1](../exercises/ex37.md#exr-37-1)<!--/ex--> (2)のように無限遠に$\mathrm{Frob}_q$-共役な$2$点（次数$2$の閉点$1$個）がある場合には、その局所因子$(1 - u^2)^{-1}$を外す際に掛かる因子$1 - u^2 = (1 - u)(1 + u)$のうち$1 - u$が$Z(C, u)$の$u = 1$の単純極と相殺したあと、$1 + u$が残って$u = -1$に余分な「自明零点」が現れる。同様に無限遠に$\mathbb{F}_q$-有理点が$2$個ある場合には$(1 - u)^2$の片方が$u = 1$の極と相殺して$u = 1$に自明零点が残り、$d$が奇数の場合には$1 - u$の相殺で$u = 1$の極が消えるため、$d$の偶奇や最高次係数の平方性に応じて極・自明零点や関数等式の形が場合分けを要する非対称性が残っていた。
+<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->の章末コラムで触れたように、**エミール・アルティン**（Emil Artin）は1924年の論文（[`[Art1924]`](../references/bibliography.md#bib-art1924)；[`[Roq18]`](../references/bibliography.md#bib-roq18)）において、多項式環$\mathbb{F}_p[T]$の$2$次拡大の整数環でイデアルを数えるアフィン型のゼータ関数を研究した。この設定では無限遠素点の局所因子（<!--ref:curve-models-zeta#prop-36-1|第{n}章 §{n}.3 命題 {n}.1-->[第36章 §36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->の$N_n^\infty \in \{0, 1, 2\}$に対応する因子）が除外される。たとえば<!--ex:closed-points-euler-product#exr-37-1|問題 {n}.1-->[問題 37.1](../exercises/ex37.md#exr-37-1)<!--/ex--> (2)のように無限遠に$\mathrm{Frob}_q$-共役な$2$点（次数$2$の閉点$1$個）がある場合には、その局所因子$(1 - u^2)^{-1}$を外す際に掛かる因子$1 - u^2 = (1 - u)(1 + u)$のうち$1 - u$が$Z(C, u)$の$u = 1$の単純極と相殺したあと、$1 + u$が残って$u = -1$に余分な「自明零点」が現れる。同様に無限遠に$\mathbb{F}_q$-有理点が$2$個ある場合には$(1 - u)^2$の片方が$u = 1$の極と相殺して$u = 1$に自明零点が残り、$d$が奇数の場合には$1 - u$の相殺で$u = 1$の極が消えるため、$d$の偶奇や最高次係数の平方性に応じて極・自明零点や関数等式の形が場合分けを要する非対称性が残っていた。
 
 #### 2. F. K. シュミット（1931年）の関数体ゼータと因子・リーマン＝ロッホの定理
 

@@ -1,13 +1,15 @@
 # 第<!--chnum:finite-fields-->33<!--/chnum-->章 有限体$\mathbb{F}_q$の存在と一意性——分解体と乗法群の巡回構造
 
-<!--ref:polynomial-rings#sec-32-4|第{n}章 §{n}.4-->[第32章 §32.4](./ch32-ideals-and-polynomial-rings.md#sec-32-4)<!--/ref-->では$\mathbb{F}_2[T]$を既約多項式$T^2 + T + 1$で割った剰余環として$\mathbb{F}_2$にその根を付け加え$4$元体$\mathbb{F}_4$を構成したが、そこには**エヴァリスト・ガロア**（Évariste Galois）が1830年の[`[Gal1830]`](../references/bibliography.md#bib-gal1830)で既約な合同式に「虚の根」を導入した発想が現代の剰余環の形で現れている。もっともガロアの原著は既約な合同式を前提とする記号計算であり、個別の$8$元体や$9$元体を超えて任意の素数べき$q = p^r$（$p \in \mathcal{P},\ r \in \mathbb{N}$）に対する体の存在と同型を除く一意性まで確立するには別の議論が要る。実際、「次数$r$の既約多項式で割る」方法だけで一般の存在を示そうとすると、全次数での既約多項式の存在を先に示す必要が生じ、有限体から既約多項式を得る議論と循環してしまう。
+<!--ref:polynomial-rings#sec-32-5|第{n}章 §{n}.5-->[第32章 §32.5](./ch32-ideals-and-polynomial-rings.md#sec-32-5)<!--/ref-->では、$\mathbb{F}_2[T]$を既約多項式$T^2 + T + 1$で割った剰余環として$\mathbb{F}_2$にその根を付け加え、$4$元体$\mathbb{F}_4$を構成した。ここには**エヴァリスト・ガロア**（Évariste Galois）が1830年の[`[Gal1830]`](../references/bibliography.md#bib-gal1830)で既約な合同式に「虚の根」を導入した発想が現代の剰余環の形で現れている。
+
+しかし前章末に残った通り、この構成だけでは次の$3$つの問いにまだ答えられない。第$1$に、そもそも有限個の元からなる体の大きさは素数べき$q = p^r$に限られるのか。第$2$に、「次数$r$の既約多項式で割る」方法だけで任意の素数べき$q = p^r$に対する体の存在を示そうとすると、すべての次数$r$で既約多項式が存在することを先に示す必要が生じ、有限体から既約多項式を得る議論と循環してしまう。第$3$に、たとえば$\mathbb{F}_3[T]$の$T^2 + 1$と$T^2 + T + 2$のように同じ次数の既約多項式が複数あるとき、それらから作られる体は同型なのか。
 
 そこで本章では、次の$3$つの役割を区別して有限体の基本定理（<!--ref:finite-fields#thm-33-1|定理 {n}.1-->[定理 33.1](#thm-33-1)<!--/ref-->）を証明する。
 
 1. **分解体の役割（<!--ref:finite-fields#sec-33-1|§{n}.1-->[§33.1](#sec-33-1)<!--/ref-->）**
    有限体の位数が素数べき$q = p^r$に限られることを示し（<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref-->）、多項式が$1$次式の積に分解し基礎体と根全体で生成される最小の拡大体（分解体）の存在、形式微分、標数$p$の二項べき公式を用意する（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->）。
 2. **乗法群の役割（<!--ref:finite-fields#sec-33-2|§{n}.2-->[§33.2](#sec-33-2)<!--/ref-->）**
-   存在や一意性とは独立に、任意の有限体$F$の乗法群$F^\times$が巡回群であり原始元を持つことを示す（<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref-->）。
+   存在や一意性とは独立に、任意の有限体$F$の乗法群$F^\times$が巡回群であり原始元を持つことを示す（<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref-->）。本章はここで一度区切って中断・再開できる。
 3. **同型を除く一意性と存在（<!--ref:finite-fields#sec-33-3|§{n}.3-->[§33.3](#sec-33-3)<!--/ref-->）**
    $X^{p^r} - X$の分解体の中で$p^r$個の単純根が部分体（実は分解体自身）をなすことから存在を示し、原始元の最小多項式を用いて同じ位数$q$の体の**同型を除く一意性**と任意次数の既約多項式の存在を導く。
 
@@ -29,7 +31,7 @@
 体上の多項式の次数公式と因数定理、非定数多項式がモニック既約因子を持つこと、および既約多項式$P$による剰余体$K[Y]/(P(Y))$の構成。
 :::
 
-<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->と<!--ref:polynomial-rings#sec-32-4|§{n}.4-->[§32.4](./ch32-ideals-and-polynomial-rings.md#sec-32-4)<!--/ref-->では、素数位数の素体$\mathbb{F}_p$に加えて$4 = 2^2$元体$\mathbb{F}_4$が手に入った。まずは有限体一般の最初の足場として、**任意の有限体$F$の大きさが素数べき$q = p^r$に限られる理由**を、大学初年次の線形代数そのものの武器――ベクトル空間の基底――を使って証明しよう。さらに同じ命題の中で、後の存在・一意性証明の土台となる多項式等式$X^q - X = \prod_{a \in F}(X - a)$も確立する。
+<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->と<!--ref:polynomial-rings#sec-32-5|§{n}.5-->[§32.5](./ch32-ideals-and-polynomial-rings.md#sec-32-5)<!--/ref-->では、素数位数の素体$\mathbb{F}_p$に加えて$4 = 2^2$元体$\mathbb{F}_4$が手に入った。思い出してみると、$\mathbb{F}_4 = \{0, 1, \alpha, \alpha + 1\}$が要素数$2^2 = 4$になったのは、素体$\mathbb{F}_2$上の$2$次元ベクトル空間（基底$1, \alpha$）として表せたからであり、さらに非零元$1, \alpha, \alpha + 1$はいずれも$a^3 = 1$（全$4$元が$a^4 = a$）を満たしていた。では、**任意の有限体$F$の大きさが必ず素数べき$q = p^r$に限られ、全元が$X^q - X = 0$の根になる**ことは一般にも成り立つのだろうか。大学初年次の線形代数そのものの武器――ベクトル空間の基底――を使って次の命題を証明しよう。
 
 <a id="prop-33-1"></a>
 > **命題 33.1（有限体の標数・素数べき位数と$X^q - X$の完全分解）**
@@ -200,7 +202,11 @@ $$
 位数$q = \#F$の有限体$F$のすべての非零元$a \in F^\times$が$a^{q - 1} = 1_F$を満たすこと。
 :::
 
-ここでいったん、多項式$X^{p^r} - X$へ進む前に、もう$1$つの主役である**乗法群$F^\times$の巡回性**を先に手に入れておこう。実はこの巡回性は「任意の有限体$F$」に対して一意性を仮定することなく証明でき、しかも一意性（同型写像の構成）と任意次数の既約多項式の存在の両方で決定的な役割を果たす！
+ここでいったん、多項式$X^{p^r} - X$へ進む前に、もう$1$つの主役である**乗法群$F^\times$の巡回性**を先に手に入れておこう。
+
+実例で感覚を掴むため、$\mathbb{F}_4$と$9$元体$\mathbb{F}_9$の掛け算を見比べてみよう。$\mathbb{F}_4 = \mathbb{F}_2[T]/(T^2 + T + 1)$では、体を生成する根$\alpha$のべき乗を計算すると$\alpha^1 = \alpha,\ \alpha^2 = \alpha + 1,\ \alpha^3 = 1$となり、$\alpha$のべき乗だけで非零元$3$個すべてが一巡した。ところが$\mathbb{F}_3 = \{0, 1, 2\}$上の既約多項式$T^2 + 1$（$0, 1, 2$を代入すると$1, 2, 2 \ne 0$）で作った$9$元体$\mathbb{F}_9 := \mathbb{F}_3[T]/(T^2 + 1)$（$\omega := T + (T^2 + 1),\ \omega^2 = -1 = 2$）では事情が違う。$\omega$は加法も使って体全体$\mathbb{F}_9 = \{a + b\omega : a, b \in \mathbb{F}_3\}$を生成するにもかかわらず、掛け算だけを繰り返すと$\omega^1 = \omega,\ \omega^2 = 2,\ \omega^3 = 2\omega,\ \omega^4 = 1$とわずか$4$歩で$1$に戻ってしまい、非零元$8$個の半分しか巡れない（一方、$1 + \omega$を選べば$2$乗が$2\omega$、$4$乗が$2 \ne 1$、$8$乗で初めて$1$となり全$8$個を一巡する）。さらに体でない環$\mathbb{Z}/8\mathbb{Z}$の単元群$\{\overline{1}, \overline{3}, \overline{5}, \overline{7}\}$では、$\overline{1}^2 = \overline{3}^2 = \overline{5}^2 = \overline{7}^2 = \overline{1}$となって$1$個の元のべき乗で全体を作ることはそもそも不可能である。
+
+では、**体$F$でさえあれば、体を生成する元とは別であっても、非零元全体$F^\times$を$1$個のべき乗だけで巡り尽くす元が必ず存在するのだろうか**。この巡回性は存在や一意性を仮定せずに任意の有限体$F$に対して証明でき、しかも一意性（同型写像の構成）と任意次数の既約多項式の存在の両方で決定的な役割を果たす！
 
 少しだけ基本用語を整理しよう。要素数$N := q - 1$の有限体非零元群$F^\times$の元$x \in F^\times$をとる。$x^0 := 1_F,\ x^1, x^2, \dots, x^N$という$N + 1$個のべき乗はいずれも$F^\times$に属するため、鳩の巣原理によって必ずどこかで一致$x^i = x^j$（$0 \le i < j \le N$）が起き、両辺に$x^{-i}$を掛けて$x^{j - i} = 1_F$となる正整数$j - i \in \mathbb{N}$が存在する。そこで$x^d = 1_F$を満たす**最小の正整数**$d \in \mathbb{N}$を、元$x$の乗法群$F^\times$における**乗法位数**（multiplicative order、あるいは単に位数）と呼んで$\operatorname{ord}_{F^\times}(x)$（文脈が明らかなときは$\operatorname{ord}(x)$）と記す<!--mn:mn-33-3-->。元$g \in F^\times$のべき乗全体$\langle g \rangle := \{g^k : k \in \mathbb{Z}\}$が$F^\times$全体に一致するとき、$F^\times$は$g$によって生成される**巡回群**（cyclic group）であるといい、$g$を$F^\times$の**原始元**（primitive element、素体$\mathbb{F}_p$では**原始根** primitive root）という。
 
@@ -269,7 +275,7 @@ $$
 
 となる。非負の差$\varphi(d) - N_{F^\times}(d) \ge 0$の総和が$0$であるから、**すべての正の約数$d \mid (q - 1)$に対して等号$N_{F^\times}(d) = \varphi(d)$が成り立たねばならない**！ とくに$d = q - 1$では$N_{F^\times}(q - 1) = \varphi(q - 1) \ge 1$であり（$\gcd(1, q - 1) = 1$ゆえ常に$\varphi(q - 1) \ge 1$）、少なくとも$1$つの元$g \in F^\times$が$\operatorname{ord}_{F^\times}(g) = q - 1$を満たす。このとき$\langle g\rangle = \{1_F, g, \dots, g^{q - 2}\} \subseteq F^\times$は相異なる$q - 1$個の元からなり、$\#F^\times = q - 1$と一致するため$F^\times = \langle g\rangle$、すなわち$F^\times$は巡回群である。$\blacksquare$
 
-これで任意の有限体の乗法群が巡回群であることが確立した。いよいよ次節で有限体の存在・一意性・既約多項式の存在を一気に証明する。
+これで任意の有限体の乗法群が巡回群であることが確立した。ここで一区切り置くこともできる。次節<!--ref:finite-fields#sec-33-3|§{n}.3-->[§33.3](#sec-33-3)<!--/ref-->を再開するときに必要なのは、①$X^q - X$の分解体における$(X^q - X)' = -1 \ne 0$と$(x + y)^q = x^q + y^q$（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref-->）、②任意の有限体$F$の乗法群が$1$個の原始元$\gamma$で生成されること（<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref-->）の$2$点だけである。いよいよ次節ではこれらを結合し、有限体の存在・一意性・既約多項式の存在を一気に証明する。
 
 ---
 
@@ -311,7 +317,9 @@ $$
 > 4. **任意次数の既約多項式の存在**
 >    任意の有限体$\mathbb{F}_q$（$q = p^r$）と任意の正整数$n \in \mathbb{N}$に対して、$\mathbb{F}_q[T]$には次数$n$のモニック既約多項式が少なくとも$1$つ存在する。
 
-**証明.** **(1)** まず素数$p \in \mathcal{P}$と$r \in \mathbb{N}$を固定し、$q := p^r$とおく。素体$\mathbb{F}_p$上の多項式$F(X) := X^q - X \in \mathbb{F}_p[X]$を考える。<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (1)を$K = \mathbb{F}_p$と$F(X)$に適用すると、拡大体$L \supseteq \mathbb{F}_p$が存在して、$L[X]$において$F(X)$は$1$次式の積に完全分解される。この$L$の標数は$\mathbb{F}_p \subseteq L$より$\operatorname{char}(L) = p$である。ここで$F(X)$の形式微分を$L[X]$で計算すると、$q = p^r$は$p$の倍数（$p^r\cdot 1_L = 0_L$）であるから、
+**証明.** **(1)** *ここでの目標は、次数$r$の既約多項式の存在をまだ仮定せずに、$X^q - X$の分解体$L$の中からちょうど$q = p^r$個の元をもつ部分体$E$を切り出すことである。*
+
+まず素数$p \in \mathcal{P}$と$r \in \mathbb{N}$を固定し、$q := p^r$とおく。素体$\mathbb{F}_p$上の多項式$F(X) := X^q - X \in \mathbb{F}_p[X]$を考える。<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (1)を$K = \mathbb{F}_p$と$F(X)$に適用すると、拡大体$L \supseteq \mathbb{F}_p$が存在して、$L[X]$において$F(X)$は$1$次式の積に完全分解される。この$L$の標数は$\mathbb{F}_p \subseteq L$より$\operatorname{char}(L) = p$である。ここで$F(X)$の形式微分を$L[X]$で計算すると、$q = p^r$は$p$の倍数（$p^r\cdot 1_L = 0_L$）であるから、
 
 $$
 F'(X) = q\cdot X^{q - 1} - 1_L = -1_L \ne 0_L
@@ -345,7 +353,9 @@ $$
 
 後半の一般化もまったく同様である。要素数$q = p^r$の有限体$K$と$n \in \mathbb{N}$をとり、$K[X]$内の多項式$G(X) := X^{q^n} - X$の分解体$L_n \supseteq K$（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (1)）をとる。$K \subseteq L_n$ゆえ$\operatorname{char}(L_n) = p$であり、$q^n = p^{rn}$は$p$の倍数なので$G'(X) = -1_{L_n} \ne 0_{L_n}$、したがって根集合$E_n := \{x \in L_n : x^{q^n} = x\}$はちょうど$q^n$個の元からなり、$p^{rn}$乗の加法性と逆元閉性（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (3)）から$L_n$の部分体になる。最後に$K \subseteq E_n$を確かめよう：<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref--> (3)よりすべての$a \in K$で$a^q = a$が成り立つから、$k \in \mathbb{N}$に関する帰納法で$a^{q^k} = (a^{q^{k-1}})^q = a^q = a$、とくに$k = n$で$a^{q^n} = a$となる。ゆえに$K \subseteq E_n$であり、$E_n$は$K$を部分体として含む要素数$q^n$の拡大体である。
 
-**(2)** 要素数$q = p^r$の任意の有限体$F$に対して、<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)より$F^\times$は位数$q - 1$の巡回群であり、原始元はちょうど$\varphi(q - 1)$個存在する。また<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref--> (2)より$F$は素体$\mathbb{F}_p$を部分体として含むから、任意の原始元$\gamma \in F^\times$をとって代入環準同型
+**(2)** *ここでの目標は、要素数$q = p^r$の任意の有限体$F$を、原始元$\gamma \in F^\times$への代入写像によって$1$本の$r$次既約多項式の剰余体$\mathbb{F}_p[T]/(P(T))$として表すことである。*
+
+要素数$q = p^r$の任意の有限体$F$に対して、<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)より$F^\times$は位数$q - 1$の巡回群であり、原始元はちょうど$\varphi(q - 1)$個存在する。また<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref--> (2)より$F$は素体$\mathbb{F}_p$を部分体として含むから、任意の原始元$\gamma \in F^\times$をとって代入環準同型
 
 $$
 \begin{aligned}
@@ -358,7 +368,9 @@ $$
 
 したがって環の準同型定理（<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)）により、$\ker(\mathrm{ev}_\gamma)$は$\mathbb{F}_p[T]$のイデアルであり、$\mathbb{F}_p[T]/\ker(\mathrm{ev}_\gamma) \cong F$となる。$\mathbb{F}_p[T]$は無限集合で$F$は有限集合ゆえ$\ker(\mathrm{ev}_\gamma) \ne (0)$であり、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)によって$\ker(\mathrm{ev}_\gamma) = (P(T))$となるただ$1$つのモニック多項式$P(T) \in \mathbb{F}_p[T]$（$1_F \ne 0_F$ゆえ$\deg P \ge 1$）が存在する。商環$\mathbb{F}_p[T]/(P(T)) \cong F$が体であることから<!--ref:polynomial-rings#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (1)によって$P(T)$は$\mathbb{F}_p[T]$の**既約多項式**であり、さらに両側の要素数を比較すると<!--ref:polynomial-rings#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (1)より$p^{\deg P} = \#\bigl(\mathbb{F}_p[T]/(P(T))\bigr) = \#F = p^r$ゆえ**$\deg P = r$**が確定する。最後に<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref--> (3)から$\gamma^q - \gamma = 0_F$すなわち$T^q - T \in \ker(\mathrm{ev}_\gamma) = (P(T))$であるから、$P(T) \mid (T^q - T)$が成り立つ。
 
-**(3)** 同じ要素数$q = p^r$を持つ$2$つの有限体$F_1, F_2$を任意にとる。まず(2)を$F_1$に適用し、$F_1^\times$の原始元$\gamma \in F_1^\times$をとることで、次数$r$のモニック既約多項式$P(T) \in \mathbb{F}_p[T]$であって$\overline{\mathrm{ev}}_\gamma\colon \mathbb{F}_p[T]/(P(T)) \xrightarrow{\sim} F_1$かつ$P(T) \mid (T^q - T)$を満たすものを得る。すなわち$\mathbb{F}_p[T]$内で
+**(3)** *ここでの目標は、(2)で$F_1 \cong \mathbb{F}_p[T]/(P(T))$を表すのに使った同じ既約多項式$P(T)$の根$\beta$が、もう一方の体$F_2$の中にも少なくとも$1$つ存在することを根の個数比較で示し、同型$F_1 \xrightarrow{\sim} F_2$を結ぶことである。*
+
+同じ要素数$q = p^r$を持つ$2$つの有限体$F_1, F_2$を任意にとる。まず(2)を$F_1$に適用し、$F_1^\times$の原始元$\gamma \in F_1^\times$をとることで、次数$r$のモニック既約多項式$P(T) \in \mathbb{F}_p[T]$であって$\overline{\mathrm{ev}}_\gamma\colon \mathbb{F}_p[T]/(P(T)) \xrightarrow{\sim} F_1$かつ$P(T) \mid (T^q - T)$を満たすものを得る。すなわち$\mathbb{F}_p[T]$内で
 
 $$
 T^q - T = P(T) Q(T) \qquad \bigl(Q(T) \in \mathbb{F}_p[T],\ \deg Q = q - r\bigr)
@@ -385,7 +397,9 @@ $$
 
 は**単射**な環準同型になる。しかも始域$\mathbb{F}_p[T]/(P(T))$の要素数は$p^{\deg P} = p^r = q$であり、終域$F_2$の要素数もまた$q$であるから、同じ有限個数の集合間の単射として$\overline{\mathrm{ev}}_\beta$は自動的に全単射（体同型）になる！ したがって合成$\overline{\mathrm{ev}}_\beta \circ (\overline{\mathrm{ev}}_\gamma)^{-1}\colon F_1 \xrightarrow{\sim} F_2$は体同型であり、同じ位数$q$の有限体は同型を除きただ$1$通りに決まる。
 
-**(4)** 任意の有限体$\mathbb{F}_q$（$q = p^r$）と任意の正整数$n \in \mathbb{N}$を固定する。(1)の後半により、$\mathbb{F}_q$を部分体として含む要素数$q^n$の拡大体$E_n \supseteq \mathbb{F}_q$が存在する。<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)を有限体$E_n$に適用すると、乗法群$E_n^\times$は巡回群であるから原始元$\eta \in E_n^\times$（$E_n^\times = \langle\eta\rangle$）がとれる。そこで今度は基礎体を$\mathbb{F}_q$とする代入環準同型
+**(4)** *ここでの目標は、(1)で存在を確定させた要素数$q^n$の拡大体$E_n \supseteq \mathbb{F}_q$に原始元をとり、指定した任意の次数$n$のモニック既約多項式$P_n(T) \in \mathbb{F}_q[T]$を逆向きに取り出すことである。*
+
+任意の有限体$\mathbb{F}_q$（$q = p^r$）と任意の正整数$n \in \mathbb{N}$を固定する。(1)の後半により、$\mathbb{F}_q$を部分体として含む要素数$q^n$の拡大体$E_n \supseteq \mathbb{F}_q$が存在する。<!--ref:finite-fields#lem-33-2|補題 {n}.2-->[補題 33.2](#lem-33-2)<!--/ref--> (2)を有限体$E_n$に適用すると、乗法群$E_n^\times$は巡回群であるから原始元$\eta \in E_n^\times$（$E_n^\times = \langle\eta\rangle$）がとれる。そこで今度は基礎体を$\mathbb{F}_q$とする代入環準同型
 
 $$
 \begin{aligned}
@@ -405,7 +419,7 @@ $$
 定理 33.1 の中身を自分の手で触って確かめるため、一貫した例である$\mathbb{F}_4$と、初学者が陥りやすい落とし穴を見せてくれる$\mathbb{F}_9$の$2$つの例を具体的に計算してみよう。
 
 **具体例 1（$\mathbb{F}_4$における定理 33.1 の全ステップ確認）**
-<!--ref:polynomial-rings#sec-32-4|第{n}章 §{n}.4-->[第32章 §32.4](./ch32-ideals-and-polynomial-rings.md#sec-32-4)<!--/ref-->で構成した$\mathbb{F}_4 = \mathbb{F}_2[T]/(T^2 + T + 1) = \{0, 1, \alpha, \alpha + 1\}$（$\alpha^2 = \alpha + 1$）について、$\mathbb{F}_4^\times = \{1, \alpha, \alpha + 1\}$は位数$3$の群である。$\alpha^1 = \alpha,\ \alpha^2 = \alpha + 1,\ \alpha^3 = 1$であるから$\operatorname{ord}(\alpha) = 3$、同様に$(\alpha + 1)^1 = \alpha + 1,\ (\alpha + 1)^2 = \alpha,\ (\alpha + 1)^3 = 1$ゆえ$\operatorname{ord}(\alpha + 1) = 3$であり、位数$3$の元が$\varphi(3) = 2$個、位数$1$の元（$1$）が$\varphi(1) = 1$個で、合計$2 + 1 = 3$となって補題 33.2 にぴったり一致している。さらに$\mathbb{F}_4[X]$の中で$X^4 - X$を因数分解すると（標数$2$では$-a = +a$）、
+<!--ref:polynomial-rings#sec-32-5|第{n}章 §{n}.5-->[第32章 §32.5](./ch32-ideals-and-polynomial-rings.md#sec-32-5)<!--/ref-->で構成した$\mathbb{F}_4 = \mathbb{F}_2[T]/(T^2 + T + 1) = \{0, 1, \alpha, \alpha + 1\}$（$\alpha^2 = \alpha + 1$）について、$\mathbb{F}_4^\times = \{1, \alpha, \alpha + 1\}$は位数$3$の群である。$\alpha^1 = \alpha,\ \alpha^2 = \alpha + 1,\ \alpha^3 = 1$であるから$\operatorname{ord}(\alpha) = 3$、同様に$(\alpha + 1)^1 = \alpha + 1,\ (\alpha + 1)^2 = \alpha,\ (\alpha + 1)^3 = 1$ゆえ$\operatorname{ord}(\alpha + 1) = 3$であり、位数$3$の元が$\varphi(3) = 2$個、位数$1$の元（$1$）が$\varphi(1) = 1$個で、合計$2 + 1 = 3$となって補題 33.2 にぴったり一致している。さらに$\mathbb{F}_4[X]$の中で$X^4 - X$を因数分解すると（標数$2$では$-a = +a$）、
 
 $$
 \begin{aligned}
@@ -417,27 +431,8 @@ $$
 
 となり、命題 33.1 (3)および定理 33.1 (2)の分解式$P(X) \mid (X^4 - X)$が具体的な式として目の前に現れる。
 
-**具体例 2（重要な落とし穴：既約多項式の根であっても原始元とは限らない）**
-次に素数$p = 3$、$r = 2$（$q = 9$）の例$\mathbb{F}_9$を見てみよう。$\mathbb{F}_3 = \{0, 1, 2\}$（$2 = -1$）の上で$P_1(T) = T^2 + 1$を考えると、$P_1(0) = 1,\ P_1(1) = 2,\ P_1(2) = 5 = 2 \ne 0$なので$P_1(T)$は$\mathbb{F}_3[T]$上の既約多項式である。したがって（ただし$\omega := T + (T^2 + 1)$、$\omega^2 = -1 = 2$とおく）
-
-$$
-\mathbb{F}_9 := \mathbb{F}_3[T]/(T^2 + 1) = \{a + b\omega : a, b \in \mathbb{F}_3\}
-$$
-
-は要素数$9$の体である。しかしここで**$\omega$が乗法群$\mathbb{F}_9^\times$（位数$8$）の原始元になると早合点してはいけない**！ 実際に$\omega$のべき乗を計算すると
-
-$$
-\begin{aligned}
-\omega^1 &= \omega, \\
-\omega^2 &= -1 = 2, \\
-\omega^3 &= -\omega = 2\omega, \\
-\omega^4 &= (-1)^2 = 1
-\end{aligned}
-$$
-
-となって$4$乗で$1$に戻ってしまう（$\operatorname{ord}(\omega) = 4 < 8$）！ $\omega$の$\mathbb{F}_3$上の最小多項式$T^2 + 1$の根であっても、$\mathbb{F}_9^\times$全体の生成元（原始元）になるとは限らないのである。
-
-では原始元はどれかといえば、$\gamma := 1 + \omega$のべき乗を計算してみると、
+**具体例 2（$\mathbb{F}_9$における原始元の計算と体同型の構成）**
+次に<!--ref:finite-fields#sec-33-2|§{n}.2-->[§33.2](#sec-33-2)<!--/ref-->の冒頭で触れた$\mathbb{F}_9 := \mathbb{F}_3[T]/(T^2 + 1) = \{a + b\omega : a, b \in \mathbb{F}_3\}$（$\omega := T + (T^2 + 1),\ \omega^2 = -1 = 2$）に戻り、原始元と同型写像をすべて手で確かめよう。$\omega$自身は$\operatorname{ord}(\omega) = 4 < 8$であって$\mathbb{F}_9^\times$の原始元ではない（既約多項式の根であっても乗法群を生成するとは限らない）。一方、$\gamma := 1 + \omega$のべき乗を$8$乗まで順次計算すると、
 
 $$
 \begin{aligned}
@@ -454,6 +449,8 @@ $$
 
 となり、$\gamma^4 = 2 \ne 1$かつ$\gamma^8 = 1$ゆえ$\operatorname{ord}(\gamma) = 8$（原始元）である！ この原始元$\gamma$が満たす最小多項式は$\gamma^2 + \gamma + 2 = (2\omega) + (1 + \omega) + 2 = 3 + 3\omega = 0$ゆえ$P_2(T) = T^2 + T + 2 \in \mathbb{F}_3[T]$であり、定理 33.1 (2)の証明通り$\mathbb{F}_3[T]/(T^2 + T + 2) \xrightarrow{\sim} \mathbb{F}_3[T]/(T^2 + 1)$（$T \mapsto 1 + \omega$、あるいは別の根$1 + 2\omega$へ送る写像）という体同型を与える<!--mn:mn-33-7-->。すなわち定理 33.1 (3)の「同型を除き一意」とは、「体としての構造が$1$通り」という意味であって、「$\mathbb{F}_p$上の次数$r$既約多項式が$1$個しかない」とか「同型写像が$1$通りしかない」という意味ではない点にも注意しよう（演習<!--ex:finite-fields#exr-33-1|問題 {n}.1-->[問題 33.1](../exercises/ex33.md#exr-33-1)<!--/ex-->で$\mathbb{F}_9^\times$の$\varphi(8) = 4$個の原始元をすべて求める）。
 
+さらに同じ計算を別の角度から眺めると、次章の主役が見えてくる。$\mathbb{F}_9$の中で$T^2 + 1$の根は$\omega$と$2\omega$の$2$個であり、$T^2 + T + 2$の根は$\gamma = 1 + \omega$と$\gamma^3 = 1 + 2\omega$の$2$個である。原始元のべき乗$\gamma, \gamma^2, \gamma^3, \dots$は掛け算の対称性なのでこれら$2$つの根の組を分けられないが、$\omega^3 = 2\omega$や$(1 + \omega)^3 = 1 + 2\omega$のように**$3$乗する操作**は、同じ既約多項式の根どうしをぴったり対に結びつけ、$\mathbb{F}_3$の元$0, 1, 2$だけを固定する。では、一般の有限体$\mathbb{F}_{q^n}$の中でどの元が基礎体に固定され、どの元どうしが$1$つの既約多項式を作るのか――この問いを次章（<!--ch:frobenius-orbits-->[第34章](./ch34-frobenius-orbits.md)<!--/ch-->）で解き明かす。
+
 ::: margin mn-33-7 | 落とし穴の整理 | 同型を除き一意
 $\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\mathbb{F}_3[T]$に$3$個（$T^2 + 1$, $T^2 + T + 2$, $T^2 + 2T + 2$）存在します。どれを法として選んでも得られる体はすべて$\mathbb{F}_9$に同型になりますが、$T^2 + 1$の根は乗法位数$4$であるのに対し、$T^2 + T + 2$や$T^2 + 2T + 2$の根は乗法位数$8$の原始元になります。また$\mathbb{F}_9$から$\mathbb{F}_9$自身への体同型も恒等写像だけでなく$\omega \mapsto -\omega$が存在します（こうした体の対称性の構造こそが<!--ch:frobenius-orbits-->[第34章](./ch34-frobenius-orbits.md)<!--/ch-->のフロベニウス写像によって統一的に解明されます）。
 :::
@@ -469,7 +466,7 @@ $\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\m
 - **任意次数の既約多項式の存在**
   $\mathbb{F}_q[T]$の一意分解と合わせて、<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->で$\mathbb{F}_q[T]$のゼータ関数をモニック既約多項式にわたるオイラー積に表す根拠になります。
 - **乗法群$\mathbb{F}_q^\times$の巡回性と最小多項式表示**
-  奇素数べき$q$における非零元$a \in \mathbb{F}_q^\times$の平方元判定$a \mapsto a^{(q - 1)/2} \in \{1, -1\}$（<!--ex:finite-fields#exr-33-2|問題 {n}.2-->[問題 33.2](../exercises/ex33.md#exr-33-2)<!--/ex--> (2)）を通じて<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の二次指標和の基礎となり、さらに第V部（<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->）のディリクレ指標や第VI部（<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）の数体における素数の分解法則へ合流します。
+  奇素数べき$q$における非零元$a \in \mathbb{F}_q^\times$の平方元判定$a \mapsto a^{(q - 1)/2} \in \{1, -1\}$（<!--ex:finite-fields#exr-33-2|問題 {n}.2-->[問題 33.2](../exercises/ex33.md#exr-33-2)<!--/ex--> (2)）を通じて<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の二次指標和の基礎となり、さらに第VIII部（<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->）のディリクレ指標や第X部（<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）の数体における素数の分解法則へ合流します。
 :::
 
 ---

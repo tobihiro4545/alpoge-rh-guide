@@ -1,16 +1,27 @@
 # 第<!--chnum:dirichlet-characters-->44<!--/chnum-->章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
 
-**第V部「片側帰着とディリクレ$L$関数」**（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の前半にあたる<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->・<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、リーマンゼータ関数$\zeta(s)$に対し、ランダウの定理（<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->）を用いる全域の片側帰着（<!--ref:smoothed-reduction#prop-43-1|第{n}章 命題 {n}.1-->[第43章 命題 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#prop-43-1)<!--/ref-->）と、高階微分の積分集中を用いる長い窓区間$[Y, Y^{3/2}]$の片側帰着（<!--ref:smoothed-reduction#thm-43-1|第{n}章 定理 {n}.1-->[第43章 定理 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#thm-43-1)<!--/ref-->）を確立した。
+直前の<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単独の長い窓区間の片側帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#thm-43-1)<!--/ref-->）は、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で比較する別経路として保存しておく。本章からはその長い窓定理を通らず、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積から続く本書の**主経路**へ進む。
 
-そこでは$\operatorname{Re}(s) > 1$において全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を考え、素数はオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$を通じて一括して現れていた。しかし整数論には、素数を整数の各合同類ごとに切り分けて比べる問いがある。たとえば奇素数は$4$で割った余りが$1$のものと$3$のものに分かれるが、双方に無限個の素数があるのか、個数の差はどう振る舞うのか。さらに第V部後半（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の片側帰着でも、特定の合同類や指標で素数冪を抽出する操作が不可欠になる。
+<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）が素数ごとのオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$に分解されることを見た。いま**第VIII部「正値性と素数の分布」**の後半（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で挑む問いは、奇素数を$4$で割った余り$1$と$3$に分けるように、互いに素な合同類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）ごとに素数を切り分けて数えられるかである。ここで整える仕組みは、続く**第IX部**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の二次ひねり残差$R_{q_0}(x)$の片側帰着でも土台となる。
 
-ところが一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し$n \equiv a \pmod q$を取り出す指示関数は、一般には乗法的でない。法$q = 1, 2$は例外だが、$q = 4,\ a = 1$では互いに素な$3$と$7$でともに$0$、積$21 \equiv 1 \pmod 4$で$1$となるため、そのまま級数の係数に置いたのでは素因数分解を積へ写す乗法性が崩れてしまう。
+ところが、一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し合同類$n \equiv a \pmod q$だけを選り分ける指示関数$\mathbf{1}_{n \equiv a \pmod q}$は、$q = 1, 2$を除いて乗法性を失う。たとえば$q = 4,\ a = 1$として、$n \equiv 1 \pmod 4$の自然数だけを素朴に拾った級数（$\operatorname{Re}(s) > 1$）と、$p \equiv 1 \pmod 4$の素数だけを掛けたオイラー積を並べて比べてみよう：
 
-そこで法$4$において、奇数で常に$1$をとる列と$n \equiv 1, 3 \pmod 4$に$+1, -1$を割り当てる符号列を考え、偶数ではどちらも$0$とする。この$2$列の平均をとれば余り$1$だけを選び出し、差の半分をとれば余り$3$だけを選び出す指示関数が得られる。**ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は1837年の[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10で、これを$1$の冪根の直交和へ広げて任意の既約剰余類を抜き出した。
+$$
+\begin{aligned}
+\sum_{\substack{n = 1 \\ n \equiv 1 \pmod 4}}^{\infty} \frac{1}{n^s}
+&= 1 + \frac{1}{5^s} + \frac{1}{9^s} + \frac{1}{13^s} + \frac{1}{17^s} + \frac{1}{21^s} + \frac{1}{25^s} + \cdots, \\
+\prod_{p \equiv 1 \pmod 4} \frac{1}{1 - p^{-s}}
+&= 1 + \frac{1}{5^s} + \frac{1}{13^s} + \frac{1}{17^s} + \frac{1}{25^s} + \cdots.
+\end{aligned}
+$$
 
-本書ではこの仕組みを有限群の準同型として現代的に整理し、既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま、単元上では複素単位円上の値、非単元では$0$をとる。そして指標たちの一次結合（直交関係）をとることで、目的の合同類$n \equiv a \pmod q$（$\gcd(a, q) = 1$）だけを選び出す指示関数に戻る。
+素朴な和には$\frac{1}{9^s} = \frac{1}{3^{2s}}$や$\frac{1}{21^s} = \frac{1}{3^s \cdot 7^s}$が現れるのに、$p \equiv 1 \pmod 4$だけの積にはどちらも入らない。$3 \equiv 3 \pmod 4$や$7 \equiv 3 \pmod 4$が単独では余り$1$の類にないのに、積$3^2 = 9$や$3 \times 7 = 21$が余り$1$の類へ飛び込むからである（$\mathbf{1}_{3 \equiv 1}\cdot\mathbf{1}_{7 \equiv 1} = 0 \cdot 0 \ne 1 = \mathbf{1}_{21 \equiv 1}$）。同様に余り$3$の素朴な和$\frac{1}{3^s} + \frac{1}{7^s} + \frac{1}{11^s} + \frac{1}{15^s} + \cdots$でも、$3 \times 5 = 15$が混ざる一方で$3^2 = 9$が抜けてしまい、素数因子$(1 - 3^{-s})^{-1} = 1 + \frac{1}{3^s} + \frac{1}{9^s} + \cdots$さえ作れない。
 
-本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-44-1|§{n}.1-->[§44.1](#sec-44-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-44-3|§{n}.3-->[§44.3](#sec-44-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積、ならびに非主指標に対する$\operatorname{Re}(s) > 0$への正則延長と主指標に対する$s = 1$に単純極を持つ有理型接続は次章（<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
+そこで、**先に完全乗法性を保つ数列を作り、その一次結合で合同類を抜き出す**という逆転をとる。法$4$で奇数にすべて$1$を割り当てる列と、$n \equiv 1, 3 \pmod 4$にそれぞれ$+1, -1$を割り当てる符号列（どちらも偶数では$0$）を用意すると、どちらの列も完全乗法性を保つためそれぞれがオイラー積をもつ。しかも$2$列の平均をとれば余り$1$だけ、差の半分をとれば余り$3$だけを選び出す指示関数に戻る。**ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は1837年の[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10で、これを$1$の冪根の直交和へ広げて任意の既約剰余類を抜き出した。
+
+本書ではこの仕組みを有限群の準同型として整理し、既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま、単元上では複素単位円上の値、非単元では$0$をとる。そして指標たちの一次結合（直交関係）をとることで、目的の合同類$n \equiv a \pmod q$（$\gcd(a, q) = 1$）だけを選び出す指示関数に戻る。
+
+本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-44-1|§{n}.1-->[§44.1](#sec-44-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-44-3|§{n}.3-->[§44.3](#sec-44-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積と$\operatorname{Re}(s) > 0$への解析接続は次章（<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
 ---
 
@@ -74,7 +85,7 @@ $$
 >    を満たすとき、$\psi$を$G$の**群指標**（group character）という。$G$の群指標全体の集合を<!--mn:mn-44-2-->$\widehat{G}$と書き、$\widehat{G}$を$G$の**双対群**（dual group）という。全元で$1$をとる指標$\psi_0 \in \widehat{G}$を**自明指標**（trivial character）と呼び、$\psi_1, \psi_2 \in \widehat{G}$の積を$(\psi_1 \psi_2)(g) := \psi_1(g)\psi_2(g)$で定める。
 >
 > ::: margin mn-44-2 | 終域と値域の区別 | 群指標全体の集合を
-> 群指標$\psi\colon G \to \mathbb{C}^\times$の終域は$\mathbb{C}^\times = \mathbb{C} \setminus \{0\}$ですが、実際の値域（像$\psi(G)$）は直後の補題 44.1 (2)で示す通り単位円周上の$1$の$\#G$乗根からなる有限集合です。また次節のディリクレ指標$\chi$は$\mathbb{Z}$全体へ$0$拡張されるため、定義域と終域の違いを常に区別します。
+> 群指標$\psi\colon G \to \mathbb{C}^\times$の終域は$\mathbb{C}^\times = \mathbb{C} \setminus \{0\}$ですが、実際の値域（像$\psi(G)$）は直後の<!--ref:dirichlet-characters#lem-44-1|補題 {n}.1-->[補題 44.1](#lem-44-1)<!--/ref--> (2)で示す通り単位円周上の$1$の$\#G$乗根からなる有限集合です。また次節のディリクレ指標$\chi$は$\mathbb{Z}$全体へ$0$拡張されるため、定義域と終域の違いを常に区別します。
 > :::
 
 たとえば$U_8$は$H_1 = \{\overline{1}, \overline{3}\}$と$\overline{5}$から生成されるので、$\psi(\overline{3}) \in \{+1, -1\}$と$\psi(\overline{5}) \in \{+1, -1\}$を決めれば$\psi(\overline{7}) = \psi(\overline{3})\psi(\overline{5})$も確定し、$2 \times 2 = 4$個の指標が現れる。この仕組みをラグランジュの定理から固めよう。
@@ -215,7 +226,7 @@ $q = 4$の単元群$U_4 = \{\overline{1}, \overline{3}\}$上の$2$指標は、�
 > $U_q$の指標$\widetilde{\chi}$は単元類上で定義され$0$をとりませんが、ディリクレ指標$\chi$は$\mathbb{Z}$全体で定義され$\gcd(n, q) > 1$で$0$をとります。法$q = 1$では任意の$n \in \mathbb{Z}$で$\gcd(n, 1) = 1$ゆえ唯一の指標$\chi(n) \equiv 1$しかなく、$q \ge 2$では$\chi(0) = 0$です。
 > :::
 
-定義 44.2から直ちに従う基本性質を$3$点確認する。
+<!--ref:dirichlet-characters#def-44-2|定義 {n}.2-->[定義 44.2](#def-44-2)<!--/ref-->から直ちに従う基本性質を$3$点確認する。
 
 1. **周期性**
    任意の$n \in \mathbb{Z}$で$\gcd(n + q, q) = \gcd(n, q)$かつ$(n + q) + q\mathbb{Z} = n + q\mathbb{Z}$であるから、$\chi(n + q) = \chi(n)$が成り立つ。
@@ -379,7 +390,7 @@ $$
 
 となる。
 
-このとき$U_{12} = \{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$上の値は$n \bmod 3$だけで完全に決まっている（この最小の法$f = 3$が**導手**である）。一方、整数全体上の関数$\chi\colon \mathbb{Z} \to \mathbb{C}$としては$\chi(1) = +1 \ne 0 = \chi(4)$ゆえ$3$は周期にならず、数列としての**最小正周期は$h = 6$**である。
+このとき見かけの法は**$q = 12$**、単元群$U_{12} = \{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$上の値を決める本質的な最小の法（**導手**）は**$f = 3$**、そして整数全体上の関数$\chi\colon \mathbb{Z} \to \mathbb{C}$としての**最小正周期は$h = 6$**と$3$つの数が食い違う。その理由は、法$3$では互いに素であった$p = 2$（$12$を割り切るが$3$は割り切らない素数）の倍数を、法$12$へ移したときに新たに$0$へ落としたことにある（たとえば$\chi_3(4) = +1$が$\chi(4) = 0$へ変わるため周期$3$が壊れ、最小正周期は$\operatorname{lcm}(3, 2) = 6$に伸びる）。このとき取り除かれた素数$p = 2$が、次章<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->のオイラー積で抜ける有限因子になる。
 
 この違いを一般の法$q$で解明するため、まず直積と群準同型の言葉を補ったうえで中国剰余定理と還元写像の全射性を示す。$2$つの可換環$R_1, R_2$に対し、成分ごとの加法と乗法をもつ直積集合$R_1 \times R_2$を**直積環**といい（単位元は$(1_{R_1}, 1_{R_2})$）、群$G_1, G_2$に対し成分ごとの積をもつ$G_1 \times G_2$を**直積群**という（$r$個の直積も同様）。
 

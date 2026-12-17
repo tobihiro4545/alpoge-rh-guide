@@ -1,10 +1,10 @@
 # 第<!--chnum:smoothed-reduction-->43<!--/chnum-->章 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化
 
-<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->では、**第V部「片側帰着とディリクレ$L$関数」**（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の出発点として、ランダウの正値性定理（<!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref--> (1), (2)）と有理型積分の無極性判定（<!--ref:landau-positivity#cor-42-1|§{n}.2 系 {n}.1-->[§42.2 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->）を確立し、**十分大きなすべての実数$x \ge X_0$**で階段関数$\psi(x)$から$x$を引いた誤差$\psi(x) - x$を片側から抑えられれば無零点性が従うこと（<!--ref:landau-positivity#thm-42-2|§{n}.3 定理 {n}.2-->[§42.3 定理 42.2](./ch42-landau-positivity-and-oscillation.md#thm-42-2)<!--/ref-->）を示した。しかし不連続な階段関数$\psi(x)$のメリン核$1/s$は垂直線上の減衰が遅い。そこで連続で折れ線状の重み$(x/n - 1)_+$（$x = n$では微分できないが、そのメリン核$\frac{1}{s(s - 1)}$の有理型延長は$s = 0, 1$に極をもつのみで複素平面上に零点をもたない）により平滑化した残差$G(x)$へ移る。もし片側上界$G(x) \le C x^\theta$が半直線$[X_0, \infty)$全体ではなく、任意に大きい実数スケール$Y$に対する**長い窓区間$[Y, Y^{3/2}]$**の内部だけでしか得られないとしたら、それでも半平面$\{\operatorname{Re}(s) > \theta\}$の無零点性を導けるだろうか。
+直前の<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->では、**第VIII部「正値性と素数の分布」**（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）の出発点として、ランダウの正値性定理（<!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref--> (1), (2)）と有理型積分の無極性判定（<!--ref:landau-positivity#cor-42-1|§{n}.2 系 {n}.1-->[§42.2 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->）を確立し、**十分大きなすべての実数$x \ge X_0$**で階段関数$\psi(x)$から$x$を引いた誤差$\psi(x) - x$を片側から抑えられれば無零点性が従うこと（<!--ref:landau-positivity#thm-42-2|§{n}.3 定理 {n}.2-->[§42.3 定理 42.2](./ch42-landau-positivity-and-oscillation.md#thm-42-2)<!--/ref-->）を示した。しかしここには2つの問いが残る。第1に、不連続な階段関数$\psi(x)$のメリン核$1/s$は垂直線上の減衰が遅いため連続重みへ移したいが、どの重みなら非自明零点の極を取りこぼさないか。第2に、もし片側上界が半直線$[X_0, \infty)$全体ではなく、任意に大きい実数スケール$Y$に対する**長い窓区間$[Y, Y^{3/2}]$**の内部だけでしか得られないとしたら、窓外の非負性なしにどうやって半平面$\{\operatorname{Re}(s) > \theta\}$の無零点性を導けるだろうか。
 
-窓の外で$C x^\theta - G(x)$の非負性が仮定されない以上、<!--ref:landau-positivity#cor-42-1|第{n}章 系 {n}.1-->[第42章 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->を直接使うことはできない。本章では$x$軸上の残差$G(x)$（全実数$x \ge 1$で定義）、窓の規模を決める実数$Y$、および対数座標$u = \log x$の窓左端$U := \log Y$を明確に区別しながら、メリン変換の**高階微分による局所化**でこの壁を突破する。まず<!--ref:smoothed-reduction#sec-43-1|§{n}.1-->[§43.1](#sec-43-1)<!--/ref-->で平滑化残差$G(x)$とメリン変換$F(s)$を定めて$s = 1$の極消去と全実数版帰着（<!--ref:smoothed-reduction#prop-43-1|命題 {n}.1-->[命題 43.1](#prop-43-1)<!--/ref-->）を証明し、<!--ref:smoothed-reduction#sec-43-2|§{n}.2-->[§43.2](#sec-43-2)<!--/ref-->で高階導関数積分$A_j(s)$が対数窓$[U, \frac{3}{2}U]$の外側を指数的に抑える尾部評価（<!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref-->）を導く。最後に<!--ref:smoothed-reduction#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->で中心移動とコーシーの評価式を結合して長い窓区間の無零点帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](#thm-43-1)<!--/ref-->）を完結させる。
+窓の外で$C x^\theta - G(x)$の非負性が仮定されない以上、<!--ref:landau-positivity#cor-42-1|第{n}章 系 {n}.1-->[第42章 系 42.1](./ch42-landau-positivity-and-oscillation.md#cor-42-1)<!--/ref-->を直接使うことはできない。本章では$x$軸上の平滑化残差$G(x)$（全実数$x \ge 1$で定義）、窓の規模を決める実数$Y$、および対数座標$u = \log x$の窓左端$U := \log Y$を明確に区別しながら、メリン変換の**高階微分による局所化**でこの壁を突破する。まず<!--ref:smoothed-reduction#sec-43-1|§{n}.1-->[§43.1](#sec-43-1)<!--/ref-->で連続かつ折れ線状の重み$(x/n - 1)_+$（そのメリン核$\frac{1}{s(s - 1)}$は複素平面上に零点をもたない）による残差$G(x)$とメリン変換$F(s)$を定めて$s = 1$の極消去と全実数版帰着（<!--ref:smoothed-reduction#prop-43-1|命題 {n}.1-->[命題 43.1](#prop-43-1)<!--/ref-->）を証明し、<!--ref:smoothed-reduction#sec-43-2|§{n}.2-->[§43.2](#sec-43-2)<!--/ref-->で高階導関数積分$A_j(s)$が対数窓$[U, \frac{3}{2}U]$の外側を指数的に抑える尾部評価（<!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref-->）を導く。最後に<!--ref:smoothed-reduction#sec-43-3|§{n}.3-->[§43.3](#sec-43-3)<!--/ref-->で中心移動とコーシーの評価式を結合して長い窓区間の無零点帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](#thm-43-1)<!--/ref-->）を完結させる。
 
-本章で証明するのはあくまで「片側上界が仮定されれば無零点性が従う」という帰着定理であり、次章（<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->）以降で整えるディリクレ指標を用いた短縮版の帰着（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）や、実際に片側上界を導く第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）の主要不等式は後の章への予告として区別する。
+本章で確立する長い窓区間$[Y, Y^{3/2}]$の帰着は、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$を検討するための**比較経路**であり、本章では「片側上界が仮定されれば無零点性が従う」という帰着定理のみを証明する。本書が**第XV部**（<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）で完結させる**主経路**（[`[Ser26]`](../references/bibliography.md#bib-ser26)）は、この長い窓定理を通らず<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->の正値性定理から次章<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->のディリクレ指標へ直接進み、**第IX部**（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の十分大きな全実数に対する帰着へ接続する。
 
 ---
 
@@ -62,7 +62,9 @@ S_1(x)
 \end{aligned}
 $$
 
-となり、$x = 1$でも両辺は$0$となって直接成り立つ。$\psi(t)$から主項$t$を分けると$x\int_1^x \frac{dt}{t} = x\log x$が現れ、誤差項付き素数定理（<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->）と<!--ex:smoothed-reduction#exr-43-1|問題 {n}.1-->[問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->で確認する通り$x\int_1^\infty \frac{\psi(t) - t}{t^2}\,dt = -(1 + \gamma_{\mathrm{E}})x$が1次項として分離される。
+となり、$x = 1$でも両辺は$0$となって直接成り立つ。
+
+ここで「なぜ後の定義で$-x\log x + (1 + \gamma_{\mathrm{E}})x$を引き算するのか」をメリン変換側から逆算しておこう。各項の積分は$\int_n^\infty \bigl(\frac{x}{n} - 1\bigr)x^{-s-1}\,dx = \frac{n^{-s}}{s(s - 1)}$となるため、$S_1(x)$のメリン積分は$-\frac{\zeta'(s)}{\zeta(s)s(s - 1)}$を与える。<!--ref:landau-positivity#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-landau-positivity-and-oscillation.md#thm-42-2)<!--/ref-->で導いた展開$-\frac{\zeta'(s)}{s\zeta(s)} = \frac{1}{s - 1} - (1 + \gamma_{\mathrm{E}}) + O(s - 1)$を$s - 1$で割ると、$s = 1$の主要部は$\frac{1}{(s - 1)^2} - \frac{1 + \gamma_{\mathrm{E}}}{s - 1}$になる。他方、$\int_1^\infty (x\log x)x^{-s-1}\,dx = \frac{1}{(s - 1)^2}$と$\int_1^\infty x\cdot x^{-s-1}\,dx = \frac{1}{s - 1}$であるから、$2$位の極と$1$位の極を両方打ち消すには$S_1(x)$から$x\log x - (1 + \gamma_{\mathrm{E}})x$を引けばよい（$x$軸上の$\psi(t) - t$を用いた一致$x\int_1^\infty \frac{\psi(t) - t}{t^2}\,dt = -(1 + \gamma_{\mathrm{E}})x$は誤差項付き素数定理<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->とともに<!--ex:smoothed-reduction#exr-43-1|問題 {n}.1-->[問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->で確かめる）。
 
 <a id="def-43-1"></a>
 > **定義 43.1（平滑化残差$G(x)$とそのメリン変換$F(s)$）**
@@ -81,7 +83,7 @@ $$
 >
 >    と定める（除去可能特異点での正則補完を含む）。
 
-この重みには2つの利点がある。第1に、コンパクト台の滑らかな試験関数のメリン変換は零点をもつ場合があるのに対し、本核$\frac{1}{s(s - 1)}$（$s = 0, 1$に単純極をもつ有理型関数）は**複素平面上に零点を1つももたず**<!--mn:mn-43-1-->、非自明零点の極を取りこぼさない。第2に、固定した垂直線$\operatorname{Re}(s) = \sigma$上で$\lvert t\rvert \to \infty$のとき$\frac{1}{s(s - 1)} = O_\sigma(\lvert t\rvert^{-2})$で減衰する。
+この重みには2つの利点がある。第1に、固定した有界台の窓関数$w$を用いると、そのメリン変換$\widetilde{w}(s)$が非自明零点で消えてしまう可能性を避けられない。たとえば非負バンプ関数$w_0 \in C_c^\infty((0, \infty))$（台を狭く選んで$\widetilde{w_0}(\rho) \ne 0$とする）に対し、仮想零点$\rho = \beta + i\gamma$（$\gamma > 0$）に合わせて$a := e^{\pi/\gamma}$と定めた固定窓$w_1(y) := w_0(y) + a^\beta w_0(ay) \ge 0$を組むと、$\widetilde{w_1}(\rho) = (1 + a^{\beta - \rho})\widetilde{w_0}(\rho) = (1 + e^{-i\pi})\widetilde{w_0}(\rho) = 0$かつ共役点$\overline{\rho}$でも$\widetilde{w_1}(\overline{\rho}) = \overline{\widetilde{w_1}(\rho)} = 0$となり、共役一対の極が$\widetilde{w_1}$の零点で**同時に打ち消し合って消えてしまう**（条件$\widetilde{w}(\rho) \ne 0$の役割は<!--ex:smoothed-reduction#exr-43-1|問題 {n}.1-->[問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex--> (2)でも詳しく調べる）。これに対し本核$\frac{1}{s(s - 1)}$（$s = 0, 1$に単純極をもつ有理型関数）は**複素平面上に零点を1つももたず**<!--mn:mn-43-1-->、非自明零点の極を取りこぼさない。第2に、固定した垂直線$\operatorname{Re}(s) = \sigma$上で$\lvert t\rvert \to \infty$のとき$\frac{1}{s(s - 1)} = O_\sigma(\lvert t\rvert^{-2})$で減衰する。
 
 ::: margin mn-43-1 | 零点を持たない核の利点 | 複素平面上に零点を1つももたず
 一般の滑らかな重み$w$では、そのメリン変換$\widetilde{w}(s)$が非自明零点$\rho$で偶然$0$になる（$\widetilde{w}(\rho) = 0$）とき極が消えて検出できません。$\frac{1}{s(s - 1)}$は$\mathbb{C}$上に零点を持たないため、非自明零点の極がすべて残ります。
@@ -169,7 +171,7 @@ $$
 
 となるから、足し合わせて置換$x = e^u$（$dx/x = du$）を行えば$F(s) = \int_1^\infty G(x)x^{-s - 1}\,dx = \int_0^\infty g(u)e^{-su}\,du$を得る。
 
-**チェビシェフ評価と積分記号下の高階微分.** さらにチェビシェフ評価$\psi(t) = O(t)$と$S_1(x) = x\int_1^x \psi(t)t^{-2}\,dt$から$S_1(x) = O(x\log x + x)$、ゆえに$\lvert g(u)\rvert \le C_0(1 + u)e^u$（$u \ge 0$）が成り立つ。$\{\operatorname{Re}(s) > 1\}$内の任意の非空コンパクト集合$K$に対し$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 1$とおくと、すべての$s \in K$（とくに$\operatorname{Re}(s) \ge \sigma_0 > 1$）と$j \in \mathbb{Z}_{\ge 0}$で
+**チェビシェフ評価による収束域の拡大と積分記号下の高階微分.** (1)の粗い上界$\lvert G(x)\rvert \le 4x^2$だけでは上の積分表示の収束が$\operatorname{Re}(s) > 2$に制限されるため、ここでチェビシェフ評価$\psi(t) = O(t)$へ切り替える。$S_1(x) = x\int_1^x \psi(t)t^{-2}\,dt$から$S_1(x) = O(x\log x + x)$、ゆえに$\lvert g(u)\rvert \le C_0(1 + u)e^u$（$u \ge 0$）が成り立つ。$\{\operatorname{Re}(s) > 1\}$内の任意の非空コンパクト集合$K$に対し$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 1$とおくと、すべての$s \in K$（とくに$\operatorname{Re}(s) \ge \sigma_0 > 1$）と$j \in \mathbb{Z}_{\ge 0}$で
 
 $$
 \left\lvert g(u)\frac{u^j e^{-su}}{j!}\right\rvert
@@ -178,7 +180,7 @@ $$
 
 が$[0, \infty)$上で可積分である。よって<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->より、任意の$j \in \mathbb{Z}_{\ge 0}$と$\operatorname{Re}(s) > 1$で積分記号下微分により$A_j(s)$の表示が絶対収束積分として成り立つ。
 
-**(3) $s = 1$の極相殺と全平面の極・留数構造.** ここで$s = 1$の特異点が消える根拠と他の全極の性質を順に確定する。
+**(3) $s = 1$の極相殺と全平面の極・留数構造.** ここで積分表示を離れて有理型関数$F(s)$の式そのものへ移り、$s = 1$の極が消えて「正の実軸$(0, \infty)$上に極がなく、すべての非自明零点$\rho \in Z_\xi$が非零留数の単純極として残る」ことを順に確定する。
 
 **有理型性と$s = 1$まわりのローラン主要部.** <!--ref:continuation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->より$\zeta(s)$は$\mathbb{C} \setminus \{1\}$上正則・$s = 1$に単純極をもつ有理型関数ゆえ、<!--ref:argument-products#prop-10-1|第{n}章 命題 {n}.1-->[第10章 命題 10.1](./ch10-argument-principle-and-rouche.md#prop-10-1)<!--/ref--> (1)から$F(s)$も$\mathbb{C}$上の有理型関数である。まず<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (3)より、$I(s) := \int_1^\infty \{x\}x^{-s - 1}\,dx$は$\{\operatorname{Re}(s) > 0\}$上正則であり、$h(s) := (s - 1)\zeta(s) = s - s(s - 1)I(s)$は$\{\operatorname{Re}(s) > 0\}$上正則かつ$h(1) = 1 \ne 0$を満たす。積の微分と<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref--> (2)の$\gamma_{\mathrm{E}} = 1 - I(1)$から$h'(1) = 1 - I(1) = \gamma_{\mathrm{E}}$であるため、$h(s) \ne 0$かつ$s \ne 0$なる$s = 1$の穿孔近傍で$-\frac{\zeta'(s)}{\zeta(s)} = \frac{1}{s - 1} - \frac{h'(s)}{h(s)} = \frac{1}{s - 1} - \gamma_{\mathrm{E}} + O(s - 1)$が成り立つ。これに$\frac{1}{s} = 1 - (s - 1) + O\bigl((s - 1)^2\bigr)$を掛ければ、<!--ref:landau-positivity#thm-42-2|第{n}章 定理 {n}.2-->[第42章 定理 42.2](./ch42-landau-positivity-and-oscillation.md#thm-42-2)<!--/ref-->で用いた展開
 
@@ -236,7 +238,7 @@ $a > 0,\ j \in \mathbb{Z}_{\ge 0}$に対する置換$t = au$による積分値$\
 $g(u) = G(e^u)$に対する$\lvert g(u)\rvert \le 4e^{2u}$、および$A_j(s) = \int_0^\infty g(u)\frac{u^j e^{-su}}{j!}\,du$（$\operatorname{Re}(s) > 1$）。
 :::
 
-「ある発散点列$x_k \to \infty$上で$G(x_k) \le C x_k^\theta$」という条件と、「任意に大きい実数スケール$Y$に対する長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$で$G(x) \le C x^\theta$」という条件を厳密に区別しよう。単一波モデルで見れば分かるように、$\operatorname{Re}(\rho) > \theta$で大きく振動していても、波が負の谷を向く点列$x_k$だけを選べば点列上の上界は満たされてしまう。したがって窓区間全体の上界は**ある発散点列上での上界とはまったく別物である**<!--mn:mn-43-3-->。
+「ある発散点列$x_k \to \infty$上で$G(x_k) \le C x_k^\theta$」という条件と、「任意に大きい実数スケール$Y$に対する長い窓区間$[Y, Y^{3/2}]$内のすべての実数$x$で$G(x) \le C x^\theta$」という条件を厳密に区別しよう。単一波モデルで見れば分かるように、$\operatorname{Re}(\rho) > \theta$で大きく振動していても、波が負の谷を向く点列$x_k$だけを選べば点列上の上界は満たされてしまう。また対数幅$\log 2$が固定された定数比窓$[Y, 2Y]$では、低周波の波が窓全体で負の谷に潜み続けられる（<!--ex:smoothed-reduction#exr-43-2|問題 {n}.2-->[問題 43.2](../exercises/ex43.md#exr-43-2)<!--/ex--> (2)）。これに対し長い窓区間全体の上界は**ある発散点列上での上界とはまったく別物である**<!--mn:mn-43-3-->。とはいえ、実際の$g(u)$には無数の非自明零点の波が重なっているため、ある特定の窓$[U, \frac{3}{2}U]$の中で複数の波が干渉・同時消去して山を潰していないかを波形から直接見抜くことはできない。
 
 ::: margin mn-43-3 | 窓区間と離散点列の差 | ある発散点列上での上界とはまったく別物である
 全実数$x \ge 1$上の関数$G(x)$に対する$x$軸の窓区間$[Y, Y^{3/2}]$を対数座標$u = \log x$で見ると、左端$U := \log Y$の対数窓$[U, \frac{3}{2}U]$に対応し、長さ$\frac{1}{2}U$は$Y \to \infty$とともに無限大へ広がります。これに対し定数比窓$[Y, 2Y]$は対数幅$\log 2$が一定のままなので、今回の高階微分の証明はそのままでは通りません。
@@ -259,7 +261,9 @@ $$
 既定の$\beta = 0.75$と「臨界線上（$\beta = 0.50$）」を切り替え、$\beta > \frac{1}{2}$では窓左端$U$を広げるほど振幅$A(u)$が増えて閾値$1/A(u)$が下がり、窓内の位相の山$u^*$で基準化波$\cos(\tau u - \phi)$が閾値を超えやすくなる様子を確かめよう。「山なし窓」や「山で 1 以下」のプリセットでも見られる通り、単一の窓や単一対だけでは超過や無零点性を結論できないため、厳密な証明は続く<!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref-->と<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](#thm-43-1)<!--/ref-->の高階微分法で行う。
 :::
 
-高階微分$A_j(s) = \int_0^\infty g(u)\frac{u^j e^{-su}}{j!}\,du$（$\operatorname{Re}(s) = \sigma > 2$）はどのように長い窓$[U, \frac{3}{2}U]$を切り出すのか。粗い上界$\lvert g(u)\rvert \le 4e^{2u}$（<!--ref:smoothed-reduction#lem-43-1|補題 {n}.1-->[補題 43.1](#lem-43-1)<!--/ref--> (1)）を当てた優関数の被積分因子$u \mapsto \frac{u^j e^{-(\sigma - 2)u}}{j!}$は$u_* = \frac{j}{\sigma - 2}$で最大となる。そこで階数$j$を$\frac{5}{4}(\sigma - 2)U$に最も近い整数にとれば、この粗い優関数に対するピーク$u_* \approx \frac{5}{4}U$が窓の中央に据わり、全区間$[0, \infty)$の積分値$(\sigma - 2)^{-(j + 1)}$に対する窓外積分の比が$j$に関して指数的に小さく抑えられる。
+では、なぜ高階微分$A_j(s) = \int_0^\infty g(u)\frac{u^j e^{-su}}{j!}\,du$（$\operatorname{Re}(s) = \sigma > 2$）が要るのかを、微分しない場合と比べて確かめよう。$j = 0$のメリン積分$A_0(\sigma) = \int_0^\infty g(u)e^{-\sigma u}\,du$に窓外の粗い上界$\lvert g(u)\rvert \le 4e^{2u}$（<!--ref:smoothed-reduction#lem-43-1|補題 {n}.1-->[補題 43.1](#lem-43-1)<!--/ref--> (1)）を当てると、たとえば$\sigma = 3$（$\sigma - 2 = 1$）では優関数の重み$e^{-(\sigma - 2)u} = e^{-u}$が左端$u = 0$で最大値$1$をとる単調減少関数になる。そのため遠い窓$[U, \frac{3}{2}U]$（たとえば$U = 100$）の内部で$g(u)$をどれほど小さく抑えても、情報のない左側の窓外区間$[0, 100)$からの粗い寄与$\int_0^{100} 4e^{-u}\,du \approx 4$に埋もれてしまい、$\sigma$をどう選んでも窓外を切り落とせない。
+
+これに対し$s$で$j$回微分すると因子$\frac{u^j}{j!}$が加わり、$u = 0$付近を強く抑えて$u \to \infty$も指数的に減衰させる山型の重み$k_j(u) := \frac{u^j e^{-(\sigma - 2)u}}{j!}$が現れる。この重みは$u_* = \frac{j}{\sigma - 2}$で唯一の最大値をとる。たとえば$\sigma = 3$（ピーク$u_* = j$）で半分の位置$u = \frac{1}{2}j$との比を比べると$\frac{k_j(j/2)}{k_j(j)} = (\frac{1}{2}e^{1/2})^j \approx (0.824)^j$となり、$j = 1$では$0.824$でも$j = 40$では約$4.4 \times 10^{-4}$へと**階数$j$に関して指数的に減衰**する。そこで階数$j$を$\frac{5}{4}(\sigma - 2)U$に最も近い整数にとれば、ピーク$u_* \approx \frac{5}{4}U$が窓$[U, \frac{3}{2}U]$の中央に据わり、全区間$[0, \infty)$の積分値$(\sigma - 2)^{-(j + 1)}$に対する窓外積分の比が$j$に関して指数的に小さく抑えられる。
 
 <a id="lem-43-2"></a>
 > **補題 43.2（関数$v e^{1 - v}$によるガンマ積分の指数尾部評価）**
@@ -344,7 +348,7 @@ $\lvert g(u)\rvert \le 4e^{2u}$、高階導関数積分表示$A_j(s)$、極集�
 
 **証明.** 以下、極の記号は素数$p$と区別して$z, z_*, z', z'', z_1$等で表す。
 
-**ステップ1（正部分$g_+$による$\lvert A_j(\sigma + it)\rvert + A_j(\sigma)$の片側評価）.** 任意の実数$\sigma > 2$、$t \in \mathbb{R}$、$j \in \mathbb{Z}_{\ge 0}$をとる。$\lvert\omega\rvert = 1$なる複素数$\omega$（$A_j(\sigma + it) = 0$なら$\omega = 1$、非零なら$\overline{A_j(\sigma + it)} / \lvert A_j(\sigma + it)\rvert$）を選べば、$\lvert A_j(\sigma + it)\rvert = \operatorname{Re}\bigl(\omega A_j(\sigma + it)\bigr)$となる。$g(u)$と$\frac{u^j e^{-\sigma u}}{j!}$は実数値ゆえ、<!--ref:smoothed-reduction#lem-43-1|補題 {n}.1-->[補題 43.1](#lem-43-1)<!--/ref--> (2)より
+**ステップ1（正部分$g_+$による$\lvert A_j(\sigma + it)\rvert + A_j(\sigma)$の片側評価）.** この段で解く最初の難所は、片側上界$g(u) \le C e^{\theta u}$が正の側$g_+(u) := \max(g(u), 0)$しか縛らないのに対し、複素点$\sigma + it$の積分では振動因子$e^{-itu}$が負になるとき未知の谷$g(u) < 0$が正の寄与に化け得る点である。そこで実軸上の$A_j(\sigma)$を足して位相係数を非負化する。任意の実数$\sigma > 2$、$t \in \mathbb{R}$、$j \in \mathbb{Z}_{\ge 0}$をとる。$\lvert\omega\rvert = 1$なる複素数$\omega$（$A_j(\sigma + it) = 0$なら$\omega = 1$、非零なら$\overline{A_j(\sigma + it)} / \lvert A_j(\sigma + it)\rvert$）を選べば、$\lvert A_j(\sigma + it)\rvert = \operatorname{Re}\bigl(\omega A_j(\sigma + it)\bigr)$となる。$g(u)$と$\frac{u^j e^{-\sigma u}}{j!}$は実数値ゆえ、<!--ref:smoothed-reduction#lem-43-1|補題 {n}.1-->[補題 43.1](#lem-43-1)<!--/ref--> (2)より
 
 $$
 \begin{aligned}
@@ -354,7 +358,7 @@ $$
 \end{aligned}
 $$
 
-を得る。ここで$0 \le 1 + \operatorname{Re}(\omega e^{-itu}) \le 2$かつ$g(u) \le g_+(u) := \max(g(u), 0)$（$\ge 0$）であるため、すべての$t \in \mathbb{R}$で
+を得る。ここで$0 \le 1 + \operatorname{Re}(\omega e^{-itu}) \le 2$かつ$g(u) \le g_+(u)$（$\ge 0$）であるため、すべての$t \in \mathbb{R}$で
 
 $$
 \lvert A_j(\sigma + it)\rvert + A_j(\sigma)
@@ -363,7 +367,7 @@ $$
 
 が成り立つ。
 
-**ステップ2（実中心$\sigma > 2$の固定と窓$Y$からの階数$j$の選択）.** まず実中心と窓スケールを決め、上の右辺を窓内外に分けて評価する。
+**ステップ2（実中心$\sigma > 2$の固定と窓$Y$からの階数$j$の選択）.** 次の転換点は、窓$[U, \frac{3}{2}U]$の外側に残る粗い上界$4e^{2u}$を<!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref-->の指数減衰$e^{-cj}$で押し潰し、窓内と同じ底$(\sigma - \theta)^{-j}$に揃え込むことである。まず実中心と窓スケールを決め、上の右辺を窓内外に分けて評価する。
 
 **実中心の固定と階数の選択.** <!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref--> (2)の絶対定数$c > 0$に対し$e^c(\sigma - 2) > \sigma - \theta$、すなわち$\sigma > 2 + \frac{2 - \theta}{e^c - 1}$を満たす実数$\sigma > 2$を1つ選んで**以後固定**する。次に仮定より、$\sigma$に応じて$Y \ge \exp\!\bigl(\frac{12}{\sigma - 2}\bigr)$を満たす窓区間$[Y, Y^{3/2}]$（$U := \log Y$）を任意にとり、その窓から決まる<!--ref:smoothed-reduction#lem-43-2|補題 {n}.2-->[補題 43.2](#lem-43-2)<!--/ref--> (2)の整数$j$（$\frac{5}{4}(\sigma - 2)U$に最も近い整数）を選ぶ。
 
@@ -398,7 +402,7 @@ $$
 
 が成り立つ。しかも仮定の$Y$は任意に大きくとれるため、窓外の粗い上界$4e^{2u}$も窓内と同じ底$(\sigma - \theta)^{-j}$に抑え込まれたまま$j \to \infty$と発散させられる。
 
-**ステップ3（背理法と垂直線上の中心移動による一意最近極の構成）.** 続いて複素平面で矛盾を起こすための中心点を4段階で用意する。
+**ステップ3（背理法と垂直線上の中心移動による一意最近極の構成）.** 続いて積分の評価を離れ、複素平面の極の幾何へ移る。ここでの難所は、最短距離の円周上に複数の極が同時に並ぶと高階微分で位相が打ち消し合い得ることである。そこで垂直線上で中心をわずかに上へ微調整し、距離$R$未満を保ったまま唯一の最近極を分離する。
 
 **背理法の仮定と基準半径$R$.** 背理法により、$\operatorname{Re}(\rho_1) > \theta$を満たす零点$\rho_1 = \beta_1 + i\gamma_1 \in Z_\xi \subset P_F$（$\gamma_1 \ne 0$）が存在すると仮定する。実中心$\sigma > 2$から極集合$P_F$までの距離$\operatorname{dist}(\sigma, P_F) := \inf_{z \in P_F}\lvert\sigma - z\rvert \ge \sigma - 1 > 1$を用い、本証明全体を通じて
 
@@ -441,7 +445,7 @@ $$
 もし$s_1$から等距離に複数の極があると、主部を1つ差し引いても同じ円周上に別の極が残ってしまいます。$s_1$から等距離にある極どうしは虚部がすべて異なるため、中心を垂直線$\operatorname{Re}(s) = \sigma$上で上へ$\delta > 0$だけ動かすと、最近距離が$d_1$より縮むとは限りませんが$R$未満を保ったまま、虚部最大の極$z_*$だけが唯一の最近極になります。
 :::
 
-**ステップ4（コーシーの評価式による矛盾）.** 半径$r$を$d < r < \min(R, d')$（とくに$d < r < R \le \sigma - \theta$）と固定し、2つの円板上でコーシーの評価式を比べる。
+**ステップ4（コーシーの評価式による矛盾）.** 最後に、実中心$\sigma$の無極円板と、唯一の最近極$z_*$だけを含む移動中心$s_0$の円板に共通の半径$r \in (d, \min(R, d'))$でコーシーの評価式を突き合わせ、ステップ2の積分上界$O(r^{-j})$と単一極の主部下界$\lvert\kappa_*\rvert d^{-(j + 1)}$の矛盾を導く。半径$r$を$d < r < \min(R, d')$（とくに$d < r < R \le \sigma - \theta$）と固定し、2つの円板上でコーシーの評価式を比べる。
 
 **実中心$\sigma$でのコーシー評価.** 実中心$\sigma$の周りでは$D(\sigma, R)$内に$F$の極がないため、$F$は$\overline{D(\sigma, r)}$上で正則である。コーシーの評価式（<!--ref:cauchy-integral#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref--> (3)）より$M_1 := \max_{\lvert w - \sigma\rvert = r}\lvert F(w)\rvert < \infty$に対し$\lvert A_j(\sigma)\rvert \le M_1 r^{-j}$となる。ステップ2の結果（$t = t_0$）と$(\sigma - \theta)^{-j} < r^{-j}$より
 
@@ -477,15 +481,11 @@ $$
 
 を得る。定数$\sigma, s_0, d, r, \kappa_*, C_1, M_1, M_2$は窓の規模$Y$に依存しない。ステップ2で示した通り、仮定から任意に大きい$Y$に対応する階数$j$に沿って$j \to \infty$とできるが、$\frac{r}{d} > 1$と$\lvert\kappa_*\rvert > 0$より左辺は$+\infty$へ発散し矛盾する。ゆえに$\Theta \le \theta$が証明された。$\blacksquare$
 
-リーマン予想の成立下（$\Theta = \frac{1}{2} = \theta$）でこの背理法がどこで止まるかを確認すると、すべての非自明零点が$\operatorname{Re}(\rho) = \frac{1}{2}$上にあり$\operatorname{Im}(\rho) \ne 0$かつ$(0, \infty)$に極がないため$R = \sigma - \frac{1}{2}$となる。すると垂直線$\operatorname{Re}(s) = \sigma$上のどの点$s_1$からも極までの距離は$\sigma - \frac{1}{2} = R$以上になり、ステップ3の$d < R$を満たす中心が作れない仕組みになっている。
+リーマン予想の成立下（$\Theta = \frac{1}{2} = \theta$）でこの背理法がどこで止まるかを確認すると、すべての非自明零点が$\operatorname{Re}(\rho) = \frac{1}{2}$上にあり$\operatorname{Im}(\rho) \ne 0$かつ$(0, \infty)$に極がないため$R = \sigma - \frac{1}{2}$となる。すると垂直線$\operatorname{Re}(s) = \sigma$上のどの点$s_1$からも極までの距離は$\sigma - \frac{1}{2} = R$以上になり、ステップ3の$d < R$を満たす中心が作れない仕組みになっている。また固定幅の定数比窓$[Y, 2Y]$では窓外のピーク抑えが効かず（<!--ex:smoothed-reduction#exr-43-2|問題 {n}.2-->[問題 43.2](../exercises/ex43.md#exr-43-2)<!--/ex-->）、小さい$j = 10$の数値計算ではなお半分以上の重みが窓外に残って$j \to \infty$の極限議論が不可欠である（<!--ex:smoothed-reduction#exr-43-4|問題 {n}.4-->[問題 43.4](../exercises/ex43.md#exr-43-4)<!--/ex-->）。
 
-::: tip ここを覚えておこう（後の章への伏線）：長い窓帰着からディリクレ指標・第VIII部への接続
-本章で築いた長い窓区間の片側帰着は、続く第V部後半および第VIII部へ次のように接続されます。
-1. **第V部後半（<!--ch:dirichlet-characters..quadratic-twist-reduction-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）へ進む理由**
-   本章は$\zeta(s)$単体の残差$G(x)$に対する帰着を確立しましたが、本書が主軸とする短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の経路では、素数を特定の合同類と虚2次体の不活性素数へ絞り込むフィルタが必要になります。その言語である**ディリクレ指標**と**ディリクレ$L$関数**を<!--ch:dirichlet-characters..twisted-theta-functional-eq-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->で基礎から整え、途中<!--ch:l1-nonvanishing-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)<!--/ch-->で<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref--> (1)による$L(1, \chi) \ne 0$の証明を経たうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で二次ひねり付き実重み残差$R_q(x)$に対する十分大きな全実数$x$での片側帰着定理を確立します。
-2. **第VIII部（<!--ch:cm-theta-behrend..long-window-comparison-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）における2つの帰着の活躍**
-   <!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)や原版[`[Alp26]`](../references/bibliography.md#bib-alp26)で示された保型評価やラリス内積公式等の結果を証明なしで用いながら連鎖テータリフトから線形代数の議論を組み合わせて主要不等式$(\star)$を導き、$R_q(x)$の片側上界を示してディリクレ$L$関数の一般化リーマン予想と本家リーマン予想を完結させます。続く<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->では、原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$が任意に大きい$Y$の長い窓$[Y, Y^{3/2}]$上で$G(x)$を抑えて本章の<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](#thm-43-1)<!--/ref-->へ直結する経路を、短縮版経路と比較します。
-:::
+こうして本章で築いた長い窓区間の片側帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](#thm-43-1)<!--/ref-->）は、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で原版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$からリーマン予想へ繋ぐ**比較経路**の受け皿としてここに完結する。
+
+他方、次章<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->からは本書の**主経路**（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に戻る。主経路では本章の長い窓定理を通らず、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->の正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積を起点として、**第VIII部**後半（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）でディリクレ指標とディリクレ$L$関数の非消滅・算術級数定理を確立し、**第IX部**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の二次ひねり残差$R_{q_0}(x)$の十分大きな全実数に対する片側帰着を経て、**第XIII部〜第XV部**（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）の主要不等式$(\star)$へ進む。
 
 ---
 

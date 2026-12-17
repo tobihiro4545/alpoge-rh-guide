@@ -1,14 +1,10 @@
 # 第<!--chnum:gauss-sums-functional-eq-->48<!--/chnum-->章 ガウス和と平方剰余の相互法則——二次指標$\chi_{-d}$の構成
 
-<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->では、非主指標のディリクレ$L$関数$L(s, \chi)$を$\operatorname{Re}(s) > 0$へ解析接続し算術級数定理を導いた。<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->で一般化リーマン予想（GRH）を扱い臨界帯$0 < \operatorname{Re}(s) < 1$の零点を調べるには、全平面への解析接続と臨界線$\operatorname{Re}(s) = \frac{1}{2}$を挟む対称性が必要になる。
+第VIII部（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）では、ディリクレ$L$関数$L(s, \chi)$を$\operatorname{Re}(s) > 0$へ解析接続して境界$\operatorname{Re}(s) = 1$上の非消滅を示し、ディリクレの算術級数定理とディリクレ密度を確立した。しかし実軸$s \to 1+$の解析だけでは、臨界帯$0 < \operatorname{Re}(s) < 1$内の零点がどこに位置するかを縛ることができない。本第IX部（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）では、関数等式によって臨界線$\operatorname{Re}(s) = \frac{1}{2}$を挟む対称性を築き、ディリクレ$L$関数の一般化リーマン予想（GRH）を実数値の片側評価へと移し替える。
 
-<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で見たリーマンの第2証明では、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式によるテータ反転公式から$\xi(s) = \xi(1 - s)$を得た。同じ筋道を$L(s, \chi)$へ移すには、次の$3$点が鍵となる。
+<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で見たリーマンの第2証明では、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式からテータ反転公式を導き、$\xi(s) = \xi(1 - s)$を得た。同じ筋道を法$q$の指標$\chi$に適用して和を剰余類$n = mq + a$（$1 \le a \le q$）に分けると、シフト$a/q$によるポアソン和公式から加法指数因子$e(ak/q) := e^{2\pi i a k/q}$が現れ、乗法的な指標値$\chi(a)$と絡み合った有限和——**ガウス和**$G(k, \chi) = \sum_{a=1}^q \chi(a)e(ak/q)$——が双対側の係数に現れる。
 
-1. 奇指標$\chi(-1) = -1$では$n$と$-n$の項が相殺するため、偶奇に応じた重み$n^{\mathfrak{a}}$（$\mathfrak{a} \in \{0, 1\}$）を補う。
-2. 剰余類ごとのポアソン和公式により、$\chi(a)$と加法指数因子$e(at/q) := e^{2\pi i a t/q}$が絡むガウス和$G(t, \chi)$が係数に現れる。
-3. 非単元を含むすべての整数$t \in \mathbb{Z}$で$G(t, \chi) = \overline{\chi(t)}G(\chi)$を成り立たせるため、$\chi$の**原始性**が必要になる。
-
-まず<!--ref:gauss-sums-functional-eq#sec-48-1|§{n}.1-->[§48.1](#sec-48-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#sec-48-2|§{n}.2-->[§48.2](#sec-48-2)<!--/ref-->でガウス和の分離公式・絶対値と平方剰余の相互法則を示し、<!--ref:twisted-theta-functional-eq#sec-49-1|第{n}章 §{n}.1-->[第49章 §49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#sec-49-3|§{n}.3-->[§49.3](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-3)<!--/ref-->で指標付きテータ反転とメリン変換から関数等式を導く。
+双対側の和を再び$L$関数のテータ級数へまとめるには、**すべての整数$k \in \mathbb{Z}$に対して$G(k, \chi) = \overline{\chi(k)}\,G(\chi)$と分離し、さらに大きさが$\lvert G(\chi)\rvert = \sqrt{q}$となること**が不可欠になる。それはどの指標で成り立ち、どの指標で崩れるのか——これが本章の問いである。まず<!--ref:gauss-sums-functional-eq#sec-48-1|§{n}.1-->[§48.1](#sec-48-1)<!--/ref-->で単元では置換だけで済むのに非単元$k$の消滅に**原始性**が要る理由を見極めて分離公式と$\lvert G(\chi)\rvert = \sqrt{q}$を証明する。続く<!--ref:gauss-sums-functional-eq#sec-48-2|§{n}.2-->[§48.2](#sec-48-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#sec-48-3|§{n}.3-->[§48.3](#sec-48-3)<!--/ref-->では、その$2$乗から奇素数の平方剰余の相互法則を導き、GRHの片側帰着で素数を篩う二次指標$\chi_{-d}$（$d \equiv 7 \pmod 8$）の構成へ繋ぐ。そのうえで次章（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）で指標付きテータ反転と完備化$L$関数の関数等式を完成させる。
 
 ---
 
@@ -80,9 +76,15 @@ $\chi(a)$と$e(at/q)$はともに$a$について周期$q$をもつため、和�
    \end{aligned}
    $$
 
-   となる。よって$\lvert G(1, \chi^{(3)})\rvert = \sqrt{3} \ne \sqrt{6}$であり、非単元$t = 2$では$\overline{\chi^{(3)}(2)} = 0$ゆえ分離公式が崩れる（主指標$\chi_{0, q},\ q > 1$でも$t = 0$で$G(0, \chi_{0, q}) = \varphi(q) \ne 0$となり同様に崩れる）。
+   となり、$\lvert G(1, \chi^{(3)})\rvert = \sqrt{3} \ne \sqrt{6}$である。ところが同じ$\chi^{(3)}$でも、**単元**$t = 5$（$\gcd(5, 6) = 1$）では$\chi^{(3)}(5) = -1$かつ$a \mapsto 5a \pmod 6$が$1$と$5$を入れ替える置換になるため、
 
-この対比から、$\gcd(t, q) > 1$なる非単元$t$で$G(t, \chi) = 0$となるかどうかが、分離公式と$\lvert G(\chi)\rvert = \sqrt{q}$を分ける境界であることが読み取れる<!--mn:mn-48-1-->。まず絶対値計算の土台となる加法指数の直交関係を用意しよう。
+   $$
+   G(5, \chi^{(3)}) = e\!\left(\frac{5}{6}\right) - e\!\left(\frac{1}{6}\right) = -i\sqrt{3} = \overline{\chi^{(3)}(5)}\,G(1, \chi^{(3)})
+   $$
+
+   と分離公式が成り立つ。崩れるのは$\gcd(t, 6) > 1$の**非単元**$t = 2$（$\overline{\chi^{(3)}(2)} = 0$なのに$G(2, \chi^{(3)}) = i\sqrt{3} \ne 0$）であり、主指標$\chi_{0, q}$でも$q > 1$の非単元$t = 0$で$G(0, \chi_{0, q}) = \varphi(q) \ne 0$と崩れる。
+
+この対比が示す仕組みは一般の法$q$でも同じである。$\gcd(t, q) = 1$の単元$t$では、$\chi$が原始的であろうとなかろうと$a \mapsto ta \pmod q$が完全代表系の上の全単射置換となるため、和の順序を入れ替えるだけで$G(t, \chi) = \overline{\chi(t)}\,G(\chi)$が自動的に成り立つ。これに対し$\gcd(t, q) > 1$の非単元$t$では$a \mapsto ta \pmod q$が全単射にならず、しかも右辺では$\chi(t) = 0$となるため、全整数$t \in \mathbb{Z}$で分離公式が成立するかどうかは「すべての非単元$t$で和$G(t, \chi)$が$0$に打ち消し合うか」——すなわち$\chi$の**原始性**——が分ける境界であることが読み取れる<!--mn:mn-48-1-->。まず絶対値計算の土台となる加法指数の直交関係を用意しよう。
 
 ::: margin mn-48-1 | 原始性が効く場所 | 境界であることが読み取れる
 $\gcd(t, q) = 1$のときは、非原始指標であっても$a \mapsto at \pmod q$の置換だけで$G(t, \chi) = \overline{\chi(t)}G(\chi)$が成り立ちます。原始性が本質的に必要になるのは、$\gcd(t, q) > 1$の非単元$t$で和が$0$へ潰れる箇所だけです。
@@ -280,7 +282,7 @@ $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$の体構造と$d$次多項式の根は�
 実原始指標に対する$G(\chi)^2 = \chi(-1)\,q$および分離公式。
 :::
 
-<!--ref:gauss-sums-functional-eq#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->や第VI部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
+<!--ref:gauss-sums-functional-eq#thm-48-1|§{n}.1 定理 {n}.1-->[§48.1 定理 48.1](#thm-48-1)<!--/ref-->の応用として、奇素数$p$の二次ガウス和から**平方剰余の相互法則**と第$1$・第$2$補充法則を導く。<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->や第X部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で素数$p$の分解・不活性を判定する基盤もここにある。
 
 奇素数$p \ge 3$では$\mathbb{Z}/p\mathbb{Z} = \mathbb{F}_p$ゆえ、<!--ref:quadratic-twists-auxiliary#def-40-1|第{n}章 定義 {n}.1-->[第40章 定義 40.1](./ch40-quadratic-twists-and-auxiliary-polynomials.md#def-40-1)<!--/ref-->の$\chi_2$を$\mathbb{Z}$へ引き戻してルジャンドル記号を定める。
 
@@ -460,9 +462,17 @@ $$
 <a id="sec-48-3"></a>
 ## §48.3 素数$d \equiv 7 \pmod 8$に対する実奇指標$\chi_{-d}$と二次ひねり
 
+::: prereq
+### ルジャンドル記号と奇素数法の二次ディリクレ指標 | <!--ref:gauss-sums-functional-eq#def-48-2|§{n}.2 定義 {n}.2-->[§48.2 定義 48.2](#def-48-2)<!--/ref-->
+奇素数$d \ge 3$に対するルジャンドル記号$\left(\frac{n}{d}\right)$の完全乗法性と、$\chi_d(n) = \left(\frac{n}{d}\right)$が法$d$の原始実ディリクレ指標を定めること。
+
+### 奇素数の平方剰余の補充法則と相互法則 | <!--ref:gauss-sums-functional-eq#thm-48-2|§{n}.2 定理 {n}.2-->[§48.2 定理 48.2](#thm-48-2)<!--/ref-->
+第$1$補充法則$\left(\frac{-1}{p}\right) = (-1)^{(p - 1)/2}$、第$2$補充法則$\left(\frac{2}{p}\right) = (-1)^{(p^2 - 1)/8}$、および相異なる奇素数$p \ne \ell$に対する相互法則$\left(\frac{p}{\ell}\right)\left(\frac{\ell}{p}\right) = (-1)^{\frac{p - 1}{2}\cdot\frac{\ell - 1}{2}}$。
+:::
+
 相互法則そのものは和の$2$乗だけで証明できたが、$1$の$p$乗根を規約の$e(1/p) = e^{2\pi i/p}$に固定した複素ガウス和$G(\chi_p)$では、たとえば$p = 5$で平方が$5$になるとき$G(\chi_5)$は$+\sqrt{5}$と$-\sqrt{5}$のどちらかという符号の問いがなお残る。本書では一般の奇素数に対する符号決定までは証明しないが、ガウスがその証明を見出したのは1805年、刊行したのは1811年の[`[Gau1811]`](../references/bibliography.md#bib-gau1811)である。
 
-次章（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）や第VI部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-48-2|問題 {n}.2-->[問題 48.2](../exercises/ex48.md#exr-48-2)<!--/ex-->で扱う）。$d \equiv 7 \pmod 8$が素数のとき、対応する指標$\chi_{-d}$は奇素数$p$に対し$\left(\frac{-d}{p}\right)$と符号の反転なく一致する。
+本部の<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->や第X部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）で用いる系を導こう（計算練習は<!--ex:gauss-sums-functional-eq#exr-48-2|問題 {n}.2-->[問題 48.2](../exercises/ex48.md#exr-48-2)<!--/ex-->で扱う）。後の章では、指標$\chi(p)$と虚$2$次体$\mathbb{Q}(\sqrt{-d})$の素数分解法則$\left(\frac{-d}{p}\right)$を符号のずれなく一致させ、さらに$\chi(-1) = -1$かつ偶素数で$\chi(2) = +1$となる素数$d$を選ぶ必要がある。小さな奇素数を試すと、$d = 5 \equiv 1 \pmod 4$では$\left(\frac{-1}{5}\right) = +1$の偶指標になるうえ$\left(\frac{-5}{p}\right) = (-1)^{(p - 1)/2}\left(\frac{p}{5}\right)$に$p \bmod 4$の符号因子が残り、また$d = 3 \equiv 3 \pmod 8$では奇指標で$\left(\frac{-3}{p}\right) = \left(\frac{p}{3}\right)$にはなるものの$\left(\frac{2}{3}\right) = -1$となってしまう。$3$つの条件がすべて揃うのが**$d \equiv 7 \pmod 8$**の素数である。
 
 <a id="cor-48-1"></a>
 > **系 48.1（素数$d \equiv 7 \pmod 8$に対する指標$\chi_{-d}$と$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$）**
@@ -493,11 +503,13 @@ $$
 
 が成り立つ。$\blacksquare$
 
-たとえば$d = 7$では$\chi_{-7}(2) = +1$であり、$\left(\frac{-7}{3}\right) = \left(\frac{3}{7}\right) = -1$、$\left(\frac{-7}{11}\right) = \left(\frac{11}{7}\right) = +1$が一致する。
+最小の素数$d = 7 \equiv 7 \pmod 8$で具体的に確かめてみよう。$\bmod\,7$の非零平方剰余は$1^2 \equiv 1,\ 2^2 \equiv 4,\ 3^2 \equiv 2$の$3$個のみであり、$3, 5, 6$は平方非剰余である。よって**$p = 2$では$\chi_{-7}(2) = \left(\frac{2}{7}\right) = +1$**となる一方、**$p = 3$では$\chi_{-7}(3) = \left(\frac{3}{7}\right) = -1 = \left(\frac{-7}{3}\right)$**となり、$p = 2$と$p = 3$で符号が逆転する（$p = 11 \equiv 4 \pmod 7$でも$\left(\frac{-7}{11}\right) = \left(\frac{11}{7}\right) = +1$が一致する）。後に<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->で作る二重フィルタ$1 - \chi_{-7}(n)$にこの$2$と$3$を入れてみると、$p = 2$の冪は$1 - (+1) = 0$で消えるのに対し、$p = 3$の$1$乗では$1 - (-1) = 2$の重みが残り、さらに平方$9 = 3^2 \equiv 2 \pmod 7$では$1 - (+1) = 0$と再び消える。
 
 ::: tip ここを覚えておこう（後の章への伏線）：二次ひねり$\chi_{-d}$と不活性素数
-<!--ref:gauss-sums-functional-eq#cor-48-1|系 {n}.1-->[系 48.1](#cor-48-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:twisted-theta-functional-eq#sec-49-3|第{n}章 §{n}.3-->[第49章 §49.3](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-3)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->）を通じたGRHの片側帰着に使われ、第VI〜VIII部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->以降）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となる。
+<!--ref:gauss-sums-functional-eq#cor-48-1|系 {n}.1-->[系 48.1](#cor-48-1)<!--/ref-->の$\chi_{-d}$（$d \equiv 7 \pmod 8$）は、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で$\chi_{-d}(2) = +1$と$L(s, \chi_{-d})$の関数等式（<!--ref:twisted-theta-functional-eq#sec-49-3|第{n}章 §{n}.3-->[第49章 §49.3](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-3)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->）を通じたGRHの片側帰着に使われ、第X部（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）および第XIII〜XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では$\mathbb{Q}(\sqrt{-d})$の不活性素数（$\chi_{-d}(p) = -1$）の判定基準となります。
 :::
+
+これでガウス和の分離公式$G(t, \chi) = \overline{\chi(t)}\,G(\chi)$（全$t \in \mathbb{Z}$）と二次指標$\chi_{-d}$の構成が揃った。しかし、次章で$\chi_4$やいま作った$\chi_{-7}$のような**奇指標**（$\chi(-1) = -1$）の関数等式をポアソン和公式から導こうとすると、素朴な和$\sum_{n \in \mathbb{Z}} \chi(n)e^{-\pi n^2 t/q}$では$n$と$-n$がすべて打ち消し合って$0$に潰れてしまう。この障害をどう乗り越え、$q = 1$の$\zeta(s)$と$q > 1$の原始指標$L(s, \chi)$で何が違うのかを次章（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）で解き明かそう。
 
 ---
 

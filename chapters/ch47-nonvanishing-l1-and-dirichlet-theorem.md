@@ -1,5 +1,13 @@
 # 第<!--chnum:primes-in-progressions-->47<!--/chnum-->章 ディリクレの算術級数定理と素数密度——有限打切りと二つの極限
 
+前章（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (2)）ですべての非主ディリクレ指標$\chi \ne \chi_0 \bmod q$に対して$L(1, \chi) \ne 0$が証明された。これにより、<!--ref:dirichlet-l-continuation#lem-45-2|第{n}章 §{n}.4 補題 {n}.2-->[第45章 §45.4 補題 45.2](./ch45-dirichlet-l-and-prime-sums.md#lem-45-2)<!--/ref--> (1)に残されていた唯一の仮定が外れ、実数$s \in (1, 2]$の指標平均において非主指標の寄与はすべて$O_q(1)$に収まることが確定した。
+
+では、この結果から**ディリクレの算術級数定理**をどう導き出せるだろうか。正の整数$q \in \mathbb{N}$と整数$a \in \mathbb{Z}$に対し、初項$a$・公差$q$の算術級数$a, a + q, a + 2q, \dots$（より広く合同類$p \equiv a \pmod q$）に素数が無数に含まれるかを問う前に、まず公約数$\gcd(a, q)$の条件を確かめておこう。たとえば$q = 4,\ a = 2$では数列$2, 6, 10, 14, \dots$の項がすべて$2$の倍数になり、素数は$2$の$1$個だけに限られる。また$q = 6,\ a = 4$では$4, 10, 16, 22, \dots$がすべて$2$より大きい偶数となるため、素数は$1$個も含まれない。
+
+したがって素数が無数に存在するためには**$\gcd(a, q) = 1$**が不可欠である（$q = 1$では任意の$a$で$\gcd(a, 1) = 1$となり素数全体の無限性に帰着する）。$\gcd(a, q) = 1$のとき、実数$s \to 1+$の解析から素数の無限性だけでなく**素数逆数和の発散**やどのような「割合」までが確定するのだろうか。また素数を有限の上限$N$で打ち切った実測値では依然として偏りが残るのに、なぜ$s \to 1+$と$N \to \infty$の極限を入れ替えても同じ割合$\frac{1}{\varphi(q)}$に一致するのか——これらを<!--ref:primes-in-progressions#sec-47-1|§{n}.1-->[§47.1](#sec-47-1)<!--/ref-->と<!--ref:primes-in-progressions#sec-47-2|§{n}.2-->[§47.2](#sec-47-2)<!--/ref-->で解き明かす。
+
+---
+
 <a id="sec-47-1"></a>
 ## §47.1 算術級数定理とディリクレ密度
 
@@ -48,7 +56,7 @@ $\operatorname{Re}(s) > 1$上の素数和指標分解、$L(1, \chi) \ne 0$（す
 
 ここで注意すべき点が$2$つある。第$1$に、分母の$\sum_{p \in \mathcal{P}} p^{-s}$は<!--ref:dirichlet-l-continuation#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](./ch45-dirichlet-l-and-prime-sums.md#prop-45-2)<!--/ref--> (1)と<!--ref:dirichlet-l-continuation#lem-45-2|第{n}章 補題 {n}.2-->[第45章 補題 45.2](./ch45-dirichlet-l-and-prime-sums.md#lem-45-2)<!--/ref--> (2)を$q = 1$に適用することで実数$s \in (1, 2]$上で$\sum_{p \in \mathcal{P}} p^{-s} = \log\frac{1}{s - 1} + O(1)$を満たすため、ディリクレ密度の定義式は極限$\lim_{s \to 1+}\frac{\sum_{p \in \mathcal{A}} p^{-s}}{\log\frac{1}{s - 1}}$に等しい。
 
-第$2$に、相対自然密度$\delta_{\mathrm{nat}}(\mathcal{A})$が存在すればアーベルの部分和分によってディリクレ密度$\delta_{\mathrm{D}}(\mathcal{A})$も存在して同じ値に一致するが、逆の主張は一般には成り立たない<!--mn:mn-47-1-->（具体的な反例構成と片側含意の証明は<!--ex:primes-in-progressions#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で扱う）。さらに、本章の実数$s \to 1+$の解析だけから従うのは**ディリクレ密度**$\delta_{\mathrm{D}}(\mathcal{P}(q, a)) = \frac{1}{\varphi(q)}$までであり、相対自然密度$\lim_{x\to\infty}\frac{\pi(x; q, a)}{\pi(x)} = \frac{1}{\varphi(q)}$（算術級数の素数定理）を証明するには、たとえば直線$\operatorname{Re}(s) = 1$全体で主指標の極を除く無零点性$L(1 + it, \chi) \ne 0$（<!--ex:l1-nonvanishing#exr-46-2|第{n}章 問題 {n}.2-->[第46章 問題 46.2](../exercises/ex46.md#exr-46-2)<!--/ex-->等）とさらなる解析が別途必要になる。
+第$2$に、相対自然密度$\delta_{\mathrm{nat}}(\mathcal{A})$が存在すればアーベルの部分和分によってディリクレ密度$\delta_{\mathrm{D}}(\mathcal{A})$も存在して同じ値に一致するが、逆の主張は一般には成り立たない<!--mn:mn-47-1-->（具体的な反例構成と片側含意の証明は<!--ex:primes-in-progressions#exr-47-2|問題 {n}.2-->[問題 47.2](../exercises/ex47.md#exr-47-2)<!--/ex-->で扱う）。さらに、本章の実数$s \to 1+$の解析だけから従うのは**ディリクレ密度**$\delta_{\mathrm{D}}(\mathcal{P}(q, a)) = \frac{1}{\varphi(q)}$までであり、相対自然密度$\lim_{x\to\infty}\frac{\pi(x; q, a)}{\pi(x)} = \frac{1}{\varphi(q)}$（算術級数の素数定理）を証明するには、たとえば直線$\operatorname{Re}(s) = 1$全体で主指標の極を除く無零点性$L(1 + it, \chi) \ne 0$（<!--ref:l1-nonvanishing#thm-46-2|第{n}章 §{n}.3 定理 {n}.2-->[第46章 §46.3 定理 46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#thm-46-2)<!--/ref--> (2)）とさらなる複素積分解析が別途必要になる。
 
 ::: margin mn-47-1 | 密度概念の包含関係 | 逆の主張は一般には成り立たない
 ディリクレ密度は$s \to 1+$における重み$p^{-s}$の平均をとるため、素数計数比$\pi_{\mathcal{A}}(x)/\pi(x)$が対数スケール$\log x$に沿ってゆっくり振動して極限を持たない集合に対しても収束して値を返すことがあります。したがってディリクレ密度の存在は相対自然密度の存在より真に弱い条件です。
@@ -140,7 +148,9 @@ $$
 
 を得る。また$q$を割り切る素数$p \mid q$の個数は有限であるため、$0 \le \sum_{p \mid q} p^{-s} \le \sum_{p \mid q} 1 = O_q(1)$であり、$\sum_{p \nmid q} p^{-s} = \log\frac{1}{s - 1} + O_q(1)$が成り立つ。よって分母を$p \nmid q$に限った比も同じく$\frac{1}{\varphi(q)}$へ収束する。$\blacksquare$
 
-なお$\gcd(a, q) > 1$の非互いに素な合同類では、<!--ref:primes-in-progressions#thm-47-1|定理 {n}.1-->[定理 47.1](#thm-47-1)<!--/ref--> (1)より$\#\mathcal{P}(q, a) \le 1$であるため、相対自然密度もディリクレ密度もともに$0$である。一方、$\gcd(a, q) = 1$の既約剰余類ではディリクレ密度$\frac{1}{\varphi(q)}$が無限級数の極限$s \to 1+$として確定したが、素数を有限の上限$N$で打ち切ったときの重み付き比率や、$s \to 1+$と$N \to \infty$の順序を入れ替えた極限がどう振る舞うかは自明ではない。次節で具体例と漸近評価によってこれを確かめよう。
+なお$\gcd(a, q) > 1$の非互いに素な合同類では、<!--ref:primes-in-progressions#thm-47-1|定理 {n}.1-->[定理 47.1](#thm-47-1)<!--/ref--> (1)より$\#\mathcal{P}(q, a) \le 1$であるため、相対自然密度もディリクレ密度もともに$0$である。一方、$\gcd(a, q) = 1$の既約剰余類では単に素数が無限個存在するだけでなく、**素数逆数和が発散する**（$\sum_{p \in \mathcal{P}(q, a)} \frac{1}{p} = +\infty$）というはるかに強い性質が得られた（平方数全体のように無限個あっても逆数和$\sum_{m=1}^\infty m^{-2} = \frac{\pi^2}{6} < \infty$が収束する集合とは決定的に異なる）。この発散は後に<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で、例外的な「悪い素数」を除いても指定剰余類に良い素数が残ることを示す土台として再び効いてくる。
+
+他方、既約剰余類でディリクレ密度$\frac{1}{\varphi(q)}$が無限級数の極限$s \to 1+$として確定したのに対し、素数を有限の上限$N$で打ち切ったときの重み付き比率や、$s \to 1+$と$N \to \infty$の順序を入れ替えた極限がどう振る舞うかは自明ではない。次節で具体例と漸近評価によってこれを確かめよう。
 
 ---
 
@@ -154,8 +164,8 @@ $$
 ### チェビシェフの上界とメルテンスの初等評価 | <!--ref:prime-map#thm-3-2|第{n}章 §{n}.2 定理 {n}.2-->[第3章 §3.2 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->・<!--ref:prime-map#thm-3-3|§{n}.3 定理 {n}.3-->[§3.3 定理 3.3](./ch03-chebyshev-and-prime-error.md#thm-3-3)<!--/ref-->
 すべての$x \ge 2$に対する$\pi(x) \ll \frac{x}{\log x}$、$\sum_{p \le x}\frac{\log p}{p} = \log x + O(1)$、および$\sum_{p \le x}\frac{1}{p} = \log\log x + B_{\mathrm{M}} + O(1/\log x)$。
 
-### 法$4$・法$3$の素数レースと$L(1, \chi_4), L(1, \chi_3)$の値 | <!--ref:dirichlet-characters#sec-44-2|第{n}章 §{n}.2-->[第44章 §44.2](./ch44-dirichlet-characters-and-l-functions.md#sec-44-2)<!--/ref-->・<!--ex:dirichlet-l-continuation#exr-45-1|第{n}章 問題 {n}.1-->[第45章 問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->
-法$q \in \{4, 3\}$における$p \equiv \pm 1 \pmod q$の素数計数比較、および積分表示による$L(1, \chi_4) = \frac{\pi}{4}$と$L(1, \chi_3) = \frac{\pi}{3\sqrt{3}}$。
+### 法$4$・法$3$の素数レースと非主指標の級数収束 | <!--ref:dirichlet-characters#sec-44-2|第{n}章 §{n}.2-->[第44章 §44.2](./ch44-dirichlet-characters-and-l-functions.md#sec-44-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref-->
+法$q \in \{4, 3\}$における$p \equiv \pm 1 \pmod q$の素数計数比較、および非主指標$\chi \ne \chi_0$に対する級数$L(1, \chi) = \sum_{n=1}^\infty \frac{\chi(n)}{n}$の収束。
 
 ### 実非主指標の正値性と算術級数定理 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ref:primes-in-progressions#thm-47-1|§{n}.1 定理 {n}.1-->[§47.1 定理 47.1](#thm-47-1)<!--/ref-->
 実非主指標に対する$L(1, \chi) > 0$、および$\gcd(a, q) = 1$・実数$s \in (1, 2]$に対する$\sum_{p \equiv a \pmod q} p^{-s} = \frac{1}{\varphi(q)}\log\frac{1}{s - 1} + O_q(1)$とディリクレ密度$\frac{1}{\varphi(q)}$。
@@ -163,7 +173,20 @@ $$
 
 ここで<!--ref:dirichlet-characters#sec-44-2|第{n}章 §{n}.2-->[第44章 §44.2](./ch44-dirichlet-characters-and-l-functions.md#sec-44-2)<!--/ref-->の素数レースとも直結する法$q = 4$および$q = 3$の場合を手がかりに、素数の切断上限$N$と実変数$s \to 1+$の$2$つの極限がどう関わるかを調べよう。
 
-法$q = 4$の実非主指標$\chi_4$（$\chi_4(1) = 1,\ \chi_4(3) = -1$、偶数で$0$）と法$q = 3$の実非主指標$\chi_3$（$\chi_3(1) = 1,\ \chi_3(2) = -1$、$3$の倍数で$0$）の$s = 1$における値は、<!--ex:dirichlet-l-continuation#exr-45-1|第{n}章 問題 {n}.1-->[第45章 問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex--> (1)で導いた積分表示により
+法$q = 4$の実非主指標$\chi_4$（$\chi_4(1) = 1,\ \chi_4(3) = -1$、偶数で$0$）と法$q = 3$の実非主指標$\chi_3$（$\chi_3(1) = 1,\ \chi_3(2) = -1$、$3$の倍数で$0$）の$s = 1$における値は、<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 定理 {n}.1-->[第45章 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref--> (1)で収束が保証された級数の周期部分和を$\frac{1}{n} = \int_0^1 x^{n-1}\,dx$で積分表示するだけで厳密に求まる。各$K \in \mathbb{N}$に対して有限等比級数の和公式を用いると、
+
+$$
+\begin{aligned}
+\sum_{n=1}^{4K}\frac{\chi_4(n)}{n}
+&= \int_0^1 \sum_{j=0}^{2K-1}(-x^2)^j\,dx \\
+&= \int_0^1 \frac{dx}{1 + x^2} - \int_0^1 \frac{x^{4K}}{1 + x^2}\,dx, \\
+\sum_{n=1}^{3K}\frac{\chi_3(n)}{n}
+&= \int_0^1 \sum_{j=0}^{K-1}(1 - x)x^{3j}\,dx \\
+&= \int_0^1 \frac{dx}{1 + x + x^2} - \int_0^1 \frac{x^{3K}}{1 + x + x^2}\,dx
+\end{aligned}
+$$
+
+となる（$x \in [0, 1)$で$\frac{1 - x}{1 - x^3} = \frac{1}{1 + x + x^2}$であり、端点$x = 1$の値を変えても積分値は変わらない）。残余積分はそれぞれ$\frac{1}{4K + 1} \to 0$、$\frac{1}{3K + 1} \to 0$（$K \to \infty$）で消え、平方完成$1 + x + x^2 = (x + \frac{1}{2})^2 + \frac{3}{4}$と$\arctan$の積分公式から
 
 $$
 \begin{aligned}
@@ -174,7 +197,7 @@ L(1, \chi_3)
 \end{aligned}
 $$
 
-と厳密に求まる（いずれも正値であり、<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (1)の実例になっている）。また実数$s \ge 1$に対し、$K$周期部分和$S_{qK}(s, \chi) := \sum_{n=1}^{qK}\chi(n)n^{-s}$は非零項が絶対値単調減少の交代級数となるため、打切り誤差は$0 < L(s, \chi) - S_{qK}(s, \chi) \le (qK + 1)^{-s}$で抑えられる。
+が得られる（いずれも正値であり、<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (1)の実例になっている；対数微分の積分表示は<!--ex:dirichlet-l-continuation#exr-45-1|第{n}章 問題 {n}.1-->[第45章 問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->で扱う）。また実数$s \ge 1$に対し、$K$周期部分和$S_{qK}(s, \chi) := \sum_{n=1}^{qK}\chi(n)n^{-s}$は非零項が絶対値単調減少の交代級数となるため、打切り誤差は$0 < L(s, \chi) - S_{qK}(s, \chi) \le (qK + 1)^{-s}$で抑えられる。
 
 次に、素数の**切断上限**（cutoff）を表す自然数$N \in \mathbb{N}$と**実変数**$s \ge 1$を導入する。一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$を満たす合同類$a \in \mathbb{Z}$に対し、$N$以下の合同類$a \pmod q$の素数に重み$p^{-s}$を付けた有限和を
 
@@ -327,10 +350,12 @@ $$
 
 ここで注意したいのは、<!--ref:primes-in-progressions#prop-47-1|命題 {n}.1-->[命題 47.1](#prop-47-1)<!--/ref-->の証明は相対自然密度$\lim_{x \to \infty}\frac{\pi(x; q, a)}{\pi(x)} = \frac{1}{\varphi(q)}$を前提とせず、<!--ref:primes-in-progressions#thm-47-1|定理 {n}.1-->[定理 47.1](#thm-47-1)<!--/ref--> (2)（$s = 1 + \frac{1}{\log N}$）にチェビシェフ・メルテンス評価とアーベルの部分和分を組み合わせて成り立っている点である。また、(1)と分母の評価から十分大きな$N$に対して従う$\bigl\lvert R_a(1; q, N) - \frac{1}{\varphi(q)}\bigr\rvert = O_q\bigl(\frac{1}{\log\log N}\bigr)$は、誤差の絶対値が$q$に依存する定数倍の$\frac{1}{\log\log N}$以下で上から抑えられて$0$へ収束することを示す**上界**であり、減衰の下界や符号、特定の有限の$N$での具体的な差の大きさまで導くものではない。
 
-::: tip ここを覚えておこう（後の章への伏線）：$L(s, \chi)$の関数等式と数体のゼータ分解
-本章では実数軸上の極限$s \to 1+$に絞って$L(1, \chi) \ne 0$と算術級数定理・素数逆数和の漸近評価を証明しました。さらに素数計数関数$\pi(x; q, a)$の誤差項へ迫るには、複素平面全域における$L(s, \chi)$の対称性や臨界帯の零点分布へ踏み込む必要があります。以降の章の予告として、次章（<!--ch:gauss-sums-functional-eq-->[第48章](./ch48-gauss-sums-and-functional-equation.md)<!--/ch-->）ではガウス和$G(\chi)$と原始指標に対する$L(s, \chi)$の関数等式を導入し、続く<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->でディリクレ$L$関数の一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着を確立します。
+先ほどの$q = 4,\ N = 100000$の実例へ戻ると、素数の個数比では$-1$類が$4808 / (4783 + 4808) \approx 50.13\%$とすでに$\frac{1}{2}$に近いのに対し、逆数重み比では$\log\log 100000 \approx 2.44$と非常に緩やかにしか増えないために$R_-(1; 100000) \approx 0.5759$と約$+0.076$の差が残った。本章の実軸$s \to 1+$の解析はディリクレ密度$\frac{1}{\varphi(q)}$と逆数和の極限順序一致を無条件で確定させたが、個々の計数関数$\pi(x; q, a)$や$\psi(x; q, a)$の誤差を$\frac{x}{\varphi(q)}$の周り$\sqrt{x}(\log x)^2$程度まで絞るには（この$x = 100000$の素数レースには<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->で再び立ち返る）、複素平面の臨界帯$0 < \operatorname{Re}(s) < 1$にある零点配置へ踏み込む必要がある。こうして第VIII部の正値性と算術級数の段階を閉じ、次部（第IX部、次章<!--ch:gauss-sums-functional-eq-->[第48章](./ch48-gauss-sums-and-functional-equation.md)<!--/ch-->以降）ではディリクレ$L$関数の対称性とGRHの帰着へと進む。
 
-さらに第VI部（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）では、<!--ref:l1-nonvanishing#sec-46-2|第{n}章 §{n}.2-->[第46章 §46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#sec-46-2)<!--/ref-->で出会った畳み込み$\mathbf{1} * \chi$の和$\zeta(s)L(s, \chi)$が、$2$次体$K$の基本判別式$\Delta$（符号と素数$2$での値に注意を要する）に付随する原始二次指標$\chi_\Delta$を用いることで、$K$の整数環におけるイデアルを数えるデデキントゼータ関数$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$として再登場します。とくに$\chi_\Delta(p) = -1$となる不活性素数が$p^{2m}$という偶数乗のみで現れ$f(p^k)$が偶奇で$1, 0$を繰り返す構造は後の章でも現れますが、第VIII部（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）の算術的下界にはこの分解だけでは足りず、別の仕掛けを要します。
+::: tip ここを覚えておこう（後の章への伏線）：$L(s, \chi)$の関数等式と数体のゼータ分解
+本章では実数軸上の極限$s \to 1+$に絞って算術級数定理と素数逆数和の漸近評価を証明しました。さらに素数計数関数$\pi(x; q, a)$の誤差項へ迫るには、複素平面全域における$L(s, \chi)$の対称性や臨界帯の零点分布へ踏み込む必要があります。以降の章の予告として、次章（<!--ch:gauss-sums-functional-eq-->[第48章](./ch48-gauss-sums-and-functional-equation.md)<!--/ch-->）ではガウス和$G(\chi)$を導入し、続く<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->で原始指標に対する$L(s, \chi)$の関数等式を確立したうえで、<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->でディリクレ$L$関数の一般化リーマン予想（GRH）と二次ひねり素数和の片側帰着へ進みます。
+
+さらに第X部（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）では、<!--ref:l1-nonvanishing#sec-46-2|第{n}章 §{n}.2-->[第46章 §46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#sec-46-2)<!--/ref-->で出会った畳み込み$\mathbf{1} * \chi$の和$\zeta(s)L(s, \chi)$が、$2$次体$K$の基本判別式$\Delta$（符号と素数$2$での値に注意を要する）に付随する原始二次指標$\chi_\Delta$を用いることで、$K$の整数環におけるイデアルを数えるデデキントゼータ関数$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$として再登場します。とくに$\chi_\Delta(p) = -1$となる不活性素数が$p^{2m}$という偶数乗のみで現れ$f(p^k)$が偶奇で$1, 0$を繰り返す構造は後の章でも現れますが、第XV部（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）の算術的下界にはこの分解だけでは足りず、別の仕掛けを要します。
 :::
 
 ---
@@ -341,3 +366,17 @@ $$
 ---
 
 <a id="col-47-01"></a>
+::: info 章末余白コラム：$L(1, \chi_4) = \frac{\pi}{4}$と高次素数冪$9 = 3^2$から読む逆数差の収束値
+§47.2の数値例（$q = 4,\ N = 100000$）では、$W_-(1; 100000) + W_+(1; 100000) \approx 2.20527218$、$W_-(1; 100000) \approx 1.26995790$となり、$-1$類と$+1$類の素数逆数和の差は$W_-(1; 100000) - W_+(1; 100000) \approx 0.33464362$であった。$2$つの級数はそれぞれ$\frac{1}{2}\log\log N$の速さで発散するのに、なぜその差は$0.335$付近の正の有限値に落ち着いているのだろうか。
+
+この定数の正体は、<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (3)の正則対数展開からすぐに見える。実数$s > 1$において$\log L(s, \chi_4) = \sum_{p \ge 3}\frac{\chi_4(p)}{p^s} + R_2(s)$と一次項と高次素数冪$R_2(s) := \sum_{p \ge 3}\sum_{k=2}^\infty \frac{\chi_4(p)^k}{k p^{ks}}$に分けると、<!--ref:dirichlet-l-continuation#prop-45-2|第{n}章 命題 {n}.2-->[第45章 命題 45.2](./ch45-dirichlet-l-and-prime-sums.md#prop-45-2)<!--/ref--> (1)の優級数$\sum_{p \ge 3}\sum_{k=2}^\infty \frac{1}{k p^k} < 1$によって$R_2(s)$は$s \in [1, \infty)$全体で一様収束し、$s \to 1+$で$R_2(s) \to R_2(1)$となる。一方、<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (1)で$L(1, \chi_4) > 0$（しかも$L(1, \chi_4) = \frac{\pi}{4} < 1$）が保証されているため、符号を反転して移項すれば
+
+$$
+\lim_{s \to 1+}\left(\sum_{p \equiv 3 \pmod 4}\frac{1}{p^s} - \sum_{p \equiv 1 \pmod 4}\frac{1}{p^s}\right)
+= \log\frac{4}{\pi} + R_2(1)
+$$
+
+を得る。ここで$R_2(1)$の中身を覗くと、$p \equiv 1 \pmod 4$の項はすべて正であり、$p \equiv 3 \pmod 4$でも隣り合う偶数冪$2m$と奇数冪$2m + 1$の対は$\frac{1}{2m\,p^{2m}} - \frac{1}{(2m + 1)p^{2m + 1}} > 0$とすべて正に残る。とくに最小の奇素数の平方$9 = 3^2 \equiv 1 \pmod 4$と$27 = 3^3 \equiv 3 \pmod 4$の対だけで$\frac{1}{2 \cdot 3^2} - \frac{1}{3 \cdot 3^3} = \frac{1}{18} - \frac{1}{81} = \frac{7}{162} \approx 0.0432$を寄与するため、$R_2(1) > \frac{7}{162} > 0$が成り立つ。
+
+すなわち、$\frac{\pi}{4} < 1$による$\log\frac{4}{\pi} \approx 0.2416$に加え、$9 = 3^2$をはじめとする奇素数の平方がすべて$1 \pmod 4$側の$R_2(1)$に正符号で吸い込まれて差し引かれる効果——合計で約$0.3346$——が、分母$W_- + W_+ \approx 2.2053$のもとで$R_-(1; 100000) \approx \frac{1}{2} + \frac{0.3346}{2 \times 2.2053} \approx 0.5759$という偏りとなって現れている。この差は$N$を増やしても消えない定数項であり、分母の$\log\log N$が十分に大きくなって初めて比率が$\frac{1}{2}$へ押し戻される。
+:::

@@ -1,6 +1,6 @@
 # 第<!--chnum:hasse-derivatives-->39<!--/chnum-->章 標数$p$でも壊れない微分——ハッセ微分作用素と重複度・次数評価
 
-第IV部「有限体と曲線上のリーマン予想」では、有限体上の多項式環から代数曲線へと舞台を広げてきた。前章の<!--ref:congruence-zeta#thm-38-2|第{n}章 定理 {n}.2-->[第38章 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->（<!--ref:congruence-zeta#sec-38-3|第{n}章 §{n}.3-->[第38章 §38.3](./ch38-congruence-zeta-and-weil-rh.md#sec-38-3)<!--/ref-->）で見たように、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の無平方多項式$f(x)$（次数$d \ge 1$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$を考える（種数は$g = \lfloor(d - 1)/2\rfloor$であり、通常$g \ge 2$を超楕円曲線と呼ぶが、ここでは$g = 0, 1$も含めて扱う）。すべての拡大次数$n \in \mathbb{N}$で有理点の個数$N_n$の誤差が平方根の大きさ
+第VII部「曲線で平方根誤差を作る」では、有限体上の多項式環から代数曲線へと舞台を広げてきた。前章の<!--ref:congruence-zeta#thm-38-2|第{n}章 定理 {n}.2-->[第38章 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->（<!--ref:congruence-zeta#sec-38-3|第{n}章 §{n}.3-->[第38章 §38.3](./ch38-congruence-zeta-and-weil-rh.md#sec-38-3)<!--/ref-->）で見たように、位数$q$（$q$は奇素数冪）の有限体$\mathbb{F}_q$上の無平方多項式$f(x)$（次数$d \ge 1$）が定める奇標数の二重被覆$y^2 = f(x)$の滑らかな射影モデル$C$を考える（種数は$g = \lfloor(d - 1)/2\rfloor$であり、通常$g \ge 2$を超楕円曲線と呼ぶが、ここでは$g = 0, 1$も含めて扱う）。すべての拡大次数$n \in \mathbb{N}$で有理点の個数$N_n$の誤差が平方根の大きさ
 
 $$
 N_n - (q^n + 1) = O_d(q^{n/2})
@@ -8,13 +8,9 @@ $$
 
 に収まることを示せれば、曲線版のリーマン予想とハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$が導かれる。
 
-続く<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、この平方根誤差評価を**ステパノフ法**（Stepanov's method）と呼ばれる初等的な多項式論法で証明する（予告）。その骨格は、$y^2 = f(x)$の解の有無で仕分けた各点において**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つ補助多項式$P(X)$を線形代数で構成し、最後に「$P$が恒等的に零でないならば、零点の個数と$m$の積は$\deg P$以下である」という次数の制約から点の個数を上から抑えることにある。
+続く<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、この平方根誤差評価を**ステパノフ法**（Stepanov's method）と呼ばれる多項式論法で証明する。その骨格は、指定した点の集合上で高い重複度$m \asymp \sqrt{q}$を持つ補助多項式$P(X)$を構成し、$P \ne 0$から従う「零点の個数$\times m \le \deg P$」という次数上界で点数を抑えることにある。しかし標数$p$の有限体上でこの論法を動かそうとすると、微分の段階で壁に突き当たる。**なぜ通常の微分は標数$p$で$m \asymp q^{n/2}$の重複度を見落としてしまうのか、そして標数$p$を超えても壊れない重複度の測り方は何か。**
 
-ところが標数$p$の有限体上でこの論法を動かそうとすると、微分の段階で壁に突き当たる。**なぜ通常の微分は標数$p$で零点の重複度を見落としてしまうのか、そして標数$p$を超える高い重複度$m$をどうすれば壊れずに測れるのだろうか。**
-
-標数$0$の体上の多項式であれば、「点$a$で重複度$m$以上の零点を持つ」ことは「$0$階から$m - 1$階までの通常微分が$a$で消える」ことと同値であった。しかし標数$p$の体では$k \ge p$のとき$k! \equiv 0 \pmod p$となるため、どんな多項式も$p$回以上微分すると恒等的にゼロになる。しかも<!--ref:congruence-zeta#thm-38-2|第{n}章 定理 {n}.2-->[第38章 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->を適用するには標数$p$を固定したまま$q^n \to \infty$とするため、必要な重複度$m \asymp q^{n/2}$は標数$p$を上回ってしまう。
-
-本章ではこの微分の壁を越えることに専念する。まず<!--ref:hasse-derivatives#sec-39-1|§{n}.1-->[§39.1](#sec-39-1)<!--/ref-->では、形式展開$F(X + T)$の係数として**ハッセ微分作用素**（Hasse derivative）$D^{(k)}$を任意の体上で定義し、積の法則・反復合成則・標数$p$の$q$乗則を証明する。続く<!--ref:hasse-derivatives#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->では形式べき級数を用いて有理関数体と局所環$\mathcal{O}_a$へ$D^{(k)}$を拡張し、<!--ref:hasse-derivatives#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->では重複度の特徴づけと根の個数不等式（<!--ref:hasse-derivatives#thm-39-2|定理 {n}.2-->[定理 39.2](#thm-39-2)<!--/ref-->）、および次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）で補助多項式の重複度条件を低次の線形方程式へ縮約するための多項式$U_k(X)$の次数評価（<!--ref:hasse-derivatives#lem-39-2|補題 {n}.2-->[補題 39.2](#lem-39-2)<!--/ref-->）までを証明する。有理点個数を整数値の指標で書き換えて補助多項式の係数組を構成する作業は次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）で行い、補助多項式の非零性と平方根誤差評価の完結は<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で果たす（予告）。
+本章はこの微分の壁を越えることに専念する。まず<!--ref:hasse-derivatives#sec-39-1|§{n}.1-->[§39.1](#sec-39-1)<!--/ref-->では、形式展開$F(X + T)$の係数として**ハッセ微分作用素**（Hasse derivative）$D^{(k)}$を任意の体上で定義し、積の法則・反復合成則・標数$p$の$q$乗則を証明する。続く<!--ref:hasse-derivatives#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->では形式べき級数を用いて有理関数体と局所環$\mathcal{O}_a$へ$D^{(k)}$を拡張し、<!--ref:hasse-derivatives#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->では重複度の特徴づけと根の個数不等式（<!--ref:hasse-derivatives#thm-39-2|定理 {n}.2-->[定理 39.2](#thm-39-2)<!--/ref-->）を証明する。最後に<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->で次章の補助多項式に現れる高次べき$f(X)^e$の微分を低次多項式$U_k(X)$へ縮約する補題（<!--ref:hasse-derivatives#lem-39-2|補題 {n}.2-->[補題 39.2](#lem-39-2)<!--/ref-->）を閉じ、補助多項式の構成と非零性の証明は次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->へ渡す。
 
 ---
 
@@ -58,7 +54,7 @@ F''(X) &= F^{(3)}(X) = 0
 \end{aligned}
 $$
 
-となる。$F(X)$は$X = 1$で重複度$3$の根を持つにもかかわらず、$1$階微分以上の導関数がすべて恒等的に零になる。
+となる。$F(X)$は$X = 1$で重複度$3$の根を持つにもかかわらず、$1$階微分以上の導関数がすべて恒等的に零になる。ところが$X = 1 + T$を代入して展開すれば$F(1 + T) = T^3$となり、$T^3$の係数に$1 \ne 0$が生きたまま残る（一般の$(X + T)^p = X^p + T^p$でも同様である）。
 
 一般の標数$p > 0$の体$K$でも、任意の多項式$F(X) = \sum_{j=0}^N c_j X^j \in K[X]$に対して
 
@@ -334,6 +330,8 @@ $$
 2. $(X - a)^p(X - a - 1)$（$p = 3,\ a = 1$）で評価点を$c = 1$と$c = 2$に切り替えると、最初の非零位置が$j = 3$（通常微分は全階$0$）と$j = 1$（両微分とも非零）へ移り変わる。
 :::
 
+ここまでで多項式環$K[X]$上のハッセ微分$D^{(k)}$と積・反復合成・標数$p$での$q$乗則が出揃った。続いて、分母を含む有理関数にも同じ微分を広げよう。
+
 ---
 
 <a id="sec-39-2"></a>
@@ -349,7 +347,7 @@ $$
 
 ### 具体例から有理関数へ：$\frac{1}{X + T}$の形式展開
 
-前節では多項式環$K[X]$上でハッセ微分$D^{(k)}$を定義した。次章以降のステパノフ法や曲線の局所的な振る舞いを扱うときには、逆数や有理関数にもハッセ微分を適用したくなる。最も単純な有理関数$R(X) = \frac{1}{X}$に$X \mapsto X + T$を代入してみよう。
+前節では多項式環$K[X]$上でハッセ微分$D^{(k)}$を定義した。後の<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->で$f(X)^e$のハッセ微分を$f(X)^e$で割った比$U_k(X)$を扱うときや、曲線の点$a$での局所的な振る舞いを調べるときには、分母を持つ有理関数にもハッセ微分を適用したくなる。最も単純な有理関数$R(X) = \frac{1}{X}$に$X \mapsto X + T$を代入してみよう。
 
 等比級数の公式$\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \cdots$を形式的な文字式として使うと、
 
@@ -430,7 +428,7 @@ $$
 > 3. **零点の重複度**
 >    多項式$F \in K[X]$および非負整数$m \in \mathbb{Z}_{\ge 0}$に対し、$(X - a)^m \mid F(X)$が$K[X]$内で成り立つとき、$F$は点$X = a$で**重複度$m$以上**（multiplicity at least $m$）の零点を持つという。同様に$R \in \mathcal{O}_a$に対し、ある$S \in \mathcal{O}_a$が存在して$R(X) = (X - a)^m S(X)$と書けるとき、$R$は$X = a$で重複度$m$以上の零点を持つという。なお$m = 0$の条件は$a$が根（零点）でない場合（$F(a) \ne 0$や$R(a) \ne 0$）も含めて常に成立する。$F \ne 0$または$R \ne 0$のとき、この条件を満たす最大の$m \in \mathbb{Z}_{\ge 0}$を点$a$における**零点重複度**（または位数）と呼び、$\operatorname{ord}_a(F)$（あるいは$\operatorname{ord}_a(R)$）と書く（$F(a) \ne 0$または$R(a) \ne 0$のときは$\operatorname{ord}_a = 0$である）。
 
-定義の整合性を確認しておく。まず$R = P/Q = P_1/Q_1$（$P, Q, P_1, Q_1 \in K[X],\ Q, Q_1 \ne 0$）であれば$P Q_1 = P_1 Q$であり、準同型代入$X \mapsto X + T$で$P(X + T)Q_1(X + T) = P_1(X + T)Q(X + T)$が成り立つ。可逆元$Q(X + T)^{-1}Q_1(X + T)^{-1}$を掛ければ$P(X + T)Q(X + T)^{-1} = P_1(X + T)Q_1(X + T)^{-1}$を得るから、$D^{(k)}R$は分数表示の選び方に依存しない。
+定義の整合性を確認しておく。なおここで「点$a$で正則」とは極限や収束半径を使う解析的意味ではなく、「$a$で分母が消えない分数表示を持つ」という純粋に代数的な意味である。まず$R = P/Q = P_1/Q_1$（$P, Q, P_1, Q_1 \in K[X],\ Q, Q_1 \ne 0$）であれば$P Q_1 = P_1 Q$であり、準同型代入$X \mapsto X + T$で$P(X + T)Q_1(X + T) = P_1(X + T)Q(X + T)$が成り立つ。可逆元$Q(X + T)^{-1}Q_1(X + T)^{-1}$を掛ければ$P(X + T)Q(X + T)^{-1} = P_1(X + T)Q_1(X + T)^{-1}$を得るから、$D^{(k)}R$は分数表示の選び方に依存しない。
 
 同様に$R \in \mathcal{O}_a$について、$Q(a) \ne 0$かつ$Q_1(a) \ne 0$を満たす$2$つの表示$R = P/Q = P_1/Q_1$では$P(a)Q_1(a) = P_1(a)Q(a)$より$\frac{P(a)}{Q(a)} = \frac{P_1(a)}{Q_1(a)}$となって$R(a)$は一意に定まる。また$Q_1(a) \ne 0$かつ$Q_2(a) \ne 0$なら$(Q_1 Q_2)(a) = Q_1(a)Q_2(a) \ne 0$ゆえ$\mathcal{O}_a$は和・積で閉じて$K[X] \subset \mathcal{O}_a \subset K(X)$なる部分環をなし、点評価$\mathrm{ev}_a\colon \mathcal{O}_a \to K,\ R \mapsto R(a)$は環準同型になる。
 
@@ -578,6 +576,8 @@ $$
 
 を得る。$Q(a) \ne 0$ゆえ$Q(a + T) \in K[[T]]^\times$であり、両辺に$Q(a + T)^{-1}$を掛ければ$(D^{(k)}R)(a)$が$P(a + T)Q(a + T)^{-1}$の$T^k$係数に一致することが従う。$\blacksquare$
 
+ここまででハッセ微分は有理関数体$K(X)$および局所環$\mathcal{O}_a$全体へ整合的に拡張された。次節ではこれを使って、標数$p$でも壊れない零点重複度の特徴づけと根の個数不等式を証明する。
+
 ---
 
 <a id="sec-39-3"></a>
@@ -677,10 +677,20 @@ $$
 
 定理 39.2 (3)を用いる際の重要な注意は、**「$F(X) \ne 0$（恒等的に零でない）」という仮定を外すと不等式が成り立たない**ことである。もし$F(X)$が零多項式であれば、任意の点の集合上でどれほど大きな$m_i$を与えても$(D^{(k)}F)(a_i) = 0$が自動的に成立してしまい、次数の上界から点数を抑える論法は使えない。そのため続くステパノフ法では、補助多項式が注目する各点で少なくとも$m$の重複度を持つように係数組を線形代数で構成すること（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）と並行して、その補助多項式が多項式として恒等的に零でないことを別途証明する（<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）。
 
+ここまででステパノフ法に必要な「重複度判定と次数下界」の理論はすべて揃った。最後に次節で、具体的な$y^2 = f(x)$の補助多項式に現れる高次べき$f(X)^e$のハッセ微分を低次の多項式$U_k(X)$へ引き下ろす計算公式を整えよう。
+
 ---
 
 <a id="sec-39-4"></a>
 ## §39.4 $f(X)^e$のハッセ微分と多項式次数上界
+
+::: prereq
+### 多項式環と有限体の基本性質 | <!--ref:polynomial-rings#def-32-1|第{n}章 §{n}.1 定義 {n}.1-->[第32章 §32.1 定義 32.1](./ch32-ideals-and-polynomial-rings.md#def-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|§{n}.3 補題 {n}.2-->[§32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:finite-fields#prop-33-1|第{n}章 §{n}.1 命題 {n}.1-->[第33章 §33.1 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref-->・<!--ref:finite-fields#lem-33-2|§{n}.2 補題 {n}.2-->[§33.2 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->
+多項式環$\mathbb{F}_q[X]$と有理関数体$\mathbb{F}_q(X)$の次数公式、$\mathbb{F}_q$における$a^q = a$、および乗法群$\mathbb{F}_q^\times$の巡回性。
+
+### ハッセ微分の基本法則・局所環展開と重複度特徴づけ | <!--ref:hasse-derivatives#def-39-1|§{n}.1 定義 {n}.1-->[§39.1 定義 39.1](#def-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-1|定理 {n}.1-->[定理 39.1](#thm-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|§{n}.3 定理 {n}.2-->[§39.3 定理 39.2](#thm-39-2)<!--/ref-->
+形式展開$F(X + T)$による$D^{(k)}$の定義、ライプニッツ則・標数$p$の$q$乗則、および重複度と$(D^{(k)}F)(a) = 0$の同値性。
+:::
 
 最後に、次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）でステパノフ法の補助多項式$P(X)$を構成し、高階のハッセ微分の消滅条件を低次の多項式へ縮約するために用いる補題を証明しておく。
 
@@ -690,7 +700,7 @@ $$
 U_k(X) := \frac{f(X)^k\,D^{(k)}\bigl(f(X)^e\bigr)}{f(X)^e}
 $$
 
-を定義できる。この比を考えると、分母の$f(X)^e$が約分されて$U_k(X)$は常に多項式環$\mathbb{F}_q[X]$に属し、しかも$U_k(X) = 0$であるか、またはその次数が高々$k(d - 1)$に抑えられる。
+を定義できる。たとえば$k = 1$で試すと$D^{(1)}(f^e) = e f^{e-1} f'$より$U_1(X) = e\,f'(X)$となり、$f(X)^e$の導関数が持っていた次数$ed - 1$が$d - 1 = 1\cdot(d - 1)$次まで劇的に縮む。一般の$k$でも同様に分母$f(X)^e$が約分されて$U_k(X)$は常に多項式環$\mathbb{F}_q[X]$に属し、しかも$U_k(X) = 0$であるか、またはその次数が高々$k(d - 1)$に抑えられる。
 
 証明の仕方を誤って「$D^{(1)}D^{(k-1)} = k D^{(k)}$を用いて$k$に関する帰納法で示そう」とすると、標数$p$では$p \mid k$となるたびに$k$で割れなくなって証明が立ち往生する<!--mn:mn-39-6-->。ここでも定義 39.1 の形式変数$T$による展開へ直接立ち返れば、$k > e$や$p \mid k$の場合を含めて統一的に証明できる。
 
@@ -806,9 +816,9 @@ $$
 \bigl(D^{(k)}(f^e)\bigr)(a) = f(a)^e\,f(a)^{-k}\,U_k(a)
 $$
 
-によって、次数$ed$の大きなべき乗$f(X)^e$のハッセ微分が符号$f(a)^e = \pm 1_{\mathbb{F}_q}$と高々$k(d - 1)$次の多項式$U_k(X)$の評価へ置き換わる。
+によって、次数$ed$の大きなべき乗$f(X)^e$のハッセ微分が符号$f(a)^e = \pm 1_{\mathbb{F}_q}$と高々$k(d - 1)$次の多項式$U_k(X)$の評価へ置き換わる。たとえば$\mathbb{F}_5$上の$f(X) = X^3 + X + 1$（$e = \frac{5 - 1}{2} = 2$）では$x = 2$で$f(2)^2 = 1_{\mathbb{F}_5}$、$x = 1$で$f(1)^2 = 3^2 = -1_{\mathbb{F}_5}$と$2$値の符号に切り替わる。
 
-では、体$\mathbb{F}_q$の内部にあるこの$\pm 1_{\mathbb{F}_q}$という符号を、整数$\mathbb{Z}$に値をとる曲線$y^2 = f(x)$の有理点個数とどう結びつけ、同じ符号を持つ点たちの上で高い重複度$m$を一斉に満たす補助多項式をどうやって構成すればよいのだろうか。この問いに答えるため、次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）では平方元・非平方元を整数値で見分ける指標を導入して点個数と二次ひねりの公式を導き（予告）、本章の<!--ref:hasse-derivatives#thm-39-1|定理 {n}.1-->[定理 39.1](#thm-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|定理 {n}.2-->[定理 39.2](#thm-39-2)<!--/ref-->・<!--ref:hasse-derivatives#lem-39-2|補題 {n}.2-->[補題 39.2](#lem-39-2)<!--/ref-->を線形代数と組み合わせてステパノフの補助多項式を構成する。
+では、体$\mathbb{F}_q$の内部にあるこの$\pm 1_{\mathbb{F}_q}$という符号を、整数$\mathbb{Z}$に値をとる曲線$y^2 = f(x)$の有理点個数とどう結びつけ、同じ符号を持つ点たちの上で高い重複度$m$を一斉に満たす補助多項式をどうやって構成すればよいのだろうか。この問いに答えるため、次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）では平方元・非平方元を整数値で見分ける指標を導入して点個数と二次ひねりの公式を導き、本章の<!--ref:hasse-derivatives#thm-39-1|定理 {n}.1-->[定理 39.1](#thm-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|定理 {n}.2-->[定理 39.2](#thm-39-2)<!--/ref-->・<!--ref:hasse-derivatives#lem-39-2|補題 {n}.2-->[補題 39.2](#lem-39-2)<!--/ref-->を線形代数と組み合わせてステパノフの補助多項式を構成する。
 
 ::: tip ここを覚えておこう（後の章への伏線）
 次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）では、補助多項式を
@@ -826,7 +836,7 @@ $$
 
 と整理できる。ここで注意すべき点は、多項式環$\mathbb{F}_q[X]$では$X^q \ne X$であり、$a^q = a$や$f(a)^e = \pm 1_{\mathbb{F}_q}$（$a \in \mathbb{F}_q,\ f(a) \ne 0_{\mathbb{F}_q}$）は点$X = a$での**評価によって初めて成り立つ等式**だということである。したがって微分$D^{(k)}$を施すより前に$X^q = X$や$f(X)^e = \pm 1_{\mathbb{F}_q}$を代入してはならず、まず多項式として$D^{(k)}P(X)$を計算したあとに点$X = a$を代入して評価する。
 
-また第VIII部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
+また第XIII部・第XV部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）では、ハッセ微分ではなく別の議論が働く。具体的には、<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点微分の局所計算から不活性素数での高い整除性（高い重複度との類比）を取り出し、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->でラリス内積公式とヘッケ$L$関数の臨界値からグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)；非零性・次数評価との類比）を与えて同様の障壁を越える。
 :::
 
 ---
@@ -851,9 +861,9 @@ $$
 
 続いて翌1937年には、**フリードリヒ・カール・シュミット**（Friedrich Karl Schmidt）とハッセによる一般化へと進んだ（前掲ロケッテ稿 p. 10）。
 
-#### 2. 1969年のステパノフ法と本書の再構成、第VIII部への展望
+#### 2. 1969年のステパノフ法と本書の再構成
 
 それから約30年後、1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）は**有限素体$\mathbb{F}_p$上**の超楕円曲線を対象として、各点で少なくとも$m$の重複度を持つ補助多項式の次数評価から有理点個数を評価する初等的方法を打ち出した（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）。その後、この補助多項式法は**エンリコ・ボンビエリ**（Enrico Bombieri）による一般の有限体上の曲線への展開（[`[Bom1973]`](../references/bibliography.md#bib-bom1973)）や標準的な教科書（[`[IK04]`](../references/bibliography.md#bib-ik04) Ch. 11 等）で発展・整理された。本章から<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->にかけての論証はそれらを踏まえつつ、**一般の奇素数冪$q = p^r$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$**に合わせて本書で初等的に再構成したものである。
 
-なお<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、滑らかな射影モデルの性質（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->、[`[Poo06]`](../references/bibliography.md#bib-poo06)）ならびに点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際の合同ゼータ関数の有理性と関数等式（<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->、[`[Han96]`](../references/bibliography.md#bib-han96)）には、それぞれの文献の結果を用いている。また第VIII部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）ではハッセ微分は使わないものの、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->のグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を組み合わせる点に、高い重複度と次数による制約を突き合わせる第IV部の議論との類似が見える。
+なお<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で得る曲線版リーマン予想は奇標数の二重被覆という制限された対象のものであり、滑らかな射影モデルの性質（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->、[`[Poo06]`](../references/bibliography.md#bib-poo06)）ならびに点個数の平方根誤差評価からゼータ関数の零点およびハッセ＝ヴェイユ境界へ移る際の合同ゼータ関数の有理性と関数等式（<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->、[`[Han96]`](../references/bibliography.md#bib-han96)）には、それぞれの文献の結果を用いている。また第XIII部・第XV部（[`[Alp26]`](../references/bibliography.md#bib-alp26)、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)）ではハッセ微分は使わないものの、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の局所計算による不活性素数での整除性と<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->のグラム行列式の算術的下界（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を組み合わせる点に、高い重複度と次数による制約を突き合わせる第VII部の議論との類似が見える。
 :::

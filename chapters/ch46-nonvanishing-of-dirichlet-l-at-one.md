@@ -2,17 +2,11 @@
 
 直前の<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->では、$\gcd(a, q) = 1$に対する素数和の指標平均表示（<!--ref:dirichlet-l-continuation#prop-45-2|§{n}.3 命題 {n}.2-->[§45.3 命題 45.2](./ch45-dirichlet-l-and-prime-sums.md#prop-45-2)<!--/ref-->）を導き、実数$s \in (1, 2]$を右から$1$へ近づけると主指標$\chi_0$の項が発散する一方、非主指標$\chi \ne \chi_0$の項は**$L(1, \chi) \ne 0$を仮定すれば**有界に留まること（<!--ref:dirichlet-l-continuation#lem-45-2|§{n}.4 補題 {n}.2-->[§45.4 補題 45.2](./ch45-dirichlet-l-and-prime-sums.md#lem-45-2)<!--/ref-->）を示した。
 
-では、これらの道具から**ディリクレの算術級数定理**をどう導き出せるだろうか。正の整数$q \in \mathbb{N}$と整数$a \in \mathbb{Z}$に対し、初項$a$・公差$q$の等差数列（算術級数）$a, a + q, a + 2q, \dots$に素数が無数に含まれるか問うとき、まず法$q$と初項$a$の公約数に注意する必要がある。たとえば$q = 4,\ a = 2$では数列$2, 6, 10, 14, \dots$の項がすべて$2$の倍数になり、素数は$2$の$1$個だけになる。また$q = 6,\ a = 4$では$4, 10, 16, 22, \dots$がすべて$2$より大きい偶数となるため、素数は$1$個も含まれない。
+しかも、個別の法$q = 4$では$L(1, \chi_4) = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots$を隣り合う$2$項ずつ組にするだけで$L(1, \chi_4) \ge \frac{2}{3} > 0$と確かめられたが、一般の法では同じ手は通用しない。たとえば法$q = 5$の指標$\chi_1$（$\chi_1(2) = i$）では項の係数が$1, i, -i, -1$と複素数を回り、法$q = 8$の実非主指標$\eta_1$（$\eta_1(3) = -1,\ \eta_1(5) = 1,\ \eta_1(7) = -1$）では符号が$+, -, +, -$と単純に交互にならない。<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref--> (1)で得られたのは級数$\sum_{n=1}^\infty \frac{\chi(n)}{n}$の収束と$s = 1$での正則性までであり、万一$L(1, \chi) = 0$となる非主指標が$1$つでもあれば、$\operatorname{Re}\log L(s, \chi) = \log\lvert L(s, \chi)\rvert$は$s \to 1+$で負の無限大へ発散し、主指標の極の発散$\log\frac{1}{s - 1}$を打ち消してしまい得る。
 
-一般に$d := \gcd(a, q) > 1$ならば、数列$a + kq\ (k \in \mathbb{Z}_{\ge 0})$のすべての項が$d$で割り切れるため、そこに現れる素数は$d$が素数、$d \equiv a \pmod q$、かつ$d \ge a$であるときの$d$自身に限られる。負の整数$k \in \mathbb{Z}$も許した合同類$p \equiv a \pmod q$全体では$d \ge a$の条件は不要であり、$d$が素数かつ$d \equiv a \pmod q$の場合に限り$\{d\}$、それ以外は空になる。なお$a > 0$のときも、等差数列$\{a + kq : k \in \mathbb{Z}_{\ge 0}\}$と合同類$p \equiv a \pmod q$全体の素数との違いは$p < a$の高々有限個であるため、素数が無数に存在するかという問いは両者で一致する。したがって算術級数$p \equiv a \pmod q$に素数が無数に存在するためには、**$\gcd(a, q) = 1$**が不可欠な必要条件となる。逆に$q = 1$のときは任意の整数$a$に対して$\gcd(a, 1) = 1$であり、$p \equiv a \pmod 1$はすべての素数に関する条件に一致するため、素数全体の無限性に帰着する。
+では、すべての非主ディリクレ指標$\chi \ne \chi_0$に対して**なぜ$L(1, \chi) \ne 0$が成り立つのか**、さらに境界直線$\operatorname{Re}(s) = 1$上の点$s = 1 + it$（$t \ne 0$）でもなぜ零点が現れないのか——これが本章の問いである。まず<!--ref:l1-nonvanishing#sec-46-1|§{n}.1-->[§46.1](#sec-46-1)<!--/ref-->では、非実指標（$\chi^2 \ne \chi_0$）の場合を三角多項式の積不等式によって退ける。残る実非主指標（$\chi^2 = \chi_0$）について、ディリクレは1837年の[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §11で、対応する二次形式の類が少なくとも$1$つ存在することから$L(1, \chi)$の非消滅を説明し、詳しい証明を後の研究に委ねた。
 
-そこで$\gcd(a, q) = 1$かつ$q \ge 2$とおき、<!--ref:dirichlet-l-continuation#prop-45-2|第{n}章 §{n}.3 命題 {n}.2-->[第45章 §45.3 命題 45.2](./ch45-dirichlet-l-and-prime-sums.md#prop-45-2)<!--/ref--> (1)の指標平均表示を主指標$\chi_0$と非主指標$\chi \ne \chi_0$に分けよう。主指標の$\log L(s, \chi_0)$は$s \to 1+$で$\log\frac{1}{s - 1} + O_q(1) \to +\infty$へ発散し、他方で非主指標の$L(s, \chi)$は<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref--> (1)により$s = 1$で正則である。もしすべての非主指標$\chi \ne \chi_0$で**$L(1, \chi) \ne 0$**が成り立てば、<!--ref:dirichlet-l-continuation#lem-45-2|第{n}章 §{n}.4 補題 {n}.2-->[第45章 §45.4 補題 45.2](./ch45-dirichlet-l-and-prime-sums.md#lem-45-2)<!--/ref--> (1)によって非主指標側の寄与はすべて$s \in (1, 2]$で有界に留まり、主指標側の発散が各合同類$a \pmod q$へ均等に分配される。逆に万一$L(1, \chi) = 0$となる非主指標があれば、$\operatorname{Re}\log L(s, \chi) = \log\lvert L(s, \chi)\rvert$は$s \to 1+$で負の無限大へ発散し、主指標の極の寄与を打ち消してしまい得る。
-
-したがって証明の核心は、すべての非主指標に対する**$L(1, \chi) \ne 0$（$\chi \ne \chi_0$）**に集約される。まず<!--ref:l1-nonvanishing#sec-46-1|§{n}.1-->[§46.1](#sec-46-1)<!--/ref-->では、非実指標（$\chi^2 \ne \chi_0$）の場合を三角多項式の積不等式によって退ける。残る一般の実非主指標（$\chi^2 = \chi_0$）について、ディリクレは1837年の[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §11で、対応する二次形式の類が少なくとも$1$つ存在することから$L(1, \chi)$の非消滅を説明し、詳しい証明を後の研究に委ねた。
-
-これに対し本書の<!--ref:l1-nonvanishing#sec-46-2|§{n}.2-->[§46.2](#sec-46-2)<!--/ref-->では、原論文とは異なる後世の経路をとり、積$\zeta(s)L(s, \chi)$のディリクレ級数に1905年のランダウの定理（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->）を適用する。その係数はすべて非負であるうえ、平方数の項で少なくとも$1$になるため、級数は$s = \frac{1}{2}$で発散して収束軸が$\frac{1}{2}$以上に留まる。もし$L(1, \chi) = 0$であれば<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->の解析接続により$\zeta(s)L(s, \chi)$が$\operatorname{Re}(s) > 0$全体で正則となってしまい、収束軸上の実点が特異点になるというランダウの定理と矛盾する。
-
-こうしてすべての非主指標で$L(1, \chi) \ne 0$が確立され、<!--ref:primes-in-progressions#sec-47-1|第{n}章 §{n}.1-->[第47章 §47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#sec-47-1)<!--/ref-->・<!--ref:primes-in-progressions#sec-47-2|§{n}.2-->[§47.2](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#sec-47-2)<!--/ref-->でディリクレの算術級数定理ならびにディリクレ密度と打切り極限へ到達する。さらに次章以降では、ガウス和と関数等式（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）を経て、ディリクレ$L$関数のGRHに対する片側帰着（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）へ進む。
+これに対し本書の<!--ref:l1-nonvanishing#sec-46-2|§{n}.2-->[§46.2](#sec-46-2)<!--/ref-->〜<!--ref:l1-nonvanishing#sec-46-3|§{n}.3-->[§46.3](#sec-46-3)<!--/ref-->では、積$\zeta(s)L(s, \chi)$のディリクレ級数（係数$\mathbf{1} * \chi$は非負で、平方数の項で少なくとも$1$）に1905年のランダウの定理（[`[Lan1905]`](../references/bibliography.md#bib-lan1905)、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->）を適用して実非主指標の$L(1, \chi) > 0$を証明する。あわせて<!--ref:l1-nonvanishing#sec-46-3|§{n}.3-->[§46.3](#sec-46-3)<!--/ref-->後半で高さ$t \ne 0$の境界点$s = 1 + it$における$L(1 + it, \chi) \ne 0$も本編内で完結させ、閉半平面$\operatorname{Re}(s) \ge 1$の無零点性を確立して次章（<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）の算術級数定理へ渡す。
 
 ---
 
@@ -149,13 +143,13 @@ $$
 
 なぜこの論証は**実非主指標**では止まってしまうのだろうか。その理由は<!--ref:l1-nonvanishing#thm-46-1|定理 {n}.1-->[定理 46.1](#thm-46-1)<!--/ref--> (1)の対偶にある。$\chi$が実非主指標（すなわち$\chi \ne \chi_0$かつすべての$n$で$\chi(n) \in \{0, 1, -1\}$）であるとき、$\chi^2 = \chi_0$が成り立ってしまう。
 
-すると(2)の左辺の第$3$因子$L(s, \chi^2)$は$L(s, \chi_0)$に一致し、やはり$s = 1$に$1$位の極を持つ。したがって$L(s, \chi_0)^3 \lvert L(s, \chi)\rvert^4 L(s, \chi_0) = L(s, \chi_0)^4 \lvert L(s, \chi)\rvert^4$の形になり、仮に$s = 1$が$L(s, \chi)$の単純零点（$L(1, \chi) = 0,\ L'(1, \chi) \ne 0$）であるとすると、$s \to 1+$で$(s - 1)^{-4}\cdot(s - 1)^4 = 1$と極の位数と零点の位数が相殺し、正の有限定数に収束するため、次数比較だけでは矛盾を引き出せない<!--mn:mn-46-2-->。
+すると(2)の左辺の第$3$因子$L(s, \chi^2)$は$L(s, \chi_0)$に一致し、**実点$s = 1$（高さ$t = 0$）において**やはり$s = 1$に$1$位の極を持つ。したがって$L(s, \chi_0)^3 \lvert L(s, \chi)\rvert^4 L(s, \chi_0) = L(s, \chi_0)^4 \lvert L(s, \chi)\rvert^4$の形になり、仮に$s = 1$が$L(s, \chi)$の単純零点（$L(1, \chi) = 0,\ L'(1, \chi) \ne 0$）であるとすると、$s \to 1+$で$(s - 1)^{-4}\cdot(s - 1)^4 = 1$と極の位数と零点の位数が相殺し、正の有限定数に収束するため、次数比較だけでは矛盾を引き出せない<!--mn:mn-46-2-->。
 
 ::: margin mn-46-2 | 実指標における相殺 | 次数比較だけでは矛盾を引き出せない
 実指標のもう$1$つの見方として、法$q$の全指標を掛け合わせた積$P_q(s) := \prod_{\psi \bmod q} L(s, \psi) \ge 1$（実数$s > 1$）を使う方法があります（<!--ex:l1-nonvanishing#exr-46-1|問題 {n}.1-->[問題 46.1](../exercises/ex46.md#exr-46-1)<!--/ex-->）。非実指標$\chi$で$L(1, \chi) = 0$なら共役$\overline{\chi} \ne \chi$も$L(1, \overline{\chi}) = 0$となるため$2$個以上の零点因子が得られますが、実指標では$\overline{\chi} = \chi$ゆえ仮定からは零点因子が$1$個しか保証されず、単純零点で他の因子がすべて非零なら主指標の極と$1$対$1$に相殺し得るため、次数比較だけでは排除できません。
 :::
 
-実非主指標の非消滅は、この対称性の壁を乗り越える別の仕掛けを必要とする。それが次節のテーマである。
+つまり、実指標で止まるのはあくまで**$t = 0$の実点$s = 1$**において第$3$因子の極$s = 1$と衝突するためである（高さ$t \ne 0$の境界点$s = 1 + it$では第$3$因子の評価点が$1 + 2it \ne 1$に外れるため、この障害は消える）。まず実点$s = 1$における実非主指標の壁を乗り越える仕掛けを次節で用意しよう。
 
 ---
 
@@ -292,10 +286,29 @@ $$
 
 が成り立つ。<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref--> (1)により調和級数$\sum_{m=1}^M \frac{1}{m}$は$M \to \infty$で$+\infty$へ発散するため、$\sum_{n=1}^\infty f(n)n^{-1/2}$は発散する。したがって収束軸の定義より$\sigma_c \ge \frac{1}{2}$でなければならず、あわせて$\frac{1}{2} \le \sigma_c \le 1$が確定する。$\blacksquare$
 
+このように$F(s) = \zeta(s)L(s, \chi)$の収束軸$\sigma_c$が必ず閉区間$[\frac{1}{2}, 1]$——すなわち開半平面$\operatorname{Re}(s) > 0$の内部——に閉じ込められたことで、もし$L(1, \chi) = 0$なら$F(s)$が$\operatorname{Re}(s) > 0$全域で正則になってしまい、ランダウの定理と正面から衝突する舞台が整った。次節でその矛盾を厳密に導き、さらに境界直線$\operatorname{Re}(s) = 1$全体の無零点性まで一気に閉じよう。
+
 ---
 
 <a id="sec-46-3"></a>
 ## §46.3 ランダウの正値性定理による実非主指標の$L(1,\chi) \ne 0$の証明
+
+::: prereq
+### メルテンスの非負三角多項式 | <!--ref:pnt#lem-30-1|第{n}章 §{n}.1 補題 {n}.1-->[第30章 §30.1 補題 30.1](./ch30-pnt-and-classical-wall.md#lem-30-1)<!--/ref-->
+すべての実数$\theta \in \mathbb{R}$に対して$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$が成り立つこと。
+
+### 複素指数関数の絶対値・べき級数展開・一致の定理・$\zeta(s)$の$\Omega_+$接続・除去可能特異点 | <!--ref:complex-powers#prop-6-2|第{n}章 §{n}.3 命題 {n}.2-->[第6章 §6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->・<!--ref:cauchy-integral#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:residues#thm-9-2|第{n}章 §{n}.2 定理 {n}.2-->[第9章 §9.2 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->
+$\lvert e^z\rvert = e^{\operatorname{Re} z}$、正則関数のテイラー展開、一致の定理、$(s - 1)\zeta(s)$の$\operatorname{Re}(s) > 0$上の正則性、および除去可能特異点の正則補完。
+
+### 非負係数ディリクレ級数に対するランダウの正値性定理 | <!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->
+収束軸$\sigma_c \in \mathbb{R}$が有限である非負係数ディリクレ級数の和関数は、実点$s = \sigma_c$のいかなる開近傍へも正則延長できないこと。
+
+### ディリクレ$L$関数の無零点域・正則対数と$\operatorname{Re}(s) > 0$への接続 | <!--ref:dirichlet-characters#def-44-2|第{n}章 §{n}.2 定義 {n}.2-->[第44章 §44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-45-1|§{n}.2 定理 {n}.1-->[§45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref-->
+$\operatorname{Re}(s) > 1$上のオイラー積・無零点性・有限因子関係と正則対数級数、$\chi \ne \chi_0$の$\operatorname{Re}(s) > 0$での正則性、および主指標$L(s, \chi_0)$の$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$での正則性と$s = 1$の留数$\frac{\varphi(q)}{q}$。
+
+### 非実指標の非消滅と$\mathbf{1} * \chi$の収束軸評価 | <!--ref:l1-nonvanishing#thm-46-1|§{n}.1 定理 {n}.1-->[§46.1 定理 46.1](#thm-46-1)<!--/ref-->・<!--ref:l1-nonvanishing#lem-46-1|§{n}.2 補題 {n}.1-->[§46.2 補題 46.1](#lem-46-1)<!--/ref-->
+非実指標に対する$L(1, \chi) \ne 0$、および実指標に対する$F(s) = \zeta(s)L(s, \chi) = \sum_{n=1}^\infty (\mathbf{1} * \chi)(n)n^{-s}$の収束軸評価$\frac{1}{2} \le \sigma_c \le 1$。
+:::
 
 ここで準備は整った。**エドムント・ランダウ**（Edmund Landau）の正値性定理（<!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref--> (1)）によれば、有限の収束軸$\sigma_c \in \mathbb{R}$を持つ非負係数ディリクレ級数の和関数は、実点$s = \sigma_c$を含むいかなる開近傍へも正則に延長できない。この事実と$F(s) = \zeta(s)L(s, \chi)$の解析接続を突き合わせて$L(1, \chi) = 0$を排除しよう。
 
@@ -366,6 +379,114 @@ $$
 **(2)** 法$q$の任意の非主指標$\chi \ne \chi_0$は、非実指標であるか、実非主指標であるかのいずれかである。非実指標の場合は<!--ref:l1-nonvanishing#thm-46-1|定理 {n}.1-->[定理 46.1](#thm-46-1)<!--/ref--> (3)により、実非主指標の場合は(1)により、いずれの場合も$L(1, \chi) \ne 0$が成り立つ。$\blacksquare$
 
 なお、[`[Lan1905]`](../references/bibliography.md#bib-lan1905)（p. 536）が与えるのは非負係数ディリクレ級数の収束軸上の実特異点に関する一般定理（<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref--> (1)）そのものであり、それを$\mathbf{1} * \chi$へ当てはめてディリクレの類数論を経ずに算術級数定理へつなぐ本節の証明は後世の再構成である。
+
+ここまでで実軸上の点$s = 1$における非消滅$L(1, \chi) \ne 0$（$\chi \ne \chi_0$）は完全に閉じた。次章（<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）の算術級数定理そのものは実数極限$s \to 1+$しか使わないためこれだけで足りるが、続く第IX部（<!--ch:twisted-theta-functional-eq..dirichlet-grh-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)〜[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）で関数等式により$\operatorname{Re}(s) \ge 1$を$\operatorname{Re}(s) \le 0$へ折り返して非自明零点を臨界帯$0 < \operatorname{Re}(s) < 1$に閉じ込めたり、第XVII部（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->）で算術級数の誤差評価を行ったりする段階では、**境界直線$\operatorname{Re}(s) = 1$の複素点$s = 1 + it$（$t \ne 0$）を含めた閉半平面$\operatorname{Re}(s) \ge 1$全体での無零点性**が必要になる。ここで本文の論証を最後まで閉じ切っておこう。
+
+<!--ref:l1-nonvanishing#thm-46-1|定理 {n}.1-->[定理 46.1](#thm-46-1)<!--/ref-->の$3$-$4$-$1$積不等式を、高さ$t \in \mathbb{R}$を動かして複素点$\sigma + it$（$\sigma > 1$）へ拡張するとき、第$3$因子$L(\sigma + 2it, \chi^2)$の振る舞いが指標の種別と$t$の有無でどう変わるかを整理しておこう。
+
+| 指標$\chi \bmod q$の種別 | $\chi^2$の正体 | $t = 0$での第$3$因子（$s = 1$近傍） | $t \ne 0$での第$3$因子（$s = 1 + 2it$近傍） |
+| :--- | :--- | :--- | :--- |
+| 非実指標 | $\chi^2 \ne \chi_0$ | $s = 1$で正則（有限値$L(1, \chi^2)$） | $1 + 2it$で正則（有限値$L(1 + 2it, \chi^2)$） |
+| 実非主指標 | $\chi^2 = \chi_0$ | $s = 1$に極（相殺により論法が停止） | $1 + 2it \ne 1$ゆえ正則（有限値$L(1 + 2it, \chi_0)$） |
+| 主指標$\chi_0$ | $\chi_0^2 = \chi_0$ | $s = 1$に極（$L(s, \chi_0)$自身が極） | $1 + 2it \ne 1$ゆえ正則（有限値$L(1 + 2it, \chi_0)$） |
+
+この表から分かる通り、実指標（$\chi^2 = \chi_0$）で障害が起きたのは$t = 0$（$1 + 2it = 1$が主指標の極に直撃するとき）に限られる。**$t \ne 0$のときは$\chi$が非実指標であっても実非主指標であっても、さらには主指標$\chi_0$であっても、第$3$因子の評価点$1 + 2it$は極$s = 1$から外れるため、$L(s, \chi^2)$は$s = 1 + 2it \in \Omega_+$の近傍で正則かつ有限値に収束する**。
+
+もう一点、第$1$因子の選び方による有限個の素因数$p \mid q$の扱いも確認しておこう。<!--ref:l1-nonvanishing#thm-46-1|定理 {n}.1-->[定理 46.1](#thm-46-1)<!--/ref--> (2)のように第$1$因子を$L(\sigma, \chi_0)$に選べば、$p \mid q$の素数では$\chi_0(p) = \chi(p) = \chi^2(p) = 0$となって$3$項とも消え、$p \nmid q$のみの和となる。一方、第$1$因子を$\zeta(\sigma)$に選べば、$p \mid q$の素数でも$3\log\zeta(\sigma)$側に正の項$\frac{3}{k p^{k\sigma}} > 0$が加わるだけ（オイラー積では$L(\sigma, \chi_0) = \zeta(\sigma)\prod_{p \mid q}(1 - p^{-\sigma})$かつ$0 < 1 - p^{-\sigma} < 1$より$L(\sigma, \chi_0) \le \zeta(\sigma)$）であるため、$L(\sigma, \chi_0)$を用いた不等式が成り立てば$\zeta(\sigma)$を用いた不等式も直ちに成り立ち、$\sigma \to 1+$では$\zeta(\sigma) = O\bigl((\sigma - 1)^{-1}\bigr)$と$L(\sigma, \chi_0) = O_q\bigl((\sigma - 1)^{-1}\bigr)$のどちらも同じ$1$位の極として機能する。
+
+<a id="thm-46-2"></a>
+> **定理 46.2（直線$\operatorname{Re}(s) = 1$および閉半平面$\operatorname{Re}(s) \ge 1$におけるディリクレ$L$関数の無零点性）**
+> 1. **複素半平面$\operatorname{Re}(s) > 1$上の$3$-$4$-$1$積不等式**
+>    任意の正整数$q \in \mathbb{N}$、任意の法$q$のディリクレ指標$\chi \bmod q$（主指標・実非主指標・非実指標、原始・非原始のいずれでもよい）、および任意の実数$\sigma > 1,\ t \in \mathbb{R}$に対して、
+>
+>    $$
+>    \begin{aligned}
+>    &\zeta(\sigma)^3\,\bigl\lvert L(\sigma + it, \chi)\bigr\rvert^4\,\bigl\lvert L(\sigma + 2it, \chi^2)\bigr\rvert \\
+>    &\quad \ge L(\sigma, \chi_0)^3\,\bigl\lvert L(\sigma + it, \chi)\bigr\rvert^4\,\bigl\lvert L(\sigma + 2it, \chi^2)\bigr\rvert \\
+>    &\quad \ge 1
+>    \end{aligned}
+>    $$
+>
+>    が成り立つ。
+> 2. **高さ$t \ne 0$の境界点における非消滅**
+>    任意の$q \in \mathbb{N}$、任意の法$q$のディリクレ指標$\chi \bmod q$（主指標$\chi_0$を含む）、および任意の$t \in \mathbb{R} \setminus \{0\}$に対して、
+>
+>    $$
+>    L(1 + it, \chi) \ne 0
+>    $$
+>
+>    が成り立つ。
+> 3. **閉半平面$\operatorname{Re}(s) \ge 1$の無零点性**
+>    任意の$q \in \mathbb{N}$と非主ディリクレ指標$\chi \ne \chi_0 \bmod q$（非原始指標でもよい）に対して、$L(s, \chi)$は閉半平面$\{s \in \mathbb{C} : \operatorname{Re}(s) \ge 1\}$上で正則かつ零点を持たない。また主指標$\chi_0 \bmod q$に対して、$L(s, \chi_0)$は単純極$s = 1$を除いた$\{s \in \mathbb{C} : \operatorname{Re}(s) \ge 1\} \setminus \{1\}$上で正則かつ零点を持たない。
+
+**証明.** **(1)** 実数$\sigma > 1$と$t \in \mathbb{R}$を固定する。$p \mid q$の素数では$\chi_0(p) = \chi(p) = \chi^2(p) = 0$である。一方、$p \nmid q$の素数では$\lvert\chi(p)\rvert = 1$ゆえ、ある実数$\theta_p \in \mathbb{R}$をとって$\chi(p) = e^{i\theta_p}$と書ける。したがって任意の$k \in \mathbb{N}$に対して、
+
+$$
+\begin{aligned}
+\chi_0(p)^k p^{-k\sigma} &= p^{-k\sigma}, \\
+\operatorname{Re}\bigl(\chi(p)^k p^{-k(\sigma + it)}\bigr)
+&= \frac{\cos\bigl(k(\theta_p - t\log p)\bigr)}{p^{k\sigma}}, \\
+\operatorname{Re}\bigl(\chi^2(p)^k p^{-k(\sigma + 2it)}\bigr)
+&= \frac{\cos\bigl(2k(\theta_p - t\log p)\bigr)}{p^{k\sigma}}
+\end{aligned}
+$$
+
+が成り立つ。
+
+<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (3)の級数$\log L(s, \psi) = \sum_{p \in \mathcal{P}}\sum_{k=1}^\infty \frac{\psi(p)^k}{k p^{ks}}$は$\operatorname{Re}(s) > 1$で絶対収束し、$\exp\bigl(\log L(s, \psi)\bigr) = L(s, \psi)$を満たす。実部と絶対収束和を交換し、$\phi_{p, k} := k(\theta_p - t\log p)$とおいて<!--ref:pnt#lem-30-1|第{n}章 §{n}.1 補題 {n}.1-->[第30章 §30.1 補題 30.1](./ch30-pnt-and-classical-wall.md#lem-30-1)<!--/ref--> ($3 + 4\cos\phi + \cos 2\phi \ge 0$)を適用すると、
+
+$$
+\begin{aligned}
+&3\log L(\sigma, \chi_0) + 4\operatorname{Re}\log L(\sigma + it, \chi) \\
+&\qquad + \operatorname{Re}\log L(\sigma + 2it, \chi^2) \\
+&\quad = \sum_{p \nmid q}\sum_{k=1}^\infty \frac{3 + 4\cos\phi_{p, k} + \cos(2\phi_{p, k})}{k\,p^{k\sigma}} \\
+&\quad \ge 0
+\end{aligned}
+$$
+
+を得る。$\log L(\sigma, \chi_0) \in \mathbb{R}$と<!--ref:complex-powers#prop-6-2|第{n}章 §{n}.3 命題 {n}.2-->[第6章 §6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->の$\lvert e^z\rvert = e^{\operatorname{Re} z}$から両辺の指数をとれば、
+
+$$
+L(\sigma, \chi_0)^3\,\bigl\lvert L(\sigma + it, \chi)\bigr\rvert^4\,\bigl\lvert L(\sigma + 2it, \chi^2)\bigr\rvert \ge 1
+$$
+
+が従う。また<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (2)より$L(\sigma, \chi_0) = \zeta(\sigma)\prod_{p \mid q}(1 - p^{-\sigma})$であり、$q = 1$では空積$1$、$q \ge 2$でも各$p \mid q$で$0 < 1 - p^{-\sigma} < 1$が成り立つから$0 < L(\sigma, \chi_0) \le \zeta(\sigma)$であり、第$1$不等式も同時に示される。
+
+**(2)** $t \in \mathbb{R} \setminus \{0\}$を固定し、背理法により$L(1 + it, \chi) = 0$と仮定して矛盾を導く。
+
+<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref-->により、任意の法$q$の指標$\psi \bmod q$について$L(s, \psi)$は$\Omega_+ = \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\} \setminus \{1\}$上で正則である。いま$t \ne 0$であるため、点$1 + it$も点$1 + 2it$も極の候補$s = 1$とは一致せず、ともに開領域$\Omega_+$に属する。
+
+したがって第$2$因子$L(s, \chi)$は$s = 1 + it$で正則であり、仮定$L(1 + it, \chi) = 0$より
+
+$$
+\begin{aligned}
+\lim_{\sigma \to 1+}\frac{L(\sigma + it, \chi)}{\sigma - 1}
+&= \lim_{\sigma \to 1+}\frac{L\bigl(1 + it + (\sigma - 1), \chi\bigr) - L(1 + it, \chi)}{\sigma - 1} \\
+&= L'(1 + it, \chi) \in \mathbb{C}
+\end{aligned}
+$$
+
+が有限値に収束する。第$3$因子$L(s, \chi^2)$についても、たとえ$\chi$が実指標で$\chi^2 = \chi_0$（あるいは$\chi = \chi_0$）であっても$1 + 2it \in \Omega_+$ゆえ点$1 + 2it$で連続であり、$\lim_{\sigma \to 1+} L(\sigma + 2it, \chi^2) = L(1 + 2it, \chi^2) \in \mathbb{C}$が有限値として存在する。さらに第$1$因子については<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref--> (2)より$\lim_{\sigma \to 1+}(\sigma - 1)L(\sigma, \chi_0) = \frac{\varphi(q)}{q}$である。
+
+ここで任意の実数$\sigma > 1$に対し(1)の不等式を整理すると、$\sigma - 1 > 0$ゆえ
+
+$$
+\begin{aligned}
+&(\sigma - 1)\cdot\bigl((\sigma - 1)L(\sigma, \chi_0)\bigr)^3 \\
+&\qquad \cdot\left\lvert\frac{L(\sigma + it, \chi)}{\sigma - 1}\right\rvert^4\cdot\bigl\lvert L(\sigma + 2it, \chi^2)\bigr\rvert \\
+&\quad = L(\sigma, \chi_0)^3\,\bigl\lvert L(\sigma + it, \chi)\bigr\rvert^4\,\bigl\lvert L(\sigma + 2it, \chi^2)\bigr\rvert \ge 1
+\end{aligned}
+$$
+
+となる。$\sigma \to 1+$の極限をとると、右端$3$因子がいずれも有限極限（$\bigl(\frac{\varphi(q)}{q}\bigr)^3$、$\lvert L'(1 + it, \chi)\rvert^4$、$\lvert L(1 + 2it, \chi^2)\rvert$）に収束する一方、先頭の$(\sigma - 1)$が$0$に収束するため左辺全体は$0$に収束し、$0 \ge 1$という矛盾が生じる。よってすべての$t \in \mathbb{R} \setminus \{0\}$で$L(1 + it, \chi) \ne 0$である。
+
+**(3)** 任意の法$q$の指標$\chi \bmod q$に対し、<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (1)より開半平面$\operatorname{Re}(s) > 1$上で$L(s, \chi) \ne 0$であり、境界$\operatorname{Re}(s) = 1$上の点$s = 1 + it$（$t \ne 0$）でも(2)により$L(1 + it, \chi) \ne 0$である。
+
+非主指標$\chi \ne \chi_0$では<!--ref:dirichlet-l-continuation#thm-45-1|第{n}章 §{n}.2 定理 {n}.1-->[第45章 §45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref--> (1)より$s = 1$も含めて$\operatorname{Re}(s) > 0$（とくに$\operatorname{Re}(s) \ge 1$）で正則であり、さらに残る一点$s = 1$でも<!--ref:l1-nonvanishing#prop-46-1|命題 {n}.1-->[命題 46.1](#prop-46-1)<!--/ref--> (2)より$L(1, \chi) \ne 0$が成り立つから、閉半平面$\operatorname{Re}(s) \ge 1$全体で零点を持たない。また主指標$\chi_0$は同定理(2)により$\{\operatorname{Re}(s) \ge 1\} \setminus \{1\}$で正則（$s = 1$は単純極）であり、同集合上で零点を持たない。$\blacksquare$
+
+ここで最初の具体例である法$q = 4$に立ち返ってみよう。主指標$L(s, \chi_{0, 4}) = (1 - 2^{-s})\zeta(s)$は$s = 1$に留数$\frac{\varphi(4)}{4} = \frac{1}{2}$の単純極を持ち、因子$1 - 2^{-s}$の零点$s = \frac{2\pi i k}{\log 2}$はすべて虚軸$\operatorname{Re}(s) = 0$上に並んでいるため、$\{\operatorname{Re}(s) \ge 1\} \setminus \{1\}$上で確かに零点を持たない。また実非主指標$L(s, \chi_4)$は$L(1, \chi_4) = \frac{\pi}{4} > 0$をとるだけでなく、$\operatorname{Re}(s) = 1$上のあらゆる高さ$1 + it$（$t \ne 0$）でも消えないことが、対数級数ではなく正値性に基づく<!--ref:l1-nonvanishing#thm-46-2|定理 {n}.2-->[定理 46.2](#thm-46-2)<!--/ref-->から保証された。
+
+こうして実点$s = 1$での非消滅が確立されたことで、次章（<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）では$s \to 1+$の極限から直ちにディリクレの算術級数定理と均等なディリクレ密度$\frac{1}{\varphi(q)}$を導ける。一方、閉半平面$\operatorname{Re}(s) \ge 1$全体の無零点性は、後に関数等式（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->〜<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->）で$\operatorname{Re}(s) \le 0$を折り返したとき非自明零点を開臨界帯$0 < \operatorname{Re}(s) < 1$に閉じ込める要となり、さらに第XVII部（<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->）の誤差評価にもそのまま効いてくる。しかし、まずは実数$s \to 1+$の解析だけで素数の並び方についてどこまで言い切れるのか——次章でその答えと限界を見極めよう。
 
 ---
 

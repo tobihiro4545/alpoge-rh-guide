@@ -1,8 +1,8 @@
 # 第<!--chnum:frobenius-function-field-->35<!--/chnum-->章 多項式環のゼータ関数と平行世界の辞書——既約多項式定理と積公式
 
-第IV部「有限体と曲線上のリーマン予想」では、整数環$\mathbb{Z}$とは異なる原理で動く有限体上の多項式環や代数曲線を通じて、なぜ平行世界ではリーマン予想の類似が成り立つのかを解き明かしていく。<!--ch:polynomial-rings..frobenius-orbits-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第34章](./ch34-frobenius-orbits.md)<!--/ch-->では、体上の多項式環$\mathbb{F}[T]$の一意分解から素数冪位数$q = p^r$の有限体$\mathbb{F}_q$、そして標数$p$のフロベニウス写像と$X^{q^n} - X$の軌道分解までを築いた。
+前章の<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->で私たちは、有限体の拡大$\mathbb{F}_{q^n}/\mathbb{F}_q$のフロベニウス軌道分解から次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$（たとえば$\mathbb{F}_4/\mathbb{F}_2$における$4 = 1 \cdot 2 + 2 \cdot 1$）を導いた。しかし軌道分解の計算だけでは、この等式がゼータ関数やオイラー積とどう結びつき、一般の次数$d$に既約多項式が何個あって主項$q^d/d$からどれだけずれるのかまではまだ取り出せていない。また多項式環$\mathbb{F}_q[T]$の世界ですでに平方根誤差が現れるのだとすれば、なぜ私たちはそこで立ち止まらず、さらに「曲線」へ進む必要があるのだろうか。
 
-では、多項式環$\mathbb{F}_q[T]$で素数定理やゼータ関数の「平行世界版」を作ると、なぜ整数の世界よりはるかに明快な姿が現れるのだろうか。整数環$\mathbb{Z}$のゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）では、$n^{-s} = \exp(-s\log n)$に現れる$\log n$が等間隔ではなく、整数の素数分布の誤差の評価は零点の実部と関係していた（<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）。これに対し、$\mathbb{F}_q[T]$のモニック多項式$f$にはノルム$\mathrm{N}(f) = q^{\deg f}$が定まり、次数$d = \deg f \in \mathbb{Z}_{\ge 0}$に対して$\mathrm{N}(f)^{-s} = \exp(-s\cdot d\log q)$の$d\log q$が等間隔になる。ここで$\frac{1}{n}$と$\frac{1}{q^d}$は$s = 1$における個々の重みにすぎず、それらの総和（$\sum_{n=1}^\infty \frac{1}{n}$や、次数$d$のモニック多項式$q^d$個にわたる$\sum_{d=0}^\infty q^d\cdot\frac{1}{q^d}$）はいずれも発散するが、$\operatorname{Re}(s) > 1$では同じ重み$q^{-ds} = u^d$（$u = q^{-s},\ 0 < \lvert u\rvert < \frac{1}{q}$）を持つ次数$d$のモニック多項式がちょうど$q^d$個ずつ揃うため、無限和は単一変数$u$の等比級数$\sum_{d=0}^\infty q^d u^d$へまとまり、$\frac{1}{1 - qu}$という初等的な有理関数へ閉じるのである。
+第VI部「有限体で素数を数え直す」の締めくくりとなる本章では、多項式環$\mathbb{F}_q[T]$のモニック多項式を自然数、モニック既約多項式を素数に見立ててゼータ関数を組み、なぜ整数の世界よりはるかに明快な姿が現れるのかを確かめつつ、その到達点と限界の両方を見届ける。実際、整数環$\mathbb{Z}$のゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）では、$n^{-s} = \exp(-s\log n)$に現れる$\log n$が等間隔ではなく、整数の素数分布の誤差の評価は零点の実部と関係していた（<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->）。これに対し、$\mathbb{F}_q[T]$のモニック多項式$f$にはノルム$\mathrm{N}(f) = q^{\deg f}$が定まり、次数$d = \deg f \in \mathbb{Z}_{\ge 0}$に対して$\mathrm{N}(f)^{-s} = \exp(-s\cdot d\log q)$の$d\log q$が等間隔になる。ここで$\frac{1}{n}$と$\frac{1}{q^d}$は$s = 1$における個々の重みにすぎず、それらの総和（$\sum_{n=1}^\infty \frac{1}{n}$や、次数$d$のモニック多項式$q^d$個にわたる$\sum_{d=0}^\infty q^d\cdot\frac{1}{q^d}$）はいずれも発散するが、$\operatorname{Re}(s) > 1$では同じ重み$q^{-ds} = u^d$（$u = q^{-s},\ 0 < \lvert u\rvert < \frac{1}{q}$）を持つ次数$d$のモニック多項式がちょうど$q^d$個ずつ揃うため、無限和は単一変数$u$の等比級数$\sum_{d=0}^\infty q^d u^d$へまとまり、$\frac{1}{1 - qu}$という初等的な有理関数へ閉じるのである。
 
 本章は次の道筋で進み、多項式環のゼータ関数から数体と関数体の「平行世界の辞書」までを完結させる：
 
@@ -13,9 +13,7 @@
 - **<!--ref:frobenius-function-field#sec-35-3|§{n}.3-->[§35.3](#sec-35-3)<!--/ref-->（無限遠と積公式・関数等式）**
   無限遠素点$\infty$を導入して有理関数体$\mathbb{F}_q(T)$の積公式と、射影直線$\mathbb{P}^1$の完備化ゼータ関数$Z_{\mathbb{P}^1}(u)$の対称な関数等式を証明する。
 - **<!--ref:frobenius-function-field#sec-35-4|§{n}.4-->[§35.4](#sec-35-4)<!--/ref-->（数体と関数体の対応）**
-  有理数体$\mathbb{Q}$と$\mathbb{F}_q(T)$の対応表およびフロベニウス写像の有無をはじめとする3つの本質的差異を整理する。
-
-本章で扱う射影直線$\mathbb{P}^1$は種数$g = 0$であり、そのゼータ関数は零点を持たない。しかし「アフィン側のオイラー積だけでは非対称であり、無限遠点を補った射影モデル上で初めて関数等式が整う」という本章の発見こそが、次章（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->）で二重被覆曲線$y^2 = f(x)$の滑らかな射影モデルと合同ゼータ関数$Z(C, u)$を構成する直接の動機になる。種数$g \ge 1$の曲線の合同ゼータにおける逆根の絶対値が$\sqrt{q}$であることと全ての拡大における点個数の平方根誤差の同値性、そしてステパノフ法による証明は<!--ch:congruence-zeta..stepanov-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で順に証明する（本章では先行する構造の予告にとどめる）。
+  有理数体$\mathbb{Q}$と$\mathbb{F}_q(T)$の対応表およびフロベニウス写像の有無をはじめとする$3$つの本質的差異を整理し、$\mathbb{P}^1$には未知の零点も点個数の誤差も現れないため第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）の曲線へ進む必要性を計算例で確かめる。
 
 ---
 
@@ -209,7 +207,7 @@ $$
 任意次数既約多項式の存在、$X^{q^n} - X$の既約分解による次数恒等式$q^n = \sum_{d \mid n} d\,I_q(d)$、および対数微分による$\psi_q(n) = \sum_{d \mid n} d\,I_q(d) = q^n$。
 :::
 
-<!--ref:frobenius-function-field#thm-35-1|定理 {n}.1-->[定理 35.1](#thm-35-1)<!--/ref--> (2)で得た恒等式$\psi_q(n) = \sum_{d \mid n} d\,I_q(d) = q^n$（あるいは<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (4)のフロベニウス軌道分解）では、整数世界の$\psi(x) \sim x$とは違って誤差項が一切現れない。ここにメビウスの反転公式を適用すれば、各次数$d$のモニック既約多項式の個数$I_q(d)$が閉じた明示式として求まり、しかもその主項$\frac{q^d}{d}$との差がすべての素数冪$q$と次数$d$について一様な平方根誤差で抑えられることが直ちに証明できる。
+<!--ref:frobenius-function-field#thm-35-1|定理 {n}.1-->[定理 35.1](#thm-35-1)<!--/ref--> (2)で得た恒等式$\psi_q(n) = \sum_{d \mid n} d\,I_q(d) = q^n$（あるいは<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref--> (4)のフロベニウス軌道分解）では、整数世界の$\psi(x) \sim x$とは違って誤差項が一切現れない。ここにメビウスの反転公式を適用すれば、各次数$d$のモニック既約多項式の個数$I_q(d)$が閉じた明示式として求まる。しかも$d$より真に小さい正の約数$m \mid d$（$m < d$）は必ず元の次数の半分以下（$m \le \lfloor d/2\rfloor \le d/2$）になるため、ノルム$q^d$で測れば高々$(q^d)^{1/2} = q^{d/2}$の寄与しか持たず、$I_q(d)$の主項$q^d/d$からのずれがすべての素数冪$q$と次数$d$について一様な平方根誤差で抑えられることが直ちに証明できる。
 
 <a id="cor-35-1"></a>
 > **系 35.1（無条件：既約多項式の個数公式と平方根誤差の一様上界）**
@@ -259,7 +257,7 @@ $$
 
 となるため、任意の素数冪$q \ge 2$と任意の次数$d \in \mathbb{N}$に対して$I_q(d) \ge 1$が従う（これは<!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref--> (4)における任意次数既約多項式の存在の数え上げによる別証でもある）。
 
-**(2)** $d = 1$では$I_q(1) - \frac{q^1}{1} = q - q = 0$であり主張は自明に成り立つ。$d \ge 2$とする。$k \mid d$かつ$k \ge 2$ならば真約数$m := d/k$は$1 \le m \le \lfloor d/2\rfloor$を満たす相異なる正整数を走る。よって$k = 1$の項$q^d$を差し引き、三角不等式と$\lvert\mu(k)\rvert \le 1$を適用すると、
+**(2)** $d = 1$では$I_q(1) - \frac{q^1}{1} = q - q = 0$であり主張は自明に成り立つ。$d \ge 2$とする。$k \mid d$かつ$k \ge 2$ならば真約数$m := d/k$は必ず元の次数の半分以下、すなわち$1 \le m \le \lfloor d/2\rfloor$を満たす相異なる正整数を走る。よって$k = 1$の項$q^d$を差し引き、三角不等式と$\lvert\mu(k)\rvert \le 1$を適用すると、
 
 $$
 \begin{aligned}
@@ -290,7 +288,9 @@ $$
 整数の世界では、<!--ref:pnt#thm-30-2|第{n}章 定理 {n}.2-->[第30章 定理 30.2](./ch30-pnt-and-classical-wall.md#thm-30-2)<!--/ref-->で証明した古典的評価が$\pi(x) = \operatorname{li}(x) + O\bigl(x\exp(-c_2\sqrt{\log x})\bigr)$であり、平方根誤差$O(\sqrt{x}\log x)$はリーマン予想と同値です（<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->）。一方$\mathbb{F}_q[T]$では$\zeta_{\mathbb{F}_q[T]}(s)$に零点がなく$\psi_q(n) = q^n$が誤差ゼロで成り立つため、$I_q(d)$の平方根規模の誤差$O(q^{d/2}/d)$は$\psi_q(d)$からメビウス反転によって高次の素数冪（$k \ge 2$、次数$d/k \le d/2$の既約多項式のべき）を取り除く際に生まれる寄与です。
 :::
 
-参考として、小さな$q$と次数$d$に対する既約多項式個数$I_q(d)$と漸近主項$q^d/d$との比較を次の表にまとめる。
+まず<!--ref:frobenius-function-field#cor-35-1|系 {n}.1-->[系 35.1](#cor-35-1)<!--/ref--> (1)の公式を$\mathbb{F}_2$（$q = 2$）の次数$d = 2, 3$に当てはめてみよう。$d = 2$では約数$k = 1, 2$に対して
+$I_2(2) = \frac{1}{2}\bigl(\mu(1)\cdot 2^2 + \mu(2)\cdot 2^1\bigr) = \frac{4 - 2}{2} = 1$
+となり、<!--ref:frobenius-orbits#sec-34-3|第{n}章 §{n}.3-->[第34章 §34.3](./ch34-frobenius-orbits.md#sec-34-3)<!--/ref-->で見つけた唯一の$2$次既約多項式$X^2 + X + 1$の個数と一致する。同様に$d = 3$では約数$k = 1, 3$から$I_2(3) = \frac{1}{3}(2^3 - 2^1) = 2$を得る（実際$T^3 + T + 1$と$T^3 + T^2 + 1$の$2$個である）。この計算をいくつかの小さな$q$と$d$へ広げた結果を、漸近主項$q^d/d$との比較として次の表にまとめる。
 
 <a id="table-35-1"></a>
 
@@ -313,6 +313,8 @@ $$
 | $9$ | $3$ | $729$ | $240$ | $243$ | $-3$ |
 
 <!--ref:frobenius-function-field#table-35-1|表 {n}.1-->[表 35.1](#table-35-1)<!--/ref-->を読む際は、<!--ref:frobenius-function-field#cor-35-1|系 {n}.1-->[系 35.1](#cor-35-1)<!--/ref--> (2)が上から抑えている**誤差の絶対値**$\left\lvert I_q(d) - \frac{q^d}{d}\right\rvert$と、右端列に並べた**符号付きの誤差**$I_q(d) - \frac{q^d}{d}$を区別して見てみよう。$d = 2$と$d = 4$では符号付きの誤差がちょうど$-\frac{q^{d/2}}{d}$になり、誤差の絶対値が$\frac{q^{d/2}}{d}$に張り付いているのに対し、奇数の次数$d = 3$では符号付きの誤差が$-\frac{q}{3}$となり、その絶対値$\frac{q}{3}$は平方根規模$\frac{q^{3/2}}{3}$より真に小さくとどまっている（$d = 3$には$1$以外の無平方約数が$k = 3$のみであるためである）。また$d \ge 2$のどの行でも符号付きの誤差は常に負になっているが、これは<!--ref:frobenius-function-field#thm-35-1|定理 {n}.1-->[定理 35.1](#thm-35-1)<!--/ref--> (2)の等式から$d\,I_q(d) - q^d = -\sum_{\substack{m \mid d \\ m < d}} m\,I_q(m) < 0$（真約数からの寄与を差し引くため）であることの直接の現れである。
+
+ここで強調しておきたいのは、この平方根誤差の正体である。次数で重み付けして既約式のべき乗（$P^k$）をすべて含めた$\psi_q(n) = q^n$では誤差が**恒等的に$0$**であり、<!--ref:frobenius-function-field#cor-35-1|系 {n}.1-->[系 35.1](#cor-35-1)<!--/ref--> (2)の誤差$O(q^{d/2}/d)$は既約多項式だけに絞る際に高次べきを差し引くことで生じたにすぎない。整数の世界で対応するのは、<!--ref:prime-map#lem-3-1|第{n}章 §{n}.1 補題 {n}.1-->[第3章 §3.1 補題 3.1](./ch03-chebyshev-and-prime-error.md#lem-3-1)<!--/ref-->で無条件に証明した$0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$（素数べきの差し引き）であって、ゼータの非自明零点が引き起こす$\psi(x) - x$の振動誤差や、次部（第VII部）の曲線で新たに現れる点個数の誤差とは別の起源である。
 
 ---
 
@@ -463,7 +465,7 @@ $p$乗・$q$乗フロベニウス準同型、$\zeta_{\mathbb{F}_q[T]}(s)$と$I_q
 <!--ref:frobenius-function-field#prop-35-1|命題 {n}.1-->[命題 35.1](#prop-35-1)<!--/ref-->の積公式と2つのゼータの差異を、具体的な有理式と級数展開で手計算して確認しよう。
 
 **手計算による検証（$\mathbb{F}_2(T)$ の積公式と $Z_{\mathbb{F}_2[T]}(u)$ 対 $Z_{\mathbb{P}^1}(u)$）.**
-$\mathbb{F}_2(T)$の有理式$R(T) := \frac{T^3 + T + 1}{T^2(T + 1)}$を考える。分母・分子の既約因子は$P_1 = T$（次数$1$、$\nu_T(R) = -2$）、$P_2 = T + 1$（次数$1$、$\nu_{T+1}(R) = -1$）、および<!--ex:frobenius-orbits#exr-34-1|第{n}章 問題 {n}.1-->[第34章 問題 34.1](../exercises/ex34.md#exr-34-1)<!--/ex-->で既約性を確かめた$P_3 = T^3 + T + 1$（次数$3$、$\nu_{P_3}(R) = +1$）のみである。一方、無限遠での付値は$\nu_\infty(R) = \deg(T^2(T+1)) - \deg(T^3 + T + 1) = 3 - 3 = 0$となる。したがって
+$\mathbb{F}_2(T)$の有理式$R(T) := \frac{T^3 + T + 1}{T^2(T + 1)}$を考える。分母・分子の既約因子は$P_1 = T$（次数$1$、$\nu_T(R) = -2$）、$P_2 = T + 1$（次数$1$、$\nu_{T+1}(R) = -1$）、および$P_3 = T^3 + T + 1$（$P_3(0) = 1 \ne 0,\ P_3(1) = 1 + 1 + 1 = 1 \ne 0$ゆえ<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より既約、次数$3$、$\nu_{P_3}(R) = +1$）のみである。一方、無限遠での付値は$\nu_\infty(R) = \deg(T^2(T+1)) - \deg(T^3 + T + 1) = 3 - 3 = 0$となる。したがって
 
 $$
 \begin{aligned}
@@ -507,9 +509,13 @@ $$
 \xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s)
 $$
 
-では、無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$の$s = 0$の単純極と$\zeta(s)$の$s = 1$の単純極を因子$\frac{1}{2}s(s - 1)$で打ち消しているため$\xi(s)$は$\mathbb{C}$上の**整関数**になる。これに対し、関数体側の対称形$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s) = \frac{1}{(q^s - 1)(1 - q^{1 - s})}$は極を消去する因子を持たないため、$\mathbb{C}$上の**有理型関数**であり、直線$\operatorname{Re}(s) = 0, 1$上に周期的な単純極を持つ。次章（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->）で二重被覆曲線の滑らかな射影モデルと合同ゼータ関数$Z(C, u)$を導入し、続く<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で一般の種数$g$の関数等式へ進むと、この関係は$Z\bigl(C, \frac{1}{qu}\bigr) = q^{1 - g} u^{2 - 2g} Z(C, u)$という形へ自然に拡張されることになる。
+では、無限素点因子$\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)$の$s = 0$の単純極と$\zeta(s)$の$s = 1$の単純極を因子$\frac{1}{2}s(s - 1)$で打ち消しているため$\xi(s)$は$\mathbb{C}$上の**整関数**になる。これに対し、関数体側の対称形$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s) = \frac{1}{(q^s - 1)(1 - q^{1 - s})}$は極を消去する因子を持たないため、$\mathbb{C}$上の**有理型関数**であり、直線$\operatorname{Re}(s) = 0, 1$上に周期的な単純極を持つ。
 
-これで数体$\mathbb{Q}$の世界と関数体$\mathbb{F}_q(T)$の世界を対比する見取り図が整った。両世界の対応を1つの一覧表（<!--ref:frobenius-function-field#table-35-2|表 {n}.2-->[表 35.2](#table-35-2)<!--/ref-->）にまとめよう。
+しかもここで見落としてはならない限界がある。無限遠点$\infty$を補って関数等式まで整えたにもかかわらず、射影直線$\mathbb{P}^1(\mathbb{F}_{q^n})$の有理点の個数は$q^n + 1$ちょうどであって**点個数の誤差が恒等的に$0$**であり、完備化ゼータ$Z_{\mathbb{P}^1}(u) = \frac{1}{(1 - u)(1 - qu)}$の**分子は定数$1$**にすぎない。ここには大きさを未知のまま評価したい非自明な零点（逆根）が$1$つも現れないのである。
+
+ところが方程式を$1$つ書いて$2$変数の「曲線」へ移った途端、景色が一変する。たとえば素体$\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$上で方程式$y^2 = x^3 + x + 1$の解$(x, y) \in \mathbb{F}_5^2$を数えてみよう。平方数は$0^2 = 0,\ (\pm 1)^2 = 1,\ (\pm 2)^2 = 4$だけなので、$x = 0, 1, 2, 3, 4$に対して右辺$x^3 + x + 1 \bmod 5$を計算すると順に$1, 3, 1, 1, 4$となり、$y$の解の個数は$2 + 0 + 2 + 2 + 2 = 8$個になる。アフィン直線の$5$点（平均$1$個ずつ）からすでに$+3$のずれが生じており、無限遠点$1$個を補った点個数$N_1 = 9$は$5 + 1 = 6$から$+3$だけずれている。実は第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->）で学ぶ滑らかな射影曲線$C/\mathbb{F}_q$では、合同ゼータ関数が$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$という形になり、**点個数の誤差$N_n - (q^n + 1)$を生み出す非自明な分子多項式$P(u)$の逆根$\alpha_j$（期待される絶対値$\sqrt{q}$）が初めて登場する**。だからこそ、零点の位置と平方根誤差を自分の手で証明するためには、多項式環$\mathbb{F}_q[T]$と射影直線$\mathbb{P}^1$で止まらず、次章からの曲線へと進む必要がある。
+
+この到達点と限界の両方を踏まえ、数体$\mathbb{Q}$の世界と関数体$\mathbb{F}_q(T)$の世界を対比する辞書として、両世界の対応を<!--ref:frobenius-function-field#table-35-2|表 {n}.2-->[表 35.2](#table-35-2)<!--/ref-->に整理しよう。
 
 <a id="table-35-2"></a>
 
@@ -538,10 +544,10 @@ $$
    最も決定的なのが第3の差である。標数$p$の関数体やその拡大体の上には、$(x + y)^q = x^q + y^q$を満たす体自己準同型$\mathrm{Frob}_q\colon x \mapsto x^q$が存在する。ところが標数$0$の有理数体$\mathbb{Q}$上の体自己準同型は、$1 \mapsto 1$から整数$n \mapsto n$、さらに分数$a/b \mapsto a/b$が強制されるため**恒等写像ただ1つしか存在しない**。数体$\mathbb{Q}$自体には、$x^p$のように加法を保ったまま元のサイズをべき乗へ押し上げる写像が存在しないのである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：フロベニウスの行方と「整数上の代替装置」
-1. **次章〜<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->（曲線版RHとステパノフ法）**
+1. **第VII部（<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->：曲線版RHとステパノフ法）**
    $\mathbb{P}^1$の合同ゼータ$Z(\mathbb{P}^1, u) = \frac{1}{(1 - u)(1 - qu)}$（種数$g = 0$）は分子が定数$1$で零点を持ちませんが、次章（<!--ch:curve-models-zeta-->[第36章](./ch36-curves-and-closed-points.md)<!--/ch-->）では奇標数の有限体$\mathbb{F}_q$上の無平方な非定数多項式$f(x) \in \mathbb{F}_q[x]$が定める$y^2 = f(x)$の滑らかな射影モデル——$g = 1$の楕円曲線や$g \ge 2$の超楕円曲線を含む一般種数$g$の二重被覆——と閉点オイラー積による合同ゼータ関数$Z(C, u)$を導入します。続く<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で$g \ge 1$の分子に$2g$次の多項式$P(u)$が現れて零点が$\lvert u\rvert = q^{-1/2}$（$\operatorname{Re}(s) = \frac{1}{2}$）に並ぶ意味と平方根誤差との同値性を定式化し、<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、フロベニウス$X^q$とハッセ微分を組み合わせたステパノフ法により、射影モデルと合同ゼータ関数の有理性・関数等式には文献の結果を用いつつ、有理点個数の鋭い境界へと進みます。
-2. **第VI部〜第VIII部（<!--ch:number-fields..grh-rh-completion-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->への類比）**
-   $\mathbb{Q}$自体には$p$乗をとるフロベニウス自己準同型はありませんが、$K$が$2$次体で有理素数$p$が不活性のときには整数環の剰余環$\mathcal{O}_K/p\mathcal{O}_K$が$2$次拡大体$\mathbb{F}_{p^2}$となり、一般のCM体でも最大総実部分体の素イデアルがそのCM体で不活性なとき剰余体の$2$次拡大が現れて、局所的なフロベニウス自己同型が顔を出します（<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）。第VI部〜第VIII部で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）では、この不活性素数による高い可除性とテータリフトの連鎖が、関数体におけるフロベニウスと高い重複度の役割に対応する構造上の類比として働きます。
+2. **第X部・第XIII部〜第XV部（<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->、<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->への類比）**
+   $\mathbb{Q}$自体には$p$乗をとるフロベニウス自己準同型はありませんが、$K$が$2$次体で有理素数$p$が不活性のときには整数環の剰余環$\mathcal{O}_K/p\mathcal{O}_K$が$2$次拡大体$\mathbb{F}_{p^2}$となり、一般のCM体でも最大総実部分体の素イデアルがそのCM体で不活性なとき剰余体の$2$次拡大が現れて、局所的なフロベニウス自己同型が顔を出します（第X部：<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）。第XIII部〜第XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）で学ぶ**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の証明（[`[Alp26]`](../references/bibliography.md#bib-alp26)）では、この不活性素数による高い可除性とテータリフトの連鎖が、関数体におけるフロベニウスと高い重複度の役割に対応する構造上の類比として働きます。
 :::
 
 ---
