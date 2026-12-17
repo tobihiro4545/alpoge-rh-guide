@@ -1,14 +1,16 @@
 # 第<!--chnum:theta-kernels-seesaw-->70<!--/chnum-->章 重み付きテータ核と有限シーソー恒等式——シンプレクティック空間と簡約双対対
 
-重み$\mu = \bigl(\frac{1}{16}, \frac{1}{8}\bigr)$のベクトル$f = {}^t(2, -1)$と重み$\nu = \bigl(1, \frac{1}{2}\bigr)$のベクトル$g = {}^t(1, i)$を、複素核$K = \begin{pmatrix} 1 & i \\ 2 & 1 - i \end{pmatrix}$で結び合わせる。$f$を重み$\mu$と核$K$で送った順方向像$Lf$と$g$の$\nu$-内積を計算しても、逆に$g$を重み$\nu$と共役核$\overline{K}$で引き戻した逆方向像$L^* g$と$f$の$\mu$-内積を計算しても、値は同じになる（本書の内積は第$1$変数が反線形・第$2$変数が線形）：
+<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->で扱った質量重み$\mu = \bigl(\frac{1}{16}, \frac{1}{8}\bigr)$とベクトル$f = {}^t(2, -1)$に対し、重み$\nu = \bigl(1, \frac{1}{2}\bigr)$のベクトル$g = {}^t(1, i)$を複素核$K = \begin{pmatrix} 1 & i \\ 2 & 1 - i \end{pmatrix}$で結び合わせる。$f$を重み$\mu$と核$K$で送った順方向像$Lf$と$g$の$\nu$-内積を計算しても、逆に$g$を重み$\nu$と共役核$\overline{K}$で引き戻した逆方向像$L^* g$と$f$の$\mu$-内積を計算しても、値は同じになる（本書の内積は第$1$変数が反線形・第$2$変数が線形）：
 
 $$
 \langle g, Lf\rangle_\nu = \langle L^* g, f\rangle_\mu = \frac{3(1 - i)}{16}.
 $$
 
-なぜ一本の写像ではなく、二本のテータリフトの鎖を用意するのか。総定値なユニタリ群上の鎖では、リフトが有限類集合上の重み付き和になるため、各段でテータ関数の原点微分の大きさと不活性素数での可除性（<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->）を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できる（<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）。
+直前の第XIII部（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）では、総正定値側のCMテータ級数の原点高階微分によって不活性素数での強い可除性を引き出し、座標衝突を半数以下に抑える疎集合と分解素数対を備えた許容データ（<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->）を構成した。しかし「$0$はどの素数冪でも割り切れ、どんな正の上界よりも小さい」ため、作った量が$0$や少数の従属な方向に潰れていないことを別に保証しなければ、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->が求める素数冪残差の片側上界には届かない。
 
-本章の目標は、両者の長所を終点の同じ空間に効かせるための等式——**保型シーソー恒等式**——を明確に据えることである。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で選んだ衝突回数を制御する許容データのもとで、有限和の随伴と分岐射影・定数吸収を本書で証明し、保型積分側の恒等式を適用して「下の鎖と上の鎖の一斉等式」を確立する。
+なぜここで二本のテータリフトの鎖が必要になるのか。総定値なユニタリ群上の鎖では、リフトが有限類集合上の重み付き和になるため、各段で整性と不活性素数での可除性を制御できる一方、独立な保型形式を多数取り出すのが難しい。逆に不定値空間から出発する鎖では、ポアンカレ級数を平行移動して動かすことで多くの独立な形式を検出できるものの、内積や周期が連続商空間上の積分になる。
+
+この両者を同じ終点空間で結び合わせる第一歩として、本章では$2$変数核で結ばれた二つの重み付き空間の間で順方向の和と逆方向の和を内積の中で入れ替え、部分空間への制限と逆向きリフトを釣り合わせる**有限シーソー恒等式**を証明する。さらにこの仕組みを保型形式の連続積分へ移す舞台となる**シンプレクティック空間**と**簡約双対対**を定義し、実際の空間列と二本の鎖の一斉等式は次章（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）で確立する。
 
 ---
 
@@ -28,9 +30,16 @@ $\mathbb{Z}[i]$上の$2$類のエルミート格子に対する重み付き格�
 
 ### 係数抽出から2変数核の随伴へ
 
-<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->では、$\mathbb{Z}[i]$上のエルミート格子$L_1, L_2$（$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）に対して、重み$\mu = (\frac{1}{16}, \frac{1}{8})$を伴うテータ写像$\Theta(f) = \frac{1}{16}f_1\theta_{L_1} + \frac{1}{8}f_2\theta_{L_2}$を調べた。$f = (2, -1)$のとき定数項が$0$になり、局所座標$u = e(\tau) = \exp(2\pi i\tau)$の$1$次の係数が$\frac{1}{2}$になることを確かめた。各格子$L_i$がノルム$n$を表す表現数を$r_{L_i}(n)$と書けば、$\Theta(f)$の第$n$フーリエ係数は、重み$\mu$のもとで第$1$変数に各$n$を固定したベクトル$\bigl(r_{L_1}(n), r_{L_2}(n)\bigr)$、第$2$変数に$f$をおいて内積をとった値に等しい。
+<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->では、$\mathbb{Z}[i]$上のエルミート格子$L_1, L_2$（$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）に対して、重み$\mu = (\frac{1}{16}, \frac{1}{8})$を伴うテータ写像$\Theta(f) = \frac{1}{16}f_1\theta_{L_1} + \frac{1}{8}f_2\theta_{L_2}$を調べた。$f = (2, -1)$は単純和なら$2 + (-1) = 1$になるところ、重み$\mu$を付けて足すことで定数項が$\frac{2}{16} - \frac{1}{8} = 0$と消え、局所座標$u = e(\tau) = \exp(2\pi i\tau)$の$1$次の係数が$\frac{1}{2}$になることを確かめた。各格子$L_i$がノルム$n$を表す表現数を$r_{L_i}(n)$と書けば、$\Theta(f)$の第$n$フーリエ係数は、重み$\mu$のもとで第$1$変数に各$n$を固定したベクトル$\bigl(r_{L_1}(n), r_{L_2}(n)\bigr)$、第$2$変数に$f$をおいて内積をとった値に等しい。
 
-係数を内積として読み取る視点は、ポアンカレ級数によって尖点形式のフーリエ係数を抽出した<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->から一貫して続いている。標数$p$のステパノフ法（<!--ref:stepanov#lem-41-1|第{n}章 補題 {n}.1-->[第41章 補題 41.1](./ch41-stepanov-method-proof.md#lem-41-1)<!--/ref-->・<!--ref:stepanov#thm-41-1|定理 {n}.1-->[定理 41.1](./ch41-stepanov-method-proof.md#thm-41-1)<!--/ref-->）が曲線を定める多項式の単根によって補助多項式の非零性を保証し、その次数と根の重複度を比べたのに対し、数体上では、<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->のように有限集合上の関数空間として捉えられる総定値側の空間などを起点に、$2$変数核で結ばれた二つの空間の間で内積を移し替える操作が要になる。まず有限集合の模型で、重み付き内積と核による順逆二つのリフトの関係を定めよう。
+係数を内積として読み取る視点は、ポアンカレ級数によって尖点形式のフーリエ係数を抽出した<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->から一貫して続いている。<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->のように総定値側の空間が有限集合上の重み付き空間として表されるとき、$2$変数核$K_{ji}$による和$(Lf)_j = \sum_{i \in I}\mu_i K_{ji} f_i$の相手側の重み付き空間$(\mathbb{C}^J, \langle \cdot, \cdot\rangle_\nu)$との内積$\langle g, Lf\rangle_\nu$を計算すると、有限和の順序交換から
+
+$$
+\sum_{j \in J}\nu_j \overline{g_j}\left(\sum_{i \in I}\mu_i K_{ji} f_i\right)
+= \sum_{i \in I}\mu_i\,\overline{\left(\sum_{j \in J}\nu_j \overline{K_{ji}}\,g_j\right)}\,f_i
+$$
+
+が現れ、逆向きの写像には終域の重み$\nu_j$と核の複素共役$\overline{K_{ji}}$が必然的に伴う。まず有限集合の模型で、重み付き内積と核による順逆二つのリフトの関係を定めよう。
 
 <a id="def-70-1"></a>
 > **定義 70.1（有限重み付き内積と$2$変数核のリフト・逆向きリフト）**
@@ -70,8 +79,8 @@ $L$も$L^*$も$\mathbb{C}$-線形写像として定義されます。$\langle g,
 $$
 \begin{aligned}
 K &= \begin{pmatrix} 1 & i \\ 2 & 1 - i \end{pmatrix}, \\
-f &= \begin{pmatrix} 2 \\ -1 \end{pmatrix}, \qquad
-g = \begin{pmatrix} 1 \\ i \end{pmatrix}
+f &= \begin{pmatrix} 2 \\ -1 \end{pmatrix}, \\
+g &= \begin{pmatrix} 1 \\ i \end{pmatrix}
 \end{aligned}
 $$
 
@@ -140,6 +149,20 @@ $$
 
 のように一般には一致が崩れる。実数値核では見えにくい共役の役割が、複素数の核では直ちに現れる。
 
+さらに、逆向きリフトで共役は残しても終域の重み$\nu$を落として$(\widehat{L}g)_i := \sum_{j \in J}\overline{K_{ji}}\,g_j$と誤るとどうなるだろうか。同じ例で計算すると、
+
+$$
+\begin{aligned}
+(\widehat{L}g)_1 &= 1\cdot 1 + 2\cdot i = 1 + 2i, \\
+(\widehat{L}g)_2 &= (-i)\cdot 1 + (1 + i)i = -1, \\
+\langle \widehat{L}g, f\rangle_\mu
+&= \frac{2(1 - 2i)}{16} + \frac{1}{8}
+= \frac{1 - i}{4} \ne \frac{3(1 - i)}{16}
+\end{aligned}
+$$
+
+となってこれも一致しない。第$2$成分の重み$\nu_2 = \frac{1}{2}$を落としたことで、二重和の$j = 2$の寄与が$2$倍に膨らんで随伴関係が壊れてしまうのである。
+
 ### 多段合成の順序反転とリース表現
 
 この随伴関係と多段合成の順序反転、および連続商積分による写像を定義する土台となる有限次元空間のリース表現を、まとめて証明しよう。
@@ -198,7 +221,7 @@ $$
 
 **(3)** 一意性は(1)と同様に$\langle v, h - h'\rangle_V = 0$へ$v = h - h'$を代入して従う。存在については、$\dim_{\mathbb{C}} V = 0$では$h = 0$が成り立つ。
 
-$d := \dim_{\mathbb{C}} V \ge 1$のとき、正規直交基底$(u_1, \dots, u_d)$の存在を確かめよう。任意の非零元$v \in V \setminus \{0\}$に対して正定値性から$\lVert v\rVert_V := \sqrt{\langle v, v\rangle_V} > 0$である。基底$(v_1, \dots, v_d)$から$v_1 \ne 0$ゆえ$u_1 := \lVert v_1\rVert_V^{-1}v_1$とおくと、$\operatorname{Span}_{\mathbb{C}}(u_1) = \operatorname{Span}_{\mathbb{C}}(v_1)$を張る正規直交系を得る。帰納的に$2 \le s \le d$に対し、$u_1, \dots, u_{s-1}$が$v_1, \dots, v_{s-1}$と同じ部分空間を張る正規直交系であるとき、
+$d := \dim_{\mathbb{C}} V \ge 1$のとき、反線形汎関数$\Lambda$の値を座標の積に直すため、まず任意の基底からグラム＝シュミットの正規直交化で正規直交基底$(u_1, \dots, u_d)$の存在を確かめよう。任意の非零元$v \in V \setminus \{0\}$に対して正定値性から$\lVert v\rVert_V := \sqrt{\langle v, v\rangle_V} > 0$である。基底$(v_1, \dots, v_d)$から$v_1 \ne 0$ゆえ$u_1 := \lVert v_1\rVert_V^{-1}v_1$とおくと、$\operatorname{Span}_{\mathbb{C}}(u_1) = \operatorname{Span}_{\mathbb{C}}(v_1)$を張る正規直交系を得る。帰納的に$2 \le s \le d$に対し、$u_1, \dots, u_{s-1}$が$v_1, \dots, v_{s-1}$と同じ部分空間を張る正規直交系であるとき、
 
 $$
 w_s := v_s - \sum_{r=1}^{s-1}\langle u_r, v_s\rangle_V u_r
@@ -270,7 +293,9 @@ $$
 
 大きな空間$G'$へ送った形式を部分集合$H'$へ制限する操作は、逆向きの核による$H' \to G$リフトの$H$への制限と内積でどのように釣り合うだろうか。まず有限集合の模型でこの関係を確かめよう。
 
-空でない有限重み付き集合$(G, \mu_G),\ (G', \nu_{G'})$と、空でない部分集合$H \subseteq G,\ H' \subseteq G'$をとる。一般の群の商積分で起こるように、部分集合側にも独自の正の重み$\mu_H \in \mathbb{R}_{>0}^H,\ \nu_{H'} \in \mathbb{R}_{>0}^{H'}$を許す。制限写像$\operatorname{Res}_H^G\colon \mathbb{C}^G \to \mathbb{C}^H$を$(\operatorname{Res}_H^G F)_h := F_h$（$h \in H$）で定め、重み補正つきの拡張写像$\operatorname{Ext}_H^G\colon \mathbb{C}^H \to \mathbb{C}^G$を
+空でない有限重み付き集合$(G, \mu_G),\ (G', \nu_{G'})$と、空でない部分集合$H \subseteq G,\ H' \subseteq G'$をとる。一般の群の商積分で起こるように、部分集合側にも独自の正の重み$\mu_H \in \mathbb{R}_{>0}^H,\ \nu_{H'} \in \mathbb{R}_{>0}^{H'}$を許す。制限写像$\operatorname{Res}_H^G\colon \mathbb{C}^G \to \mathbb{C}^H$を$(\operatorname{Res}_H^G F)_h := F_h$（$h \in H$）で定めるとき、拡張写像はどのように定義すべきだろうか。
+
+もし$H$の外を$0$で埋めるだけの単純な零拡張$(\widetilde{\operatorname{Ext}}_H^G f_H)_g := f_H(g)$（$g \in H$）、$0$（$g \notin H$）を用いると、大きな空間の重みで内積をとったとき$\sum_{h \in H} \mu_{G, h}\,\overline{f_H(h)}\,F_h$となって$G$側の重み$\mu_{G, h}$が残ってしまい、$\mu_H$-内積$\langle f_H, \operatorname{Res}_H^G F\rangle_{\mu_H}$に一致しない。そこで重み比で補正した拡張写像$\operatorname{Ext}_H^G\colon \mathbb{C}^H \to \mathbb{C}^G$を
 
 $$
 (\operatorname{Ext}_H^G f_H)_g := \begin{cases}
@@ -385,7 +410,7 @@ $$
 
 ### シンプレクティック空間とエルミート空間のテンソル積
 
-この有限和の仕組みを保型形式の世界へ移す舞台がシンプレクティック群と**双対対**である。必要な定義を整理しよう。
+この有限和の仕組みを保型形式の世界へ移すには、二つの異なるユニタリ群$G = \mathrm{U}(V)$と$G' = \mathrm{U}(V')$を一つの空間に互いに可換な変換として同居させ、一つのテータ核に作用させたい。しかし、単純に積のエルミート形式へトレースをとった対称形式では、不定値空間を含むときに符号が正負に割れてしまう。これに対し、実素点での最小例$\mathbb{C} \cong \mathbb{R}^2$でエルミート積の虚部$\operatorname{Im}(\overline{u_1}u_2) = x_1 y_2 - y_1 x_2$を考えると、自分自身との値が常に$0$になる非退化な交代形式が得られ、それを保つ群は行列式$1$の群$\mathrm{SL}_2(\mathbb{R})$になる。一般に非退化交代形式を保つ群の中で互いの中心化群として釣り合う組を**双対対**と呼び、それが二つの群を一つの核に載せる舞台を与える。必要な定義を整理しよう。
 
 <a id="def-70-2"></a>
 > **定義 70.2（シンプレクティック空間・シンプレクティック群と双対対）**
@@ -411,7 +436,7 @@ $$
 >
 >    を満たすとき、組$(G, G')$を**双対対**（または簡約双対対、dual reductive pair）という。ここで簡約部分群とは、本章では標数$0$の体$F_0$上の代数群であって、代数閉包$\overline{F_0}$上で連結正規なユニポテント部分群が自明群のみであるものを指す（一般の代数群の構造論は以下では用いない）。
 
-シンプレクティック空間$(\mathbb{W}, B)$が標準基底をもつことと次元が偶数になることを確かめよう。$\mathbb{W} = \{0\}$なら$n = 0$である。$\mathbb{W} \ne \{0\}$のとき、非零元$u \in \mathbb{W} \setminus \{0\}$に対して$B$の非退化性から$B(u, v) \ne 0$なる元があり、スカラー倍して$B(u, v) = 1$となる$v \in \mathbb{W}$を選べる。交代性$B(u, u) = 0$と$B(u, v) = 1$より$u, v$は線形独立であり、$P := \operatorname{Span}_{F_0}(u, v)$は$2$次元部分空間をなす。直交補空間を$P^\perp := \{w \in \mathbb{W} : B(w, u) = B(w, v) = 0\}$とおき、任意の$x \in \mathbb{W}$に対して
+シンプレクティック空間$(\mathbb{W}, B)$が標準基底をもつことと次元が偶数になることを確かめよう。$\mathbb{W} = \{0\}$なら$n = 0$である。$\mathbb{W} \ne \{0\}$のとき、$B(u, u) = 0$ゆえ正規直交基底は作れないが、対になる$2$次元部分空間を順番に切り出すことができる。まず非零元$u \in \mathbb{W} \setminus \{0\}$に対して$B$の非退化性から$B(u, v) \ne 0$なる元があり、スカラー倍して$B(u, v) = 1$となる$v \in \mathbb{W}$を選べる。交代性$B(u, u) = 0$と$B(u, v) = 1$より$u, v$は線形独立であり、$P := \operatorname{Span}_{F_0}(u, v)$は$2$次元部分空間をなす。直交補空間を$P^\perp := \{w \in \mathbb{W} : B(w, u) = B(w, v) = 0\}$とおき、任意の$x \in \mathbb{W}$に対して
 
 $$
 \pi(x) := B(x, v)u - B(x, u)v \in P
@@ -505,7 +530,9 @@ $$
 
 とくに[`[Kud84]`](../references/bibliography.md#bib-kud84) pp. 249–250 (1.15)–(1.16) で強調されている通り、可換なのは斜めの組$(G, H')$と$(H, G')$であって$G$と$G'$自体は可換とは限らないため、**大きな積$G \times G'$の上に自然な単一のテータ核$\theta_\varphi(g, g')$が存在するとは限らない**。そうではなく、$H \times G'$上の核と$G \times H'$上の核という二つのテータ核が共通部分$H \times H'$上で一致することが本質であり、まさに有限模型（命題 70.1 直前および<!--ex:theta-kernels-seesaw#exr-70-2|問題 {n}.2-->[問題 70.2](../exercises/ex70.md#exr-70-2)<!--/ex--> (2)）で確認した現象の保型版である。
 
-なお上の式は単一段の交差図式と尖点収束条件のもとでの基本形である。次節以降で扱う二本の空間列$X_j, Y_j$（$0 \le j \le m$）では、途中で階数差の符号が反転し、不定値側から始まる多段リフトと非コンパクト商上のベッセル周期が関わるため、許容データのもとで収束と局所因子を精密に追跡した多段の定式化へ進む必要がある。
+なお上の式は単一段の交差図式と尖点収束条件のもとでの基本形であり、有限模型から無限級数や非コンパクト商空間上の積分の収束・順序交換をそのまま結論することはできない。しかし、冒頭で計算した重み$\mu = \bigl(\frac{1}{16}, \frac{1}{8}\bigr),\ f = {}^t(2, -1)$の随伴や、§70.2で共通領域$H' \times H$の成分を変えた途端に一致が崩れた現象と同じ仕組みによって、二つのリフト鎖を共通の終点空間の内積で比較できる見通しが立った。
+
+次章（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）では、許容データ$D$の上で総正定値側の空間列$X_j$と不定値から始まる空間列$Y_j$（$0 \le j \le m$）の階数・符号・制限位置を正確に定め、ポアンカレ写像のリース表現による構成を経て、総定値側の可除性と不定値側の独立性を<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側評価へ渡す蝶番となる一斉シーソー等式を確立する。
 
 ---
 
@@ -515,3 +542,40 @@ $$
 ---
 
 <a id="col-70-01"></a>
+::: info 章末余白コラム：非対称な行列が対称に見えるとき——質量重みと直交固有ベクトル
+<!--ref:mass-inner-product-theta#thm-65-2|第{n}章 定理 {n}.2-->[第65章 定理 65.2](./ch65-mass-inner-product-and-genus-theta.md#thm-65-2)<!--/ref-->および本章冒頭で現れた質量重み$\mu = \bigl(\frac{1}{16}, \frac{1}{8}\bigr)$は、内積の随伴だけでなく、作用素の対称性と固有ベクトルの直交性の見え方そのものを変える。重み$\mu$を入れた空間$(\mathbb{C}^2, \langle \cdot, \cdot\rangle_\mu)$の上で、成分だけ見ると非対称な行列
+
+$$
+T := \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix}
+$$
+
+の作用を調べてみよう。通常の標準内積（重み$(1, 1)$）では${}^t T \ne T$ゆえ$T$は自己随伴ではない。ところが重み$\mu$を付けて任意の$u = {}^t(u_1, u_2),\ v = {}^t(v_1, v_2) \in \mathbb{C}^2$で内積を計算すると、
+
+$$
+\begin{aligned}
+\langle u, Tv\rangle_\mu
+&= \frac{1}{16}\overline{u_1}(v_1 + 2v_2) + \frac{1}{8}\overline{u_2}(v_1 + 2v_2)
+= \frac{\overline{u_1} + 2\overline{u_2}}{16}(v_1 + 2v_2), \\
+\langle Tu, v\rangle_\mu
+&= \frac{1}{16}\overline{(u_1 + 2u_2)}v_1 + \frac{1}{8}\overline{(u_1 + 2u_2)}v_2
+= \frac{\overline{u_1} + 2\overline{u_2}}{16}(v_1 + 2v_2)
+\end{aligned}
+$$
+
+となって完全に一致する。つまり$T$は重み付き内積$\langle \cdot, \cdot\rangle_\mu$に関して自己随伴（$T^* = T$）である。実際、重みの比$\mu_2 / \mu_1 = 2$が$T$の非対角成分の比$T_{12} / T_{21} = 2$と釣り合っているため、対角重み行列$D_\mu = \operatorname{diag}\bigl(\frac{1}{16}, \frac{1}{8}\bigr)$の平方根で座標を$D_\mu^{1/2} v$へ正規化し直すと
+
+$$
+D_\mu^{1/2} T D_\mu^{-1/2}
+= \begin{pmatrix} 1 & \sqrt{2} \\ \sqrt{2} & 2 \end{pmatrix}
+$$
+
+という実対称行列に変わる（<!--ex:theta-kernels-seesaw#exr-70-1|問題 {n}.1-->[問題 70.1](../exercises/ex70.md#exr-70-1)<!--/ex--> (2)の随伴公式$A^\sharp = D_\mu^{-1} A^* D_\mu$でも、$\nu = \mu$のとき$T^\sharp = D_\mu^{-1} T^* D_\mu = T$と直ちに確かめられる）。
+
+その結果、$T$の相異なる固有値$0$と$3$に属する固有ベクトル$f_0 = {}^t(2, -1)$と$\mathbf{1} = {}^t(1, 1)$を比べると、標準内積では$2\cdot 1 + (-1)\cdot 1 = 1 \ne 0$と斜めに交わる一方、$\mu$-内積では
+
+$$
+\langle f_0, \mathbf{1}\rangle_\mu = \frac{1}{16}\cdot 2\cdot 1 + \frac{1}{8}\cdot (-1)\cdot 1 = 0
+$$
+
+と直交する。総定値群上のヘッケ作用素が、単純和では非対称に見えても安定化群の位数逆数の重みのもとで自己随伴になり直交固有基底をもつ仕組みの、$2 \times 2$版がここにある。
+:::

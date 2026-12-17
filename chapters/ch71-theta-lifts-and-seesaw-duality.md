@@ -1,5 +1,16 @@
 # 第<!--chnum:seesaw-theta-chains-->71<!--/chnum-->章 二本のテータリフト鎖と保型シーソー恒等式——ベッセル周期とポアンカレ写像
 
+<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->では、重み付き有限集合の上で順方向と逆向きのリフトが部分空間への制限を介して内積で釣り合うこと（<!--ref:theta-kernels-seesaw#prop-70-1|第{n}章 命題 {n}.1-->[第70章 命題 70.1](./ch70-theta-kernels-and-seesaw-duality.md#prop-70-1)<!--/ref-->）を示し、二つのユニタリ群を同じ空間に載せるシンプレクティック双対対を定式化した。しかし有限模型だけでは、非コンパクト商空間上の周期積分が収束するかどうかも、総定値側と不定値側をどの段数・どの制限位置で繋げば終点の同じ空間で比較できるかもまだ決まっていない。
+
+比較する二本の写像の始域・終域と制限の位置を先に確かめよう。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で固定する許容データ$D$のもとで、二本の鎖はともに**左端の分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$（総正定値エルミート空間$X_0$上の代数的保型形式の部分空間）を始域**とし、許容される捻り指標$\xi$ごとに定まる**右端の総正定値空間$Y_m$上の代数的保型形式空間$\mathcal{A}(Y_m)$を終域**とする：
+
+- **上の道（$B_{\xi, \Psi_\xi}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：全段が総正定値な空間列$X_0 \to X_1 \to \cdots \to X_m$を有限類集合上の重み付き和で進み、右端$X_m$に到達したあと**最後に階数が$1$小さい$Y_m$のユニタリ群へ制限**して$\mathcal{A}(Y_m)$に入る。
+- **下の道（$\iota_\xi \circ \Pi_{g, t_0}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：まず左端でベッセル周期と有限次元空間のリース表現から作る**ポアンカレ写像$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$**によって、$X_0$上の形式を不定値空間$Y_0$上の離散系列空間$\mathcal{P}(Y_0)$へ移し、そこから$Y_0 \to Y_1 \to \cdots \to Y_m$の$m$段のテータリフト合成$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$で同じ終点へ届く。
+
+そこで本章では、この配置を支える$X_j, Y_j$の階数差・符号変化と出発形式の平均射影を整えたうえで（§71.1）、周期積分から$\Pi_{g, t_0}$を厳密に構成し（§71.2）、定数$c_{\mathrm{ss}} \ne 0$を一度だけ吸収してすべての許容捻り指標$\xi$とすべての分岐出発形式$\varphi$で成り立つ一斉シーソー等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$を確立する（§71.3）。
+
+---
+
 <a id="sec-71-1"></a>
 ## §71.1 階数・符号と分岐出発形式
 
@@ -35,7 +46,7 @@ $$
 n_j - (r + jt) = 1 - m + j \qquad (0 \le j \le m)
 $$
 
-となるため、$j = 0$の$1 - m < 0$から$j = m - 1$の$0$を経て、終点$j = m$では$+1$（$Y_m$の階数は$X_m$より$1$小さい$n_m - 1$）へと途中で符号を反転させる。
+となるため、$j = 0$の$1 - m < 0$から$j = m - 1$の$0$を経て、終点$j = m$では$+1$（$Y_m$の階数は$X_m$より$1$小さい$n_m - 1$）へと途中で符号を反転させる。この反転こそが、章冒頭で見た両端の矢印の向きを決めている：左端$j = 0$では$X_0$の階数$k$が$Y_0$の階数$r = k + m - 1$より小さいため$X_0$を小さい部分群側において$Y_0$上のベッセル周期で$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$を定義でき、右端$j = m$では逆に$Y_m$の階数が$X_m$より$1$小さいため$X_m$から$Y_m$へ制限して終点空間$\mathcal{A}(Y_m)$に揃えられる。
 
 さらに$Y_j$のエルミート形式の符号（無限素点での対角符号、実埋め込みごとに共通）は、最初の$r$個の基底番号$u \in \{0, 1, \dots, r - 1\}$について$A(u) := \max(u + 1 - k, 0)$とおくとき
 
@@ -89,7 +100,7 @@ $$
 \sum_{i=0}^{N-2} Z_w^i \varphi = 0
 $$
 
-を満たす部分空間である。この平均射影による条件が何を取り除くかは、有限位数作用素に関する次の補題から直ちに分かる。なお、中心作用の自明成分かどうかということと、より大きな群に関する不変性とは区別する。たとえば中心作用が自明であることだけから形式の$w$における不分岐性は言えない。
+を満たす部分空間である。たとえば最小の位数$d = 2$で$\mathbb{C}^2$上の対合$Z(v_0, v_1) = (v_0, -v_1)$を試すと、平均条件$v + Zv = (2v_0, 0) = (0, 0)$は$Z$-不変な第$1$座標$v_0 = 0$だけを取り除き、$Z$で符号が反転する第$2$座標$(0, v_1)$の空間を残す。一般の有限位数作用素でも、この平均条件が取り除くのは$Z_w$の自明成分（不変部分空間）にほかならない。なお、中心作用の自明成分かどうかということと、より大きな群に関する不変性とは区別する。たとえば中心作用が自明であることだけから形式の$w$における不分岐性は言えない。
 
 <a id="lem-71-1"></a>
 > **補題 71.1（有限位数作用の平均射影と分岐部分空間の分解）**
@@ -144,9 +155,9 @@ $$
 
 ### 主レベル離散系列空間とベッセル周期
 
-本節では[`[Ser26]`](../references/bibliography.md#bib-ser26)の定式化に沿って$Y_0$側の保型形式空間を導入し、ベッセル周期の収束と空間の有限次元性を同文献の結果として用いたうえで、ポアンカレ写像$\Pi_{g, t_0}$の定義と線形性を<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)（リース表現）から導く。
+左端の空間$X_0$と$Y_0$は前節で定めたが、不定値空間$Y_0$上の空間$\mathcal{P}(Y_0)$は有限集合の重み付き和ではなく連続商空間上の関数空間である。そのため出発形式$\varphi \in \mathcal{A}_0(X_0)$を$Y_0$側の元へ移すには、商空間上の周期積分が絶対収束することと、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)（有限次元のリース表現定理）を適用できるだけの正定値内積と有限次元性が備わっていることの両方を押さえる必要がある。
 
-[`[Ser26]`](../references/bibliography.md#bib-ser26)の`principalForms`は、$Y_0$上の指定された離散系列型をもち、$\pi_M$に関する主レベルの部分群で不変な保型形式からなる空間（これを$\mathcal{P}(Y_0)$と記す）である。同文献において$\mathcal{P}(Y_0)$は商空間上の積分による正定値エルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$（第$1$変数反線形・第$2$変数線形）をもち、$\mathbb{C}$上有限次元であることが確立されている。
+[`[Ser26]`](../references/bibliography.md#bib-ser26)の`principalForms`は、$Y_0$上の指定された離散系列型をもち、$\pi_M$に関する主レベルの部分群で不変な保型形式からなる空間$\mathcal{P}(Y_0)$である。同文献において$\mathcal{P}(Y_0)$は、商空間上の積分による正定値エルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$（本書の規約に従い第$1$変数反線形・第$2$変数線形）をもち、しかも**$\mathbb{C}$上有限次元である**ことが証明されている。
 
 さらに[`[Ser26]`](../references/bibliography.md#bib-ser26)の`besselPeriod`および`inner_poincareAt`に従い、$W_0$上の線形汎関数$t_0\colon W_0 \to \mathbb{C}$と無限成分$g \in \mathrm{U}(Y_0)_\infty$を固定する。ベッセル部分群$R_0 = U_0 \rtimes H_0$において、$U_0$はユニポテント部分群、$\psi_{U_0}$はその上の**非退化な指標**（generic character）、$H_0$は$\mathrm{U}(X_0)$に対応する部分群である。元$r = uh \in R_0(\mathbb{A}_F)$と$\varphi \in \mathcal{A}_0(X_0)$に対し、
 
@@ -165,7 +176,9 @@ $$
 
 ### リース表現によるポアンカレ写像と級数表示
 
-ここで$y \mapsto \Lambda_{g, t_0, \varphi}(y)$は$y$に関して反線形、$\varphi$に関して線形な汎関数を定める。$\mathcal{P}(Y_0)$が有限次元正定値エルミート空間であるから、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)を適用すれば、すべての$y \in \mathcal{P}(Y_0)$に対して
+上の積分表示において、被積分関数の$y$には複素共役$\overline{y(r(g, 1))}$が掛かり、一方$W_\varphi(r)$は$\varphi$について線形である。また積分は絶対収束するため線形結合に対して積分と和を交換でき、したがって$(y, \varphi) \mapsto \Lambda_{g, t_0, \varphi}(y)$は**$y \in \mathcal{P}(Y_0)$に関して反線形**、**$\varphi \in \mathcal{A}_0(X_0)$に関して$\mathbb{C}$-線形**な汎関数を定める。
+
+ここで$\mathcal{P}(Y_0)$は有限次元正定値エルミート内積空間であるから（無限次元の連続性議論を借りることなく）、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)を各$\varphi \in \mathcal{A}_0(X_0)$ごとの反線形汎関数$y \mapsto \Lambda_{g, t_0, \varphi}(y)$へ直接適用できる。よって、すべての$y \in \mathcal{P}(Y_0)$に対して
 
 $$
 \langle y, \Pi_{g, t_0}\varphi\rangle_{Y_0}
@@ -274,19 +287,19 @@ $\exists c_{\mathrm{ss}} \in \mathbb{C}^\times\ \forall \xi\ \exists \Psi_\xi\ \
 
 <a id="thm-71-2"></a>
 > **定理 71.2（定数吸収によるポアンカレ像の一斉等式）**
-> $(t_0, g) = (\mathrm{D.besselForm}, \mathrm{D.besselPoint})$に対応するポアンカレ写像$\Pi$と、定理 71.1 の非零定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$をとる。各$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$に対して
+> 許容データ$D$および選んだ組$(t_0, g) = (\mathrm{D.besselForm}, \mathrm{D.besselPoint})$を固定し、対応するポアンカレ写像を$\Pi := \Pi_{g, t_0}$、定理 71.1 で定まる非零定数を$c_{\mathrm{ss}} \in \mathbb{C}^\times$とする。各分岐出発形式$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$に対して
 >
 > $$
 > z_\varphi := c_{\mathrm{ss}}^{-1}\,\Pi\varphi \in \mathcal{P}(Y_0)
 > $$
 >
-> と定めると、写像$\varphi \mapsto z_\varphi$は$\xi$に依存しない$\mathbb{C}$-線形写像であり、許容される**すべての**捻り指標$\xi$と**すべての**$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$に対して一斉に
+> と定めると、$z_\varphi$は捻り指標$\xi$に依存せず定まり、写像$\varphi \mapsto z_\varphi$は$\mathbb{C}$-線形写像である。さらに許容される**すべての**捻り指標$\xi$と**すべての**$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$に対して、$\xi$に応じて選ばれる係数関数$\Psi_\xi$（定理 71.1 (2)の整性と上界を満たす）を伴って一斉に
 >
 > $$
 > \iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi \tag{71.6}
 > $$
 >
-> が成り立つ（ここで$\Psi_\xi$は定理 71.1 で$\xi$に対して与えられる係数関数である）。
+> が成り立つ。
 
 **証明.** 定理 71.1 で固定された定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$は$\xi$にも$\varphi$にも依存しない非零複素数であるから、$c_{\mathrm{ss}}^{-1}$もまた$\xi, \varphi$から独立に定まる。$\Pi$の$\mathbb{C}$-線形性（<!--ref:seesaw-theta-chains#sec-71-2|§{n}.2-->[§71.2](#sec-71-2)<!--/ref-->）より$\varphi \mapsto z_\varphi = c_{\mathrm{ss}}^{-1}\Pi\varphi$は$\mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{P}(Y_0)$の$\mathbb{C}$-線形写像である。さらに任意の許容捻り指標$\xi$に対して下の鎖$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$は$\mathbb{C}$-線形であり、定理 71.1 (1)を$(t_0, g) = (\mathrm{D.besselForm}, \mathrm{D.besselPoint})$に適用すれば$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}}\,B_{\xi, \Psi_\xi}\varphi$となるから、
 
@@ -302,13 +315,11 @@ $$
 
 がすべての$\xi$と$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$について同時に成立する。$\blacksquare$
 
-なお$c_{\mathrm{ss}} \ne 0$のもとで等式(71.4)や(71.6)が成り立っても、$\Pi\varphi = 0$や$\iota_\xi(z_\varphi) = 0$のときは両辺がともに$0$で一致する。したがって定理 71.1 と定理 71.2 だけからは各像の非零性も$\Pi, \iota_\xi$の単射性も従わない（有限次元模型は<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (2)）。
+定理 71.2 において$z_\varphi = c_{\mathrm{ss}}^{-1}\Pi\varphi$がすべての許容捻り指標$\xi$で**共通の**出発ベクトルになり、上の鎖の係数関数$\Psi_\xi$だけが$\xi$に応じて選ばれることは、後の計算で決定的に効く。実際、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で無捻りのグラム行列式と捻り$\xi$付きグラム行列式の比をとるとき、同じ$Y_0$上のベクトル列を異なる$\iota_\xi$で送って比較できるのは、左端のベクトル$z_\varphi$が$\xi$ごとに取り替わらないおかげである。
 
-これで定理 71.2 の等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$により、$Y_0$側の出発ベクトル$z_\varphi$を下段の終点像$\iota_\xi(z_\varphi)$として送った結果と、上段の制限込み終点像$B_{\xi, \Psi_\xi}\varphi$が同じ$\mathcal{A}(Y_m)$内のベクトルとして結ばれた。
+しかし同時に、定理 71.1 と定理 71.2 が解いていない問題も明確に見ておく必要がある。$c_{\mathrm{ss}} \ne 0$のもとで等式(71.4)や(71.6)が成り立っても、$\Pi\varphi = 0$や$\iota_\xi(z_\varphi) = 0$のときは両辺がともに$0$で一致する。たとえば$\mathbb{C}^2$上の有限次元模型として$\Pi\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 \\ 0 \end{pmatrix},\ \iota\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} = \begin{pmatrix} 0 \\ y_2 \end{pmatrix},\ B = 0$とおけば、$c_{\mathrm{ss}} = 3 \ne 0$でもすべての$\varphi$で$\iota(c_{\mathrm{ss}}^{-1}\Pi\varphi) = 0 = B\varphi$が成り立ってしまう（<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (2)）。したがって、定理 71.1 と定理 71.2 だけからは各像の非零性も$\Pi, \iota_\xi$の単射性も従わない。
 
-::: tip ここを覚えておこう（後の章への伏線）：一斉等式(71.6)から主要不等式への道筋
-<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->では$Y_0$側でポアンカレ像に平行移動と射影を施し、二次モーメント評価によって多数の線形独立な形式を抽出します。続く<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->〜<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、等式(71.6)を土台に平行移動との整合やCMテータ微分の可除性、ラリス内積公式と積公式を順に積み上げ、グラム行列式の解析的上界と算術的下界を比較します。
-:::
+いま残った課題は、$Y_0$側のポアンカレ像を有限群の作用で平行移動し良い型へ射影したとき、その像が$0$や狭い部分空間へ集中せずに目標空間の大部分を張るだけの一次独立な列を取り出せるか、である。次章（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）ではトレースと二次モーメント評価を用いて「逆像空間の次元の上界」を確立し、それが<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の独立列抽出（定理B）へと繋がる。
 
 ---
 

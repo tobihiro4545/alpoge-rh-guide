@@ -1,16 +1,14 @@
-# 第<!--chnum:second-moment-preimage-->72<!--/chnum-->章 良い型への射影と二次モーメント評価——質量の消去と逆像空間の次元下界
+# 第<!--chnum:second-moment-preimage-->72<!--/chnum-->章 良い型への射影と二次モーメント評価——質量の消去と逆像空間の次元上界
 
-$2$つの方向を有限群の作用で何回動かせば、$5$次元の空間を張れるだろうか。小さな有限次元の模型で確かめよう。標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
+<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で確立した一斉シーソー等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$は、総定値側の上段と不定値側から始まる下段を同じ終点空間で結ぶ一方、両辺が零や従属な列に潰れていても成り立ってしまう。出発空間の次元$d_X$が目標空間の次元$d_T$より小さいとき、$Y_0$側のポアンカレ像を有限群で平行移動して動かした先に、目標空間の大部分を張るだけの新しい方向が本当に現れるだろうか。
+
+小さな有限次元の模型で確かめよう。標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
 
 さらに有限群$G := \mathbb{Z}/5\mathbb{Z}$が$\mathcal{H}$上に添字の巡回シフト$\rho(h) u_j := u_{j + h \bmod 5}$でユニタリに作用するとする。すると平行移動$h = 0$の像は$\operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$で次元$2$、$h = 2$の像は$\operatorname{span}_{\mathbb{C}}\{u_2, u_3\}$、$h = 3$の像は$\operatorname{span}_{\mathbb{C}}\{u_3, u_4\}$となり、$1$回の像の次元が高々$2$であるため$2$個の移動では次元$4$以下にとどまって$\mathcal{H}$全体を張ることは不可能だが、$3$個の移動$h = 0, 2, 3$で次元$5$を達成する。
 
-この$3$回の平行移動で並べた$6$本の列$u_0, u_1, u_2, u_3, u_3, u_4$をよく見ると、同じ列$u_3$が重複して現れるため、候補の列がすべて一次独立になるわけではない。それでも重複を抱えたまま、$3$個の平行移動から目標空間の$5$本の一次独立な列を取り出せる。
+この$3$回の平行移動で並べた$6$本の列$u_0, u_1, u_2, u_3, u_3, u_4$をよく見ると、同じ列$u_3$が重複して現れるため、候補の列がすべて一次独立になるわけではない。それでも重複を抱えたまま、$3$個の平行移動から目標空間の$5$本の一次独立な列を取り出せる。これに対し、もし群作用を自明表現$\rho(h) := \operatorname{id}_{\mathcal{H}}$に替えると、$1$回ごとの像の次元は同じ$2$のままであるにもかかわらず、どの$h$を足しても同じ$2$次元部分空間$\operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$に集中してしまい、外側の方向は$1$つも増えない。
 
-一般に$d_X$次元の空間の像を動かして$d_T$次元の目標空間を張るには、$1$回の移動で増える次元が高々$d_X$であるため、全体を張るには少なくとも$d_T / d_X$回、大部分を張る場合でもその割合の個数が次元勘定から必要になる。本章で示す平行移動の個数上界$(\#I)\,d_X \le 5\,d_T\log(1 + 2 b^2)$は、この$d_T / d_X$に因子$5\log(1 + 2 b^2)$を掛けた値である。
-
-<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->では、上段の総正定値エルミート空間$X_0$と下段の不定値エルミート空間$Y_0$に対し、それぞれのユニタリ群上の保型形式空間をポアンカレ写像$\Pi$および二本のテータリフト鎖で結びつけた。この保型形式の舞台では、出発空間の次元$d_X$が目標空間の次元$d_T$より小さくても、有限群$G$による多数の平行移動像で補って$d_T$の大部分を張る一次独立列を取り出せるだろうか。これに答えるのが、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1および**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**である。
-
-本章の目標は、少ない平行移動の総数と目標空間の大部分を張る高い次元を同時に満たす仕組みを解明し、定理Bとして確立することである。保型形式と表現論の解析から得られる一次評価・二次モーメント上界・分岐余次元評価は[`[Ser26]`](../references/bibliography.md#bib-ser26)の結果として適用範囲を明示して用い、それらから平均作用素・コーシー＝シュワルツの不等式・貪欲法・部分空間への制限によって定理Bを導く線形代数部分は本書で証明する。とくに次章で長さや分母の小さな元を束ねる場面に備え、任意の有限生成系から一次独立列を抜き出す形まで仕上げる。
+像が潰れず、かつ同じ部分空間へ集中しないことを何で測ればよいだろうか。本章ではまず、部分空間への射影の大きさを群平均と相性よく扱うためにトレースとヒルベルト＝シュミット内積を導入する（<!--ref:second-moment-preimage#sec-72-1|§{n}.1-->[§72.1](#sec-72-1)<!--/ref-->）。続いて、**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)から受け取る解析的入力として、部分空間ごとの一次評価（<!--ref:second-moment-preimage#sec-72-2|§{n}.2-->[§72.2](#sec-72-2)<!--/ref-->）と二次モーメント上界・目標次元上界（<!--ref:second-moment-preimage#sec-72-3|§{n}.3-->[§72.3](#sec-72-3)<!--/ref-->）の役割を切り分け、後者の$2$式を掛け合わせて未知の形式次数と格子の属の質量を消去する計算を本書で実行する。短縮版における対応箇所は、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 も参照できる。そのうえで平均作用素とコーシー＝シュワルツの不等式により、**目標空間の任意の部分空間$W \subseteq \mathcal{H}_0$に対してその中へ落ちる逆像の次元を上から抑える平行移動$h \in G$が存在する**こと（<!--ref:second-moment-preimage#thm-72-3|定理 {n}.3-->[定理 72.3](#thm-72-3)<!--/ref-->）を有限次元線形代数で証明する（<!--ref:second-moment-preimage#sec-72-4|§{n}.4-->[§72.4](#sec-72-4)<!--/ref-->）。この逆像次元の上界を商空間によって和空間の次元増分の下界へ書き換え、平行移動像から目標空間の大部分を張る独立列を取り出す定理Bは、次章（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）で確立する。
 
 ---
 
@@ -22,9 +20,7 @@ $2$つの方向を有限群の作用で何回動かせば、$5$次元の空間�
 第$1$変数反線形・第$2$変数線形の正定値エルミート内積、正規直交基底の存在、および随伴作用素の一意性と$(C_2 C_1)^* = C_1^* C_2^*$。
 :::
 
-本節では、線形写像が部分空間上で保つ大きさを群平均と相性よく測るため、基底に依らないトレースとヒルベルト＝シュミット内積を導入し、その巡回性と直交射影の収縮性を証明する。
-
-ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、非零の定義域で単位ベクトル上の像の大きさの最大値をとる作用素ノルム（零空間上では$0$）は部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。
+ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、非零の定義域で単位ベクトル上の像の大きさの最大値をとる作用素ノルム（零空間上では$0$）は部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。たとえば$\mathbb{C}^5$の$2$次元部分空間$W_1 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$への直交射影にこれを当てはめると、基底での二乗ノルム和は$1 + 1 + 0 + 0 + 0 = 2$となって部分空間の次元そのものが読み取れる。
 
 本書では<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->および<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->と一貫して、すべての有限次元複素内積空間$E$の内積$\langle \cdot, \cdot \rangle_E$を第$1$変数について反線形、第$2$変数について線形にとる。このとき<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref-->と同様に、線形写像$C\colon E_1 \to E_2$の随伴$C^*\colon E_2 \to E_1$は$\langle C^* y, x \rangle_{E_1} = \langle y, C x \rangle_{E_2}$（$\forall x \in E_1,\ \forall y \in E_2$）によって一意に定まる。
 
@@ -183,6 +179,8 @@ $$
 
 これより総和は$\sum_{h \in G} \lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2 = 2 + 1 + 0 + 0 + 1 = 4$、群平均は$\frac{4}{5}$であり、$d_X^2 / d_T = 2^2 / 5 = \frac{4}{5}$に一致する。なお$h = 2, 3$では$\lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2 = 0$であり、冒頭で$W_1 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$に重ねて$5$次元を張り切った平行移動$h = 2, 3$が、元の像と直交して重なりゼロになっている様子が数値で見て取れる。
 
+これに対し、群作用が自明表現$\rho(h) = \operatorname{id}_{\mathcal{H}}$であってすべての像が$W_1$に集中する場合を同じ表で比べると、すべての$h \in \mathbb{Z}/5\mathbb{Z}$に対して$B^* \rho(h) B = B^* B = \operatorname{id}_V$ゆえ$\lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2 = 2$となり、群平均は$2 > \frac{4}{5}$へ跳ね上がる。群平均$\frac{1}{\#G}\sum_{h \in G}\lVert B^* \rho(h) B\rVert_{\mathrm{HS}}^2$は、平行移動の像同士の重なりが平均してどれだけ抑えられているかを測る尺度にほかならない。
+
 ---
 
 <a id="sec-72-2"></a>
@@ -202,7 +200,7 @@ $$
 ヒルベルト＝シュミット・ノルム、直交射影の性質、およびユニタリ同型による不変性。
 :::
 
-本節では、下段$Y_0$の主レベル離散系列空間から中心直交射影$e_0$によって良い型の目標空間$\mathcal{H}_0$を切り出し、尺度付きポアンカレ写像$B$に対する部分空間ごとの一次評価を文献の結果として定式化する。
+前の有限模型の計算では、$B$が$V = \mathbb{C}^2$から$\mathcal{H} = \mathbb{C}^5$への等長埋め込みであったため各部分空間上で大きさの損失がなかった。実際の保型形式の舞台でも同じ議論を進めるには、まず下段$Y_0$の主レベル離散系列空間から中心直交射影$e_0$によって良い型の目標空間$\mathcal{H}_0$を切り出し、尺度付きポアンカレ写像$B$が任意の部分空間$U \subseteq V$上でどれだけの大きさを保つかを一次評価として押さえる必要がある。
 
 <!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->および<!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->で定めた十分大きな自然数$x$における許容データ$D$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data`）を固定する。これに伴い、合成数$q_2 := (q_0 d)^{s + 6}$に対して$p_0 \equiv p_1 \equiv 1 \pmod{q_2^2}$を満たす分解素数$p_0, p_1$、その積の分解$M = p_0 p_1 = \alpha\overline{\alpha}$を与える虚$2$次体整数環$\mathcal{O}_K$の元$\pi_M = \alpha$、および誤差を制御する正整数$b$（以下$b^2 \ge 72$の領域で用いる）が定まる。
 
@@ -264,7 +262,7 @@ $$
 
 <!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->では、$\mathrm{SL}_2(\mathbb{Z})$上のポアンカレ級数を基本領域から縦帯へ開展することでフーリエ係数を抽出した。ここでも同様にポアンカレ写像$\Pi$の開展と局所ベッセル関数の解析を用いることで、良い型の目標空間の正次元性と任意の部分空間$U \subseteq V$に対する一次評価が得られる。
 
-この保型形式固有の解析的評価は本書では証明を省き、ルーク・サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)において、目標空間が正次元$d_T > 0$をもつことを保証する`Reduction/ShortAndEnough`の`targetDim_pos`と、任意の部分空間$U \subseteq V$に対する一次評価を与える`Spanning/SecondMoment/SpanningTheorem`の宣言`New.Data.isNearIsometry_e₀_comp_scaledPoincare`を文献の結果として用いる。これらは許容データ$D$（`New.Data`）のもとで成立し、後の<!--ref:second-moment-preimage#thm-72-3|§{n}.4 定理 {n}.3-->[§72.4 定理 72.3](#thm-72-3)<!--/ref-->以降の有限次元線形代数による導出とは明確に区別する。
+この保型形式固有の解析的評価は本書では証明を省き、サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)において、目標空間が正次元$d_T > 0$をもつことを保証する`Reduction/ShortAndEnough`の`targetDim_pos`と、任意の部分空間$U \subseteq V$に対する一次評価を与える`Spanning/SecondMoment/SpanningTheorem`の宣言`New.Data.isNearIsometry_e₀_comp_scaledPoincare`を文献の結果として用いる。これらは許容データ$D$（`New.Data`）のもとで成立し、後の<!--ref:second-moment-preimage#thm-72-3|§{n}.4 定理 {n}.3-->[§72.4 定理 72.3](#thm-72-3)<!--/ref-->以降の有限次元線形代数による導出とは明確に区別する。
 
 <a id="thm-72-1"></a>
 > **定理 72.1（尺度付きポアンカレ写像の部分空間一次評価）**
@@ -313,13 +311,11 @@ $$
 尺度付きポアンカレ写像$B$、$d_T > 0$、および一次評価`(72.1)`。
 :::
 
-本節では、[`[Ser26]`](../references/bibliography.md#bib-ser26)が与える二次モーメント上界と目標次元上界を組み合わせ、両式に共通して現れる無限素点の形式次数と標準格子の属の質量を消去して正規化二次モーメント評価を導く。
-
 <!--ref:second-moment-preimage#thm-72-1|§{n}.2 定理 {n}.1-->[§72.2 定理 72.1](#thm-72-1)<!--/ref-->だけでは、平行移動した写像$e_0 \rho(h) B$の像が$h \in G$を変えても同じ部分空間の中ばかりに向いてしまう可能性を排除できない。実際、$d_X < d_T$、$e_0 = \operatorname{id}_{\mathcal{H}}$とし、$B\colon V \to \mathcal{H}$を等長埋め込み、$G$の作用を自明表現$\rho(h) = \operatorname{id}_{\mathcal{H}}$にとれば、一次評価`(72.1)`は誤差$0$で成り立つものの、すべての平行移動像の和は$B(V)$（次元$d_X < d_T$）のまま広がらない（<!--ex:second-moment-preimage#exr-72-2|問題 {n}.2-->[問題 72.2](../exercises/ex72.md#exr-72-2)<!--/ex-->）。
 
-そこで、異なる平行移動の像が平均してどれだけ重なっているかを測る**二次モーメント**$\sum_{h \in G} \lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2$を上から抑える。本書では、ポアンカレ級数の開展・局所ベッセル関数・ポアソン和公式および総定値側への重複度比較から得られるこの上界と目標次元上界について、ルーク・サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Spanning/SecondMoment/SpanningTheorem`の宣言`sum_hilbertSchmidtNorm_scaledPoincare_sq_le`と`targetDim_le_card_mul_besselDegree_mul_mass`）を文献の結果として用いる。
+そこで、異なる平行移動の像が平均してどれだけ重なっているかを測る**二次モーメント**$\sum_{h \in G} \lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2$を上から抑える。本書では、ポアンカレ級数の開展・局所ベッセル関数・ポアソン和公式および総定値側への重複度比較から得られるこの上界と目標次元上界について、サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Spanning/SecondMoment/SpanningTheorem`の宣言`sum_hilbertSchmidtNorm_scaledPoincare_sq_le`と`targetDim_le_card_mul_besselDegree_mul_mass`）を文献の結果として用いる。
 
-この$2$式には次の著しい構造がある。第$1$に、二次モーメント和の被加項$\lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2$には中心射影$e_0$が入らないため、群環の射影を計算に巻き込まずに評価できる。第$2$に、両式に現れる無限素点での形式次数の積$\operatorname{deg} > 0$と、<!--ref:mass-inner-product-theta#thm-65-1|第{n}章 定理 {n}.1-->[第65章 定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->と同じ考え方で安定化群位数の逆数和として定まる標準エルミート格子の属の質量$\operatorname{mass}(E, r) > 0$は、質量の具体値を用いずに$2$式を掛け合わせるだけで消去できる。
+この$2$式には次の著しい構造がある。第$1$に、二次モーメント和の被加項$\lVert B^* \rho(h) B \rVert_{\mathrm{HS}}^2$には中心射影$e_0$が入らないため、群環の射影を計算に巻き込まずに評価できる。第$2$に、両式に現れる無限素点での形式次数の積$\operatorname{deg} > 0$と、<!--ref:mass-inner-product-theta#thm-65-1|第{n}章 定理 {n}.1-->[第65章 定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->と同じ考え方で安定化群位数の逆数和として定まる標準エルミート格子の属の質量$\operatorname{mass}(E, r) > 0$は、文献入力である定理 72.2 (1)の$2$式を辺々掛け合わせる本書の初等計算だけで、質量の具体値を知らなくても完全に消去できる。
 
 <a id="thm-72-2"></a>
 > **定理 72.2（二次モーメント上界・目標次元上界と質量因子の消去）**
@@ -390,11 +386,9 @@ $$
 中心直交射影$e_0$、尺度付きポアンカレ写像$B$、および誤差$\varepsilon = (8 b^2)^{-1}$での一次評価・二次モーメント評価。
 :::
 
-本節では、一般の有限次元複素内積空間上で平行移動の平均作用素を構成し、任意の部分空間$W \subseteq \mathcal{H}_0$に対する逆像の次元を上から抑える平行移動$h \in G$の存在を証明する。
+定理 72.2 (2)の$2$つの不等式を手に入れたことで、この逆像評価と次章（<!--ref:theta-lifts#sec-73-1|第{n}章 §{n}.1-->[第73章 §73.1](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-1)<!--/ref-->）の貪欲法の間に限り、保型形式の個別構造を用いずに有限次元複素内積空間と有限群のユニタリ表現の線形代数だけで議論を進められる（後の<!--ref:theta-lifts#sec-73-2|第{n}章 §{n}.2-->[第73章 §73.2](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-2)<!--/ref-->の分岐部分空間への制限では再び文献の余次元評価を用いる）。以下の定理は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Spanning/SecondMoment/FewTranslates`における`New.isSpread_of_second_moment`に対応する。
 
-定理 72.2 (2)の$2$つの不等式からは、この逆像評価と次節の貪欲法の間に限り、保型形式の個別構造を用いずに有限次元複素内積空間と有限群のユニタリ表現の線形代数だけで議論を進められる（後の<!--ref:theta-lifts#sec-73-2|第{n}章 §{n}.2-->[第73章 §73.2](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-2)<!--/ref-->の分岐部分空間への制限では再び文献の余次元評価を用いる）。以下の定理は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Spanning/SecondMoment/FewTranslates`における`New.isSpread_of_second_moment`に対応する。
-
-証明の鍵は、有限群$G$にわたる平均作用素$A \in \operatorname{End}_{\mathbb{C}}(\mathcal{H})$を定義することにある。トレースの巡回性と相対変数$g = h^{-1} h'$の変換によって、$\lVert A \rVert_{\mathrm{HS}}^2$はちょうど二次モーメント平均$\frac{1}{\#G}\sum_{g \in G}\lVert B^* \rho(g) B \rVert_{\mathrm{HS}}^2$に等しくなる。すると任意の$W \subseteq \mathcal{H}_0$について、射影写像$P_W \rho(h) B$のヒルベルト＝シュミット・**ノルムの二乗**の群平均が内積$\langle P_W, A \rangle_{\mathrm{HS}}$に一致するため、補題 72.1 (2)のコーシー＝シュワルツの不等式によって上界が得られる。
+証明は$3$つの段階で進む。まず有限群$G$にわたる平均作用素$A \in \operatorname{End}_{\mathbb{C}}(\mathcal{H})$を定義し、トレースの巡回性と相対変数$g = h^{-1} h'$の変換によって$\lVert A \rVert_{\mathrm{HS}}^2$を二次モーメント平均$\frac{1}{\#G}\sum_{g \in G}\lVert B^* \rho(g) B \rVert_{\mathrm{HS}}^2$に一致させる。次に任意の$W \subseteq \mathcal{H}_0$について、射影写像$P_W \rho(h) B$のヒルベルト＝シュミット・ノルム二乗の群平均を内積$\langle P_W, A \rangle_{\mathrm{HS}}$に書き換え、補題 72.1 (2)のコーシー＝シュワルツの不等式と相加・相乗平均の不等式で上から抑えて平均以下の平行移動$h \in G$を$1$つ選ぶ。最後にその$h$の逆像部分空間$U = (e_0 \rho(h) B)^{-1}(W)$の上で中心可換性$e_0 \rho(h) = \rho(h) e_0$と射影関係$P_W e_0 = P_W$を使い、下からの一次評価と突き合わせる。
 
 <a id="thm-72-3"></a>
 > **定理 72.3（二次モーメントからの逆像次元評価）**
@@ -422,7 +416,7 @@ $$
 
 と定める。各$h \in G$について$(\rho(h) B B^* \rho(h)^*)^* = \rho(h) B B^* \rho(h)^*$ゆえ$A^* = A$であり、また任意の$z \in \mathcal{H}$に対し$\langle z, A z \rangle_{\mathcal{H}} = \frac{1}{\#G}\sum_{h \in G} \lVert B^* \rho(h)^* z \rVert_V^2 \ge 0$と非負の二乗和になるため、$A$は半正定値自己随伴作用素である（核をもち得る）。
 
-まず$\lVert A \rVert_{\mathrm{HS}}^2 = \operatorname{tr}(A^* A) = \operatorname{tr}(A^2)$を展開する。和の線形性、$\rho$がユニタリ表現（$\rho(h)^* \rho(h') = \rho(h^{-1} h')$）であること、および<!--ref:second-moment-preimage#lem-72-1|§{n}.1 補題 {n}.1-->[§72.1 補題 72.1](#lem-72-1)<!--/ref--> (1)の巡回性を用いると、
+まず平均作用素のノルム$\lVert A \rVert_{\mathrm{HS}}^2 = \operatorname{tr}(A^* A) = \operatorname{tr}(A^2)$を二次モーメント平均に結びつけよう。和の線形性、$\rho$がユニタリ表現（$\rho(h)^* \rho(h') = \rho(h^{-1} h')$）であること、および<!--ref:second-moment-preimage#lem-72-1|§{n}.1 補題 {n}.1-->[§72.1 補題 72.1](#lem-72-1)<!--/ref--> (1)の巡回性を用いると、
 
 $$
 \begin{aligned}
@@ -445,7 +439,7 @@ $$
 
 が成り立つ。よって第$2$の仮定より$\lVert A \rVert_{\mathrm{HS}}^2 \le \frac{1 + \varepsilon}{d_T}\,d_X^2$を得る。
 
-次に、任意の部分空間$W \subseteq \mathcal{H}_0$とその直交射影$P_W\colon \mathcal{H} \to \mathcal{H}$をとる。各$h \in G$で$P_W^* P_W = P_W^2 = P_W$（補題 72.1 (3)）と巡回性により
+次に、任意の部分空間$W \subseteq \mathcal{H}_0$への射影の平均をコーシー＝シュワルツの不等式で上から抑え、平均以下を実現する平行移動$h \in G$を取り出す。$W$への直交射影$P_W\colon \mathcal{H} \to \mathcal{H}$をとると、各$h \in G$で$P_W^* P_W = P_W^2 = P_W$（補題 72.1 (3)）と巡回性により
 
 $$
 \lVert P_W \rho(h) B \rVert_{\mathrm{HS}}^2
@@ -474,7 +468,7 @@ $$
 
 を満たす。
 
-この$h \in G$に対して逆像部分空間$U := (e_0 \rho(h) B)^{-1}(W) \subseteq V$を考える（線形写像の逆像ゆえ$U$は$V$の部分空間である）。仮定$W \subseteq \mathcal{H}_0 = e_0(\mathcal{H})$と$e_0^* = e_0$より、任意の$y \in \mathcal{H}$に対し$(y - e_0 y) \in \mathcal{H}_0^\perp \subseteq W^\perp$となるため$P_W(y - e_0 y) = 0$、すなわち作用素として$P_W = P_W e_0$が成り立つ。さらに$U$上の各ベクトル$u \in U$に対しては$e_0 \rho(h) B u \in W$であるから、$P_W$が$W$上の恒等写像であることを使って
+最後に、選んだ$h \in G$の逆像部分空間$U := (e_0 \rho(h) B)^{-1}(W) \subseteq V$の上で一次評価の下界と突き合わせる（線形写像の逆像ゆえ$U$は$V$の部分空間である）。仮定$W \subseteq \mathcal{H}_0 = e_0(\mathcal{H})$と$e_0^* = e_0$より、任意の$y \in \mathcal{H}$に対し$(y - e_0 y) \in \mathcal{H}_0^\perp \subseteq W^\perp$となるため$P_W(y - e_0 y) = 0$、すなわち作用素として$P_W = P_W e_0$が成り立つ。さらに$U$上の各ベクトル$u \in U$に対しては$e_0 \rho(h) B u \in W$であるから、$P_W$が$W$上の恒等写像であることを使って
 
 $$
 e_0 \rho(h) B u = P_W(e_0 \rho(h) B u) = P_W \rho(h) B u \qquad (\forall u \in U)
@@ -518,7 +512,7 @@ $$
 
 が得られ、整数である次元に対して$\dim_{\mathbb{C}} U \le 1$、すなわち$V$全体が$W_2$に落ちない$h \in \mathbb{Z}/5\mathbb{Z}$の存在が保証される。実際、$h = 3$では$\rho(3) B v_0 = u_3 \in W_2$、$\rho(3) B v_1 = u_4 \notin W_2$となって$U = \mathbb{C} v_0$（$\dim_{\mathbb{C}} U = 1$）を実現している（$5$通りの$h$すべてに対する$\lVert P_{W_2} \rho(h) B \rVert_{\mathrm{HS}}^2$と$U$の検算は<!--ex:second-moment-preimage#exr-72-1|問題 {n}.1-->[問題 72.1](../exercises/ex72.md#exr-72-1)<!--/ex-->で行う）。
 
-次節では、この逆像次元の評価を商空間によって和空間$W + F_h(V)$の増加量へ書き換え、貪欲法の反復によって積$(\#I)\,d_X$を$5\,d_T\log(1 + 2 b^2)$以下に抑えつつ目標空間の大部分を張る部分集合$I \subseteq G$を構成する。
+次章（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）では、この「任意の$W \subseteq \mathcal{H}_0$に対する逆像の次元の上界」を商空間によって和空間$W + F_h(V)$の次元増分の下界へ変換し、貪欲法の反復と分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0)$への制限を経て、平行移動数の上界と独立列の抽出（定理B）を確立する。そこまで揃って初めて、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側評価へ向けたグラム行列式の比較に進むことができる。
 
 ---
 

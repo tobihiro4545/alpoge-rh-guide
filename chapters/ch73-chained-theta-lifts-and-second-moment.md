@@ -1,5 +1,13 @@
 # 第<!--chnum:theta-lifts-->73<!--/chnum-->章 貪欲法による平行移動選択と分岐部分空間への制限——独立列抽出（定理B）
 
+前章（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）の$5$次元模型$V = \mathbb{C}^2 \to \mathcal{H}_0 = \mathbb{C}^5$（巡回シフト$\rho(h) u_j = u_{j + h \bmod 5}$）では、$4$次元部分空間$W_2 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1, u_2, u_3\}$に対して平行移動$h = 3$を選ぶと、$W_2$へ落ちる逆像が$\mathbb{C} v_0$の$1$次元以下に抑えられ（<!--ref:second-moment-preimage#thm-72-3|第{n}章 定理 {n}.3-->[第72章 定理 72.3](./ch72-second-moment-and-preimage-dimension.md#thm-72-3)<!--/ref-->）、残る$v_1$の像$u_4$が$W_2$の外へ出て次元を押し上げた。
+
+しかし前章の結論だけでは、固定した$1$つの部分空間$W$に対してある$h$が逆像の上界を与えるという$1$段階の主張にとどまり、定義域も分岐条件を課す前の全出発空間$V = \mathcal{A}_0(X_0)$である。<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の保型シーソー恒等式が成り立つ分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の上で多数の一次独立な像を揃えるには、次の$3$つの手順を閉じる必要がある：
+
+1. 商空間によって「逆像の次元の上界」を「和空間$W + F_h(V)$の次元増分の下界」へ書き換え、貪欲選択を反復して平行移動の総数$(\#I)\,d_X$を対数規模に抑えつつ目標空間の大部分を張る（§73.1）。
+2. 全空間$V$から分岐部分空間$S$へ制限するときに失われる次元を、分岐余次元の評価と$(\#I)$の上界で差し引く（§73.2）。
+3. 得られた二つの数——移動数と次元の積の上界および張る次元の下界——とともに、$S$の任意の有限生成系から一次独立列を選び直せる**定理B**を確立する（§73.3）。
+
 <a id="sec-73-1"></a>
 ## §73.1 貪欲法による平行移動の選択
 
@@ -14,9 +22,7 @@ $b^2 \ge 72$と$\varepsilon = (8 b^2)^{-1} < \frac{1}{16}$における一次評�
 任意の部分空間$W \subseteq \mathcal{H}_0$に対して$\dim_{\mathbb{C}} F_h^{-1}(W) \le \frac{1 + \alpha + 3\varepsilon}{2} d_X$となる$h \in G$の存在。
 :::
 
-本節では、商空間を用いて逆像次元の上界を和空間の次元増加量へ変換し、貪欲法の反復によって少ない個数の平行移動で目標空間の大部分を張る部分集合$I \subseteq G$を構成する。
-
-<!--ref:second-moment-preimage#thm-72-3|第{n}章 §{n}.4 定理 {n}.3-->[第72章 §72.4 定理 72.3](./ch72-second-moment-and-preimage-dimension.md#thm-72-3)<!--/ref-->は、現在張っている部分空間$W \subseteq \mathcal{H}_0$に対して新しい平行移動$F_h$を足したとき、$W$の中に吸い込まれる部分空間$F_h^{-1}(W) \subseteq V$の次元が上から抑えられることを保証する。次の商空間の補題により、逆像次元の小ささが和空間$W + F_h(V)$の次元の増加量へ翻訳される。
+<!--ref:second-moment-preimage#thm-72-3|第{n}章 §{n}.4 定理 {n}.3-->[第72章 §72.4 定理 72.3](./ch72-second-moment-and-preimage-dimension.md#thm-72-3)<!--/ref-->は、現在張っている部分空間$W \subseteq \mathcal{H}_0$に対して新しい平行移動$F_h$を足したとき、$W$の中に吸い込まれる部分空間$F_h^{-1}(W) \subseteq V$の次元が上から抑えられることを保証する。この「逆像の小ささ」を「和空間$W + F_h(V)$の次元の増え方」へ翻訳するのが次の商空間の補題である。
 
 <a id="lem-73-1"></a>
 > **補題 73.1（商空間による和空間の次元増加公式）**
@@ -53,7 +59,7 @@ $h_3 = 3$では$2$列のうち$1$列が既知空間$W_2$に落ちたにもかか
 
 ところが<!--ref:second-moment-preimage#thm-72-3|第{n}章 §{n}.4 定理 {n}.3-->[第72章 §72.4 定理 72.3](./ch72-second-moment-and-preimage-dimension.md#thm-72-3)<!--/ref-->の式`(72.3)`と補題 73.1 の式`(73.1)`を結合すると、残り割合$\delta := 1 - \alpha = \frac{d_T - \dim_{\mathbb{C}} W}{d_T}$が$16\varepsilon$より大きい限り、$1$回の更新で増える次元は少なくとも$\frac{2}{5}\delta d_X$となる。このため残り割合$\delta$が$1$回ごとに公比$1 - \frac{2 d_X}{5 d_T}$以下で幾何級数的に減衰し、積$(\#I)\,d_X$が$5\,d_T\log(1 + 2 b^2)$以下に収まる。
 
-この議論はルーク・サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Spanning/SecondMoment/FewTranslates`における`New.IsSpread.exists_few_le_finrank_iSup_range`に対応し、ここでも有限次元線形代数と初等解析によって導出できる。
+この議論は**ルーク・サーナウ**（Luke Sernau）らの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Spanning/SecondMoment/FewTranslates`における`New.IsSpread.exists_few_le_finrank_iSup_range`に対応し、ここでも有限次元線形代数と初等解析によって導出できる。
 
 <a id="thm-73-1"></a>
 > **定理 73.1（貪欲法による少数平行移動での次元被覆）**
@@ -193,11 +199,9 @@ $$
 全空間$V$上での上界$(\#I)\,d_X \le 5\,d_T \log(1 + 2 b^2)$および張る次元下界$\bigl(1 - \frac{2}{b^2}\bigr) d_T$。
 :::
 
-本節では、保型シーソー恒等式が成り立つ分岐部分空間$S \subseteq V$へ定義域を制限した際の次元損失を評価し、任意の有限生成系から目標空間の大部分を張る一次独立列を抽出する定理Bを証明する。
-
 前節の定理 73.1 で得られたのは制限前の出発空間$V = \mathcal{A}_0(X_0)$全体に対する次元下界である。しかし<!--ref:seesaw-theta-chains#thm-71-1|第{n}章 定理 {n}.1-->[第71章 定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->および<!--ref:seesaw-theta-chains#thm-71-2|定理 {n}.2-->[定理 71.2](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-2)<!--/ref-->が保型シーソー恒等式$\iota_\xi(\Pi\varphi) = c_{\mathrm{ss}} B_{\xi, \Psi_\xi}\varphi$を保証するのは分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の元に限られる。
 
-そこでまず、各写像$F_h$の定義域を$V$から$S$へ制限したときの和空間の次元損失と、任意の有限生成系から一次独立列を抜き出す操作を一般的な線形代数として証明する。
+もし余次元$1$の部分空間$S \subset V$をとったとしても、その補空間の$1$次元方向が平行移動$h \in I$ごとに毎回独立な新しい方向へ写るとすれば、$V$全体から$S$へ制限した際に和空間の次元は$1$次元ではなく$\#I$次元まるごと失われ得る。したがって分岐条件への制限で和空間の次元を保つには、制限による損失に必ず因子$\#I$が掛かることを見越したうえで、前節で$\#I$を抑えておいたことがここで不可欠になる。まず、各写像$F_h$の定義域を$V$から$S$へ制限したときの和空間の次元損失と、任意の有限生成系から一次独立列を抜き出す操作を一般的な線形代数として証明しよう。
 
 <a id="lem-73-2"></a>
 > **補題 73.2（部分空間への制限に伴う和空間の次元損失と生成系からの独立列抽出）**
@@ -239,13 +243,13 @@ $r_I = 0$なら空集合が$W_I = \{0\}$の基底を与え、$r_I \ge 1$のと�
 
 式`(73.4)`の損失上界$(\#I)(\dim_{\mathbb{C}} V - \dim_{\mathbb{C}} S)$では、補空間$V_1$上で各$F_h$（$h \in I$）が単射であり、かつ部分空間族$\{F_h(V_1)\}_{h \in I}$と$\sum_{h \in I} F_h(S)$が合わせて直和をなすときに実際に等号が成り立つ（単に$F_h(V_1)$同士が直交するだけでは$F_h|_{V_1} = 0$のような零写像で等号が崩れる；等号達成の具体例は<!--ex:theta-lifts#exr-73-2|問題 {n}.2-->[問題 73.2](../exercises/ex73.md#exr-73-2)<!--/ex--> (1)で確かめる）。だからこそ、前節の定理 73.1 で$\#I$を$(\#I)\,d_X \le 5\,d_T\log(1 + 2 b^2)$へ抑えておいたことがここで効いてくる。
 
-分岐空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の余次元は、ルーク・サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.le_finrank_ramifiedSourceForms`により、十分大きな自然数$x$における許容データ$D$の素点個数パラメータ$f = \#\Phi \ge 1$とレベルパラメータ$N > 1$に関して
+分岐空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0) \subseteq V$の余次元は、サーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.le_finrank_ramifiedSourceForms`により、十分大きな自然数$x$における許容データ$D$の素点個数パラメータ$f = \#\Phi \ge 1$とレベルパラメータ$N > 1$に関して
 
 $$
 d_X - \dim_{\mathbb{C}} S \le \frac{f}{N - 1}\,d_X
 $$
 
-と抑えられる（本書ではこの数論的評価の証明を省く）。さらに上界$\frac{f}{N - 1} \le b^{-8}$は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.f_div_N_sub_one_le`として与えられる一方、<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->の許容データから直接確認することもできる。実際、$q_1 x_1 \mid b$（$x_1 \ge 2$）より$f = \varphi(q_1) < q_1 < b$であり、$m \ge 2$、$M \ge b^{20}$、$\mathrm{rd}_E \ge 1$および$b \ge \sqrt{72} > 2\pi$から$\frac{M\,\mathrm{rd}_E}{2\pi} > b^{19}$ゆえ
+と抑えられる（本書ではこの数論的評価の証明を省く）。さらに上界$\frac{f}{N - 1} \le b^{-8}$は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.f_div_N_sub_one_le`として与えられる一方、<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref--> (4)の許容データ条件から直接確かめることもできる。実際、$q_1 x_1 \mid b$（$x_1 \ge 2$）より$f = \varphi(q_1) < q_1 < b$であり、$m \ge 2$、$M \ge b^{20}$、$\mathrm{rd}_E \ge 1$および$b \ge \sqrt{72} > 2\pi$から$\frac{M\,\mathrm{rd}_E}{2\pi} > b^{19}$ゆえ
 
 $$
 (m - 1)\log\!\left(\frac{M\,\mathrm{rd}_E}{2\pi}\right) \ge (m - 1)\log(b^{19}) \ge 19\log b
@@ -261,12 +265,22 @@ $$
 
 を定める（定数$c_B \in \mathbb{Q}_{>0}$の具体的な定義は<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->に委ねるが、非零の定数倍$c_B c_{\mathrm{ss}}^{-1} \ne 0$は線形部分空間$\mathfrak{p}_h(S) = F_h(S) \subseteq \mathcal{H}_0$を変えない）。
 
-以上を組み合わせることで、本章の主定理である**定理B**（[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`）が完成する。
+これで定理 73.1 の制限前評価、補題 73.2 の制限損失評価、および上の分岐余次元評価がすべて揃った。次節ではこれらを結合し、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 定理 13.1、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.enough_forms`にあたる**定理B**を確立する。
 
 ---
 
 <a id="sec-73-3"></a>
 ## §73.3 平行移動像の張る次元の下界と独立列の抽出（定理B）
+
+::: prereq
+### 制限前の貪欲被覆評価 | <!--ref:theta-lifts#thm-73-1|§{n}.1 定理 {n}.1-->[§73.1 定理 73.1](#thm-73-1)<!--/ref-->
+全出発空間$V$上での平行移動数上界$(\#I)\,d_X \le 5\,d_T \log(1 + 2 b^2)$および張る次元下界$\bigl(1 - \frac{2}{b^2}\bigr) d_T$。
+
+### 部分空間への制限による次元損失・分岐余次元と正規化ポアンカレ写像 | <!--ref:theta-lifts#sec-73-2|§{n}.2-->[§73.2](#sec-73-2)<!--/ref-->・<!--ref:theta-lifts#lem-73-2|補題 {n}.2-->[補題 73.2](#lem-73-2)<!--/ref-->
+制限による損失評価`(73.4)`、任意の生成系からの独立列抽出、分岐余次元評価$d_X - \dim_{\mathbb{C}} S \le b^{-8} d_X$、および正規化ポアンカレ写像$\mathfrak{p}_h$。
+:::
+
+準備した$3$つの評価を合わせれば、平行移動数と出発次元の積の上界および分岐空間の像が張る次元の下界という$2$つの数値が同時に確定し、さらに$S$の任意の有限生成系から一次独立な列を取り出せる。
 
 <a id="thm-73-2"></a>
 > **定理 73.2（定理B：正規化ポアンカレ平行移動像の次元下界と独立列抽出）**
@@ -324,15 +338,14 @@ $$
 $r_I \in \mathbb{Z}$が$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr)d_T$を満たすため、$r_I$は切り上げ$\left\lceil \bigl(1 - \frac{4}{b^2}\bigr) d_T \right\rceil$以上となり、逆に差$d_T - r_I \in \mathbb{Z}$は切り捨て$\left\lfloor \frac{4}{b^2} d_T \right\rfloor$以下になります。たとえば$b = 10,\ d_T = 57$なら$\bigl(1 - \frac{4}{100}\bigr) \cdot 57 = 54.72$より$r_I \ge 55$本、補充すべき不足次元$57 - r_I$は高々$\lfloor 2.28 \rfloor = 2$本です。
 :::
 
-ここで章冒頭の問いに立ち返ろう。冒頭の模型では最小で$3$回の平行移動で$5$次元を張り切った。一般の場合でも、個数と出発次元の積$(\#I)\,d_X$の上界`(73.5)`と張る次元の下界`(73.6)`を同時に制御できたことで、定義域を$V$から$S$に制限するときの余次元損失$b^{-8} d_X$の$(\#I)$倍が$\frac{2}{b^2} d_T$以下に収まり、目標空間の$1 - \frac{4}{b^2}$倍以上を張る独立列が取り出せた。
+ここで<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->冒頭の$5$次元模型に立ち返ろう。あの模型では$h = 0, 2, 3$の$3$回の平行移動から得た$6$本の候補列のうち重複する$u_3$を落として$5$本の独立列を得た。一般の保型形式の舞台でも、定理 73.2（定理B）は分岐部分空間$S = \mathcal{A}_0^{\mathrm{ram}}(X_0)$上で**二つの定量的な数**を同時に確定する：
 
-同時に、定理Bの射程を明確に区切っておこう。定理 73.2 が保証するのは目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$内における$y_1, \dots, y_{r_I}$の一次独立性までであり、<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で定めた下段の$m$段合成テータリフト$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$を標的空間$\mathcal{H}_0$へ制限した写像（このあとの<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->以降で$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$、とくに自明な捻り$\xi = 1$に対して$\Theta_1 := \iota_1|_{\mathcal{H}_0}$と記す）で送った像の一次独立性まではこの段階では言えない。また$S$の任意の正規直交基底を選んでも送った像の大きさや分母の上界は保証されないため、定理 73.2 (3)は$S$の任意の有限生成系に対して定式化してある。
+1. **平行移動数と次元の積の上界$(\#I)\,d_X \le 5\,d_T \log(1 + 2 b^2)$**：この上界は、本章で分岐余次元損失$(\#I) b^{-8} d_X$を$\frac{2}{b^2} d_T$以下に収めるのに不可欠であっただけでなく、次章（<!--ch:covolume-simultaneous-index..gram-upper-bound-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）で許容されるすべての捻り指標に対して像の分母を一斉に払う費用（同時整化指数）の上界に因子$\#I$として直接現れる。
+2. **独立列の本数の下界$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr) d_T$**：残る不足次元$d_T - r_I$が$\bigl\lfloor \frac{4}{b^2} d_T \bigr\rfloor$以下に抑えられるため、後の<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で不足分の補充列を加えて基底を完成させる際にも、補充に伴う費用が$\frac{4}{b^2}$で打ち消される。
 
-::: tip ここを覚えておこう（後の章への伏線）：定理Bから定理A・定理Cの結合へ
-本章で確立した定理 73.2（定理B）は、このあとの<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->と<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->に直結します。
-1. <!--ch:covolume-simultaneous-index..gram-upper-bound-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->では、像の長さと分母が小さい特別な生成系（定理A）を定理 73.2 (3)へ適用して$r_I$本の一次独立列を選び、グラム行列式の解析的上界を導きます。とくに各素数・各埋め込みで許容捻りすべてを同時に整化する行列の行列式付値（同時整化指数）の上界には平行移動の個数$\#I$が因子として現れるため、式`(73.5)`の制御がなければこの上界が足りなくなります。
-2. <!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->では、不足次元$d_T - r_I \le \lfloor \frac{4}{b^2} d_T \rfloor$本の補充列を加えて$\mathcal{H}_0$の基底を完成させ、<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式と積公式を通じて定理Cの算術的下界を得たのち、<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で定理A・定理B・定理Cを主要不等式$(\star)$へ合流させます。
-:::
+同時に、定理Bの射程も明確に区切っておこう。定理 73.2 が保証するのは目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$内における$y_1, \dots, y_{r_I}$の一次独立性までであり、<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で定めた下段の$m$段合成テータリフト$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$の制限写像$\Theta_\xi := \iota_\xi|_{\mathcal{H}_0}$で送った終点側の像の一次独立性まではここでは言えない。また$S$の任意の正規直交基底を選んでも、送った先の長さや分母の上界は保証されない。
+
+それにもかかわらず定理 73.2 (3)を「$S$の**任意の有限生成系**から選び直せる」形に仕上げた意味は大きい。次章（<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->）以降では、この同じ平行移動集合$I$を保ったまま、$S$の生成系を「長さと分母が小さい特別な生成系（定理A）」へ差し替えて$r_I$本の独立列を選び直す。これにより、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の求める素数冪残差をグラム行列式の解析的上界（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）へ引き出す道が開かれる。
 
 ---
 
@@ -342,3 +355,22 @@ $r_I \in \mathbb{Z}$が$r_I \ge \bigl(1 - \frac{4}{b^2}\bigr)d_T$を満たすた
 ---
 
 <a id="col-73-01"></a>
+::: info 章末余白コラム：一番大きく増える一手を選び続けても最小回数になるとは限らない
+定理 73.1 の証明で用いた貪欲法は、「現在の部分空間$W$に対して次元の増分が十分大きい平行移動を$1$つずつ足す」という単純な戦略である。この種の貪欲法は、全体の最小個数を必ず達成するわけではないにもかかわらず、対数因子だけの余分な費用で済む点に強みがある。
+
+簡単な有限次元の例で「貪欲選択と最小被覆のずれ」を確かめよう。$V = \mathbb{C}^4$（基底$v_1, v_2, v_3, v_4$）から$\mathcal{H}_0 = \mathbb{C}^6$（標準基底$e_1, \dots, e_6$）への$3$つの線形写像$F_a, F_b, F_c\colon V \to \mathcal{H}_0$を、基底の像で次のように定める：
+
+$$
+\begin{aligned}
+F_a(v_1, v_2, v_3, v_4) &= (e_1, e_2, e_3, e_4), \\
+F_b(v_1, v_2, v_3, v_4) &= (e_1, e_2, e_5, 0), \\
+F_c(v_1, v_2, v_3, v_4) &= (e_3, e_4, e_6, 0).
+\end{aligned}
+$$
+
+明らかに$F_b$と$F_c$の$2$個だけを選べば$\operatorname{Im}(F_b) + \operatorname{Im}(F_c) = \operatorname{span}_{\mathbb{C}}\{e_1, e_2, e_3, e_4, e_5, e_6\} = \mathbb{C}^6$となり、**最小個数$2$**で目標空間全体を張ることができる。
+
+ところが$W_0 = \{0\}$から出発して毎回「和空間の次元が最も大きく増える$1$つ」を選ぶ貪欲法を実行すると、動きがまったく変わる。第$1$歩では$\dim_{\mathbb{C}} F_a(V) = 4 > 3 = \dim_{\mathbb{C}} F_b(V) = \dim_{\mathbb{C}} F_c(V)$であるため、最初に$F_a$が一意に選ばれ$W_1 = \operatorname{span}_{\mathbb{C}}\{e_1, e_2, e_3, e_4\}$（$4$次元）となる。すると第$2$歩では$F_b^{-1}(W_1) = F_c^{-1}(W_1) = \operatorname{span}_{\mathbb{C}}\{v_1, v_2, v_4\}$（$3$次元）となるため、<!--ref:theta-lifts#lem-73-1|補題 {n}.1-->[補題 73.1](#lem-73-1)<!--/ref-->による次元の増分はどちらも$4 - 3 = 1$次元に縮んでしまう。その結果、$W_2$は$5$次元にとどまり、$6$次元目を埋めるために残る$1$本も足して**$3$個すべて**を選ぶことになる。
+
+最初の一手$F_a$が後の$F_b, F_c$の方向を半分ずつ先食いしてしまったために最小個数$2$を逃したのである。先読みなしにその場の増分だけで進む貪欲法では、ちょうど集合被覆問題で起きるのと同型の現象として対数因子$\log(1 + 2 b^2)$の余裕を払うことになるが、数論側が用意した分岐余次元の上界$b^{-8}$が$b$のべきで減衰するため、対数因子だけの遅れは少しも致命傷にならないのである。
+:::
