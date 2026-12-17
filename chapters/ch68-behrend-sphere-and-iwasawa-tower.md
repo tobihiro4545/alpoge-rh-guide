@@ -1,6 +1,6 @@
 # 第<!--chnum:behrend-iwasawa-tower-->68<!--/chnum-->章 ベーレントの球面と円分CM体上の疎集合——座標衝突を半数以下に抑える配置
 
-<!--ch:cm-theta-behrend-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)<!--/ch-->では、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$上の円分CM体$E = K(e(1/q_1))$（$q_0 \mid q_1$）において不活性素数$p$が高い可除性を生む仕組みを見た（<!--ref:cm-theta-behrend#def-66-1|第{n}章 定義 {n}.1-->[第66章 定義 66.1](./ch66-cm-theta-and-inert-divisibility.md#def-66-1)<!--/ref-->・<!--ref:inert-prime-divisibility#thm-67-1|第{n}章 定理 {n}.1-->[第67章 定理 67.1](./ch67-cm-normal-form-and-inert-divisibility.md#thm-67-1)<!--/ref-->）。補助組$P = (q_0, d)$（$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$）のもとでCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau$に微分階数$g_\tau \in \mathbb{Z}_{\ge 0}$を置くと、高さ$1$の列だけを扱った<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->の主和（正奇数$e \ge 1$にわたる総和）のうち、不活性素数$p \nmid q_1$に対する正奇数$e$一つの分は
+<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->では、不活性素数$p$において高い$p$進付値下界が出る条件を調べた。補助組$P = (q_0, d)$のもとでCM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の各座標$\tau$に微分階数$g_\tau \in \mathbb{Z}_{\ge 0}$を置くと、<!--ref:inert-prime-divisibility#prop-67-2|第{n}章 命題 {n}.2-->[第67章 命題 67.2](./ch67-cm-normal-form-and-inert-divisibility.md#prop-67-2)<!--/ref-->の主和のうち、不活性素数$p \nmid q_1$に対する正奇数$e$一つの分は
 
 $$
 \sum_{\tau \in \Phi} \left(\frac{g_\tau}{p^e} - g_{-p^e\tau}\right)_+
@@ -8,13 +8,13 @@ $$
 
 となる。台集合$T \subseteq \Phi$だけに同じ大きな重みを置き、$T$の外は$0$とする場合、$\tau \in T$の相手$-p^e\tau \pmod{q_1}$も$T$に入ればその項は$0$になって利得が消える。
 
-具体例$q_0 = 18480$、$d = 9239$（<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->）の不活性素数$p = 19, 23$を<!--ex:inert-prime-divisibility#exr-67-2|第{n}章 問題 {n}.2-->[第67章 問題 67.2](../exercises/ex67.md#exr-67-2)<!--/ex-->で振り返ろう。法$3$（$3 \mid q_1$）で$\tau \equiv 1 \pmod 3$の類に重みを置くと、正奇数$e$に対し$19 \equiv 1 \pmod 3$は相手$-19^e\tau \equiv -1 \pmod 3$を別の類へ写すが、$23 \equiv -1 \pmod 3$は$-23^e\tau \equiv 1 \pmod 3$と同じ類へ写す。法$7$（$7 \mid q_1$）のため$23$の奇数冪では同一座標$\tau$に戻らないことも同問題で既知だが、同じ類の中で重みが重なるため主和は$0$になる。
+<!--ref:inert-prime-divisibility#sec-67-3|第{n}章 §{n}.3-->[第67章 §67.3](./ch67-cm-normal-form-and-inert-divisibility.md#sec-67-3)<!--/ref-->で見た$q_0 = 18480,\ d = 9239$の具体例（<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->）を振り返ろう。法$3$（$3 \mid q_1$）で$\tau \equiv 1 \pmod 3$の類に重みを置くと、正奇数$e$に対し$19 \equiv 1 \pmod 3$は相手$-19^e\tau \equiv -1 \pmod 3$を別の類へ写すが、$23 \equiv -1 \pmod 3$は$-23^e\tau \equiv 1 \pmod 3$と同じ類へ写す。しかも$23 \equiv 2 \pmod 7$の冪は法$7$（$7 \mid q_1$）で$\{1, 2, 4\}$しか取らず$-1$にならないため$-23^e\tau$が同一座標$\tau$へ戻らないにもかかわらず（<!--ex:inert-prime-divisibility#exr-67-2|第{n}章 問題 {n}.2-->[第67章 問題 67.2](../exercises/ex67.md#exr-67-2)<!--/ex-->）、同じ類の中で別の座標と重なるために主和は$0$に潰れてしまう。
 
 法$3$で$-1$の側$\tau \equiv -1 \pmod 3$から始めても、$19$は別の類へ、$23$は同じ類へ写す。そこでこの$-1$側の中で法$q_0 = 18480$の繊維$\Phi_- := \{\tau \in \Phi : \tau \equiv -1 \pmod{q_0}\}$へ絞ると、$5 \mid q_0$かつ$23 \equiv 3 \pmod 5$より正奇数$e$で$23^e \equiv 2 \text{ または } 3 \not\equiv -1 \pmod 5$となるため$-23^e\tau \equiv 23^e \not\equiv -1 \pmod{q_0}$となって$\Phi_-$から外れ、$p = 23$では衝突が起きない。しかしこれとは別に、正奇数$e$で$p^e \equiv -1 \pmod{q_0}$を満たし、符号をつけても$-p^e\tau \equiv -1 \pmod{q_0}$となって法$q_0$で実際に$\Phi_-$へ戻る不活性素数$p$はなお存在する。
 
 実際、どんな法$u \in \mathbb{N}$を固定しても、法$\operatorname{lcm}(u, d)$の剰余類$-1$には素数が無数にあり（<!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->）、$d \equiv 7 \pmod 8$と<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->によりそのうちの奇素数$p$はすべて$\chi_{-d}(p) = \left(\frac{-1}{d}\right) = -1$となって$K$で不活性になる。与えられた上限$p \le L$の中に必ずその素数が入るとは限らないものの、一組の重み配置で$p \le L$の全不活性素数から同時に可除性を集めるには別の仕組みが要る。
 
-答えは、対ごとの衝突をゼロにするのではなく、符号を許した軌道$\sigma \mapsto \pm p^k\sigma$が区間$0 \le k < \ell_0$の相異なる$3$時刻（同じ元でもよい）で$T$に入れないようにすることにある。1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために組んだ高次元球面を$(\mathbb{Z}/q_1\mathbb{Z})^\times$の指数へ埋め込むことで、同一の不活性素数$p \le L$に対し、$2e < \ell_0$の各正奇数$e$ごとに衝突座標数を高々$\#T$の半数に抑える台集合$T \subseteq \Phi_-$と補助データ一式が手に入る。
+答えは、対ごとの衝突をゼロにするのではなく、符号を許した軌道$\sigma \mapsto \pm p^k\sigma$が区間$0 \le k < \ell_0$の相異なる$3$時刻（同じ元でもよい）で$T$に入れないようにすることにある。1946年に**フェリックス・ベーレント**（Felix A. Behrend）が$3$項等差数列を避けるために組んだ高次元球面を$(\mathbb{Z}/q_1\mathbb{Z})^\times$の指数へ埋め込むことで、本章では同一の不活性素数$p \le L$に対し、$2e < \ell_0$の各正奇数$e$ごとに衝突座標数を高々$\#T$の半数に抑える台集合$T \subseteq \Phi_-$を構成する（すべての尺度パラメータと分解素数の適合性を閉じるのが<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->である）。
 
 ---
 
@@ -619,7 +619,7 @@ $$
 
 ### 有限パラメータでの検算
 
-次節で定める尺度式（$m$は$\sqrt{x}$以上最小の$2$冪、$r$は$x^5$以上最小の$3$冪、$2^s = m^{22}$、$k = r + 1 - m$、$t = 5r$、$L = kt$）に$x = 5$を入れて条件`(68.4)`を検算してみよう。$\sqrt{5} \approx 2.236$以上最小の$2$冪は$m = 4 = 2^2$、$5^5 = 3125$以上最小の$3$冪は$r = 3^8 = 6561$であるから、
+次章（<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）で定める尺度式（$m$は$\sqrt{x}$以上最小の$2$冪、$r$は$x^5$以上最小の$3$冪、$2^s = m^{22}$、$k = r + 1 - m$、$t = 5r$、$L = kt$）に$x = 5$を入れて条件`(68.4)`を検算してみよう。$\sqrt{5} \approx 2.236$以上最小の$2$冪は$m = 4 = 2^2$、$5^5 = 3125$以上最小の$3$冪は$r = 3^8 = 6561$であるから、
 
 $$
 \begin{aligned}
@@ -638,7 +638,7 @@ $$
 2\ell_0(L + 1) = 4374 \cdot 215135191 = 941001325434 < 2^{44}
 $$
 
-と約$18.7$倍（$2^{44}/941001325434 = 18.695\dots$）の余裕をもって成り立ち、$n = 3,\ H = 5$をとれば$(2\ell_0 H)^3 = 21870^3 = 10460353203000 < 2^{44}$となって前半も満たされ、上限$L = 215135190$まで疎な集合$T \subseteq \Phi_-$（$\#T \ge 2$）が存在する。ただし、次節の<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->で課される個数条件$\#T \log b \ge D_s$はここでの$x = 5$では証明しておらず、$x = 5$を次節の「十分大きな自然数$x$」として扱うわけではない。
+と約$18.7$倍（$2^{44}/941001325434 = 18.695\dots$）の余裕をもって成り立ち、$n = 3,\ H = 5$をとれば$(2\ell_0 H)^3 = 21870^3 = 10460353203000 < 2^{44}$となって前半も満たされ、上限$L = 215135190$まで疎な集合$T \subseteq \Phi_-$（$\#T \ge 2$）が存在する。ここで$x = 5$の数値例が確かめている範囲と限界をはっきり分けておこう。この計算で確かめられたのは、条件`(68.4)`が矛盾なく満たされ、箱$\{0, \dots, 4\}^3$（大きさ$5^3 = 125$）の中に非自明な疎集合$T$（$\#T \ge 2$）を実際に切り出せるという構造上の整合性である。一方で、この箱から取る$T$は$\#T \le 125$にとどまるのに対し、<!--ref:behrend-iwasawa-tower#def-68-1|定義 {n}.1-->[定義 68.1](#def-68-1)<!--/ref-->の$D_s = 3\ell_0 2^s$は$x = 5$で$6561 \cdot 2^{44} = 115422332637413376$となる（$q_0$に比例するのは$q_1 = D_s q_0$である）。小さい$x$で次章の<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->にある窓`(69.1)`（$\log b \in [x^\varepsilon, x^\varepsilon + 1]$）自体が実現できるとは限らないが、仮にこの窓まで要求すれば$0 < \varepsilon < 1/100$より$0 < \log b \le 5^\varepsilon + 1 < 3$ゆえ$\#T \log b < 375 < D_s$となり、個数条件$\#T \log b \ge D_s$とは同時には満たせない。$x = 5$を次章の「十分大きな自然数$x$」として扱うのではなく、漸近的に$x$を大きくとったとき$n$と$H$を同時に引き上げて$\#T \log b \ge D_s$を実現する仕事が次章の主題となる。
 
 ---
 
@@ -648,3 +648,12 @@ $$
 ---
 
 <a id="col-68-01"></a>
+::: info 章末余白コラム：$3$進法の$\{0, 1\}$桁集合と高次元球面の逆転
+非自明な$3$項等差数列$a + c = 2b$（$a \ne c$）を含まない整数集合の最大個数は、$1936$年にエルデシュとトゥラーン[`[ET36]`](../references/bibliography.md#bib-et36)が問うた問題であり、そこでは$3$進展開の各桁に$\{0, 1\}$しか使わない非負整数を集める初等的な方法も扱われている。この集合の元$a, b, c$が$a + c = 2b$を満たせば、各桁で$0 \le a_i + c_i \le 2$かつ$2b_i \in \{0, 2\}$となって繰り上がりが起きないため$a_i + c_i = 2b_i$が成り立ち、$a_i, c_i \in \{0, 1\}$から$a_i = b_i = c_i$すなわち$a = b = c$に限られる。たとえば$N = 729 = 3^6 = 9^3$として区間$\{0, 1, \dots, 728\}$をとると、$0, 1$だけを許す$3$進法$6$桁の整数全体（$0$から$111111_3 = 364$まで）がこの区間に収まり、$2^6 = 64$個の点を与える。
+
+同じ区間$\{0, 1, \dots, 728\}$で、通常の$3$項等差数列に限って$(H, n) = (5, 3)$の球面側を比べる。箱$\{0, 1, 2, 3, 4\}^3$の$5^3 = 125$点を平方和$x^2 + y^2 + z^2$の値$0$から$3 \cdot 4^2 = 48$までの$49$通りに分けると、鳩の巣原理により少なくとも$\lceil 125/49 \rceil = 3$点が同じ層に入る。実際に平方和$17$の層$x^2 + y^2 + z^2 = 17$を手で追うと、最大座標が$4$なら残り$2$つの平方和が$1$となって$(0, 1, 4)$の並べ替え$6$通り、最大座標が$3$なら残り$2$つの平方和が$8$となって$(2, 2, 3)$の並べ替え$3$通り（最大座標$2$以下では平方和は高々$12$）が得られ、この層には$9$点がある。これらを$9$進法$x + 9y + 81z$（$0 \le x, y, z \le 4$）で符号化すれば、値はいずれも$0$以上$4 + 9 \cdot 4 + 81 \cdot 4 = 364$以下となって同じ区間$\{0, 1, \dots, 728\}$に単射で入る。各桁の$2$数の和も$2$倍も$8$以下で繰り上がらないため、整数の等差関係$a + c = 2b$は座標ごとの等差関係$u + w = 2v$に帰着し、異なる球面上$2$点$u \ne w$の中点$\frac{1}{2}(u + w)$は球の内部に来る（<!--ref:behrend-iwasawa-tower#lem-68-1|補題 {n}.1-->[補題 68.1](#lem-68-1)<!--/ref-->）ことから非自明な$3$項等差数列は生じない。
+
+$N = 729$でのこの$2$例では$64$個対$9$個と$3$進法側のほうが多いが（小さな$N$のすべてでいずれかの構成が最適になるわけではない）、$N$を大きくすると立場が逆転する。$0, 1$桁の$3$進集合の個数は、長さ$N = 3^m$の区間$\{0, \dots, 3^m - 1\}$で$2^m = N^{\log 2 / \log 3}$（$\frac{\log 2}{\log 3} \approx 0.6309$）であり、一般の$N$でも$3^m \le N < 3^{m+1}$との比較から$N^{\log 2 / \log 3}$と同程度の大きさ（定数倍の範囲）にとどまる。一方、通常の$3$項等差数列に対するベーレント[`[Beh1946]`](../references/bibliography.md#bib-beh1946)の構成（<!--ref:behrend-iwasawa-tower#cor-68-1|系 {n}.1-->[系 68.1](#cor-68-1)<!--/ref-->）は、次元と座標幅を$N$とともに増やすことで、$N \ge 2$における個数の下界$N \exp\bigl(-C\sqrt{\log N}\bigr) = N^{1 - C/\sqrt{\log N}}$（定数$C > 0$）、すなわち$N$で割った密度の下界$\exp\bigl(-C\sqrt{\log N}\bigr)$を与える。$N \to \infty$で$C/\sqrt{\log N} \to 0$ゆえ、任意の固定した$\delta \in (0, 1)$に対するべき$N^{1 - \delta}$よりも漸近的に多くの元を残せる。
+
+もう一つ本質的な差がある。$\{0, 1, 3, 4\}$は非自明な$3$項等差数列$a + c = 2b$を持たないが、重みを変えた線形関係$(\alpha, \alpha') = (1, 2)$では$1 \cdot 1 + 2 \cdot 4 = 9 = (1 + 2) \cdot 3$と衝突する。他方、球面$\lVert u \rVert^2 = M$上の点集合には狭義凸性があるため、任意の正の重み$(\alpha, \alpha')$による加重平均$\frac{\alpha u + \alpha' w}{\alpha + \alpha'}$も異なる$2$点$u \ne w$では必ず球の内部に落ちて同じ球面に乗れない。ただし上の$9$進法は通常の$3$項等差数列（$\alpha = \alpha' = 1$）に合わせた基数であり、<!--ref:behrend-iwasawa-tower#thm-68-2|定理 {n}.2-->[定理 68.2](#thm-68-2)<!--/ref-->のように$\alpha + \alpha' \le 2\ell_0$にわたる許容重みの衝突まで一斉に避けるには、それに見合う大きな基数$2\ell_0 H$をとる必要がある。高次元球面の狭義凸性と$N \to \infty$での漸近的な逆転にこの大きな基数を組み合わせることが、<!--ref:behrend-iwasawa-tower#thm-68-2|定理 {n}.2-->[定理 68.2](#thm-68-2)<!--/ref-->の疎配置を支えている。
+:::
