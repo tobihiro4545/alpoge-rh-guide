@@ -347,7 +347,7 @@ $$
 >
 >    （とくに$n = 1$で$\lvert N_1 - (q + 1)\rvert \le 2g\sqrt{q}$）が成り立ち、さらに二次指標和についても、奇数$d = 2g + 1$のときは$\lvert S_n(f)\rvert \le (d - 1)q^{n/2}$、偶数$d = 2g + 2$のときは$\lvert S_n(f)\rvert \le (d - 2)q^{n/2} + 1$（いずれの場合も$\lvert S_n(f)\rvert \le (d - 1)q^{n/2}$）が成り立つ。
 
-**証明.** **(1)** 任意の自然数$n \in \mathbb{N}$をとる。$f \in \mathbb{F}_q[X]$は$\mathbb{F}_q$上無平方ゆえ<!--ref:curve-models-zeta#lem-36-1|第{n}章 補題 {n}.1-->[第36章 補題 36.1](./ch36-curves-and-closed-points.md#lem-36-1)<!--/ref--> (1)より$\gcd(f, f') = 1$であり、ベズーの等式（<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)）から$u(X)f(X) + v(X)f'(X) = 1$を満たす$u, v \in \mathbb{F}_q[X] \subset \mathbb{F}_{q^n}[X]$が存在する。したがって$f$と$f'$は拡大体上の多項式環$\mathbb{F}_{q^n}[X]$においても次数1以上の共通因子を持てず（もし$h^2 \mid f$かつ$\deg h \ge 1$なら$h \mid f$かつ$h \mid f'$より$h \mid 1$となって矛盾）、$f$はやはり次数$d$の無平方多項式である。$Q := q^n \ge 3$は奇素数冪であるから、$(\mathbb{F}_Q, f)$に対して<!--ref:stepanov#thm-41-1|定理 {n}.1-->[定理 41.1](#thm-41-1)<!--/ref--> (2)をそのまま適用でき、
+**証明.** **(1) 拡大体への無平方性の遺伝と一様な粗い評価（合同ゼータ非依存）.** 任意の自然数$n \in \mathbb{N}$をとる。$f \in \mathbb{F}_q[X]$は$\mathbb{F}_q$上無平方ゆえ<!--ref:curve-models-zeta#lem-36-1|第{n}章 補題 {n}.1-->[第36章 補題 36.1](./ch36-curves-and-closed-points.md#lem-36-1)<!--/ref--> (1)より$\gcd(f, f') = 1$であり、ベズーの等式（<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)）から$u(X)f(X) + v(X)f'(X) = 1$を満たす$u, v \in \mathbb{F}_q[X] \subset \mathbb{F}_{q^n}[X]$が存在する。したがって$f$と$f'$は拡大体上の多項式環$\mathbb{F}_{q^n}[X]$においても次数1以上の共通因子を持てず（もし$h^2 \mid f$かつ$\deg h \ge 1$なら$h \mid f$かつ$h \mid f'$より$h \mid 1$となって矛盾）、$f$はやはり次数$d$の無平方多項式である。$Q := q^n \ge 3$は奇素数冪であるから、$(\mathbb{F}_Q, f)$に対して<!--ref:stepanov#thm-41-1|定理 {n}.1-->[定理 41.1](#thm-41-1)<!--/ref--> (2)をそのまま適用でき、
 
 $$
 \bigl\lvert S_n(f)\bigr\rvert \le (8d + 6)\sqrt{Q} = (8d + 6)q^{n/2}
@@ -366,9 +366,9 @@ $$
 
 がすべての$n \in \mathbb{N}$について成立する。
 
-**(2)** まず**低次数$d = 1, 2$（すなわち$g = \lfloor(d - 1)/2\rfloor = 0$）の場合**を確認しよう。$g = 0$のときは$P_C(u) = 1$（逆根は存在しない）であり、<!--ref:congruence-zeta#thm-38-1|第{n}章 §{n}.1 定理 {n}.1-->[第38章 §38.1 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref--> (4)より$N_n = q^n + 1$、すなわち$\lvert N_n - (q^n + 1)\rvert = 0 = 2g\,q^{n/2}$が直ちに成り立つ。このとき$S_n(f) = -(N_n^\infty - 1)$となり、$d = 1$なら<!--ref:curve-models-zeta#prop-36-1|第{n}章 命題 {n}.1-->[第36章 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->より$N_n^\infty = 1$ゆえ$S_n(f) = 0$（$\le (1 - 1)q^{n/2}$）、$d = 2$なら$N_n^\infty \in \{0, 2\}$ゆえ$\lvert S_n(f)\rvert = 1 \le (2 - 2)q^{n/2} + 1 \le q^{n/2}$が成り立つ。
+**(2) 有理性と関数等式による逆根の確定（<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->を使用）.** **ステップ2-1（低次数$d = 1, 2$すなわち$g = 0$の場合）.** $g = \lfloor(d - 1)/2\rfloor = 0$のときは$P_C(u) = 1$（逆根は存在しない）であり、<!--ref:congruence-zeta#thm-38-1|第{n}章 §{n}.1 定理 {n}.1-->[第38章 §38.1 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref--> (4)より$N_n = q^n + 1$、すなわち$\lvert N_n - (q^n + 1)\rvert = 0 = 2g\,q^{n/2}$が直ちに成り立つ。このとき$S_n(f) = -(N_n^\infty - 1)$となり、$d = 1$なら<!--ref:curve-models-zeta#prop-36-1|第{n}章 命題 {n}.1-->[第36章 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->より$N_n^\infty = 1$ゆえ$S_n(f) = 0$（$\le (1 - 1)q^{n/2}$）、$d = 2$なら$N_n^\infty \in \{0, 2\}$ゆえ$\lvert S_n(f)\rvert = 1 \le (2 - 2)q^{n/2} + 1 \le q^{n/2}$が成り立つ。
 
-次に**$d \ge 3$（すなわち$g \ge 1$）の場合**を証明する。(1)の評価はすべての$n \in \mathbb{N}$で$\lvert N_n - (q^n + 1)\rvert \le (8d + 7)q^{n/2}$を与えるから、<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->の同値条件をそのまま適用することもできるが、ここで有理関数の極を通じた機構を直接書き下しておこう。
+**ステップ2-2（$d \ge 3$すなわち$g \ge 1$：母関数の収束半径と有理関数の極による上界$\lvert\alpha_j\rvert \le \sqrt{q}$）.** (1)の評価はすべての$n \in \mathbb{N}$で$\lvert N_n - (q^n + 1)\rvert \le (8d + 7)q^{n/2}$を与えるから、<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->の同値条件をそのまま適用することもできるが、ここで有理関数の極を通じた機構を直接書き下しておこう。
 
 複素変数$u \in \mathbb{C}$に対してべき級数
 
@@ -399,7 +399,7 @@ $$
 
 が従う。
 
-さらに<!--ref:congruence-zeta#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref--> (3)の関数等式による逆根の対称性から、各$\alpha_j$に対して$q/\alpha_j$も再び逆根の集合$\{\alpha_1, \dots, \alpha_{2g}\}$に属する。したがって$q/\alpha_j$にも同じ上界$\lvert q/\alpha_j\rvert \le \sqrt{q}$が適用でき、$\lvert\alpha_j\rvert \ge \sqrt{q}$を得る。上下の不等式を合わせて、すべての$1 \le j \le 2g$で$\lvert\alpha_j\rvert = \sqrt{q}$が確定する。
+**ステップ2-3（関数等式の対称性による下界$\lvert\alpha_j\rvert \ge \sqrt{q}$と鋭い境界$2g\,q^{n/2}$）.** さらに<!--ref:congruence-zeta#thm-38-1|第{n}章 定理 {n}.1-->[第38章 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref--> (3)の関数等式による逆根の対称性から、各$\alpha_j$に対して$q/\alpha_j$も再び逆根の集合$\{\alpha_1, \dots, \alpha_{2g}\}$に属する。したがって$q/\alpha_j$にも同じ上界$\lvert q/\alpha_j\rvert \le \sqrt{q}$が適用でき、$\lvert\alpha_j\rvert \ge \sqrt{q}$を得る。上下の不等式を合わせて、すべての$1 \le j \le 2g$で$\lvert\alpha_j\rvert = \sqrt{q}$が確定する。
 
 これを$N_n - (q^n + 1) = -\sum_{j=1}^{2g}\alpha_j^n$に代入して三角不等式をとれば、
 
