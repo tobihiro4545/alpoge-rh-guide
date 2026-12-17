@@ -472,7 +472,9 @@ $$
 左辺の内積は$[\mathrm{U}(W)] = \mathrm{U}(W)(F)\backslash\mathrm{U}(W)(\mathbb{A}_F)$、内側の内積は$[\mathrm{U}(V)] = \mathrm{U}(V)(F)\backslash\mathrm{U}(V)(\mathbb{A}_F)$上の積分（総定値でレベルと重み型を指定した場合は有限類和）ですが、外側の変数$g$は商空間ではなく群$\mathrm{U}(V)(\mathbb{A}_F)$全体を走ります。
 :::
 
-定理 76.2を後続の計算へ適用する際、各仮定と収束域$u > 2n$の成立を誰が保証するかも明確に分けておく。まず収束域$u > 2n$はその都度適用する$2$つの空間の階数から直接確かめる（たとえば<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の$1$次元補助リフト$n = 1,\ u = 2z$では整数$z \ge 2$のとき$2z \ge 4 > 2$で満たされる一方、$z = 1$は$u = 2 = 2n$で範囲外になり、階数$r$から$r + t$・$t = 5r$への比較用リフトでは$r + t = 6r > 2r$で満たされる）。次に`IsClean`は、$V$が総定値なら第$1$条件により自動的に成立し、不定値空間では分裂有限素点上で左可逆行列に台をもつ`schrodingerOp`の選択（第$2$条件）として[`[Ser26]`](../references/bibliography.md#bib-ser26)が保証する。また$y', y$の急減少性は、$V$が総定値であれば商$[\mathrm{U}(V)]$がコンパクトゆえ自動的に成り立ち、不定値の離散系列形式では離散系列の急減少性として同文献が保証する。もっとも式`(76.1)`の外側の積分は無限素点と全有限素点が混ざったアデール群$\mathrm{U}(V)(\mathbb{A}_F)$全体にわたっており、ここから素数ごとのオイラー積因子を取り出すには実素点の連続積分と有限アデールの離散和をどう切り離すかが次節の課題として残る。
+定理 76.2を後続の計算へ適用する際は、各仮定の保証元を明確に分けておく。まず収束域$u > 2n$はその都度適用する$2$空間の階数から直接確かめる。たとえば<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の$1$次元補助リフト（$n = 1,\ u = 2z$）では整数$z \ge 2$のとき$2z \ge 4 > 2$で満たされる一方、$z = 1$では$u = 2 = 2n$で範囲外に出る。階数$r$から$r + t$（$t = 5r$）への比較用リフトでは$r + t = 6r > 2r$で満たされる。次に`IsClean`は、$V$が総定値なら第$1$条件により自動的に成立し、不定値空間では分裂有限素点上で左可逆行列に台をもつ`schrodingerOp`の選択（第$2$条件）として[`[Ser26]`](../references/bibliography.md#bib-ser26)が保証する。また$y', y$の急減少性は、$V$が総定値であれば商$[\mathrm{U}(V)]$がコンパクトゆえ自動的に成り立ち、不定値の離散系列形式では離散系列の急減少性として同文献が保証する。
+
+もっとも式`(76.1)`の外側の積分は、無限素点と全有限素点が混ざったアデール群$\mathrm{U}(V)(\mathbb{A}_F)$全体にわたっている。ここから素数ごとのオイラー積因子を取り出すには、実素点の連続積分と有限アデールの離散和をどう切り離すかが次節の条件`IsSharp`の課題として残る。
 
 ---
 
@@ -489,11 +491,13 @@ $$
 
 ### 条件 `IsSharp` と有限アデール積分の離散化
 
-式`(76.1)`の積分を実際の計算や$L$値評価に結び付けるには、無限素点（アルキメデス部分）のフォック空間ベクトルと有限アデール部分のデータを切り分ける必要がある。条件**`IsSharp`**の用途は、$\mathrm{U}(V)(\mathbb{A}_F)$全体にわたる式`(76.1)`の積分を、無限素点群$\mathrm{U}(V)_\infty$上の連続積分と、有限素点の指定集合$S_0$の外で動く離散級数（ラリス級数）との積へ分離することにある。[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Lib/Adelic/Unitary/Defs.lean`・`Doubling.lean`・`SharpData.lean`の宣言`IsSharp.petersson_lift_eq_integral`）では、試験関数$f = f' = v \otimes F_0$（$v$はフォック空間ベクトル、$F_0$は有限アデール部分のシュワルツ＝ブリュア関数）に対し、標準レベル$K_0 \subset \mathrm{U}(V)(\mathbb{A}_{F, f})$、コンパクト開部分群$J \subseteq \mathrm{U}(V)(\mathbb{A}_{F, f})$、および有限素点の有限集合$S_0$を組にした次の分離条件`IsSharp`を用いる：
+式`(76.1)`の積分を実際の計算や$L$値評価に結び付けるには、無限素点（アルキメデス部分）のフォック空間ベクトルと有限アデール部分のデータを切り分ける必要がある。条件**`IsSharp`**の用途は、$\mathrm{U}(V)(\mathbb{A}_F)$全体にわたる式`(76.1)`の積分のうち有限素点側の作用を離散級数（ラリス級数）$\mathcal{R}y$にまとめ、無限素点群$\mathrm{U}(V)_\infty$上の実積分の中に内積$\langle y', R_x \mathcal{R}y \rangle_{[\mathrm{U}(V)]}$を残す形へ分離することにある（積分の外に出ているのは商$[\mathrm{U}(W)]$の体積と正規化定数$c$である）。一般の保型関数$y$では$\mathcal{R}y$そのものは関数であってスカラー定数化されておらず、次章（<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->）で$\mathrm{U}(1)$の保型指標（とくに定数関数$1$）への作用を単一の数値へ落とせるのは、指標の乗法性により各右移動がスカラー倍として働くためである。
+
+$S_0$を$E$の有限素点の有限集合とする。内在的複素共役$\tau_E$は素イデアルの対応$\mathfrak{p}_w \mapsto \tau_E(\mathfrak{p}_w)$により$E$の有限素点全体の集合に対合$w \mapsto \tau_E(w)$を誘導するが、ここでは$S_0$の共役安定性$\tau_E(S_0) = S_0$は仮定しない。[`[Ser26]`](../references/bibliography.md#bib-ser26)（`Lib/Adelic/Unitary/Defs.lean`・`Doubling.lean`・`SharpData.lean`）では、試験関数$f = f' = v \otimes F_0$（$v$はフォック空間ベクトル、$F_0$は有限アデール部分のシュワルツ＝ブリュア関数）、標準レベル$K_0 \subset \mathrm{U}(V)(\mathbb{A}_{F, f})$、コンパクト開部分群$J \subseteq \mathrm{U}(V)(\mathbb{A}_{F, f})$、および$S_0$に対して次の分離条件`IsSharp`を用いる：
 
 1. 任意のフォック空間ベクトル$v$に対して、$v \otimes F_0$は$S_0$の外側で真空（球面標準元）であり、かつ`IsClean`を満たす。
 2. $F_0$は真空の有限アデール平行移動が張る空間に属し、かつ自己内積$\langle F_0, F_0 \rangle \ne 0$を満たす。
-3. **$S_0$の外で整な任意の有限アデール元$g_f \in \mathrm{U}(V)(\mathbb{A}_{F, f})$**——すなわち$w \notin S_0$なるすべての有限素点で成分と逆行列がともに整であり、$S_0$内の素点の成分には群$\mathrm{U}(V)(\mathbb{A}_{F, f})$の元である以外の追加制約を課さない元（$S_0$内で単位元という条件はない）——に対して、有限部分の行列係数が指示関数
+3. $S_0$の外で整な有限アデール元のなす部分群（`localLevel`、すなわち$w \notin S_0$なるすべての有限素点$w$で成分と逆行列がともに整であり、$S_0$内の素点では単位元に限らず群$\mathrm{U}(V)(\mathbb{A}_{F, f})$の任意の成分を許す部分群）の任意の元$g_f$に対して、有限部分の行列係数が指示関数
 
    $$
    \bigl\langle F_0,\ \omega_{1, b}(g_f, 1)F_0 \bigr\rangle
@@ -502,13 +506,15 @@ $$
 
    に落ちる。
 
-この第$3$条件が分離の要である。直積試験関数$f = v \otimes F_0$と元$g = (x, g_f) \in \mathrm{U}(V)_\infty \times \mathrm{U}(V)(\mathbb{A}_{F, f})$のもとで、式`(76.1)`の行列係数$\langle f, \omega_{1, b}(g, 1)f \rangle$は無限素点の因子$\langle v, \Omega(x)v \rangle$と有限アデールの因子$\langle F_0, \omega_{1, b}(g_f, 1)F_0 \rangle$の積に分解する。ここで有限アデール群$\mathrm{U}(V)(\mathbb{A}_{F, f})$を「$S_0$の外で整な有限アデール元のなす部分群」の剰余類ごとに分け、各剰余類の代表元$t$には任意の代表元ではなく$S_0$外とその共役上に台をもつ[`[Ser26]`](../references/bibliography.md#bib-ser26)の指定代表元`cosetRep`をとる。各代表元$t$の周辺（$t(J \cap K_0)$のような整方向の近傍）では、標準正規化$\operatorname{vol}(K_0) = 1$のもとで$\operatorname{vol}(J \cap K_0) = [K_0 : J \cap K_0]^{-1}$であり、$y$が右$J$-固定（よって右$(J \cap K_0)$-固定）であることから、内部の積分から因子$c := \frac{\langle F_0, F_0 \rangle}{[K_0 : J \cap K_0]}$が一律に括り出される。この指定代表元$t$と真空の行列係数$\operatorname{mc}(t)$を用いて、**ラリス級数**（`rallisSeries`）$\mathcal{R}y$を
+直積試験関数$f = v \otimes F_0$と元$g = (x, g_f) \in \mathrm{U}(V)_\infty \times \mathrm{U}(V)(\mathbb{A}_{F, f})$のもとで、式`(76.1)`の行列係数$\langle f, \omega_{1, b}(g, 1)f \rangle$は無限素点因子$\langle v, \Omega(x)v \rangle$と有限アデール因子$\langle F_0, \omega_{1, b}(g_f, 1)F_0 \rangle$の積に分解する。有限アデール群$\mathrm{U}(V)(\mathbb{A}_{F, f})$を第$3$条件の部分群`localLevel`の剰余類に分け、各剰余類には任意の代表元ではなく[`[Ser26]`](../references/bibliography.md#bib-ser26)の指定代表元$t$（`cosetRep`）をとる。$E$の有限素点全体における$S_0$の補集合を$(S_0)^c$と表すとき、原典の台条件`Gf.supportedOn`（集合$A$に対し$w \notin A$かつ$\tau_E(w) \notin A$なるすべての有限素点$w$で成分が単位元$1$）を$A = (S_0)^c$に適用するため、各代表元$t$の台は$(S_0)^c \cup \tau_E\bigl((S_0)^c\bigr)$に含まれ、$w$と共役$\tau_E(w)$の両方が$S_0$に入る素点（$w \in S_0 \cap \tau_E(S_0)$）では$t$の成分が単位元$1$になる。これは$S_0$内の素点で単位元以外の群成分も許す第$3$条件の$g_f$とは区別される。
+
+この剰余類分解の上で、指標$b$の剰余指標条件のもと第$1$条件と第$3$条件を結び付けるのが`SharpData.lean`の外部等式`IsSharp.weilMatrixCoeff_integrated_mul`である。右$J$-固定（よって右$(J \cap K_0)$-固定）な関数との積を$\mathrm{U}(V)(\mathbb{A}_{F, f})$上で積分するとき、第$1$条件の$S_0$外真空性から各指定代表元$t$に対する真空の行列係数$\operatorname{mc}(t)$が生まれ、第$3$条件の指示関数$\mathbf{1}_{J \cap K_0}$と$\operatorname{vol}(K_0) = 1$のもとでの体積$\operatorname{vol}(J \cap K_0) = [K_0 : J \cap K_0]^{-1}$から正規化定数$c := \frac{\langle F_0, F_0 \rangle}{[K_0 : J \cap K_0]}$が一律に括り出される。こうして**ラリス級数**（`rallisSeries`）$\mathcal{R}y$を
 
 $$
 (\mathcal{R}y)(g) := \sum_t \operatorname{mc}(t)\,y(gt)
 $$
 
-と定めれば、有限アデール部分が$\mathcal{R}y$として切り離される。
+と定めれば、有限アデール部分が$c$と$\mathcal{R}y$へ切り離され、次の分離公式（`IsSharp.petersson_lift_eq_integral`）に至る。
 
 <a id="thm-76-3"></a>
 > **定理 76.3（実積分とラリス級数への分離公式）**
