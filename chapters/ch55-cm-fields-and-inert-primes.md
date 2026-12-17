@@ -1,5 +1,13 @@
 # 第<!--chnum:cm-fields-inert-primes-->55<!--/chnum-->章 CM体と円分体の素数分解——内在的複素共役と「相対不活性素数」
 
+<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->では、虚$2$次体$\mathbb{Q}(\sqrt{-d})$で素数$p$が分解・不活性・分岐に分かれる法則を定め、残差$R_{q_0}(x)$で重み$2$をもって生き残る主役が不活性素数であることを確かめた。ところが$2$次体は$\mathbb{Q}$上の拡大次数が$2$に限られるため、後の第XIII部（<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->）で不活性素数の可除性を保ちながら多数の座標が同じ向きへ衝突するのを防ぐには、$1$の冪根を付け加えた高次の拡大体へ乗り換える必要がある。
+
+高次の代数体へ移ると、$2$次体にはなかった$2$つの問題が現れる。第$1$に、$[E : \mathbb{Q}] = n$の代数体$E$には複素埋め込みが$n$通りあり、一般の総虚体では「複素共役をとる」操作がどの埋め込みを選んだかによって変わってしまう。どの複素埋め込みで見ても複素共役が体内部の**ただ$1$つの自己同型$\tau_E$**と一致し、固定体である総実な基礎体$F$（$[E : F] = 2$）を一意に決める特別な体が**CM体**である。第$2$に、基礎体が有理数体$\mathbb{Q}$から総実体$F$へ変わると、素数の分解は$\mathbb{Z} \subseteq \mathcal{O}_F \subset \mathcal{O}_E$の$2$段階になり、$E/\mathbb{Q}$としては分解している素数でも$E/F$の段階では**相対不活性**になったり、また基礎剰余体$\mathcal{O}_F/\mathfrak{p} \cong \mathbb{F}_q$が素体$\mathbb{F}_p$より大きくなることで共役の誘導写像が$p$乗から$q = \mathrm{N}\mathfrak{p}$乗へ変わったりする。
+
+本章の問いは、この高次の舞台である**CM体**と**円分体**$K_m = \mathbb{Q}(e(1/m))$において、複素共役の内在化と相対不活性素イデアルの振る舞いを確立することである。<!--ref:cm-fields-inert-primes#sec-55-1|§{n}.1-->[§55.1](#sec-55-1)<!--/ref-->でCM体・内在的複素共役$\tau_E$・最大総実部分体の一意性を証明し、<!--ref:cm-fields-inert-primes#sec-55-2|§{n}.2-->[§55.2](#sec-55-2)<!--/ref-->で円分体$K_m$のCM構造と素数$p$の分解法則を導いたうえで、<!--ref:cm-fields-inert-primes#sec-55-3|§{n}.3-->[§55.3](#sec-55-3)<!--/ref-->で相対不活性素イデアル上の複素共役が$\mathrm{N}\mathfrak{p}$乗フロベニウスに一致することを標数$2$も含めて証明する。
+
+---
+
 <a id="sec-55-1"></a>
 ## §55.1 CM体と内在的複素共役
 
@@ -7,8 +15,8 @@
 ### 素因数分解の一意性とオイラーの公式 | <!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->・<!--ref:complex-powers#prop-6-2|第{n}章 命題 {n}.2-->[第6章 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->
 整数の素因数分解の一意性と指数関数$e^{2\pi i x}$の性質。
 
-### 代数学の基本定理と形式微分による単純根判定 | <!--ex:cauchy-integral#exr-7-3|第{n}章 問題 {n}.3-->[第7章 問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex-->・<!--ref:finite-fields#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->
-$\mathbb{C}[T]$の任意の非定数多項式が根を持つこと、および$\gcd(g, g') = 1$による単純根判定。
+### 代数学の基本定理と形式微分による単純根判定 | <!--ref:argument-products#thm-10-2|第{n}章 §{n}.3 定理 {n}.2-->[第10章 §10.3 定理 10.2](./ch10-argument-principle-and-rouche.md#thm-10-2)<!--/ref-->・<!--ref:finite-fields#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->
+ルーシェの定理による$\mathbb{C}[T]$の非定数多項式の根の存在（代数学の基本定理）、および$\gcd(g, g') = 1$による単純根判定。
 
 ### 準同型定理と低次既約判定 | <!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|補題 {n}.2-->[補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->
 環準同型定理、ベズーの等式、および体上の$2$次・$3$次多項式の既約判定。
@@ -27,7 +35,7 @@ $$
 K_{j-1}[T]/\bigl(g_j(T)\bigr) \xrightarrow{\sim} K_j
 $$
 
-を得る（$g_j \in K_{j-1}[T]$はモニック既約で$\deg g_j = [K_j : K_{j-1}]$）。標数$0$より$\deg g_j' = \deg g_j - 1 \ge 0$かつ$g_j$の既約性から$\gcd(g_j, g_j') = 1$となり、ベズーの等式（<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)）は埋め込み$\iota_{j-1}$で送った$\iota_{j-1}(g_j)(T) \in \mathbb{C}[T]$でも保たれる。代数学の基本定理（<!--ex:cauchy-integral#exr-7-3|第{n}章 問題 {n}.3-->[第7章 問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex--> (1)）と形式微分判定（<!--ref:finite-fields#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (2)）により$\iota_{j-1}(g_j)$は$\mathbb{C}$内に相異なる$\deg g_j$個の単純根を持ち、上の多項式環の商による表示を通して$\alpha_j$を各根へ送ることで$\iota_{j-1}$はちょうど$[K_j : K_{j-1}]$通りに延長される。帰納的に$\iota_0$は$E$のちょうど$[E : F]$個の複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$へ延長される（$F = \mathbb{Q}$ととれば代数体$E$の複素埋め込みは$[E : \mathbb{Q}]$個ある）。
+を得る（$g_j \in K_{j-1}[T]$はモニック既約で$\deg g_j = [K_j : K_{j-1}]$）。標数$0$より$\deg g_j' = \deg g_j - 1 \ge 0$かつ$g_j$の既約性から$\gcd(g_j, g_j') = 1$となり、ベズーの等式（<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)）は埋め込み$\iota_{j-1}$で送った$\iota_{j-1}(g_j)(T) \in \mathbb{C}[T]$でも保たれる。代数学の基本定理（<!--ref:argument-products#sec-10-3|第{n}章 §{n}.3-->[第10章 §10.3](./ch10-argument-principle-and-rouche.md#sec-10-3)<!--/ref-->；別証は<!--ex:cauchy-integral#exr-7-3|第{n}章 問題 {n}.3-->[第7章 問題 7.3](../exercises/ex07.md#exr-7-3)<!--/ex--> (1)）と形式微分判定（<!--ref:finite-fields#lem-33-1|第{n}章 補題 {n}.1-->[第33章 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (2)）により$\iota_{j-1}(g_j)$は$\mathbb{C}$内に相異なる$\deg g_j$個の単純根を持ち、上の多項式環の商による表示を通して$\alpha_j$を各根へ送ることで$\iota_{j-1}$はちょうど$[K_j : K_{j-1}]$通りに延長される。帰納的に$\iota_0$は$E$のちょうど$[E : F]$個の複素埋め込み$\iota\colon E \hookrightarrow \mathbb{C}$へ延長される（$F = \mathbb{Q}$ととれば代数体$E$の複素埋め込みは$[E : \mathbb{Q}]$個ある）。
 
 <a id="def-55-1"></a>
 > **定義 55.1（複素埋め込み・総実体・総虚体・CM体）**
@@ -125,7 +133,7 @@ $$
 
 が成り立つ。$m$に関する強い帰納法とモニック多項式による$\mathbb{Z}[T]$での除算から、すべての$m \in \mathbb{N}$で$\Phi_m(T)$はモニック整数係数多項式$\Phi_m(T) \in \mathbb{Z}[T]$になる（例：$\Phi_1(T) = T - 1$、$\Phi_2(T) = T + 1$、$\Phi_4(T) = T^2 + 1$、$\Phi_6(T) = T^2 - T + 1$）。
 
-円分体$K_m = \mathbb{Q}(e(1/m))$については、ミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 6.4(a), (b) により拡大次数$[K_m : \mathbb{Q}] = \varphi(m)$および整数環$\mathcal{O}_{K_m} = \mathbb{Z}[e(1/m)]$が成り立つ。すると$\Phi_m(e(1/m)) = 0$から$e(1/m)$の$\mathbb{Q}$上最小多項式はモニック多項式$\Phi_m(T)$を割り切り、両者の次数が$[K_m : \mathbb{Q}] = \varphi(m) = \deg \Phi_m$で一致するため、$\Phi_m(T)$自身が$e(1/m)$の最小多項式、すなわち$\mathbb{Q}$上既約であることが従う。これを土台として、円分体のCM構造と全素数$p$の分解法則を本書で証明する。
+円分体$K_m = \mathbb{Q}(e(1/m))$については、ミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 6.4(a), (b) が、任意の$m \in \mathbb{N}$と原始$m$乗根$e(1/m) \in \mathbb{C}$に対して拡大次数$[K_m : \mathbb{Q}] = \varphi(m)$および単生成整数環$\mathcal{O}_{K_m} = \mathbb{Z}[e(1/m)]$を与えている。本書ではこれら$2$つの事実を証明せずに用い、そこから$\Phi_m(T)$の既約性および定理 55.1（CM構造と全素数$p$の分解法則、<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 §{n}.2 定理 {n}.1-->[第54章 §54.2 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (2)の適用）を直接導く。$\Phi_m(e(1/m)) = 0$から$e(1/m)$の$\mathbb{Q}$上最小多項式はモニック多項式$\Phi_m(T)$を割り切り、両者の次数が$[K_m : \mathbb{Q}] = \varphi(m) = \deg \Phi_m$で一致するため、$\Phi_m(T)$自身が$e(1/m)$の最小多項式、すなわち$\mathbb{Q}$上既約であることが従う。これを土台として、次の定理を証明しよう。
 
 <a id="thm-55-1"></a>
 > **定理 55.1（円分体のCM構造と素数分解法則）**
@@ -143,15 +151,20 @@ $$
 >    任意の素数$p \in \mathcal{P}$に対し$m = p^a h$（$a := \nu_p(m) \in \mathbb{Z}_{\ge 0},\ h \in \mathbb{N},\ \gcd(p, h) = 1$）と書くと、$p\mathcal{O}_{K_m}$は相異なる$g$個の素イデアルへ等しい分岐指数$e$と剰余次数$f$をもって分解する：
 >
 >    $$
->    p\mathcal{O}_{K_m} = (\mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_g)^e, \qquad \mathrm{N}(\mathfrak{p}_i) = p^f.
+>    \begin{aligned}
+>    p\mathcal{O}_{K_m} &= (\mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_g)^e, \\
+>    \mathrm{N}(\mathfrak{p}_i) &= p^f.
+>    \end{aligned}
 >    $$
 >
 >    ここで$h = 1$のときは$f = 1$とし、$(e, f, g)$は次で与えられる：
 >
 >    $$
->    e = \varphi(p^a), \qquad
->    f = \begin{cases} 1 & (h = 1), \\ \operatorname{ord}_{(\mathbb{Z}/h\mathbb{Z})^\times}(p) & (h \ge 2), \end{cases} \qquad
->    g = \frac{\varphi(h)}{f}.
+>    \begin{aligned}
+>    e &= \varphi(p^a), \\
+>    f &= \begin{cases} 1 & (h = 1), \\ \operatorname{ord}_{(\mathbb{Z}/h\mathbb{Z})^\times}(p) & (h \ge 2), \end{cases} \\
+>    g &= \frac{\varphi(h)}{f}.
+>    \end{aligned}
 >    $$
 
 **証明.** **(1)** $\mathbb{C}$上の通常の複素共役は$K_m = \mathbb{Q}(e(1/m)) \subseteq \mathbb{C}$の生成元$e(1/m)$を$\overline{e(1/m)} = e(-1/m) = e(1/m)^{-1} \in K_m$へ写すため$K_m$を保ち、制限によって自己同型$\tau_{K_m} \in \operatorname{Aut}(K_m)$を定める。任意の複素埋め込み$\iota\colon K_m \hookrightarrow \mathbb{C}$では$\iota(e(1/m))^m = 1$より$\lvert\iota(e(1/m))\rvert = 1$、すなわち$\overline{\iota(e(1/m))} = \iota(e(1/m))^{-1} = \iota\bigl(\tau_{K_m}(e(1/m))\bigr)$が成り立つため、$K_m$全体で$\iota \circ \tau_{K_m} = \overline{\iota}$となる。$m \ge 3$より$e(1/m) \ne e(-1/m)$なので$\tau_{K_m} \ne \operatorname{id}_{K_m}$であり、<!--ref:cm-fields-inert-primes#prop-55-1|§{n}.1 命題 {n}.1-->[§55.1 命題 55.1](#prop-55-1)<!--/ref--> (2)から$K_m$はCM体である。
@@ -244,13 +257,23 @@ $$
 
 が成り立つ。$\mathfrak{p}$は素イデアルゆえ$x \in \mathfrak{p}$であり、$\mathfrak{p}\mathcal{O}_E \cap \mathcal{O}_F = \mathfrak{p}$を得る。とくに$x = 1 \notin \mathfrak{p}$をこの式に当てはめれば$1 \notin \mathfrak{p}\mathcal{O}_E$、すなわち$\mathfrak{p}\mathcal{O}_E$は非零真イデアル$\mathfrak{p}\mathcal{O}_E \subsetneq \mathcal{O}_E$である。また$\mathfrak{p}\mathcal{O}_E$の任意の素因子$\mathfrak{P}$に対して$\mathfrak{p} \subseteq \mathfrak{P} \cap \mathcal{O}_F \subsetneq \mathcal{O}_F$と$\mathfrak{p}$の極大性から$\mathfrak{P} \cap \mathcal{O}_F = \mathfrak{p}$となり、自然な埋め込み$\kappa(\mathfrak{p}) \hookrightarrow \kappa(\mathfrak{P}) := \mathcal{O}_E/\mathfrak{P}$が定まる。
 
-一般の代数体の有限次拡大$E/F$において$\mathfrak{p}\mathcal{O}_E = \mathfrak{P}_1^{e_1}\cdots\mathfrak{P}_g^{e_g}$を素イデアル分解するとき、相対分岐指数$e(\mathfrak{P}_i/\mathfrak{p}) = e_i$と相対剰余次数$f(\mathfrak{P}_i/\mathfrak{p}) := [\kappa(\mathfrak{P}_i) : \kappa(\mathfrak{p})]$が相対次数等式
+ここで$\mathbb{Q}$上の有理素数$p$と、中間体$F$の素イデアル$\mathfrak{p}$の関係を$2$段階の塔として整理しておこう。まず$p\mathcal{O}_F$が$\mathcal{O}_F$で素イデアル分解され、その因子の$1$つ$\mathfrak{p}$の上に$\mathfrak{p}\mathcal{O}_E = \mathfrak{P}_1^{e_1}\cdots\mathfrak{P}_g^{e_g}$が載る：
+
+$$
+\begin{aligned}
+\mathbb{Z} &\subseteq \mathcal{O}_F \subset \mathcal{O}_E, \\
+p\mathbb{Z} &\longleftarrow \mathfrak{p} \mid p\mathcal{O}_F \longleftarrow \mathfrak{P} \mid \mathfrak{p}\mathcal{O}_E, \\
+\mathbb{F}_p &\subseteq \kappa(\mathfrak{p}) = \mathcal{O}_F/\mathfrak{p}\ \bigl(\text{位数 } q = \mathrm{N}\mathfrak{p} = p^{f(\mathfrak{p}/p)}\bigr) \subseteq \kappa(\mathfrak{P}) = \mathcal{O}_E/\mathfrak{P}.
+\end{aligned}
+$$
+
+一般の代数体の有限次拡大$E/F$において$\mathfrak{p}\mathcal{O}_E = \mathfrak{P}_1^{e_1}\cdots\mathfrak{P}_g^{e_g}$を素イデアル分解するとき、相対分岐指数$e(\mathfrak{P}_i/\mathfrak{p}) = e_i$と相対剰余次数$f(\mathfrak{P}_i/\mathfrak{p}) := [\kappa(\mathfrak{P}_i) : \kappa(\mathfrak{p})]$は相対次数等式
 
 $$
 \sum_{i=1}^g e(\mathfrak{P}_i/\mathfrak{p})f(\mathfrak{P}_i/\mathfrak{p}) = [E : F]
 $$
 
-を満たす（$F = \mathbb{Q}$の場合は<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 §{n}.2 定理 {n}.1-->[第54章 §54.2 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)で証明済み；一般の基礎体$F$についてはミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 3.34 の結果を用いる）。これを$[E : F] = 2$のCM拡大に適用すると、次の$3$通りのみが起こる。
+を満たす（$F = \mathbb{Q}$の場合は<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 §{n}.2 定理 {n}.1-->[第54章 §54.2 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)で証明済みである）。一般の基礎体$F$については、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (2)および<!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (1)により$\mathcal{O}_F$がデデキント環、標数$0$の有限次拡大$E/F$が分離的、かつ$\mathcal{O}_E$が$E$における$\mathcal{O}_F$の整閉包に一致することが確かめられるため、ミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 3.34 の仮定がすべて満たされ、上の相対次数等式が適用できる（本書ではこの定理を証明せずに用いる）。これを$[E : F] = 2$のCM拡大に適用すると、次の$3$通りのみが起こる。
 
 <a id="def-55-2"></a>
 > **定義 55.2（CM拡大 $E/F$ における相対分解・相対不活性・相対分岐）**
@@ -264,7 +287,7 @@ $$
 
 ### 相対不活性素イデアル上の $\mathrm{N}\mathfrak{p}$ 乗フロベニウス作用
 
-基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) \cong \mathbb{F}_p$（$q = p$）となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$（$r \ge 2$、すなわち$q = p^r > p$）になる場合もある<!--mn:mn-55-3-->。次の定理は、標数$2$（$q = 2$や$q = 4$を含む）であっても、相対不活性素イデアル上の剰余体で$\tau_E$が$\mathrm{N}\mathfrak{p} = q$乗フロベニウスとして働く（$q = p$なら$p$乗で、$q > p$のときは$p$乗と区別する）ことを示す。
+基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) \cong \mathbb{F}_p$（$q = p$）となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$（$r \ge 2$、すなわち$q = p^r > p$）になる場合もある<!--mn:mn-55-3-->。$\tau_E$は$F$を各点固定する自己同型だから、剰余体に誘導される写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）の全元を固定せねばならない。$q > p$では$p$乗写像が素体$\mathbb{F}_p$しか固定しないため、$\overline{\tau}_E$は$p$乗ではなく$\mathbb{F}_q$を固定体にもつ$q = \mathrm{N}\mathfrak{p}$乗フロベニウス（標数$2$でも同じ）に一致する。これを次の定理で証明しよう。
 
 ::: margin mn-55-3 | 素体 $\mathbb{F}_p$ との区別 | 素体の真の拡大体
 $\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）を各点固定します。$q = p$なら$q$乗は$p$乗ですが、$q > p$のときは$p$乗写像の固定点が素体$\mathbb{F}_p$に限られて$\kappa(\mathfrak{p})$上で恒等写像にならないため、$\overline{\tau}_E$は$p$乗と区別される$q$乗写像になります。
@@ -278,7 +301,10 @@ $\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\
 >    $\tau_E$は$\mathfrak{p}\mathcal{O}_E$の素因子集合を置換する。とくに$\mathfrak{p}$が相対不活性または相対分岐で$\mathfrak{p}$上の素イデアルが$\mathfrak{P}$ただ$1$つのとき、$\tau_E(\mathfrak{P}) = \mathfrak{P}$が成り立ち、$\tau_E$は$\kappa(\mathfrak{p})$-体自己同型
 >
 >    $$
->    \overline{\tau}_E\colon \kappa(\mathfrak{P}) \to \kappa(\mathfrak{P}), \qquad \overline{\tau}_E(z + \mathfrak{P}) := \tau_E(z) + \mathfrak{P}
+>    \begin{aligned}
+>    \overline{\tau}_E\colon \kappa(\mathfrak{P}) &\to \kappa(\mathfrak{P}), \\
+>    \overline{\tau}_E(z + \mathfrak{P}) &:= \tau_E(z) + \mathfrak{P}
+>    \end{aligned}
 >    $$
 >
 >    を誘導する（一方、相対分解$\mathfrak{p}\mathcal{O}_E = \mathfrak{P}_1 \mathfrak{P}_2$では$\tau_E(\mathfrak{P}_1) = \mathfrak{P}_2$となる）。
@@ -326,13 +352,15 @@ $$
 - **$q = 2$の例（$E/F = \mathbb{Q}(\sqrt{-3})/\mathbb{Q},\ \mathfrak{p} = 2\mathbb{Z}$）**：$\mathcal{O}_E = \mathbb{Z}[\omega]$（$\omega = \frac{1 + \sqrt{-3}}{2},\ \omega^2 - \omega + 1 = 0$）で$2\mathcal{O}_E$は素イデアル（$\kappa(2\mathcal{O}_E) \cong \mathbb{F}_4$）であり、$\overline{\tau}_E(\overline{\omega}) = 1 + \overline{\omega} = \overline{\omega}^2$となる。
 - **$q = 4$の例（$E/F = \mathbb{Q}(e(1/5))/\mathbb{Q}(\sqrt{5}),\ \mathfrak{p} = 2\mathcal{O}_F$）**：$F = \mathbb{Q}(\sqrt{5})$（$D = 5 \equiv 5 \pmod 8$）では<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref--> より$2\mathcal{O}_F$が素イデアルで$q = \mathrm{N}(2\mathcal{O}_F) = 4$、さらに<!--ref:cm-fields-inert-primes#sec-55-2|§{n}.2-->[§55.2](#sec-55-2)<!--/ref-->で見た通り$2\mathcal{O}_E$も素イデアル（$\mathrm{N}(2\mathcal{O}_E) = 16$）ゆえ$\mathfrak{p}$は$E/F$で相対不活性である。$\kappa(2\mathcal{O}_E) \cong \mathbb{F}_{16}$の元$u := e(1/5) + 2\mathcal{O}_E$は既約多項式$\overline{\Phi}_5(T)$の根ゆえ$u \ne 1$かつ$u^5 = 1$を満たし、$\overline{\tau}_E(u) = u^{-1} = u^4$となる。もし$u^2 = u^4$なら$1 = u^2$から$u = u(u^2)^2 = u^5 = 1$となり矛盾するため$u^2 \ne u^4$であり、$\overline{\tau}_E$は素数$2$乗ではなく$\mathrm{N}\mathfrak{p} = 4$乗フロベニウスである。
 
+ここまでで、任意の代数体の素イデアル分解と絶対ノルム、$2$次体の分解法則、そしてCM体の内在的複素共役と相対不活性素イデアル上のフロベニウス作用が揃った。それでは素イデアルとその絶対ノルム$\mathrm{N}(\mathfrak{p})$を用いて、リーマンゼータ関数やディリクレ$L$関数に対応する解析的関数（**デデキントゼータ関数**）を代数体上に組み立てると何が見えてくるだろうか——これが次章<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->の問いである。
+
 ::: tip ここを覚えておこう（後の章への伏線）：不活性素数とCM体がつなぐ次の一手
-本章の結果は、続く第VI部末尾〜第VIII部で次の役割を担います（証明は各章で行います）。
+本章の結果は、同じ第X部の後半から第XI〜XV部にかけて次の役割を担います（証明はそれぞれの章で行います）。
 
 1. **デデキントゼータ関数とCM体上の格子（<!--ch:dedekind-hecke..mass-inner-product-theta-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）**
-   次章<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->では<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref--> の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ$L$関数を定義します。さらに第VII部では、格子テータ級数とモジュラー形式（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）に続いて、CM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices..hermitian-class-finiteness-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）を構築します。
+   同じ第X部の後半（<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）では、<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref--> の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ量指標とヘッケ$L$関数を定義します。さらに第XI部で格子テータ級数とモジュラー形式（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）を築いたあと、第XII部ではCM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices..hermitian-class-finiteness-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）を構築します。
 2. **不活性素数・補助法と連鎖テータリフト（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
-   虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（$d \equiv 7 \pmod 8$）の不活性素数$p$では基礎素イデアル$p\mathbb{Z}$のノルム$p$と上の素イデアル$p\mathcal{O}_K$のノルム$p^2$が異なり、共役が剰余体上で$p$乗写像として働きます（一般のCM拡大$E/F$では定理 55.2 の$\mathrm{N}\mathfrak{p}$乗）。<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->ではこうした非分解素数（とくに不活性素数）のもとで、周期正規化したCMテータ関数の特定の原点微分が高い素数べき可除性を帯びる仕組みを扱います。また<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->では<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref--> で示した$p \mid q_0$の分解条件がレベル条件の非干渉を支え、連鎖テータリフトを経て<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の主要不等式と片側上界へ合流します。
+   虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$（$d \equiv 7 \pmod 8$）の不活性素数$p$では基礎素イデアル$p\mathbb{Z}$のノルム$p$と上の素イデアル$p\mathcal{O}_K$のノルム$p^2$が異なり、共役が剰余体上で$p$乗写像として働きます（一般のCM拡大$E/F$では定理 55.2 の$\mathrm{N}\mathfrak{p}$乗）。第XIII部<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->では、非分解素数における正規化CMテータ級数の局所べき級数展開（[`[Ser26]`](../references/bibliography.md#bib-ser26)の正規形存在定理から受け取る結果）と組み合わせて、特定の原点微分が高い素数べき可除性を帯びる仕組みを導きます。また<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->では<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref--> で示した$p \mid q_0$の分解条件がレベル条件の非干渉を支え、第XIV〜XV部の連鎖テータリフトを経て<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の主要不等式と片側上界へ合流します。
 :::
 
 ---

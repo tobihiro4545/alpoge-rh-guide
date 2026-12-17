@@ -1,18 +1,18 @@
 # 第<!--chnum:number-fields-->52<!--/chnum-->章 代数体と代数的整数環——トレース・ノルムと2次体の基本判別式
 
-有理整数環$\mathbb{Z}$では、$6 = 2 \cdot 3$のように$2$以上の整数は素数の積として順序を除いてただ$1$通りに分解される。この算術の基本定理が、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$のオイラー積を組む出発点であった。ところが$\mathbb{Q}$に$\sqrt{-5}$を付け加えた世界の整数環$\mathbb{Z}[\sqrt{-5}]$に足を踏み入れると、同じ数$6$に
+<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では、ディリクレ$L$関数の一般化リーマン予想（$q' = 1$として$\zeta(s)$のリーマン予想を含む；<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->）を、補助法$q_0 = 18480 q'$と素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$（とくに$d \equiv 7 \pmod 8$）に対する原始実奇指標$\chi_{-d}$（<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->）で重み付けした残差$R_{q_0}(x)$（<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->）の片側上界$R_{q_0}(x) \le x^{\beta - 1}$へ帰着させた（<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）。そこでは$\chi_{-d}(p) = +1$の素数が重み$1 - \chi_{-d}(p) = 0$で消え、$\chi_{-d}(p) = -1$の素数だけが重み$2$をもって残る。
+
+<!--ref:stepanov#sec-41-4|第{n}章 §{n}.4-->[第41章 §41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->で確認した通り、有理整数$\mathbb{Z}$のままでは有限体上のステパノフ法を移植できないため、第X部（本章〜<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）では舞台を$\mathbb{Q}$に$\sqrt{-d}$や$1$の冪根を付け加えた**代数体**へ広げ、$\chi_{-d}(p) = \pm 1$の差を「素数$p$がより広い整数の環の中で分解するか、素のまま残るか」という算術現象として捉え直す。
+
+ところが「広い環の整数」を素朴に定めると最初に足元でつまずく。たとえば$d = 7 \equiv 7 \pmod 8$のとき、もし$\sqrt{-7}$の整数係数一次結合だけの環$\mathbb{Z}[\sqrt{-7}] := \{a + b\sqrt{-7} : a, b \in \mathbb{Z}\}$を整数環だと思い込むと、$b \ne 0$で$(a + b\sqrt{-7})(a - b\sqrt{-7}) = a^2 + 7b^2 \ge 7$となるため素数$2$は$\mathbb{Z}[\sqrt{-7}]$の中で分解できないように見える。しかし**半整数**$\omega := \frac{1 + \sqrt{-7}}{2}$はモニック整数係数多項式$X^2 - X + 2$の根であり、共役との積で
 
 $$
-6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})
+2 = \frac{1 + \sqrt{-7}}{2}\cdot\frac{1 - \sqrt{-7}}{2}
 $$
 
-という$2$通りの掛け算が現れる。後の<!--ref:prime-ideal-factorization#sec-53-1|第{n}章 §{n}.1-->[第53章 §53.1](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-1)<!--/ref-->で確かめる通り、$2, 3, 1 + \sqrt{-5}, 1 - \sqrt{-5}$はいずれもこの環の中でそれ以上分解できない。$6$に$2$通りの分解が存在する世界で、どうやって一意分解を取り戻し、再びゼータ関数の積表示を組み立てられるのだろうか。
+と実際に$2$つの数に割れる（逆に$\frac{1}{2}$のような一般の分数まで整数に許せば$2 \cdot \frac{1}{2} = 1$と素数が単元になって割り算が消え、他方で半整数を取りこぼすと後の<!--ex:prime-ideal-factorization#exr-53-2|第{n}章 問題 {n}.2-->[第53章 問題 53.2](../exercises/ex53.md#exr-53-2)<!--/ex-->で見る通り素イデアル分解そのものが破綻する）。
 
-この問いは<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->から続く本書の展開に直結している。前章ではディリクレ$L$関数の一般化リーマン予想（$q = 1$として$\zeta(s)$のリーマン予想を含む；<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->）を、$18480 \mid q_0$を満たす法$q_0$と素数$d \equiv q_0/2 - 1 \pmod{q_0}$（とくに$d \equiv 7 \pmod 8$）のもとで、原始実奇指標$\chi_{-d}$（<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->）による重み$1 - \chi_{-d}(n)$と$n \equiv 1 \pmod{q_0}$をもつ残差$R_{q_0}(x)$（<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->）の片側上界へ帰着させた（<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）。
-
-<!--ref:stepanov#sec-41-4|第{n}章 §{n}.4-->[第41章 §41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->で見た通り、整数$\mathbb{Z}$では$2$以上の整数乗$x \mapsto x^q$（$q \ge 2$）は和を保たず有限体上のステパノフ法を移植できないため、本章から舞台を代数体とその整数環$\mathcal{O}_K$へ広げる。予告として、$\chi_{-d}(p) = -1$の素数は<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->で虚$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数として捉え直され、<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で導入するデデキントゼータ関数・ヘッケ$L$関数、さらにそれに続く第VII部の格子テータ級数と第VIII部の連鎖テータリフト（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）を経て、上記の$q_0, d$に対する<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式へつながる。
-
-本章ではまず行列式トリックとトレース・判別式で代数的整数の環構造と整基底を確立し（<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->〜<!--ref:number-fields#sec-52-2|§{n}.2-->[§52.2](#sec-52-2)<!--/ref-->）、$2$次体の整数環と基本判別式$\Delta$を決定したうえで（<!--ref:number-fields#sec-52-3|§{n}.3-->[§52.3](#sec-52-3)<!--/ref-->）、イデアルの素イデアル一意分解と絶対ノルムの乗法性を自力で証明する（<!--ref:prime-ideal-factorization#sec-53-1|第{n}章 §{n}.1-->[第53章 §53.1](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-1)<!--/ref-->〜<!--ref:prime-ideal-factorization#sec-53-2|§{n}.2-->[§53.2](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-2)<!--/ref-->）。
+では、一般の代数体$K$の中で$\mathbb{Z}$の真の拡張である**整数環**$\mathcal{O}_K$をどう定義し、そこに有限個の基底（**整基底**）と固有の**判別式**$d_K$が定まることを示せるだろうか。本章ではまず行列式トリックで代数的整数の環閉性と整数係数最小多項式判定を証明し（<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->）、トレース・ノルム・判別式を用いて任意の代数体に整基底と体判別式$d_K$が存在することを確立したうえで（<!--ref:number-fields#sec-52-2|§{n}.2-->[§52.2](#sec-52-2)<!--/ref-->）、$2$次体$\mathbb{Q}(\sqrt{D})$でいつ半整数が現れるかを$D \bmod 4$ごとに決定し、判別式と基本判別式$\Delta$の一致を証明する（<!--ref:number-fields#sec-52-3|§{n}.3-->[§52.3](#sec-52-3)<!--/ref-->）。
 
 ---
 
@@ -119,7 +119,7 @@ $$
 \alpha v_i = \sum_{j=1}^m a_{ij} v_j \qquad (1 \le i \le m)
 $$
 
-と書ける。$B := \alpha I_m - A \in M_m(K)$と列ベクトル$\mathbf{v} := {}^t(v_1, \dots, v_m) \in K^m$とおけば$B\mathbf{v} = \mathbf{0}$である。$B$の余因子行列$\widetilde{B} \in M_m(K)$を左から掛けると恒等式$\widetilde{B}B = (\det B)I_m$より
+と書くことができる。ここが証明の転換点である。生成元$v_1, \dots, v_m$に一次独立性を仮定していないため$B := \alpha I_m - A \in M_m(K)$は可逆になるとは限らず逆行列は使えない。その代わり$B$の余因子行列$\widetilde{B} \in M_m(K)$を列ベクトル$\mathbf{v} := {}^t(v_1, \dots, v_m) \in K^m$に対する式$B\mathbf{v} = \mathbf{0}$の左から掛けると、恒等式$\widetilde{B}B = (\det B)I_m$より
 
 $$
 (\det B)\mathbf{v} = \widetilde{B}(B\mathbf{v}) = \mathbf{0}
@@ -178,7 +178,7 @@ $$
 M_\alpha = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}
 $$
 
-となり、跡$2a$と行列式$a^2 + b^2$は$\alpha \in \mathbb{Z}[i]$で整数をとる。また$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(i) = 0,\ \operatorname{Tr}(i^2) = -2$から判別式$\det\begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = -4$を得る。これを一般の$n$次代数体へ定式化しよう。
+となり、跡$2a$と行列式$a^2 + b^2$は$\alpha \in \mathbb{Z}[i]$で整数をとる。また$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(i) = 0,\ \operatorname{Tr}(i^2) = -2$から判別式$\det\begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = -4$を得る。これに対し、冒頭で半整数が現れる可能性を見た$K = \mathbb{Q}(\sqrt{-3})$で素朴な基底$(1, \sqrt{-3})$を並べると、$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(\sqrt{-3}) = 0,\ \operatorname{Tr}(-3) = -6$から判別式は$\det\begin{pmatrix} 2 & 0 \\ 0 & -6 \end{pmatrix} = -12 = 2^2 \cdot (-3)$となり、平方因子$2^2$が半整数$\frac{1 + \sqrt{-3}}{2}$の入り込む余地を知らせる。これを一般の$n$次代数体へ定式化しよう。
 
 <a id="def-52-2"></a>
 > **定義 52.2（トレース・ノルムと基底の判別式）**
@@ -247,7 +247,7 @@ $$
 **証明.** **(1)**
 $L_{\alpha + \beta} = L_\alpha + L_\beta$、$L_{c\alpha} = c L_\alpha$（$c \in \mathbb{Q}$）、$L_{\alpha\beta} = L_\alpha \circ L_\beta$であり、また$c \in \mathbb{Q}$に対し$L_c$は恒等写像$\operatorname{id}_K$の$c$倍であるため、表現行列はそれぞれ$M_{\alpha+\beta} = M_\alpha + M_\beta$、$M_{c\alpha} = c M_\alpha$、$M_{\alpha\beta} = M_\alpha M_\beta$、$M_c = c I_n$となる。よって$\operatorname{Tr}$の$\mathbb{Q}$-線形性と$\operatorname{Tr}(1) = n$、および$\mathrm{N}$の乗法性と$\mathrm{N}(c) = c^n$が従う。
 
-次に$\alpha \in K$をとり、部分体$F := \mathbb{Q}(\alpha) \subseteq K$を考える。$F$は<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->より$\mathbb{Q}$-基底$(1, \alpha, \dots, \alpha^{d-1})$（$d = \deg m_\alpha$）をもち、$K$は$F$上有限次元ゆえ$F$-基底$(w_1, \dots, w_r)$（$r := \dim_F K \ge 1$）をとれる。任意の$x \in K$は$F$-基底で一意に表され、その各係数も$F$の$\mathbb{Q}$-基底で一意に展開されるから、$x = \sum_{j=1}^r \sum_{i=0}^{d-1} a_{ij}(\alpha^i w_j)$（$a_{ij} \in \mathbb{Q}$）の展開も一意である。よって積の族$\{\alpha^i w_j : 0 \le i \le d - 1,\ 1 \le j \le r\}$は$K$の$\mathbb{Q}$-基底をなし、$n = dr$すなわち$d \mid n$を得る。
+次に$\alpha \in K$をとり、部分体$F := \mathbb{Q}(\alpha) \subseteq K$を中継する$2$段階の基底を組んで表現行列をブロック対角化する。$F$は<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->より$\mathbb{Q}$-基底$(1, \alpha, \dots, \alpha^{d-1})$（$d = \deg m_\alpha$）をもち、$K$は$F$上有限次元ゆえ$F$-基底$(w_1, \dots, w_r)$（$r := \dim_F K \ge 1$）をとれる。任意の$x \in K$は$F$-基底で一意に表され、その各係数も$F$の$\mathbb{Q}$-基底で一意に展開されるから、$x = \sum_{j=1}^r \sum_{i=0}^{d-1} a_{ij}(\alpha^i w_j)$（$a_{ij} \in \mathbb{Q}$）の展開も一意である。よって積の族$\{\alpha^i w_j : 0 \le i \le d - 1,\ 1 \le j \le r\}$は$K$の$\mathbb{Q}$-基底をなし、$n = dr$すなわち$d \mid n$を得る。
 
 この基底を$j = 1, \dots, r$ごとのブロック$(w_j, \alpha w_j, \dots, \alpha^{d-1} w_j)$の順に並べる。$\alpha(\alpha^i w_j) = \alpha^{i+1} w_j$（$0 \le i < d - 1$）および$\alpha(\alpha^{d-1} w_j) = -\bigl(\sum_{i=0}^{d-1} c_i \alpha^i\bigr)w_j$より、$M_\alpha$は$d = 1$なら$(-c_0)$、$d \ge 2$なら$d \times d$同伴行列
 
@@ -299,7 +299,7 @@ $$
 すなわち$T_w = {}^t P T_v P$ゆえ、$\det T_w = (\det P)^2 \det T_v$を得る。
 
 **(3)**
-$K$の$\mathbb{Q}$-基底をとり<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (2)で分母を払えば、$\mathcal{O}_K$に属する$\mathbb{Q}$-基底$e_1, \dots, e_n \in \mathcal{O}_K$を得る。$L := \bigoplus_{j=1}^n \mathbb{Z}e_j \subseteq \mathcal{O}_K$とおく。
+ここでの難所は、$\mathcal{O}_K$の中に無限に細かい分母が入り込んで有限生成でなくなる恐れを封じることである。まず$K$の$\mathbb{Q}$-基底をとり<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (2)で分母を払えば、$\mathcal{O}_K$に属する$\mathbb{Q}$-基底$e_1, \dots, e_n \in \mathcal{O}_K$を得る。$L := \bigoplus_{j=1}^n \mathbb{Z}e_j \subseteq \mathcal{O}_K$とおき、逆向きから$\mathcal{O}_K$を挟み込むためにトレースの双対基底を使う。
 
 (2)より正則な$T_e$の逆行列$U = (u_{kj}) := T_e^{-1} \in M_n(\mathbb{Q})$で双対基底$e_j^* := \sum_{k=1}^n u_{kj} e_k \in K$を定めると、$\operatorname{Tr}(e_i e_j^*) = (T_e U)_{ij} = \delta_{ij}$を満たす。任意の$\alpha \in \mathcal{O}_K$を$\alpha = \sum_{j=1}^n a_j e_j^*$（$a_j \in \mathbb{Q}$）と展開すれば、$e_i \alpha \in \mathcal{O}_K$と(1)より
 
@@ -315,7 +315,7 @@ $H = \mathcal{O}_K \subseteq L^* \cong \mathbb{Z}^n$に適用すると$\mathcal{
 
 $2$つの整基底$(\omega_j)$と$(\omega_j')$は$\omega_j' = \sum_{i=1}^n p_{ij}\omega_i$なる$P \in M_n(\mathbb{Z})$と逆変換$Q \in M_n(\mathbb{Z})$（$PQ = I_n$）で結ばれ、$\det P = \pm 1$ゆえ(2)より$\operatorname{disc}(\omega_1', \dots, \omega_n') = \operatorname{disc}(\omega_1, \dots, \omega_n)$となる。また$\omega_i\omega_j \in \mathcal{O}_K$と(1)より$\operatorname{Tr}(\omega_i\omega_j) \in \mathbb{Z}$、かつ$(\omega_1, \dots, \omega_n)$は$L$を含む$\mathcal{O}_K$を生成して$K$を$\mathbb{Q}$上張る$n$元の$\mathbb{Q}$-基底ゆえ、(2)より$d_K \in \mathbb{Z} \setminus \{0\}$を得る。$\blacksquare$
 
-$K$の$\mathbb{Q}$-基底をなす$v_1, \dots, v_n \in \mathcal{O}_K$を整基底$(\omega_1, \dots, \omega_n)$で$v_i = \sum_{j=1}^n p_{ji}\omega_j$（$P = (p_{ji}) \in M_n(\mathbb{Z})$）と表すと、$\operatorname{disc}(v_1, \dots, v_n) = (\det P)^2 d_K$は$(v_1, \dots, v_n)$が整基底か否かの判定を与える。この判別式が無平方なら$\det P = \pm 1$に限られ、余因子行列より$P^{-1} \in M_n(\mathbb{Z})$となるから$(v_1, \dots, v_n)$は整基底である。一方、平方因子を含むときは真の部分群にとどまる余地があり、次節の$2$次体のように半整数の有無を直接調べる。
+$K$の$\mathbb{Q}$-基底をなす$v_1, \dots, v_n \in \mathcal{O}_K$を整基底$(\omega_1, \dots, \omega_n)$で$v_i = \sum_{j=1}^n p_{ji}\omega_j$（$P = (p_{ji}) \in M_n(\mathbb{Z})$）と表すと、$\operatorname{disc}(v_1, \dots, v_n) = (\det P)^2 d_K$は$(v_1, \dots, v_n)$が整基底か否かの判定を与える。この判別式が無平方なら$\det P = \pm 1$に限られ、余因子行列より$P^{-1} \in M_n(\mathbb{Z})$となるから$(v_1, \dots, v_n)$は整基底である。一方、平方因子を含むときは真の部分群にとどまる余地があり、次節の$2$次体のように半整数の有無を直接調べる。さらに体判別式$d_K$は整基底の判定にとどまらず、後の<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->・<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で分岐素数と二次指標の導手を決め、第XIII部（<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）では許容データのサイズ評価にも使われる。
 
 ---
 
@@ -471,7 +471,7 @@ $$
 虚$2$次体$D = -1, -3, -5$の整数環$\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\omega$を複素平面の同一縮尺で並べた比較である。$D = -1, -5$の長方形格子に対して$D = -3$では実部が整数の行と半整数の行が交互に$\frac{1}{2}$ずつずれて並ぶこと、また$D = -5$ではノルム$2, 3$の円周上に格子点が見当たらずノルム$6$の円周上に$\pm 1 \pm i\sqrt{5}$（複号任意）が乗ることを見て取れる。
 :::
 
-次節では$D = -5$の観察を代数的に証明し、冒頭で見た$\mathbb{Z}[\sqrt{-5}]$における$6$の$2$通りの分解の謎を解き明かす。
+<!--ref:number-fields#thm-52-1|定理 {n}.1-->[定理 52.1](#thm-52-1)<!--/ref-->を冒頭の問いへ返そう。<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の素数$d \equiv 7 \pmod 8$が定める虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$では$D = -d \equiv 1 \pmod 4$ゆえ、半整数$\omega = \frac{1 + \sqrt{-d}}{2}$が整数環$\mathcal{O}_K = \mathbb{Z}[\omega]$に含まれ（たとえば$d = 7$で$2 = \omega\overline{\omega}$）、判別式は$d_K = \Delta = -d$となって指標$\chi_{-d}$の法$d = \lvert\Delta\rvert$と正確に一致する。ところが同じ<!--ref:number-fields#fig-52-01|静止図 {n}.1-->[静止図 52.1](#fig-52-01)<!--/ref-->の$D = -5 \equiv 3 \pmod 4$（$K = \mathbb{Q}(\sqrt{-5}),\ \Delta = -20$）では、$\mathcal{O}_K = \mathbb{Z}[\sqrt{-5}]$に半整数がなく整基底はすでに完全であるにもかかわらず、ノルム$2, 3$の元が存在せずノルム$6$の元$\pm 1 \pm \sqrt{-5}$によって$6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$という$2$通りの分解が起きる。元の分解が一意でない世界で、どうやって素因数分解の一意性とオイラー積を取り戻すのか——この問いが次章<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->の主題である。
 
 ---
 
@@ -481,3 +481,37 @@ $$
 ---
 
 <a id="col-52-01"></a>
+::: info 章末余白コラム：フィボナッチ数の隣り合う二乗差と半整数$\frac{1 + \sqrt{5}}{2}$の表現行列
+$F_0 := 0,\ F_1 := 1,\ F_{k+1} := F_k + F_{k-1}$で定まるフィボナッチ数列$0, 1, 1, 2, 3, 5, 8, \dots$は足し算だけで作られるのに、隣り合う項を並べて計算すると$k = 1, 2, 3, 4$で
+
+$$
+\begin{aligned}
+2 \cdot 1 - 1^2 &= 1 = (-1)^2, \\
+3 \cdot 1 - 2^2 &= -1 = (-1)^3, \\
+5 \cdot 2 - 3^2 &= 1 = (-1)^4, \\
+8 \cdot 3 - 5^2 &= -1 = (-1)^5
+\end{aligned}
+$$
+
+のように、いつでも$F_{k+1}F_{k-1} - F_k^2 = (-1)^k$が成り立つ。この等式は、実$2$次体$K = \mathbb{Q}(\sqrt{5})$（$D = 5 \equiv 1 \pmod 4$）の半整数$\omega := \frac{1 + \sqrt{5}}{2}$に関する表現行列（<!--ref:number-fields#def-52-2|定義 {n}.2-->[定義 52.2](#def-52-2)<!--/ref-->）からただ$1$行で説明できる。
+
+<!--ref:number-fields#thm-52-1|定理 {n}.1-->[定理 52.1](#thm-52-1)<!--/ref--> (2)より$\mathcal{O}_K$の整基底は$(1, \omega)$であり、$\omega^2 = 1 + \omega$（$\omega \cdot 1 = \omega,\ \omega \cdot \omega = 1 + \omega$）から左乗法写像$L_\omega$の表現行列は
+
+$$
+M_\omega = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}
+$$
+
+となる。$k \ge 1$についての帰納法で$\omega^k = F_{k-1} + F_k\omega$（$\omega^{k+1} = F_{k-1}\omega + F_k(1 + \omega) = F_k + F_{k+1}\omega$）が従うため、写像の合成$L_{\omega^k} = L_\omega^k$から表現行列は
+
+$$
+M_{\omega^k} = M_\omega^k = \begin{pmatrix} F_{k-1} & F_k \\ F_k & F_{k+1} \end{pmatrix}
+$$
+
+となる。ここで<!--ref:number-fields#prop-52-1|命題 {n}.1-->[命題 52.1](#prop-52-1)<!--/ref--> (1)のノルムの乗法性$\mathrm{N}_{K/\mathbb{Q}}(\omega^k) = \mathrm{N}_{K/\mathbb{Q}}(\omega)^k$を行列式で読めば、$\det M_\omega = -1$より直ちに
+
+$$
+F_{k-1}F_{k+1} - F_k^2 = \det(M_\omega^k) = (\det M_\omega)^k = (-1)^k
+$$
+
+が得られる（さらに$\omega^k$が半整数を含まない部分環$\mathbb{Z}[\sqrt{5}]$に入るかどうかを$\omega^k = \frac{(2F_{k-1} + F_k) + F_k\sqrt{5}}{2}$で確かめると、ちょうど$F_k$が偶数になる$3$の倍数$k = 3, 6, 9, \dots$でのみ$\mathbb{Z}[\sqrt{5}]$に戻る；実際$\omega^1, \omega^2 \notin \mathbb{Z}[\sqrt{5}]$に対し$\omega^3 = 2 + \sqrt{5} \in \mathbb{Z}[\sqrt{5}]$である）。
+:::

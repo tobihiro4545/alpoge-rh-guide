@@ -2,9 +2,9 @@
 
 <!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->では任意の代数体$K$の整数環$\mathcal{O}_K$で素イデアル一意分解（<!--ref:prime-ideal-factorization#thm-53-1|定理 {n}.1-->[定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）を証明し、<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では基本等式$\sum e_i f_i = [K : \mathbb{Q}]$のもとで$2$次体の素数$p$が分解・不活性・分岐の$3$通りに分類されることと、CM体の内在的複素共役および相対不活性素数を確かめた。
 
-この素イデアルの算術から、$2$つの具体的な問いが立ち上がる。第$1$に、整数$n$を二平方和$n = x^2 + y^2$で表す個数$r_2(n)$を数えていたはずが、なぜ$\zeta(s)$とディリクレ$L$関数$L(s, \chi_{-4})$の積に出会うのか。第$2$に、ガウス整数環$\mathbb{Z}[i]$で同じノルム$5$をもつ共役素イデアル$(2 + i)$と$(2 - i)$は$\zeta_{\mathbb{Q}(i)}(s)$の係数$2$の中では区別できないが、生成元の偏角を測る**ヘッケ量指標**を重みに載せると係数が$2$から$-\frac{14}{25}$へ変わり、両者を区別できるようになるのはなぜか。
+この素イデアルの算術から、次の中心的な問いが立ち上がる。有理素数$p$の代わりに代数体$K$の非零素イデアル$\mathfrak{p}$全体を走るオイラー積——**デデキントゼータ関数**$\zeta_K(s)$——を組み立てたとき、$2$次体$\mathbb{Q}(\sqrt{D})$における分解・不活性・分岐の違いはオイラー因子をどう変え、なぜ整数$n$を二平方和$n = x^2 + y^2$で表す個数$r_2(n)$の数え上げが$\zeta(s)$とディリクレ$L$関数$L(s, \chi_{-4})$の積に出会うのか。
 
-本章は<!--ref:dedekind-hecke#sec-56-1|§{n}.1-->[§56.1](#sec-56-1)<!--/ref-->で**デデキントゼータ関数**$\zeta_K(s)$の絶対収束とオイラー積を示し、<!--ref:dedekind-hecke#sec-56-3|§{n}.3-->[§56.3](#sec-56-3)<!--/ref-->で$2$次体の二次指標$\chi_\Delta$の原始性と分解公式$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を証明する。後半は<!--ref:hecke-l-functions#sec-57-1|第{n}章 §{n}.1-->[第57章 §57.1](./ch57-hecke-characters-and-l-functions.md#sec-57-1)<!--/ref-->で無限型を持つヘッケ量指標と$\mathbb{Q}(i)$の無限位数例を構成し、<!--ref:hecke-l-functions#sec-57-2|第{n}章 §{n}.2-->[第57章 §57.2](./ch57-hecke-characters-and-l-functions.md#sec-57-2)<!--/ref-->でヘッケ$L$関数のオイラー積・完備化・関数等式を扱う。CM体上のヘッケ$L$値の比は第VIII部（<!--ch:doubling-rallis..chain-determinant-hecke-ratios-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->・<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）でグラム行列式の算術的下界を支える。
+本章ではまず<!--ref:dedekind-hecke#sec-56-1|§{n}.1-->[§56.1](#sec-56-1)<!--/ref-->で非零元ではなくイデアルを数える理由を$\mathbb{Q}(\sqrt{2})$・$\mathbb{Q}(\sqrt{-5})$の障害で確認し、ガウス整数環$\mathbb{Z}[i]$のユークリッド除法から二平方和とイデアル個数の対応$a_{\mathbb{Q}(i)}(n) = \frac{1}{4}r_2(n)$を示す。続いて<!--ref:dedekind-hecke#sec-56-2|§{n}.2-->[§56.2](#sec-56-2)<!--/ref-->で一般の代数体$K$における**デデキントゼータ関数**$\zeta_K(s)$の絶対収束と素イデアル・オイラー積を証明し、<!--ref:dedekind-hecke#sec-56-3|§{n}.3-->[§56.3](#sec-56-3)<!--/ref-->で同じ素数$p = 5$を異なる$2$次体で比べたうえで、基本判別式指標$\chi_\Delta$の原始性（<!--ref:dedekind-hecke#lem-56-2|補題 {n}.2-->[補題 56.2](#lem-56-2)<!--/ref-->）と分解公式$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$およびヤコビの二平方和公式（<!--ref:dedekind-hecke#thm-56-2|定理 {n}.2-->[定理 56.2](#thm-56-2)<!--/ref-->）を証明する。さらに、同じノルム$5$をもつ共役素イデアル$(2 + i)$と$(2 - i)$を区別する重み（**ヘッケ量指標**）は次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で導入し、ここで確立した$\chi_\Delta$の原始性と$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$は、後の第XVII部<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で$2$次体の素イデアル冪和とデデキントゼータのリーマン予想を導く土台になる。
 
 ---
 
@@ -12,17 +12,11 @@
 ## §56.1 ガウス整数環のユークリッド除算と二平方和・イデアル個数
 
 ::: prereq
-### ディリクレ級数の正則性と無限積 | <!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:infinite-products#thm-11-1|第{n}章 §{n}.1 定理 {n}.1-->[第11章 §11.1 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->
-絶対収束半平面の正則性・$\zeta(s)$のオイラー積、および無限積の絶対・広義一様収束判定。
-
 ### 代数的整数とノルム・単元判定 | <!--ref:number-fields#def-52-1|第{n}章 §{n}.1 定義 {n}.1-->[第52章 §52.1 定義 52.1](./ch52-number-fields-and-inert-primes.md#def-52-1)<!--/ref-->・<!--ref:number-fields#prop-52-1|§{n}.2 命題 {n}.1-->[§52.2 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->
 代数的整数の定義、ノルム$\mathrm{N}_{K/\mathbb{Q}}(\alpha)$、および$\alpha \in \mathcal{O}_K$に対する$\alpha \in \mathcal{O}_K^\times \iff \mathrm{N}_{K/\mathbb{Q}}(\alpha) = \pm 1$。
 
-### $2$次体の整数環と素イデアル一意分解 | <!--ref:number-fields#thm-52-1|第{n}章 §{n}.3 定理 {n}.1-->[第52章 §52.3 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
-$\mathcal{O}_{\mathbb{Q}(\sqrt{D})}$、素イデアル一意分解、絶対ノルムの乗法性、$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$。
-
-### 素数上の素イデアルと基本等式 | <!--ref:prime-splitting-quadratic#def-54-1|第{n}章 §{n}.2 定義 {n}.1-->[第54章 §54.2 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-1|定理 {n}.1-->[定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref-->
-$p\mathcal{O}_K = \prod_{i=1}^g \mathfrak{p}_i^{e_i}$における$e_i, f_i, g$および$\sum_{i=1}^g e_i f_i = [K : \mathbb{Q}]$。
+### $2$次体の整数環と単項イデアルの絶対ノルム | <!--ref:number-fields#thm-52-1|第{n}章 §{n}.3 定理 {n}.1-->[第52章 §52.3 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+$\mathcal{O}_{\mathbb{Q}(\sqrt{D})}$、イデアルの絶対ノルム、および$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$。
 :::
 
 リーマンゼータ関数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を一般の代数体$K$の整数環$\mathcal{O}_K$へ移すとき、整数の代わりに非零元$\alpha \in \mathcal{O}_K \setminus \{0\}$を数えると$2$つの障害が起きる。第$1$に、単元倍$\alpha \mapsto u\alpha$（$u \in \mathcal{O}_K^\times$）で体ノルムの絶対値$\lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$が不変なため、$\mathbb{Q}(\sqrt{2})$のように単元が無限個ある体ではノルムの絶対値が等しい元が無限個現れて級数が発散する。実際、$1 + \sqrt{2}$はノルム$-1$の単元で、$1$より大きいから正の整数乗はすべて異なる。
@@ -68,6 +62,20 @@ $$
 
 <a id="sec-56-2"></a>
 ## §56.2 デデキントゼータ関数$\zeta_K(s)$の収束と素イデアルのオイラー積
+
+::: prereq
+### ディリクレ級数の正則性と無限積 | <!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:infinite-products#thm-11-1|第{n}章 §{n}.1 定理 {n}.1-->[第11章 §11.1 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->
+絶対収束半平面の正則性・$\zeta(s)$のオイラー積、および無限積の絶対・広義一様収束判定。
+
+### 素イデアル一意分解と絶対ノルムの乗法性 | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+$\mathcal{O}_K$における非零真イデアルの素イデアル一意分解、および$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$。
+
+### 素数上の素イデアルと基本等式 | <!--ref:prime-splitting-quadratic#def-54-1|第{n}章 §{n}.2 定義 {n}.1-->[第54章 §54.2 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-1|定理 {n}.1-->[定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref-->
+$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$、$p\mathcal{O}_K = \prod_{i=1}^g \mathfrak{p}_i^{e_i}$における$e_i, f_i, g$、および$\sum_{i=1}^g e_i f_i = [K : \mathbb{Q}]$。
+
+### ガウス整数環の単項性と二平方和計数 | <!--ref:dedekind-hecke#lem-56-1|§{n}.1 補題 {n}.1-->[§56.1 補題 56.1](#lem-56-1)<!--/ref-->
+$\mathbb{Z}[i]$における$n = 1, \dots, 5$のイデアル計数と$a_{\mathbb{Q}(i)}(n) = r_2(n)/4$。
+:::
 
 補題 56.1 (2)で$n = 1, \dots, 5$のイデアルを見ると、$n = 1$は$\mathbb{Z}[i]$（$1$個）、$n = 2$は$(1 + i) = (1 - i)$（$1$個）、$n = 3$は$0$個、$n = 4$は$(2) = (1 + i)^2$（$1$個）、$n = 5$は$x^2 + y^2 = 5$の$8$解が相異なる共役素イデアル$(2 + i)$と$(2 - i)$に分かれて$a_{\mathbb{Q}(i)}(5) = 2$となる。
 
@@ -180,9 +188,17 @@ $\chi_\Delta(p)$（$\mathbb{N}$への完全乗法的拡張）と$\mathbb{Q}(\sqr
 $a_{\mathbb{Q}(i)}(n) = r_2(n)/4$、および$\zeta_K(s)$のオイラー積。
 :::
 
-なぜ二平方和の個数$r_2(n)$を求めていたのに、$\zeta(s)$と$L(s, \chi_{-4})$の積に出会うのか。補題 56.1 より$r_2(n) = 4a_{\mathbb{Q}(i)}(n)$であり、さらに任意の$2$次体$K = \mathbb{Q}(\sqrt{D})$（基本判別式$\Delta$）で素数の分解を記録する関数$\chi_\Delta$が**法$\lvert\Delta\rvert$の原始ディリクレ指標**になり、$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$へと分解するからである。
+なぜ二平方和の個数$r_2(n)$を求めていたのに、$\zeta(s)$と$L(s, \chi_{-4})$の積に出会うのか。まず同じ素数$p = 5$を異なる$3$つの$2$次体において比べ、<!--ref:dedekind-hecke#thm-56-1|定理 {n}.1-->[定理 56.1](#thm-56-1)<!--/ref--> (2)の局所オイラー因子$\prod_{\mathfrak{p} \mid 5\mathcal{O}_K}(1 - \mathrm{N}(\mathfrak{p})^{-s})^{-1}$の積を実際に計算してみよう。
 
-<!--ref:prime-splitting-quadratic#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-prime-splitting-and-quadratic-laws.md#def-54-2)<!--/ref-->では、動く素数$p$を法としたルジャンドル記号$\bigl(\frac{\Delta}{p}\bigr)$（$p = 2$は$\Delta \bmod 8$の規則）で$\chi_\Delta(p)$を定めただけであった。これを固定した法$\lvert\Delta\rvert$に関する**$p$の剰余**で読み替えるのが**平方剰余の相互法則**である。
+- **$K_1 = \mathbb{Q}(i)$（$\Delta = -4$、$p = 5$は分解）**：$5\mathbb{Z}[i] = (2 + i)\mathbb{Z}[i]\cdot(2 - i)\mathbb{Z}[i]$とノルム$5$の$2$つの素イデアルに割れるため、局所オイラー因子は
+  $$\bigl(1 - 5^{-s}\bigr)^{-1}\bigl(1 - 5^{-s}\bigr)^{-1} = \bigl(1 - 5^{-s}\bigr)^{-1}\bigl(1 - \chi_{-4}(5)\,5^{-s}\bigr)^{-1}$$
+  （$\chi_{-4}(5) = +1$）となり、展開すると$1 + 2\cdot 5^{-s} + 3\cdot 5^{-2s} + \cdots$を得る。
+- **$K_2 = \mathbb{Q}(\sqrt{-3})$（$\Delta = -3$、$p = 5$は不活性）**：$\chi_{-3}(5) = \bigl(\frac{-3}{5}\bigr) = -1$ゆえ$5\mathcal{O}_{K_2}$はノルム$5^2 = 25$の単一素イデアルであり、局所因子は$(1 - 25^{-s})^{-1} = (1 - 5^{-2s})^{-1}$となる。これを$1 - 5^{-2s} = (1 - 5^{-s})(1 + 5^{-s})$で分けると
+  $$\bigl(1 - 5^{-2s}\bigr)^{-1} = \bigl(1 - 5^{-s}\bigr)^{-1}\bigl(1 + 5^{-s}\bigr)^{-1} = \bigl(1 - 5^{-s}\bigr)^{-1}\bigl(1 - \chi_{-3}(5)\,5^{-s}\bigr)^{-1}$$
+  となり、展開は$1 + 5^{-2s} + 5^{-4s} + \cdots$と**奇数冪$5^{-s}$が消えて初出が$5^2 = 25$になる**。
+- **$K_3 = \mathbb{Q}(\sqrt{5})$（$\Delta = 5$、$p = 5$は分岐）**：$5\mathcal{O}_{K_3} = (\sqrt{5}\mathcal{O}_{K_3})^2$で素イデアルはノルム$5$の$1$個だけゆえ、$\bigl(1 - 5^{-s}\bigr)^{-1} = \bigl(1 - 5^{-s}\bigr)^{-1}\bigl(1 - \chi_5(5)\,5^{-s}\bigr)^{-1}$（$\chi_5(5) = 0$）となる。
+
+$3$つの体のどれをとっても、局所因子は$(1 - p^{-s})^{-1}(1 - \chi_\Delta(p)p^{-s})^{-1}$の積に書けている。あとは、<!--ref:prime-splitting-quadratic#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-prime-splitting-and-quadratic-laws.md#def-54-2)<!--/ref-->で動く素数$p$を法とするルジャンドル記号$\bigl(\frac{\Delta}{p}\bigr)$（$p = 2$は$\Delta \bmod 8$の規則）として定めただけの$\chi_\Delta(p)$が、固定した法$\lvert\Delta\rvert$に関する**原始ディリクレ指標**に本当に一致するかを確かめればよい。それをつなぐのが**平方剰余の相互法則**である。
 
 たとえば$D = -6$では$\Delta = 4D = -24 = 8\cdot(-3)$と分解され、法$8$の実指標$\psi_8(n) = (-1)^{(n^2 - 1)/8}$（奇数$n$）と$\bigl(\frac{n}{3}\bigr)$を掛けると、$p = 5$で$\psi_8(5) = -1,\ \bigl(\frac{5}{3}\bigr) = -1$より積は$\chi_{-24}(5) = +1 = \bigl(\frac{-24}{5}\bigr)$となる。奇素数$p \ge 5$全体でも第2補充法則と相互法則より$\psi_8(p)\bigl(\frac{p}{3}\bigr) = \bigl(\frac{2}{p}\bigr)\bigl(\frac{-3}{p}\bigr) = \bigl(\frac{-24}{p}\bigr)$となる。次の補題で、導手が基本判別式の絶対値に一致する<!--mn:mn-56-2-->ことを確かめよう。
 
@@ -258,7 +274,13 @@ $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{
 
 **(3)** $K = \mathbb{Q}(i)$では<!--ref:dedekind-hecke#lem-56-1|補題 {n}.1-->[補題 56.1](#lem-56-1)<!--/ref--> (2)の$a_{\mathbb{Q}(i)}(n) = \frac{1}{4}r_2(n)$と(1)から$r_2(n) = 4\sum_{a \mid n}\chi_{-4}(a)$が従い、<!--ref:primes-in-progressions#sec-47-2|第{n}章 §{n}.2-->[第47章 §47.2](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#sec-47-2)<!--/ref-->の奇指標$\chi_4 = \chi_{-4}$に対する$L(1, \chi_{-4}) = \frac{\pi}{4}$と(2)から留数も得る。$\blacksquare$
 
-歴史上、**カール・グスタフ・ヤコブ・ヤコビ**（Carl Gustav Jacob Jacobi）が1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)で$r_2(n)$の公式を得た原証明は楕円関数とテータ級数によるものであった（テータ級数の視点は次章<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->で再会する）。上の導出はデデキントのイデアル論（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）を経た現代的な再構成である。なお$n = 5$の$a_{\mathbb{Q}(i)}(5) = 2$は$(2 + i)$と$(2 - i)$を区別せず合算した値であり、次節で両者を区別する指標へ進む。
+歴史上、ヤコビが1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)で$r_2(n)$の公式を得た原証明は楕円関数とテータ級数によるものであった（テータ級数と格子の視点には、第XI部冒頭の<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->で再会する）。上の導出はデデキントのイデアル論（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）を経た現代的な再構成である。
+
+ここで定理 56.2 の意味を2つの向きから押さえておこう。第$1$に、定理 56.2 (1)の積$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$の負の対数微分をとると（計算は<!--ex:dedekind-hecke#exr-56-2|問題 {n}.2-->[問題 56.2](../exercises/ex56.md#exr-56-2)<!--/ex--> (2)）、素数冪$p^k$の係数は$2$つの対数微分を**足した**$(1 + \chi_\Delta(p)^k)\log p$となり、$K$の素イデアル冪を数える重みを与える（不活性素数では初出が$p^2$の重み$2\log p$になる）。これは<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->で無捻り側とひねり側を差し引くために置いた重み$(1 - \chi_{-d}(p^k))\log p$とは符号も役割も異なる。
+
+第$2$に、後の第XVII部<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で$2$次体の素イデアル冪和と$\zeta_K(s)$のリーマン予想を導く際には、本章の**定理 56.2 と補題 56.2 の両方**を使う。すなわち定理 56.2 (1), (2)で素イデアル冪和の等式と$\mathbb{C} \setminus \{1\}$上の分解$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$（$s = 1$は単純極）を取り出し、そこへディリクレGRHによる非主指標の上界と零点閉じ込めを適用するために、「$\chi_\Delta$が法$\lvert\Delta\rvert \ge 3$の**原始実非主ディリクレ指標**である」という補題 56.2 (2)の事実が不可欠になる。
+
+その一方で、$n = 5$の係数$a_{\mathbb{Q}(i)}(5) = 2$は同じノルム$5$をもつ共役素イデアル$(2 + i)$と$(2 - i)$を$1 + 1 = 2$と合算しており、デデキントゼータ関数$\zeta_{\mathbb{Q}(i)}(s)$のままでは両者を見分けることができない。それでは、同じノルムをもつ共役素イデアルを複素平面上の向き（偏角）によって区別しつつ、なおオイラー積と関数等式を保つ重みはどのように定義できるのか——これが次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->の問いである。
 
 ---
 
@@ -268,3 +290,20 @@ $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{
 ---
 
 <a id="col-56-01"></a>
+::: info 章末余白コラム：$65 = 8^2 + 1^2 = 7^2 + 4^2$を生む素イデアルの組替えとピタゴラス数の生成元
+<!--ref:dedekind-hecke#thm-56-2|定理 {n}.2-->[定理 56.2](#thm-56-2)<!--/ref--> (3)のヤコビの二平方和公式$r_2(n) = 4\sum_{a \mid n}\chi_{-4}(a)$を、$n = 65, 45, 25$の$3$つで試してみよう。解の個数だけでなく、「なぜその個数になるのか」が$\mathbb{Z}[i]$の素イデアル分解からそのまま見えてくる。
+
+1. **$n = 65 = 5 \cdot 13$（$2$組の分解が混ざる例）**
+   $65$の約数$1, 5, 13, 65$はいずれも$1 \pmod 4$ゆえ$a_{\mathbb{Q}(i)}(65) = 4$、$r_2(65) = 16$である。$\mathbb{Z}[i]$では$5 = (2 + i)(2 - i)$および$13 = (3 + 2i)(3 - 2i)$と分解するため、ノルム$5$の因子とノルム$13$の因子から$1$個ずつ取って掛け合わせると、
+   $$
+   \begin{aligned}
+   (2 + i)(3 + 2i) &= 4 + 7i \quad (\text{共役 } 4 - 7i), \\
+   (2 + i)(3 - 2i) &= 8 - i \quad (\text{共役 } 8 + i)
+   \end{aligned}
+   $$
+   という非同伴な$4$個の素イデアル積（$2$組の共役対）が現れる。これが本質的に異なる$2$通りの二平方和$65 = 4^2 + 7^2 = 8^2 + 1^2$を生み、符号と$x, y$の入替え（$8$通りずつ）を合わせてちょうど$16$個を尽くす。
+2. **$n = 45 = 3^2 \cdot 5$（不活性素数が作る非原始解）**
+   $9$の約数では$\sum_{a \mid 9}\chi_{-4}(a) = 1 - 1 + 1 = 1$ゆえ$a_{\mathbb{Q}(i)}(45) = 2$、$r_2(45) = 8$となる。$3$は$\mathbb{Z}[i]$で不活性（素イデアル$(3)$のノルムが$9$）であるため、ノルム$45$のイデアルはすべて$(3)$を因子に含む$(3)(2 \pm i) = (6 \pm 3i)$に限られ、$\gcd(x, y) = 3$を持つ解$45 = 6^2 + 3^2$（$8$通り）しか生まない。
+3. **$n = 25 = 5^2$（ピタゴラス数の生成元）**
+   $a_{\mathbb{Q}(i)}(25) = 1 + 1 + 1 = 3$、$r_2(25) = 12$である。$(2 + i)(2 - i) = 5$は自明な解$5^2 + 0^2 = 25$（$4$個）を与える一方、同じ素イデアルを$2$乗した$(2 + i)^2 = 3 + 4i$と$(2 - i)^2 = 3 - 4i$が互いに素なピタゴラス数$3^2 + 4^2 = 5^2$（$8$個）を与える。さらに$4$乗した$(2 + i)^4 = (3 + 4i)^2 = -7 + 24i$の方向比$\frac{-7 + 24i}{25}$こそ、次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で同じノルム$5$の$(2 + i)$と$(2 - i)$を見分ける最初のヘッケ量指標の値になる。
+:::

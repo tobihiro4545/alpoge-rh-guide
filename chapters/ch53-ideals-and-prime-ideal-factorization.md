@@ -1,14 +1,25 @@
 # 第<!--chnum:prime-ideal-factorization-->53<!--/chnum-->章 元の分解の破綻からイデアルへ——素イデアル一意分解と絶対ノルム
 
+<!--ch:number-fields-->[第52章](./ch52-number-fields-and-inert-primes.md)<!--/ch-->では、代数体$K$における代数的整数環$\mathcal{O}_K$が自由$\mathbb{Z}$-基底と判別式$d_K$を持ち、$2$次体$\mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K = \mathbb{Z}[\omega]$（$D \equiv 1 \pmod 4$で半整数が入る）と判別式$d_K = \Delta$を余さず決定した（<!--ref:number-fields#thm-52-1|定理 {n}.1-->[定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->）。ところが同章の最後に見た通り、真の整数環$\mathcal{O}_K = \mathbb{Z}[\sqrt{-5}]$（$D = -5 \equiv 3 \pmod 4,\ \Delta = -20$）においては、有理整数$6$に
+
+$$
+6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})
+$$
+
+という$2$通りの掛け算が現れてしまう。
+
+<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$のオイラー積を組み立てられたのは、すべての正整数が素数の積へただ$1$通りに分解し、かつ積の大きさが乗法的だったからである。元の素因数分解が一意でない環で元をそのまま数え上げても、オイラー積を組むことはできない。そこで主役を「元」から「倍数の集合である**イデアル**$\mathfrak{a} \subseteq \mathcal{O}_K$」へ乗り換え、イデアルの大きさを剰余環の要素数（**絶対ノルム**$\mathrm{N}(\mathfrak{a}) := \#(\mathcal{O}_K/\mathfrak{a})$）で測ることにする。しかもこの乗り換えで一意分解を取り戻すには、土台となる環が前章で選んだ半整数を漏らさない整閉な整数環$\mathcal{O}_K$であることが欠かせない（後の<!--ex:prime-ideal-factorization#exr-53-2|問題 {n}.2-->[問題 53.2](../exercises/ex53.md#exr-53-2)<!--/ex-->では、半整数$\frac{1 + \sqrt{-3}}{2}$を抜いた部分環$\mathbb{Z}[\sqrt{-3}]$で素イデアル分解そのものが不可能になる例を確かめる）。
+
+本章の問いは、任意の代数体の整数環$\mathcal{O}_K$においてイデアルの素イデアル分解の一意性と絶対ノルムの乗法性を自力で証明できるか、である。<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->ではまず$\mathbb{Z}[\sqrt{-5}]$で元の分解が破綻する理由をノルム計算で確かめ、$\mathcal{O}_K$が**デデキント環**であることと各非零素イデアルの**逆イデアル**$\mathfrak{p}^{-1}$を構成する（<!--ref:prime-ideal-factorization#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref-->）。続いて<!--ref:prime-ideal-factorization#sec-53-2|§{n}.2-->[§53.2](#sec-53-2)<!--/ref-->で素イデアル一意分解・絶対ノルムの乗法性・単項イデアル公式$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$（<!--ref:prime-ideal-factorization#thm-53-1|定理 {n}.1-->[定理 53.1](#thm-53-1)<!--/ref-->）と中国剰余定理を証明し、上の$6\mathcal{O}_K$の$2$通りの分解が単一の素イデアル分解へ合流することを確かめる。
+
+---
+
 <a id="sec-53-1"></a>
 ## §53.1 元の分解の破綻とイデアル
 
 ::: prereq
-### イデアル・剰余環と素イデアル・極大イデアル | <!--ref:polynomial-rings#def-32-2|第{n}章 §{n}.1 定義 {n}.2-->[第32章 §32.1 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|§{n}.2 補題 {n}.1-->[§32.2 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->
-イデアル、剰余環$R/I$、素イデアルと極大イデアル、および$R/I$の整域性・体性との同値性。
-
-### 環の準同型定理と有限整域の体性 | <!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ex:polynomial-rings#exr-32-2|第{n}章 問題 {n}.2-->[第32章 問題 32.2](../exercises/ex32.md#exr-32-2)<!--/ex-->
-第一同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$、および有限整域の体性。
+### 準同型定理と素イデアル・極大イデアル・有限整域の体性 | <!--ref:polynomial-rings#def-32-2|第{n}章 §{n}.1 定義 {n}.2-->[第32章 §32.1 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->・<!--ref:polynomial-rings#prop-32-1|§{n}.2 命題 {n}.1-->[§32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->
+イデアル、剰余環$R/I$、第一同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$、素イデアルと極大イデアルの定義、$R/I$の整域性・体性との同値性、および有限整域の体性。
 
 ### 行列式トリックと最小多項式判定 | <!--ref:number-fields#lem-52-1|第{n}章 §{n}.1 補題 {n}.1-->[第52章 §52.1 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref-->
 有限生成$\mathbb{Z}$加群の乗法閉性判定（行列式トリック）と$\mathcal{O}_K \cap \mathbb{Q} = \mathbb{Z}$。
@@ -83,11 +94,13 @@ $$
 >
 >    を$\mathfrak{a}$の**絶対ノルム**（absolute norm）と定義する（直後の補題 53.1 で有限の正整数であることを示す）。
 
-定義 53.2 (2)はミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Definition 3.3 とその直後の「体を除く」規約に沿っている。イデアルの積に積の有限和をとるのは、加法についての閉性を保つためである<!--mn:mn-53-1-->。
+定義 53.2 (2)は**ジェームズ・S・ミルン**（James S. Milne）の講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Definition 3.3 とその直後の「体を除く」規約に沿っている。イデアルの積に積の有限和をとるのは、加法についての閉性を保つためである<!--mn:mn-53-1-->。
 
 ::: margin mn-53-1 | 積に有限和をとる理由 | 加法についての閉性を保つためである
 単なる積の集合$\{xy : x \in \mathfrak{a},\ y \in \mathfrak{b}\}$は和について閉じるとは限りません。有限和をとることでイデアルになり、たとえば$(\alpha R + \beta R)(\gamma R + \delta R) = \alpha\gamma R + \alpha\delta R + \beta\gamma R + \beta\delta R$のように生成元の積の和として計算できます。
 :::
+
+たとえば$R = \mathbb{Z}[\sqrt{-5}]$の$\mathfrak{p}_2 = 2R + (1 + \sqrt{-5})R$について$\mathfrak{p}_2^2$を定義通りに計算しよう。生成元の積は$2 \cdot 2 = 4$、$2(1 + \sqrt{-5})$、$(1 + \sqrt{-5})^2 = 2(-2 + \sqrt{-5})$であり、どの有限和も$2R$に属するため$\mathfrak{p}_2^2 \subseteq 2R$となる。逆に、積の差による有限和$2 = 2(1 + \sqrt{-5}) - 2 \cdot 2 - (1 + \sqrt{-5})^2 \in \mathfrak{p}_2^2$が成り立つから$2R \subseteq \mathfrak{p}_2^2$、すなわち$\mathfrak{p}_2^2 = 2R$を得る（$2$という生成元は単なる積$xy$には含まれず、有限和をとることで初めて回収される）。
 
 素イデアル分解の一意性を証明する鍵は、各非零素イデアル$\mathfrak{p}$に対して$R := \mathcal{O}_K$を真に含み体$K$内にある**逆イデアル**$\mathfrak{p}^{-1}$を構成することにある。ここで**$K$内の$R$-部分加群**とは、$R$の元を掛けても閉じる$K$の加法部分群をいう。$K$内の$R$-部分加群$M, N \subseteq K$どうしの積も同様に積の有限和$MN := \{\sum_{i=1}^m x_i y_i : m \in \mathbb{N},\ x_i \in M,\ y_i \in N\} \subseteq K$と定める（これも$K$内の$R$-部分加群であり、結合律・交換律・分配律が成り立つ）。それでは$\mathcal{O}_K$のデデキント性と逆イデアルの存在を証明しよう。
 
@@ -123,7 +136,7 @@ $$
 - **ネーター性**
   任意のイデアル$I \subseteq R$は<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)の自由アーベル群$R \cong \mathbb{Z}^n$の部分群であり、同証明内の部分群の事実から高々$n$個の元で$\mathbb{Z}$上（したがって$R$上）生成される。
 - **非零素イデアルの極大性**
-  非零素イデアル$\mathfrak{p} \subsetneq R$に対し、<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (1)と(1)より$R/\mathfrak{p}$は有限整域、よって体（<!--ex:polynomial-rings#exr-32-2|第{n}章 問題 {n}.2-->[第32章 問題 32.2](../exercises/ex32.md#exr-32-2)<!--/ex--> (1)）であるから、再び同補題(2)より$\mathfrak{p}$は極大イデアルである。
+  非零素イデアル$\mathfrak{p} \subsetneq R$に対し、<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (1)と(1)より$R/\mathfrak{p}$は有限整域である。有限整域$R/\mathfrak{p}$では任意の非零元$a$を掛ける写像$x \mapsto ax$が簡約律より単射、したがって有限集合上の全射となって$ab = 1$なる逆元$b$を与えるから$R/\mathfrak{p}$は体であり（同補題(4)）、再び同補題(2)より$\mathfrak{p}$は極大イデアルである。
 - **整閉性とイデアルを保つ乗数**
   $x \in K$がモニック多項式$X^m + r_{m-1}X^{m-1} + \cdots + r_0 \in R[X]$（$m \ge 1$）の根なら、整基底$(\omega_1, \dots, \omega_n)$を用いて
 
@@ -136,7 +149,7 @@ $$
 **(3)**
 $\mathfrak{p} \subseteq R$はイデアルゆえ$1 \in R \subseteq \mathfrak{p}^{-1}$であり、$x, y \in \mathfrak{p}^{-1},\ r \in R$なら$(x - ry)\mathfrak{p} \subseteq R$より$x - ry \in \mathfrak{p}^{-1}$となるから、$\mathfrak{p}^{-1}$は$K$内の$R$-部分加群をなす。
 
-$R \subsetneq \mathfrak{p}^{-1}$を示すため、非零元$a \in \mathfrak{p} \setminus \{0\}$をとる。まず$aR$がある有限個の非零素イデアルの積を**内部に含む**こと（$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$；$t = 0$の空積は$R$とする）を示そう。
+$R \subsetneq \mathfrak{p}^{-1}$を示すため、非零元$a \in \mathfrak{p} \setminus \{0\}$をとる。証明の転換点は、$aR$がある有限個の非零素イデアルの積を**内部に含む**こと（$\mathfrak{q}_1 \cdots \mathfrak{q}_t \subseteq aR$；$t = 0$の空積は$R$とする）を極大反例からの背理法で示し、その最小個数$t$の積から$R$の外へ飛び出す元$x \in \mathfrak{p}^{-1} \setminus R$を取り出すところにある。
 
 仮に「$aR$を含む$R$のイデアルのうち、どのような非零素イデアルの積も含まないもの」の族$\mathcal{F}$が空でないとすれば、(1)より$aR$を含むイデアルは有限個しかないため包含関係に関し極大な$J \in \mathcal{F}$を選べる。$R$は空積$R$を含むので$J \subsetneq R$であり、また非零イデアル$J$（$a \in J$）が素イデアルなら自身を含んで矛盾するため$J$は素イデアルではない。よって$u, v \in R \setminus J$で$uv \in J$なる元が存在し、$J$の極大性から$J + uR$はある非零素イデアルの積$P_1$を、$J + vR$は同様に$P_2$を含む。すると
 
@@ -214,7 +227,7 @@ $$
 **証明.** 記号を簡潔にするため$R := \mathcal{O}_K$とおく。
 
 **(1) 分解の存在**
-$I = R$は$0$個の空積である。非零真イデアル$(0) \ne I \subsetneq R$をとる。<!--ref:prime-ideal-factorization#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref--> (1)より$I$を含む$R$の真イデアル全体は非空の有限集合ゆえ、包含関係について極大な真イデアル$\mathfrak{p}$（$I \subseteq \mathfrak{p} \subsetneq R$、したがって非零素イデアル）を選べる。
+$I = R$は$0$個の空積である。非零真イデアル$(0) \ne I \subsetneq R$をとる。<!--ref:prime-ideal-factorization#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref--> (1)より$I$を含む$R$の真イデアル全体は非空の有限集合ゆえ、包含関係について極大な真イデアル$\mathfrak{p}$（$I \subseteq \mathfrak{p} \subsetneq R$、したがって非零素イデアル）を選べる。ここで同補題(3)の逆イデアル$\mathfrak{p}^{-1}$を掛けて$I$を真に大きいイデアルへ押し上げ、有限個の真上昇列で分解を終える。
 
 同補題(3)の逆イデアル$\mathfrak{p}^{-1}$を用いると、$1 \in \mathfrak{p}^{-1}$かつ$I \subseteq \mathfrak{p}$より
 
@@ -248,7 +261,7 @@ $$
 **(2)**
 補題 53.1 (1), (2)より$\mathrm{N}(\mathfrak{a}) \in \mathbb{N}$、$\mathrm{N}(R) = 1$、$\mathfrak{a} \subsetneq R$で$\mathrm{N}(\mathfrak{a}) \ge 2$、非零素イデアル$\mathfrak{p}$で$R/\mathfrak{p}$は有限体である。
 
-まず非零イデアル$I \subseteq R$と非零素イデアル$\mathfrak{p} \subsetneq R$で$\mathrm{N}(I\mathfrak{p}) = \mathrm{N}(I)\mathrm{N}(\mathfrak{p})$を示す。(1)の消去法則から$I\mathfrak{p} \subsetneq I$ゆえ元$z \in I \setminus I\mathfrak{p}$をとれる。すると
+一般の$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$を示す要点は、非零イデアル$I \subseteq R$と非零素イデアル$\mathfrak{p} \subsetneq R$に対して商加群$I/I\mathfrak{p}$を体$R/\mathfrak{p}$と同型に結び、ラグランジュの定理へ帰着させることである。(1)の消去法則から$I\mathfrak{p} \subsetneq I$ゆえ元$z \in I \setminus I\mathfrak{p}$をとれる。すると
 
 $$
 I\mathfrak{p} \subsetneq zR + I\mathfrak{p} \subseteq I
@@ -277,7 +290,7 @@ $$
 を得る。
 
 **(3)**
-非零元$\alpha \in R \setminus \{0\}$をとり、<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)の整基底$(\omega_1, \dots, \omega_n)$を固定して加法群$R$を$\mathbb{Z}^n$と同一視する。$\alpha\omega_j \in R$ゆえ表現行列$M := M_\alpha \in M_n(\mathbb{Z})$は整数行列であり、$\det M = \mathrm{N}_{K/\mathbb{Q}}(\alpha) \ne 0$である。この同一視で$\alpha R$は$M\mathbb{Z}^n \subseteq \mathbb{Z}^n$に対応するから、$\mathrm{N}(\alpha R) = \#(\mathbb{Z}^n / M\mathbb{Z}^n)$となる。
+単項イデアルの絶対ノルムが体のノルムの絶対値に一致する理由は、整基底を通して$\alpha R$を行列$M_\alpha \mathbb{Z}^n$と同一視し、指数を変えない整数行基本変形で$M_\alpha$を上三角行列へ揃えると剰余類の個数が対角成分の積になることにある。非零元$\alpha \in R \setminus \{0\}$をとり、<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)の整基底$(\omega_1, \dots, \omega_n)$を固定して加法群$R$を$\mathbb{Z}^n$と同一視する。$\alpha\omega_j \in R$ゆえ表現行列$M := M_\alpha \in M_n(\mathbb{Z})$は整数行列であり、$\det M = \mathrm{N}_{K/\mathbb{Q}}(\alpha) \ne 0$である。この同一視で$\alpha R$は$M\mathbb{Z}^n \subseteq \mathbb{Z}^n$に対応するから、$\mathrm{N}(\alpha R) = \#(\mathbb{Z}^n / M\mathbb{Z}^n)$となる。
 
 正則整数行列$M$に対する行の整数基本変形——①$2$行の交換、②$1$行の$-1$倍、③ある行の整数倍を他行へ加える操作——は、行列式$\pm 1$のユニモジュラ行列$U \in M_n(\mathbb{Z})$（$U^{-1} \in M_n(\mathbb{Z})$）を左から掛ける操作である。左掛け$U\colon \mathbb{Z}^n \xrightarrow{\sim} \mathbb{Z}^n$は$M\mathbb{Z}^n$を$(UM)\mathbb{Z}^n$へ全単射に写す加法群自己同型ゆえ、$\mathbb{Z}^n / M\mathbb{Z}^n \cong \mathbb{Z}^n / (UM)\mathbb{Z}^n$となり、商群の位数と$\lvert\det M\rvert$は不変に保たれる。
 
@@ -325,13 +338,21 @@ $$
 
 となる。商$\mathcal{O}_K/\alpha\mathcal{O}_K \cong \mathbb{Z}^2/T\mathbb{Z}^2$の代表元は変形後の座標で${}^t(0, j)$（$0 \le j < 7$）の$7$個（位数$7$）となり、確かに$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert -7\rvert = 7$である。さらに$\alpha \notin \mathcal{O}_K^\times$より$1 + \alpha\mathcal{O}_K \ne 0$であり、加法群の素数位数$7$から$1 + \alpha\mathcal{O}_K$の加法位数は$7$となるため、自然な準同型$\mathbb{Z} \to \mathcal{O}_K/\alpha\mathcal{O}_K$は全射で核が$7\mathbb{Z}$、よって環同型$\mathcal{O}_K/\alpha\mathcal{O}_K \cong \mathbb{Z}/7\mathbb{Z}$も得る。
 
-これで冒頭の問いにも答えが得られた。$\mathbb{Z}[\sqrt{-5}]$での$6$の$2$通りの分解は、単項でない素イデアル$\mathfrak{p}_2, \mathfrak{p}_3, \mathfrak{p}_3'$へ進めることでただ$1$つの素イデアル分解$6\mathcal{O}_K = \mathfrak{p}_2^2\mathfrak{p}_3\mathfrak{p}_3'$へ合流する（<!--ex:prime-ideal-factorization#exr-53-1|問題 {n}.1-->[問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->；補題 53.1 の整閉性を外した部分環$\mathbb{Z}[\sqrt{-3}]$の反例は<!--ex:prime-ideal-factorization#exr-53-2|問題 {n}.2-->[問題 53.2](../exercises/ex53.md#exr-53-2)<!--/ex-->で確かめる）。そして定理 53.1 の素イデアル一意分解と絶対ノルムの乗法性$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$をもとに、<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では$\operatorname{Re}(s) > 1$における絶対収束も確認して**デデキントゼータ関数**
+これで冒頭の問いにも完全な答えが得られる。$\mathbb{Z}[\sqrt{-5}]$では<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->で見た$2\mathcal{O}_K = \mathfrak{p}_2^2$に加えて、$3\mathcal{O}_K = \mathfrak{p}_3\mathfrak{p}_3'$（生成元の積$9,\ 3(1\pm\sqrt{-5}),\ 6$がすべて$3$の倍数であり、かつ$3 = 9 - (1 + \sqrt{-5})(1 - \sqrt{-5}) \in \mathfrak{p}_3\mathfrak{p}_3'$）と$(1 + \sqrt{-5})\mathcal{O}_K = \mathfrak{p}_2\mathfrak{p}_3$（生成元の積$6,\ 2(1+\sqrt{-5}),\ 3(1+\sqrt{-5}),\ (1+\sqrt{-5})^2$がすべて$1 + \sqrt{-5}$の倍数で、かつ$1 + \sqrt{-5} = (3 - 2)(1 + \sqrt{-5}) \in \mathfrak{p}_2\mathfrak{p}_3$、共役で$(1 - \sqrt{-5})\mathcal{O}_K = \mathfrak{p}_2\mathfrak{p}_3'$）が成り立つため、$6$の$2$通りの分解はイデアルとして
+
+$$
+(2\mathcal{O}_K)(3\mathcal{O}_K)
+= \mathfrak{p}_2^2\mathfrak{p}_3\mathfrak{p}_3'
+= \bigl((1 + \sqrt{-5})\mathcal{O}_K\bigr)\bigl((1 - \sqrt{-5})\mathcal{O}_K\bigr)
+$$
+
+へ合流し、定理 53.1 (2), (3)の絶対ノルムも$\mathrm{N}(6\mathcal{O}_K) = 6^2 = 36 = 2^2 \cdot 3 \cdot 3$と一致する（$\mathfrak{p}_2, \mathfrak{p}_3, \mathfrak{p}_3'$がいずれも極大イデアルかつ非単項である直接検証は<!--ex:prime-ideal-factorization#exr-53-1|問題 {n}.1-->[問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->で、補題 53.1 の整閉性を外した部分環$\mathbb{Z}[\sqrt{-3}]$の反例は<!--ex:prime-ideal-factorization#exr-53-2|問題 {n}.2-->[問題 53.2](../exercises/ex53.md#exr-53-2)<!--/ex-->で確かめる）。そして定理 53.1 の素イデアル一意分解と絶対ノルムの乗法性$\mathrm{N}(\mathfrak{a}\mathfrak{b}) = \mathrm{N}(\mathfrak{a})\mathrm{N}(\mathfrak{b})$をもとに、<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->では$\operatorname{Re}(s) > 1$における絶対収束も確認して**デデキントゼータ関数**
 
 $$
 \zeta_K(s) := \sum_{\mathfrak{a} \ne (0)} \mathrm{N}(\mathfrak{a})^{-s} = \prod_{\mathfrak{p} \ne (0)} \bigl(1 - \mathrm{N}(\mathfrak{p})^{-s}\bigr)^{-1}
 $$
 
-のオイラー積を証明する。
+のオイラー積を証明する。それに先立つ次章<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->では、有理素数$p$が生成する$p\mathcal{O}_K$がいつ上のように素イデアルへ割れ、いつ素イデアルのまま残るのか、その分解法則を決定する。
 
 ::: tip ここを覚えておこう（後の章への伏線）：素数の分解法則・不活性素数とデデキントゼータ関数
 - **不活性素数とCM体への道（<!--ch:prime-splitting-quadratic..cm-fields-inert-primes-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->の予告）**
@@ -351,13 +372,13 @@ $$
 ::: info 章末余白コラム：クンマーの理想数（1846〜1847年）とデデキントのイデアル（1871年）
 #### 1. クンマーの理想数（1846〜1847年）
 
-$1$の冪根から作る円分整数の環で<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->と同様の一意分解の破綻に直面したドイツの数学者**エルンスト・クンマー**（Ernst Kummer）は、分解を回復する「理想複素数（理想数）」を導入した。
+$1$の冪根から作る円分整数の環で<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->と同様の一意分解の破綻に直面したドイツの数学者クンマーは、分解を回復する「理想複素数（理想数）」を導入した。
 
 しばしば「1847年に**ガブリエル・ラメ**（Gabriel Lamé）がフェルマーの最終定理について誤った証明を発表したあと、その対処として理想数が生まれた」と語られるが、この時系列は歴史的事実と異なる。クンマーはすでに**1846年**の報告で理想数の考えを発表し、続いて**1847年**の『クレレ誌』（*Journal für die reine und angewandte Mathematik*）第35巻にもその理論を掲載している（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。
 
 #### 2. デデキントによるイデアルの定式化（1871年）
 
-クンマーの理想数が環の元の積を通じて間接的に定義されていたのに対し、一般の代数体の整数環の内部に実在する部分集合として分解理論を再構成したのがドイツの数学者**リヒャルト・デデキント**（Richard Dedekind）である。
+クンマーの理想数が環の元の積を通じて間接的に定義されていたのに対し、一般の代数体の整数環の内部に実在する部分集合として分解理論を再構成したのがドイツの数学者デデキントである。
 
 デデキントはディリクレの講義録を編集・増補した『数論講義』（*Vorlesungen über Zahlentheorie*）の**1871年**刊行の**第2版補遺X**（Supplement X）において、クンマーの理想数にちなみ**イデアル**（Ideal）と呼ばれる部分集合を導入して素イデアル一意分解の枠組みを築いた（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。なお本編（<!--ref:prime-ideal-factorization#thm-53-1|定理 {n}.1-->[定理 53.1](#thm-53-1)<!--/ref-->）の行列式トリックと逆イデアル$\mathfrak{p}^{-1}$による証明は、1871年補遺Xの原証明そのままではなく、デデキント環の条件に基づく現代の再構成である。
 :::

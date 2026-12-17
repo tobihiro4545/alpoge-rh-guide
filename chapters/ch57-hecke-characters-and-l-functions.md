@@ -1,5 +1,13 @@
 # 第<!--chnum:hecke-l-functions-->57<!--/chnum-->章 ヘッケ量指標とヘッケ$L$関数——無限位数の指標と完備化関数等式
 
+<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->ではデデキントゼータ関数$\zeta_K(s)$のオイラー積を証明し、$2$次体では$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$となることを導いた。しかし同章の最後に見えた通り、ガウス整数環$\mathbb{Z}[i]$において同じノルム$5$をもつ共役素イデアル$\mathfrak{p}_5 = (2 + i)\mathbb{Z}[i]$と$\overline{\mathfrak{p}}_5 = (2 - i)\mathbb{Z}[i]$は、ノルムだけで数える$\zeta_{\mathbb{Q}(i)}(s)$の係数$a_{\mathbb{Q}(i)}(5) = 2$の中では$1 + 1 = 2$と合算されてしまい、複素平面上での向きの違いを区別できない。
+
+では、生成元$2 + i$と$2 - i$の偏角を重みにして両者を分離できないだろうか。素朴にイデアル$\alpha\mathbb{Z}[i]$へ$\alpha/\lvert\alpha\rvert$を割り当てようとすると、同じイデアルを表す単元倍$u\alpha$（$u \in \mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$）の選び方によって値が$u$倍だけずれてしまい、イデアルの関数として定まらない。また法$\mathfrak{m} = \mathbb{Z}[i]$の有限剰余類群$(\mathbb{Z}[i]/\mathbb{Z}[i])^\times$は$1$元しかないため、有限商群の指標だけでも何も区別できない。ところが位相を$4$乗した$(\alpha/\lvert\alpha\rvert)^4$を選べば$u^4 = 1$によって単元の不定性が消え、$\mathfrak{p}_5$と$\overline{\mathfrak{p}}_5$の寄与を$2$から$-\frac{14}{25}$へ変えて分離できる。
+
+本章の問いは、一般の代数体$K$で有限法$\mathfrak{m}$の合同条件と実・複素埋め込みでの連続位相因子（**ユニタリ無限型**）を矛盾なく両立させた**ヘッケ量指標**$\psi_{\mathrm{H}}$をどう定式化し、その**ヘッケ$L$関数**$L(s, \psi_{\mathrm{H}})$にオイラー積と関数等式を与えられるか、そしてこの数体の世界からなぜ次章以降で「格子とフーリエ係数」へ舞台を乗り換えるのか、である。<!--ref:hecke-l-functions#sec-57-1|§{n}.1-->[§57.1](#sec-57-1)<!--/ref-->で量指標と$\mathbb{Q}(i)$の無限位数例・イデール類指標との対応を整え、<!--ref:hecke-l-functions#sec-57-2|§{n}.2-->[§57.2](#sec-57-2)<!--/ref-->でヘッケ$L$関数のオイラー積と原始指標への還元を証明し、<!--ref:hecke-l-functions#sec-57-3|§{n}.3-->[§57.3](#sec-57-3)<!--/ref-->で完備ヘッケ$L$関数の有理型接続・関数等式を確立する。
+
+---
+
 <a id="sec-57-1"></a>
 ## §57.1 ヘッケ量指標と類数$1$の無限位数例
 
@@ -123,20 +131,14 @@ $$
 ## §57.2 ヘッケ$L$関数のオイラー積と原始指標への還元
 
 ::: prereq
-### $\Gamma(s)$の無零点性と倍数公式 | <!--ref:gamma-function#thm-12-2|第{n}章 §{n}.2 定理 {n}.2-->[第12章 §12.2 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->・<!--ref:gamma-function#thm-12-3|§{n}.3 定理 {n}.3-->[§12.3 定理 12.3](./ch12-gamma-function-and-reflection.md#thm-12-3)<!--/ref-->
-$1/\Gamma(s)$の整関数性（零点は$\mathbb{Z}_{\le 0}$）およびルジャンドルの倍数公式。
+### 一致の定理とディリクレ級数の正則性 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
+一致の定理、および絶対収束半平面におけるディリクレ級数の正則性。
 
-### $\xi(s)$の関数等式とディリクレ級数の正則性 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
-$\Gamma_{\mathbb{R}}(s)\zeta(s) = \Gamma_{\mathbb{R}}(1 - s)\zeta(1 - s)$、および絶対収束半平面の正則性。
-
-### ディリクレ$L$関数の関数等式とGRH | <!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 §{n}.3 定理 {n}.1-->[第49章 §49.3 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|第{n}章 §{n}.2 定義 {n}.1-->[第50章 §50.2 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->
-原始ディリクレ$L$関数の関数等式と根数$\varepsilon(\chi)$、およびディリクレGRHの定式化。
-
-### デデキントゼータと$2$次体の分解公式 | <!--ref:dedekind-hecke#thm-56-1|第{n}章 §{n}.2 定理 {n}.1-->[第56章 §56.2 定理 56.1](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-1)<!--/ref-->・<!--ref:dedekind-hecke#thm-56-2|§{n}.3 定理 {n}.2-->[§56.3 定理 56.2](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-2)<!--/ref-->
-$\zeta_K(s)$の絶対収束・オイラー積、および$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$。
+### デデキントゼータ関数の絶対収束とオイラー積 | <!--ref:dedekind-hecke#thm-56-1|第{n}章 §{n}.2 定理 {n}.1-->[第56章 §56.2 定理 56.1](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-1)<!--/ref-->
+$\operatorname{Re}(s) > 1$における$\sum a_K(n)n^{-\sigma} \le \zeta(\sigma)^m < \infty$、絶対収束と素イデアル・オイラー積。
 
 ### ヘッケ量指標と$\mathbb{Q}(i)$の無限位数例 | <!--ref:hecke-l-functions#def-57-1|§{n}.1 定義 {n}.1-->[§57.1 定義 57.1](#def-57-1)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](#prop-57-1)<!--/ref-->
-ユニタリ無限型・導手の定義、および$\mathbb{Q}(i)$上の$\psi_{\mathrm{H}}((\alpha)) = (\alpha/\lvert\alpha\rvert)^4$。
+法$\mathfrak{m}$のヘッケ量指標の乗法性・導手、および$\mathbb{Q}(i)$上の$\psi_{\mathrm{H}}((\alpha)) = (\alpha/\lvert\alpha\rvert)^4$。
 :::
 
 ヘッケ量指標$\psi_{\mathrm{H}}$を重みに載せてヘッケ$L$関数を定義しよう。
@@ -194,6 +196,20 @@ $$
 <a id="sec-57-3"></a>
 ## §57.3 完備ヘッケ$L$関数の有理型接続と関数等式
 
+::: prereq
+### $\Gamma(s)$の無零点性と倍数公式 | <!--ref:gamma-function#thm-12-2|第{n}章 §{n}.2 定理 {n}.2-->[第12章 §12.2 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->・<!--ref:gamma-function#thm-12-3|§{n}.3 定理 {n}.3-->[§12.3 定理 12.3](./ch12-gamma-function-and-reflection.md#thm-12-3)<!--/ref-->
+$1/\Gamma(s)$の整関数性（零点は$\mathbb{Z}_{\le 0}$）およびルジャンドルの倍数公式。
+
+### $\xi(s)$とディリクレ$L$関数の関数等式・GRH | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 §{n}.3 定理 {n}.1-->[第49章 §49.3 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->・<!--ref:dirichlet-grh#def-50-1|第{n}章 §{n}.2 定義 {n}.1-->[第50章 §50.2 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->
+$\Gamma_{\mathbb{R}}(s)\zeta(s) = \Gamma_{\mathbb{R}}(1 - s)\zeta(1 - s)$、原始ディリクレ$L$関数の関数等式と根数$\varepsilon(\chi)$、およびディリクレGRHの定式化。
+
+### $2$次体の判別式・原始指標$\chi_\Delta$とゼータ分解 | <!--ref:number-fields#thm-52-1|第{n}章 §{n}.3 定理 {n}.1-->[第52章 §52.3 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:dedekind-hecke#lem-56-2|第{n}章 §{n}.3 補題 {n}.2-->[第56章 §56.3 補題 56.2](./ch56-dedekind-zeta-and-hecke-l-functions.md#lem-56-2)<!--/ref-->・<!--ref:dedekind-hecke#thm-56-2|定理 {n}.2-->[定理 56.2](./ch56-dedekind-zeta-and-hecke-l-functions.md#thm-56-2)<!--/ref-->
+$d_K = \Delta$、$\chi_\Delta$の原始性と偶奇性、および$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$。
+
+### ヘッケ量指標のイデール対応とオイラー積 | <!--ref:hecke-l-functions#def-57-1|§{n}.1 定義 {n}.1-->[§57.1 定義 57.1](#def-57-1)<!--/ref-->・<!--ref:hecke-l-functions#def-57-2|§{n}.2 定義 {n}.2-->[§57.2 定義 57.2](#def-57-2)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-2|命題 {n}.2-->[命題 57.2](#prop-57-2)<!--/ref-->
+$\chi_\infty = \psi_\infty^{-1}$の対応、$L(s, \psi_{\mathrm{H}})$の定義、および非原始量指標の有限因子関係。
+:::
+
 非原始指標に掛かる追加因子$1 - \psi_{\mathrm{H}}^*(\mathfrak{p})\mathrm{N}(\mathfrak{p})^{-s}$（$\mathfrak{p} \mid \mathfrak{m},\ \mathfrak{p} \nmid \mathfrak{f}_{\psi_{\mathrm{H}}}$）の零点では、$\psi_{\mathrm{H}}^*(\mathfrak{p}) = e^{i\theta_{\mathfrak{p}}}$（$\theta_{\mathfrak{p}} \in \mathbb{R}$）とおくと$e^{s\log\mathrm{N}(\mathfrak{p})} = e^{i\theta_{\mathfrak{p}}}$の両辺の絶対値$\mathrm{N}(\mathfrak{p})^{\operatorname{Re}(s)} = 1$（$\mathrm{N}(\mathfrak{p}) \ge 2$）から実部$\operatorname{Re}(s) = 0$が従い、偏角の比較から**虚軸**上の点列$s = \frac{i(\theta_{\mathfrak{p}} + 2\pi k)}{\log\mathrm{N}(\mathfrak{p})}$（$k \in \mathbb{Z}$）を得る。よって$\operatorname{Re}(s) > 0$内の零点は変わらないが、余分な有限因子があれば原始指標と同じ形の$s \leftrightarrow 1 - s$の対称性は保たれない。したがって関数等式は**原始量指標**に対して定める。
 
 <a id="thm-57-1"></a>
@@ -220,7 +236,7 @@ $$
 >
 >    が成り立つ。
 
-定理 57.1 の一般の場合はポーリンの講義録[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7, Definition 10.7.1, Theorem 10.7.2, p. 95 による。判別式と導手の冪を外に出す<!--mn:mn-57-2-->この規約では、同書の$\Lambda(\chi, s)$が本書の$\widehat{L}(s, \chi)$に当たる。証明はラマクリシュナンとヴァレンザの[`[RV99]`](../references/bibliography.md#bib-rv99) §7.4, Theorem 7-19 を参照されたい。
+定理 57.1 の一般の場合は**アレクサンダー・ポーリン**（Alexander Paulin）の講義録[`[Paulin]`](../references/bibliography.md#bib-paulin) §10.7, Definition 10.7.1, Theorem 10.7.2, p. 95 による。判別式と導手の冪を外に出す<!--mn:mn-57-2-->この規約では、同書の$\Lambda(\chi, s)$が本書の$\widehat{L}(s, \chi)$に当たる。証明は**ディナカル・ラマクリシュナン**（Dinakar Ramakrishnan）と**ロバート・J・ヴァレンザ**（Robert J. Valenza）の[`[RV99]`](../references/bibliography.md#bib-rv99) §7.4, Theorem 7-19 を参照されたい。また後の第XV部（<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->）で鎖のグラム行列式比に部分ヘッケ$L$値の比を組み込む際には、特定の有限素点を除いた部分オイラー積の正規化や絶対収束域の境界$s = 1$への右極限・正値性が必要になり、それは本章の一般定理だけでは済まないため同章で改めて検証する。
 
 ::: margin mn-57-2 | 完備化の規約と参考文献の向き | 判別式と導手の冪を外に出す
 [`[RV99]`](../references/bibliography.md#bib-rv99) §7.4 Theorem 7-19 では$1 - s$側を左辺に、$s$側と$\varepsilon$因子を右辺に置くので、因子をそのまま本書の右辺へ写せません。なお本書の式で$A = \lvert d_K\rvert\mathrm{N}(\mathfrak{f}_\chi)$とし$\Lambda(s, \chi) = A^{s/2}\widehat{L}(s, \chi)$と置くなら$\Lambda(s, \chi) = W(\chi)\Lambda(1 - s, \chi^{-1})$となります（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->の$\xi(s, \chi)$はパリティ$\varepsilon_1 \in \{0, 1\}$を含む$q^{(s + \varepsilon_1)/2}$を用いています）。
@@ -268,10 +284,14 @@ $$
 
 を得る。$q^{(s + 1)/2}$で割れば指数差が$\frac{1}{2} - s$となり、$\widehat{L}(s, \mathbf{1}) = \varepsilon(\chi_\Delta)\,\lvert d_K\rvert^{1/2 - s}\,\widehat{L}(1 - s, \mathbf{1})$が導かれ、定理 57.1 (2)との一致から$W(\mathbf{1}) = \varepsilon(\chi_\Delta)$と読める。とくに$K = \mathbb{Q}(i)$（$q = 4$）では$G(\chi_{-4}) = e(1/4) - e(3/4) = 2i$より$\tau = 0$で$\varepsilon(\chi_{-4}) = i^{-1}\frac{2i}{2} = 1$すなわち$W(\mathbf{1}) = 1$である（$\tau \ne 0$では$W(\lvert\cdot\rvert_{\mathbb{A}_{\mathbb{Q}(i)}}^{-i\tau}) = 4^{i\tau}$）。
 
-なお本書が<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->で定式化し<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で主要な定理を用いて導くのは$\zeta(s)$のリーマン予想とディリクレ$L$関数のGRHであり、$2$次体のゼータへの帰結は<!--ch:unconditional-consequences..abelian-dedekind-short-intervals-->[第87章](./ch87-consequences-for-primes.md)〜[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で、本書と別に公表された一般の数体の結果は<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で扱う。
+なお本書が<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->で定式化し<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で主要な定理を用いて導くのは$\zeta(s)$のリーマン予想とディリクレ$L$関数のGRHであり、$2$次体・アーベル拡大のゼータへの帰結は<!--ch:unconditional-consequences..abelian-dedekind-short-intervals-->[第87章](./ch87-consequences-for-primes.md)〜[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で、本書と別に公表された一般の数体の結果は<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->で扱う。
+
+ここで第X部（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）全体を振り返り、なぜ次の第XI部から**格子とテータ級数のフーリエ係数**へ舞台を乗り換えるのかを確認しよう。<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->の$a_{\mathbb{Q}(i)}(n) = \frac{1}{4}\#\{(x, y) \in \mathbb{Z}^2 : x^2 + y^2 = n\}$や本節の$c_{\psi_{\mathrm{H}}}(n) = \frac{1}{4}\sum_{x^2 + y^2 = n}\bigl(\frac{x + iy}{\sqrt{n}}\bigr)^4$を見直すと、いずれも$2$次元**格子**$\mathbb{Z}^2 \cong \mathbb{Z}[i]$上の同じ長さの円周に乗る格子点を重み付きで数えた係数になっている。
+
+第X部によって、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の残差$R_{q_0}(x)$で重み$2$をもって生き残る素数が虚$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数であること（<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->）、CM体の相対不活性素数上で複素共役が$\mathrm{N}\mathfrak{p}$乗になること（<!--ch:cm-fields-inert-primes-->[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）、そしてヘッケ$L$関数の仕組み（本章）がすべて揃った。しかし、<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で見た通りオイラー積と関数等式$s \leftrightarrow 1 - s$を眺めているだけでは片側上界$R_{q_0}(x) \le x^{\beta - 1}$は出てこない。有限体のステパノフ法に代わり、「高い可除性をもつ補助対象を作り、恒等的にゼロに潰れない独立な像の張る体積を上下から挟む」ための舞台を整数上に築くには、格子の点数を**テータ級数のフーリエ係数**として読み込み、変換則と**内積**を使って必要な係数を取り出す道具が要る。これが次章<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->（第XI部）から格子と保型形式へ乗り換える理由である。
 
 ::: tip ここを覚えておこう（後の章への伏線）：虚2次体からCM体へ、そしてヘッケ$L$値の比へ
-次章<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->はガウス整数の二平方和から多変数ポアソン和と$E_8$格子の$240$本へ進み、<!--ch:modular-forms-theta..valence-formula-eisenstein-->[第59章](./ch59-lattice-theta-and-modular-forms.md)〜[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で基本領域と零点数から次元を絞り、<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で全点数を決めます。続く<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->〜<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->でCM体上のエルミート格子と代数的保型形式を構築し、第VIII部では同じ正規化で二つのリフトを比較するために<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式でひねりの比をとって**ヘッケ$L$値の比**を取り出し、<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->（[`[Ser26]`](../references/bibliography.md#bib-ser26) 定理C）の算術的下界と<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式へ結びます。
+次章<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->からの第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）はガウス整数の二平方和から多変数ポアソン和と$E_8$格子の$240$本、基本領域・零点公式による全点数の決定、そしてピーターソン内積による係数の抽出へ進みます。続く第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）でCM体上のエルミート格子と代数的保型形式を構築したあと、第XV部では同じ正規化で二つのリフトを比較するために<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式でひねりの比をとって**ヘッケ$L$値の比**を取り出し、<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->（[`[Ser26]`](../references/bibliography.md#bib-ser26) 定理C）の算術的下界と<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式へ結びます。
 :::
 
 ---
@@ -285,9 +305,9 @@ $$
 ::: info 章末余白コラム：エーリッヒ・ヘッケ——1917年のデデキントゼータ関数から量指標へ
 1870年代にデデキントはイデアル論とともに$\zeta_K(s)$を導入した（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）。本編<!--ref:dedekind-hecke#sec-56-3|第{n}章 §{n}.3-->[第56章 §56.3](./ch56-dedekind-zeta-and-hecke-l-functions.md#sec-56-3)<!--/ref-->で扱った$2$次体では、$\zeta(s)L(s, \chi_\Delta)$という因数分解が関数等式への近道だった。では、この近道に頼らず、どんな数体にも通用する証明を与えられるだろうか。
 
-伝記資料[`[HeckeHist]`](../references/bibliography.md#bib-heckehist)およびカルティエのゼータ関数史論考[`[Cart93]`](../references/bibliography.md#bib-cart93)（文献表 `[H1917]` と `[H1918-1920]`）が区別する通り、**エーリッヒ・ヘッケ**（Erich Hecke）はこれを$2$段階で解決した。まず**1917年**の論文（`[H1917]`）では$K$の実・複素埋め込み空間上の多変数テータ関数とポアソン和公式により、一般の代数体$K$の$\zeta_K(s)$の解析接続と関数等式を確立した。
+伝記資料[`[HeckeHist]`](../references/bibliography.md#bib-heckehist)および**ピエール・カルティエ**（Pierre Cartier）のゼータ関数史論考[`[Cart93]`](../references/bibliography.md#bib-cart93)（文献表 `[H1917]` と `[H1918-1920]`）が区別する通り、**エーリッヒ・ヘッケ**（Erich Hecke）はこれを$2$段階で解決した。まず**1917年**の論文（`[H1917]`）では$K$の実・複素埋め込み空間上の多変数テータ関数とポアソン和公式により、一般の代数体$K$の$\zeta_K(s)$の解析接続と関数等式を確立した。
 
 続いて**1918年と1920年の2論文**（`[H1918-1920]`）でヘッケは、生成元の無限埋め込みにおける偏角・大きさの連続因子（本編<!--ref:hecke-l-functions#def-57-1|§{n}.1 定義 {n}.1-->[§57.1 定義 57.1](#def-57-1)<!--/ref-->の無限型）を取り込んだ**量指標**（Größencharaktere）とその$L$関数を導入し、関数等式を証明した。本編で見た$\mathbb{Z}[i]$の$p = 5$の例では、$\zeta_{\mathbb{Q}(i)}(s)$が$(2 + i)$と$(2 - i)$を$1 + 1 = 2$と合算して区別できなかったのに対し、量指標は両者を$\frac{-7 \pm 24i}{25}$として分離し和を$-\frac{14}{25}$へ変えることで、角度方向の素イデアル分布まで解析可能にしたのである。
 
-この枠組みは**1950年**の**ジョン・テイト**（John Tate）の博士論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）でアデール・イデール上の調和解析へ統合され、定理 57.1 の現代的定式化へ受け継がれている。
+この枠組みは**1950年**のテイトの博士論文（[`[Tat1950]`](../references/bibliography.md#bib-tat1950)）でアデール・イデール上の調和解析へ統合され、定理 57.1 の現代的定式化へ受け継がれている。
 :::

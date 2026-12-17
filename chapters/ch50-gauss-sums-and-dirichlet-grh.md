@@ -1,12 +1,10 @@
 # 第<!--chnum:dirichlet-grh-->50<!--/chnum-->章 ディリクレ$L$関数の零点配置と一般化リーマン予想（GRH）の同値条件
 
-**第V部「片側帰着とディリクレ$L$関数」**（<!--ch:landau-positivity..quadratic-twist-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の最終章として、ここまで独立に育ててきた$2$つの流れを合流させる。前半の<!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では、$\zeta(s)$に対しランダウの正値性定理を軸に素数冪和の片側上界から無零点性を引き出した。
+直前の<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->では、法$f$の**原始**ディリクレ指標$\chi \bmod f$（たとえば$\chi_3 \bmod 3$や$\chi_4 \bmod 4$、および$f = 1$の$\zeta(s)$）について指標付きテータ級数の反転公式を導き、完備化関数$\xi(s, \chi)$の全平面接続と関数等式$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$（<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->）を確立した。これで第VIII部（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）の正値性と算術級数定理を受け継いだ**第IX部「ひねった和に目標を移す」**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の前半で、原始指標の対称性という土台は揃った。
 
-後半の<!--ch:dirichlet-characters..twisted-theta-functional-eq-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->では、ディリクレ$L$関数$L(s, \chi)$の解析接続、直線$\operatorname{Re}(s) = 1$上の無零点性、そして原始指標の関数等式を築いた。これらを結び、すべてのディリクレ$L$関数に対する一般化リーマン予想（GRH）を片側評価へ帰着させるのが本章の目標である。
+しかし、すべての法$q'$のディリクレ$L$関数に対する一般化リーマン予想（GRH）を定式化し、次章の片側帰着へ渡すには、まだ次の$2$点が閉じられていない。第$1$に、一般の法$q'$の**非原始指標**（たとえば法$3$から法$12$への誘導や法$4$から法$8$への誘導）には<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->を直接適用できず、誘導で有限オイラー因子$1 - \chi^*(p)p^{-s}$が付くときと付かないときの零点の違いを見極める必要がある。また原始指標$\chi^* \bmod f$（$f > 1$）自身についても、$\operatorname{Re}(s) \le 0$に現れる自明な零点の重複度が本当にすべて$1$（単純零点）かを、完備化関数と逆ガンマ因子から確かめなければならない。第$2$に、法$5$の指標$\eta(2) = i$のような**非実指標**では、$s \mapsto \overline{s}$や$s \mapsto 1 - s$が共役指標$L(s, \overline{\eta})$へ移ってしまうため、同じ関数$L(s, \chi)$の内部でどの鏡像対称性が残るのかを確定し、臨界線上の全称命題を「任意の$\beta \in (\frac{1}{2}, 1)$に対する右半平面$\operatorname{Re}(s) > \beta$の無零点性」へ言い換える必要がある。
 
-本書の主軸である**ルーク・サーナウ**（Luke Sernau）の短縮・再構成版[`[Ser26]`](../references/bibliography.md#bib-ser26)（および**マイケル・ルビンスタイン**による短縮版解説v1.5.15[`[Rub26]`](../references/bibliography.md#bib-rub26)）は、すべてのディリクレ$L$関数に対する**一般化リーマン予想**（GRH）を素数冪和の片側評価へ帰着させる。そのためには、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単体の長い窓$[Y, Y^{3/2}]$とは別の仕掛けが必要になる。合同条件$n \equiv 1 \pmod q$による絞り込みと、素数$d \equiv 7 \pmod 8$の原始実奇指標$\chi_{-d}$による重み$(1 - \chi_{-d}(n))$を組み合わせた**二重フィルタ付き残差$R_q(x)$**がそれである。
-
-本章は$4$つの節で帰着定理を組み立てる。<!--ref:dirichlet-grh#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->で一般の法$q'$の零点配置を整理してディリクレGRHを定式化し、<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->で素数冪重み$\lambda(n)$・整関数$L^*_\chi(s)$・残差$R_q(x)$を導入する。続く<!--ref:quadratic-twist-reduction#sec-51-2|第{n}章 §{n}.2-->[第51章 §51.2](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-2)<!--/ref-->でメリン型積分表示と留数公式を導いて留数の符号を調べ、<!--ref:quadratic-twist-reduction#sec-51-3|第{n}章 §{n}.3-->[第51章 §51.3](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)<!--/ref-->で二次ひねり族の同時非消滅定理を用いて十分大きなすべての実数$x$における片側帰着を証明する。実際に$R_{q_0}(x)$の上界を示す過程は<!--ch:number-fields..grh-rh-completion-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で担うが、本章では素数和の片側評価から零点の位置を導く論理を整える。
+本章は$2$つの節でこの目標を閉じる。<!--ref:dirichlet-grh#sec-50-1|§{n}.1-->[§50.1](#sec-50-1)<!--/ref-->で一般の法$q'$の解析接続・自明零点の単純性・非実指標の鏡像対称性を証明し、<!--ref:dirichlet-grh#sec-50-2|§{n}.2-->[§50.2](#sec-50-2)<!--/ref-->で$q' = 1$のリーマン予想を特別場合に含むディリクレGRHを定式化して右半平面の無零点条件との同値性を確立する。これを実重みの片側上界へ帰着させるのが次章<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の役割である。
 
 ---
 
@@ -14,47 +12,56 @@
 ## §50.1 一般のディリクレ$L$関数の全域接続と零点の分類・対称性
 
 ::: prereq
-### 一致の定理と有理型関数の位数 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->
-正則関数の一致の定理と、有理型関数の零点・極の局所因数分解および位数$\operatorname{ord}_a(f)$。
+### 複素指数関数と正底の複素べき | <!--ref:complex-powers#prop-6-2|第{n}章 §{n}.3 命題 {n}.2-->[第6章 §6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->・<!--ref:complex-powers#prop-6-3|§{n}.4 命題 {n}.3-->[§6.4 命題 6.3](./ch06-holomorphic-and-complex-powers.md#prop-6-3)<!--/ref-->
+$e^{z} = 1 \iff z \in 2\pi i\mathbb{Z}$、$\lvert e^z\rvert = e^{\operatorname{Re} z}$、および正底の複素べき$a^s$の整関数性と無零点性。
 
-### $\Gamma(s)$の極と無零点性 | <!--ref:gamma-function#thm-12-1|第{n}章 §{n}.1 定理 {n}.1-->[第12章 §12.1 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|§{n}.2 定理 {n}.2-->[§12.2 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->
-$\Gamma(s)$が$\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上で正則かつ非零であり、各非正整数$s = -n$（$n \in \mathbb{Z}_{\ge 0}$）に単純極をもつこと。
+### 一致の定理と有理型関数の位数 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->・<!--ref:argument-products#prop-10-1|命題 {n}.1-->[命題 10.1](./ch10-argument-principle-and-rouche.md#prop-10-1)<!--/ref-->
+正則・有理型関数の一致の定理、零点・極の局所因数分解、および位数$\operatorname{ord}_a(f)$。
 
-### $\zeta(s)$の有理型接続と自明な零点 | <!--ref:continuation#thm-13-1|第{n}章 §{n}.2 定理 {n}.1-->[第13章 §13.2 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->・<!--ref:functional-equation#thm-14-1|第{n}章 §{n}.1 定理 {n}.1-->[第14章 §14.1 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->
-$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への有理型接続（$s = 1$は留数$1$の単純極）と、$\operatorname{Re}(s) < 0$の零点が負の偶数$-2m$に限られること。
+### $\Gamma(s)$の極・無零点性と$1/\Gamma(s)$の単純零点 | <!--ref:gamma-function#thm-12-1|第{n}章 §{n}.1 定理 {n}.1-->[第12章 §12.1 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|§{n}.2 定理 {n}.2-->[§12.2 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->
+$\Gamma(s)$が$\mathbb{C} \setminus \mathbb{Z}_{\le 0}$上で正則かつ非零であること、および$1/\Gamma(s)$の整関数性と非正整数$-m$における単純零点・微分値$(-1)^m m!$。
 
-### 導手・原始指標と有限オイラー因子 | <!--ref:dirichlet-characters#thm-44-2|第{n}章 §{n}.3 定理 {n}.2-->[第44章 §44.3 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref-->
-$\chi(n) = \chi_{0, q}(n)\chi^*(n)$なる導手$f \mid q$と原始指標$\chi^*$の一意性、$\operatorname{Re}(s) > 1$の無零点性、および有限因子関係式。
+### $\zeta(s)$の全域接続・自明な零点と直線$\operatorname{Re}(s) = 1$上の非零性 | <!--ref:continuation#thm-13-1|第{n}章 §{n}.2 定理 {n}.1-->[第13章 §13.2 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->・<!--ref:continuation#thm-13-2|§{n}.3 定理 {n}.2-->[§13.3 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->・<!--ref:functional-equation#thm-14-1|第{n}章 §{n}.1 定理 {n}.1-->[第14章 §14.1 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->・<!--ref:pnt#thm-30-1|第{n}章 §{n}.2 定理 {n}.1-->[第30章 §30.2 定理 30.1](./ch30-pnt-and-classical-wall.md#thm-30-1)<!--/ref-->
+$\zeta(s)$の全域接続と$\zeta(0) = -\frac{1}{2}$、負の偶数$-2m$の単純零点性、および$\zeta(1 + it) \ne 0$（$t \ne 0$）。
 
-### 直線$\operatorname{Re}(s) = 1$上の無零点性 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ex:l1-nonvanishing#exr-46-2|第{n}章 問題 {n}.2-->[第46章 問題 46.2](../exercises/ex46.md#exr-46-2)<!--/ex-->
-すべての非主指標$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$、およびすべての指標$\chi$と$t \in \mathbb{R} \setminus \{0\}$に対する$L(1 + it, \chi) \ne 0$。
+### 導手・原始指標とディリクレ$L$関数の有限因子・解析接続 | <!--ref:dirichlet-characters#lem-44-2|第{n}章 §{n}.3 補題 {n}.2-->[第44章 §44.3 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->・<!--ref:dirichlet-characters#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 §{n}.1 命題 {n}.1-->[第45章 §45.1 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-45-1|§{n}.2 定理 {n}.1-->[§45.2 定理 45.1](./ch45-dirichlet-l-and-prime-sums.md#thm-45-1)<!--/ref-->
+$\chi(n) = \chi_{0, q}(n)\chi^*(n)$なる導手$f \mid q$と原始指標$\chi^*$の一意性、$\operatorname{Re}(s) > 1$の無零点性と正則対数、有限因子関係式、および$\operatorname{Re}(s) > 0$（主指標は$s \ne 1$）への解析接続。
 
-### パリティと完備化ディリクレ$L$関数 | <!--ref:twisted-theta-functional-eq#def-49-1|第{n}章 §{n}.1 定義 {n}.1-->[第49章 §49.1 定義 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#def-49-2|§{n}.3 定義 {n}.2-->[§49.3 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->
-パリティ$\mathfrak{a} \in \{0, 1\}$と根数$\varepsilon(\chi)$、および原始指標$\chi \bmod f$の完備化$\xi(s, \chi) = (f/\pi)^{(s + \mathfrak{a})/2}\Gamma((s + \mathfrak{a})/2)L(s, \chi)$。
+### 閉半平面$\operatorname{Re}(s) \ge 1$におけるディリクレ$L$関数の無零点性 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->・<!--ref:l1-nonvanishing#thm-46-2|定理 {n}.2-->[定理 46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#thm-46-2)<!--/ref-->
+非主指標に対する$L(1, \chi) \ne 0$、一般の指標（主指標・非原始指標を含む）に対する$3$-$4$-$1$積不等式と$L(1 + it, \chi) \ne 0$（$t \ne 0$）、および閉半平面$\operatorname{Re}(s) \ge 1$（主指標は$s \ne 1$）での無零点性。
 
-### 原始指標の関数等式と自明な零点 | <!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 §{n}.3 定理 {n}.1-->[第49章 §49.3 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->・<!--ex:twisted-theta-functional-eq#exr-49-2|第{n}章 問題 {n}.2-->[第49章 問題 49.2](../exercises/ex49.md#exr-49-2)<!--/ex-->
-$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$、共役対称性、$q = 1$の$\xi(s, \chi_{0, 1})$、および$f > 1$における$\operatorname{Re}(s) \le 0$の単純零点$-2m - \mathfrak{a}$。
+### パリティ・根数と原始指標の完備化関数等式 | <!--ref:gauss-sums-functional-eq#thm-48-1|第{n}章 §{n}.1 定理 {n}.1-->[第48章 §48.1 定理 48.1](./ch48-gauss-sums-and-functional-equation.md#thm-48-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#def-49-1|第{n}章 §{n}.1 定義 {n}.1-->[第49章 §49.1 定義 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#prop-49-1|§{n}.2 命題 {n}.1-->[§49.2 命題 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#prop-49-1)<!--/ref-->・<!--ref:twisted-theta-functional-eq#def-49-2|§{n}.3 定義 {n}.2-->[§49.3 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->
+共役原始指標$\overline{\chi}$の原始性、パリティ$\mathfrak{a} \in \{0, 1\}$、絶対値$1$の根数$\varepsilon(\chi)$、完備化$\xi(s, \chi) = (f/\pi)^{(s + \mathfrak{a})/2}\Gamma((s + \mathfrak{a})/2)L(s, \chi)$、および$\xi(s, \chi) = \varepsilon(\chi)\xi(1 - s, \overline{\chi})$と共役対称性。
 :::
 
-まず記号の衝突を避けるため、本節と<!--ref:quadratic-twist-reduction#sec-51-3|第{n}章 §{n}.3-->[第51章 §51.3](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)<!--/ref-->でGRHの対象とするディリクレ指標の法を$q' \in \mathbb{N}$と記す<!--mn:mn-50-1-->。次節以降で使う帰着の補助法$q$や$q_0 = 18480 q'$は、$q'$の倍数として後から構成する別の法であり、最初から両者を区別して扱う。
+### 誘導で増える有限因子——法$3 \to 12$と法$4 \to 8$の比較
+
+まず記号の衝突を避けるため、本節と<!--ref:quadratic-twist-reduction#sec-51-3|第{n}章 §{n}.3-->[第51章 §51.3](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)<!--/ref-->でGRHの対象とするディリクレ指標の法を$q' \in \mathbb{N}$と記す<!--mn:mn-50-1-->。次節以降や次章で使う帰着の補助法$q$や$q_0 = 18480 q'$は、$q'$の倍数として後から構成する別の法であり、最初から両者を区別して扱う。
 
 ::: margin mn-50-1 | 二種類の法$q'$と$q$の区別 | 対象とするディリクレ指標の法を
-本節で零点を論じる任意の指標の法$q'$は、次節の二重フィルタや$q_0 = 18480 q'$の補助法$q$と別の役割をもちます。$q'$は調べたい指標本来の法であり、$q$は帰着の道具として導入する法です。
+本節で零点を論じる任意の指標の法$q'$は、次章の二重フィルタや$q_0 = 18480 q'$の補助法$q$と別の役割をもちます。$q'$は調べたい指標本来の法であり、$q$は帰着の道具として導入する法です。
 :::
 
-具体的な法$q'$で、ディリクレ$L$関数の零点と極が複素平面上のどこに現れるかを確かめよう。第$1$に$q' = 1$の自明指標は$L(s, \chi_{0, 1}) = \zeta(s)$であり、$s = 1$に$1$位の極をもち、$\operatorname{Re}(s) \le 0$の零点は負の偶数$-2, -4, \dots$のみである（$\zeta(0) = -\frac{1}{2} \ne 0$）。第$2$に法$q' = 3$の原始奇指標$\chi_3 \bmod 3$（$\chi_3(1) = 1,\ \chi_3(2) = -1$）は導手$f = 3,\ \mathfrak{a} = 1$であり、$L(s, \chi_3)$は整関数で$\operatorname{Re}(s) \le 0$の零点は負の奇数$-1, -3, \dots$に限られる（<!--ex:twisted-theta-functional-eq#exr-49-2|第{n}章 問題 {n}.2-->[第49章 問題 49.2](../exercises/ex49.md#exr-49-2)<!--/ex-->）。
+原始指標の零点と非原始指標の零点がどこで違ってくるのかを、具体的な法$q'$で確かめよう。第$1$に$q' = 1$の自明指標は$L(s, \chi_{0, 1}) = \zeta(s)$であり、$s = 1$に$1$位の極をもち、$\operatorname{Re}(s) \le 0$の零点は負の偶数$-2, -4, \dots$のみである（$\zeta(0) = -\frac{1}{2} \ne 0$）。第$2$に法$q' = 3$の原始奇指標$\chi_3 \bmod 3$（$\chi_3(1) = 1,\ \chi_3(2) = -1$、導手$f = 3,\ \mathfrak{a} = 1$）では$L(s, \chi_3)$が整関数であり、すぐ後の<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref--> (2)で導く通り$\operatorname{Re}(s) \le 0$の零点は負の奇数$-1, -3, \dots$の単純零点に限られ、$s = 0$は零点にならない。一方、法$q' = 5$の原始偶指標$\chi_5(n) := \left(\frac{n}{5}\right)$（$\chi_5(-1) = \chi_5(4) = +1$、導手$f = 5,\ \mathfrak{a} = 0$）では、$\operatorname{Re}(s) \le 0$の零点が$s = 0, -2, -4, \dots$となり原点$s = 0$を含む。
 
-第$3$の例が非原始指標である。$\chi_3$を法$q' = 12$へ誘導した指標$\chi(n) := \chi_{0, 12}(n)\chi_3(n)$では、$p \mid 12$かつ$p \nmid 3$なる素数は$p = 2$のみゆえ、<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref-->より
+第$3$に、同じ指標をより大きな法へ**誘導**するとどうなるだろうか。対照的な$2$つの例を並べてみる。
 
-$$
-L(s, \chi) = L(s, \chi_3)(1 + 2^{-s})
-$$
+- **法$3 \to 12$の誘導（素因数$p = 2$が加わる例）**
+  $\chi_3$を法$q' = 12 = 2^2 \cdot 3$へ誘導した$\chi(n) := \chi_{0, 12}(n)\chi_3(n)$では、$p \mid 12$かつ$p \nmid 3$を満たす素数が$p = 2$だけ現れ、偶数$n$の項が落ちる。<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (2)より
+  $$
+  L(s, \chi) = L(s, \chi_3)\bigl(1 - \chi_3(2)2^{-s}\bigr) = L(s, \chi_3)(1 + 2^{-s})
+  $$
+  となる。追加された有限オイラー因子$1 + 2^{-s}$は$2^{-s} = -1 = e^{i\pi(2k + 1)}$すなわち$s = -\frac{i\pi(2k + 1)}{\log 2}$（$k \in \mathbb{Z}$）で零になるため、元の$L(s, \chi_3)$にはなかった無数の零点が**虚軸$\operatorname{Re}(s) = 0$上**に並ぶ。なお$s = 0$では$1 + 2^0 = 2 \ne 0$ゆえ原点は零点にならない。
+- **法$4 \to 8$の誘導（素因数の集合が変わらない例）**
+  これに対し、法$4 = 2^2$の原始奇指標$\chi_4$を法$8 = 2^3$へ誘導した$\widetilde{\chi}(n) := \chi_{0, 8}(n)\chi_4(n)$では、$\gcd(n, 8) = 1 \iff n \text{ は奇数} \iff \gcd(n, 4) = 1$であるから、すべての整数$n$で$\widetilde{\chi}(n) = \chi_4(n)$そのものに一致する。$p \mid 8$かつ$p \nmid 4$を満たす素数は存在せず有限積は空積$1$となるため、<!--ref:twisted-theta-functional-eq#sec-49-3|第{n}章 §{n}.3-->[第49章 §49.3](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-3)<!--/ref-->で確認した通り$L(s, \widetilde{\chi}) = L(s, \chi_4)$であり、**追加零点は$1$個も生じない**。
 
-となる。因子$1 + 2^{-s}$は虚軸$\operatorname{Re}(s) = 0$上の点$s = -\frac{i\pi(2k + 1)}{\log 2}$（$k \in \mathbb{Z}$）で零になる。
+さらに原点$s = 0$での挙動も誘導元のパリティと$\chi^*(p)$の値に左右される。法$6 = 2 \cdot 3$の主指標$\chi_{0, 6}$では$L(s, \chi_{0, 6}) = \zeta(s)(1 - 2^{-s})(1 - 3^{-s})$となるため、$\zeta(0) = -\frac{1}{2} \ne 0$であったのに$s = 0$が重複度$2$の零点として新たに加わる。また$f = 5$の偶原始指標$\chi_5$（$\mathfrak{a} = 0$）を$\chi_5(11) = 1$なる法$q' = 55$へ誘導すると、$1 - 11^{-s}$の零点$s = 0$が元の自明な零点$L(0, \chi_5) = 0$に重なって$s = 0$の重複度が$1$から$2$へ上がる。
 
-誘導によって追加零点が現れるか否かや、その位置は素因数の関係に左右される。たとえば法$4$の原始指標$\chi_4$を法$8$へ誘導する場合のように$q'$と$f$の素因数が一致するときは、$p \mid q'$かつ$p \nmid f$なる素数がなく有限積が空積$1$となるため追加零点は生じない（<!--ref:twisted-theta-functional-eq#sec-49-3|第{n}章 §{n}.3-->[第49章 §49.3](./ch49-twisted-theta-and-dirichlet-functional-equation.md#sec-49-3)<!--/ref-->）。他方、法$6$の主指標$\chi_{0, 6}$では$s = 0$が零点に加わり、また$f > 1$の偶指標$\chi^* \bmod f$（$\mathfrak{a} = 0$、たとえば法$5$の二次指標$\chi_5$）を$\chi^*(p) = 1$なる素数$p$を含む法$q'$（$q' = 55$の$p = 11$など）へ誘導すると、$1 - p^{-s}$の零点$s = 0$が$L(s, \chi^*)$の自明な零点$s = 0$に重なって重複度が上がる。
+しかしこれらすべての場合に共通して、有限オイラー因子$1 - \chi^*(p)p^{-s}$（$p \mid q',\ p \nmid f$）が零になるのは$\lvert\chi^*(p)p^{-s}\rvert = p^{-\operatorname{Re}(s)} = 1$のとき、すなわち**虚軸$\operatorname{Re}(s) = 0$上**だけである。開右半平面$\operatorname{Re}(s) > 0$の零点の位置と重複度は誘導前後でまったく変わらない。
 
-しかしどの場合でも、有限オイラー因子が生む追加零点はすべて**虚軸$\operatorname{Re}(s) = 0$上**にあり、開半平面$\operatorname{Re}(s) > 0$の零点には影響しない。また法$5$の非実原始指標$\eta \bmod 5$（$\eta(2) = i,\ \eta(-1) = \eta(4) = -1$）のように$\overline{\eta} \ne \eta$となる指標では、複素共役対称性が共役指標$\overline{\eta}$へ移る点に注意が要る。これらを次の命題にまとめよう。
+### 一般のディリクレ$L$関数の零点配置と鏡像対称性
+
+次に実軸に関する対称性を見よう。法$5$の非実原始指標$\eta \bmod 5$（$\eta(2) = i,\ \eta(-1) = \eta(4) = -1$）では$\overline{\eta} \ne \eta$となるため、級数の複素共役をとると$\overline{\eta(n)}$が現れ、$\zeta(s)$のように単独の関数内で$s \mapsto \overline{s}$や$s \mapsto 1 - s$の対称性が閉じなくなる。非原始性と非実性の双方を織り込んだ一般の零点配置を、次の命題で証明しよう。
 
 <a id="prop-50-1"></a>
 > **命題 50.1（一般のディリクレ$L$関数の全域接続と零点配置）**
@@ -99,11 +106,31 @@ $f > 1$（$\chi \ne \chi_{0, q'}$）のときは、<!--ref:twisted-theta-functio
 共役対称性は、領域$\Omega := \mathbb{C} \setminus \{1\}$（$f > 1$なら$\mathbb{C}$）上の正則関数$g(s) := L(s, \overline{\chi})$に対して$g^\#(s) := \overline{g(\overline{s})}$を定めると従う。<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->の証明と同様に$g^\#$も$\Omega$上正則であり、$\operatorname{Re}(s) > 1$で$g^\#(s) = \sum_{n=1}^\infty \chi(n)n^{-s} = L(s, \chi)$に一致するため、一致の定理により$\Omega$全域で$\overline{L(\overline{s}, \overline{\chi})} = L(s, \chi)$、すなわち$\overline{L(s, \chi)} = L(\overline{s}, \overline{\chi})$となる。
 
 **(2)**
-$\operatorname{Re}(s) > 1$での無零点性は<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref-->による。境界$\operatorname{Re}(s) = 1$では、任意の$t \in \mathbb{R} \setminus \{0\}$とすべての$\chi \bmod q'$に対し<!--ex:l1-nonvanishing#exr-46-2|第{n}章 問題 {n}.2-->[第46章 問題 46.2](../exercises/ex46.md#exr-46-2)<!--/ex-->で$L(1 + it, \chi) \ne 0$が、また非主指標では<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->より$L(1, \chi) \ne 0$が成立する。よって閉半平面$\operatorname{Re}(s) \ge 1$（極$s = 1$を除く）に零点はない。
+開半平面$\operatorname{Re}(s) > 1$での無零点性（<!--ref:dirichlet-l-continuation#prop-45-1|第{n}章 命題 {n}.1-->[第45章 命題 45.1](./ch45-dirichlet-l-and-prime-sums.md#prop-45-1)<!--/ref--> (1)）と境界直線$\operatorname{Re}(s) = 1$上の非消滅を合わせた閉半平面$\operatorname{Re}(s) \ge 1$の無零点性は、原始指標・非原始指標を問わず任意の法$q' \in \mathbb{N}$のディリクレ指標$\chi \bmod q'$に対して<!--ref:l1-nonvanishing#thm-46-2|第{n}章 §{n}.3 定理 {n}.2-->[第46章 §46.3 定理 46.2](./ch46-nonvanishing-of-dirichlet-l-at-one.md#thm-46-2)<!--/ref--> (3)で証明済みである。要点を振り返ると、同定理(1)の$3$-$4$-$1$積不等式$L(\sigma, \chi_{0, q'})^3\lvert L(\sigma + it, \chi)\rvert^4\lvert L(\sigma + 2it, \chi^2)\rvert \ge 1$（$\sigma > 1$）において、高さ$t \ne 0$ならば主指標$\chi_{0, q'}$や非原始指標を含む一般の$\chi \bmod q'$で評価点$1 + it$も第$3$因子の$1 + 2it$も極$s = 1$から外れて正則となるため、仮に$1 + it$が位数$m \ge 1$の零点であれば$\sigma \to 1+$で第$1$因子の極の位数$3$より第$2$因子の零点の位数$4m \ge 4$が勝って左辺が$0$へ収束し矛盾する（同定理(2)の$L(1 + it, \chi) \ne 0$）。他方、高さ$t = 0$（実点$s = 1$）では主指標$\chi = \chi_{0, q'}$自身が(1)の通り$1$位の単純極をもち、非主指標$\chi \ne \chi_{0, q'}$では$s = 1$で正則となって、非実指標（$\chi^2 \ne \chi_{0, q'}$）なら同じ$3$対$4m$の位数比較から、また第$3$因子$L(\sigma, \chi^2) = L(\sigma, \chi_{0, q'})$にも$1$位の極が加わって単純零点$m = 1$と極の合計位数が$4$対$4$で相殺する実非主指標なら$\zeta(s)L(s, \chi)$へのランダウの正値性定理から、やはり非原始指標を含めて$L(1, \chi) \ne 0$が成り立つ（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 §{n}.3 命題 {n}.1-->[第46章 §46.3 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (2)）。よって閉半平面$\operatorname{Re}(s) \ge 1$（ただし$\chi = \chi_{0, q'}$では$s \ne 1$）に$L(s, \chi)$の零点は存在しない。この無零点性は、$\operatorname{Re}(s) > 0$の零点を$\operatorname{Re}(s) < 1$側へ押し込むと同時に、すぐ次で共役原始指標$\overline{\chi^*}$の$\operatorname{Re}(1 - s) \ge 1$における非零性を関数等式で$\operatorname{Re}(s) \le 0$側の$\xi(s, \chi^*) \ne 0$へ折り返し、左半平面の零点を逆ガンマ因子（および非原始指標の有限オイラー因子）由来の零点だけに確定させて非自明零点を開臨界帯$0 < \operatorname{Re}(s) < 1$へ閉じ込めるために用いる。
 
-次に原始指標$\chi^* \bmod f$の$\operatorname{Re}(s) \le 0$を調べる。$f = 1$（$L(s, \chi^*) = \zeta(s)$）では$\operatorname{Re}(s) < 0$の零点は<!--ref:functional-equation#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->より$-2m$（$m \in \mathbb{N}$）の単純零点のみであり、$s = 0$では$\zeta(0) = -\frac{1}{2} \ne 0$（<!--ref:continuation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->）。また$s = it$（$t \in \mathbb{R} \setminus \{0\}$）では<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (2)の$\xi(it, \chi_{0, 1}) = \xi(1 - it, \chi_{0, 1})$と$\zeta(1 - it) \ne 0$、$\Gamma$の無零点性（<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->）から$\zeta(it) \ne 0$が従う。
+次に原始指標$\chi^* \bmod f$の$\operatorname{Re}(s) \le 0$を調べる。$f = 1$（$L(s, \chi^*) = \zeta(s)$）では$\operatorname{Re}(s) < 0$の零点は<!--ref:functional-equation#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->より$-2m$（$m \in \mathbb{N}$）の単純零点のみであり、$s = 0$では$\zeta(0) = -\frac{1}{2} \ne 0$（<!--ref:continuation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->）。また$s = it$（$t \in \mathbb{R} \setminus \{0\}$）では<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (2)の$\xi(it, \chi_{0, 1}) = \xi(1 - it, \chi_{0, 1})$と$\zeta(1 - it) \ne 0$（<!--ref:pnt#thm-30-1|第{n}章 定理 {n}.1-->[第30章 定理 30.1](./ch30-pnt-and-classical-wall.md#thm-30-1)<!--/ref--> (1)）、$\Gamma$の無零点性（<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->）から$\zeta(it) \ne 0$が従う。
 
-$f > 1$の原始指標$\chi^* \bmod f$では、<!--ex:twisted-theta-functional-eq#exr-49-2|第{n}章 問題 {n}.2-->[第49章 問題 49.2](../exercises/ex49.md#exr-49-2)<!--/ex--> (2)で示した通り、$\operatorname{Re}(1 - s) \ge 1$での$\xi(1 - s, \overline{\chi^*}) \ne 0$と関数等式から$\operatorname{Re}(s) \le 0$全体で$\xi(s, \chi^*) \ne 0$となる。したがって定義式から$\operatorname{Re}(s) \le 0$の零点は$1/\Gamma\bigl(\frac{s + \mathfrak{a}}{2}\bigr)$の単純零点$-2m - \mathfrak{a}$（$m \in \mathbb{Z}_{\ge 0}$；$\mathfrak{a} = 0$の$s = 0$を含む）のみであり、とくに$\operatorname{Re}(s) = 0,\ s \ne 0$に零点はない。
+$f > 1$の原始指標$\chi^* \bmod f$では、自明な零点の存在と重複度$1$を完備化関数$\xi(s, \chi^*)$と逆ガンマ因子から直接導こう。<!--ref:gauss-sums-functional-eq#thm-48-1|第{n}章 定理 {n}.1-->[第48章 定理 48.1](./ch48-gauss-sums-and-functional-equation.md#thm-48-1)<!--/ref--> (3)より共役$\overline{\chi^*} \bmod f$も導手$f > 1$の原始指標であり非主指標である。任意に$\operatorname{Re}(w) \ge 1$をとると、いま示した無零点性から$L(w, \overline{\chi^*}) \ne 0$であり、さらに$\operatorname{Re}\bigl(\frac{w + \mathfrak{a}}{2}\bigr) \ge \frac{1}{2} > 0$ゆえ<!--ref:gamma-function#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|定理 {n}.2-->[定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref--> (2)と<!--ref:complex-powers#prop-6-3|第{n}章 命題 {n}.3-->[第6章 命題 6.3](./ch06-holomorphic-and-complex-powers.md#prop-6-3)<!--/ref-->より$\Gamma\bigl(\frac{w + \mathfrak{a}}{2}\bigr)$と$(f/\pi)^{(w + \mathfrak{a})/2}$も正則かつ非零である。よって<!--ref:twisted-theta-functional-eq#def-49-2|第{n}章 定義 {n}.2-->[第49章 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->（および<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (1)と一致の定理）から$\operatorname{Re}(w) \ge 1$上で$\xi(w, \overline{\chi^*}) \ne 0$が成り立つ。したがって$\operatorname{Re}(s) \le 0$を任意にとると$\operatorname{Re}(1 - s) \ge 1$となり、関数等式$\xi(s, \chi^*) = \varepsilon(\chi^*)\xi(1 - s, \overline{\chi^*})$と$\lvert\varepsilon(\chi^*)\rvert = 1 \ne 0$（<!--ref:twisted-theta-functional-eq#prop-49-1|第{n}章 命題 {n}.1-->[第49章 命題 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#prop-49-1)<!--/ref--> (1)）によって、**閉半平面$\operatorname{Re}(s) \le 0$全体で$\xi(s, \chi^*) \ne 0$**である。
+
+ここで<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (1)と<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref--> (2)による$\mathbb{C}$全域の整関数等式
+
+$$
+L(s, \chi^*) = \left(\frac{f}{\pi}\right)^{-(s + \mathfrak{a})/2} \frac{1}{\Gamma\bigl((s + \mathfrak{a})/2\bigr)}\,\xi(s, \chi^*)
+$$
+
+を$\operatorname{Re}(s) \le 0$で見る。$(f/\pi)^{-(s + \mathfrak{a})/2}$は$\mathbb{C}$上で決して$0$にならず、$\xi(s, \chi^*)$も$\operatorname{Re}(s) \le 0$上で$0$にならないから、$\operatorname{Re}(s) \le 0$における$L(s, \chi^*)$の零点は整関数$\frac{1}{\Gamma((s + \mathfrak{a})/2)}$の零点とちょうど一致する。<!--ref:gamma-function#thm-12-2|第{n}章 定理 {n}.2-->[第12章 定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref--> (1), (2)により$\frac{1}{\Gamma(z)}$の零点は非正整数$z = -m$（$m \in \mathbb{Z}_{\ge 0}$）に限られ、その点での導関数は$(-1)^m m! \ne 0$である。ゆえに$\operatorname{Re}(s) \le 0$での$L(s, \chi^*)$の零点は$\frac{s + \mathfrak{a}}{2} = -m$すなわち
+
+$$
+s_m := -2m - \mathfrak{a} \qquad (m \in \mathbb{Z}_{\ge 0})
+$$
+
+のみとなる（すべて$-2m - \mathfrak{a} \le 0$であり、$\operatorname{Re}(s) = 0,\ s \ne 0$には現れない）。さらに積の微分法則を適用すると、$s = s_m$で$\frac{1}{\Gamma(-m)} = 0$の項が消え、連鎖律の係数$\frac{1}{2}$が掛かるため
+
+$$
+L'(s_m, \chi^*) = \left(\frac{f}{\pi}\right)^m \cdot \frac{(-1)^m m!}{2}\,\xi(s_m, \chi^*) \ne 0
+$$
+
+となる。したがって各$s_m = -2m - \mathfrak{a}$（$m \in \mathbb{Z}_{\ge 0}$）は重複度$1$の**単純零点**である（偶指標$\mathfrak{a} = 0$では$m = 0$の$s_0 = 0$が単純零点、奇指標$\mathfrak{a} = 1$では$\frac{0 + 1}{2} = \frac{1}{2} \notin \mathbb{Z}_{\le 0}$ゆえ$L(0, \chi^*) \ne 0$となる）。
 
 一般の$\chi \bmod q'$では、有限積$\prod_{p \mid q',\, p \nmid f}(1 - \chi^*(p)p^{-s})$の各因子について$\lvert\chi^*(p)p^{-s}\rvert = p^{-\operatorname{Re}(s)}$となる。これが$1$に等しいのは$\operatorname{Re}(s) = 0$に限るため、有限因子は$\operatorname{Re}(s) < 0$に零点をもたず、$\operatorname{Re}(s) = 0$上にのみ追加零点を生む。
 
@@ -139,7 +166,15 @@ $$
 <a id="sec-50-2"></a>
 ## §50.2 ディリクレGRHの定式化と右半平面無零点条件の同値性
 
-これでディリクレ$L$関数に対する一般化リーマン予想を定式化できる。
+::: prereq
+### リーマンゼータ関数の非自明零点とリーマン予想 | <!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->
+$\zeta(s)$の非自明零点がすべて$\operatorname{Re}(\rho) = \frac{1}{2}$を満たすというリーマン予想の定式化。
+
+### 一般のディリクレ$L$関数の全域接続と零点配置 | <!--ref:dirichlet-grh#prop-50-1|§{n}.1 命題 {n}.1-->[§50.1 命題 50.1](#prop-50-1)<!--/ref-->
+有限オイラー因子による虚軸上の追加零点、自明な零点の単純性、および臨界帯$0 < \operatorname{Re}(\rho) < 1$における鏡像対称性$\rho \leftrightarrow 1 - \overline{\rho}$。
+:::
+
+<!--ref:dirichlet-grh#prop-50-1|§{n}.1 命題 {n}.1-->[§50.1 命題 50.1](#prop-50-1)<!--/ref-->を手にすれば、一般のディリクレ$L$関数に対する**非自明零点**を迷いなく切り分けられる。先ほどの例で見えた通り、法$q' = 12$の誘導指標では虚軸$\operatorname{Re}(s) = 0$上に$s = -\frac{i\pi(2k + 1)}{\log 2}$が並び、法$q' = 6$の主指標では原点$s = 0$が零点になる。もし「負の整数でない零点」といった雑な切り方をすると、これらの誘導因子から来る虚軸上の零点まで混ざってしまう。これに対し条件**$\operatorname{Re}(\rho) > 0$**を課せば、原始指標の自明な零点も有限オイラー因子の追加零点もすべて$\operatorname{Re}(s) \le 0$に属するため一括で除外され、<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref--> (2), (3)によって$0 < \operatorname{Re}(\rho) < 1$の零点だけがちょうど抜き出される。
 
 <a id="def-50-1"></a>
 > **定義 50.1（ディリクレ$L$関数の非自明零点と一般化リーマン予想）**
@@ -154,7 +189,7 @@ $$
 
 現代数学ではデデキントゼータ関数や保型$L$関数を含むさらに広い族に対してGRHを語ることもあるが、本書（および[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）が対象とするのは<!--ref:dirichlet-grh#def-50-1|定義 {n}.1-->[定義 50.1](#def-50-1)<!--/ref-->のディリクレ$L$関数全体に対するGRH（その特別場合としてRHを含む）である。
 
-帰着の証明では、$\operatorname{Re}(\rho) = \frac{1}{2}$を直接示す代わりに、任意のしきい値$\beta \in (\frac{1}{2}, 1)$ごとに「$\operatorname{Re}(s) > \beta$（$s \ne 1$）に零点がない」という形へ言い換えておく。
+続いて、等式$\operatorname{Re}(\rho) = \frac{1}{2}$を片側からの無零点性へ言い換えよう。なぜ$s = \frac{1}{2} + it$の左側の零点（たとえば仮の零点$\rho = \frac{1}{4} + i\gamma$）を別個に排除しなくてよいのだろうか。それは<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref--> (3)で得た鏡像対称性$1 - \overline{\rho} = \frac{3}{4} + i\gamma$が、非実指標でも**同じ原始関数$L(s, \chi^*)$の中**で臨界線の右側へ折り返してくれるからである。さらに、後の章で素数冪和の誤差評価から零点を排除する際は、ちょうど$\beta = \frac{1}{2}$ではなく「任意の$\beta \in (\frac{1}{2}, 1)$に対する少しの余裕$x^{\beta - 1}$」から右半平面$\operatorname{Re}(s) > \beta$を潰していく形が最も扱いやすい。主指標の極$s = 1$だけは零点ではなく除外する必要があるため、次の$4$条件の同値性を確立しておく。
 
 <a id="thm-50-1"></a>
 > **定理 50.1（ディリクレGRHの同値条件と原始指標・無零点半平面への帰着）**
@@ -181,6 +216,10 @@ $$
 
 もし$\operatorname{Re}(\rho) > \frac{1}{2}$ならば$\beta := \frac{1}{2}\bigl(\frac{1}{2} + \operatorname{Re}(\rho)\bigr) \in (\frac{1}{2}, 1)$が(4)に反する。他方$\operatorname{Re}(\rho) < \frac{1}{2}$ならば、同命題(3)より$1 - \overline{\rho}$も$L(s, \chi^*)$の零点かつ$\operatorname{Re}(1 - \overline{\rho}) = 1 - \operatorname{Re}(\rho) > \frac{1}{2}$となるため、再び$\beta := \frac{1}{2}\bigl(\frac{1}{2} + 1 - \operatorname{Re}(\rho)\bigr) \in (\frac{1}{2}, 1)$が(4)に反する。よって$\operatorname{Re}(\rho) = \frac{1}{2}$である。$\blacksquare$
 
+冒頭の例に戻って、いま証明したことが意味するところを確かめよう。法$q' = 12$の誘導指標$L(s, \chi_{0, 12}\chi_3) = L(s, \chi_3)(1 + 2^{-s})$で虚軸上に無数の零点が加わっても、また法$q' = 5$の非実指標$\eta$で複素共役をとると$\overline{\eta}$へ移ってしまっても、<!--ref:dirichlet-grh#thm-50-1|定理 {n}.1-->[定理 50.1](#thm-50-1)<!--/ref-->のおかげで、対象法$q'$ごとに「任意の$\beta \in (\frac{1}{2}, 1)$に対して$\operatorname{Re}(s) > \beta$（$s \ne 1$）に零点がないこと」——さらには<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref--> (3)によって、$q' \mid q_0$を満たすより大きな補助法$q_0$の指標$L(s, \psi)$に零点がないこと——を示しさえすれば、元の法$q'$のディリクレGRHも、$q' = 1$の$\zeta(s)$のリーマン予想も、したがって<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->・<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->以来の素数の誤差や算術級数の分布を支配する波の振幅もすべて$\operatorname{Re}(\rho) = \frac{1}{2}$へ固定される。
+
+しかし、ここで$1$つの決定的な問いが残る。<!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の$\zeta(s)$の片側帰着では、実軸上の区間$(0, 1)$に$\zeta(\sigma) < 0$という無零点の知識がすでにあった。これに対し、一般のディリクレ指標$\psi \bmod q_0$では実区間$(\beta, 1)$上に実零点がないこと（ジーゲル零点の不在）を最初から仮定できない。それでも素数冪和の片側上界だけから実極と複素零点の双方を同時に排除するには、どんなひねった和と残差を組めばよいのだろうか。この問いに答えるのが次章（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の課題である。
+
 ---
 
 <a id="sec-50-3"></a>
@@ -189,3 +228,27 @@ $$
 ---
 
 <a id="col-50-01"></a>
+::: info 章末余白コラム：非実オイラー因子の上下非対称性と法$5$の$4$指標積
+<!--ref:dirichlet-grh#prop-50-1|命題 {n}.1-->[命題 50.1](#prop-50-1)<!--/ref--> (3)で見た非実指標の非対称性は、$1$つの素数$p$の有限オイラー因子でも手で確かめられる。法$5$の非実原始指標$\eta \bmod 5$（$\eta(2) = i$）に対し、素数$p = 2$のオイラー因子（の逆数）$f_2(s) := 1 - i\,2^{-s}$へ虚軸上の共役$2$点$s_\pm := \pm\frac{i\pi}{2\log 2}$を代入してみよう。
+
+上側の点$s_+ = \frac{i\pi}{2\log 2}$では$2^{-s_+} = e^{-i\pi/2} = -i$となるため$f_2(s_+) = 1 - i(-i) = 0$と零になる一方、下側の点$s_- = -\frac{i\pi}{2\log 2}$では$2^{-s_-} = e^{i\pi/2} = +i$となるため$f_2(s_-) = 1 - i(i) = 2 \ne 0$となる。つまり$\eta$の係数が虚数$i$を含むせいで、$1$つの素数因子だけを見ても上半分と下半分の零点配置がずれる。ここで共役指標$\overline{\eta}$の因子$\overline{f_2}(s) = 1 + i\,2^{-s}$を掛けると
+
+$$
+(1 - i\,2^{-s})(1 + i\,2^{-s}) = 1 + 4^{-s}
+$$
+
+と実係数の式に戻り、$s_+$と$s_-$が揃って零点になる対称性が回復する。
+
+さらに$\operatorname{Re}(s) > 1$で法$5$の全$4$指標（主指標$\chi_{0,5}$、実二次指標$\chi_5$、非実指標$\eta$と$\overline{\eta}$）の$L$関数をすべて掛け合わせ、素数$p \ne 5$ごとの局所積を計算してみると面白い模様が現れる。$5$を法とする剰余$p \bmod 5$によって、$4$つの指標の値は$p \equiv 1$で$(1, 1, 1, 1)$、$p \equiv 4$で$(1, 1, -1, -1)$、$p \equiv 2, 3$で$(1, -1, \pm i, \mp i)$と巡回するため、多項式$(1 - X)(1 + X)(1 - iX)(1 + iX) = 1 - X^4$および$(1 - X)^2(1 + X)^2 = (1 - X^2)^2$から、$p \ne 5$のオイラー因子は次のように$3$通りへ束ねられる：
+
+$$
+\prod_{\psi \bmod 5} \frac{1}{1 - \psi(p)p^{-s}} =
+\begin{cases}
+(1 - p^{-s})^{-4} & (p \equiv 1 \pmod 5), \\
+(1 - p^{-2s})^{-2} & (p \equiv 4 \pmod 5), \\
+(1 - p^{-4s})^{-1} & (p \equiv 2, 3 \pmod 5).
+\end{cases}
+$$
+
+たとえば$p = 2, 3$は$(1 - 2^{-4s})^{-1}(1 - 3^{-4s})^{-1}$となるため、積$\prod_{\psi \bmod 5} L(s, \psi)$をディリクレ級数$\sum a_n n^{-s}$へ展開すると、素数$2, 3$の寄与は$2^4 = 16$や$3^4 = 81$といった$4$乗冪の位置にしか現れない。これが後の<!--ch:cm-fields-inert-primes..dedekind-hecke-->[第55章](./ch55-cm-fields-and-inert-primes.md)〜[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で出会う円分体$\mathbb{Q}(e(1/5))$の素数分解法則（完全分解・$2$個への分解・不活性）の解析的な顔である。
+:::
