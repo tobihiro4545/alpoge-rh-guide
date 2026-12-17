@@ -1,69 +1,57 @@
 # 第<!--chnum:riemann-prime-formula-->29<!--/chnum-->章 リーマンの素数計数公式と$R(x)$——8ページの設計図と167年の課題
 
-<a id="sec-29-1"></a>
-## §29.1 対数積分$\operatorname{Li}(x^\rho)$と$\Pi_0(x)$のリーマン明示公式・グラム級数$R(x)$
+前章<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->では、リーマンの1859年原論文の記号対照表（<!--ref:riemann-1859#table-28-1|第{n}章 §{n}.1 の記号対照表-->[第28章 §28.1 の記号対照表](./ch28-reading-riemann-1859.md#table-28-1)<!--/ref-->）とテータ変換による関数等式の第2証明に続き、<!--ref:riemann-1859#lem-28-1|補題 {n}.1-->[補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref-->で素数冪計数関数$\Pi_0(x) = \sum'_{p^k \le x}\frac{1}{k}$と$\pi_0(x)$・$\psi_0(x)$の翻訳関係を確かめ、$x = 8$の具体計算まで見届けた。しかし同時に、<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の$\psi_0(t)$の明示公式をそのまま補題の積分$\int_2^x \frac{\psi_0(t)}{t(\log t)^2}\,dt$へ差し込むと、素数冪の跳び点を含む区間での非一様収束と下端$t = 2$の境界定数という壁に突き当たることも分かった。
 
-いま、前章で確立した$\psi_0(x)$の明示公式の手法を実パラメータ$v \ge 0$付きの重み和$A_v(x) := \sum'_{n \le x} \Lambda(n)n^{-v}$へ一般化し、$v \in [0, \infty)$にわたって積分することで、1859年のリーマン原論文が提示した$\Pi_0(x)$の明示公式を現代的に再構成し、原文とは異なる定数項$-\log 2$も含めて全$x > 1$で厳密に決める。ただし複素数べきの対数積分$\operatorname{Li}(x^\rho)$を厳密に定義するには、被積分関数$\frac{e^w}{w}$が持つ$w = 0$の極を避ける水平積分路を曖昧さなく指定しておく必要がある<!--mn:mn-29-1-->。
+そこで本章で解く問いは、この障害を回避して$\Pi_0(x)$の明示公式と近似関数$R(x)$を全$x > 1$で厳密に確立することである。鍵となる工夫は至って初等的なラプラス積分$\int_0^\infty n^{-v}\,dv = \frac{1}{\log n}$（$n \ge 2$）にある。各項の重みを$\Lambda(n)n^{-v}$へずらした階段和$A_v(x) := \sum'_{n \le x}\Lambda(n)n^{-v}$にペロン公式を適用し（<!--ref:riemann-prime-formula#sec-29-1|§{n}.1-->[§29.1](#sec-29-1)<!--/ref-->）、パラメータ$v \ge 0$で積分することで対数因子$\frac{1}{\log n}$を最初から自然な形で回収しつつ定数項$-\log 2$までを確定し（<!--ref:riemann-prime-formula#sec-29-2|§{n}.2-->[§29.2](#sec-29-2)<!--/ref-->）、さらに滑らかな近似関数$R(x)$の構成と1859年から現在に至る未解決・検証の構図へと繋ぐ（<!--ref:riemann-prime-formula#sec-29-3|§{n}.3-->[§29.3](#sec-29-3)<!--/ref-->）。
+
+---
+
+<a id="sec-29-1"></a>
+## §29.1 複素対数積分$\operatorname{Li}(x^\rho)$と重み付き階段和$A_v(x)$の明示公式
+
+::: prereq
+### コーシーの積分定理・留数定理と自明な零点の単純性 | <!--ref:cauchy-integral#thm-7-2|第{n}章 §{n}.2 定理 {n}.2-->[第7章 §7.2 定理 7.2](./ch07-cauchy-integral-and-analyticity.md#thm-7-2)<!--/ref-->・<!--ref:residues#thm-9-3|第{n}章 §{n}.3 定理 {n}.3-->[第9章 §9.3 定理 9.3](./ch09-laurent-series-and-residues.md#thm-9-3)<!--/ref-->・<!--ref:functional-equation#thm-14-1|第{n}章 §{n}.1 定理 {n}.1-->[第14章 §14.1 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->
+閉折れ線上の線積分不変性、長方形周回路の留数定理、および負の偶数$s = -2k$における$\zeta(s)$の単純零点性。
+### 非自明零点の配置と単位区間の零点個数上界 | <!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#thm-17-3|§{n}.4 定理 {n}.3-->[§17.4 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref-->
+閉帯$0 \le \beta \le 1$と実軸$[0, \infty)$上の無零点性（$\gamma \ne 0$）、および高さ$T$付近の単位区間内の零点個数上界$O(\log T)$。
+### 打ち切りペロン公式・良い高さ$T_*$と$\psi_0(x)$明示公式 | <!--ref:perron-distributions#thm-26-1|第{n}章 §{n}.1 定理 {n}.1-->[第26章 §26.1 定理 26.1](./ch26-perron-formula-and-horizontal-contours.md#thm-26-1)<!--/ref-->・<!--ref:perron-distributions#thm-26-2|§{n}.2 定理 {n}.2-->[§26.2 定理 26.2](./ch26-perron-formula-and-horizontal-contours.md#thm-26-2)<!--/ref-->・<!--ref:perron-distributions#lem-26-2|§{n}.3 補題 {n}.2-->[§26.3 補題 26.2](./ch26-perron-formula-and-horizontal-contours.md#lem-26-2)<!--/ref-->・<!--ref:explicit-formula#lem-27-1|第{n}章 §{n}.1 補題 {n}.1-->[第27章 §27.1 補題 27.1](./ch27-explicit-formula-and-spectrum.md#lem-27-1)<!--/ref-->・<!--ref:explicit-formula#thm-27-1|§{n}.2 定理 {n}.1-->[§27.2 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref-->
+一般ディリクレ級数の打ち切りペロン公式、良い高さ$T_*$における$\zeta'/\zeta$の水平・左半平面評価、および$v = 0$に対応する$\psi_0(x)$の明示公式。
+### 中点正規化階段関数の規約 | <!--ref:riemann-1859#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-reading-riemann-1859.md#sec-28-1)<!--/ref-->・<!--ref:riemann-1859#lem-28-1|§{n}.3 補題 {n}.1-->[§28.3 補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref-->
+端点の項に重み$\frac{1}{2}$を付ける和$\sum'_{n \le x}$の規約と、$\Pi_0(x)$・$\psi_0(x)$の積分変換。
+:::
+
+<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->で$\psi_0(x) = \sum'_{n \le x}\Lambda(n)$の明示公式を手に入れたものの、前章の<!--ref:riemann-1859#lem-28-1|補題 {n}.1-->[補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref--> (2)の積分にそのまま差し込むと、素数冪の跳び点を跨ぐ区間での非一様収束と下端の境界定数に阻まれた。この壁を避けるため、各$n \ge 2$で成り立つ積分恒等式$\int_0^\infty n^{-v}\,dv = \frac{1}{\log n}$を用い、実パラメータ$v \ge 0$を入れた重み付き階段和$A_v(x) := \sum'_{n \le x}\Lambda(n)n^{-v}$の明示公式を先に確立してから、$v \in [0, \infty)$にわたって積分する道をとる。
+
+この道筋に入る前に、本節で$2$つの点だけを整えておこう。第$1$に、のちに$A_v(x)$の零点項$\frac{x^{\rho - v}}{\rho - v}$を$v \in [0, \infty)$で積分したときに現れる複素数べきの対数積分$\operatorname{Li}(x^\rho)$では、被積分関数$\frac{e^w}{w}$が持つ$w = 0$の極を避ける水平積分路を曖昧さなく指定して枝を固定しておく必要がある<!--mn:mn-29-1-->（実数に対する主値$\operatorname{li}(x)$とオフセット$\operatorname{Li}(x)$の区別は、実際にそれらが現れる次節の定理の直前で確認する）。第$2$に、$A_v(x)$のペロン積分を$s = w + v$と置換した被積分関数$\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr)\frac{x^{s - v}}{s - v}$では、$v = 1$のときに限って$\zeta(s)$の極$s = 1$と分母の極$s = v$が重なって$2$位の極へ合流する。そこで本節では$v = 1$を一時除いた$v \ge 0,\ v \ne 1$だけを扱い、単純極の留数計算のみで$A_v(x)$の明示公式を完結させる。
 
 ::: margin mn-29-1 | 複素対数積分$\operatorname{Li}(x^\rho)$の厳密定義 | $w = 0$の極を避ける水平積分路
 $\rho = \beta + i\gamma$（$\gamma \ne 0$）に対して$\operatorname{Li}(x^\rho)$は多価関数のように書かれることがありますが、被積分関数$\frac{e^w}{w}$は$\mathbb{C} \setminus \{0\}$上で一価正則であり、虚部$\gamma\log x \ne 0$を固定して負の無限遠$-\infty + i\gamma\log x$から$w = 0$の極を避けつつ水平に$\rho\log x$へ至る複素指数積分$E_{\operatorname{sgn}(\gamma)}(\rho\log x)$として一意に定義されます。この水平積分の部分積分から、$\lvert E_\pm(\rho\log x) - \frac{x^\rho}{\rho\log x}\rvert \le \frac{x^\beta}{\gamma^2(\log x)^2}$という明快な誤差評価が即座に得られます。
 :::
 
-<a id="thm-29-1"></a>
-> **定理 29.1（複素指数積分による$\Pi_0(x)$の明示公式とリーマンの近似関数$R(x)$）**
+<a id="lem-29-1"></a>
+> **補題 29.1（複素指数積分$\operatorname{Li}(x^\rho)$の厳密定義・微分と部分積分評価）**
+> 実軸外の複素数$z = u + iv$（$v \ne 0$）に対して、$w = 0$の極を避ける水平路に沿う複素指数積分を
 >
-> 1. **複素指数積分$\operatorname{Li}(x^\rho)$の厳密定義と部分積分評価**
->    実軸外の複素数$z = u + iv$（$v \ne 0$）に対して、$w = 0$の極を避ける水平路に沿う複素指数積分を
+> $$
+> \begin{aligned}
+> E_{\operatorname{sgn}(v)}(z)
+> &:= \int_{-\infty + iv}^{u + iv} \frac{e^w}{w}\,dw \\
+> &= \int_{-\infty}^{u} \frac{e^{\tau + iv}}{\tau + iv}\,d\tau
+> \end{aligned}
+> $$
 >
->    $$
->    \begin{aligned}
->    E_{\operatorname{sgn}(v)}(z)
->    &:= \int_{-\infty + iv}^{u + iv} \frac{e^w}{w}\,dw \\
->    &= \int_{-\infty}^{u} \frac{e^{\tau + iv}}{\tau + iv}\,d\tau
->    \end{aligned}
->    $$
+> と定め、$x > 1$と非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）に対し$\operatorname{Li}(x^\rho) := E_{\operatorname{sgn}(\gamma)}(\rho\log x)$と定義する。このとき$t > 1$について$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{t^{\rho - 1}}{\log t}$が成り立ち、さらに部分積分により
 >
->    と定め、$x > 1$と非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）に対し$\operatorname{Li}(x^\rho) := E_{\operatorname{sgn}(\gamma)}(\rho\log x)$と定義する。このとき$t > 1$について$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{t^{\rho - 1}}{\log t}$が成り立ち、さらに部分積分により
+> $$
+> \begin{aligned}
+> \operatorname{Li}(x^\rho) &= \frac{x^\rho}{\rho\log x} + R_\rho(x), \\
+> \bigl\lvert R_\rho(x)\bigr\rvert &\le \frac{x^\beta}{\gamma^2(\log x)^2}
+> \end{aligned}
+> $$
 >
->    $$
->    \begin{aligned}
->    \operatorname{Li}(x^\rho) &= \frac{x^\rho}{\rho\log x} + R_\rho(x), \\
->    \bigl\lvert R_\rho(x)\bigr\rvert &\le \frac{x^\beta}{\gamma^2(\log x)^2}
->    \end{aligned}
->    $$
->
->    が成立する。
-> 2. **リーマンの$\Pi_0(x)$明示公式（全$x > 1$、定数項$-\log 2$の厳密確定）**
->    すべての実数$x > 1$に対して対称和の極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \operatorname{Li}(x^\rho)$が存在し、次の等式が成り立つ：
->
->    $$
->    \begin{aligned}
->    \Pi_0(x)
->    &= \operatorname{li}(x) - \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \operatorname{Li}(x^\rho) \\
->    &\quad - \log 2 + \int_x^\infty \frac{dt}{t(t^2 - 1)\log t}.
->    \end{aligned}
->    $$
->
->    注：リーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)・英訳[`[Wilk]`](../references/bibliography.md#bib-wilk) p. 8が最終式に記した定数項は原論文の記号で$+\log\xi(0)$、すなわち現代記号の$\log\Xi(0) = \log\xi(\frac{1}{2})$にあたり、本書の定数項$-\log 2$（$= \log\lvert\zeta(0)\rvert$、現代の完備化関数では$\log\xi(0) = \log\frac{1}{2}$）とは異なるため混同してはならない。後世の厳密化としては、フォン・マンゴルトが1895年に$\psi_0(x)$の明示公式を証明し、1905年に零点個数公式$N(T)$の誤差評価を確立した（それぞれ[`[Man1895]`](../references/bibliography.md#bib-man1895), [`[Man1905]`](../references/bibliography.md#bib-man1905)；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
-> 3. **リーマンのグラム級数$R(x)$の収束と滑らかさ**
->    **グラム級数**（Gram series）と呼ばれるべき級数
->
->    $$
->    R(x)
->    := 1 + \sum_{k = 1}^{\infty} \frac{(\log x)^k}{k \cdot k!\,\zeta(k + 1)}
->    $$
->
->    はすべての$x > 0$に対して絶対収束し（任意のコンパクト区間$[a, b] \subset (0, \infty)$上で絶対かつ一様収束し）、$(0, \infty)$上の$C^\infty$級関数を定める。
->
->    注：有限和のメビウス反転（<!--ref:riemann-1859#lem-28-1|第{n}章 補題 {n}.1-->[第28章 補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref--> (1)）において$\Pi_0(t)$を主要項$\operatorname{li}(t)$に置き換え、$x > 1$に対して上限$m = \lfloor\log_2 x\rfloor$まで足した**有限和近似**
->
->    $$
->    \sum_{m = 1}^{\lfloor\log_2 x\rfloor} \frac{\mu(m)}{m}\,\operatorname{li}(x^{1/m})
->    $$
->
->    （$1 < x < 2$では空和$= 0$であり、$x \ge 2$で第1項$\operatorname{li}(x)$、$x \ge 4$で第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$、$x \ge 8$で第3項$-\frac{1}{3}\operatorname{li}(x^{1/3})$が現れる）は$R(x)$とは別の関数である。無限和$\lim_{M \to \infty}\sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$が2つの条件収束級数恒等式のもとで$R(x)$と結びつく仕組みは<!--ex:riemann-prime-formula#exr-29-1|問題 {n}.1-->[問題 29.1](../exercises/ex29.md#exr-29-1)<!--/ex-->で調べる。
+> が成立する。
 
-**証明.** **(1)** $\tau \le u$上で$\lvert\frac{e^{\tau + iv}}{\tau + iv}\rvert \le \frac{e^\tau}{\lvert v\rvert}$ゆえ広義積分は絶対収束する。部分積分を$[A, u]$（$A < u$）上で実行し$A \to -\infty$とすると、
+**証明.** $\tau \le u$上で$\lvert\frac{e^{\tau + iv}}{\tau + iv}\rvert \le \frac{e^\tau}{\lvert v\rvert}$ゆえ広義積分は絶対収束する。部分積分を$[A, u]$（$A < u$）上で実行し$A \to -\infty$とすると、
 
 $$
 \begin{aligned}
@@ -95,18 +83,31 @@ $$
 \end{aligned}
 $$
 
-と消滅する。したがって$R \to \infty$とすれば$E_\pm(z) - E_\pm(z_0) = \int_{z_0}^z \frac{e^w}{w}\,dw$が得られ、$E_\pm$は$H_\pm$上で正則かつ$E_\pm'(z) = \frac{e^z}{z}$である。よって連鎖律から、すべての$t > 1$に対し$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{d}{dt}E_{\operatorname{sgn}(\gamma)}(\rho\log t) = \frac{e^{\rho\log t}}{\rho\log t}\cdot\frac{\rho}{t} = \frac{t^{\rho - 1}}{\log t}$を得る。
+と消滅する。したがって$R \to \infty$とすれば$E_\pm(z) - E_\pm(z_0) = \int_{z_0}^z \frac{e^w}{w}\,dw$が得られ、$E_\pm$は$H_\pm$上で正則かつ$E_\pm'(z) = \frac{e^z}{z}$である。よって連鎖律から、すべての$t > 1$に対し$\frac{d}{dt}\operatorname{Li}(t^\rho) = \frac{d}{dt}E_{\operatorname{sgn}(\gamma)}(\rho\log t) = \frac{e^{\rho\log t}}{\rho\log t}\cdot\frac{\rho}{t} = \frac{t^{\rho - 1}}{\log t}$を得る。$\blacksquare$
 
-**(2)** 任意の実数$x > 1$を固定する。まず実パラメータ$v \ge 0,\ v \ne 1$を固定して重み付き階段和
+<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->の部分積分評価$\lvert R_\rho(x)\rvert \le \frac{x^\beta}{\gamma^2(\log x)^2}$は、$\operatorname{Li}(x^\rho)$の主要部が$\frac{x^\rho}{\rho\log x}$であり、残差$R_\rho(x)$が分母に$\gamma^2$を持つために零点全体にわたる和を絶対収束させることを後段で保証する要となる。もっとも、固定した$v \ge 0,\ v \ne 1$に対する$A_v(x)$の明示公式そのものは$E_\pm(z)$を一切使わずに<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切りペロン公式・良い高さ$T_*$・左半平面評価だけで証明でき、<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->の$\operatorname{Li}(x^\rho)$は次節で$v \in [0, \infty)$にわたって積分する瞬間に初めて現れる。まず$A_v(x)$の明示公式を確立しよう。
 
-$$
-A_v(x) := \sum_{n \le x}{}' \Lambda(n)\,n^{-v}
-$$
+<a id="lem-29-2"></a>
+> **補題 29.2（重み付き階段和$A_v(x)$の明示公式）**
+> 任意の実数$x > 1$と、$v \ne 1$を満たす任意の実数$v \ge 0$に対し、端点の項に重み$\frac{1}{2}$を付ける重み付き階段和
+>
+> $$
+> A_v(x) := \sum_{n \le x}{}' \Lambda(n)\,n^{-v}
+> $$
+>
+> （$1 < x < 2$では空和$= 0$）を考える。このとき非自明零点$\rho = \beta + i\gamma$を重複度込みでわたる対称和の極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^{\rho - v}}{\rho - v}$が存在し、自明零点にわたる絶対収束級数とともに次式が成り立つ：
+>
+> $$
+> \begin{aligned}
+> A_v(x)
+> &= \frac{x^{1 - v}}{1 - v} - \frac{\zeta'(v)}{\zeta(v)} \\
+> &\quad - \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \frac{x^{\rho - v}}{\rho - v}
+> + \sum_{k = 1}^{\infty} \frac{x^{-2k - v}}{2k + v}.
+> \end{aligned}
+> $$
 
-の明示公式を導き、続いて両辺を$v \in [0, \infty)$で積分することで、$1 < x < 2$を含めすべての$x > 1$に対して定数項$-\log 2$まで一挙に確定させよう。
-
-**ステップ1（$A_v(x)$の打ち切りペロン公式と変数置換）.**
-実数$v \ge 0,\ v \ne 1$を固定する。係数$a_n := \Lambda(n)n^{-v}$のディリクレ級数は$\operatorname{Re}(w) > 1 - v$（とくに$c := 2$）で絶対収束して$F_v(w) = \sum_{n=1}^\infty \Lambda(n)n^{-(w + v)} = -\frac{\zeta'(w + v)}{\zeta(w + v)}$に一致する。<!--ref:perron-distributions#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-perron-formula-and-horizontal-contours.md#thm-26-1)<!--/ref--> (1)を$c = 2$および係数$a_n = \Lambda(n)n^{-v}$に適用すると、任意の$T \ge 2$に対して
+**証明.** **ステップ1（$A_v(x)$の打ち切りペロン公式と変数置換）.**
+実数$x > 1$および実数$v \ge 0,\ v \ne 1$を固定する。係数$a_n := \Lambda(n)n^{-v}$のディリクレ級数は$\operatorname{Re}(w) > 1 - v$（とくに$c := 2$）で絶対収束して$F_v(w) = \sum_{n=1}^\infty \Lambda(n)n^{-(w + v)} = -\frac{\zeta'(w + v)}{\zeta(w + v)}$に一致する。<!--ref:perron-distributions#thm-26-1|第{n}章 定理 {n}.1-->[第26章 定理 26.1](./ch26-perron-formula-and-horizontal-contours.md#thm-26-1)<!--/ref--> (1)を$c = 2$および係数$a_n = \Lambda(n)n^{-v}$に適用すると、任意の$T \ge 2$に対して
 
 $$
 \begin{aligned}
@@ -159,21 +160,47 @@ $v \ge 0,\ v \ne 1$であり、さらに<!--ref:zeros#thm-17-1|第{n}章 定理 
   - $\sigma \in [-1, 2]$では<!--ref:perron-distributions#thm-26-2|第{n}章 定理 {n}.2-->[第26章 定理 26.2](./ch26-perron-formula-and-horizontal-contours.md#thm-26-2)<!--/ref--> (2)より$\lvert\zeta'(s)/\zeta(s)\rvert \le C_1(\log T)^2$ゆえ、$\frac{C_1(\log T)^2 x^{-v}}{2\pi T}\int_{-1}^2 x^\sigma\,d\sigma = O_{x, v}\!\left(\frac{(\log T)^2}{T}\right)$。
   - $\sigma \in [2, v + 2]$（$v > 0$のとき）では$\lvert\zeta'(s)/\zeta(s)\rvert \le \sum_{n=2}^\infty \Lambda(n)n^{-2} = -\frac{\zeta'(2)}{\zeta(2)}$と有界であるから、$\frac{1}{2\pi T}\bigl(-\frac{\zeta'(2)}{\zeta(2)}\bigr)\int_2^{v + 2} x^{\sigma - v}\,d\sigma \le \frac{1}{2\pi T}\bigl(-\frac{\zeta'(2)}{\zeta(2)}\bigr)\frac{x^2}{\log x} = O_x\!\left(\frac{1}{T}\right)$。
 
-したがってまず$K \to \infty$をとると左垂直辺は消え、自明零点和は$\sum_{k=1}^\infty \frac{x^{-2k - v}}{2k + v}$に絶対収束する。さらに$T < \lvert\gamma\rvert < T_* < T + 1$の端の零点は<!--ref:zeros#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref--> (3)より$O(\log T)$個以下であり、各項は$0 \le \beta \le 1$および$\lvert\rho - v\rvert \ge \lvert\gamma\rvert > T$ゆえ$\lvert x^{\rho - v}/(\rho - v)\rvert \le x^{1 - v}/T$で抑えられるため、和の範囲を$\lvert\gamma\rvert \le T$に戻す誤差は$O_{x, v}\!\left(\frac{\log T}{T}\right)$に収まる。最後に$T \to \infty$の極限をとれば、すべての$v \ge 0,\ v \ne 1$に対して
+したがってまず$K \to \infty$をとると左垂直辺は消え、自明零点和は$\sum_{k=1}^\infty \frac{x^{-2k - v}}{2k + v}$に絶対収束する。さらに$T < \lvert\gamma\rvert < T_* < T + 1$の端の零点は<!--ref:zeros#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref--> (3)より$O(\log T)$個以下であり、各項は$0 \le \beta \le 1$および$\lvert\rho - v\rvert \ge \lvert\gamma\rvert > T$ゆえ$\lvert x^{\rho - v}/(\rho - v)\rvert \le x^{1 - v}/T$で抑えられるため、和の範囲を$\lvert\gamma\rvert \le T$に戻す誤差は$O_{x, v}\!\left(\frac{\log T}{T}\right)$に収まる。最後に$T \to \infty$の極限をとれば、すべての$v \ge 0,\ v \ne 1$に対して求める等式が成立する。$\blacksquare$
 
-$$
-\begin{aligned}
-A_v(x)
-&= \frac{x^{1 - v}}{1 - v} - \frac{\zeta'(v)}{\zeta(v)} \\
-&\quad - \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \frac{x^{\rho - v}}{\rho - v}
-+ \sum_{k = 1}^{\infty} \frac{x^{-2k - v}}{2k + v}
-\end{aligned}
-$$
+ここで具体的な数値・点に戻って<!--ref:riemann-prime-formula#lem-29-2|補題 {n}.2-->[補題 29.2](#lem-29-2)<!--/ref-->の振る舞いを確かめておこう。まず$v = 0$を代入すると左辺は$A_0(x) = \psi_0(x)$であり、右辺は$x$と<!--ref:explicit-formula#lem-27-1|第{n}章 補題 {n}.1-->[第27章 補題 27.1](./ch27-explicit-formula-and-spectrum.md#lem-27-1)<!--/ref-->で計算した$-\frac{\zeta'(0)}{\zeta(0)} = -\log(2\pi)$および$\sum_{k=1}^\infty \frac{x^{-2k}}{2k} = -\frac{1}{2}\log(1 - x^{-2})$を通じて、<!--ref:explicit-formula#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref--> (1)の$\psi_0(x)$明示公式にぴったり一致する。一方、$x = \frac{3}{2}$のように$1 < x < 2$の点をとると左辺はすべての$v \ge 0,\ v \ne 1$で恒等的に$0$であるにもかかわらず、$v \to 1$とすると右辺の第$1$項$\frac{(3/2)^{1 - v}}{1 - v} = -\frac{1}{v - 1} + O(1)$と第$2$項$-\frac{\zeta'(v)}{\zeta(v)} = +\frac{1}{v - 1} + O(1)$は互いに逆符号の$1$位の極として発散し合っている。次節ではこの除外点$v = 1$の前後を対称にくり抜いて$v \in [0, \infty)$で積分することで、発散を相殺させながら$\Pi_0(x)$の明示公式と定数項$-\log 2$を一気に取り出す。
 
-が成立する（とくに$v = 0$のとき<!--ref:explicit-formula#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref-->に一致する）。
+---
 
-**ステップ3（$v \in [0, \infty)$での積分と各項の厳密評価）.**
-任意の$\varepsilon \in (0, \frac{1}{2})$と$V > 2$をとり、ステップ2の等式の両辺を$v = 1$の前後を対称に抜いた区間$I_{\varepsilon, V} := [0, 1 - \varepsilon] \cup [1 + \varepsilon, V]$上で積分し、まず$\varepsilon \to 0+$、次に$V \to \infty$の極限をとる。各項を順に調べよう：
+<a id="sec-29-2"></a>
+## §29.2 パラメータ$v$の積分と$\Pi_0(x)$のリーマン明示公式
+
+::: prereq
+### $\zeta(s)$の$s = 1$の単純極・$\zeta(0)$・遠方極限と零点の孤立性 | <!--ref:zeta-euler#lem-4-1|第{n}章 §{n}.1 補題 {n}.1-->[第4章 §4.1 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->・<!--ref:continuation#thm-13-2|第{n}章 §{n}.3 定理 {n}.2-->[第13章 §13.3 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref-->
+$\lim_{V \to \infty}\zeta(V) = 1$、$\lim_{s \to 1}(s - 1)\zeta(s) = 1$、零点の孤立性、および$\zeta(0) = -\frac{1}{2}$。
+### 非自明零点の閉帯・収束指数と広義積分の順序交換 | <!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#thm-17-2|§{n}.2 定理 {n}.2-->[§17.2 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref-->・<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 §{n}.3 系 {n}.1-->[第18章 §18.3 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->
+閉帯$0 \le \beta \le 1$と$\gamma \ne 0$、逆二乗和$\sum_\rho \lvert\rho\rvert^{-2} < \infty$、および絶対積分有限性のもとでの無限和と広義積分の交換。
+### $\psi_0(x)$明示公式の対称極限と対数積分の規約 | <!--ref:explicit-formula#thm-27-1|第{n}章 §{n}.2 定理 {n}.1-->[第27章 §27.2 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref-->・<!--ref:riemann-1859#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-reading-riemann-1859.md#sec-28-1)<!--/ref-->
+対称和の極限$S_0(x) = \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$の存在、およびオフセット付き$\operatorname{Li}(x)$とコーシー主値$\operatorname{li}(x)$の区別。
+### 複素対数積分$\operatorname{Li}(x^\rho)$と重み付き階段和$A_v(x)$ | <!--ref:riemann-prime-formula#lem-29-1|§{n}.1 補題 {n}.1-->[§29.1 補題 29.1](#lem-29-1)<!--/ref-->・<!--ref:riemann-prime-formula#lem-29-2|補題 {n}.2-->[補題 29.2](#lem-29-2)<!--/ref-->
+水平路による$\operatorname{Li}(x^\rho) = E_{\operatorname{sgn}(\gamma)}(\rho\log x)$の定義・部分積分評価、および$v \ge 0,\ v \ne 1$に対する$A_v(x)$の明示公式。
+:::
+
+前節の<!--ref:riemann-prime-formula#lem-29-2|補題 {n}.2-->[補題 29.2](#lem-29-2)<!--/ref-->によって各$v \ge 0,\ v \ne 1$ごとの$A_v(x)$明示公式は確立できたが、これをそのまま$v \in [0, \infty)$で積分して$\Pi_0(x) = \int_0^\infty A_v(x)\,dv$へ移ろうとすると、次の$2$つの困りごとが立ちはだかる。第$1$に、右辺の第$1$項$\frac{x^{1 - v}}{1 - v}$と第$2$項$-\frac{\zeta'(v)}{\zeta(v)}$はどちらも$v = 1$で$\pm\frac{1}{v - 1}$の形に発散し、単独では$v = 1$を跨いで可積分ではない。第$2$に、第$3$項の零点和$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^{\rho - v}}{\rho - v}$は条件収束にすぎず、そのままでは極限$\lim_{T \to \infty}$と広義積分$\int_0^\infty$を交換する根拠がない。
+
+そこで本節では、$v = 1$の前後を**左右対称にくり抜いた**区間$I_{\varepsilon, V} := [0, 1 - \varepsilon] \cup [1 + \varepsilon, V]$上で積分し、まず$\varepsilon \to 0+$、続いて$V \to \infty$の順に極限をとる。すると第$1$項からはちょうど主値$\operatorname{li}(x)$が立ち現れ、第$2$項では$v = 1 \pm \varepsilon$の極の発散が$\lvert\zeta(1 + \varepsilon)/\zeta(1 - \varepsilon)\rvert \to 1$と打ち消し合って下端$v = 0$の値$-\log 2$だけがきれいに取り出される。さらに第$3$項の零点和は$\frac{1}{\rho - v} = \frac{1}{\rho} + \frac{v}{\rho(\rho - v)}$と切り分けて、<!--ref:explicit-formula#thm-27-1|第{n}章 定理 {n}.1-->[第27章 定理 27.1](./ch27-explicit-formula-and-spectrum.md#thm-27-1)<!--/ref--> (1)で存在保証済みの$v$に依らない対称極限$S_0(x)$と、$\lvert\rho\rvert^{-2}$で絶対一様収束する部分へ分解し、積分の交換を安全に完結させたうえで<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->の$\operatorname{Li}(x^\rho)$へ繋ぐ。
+
+ここで<!--ref:riemann-1859#sec-28-1|第{n}章 §{n}.1-->[第28章 §28.1](./ch28-reading-riemann-1859.md#sec-28-1)<!--/ref-->で立てた$3$つの対数積分記号の使い分けを定理の直前でも確認しておこう。本定理の公式を$1 < x < 2$（素数冪がまだ現れず$\Pi_0(x) = 0$となる領域）まで含めた全$x > 1$で成り立たせるため、主項には下端$2$から始まるオフセット付きの$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$ではなく、特異点$t = 1$を対称に除いた**コーシーの主値**$\operatorname{li}(x) = \mathrm{p.v.}\int_0^x \frac{dt}{\log t}$が現れる。一方、非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）に対応する複素項$\operatorname{Li}(x^\rho)$は、<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->で実軸外の水平半直線$\tau + i\gamma\log x$（$-\infty < \tau \le \beta\log x$）に沿う複素指数積分$E_{\operatorname{sgn}(\gamma)}(\rho\log x)$として一意に枝を固定したものである。
+
+<a id="thm-29-1"></a>
+> **定理 29.1（リーマンの$\Pi_0(x)$明示公式）**
+> <!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->で定めた複素対数積分$\operatorname{Li}(x^\rho) := E_{\operatorname{sgn}(\gamma)}(\rho\log x)$を用いるとき、すべての実数$x > 1$に対して非自明零点$\rho = \beta + i\gamma$を重複度込みでわたる対称和の極限$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \operatorname{Li}(x^\rho)$が存在し、次の等式が成り立つ：
+>
+> $$
+> \begin{aligned}
+> \Pi_0(x)
+> &= \operatorname{li}(x) - \lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T} \operatorname{Li}(x^\rho) \\
+> &\quad - \log 2 + \int_x^\infty \frac{dt}{t(t^2 - 1)\log t}.
+> \end{aligned}
+> $$
+>
+> 注：リーマン原論文[`[Rie1859]`](../references/bibliography.md#bib-rie1859)・英訳[`[Wilk]`](../references/bibliography.md#bib-wilk) p. 8が最終式に記した定数項は原論文の記号で$+\log\xi(0)$、すなわち現代記号の$\log\Xi(0) = \log\xi(\frac{1}{2})$にあたり、本書の定数項$-\log 2$（$= \log\lvert\zeta(0)\rvert$、現代の完備化関数では$\log\xi(0) = \log\frac{1}{2}$）とは異なるため混同してはならない。後世の厳密化としては、フォン・マンゴルトが1895年に$\psi_0(x)$の明示公式を証明し、1905年に零点個数公式$N(T)$の誤差評価を確立した（それぞれ[`[Man1895]`](../references/bibliography.md#bib-man1895), [`[Man1905]`](../references/bibliography.md#bib-man1905)；解説は[`[Edw74]`](../references/bibliography.md#bib-edw74)）。
+
+**証明.** 任意の実数$x > 1$を固定する。任意の$\varepsilon \in (0, \frac{1}{2})$と$V > 2$をとり、<!--ref:riemann-prime-formula#lem-29-2|補題 {n}.2-->[補題 29.2](#lem-29-2)<!--/ref-->の等式の両辺を$v = 1$の前後を対称に抜いた区間$I_{\varepsilon, V} := [0, 1 - \varepsilon] \cup [1 + \varepsilon, V]$上で積分し、まず$\varepsilon \to 0+$、次に$V \to \infty$の極限をとる。各項を順に調べよう：
 
 1. **左辺$A_v(x)$の積分**
    固定した$x > 1$に対して$A_v(x) = \sum'_{2 \le n \le x}\Lambda(n)n^{-v}$は有限和（$1 < x < 2$では恒等的に$0$）かつ各$n \ge 2$で$\int_0^\infty n^{-v}\,dv = \frac{1}{\log n}$であるから、
@@ -286,7 +313,7 @@ $$
    \end{aligned}
    $$
 
-   各零点$\rho = \beta + i\gamma$の積分において$w = (\rho - v)\log x$（$\tau = (\beta - v)\log x$は$\beta\log x$から$-\infty$へ動き、$\frac{dv}{\rho - v} = -\frac{dw}{w}$）と変数変換すれば、
+   各零点$\rho = \beta + i\gamma$の積分において$w = (\rho - v)\log x$（$\tau = (\beta - v)\log x$は$\beta\log x$から$-\infty$へ動き、$\frac{dv}{\rho - v} = -\frac{dw}{w}$）と変数変換すれば、<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->より
 
    $$
    \begin{aligned}
@@ -320,18 +347,63 @@ $$
 
    を得る（正の積分として符号も確定する）。
 
-以上1〜5を合算することで、すべての$x > 1$に対して(2)の明示公式と定数項$-\log 2$が完全に証明された。
+以上1〜5を合算することで、すべての$x > 1$に対して明示公式と定数項$-\log 2$が完全に証明された。$\blacksquare$
 
-**(3)** すべての整数$k \ge 1$に対して$\zeta(k + 1) = \sum_{n=1}^\infty n^{-k - 1} > 1$であるから、各$x > 0$に対して
+ここで再び<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->の部分積分評価$\operatorname{Li}(x^\rho) = \frac{x^\rho}{\rho\log x} + R_\rho(x)$と$\lvert R_\rho(x)\rvert \le \frac{x^\beta}{\gamma^2(\log x)^2}$を振り返っておこう。上の第4段で確認した$\lvert\gamma\rvert \ge c_*\lvert\rho\rvert$と<!--ref:zeros#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref--> (1)の$\sum_\rho \lvert\rho\rvert^{-2} < \infty$により$\sum_\rho \gamma^{-2} < \infty$が成り立つから、$\sum_\rho \lvert R_\rho(x)\rvert \le \frac{x}{(\log x)^2}\sum_\rho \gamma^{-2} < \infty$となって残差和は項の順序に依らず絶対収束する。したがって$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\operatorname{Li}(x^\rho)$のうち対称打ち切りを要する条件収束部分は$\frac{1}{\log x}\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$だけであり、個々の零点が生む振動の規模も$\frac{x^\beta}{\lvert\rho\rvert\log x}$で決まる。
+
+また具体的な数値の側に降りると、$1 < x < 2$では左辺が$\Pi_0(x) = 0$のまま留まるため、右辺の主値$\operatorname{li}(x)$、$-\log 2$、および自明零点の寄与$T(x) := \int_x^\infty \frac{dt}{t(t^2 - 1)\log t}$が作る和を非自明零点の対称和$\lim_{T \to \infty}\sum_{\lvert\gamma\rvert \le T}\operatorname{Li}(x^\rho)$がぴったり打ち消している（$T(x)$は$x \to 1+$で$\frac{1}{2(x - 1)}$に発散する一方、$x \ge 2$では$\frac{1}{2x^2\log x} + O\bigl(\frac{1}{x^2(\log x)^2}\bigr)$として急速に減衰することを<!--ex:riemann-prime-formula#exr-29-2|問題 {n}.2-->[問題 29.2](../exercises/ex29.md#exr-29-2)<!--/ex-->で検算する）。こうして$\Pi_0(x)$の明示公式は全$x > 1$で完成した。次に問うべきは、前章の有限メビウス反転を通じてここから素数の個数$\pi_0(x)$の滑らかな近似関数$R(x)$をどう取り出し、1859年の原論文全体の中で何が埋まって何が残ったかを整理することである。
+
+---
+
+<a id="sec-29-3"></a>
+## §29.3 グラム級数$R(x)$と原論文の総括——167年残されたミッシングリンク
+
+::: prereq
+### ワイエルシュトラスのM判定法と項別微分 | <!--ref:zeta-euler#thm-4-1|第{n}章 §{n}.1 定理 {n}.1-->[第4章 §4.1 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->
+有界閉区間上の優級数による絶対・一様収束判定と、導関数級数の一様収束による項別微分可能性。
+### 非自明零点の閉帯閉じ込め | <!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->
+関数等式とオイラー積の段階では非自明零点の実部が閉帯$0 \le \beta \le 1$にしか制限されていないこと。
+### 関数等式の第2証明と有限メビウス反転 | <!--ref:riemann-1859#thm-28-1|第{n}章 §{n}.2 定理 {n}.1-->[第28章 §28.2 定理 28.1](./ch28-reading-riemann-1859.md#thm-28-1)<!--/ref-->・<!--ref:riemann-1859#lem-28-1|§{n}.3 補題 {n}.1-->[§28.3 補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref-->
+テータ変換による$\xi(s) = \xi(1 - s)$の導出と、$\pi_0(x) = \sum_{m=1}^{\lfloor\log_2 x\rfloor}\frac{\mu(m)}{m}\Pi_0(x^{1/m})$の有限反転公式。
+### 複素対数積分の評価と$\Pi_0(x)$明示公式 | <!--ref:riemann-prime-formula#lem-29-1|§{n}.1 補題 {n}.1-->[§29.1 補題 29.1](#lem-29-1)<!--/ref-->・<!--ref:riemann-prime-formula#thm-29-1|§{n}.2 定理 {n}.1-->[§29.2 定理 29.1](#thm-29-1)<!--/ref-->
+$\operatorname{Li}(x^\rho) = \frac{x^\rho}{\rho\log x} + R_\rho(x)$の評価および全$x > 1$での$\Pi_0(x)$のリーマン明示公式。
+:::
+
+<!--ref:riemann-prime-formula#thm-29-1|定理 {n}.1-->[定理 29.1](#thm-29-1)<!--/ref-->によって$\Pi_0(x)$の主項が$\operatorname{li}(x)$として確定したいま、<!--ref:riemann-1859#lem-28-1|第{n}章 補題 {n}.1-->[第28章 補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref--> (1)の有限メビウス反転$\pi_0(x) = \sum_{m=1}^{\lfloor\log_2 x\rfloor}\frac{\mu(m)}{m}\Pi_0(x^{1/m})$において$\Pi_0(x^{1/m})$を主項$\operatorname{li}(x^{1/m})$に置き換えれば、素数個数$\pi_0(x)$に対する精密な近似が得られそうに見える。ところがこの有限和近似$\sum_{m=1}^{\lfloor\log_2 x\rfloor}\frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$は、$x = 2, 4, 8, \dots, 2^m$を跨ぐたびに新しい項が付け加わる区分的な関数であり、他方で上限を形式的に$m \to \infty$へ伸ばそうとすると$x^{1/m} \to 1+$に伴って各$\operatorname{li}(x^{1/m}) = \gamma_{\mathrm{E}} + \log\log x - \log m + \cdots$が対数特異点に近づくという困りごとが生じる。
+
+そこで登場する**グラム級数**（Gram series）$R(x)$の独自の意味は、各$\operatorname{li}(x^{1/m})$に潜む$\log\log x$の特異性とオイラー定数$\gamma_{\mathrm{E}}$が相殺された結果として、$x = 2^m$ごとに項を増やす必要のない**$(0, \infty)$全域で単一の滑らかな関数**（$\log x$に関して収束半径$\infty$の整べき級数）を与える点にある。ここで論理の順序も明確にしておこう。$R(x)$自身の収束と$C^\infty$級性は<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->のM判定法のみで無条件に閉じ、無限メビウス和$\lim_{M \to \infty}\sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$との同定は$\sum_{m=1}^\infty \frac{\mu(m)}{m} = 0$などの条件収束級数を追加仮定する<!--ex:riemann-prime-formula#exr-29-1|問題 {n}.1-->[問題 29.1](../exercises/ex29.md#exr-29-1)<!--/ex-->で行い、その条件自体は次章の無零点領域を経て<!--ex:zero-free-classical-wall#exr-31-1|第{n}章 問題 {n}.1-->[第31章 問題 31.1](../exercises/ex31.md#exr-31-1)<!--/ex-->で無条件に回収する。
+
+<a id="thm-29-2"></a>
+> **定理 29.2（リーマンのグラム級数$R(x)$の収束と滑らかさ）**
+> **グラム級数**（Gram series）と呼ばれるべき級数
+>
+> $$
+> R(x)
+> := 1 + \sum_{k = 1}^{\infty} \frac{(\log x)^k}{k \cdot k!\,\zeta(k + 1)}
+> $$
+>
+> はすべての$x > 0$に対して絶対収束し（任意のコンパクト区間$[a, b] \subset (0, \infty)$上で絶対かつ一様収束し）、$(0, \infty)$上の$C^\infty$級関数を定める。
+>
+> 注：有限和のメビウス反転（<!--ref:riemann-1859#lem-28-1|第{n}章 補題 {n}.1-->[第28章 補題 28.1](./ch28-reading-riemann-1859.md#lem-28-1)<!--/ref--> (1)）において$\Pi_0(t)$を主要項$\operatorname{li}(t)$に置き換え、$x > 1$に対して上限$m = \lfloor\log_2 x\rfloor$まで足した**有限和近似**
+>
+> $$
+> \sum_{m = 1}^{\lfloor\log_2 x\rfloor} \frac{\mu(m)}{m}\,\operatorname{li}(x^{1/m})
+> $$
+>
+> （$1 < x < 2$では空和$= 0$であり、$x \ge 2$で第1項$\operatorname{li}(x)$、$x \ge 4$で第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$、$x \ge 8$で第3項$-\frac{1}{3}\operatorname{li}(x^{1/3})$が現れる）は$R(x)$とは別の関数である。無限和$\lim_{M \to \infty}\sum_{m=1}^M \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$が2つの条件収束級数恒等式のもとで$R(x)$と結びつく仕組みは<!--ex:riemann-prime-formula#exr-29-1|問題 {n}.1-->[問題 29.1](../exercises/ex29.md#exr-29-1)<!--/ex-->で調べる。
+
+**証明.** すべての整数$k \ge 1$に対して$\zeta(k + 1) = \sum_{n=1}^\infty n^{-k - 1} > 1$であるから、各$x > 0$に対して
 
 $$
 \left\lvert \frac{(\log x)^k}{k \cdot k!\,\zeta(k + 1)}\right\rvert
 \le \frac{\lvert\log x\rvert^k}{k!}
 $$
 
-が成り立つ。任意の有界閉区間$[a, b] \subset (0, \infty)$上で$L := \max(\lvert\log a\rvert, \lvert\log b\rvert) < \infty$とおくと$\sum_{k=1}^\infty \frac{L^k}{k!} = e^L - 1 < \infty$であるから、ワイエルシュトラスのM判定法（<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref--> (1)）により、$u = \log x$に関するべき級数$1 + \sum_{k=1}^\infty \frac{u^k}{k\cdot k!\,\zeta(k+1)}$は$\mathbb{R}$の任意の有界閉区間上で絶対かつ一様収束し、収束半径$\infty$のべき級数として$u \in \mathbb{R}$の$C^\infty$級関数を定める。合成$u = \log x \in C^\infty((0, \infty))$より、グラム級数$R(x)$は$(0, \infty)$上で絶対収束し、$C^\infty((0, \infty))$級である。
+が成り立つ。$u := \log x$とおくと、任意の$L > 0$に対して閉区間$[-L, L]$上で$\lvert\frac{u^k}{k \cdot k!\,\zeta(k + 1)}\rvert \le \frac{L^k}{k!}$かつ$\sum_{k=1}^\infty \frac{L^k}{k!} = e^L - 1 < \infty$であるから、ワイエルシュトラスのM判定法（<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref--> (1)）により級数$G(u) := 1 + \sum_{k=1}^\infty \frac{u^k}{k\cdot k!\,\zeta(k+1)}$は任意の有界閉区間$[-L, L]$（したがって任意のコンパクト区間$[a, b] \subset (0, \infty)$に対して$L := \max(\lvert\log a\rvert, \lvert\log b\rvert)$ととれば$x \in [a, b]$）上で絶対かつ一様収束する。
 
-なお有限和近似$\sum_{m=1}^{\lfloor\log_2 x\rfloor} \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$は$R(x)$とは異なる関数であるが、その第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$はたとえば$x = 10^6$で$-\frac{1}{2}\operatorname{li}(10^3) \approx -88.8$のように負の大きな補正項として働く（こうした補正項の存在が、小さい$x$の範囲で$\pi(x) < \operatorname{li}(x)$が観察されやすい一つの発見的な目安になる。ただし非自明零点の和が振動するため、どの$x$でも常に近似が改善されることや$\pi(x) - \operatorname{li}(x)$の符号の偏りが常に消えることは保証されない）。$\blacksquare$
+さらに任意の自然数$r \in \mathbb{N}$に対して、各項を$r$回微分した級数$\sum_{k=r}^\infty \frac{u^{k - r}}{k \cdot (k - r)!\,\zeta(k + 1)}$も$[-L, L]$上で$\frac{L^{k - r}}{(k - r)!}$に抑えられ、$\sum_{k=r}^\infty \frac{L^{k - r}}{(k - r)!} = e^L < \infty$ゆえ同様に$[-L, L]$上一様収束する。よって<!--ref:zeta-euler#thm-4-1|第{n}章 定理 {n}.1-->[第4章 定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref--> (3)を帰納的に適用すれば$G \in C^\infty(\mathbb{R})$（$u \in \mathbb{R}$に関して収束半径$\infty$の整べき級数）であり、合成$u = \log x \in C^\infty((0, \infty))$より、グラム級数$R(x) = G(\log x)$は$(0, \infty)$上で絶対収束し、$C^\infty((0, \infty))$級である。$\blacksquare$
+
+なお有限和近似$\sum_{m=1}^{\lfloor\log_2 x\rfloor} \frac{\mu(m)}{m}\operatorname{li}(x^{1/m})$は$R(x)$とは異なる関数であるが、その第2項$-\frac{1}{2}\operatorname{li}(x^{1/2})$はたとえば$x = 10^6$で$-\frac{1}{2}\operatorname{li}(10^3) \approx -88.8$のように負の大きな補正項として働く（こうした補正項の存在が、小さい$x$の範囲で$\pi(x) < \operatorname{li}(x)$が観察されやすい一つの発見的な目安になる。ただし非自明零点の和が振動するため、どの$x$でも常に近似が改善されることや$\pi(x) - \operatorname{li}(x)$の符号の偏りが常に消えることは保証されない）。
 
 <a id="fig-29-01"></a>
 ::: figure fig-29-01 対話型図解 29.1：$\pi(x)$、$\operatorname{li}(x)$（主値）、およびリーマンの近似関数$R(x)$の比較
@@ -339,12 +411,7 @@ $$
 2. 座標軸モードを「絶対値グラフ（左：個数 / 右：誤差）」と「誤差プロット（左：全体 / 右：ゼロ近傍拡大、または2項近似と$R(x)$非表示時は$\operatorname{li}(x)$の相対誤差を百分率で表示）」で切り替え、すべて$\text{近似}(x) - \pi(x)$の符号で統一した差と$\pi(x)$で割った相対誤差を調査点$x_0$で読み取ろう。観察範囲での$-\frac{1}{2}\operatorname{li}(\sqrt{x})$水準の偏りと$R(x) - \pi(x)$のゼロ軸近傍の振動を確認できるが、有限範囲と45項近似による数値実験であり、すべての$x$での改善や偏りの継続を保証するものではない（厳密な証明の代わりにはならない）。
 :::
 
----
-
-<a id="sec-29-2"></a>
-## §29.2 原論文の総括と167年残されたミッシングリンク
-
-1859年の原論文（全集第2版で約8ページ分、[`[Rie1859]`](../references/bibliography.md#bib-rie1859), [`[Wilk]`](../references/bibliography.md#bib-wilk)）の中で、**原論文が与えた導出**と、**将来の解析学へ託した宿題**、そして**今日への到達点**を誤解なく区別して整理しておこう：
+最後に、1859年の原論文（全集第2版で約8ページ分、[`[Rie1859]`](../references/bibliography.md#bib-rie1859), [`[Wilk]`](../references/bibliography.md#bib-wilk)）の中で、**原論文が与えた導出**と、**将来の解析学へ託した宿題**、そして**今日への到達点**を誤解なく区別して整理しておこう：
 
 1. **1859年の原論文が与えた導出**
    ハンケル路による$\zeta(s)$の全平面有理型接続、テータ変換による$\xi(s) = \xi(1 - s)$および整関数対称表示の導出（現代の証明の収束・積分交換の補足を踏まえた定式化が<!--ref:riemann-1859#thm-28-1|第{n}章 定理 {n}.1-->[第28章 定理 28.1](./ch28-reading-riemann-1859.md#thm-28-1)<!--/ref-->）、および$\frac{\log\zeta(s)}{s}$と$\Pi_0(x)$の接続式。
@@ -355,10 +422,12 @@ $$
 3. **167年間残されたただ一つの核心：リーマン予想（1859年〜2026年）**
    「$\xi(\frac{1}{2} + it)$の零点がすべて実数である（$\operatorname{Re}(\rho) = \frac{1}{2}$）」というリーマンの予想（*sehr wahrscheinlich*）は、1896年の素数定理の証明（次章<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）をもってしても未解決のまま167年間残り続けた。そして**2026年11月20日**に**レヴェント・アルポゲ**（Levent Alpöge）らがリーマン予想およびディリクレ$L$関数の一般化リーマン予想に対するLean 4形式証明と概説ノートを公表し（[`[Alp26]`](../references/bibliography.md#bib-alp26)）、コミュニティの整理リポジトリ（[`[LeanComm26]`](../references/bibliography.md#bib-leancomm26)）やLean FRO & Mathlib Initiativeの共同声明（[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)）、さらには独立した証明チェッカーによる機械検証（[`[Sut26]`](../references/bibliography.md#bib-sut26)）が報告された。一方で、クレイ数学研究所（CMI）の2026年12月4日の公式声明およびミレニアム懸賞問題の公式規定（[`[CMI26]`](../references/bibliography.md#bib-cmi26)）が明示する通り、形式証明の公開とLean 4カーネル・独立チェッカーによる機械検証の報告は、人間の数学者による深い数学的理解・書き直し、査読付き学術誌での出版と査読、ならびにCMIによるミレニアム懸賞問題の正式認定とは厳密に区別される段階にある。
 
+ここで再び具体的な点に戻って、本章で完成した明示公式が「まだ証明できていないこと」を確認しよう。たとえば$1 < x < 2$では素数冪がまだ1つもないため、<!--ref:riemann-prime-formula#thm-29-1|定理 {n}.1-->[定理 29.1](#thm-29-1)<!--/ref-->の零点振動項$-\sum \operatorname{Li}(x^\rho)$が主値$\operatorname{li}(x)$と$-\log 2$・正の積分項を正確に打ち消し合って$\Pi_0(x) = 0$を保ち、前章で手計算した$x = 8$では同じ公式が$\Pi_0(8) = \frac{14}{3}$を与えて有限メビウス反転から$\pi_0(8) = 4$を復元する（なお<!--ref:riemann-prime-formula#fig-29-01|対話型図解 {n}.1-->[対話型図解 29.1](#fig-29-01)<!--/ref-->で見た$R(x)$は最初の45項の数値実験であり、理論的証明とは区別される）。しかし、これで素数定理$\pi(x) \sim \operatorname{Li}(x)$すら直ちに証明できたわけではない。なぜなら、<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->の時点で分かっている零点の範囲は閉帯$0 \le \beta \le 1$だけであり、もし右端の境界$\beta = 1$に零点$\rho = 1 + i\gamma$が存在すれば、<!--ref:riemann-prime-formula#lem-29-1|補題 {n}.1-->[補題 29.1](#lem-29-1)<!--/ref-->の評価$\operatorname{Li}(x^\rho) = \frac{x^\rho}{\rho\log x} + R_\rho(x)$（$\lvert R_\rho(x)\rvert \le \frac{x^\beta}{\gamma^2(\log x)^2}$）が示す通り$\lvert x^\rho\rvert = x$となって$\operatorname{Li}(x^\rho)$が主項$\operatorname{li}(x)$と同じ$\frac{x}{\log x}$規模で振動し、$\psi(x)/x \to 1$さえ保証できないからである。そこで次章<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->では、直線$\operatorname{Re}(s) = 1$とそのすぐ左側から零点を定量的に追い出すことで、一切の未証明仮定に頼らない無条件の素数定理を完成させる。
+
 ---
 
-<a id="sec-29-3"></a>
-## §29.3 演習問題
+<a id="sec-29-4"></a>
+## §29.4 演習問題
 
 ---
 

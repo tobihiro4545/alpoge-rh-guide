@@ -1,14 +1,26 @@
 # 第<!--chnum:mollifiers-smoothed-primes-->23<!--/chnum-->章 軟化子と平滑化素数冪和——乗法的畳み込みと絶対収束ペロン表示
 
+<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で確立したメリン反転公式（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (2)）は、正の実軸上の重み関数$w(y)$を鉛直積分$\frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$で絶対収束のまま復元するために、空間側の連続性・有界性とメリン像の縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$を要求した。
+
+この要件を具体的な素数冪の点で見直してみよう。たとえば<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch--> §3.1 で調べた$x = 8 = 2^3$では、チェビシェフ関数$\psi(x) = \sum_{n \le x}\Lambda(n)$が$\psi(8-) = \log 420$から$\psi(8) = \log 840$へと$\Lambda(8) = \log 2$だけ垂直に跳ぶ。ここで$x$以下の素数冪だけを切り出そうとして生の階段重み$\mathbf{1}_{(0, 1]}(n/x)$を用いれば、そのメリン像$\frac{1}{s}$は縦方向に絶対可積分にならない。反対に、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->末尾で試した指数重み$e^{-n/x}$は絶対収束をもたらすものの、$n > x$の素数冪まで無限に混ぜてしまう。
+
+では、**有限な区間の外では恒等的に$0$でありながら実数全体で無限回微分可能な窓関数と対称軟化子**を初等関数からどう構成できるだろうか。そしてそれらで階段$\psi(x)$を撫でた平滑化関数$\psi_\varepsilon(x)$は跳びの点で何に収束し、メリン変換$\widetilde{w}(s)$にどれほど速い縦方向減衰を与えて平滑化素数冪和の絶対収束表示を導くのか。本章でこれらを順に証明しよう。
+
+---
+
 <a id="sec-23-1"></a>
 ## §23.1 コンパクト台バンプ関数と対称軟化子$\rho_\varepsilon$の構成
 
-階段関数$\psi(x)$は素数冪の点$x = p^k$で不連続な跳びを持つ。しかし、このギザギザした関数を直接いじる代わりに、微小幅$\varepsilon > 0$の滑らかな「ブラシ（軟化子）」で階段を優しく撫でてみよう。すると階段はたちまち無限回微分可能（$C^\infty$級）な坂道へと変わり、しかも極限$\varepsilon \to 0+$をとれば、**元の関数が連続な場所では元の値へ、跳びの点では左右極限の平均$\frac{1}{2}(F(x+) + F(x-))$へと収束する**！
+階段関数$\psi(x)$は素数冪の点$x = p^k$で不連続な跳びを持つ。しかし、このギザギザした関数を直接いじる代わりに、微小幅$\varepsilon > 0$の滑らかな「ブラシ（軟化子）」で階段を優しく撫でてみよう。すると階段は無限回微分可能（$C^\infty$級）な坂道へと変わり、しかも極限$\varepsilon \to 0+$をとれば、**元の関数が連続な場所では元の値へ、跳びの点では左右極限の平均$\frac{1}{2}(F(x+) + F(x-))$へと収束する**。
 
-まずは、有限な区間の外では恒等的に$0$であるにもかかわらず、実数全体で$C^\infty$級（無限回微分可能）という不思議な関数、すなわち**バンプ関数**（bump function）と**軟化子**（mollifier）を、一点の曖昧さもなく手で構成して$C^\infty$性を完全証明しよう<!--mn:mn-23-1-->。
+まず、有限区間の外で恒等的に$0$でありながら実数全体で$C^\infty$級になる関数を作る際、なぜ多項式の貼り合わせでは駄目なのかを2つの身近な例で確かめよう。
+1. 放物線$1 - t^2$を$\lvert t\rvert \ge 1$で$0$に切り落とした関数$f_1(t) := \max(0,\, 1 - t^2)$は$\mathbb{R}$上で連続だが、$t = \pm 1$における片側微分係数が$\mp 2$と$0$に食い違うため、1階微分でたちまち折れてしまう。
+2. それではと$t \le 0$で$0$、$t > 0$で$t^3$を継いだ関数$f_2(t) := \max(0, t)^3$を作ると、$t = 0$で2階導関数までは$0$で滑らかにつながるが、3階導関数が$0$から$6$へ跳んでしまう（高次の$t^m$に取り替えても$m$階導関数で必ず破綻する）。
+
+このようにべき関数では有限階で必ず角が出るため、有限区間の外で$0$のまま$C^\infty$級（無限回微分可能）な**バンプ関数**（bump function）と**軟化子**（mollifier）を作るには、$t = 0$で全階の微分が消える関数が必要になる<!--mn:mn-23-1-->。以下ではその一つの構成として、$t \to 0+$であらゆるべきより速く$0$へ減衰する$e^{-1/t}$（$t > 0$）を用い、端点$t = 0$で全階の導関数が存在して$0$に連続につながることを示す。
 
 ::: margin mn-23-1 | なぜ非解析関数が必要なのか | $C^\infty$級（無限回微分可能）
-各点の近傍で収束する局所べき級数で表される実解析関数$f$が区間$(-1, 0)$上で恒等的に$0$なら、すべての導関数が$0$となる集合$\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$の連結性から$f$は$\mathbb{R}$全体で$0$になってしまいます（複素正則関数の一致の定理<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->と同じ原理です）。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な$C^\infty$級関数**でなければならず、その典型が$t = 0$で各階微分がすべて$0$になる$e^{-1/t}$なのです。
+各点の近傍で収束する局所べき級数で表される実解析関数$f$が区間$(-1, 0)$上で恒等的に$0$なら、すべての導関数が$0$となる集合$\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$の連結性から$f$は$\mathbb{R}$全体で$0$になってしまいます——複素正則関数の一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）と同じ原理です。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な$C^\infty$級関数**でなければならず、その典型が$t = 0$で各階微分がすべて$0$になる$e^{-1/t}$なのです。
 :::
 
 <a id="lem-23-1"></a>
@@ -81,6 +93,15 @@ $$
 
 <a id="sec-23-2"></a>
 ## §23.2 乗法的畳み込みによる階段関数の平滑化と中点収束
+
+::: prereq
+### チェビシェフ関数$\psi(x)$ | <!--ref:prime-map#def-3-1|第{n}章 §{n}.1 定義 {n}.1-->[第3章 §3.1 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->
+素数冪の対数重みによる右連続な階段関数$\psi(x) = \sum_{n \le x}\Lambda(n)$。
+### 区分的連続関数と広義リーマン積分 | <!--ref:improper-integrals-fubini#def-18-1|第{n}章 §{n}.1 定義 {n}.1-->[第18章 §18.1 定義 18.1](./ch18-improper-integrals-and-fubini.md#def-18-1)<!--/ref-->
+局所区分的連続関数族$\mathrm{PC}_{\mathrm{loc}}((0, \infty))$とそのリーマン積分可能性。
+### 対称バンプ関数と単位元軟化子 | <!--ref:mollifiers-smoothed-primes#lem-23-1|§{n}.1 補題 {n}.1-->[§23.1 補題 23.1](#lem-23-1)<!--/ref-->
+台$[-\varepsilon, \varepsilon]$を持つ非負偶関数$\rho_\varepsilon \in C_c^\infty(\mathbb{R})$（$\int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)\,du = 1$）。
+:::
 
 いま得た対称軟化子$\rho_\varepsilon$を使って、今度はチェビシェフ関数$\psi(x)$や一般の区分的連続関数$F \colon (0, \infty) \to \mathbb{C}$を「対数スケール$u = \log x$で畳み込んで」滑らかに撫でてみよう。具体的には、**乗法的畳み込み**（multiplicative convolution）
 
@@ -225,7 +246,24 @@ $$
 
 となるため、$\lim_{\varepsilon \to 0+} F_\varepsilon(x_0) = \frac{1}{2}(F(x_0+) + F(x_0-))$が証明された。$\blacksquare$
 
-この<!--ref:mollifiers-smoothed-primes#thm-23-1|定理 {n}.1-->[定理 23.1](#thm-23-1)<!--/ref--> (3) は、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->で約束した「跳びの点では左右極限の平均$\psi_0(x) = \sum_{n \le x}' \Lambda(n)$をとる」という中点規約が、単なる記号の都合ではなく**対称な滑らか極限として解析的に必然の選択である**ことを鮮やかに物語っている（前章のディリクレ＝ジョルダンの定理における中点収束とちょうど対をなす事実である）。
+<!--ref:mollifiers-smoothed-primes#thm-23-1|定理 {n}.1-->[定理 23.1](#thm-23-1)<!--/ref--> (3) は、素数分布で標準的に用いる**中点正規化**
+
+$$
+\psi_0(x) := \frac{\psi(x+) + \psi(x-)}{2} = \sum'_{n \le x} \Lambda(n)
+$$
+
+が単なる記号の約束ではなく、**対称な滑らか極限として解析的に必然の選択である**ことを物語っている（ここで$\sum'_{n \le x}$は$x \in \mathbb{N}$のときだけ$n = x$の項に$\frac{1}{2}$を掛ける和を表す）。実際、これは加法側で扱った<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->のガウス近似単位元（<!--ref:fourier#lem-20-1|補題 {n}.1-->[補題 20.1](./ch20-fourier-transform-and-inversion.md#lem-20-1)<!--/ref--> (3)）や、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のディリクレ＝ジョルダンの定理（<!--ref:poisson-theta#thm-21-1|定理 {n}.1-->[定理 21.1](./ch21-fourier-series-poisson-and-theta.md#thm-21-1)<!--/ref--> (1)）における中点収束とちょうど乗法側で対をなす事実である。
+
+章頭で挙げた$x = 8 = 2^3$の例で具体的に検算してみよう。積分の窓$[8 e^{-\varepsilon},\, 8 e^{\varepsilon}]$が隣の素数冪である$7$と$9 = 3^2$を含まない幅——すなわち$8 e^{-\varepsilon} > 7$かつ$8 e^{\varepsilon} < 9$ゆえ$0 < \varepsilon < \log(9/8) \approx 0.1178$、たとえば$\varepsilon = 0.05$や$\varepsilon = 0.01$——になると、$u \in (0, \varepsilon]$では$8 e^{-u} \in [8 e^{-\varepsilon}, 8) \subset (7, 8)$より$\psi(8 e^{-u}) = \log 420$、$u \in [-\varepsilon, 0)$では$8 e^{-u} \in (8, 8 e^{\varepsilon}] \subset (8, 9)$より$\psi(8 e^{-u}) = \log 840 = \log 420 + \log 2$とそれぞれ定数になる。したがって$\int_{-\varepsilon}^0 \rho_\varepsilon(u)\,du = \int_0^\varepsilon \rho_\varepsilon(u)\,du = \frac{1}{2}$より、有限の$\varepsilon$のままですでに
+
+$$
+\psi_\varepsilon(8)
+= \frac{1}{2}\log 420 + \frac{1}{2}\log 840
+= \log 420 + \frac{1}{2}\log 2
+= \psi_0(8) \approx 6.3868
+$$
+
+が厳密に成り立つ。これに対して幅が広い$\varepsilon = 0.15$では窓が約$[6.886,\, 9.295]$に広がって$7$や$9$の跳びが混入するため、$\psi_{0.15}(8)$は$\psi_0(8)$からわずかにずれる（この違いは§23.4の対話型図解23.1で直接確かめられる）。
 
 ---
 
@@ -239,6 +277,8 @@ $$
 $\operatorname{Re}(s) > 1$上の絶対収束表示$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}$。
 ### メリン変換と反転公式 | <!--ref:mellin#thm-22-1|第{n}章 §{n}.2 定理 {n}.1-->[第22章 §22.2 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref-->
 基本帯領域での正則性とメリン反転公式$w(y) = \frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$。
+### 乗法的対称軟化子による平滑化 | <!--ref:mollifiers-smoothed-primes#thm-23-1|§{n}.2 定理 {n}.1-->[§23.2 定理 23.1](#thm-23-1)<!--/ref-->
+平滑化チェビシェフ関数$\psi_\varepsilon(x) = (\psi *_\times \widetilde{K}_\varepsilon)(x)$の定義と性質。
 :::
 
 いよいよ本章のクライマックスである。滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$を用意したとき、なぜそのメリン変換$\widetilde{w}(s)$が全複素平面の整関数になり、縦軸方向にどれほど速く減衰するのか、そしてなぜそのおかげで「平滑化素数和」が一点の収束問題も起こさずに絶対収束ペロン積分として書き表されるのかを証明しよう。
@@ -307,7 +347,7 @@ s\,\widetilde{w}(s)
 \end{aligned}
 $$
 
-が成り立つ。$w \in C_c^\infty((0, \infty))$のとき$\theta_x w = x w'$も同じ区間$[a, b]$内に台を持つ$C_c^\infty((0, \infty))$の元であるから、$N$に関する帰納法で直ちにすべての$N \in \mathbb{Z}_{\ge 0}$に拡張される。
+が成り立つ。$w \in C_c^\infty((0, \infty))$のとき$\theta_x w = x w'$も同じ区間$[a, b]$内に台を持つ$C_c^\infty((0, \infty))$の元であるから、$N$に関する帰納法によりすべての$N \in \mathbb{Z}_{\ge 0}$で同じ部分積分恒等式が成り立つ。
 
 これより$c_1 \le \sigma \le c_2$の範囲の任意の$s = \sigma + it$に対して、$x \in [a, b]$で単調性から$x^{\sigma - 1} \le \max(x^{c_1 - 1},\, x^{c_2 - 1}) \le \max\bigl(a^{c_1 - 1},\, a^{c_2 - 1},\, b^{c_1 - 1},\, b^{c_2 - 1}\bigr) =: M_{a, b, c_1, c_2}$が成り立つから、
 
@@ -358,7 +398,7 @@ $$
 通常のディリクレ級数の教科書では「絶対収束するので和と積分を交換する」と一行で済ませがちですが、本書では<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->で広義リーマン積分に対する優収束・項別交換定理を基礎から完全証明してあるため、この和と積分の交換にも一点の論理的ギャップがありません。
 :::
 
-**(3)** 第1の等式は<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->により$a_n = \Lambda(n)$のディリクレ級数$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \Lambda(n)n^{-s}$が$\operatorname{Re}(s) > 1$で絶対収束することから、(2)の特別な場合（$\sigma_a = 1$）として直ちに従う。
+**(3)** 第1の等式は<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->により$a_n = \Lambda(n)$のディリクレ級数$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=1}^\infty \Lambda(n)n^{-s}$が$\operatorname{Re}(s) > 1$で絶対収束することから、(2)の特別な場合（$\sigma_a = 1$）として得られる。
 
 後半の平滑化チェビシェフ関数$\psi_\varepsilon(x) = (\psi *_\times \widetilde{K}_\varepsilon)(x)$について確認しよう。まず定義式と$F = \psi$（$y > 0$で$\psi(y) = \sum_{n \le y}\Lambda(n)$）を代入すると、有限和ゆえ和と積分を交換して
 
@@ -373,7 +413,7 @@ $$
 
 と書き表せる（ここで$w_\varepsilon(y) := \int_{-\varepsilon}^\varepsilon \mathbf{1}_{(0, 1]}(y e^u)\rho_\varepsilon(u)\,du = \int_{-\infty}^{-\log y}\rho_\varepsilon(u)\,du$であり、$y > e^\varepsilon$ではすべての$u \in [-\varepsilon, \varepsilon]$で$y e^u > 1$、また$y = e^\varepsilon$でも$y e^u \le 1$となるのは左端点$u = -\varepsilon$のみで積分に寄与しないため$y \ge e^\varepsilon$で$w_\varepsilon(y) = 0$、一方$0 < y \le e^{-\varepsilon}$ではすべての$u \in [-\varepsilon, \varepsilon]$で$y e^u \le 1$ゆえ恒等的に$w_\varepsilon(y) = 1$である）。
 
-$w_\varepsilon$は原点近傍で$1$のまま留まるためコンパクト台ではないが、$0 < y \le e^{-\varepsilon}$上で定数$1$・それ以上で$C^\infty$級かつ台の上端が$e^\varepsilon$ゆえ、$\operatorname{Re}(s) > 0$においてメリン変換
+このように$w_\varepsilon$は原点近傍で定数$1$のまま留まるため、コンパクト台窓$w \in C_c^\infty((0, \infty))$とは構造が異なる。$w$のメリン変換$\widetilde{w}(s)$は全複素平面の整関数であったのに対し、$w_\varepsilon$は$0$側を切っていないため基本帯領域が右半平面$\operatorname{Re}(s) > 0$に限られ、次に示す通り$s = 0$に単純極$\frac{1}{s}$を残す。$\operatorname{Re}(s) > 0$においてメリン変換
 
 $$
 \begin{aligned}
@@ -412,8 +452,26 @@ $$
 <a id="sec-23-4"></a>
 ## §23.4 軟化子の空間バンド幅$\varepsilon$とメリン急減衰の双対性
 
-ここで立ち止まって、<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) の最後の式を見つめてみよう！
-平滑化前の生の階段関数$\psi_0(x)$のペロン積分核は$\frac{1}{s}$であり、これは$\lvert t\rvert \to \infty$で$1/\lvert t\rvert$の速度でしか減らない（絶対収束しない！）。ところが空間側で対数スケール幅$\varepsilon$の軟化子と乗法的畳み込みを施した（メリン側では$\widetilde{\kappa_\varepsilon}(s)$を1つ掛けた）だけで、積分核は$\frac{\widetilde{\kappa_\varepsilon}(s)}{s}$へと化け、**分子の$\widetilde{\kappa_\varepsilon}(s)$が$t \to \pm\infty$で$(1 + \lvert t\rvert)^{-N}$の急減衰をもたらす**ため、積分が一瞬にして完全な絶対収束の安全な海へ着水するのである。しかも$\varepsilon \to 0+$のとき$\widetilde{\kappa_\varepsilon}(s) = \int_{-\varepsilon}^\varepsilon \rho_\varepsilon(u)e^{su}\,du = \int_{-1}^1 \rho(v)e^{\varepsilon s v}\,dv \to 1$ゆえ、$\varepsilon$を小さくするほど周波数尺度$1/\varepsilon$を目安として「$\lvert t\rvert$が$1/\varepsilon$程度までは応答を残し、$\lvert t\rvert \gg 1/\varepsilon$で急激に減衰するローパス・フィルター」として働くことが手に取るように分かる。
+::: prereq
+### 乗法的対称軟化子の平滑化と中点収束 | <!--ref:mollifiers-smoothed-primes#thm-23-1|§{n}.2 定理 {n}.1-->[§23.2 定理 23.1](#thm-23-1)<!--/ref-->
+連続区間上の一様収束と跳びの点における$\psi_\varepsilon(x_0) \to \psi_0(x_0)$の中点収束。
+### 平滑化素数冪和の絶対収束ペロン表示 | <!--ref:mollifiers-smoothed-primes#thm-23-2|§{n}.3 定理 {n}.2-->[§23.3 定理 23.2](#thm-23-2)<!--/ref-->
+コンパクト台窓の$\widetilde{w}$および階段軟化子の$\widetilde{w_\varepsilon}(s) = \widetilde{\kappa_\varepsilon}(s)/s$がもたらす急減衰。
+:::
+
+<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) の最後の式を立ち止まって眺めてみよう。平滑化前の生の階段関数$\psi_0(x)$に対応するペロン積分核は$\frac{1}{s}$であり、$\lvert t\rvert \to \infty$で$1/\lvert t\rvert$の速さでしか減らず絶対可積分にならない。ところが空間側で対数スケール幅$\varepsilon$の軟化子と乗法的畳み込みを施す——すなわちメリン側で$\widetilde{\kappa_\varepsilon}(s)$を掛ける——だけで積分核は$\frac{\widetilde{\kappa_\varepsilon}(s)}{s}$に変わり、分子の$\widetilde{\kappa_\varepsilon}(s)$が任意の$N$に対して$(1 + \lvert t\rvert)^{-N}$の急減衰をもたらすため、線積分が絶対収束になる。
+
+このとき「空間幅$\varepsilon$」と「周波数側の減衰が始まる目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$」がなぜ反比例するのかは、置換$u = \varepsilon v$を施した表示
+
+$$
+\widetilde{\kappa_\varepsilon}(\sigma + it)
+= \int_{-1}^{1} \rho(v)\,e^{\varepsilon(\sigma + it)v}\,dv
+$$
+
+から読み取れる。$\lvert t\rvert \ll 1/\varepsilon$の範囲では位相$\varepsilon t v$がほとんど回らないため$\widetilde{\kappa_\varepsilon}(\sigma + it)$は$1$に近く、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$も生の核$1/\lvert c + it\rvert$とほぼ同じ曲線を描く。しかし$\lvert t\rvert \gg 1/\varepsilon$に入ると、部分積分1回ごとに因子$(\varepsilon s)^{-1}$が掛かって急速に減衰する。$\varepsilon$を小さくするほど空間側の丸めは鋭くなる一方、周波数側の有効帯域$1/\varepsilon$が広がるという**空間解像度と周波数減衰の不確定性双対**を、続く<!--ref:mollifiers-smoothed-primes#fig-23-01|対話型図解 {n}.1-->[対話型図解 23.1](#fig-23-01)<!--/ref-->で次の3点に注目して照合しよう：
+1. 左パネルで$x = 8$などの素数冪を選び$\varepsilon = 0.15 \to 0.05 \to 0.01$と狭めるとき、近隣の素数冪が窓$[x e^{-\varepsilon}, x e^{\varepsilon}]$から抜けた段階で値が中点$\psi_0(x)$へ一致する様子と、連続点上の一様近似。
+2. 右パネルの対数縦軸で、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$の曲線が低い$\lvert t\rvert$では生の核$1/\lvert c + it\rvert$に沿い、目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$の周辺から急激に下へ折れ曲がる様子。
+3. スライダーで$\varepsilon$を小さくしたときに左パネルの坂道が急峻になるのと引き換えに、右パネルの折れ曲がり位置$T_{\mathrm{eff}} = 1/\varepsilon$が外側へ遠ざかる連動。
 
 ::: tip ここを覚えておこう（後の章への伏線）
 <!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref-->の2種類の平滑化素数和、
@@ -421,13 +479,13 @@ $$
 1. コンパクト台窓関数による局所平滑化素数和$\sum \Lambda(n) w(n/x)$
 2. 対称軟化子による階段近似$\psi_\varepsilon(x) = \sum \Lambda(n) w_\varepsilon(n/x)$
 
-および本章で整えた「重みを付けて素数和を平滑化しメリン変換で扱う」考え方は、この先の章と第V部・第VIII部へと次のように展開します。
+および本章で整えた「重みを付けて素数和を平滑化しメリン変換で扱う」考え方は、後の部へ次のように引き継がれます。
 - **<!--ch:distributions-weil..weil-explicit-formula-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->**
-  (1)における$\widetilde{w}(s)$の任意の多項式より速い急減衰と有理型極の構造だけを使い、積分路を左へ移すことで**ヴェイユ型平滑化明示公式**を1行の条件収束トラブルもなしに完全証明します。
-- **第V部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
-  対称軟化子$\psi_\varepsilon(x)$と階段$\psi(x)$の幅$\varepsilon$による挟み撃ち自体は本章の<!--ex:mollifiers-smoothed-primes#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->で扱い、第V部の片側帰着では同じ$C_c^\infty$窓や軟化子幅の最適化を使うわけではありませんが、平滑化とメリン変換の手法が土台になります。<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では$\zeta(s)$に対し重み$(x/n - 1)_+$の残差$G(x) = \sum_{n=1}^\infty \Lambda(n)(x/n - 1)_+ - x\log x + (1 + \gamma_{\mathrm{E}})x$を任意に大きな$Y$の長い窓$[Y, Y^{3/2}]$上で片側評価する帰着（[`[Rub26]`](../references/bibliography.md#bib-rub26)）を、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理のもとで合同類$n \equiv 1 \pmod q$と因子$1 - \chi_{-d}(n)$を入れた実重み残差$R_q(x)$の十分大きな全実数$x$での片側評価への帰着（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を確立します。
-- **第VIII部（<!--ch:theta-kernels-seesaw..long-window-comparison-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）**
-  レヴェント・アルポゲの原版[`[Alp26]`](../references/bibliography.md#bib-alp26)でも、本書の主経路（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）が沿う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)でも、$C_c^\infty((0, \infty))$の窓そのものは使いません。主経路では二本のテータリフト鎖とシーソー恒等式（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）、二次モーメントを用いて平行移動した像から多数の一次独立なベクトルを選び出す定理B（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）、グラム行列式の解析的上界である定理A（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）、エルミート空間の二重化・ラリス内積公式と算術的下界である定理C（<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）へと進みます。保型・高さの諸評価やラリス内積公式にはこれら文献の結果を用い、定理B・定理A・定理Cから主要不等式$(\star)$と$R_q(x)$の評価を経てディリクレGRHとRHを導く部分を本書で証明します（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）。さらに<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->では、原版ゼータ解説[`[Rub26]`](../references/bibliography.md#bib-rub26)の主要不等式$(M)$・長い窓の経路と比較します。
+  (1)の$w \in C_c^\infty((0, \infty))$が持つ急減衰と超関数の視点を用い、積分路を左へ移すことで**ヴェイユ型平滑化明示公式**を絶対収束の範囲で完全に証明します。
+- **第VIII部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）および第IX部（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
+  対称軟化子$\psi_\varepsilon(x)$と階段$\psi(x)$の単調性による挟み撃ち自体は本章の<!--ex:mollifiers-smoothed-primes#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->で扱い、第VIII部・第IX部の片側帰着では同じ$C_c^\infty$窓や軟化子幅の最適化を使うわけではありません。その代わりに<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$——メリン核$\frac{1}{s(s - 1)}$は$\lvert t\rvert^{-2}$の減衰で絶対収束を保ちつつ$\mathbb{C}$上に零点を持たない点に強みがあります（[`[Rub26]`](../references/bibliography.md#bib-rub26)）——を、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理のもとで合同条件と二次指標因子を入れた実重み残差$R_{q_0}(x)$の片側評価への帰着（[`[Ser26]`](../references/bibliography.md#bib-ser26)）を確立します。
+- **第XIV部〜第XVI部（<!--ch:theta-kernels-seesaw..long-window-comparison-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）**
+  原論文[`[Alp26]`](../references/bibliography.md#bib-alp26)でも、主経路（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）が沿う短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)でも、$C_c^\infty((0, \infty))$の窓そのものは使いませんが、数体と保型形式の連鎖テータリフトおよび高さ・内積評価を経て上記の実重み残差を評価し、ディリクレGRHとリーマン予想を完結させます——さらに<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->では[`[Rub26]`](../references/bibliography.md#bib-rub26)の原版経路とも比較します。
 :::
 
 <a id="fig-23-01"></a>
@@ -435,6 +493,10 @@ $$
 1. 左パネルでは軟化子幅$\varepsilon \in [0.005, 0.25]$（および3種のプリセット）と選択点$x$・比較区間（$[2, 30]$と$[2, 120]$）を操作し、鋭い階段関数$\psi(x)$が乗法バンド$[x e^{-\varepsilon}, x e^\varepsilon]$上で$C^\infty$級の滑らかな曲線$\psi_\varepsilon(x)$へ丸められる様子と、$\varepsilon \to 0+$で各跳びが中点値$\psi_0(p^k)$へ近づく挙動を観察しよう（有限の$\varepsilon > 0$では近傍の別の素数冪が窓に混入するため必ずしも中点値に一致せず、また数値欄の右側バンド幅$(e^\varepsilon - 1)x$は空間側の幅の指標であって関数値誤差$\lvert\psi_\varepsilon(x) - \psi(x)\rvert$の上界ではない）。
 2. 右パネルでは垂直位置$c \in \{0.5, 1.5\}$、縦軸（対数・線形）、横軸（$[0, 120]$・$[-120, 120]$）を切り替え、メリン核$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$と生のペロン核$1/\lvert c + it\rvert$を比較しよう。減衰が始まる目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$（$1/\varepsilon > 120$のとき、たとえば$\varepsilon = 0.005$では表示範囲外となるため数値欄のみ表示）が$\varepsilon$に反比例して広がる不確定性双対を実感できる（各値は64点ガウス＝ルジャンドル求積による浮動小数点近似であり、<!--ref:mollifiers-smoothed-primes#thm-23-1|定理 {n}.1-->[定理 23.1](#thm-23-1)<!--/ref-->・<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref-->の厳密な証明に代わるものではない）。
 :::
+
+ここで冒頭の$x = 8 = 2^3$の素数冪和にもう一度戻ろう。区間$[7.5, 8.5]$のような小さな区間に台を持つ滑らかな局所窓$w(n/x)$を用いれば、$x = 1$では$\sum_{n=2}^\infty \Lambda(n)w(n) = \Lambda(8)w(8) = (\log 2)w(8)$のように有限個の素数冪だけを取り出せる一方、<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) によってそれは直線$\operatorname{Re}(s) = c > 1$上の絶対収束積分$\frac{1}{2\pi i}\int_{(c)} (-\zeta'(s)/\zeta(s))\widetilde{w}(s)x^s\,ds$として完全に表現された。
+
+残された問いは次の2つに分かれる。まず空間側で見たとき、滑らかな窓$w(\cdot/x)$を当てて素数冪ごとの和を取り出す操作は「階段$\psi(x)$の微分」としてどう理解でき、加法座標と対数座標では許容される試験関数の広がりがどう違うのか——これを次章（<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->）で定式化する。そして複素平面側で積分路を左へ移動して極や零点の寄与を取り出したとき、素数冪の和とゼータ零点の和を結ぶ双対公式はどのような姿をとるのか——これを<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で証明する。
 
 ---
 
@@ -445,15 +507,15 @@ $$
 
 <a id="col-23-01"></a>
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ヤルマル・メリンの変換理論と解析的整数論の「平滑化」技法
-#### 1. フィンランドの解析学者メリンとカーエン（19世紀末から20世紀初頭）
+#### 1. フィンランドの解析学者メリンとカエン（19世紀末から20世紀初頭）
 
 **ヤルマル・メリン**（Robert Hjalmar Mellin）は19世紀末から20世紀初頭にかけて、ガンマ関数や超幾何関数の研究のなかで今日「メリン変換」と呼ばれる積分変換と反転の関係を体系化し、1910年にはその成果を総括した論文（[`[Mel1910]`](../references/bibliography.md#bib-mel1910)）を発表した。
 
-同じ19世紀末の1894年には、フランスの数学者**ウジェーヌ・カーエン**（Eugène Cahen）が学位論文（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）において、現代の記法で書けば$e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（$x > 0,\ c > 0$、本節の「カーエン＝メリン積分」）にあたる積分表示を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時は収束条件の厳密な扱いになお課題が残っており、一般ディリクレ級数の和や反転公式をめぐる理論は、1908年の**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->）の論文（[`[Per1908]`](../references/bibliography.md#bib-per1908)）や、1915年の**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）と**マルセル・リース**（Marcel Riesz）の著書（[`[HR1915]`](../references/bibliography.md#bib-hr1915)）をはじめとする20世紀初頭の研究を通じて次第に整備されていった。
+同じ19世紀末の1894年には、フランスの数学者**ウジェーヌ・カエン**（Eugène Cahen）が学位論文（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）において、現代の記法で書けば$e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$（$x > 0,\ c > 0$、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->の「カエン＝メリン積分」）にあたる積分表示を用いて一般ディリクレ級数の和の振る舞いを解析し、整数論における積分変換の威力を示した。ただし19世紀末の当時は収束条件の厳密な扱いになお課題が残っており、一般ディリクレ級数の和や反転公式をめぐる理論は、1908年の**オスカー・ペロン**（Oskar Perron、<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->）の論文（[`[Per1908]`](../references/bibliography.md#bib-per1908)）や、1915年の**ゴッドフレイ・ハロルド・ハーディ**（Godfrey Harold Hardy）と**マルセル・リース**（Marcel Riesz）の著書（[`[HR1915]`](../references/bibliography.md#bib-hr1915)）をはじめとする20世紀初頭の研究を通じて次第に整備されていった。
 
 #### 2. 「平滑化」という現代数論の共通言語
 
-リーマンの1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）や1895年のフォン・マンゴルトの証明（[`[Man1895]`](../references/bibliography.md#bib-man1895)）は、鋭い階段関数$\mathbf{1}_{(0,1)}(t) + \tfrac{1}{2}\mathbf{1}_{\{1\}}(t)$（$t > 0$、跳びでは中点規約）のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える多くの問題で、まず**滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$や軟化子**などの重みを使って問題を「平滑化」してから解析し、必要に応じて軟化子の幅を詰めて元の階段へ比較したり（<!--ex:mollifiers-smoothed-primes#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->）、あるいは第V部（<!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で扱うように別の実重み付き残差の片側評価からメリン変換とランダウの正値性定理で直接零点の制限を導いたりする戦術が広く用いられている。
+リーマンの1859年論文（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）や1895年のフォン・マンゴルトの証明（[`[Man1895]`](../references/bibliography.md#bib-man1895)）は、鋭い階段関数$\mathbf{1}_{(0,1)}(t) + \tfrac{1}{2}\mathbf{1}_{\{1\}}(t)$（$t > 0$、跳びでは中点規約）のまま素数を数えようとする古典的な挑戦であった。しかし20世紀後半以降の現代解析的整数論では、素数を数える多くの問題で、まず**滑らかなコンパクト台関数$w \in C_c^\infty((0, \infty))$や軟化子**などの重みを使って問題を「平滑化」してから解析し、必要に応じて軟化子の幅を詰めて元の階段へ比較したり（<!--ex:mollifiers-smoothed-primes#exr-23-2|問題 {n}.2-->[問題 23.2](../exercises/ex23.md#exr-23-2)<!--/ex-->）、あるいは第VIII部（<!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）や第IX部（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で扱うように別の実重み付き残差の片側評価からメリン変換とランダウの正値性定理で直接零点の制限を導いたりする戦術が広く用いられている。
 
-なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->）では、まさにこの軟化子とテスト関数$C_c^\infty$を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」することでヴェイユ型明示公式の驚くべきシンプルさに触れることになる。
+なお、このアイデア自体は解析的整数論に限られたものではなく、1930〜1940年代にかけて偏微分方程式論や超関数論で**セルゲイ・ソボレフ**（Sergei Sobolev）、**クルト・オットー・フリードリヒス**（Kurt Otto Friedrichs）、**ローラン・シュワルツ**（Laurent Schwartz）らが弱解や超関数の滑らかな近似に体系的に活用した軟化子（今日「フリードリヒス軟化子」の名でも広く知られる）とも同じ精神を共有している。次章（<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->）では、この軟化子と試験関数$C_c^\infty$を土台にして**シュワルツ超関数**の言葉を構築し、素数の階段を「微分」したうえで<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->のヴェイユ型明示公式へつないでいく。
 :::

@@ -1,35 +1,28 @@
 # 第<!--chnum:mellin-->22<!--/chnum-->章 対数スケールのメリン変換——基本帯領域の正則性とメリン反転公式
 
-<!--ch:improper-schwartz..poisson-theta-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->を通じて、私たちは加法群$(\mathbb{R}, +)$上の関数を「純粋な波$e^{2\pi i x y}$」へと分解し、また復元する**フーリエ変換**・**フーリエ反転公式**・**ポアソン和公式**を完成させた。
+<!--ch:improper-schwartz..poisson-theta-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->を通じて、私たちは加法群$(\mathbb{R}, +)$上の関数を純粋な波$e^{2\pi i x y}$へと分解し、また復元する**フーリエ変換**・**フーリエ反転公式**・**ポアソン和公式**・ヤコビのテータ反転$\theta(1/t) = \sqrt{t}\,\theta(t)$を確立した。
 
-ところが、素数分布の主役であるディリクレ級数やオイラー積が住んでいるのは、足し算ではなく**掛け算の世界**（乗法群$(\mathbb{R}_{>0}, \times)$）である。素数冪$n = p^k$の寄与が複素変数$s$のもとで$n^{-s}$というべき乗を伴って現れ、積分核にも$x^{s-1}\,dx = x^s\,\frac{dx}{x}$が現れるのは、すべて掛け算に対して不変な測度$\frac{dx}{x}$が背後で働いているからにほかならない<!--mn:mn-22-1-->。
+ところが素数分布の解析では、変数は足し算ではなく**掛け算の世界**（乗法群$(\mathbb{R}_{>0}, \times)$）で動く。たとえば<!--ref:zeta-wall#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-log-derivative-and-real-wall.md#thm-5-2)<!--/ref-->で導いた
+
+$$
+-\frac{\zeta'(s)}{\zeta(s)} = s \int_1^\infty \frac{\psi(x)}{x^{s + 1}}\,dx \qquad (s > 1)
+$$
+
+や素数冪和のディリクレ級数$\sum \Lambda(n)n^{-s}$では、平行移動$x + m$ではなくスケール比$x/n$やべき乗$x^{-s}$が主役になり、積分の背後でも掛け算に対して不変な測度$\frac{dx}{x}$が働いている<!--mn:mn-22-1-->。しかも<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->の段階では、階段関数$\psi(x)$から$-\zeta'(s)/\zeta(s)$を作る「順方向の積分」しか手元になく、複素平面上の対数微分$-\zeta'(s)/\zeta(s)$や$\Gamma(s)$から元の正の実軸上の関数$f(x)$を取り戻す逆変換をまだ持っていなかった。
 
 ::: margin mn-22-1 | 掛け算を足し算に翻訳する | 掛け算に対して不変な測度$\frac{dx}{x}$
 微分積分学において$\frac{d}{du} = x\frac{d}{dx}$であり、$dx/x = du$です。したがって正の実軸$(0, \infty)$上でスケール変換$x \mapsto ax$（$a > 0$）を行うことは、対数座標$u = \log x$の上で平行移動$u \mapsto u + \log a$を行うことと完全に等価です。
 :::
 
-では、足し算のレンズであるフーリエ変換に、対数による座標変換$x = e^u$（$u = \log x$）を施して「掛け算の世界」へ持ち込むと何が起きるだろうか。それこそが、正の実軸$(0, \infty)$上の関数を複素右半平面・帯領域の正則関数へ翻訳する**メリン変換**（Mellin transform）
+そこで本章が解くべき問いは明確である。対数座標変換$x = e^u$（$u = \log x$）によってフーリエ変換を正の実軸$(0, \infty)$へ持ち込んだ**メリン変換**（Mellin transform）
 
 $$
-\widetilde{f}(s) := \int_0^\infty f(x) x^{s-1}\,dx
+\widetilde{f}(s) := \int_0^\infty f(x) x^{s - 1}\,dx
 $$
 
-である。実に<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s-1}\,dx$（$\operatorname{Re}(s) > 0$）は、指数関数$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-prime-formula-->[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）でリーマンが$\operatorname{Re}(s) > 1$においてテータ関数$\frac{1}{2}(\theta(x) - 1)$のメリン変換$\int_0^\infty \frac{1}{2}(\theta(x) - 1)x^{s/2 - 1}\,dx = \pi^{-s/2}\Gamma(s/2)\zeta(s)$から$\xi(s)$を生み出す積分も、すべてメリン変換の言葉で統一される。
+は、複素平面上のどのような帯領域で正則になり、どのような条件のもとで鉛直直線$\operatorname{Re}(s) = c$上の複素線積分によって元の関数$f(x)$を復元できるのか。実に<!--ch:gamma-function-->[第12章](./ch12-gamma-function-and-reflection.md)<!--/ch-->で出会ったガンマ関数$\Gamma(s) = \int_0^\infty e^{-x} x^{s - 1}\,dx$（$\operatorname{Re}(s) > 0$）は$f(x) = e^{-x}$のメリン変換そのものであり、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->の$\Gamma(s)\zeta(s) = \int_0^\infty \frac{x^{s - 1}}{e^x - 1}\,dx$（$\operatorname{Re}(s) > 1$）も、後章（<!--ch:riemann-1859..riemann-prime-formula-->[第28章](./ch28-reading-riemann-1859.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）でリーマンがテータ関数$\frac{1}{2}(\theta(x) - 1)$から$\xi(s)$を導く積分も、すべてこのメリン変換の言葉で統一される。
 
-しかし本章が目指すもう一つの、そして次章（<!--ch:distributions-weil-->[第24章](./ch24-distributions-and-weil-explicit-formula.md)<!--/ch-->）をはじめ現代解析的整数論と本書後半（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->、<!--ch:theta-kernels-seesaw..long-window-comparison-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）の議論を支える決定的な狙いは、「**階段を滑らかに撫でる**」ことにある。
-
-チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$は、素数冪$n = p^k$を跨ぐたびに垂直にジャンプする鋭い階段関数である。この「鋭い切れ端」（指示関数$\mathbf{1}_{(0, 1]}(n/x)$）を直接複素積分で切り出そうとすると、境界の収束が$1/s$のゆっくりした減衰にしかならず、絶対収束が壊れてしまう（その厳しい精密評価には<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切りペロン公式と零点回避技法が必要となる）。
-
-これに対して、$0$側も切り落としたコンパクト台の$C^\infty$級窓関数$w \in C_c^\infty((0, \infty))$を重みに選んだり、あるいは$0$の近傍では$1$に留めたまま指示関数$\mathbf{1}_{(0, 1]}(y)$の角（$y = 1$）だけを対称な軟化子で「撫でて」丸めた滑らかな切断重み$w_\varepsilon$を用いたりすると、事態は劇的に一変する。部分積分を何回でも繰り返せるため、メリン変換$\widetilde{w}(\sigma + it)$（および$\operatorname{Re}(s) > 0$上の$\widetilde{w_\varepsilon}(\sigma + it)$）は縦方向$t \to \pm\infty$に任意の多項式より速く急減衰し、任意の$c > 1$と$x > 0$に対して平滑化された素数和
-
-$$
-\begin{aligned}
-&\sum_{n=1}^\infty \Lambda(n)\,w\!\left(\frac{n}{x}\right) \\
-&\quad = \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\widetilde{w}(s)\,x^s\,ds
-\end{aligned}
-$$
-
-（および$w_\varepsilon$に対する同型の公式）が**一点の留保もなく絶対収束**として成立するのである！ なぜ対称な軟化子で階段を撫でると跳びの点では自然に中点$\frac{1}{2}(\psi(x+) + \psi(x-))$に収束するのか、そしてなぜ「重みを付けて素数和を平滑化しメリン変換で解析する」という発想がリーマン予想への現代的アプローチ（第V部・第VIII部）の基礎となるのか。本章でその解析的基礎を一歩ずつ完全に証明しよう。
+本章ではまず基本帯領域の正則性とメリン反転公式・メリン＝パーセバル等式・カエン＝メリン積分を証明し、続く<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->でコンパクト台窓関数と軟化子によって素数冪和の絶対収束ペロン表示を組み立てる土台を整える。
 
 ---
 
@@ -37,17 +30,18 @@ $$
 ## §22.1 対数座標変換$x = e^u$とメリン変換の基本帯領域
 
 ::: prereq
-### 広義二重積分の順序交換定理（絶対可積分型） | <!--ref:improper-integrals-fubini#thm-18-2|第{n}章 §{n}.3 定理 {n}.2-->[第18章 §18.3 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->
-固定した局所有限格子に基づく区分的連続性（格子条件）・両方向の局所一様尾部優支配・絶対値の反復可積分性のもとでのフビニ型反復積分順序交換。
-### パラメータ付き広義積分の正則性定理 | <!--ref:identity-continuation#thm-8-4|第{n}章 §{n}.3 定理 {n}.4-->[第8章 §8.3 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->
-開領域上でパラメータ正則・広義一様支配される広義積分の正則性と積分記号下の微分。
-### フーリエ反転公式 | <!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
-有界・連続かつ可積分でフーリエ像も可積分な関数の反転公式$f(u) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i u y}\,dy$。
-### 複素スターリングの公式 | <!--ref:stirling-jensen#thm-15-1|第{n}章 §{n}.2 定理 {n}.1-->[第15章 §15.2 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->
-角領域$\lvert\arg s\rvert \le \pi - \delta$における$\operatorname{Log}\Gamma(s)$の漸近展開と鉛直方向指数減衰。
+### 区分的連続関数と広義リーマン積分 | <!--ref:improper-integrals-fubini#def-18-1|第{n}章 §{n}.1 定義 {n}.1-->[第18章 §18.1 定義 18.1](./ch18-improper-integrals-and-fubini.md#def-18-1)<!--/ref-->
+有界閉区間上の区分的連続関数と実軸上の広義リーマン積分の基本性質。
+### フーリエ変換と反転公式 | <!--ref:improper-schwartz#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-improper-integrals-and-schwartz-space.md#def-19-1)<!--/ref-->・<!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
+実数直線上のフーリエ変換$\widehat{g}(y) = \int_{-\infty}^\infty g(u)e^{-2\pi i u y}\,du$と逆フーリエ核$e^{2\pi i u y}$。
 :::
 
-まず、メリン変換と複素平面上の鉛直積分路を正確に定義する。本書の記号規約に従い、メリン変換を$\widetilde{f}(s)$、垂線$\operatorname{Re}(s) = c$上の線積分を$\frac{1}{2\pi i}\int_{(c)}$と表記する。
+まず、メリン変換と複素平面上の鉛直積分路を正確に定義する。その前に、なぜ収束域が「半平面」ではなく左右を挟まれた「帯領域」になり得るのかを、2つの具体的な関数で確かめておこう。
+
+1. $f_1(x) = e^{-x}$の場合：$x \to \infty$では任意の$\sigma = \operatorname{Re}(s)$で指数減衰が勝つ一方、$x \to 0+$では被積分関数の大きさが$e^{-x}x^{\sigma - 1} \sim x^{\sigma - 1}$となるため、広義積分が絶対収束するには$\sigma > 0$が必要十分である。ゆえに収束域は右半平面$\{s \in \mathbb{C} : 0 < \operatorname{Re}(s) < +\infty\}$になる。
+2. $f_2(x) = \frac{1}{1 + x}$の場合（<!--ref:residues#thm-9-4|第{n}章 定理 {n}.4-->[第9章 定理 9.4](./ch09-laurent-series-and-residues.md#thm-9-4)<!--/ref-->）：$x \to 0+$での可積分性から$\sigma > 0$が課されるだけでなく、$x \to \infty$では$\frac{x^{\sigma - 1}}{1 + x} \sim x^{\sigma - 2}$となるため$\sigma - 2 < -1$すなわち$\sigma < 1$も同時に課される。この結果、基本帯領域は有限幅の帯$\{s \in \mathbb{C} : 0 < \operatorname{Re}(s) < 1\}$に限られる。
+
+なお<!--ref:zeta-wall#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-log-derivative-and-real-wall.md#thm-5-2)<!--/ref-->の積分$\int_1^\infty \psi(x)x^{-s-1}\,dx$は、$f(x) = \psi(x)\mathbf{1}_{[1, \infty)}(x)$が$x \to 0+$で$0$、$x \to \infty$で$O(x)$ゆえ基本帯領域$(-\infty, -1)$を持ち、引数を$-s$にとった値$\widetilde{f}(-s)$（$\operatorname{Re}(s) > 1$）にあたる。本書の記号規約に従い、メリン変換を$\widetilde{f}(s)$、垂線$\operatorname{Re}(s) = c$上の線積分を$\frac{1}{2\pi i}\int_{(c)}$と表記する。
 
 <a id="def-22-1"></a>
 > **定義 22.1（メリン変換・収束帯と鉛直積分記号）**
@@ -98,15 +92,32 @@ $$
 
 メリン変換は「加法群のフーリエ変換を$x = e^u$で指数的に押し広げたもの」にすぎないから、よく見ると基本性質がことごとくフーリエ解析と複素解析から流れ出てくる。ここで一つだけ注意しておこう。フーリエ変換$\widehat{g}(y)$は実軸$y \in \mathbb{R}$上で定義されるのに対し、メリン変換$\widetilde{f}(s)$は**実部$c = \operatorname{Re}(s)$を動かせる帯領域$S(\sigma_1, \sigma_2) \subset \mathbb{C}$上の正則関数**になる！ なぜ実軸の1次元変換から2次元の正則関数が生まれるのかといえば、重み因子$x^c = e^{cu}$が$c$を変えるたびに異なる指数的重みを掛け直した関数$G_c$のフーリエ像$\widehat{G_c}(-y)$を同時に束ねているからである。この「縦軸$t$でフーリエ変換を行い、横軸$\sigma$でコーシーの定理によって積分路を平行移動する」二刀流こそが、リーマン・ゼータ関数の明示公式を動かす心臓部にほかならない。
 
-以下の定理で、帯領域上の正則性、フーリエ反転公式からただちに導かれるメリン反転公式、2つの関数の積をスペクトル積へ移すメリン＝パーセバル等式、そしてガンマ関数を反転する**カーエン＝メリン積分**（Cahen–Mellin integral）を一挙に証明しよう。
+以下の定理で、帯領域上の正則性、フーリエ反転公式から導かれるメリン反転公式、2つの関数の積をスペクトル積へ移すメリン＝パーセバル等式、そしてガンマ関数を反転する**カエン＝メリン積分**（Cahen–Mellin integral）を証明する。この名称は1894年にディリクレ級数の和の解析へ導入した**ウジェーヌ・カエン**（Eugène Cahen、[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）と変換論を体系化した**ヤルマル・メリン**（[`[Mel1910]`](../references/bibliography.md#bib-mel1910)）に因む。
 
 ---
 
 <a id="sec-22-2"></a>
 ## §22.2 メリン反転公式・パーセバル等式とカエン＝メリン積分
 
+::: prereq
+### パラメータ付き広義積分の正則性定理 | <!--ref:identity-continuation#thm-8-4|第{n}章 §{n}.3 定理 {n}.4-->[第8章 §8.3 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->
+開領域上でパラメータ正則・広義一様支配される広義積分の正則性と積分記号下の微分。
+### ガンマ積分の収束と複素スターリングの公式 | <!--ref:gamma-function#lem-12-1|第{n}章 §{n}.1 補題 {n}.1-->[第12章 §12.1 補題 12.1](./ch12-gamma-function-and-reflection.md#lem-12-1)<!--/ref-->・<!--ref:stirling-jensen#thm-15-1|第{n}章 §{n}.2 定理 {n}.1-->[第15章 §15.2 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->
+$\operatorname{Re}(s) > 0$における$\Gamma(s) = \int_0^\infty e^{-x}x^{s-1}\,dx$の収束と、角領域における$\operatorname{Log}\Gamma(s)$の漸近展開・鉛直方向指数減衰。
+### 広義二重積分の順序交換定理（絶対可積分型） | <!--ref:improper-integrals-fubini#thm-18-2|第{n}章 §{n}.3 定理 {n}.2-->[第18章 §18.3 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->
+格子区分的連続性（<!--ref:improper-integrals-fubini#lem-18-1|補題 {n}.1-->[補題 18.1](./ch18-improper-integrals-and-fubini.md#lem-18-1)<!--/ref-->）・両方向の局所一様尾部優支配・絶対値の反復可積分性のもとでの順序交換。
+### フーリエ反転公式 | <!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
+有界・連続かつ可積分でフーリエ像も可積分な関数の反転公式$f(u) = \int_{-\infty}^\infty \widehat{f}(y)e^{2\pi i u y}\,dy$。
+### メリン変換と基本帯領域 | <!--ref:mellin#def-22-1|§{n}.1 定義 {n}.1-->[§22.1 定義 22.1](#def-22-1)<!--/ref-->
+基本帯領域$S(\sigma_1, \sigma_2)$と対数変数$G_c(u) = f(e^u)e^{cu}$に対する$\widetilde{f}(c + 2\pi i y) = \widehat{G_c}(-y)$。
+:::
+
+ところで、$\widetilde{f}(s)$が基本帯領域で正則になりさえすれば、つねに鉛直積分$\frac{1}{2\pi i}\int_{(c)}\widetilde{f}(s)x^{-s}\,ds$が絶対収束して元の$f(x)$へ戻るとは限らない。実際、鋭い切断階段$f(x) = \mathbf{1}_{(0, 1]}(x)$をとると基本帯領域は$S(0, +\infty)$で$\widetilde{f}(s) = \int_0^1 x^{s-1}\,dx = \frac{1}{s}$と正則になるが、任意の$c > 0$に対して$\lvert\widetilde{f}(c + it)\rvert = (c^2 + t^2)^{-1/2} \sim \lvert t\rvert^{-1}$となるため、縦方向の積分$\int_{-\infty}^\infty \lvert\widetilde{f}(c + it)\rvert\,dt = +\infty$と絶対可積分性が破綻し、空間側でも$x = 1$に不連続な跳びを持つ。
+
+したがって、絶対収束積分としてすべての点$x > 0$で反転公式を成立させるには、$G_c(u) = f(e^u)e^{cu}$の連続・有界性に加えて、メリン像の縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{f}(c + it)\rvert\,dt < \infty$が必要になる。これを明確な仮定として置いたうえで、次の主定理を証明しよう。
+
 <a id="thm-22-1"></a>
-> **定理 22.1（メリン変換の正則性・反転公式・パーセバル等式・カーエン＝メリン積分）**
+> **定理 22.1（メリン変換の正則性・反転公式・パーセバル等式・カエン＝メリン積分）**
 > 関数$f \in \mathrm{PC}_{\mathrm{loc}}((0, \infty))$が基本帯領域$S(\sigma_1, \sigma_2)$（$\sigma_1 < \sigma_2$、ただし$\sigma_1 = -\infty$や$\sigma_2 = +\infty$も許す）を持つとする。すなわちすべての$c \in (\sigma_1, \sigma_2)$に対して$\int_0^\infty \lvert f(x)\rvert x^{c - 1}\,dx < \infty$が成り立つとする。このとき以下が成立する：
 >
 > 1. **帯領域での正則性と項別微分**
@@ -143,7 +154,7 @@ $$
 >    $$
 >
 >    が成り立つ（両辺とも絶対収束する）。
-> 4. **カーエン＝メリン積分（Cahen–Mellin integral）**
+> 4. **カエン＝メリン積分（Cahen–Mellin integral）**
 >    任意の$c > 0$と$x > 0$に対して、絶対収束積分
 >
 >    $$
@@ -160,7 +171,7 @@ $$
 =: M(x)
 $$
 
-となる。$c_1, c_2 \in (\sigma_1, \sigma_2)$より$\int_0^\infty M(x)\,dx = \int_0^\infty \lvert f(x)\rvert x^{c_1 - 1}\,dx + \int_0^\infty \lvert f(x)\rvert x^{c_2 - 1}\,dx < \infty$である。さらに$(0, \infty)$の任意のコンパクト部分区間$[a, b]$上で$f(x)$は区分的連続であり、各連続小区間上で$(s, x) \mapsto f(x)x^{s - 1}$は$s$について正則かつ同時連続（端点の片側極限を含めて連続延長可能）ゆえ、パラメータ付き広義積分の正則性定理（<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->）が内点領域$S(c_1, c_2)$上で適用でき、$\widetilde{f}(s)$は$S(c_1, c_2)$上で正則かつ$\widetilde{f}'(s) = \int_0^\infty f(x)(\log x) x^{s - 1}\,dx$が従う。$c_1, c_2$は任意ゆえ$S(\sigma_1, \sigma_2)$全体で正則となり、項別微分の高階式は同定理から$k$に関する帰納法で直ちに従う（<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->の結論により、$\widetilde{f}^{(k)}(s)$の右辺に$\partial_s^k (x^{s - 1}) = (\log x)^k x^{s - 1}$がそのまま現れ、さらに$\int_0^\infty \lvert f(x)(\log x)^k x^{s-1}\rvert\,dx < \infty$も$\lvert\log x\rvert^k \le C_{k,\delta}(x^\delta + x^{-\delta})$を$(c_1-\delta, c_2+\delta) \subset (\sigma_1,\sigma_2)$で使うことで同時に保証される）。
+となる。$c_1, c_2 \in (\sigma_1, \sigma_2)$より$\int_0^\infty M(x)\,dx = \int_0^\infty \lvert f(x)\rvert x^{c_1 - 1}\,dx + \int_0^\infty \lvert f(x)\rvert x^{c_2 - 1}\,dx < \infty$である。さらに$(0, \infty)$の任意のコンパクト部分区間$[a, b]$上で$f(x)$は区分的連続であり、各連続小区間上で$(s, x) \mapsto f(x)x^{s - 1}$は$s$について正則かつ同時連続（端点の片側極限を含めて連続延長可能）ゆえ、パラメータ付き広義積分の正則性定理（<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->）が内点領域$S(c_1, c_2)$上で適用でき、$\widetilde{f}(s)$は$S(c_1, c_2)$上で正則かつ$\widetilde{f}'(s) = \int_0^\infty f(x)(\log x) x^{s - 1}\,dx$が従う。$c_1, c_2$は任意ゆえ$S(\sigma_1, \sigma_2)$全体で正則となり、項別微分の高階式は同定理から$k$に関する帰納法で従う（<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->の結論により、$\widetilde{f}^{(k)}(s)$の右辺に$\partial_s^k (x^{s - 1}) = (\log x)^k x^{s - 1}$がそのまま現れ、さらに$\int_0^\infty \lvert f(x)(\log x)^k x^{s-1}\rvert\,dx < \infty$も$\lvert\log x\rvert^k \le C_{k,\delta}(x^\delta + x^{-\delta})$を$(c_1-\delta, c_2+\delta) \subset (\sigma_1,\sigma_2)$で使うことで同時に保証される）。
 
 **(2)** 仮定の$c \in (\sigma_1, \sigma_2)$に対し$G_c(u) := f(e^u)e^{cu}$とおくと、$G_c \in C(\mathbb{R})$かつ$\mathbb{R}$上有界であり、
 
@@ -217,7 +228,7 @@ $$
 
 **(4)** $f(x) := e^{-x}$（$x > 0$）を考える。任意の$c > 0$に対して$\int_0^\infty e^{-x} x^{c - 1}\,dx = \Gamma(c) < \infty$（<!--ref:gamma-function#lem-12-1|第{n}章 補題 {n}.1-->[第12章 補題 12.1](./ch12-gamma-function-and-reflection.md#lem-12-1)<!--/ref-->）ゆえ基本帯領域は$(0, +\infty)$であり、そこで$\widetilde{f}(s) = \Gamma(s)$が成り立つ。
 
-$G_c(u) = e^{-e^u}e^{cu}$は$\mathbb{R}$上連続であり、$y := e^u > 0$に対し$y^c e^{-y}$は$y = c$で最大値$(c/e)^c$をとるから$\mathbb{R}$上有界である。残る仮定$\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$を<!--ref:stirling-jensen#thm-15-1|第{n}章 定理 {n}.1-->[第15章 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->（複素スターリングの公式）から確かめよう。以下$\operatorname{Log}\Gamma(s)$は<!--ref:stirling-jensen#def-15-1|第{n}章 定義 {n}.1-->[第15章 定義 15.1](./ch15-stirling-formula-and-jensen.md#def-15-1)<!--/ref-->で定めた$U_0 := \mathbb{C} \setminus (-\infty, 0]$上の一価正則な枝（$e^{\operatorname{Log}\Gamma(s)} = \Gamma(s)$ゆえ$\operatorname{Re}(\operatorname{Log}\Gamma(s)) = \log\lvert\Gamma(s)\rvert$）とする。$c > 0$よりすべての$t \in \mathbb{R}$で$s = c + it$は右開半平面$\{\operatorname{Re}(s) > 0\}$に含まれるため主値偏角は$\lvert\operatorname{Arg} s\rvert < \frac{\pi}{2} \le \pi - \frac{\pi}{4}$であり、同定理（$\delta = \frac{\pi}{4}$）より$\lvert t\rvert \ge \max(1, c)$に対して
+$G_c(u) = e^{-e^u}e^{cu}$は$\mathbb{R}$上連続であり、$y := e^u > 0$に対し$y^c e^{-y}$は$y = c$で最大値$(c/e)^c$をとるから$\mathbb{R}$上有界である。ここでの実質的な確認事項は、縦方向の積分$\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$を<!--ref:stirling-jensen#thm-15-1|第{n}章 定理 {n}.1-->[第15章 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->（複素スターリングの公式）から導く点にある。以下$\operatorname{Log}\Gamma(s)$は<!--ref:stirling-jensen#def-15-1|第{n}章 定義 {n}.1-->[第15章 定義 15.1](./ch15-stirling-formula-and-jensen.md#def-15-1)<!--/ref-->で定めた$U_0 := \mathbb{C} \setminus (-\infty, 0]$上の一価正則な枝（$e^{\operatorname{Log}\Gamma(s)} = \Gamma(s)$ゆえ$\operatorname{Re}(\operatorname{Log}\Gamma(s)) = \log\lvert\Gamma(s)\rvert$）とする。$c > 0$よりすべての$t \in \mathbb{R}$で$s = c + it$は右開半平面$\{\operatorname{Re}(s) > 0\}$に含まれるため主値偏角は$\lvert\operatorname{Arg} s\rvert < \frac{\pi}{2} \le \pi - \frac{\pi}{4}$であり、同定理（$\delta = \frac{\pi}{4}$）より$\lvert t\rvert \ge \max(1, c)$に対して
 
 $$
 \begin{aligned}
@@ -256,14 +267,19 @@ $$
 スターリング展開の実部において、$\operatorname{Re}(-s) = -c$と虚軸方向偏角の線形補正$-t \cdot (-c/t) = +c$がちょうど打ち消し合うため、$\lvert \Gamma(c + it)\rvert$の漸近形$\sqrt{2\pi}\lvert t\rvert^{c-1/2}e^{-\frac{\pi}{2}\lvert t\rvert}$には$\exp(\pm c)$の因子が現れません。この指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$こそが、リーマン原論文の第2証明でガンマ因子とテータ積分を結び合わせる駆動力になります。
 :::
 
-カーエン＝メリン積分（<!--ref:mellin#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (4)）はすでに即戦力として輝く。実際、$x$を$n/X$へ置き換えて$\Lambda(n)$を掛けて足し上げると（指数重み$e^{-y}$はコンパクト台ではないため後の<!--ref:mollifiers-smoothed-primes#thm-23-2|第{n}章 定理 {n}.2-->[第23章 定理 23.2](./ch23-mollifiers-and-smoothed-prime-sums.md#thm-23-2)<!--/ref-->の直接の適用対象ではないが、<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->を用いて<!--ex:mellin#exr-22-1|問題 {n}.1-->[問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->で同様に正当化する）、$\operatorname{Re}(s) = c > 1$上の線積分だけで
+ここで具体的な素数冪和に戻り、カエン＝メリン積分（<!--ref:mellin#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (4)）がどのような線積分表示を生み、どこに次の課題が残るかを確かめておこう。たとえば$X = 10$のようにスケールを固定して$x = n/X$を代入し$\Lambda(n)$を掛けて足し上げると、$n \le 10$では$e^{-n/10}$が$e^{-0.2} \approx 0.82$から$e^{-1} \approx 0.37$程度の重みを保ち、$n > 10$でも指数減衰の尾$e^{-n/10}$が残った指数重み付き素数冪和$\sum_{n=2}^\infty \Lambda(n)e^{-n/X}$が得られる。指数重み$e^{-y}$はコンパクト台ではないため次章（<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->）の<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](./ch23-mollifiers-and-smoothed-prime-sums.md#thm-23-2)<!--/ref-->の枠外にあるが、$\operatorname{Re}(s) = c > 1$上では$\sum_{n=2}^\infty \Lambda(n)n^{-c} < \infty$と$\Gamma(c + it)$の指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$が揃うため、<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->による和と広義積分の順序交換で
 
 $$
-\sum_{n = 1}^{\infty} \Lambda(n) e^{-n / X}
+\sum_{n = 2}^{\infty} \Lambda(n) e^{-n / X}
 = \frac{1}{2\pi i}\int_{(c)} \left(-\frac{\zeta'(s)}{\zeta(s)}\right) \Gamma(s)\,X^s\,ds
+\qquad (c > 1,\ X > 0)
 $$
 
-が得られ、積分路を左へ移動するだけで$\psi(X)$の指数重み版$\sum_{n=1}^\infty \Lambda(n)e^{-n/X}$の漸近展開が即座に読める（<!--ex:mellin#exr-22-1|問題 {n}.1-->[問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->）。しかし、$e^{-y}$のような指数減衰重みは$0 < y < \infty$全体へ無限に裾を引いてしまうため、「ちょうど区間$[0, x]$の近傍だけを切り取りたい」ときには、有限区間外で完全にゼロになる**コンパクト台の滑らかな関数**が欲しくなる。それが次節の主役である。
+が絶対収束等式として成り立つ（このカエン＝メリン反転と項別積分交換の完全な正当化は<!--ex:mellin#exr-22-1|問題 {n}.1-->[問題 22.1](../exercises/ex22.md#exr-22-1)<!--/ex-->で行う）。
+
+ただし、この右辺から$s = 1$の極が与える主項$X$や非自明零点$\rho$の寄与$-\Gamma(\rho)X^\rho$を取り出して$\sum_{n=2}^\infty \Lambda(n)e^{-n/X} = X + o(X)$を導くには、積分路を$\operatorname{Re}(s) = c$から臨界帯の左側へ移す際に「未知の零点$\rho$の隙間を縫う水平高さの選択」「水平辺・左垂直辺での$-\zeta'(s)/\zeta(s)$の上界評価」「零点和が主項$X$に勝てないことを保証する$\operatorname{Re}(\rho) < 1$の検証」という実質的な作業が要る。その経路移動の技法は<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で体系的に構築し、上の指数窓$e^{-n/X}$に対する完全な経路移動と漸近主要項$X$の証明は<!--ex:weil-explicit-formula#exr-25-3|第{n}章 問題 {n}.3-->[第25章 問題 25.3](../exercises/ex25.md#exr-25-3)<!--/ex-->として扱う。
+
+また素数分布の視点では、指数窓$e^{-n/X}$が$n > X$の項まで無限に引きずる点も課題として残る。反対に区間$(0, X]$だけを切り取ろうとして鋭い階段$\mathbf{1}_{(0, 1]}(n/X)$へ戻せば、先に見た通りメリン像が$\frac{1}{s}$となって縦方向の絶対収束が壊れてしまう。では有限区間の外で完全に$0$になりながら無限回微分可能な窓関数や軟化子をどう構成し、それで階段$\psi(x)$の跳びを撫でると何が起きるのか。それが次章（<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->）の課題である。
 
 ---
 
@@ -273,3 +289,31 @@ $$
 ---
 
 <a id="col-22-01"></a>
+::: info 章末余白コラム：二つの指数関数から$\frac{1}{1+x}$を戻す――メリン＝パーセバル等式の小さな検算
+<!--ref:mellin#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (3)のメリン＝パーセバル等式を、すでに知っている最も簡単な関数で試してみよう。固定した実数$x > 0$に対し、$f(t) := e^{-t}$と$g(t) := \frac{1}{x}e^{-t/x}$（$t > 0$）を選ぶ。
+
+まず$0 < c < 1$をとると、$c > 0$より$f$は同定理(4)の証明通り(2)の仮定をすべて満たし、$\widetilde{f}(s) = \Gamma(s)$である。一方$1 - c > 0$ゆえ、$u \mapsto g(e^u)e^{(1 - c)u} = x^{-c}(e^u/x)^{1 - c}e^{-e^u/x}$は$\mathbb{R}$上で連続有界であり、置換$v = t/x$から$\int_0^\infty \lvert g(t)\rvert t^{-c}\,dt = x^{-c}\Gamma(1 - c) < \infty$および$\widetilde{g}(1 - s) = x^{-s}\Gamma(1 - s)$が成り立つ。したがって仮定がすべて揃い、
+
+$$
+\int_0^\infty e^{-t} \cdot \frac{1}{x}e^{-t/x}\,dt
+= \frac{1}{2\pi i}\int_{(c)} \Gamma(s)\Gamma(1 - s)\,x^{-s}\,ds
+$$
+
+を得る。左辺は初等積分$\frac{1}{x}\int_0^\infty e^{-(1 + 1/x)t}\,dt = \frac{1}{1 + x}$に等しく、右辺にオイラーの相補公式$\Gamma(s)\Gamma(1 - s) = \frac{\pi}{\sin(\pi s)}$（<!--ref:gamma-function#thm-12-3|第{n}章 定理 {n}.3-->[第12章 定理 12.3](./ch12-gamma-function-and-reflection.md#thm-12-3)<!--/ref--> (1)）を代入すると、
+
+$$
+\frac{1}{1 + x}
+= \frac{1}{2\pi i}\int_{(c)} \frac{\pi}{\sin(\pi s)}\,x^{-s}\,ds
+\qquad (0 < c < 1,\ x > 0)
+$$
+
+となる。これは<!--ref:residues#thm-9-4|第{n}章 定理 {n}.4-->[第9章 定理 9.4](./ch09-laurent-series-and-residues.md#thm-9-4)<!--/ref-->で鍵穴周回路から計算したオイラーの反射積分のちょうどメリン反転公式であり、留数計算を一度も行わずに2つの指数関数の積から$\frac{1}{1 + x}$が復元されたことになる。
+
+さらに$x = 1,\ c = \frac{1}{2}$を代入して数値検算してみよう。$s = \frac{1}{2} + it$（$t \in \mathbb{R}$）とおくと$\sin\!\left(\pi\left(\frac{1}{2} + it\right)\right) = \cos(i\pi t) = \cosh(\pi t)$となるため、上式は$\frac{1}{2} = \frac{1}{2}\int_{-\infty}^\infty \frac{dt}{\cosh(\pi t)}$すなわち
+
+$$
+\int_{-\infty}^{\infty} \frac{dt}{\cosh(\pi t)} = 1
+$$
+
+を与える。右辺の値は、$u = e^{\pi t}$（$dt = \frac{du}{\pi u}$）と置換する微積分の計算$\frac{2}{\pi}\int_0^\infty \frac{du}{u^2 + 1} = 1$ともぴったり一致する。
+:::

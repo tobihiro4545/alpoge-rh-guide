@@ -1,10 +1,10 @@
 # 第<!--chnum:perron-distributions-->26<!--/chnum-->章 鋭い階段を切り出す複素積分——打ち切りペロン公式と零点を避ける水平路評価
 
-<!--ch:mellin..weil-explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では、滑らかな試験関数$w \in C_c^\infty((0, \infty))$や$h \in \mathcal{D}(\mathbb{R})$で素数和を「撫でる」ことにより、絶対収束のまま明示公式を証明した。
+<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では、滑らかな試験関数$w \in C_c^\infty((0, \infty))$を用いることで、メリン変換$\widetilde{w}(s)$の急減衰$O(\lvert t\rvert^{-A})$に支えられた絶対収束のもとで明示公式（<!--ref:weil-explicit-formula#thm-25-1|第{n}章 定理 {n}.1-->[第25章 定理 25.1](./ch25-weil-smoothed-explicit-formula.md#thm-25-1)<!--/ref-->）を証明した。一方、生の計数関数$\psi(x) = \sum_{n \le x}\Lambda(n)$については、<!--ref:zeta-wall#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-log-derivative-and-real-wall.md#thm-5-2)<!--/ref-->で積分変換$-\frac{\zeta'(s)}{\zeta(s)} = s\int_1^\infty \psi(x)x^{-s-1}\,dx$（$\operatorname{Re}(s) > 1$）を確かめたきり、逆に$\psi(x)$自身を取り戻す手が残っていなかった。
 
-しかしいよいよ、私たちの本来の目標である**生の素数階段**$\psi_0(x) = \sum_{n \le x}' \Lambda(n)$（素数冪の位置で垂直に跳び、跳びの点では左右極限の平均をとる関数）そのものの明示公式と、<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->の**素数定理の証明**へ踏み込む時が来た。
+ここから始まる第V部「鋭い階段と古典論の到達点」では、滑らかな窓を外して生の素数階段$\psi_0(x) = \sum_{n \le x}' \Lambda(n)$（素数冪の位置で垂直に跳び、跳びの点では左右極限の平均をとる関数）そのものを扱い、明示公式の完成から無条件の素数定理、さらにリーマン予想と同値な誤差評価の定式化までを進む。
 
-この「鋭い階段」を切り出すために、積分核を滑らかな$\widetilde{w}(s)$から生の$\frac{1}{s}$へ取り替えると、何が難しくなるのだろうか。任意の実数$y > 0$と$c > 0$に対し、高さについて対称な極限をとった積分
+ところが、積分核を急減少する$\widetilde{w}(s)$から生の階段を切り出す$\frac{1}{s}$へ取り替えると、前の道具だけでは直ちに壁にぶつかる。被積分関数$F_x(s) := \bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr)\frac{x^s}{s}$の極における留数——たとえば$s = 1$での留数$x$や、重複度$m_\rho$の非自明零点$s = \rho$での留数$-m_\rho\frac{x^\rho}{\rho}$——自体は<!--ref:residues#thm-9-3|第{n}章 定理 {n}.3-->[第9章 定理 9.3](./ch09-laurent-series-and-residues.md#thm-9-3)<!--/ref-->で既に計算できる（<!--ref:zeta-wall#thm-5-2|第{n}章 定理 {n}.2-->[第5章 定理 5.2](./ch05-log-derivative-and-real-wall.md#thm-5-2)<!--/ref-->で主項を取り除くために$\frac{s}{s - 1}$を引いた操作とは異なり、ここでは$F_x(s)$自身の極の留数を拾う）。実際、任意の実数$y > 0$と$c > 0$に対し、高さについて対称な極限
 
 $$
 \lim_{T \to \infty}\frac{1}{2\pi i}\int_{c - iT}^{c + iT} \frac{y^s}{s}\,ds
@@ -15,9 +15,9 @@ $$
 \end{cases}
 $$
 
-は美しい不連続階段を切り出すが、$\lvert s\rvert^{-1} = (c^2 + t^2)^{-1/2}$は縦方向に**絶対可積分ではない**（$\int_{-\infty}^\infty \frac{dt}{\sqrt{c^2 + t^2}} = \infty$）。そのため無限積分$\int_{c - i\infty}^{c + i\infty}$のまま絶対収束（<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->）によって無条件にディリクレ級数と項別積分を交換することはできない。そこで本章では、高さ$T$で有限に打ち切った積分$\int_{c - iT}^{c + iT}$に対する定量的誤差評価、すなわち**打ち切りペロン公式**（truncated Perron formula）から出発する道を選ぶ。
+は美しい不連続階段を切り出すが、$\lvert s\rvert^{-1} = (c^2 + t^2)^{-1/2}$は縦方向に**絶対可積分ではない**（$\int_{-\infty}^\infty \frac{dt}{\sqrt{c^2 + t^2}} = \infty$）。したがって$\widetilde{w}(s)$の急減衰も、無限区間での項別積分交換を与える<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->も、そのままでは使えない。
 
-さらに打ち切った長方形の積分路を左へ動かすとき、核$\frac{1}{s}$には<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->の$\widetilde{w}(s)$のような急減衰がないため、非自明零点の近くを横切る上下の水平辺$\operatorname{Im}(s) = \pm T_*$の寄与を定量的に抑える必要がある。そこで<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->と同じ局所評価を任意の実数$T \ge 2$と$x$依存性まで精密化して活用し、**打ち切りペロン公式**・**ランダウの局所部分分数表示による水平路評価**・**左半平面評価**を一歩も飛ばさずに組み上げて、次章のフォン・マンゴルトの明示公式と素数定理へ直結する**打ち切り明示公式**を完成させる。
+そこで本章で解く問いは明確である：**垂直線上の積分を有限の高さ$T$で打ち切ったとき、生のディリクレ級数の逆変換と零点を避ける水平積分路の誤差を$x$と$T$の明示的な関数としてどこまで定量的に抑えられるか。**まず有限区間$[-T, T]$の上で**打ち切りペロン公式**（truncated Perron formula）を確立し、続いて任意の実高さ$T \ge 2$の近くで非自明零点を避ける水平路と左半平面の寄与を押さえて、次章以降へ直結する**打ち切り明示公式**を証明しよう。
 
 ---
 
@@ -33,7 +33,9 @@ $$
 $\psi(x) \asymp x$と$\operatorname{Re}(s) > 1$上の$-\zeta'(s)/\zeta(s) = \sum_{n=1}^\infty \Lambda(n)n^{-s}$。
 :::
 
-まず核となる単一の項$\frac{1}{2\pi i}\int_{c - iT}^{c + iT} \frac{y^s}{s}\,ds$が、$y > 1,\ y = 1,\ 0 < y < 1$のそれぞれで真の値$1,\ \frac{1}{2},\ 0$にどれだけの誤差で近づくかを完全に押さえよう。なぜ誤差項に$\min\!\left(1,\, \frac{1}{T\lvert\log y\rvert}\right)$という「$y$が$1$に近いときは$1$、遠いときは$\frac{1}{T\lvert\log y\rvert}$」という$2$段構えの切り替えが現れるのかに注目してほしい<!--mn:mn-26-1-->。
+抽象記号に入る前に、たとえば$x = 8.01$と$T = 100$を置いて比$y = x/n$の振る舞いを2つ比べてみよう。$n = 2$では$y = 4.005$と$1$から離れているため$\log y \approx 1.388$となり、被積分関数の位相因子$y^{it} = e^{it\log y}$が区間$[-100, 100]$で何十周も回転して相殺するため、長方形で閉じて得る誤差$\frac{y^c}{\pi T\lvert\log y\rvert}$が十分に小さく効く。ところが$n = 8$のように$x$のすぐ隣に来ると$y = 8.01/8$より$\log y \approx 0.00125$と分母が極端に縮み、$T = 100$の範囲では位相が$1$ラジアンも回らず相殺が起きない（$\frac{1}{\pi T\log y} > 2.5$となって$1$を超える）。さらにちょうど跳びの点$x = 8, n = 8$（$y = 1$）では振動自体が消え、実部の偶奇性から$1$と$0$の中点$\frac{1}{2}$が現れる。
+
+まず核となる単一の項$\frac{1}{2\pi i}\int_{c - iT}^{c + iT} \frac{y^s}{s}\,ds$が、$y > 1,\ y = 1,\ 0 < y < 1$のそれぞれで真の値$1,\ \frac{1}{2},\ 0$にどれだけの誤差で近づくかを完全に押さえよう。上の数値例で見た「$y$が$1$から遠いときは$\frac{1}{T\lvert\log y\rvert}$で抑え、近いときは円弧評価の定数$1$で頭打ちにする」という切り替えが、誤差項$\min\!\left(1,\, \frac{1}{T\lvert\log y\rvert}\right)$としてそのまま現れる<!--mn:mn-26-1-->。
 
 ::: margin mn-26-1 | 円弧と長方形の使い分け | $\min\!\left(1,\, \frac{1}{T\lvert\log y\rvert}\right)$
 直線分$[c - iT, c + iT]$を「長方形」で閉じると水平辺の長さは無限ですが分母$\lvert\sigma \pm iT\rvert \ge T$を得て$\frac{y^c}{\pi T\lvert\log y\rvert}$の評価が出ます。一方「半径$R = \sqrt{c^2 + T^2}$の円弧」で閉じると、$y$が$1$にどれほど近くても分子が$\lvert y^s\rvert \le y^c$、被積分関数が$\lvert y^s/s\rvert \le \frac{y^c}{R}$に抑えられるため、弧長高々$2\pi R$との積を$2\pi$で割って$y^c$（すなわち因子$1$）で抑えられるのです。
@@ -198,7 +200,7 @@ $$
 
 **(2)** <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)より$a_n = \Lambda(n)$のディリクレ級数は$F(s) = -\frac{\zeta'(s)}{\zeta(s)}$（$\operatorname{Re}(s) > 1$で絶対収束）である。
 
-まず**(A)**を証明するため$x \ge 2,\ T \ge 2$と$c = 1 + \frac{1}{\log x}$をとる。このとき$x^c = e\,x$かつ$1 < c \le 1 + \frac{1}{\log 2}$である。さらに<!--ref:prime-map#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->の$\psi(t) \le C t$に部分和分を適用すると、$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^c} = O(\log x)$が得られる<!--mn:mn-26-2-->。
+まず**(A)**を証明するため$x \ge 2,\ T \ge 2$と$c = 1 + \frac{1}{\log x}$をとる。ここで$c = 1 + \frac{1}{\log x}$と選ぶのは、因子$x^c = e\,x$を最小の定数倍に抑えながら、次の第2段で$x$に最も近い整数$n_0 \ne x$だけを1個抜き出して残りを調和和にまとめるためである。実際、$x^c = e\,x$かつ$1 < c \le 1 + \frac{1}{\log 2}$である。さらに<!--ref:prime-map#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->の$\psi(t) \le C t$に部分和分を適用すると、$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^c} = O(\log x)$が得られる<!--mn:mn-26-2-->。
 
 ::: margin mn-26-2 | $-\zeta'(c)/\zeta(c) = O(\log x)$の初等的導出 | $\sum_{n=2}^\infty \frac{\Lambda(n)}{n^c} = O(\log x)$
 任意の整数$N \ge 2$に対する部分和分$\sum_{n=2}^N \frac{\Lambda(n)}{n^c} = \frac{\psi(N)}{N^c} + c\int_2^N \frac{\psi(t)}{t^{c+1}}\,dt$で$N \to \infty$をとると、<!--ref:prime-map#thm-3-2|第{n}章 定理 {n}.2-->[第3章 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->の$\psi(t) \le C t$より$\frac{\psi(N)}{N^c} \le C N^{1 - c} \to 0$であり、$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^c} = c\int_2^\infty \frac{\psi(t)}{t^{c+1}}\,dt \le Cc\int_1^\infty t^{-c}\,dt = \frac{Cc}{c - 1}$となります。$c = 1 + \frac{1}{\log x} \le 1 + \frac{1}{\log 2}$から直ちに$O(\log x)$が得られます。
@@ -298,7 +300,7 @@ $-\frac{\zeta'(s)}{\zeta(s)}$の部分分数展開と、閉区間$[T, T + 1]$内
 
 打ち切りペロン公式で切り出した線積分$\frac{1}{2\pi i}\int_{c - iT}^{c + iT}\bigl(-\frac{\zeta'(s)}{\zeta(s)}\bigr)\frac{x^s}{s}\,ds$の積分路を左半平面へ押し出し、$s = 1$や非自明零点$\rho$の留数を拾い上げるには、上下の水平辺$[-1, c] \pm iT_*$上での積分が$T \to \infty$で十分小さく抑えられることを示さねばならない。
 
-任意の高さ$T$で水平線を引くと、ちょうど非自明零点の真横（極のすぐ近く）をかすめてしまい$-\frac{\zeta'}{\zeta}$が巨大化する危険がある。そこで<!--ref:weil-explicit-formula#lem-25-1|第{n}章 補題 {n}.1-->[第25章 補題 25.1](./ch25-weil-smoothed-explicit-formula.md#lem-25-1)<!--/ref-->の考え方を任意の実数$T \ge 2$に精密化し、**ランダウの局所部分分数展開**を経て水平積分評価を一気に完成させよう。
+任意の高さ$T$で水平線を引くと、ちょうど非自明零点の真横をかすめて$-\frac{\zeta'}{\zeta}$が巨大化する危険がある。これに対し<!--ref:infinite-products#lem-11-2|第{n}章 補題 {n}.2-->[第11章 補題 11.2](./ch11-infinite-products-and-sine.md#lem-11-2)<!--/ref-->の$\pi\cot(\pi w)$では極$w \in \mathbb{Z}$の位置が既知だったため半整数$m + \frac{1}{2}$を最初から選べたが、ゼータの非自明零点では正確な虚部$\gamma$が分からない。また、<!--ref:weil-explicit-formula#lem-25-1|第{n}章 補題 {n}.1-->[第25章 補題 25.1](./ch25-weil-smoothed-explicit-formula.md#lem-25-1)<!--/ref-->では極限用の整数列$T_m \in (m, m+1)$だけを拾えば足りたのに対し、ここでは後の<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で$x$に応じた連続的な高さ$T = T(x)$を最適に選ぶ必要があるため、任意の実数$T \ge 2$に対して$(T, T + 1)$内に「良い高さ$T_*$」が存在することと$x$依存の水平評価を示さねばならない。幸い、<!--ref:zeros#thm-17-3|第{n}章 定理 {n}.3-->[第17章 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref--> (3)が与える単位区間内の個数上界$O(\log T)$さえあれば、零点の精密な位置を知らなくても鳩の巣原理で最大の隙間の中点$T_*$を取り出し、**ランダウの局所部分分数展開**を経て水平積分評価を一気に完成できる。
 
 <a id="thm-26-2"></a>
 > **定理 26.2（ランダウの局所部分分数表示と水平積分路の評価）**
@@ -535,9 +537,9 @@ $$
 
 **(2)** $c = 2$と固定する。固定$x > 1$、あるいは素数冪を含まないコンパクト区間$[a, b] \subset (1, \infty)$上では、<!--ref:perron-distributions#thm-26-1|定理 {n}.1-->[定理 26.1](#thm-26-1)<!--/ref--> (2)(B)よりペロン誤差が$O_x(1/T)$（または$[a, b]$上一様に$O_{a, b}(1/T)$）、<!--ref:perron-distributions#thm-26-2|定理 {n}.2-->[定理 26.2](#thm-26-2)<!--/ref--> (3)と<!--ref:perron-distributions#lem-26-2|補題 {n}.2-->[補題 26.2](#lem-26-2)<!--/ref--> (2)より水平路誤差が$O_x\!\left(\frac{(\log T)^2}{T}\right)$（または$[a, b]$上一様に$O_{a, b}\!\left(\frac{(\log T)^2}{T}\right)$）、さらに$T < \lvert\gamma\rvert < T_*$の寄与も$O_x\!\left(\frac{\log T}{T}\right)$（または$[a, b]$上一様に$O_b\!\left(\frac{\log T}{T}\right)$）となるため、まったく同じ長方形計算から(2)の両主張が直ちに証明される。$\blacksquare$
 
-見事である！<!--ref:perron-distributions#thm-26-3|定理 {n}.3-->[定理 26.3](#thm-26-3)<!--/ref-->は$2$つの歴史的大定理への直接の滑走路になっている：
-- (2)において$T \to \infty$の極限をとれば、誤差項$\frac{(\log T)^2}{T} \to 0$により、ただちに**フォン・マンゴルトの明示公式**（<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->）が全$x > 1$（しかも素数冪を含まない閉区間上では一様収束！）で誕生する。
-- 一方(1)で$x$に応じて最適な打ち切り高さ$T = T(x)$を選べば、<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->で無零点領域と結合して**素数定理の誤差項付き完全証明**が一気に完成する。
+ここで最初の$2$つの具体例に立ち返って、<!--ref:perron-distributions#thm-26-3|定理 {n}.3-->[定理 26.3](#thm-26-3)<!--/ref-->が切り開いた$2$つの使い方を見比べよう。まず素数冪の跳び点$x = 8 = 2^3$では、$7$までの素数冪の和$\psi(7) = 2\log 2 + \log 3 + \log 5 + \log 7 = \log 420$に端点$8$での半分の重み$\frac{1}{2}\Lambda(8) = \frac{1}{2}\log 2$が加わって$\psi_0(8) = \log 420 + \frac{1}{2}\log 2$となる。ここで$x$を固定して(2)を適用し$T \to \infty$をとれば、打ち切り誤差$O_x\!\left(\frac{(\log T)^2}{T}\right)$が消えて厳密な無限級数表示が得られる。一方、$8$の直後の半整数$x_* = 8.5$をとれば$\psi_0(8.5) = \psi(8)$であり、しかも$\langle 8.5\rangle = \frac{1}{2}$に固定されるため(1)の$\langle x\rangle$による悪化項が現れず、後に<!--ch:pnt..zero-free-classical-wall-->[第30章](./ch30-pnt-and-classical-wall.md)〜[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で$x$に応じて$T = T(x)$を最適化する道が開ける。
+
+ただし、$T \to \infty$の極限をとって素数の階段$\psi_0(x)$を零点の波として完成させる前には、まだ$2$つの問いが残っている。第$1$に、定数項$-\frac{\zeta'(0)}{\zeta(0)}$の値と自明零点和$-\frac{1}{2}\log(1 - x^{-2})$の成り立ちを確かめること、第$2$に、$T \to \infty$で生じる零点級数$\sum_\rho \frac{x^\rho}{\rho}$が絶対収束しないままいかにして跳びの中点値を再現するかを見極めることである。次の<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->ではこの$2$つの問いに答え、フォン・マンゴルトの明示公式と零点スペクトルの構造を確立する。
 
 ---
 
@@ -550,7 +552,7 @@ $$
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――ペロン（1908年）の積分公式とランダウ（1909年）の教科書、そして現代の標準証明
 #### 1. オスカー・ペロン（1908年）の著作と現代的な打ち切りペロン公式
 
-「ディリクレ級数$\sum a_n n^{-s}$の係数和$\sum_{n \le x} a_n$を複素線積分で取り出す」という発想自体は、1859年のリーマン（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）をはじめ、カーエン（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）やフォン・マンゴルト（[`[Man1895]`](../references/bibliography.md#bib-man1895)）の論考など19世紀末の数論的積分表示にすでに現れていた。ドイツの数学者**オスカー・ペロン**（Oskar Perron、連分数論やペロン＝フロベニウスの定理でも知られる）は1908年の論文*Zur Theorie der Dirichletschen Reihen*（[`[Per1908]`](../references/bibliography.md#bib-per1908)）において一般ディリクレ級数の係数和に関する積分表示を論じ、この種の逆変換公式がのちにペロン公式と呼ばれるようになった。
+「ディリクレ級数$\sum a_n n^{-s}$の係数和$\sum_{n \le x} a_n$を複素線積分で取り出す」という発想自体は、1859年のリーマン（[`[Rie1859]`](../references/bibliography.md#bib-rie1859)）をはじめ、カエン（[`[Cah1894]`](../references/bibliography.md#bib-cah1894)）やフォン・マンゴルト（[`[Man1895]`](../references/bibliography.md#bib-man1895)）の論考など19世紀末の数論的積分表示にすでに現れていた。ドイツの数学者**オスカー・ペロン**（Oskar Perron、連分数論やペロン＝フロベニウスの定理でも知られる）は1908年の論文*Zur Theorie der Dirichletschen Reihen*（[`[Per1908]`](../references/bibliography.md#bib-per1908)）において一般ディリクレ級数の係数和に関する積分表示を論じ、この種の逆変換公式がのちにペロン公式と呼ばれるようになった。
 
 もっとも、本章<!--ref:perron-distributions#lem-26-1|補題 {n}.1-->[補題 26.1](#lem-26-1)<!--/ref-->・<!--ref:perron-distributions#thm-26-1|定理 {n}.1-->[定理 26.1](#thm-26-1)<!--/ref-->で採用した、長方形と円弧を組み合わせて$\min\!\left(1,\, \frac{1}{\pi T\lvert\log y\rvert}\right)$の定量的誤差評価を引き出す定式化は、現代の標準教科書（[`[Dav00]`](../references/bibliography.md#bib-dav00), [`[MV06]`](../references/bibliography.md#bib-mv06), [`[Tit86]`](../references/bibliography.md#bib-tit86)）で整理された構成であり、1908年論文そのものの証明手順や細部の歴史的優先権とは区別して理解する必要がある。
 

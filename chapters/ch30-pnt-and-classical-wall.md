@@ -1,16 +1,16 @@
 # 第<!--chnum:pnt-->30<!--/chnum-->章 直線$\operatorname{Re}(s)=1$の無零点領域と誤差項付き素数定理の証明
 
-<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->で私たちは、素数の階段$\pi(x)$を定数倍の上限と下限の間に挟むチェビシェフの不等式を手に入れたあと、比の極限が$1$になる$\pi(x) \sim \operatorname{li}(x)$（すなわち$\psi(x) \sim x$）という**素数定理**の証明を第III部末尾まで預けた。本章では**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が1896年にそれぞれ到達した直線$\operatorname{Re}(s) = 1$上の非消滅と素数定理（[`[Had1896]`](../references/bibliography.md#bib-had1896), [`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）を、非消滅の段階では**フランツ・メルテンス**（Franz Mertens）による1898年の非負三角多項式（[`[Mer1898]`](../references/bibliography.md#bib-mer1898)）に沿って自分でも証明する。
+<!--ch:perron-distributions..riemann-prime-formula-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->で私たちは、素数の階段を非自明零点の和で表す明示公式を確立した。しかし同時に、前章<!--ch:riemann-prime-formula-->[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->の末尾で確かめた通り、非自明零点の位置について$0 \le \beta \le 1$しか分からないままでは、右端の境界$\beta = 1$上の零点が主項$x$と同じ大きさで振動しかねず、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->以来の目標である$\pi(x) \sim \operatorname{li}(x)$（すなわち$\psi(x) \sim x$）という**素数定理**すらまだ証明できていない。
 
-<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->からの宿題を果たし、さらに1896年当初の素数定理より先の誤差評価まで進む鍵は、直線$\operatorname{Re}(s) = 1$の上にゼータ関数の零点がただの1つも存在しないこと（$t = 0$は極であり、すべての$t \in \mathbb{R} \setminus \{0\}$に対して**$\zeta(1 + it) \ne 0$**）にとどまらず、その後の発展である定量的な**古典的無零点領域**（classical zero-free region）
+しかも、各$t \in \mathbb{R} \setminus \{0\}$に対して個別に$\zeta(1 + it) \ne 0$を示すだけではなお足りない。高さ$T = T(x) \to \infty$を動かす打ち切り明示公式（<!--ref:perron-distributions#thm-26-3|第{n}章 定理 {n}.3-->[第26章 定理 26.3](./ch26-perron-formula-and-horizontal-contours.md#thm-26-3)<!--/ref--> (1)）で零点和$\sum_{\lvert\gamma\rvert \le T}\frac{x^\rho}{\rho}$を抑え込むには、零点の実部$\beta$が$t \to \infty$とともに$1$へ近づき過ぎないよう、境界から左へ定量的な幅を切り出す必要がある。
+
+本章では**ジャック・アダマール**（Jacques Hadamard）と**シャルル＝ジャン・ド・ラ・ヴァレ・プーサン**（Charles-Jean de la Vallée Poussin）が1896年にそれぞれ到達した直線$\operatorname{Re}(s) = 1$上の非消滅と素数定理（[`[Had1896]`](../references/bibliography.md#bib-had1896), [`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)）を、非消滅の段階では**フランツ・メルテンス**（Franz Mertens）による1898年の非負三角多項式（[`[Mer1898]`](../references/bibliography.md#bib-mer1898)）に沿って自分でも証明し、さらに定量的な**古典的無零点領域**（classical zero-free region）
 
 $$
 \operatorname{Re}(s) \ge 1 - \frac{c_0}{\log(\lvert t\rvert + 2)}
 $$
 
-を確立することにある。驚くべきことに、この命題はわずか3つの角度の釣り合い$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$という高校三角関数の恒等式から生まれる！ これを前章までの打ち切り明示公式（<!--ref:perron-distributions#thm-26-3|第{n}章 定理 {n}.3-->[第26章 定理 26.3](./ch26-perron-formula-and-horizontal-contours.md#thm-26-3)<!--/ref-->）と結合すれば、誤差評価付きの**素数定理**が一切の未証明仮定なし、すなわち無条件で完結する。
-
-しかし本章が真に問いたいのは、その**先**である。素数定理の達成によって$\operatorname{Re}(s) = 1$の壁は突破できた。では、なぜ固定した非負三角多項式と$s = 1$の極近傍の局所不等式に基づく本章前半の枠組みのままでは、$\operatorname{Re}(s) = 1 - \varepsilon_0$のような固定幅の帯領域やリーマン予想の舞台である$\operatorname{Re}(s) = \frac{1}{2}$へ届かないのだろうか。本章後半では、リーマン予想と平方根型の誤差評価（$\psi(x) = x + O(\sqrt{x}\,(\log x)^2)$および$\pi(x) = \operatorname{li}(x) + O(\sqrt{x}\log x)$）の厳密な同値性を証明したうえで、**「古典的手法の壁」の構造的正体**を解剖し、次部以降で有限体の曲線（第IV部）、片側帰着とディリクレ$L$関数（第V部）、数体（第VI部）、格子テータ級数と二つの保型形式（第VII部）、連鎖テータリフトと主要不等式（第VIII部）、そして形式検証とその先（第IX部）へ進む道筋を見定める。
+を確立する。わずか3つの角度の釣り合い$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$という三角関数の恒等式を打ち切り明示公式と結合することで、誤差評価付きの**素数定理**が一切の未証明仮定なし、すなわち無条件の定理として本章で完結する（リーマン予想など条件付きのべき乗誤差との同値性、およびこの古典的手法がなぜ固定幅$\operatorname{Re}(s) = 1 - \varepsilon_0$へ届かないかという構造解析は、第V部の締めくくりとなる次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で扱う）。
 
 ---
 
@@ -18,12 +18,8 @@ $$
 ## §30.1 メルテンスの$3$・$4$・$1$三角不等式とゼータ積の下界
 
 ::: prereq
-### $\zeta(s)$と$\zeta'/\zeta$のオイラー積・級数表示と実数$s > 1$の対数級数 | <!--ref:zeta-wall#thm-5-1|第{n}章 §{n}.1 定理 {n}.1-->[第5章 §5.1 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
-実数$s > 1$での対数級数$\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n}n^{-s}$（<!--ref:zeta-wall#thm-5-1|第{n}章 定理 {n}.1-->[第5章 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref--> (3)）、$\operatorname{Re}(s) > 1$上での絶対収束表示$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^s}$（<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)）、および$\Omega_+$上の正則延長と$s = 1$の単純極（同定理(3)）。
-### 非自明零点の対称性・複素スターリング評価・$\zeta'/\zeta$の部分分数展開 | <!--ref:stirling-jensen#thm-15-1|第{n}章 §{n}.2 定理 {n}.1-->[第15章 §15.2 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#thm-17-2|§{n}.2 定理 {n}.2-->[§17.2 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref-->
-非自明零点の$0 \le \beta \le 1,\ \gamma \ne 0$と$\rho \mapsto 1 - \rho$の対称性、$\Gamma'/\Gamma(s) = \operatorname{Log}s - \frac{1}{2s} + O_\delta(\lvert s\rvert^{-2})$、および$\zeta'(s)/\zeta(s)$の部分分数展開。
-### 非自明零点の局所密度 | <!--ref:zeros#thm-17-3|第{n}章 §{n}.4 定理 {n}.3-->[第17章 §17.4 定理 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-3)<!--/ref-->
-$N(T)$の漸近挙動と、$T \ge 2$に対する単位高さ閉区間$[T, T + 1]$内の重複度込み零点個数評価$O(\log T)$。
+### $\zeta(s)$と$\zeta'/\zeta$のオイラー積・級数表示と実数$s > 1$の対数級数 | <!--ref:zeta-wall#thm-5-1|第{n}章 §{n}.1 定理 {n}.1-->[第5章 §5.1 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
+実数$s > 1$での対数級数$\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n}n^{-s}$（<!--ref:zeta-wall#thm-5-1|第{n}章 定理 {n}.1-->[第5章 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref--> (3)）、$\operatorname{Re}(s) > 1$上での絶対収束表示$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^s}$（<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)）、および$\operatorname{Re}(s) > 1$上の正則関数に対する一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）。
 :::
 
 なぜ$t \ne 0$のとき$\zeta(1 + it)$はゼロにならないのだろうか。直観的な手がかりとして、$\sigma > 1$における標準枝の実部$\log\lvert\zeta(\sigma + it)\rvert = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^\sigma\log n}\cos(t\log n)$を眺めてみよう。もしある$t \ne 0$で$\zeta(1 + it) = 0$が起きたなら、$\sigma \to 1+$で$\log\lvert\zeta(\sigma + it)\rvert \to -\infty$とならねばならず、重み付き和の中で$\cos(t\log n)$が負（とくに$-1$付近）に強く偏る寄与が支配的になるはずである。ところが、角度$\theta = t\log n$が$\pi$付近にあり$\cos\theta \approx -1$となるとき、その倍角$2\theta = 2t\log n$は$2\pi$付近に回り込み、$\cos(2\theta) \approx +1$となって**正の向きに跳ね返ってしまう**！ この「倍角の位相を打ち消せない」という幾何学的制約を厳密な数式に落とし込んだのが、次の**メルテンスの三角不等式**である<!--mn:mn-30-1-->。
@@ -100,7 +96,16 @@ $$
 <a id="sec-30-2"></a>
 ## §30.2 直線$\operatorname{Re}(s)=1$上の非零性と古典的無零点領域
 
-いま得た2つの不等式のうち、第2式を$\sigma \to 1+$へ近づけるだけで$t \ne 0$に対する$\zeta(1 + it) \ne 0$が一瞬で証明され、さらに第1式へ<!--ref:zeros#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref--> (3)の部分分数展開を組み合わせることで、ある絶対定数$c_0 > 0$の存在を保証する**古典的無零点領域**までが直ちに確立される。
+::: prereq
+### $\zeta(s)$の$s = 1$の単純極と零点の孤立性 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->
+$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$上の正則延長と$s = 1$の単純極、および有界閉領域内の零点の有限性。
+### 複素スターリング評価・$\xi$の零点対称性・$\zeta'/\zeta$の部分分数展開 | <!--ref:stirling-jensen#thm-15-1|第{n}章 §{n}.2 定理 {n}.1-->[第15章 §15.2 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#thm-17-2|§{n}.2 定理 {n}.2-->[§17.2 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref-->
+$\Gamma'(s)/\Gamma(s)$の対数漸近、$0 \le \beta \le 1$および$\rho \mapsto 1 - \rho$の対称性、$\zeta'(s)/\zeta(s)$の部分分数表示。
+### メルテンスの三角不等式とゼータ積の下界 | <!--ref:pnt#lem-30-1|§{n}.1 補題 {n}.1-->[§30.1 補題 30.1](#lem-30-1)<!--/ref-->
+$\operatorname{Re}(s) > 1$上の対数微分不等式と$\lvert\zeta(\sigma)\rvert^3\lvert\zeta(\sigma + it)\rvert^4\lvert\zeta(\sigma + 2it)\rvert \ge 1$。
+:::
+
+いま得た2つの不等式は、2段階に分かれて力を発揮する。まず第1段では、第2式$\lvert\zeta(\sigma)\rvert^3\lvert\zeta(\sigma + it)\rvert^4\lvert\zeta(\sigma + 2it)\rvert \ge 1$を$\sigma \to 1+$へ近づけるだけで境界線上の零点を1個ずつ排除でき、すべての非自明零点が厳密に$0 < \beta' < 1$を満たすことが確定する。そしてこの$0 < \beta' < 1$が確定するおかげで、第2段では<!--ref:zeros#thm-17-2|第{n}章 定理 {n}.2-->[第17章 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref--> (3)の部分分数和に並ぶ各零点項$\operatorname{Re}\frac{1}{s - \rho'}$の符号がすべて正で揃う。そのため調べたい零点$\rho$の1項だけを残して未知の無数の零点項をすべて捨て去ることができ、高さ$\lvert\gamma\rvert$に応じた定量幅$\frac{c_0}{\log(\lvert\gamma\rvert + 2)}$を持つ**古典的無零点領域**が一気に確立される。
 
 <a id="thm-30-1"></a>
 > **定理 30.1（無条件：$t \ne 0$での$\zeta(1 + it) \ne 0$と古典的無零点領域）**
@@ -228,7 +233,7 @@ $\beta < 1 - \frac{c_0}{\log(\lvert\gamma\rvert + 2)}$と、$n \ge 2$に対す�
 $0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$、およびアーベルの部分和分による$\vartheta(x)$と$\pi(x)$の相互変換公式。
 :::
 
-無零点領域（<!--ref:pnt#thm-30-1|定理 {n}.1-->[定理 30.1](#thm-30-1)<!--/ref-->）が手に入った今、<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切り明示公式で上界の両項を同じ指数で抑えるように打ち切り高さ$T = T(x)$を選ぶだけで、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->からの大目標であった**素数定理**が誤差項付きで無条件に完成する！
+無零点領域（<!--ref:pnt#thm-30-1|定理 {n}.1-->[定理 30.1](#thm-30-1)<!--/ref-->）が手に入った今、<!--ch:perron-distributions-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)<!--/ch-->の打ち切り明示公式で上界の両項を同じ指数で抑えるように打ち切り高さ$T = T(x)$を選ぶだけで、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->からの大目標であった**素数定理**が誤差項付きで無条件に完成する！ たとえば$x = 8$に対して半整数$x_* = \lfloor 8\rfloor + \frac{1}{2} = 8.5$をとると、$8$と$9$の間に整数がないため$\psi(8) = \psi_0(8.5)$がそのまま取り出せ、しかも最寄りの整数までの距離が$\langle 8.5\rangle = \frac{1}{2}$に固定されるため<!--ref:perron-distributions#thm-26-3|第{n}章 定理 {n}.3-->[第26章 定理 26.3](./ch26-perron-formula-and-horizontal-contours.md#thm-26-3)<!--/ref--> (1)の分母$\langle x\rangle$による悪化が一様に消えるという仕掛けである。
 
 <a id="thm-30-2"></a>
 > **定理 30.2（無条件・誤差項付き素数定理：アダマール＝ド・ラ・ヴァレ・プーサンの定理）**
@@ -336,7 +341,9 @@ $$
 \ll \sqrt{x} + x\exp\!\left(-\frac{c_1}{\sqrt{2}}\sqrt{\log x}\right)
 $$
 
-となる。$c_2 := \frac{c_1}{2} < \frac{c_1}{\sqrt{2}}$とおけば、$x \ge 4$で$\pi(x) - \operatorname{Li}(x) = O(x\exp(-c_2\sqrt{\log x}))$であり、残る有界区間$2 \le x < 4$は暗黙定数に吸収してすべての$x \ge 2$で$\pi(x) = \operatorname{Li}(x) + O(x\exp(-c_2\sqrt{\log x}))$が成り立つ。さらに$\operatorname{li}(x) - \operatorname{Li}(x) = \operatorname{li}(2) = O(1)$より$\operatorname{li}(x)$版も同様であり、部分積分$\operatorname{Li}(x) = \frac{x}{\log x} + O\bigl(\frac{x}{(\log x)^2}\bigr)$と合わせて$\lim_{x \to \infty}\frac{\pi(x)}{x/\log x} = 1$が完全に証明された。$\blacksquare$
+となる。$c_2 := \frac{c_1}{2} < \frac{c_1}{\sqrt{2}}$とおけば、$x \ge 4$で$\pi(x) - \operatorname{Li}(x) = O(x\exp(-c_2\sqrt{\log x}))$であり、残る有界区間$2 \le x < 4$は暗黙定数に吸収してすべての$x \ge 2$で$\pi(x) = \operatorname{Li}(x) + O(x\exp(-c_2\sqrt{\log x}))$が成り立つ。さらに$\operatorname{li}(x) - \operatorname{Li}(x) = \operatorname{li}(2) = O(1)$より$\operatorname{li}(x)$版も同様であり、また部分積分$\operatorname{Li}(x) = \frac{x}{\log x} + O\bigl(\frac{x}{(\log x)^2}\bigr)$と合わせて$\lim_{x \to \infty}\frac{\pi(x)}{x/\log x} = 1$が完全に証明された。$\blacksquare$
+
+こうして<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->冒頭の$2$つの問いのうち第$1$の問い——比$\pi(x)/\operatorname{Li}(x)$が$1$に収束すること——は無条件の定理として決着した。しかし具体的なべき乗減衰$x^{-\delta}$、たとえば$\delta = \frac{1}{4}$の誤差$x^{3/4}$やリーマン予想が目指す平方根誤差$\sqrt{x}\log x$（$\delta = \frac{1}{2}$）と比べると、$\sqrt{\log x}/\log x = 1/\sqrt{\log x} \to 0$ゆえ本章の無条件因子$\exp(-c_1\sqrt{\log x})$はどんな$x^{-\delta}$よりも遅い。なぜこれほど粗い誤差にとどまったのかと言えば、無零点領域の幅$\frac{c_0}{\log T}$が$T \to \infty$で$0$へ痩せていくからであった。では逆に、無零点半平面$\operatorname{Re}(s) > \Theta_0$とべき乗誤差$O(x^{\Theta_0}(\log x)^2)$は論理的にどう結び付き、なぜ本章のメルテンス法では固定幅の帯領域を越えられないのか。それを次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で見極めよう。
 
 ---
 
@@ -361,5 +368,5 @@ $$
 3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0
 $$
 
-を$\zeta(1 + it) \ne 0$（$t \ne 0$）の証明へ活用したことで、議論は数行へと劇的に縮まった（[`[Edw74]`](../references/bibliography.md#bib-edw74), [`[Dav00]`](../references/bibliography.md#bib-dav00)）。そしてこの「1896年の奇跡」をもって古典的な複素解析による素数定理の理論は一つの頂点を極めるとともに、次なる第IV部〜第IX部のより深い構造への冒険が始まるのである。
+を$\zeta(1 + it) \ne 0$（$t \ne 0$）の証明へ活用したことで、議論は数行へと劇的に縮まった（[`[Edw74]`](../references/bibliography.md#bib-edw74), [`[Dav00]`](../references/bibliography.md#bib-dav00)）。そしてこの「1896年の奇跡」をもって古典的な複素解析による素数定理の理論は一つの頂点を極めるとともに、次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で確かめる「古典的手法の壁」を経て、第VI部以降のより深い構造への冒険が始まるのである。
 :::

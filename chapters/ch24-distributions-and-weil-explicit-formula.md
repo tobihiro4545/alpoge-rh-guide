@@ -1,34 +1,24 @@
 # 第<!--chnum:distributions-weil-->24<!--/chnum-->章 階段の超関数微分とディラックの櫛——緩増加超関数$\mathcal{S}'(\mathbb{R})$の自己双対性
 
-<!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->では、対数変数$x = e^u$上のメリン変換と軟化子によって、ギザギザした素数の階段$\psi(x)$を無限回微分可能な坂道へと滑らかに撫で、平滑化素数和の絶対収束ペロン表示を手に入れた。
+<!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->では、対数変数$x = e^u$上のメリン変換と軟化子によって、ギザギザした素数の階段$\psi(x)$を無限回微分可能な坂道へと滑らかに撫で、平滑化素数冪和の絶対収束ペロン表示を得た。
 
-しかし素朴に眺めると、チェビシェフ関数$\psi(x) = \sum_{n \le x} \Lambda(n)$そのものを直接微分したらどうなるだろうか。素数冪でない場所では平らな定数ゆえ導関数は$0$であり、素数冪$n = p^k$の場所だけで階段が高さ$\Lambda(n) = \log p$だけ垂直に跳び上がる。したがって通常の微積分では「$x = p^k$で微分不可能」とお手上げになってしまう。
-
-ところが1940年代後半、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）がこの難問を一掃する驚くべき枠組み、すなわち**超関数**（distribution）の理論を築き上げた。関数を「点ごとの値$f(x)$」として捉えるのではなく、滑らかな試験関数$\varphi$との積分$\int f(x)\varphi(x)\,dx$（いわば測定器$\varphi$を当てたときの応答）として捉え直すと、部分積分
+ここで<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->（アーベルの部分和分）に立ち返り、滑らかな窓$w \in C_c^\infty((0, \infty))$による素数冪和$\sum_{n=2}^\infty \Lambda(n)\varphi(n)$（$\varphi(t) := w(t/x)$）を空間側で眺め直してみよう。部分和分では$\varphi$が有界閉区間の外で$0$ゆえ境界項が消えて
 
 $$
-\int_{-\infty}^{\infty} f'(x)\varphi(x)\,dx = -\int_{-\infty}^{\infty} f(x)\varphi'(x)\,dx
+\sum_{n = 2}^{\infty} \Lambda(n)\varphi(n) = -\int_{-\infty}^{\infty} \psi(t)\varphi'(t)\,dt
 $$
 
-を通じて、不連続な階段関数すら無限回微分できる。そしてその超関数の意味では、素数の階段の導関数はまさに**素数冪の位置に立ったスパイクの列**
+が成り立つ。もし$\psi$が通常の$C^1$級関数なら右辺は部分積分で$\int_{-\infty}^\infty \psi'(t)\varphi(t)\,dt$となるはずだが、通常の微積分では$\psi(t)$は素数冪以外の各開区間で定数（$\psi'(t) = 0$）、素数冪$t = p^k$では不連続で微分不可能であるため、肝心の跳び$\Lambda(n)$がすべてこぼれ落ちてしまう。
+
+ところが1940年代後半、フランスの数学者**ローラン・シュワルツ**（Laurent Schwartz）は、関数を点ごとの値$f(x)$ではなく滑らかな試験関数$\varphi$との積分応答$\int f(x)\varphi(x)\,dx$として捉え直す**超関数**（distribution）の理論を築いた。部分積分$\int f'(x)\varphi(x)\,dx = -\int f(x)\varphi'(x)\,dx$を定義に据えることで、不連続な階段関数すら無限回微分でき、素数階段の導関数は素数冪の位置に立つスパイクの列
 
 $$
-\psi'(x) = \sum_{n = 2}^{\infty} \Lambda(n)\,\delta_n
+T_\psi' = \sum_{n = 2}^{\infty} \Lambda(n)\,\delta_n
 $$
 
-に等しくなるのである！
+として厳密な意味を持つ。
 
-さらにこの視点と<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の平滑化・メリン急減衰を組み合わせ、積分路を臨界帯の向こうへ移すことで、本章の主役である**ヴェイユ型平滑化明示公式**（Weil's explicit formula）
-
-$$
-\begin{aligned}
-\sum_{n = 2}^{\infty} \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)
-&= \Phi(1) + \Phi(0) - \sum_{\rho} \Phi(\rho) \\
-&\quad + (\text{ガンマ項})
-\end{aligned}
-$$
-
-が一点の収束上の曇りもなく完全証明される。それは「素数の和」と「ゼータ零点のスペクトル和」を完全な双対性で結ぶ、現代解析的整数論で最も透き通った架け橋であり、この公式そのものを後半の最終証明で直接使うわけではないものの、第V部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の平滑化による片側帰着や第VIII部（<!--ch:theta-kernels-seesaw..long-window-comparison-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）の議論を見通すための重要な前提となる。
+では、階段の微分をこの枠組みで定式化したうえで、フーリエ変換（たとえば<!--ref:poisson-theta#thm-21-2|第{n}章 定理 {n}.2-->[第21章 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->のポアソン和公式の超関数版）を載せられる**緩増加超関数$\mathcal{S}'(\mathbb{R})$**の境界はどこにあるのか。特に、加法座標$x$では多項式増大に収まる$T_\psi$が、対数座標$u = \log x$へ移すと指数増大$\psi(e^u) \asymp e^u$によってなぜ$\mathcal{S}'(\mathbb{R})$から外れてしまうのか。本章でこの枠組みを確立することが、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）で試験関数$h \in \mathcal{D}(\mathbb{R})$のもとでヴェイユ型平滑化明示公式を導く舞台設定となる。
 
 ---
 
@@ -36,13 +26,31 @@ $$
 ## §24.1 シュワルツ超関数$\mathcal{D}'(\mathbb{R})$とディラックのデルタ
 
 ::: prereq
+### アーベルの部分和分とチェビシェフ関数$\psi(x)$ | <!--ref:arithmetic-abel#thm-2-3|第{n}章 §{n}.3 定理 {n}.3-->[第2章 §2.3 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->・<!--ref:prime-map#def-3-1|第{n}章 §{n}.1 定義 {n}.1-->[第3章 §3.1 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->
+階段関数に対する部分和分公式と、右連続な素数冪階段$\psi(x) = \sum_{n \le x}\Lambda(n)$。
 ### 区分的連続関数と広義リーマン積分 | <!--ref:improper-integrals-fubini#def-18-1|第{n}章 §{n}.1 定義 {n}.1-->[第18章 §18.1 定義 18.1](./ch18-improper-integrals-and-fubini.md#def-18-1)<!--/ref-->
-有界閉区間上の区分的連続関数族$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$とその積分。
+有界閉区間上の区分的連続関数族$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$とその積分（有限個の点での値の変更が積分値を変えないこと）。
 ### 対称バンプ関数と軟化子 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->
 コンパクト台$C^\infty$級関数$\rho_\varepsilon$の存在と正規化性質。
 :::
 
-超関数を定義する鍵は、「関数そのものではなく、滑らかな関数$\varphi$を掛けた積分値を観測する」という発想の転換にある。本書では学部の前提知識のみで完走できるよう、埋め込む通常の関数を局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する<!--mn:mn-24-1-->。
+超関数を定義する前に、具体例で「なぜ試験関数$\varphi$による観測が跳びをそのまま拾い出し、なぜ台の一様な有界性が必要になるか」を確かめておこう。
+
+1. **階段の跳びを取り出す小さな計算**：<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->でも追った$x = 8 = 2^3$を跨ぎ、台が区間$[7.5, 8.5]$に収まる$C^\infty$級関数$\varphi$をとる（端点では$\varphi(7.5) = \varphi(8.5) = 0$）。この区間で$\psi(x)$は$[7.5, 8)$上で定数$\log 420$、$(8, 8.5]$上で定数$\log 840$だから、$-\int_{7.5}^{8.5} \psi(x)\varphi'(x)\,dx$は
+
+   $$
+   \begin{aligned}
+   -\int_{7.5}^{8.5} \psi(x)\varphi'(x)\,dx
+   &= -(\log 420)\bigl(\varphi(8) - \varphi(7.5)\bigr) - (\log 840)\bigl(\varphi(8.5) - \varphi(8)\bigr) \\
+   &= (\log 840 - \log 420)\varphi(8)
+   = (\log 2)\,\varphi(8)
+   \end{aligned}
+   $$
+
+   となる。たとえ$x = 8$一点だけの値を<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の中点正規化$\psi_0(8)$へ変えてもリーマン積分の値は一切変わらず、常に跳びの総量$\Delta\psi(8) = \log 2$が$\varphi(8)$の係数として現れる。
+2. **台の共通上界がなぜ必要か**：もし試験関数列の収束で「すべての$\varphi_j$の台が一つの有界閉区間$[-R, R]$に収まる」という条件を外し、各$\varphi_j(x) := \frac{1}{j}\rho(x - j)$（全導関数が$\mathbb{R}$上一様に$0$へ収束する列）まで収束列に数えてしまうと、速く増大する関数$f(x) = e^{x^2}$に対して$\int_{-\infty}^\infty f(x)\varphi_j(x)\,dx \ge \frac{1}{j}e^{(j-1)^2} \to \infty$となり連続性が壊れる。共通の有界閉区間$[-R, R]$で台を縛ることで初めて、増大度に制限のないすべての$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$関数を連続線形汎関数として埋め込めるのである。
+
+本書では学部の前提知識のみで完走できるよう、埋め込む通常の関数を局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する<!--mn:mn-24-1-->。
 
 ::: margin mn-24-1 | 標準的定義との対応 | 局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する
 大学院・専門書ではより一般に局所ルベーグ可積分関数$L^1_{\mathrm{loc}}(\mathbb{R})$の元が正則超関数として$\mathcal{D}'(\mathbb{R})$へ埋め込まれます。本書の扱いとの完全な橋渡しは<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->（§A.2）にまとめています。
@@ -72,7 +80,7 @@ $$
 >
 >    で定義する。
 
-$T_f$や$\delta_a$が本当に$\mathcal{D}'(\mathbb{R})$の連続条件を満たすか、そしてジャンプを持つ関数を超関数微分するとどうなるかを直ちに完全証明しよう。
+$T_f$や$\delta_a$が本当に$\mathcal{D}'(\mathbb{R})$の連続条件を満たすか、そしてジャンプを持つ関数を超関数微分するとどうなるかを順に証明しよう。
 
 <a id="thm-24-1"></a>
 > **定理 24.1（超関数微分の基本性質・ジャンプ公式・素数階段の導関数）**
@@ -149,19 +157,19 @@ $$
 ## §24.2 緩増加超関数$\mathcal{S}'(\mathbb{R})$と超関数フーリエ変換
 
 ::: prereq
-### シュワルツ空間$\mathcal{S}(\mathbb{R})$と半ノルム | <!--ref:improper-schwartz#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-improper-integrals-and-schwartz-space.md#def-19-1)<!--/ref-->
-半ノルム$\|\varphi\|_{m, k} = \sup_{x \in \mathbb{R}}\lvert x^m\varphi^{(k)}(x)\rvert$と微分・多項式乗算・フーリエ変換の不変性（<!--ref:improper-schwartz#thm-19-1|第{n}章 定理 {n}.1-->[第19章 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->）。
+### シュワルツ空間$\mathcal{S}(\mathbb{R})$と半ノルム | <!--ref:improper-schwartz#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-improper-integrals-and-schwartz-space.md#def-19-1)<!--/ref-->・<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->
+半ノルム$\|\varphi\|_{m, k} = \sup_{x \in \mathbb{R}}\lvert x^m\varphi^{(k)}(x)\rvert$と微分・多項式乗算・フーリエ変換の不変性。
 ### フーリエ変換と反転公式 | <!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
 $\mathcal{S}(\mathbb{R})$上のフーリエ同型・乗算公式・反転公式$\mathcal{F}^2\varphi(x) = \varphi(-x)$。
-### ポアソン和公式 | <!--ref:poisson-theta#thm-21-2|第{n}章 §{n}.2 定理 {n}.2-->[第21章 §21.2 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->
-$\varphi \in \mathcal{S}(\mathbb{R})$に対する$\sum_{n\in\mathbb{Z}}\varphi(n) = \sum_{n\in\mathbb{Z}}\widehat{\varphi}(n)$。
-### 対称バンプ関数と滑らかな階段関数 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->
-対称バンプ関数$\rho \in C_c^\infty(\mathbb{R})$および滑らかな階段関数$S \in C^\infty(\mathbb{R})$。
-### チェビシェフの不等式 | <!--ref:prime-map#thm-3-2|第{n}章 §{n}.2 定理 {n}.2-->[第3章 §3.2 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->
-$x \ge 2$における上下界$\frac{\log 2}{4}x \le \psi(x) \le (4\log 2 + 2)x$。
+### 滑らかな階段関数 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->
+滑らかな階段関数$S \in C^\infty(\mathbb{R})$の構成。
+### シュワルツ超関数$\mathcal{D}'(\mathbb{R})$ | <!--ref:distributions-weil#def-24-1|§{n}.1 定義 {n}.1-->[§24.1 定義 24.1](#def-24-1)<!--/ref-->
+試験関数空間$\mathcal{D}(\mathbb{R})$と超関数空間$\mathcal{D}'(\mathbb{R})$の定義。
 :::
 
-$\mathcal{D}'(\mathbb{R})$は非常に広い空間だが、フーリエ変換は試験関数$\varphi \in \mathcal{D}(\mathbb{R})$をコンパクト台に閉じ込められないため（非零コンパクト台関数のフーリエ像は実解析的ゆえコンパクト台になり得ない！）、$\mathcal{D}'(\mathbb{R})$の上では直接フーリエ変換を定義できない。そこで、フーリエ変換で完全に閉じているシュワルツ空間$\mathcal{S}(\mathbb{R})$を試験関数に採用する！
+$\mathcal{D}'(\mathbb{R})$はあらゆる局所区分的連続関数を収容できるほど広い空間だが、フーリエ変換は試験関数$\varphi \in \mathcal{D}(\mathbb{R})$をコンパクト台に閉じ込められない——非零のコンパクト台関数のフーリエ像は複素平面全体に延長できる整関数であり、実軸上に集積点を持てば一致の定理で恒等的に$0$になってしまうからである。したがって$\mathcal{D}'(\mathbb{R})$の上では直接フーリエ変換を定義できず、フーリエ変換で完全に閉じているシュワルツ空間$\mathcal{S}(\mathbb{R})$を試験関数に採用する必要がある。
+
+試験関数を$\mathcal{D}(\mathbb{R})$から$\mathcal{S}(\mathbb{R})$へ広げると何が得られ、代わりに何が失われるかを、2つの例で見比べておこう。たとえばガウス関数$\varphi(x) = e^{-\pi x^2} \in \mathcal{S}(\mathbb{R})$にはすべての整数点にわたる和$\sum_{n\in\mathbb{Z}}\varphi(n)$を当てることができ、$\lvert\varphi(n)\rvert \le \bigl(\sup_{x\in\mathbb{R}}(1 + \lvert x\rvert)^2\lvert\varphi(x)\rvert\bigr)(1 + \lvert n\rvert)^{-2}$より絶対収束する。一方、$f(u) = e^u$や$e^{u^2}$のように指数関数以上に速く増大する関数に$\mathcal{S}(\mathbb{R})$の関数を掛けても積分は必ずしも収束しない。そこで半ノルム$\|\varphi\|_{m, k} = \sup_{x \in \mathbb{R}}\lvert x^m\varphi^{(k)}(x)\rvert$において、**$m$で無限遠での多項式減衰の次数を、$k$で導関数の階数を**同時に測ることで、多項式増大以下の超関数（緩増加超関数）と微分・フーリエ変換の連続性を精密に統制する。
 
 <a id="def-24-2"></a>
 > **定義 24.2（緩増加超関数$\mathcal{S}'(\mathbb{R})$と超関数フーリエ変換）**
@@ -243,6 +251,19 @@ $$
 <a id="sec-24-3"></a>
 ## §24.3 素数階段の緩増加性とディラックの櫛の自己双対性
 
+::: prereq
+### チェビシェフの不等式 | <!--ref:prime-map#thm-3-2|第{n}章 §{n}.2 定理 {n}.2-->[第3章 §3.2 定理 3.2](./ch03-chebyshev-and-prime-error.md#thm-3-2)<!--/ref-->
+$x \ge 2$における上下界$\frac{\log 2}{4}x \le \psi(x) \le (4\log 2 + 2)x$。
+### シュワルツ空間の半ノルム評価とフーリエ反転 | <!--ref:improper-schwartz#thm-19-1|第{n}章 §{n}.1 定理 {n}.1-->[第19章 §19.1 定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->・<!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
+フーリエ像の半ノルム評価、微分・多項式乗算公式、および反転関係$\mathcal{F}^{-1}\varphi(x) = \widehat{\varphi}(-x)$。
+### ポアソン和公式 | <!--ref:poisson-theta#thm-21-2|第{n}章 §{n}.2 定理 {n}.2-->[第21章 §21.2 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->
+$\varphi \in \mathcal{S}(\mathbb{R})$に対する$\sum_{n\in\mathbb{Z}}\varphi(n) = \sum_{n\in\mathbb{Z}}\widehat{\varphi}(n)$。
+### 対称バンプ関数と単位元軟化子 | <!--ref:mollifiers-smoothed-primes#lem-23-1|第{n}章 §{n}.1 補題 {n}.1-->[第23章 §23.1 補題 23.1](./ch23-mollifiers-and-smoothed-prime-sums.md#lem-23-1)<!--/ref-->
+対称バンプ関数$\rho \in \mathcal{D}(\mathbb{R})$の存在と台$[-1, 1]$。
+### 超関数微分と緩増加超関数 | <!--ref:distributions-weil#thm-24-1|§{n}.1 定理 {n}.1-->[§24.1 定理 24.1](#thm-24-1)<!--/ref-->・<!--ref:distributions-weil#def-24-2|§{n}.2 定義 {n}.2-->[§24.2 定義 24.2](#def-24-2)<!--/ref-->
+素数階段の微分$T_\psi'$、多項式乗算$yT$、$\widehat{T}$、およびディラックの櫛$\Delta_{\mathbb{Z}}$。
+:::
+
 <a id="thm-24-2"></a>
 > **定理 24.2（$\mathcal{S}'(\mathbb{R})$の基本演算・素数階段の緩増加性・ディラックの櫛の自己双対性）**
 > 1. **多項式増大関数の埋め込みと$\mathcal{S}'(\mathbb{R})$の閉性**
@@ -317,7 +338,7 @@ $$
 \end{aligned}
 $$
 
-となる。もし$T_{\psi(e^u)}$が$\mathcal{S}'(\mathbb{R})$に属するならば$\varphi_j \xrightarrow{\mathcal{S}} 0$より$\langle T_{\psi(e^u)}, \varphi_j\rangle \to 0$でなければならず矛盾である。ゆえに対数座標では$T_{\psi(e^u)} \notin \mathcal{S}'(\mathbb{R})$であり、次節のようにコンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や、指数増大を抑え込む強い減衰を持つ試験関数（たとえばガウス型試験関数）を用いる必要がある。
+となる。もし$T_{\psi(e^u)}$が$\mathcal{S}'(\mathbb{R})$に属するならば$\varphi_j \xrightarrow{\mathcal{S}} 0$より$\langle T_{\psi(e^u)}, \varphi_j\rangle \to 0$でなければならず矛盾である。ゆえに対数座標では$T_{\psi(e^u)} \notin \mathcal{S}'(\mathbb{R})$であり、次章の<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で扱うように、コンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や、指数増大$e^{u/2}$を上回って減衰する試験関数——たとえば<!--ex:weil-explicit-formula#exr-25-1|第{n}章 問題 {n}.1-->[第25章 問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->のガウス型試験関数——を用いる必要がある。
 
 **(3)** 任意の$\varphi \in \mathcal{S}(\mathbb{R})$とすべての$n \in \mathbb{Z}$に対し$\lvert\varphi(n)\rvert \le p_{2, 0}(\varphi)(1 + \lvert n\rvert)^{-2} \le p_{2, 0}(\varphi)(1 + n^2)^{-1}$ゆえ$\lvert\langle \Delta_{\mathbb{Z}}, \varphi\rangle\rvert \le p_{2, 0}(\varphi)\sum_{n\in\mathbb{Z}}(1+n^2)^{-1} < \infty$であり、$\Delta_{\mathbb{Z}} \in \mathcal{S}'(\mathbb{R})$が成り立つ。ここで<!--ref:poisson-theta#thm-21-2|第{n}章 定理 {n}.2-->[第21章 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref--> (3)（$\mathcal{S}(\mathbb{R})$のポアソン和公式）をそのまま適用すれば、すべての$\varphi \in \mathcal{S}(\mathbb{R})$で
 
@@ -333,6 +354,18 @@ $$
 
 となり、ポアソン和公式が超関数の一言$\widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$に凝縮される。$\blacksquare$
 
+ここで再び<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の平滑化素数冪和$\sum_{n=2}^\infty \Lambda(n)w(n/x)$に戻り、本章の結実を確かめよう。任意の$w \in C_c^\infty((0, \infty))$と$x > 0$に対し、$t \le 0$では$0$と補って$\varphi_x(t) := w(t/x)$とおけば$\varphi_x \in \mathcal{D}(\mathbb{R})$であり、<!--ref:distributions-weil#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref--> (3) より
+
+$$
+\langle T_\psi', \varphi_x\rangle
+= -\int_0^\infty \psi(t)\,\frac{1}{x}w'\!\left(\frac{t}{x}\right)dt
+= \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
+$$
+
+を得る。すなわち平滑化素数冪和とは、超関数導関数$T_\psi'$にスケール付き試験関数$w(\cdot/x)$を当てた観測値そのものであり、さらに<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2) が明示した通り対数座標$u = \log n$へ移る際は$h \in \mathcal{D}(\mathbb{R})$のようなコンパクト台あるいはガウス型の強い減衰を選ぶことで対称和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)$が安全に定義される。
+
+では、ディラックの櫛$\Delta_{\mathbb{Z}}$ではポアソン和公式$\widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$が整数格子の自己双対を与えたのに対し、素数冪の櫛$T_\psi'$の双対側には一体どのスペクトルが現れるのか。その答えを複素積分路の移動によって導くのが、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）のヴェイユ型平滑化明示公式である。
+
 ---
 
 <a id="sec-24-4"></a>
@@ -341,3 +374,31 @@ $$
 ---
 
 <a id="col-24-01"></a>
+::: info 章末余白コラム：のこぎり波を微分すると櫛が現れる――オイラー＝マクローリン和公式との再会
+<!--ref:stirling-jensen#lem-15-1|第{n}章 補題 {n}.1-->[第15章 補題 15.1](./ch15-stirling-formula-and-jensen.md#lem-15-1)<!--/ref-->（スターリングの公式の導出）や<!--ref:poisson-theta#fig-21-01|第{n}章 対話型図解 {n}.1-->[第21章 対話型図解 21.1](./ch21-fourier-series-poisson-and-theta.md#fig-21-01)<!--/ref-->で登場した周期$1$ののこぎり波$\widetilde{B}_1(x) := \{x\} - \frac{1}{2}$を超関数微分してみよう。
+
+まず$\lvert\widetilde{B}_1(x)\rvert \le \frac{1}{2}$より、<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (1)（$M = 0$）から$T_{\widetilde{B}_1} \in \mathcal{S}'(\mathbb{R})$である。各開区間$(n, n + 1)$（$n \in \mathbb{Z}$）上では$\widetilde{B}_1(x) = x - n - \frac{1}{2}$より通常の導関数は定数$1$であり、整数点$n \in \mathbb{Z}$における跳びは$\widetilde{B}_1(n+) - \widetilde{B}_1(n-) = -\frac{1}{2} - \frac{1}{2} = -1$である。したがって<!--ref:distributions-weil#thm-24-1|定理 {n}.1-->[定理 24.1](#thm-24-1)<!--/ref--> (2) と制限写像$\mathcal{S}'(\mathbb{R}) \hookrightarrow \mathcal{D}'(\mathbb{R})$の単射性により、$\mathcal{S}'(\mathbb{R})$において
+
+$$
+T_{\widetilde{B}_1}' = T_1 - \Delta_{\mathbb{Z}}
+$$
+
+が成り立つ。任意の試験関数$\varphi \in \mathcal{S}(\mathbb{R})$に当てて整理すれば
+
+$$
+\sum_{n \in \mathbb{Z}} \varphi(n)
+= \int_{-\infty}^{\infty} \varphi(x)\,dx + \int_{-\infty}^{\infty} \widetilde{B}_1(x)\varphi'(x)\,dx
+$$
+
+となり、$1$次のオイラー＝マクローリン和公式（<!--ref:stirling-jensen#lem-15-1|第{n}章 補題 {n}.1-->[第15章 補題 15.1](./ch15-stirling-formula-and-jensen.md#lem-15-1)<!--/ref--> (1)）の実軸全域版が一目で再現される。
+
+さらに両辺を超関数フーリエ変換してみよう。<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (1) と(3)（$\widehat{T'} = 2\pi i y\,\widehat{T},\ \widehat{T_1} = \delta_0,\ \widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$）を当てると、
+
+$$
+2\pi i y\,\widehat{T_{\widetilde{B}_1}}
+= \delta_0 - \Delta_{\mathbb{Z}}
+= -\sum_{n \in \mathbb{Z} \setminus \{0\}} \delta_n
+$$
+
+が得られる。<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->の方法で周期関数$\widetilde{B}_1$のフーリエ係数を計算すると$c_0 = 0$および$n \ne 0$で$c_n = \int_0^1 (t - \frac{1}{2})e^{-2\pi i n t}\,dt = -\frac{1}{2\pi i n}$となるから、各項に$2\pi i n$を掛けた係数が$-1$になることとも完全に一致している。
+:::
