@@ -2,7 +2,7 @@
 
 <!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->では、対数変数$x = e^u$上のメリン変換と軟化子によって、ギザギザした素数の階段$\psi(x)$を無限回微分可能な坂道へと滑らかに撫で、平滑化素数冪和の絶対収束ペロン表示を得た。
 
-ここで<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->（アーベルの部分和分）に立ち返り、滑らかな窓$w \in C_c^\infty((0, \infty))$による素数冪和$\sum_{n=2}^\infty \Lambda(n)\varphi(n)$（$\varphi(t) := w(t/x)$）を空間側で眺め直してみよう。部分和分では$\varphi$が有界閉区間の外で$0$ゆえ境界項が消えて
+ここで<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->（アーベルの部分和分）に立ち返り、$x > 0$を固定して滑らかな窓$w \in C_c^\infty((0, \infty))$から$t > 0$で$\varphi(t) := w(t/x)$、$t \le 0$で$\varphi(t) := 0$とゼロ延長した$\varphi \in C_c^\infty(\mathbb{R})$をとり、チェビシェフ関数$\psi$も$t \le 0$で$\psi(t) := 0$とゼロ延長して素数冪和$\sum_{n=2}^\infty \Lambda(n)\varphi(n)$を空間側で眺め直してみよう。部分和分では$\varphi$が$(0, \infty)$内の有界閉区間の外で$0$ゆえ境界項が消えて
 
 $$
 \sum_{n = 2}^{\infty} \Lambda(n)\varphi(n) = -\int_{-\infty}^{\infty} \psi(t)\varphi'(t)\,dt
@@ -48,9 +48,9 @@ $$
    $$
 
    となる。たとえ$x = 8$一点だけの値を<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の中点正規化$\psi_0(8)$へ変えてもリーマン積分の値は一切変わらず、常に跳びの総量$\Delta\psi(8) = \log 2$が$\varphi(8)$の係数として現れる。
-2. **台の共通上界がなぜ必要か**：もし試験関数列の収束で「すべての$\varphi_j$の台が一つの有界閉区間$[-R, R]$に収まる」という条件を外し、各$\varphi_j(x) := \frac{1}{j}\rho(x - j)$（全導関数が$\mathbb{R}$上一様に$0$へ収束する列）まで収束列に数えてしまうと、速く増大する関数$f(x) = e^{x^2}$に対して$\int_{-\infty}^\infty f(x)\varphi_j(x)\,dx \ge \frac{1}{j}e^{(j-1)^2} \to \infty$となり連続性が壊れる。共通の有界閉区間$[-R, R]$で台を縛ることで初めて、増大度に制限のないすべての$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$関数を連続線形汎関数として埋め込めるのである。
+2. **台の共通上界がなぜ必要か**：もし試験関数列の収束で「すべての$\varphi_j$の台が一つの有界閉区間$[-R, R]$に収まる」という条件を外し、各$\varphi_j(x) := \frac{1}{j}\rho(x - j)$（全導関数が$\mathbb{R}$上一様に$0$へ収束する列）まで収束列に数えてしまうと、速く増大する関数$f(x) = e^{x^2}$に対して$\int_{-\infty}^\infty f(x)\varphi_j(x)\,dx \ge \frac{1}{j}e^{(j-1)^2} \to \infty$となり連続性が壊れる。共通の有界閉区間$[-R, R]$で台を縛ることで初めて、増大度に制限のないすべての$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$関数に連続線形汎関数を対応させられるのである（上の$\psi$と$\psi_0$のように孤立点での値の違いは区別しないため単射ではない）。
 
-本書では学部の前提知識のみで完走できるよう、埋め込む通常の関数を局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する<!--mn:mn-24-1-->。
+本書では学部の前提知識のみで完走できるよう、正則超関数に対応させる通常の関数を局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する<!--mn:mn-24-1-->。
 
 ::: margin mn-24-1 | 標準的定義との対応 | 局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する
 大学院・専門書ではより一般に局所ルベーグ可積分関数$L^1_{\mathrm{loc}}(\mathbb{R})$の元が正則超関数として$\mathcal{D}'(\mathbb{R})$へ埋め込まれます。本書の扱いとの完全な橋渡しは<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->（§A.2）にまとめています。
@@ -167,7 +167,7 @@ $\mathcal{S}(\mathbb{R})$上のフーリエ同型・乗算公式・反転公式$
 試験関数空間$\mathcal{D}(\mathbb{R})$と超関数空間$\mathcal{D}'(\mathbb{R})$の定義。
 :::
 
-$\mathcal{D}'(\mathbb{R})$はあらゆる局所区分的連続関数を収容できるほど広い空間だが、フーリエ変換は試験関数$\varphi \in \mathcal{D}(\mathbb{R})$をコンパクト台に閉じ込められない——非零のコンパクト台関数のフーリエ像は複素平面全体に延長できる整関数であり、実軸上に集積点を持てば一致の定理で恒等的に$0$になってしまうからである。したがって$\mathcal{D}'(\mathbb{R})$の上では直接フーリエ変換を定義できず、フーリエ変換で完全に閉じているシュワルツ空間$\mathcal{S}(\mathbb{R})$を試験関数に採用する必要がある。
+$\mathcal{D}'(\mathbb{R})$はあらゆる局所区分的連続関数を収容できるほど広い空間だが、フーリエ変換は非零の試験関数$\varphi \in \mathcal{D}(\mathbb{R})$をコンパクト台に閉じ込められない——$\operatorname{supp}(\varphi) \subset [-R, R]$がコンパクトであるため$z \mapsto \int_{-R}^R \varphi(x)e^{-2\pi i x z}\,dx$は<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->により$\mathbb{C}$全体へ正則延長される整関数であり、もし$\widehat{\varphi}$もコンパクト台を持てば台の外部の実区間からその零点集合が実軸上に集積点を持ち、一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）で$\widehat{\varphi} \equiv 0$、さらにフーリエ反転公式（<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->）から元の$\varphi$自身も恒等的に$0$と分かるからである。したがって$\mathcal{D}'(\mathbb{R})$の上では直接フーリエ変換を定義できず、フーリエ変換で完全に閉じているシュワルツ空間$\mathcal{S}(\mathbb{R})$を試験関数に採用する必要がある。
 
 試験関数を$\mathcal{D}(\mathbb{R})$から$\mathcal{S}(\mathbb{R})$へ広げると何が得られ、代わりに何が失われるかを、2つの例で見比べておこう。たとえばガウス関数$\varphi(x) = e^{-\pi x^2} \in \mathcal{S}(\mathbb{R})$にはすべての整数点にわたる和$\sum_{n\in\mathbb{Z}}\varphi(n)$を当てることができ、$\lvert\varphi(n)\rvert \le \bigl(\sup_{x\in\mathbb{R}}(1 + \lvert x\rvert)^2\lvert\varphi(x)\rvert\bigr)(1 + \lvert n\rvert)^{-2}$より絶対収束する。一方、$f(u) = e^u$や$e^{u^2}$のように指数関数以上に速く増大する関数に$\mathcal{S}(\mathbb{R})$の関数を掛けても積分は必ずしも収束しない。そこで半ノルム$\|\varphi\|_{m, k} = \sup_{x \in \mathbb{R}}\lvert x^m\varphi^{(k)}(x)\rvert$において、**$m$で無限遠での多項式減衰の次数を、$k$で導関数の階数を**同時に測ることで、多項式増大以下の超関数（緩増加超関数）と微分・フーリエ変換の連続性を精密に統制する。
 
@@ -269,7 +269,7 @@ $\varphi \in \mathcal{S}(\mathbb{R})$に対する$\sum_{n\in\mathbb{Z}}\varphi(n
 > 1. **多項式増大関数の埋め込みと$\mathcal{S}'(\mathbb{R})$の閉性**
 >    $f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$がある非負整数$M \in \mathbb{Z}_{\ge 0}$と定数$C > 0$に対して多項式増大条件$\lvert f(x)\rvert \le C(1 + \lvert x\rvert)^M$（$\forall x \in \mathbb{R}$）を満たすならば、$T_f \in \mathcal{S}'(\mathbb{R})$であり、$\lvert\langle T_f, \varphi\rangle\rvert \le C'\,p_{M + 2, 0}(\varphi)$が成り立つ。また任意の$T \in \mathcal{S}'(\mathbb{R})$に対して$T' \in \mathcal{S}'(\mathbb{R})$、$yT \in \mathcal{S}'(\mathbb{R})$、$\widehat{T} \in \mathcal{S}'(\mathbb{R})$、$\mathcal{F}^{-1}T \in \mathcal{S}'(\mathbb{R})$が成り立ち、反転等式$\mathcal{F}^{-1}\widehat{T} = \widehat{\mathcal{F}^{-1}T} = T$および微分公式$\widehat{T'} = 2\pi i y\,\widehat{T}$、$\widehat{\delta_a} = T_{e^{-2\pi i a y}}$（特に$\widehat{\delta_0} = T_1,\ \widehat{T_1} = \delta_0$）が成り立つ。
 > 2. **素数階段$T_\psi$と$T_\psi'$の緩増加性（加法座標と対数座標の違い）**
->    通常の座標$x \in \mathbb{R}$において、チェビシェフ関数$\psi$の正則超関数$T_\psi$およびその超関数微分$T_\psi' = \sum_{n = 2}^\infty \Lambda(n)\delta_n$はともに$\mathcal{S}'(\mathbb{R})$に属する。一方、対数座標$u = \log x$における$\psi(e^u) \asymp e^u$は$u \to +\infty$で指数増大するため$T_{\psi(e^u)}$は$\mathcal{S}'(\mathbb{R})$に属さず、対数側では$\mathcal{D}'(\mathbb{R})$や指数減衰重みを持つ試験関数が必要になる。
+>    通常の座標$x \in \mathbb{R}$において、チェビシェフ関数$\psi$の正則超関数$T_\psi$およびその超関数微分$T_\psi' = \sum_{n = 2}^\infty \Lambda(n)\delta_n$はともに$\mathcal{S}'(\mathbb{R})$に属する。一方、対数座標$u = \log x$における生の階段$\psi(e^u)$は$u \to +\infty$で$\psi(e^u) \asymp e^u$と指数増大するため、正則超関数$T_{\psi(e^u)} \in \mathcal{D}'(\mathbb{R})$は$\mathcal{S}'(\mathbb{R})$に属さない。
 > 3. **ディラックの櫛と超関数ポアソン和公式**
 >    $\Delta_{\mathbb{Z}} = \sum_{n \in \mathbb{Z}} \delta_n \in \mathcal{S}'(\mathbb{R})$であり、ディラックの櫛は超関数フーリエ変換のもとで自己双対
 >
@@ -338,7 +338,7 @@ $$
 \end{aligned}
 $$
 
-となる。もし$T_{\psi(e^u)}$が$\mathcal{S}'(\mathbb{R})$に属するならば$\varphi_j \xrightarrow{\mathcal{S}} 0$より$\langle T_{\psi(e^u)}, \varphi_j\rangle \to 0$でなければならず矛盾である。ゆえに対数座標では$T_{\psi(e^u)} \notin \mathcal{S}'(\mathbb{R})$であり、次章の<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で扱うように、コンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や、指数増大$e^{u/2}$を上回って減衰する試験関数——たとえば<!--ex:weil-explicit-formula#exr-25-1|第{n}章 問題 {n}.1-->[第25章 問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->のガウス型試験関数——を用いる必要がある。
+となる。もし$T_{\psi(e^u)}$が$\mathcal{S}'(\mathbb{R})$に属するならば$\varphi_j \xrightarrow{\mathcal{S}} 0$より$\langle T_{\psi(e^u)}, \varphi_j\rangle \to 0$でなければならず矛盾である。ゆえに対数座標では$T_{\psi(e^u)} \notin \mathcal{S}'(\mathbb{R})$である。
 
 **(3)** 任意の$\varphi \in \mathcal{S}(\mathbb{R})$とすべての$n \in \mathbb{Z}$に対し$\lvert\varphi(n)\rvert \le p_{2, 0}(\varphi)(1 + \lvert n\rvert)^{-2} \le p_{2, 0}(\varphi)(1 + n^2)^{-1}$ゆえ$\lvert\langle \Delta_{\mathbb{Z}}, \varphi\rangle\rvert \le p_{2, 0}(\varphi)\sum_{n\in\mathbb{Z}}(1+n^2)^{-1} < \infty$であり、$\Delta_{\mathbb{Z}} \in \mathcal{S}'(\mathbb{R})$が成り立つ。ここで<!--ref:poisson-theta#thm-21-2|第{n}章 定理 {n}.2-->[第21章 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref--> (3)（$\mathcal{S}(\mathbb{R})$のポアソン和公式）をそのまま適用すれば、すべての$\varphi \in \mathcal{S}(\mathbb{R})$で
 
@@ -362,9 +362,9 @@ $$
 = \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
 $$
 
-を得る。すなわち平滑化素数冪和とは、超関数導関数$T_\psi'$にスケール付き試験関数$w(\cdot/x)$を当てた観測値そのものであり、さらに<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2) が明示した通り対数座標$u = \log n$へ移る際は$h \in \mathcal{D}(\mathbb{R})$のようなコンパクト台あるいはガウス型の強い減衰を選ぶことで対称和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)$が安全に定義される。
+を得る。すなわち平滑化素数冪和とは、超関数導関数$T_\psi'$にスケール付き試験関数$w(\cdot/x)$を当てた観測値そのものである。なお対数座標$u = \log x$側の減衰条件については、<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2) で扱った生の階段$T_{\psi(e^u)}$（$u \to +\infty$で$\psi(e^u) \asymp e^u$、$u < \log 2$で$0$）に対する積分$\int_{-\infty}^\infty \psi(e^u)h(u)\,du$と、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）で新たに対称化して導く素数冪の対称和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)$とで必要な減衰率が異なる。前者の積分（$h \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$）では$u \to +\infty$で$h(u) = O(e^{-(1+\delta)u})$（$\delta > 0$）であれば十分であるのに対し、後者の対称和では因子$1/\sqrt{n} = e^{-(\log n)/2}$を掛けて初めて両側の減衰$h(u) = O(e^{-(1/2+\delta)\lvert u\rvert})$（$\delta > 0$）のもとで$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^{1+\delta}} < \infty$により絶対収束する。コンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や<!--ex:weil-explicit-formula#exr-25-1|第{n}章 問題 {n}.1-->[第25章 問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->のガウス型試験関数は、この両方の条件を満たす。
 
-では、ディラックの櫛$\Delta_{\mathbb{Z}}$ではポアソン和公式$\widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$が整数格子の自己双対を与えたのに対し、素数冪の櫛$T_\psi'$の双対側には一体どのスペクトルが現れるのか。その答えを複素積分路の移動によって導くのが、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）のヴェイユ型平滑化明示公式である。
+では、ディラックの櫛$\Delta_{\mathbb{Z}}$ではポアソン和公式$\widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$が整数格子の自己双対を与えたのに対し、素数冪の和とゼータ零点のスペクトルはどのような双対等式で結ばれるのか。ただし次章で導く対称和の明示公式は、$T_\psi' \in \mathcal{S}'(\mathbb{R})$そのものの加法フーリエ変換$\widehat{T_\psi'}$ではなく、対数座標$u = \log n$上で$1/\sqrt{n}$の重みと反射対称化を施したメリン＝フーリエ双対である。その等式を複素積分路の移動によって証明するのが、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）のヴェイユ型平滑化明示公式である。
 
 ---
 

@@ -1,6 +1,6 @@
 # 第<!--chnum:mollifiers-smoothed-primes-->23<!--/chnum-->章 軟化子と平滑化素数冪和——乗法的畳み込みと絶対収束ペロン表示
 
-<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で確立したメリン反転公式（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (2)）は、正の実軸上の重み関数$w(y)$を鉛直積分$\frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$で絶対収束のまま復元するために、空間側の連続性・有界性とメリン像の縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$を要求した。
+<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で確立したメリン反転公式（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (2)）は、正の実軸上の重み関数$w(y)$を鉛直積分$\frac{1}{2\pi i}\int_{(c)} \widetilde{w}(s)y^{-s}\,ds$で絶対収束のまま復元するために、基本帯領域内の$c$に対する$G_c(u) := w(e^u)e^{cu}$の$\mathbb{R}$上の連続性・有界性と、メリン像の縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$を仮定した。
 
 この要件を具体的な素数冪の点で見直してみよう。たとえば<!--ref:prime-map#sec-3-1|第{n}章 §{n}.1-->[第3章 §3.1](./ch03-chebyshev-and-prime-error.md#sec-3-1)<!--/ref-->で調べた$x = 8 = 2^3$では、チェビシェフ関数$\psi(x) = \sum_{n \le x}\Lambda(n)$が$\psi(8-) = \log 420$から$\psi(8) = \log 840$へと$\Lambda(8) = \log 2$だけ垂直に跳ぶ。ここで$x$以下の素数冪だけを切り出そうとして生の階段重み$\mathbf{1}_{(0, 1]}(n/x)$を用いれば、そのメリン像$\frac{1}{s}$は縦方向に絶対可積分にならない。反対に、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->末尾で試した指数重み$e^{-n/x}$は絶対収束をもたらすものの、$n > x$の素数冪まで無限に混ぜてしまう。
 
@@ -15,19 +15,19 @@
 ### チェビシェフ関数$\psi(x)$ | <!--ref:prime-map#def-3-1|第{n}章 §{n}.1 定義 {n}.1-->[第3章 §3.1 定義 3.1](./ch03-chebyshev-and-prime-error.md#def-3-1)<!--/ref-->
 素数冪$x = p^k$で$\Lambda(p^k) = \log p$の不連続な跳びを持つ階段関数$\psi(x) = \sum_{n \le x}\Lambda(n)$。
 ### メリン反転公式の成立条件 | <!--ref:mellin#thm-22-1|第{n}章 §{n}.2 定理 {n}.1-->[第22章 §22.2 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref-->
-重み$w$の鉛直積分復元に要る連続・有界性と縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$（不連続な階段重みでは破綻するため、本節でコンパクト台$C^\infty$級窓と軟化子を構成する）。
+基本帯領域内の$c$における$G_c(u) = w(e^u)e^{cu}$の連続・有界性と縦方向可積分性$\int_{-\infty}^\infty \lvert\widetilde{w}(c + it)\rvert\,dt < \infty$による$w$の鉛直積分復元（不連続な階段重みでは破綻するため、本節でコンパクト台$C^\infty$級窓と軟化子を構成する）。
 :::
 
 階段関数$\psi(x)$は素数冪の点$x = p^k$で不連続な跳びを持つ。しかし、このギザギザした関数を直接いじる代わりに、微小幅$\varepsilon > 0$の滑らかな「ブラシ（軟化子）」で階段を優しく撫でてみよう。すると階段は無限回微分可能（$C^\infty$級）な坂道へと変わり、しかも極限$\varepsilon \to 0+$をとれば、**元の関数が連続な場所では元の値へ、跳びの点では左右極限の平均$\frac{1}{2}(F(x+) + F(x-))$へと収束する**。
 
 まず、有限区間の外で恒等的に$0$でありながら実数全体で$C^\infty$級になる関数を作る際、なぜ多項式の貼り合わせでは駄目なのかを2つの身近な例で確かめよう。
 1. 放物線$1 - t^2$を$\lvert t\rvert \ge 1$で$0$に切り落とした関数$f_1(t) := \max(0,\, 1 - t^2)$は$\mathbb{R}$上で連続だが、$t = \pm 1$における片側微分係数が$\mp 2$と$0$に食い違うため、1階微分でたちまち折れてしまう。
-2. それではと$t \le 0$で$0$、$t > 0$で$t^3$を継いだ関数$f_2(t) := \max(0, t)^3$を作ると、$t = 0$で2階導関数までは$0$で滑らかにつながるが、3階導関数が$0$から$6$へ跳んでしまう（高次の$t^m$に取り替えても$m$階導関数で必ず破綻する）。
+2. それではと$t \le 0$で$0$、$t > 0$で$t^3$を継いだ関数$f_2(t) := \max(0, t)^3$を作ると、$t = 0$で2階導関数$f_2''(t) = 6\max(0, t)$までは$0$で連続につながるが、$t = 0$における片側の3階微分係数（$f_2''$の左右の片側微分係数）が左側の$0$と右側の$6$に食い違うため、$t = 0$で3階微分できない（高次の$t^m$に取り替えても$t = 0$で片側の$m$階微分係数が$0$と$m!$に食い違い、$m$階微分できない）。
 
-このようにべき関数では有限階で必ず角が出るため、有限区間の外で$0$のまま$C^\infty$級（無限回微分可能）な**バンプ関数**（bump function）と**軟化子**（mollifier）を作るには、$t = 0$で全階の微分が消える関数が必要になる<!--mn:mn-23-1-->。以下ではその一つの構成として、$t \to 0+$であらゆるべきより速く$0$へ減衰する$e^{-1/t}$（$t > 0$）を用い、端点$t = 0$で全階の導関数が存在して$0$に連続につながることを示す。
+このようにべき関数の貼り合わせでは有限階で片側微分係数が食い違って境界点で微分できなくなるため、有限区間の外で$0$のまま$C^\infty$級（無限回微分可能）な**バンプ関数**（bump function）と**軟化子**（mollifier）を作るには、境界点で全階の微分係数が$0$となって滑らかに接続できる非解析的な部品が必要になる<!--mn:mn-23-1-->。以下ではまず、$t > 0$で$e^{-1/t}$、$t \le 0$で$0$と延長した基本切断関数$\eta(t)$が端点$t = 0$で全階の導関数$\eta^{(k)}(0) = 0$を持って$\mathbb{R}$上$C^\infty$級になることを示し、それを両端に組み合わせてコンパクト台の対称バンプ関数$\beta(t) = \eta(1 - t^2)$を構成する。
 
 ::: margin mn-23-1 | なぜ非解析関数が必要なのか | $C^\infty$級（無限回微分可能）
-各点の近傍で収束する局所べき級数で表される実解析関数$f$が区間$(-1, 0)$上で恒等的に$0$なら、すべての導関数が$0$となる集合$\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$の連結性から$f$は$\mathbb{R}$全体で$0$になってしまいます——複素正則関数の一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）と同じ原理です。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な$C^\infty$級関数**でなければならず、その典型が$t = 0$で各階微分がすべて$0$になる$e^{-1/t}$なのです。
+各点の近傍で収束する局所べき級数で表される実解析関数$f$が区間$(-1, 0)$上で恒等的に$0$なら、すべての導関数が$0$となる集合$\{x \in \mathbb{R} : \forall k \ge 0,\ f^{(k)}(x) = 0\}$は連続性より閉集合、局所べき級数展開より開集合であり、$\mathbb{R}$の連結性から$f$は$\mathbb{R}$全体で$0$になってしまいます——複素正則関数の一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）と同じ原理です。したがってコンパクト台を持つ非自明な滑らか関数は必ず**非解析的な$C^\infty$級関数**でなければなりません。直後の<!--ref:mollifiers-smoothed-primes#lem-23-1|補題 {n}.1-->[補題 23.1](#lem-23-1)<!--/ref-->では、$t > 0$の$e^{-1/t}$を$t \le 0$で$0$へ延長して$t = 0$で各階導関数がすべて$0$になる切断関数$\eta(t)$（台は$[0, \infty)$）を作り、そこから$\beta(t) = \eta(1 - t^2)$によってコンパクト台$[-1, 1]$の$C^\infty$級バンプ関数を構成します。
 :::
 
 <a id="lem-23-1"></a>
@@ -475,9 +475,9 @@ $$
 = \int_{-1}^{1} \rho(v)\,e^{\varepsilon(\sigma + it)v}\,dv
 $$
 
-から読み取れる。$\lvert t\rvert \ll 1/\varepsilon$の範囲では位相$\varepsilon t v$がほとんど回らないため$\widetilde{\kappa_\varepsilon}(\sigma + it)$は$1$に近く、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$も生の核$1/\lvert c + it\rvert$とほぼ同じ曲線を描く。しかし$\lvert t\rvert \gg 1/\varepsilon$に入ると、部分積分1回ごとに因子$(\varepsilon s)^{-1}$が掛かって急速に減衰する。$\varepsilon$を小さくするほど空間側の丸めは鋭くなる一方、周波数側の有効帯域$1/\varepsilon$が広がるという**空間解像度と周波数減衰の不確定性双対**を、続く<!--ref:mollifiers-smoothed-primes#fig-23-01|対話型図解 {n}.1-->[対話型図解 23.1](#fig-23-01)<!--/ref-->で次の3点に注目して照合しよう：
-1. 左パネルで$x = 8$などの素数冪を選び$\varepsilon = 0.15 \to 0.05 \to 0.01$と狭めるとき、近隣の素数冪が窓$[x e^{-\varepsilon}, x e^{\varepsilon}]$から抜けた段階で値が中点$\psi_0(x)$へ一致する様子と、連続点上の一様近似。
-2. 右パネルの対数縦軸で、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$の曲線が低い$\lvert t\rvert$では生の核$1/\lvert c + it\rvert$に沿い、目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$の周辺から急激に下へ折れ曲がる様子。
+から読み取れる。実部$\sigma$（たとえば右パネルの$c$）を固定して$\varepsilon > 0$を小さくとるとき、$\lvert\varepsilon t\rvert$が十分小さい場合に限っては$v \in [-1, 1]$上で$e^{\varepsilon(\sigma + it)v}$が$1$に近いため$\widetilde{\kappa_\varepsilon}(\sigma + it)$も$1$に近く、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$は生の核$1/\lvert c + it\rvert$とほぼ同じ曲線を描く。一方、目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$（$\lvert\varepsilon t\rvert = 1$）を越えて$\lvert\varepsilon t\rvert$が大きくなるほど、部分積分1回ごとに掛かる因子$(\varepsilon s)^{-1}$（絶対値は高々$\lvert\varepsilon t\rvert^{-1}$）が効いて急速に減衰する。$\varepsilon$を小さくするほど空間側の丸めは鋭くなる一方、周波数側の有効帯域の目安$1/\varepsilon$が広がるという**空間解像度と周波数減衰の不確定性双対**を、続く<!--ref:mollifiers-smoothed-primes#fig-23-01|対話型図解 {n}.1-->[対話型図解 23.1](#fig-23-01)<!--/ref-->で次の3点に注目して照合しよう：
+1. 左パネルで$x = 8$などの素数冪を選び$\varepsilon = 0.15 \to 0.05 \to 0.01$と狭めるとき、近隣の素数冪が窓$[x e^{-\varepsilon}, x e^{\varepsilon}]$から抜けた段階で値が中点$\psi_0(x)$へ一致する様子と、跳びを含まない有界閉区間上の一様近似。
+2. 右パネルの対数縦軸で、$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$の曲線が$\lvert\varepsilon t\rvert$の十分小さい範囲では生の核$1/\lvert c + it\rvert$に沿い、目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$の周辺から$\lvert\varepsilon t\rvert$が大きくなるほど急激に下へ折れ曲がって減衰する様子。
 3. スライダーで$\varepsilon$を小さくしたときに左パネルの坂道が急峻になるのと引き換えに、右パネルの折れ曲がり位置$T_{\mathrm{eff}} = 1/\varepsilon$が外側へ遠ざかる連動。
 
 ::: tip ここを覚えておこう（後の章への伏線）
@@ -501,7 +501,7 @@ $$
 2. 右パネルでは垂直位置$c \in \{0.5, 1.5\}$、縦軸（対数・線形）、横軸（$[0, 120]$・$[-120, 120]$）を切り替え、メリン核$\lvert\widetilde{w_\varepsilon}(c + it)\rvert$と生のペロン核$1/\lvert c + it\rvert$を比較しよう。減衰が始まる目安尺度$T_{\mathrm{eff}} = 1/\varepsilon$（$1/\varepsilon > 120$のとき、たとえば$\varepsilon = 0.005$では表示範囲外となるため数値欄のみ表示）が$\varepsilon$に反比例して広がる不確定性双対を実感できる（各値は64点ガウス＝ルジャンドル求積による浮動小数点近似であり、<!--ref:mollifiers-smoothed-primes#thm-23-1|定理 {n}.1-->[定理 23.1](#thm-23-1)<!--/ref-->・<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref-->の厳密な証明に代わるものではない）。
 :::
 
-ここで冒頭の$x = 8 = 2^3$の素数冪和にもう一度戻ろう。<!--ref:mollifiers-smoothed-primes#lem-23-1|補題 {n}.1-->[補題 23.1](#lem-23-1)<!--/ref--> (3) により台が区間$\left[\frac{15}{16}, \frac{17}{16}\right]$に収まり$w(1) = 1$を満たす滑らかな局所窓$w \in C_c^\infty((0, \infty))$を選ぶと、$\frac{n}{8} \in \left[\frac{15}{16}, \frac{17}{16}\right] \iff 7.5 \le n \le 8.5$を満たす整数は$n = 8$に限られる。したがって$x = 8$のまま<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) を適用すれば、累積階段の左右極限を軟化子で平均した<!--ref:mollifiers-smoothed-primes#sec-23-2|§{n}.2-->[§23.2](#sec-23-2)<!--/ref-->の$\psi_\varepsilon(8) = \log 420 + \frac{1}{2}\log 2$とは異なり、$8$における階段の跳びそのものが直線$\operatorname{Re}(s) = c > 1$上の絶対収束積分
+ここで冒頭の$x = 8 = 2^3$の素数冪和にもう一度戻ろう。<!--ref:mollifiers-smoothed-primes#lem-23-1|補題 {n}.1-->[補題 23.1](#lem-23-1)<!--/ref--> (3) により台が区間$\left[\frac{15}{16}, \frac{17}{16}\right]$に収まり$w(1) = 1$を満たす滑らかな局所窓$w \in C_c^\infty((0, \infty))$を選ぶと、$\frac{n}{8} \in \left[\frac{15}{16}, \frac{17}{16}\right] \iff 7.5 \le n \le 8.5$を満たす整数は$n = 8$に限られる。したがって$x = 8$のまま<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](#thm-23-2)<!--/ref--> (3) を適用すれば、累積階段の左右極限を軟化子で平均した<!--ref:mollifiers-smoothed-primes#sec-23-2|§{n}.2-->[§23.2](#sec-23-2)<!--/ref-->の$\psi_\varepsilon(8) = \log 420 + \frac{1}{2}\log 2$（$0 < \varepsilon < \log(9/8)$）とは異なり、$8$における階段の跳びそのものが直線$\operatorname{Re}(s) = c > 1$上の絶対収束積分
 
 $$
 \begin{aligned}
