@@ -1,5 +1,9 @@
 # 第<!--chnum:inert-prime-divisibility-->67<!--/chnum-->章 非分解素数のCM正規形と不活性可除性——付値下界と座標衝突の損失
 
+<!--ref:cm-theta-behrend#prop-66-2|第{n}章 命題 {n}.2-->[第66章 命題 66.2](./ch66-cm-theta-and-inert-divisibility.md#prop-66-2)<!--/ref-->は、すべての素数$p$に対して原点微分の$p$進付値が$v_p \ge 0$（$p$整）になることまで保証した。しかし、後続の積公式を駆動するには$v_p \ge 0$だけでは足りず、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
+
+そこで本章では、虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$で分解しない素数$p$に的を絞り、正規化CMテータ級数$F(z)$の**CM正規形**（<!--ref:inert-prime-divisibility#sec-67-1|§{n}.1-->[§67.1](#sec-67-1)<!--/ref-->）から不活性素数における正の付値下界を導く（<!--ref:inert-prime-divisibility#sec-67-2|§{n}.2-->[§67.2](#sec-67-2)<!--/ref-->）。たとえば$K = \mathbb{Q}(\sqrt{-9239})$の不活性素数$p = 19$では、干渉を避けた$1$座標の$19$回偏微分に対し$v_{19} \ge 1 - \frac{19}{19^2 - 1} = \frac{341}{360} > 0$という下界が得られる。ただし$\frac{341}{360}$はあくまで$19$進付値の下界であって、微分値が$0$なら付値は$+\infty$であり、また$< 1$であることから整数として$19$で割り切れるとは言えない。さらに複数座標で微分すると「相手方向$-p^e\tau$」との交差項から下界が削られ、同じ$K$の不活性素数でも法$3$で$19 \equiv 1 \pmod 3$と$23 \equiv -1 \pmod 3$の差から一方は正の下界が残り、他方は下界が$0$へ潰れる現象が起きる（<!--ref:inert-prime-divisibility#sec-67-3|§{n}.3-->[§67.3](#sec-67-3)<!--/ref-->）。この交差項の損失をどう避けるかが<!--ch:behrend-iwasawa-tower-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->の課題となる。
+
 <a id="sec-67-1"></a>
 ## §67.1 非分解素数におけるCMテータ級数の正規形
 
@@ -16,9 +20,9 @@ $\mathbb{C}_p$上の原点微分公式`(66.1)`とスケーリング則、およ�
 
 ### 非分解素数におけるCM正規形
 
-前節の<!--ref:cm-theta-behrend#prop-66-2|第{n}章 命題 {n}.2-->[第66章 命題 66.2](./ch66-cm-theta-and-inert-divisibility.md#prop-66-2)<!--/ref--> (2)の上界は、$\delta = 1,\ p \ne d,\ \lvert\iota_p(c)\rvert_p = 1$のとき値が$1$となり、この式だけでは付値$v_p \ge 0$しか保証されない（微分の階数$l$を大きくしても付値が$0$にとどまる余地が残る）。<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
+前章の<!--ref:cm-theta-behrend#prop-66-2|第{n}章 命題 {n}.2-->[第66章 命題 66.2](./ch66-cm-theta-and-inert-divisibility.md#prop-66-2)<!--/ref--> (2)の上界は、$\delta = 1,\ p \ne d,\ \lvert\iota_p(c)\rvert_p = 1$のとき値が$1$となり、この式だけでは付値$v_p \ge 0$しか保証されない（微分の階数$l$を大きくしても付値が$0$にとどまる余地が残る）。<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->で算術的積公式を駆動するには、微分の階数に比例して伸びる**正の$p$進付値下界**が必要になる。
 
-その構造を与えるのが、$K = \mathbb{Q}(\sqrt{-d})$で分解しない素数$p$（$\chi_{-d}(p) \ne +1$）における形式べき級数$F(z) = F_{f, cJ}(z)$の**CM正規形**（normal form）である。[`[Ser26]`](../references/bibliography.md#bib-ser26)は正規形条件`HasNormalForm`を定式化し、定理`exists_hasNormalForm_jetSeries`によって次の存在を証明している（これを受けて以下の補題 67.1 と定理 67.1 は本書で証明する）。
+その構造を与えるのが、$K = \mathbb{Q}(\sqrt{-d})$で分解しない素数$p$（$\chi_{-d}(p) \ne +1$）における形式べき級数$F(z) = F_{f, cJ}(z)$の**CM正規形**（normal form）である。**ルーク・サーナウ**（Luke Sernau）らによる形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)は正規形条件`HasNormalForm`を定式化し、定理`exists_hasNormalForm_jetSeries`によって次の存在を証明している（これを受けて以下の補題 67.1 と定理 67.1 は本書で証明する）。
 
 <a id="prop-67-1"></a>
 > **命題 67.1（非分解素数におけるCM正規形）**
@@ -74,7 +78,18 @@ $$
 <a id="sec-67-2"></a>
 ## §67.2 ルジャンドル階乗付値公式と不活性素数での付値下界
 
-命題 67.1 で変数を制限してすべての$\Gamma_e$を零にできれば、$F(\varpi z)$は$W(z) \in \mathcal{O}_{\mathbb{C}_p}[[z]]$へ帰着し、<!--ref:cm-theta-behrend#thm-66-1|第{n}章 定理 {n}.1-->[第66章 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref--> から高い付値下界が得られる。その計算に必要な階乗の$p$進付値公式をまず証明しよう。非負整数$g \in \mathbb{Z}_{\ge 0}$の$p$進展開を$g = \sum_{r=0}^M a_r p^r$（$a_r \in \{0, 1, \dots, p - 1\}$、さらに$r > M$では$a_r := 0$と定める）とおき、$g$の**$p$進各桁の和**を$s_p(g) := \sum_{r=0}^M a_r \in \mathbb{Z}_{\ge 0}$と定める（$s_p(0) := 0$）。
+::: prereq
+### 算術の基本定理と $p$ 進付値 | <!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->
+素因数分解の一意性と$p$進付値$\nu_p$の加法性。
+
+### 形式べき級数のスケーリングと整性 | <!--ref:cm-theta-behrend#thm-66-1|第{n}章 定理 {n}.1-->[第66章 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref-->
+係数$p$整なべき級数$W(z) \in \mathcal{O}_{\mathbb{C}_p}[[z]]$の原点微分における$\nu!$倍と定数倍スケーリング則。
+
+### 非分解素数でのCM正規形 | <!--ref:inert-prime-divisibility#prop-67-1|命題 {n}.1-->[命題 67.1](#prop-67-1)<!--/ref-->
+各座標での変換$F(\varpi z) = W(z)\exp\bigl(\sum_{e \ge 0}\Gamma_e(z, p^{e}\cdot)\bigr)$と双対方向$-p^e\tau$への結合。
+:::
+
+命題 67.1 で変数を制限してすべての$\Gamma_e$を零にできれば、$F(\varpi z)$は$W(z) \in \mathcal{O}_{\mathbb{C}_p}[[z]]$へ帰着し、<!--ref:cm-theta-behrend#thm-66-1|第{n}章 定理 {n}.1-->[第66章 定理 66.1](./ch66-cm-theta-and-inert-divisibility.md#thm-66-1)<!--/ref--> から高い付値下界が得られる。実際、不活性素数$p = 19$では、$\frac{g}{19^2 - 1} = \frac{g}{360}$を差し引く競合のもとで、$\nu_{19}(g!) - \frac{g}{360}$は$g = 18$で$0 - \frac{18}{360} = -\frac{1}{20} < 0$にとどまるが、最初の$19$の倍数$g = 19$に達した瞬間に$1 - \frac{19}{360} = \frac{341}{360} > 0$と正へ跳ね、$g = 19^2 = 361$では$20 - \frac{361}{360} = \frac{6839}{360}$まで伸びる。このような階乗と線形損失のせめぎ合いを一般の$g$で扱うため、**アドリアン＝マリ・ルジャンドル**（Adrien-Marie Legendre）[`[Leg1798]`](../references/bibliography.md#bib-legendre)の階乗付値公式をまず証明しよう。非負整数$g \in \mathbb{Z}_{\ge 0}$の$p$進展開を$g = \sum_{r=0}^M a_r p^r$（$a_r \in \{0, 1, \dots, p - 1\}$、さらに$r > M$では$a_r := 0$と定める）とおき、$g$の**$p$進各桁の和**を$s_p(g) := \sum_{r=0}^M a_r \in \mathbb{Z}_{\ge 0}$と定める（$s_p(0) := 0$）。
 
 <a id="lem-67-1"></a>
 > **補題 67.1（ルジャンドルの階乗付値公式と対数的桁和評価）**
@@ -218,7 +233,7 @@ $$
 
 ### 具体例の手計算：$d = 9239,\ p = 19$ と $2$ 変数形式模型
 
-まず<!--ref:inert-prime-divisibility#thm-67-1|§{n}.2 定理 {n}.1-->[§67.2 定理 67.1](#thm-67-1)<!--/ref-->を具体例で確かめよう。$q_0 = 18480,\ d = 9239$では$-9239 \equiv 14 \pmod{19}$であり、<!--ref:prime-splitting-quadratic#sec-54-3|第{n}章 §{n}.3-->[第54章 §54.3](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-3)<!--/ref-->の通り$\left(\frac{-5}{19}\right) = -1$、すなわち$p = 19$は$K = \mathbb{Q}(\sqrt{-9239})$で不活性である。最小例$s = 1,\ \ell_0 = 81,\ q_1 = 8{,}981{,}280$では$3 \mid q_1$かつ$19 \equiv 1 \pmod 3$であるため、$\tau \in \Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$が$\tau \equiv 1 \pmod 3$を満たせば、任意の正の奇数$e$について
+まず<!--ref:inert-prime-divisibility#thm-67-1|§{n}.2 定理 {n}.1-->[§67.2 定理 67.1](#thm-67-1)<!--/ref-->を具体例で確かめよう。$q_0 = 18480,\ d = 9239$では$-9239 \equiv 14 \pmod{19}$であり、<!--ref:prime-splitting-quadratic#sec-54-4|第{n}章 §{n}.4-->[第54章 §54.4](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-4)<!--/ref-->の通り$\left(\frac{-5}{19}\right) = -1$、すなわち$p = 19$は$K = \mathbb{Q}(\sqrt{-9239})$で不活性である。最小例$s = 1,\ \ell_0 = 81,\ q_1 = 8{,}981{,}280$では$3 \mid q_1$かつ$19 \equiv 1 \pmod 3$であるため、$\tau \in \Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$が$\tau \equiv 1 \pmod 3$を満たせば、任意の正の奇数$e$について
 
 $$
 -19^e \tau \equiv -1^e \cdot 1 \equiv 2 \not\equiv 1 \pmod 3
@@ -231,7 +246,7 @@ v_{19}\bigl((\partial_{z_{\tau_0, 1}}^{19} F)(0)\bigr)
 \ge 1 - \frac{19}{19^2 - 1} = \frac{341}{360} > 0
 $$
 
-という正の下界が得られる。
+という正の下界が得られる。ここで$\frac{341}{360}$は$\mathbb{C}_{19}$上の$19$進付値の下界であって、微分値そのものが$0$なら付値は$+\infty$になり、また有理数としての下界$\frac{341}{360} < 1$だけから整数として$19$で割り切れると主張するものではない点に注意しておこう（後続の積公式ではこの付値の総和を複数素数・高階微分で足し上げることで効かせる）。
 
 では、相手座標も同時に微分すると何が起こるのだろうか。実際のCMテータ級数から得られる式ではないが、正規形の結合構造$z^p w$を片方向だけ抜き出した**純粋な$2$変数形式べき級数の例**で仕組みを手計算しよう。$p$を奇素数、$v_p(\varpi) = \frac{1}{p^2 - 1}$、$a \in \mathbb{N}$とし、$F(z, w) \in \mathbb{C}_p[[z, w]]$を
 
@@ -321,6 +336,8 @@ $$
 
 もし台$\{\tau \in \Phi : g_\tau > 0\}$が定理 67.1 の非干渉条件を満たせば、$g_\tau > 0$なる各$\tau$に対して$g_{-p^e \tau} = 0$となり、台外の$g_\tau = 0$では$g_{-p^e \tau} \ge 0$より正部分が$\bigl(-g_{-p^e \tau}\bigr)_+ = 0$となるため、主和は$\frac{pB}{p^2 - 1}$に一致する。これに対し、台の重みが相手$-p^e\tau$と重なるときは正部分の内部で$g_{-p^e\tau}$が引かれる。なお`predictedDivisibility`の主和は常に$e \ge 1$のみを走り、主項に$e = 0$を混ぜない（命題 67.1 で$e = 0$を含み素元付値が$\frac{1}{2}$となる分岐素数$p = d$には別の分岐補正が加わる）。
 
+なお、命題 67.2 が与えているのは単一座標ごとに次数$g_\tau$を固定する高さ$1$の特殊化であり、実際の消去議論で必要な多列行列式や高次の多項式因子（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の一般理論および積公式の全体形）へ進むには、これを多素数・多行列の同時評価へ持ち上げる必要がある。まずここでは、その単一の高さ$1$の段階で何が起きているかを具体例で突き止めよう。
+
 ---
 
 ### ハッセ微分との対比と次章の疎配置条件への橋渡し
@@ -334,11 +351,11 @@ $$
 | 高可除性の機構 | フロベニウス$q$乗因子の外出し（$k < q$） | 不活性素数の$\Gamma_e$構造による$\sum (g_\tau/p^e - g_{-p^e \tau})_+$ |
 | 損失・障害 | 補助多項式の非零性、$U > E$（未知数が方程式数を上回る条件）と次数上界$D$ | $p$進桁和、$(\#\Phi)N^3(1 + \log_p \max(B, 1))$、および相手方向の衝突 |
 
-最後に式`(67.4)`が次章を生む必然性を確認しよう。$q_0 = 18480,\ d = 9239,\ s = 1$では$q_1 = 8{,}981{,}280 = 2^5 \cdot 3^6 \cdot 5 \cdot 7 \cdot 11$であるから$\#\Phi = \varphi(q_1) = 1{,}866{,}240$であり、$3 \mid q_1$より全単射$\tau \leftrightarrow -\tau$が$\tau \equiv 1 \pmod 3$と$\tau \equiv 2 \pmod 3$を入れ替えるため、部分集合$\Phi_0 := \{\tau \in \Phi : \tau \equiv 1 \pmod 3\}$の大きさはその半分の$\#\Phi_0 = 933{,}120$である。$\Phi_0$に一様重み$g_\tau = g \ge 1$、$\Phi \setminus \Phi_0$に$g_\tau = 0$（総次数$B = 933{,}120\,g$）を置くと、不活性素数$p = 19 \equiv 1 \pmod 3$では$-19^e \tau \equiv 2 \pmod 3$（$\notin \Phi_0$）ゆえ主和は$\frac{19B}{360} > 0$となる。
+最後に式`(67.4)`が次章を生む必然性を確認しよう。$q_0 = 18480,\ d = 9239,\ s = 1$では$q_1 = 8{,}981{,}280 = 2^5 \cdot 3^6 \cdot 5 \cdot 7 \cdot 11$であるから$\#\Phi = \varphi(q_1) = 1{,}866{,}240$であり、$3 \mid q_1$より全単射$\tau \leftrightarrow -\tau$が$\tau \equiv 1 \pmod 3$と$\tau \equiv 2 \pmod 3$を入れ替えるため、部分集合$\Phi_0 := \{\tau \in \Phi : \tau \equiv 1 \pmod 3\}$の大きさはその半分の$\#\Phi_0 = 933{,}120$である。$\Phi_0$に一様重み$g_\tau = g \ge 1$、$\Phi \setminus \Phi_0$に$g_\tau = 0$（総次数$B = 933{,}120\,g$）を置くと、不活性素数$p = 19$では$19 \equiv 1 \pmod 3$ゆえ相手$-19^e \tau \equiv 2 \pmod 3$（$\notin \Phi_0$）が常に台の外へ逃げ、主和は$\frac{19B}{360} > 0$と満額で残る。
 
-ところが同じ$K$の不活性素数$p = 23$（$-9239 \equiv 7 \pmod{23},\ \left(\frac{7}{23}\right) = -1$）では、$23 \equiv -1 \pmod 3$のため任意の正の奇数$e$で$-23^e \tau \equiv +1 \pmod 3$となり、同一座標ではないものの同じ$\Phi_0$内に戻って$g_{-23^e \tau} = g$と衝突し、**保証される下界の主和が$0$になる**（<!--ex:inert-prime-divisibility#exr-67-2|問題 {n}.2-->[問題 67.2](../exercises/ex67.md#exr-67-2)<!--/ex-->）。
+ところが同じ$K$の不活性素数$p = 23$（$-9239 \equiv 7 \pmod{23},\ \left(\frac{7}{23}\right) = -1$）では、法$3$の剰余が$23 \equiv -1 \pmod 3$と符号反転するため、任意の正の奇数$e$で$-23^e \tau \equiv +1 \pmod 3$となり、同一座標ではないものの同じ$\Phi_0$内に戻って$g_{-23^e \tau} = g$と正面衝突し、**保証される下界の主和が$0$へ潰れる**（<!--ex:inert-prime-divisibility#exr-67-2|問題 {n}.2-->[問題 67.2](../exercises/ex67.md#exr-67-2)<!--/ex-->）。法$3$で$19 \equiv +1$と$23 \equiv -1$に分かれるだけで、ある不活性素数に都合のよい台配置$\Phi_0$が別の不活性素数では無力化されるのである。
 
-次章（<!--ch:behrend-iwasawa-tower..admissible-data-scales-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）はすべての素数と冪で全対の衝突を禁ずる話ではない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、次章で定める上限以下の同じ素数$\ell$に対して時刻$0, i, j$（$0 < i < j < \ell_0$）をとり、法$q_1$から$\ell$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-67-2-->。
+この難点を解く次章（<!--ch:behrend-iwasawa-tower-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->）は、すべての素数と冪で全対の衝突をゼロに禁ずるような無理はしない。[`[Ser26]`](../references/bibliography.md#bib-ser26)の疎配置条件`IsSparse`は、指定した上限以下の同じ素数$p$に対して時刻$0, i, j$（$0 < i < j < \ell_0$）をとり、法$q_1$から$p$べき部分を取り去った剰余類群上で符号独立に**三つの時刻が揃うことを禁ずる**（二つの時刻だけなら許す）条件であり、その構成にベーレントの球面トリックが用いられる<!--mn:mn-67-2-->。これによってすべての不活性素数$p \le L$について衝突を半数以下に抑えた疎集合$T \subseteq \Phi_-$を作り、さらに続く<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で必要な尺度パラメータと分解素数を選ぶことで、第XIII部の準備が完成する。
 
 ::: margin mn-67-2 | 疎な配置の狙い | 三つの時刻が揃うことを禁ずる
 $p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ集合$\Phi_0$へ戻って下界の主和が$0$になります。次章では球面の狭義凸性を用い、法$q_1$の非$\ell$部分で時刻$0, i, j$の$3$つが揃うのを避ける配置を選びます。
@@ -352,3 +369,14 @@ $p = 19$では有効だった$\tau \equiv 1 \pmod 3$も、$p = 23$では同じ�
 ---
 
 <a id="col-67-01"></a>
+::: info 章末余白コラム：二項係数を割り切る素数冪と $p$ 進法の繰り上がり回数
+<!--ref:inert-prime-divisibility#lem-67-1|補題 {n}.1-->[補題 67.1](#lem-67-1)<!--/ref--> (1)で導いたルジャンドルの公式$\nu_p(g!) = \frac{g - s_p(g)}{p - 1}$を二項係数$\binom{a+b}{a} = \frac{(a+b)!}{a!\,b!}$へ適用すると、
+
+$$
+\nu_p\binom{a+b}{a} = \frac{s_p(a) + s_p(b) - s_p(a+b)}{p - 1}
+$$
+
+という美しい等式が得られる。$p$進法で筆算$a + b$を行うとき、ある桁で繰り上がりが$1$回起きるごとにその桁の和から$p$が引かれて次の桁に$1$が足されるため、各桁の和$s_p$はちょうど$p - 1$だけ減少する。したがって右辺は**$p$進法で$a + b$を計算するときの繰り上がり回数**にぴったり一致する。
+
+手元の小さな数で確かめてみよう。$p = 2$で$\binom{6}{3} = 20$を考えると、$a = 3 = 011_2$と$b = 3 = 011_2$の$2$進加算$011_2 + 011_2 = 110_2$では$1$の位と$2$の位で計$2$回繰り上がりが起き、公式も$\frac{s_2(3) + s_2(3) - s_2(6)}{2 - 1} = 2 + 2 - 2 = 2 = \nu_2(20)$を与える。一方、$\binom{7}{5} = 21$では$5 = 101_2$と$2 = 010_2$に繰り上がりが一度も起きず、$\nu_2(21) = 0$が筆算だけで見える。同じ見方で$p = 19$と<!--ref:inert-prime-divisibility#sec-67-3|§{n}.3-->[§67.3](#sec-67-3)<!--/ref-->の$19^2 = 361$を覗くと、$a = 343 = 18 \cdot 19^1 + 1$と$b = 19 = 1 \cdot 19^1$を足して$362 = 1 \cdot 19^2 + 1$を作るときは$19$の位で$18 + 1 = 19$と$1$回だけ繰り上がり（$s_{19}(343) = 19,\ s_{19}(19) = 1,\ s_{19}(362) = 2$）、公式は$\nu_{19}\binom{362}{19} = \frac{19 + 1 - 2}{18} = 1$を即座に返す。階乗の素因数指数を「各桁の和の欠損」として捉え直す感覚が、そのまま正規形から$\frac{p}{p^2 - 1}$を超える余剰付値を取り出す原動力になっている。
+:::
