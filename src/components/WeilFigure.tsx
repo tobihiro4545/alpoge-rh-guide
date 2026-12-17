@@ -849,7 +849,7 @@ export function WeilFigure() {
       title="対話型図解 25.1：ヴェイユ型平滑化明示公式の両辺数値一致とスペクトル収束"
       subtitle={
         <>
-          試験窓関数 <MathInline tex="h" /> を用いたヴェイユ型明示公式（定理 25.1 (2)・問題 25.1）
+          試験窓関数 <MathInline tex="h" /> を用いたヴェイユ型明示公式（定理 25.2・問題 25.1）
           <MathInline tex="\sum_{n\ge 2}\frac{\Lambda(n)}{\sqrt{n}}(h(\log n)+h(-\log n)) = \Phi(1)+\Phi(0)-\sum_{\rho}\Phi(\rho)+I_\Gamma(h)" />{' '}
           の両辺を独立に計算し、上半平面の最初の <MathInline tex="K" /> 個とその共役からなる{' '}
           <MathInline tex="K" /> 対の非自明零点{' '}
@@ -924,7 +924,7 @@ export function WeilFigure() {
           <MathInline tex="I_\Gamma(h)" /> を 32 点 Gauss-Legendre 求積等の数値積分で近似しています（バンプ窓では{' '}
           <MathInline tex="\Phi" /> も複合 Gauss-Legendre 求積で近似）。また生の階段{' '}
           <MathInline tex="\psi_0(x)-x" /> との対比は対象関数・尺度の異なる 2 量の絶対誤差を並べた参考比較であり、部分和の誤差は{' '}
-          <MathInline tex="K" /> に対して必ずしも単調に減少しません。数値の一致は直感的理解のための確認であり、定理 25.1 の厳密な証明や精度保証を代替するものではありません。
+          <MathInline tex="K" /> に対して必ずしも単調に減少しません。数値の一致は直感的理解のための確認であり、定理 25.2 の厳密な証明や精度保証を代替するものではありません。
         </>
       }
     >

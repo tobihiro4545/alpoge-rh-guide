@@ -290,7 +290,7 @@ export function wave(x: number, beta: number, gamma: number): number {
 }
 
 /**
- * ヴェイユ型平滑化明示公式（第25章 定理 25.1 (2)）のガンマ項
+ * ヴェイユ型平滑化明示公式（第25章 定理 25.2）のガンマ項
  * $I_\Gamma(h) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \Phi\!\left(\frac{1}{2} - it\right)
  *   \left(\operatorname{Re}\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4} + \frac{it}{2}\right) - \log\pi\right) dt$
  * を、素数和や零点和に一切依存しない独立な実積分として精密評価する。
@@ -399,7 +399,7 @@ function computeGammaTerm(
 }
 
 /**
- * ヴェイユ型平滑化明示公式（第25章 定理 25.1 (2) / 図解 25.1）の両辺各項を独立に計算する。
+ * ヴェイユ型平滑化明示公式（第25章 定理 25.2 / 図解 25.1）の両辺各項を独立に計算する。
  *
  * - 左辺 `prime`: $\sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}(h(\log n) + h(-\log n))$
  *   （バンプ窓は $n \le e^{|u_0| + w}$、ガウス窓 $h(u) = \exp(-((u - u_0)/w)^2)$ は $n \le e^{|u_0| + 6w}$ で打ち切り）

@@ -71,7 +71,7 @@
   { "id": "admissible-data-scales", "kind": "chapter", "stem": "admissible-data-and-scale-parameters", "status": "ai-reviewed", "title": "許容データの尺度設計と分解素数の選択——二尺度パラメータの存在定理" },
   { "id": "theta-kernels-seesaw", "kind": "chapter", "stem": "theta-kernels-and-seesaw-duality", "status": "ai-reviewed", "title": "重み付きテータ核と有限シーソー恒等式——シンプレクティック空間と簡約双対対" },
   { "id": "seesaw-theta-chains", "kind": "chapter", "stem": "theta-lifts-and-seesaw-duality", "status": "ai-reviewed", "title": "二本のテータリフト鎖と保型シーソー恒等式——ベッセル周期とポアンカレ写像" },
-  { "id": "second-moment-preimage", "kind": "chapter", "stem": "second-moment-and-preimage-dimension", "status": "ai-reviewed", "title": "良い型への射影と二次モーメント評価——質量の消去と逆像空間の次元下界" },
+  { "id": "second-moment-preimage", "kind": "chapter", "stem": "second-moment-and-preimage-dimension", "status": "ai-reviewed", "title": "良い型への射影と二次モーメント評価——質量の消去と逆像空間の次元上界" },
   { "id": "theta-lifts", "kind": "chapter", "stem": "chained-theta-lifts-and-second-moment", "status": "ai-reviewed", "title": "貪欲法による平行移動選択と分岐部分空間への制限——独立列抽出（定理B）" },
   { "id": "covolume-simultaneous-index", "kind": "chapter", "stem": "gram-determinant-and-simultaneous-index", "status": "ai-reviewed", "title": "複素グラム行列式と同時整化指数——体自己同型下の余体積上界と$\\ell$進整化" },
   { "id": "gram-upper-bound", "kind": "chapter", "stem": "inert-factor-extraction-and-gram-upper-bound", "status": "ai-reviewed", "title": "局所素数和の分解と短い整形式——グラム行列式の解析的上界（定理A）" },
