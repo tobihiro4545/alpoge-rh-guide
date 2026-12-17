@@ -1123,7 +1123,7 @@
   border: 1px solid var(--badge-writing-border);
 }
 
-/* 参考文献 逆参照UI（Wikipedia 脚注風）および本文側アンカー強調 */
+/* 参考文献 逆参照UI および本文側アンカー強調 */
 .bib-backlinks-guide {
   margin: 0 0 24px;
   padding: 10px 14px;
@@ -1274,7 +1274,7 @@
   border-radius: var(--radius-sm);
   background-color: var(--bg-sub);
   font-size: calc(var(--font-size-body) * 0.78);
-  line-height: 1.65;
+  line-height: 1.85;
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
@@ -1331,7 +1331,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 3px;
+  gap: 2px 4px;
   max-width: 100%;
 }
 
@@ -1345,27 +1345,23 @@
 .bib-backlinks-link {
   display: inline-flex;
   align-items: baseline;
-  gap: 3px;
   max-width: 100%;
-  padding: 1px 5px;
+  margin: 1px 0;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  color: var(--text-sub);
+  background-color: var(--bg-main);
+  color: var(--accent);
+  font-weight: 500;
   text-decoration: none;
   line-height: 1.38;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
 }
 
 .bib-backlinks-link:hover {
+  border-color: var(--accent);
   background-color: var(--bg-accent-soft);
-  color: var(--accent);
-}
-
-.bib-backlinks-link-letter {
-  font-family: var(--font-mono);
-  font-style: italic;
-  font-weight: 700;
-  color: var(--accent);
-  flex-shrink: 0;
+  color: var(--accent-hover);
 }
 
 .bib-backlinks-link-loc {
@@ -1375,6 +1371,7 @@
 }
 
 .bib-backlinks-link.is-origin {
+  border-color: var(--accent);
   background-color: var(--accent);
   color: #FFFFFF;
   font-weight: 600;
@@ -1384,12 +1381,12 @@
   color: #0D1117;
 }
 
-.bib-backlinks-link.is-origin .bib-backlinks-link-letter,
 .bib-backlinks-link.is-origin .bib-backlinks-link-loc {
   color: inherit;
 }
 
 .bib-backlinks-link.is-origin:hover {
+  border-color: var(--accent-hover);
   background-color: var(--accent-hover);
   color: #FFFFFF;
 }
@@ -1476,8 +1473,8 @@
 
   .bib-backlinks-link {
     min-height: 28px;
-    margin: 1px 0;
-    padding: 2px 6px;
+    margin: 2px 0;
+    padding: 2px 8px;
     align-items: center;
   }
 

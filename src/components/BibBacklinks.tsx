@@ -10,11 +10,7 @@ import {
   type ReactNode
 } from 'react';
 import { BOOK_PAGE_MAP } from '../data/bookCatalog';
-import {
-  formatBacklinkIndexLabel,
-  type BibBacklinkEntry,
-  type BibBacklinksMap
-} from '../utils/citationBacklinks';
+import type { BibBacklinkEntry, BibBacklinksMap } from '../utils/citationBacklinks';
 import type { InlineToken } from '../utils/markdownParser';
 import { buildCitationRelativeHref, isPlainNavigationClick } from '../utils/shareLink';
 
@@ -68,8 +64,9 @@ export function getPageLabelForCitation(pageId: string): string {
 }
 
 export function formatCitationShortLocation(entry: BibBacklinkEntry): string {
+  const base = entry.locationLabel.trim() || '本文';
   const occ = entry.occurrenceInLocation ? ` (${entry.occurrenceInLocation})` : '';
-  return `${entry.locationLabel}${occ}`;
+  return `${base}${occ}`;
 }
 
 export function formatCitationFullLocation(entry: BibBacklinkEntry): string {
@@ -163,7 +160,6 @@ export function BibBacklinksInline({
   }
 
   const originEntry = originIndex >= 0 ? entries[originIndex] : undefined;
-  const originLetter = originIndex >= 0 ? formatBacklinkIndexLabel(originIndex) : undefined;
   const originFullLabel = originEntry ? formatCitationFullLocation(originEntry) : undefined;
 
   return (
@@ -209,17 +205,16 @@ export function BibBacklinksInline({
         </span>
       </button>
 
-      {originEntry && originLetter && originFullLabel && (
+      {originEntry && originFullLabel && (
         <a
           href={buildCitationRelativeHref(originEntry.pageId, originEntry.id)}
           className="bib-backlink-origin is-origin"
           data-bib-backlink={bibId}
-          data-bib-backlink-letter={originLetter}
           data-citation-target={originEntry.id}
           data-bib-origin="true"
           aria-current="location"
-          title={`${originLetter}: 元の引用箇所（${originFullLabel}）へ戻る`}
-          aria-label={`元の引用箇所へ戻る（${originLetter}）：${originFullLabel}`}
+          title={`元の引用箇所（${originFullLabel}）へ戻る`}
+          aria-label={`元の引用箇所へ戻る：${originFullLabel}`}
           onClick={(e) => {
             if (!isPlainNavigationClick(e)) return;
             e.preventDefault();
@@ -241,16 +236,15 @@ interface BibBacklinksPanelProps {
   onClose: () => void;
 }
 
-interface IndexedCitationItem {
+interface CitationLinkItem {
   entry: BibBacklinkEntry;
-  letter: string;
   isOrigin: boolean;
 }
 
 interface ChapterCitationGroup {
   pageId: string;
   pageLabel: string;
-  items: IndexedCitationItem[];
+  items: CitationLinkItem[];
 }
 
 export function BibBacklinksPanel({
@@ -361,13 +355,12 @@ export function BibBacklinksPanel({
     }
     const grouped: ChapterCitationGroup[] = [];
 
-    entries.forEach((entry, idx) => {
-      const letter = formatBacklinkIndexLabel(idx);
+    for (const entry of entries) {
       const isOrigin =
         Boolean(ctx?.activeOrigin) &&
         ctx?.activeOrigin?.bibId === bibId &&
         ctx?.activeOrigin?.citationId === entry.id;
-      const item: IndexedCitationItem = { entry, letter, isOrigin };
+      const item: CitationLinkItem = { entry, isOrigin };
 
       const last = grouped[grouped.length - 1];
       if (last && last.pageId === entry.pageId) {
@@ -379,7 +372,7 @@ export function BibBacklinksPanel({
           items: [item]
         });
       }
-    });
+    }
 
     return grouped;
   }, [bibId, ctx?.activeOrigin, entries]);
@@ -388,7 +381,7 @@ export function BibBacklinksPanel({
 
   const headingLabel = bibKey ? `${bibKey} の引用箇所一覧` : '引用箇所一覧';
 
-  const renderCitationLink = ({ entry, letter, isOrigin }: IndexedCitationItem) => {
+  const renderCitationLink = ({ entry, isOrigin }: CitationLinkItem) => {
     const fullLabel = formatCitationFullLocation(entry);
     const shortLoc = formatCitationShortLocation(entry);
     return (
@@ -397,19 +390,18 @@ export function BibBacklinksPanel({
         href={buildCitationRelativeHref(entry.pageId, entry.id)}
         className={`bib-backlinks-link${isOrigin ? ' is-origin' : ''}`}
         data-bib-backlink={bibId}
-        data-bib-backlink-letter={letter}
         data-citation-target={entry.id}
         data-bib-origin={isOrigin ? 'true' : undefined}
         aria-current={isOrigin ? 'location' : undefined}
         title={
           isOrigin
-            ? `${letter}: 元の引用箇所（${fullLabel}）へ戻る`
-            : `${letter}: ${fullLabel} へ移動`
+            ? `元の引用箇所（${fullLabel}）へ戻る`
+            : `${fullLabel} へ移動`
         }
         aria-label={
           isOrigin
-            ? `元の引用箇所へ戻る（${letter}）：${fullLabel}`
-            : `引用箇所へ移動（${letter}）：${fullLabel}`
+            ? `元の引用箇所へ戻る：${fullLabel}`
+            : `引用箇所へ移動：${fullLabel}`
         }
         onClick={(e) => {
           if (!isPlainNavigationClick(e)) return;
@@ -417,8 +409,7 @@ export function BibBacklinksPanel({
           ctx.onJumpToCitation(entry, bibKey, e.detail === 0);
         }}
       >
-        <span className="bib-backlinks-link-letter">{letter}</span>
-        {shortLoc && <span className="bib-backlinks-link-loc">{shortLoc}</span>}
+        <span className="bib-backlinks-link-loc">{shortLoc}</span>
       </a>
     );
   };

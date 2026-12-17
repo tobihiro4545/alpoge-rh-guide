@@ -295,7 +295,7 @@ export function BookPageView({
 
         {isBibliography && (
           <p className="bib-backlinks-guide" data-bib-backlinks-guide="true">
-            各文献の引用先が1か所なら<strong>↑</strong>と章名から直接移動でき、複数なら件数のボタンを開いて章・節ごとの<strong>a, b, c…</strong>から選べます。本文から移動してきた場合は、横の<strong>↩ 元の箇所</strong>からすぐ戻れます。
+            引用先が1か所なら<strong>↑章名</strong>から、複数なら件数ボタンを開いて章ごとの節名から移動できます。本文から来た場合は<strong>↩ 元の箇所</strong>で戻れます。
           </p>
         )}
 

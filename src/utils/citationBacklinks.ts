@@ -71,20 +71,6 @@ export function extractBibIdFromHref(href: string): string | undefined {
   return undefined;
 }
 
-/**
- * 0-based の連番を Wikipedia 脚注風のアルファベットラベルへ変換する（0 -> a, 25 -> z, 26 -> aa, 27 -> ab, ...）。
- */
-export function formatBacklinkIndexLabel(index: number): string {
-  let n = index + 1;
-  let out = '';
-  while (n > 0) {
-    const rem = (n - 1) % 26;
-    out = String.fromCharCode(97 + rem) + out;
-    n = Math.floor((n - 1) / 26);
-  }
-  return out;
-}
-
 export function splitChapterForIntegratedExercises(blocks: MarkdownBlock[]): SplitChapterBlocks {
   const exIdx = blocks.findIndex(
     (b) =>
@@ -138,7 +124,8 @@ function formatSectionHeadingLabel(tokens: InlineToken[]): string {
   if (alphaMatch) {
     return `${alphaMatch[1]}. ${compactPlainText(alphaMatch[2], 12)}`;
   }
-  return compactPlainText(plain.replace(/——.*$/, ''), 14);
+  const stripped = plain.replace(/——.*$/, '').trim();
+  return compactPlainText(stripped || plain, 14);
 }
 
 function formatExerciseHeadingLabel(tokens: InlineToken[]): string {
@@ -147,7 +134,8 @@ function formatExerciseHeadingLabel(tokens: InlineToken[]): string {
   if (m) {
     return m[1].replace(/\s+/g, ' ');
   }
-  return compactPlainText(plain.replace(/（.*$/, ''), 14);
+  const stripped = plain.replace(/（.*$/, '').trim();
+  return compactPlainText(stripped || plain, 14);
 }
 
 function classifyDetailsLabel(summary: string): {
