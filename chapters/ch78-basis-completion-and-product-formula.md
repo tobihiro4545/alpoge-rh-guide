@@ -2,11 +2,11 @@
 
 標準エルミート内積を入れた複素ベクトル空間$\mathbb{C}^2$（有理部分空間$\mathbb{Q}^2$の標準格子は$\mathbb{Z}^2$）で、写像$\Theta_1 = I_2$と捻り写像$\Theta_\xi = \operatorname{diag}(1, 1/3)$を比べる。$\Theta_\xi$自身の行列式は$\frac{1}{3}$であり、随伴との合成で測る空間全体の行列式$Z(\eta) := \det(\Theta_\eta^*\Theta_\eta)$は$Z(1) = 1$から$Z(\xi) = \frac{1}{9}$へ縮んで比$Z(1)/Z(\xi) = 9$を与える。ところがベクトル$y_1 = (1/2, 0)^{\mathsf{T}}$の像の長さの二乗だけを計ると、$\Theta_1 y_1$でも$\Theta_\xi y_1$でも$\frac{1}{4}$のままで比は$1$にとどまり、第$2$座標方向の長さの二乗の縮小率$\frac{1}{9}$が計算から消えてしまう。
 
-<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で解析的に上から押さえたのは、$d_T$次元空間$\mathcal{H}_0$の中で一次独立に選んだ$n$本の像のグラム行列式である。一方、<!--ch:doubling-rallis-->[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->のラリス内積公式が部分ヘッケ$L$値の比と結びつけるのは、空間全体の$d_T$次行列式$Z(\xi)$の比にほかならない。欠けた次元$n' = d_T - n$があるとき、部分系の上界と空間全体の行列式比をどうやって橋渡しできるだろうか。
+<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->（<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->）で解析的な余体積上界$c$と同時整化指数$\delta$を得たのは、$d_T$次元空間$\mathcal{H}_0$から抜き出した$n$本（$n \le d_T$）の一次独立列$y = (y_1, \dots, y_n)$の像である。一方、前章（<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の<!--ref:chain-determinant-hecke-ratios#thm-77-2|定理 {n}.2-->[定理 77.2](./ch77-comparison-lifts-and-hecke-ratios.md#thm-77-2)<!--/ref-->および<!--ref:chain-determinant-hecke-ratios#sec-77-3|§{n}.3-->[§77.3](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-3)<!--/ref-->の式`(77.4)`）でラリス内積公式と比較リフトから部分ヘッケ$L$値比に結びつけたのは、$\mathcal{H}_0$全体の$d_T$次グラム行列式比$Z(1)/Z(\xi)$にほかならない。$y$と無関係な基底に取り替えては同章の上界が使えず、$n$本のままでは欠けた次元$n' = d_T - n$の縮小率が抜け落ちてしまう。では、**同じ列$y$に欠けた$n'$本を補った共通の基底$w = (y, z)$**を組めば、部分系の上界と空間全体の行列式比をどうやって橋渡しできるだろうか。
 
-第$2$の問いは算術の向きにある。<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->や<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で得た高い可除性とは、$\ell$進絶対値$\lvert\cdot\rvert_\ell$が小さいという上界である。これに対して求める定理Cは、余体積上界と同時整化指数を合わせた$c + 2\delta$に対する**下界**である。
+第$2$の問いは算術の向きにある。<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->や<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で得た高い可除性とは、$\ell$進絶対値$\lvert\cdot\rvert_\ell$が小さいという上界である。これに対して求めたいのは、余体積上界と同時整化指数を合わせた$c + 2\delta$に対する**下界**である。しかも$(1 - \sqrt{2})^n$が$n \to \infty$で実数の通常絶対値では$0$に近づくように、$1$つの絶対値だけでは下界は導けない。素数側の上界たちとすべての共役場所の上界を数体の積公式でどう噛み合わせれば、算術的下界へ反転するのだろうか。
 
-しかも$(1 - \sqrt{2})^n$が$n \to \infty$で実数の通常絶対値では$0$に近づくように、$1$つの絶対値だけでは下界は導けない。素数側の上界たちとすべての共役場所の上界を数体の積公式でどう噛み合わせれば、算術的下界が立ち上がるのだろうか。
+本章ではこの$2$つの土台を順に閉じる。まず<!--ref:height-product-formula#sec-78-1|§{n}.1-->[§78.1](#sec-78-1)<!--/ref-->で同じ列$y$を基底$w = (y, z)$へ補充して基底依存因子を比で消し、捻りに依らない正定数$G(1) = G(\xi)Z(1)/Z(\xi)$を取り出す。次に<!--ref:height-product-formula#sec-78-2|§{n}.2-->[§78.2](#sec-78-2)<!--/ref-->で有理数体と代数体の積公式を証明し、<!--ref:height-product-formula#sec-78-3|§{n}.3-->[§78.3](#sec-78-3)<!--/ref-->で複素数族の片側対数高さ$\mathrm{HeightLe}$へ載せて、全共役上界$\lvert\sigma(z)\rvert \le \exp(A)$と高さ上界$c$をもつ非零定数$z$に対する結合不等式$0 \le A + c$を確立する。次章（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）でこれを$z = G(1)$に適用し、目標の算術的下界（定理C）へ到達する。
 
 ---
 
@@ -64,7 +64,7 @@ G(\xi) &= \frac{1}{4}\cdot\frac{10}{9} - \frac{1}{4} = \frac{10 - 9}{36} = \frac
 \end{aligned}
 $$
 
-となり、同じ基底$w$の上で比をとれば$G(1) = G(\xi)\frac{Z(1)}{Z(\xi)} = \frac{1}{36}\cdot 9 = \frac{1}{4}$が成り立つ。
+となり、同じ基底$w$の上で比をとれば$G(1) = G(\xi)\frac{Z(1)}{Z(\xi)} = \frac{1}{36}\cdot 9 = \frac{1}{4}$が成り立つ。ここで$w = (y_1, z_1)$自体は直交基底ではないが、基底自身のグラム行列式$\det\operatorname{Gram}(w) = \bigl\lvert\det\begin{pmatrix} 1/2 & 1 \\ 0 & 1 \end{pmatrix}\bigr\rvert^2 = \frac{1}{4}$が$G(1) = \frac{1}{4}Z(1)$と$G(\xi) = \frac{1}{4}Z(\xi)$の双方に共通因子として掛かるため、同じ補充基底$w$の上で比をとることで初めて基底の取り方に由来する因子が消えるのである。
 
 この小模型では素数$\ell$ごとの局所整化の仕組みも見える。$\mathbb{Q}^2$の標準格子$\mathbb{Z}^2$に対し、各素数$\ell$での局所整座標$\mathbb{Z}_{(\ell)}^2$（分母に$\ell$を含まない有理座標の組；全体の格子$\mathbb{Z}^2 = \bigcap_{\ell \in \mathcal{P}} \mathbb{Z}_{(\ell)}^2$とは区別する）を基準にとる。さらにこの模型では$\Theta_\xi = \operatorname{diag}(1, 1/3)$に応じて$q(\xi) = 3$と定めてあるため、$\ell = 3$は条件$\ell \nmid q(\xi)$を満たさず、$\xi$は$\ell = 3$での同時整化の対象外である。
 
@@ -94,7 +94,7 @@ $$
 w := (y, z) = (y_1, \dots, y_n, z_1, \dots, z_{n'})
 $$
 
-を組むことができる（$n' = 0$のときは$z$を空の組とし$w = y$とみなす）。本節では任意の基底延長に対して成り立つ線形代数の等式を示し、<!--ref:arithmetic-lower-bound#sec-79-4|第{n}章 §{n}.4-->[第79章 §79.4](./ch79-rallis-inner-product-and-lower-bound.md#sec-79-4)<!--/ref-->で用いる整性とノルム上界を満たす補充列$z$の存在は後述の生成定理から導く。
+を組むことができる（$n' = 0$のときは$z$を空の組とし$w = y$とみなす）。本節では任意の基底延長に対して成り立つ線形代数の等式を示し、次章（<!--ref:arithmetic-lower-bound#sec-79-4|第{n}章 §{n}.4-->[第79章 §79.4](./ch79-rallis-inner-product-and-lower-bound.md#sec-79-4)<!--/ref-->）で導入する補助形式の生成定理から整性とノルム上界を満たす補充列$z$の存在を導く。
 
 単射性から像$\Theta_\xi w := (\Theta_\xi w_1, \dots, \Theta_\xi w_{d_T})$も一次独立になり、<!--ref:covolume-simultaneous-index#def-74-1|第{n}章 定義 {n}.1-->[第74章 定義 74.1](./ch74-gram-determinant-and-simultaneous-index.md#def-74-1)<!--/ref-->のグラム行列$\operatorname{Gram}(\Theta_\xi w) := \bigl(\langle \Theta_\xi w_i, \Theta_\xi w_j \rangle_{\mathcal{H}_\xi'}\bigr)_{1 \le i, j \le d_T}$は正定値エルミート行列である。次の命題により、その行列式$G(\xi) := \det\operatorname{Gram}(\Theta_\xi w)$が空間全体の行列式$Z(\xi)$で因数分解される（<!--ex:chain-determinant-hecke-ratios#exr-77-2|第{n}章 問題 {n}.2-->[第77章 問題 77.2](../exercises/ex77.md#exr-77-2)<!--/ex-->の一般形にあたる）。
 
@@ -171,10 +171,10 @@ $$
 ### 代数体のノルムと最小多項式の定数項 | <!--ref:number-fields#def-52-2|第{n}章 定義 {n}.2-->[第52章 定義 52.2](./ch52-number-fields-and-inert-primes.md#def-52-2)<!--/ref-->・<!--ref:number-fields#prop-52-1|命題 {n}.1-->[命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->
 左乗法の行列式によるノルム$\mathrm{N}_{K/\mathbb{Q}}(\alpha)$の定義、乗法性、および最小多項式の定数項表示。
 
-### 素イデアル一意分解と単項イデアルの絶対ノルム | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+### 素イデアル一意分解と単項イデアルの絶対ノルム | <!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
 整数環$\mathcal{O}_K$での非零整イデアルの素イデアル一意分解、絶対ノルム$\mathrm{N}(\mathfrak{a})$の乗法性、および$\mathrm{N}(\alpha\mathcal{O}_K) = \lvert\mathrm{N}_{K/\mathbb{Q}}(\alpha)\rvert$。
 
-### ガウス整数環での素数分解 | <!--ref:prime-splitting-quadratic#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#def-54-1|定義 {n}.1-->[定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->
+### ガウス整数環での素数分解と分岐・不活性・分解 | <!--ref:prime-splitting-quadratic#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-1)<!--/ref-->・<!--ref:prime-splitting-quadratic#def-54-1|§{n}.2 定義 {n}.1-->[§54.2 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->
 $\mathbb{Z}[i]$における$2$（分岐）、$3$（不活性）、$5$（分解）の具体構造と、分岐指数・剰余次数。
 
 ### $\overline{\mathbb{Q}_\ell}$上の$\ell$進絶対値 | <!--ref:cm-theta-behrend#def-66-2|第{n}章 定義 {n}.2-->[第66章 定義 66.2](./ch66-cm-theta-and-inert-divisibility.md#def-66-2)<!--/ref-->
@@ -185,7 +185,7 @@ $\overline{\mathbb{Q}_\ell} \subset \mathbb{C}_\ell$上で$v_\ell(\ell) = 1$と�
 
 ### 有理数体と代数体の積公式
 
-まず有理数体$\mathbb{Q}$から始める。非零有理数$q = \pm a/b \in \mathbb{Q}^\times$（$a, b \in \mathbb{N}$）に対して、<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->の素因数指数を$v_\ell(q) := \nu_\ell(a) - \nu_\ell(b) \in \mathbb{Z}$と拡張し、正規化$\ell$進絶対値を$\lvert q\rvert_\ell := \ell^{-v_\ell(q)}$（とくに$\lvert\ell\rvert_\ell = \frac{1}{\ell}$、$\lvert 0\rvert_\ell := 0$）と定める。無限素点の通常絶対値$\lvert q\rvert_\infty := \lvert q\rvert$を合わせると、$q$の素因数を渡る積は常に$1$になる。
+まず有理数体$\mathbb{Q}$から始める。非零有理数$q = \pm a/b \in \mathbb{Q}^\times$（$a, b \in \mathbb{N}$）に対して、<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->の素因数指数を$v_\ell(q) := \nu_\ell(a) - \nu_\ell(b) \in \mathbb{Z}$と拡張し、正規化$\ell$進絶対値を$\lvert q\rvert_\ell := \ell^{-v_\ell(q)}$（とくに$\lvert\ell\rvert_\ell = \frac{1}{\ell}$、$\lvert 0\rvert_\ell := 0$）と定める。無限素点の通常絶対値$\lvert q\rvert_\infty := \lvert q\rvert$を合わせると、$q$の素因数を渡る積は常に$1$になる（たとえば$q = -\frac{12}{25} = -2^2 \cdot 3 \cdot 5^{-2}$では$\lvert q\rvert_\infty \lvert q\rvert_2 \lvert q\rvert_3 \lvert q\rvert_5 = \frac{12}{25}\cdot\frac{1}{4}\cdot\frac{1}{3}\cdot 25 = 1$と打ち消し合う）。
 
 次に拡大次数$s := [K : \mathbb{Q}]$の代数体$K$へ広げよう。任意の非零元$\alpha \in K^\times$は<!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (2)より$\alpha = \beta/\gamma$（$\beta, \gamma \in \mathcal{O}_K \setminus \{0\}$）と書け、非零素イデアル$\mathfrak{p} \subset \mathcal{O}_K$における$\alpha$の指数は、一意分解から分数表示によらず$v_{\mathfrak{p}}(\alpha) := v_{\mathfrak{p}}(\beta\mathcal{O}_K) - v_{\mathfrak{p}}(\gamma\mathcal{O}_K) \in \mathbb{Z}$と定まる。そこで有限素点の正規化絶対値を$\lvert\alpha\rvert_{\mathfrak{p}} := \mathrm{N}(\mathfrak{p})^{-v_{\mathfrak{p}}(\alpha)}$と定める。
 
@@ -227,7 +227,7 @@ $\overline{\mathbb{Q}_\ell} \subset \mathbb{C}_\ell$上で$v_\ell(\ell) = 1$と�
 
 **証明.** **(1)** $q = \pm a/b$（$a, b \in \mathbb{N}$）を素因数分解すると$a = \prod_{\ell \in \mathcal{P}} \ell^{\nu_\ell(a)}$、$b = \prod_{\ell \in \mathcal{P}} \ell^{\nu_\ell(b)}$（有限個を除き指数は$0$）であるから、$\lvert q\rvert_\infty = \prod_{\ell \in \mathcal{P}} \ell^{v_\ell(q)}$となる。$\lvert q\rvert_\ell = \ell^{-v_\ell(q)}$を掛ければ$\ell^{v_\ell(q)}\ell^{-v_\ell(q)} = 1$がすべての$\ell$で打ち消し合い、積は$1$、対数をとれば$0$になる。
 
-**(2)** $\alpha = \beta/\gamma$（$\beta, \gamma \in \mathcal{O}_K \setminus \{0\}$）をとる。もし$\beta/\gamma = \beta'/\gamma'$なら$\beta\gamma' = \beta'\gamma$ゆえ、<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)の素イデアル分解の一意性より$v_{\mathfrak{p}}(\beta\mathcal{O}_K) - v_{\mathfrak{p}}(\gamma\mathcal{O}_K)$は表示に依らない。同定理(2), (3)と$\mathrm{N}_{K/\mathbb{Q}}$の乗法性から
+**(2)** $\alpha = \beta/\gamma$（$\beta, \gamma \in \mathcal{O}_K \setminus \{0\}$）をとる。もし$\beta/\gamma = \beta'/\gamma'$なら$\beta\gamma' = \beta'\gamma$ゆえ、<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)の素イデアル分解の一意性より$v_{\mathfrak{p}}(\beta\mathcal{O}_K) - v_{\mathfrak{p}}(\gamma\mathcal{O}_K)$は表示に依らない。<!--ref:prime-ideal-factorization#thm-53-2|同章 定理 {n}.2-->[同章 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1), (2)と$\mathrm{N}_{K/\mathbb{Q}}$の乗法性から
 
 $$
 \begin{aligned}
@@ -286,7 +286,7 @@ $$
 
 を展開すると$(1 + i)^3 = -2 + 2i$、$(2 + i)^2 = 3 + 4i$より$\alpha = \frac{-14 - 2i}{3}$となる。$\mathbb{Q}(i)$は無限素点が$1$個の複素対なので、通常絶対値そのものではなく**二乗**したノルム$\lvert\alpha\rvert^2 = \frac{(-14)^2 + (-2)^2}{9} = \frac{200}{9}$をとる。
 
-一方、有限素点側は<!--ref:prime-splitting-quadratic#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-1)<!--/ref-->で確かめた$3$通りの分解と照らし合わせて計算できる。素数$2$は$\mathfrak{p}_2 = (1 + i)$（$\mathrm{N}(\mathfrak{p}_2) = 2$）へ分岐するため$v_{\mathfrak{p}_2}(\alpha) = 3$で$\lvert\alpha\rvert_{\mathfrak{p}_2} = 2^{-3} = \frac{1}{8}$となる。
+一方、有限素点側は<!--ref:prime-splitting-quadratic#sec-54-1|第{n}章 §{n}.1-->[第54章 §54.1](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-1)<!--/ref-->および<!--ref:prime-splitting-quadratic#def-54-1|§{n}.2 定義 {n}.1-->[§54.2 定義 54.1](./ch54-prime-splitting-and-quadratic-laws.md#def-54-1)<!--/ref-->で確かめた$3$通りの分解と照らし合わせて計算できる。素数$2$は$\mathfrak{p}_2 = (1 + i)$（$\mathrm{N}(\mathfrak{p}_2) = 2$）へ分岐するため$v_{\mathfrak{p}_2}(\alpha) = 3$で$\lvert\alpha\rvert_{\mathfrak{p}_2} = 2^{-3} = \frac{1}{8}$となる。
 
 素数$3$は$\mathfrak{p}_3 = (3)$として不活性のまま残り、剰余次数$2$から絶対ノルム$\mathrm{N}(\mathfrak{p}_3) = 3^2 = 9$をもつため、$v_{\mathfrak{p}_3}(\alpha) = -1$より$\lvert\alpha\rvert_{\mathfrak{p}_3} = 9^1 = 9$となる。素数$5$は$\mathfrak{p}_5 = (2 + i)$と$\overline{\mathfrak{p}}_5 = (2 - i)$（各ノルム$5$）に分解し、$v_{\mathfrak{p}_5}(\alpha) = 2,\ v_{\overline{\mathfrak{p}}_5}(\alpha) = 0$から$\lvert\alpha\rvert_{\mathfrak{p}_5} = 5^{-2} = \frac{1}{25}$、$\lvert\alpha\rvert_{\overline{\mathfrak{p}}_5} = 1$である。
 
@@ -317,6 +317,8 @@ $\ell$進整数環$\mathbb{Z}_\ell$の定義、分数体$\mathbb{Q}_\ell$、お�
 
 ### 超越基底と同型の延長
 
+式`(78.1)`の両辺に現れる行列式やヘッケ$L$値は、選ぶ許容捻り$\xi$ごとに異なる代数体に属し得るうえ、途中の因子には周期など超越的な数も混ざり得る。そこで特定の数体$K$を固定する代わりに、体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$と体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$を用いて複素数のまま全共役と全有限素点を一括して測る枠組みを作る。
+
 補題 78.1 (2)の代数体$K \subset \mathbb{C}$の各埋め込みを$\operatorname{Aut}(\mathbb{C})$や体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$へ延長するため、**ジェームズ・ミルン**（James S. Milne）の講義録 *Fields and Galois Theory*（[`[MilneFT22]`](../references/bibliography.md#bib-milneft22)）から任意の体拡大に対する Theorem 6.6（p. 90、代数閉包への同型の延長）と Theorem 9.13（p. 116、超越基底の存在）を証明せず用いる。
 
 まず連続体仮説を用いずに超越基底の濃度を定める。任意の無限体$F$上の非零多項式$f \in F[X] \setminus \{0\}$は係数の有限列で定まるため全体の濃度は$\sum_{d=0}^\infty \lvert F\rvert^{d+1} = \aleph_0 \cdot \lvert F\rvert = \lvert F\rvert$であり、各多項式の根は有限個かつ$F \subseteq \overline{F}$ゆえ$\lvert\overline{F}\rvert = \lvert F\rvert$となる。
@@ -329,7 +331,9 @@ $\ell$進整数環$\mathbb{Z}_\ell$の定義、分数体$\mathbb{Q}_\ell$、お�
 
 ### 族の対数高さ上界と演算規則
 
-この同型延長と積公式を複素数族へ載せた尺度が、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.HeightLe`にあたる次の定義である。以下、添字集合$\mathcal{I}$は素数$\ell \in \mathcal{P}$と体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$の組$(\ell, \iota)$全体とし、素数を明示しない添字では組$(\ell, \iota) \in \mathcal{I}$を単に$\iota \in \mathcal{I}$と略記する。
+この同型延長と積公式を複素数族へ載せた尺度を定める前に、なぜそこに**添字に依らない共通の乗数$H \in \mathbb{C}^\times$**を許すのかを確かめよう。もし$H = 1$に固定して$\lvert\iota(Y_\iota)\rvert_\ell \le \ell^{h_\ell}$（$h_\ell \ge 0$）だけを測ると、たとえば定数族$Y_\iota = 2$はすべての素数で$\lvert 2\rvert_\ell \le 1$ゆえ$h_\ell = 0$としか見えず、$2$進で$\frac{1}{2}$に縮む分の利得$-\log 2$を取り込めない。また族$Y_\iota = N_\iota / D_0$に添字に依らない共通の分母$D_0 \in \mathbb{C}^\times$があるとき、$D_0$の素因数が$\ell$ごとに分解していても、共通の$H$（$Y_\iota = 2$なら$H = \frac{1}{2}$、共通分母なら$H = D_0$）を掛けて$\ell$進側を整に近づけ、代わりに$H$の全共役上界$\lvert\sigma(H)\rvert \le \exp(\alpha)$を支払えば両者を統一的に扱える。
+
+この発想を定式化したのが、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.HeightLe`にあたる次の定義である。以下、添字集合$\mathcal{I}$は素数$\ell \in \mathcal{P}$と体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$の組$(\ell, \iota)$全体とし、素数を明示しない添字では組$(\ell, \iota) \in \mathcal{I}$を単に$\iota \in \mathcal{I}$と略記する。
 
 <a id="def-78-1"></a>
 > **定義 78.1（族の対数高さ上界 $\mathrm{HeightLe}$）**
@@ -341,7 +345,7 @@ $\ell$進整数環$\mathbb{Z}_\ell$の定義、分数体$\mathbb{Q}_\ell$、お�
 
 定数族の対照的な$2$例で感覚を確かめよう。定数族$z = 2$に対して$H := \frac{1}{2} \in \mathbb{C}^\times$、$\alpha := -\log 2$、$h_\ell := 0$と選ぶと、全$\sigma$で$\lvert\sigma(1/2)\rvert = \frac{1}{2} = \exp(-\log 2)$、全$(\ell, \iota)$で$\lvert\iota(\frac{1}{2}\cdot 2)\rvert_\ell = 1 = \ell^0$となるため、$\mathrm{HeightLe}(-\log 2, 2)$が成り立つ。
 
-一方、定数族$z = \frac{1}{2}$に対しては$H := 2$、$\alpha := \log 2$、$h_\ell := 0$（あるいは$H := 1,\ \alpha := 0,\ h_2 := 1,\ h_\ell := 0\ (\ell \ne 2)$）ととれば$\mathrm{HeightLe}(\log 2, 1/2)$を満たす。直後の定理 78.1 (2)（全$\sigma$で$\lvert\sigma(2)\rvert = 2$、$\lvert\sigma(1/2)\rvert = 1/2$）から、$-\log 2$と$+\log 2$はそれぞれ$2$と$1/2$に対する最小の上界である。このように通常のヴェイユ高さが等しい$2$と$1/2$であっても、$\mathrm{HeightLe}$の最小上界は逆符号になり、通常のヴェイユの高さとは異なる片側の尺度<!--mn:mn-78-2-->を与える。
+一方、定数族$z = \frac{1}{2}$に対しては$H := 2$、$\alpha := \log 2$、$h_\ell := 0$（あるいは$H := 1,\ \alpha := 0,\ h_2 := 1,\ h_\ell := 0\ (\ell \ne 2)$）ととれば$\mathrm{HeightLe}(\log 2, 1/2)$を満たす。後述の<!--ref:height-product-formula#thm-78-1|定理 {n}.1-->[定理 78.1](#thm-78-1)<!--/ref--> (2)で確かめる通り（全$\sigma$で$\lvert\sigma(2)\rvert = 2$、$\lvert\sigma(1/2)\rvert = 1/2$）、$-\log 2$と$+\log 2$はそれぞれ$2$と$1/2$に対する最小の上界である。このように通常のヴェイユ高さが等しい$2$と$1/2$であっても、$\mathrm{HeightLe}$の最小上界は逆符号になり、通常のヴェイユの高さとは異なる片側の尺度<!--mn:mn-78-2-->を与える。
 
 ::: margin mn-78-2 | ヴェイユの高さとの違い | 通常のヴェイユの高さとは異なる片側の尺度
 通常のヴェイユ高さは各素点で$\max(1, \lvert\cdot\rvert_v)$の対数を和して常に非負になりますが、本節の尺度では$H$の無限素点側の縮小によって$\alpha < 0$や$c < 0$も自然に現れ、たとえば$z = 2$では最小上界が$-\log 2$、$z = 1/2$では$+\log 2$になります。
@@ -407,7 +411,7 @@ $$
 >
 >    が成立する。
 
-**証明.** **(1)** $\mathrm{HeightLe}(c, 1)$の証人$(H, \alpha, (h_\ell))$をとる。まず$H$が$\mathbb{Q}$上代数的であることを示す。
+**証明.** **(1)** $\mathrm{HeightLe}(c, 1)$の証人$(H, \alpha, (h_\ell))$をとる。証明は$2$段階に分かれる。まず第$1$の関門として、証人$H \in \mathbb{C}^\times$は勝手な複素数であっても、全自己同型での一様有界性から実は$\mathbb{Q}$上代数的でなければならないことを突き止める。
 
 背理法により$H$が$\mathbb{Q}$上超越的であると仮定する。Theorem 9.13 を拡大$\mathbb{C}/\mathbb{Q}(H)$に適用して超越基底$B_0$を選べば、$B := \{H\} \sqcup B_0$は$\mathbb{C}/\mathbb{Q}$の超越基底になる。正整数$N \in \mathbb{N}$を$N > \lvert H\rvert + \exp(\alpha)$を満たすようにとると、$H + N$は$\mathbb{Q}(B_0)$上超越的で$\mathbb{Q}(H, B_0) = \mathbb{Q}(H + N, B_0)$が成り立つ。
 
@@ -419,7 +423,7 @@ $$
 
 となり定義 78.1 (1)に矛盾するから、$H$は$\mathbb{Q}$上代数的である（なお同資料`Lib/General/NumberTheory/PadicLimitsValuation.lean` L50–64 の`New.isAlgebraic_of_norm_complexToCp_le`は、固定した素数側で可算集合$\overline{\mathbb{Q}}$の補集合の稠密性から上界を超える超越元へ送る体同型を構成して示し、素数$2$で適用している）。
 
-$H \in \mathbb{C}^\times$が$\mathbb{Q}$上代数的であるため、$K := \mathbb{Q}(H) \subset \mathbb{C}$は拡大次数$s := [K : \mathbb{Q}] \ge 1$の代数体になる。ノルム$q := \mathrm{N}_{K/\mathbb{Q}}(H) \in \mathbb{Q}^\times$をとり、補題 78.1 (2)で用いた$K$の$s$個の複素埋め込み$\tau_1, \dots, \tau_s\colon K \hookrightarrow \mathbb{C}$および各素数$\ell \in \mathcal{P}$上の$s$個の埋め込み$\kappa_{\ell, 1}, \dots, \kappa_{\ell, s}\colon K \hookrightarrow \overline{\mathbb{Q}_\ell}$を考える。
+$H$が$\mathbb{Q}$上代数的と確定したことで第$2$段階へ進める。体$K := \mathbb{Q}(H) \subset \mathbb{C}$は拡大次数$s := [K : \mathbb{Q}] \ge 1$の代数体になるため、その全埋め込みを$\operatorname{Aut}(\mathbb{C})$および$\mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$へ延長すれば、有理ノルム$q := \mathrm{N}_{K/\mathbb{Q}}(H) \in \mathbb{Q}^\times$に対する積公式へ帰着できる。補題 78.1 (2)で用いた$K$の$s$個の複素埋め込み$\tau_1, \dots, \tau_s\colon K \hookrightarrow \mathbb{C}$および各素数$\ell \in \mathcal{P}$上の$s$個の埋め込み$\kappa_{\ell, 1}, \dots, \kappa_{\ell, s}\colon K \hookrightarrow \overline{\mathbb{Q}_\ell}$を考える。
 
 前項の同型延長により$\sigma_u|_K = \tau_u$なる$\sigma_u \in \operatorname{Aut}(\mathbb{C})$と$\iota_{\ell, u}|_K = \kappa_{\ell, u}$なる体同型$\iota_{\ell, u}\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$がとれるから、$\lvert\tau_u(H)\rvert = \lvert\sigma_u(H)\rvert \le \exp(\alpha)$および$\lvert\kappa_{\ell, u}(H)\rvert_\ell = \lvert\iota_{\ell, u}(H)\rvert_\ell \le \ell^{h_\ell}$が成り立ち、$u = 1, \dots, s$について掛け合わせれば
 
@@ -451,6 +455,10 @@ $$
 
 とくに$X^2 - 2X - 1 = 0$の根の冪$z_n$も$\lvert\iota(z_n)\rvert_\ell = \lvert\iota(1 - \sqrt{2})\rvert_\ell^n \le 1$ゆえ、$(H, \alpha, h_\ell) = (1, 0, 0)$で$\mathrm{HeightLe}(0, z_n)$が成り立つ。恒等埋め込みの$\lvert z_n\rvert = (\sqrt{2} - 1)^n$だけで$A_n = n\log(\sqrt{2} - 1) < 0$とおけば$A_n + 0 < 0$となり式`(78.2)`に反するが、$\sqrt{2} \mapsto -\sqrt{2}$を延長した$\sigma \in \operatorname{Aut}(\mathbb{C})$では$\lvert\sigma(z_n)\rvert = (1 + \sqrt{2})^n > 1$となるため、全$\sigma$一様な上界は$A_n \ge n\log(1 + \sqrt{2}) > 0$となって式`(78.2)`と整合する。
 
+最後に<!--ref:height-product-formula#sec-78-1|§{n}.1-->[§78.1](#sec-78-1)<!--/ref-->の$2$次元小模型へ戻り、式`(78.2)`の結合不等式$0 \le A + c$を実際に動かしてみよう。$y_1 = (1/2, 0)^{\mathsf{T}},\ z_1 = (1, 1)^{\mathsf{T}}$が作る基底$w = (y_1, z_1)$の無捻りグラム行列式は定数$G(1) = \frac{1}{4} \in \mathbb{Q}^\times$であり、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$で$\lvert\sigma(G(1))\rvert = \frac{1}{4} = \exp(-\log 4)$を満たす（$\lVert \Theta_1 y_1\rVert^2 \lVert \Theta_1 z_1\rVert^2 = \frac{1}{4}\cdot 2$というアダマール上界だけを使っても、$A = -\log 4 + \log 2$で一様に抑えられる）。一方、$\ell \ne 3$には$\xi_\iota = \xi$（$\gamma(\xi) = 3,\ Z(1)/Z(\xi) = 9$）、$\ell = 3$には$\xi_\iota = 1$（$\gamma(1) = 1$）をあてて式`(78.1)`を$G(1) = \bigl(\lvert\gamma(\xi_\iota)\rvert^2 G(\xi_\iota)\bigr)\,\lvert\gamma(\xi_\iota)\rvert^{-2}\,\frac{Z(1)}{Z(\xi_\iota)}$と読むと、$\ell \ne 3$では$\frac{1}{9}\cdot 9 = 1$が打ち消し合って$\lvert\gamma(\xi)\rvert^2 G(\xi) = \frac{1}{4}$の分母$2^2$だけが$\ell = 2$に残り（$h_2 = 2$）、$\ell = 3$では$\lvert G(1)\rvert_3 = 1$（$h_3 = 0$）となるため、$\mathrm{HeightLe}(2\log 2, G(1))$が成り立つ。すると定理 78.1 (2)は$0 \le -\log 4 + 2\log 2$（アダマール上界込みでも$0 \le (-\log 4 + \log 2) + 2\log 2$）となり、$y_1$の整化費用$2\log 2$が定数$G(1)$の無限素点側の下界へ反転する仕組みをそのまま確認できる。
+
+では、この結合不等式$0 \le A + c$を何に使うのか。次章（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）では、まさにこの模型の$G(1)$にあたる補充後の無捻りグラム行列式$z := G(1) > 0$を式`(78.2)`に代入する。無限素点側$A$に<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の余体積上界$c$と補充列のノルム上界を載せ、高さ上界側に式`(78.1)`の右辺を通じた同時整化指数$\delta$と<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->のヘッケ$L$値比の評価を載せることで、$c + 2\delta$に対する算術的下界（定理C）が立ち上がる。そしてそれが<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の解析的上界と衝突し、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の素数冪残差の片側評価から零点の臨界線配置を導く力になる。ただし本番でこれを閉じるには、内積の共役線形性による$2$つの$\ell$進同型$\iota, \iota'$の扱い、場所ごとに$L$値比を抑える捻り族$\xi_\iota$の選択、および補充列のコスト相殺がまだ残っており、これらを次章で解く。
+
 ---
 
 <a id="sec-78-4"></a>
@@ -460,7 +468,7 @@ $$
 
 <a id="col-78-01"></a>
 ::: info 章末余白コラム：積公式から体を捉え直す——アルティンとホワプルズの1945年論文
-本章の<!--ref:height-product-formula#sec-78-2|§{n}.2-->[§78.2](#sec-78-2)<!--/ref-->では代数体$K$の素イデアル分解と複素埋め込みから補題 78.1の積公式を導き、<!--ref:height-product-formula#sec-78-3|§{n}.3-->[§78.3](#sec-78-3)<!--/ref-->（定理 78.1）および<!--ref:arithmetic-lower-bound#sec-79-4|第{n}章 §{n}.4-->[第79章 §79.4](./ch79-rallis-inner-product-and-lower-bound.md#sec-79-4)<!--/ref-->（<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->）で不等式評価を支える道具として積公式を用いた。実は第IV部で奇標数の有限体上の二重被覆曲線に対しヴェイユ予想の特別な場合（ハッセ＝ヴェイユ境界）を証明した際にも、よく似た釣り合いが背後にあった。
+本章の<!--ref:height-product-formula#sec-78-2|§{n}.2-->[§78.2](#sec-78-2)<!--/ref-->では代数体$K$の素イデアル分解と複素埋め込みから補題 78.1の積公式を導き、<!--ref:height-product-formula#sec-78-3|§{n}.3-->[§78.3](#sec-78-3)<!--/ref-->（定理 78.1）および<!--ref:arithmetic-lower-bound#sec-79-4|第{n}章 §{n}.4-->[第79章 §79.4](./ch79-rallis-inner-product-and-lower-bound.md#sec-79-4)<!--/ref-->（<!--ref:arithmetic-lower-bound#thm-79-3|第{n}章 定理 {n}.3-->[第79章 定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->）で不等式評価を支える道具として積公式を用いた。実は第VI部で有理関数体$\mathbb{F}_q(T)$のゼータ関数を調べ、続く第VII部で奇標数の有限体上の二重被覆曲線に対しヴェイユ予想の特別な場合（ハッセ＝ヴェイユ境界）を証明した際にも、よく似た釣り合いが背後にあった。
 
 <!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->（<!--ref:frobenius-function-field#prop-35-1|命題 {n}.1-->[命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->）で確かめた有理関数体$\mathbb{F}_q(T)$の次数釣合い$\nu_\infty(R) + \sum_{P \in \mathcal{I}_q}(\deg P)\,\nu_P(R) = 0$は、非零多項式$P \in \mathbb{F}_q[T] \setminus \{0\}$に対しても$\nu_\infty(P) = -\deg P$となって成立する。<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法の証明自体は多項式の次数比較によって重複度の和を直接抑えたが、その有限側の重複度和の上界$\le \deg P = -\nu_\infty(P)$は、この積公式の視点から有限素点と無限遠点の次数の釣り合いとして読み直すことができる。
 
