@@ -101,7 +101,7 @@ function formatFixed6(v: number): string {
 }
 
 /* ============================================================================
- * 対話型図解 25.1：π(x)、li(x)（主値）、およびリーマン R(x) の比較（fig-25-01）
+ * 対話型図解 29.1：π(x)、li(x)（主値）、およびリーマン R(x) の比較（fig-29-01）
  * ============================================================================ */
 
 type Fig24RangeId = 'small' | 'medium' | 'log';
@@ -558,10 +558,10 @@ export function RiemannRFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 25.1：π(x)、li(x)（主値）、2項近似、およびリーマンの近似関数 R(x) の比較"
+      ariaLabel="対話型図解 29.1：π(x)、li(x)（主値）、2項近似、およびリーマンの近似関数 R(x) の比較"
       title={
         <>
-          対話型図解 25.1：<MathInline tex="\pi(x)" />、<MathInline tex="\operatorname{li}(x)" />
+          対話型図解 29.1：<MathInline tex="\pi(x)" />、<MathInline tex="\operatorname{li}(x)" />
           （主値）、およびリーマンの近似関数 <MathInline tex="R(x)" /> の比較
         </>
       }
@@ -988,7 +988,7 @@ export function RiemannRFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 26.1：非負三角多項式と古典的無零点領域の数値模型（fig-26-01）
+ * 対話型図解 30.1：非負三角多項式と古典的無零点領域の数値模型（fig-30-01）
  * ============================================================================ */
 
 type Fig2501PolyMode = 'mertens' | 'fejer';
@@ -1225,10 +1225,10 @@ export function CosineZeroFreeFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 26.1：非負三角多項式と σ = 1 の極押し出しの数値模型"
+      ariaLabel="対話型図解 30.1：非負三角多項式と σ = 1 の極押し出しの数値模型"
       title={
         <>
-          対話型図解 26.1：3点釣り合い <MathInline tex="3+4\cos\theta+\cos 2\theta \ge 0" /> と{' '}
+          対話型図解 30.1：3点釣り合い <MathInline tex="3+4\cos\theta+\cos 2\theta \ge 0" /> と{' '}
           <MathInline tex="\sigma = 1" /> の極押し出し（数値模型）
         </>
       }
@@ -1630,7 +1630,7 @@ export function CosineZeroFreeFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 26.2：無条件誤差オーダーと RH / 実部上界仮定（Θ ≤ Θ₀）誤差オーダーの比較（fig-26-02）
+ * 対話型図解 31.1：無条件誤差オーダーと RH / 実部上界仮定（Θ ≤ Θ₀）誤差オーダーの比較（fig-31-01）
  * ============================================================================ */
 
 const FIG2502_DEFAULT_LOG10_X = 10;
@@ -2013,14 +2013,14 @@ export function PrimeErrorFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 26.2：無条件誤差オーダーとリーマン予想・実部の上界を仮定した誤差オーダー（Θ ≤ Θ₀）の比較"
-      title="対話型図解 26.2：無条件の誤差オーダーとリーマン予想（RH）誤差オーダーの比較"
+      ariaLabel="対話型図解 31.1：無条件誤差オーダーとリーマン予想・実部の上界を仮定した誤差オーダー（Θ ≤ Θ₀）の比較"
+      title="対話型図解 31.1：無条件の誤差オーダーとリーマン予想（RH）誤差オーダーの比較"
       subtitle={
         <>
           無条件の素数定理（古典・ヴィノグラードフ＝コロボフ型）と、非自明零点の実部の上限{' '}
           <MathInline tex="\Theta = \sup_\rho \operatorname{Re}\rho" />（定義 17.3 の固定値）に対し任意の固定実数{' '}
           <MathInline tex="\Theta_0 \in [1/2, 1)" /> で実部の上界 <MathInline tex="\Theta \le \Theta_0" />{' '}
-          を仮定した条件付き評価（RH は <MathInline tex="\Theta_0 = 1/2" />、定理 26.3 フォン・コッホの対応）の漸近オーダー{' '}
+          を仮定した条件付き評価（RH は <MathInline tex="\Theta_0 = 1/2" />、定理 31.1 フォン・コッホの対応）の漸近オーダー{' '}
           <MathInline tex="O(\cdot)" /> を、定数例{' '}
           <MathInline tex={`c=${ERROR_EXAMPLE_C_CLASSICAL.toFixed(2)},\\; c'=${ERROR_EXAMPLE_C_VK.toFixed(2)}`} />{' '}
           による数値例として対数スケールで比較します。
@@ -2085,7 +2085,7 @@ export function PrimeErrorFigure() {
           本図解の各曲線は漸近記法 <MathInline tex="O(\cdot)" /> の形を例示定数{' '}
           <MathInline tex={`c=${ERROR_EXAMPLE_C_CLASSICAL.toFixed(2)},\\; c'=${ERROR_EXAMPLE_C_VK.toFixed(2)}`} />{' '}
           および比例定数 1 で比較した<strong>数値例</strong>であり、厳密に証明された実際の上界（explicit upper bound）ではありません。右パネルの{' '}
-          <MathInline tex="1 - c_0/\log(t+2)" /> も形状を示す模式図です。本図解は素数定理・定理 26.3・リーマン予想の証明を代替しません。
+          <MathInline tex="1 - c_0/\log(t+2)" /> も形状を示す模式図です。本図解は素数定理・定理 31.1・リーマン予想の証明を代替しません。
         </>
       }
     >
@@ -2346,7 +2346,7 @@ export function PrimeErrorFigure() {
           </dl>
 
           <div className="p3-insight-box is-info">
-            <strong>指数対応（定理 26.3 の直感）：</strong>
+            <strong>指数対応（定理 31.1 の直感）：</strong>
             非自明零点の実部の上限 <MathInline tex="\Theta = \sup_\rho \operatorname{Re}\rho" />（定義 17.3 の固定値）に対し、任意の固定実数による仮定{' '}
             <MathInline tex={`\\Theta \\le \\Theta_0 = ${theta0.toFixed(2)}`} /> を置くと、
             {mode === 'psi_rel' ? (

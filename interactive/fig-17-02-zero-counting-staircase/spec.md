@@ -4,7 +4,7 @@
 
 - **図解 ID**：`fig-17-02`
 - **タイトル**：対話型図解 17.2：零点個数 $N(T)$ の階段と理論主部
-- **配置先**：第17章 §17.3（`chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-17-02`）
+- **配置先**：第17章 §17.3〜17.4（`chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-17-02`）
 - **実装ファイル**：
   - `src/components/ChapterThirteenFigures.tsx`（エクスポート：`ZeroCountingStaircaseFigure`、`FIRST_TEN_ZEROS`、`computeSmoothMainN`、`evaluateZeroCounting`）
   - `src/components/ChapterThirteenFigures.css`

@@ -1,0 +1,624 @@
+# 第<!--chnum:least-nonresidue-primality-->89<!--/chnum-->章 導手に一様な指標和——最小平方非剰余と素数判定の小さな証人
+
+奇合成数$2047 = 23 \cdot 89$は$2047 - 1 = 2 \cdot 1023$と分解され、$2^{11} = 2048 \equiv 1 \pmod{2047}$より
+
+$$
+2^{1023} = (2^{11})^{93} \equiv 1 \pmod{2047}
+$$
+
+となるため、底$2$の素数判定を通過する。ところが底$3$に移ると$3^{1023} \equiv 1565 \pmod{2047}$、さらに$2$乗しても$3^{2046} \equiv 1013 \not\equiv 1 \pmod{2047}$となり、底$3$だけで合成数であることが露見する。また奇素数$p = 7$では$1^2 \equiv 1,\ 3^2 \equiv 2,\ 2^2 \equiv 4 \pmod 7$と$2$が平方剰余であるのに対し、次の素数$3$が最初の平方非剰余になる。
+
+なぜどれほど大きな奇素数$p$や奇合成数$n$に対しても、最初の平方非剰余や合成数を見破る底がごく小さな範囲に必ず見つかるのだろうか。<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->では法$q$を固定した算術級数の誤差評価を導いたが、$p$や$n$を動かして$x \asymp (\log q)^2$のような小さな範囲を調べるには、$O_q$定数に隠れていた法への依存を剥ぎ取り、導手$q$と尺度$x$の関係を同時に制御しなければならない。
+
+本章では<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->のディリクレGRHと<!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->の局所零点個数上界に、ラムズーリ・Li・サウンダララジャンによる対数平滑化の明示公式を組み合わせて導手に一様な評価を導き、アンケニーの最小平方非剰余上界とミラー型の小さな証人の存在を証明する。そして最後に、$2047$や$7$の現象が単なる偶然ではなく、この一様評価から統一的に導かれることを確かめる。
+
+---
+
+<a id="sec-89-1"></a>
+## §89.1 対数平滑化素数冪和と主項の下界
+
+::: prereq
+### 漸近記号とアーベルの部分和分公式 | <!--ref:arithmetic-abel#def-2-4|第{n}章 定義 {n}.4-->[第2章 定義 2.4](./ch02-arithmetic-and-abel-summation.md#def-2-4)<!--/ref-->・<!--ref:arithmetic-abel#thm-2-3|定理 {n}.3-->[定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->
+絶対定数と添字付き$O$記法の区別、および$f \in C^1([m_0, x])$に対する部分和分公式。
+
+### 位数1以下のアダマール分解定理と条件付き素数誤差 | <!--ref:hadamard-product#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-borel-caratheodory-and-hadamard-product.md#thm-16-1)<!--/ref-->・<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->
+整関数の指数一次係数$B$と、リーマン予想のもとでのチェビシェフ関数評価$\psi(x) = x + O\bigl(\sqrt{x}(\log x)^2\bigr)$。
+
+### 原始指標のパリティと完備化ディリクレ$L$関数の関数等式 | <!--ref:twisted-theta-functional-eq#def-49-2|第{n}章 定義 {n}.2-->[第49章 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->
+原始指標$\chi \bmod q$のパリティ$\mathfrak{a} \in \{0, 1\}$、完備化整関数$\xi(s, \chi)$、および対称形関数等式。
+
+### ディリクレGRHと導手に一様な局所零点個数上界 | <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->・<!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->
+すべてのディリクレ$L$関数に対するGRH（およびRH）、ならびに任意の実数$u$で$\lvert\gamma - u\rvert \le 1$を満たす重複度込み零点個数の上界$O\bigl(\log(q(\lvert u\rvert + 3))\bigr)$。
+:::
+
+### 平滑化によって$1/\rho$の壁を越える
+
+<!--ref:unconditional-consequences#thm-87-1|第{n}章 定理 {n}.1-->[第87章 定理 87.1](./ch87-consequences-for-primes.md#thm-87-1)<!--/ref-->で用いた階段関数$\psi(x, \chi) = \sum_{n \le x}\Lambda(n)\chi(n)$は、$x$を小さくして$x \asymp (\log q)^2$の領域へ持ち込むには適していない。鋭い切断に対応する逆メリン積分$\frac{1}{2\pi i}\int_{(c)} \frac{y^s}{s}\,ds$（$c > 0$）は分母が$s$の$1$乗しかなく、零点の寄与が$-\sum_{\lvert\gamma\rvert \le T} \frac{x^\rho}{\rho}$として現れるからである。
+
+級数$\sum_\rho \frac{1}{\lvert\rho\rvert}$は絶対収束しないため、$T = x$のように高さで打ち切らざるを得ず、その結果として誤差項に$(\log x)^2$あるいは$\log x \log q$といった対数因子が残ってしまう。ところが$x = A(\log q)^2$の領域では$\sqrt{x}\log x \asymp (\log q)\log\log q$は小さいものの、$\sqrt{x}\log q \log x$のように余分な$\log x$が掛かると主項$x$を上回ってしまい、矛盾を作れない。
+
+そこで和の各項に、右端$n = x$で連続的に$0$へ落ちる対数重み$\log(x/n)$を掛ける。対応する逆メリン積分は$c > 0$と正数$y > 0$に対して
+
+$$
+\frac{1}{2\pi i}\int_{(c)} \frac{y^s}{s^2}\,ds
+= \begin{cases}
+\log y & (y > 1), \\
+0 & (0 < y \le 1)
+\end{cases}
+$$
+
+となり（$y > 1$では左半平面へ路を移して$s = 0$の$2$位の極から留数$\log y$を拾い、$0 < y \le 1$では右半平面へ路を移して$0$となる）、分母が$s^2$へ上がる。これにより明示公式の零点和は$-\sum_\rho \frac{x^\rho}{\rho^2}$の形になり、打ち切りなしで絶対収束するだけでなく、定数因子を$\sqrt{x}\log q$に抑える道が開ける。
+
+<a id="def-89-1"></a>
+> **定義 89.1（対数平滑化素数冪和$S(x, \chi)$と$S(x)$）**
+> 実数$x \ge 1$、正整数$q \in \mathbb{N}$、および法$q$のディリクレ指標$\chi \bmod q$に対して、対数重み付きの素数冪和を
+>
+> $$
+> \begin{aligned}
+> S(x, \chi) &:= \sum_{n \le x} \Lambda(n)\chi(n)\log\!\left(\frac{x}{n}\right), \\
+> S(x) &:= \sum_{n \le x} \Lambda(n)\log\!\left(\frac{x}{n}\right)
+> \end{aligned}
+> $$
+>
+> と定める（端点$n = x$では$\log(x/x) = 0$ゆえ寄与しない）。$S(x)$は法$1$の自明指標$\chi_{0, 1} \equiv 1$に対する$S(x, \chi_{0, 1})$に等しい。
+
+記号$S_N$（級数の部分和）や$S(T)$（偏角の変動項）とは、実数$x \ge 1$と指標$\chi$を引数にもつことで明確に区別する。まず$S(x)$が$\psi(t)/t$の積分に等しいこと、および<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->が供給するリーマン予想のもとでの下界$S(x) \ge x/2$を証明しよう。
+
+<a id="prop-89-1"></a>
+> **命題 89.1（$S(x)$の積分表示とRH下の主項下界）**
+> 1. すべての実数$x \ge 1$に対して、
+>
+>    $$
+>    S(x) = \int_1^x \frac{\psi(t)}{t}\,dt
+>    $$
+>
+>    が成り立つ。
+> 2. <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->（文献[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理に基づく$\zeta(s)$のリーマン予想）のもとで、すべての実数$x \ge 1$に対して
+>
+>    $$
+>    S(x) = x + O\Bigl(\sqrt{x}\bigl(\log(2x)\bigr)^2\Bigr) \tag{89.1}
+>    $$
+>
+>    が成り立つ（暗黙定数は絶対定数）。とくに、ある絶対定数$x_0 \ge 2$が存在して、すべての$x \ge x_0$に対し$S(x) \ge \frac{x}{2}$が成り立つ。
+
+**証明.** **(1)** $x = 1$では両辺とも$0$である。$x > 1$とし、$m_0 = 1$、$a_n = \Lambda(n)$（部分和関数は$A(t) = \psi(t)$）、$f(t) := \log(x/t) \in C^1([1, x])$にアーベルの部分和分公式（<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref--> (2)）を適用する。$f(x) = \log 1 = 0$かつ$f'(t) = -1/t$ゆえ、
+
+$$
+S(x)
+= \psi(x)f(x) - \int_1^x \psi(t)\left(-\frac{1}{t}\right)dt
+= \int_1^x \frac{\psi(t)}{t}\,dt
+$$
+
+を得る。
+
+**(2)** <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->よりリーマン予想が成り立つから、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->（$\Theta_0 = 1/2$）によって絶対定数$K_0 > 0$が存在し、すべての$t \ge 2$で$\lvert\psi(t) - t\rvert \le K_0\sqrt{t}(\log t)^2 \le K_0\sqrt{t}(\log(2t))^2$が成り立つ。また$1 \le t < 2$では$\psi(t) = 0$であり、$\log(2t) \ge \log 2 > 0$かつ$t \ge 1$ゆえ$\lvert\psi(t) - t\rvert = t < 2 \le \frac{2}{(\log 2)^2}\sqrt{t}\bigl(\log(2t)\bigr)^2$である。したがって$K_1 := \max\bigl(K_0, \frac{2}{(\log 2)^2}\bigr)$とおけば、すべての$t \ge 1$で$\lvert\psi(t) - t\rvert \le K_1\sqrt{t}\bigl(\log(2t)\bigr)^2$となる。
+
+これを(1)に代入し、$x = \int_1^x 1\,dt + 1$と分けると、すべての$x \ge 1$で
+
+$$
+\begin{aligned}
+\lvert S(x) - x\rvert
+&= \left\lvert \int_1^x \frac{\psi(t) - t}{t}\,dt - 1\right\rvert \\
+&\le 1 + K_1 \int_1^x t^{-1/2}\bigl(\log(2t)\bigr)^2\,dt \\
+&\le 1 + K_1\bigl(\log(2x)\bigr)^2 \int_1^x t^{-1/2}\,dt.
+\end{aligned}
+$$
+
+ここで$\int_1^x t^{-1/2}\,dt = 2(\sqrt{x} - 1) \le 2\sqrt{x}$かつ$1 \le \frac{1}{(\log 2)^2}\sqrt{x}\bigl(\log(2x)\bigr)^2$（$x \ge 1$）を用いると、絶対定数$K_2 := 2K_1 + \frac{1}{(\log 2)^2}$に対して
+
+$$
+\lvert S(x) - x\rvert \le K_2 \sqrt{x}\bigl(\log(2x)\bigr)^2 \tag{89.1'}
+$$
+
+が得られ、(89.1)が証明される。
+
+さらに実数$u > 0$に対するマクローリン展開の下界$e^u > \frac{u^3}{6}$へ$u = \frac{1}{4}\log(2x)$を代入すると、$(2x)^{1/4} > \frac{1}{6\cdot 4^3}(\log(2x))^3$より
+
+$$
+\frac{\bigl(\log(2x)\bigr)^2}{\sqrt{x}}
+= \frac{\sqrt{2}\bigl(\log(2x)\bigr)^2}{(2x)^{1/4}(2x)^{1/4}}
+< \frac{384\sqrt{2}}{(2x)^{1/4}\log(2x)}
+\xrightarrow{x \to \infty} 0
+$$
+
+となる。ゆえにある絶対定数$x_0 \ge 2$が存在して、すべての$x \ge x_0$で$K_2\sqrt{x}(\log(2x))^2 \le \frac{x}{2}$、したがって$S(x) \ge x - \frac{x}{2} = \frac{x}{2}$が成り立つ。$\blacksquare$
+
+---
+
+<a id="sec-89-2"></a>
+## §89.2 平滑化明示公式と導手に一様な実部上界
+
+次に、導手$q \ge 3$の原始非主指標$\chi \bmod q$に対する$S(x, \chi)$を零点で表す必要がある。ここでは**ユーネス・ラムズーリ**（Youness Lamzouri）、Xiannan Li、**カンナン・サウンダララジャン**（Kannan Soundararajan）による論文 *Conditional bounds for the least quadratic non-residue and related problems*（[`[LLS16]`](../references/bibliography.md#bib-lls16), §2 式(2.4)および Lemma 2.2, pp. 5–6）の明示公式を証明せずに前提として用いる（本節の定理の適用範囲は導手$q \ge 3$の原始非主ディリクレ指標と実数$x > 1$に限られる）。そのあとで零点和$B_\chi$の導手依存性と誤差項の$\sqrt{x}\log q$への集約を本書で証明し、両者を明確に区別する。
+
+導手$q \ge 3$の原始非主指標$\chi \bmod q$のパリティを$\mathfrak{a} \in \{0, 1\}$（$\chi(-1) = (-1)^{\mathfrak{a}}$）とする。<!--ref:twisted-theta-functional-eq#def-49-2|第{n}章 定義 {n}.2-->[第49章 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->・<!--ref:twisted-theta-functional-eq#thm-49-1|定理 {n}.1-->[定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref-->の完備化整関数$\xi(s, \chi) = \bigl(\frac{q}{\pi}\bigr)^{(s + \mathfrak{a})/2}\Gamma\bigl(\frac{s + \mathfrak{a}}{2}\bigr)L(s, \chi)$は、[`[LLS16]`](../references/bibliography.md#bib-lls16)の完備化とは$s$に依らない非零定数倍$(q/\pi)^{\mathfrak{a}/2}$のみ異なり、定数倍の違いは対数微分で消える<!--mn:mn-89-1-->。よって位数$1$以下の整関数$\xi(s, \chi)$に対するアダマール積表示（<!--ref:hadamard-product#thm-16-1|第{n}章 定理 {n}.1-->[第16章 定理 16.1](./ch16-borel-caratheodory-and-hadamard-product.md#thm-16-1)<!--/ref-->）の指数一次係数$B(\chi)$は同じ値になる。
+
+::: margin mn-89-1 | 完備化関数の正規化と一次係数 | 定数倍の違いは対数微分で消える
+<!--ref:twisted-theta-functional-eq#def-49-2|第{n}章 定義 {n}.2-->[第49章 定義 49.2](./ch49-twisted-theta-and-dirichlet-functional-equation.md#def-49-2)<!--/ref-->の$\xi(s, \chi)$に$s$に依らない定数$c \ne 0$を掛けても、$\xi'(s, \chi)/\xi(s, \chi)$の対数微分では$c$の寄与が$0$になるため、アダマール分解の一次係数$B(\chi)$と非自明零点の集合は一切変わりません。
+:::
+
+[`[LLS16]`](../references/bibliography.md#bib-lls16) §2 式(2.4)および Lemma 2.2（pp. 5–6）によれば、$L(s, \chi)$のGRHのもとで非自明零点$\rho = \frac{1}{2} + i\gamma$を重複度込みで走らせた和
+
+$$
+B_\chi := \bigl\lvert\operatorname{Re} B(\chi)\bigr\rvert
+= \sum_\rho \operatorname{Re}\!\left(\frac{1}{\rho}\right)
+= \frac{1}{2}\sum_\rho \frac{1}{\lvert\rho\rvert^2}
+$$
+
+を定めるとき（$\rho = \frac{1}{2} + i\gamma$より$\operatorname{Re}(1/\rho) = \frac{1/2}{\lvert\rho\rvert^2} > 0$である）、任意の実数$x > 1$に対して$\lvert\theta\rvert \le 1$を満たすある実数$\theta = \theta(x, \chi)$が存在し、次の明示等式が成り立つ：
+
+$$
+\operatorname{Re} S(x, \chi)
+= B_\chi\bigl(2\theta(\sqrt{x} + 1) + \log x\bigr)
++ \frac{1}{2}\log\!\left(\frac{q}{\pi}\right)\log x
++ \widehat{E}_{\mathfrak{a}}(x). \tag{89.2}
+$$
+
+ここで実数$\theta$は零点寄与$-\sum_\rho \frac{x^\rho}{\rho^2}$の実部を絶対値で束ねたものであり、偶奇の補正項$\widehat{E}_0(x), \widehat{E}_1(x)$（$x > 1$）は
+
+$$
+\begin{aligned}
+\widehat{E}_0(x)
+&:= \frac{\pi^2}{24} - \frac{\gamma_{\mathrm{E}}}{2}\log x - \frac{1}{2}(\log x)^2 - \sum_{r=1}^\infty \frac{x^{-2r}}{(2r)^2}, \\
+\widehat{E}_1(x)
+&:= \frac{\pi^2}{8} - \left(\log 2 + \frac{\gamma_{\mathrm{E}}}{2}\right)\log x - \sum_{r=0}^\infty \frac{x^{-2r-1}}{(2r+1)^2}
+\end{aligned}
+$$
+
+で与えられる。なお偶指標（$\mathfrak{a} = 0$）では$L(0, \chi) = 0$の単純零点と逆メリン核$\frac{x^s}{s^2}$の$2$位の極が$s = 0$で重なって$3$位の極を作り、留数計算から$-(\log x)^2/2$が現れるのに対し、奇指標（$\mathfrak{a} = 1$）では$L(0, \chi) \ne 0$ゆえ$2$位の極にとどまり$\log x$の$1$次までしか現れない。
+
+式(89.2)を手にした今、残る仕事は2つである。第1に$B_\chi$を導手$q$の対数で抑えること、第2に右辺のすべての項を絶対定数付きの$\sqrt{x}\log q$で上から抑えることである。まず$B_\chi$を、<!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->の一様な局所零点個数上界から直接証明しよう。
+
+<a id="lem-89-1"></a>
+> **補題 89.1（零点逆二乗和$B_\chi$の導手上界）**
+> <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->（ディリクレGRH）のもとで、ある絶対定数$C_0 > 0$が存在し、導手$q \ge 3$の任意の原始非主ディリクレ指標$\chi \bmod q$に対して
+>
+> $$
+> B_\chi = \frac{1}{2}\sum_\rho \frac{1}{\lvert\rho\rvert^2} \le C_0 \log q
+> $$
+>
+> が成り立つ。
+
+**証明.** <!--ref:unconditional-consequences#lem-87-1|第{n}章 補題 {n}.1-->[第87章 補題 87.1](./ch87-consequences-for-primes.md#lem-87-1)<!--/ref-->により、ある絶対定数$M_0 > 0$が存在して、法$q \ge 3$の任意の非主ディリクレ指標$\chi \bmod q$と任意の実数$u \in \mathbb{R}$に対し、$\lvert\gamma - u\rvert \le 1$を満たす非自明零点$\rho = \frac{1}{2} + i\gamma$の重複度込み個数$N_\chi(u)$は
+
+$$
+N_\chi(u) \le M_0 \log\bigl(q(\lvert u\rvert + 3)\bigr)
+$$
+
+を満たす。
+
+すべての非自明零点$\rho = \frac{1}{2} + i\gamma$を、各非負整数$k \in \mathbb{Z}_{\ge 0}$に対して区間$I_k := \{\rho : k \le \lvert\gamma\rvert < k + 1\}$に分割する。$k \le \gamma < k + 1$は$\lvert\gamma - k\rvert \le 1$に、$-k - 1 < \gamma \le -k$は$\lvert\gamma - (-k)\rvert \le 1$に含まれるため、$I_k$に属する零点の重複度込み個数$\#I_k$は高々$N_\chi(k) + N_\chi(-k) \le 2M_0\log\bigl(q(k + 3)\bigr)$である。
+
+また$\operatorname{Re}(\rho) = \frac{1}{2}$より、$k = 0$の帯$I_0$では$\lvert\rho\rvert^2 = \frac{1}{4} + \gamma^2 \ge \frac{1}{4}$すなわち$\frac{1}{\lvert\rho\rvert^2} \le 4$であり、各$k \ge 1$の帯$I_k$では$\lvert\rho\rvert^2 > k^2$すなわち$\frac{1}{\lvert\rho\rvert^2} < \frac{1}{k^2}$が成り立つ。さらに$q \ge 3$のとき$e < 3 \le q$より$\log q > 1$であるから、すべての$k \ge 0$に対して
+
+$$
+\log\bigl(q(k + 3)\bigr)
+= \log q + \log(k + 3)
+\le \bigl(1 + \log(k + 3)\bigr)\log q
+$$
+
+となる。以上を足し合わせると、
+
+$$
+\begin{aligned}
+B_\chi
+&= \frac{1}{2}\sum_{k=0}^\infty \sum_{\rho \in I_k} \frac{1}{\lvert\rho\rvert^2} \\
+&\le M_0\Bigl(4(1 + \log 3) + \sum_{k=1}^\infty \frac{1 + \log(k + 3)}{k^2}\Bigr)\log q
+\end{aligned}
+$$
+
+を得る。ここで$k \ge 1$に対し$k + 3 \le 4k$および実数$t > 0$に対する$\log t < 2\sqrt{t}$（$e^{\sqrt{t}} > 1 + \sqrt{t} + \frac{t}{2} > \sqrt{t}$、すなわち$\frac{1}{2}\log t < \sqrt{t}$）を用いると$\log(k + 3) < 4\sqrt{k}$となるから、無限級数は
+
+$$
+\sum_{k=1}^\infty \frac{1 + \log(k + 3)}{k^2}
+\le \sum_{k=1}^\infty \frac{1}{k^2} + 4\sum_{k=1}^\infty \frac{1}{k^{3/2}} < \infty
+$$
+
+と絶対定数で収束する。この括弧内の値を$C_0$とおけば$B_\chi \le C_0 \log q$が従う。$\blacksquare$
+
+<a id="thm-89-1"></a>
+> **定理 89.1（原始非主指標の対数平滑化和に対する導手一様実部評価）**
+> <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->（文献[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理に基づくディリクレGRH）および[`[LLS16]`](../references/bibliography.md#bib-lls16) Lemma 2.2（式(89.2)）のもとで、ある絶対定数$C_1 > 0$が存在し、導手$q \ge 3$の**すべての**原始非主ディリクレ指標$\chi \bmod q$と**すべての**実数$x \ge 2$に対して
+>
+> $$
+> \bigl\lvert\operatorname{Re} S(x, \chi)\bigr\rvert \le C_1 \sqrt{x}\log q \tag{89.3}
+> $$
+>
+> が成り立つ。
+
+**証明.** 式(89.2)の右辺の各項を$x \ge 2$と$q \ge 3$について絶対定数で評価しよう。まず$x \ge 2$で$x^{-2r} \le 2^{-2r}$かつ$x^{-2r-1} \le 2^{-2r-1}$であるから、無限級数部分はそれぞれ$\sum_{r=1}^\infty \frac{2^{-2r}}{(2r)^2} < \sum_{r=1}^\infty \frac{1}{4r^2} = \frac{\pi^2}{24}$および$\sum_{r=0}^\infty 2^{-2r-1} = \frac{2}{3}$で抑えられる。よって$\mathfrak{a} \in \{0, 1\}$の両場合を通じてある絶対定数$K_{\mathrm{E}} > 0$が存在し、すべての$x \ge 2$で
+
+$$
+\bigl\lvert\widehat{E}_{\mathfrak{a}}(x)\bigr\rvert \le K_{\mathrm{E}}\bigl(1 + (\log x)^2\bigr)
+$$
+
+が成り立つ（$\log x \le 1 + (\log x)^2$を用いた）。
+
+次に$[2, \infty)$上で正関数$f_1(x) := \frac{\log x}{\sqrt{x}}$と$f_2(x) := \frac{(\log x)^2}{\sqrt{x}}$を最大化する。導関数は
+
+$$
+f_1'(x) = \frac{2 - \log x}{2 x^{3/2}}, \qquad
+f_2'(x) = \frac{\log x\,(4 - \log x)}{2 x^{3/2}}
+$$
+
+であるため、$f_1$は$x = e^2$で最大値$f_1(e^2) = \frac{2}{e} < 1$、$f_2$は$x = e^4$で最大値$f_2(e^4) = \frac{16}{e^2} < 3$をとる。また$x \ge 2$で$1 \le \frac{1}{\sqrt{2}}\sqrt{x}$および$\sqrt{x} + 1 \le \bigl(1 + \frac{1}{\sqrt{2}}\bigr)\sqrt{x}$が成り立つ。
+
+さらに$q \ge 3$について、$q = 3 < \pi$の場合も含めて$\log q \ge \log 3 > 1$に注意すると、$\bigl\lvert\log(q/\pi)\bigr\rvert \le \log q + \log\pi \le \bigl(1 + \frac{\log\pi}{\log 3}\bigr)\log q$および$1 \le \frac{1}{\log 3}\log q$が成り立つ。これらと補題 89.1 の$B_\chi \le C_0 \log q$、および$\lvert\theta\rvert \le 1$を(89.2)へ代入すれば、
+
+$$
+\begin{aligned}
+\bigl\lvert\operatorname{Re} S(x, \chi)\bigr\rvert
+&\le C_0(\log q)\Bigl(2(\sqrt{x} + 1) + \log x\Bigr)
++ \frac{1}{2}\left(1 + \frac{\log\pi}{\log 3}\right)(\log q)\log x
++ K_{\mathrm{E}}\bigl(1 + (\log x)^2\bigr) \\
+&\le \Biggl[C_0\Bigl(2 + \sqrt{2} + \frac{2}{e}\Bigr)
++ \frac{1}{e}\left(1 + \frac{\log\pi}{\log 3}\right)
++ \frac{K_{\mathrm{E}}}{\log 3}\left(\frac{1}{\sqrt{2}} + \frac{16}{e^2}\right)\Biggr]\sqrt{x}\log q
+\end{aligned}
+$$
+
+となる。この大括弧内の絶対定数を$C_1$とおけば(89.3)が得られる。$\blacksquare$
+
+定理 89.1 について、以降の議論で踏み外してはならない2つの注意点がある。第1に、(89.2)と(89.3)は複素数値和$S(x, \chi)$の**実部**$\operatorname{Re} S(x, \chi)$に対する評価であり、実部記号を勝手に外して$\lvert S(x, \chi)\rvert \le C_1\sqrt{x}\log q$と読み替えてはならない。それでも次節以降で「ある範囲のすべての素数$\ell \le x$で$\chi(\ell) = 1$」という背理法の仮定を置くときには、その仮定のもとで$S(x, \chi) = S(x)$が実数となるため、実部の評価だけで論理が完結する。
+
+第2に、もし和の各項の絶対値$\lvert\Lambda(n)\chi(n)\log(x/n)\rvert \le \Lambda(n)\log(x/n)$をとるだけの素朴な三角不等式で抑えようとすれば、$\lvert\operatorname{Re} S(x, \chi)\rvert \le S(x) \sim x$という自明な上界しか得られず、命題 89.1 の$S(x) \ge x/2$とは決して矛盾しない。零点のスペクトルを通じて$\chi(n)$の振動の打ち消しを捉えたからこそ、上界のオーダーが$x$から$\sqrt{x}\log q$へ下がっている。
+
+---
+
+<a id="sec-89-3"></a>
+## §89.3 最小平方非剰余とアンケニーの評価
+
+::: prereq
+### 算術の基本定理とディリクレ指標の完全乗法性 | <!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->・<!--ref:dirichlet-characters#def-44-2|第{n}章 定義 {n}.2-->[第44章 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->
+素因数分解の一意性と、すべての整数$m, n$に対する完全乗法性$\chi(mn) = \chi(m)\chi(n)$。
+
+### ルジャンドル記号と奇素数法の二次ディリクレ指標 | <!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-48-2|定理 {n}.2-->[定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->
+奇素数$p \ge 3$に対するルジャンドル記号$\chi_p(a) = \left(\frac{a}{p}\right)$が導手$p$の実原始指標を定めること、および平方剰余の相互法則。
+
+### 対数平滑化和の下界と導手一様上界 | <!--ref:least-nonresidue-primality#prop-89-1|§{n}.1 命題 {n}.1-->[§89.1 命題 89.1](#prop-89-1)<!--/ref-->・<!--ref:least-nonresidue-primality#thm-89-1|定理 {n}.1-->[定理 89.1](#thm-89-1)<!--/ref-->
+RH下の主項下界$S(x) \ge x/2$（$x \ge x_0$）と導手一様実部評価$\lvert\operatorname{Re} S(x, \chi)\rvert \le C_1\sqrt{x}\log q$。
+:::
+
+### 最小平方非剰余と手計算の例
+
+冒頭で触れた$p = 7$の例を、定義 89.1 の平滑化和$S(x)$と$S(x, \chi_7)$に当てはめてみよう。$\bmod\,7$の非零平方元は$1^2 \equiv 1,\ 3^2 \equiv 2,\ 2^2 \equiv 4 \pmod 7$であり、$2$は平方剰余、$3$が最初の平方非剰余である。$x = 4$とおくと、$n \le 4$のうち$\Lambda(n) \ne 0$となるのは$n = 2, 3, 4 = 2^2$に限られ、$n = 4$は$\log(4/4) = 0$で消える（また$x > 4$でも$\chi_7(4) = \chi_7(2)^2 = +1$ゆえ差には効かない）。よって
+
+$$
+\begin{aligned}
+S(4) &= (\log 2)\log 2 + (\log 3)\log\!\left(\frac{4}{3}\right), \\
+S(4, \chi_7) &= (\log 2)\log 2 - (\log 3)\log\!\left(\frac{4}{3}\right)
+\end{aligned}
+$$
+
+となり、両者の差はちょうど
+
+$$
+S(4) - \operatorname{Re} S(4, \chi_7) = 2(\log 3)\log\!\left(\frac{4}{3}\right) > 0
+$$
+
+になる。この式が示すように、もし$x < p$以下の範囲に平方非剰余が1つも現れなければ、$S(x)$と$S(x, \chi_p)$のあいだに差が一切生じない。
+
+<a id="def-89-2"></a>
+> **定義 89.2（最小平方非剰余$n_p$）**
+> 奇素数$p \ge 3$に対し、法$p$で平方非剰余となる最小の自然数
+>
+> $$
+> n_p := \min\left\{a \in \mathbb{N} : \left(\frac{a}{p}\right) = -1\right\}
+> $$
+>
+> を法$p$の**最小平方非剰余**（least quadratic non-residue）と呼ぶ。
+
+<a id="lem-89-2"></a>
+> **補題 89.2（$n_p$の存在と素数性）**
+> すべての奇素数$p \ge 3$に対して$n_p$は有限値として定まり、$2 \le n_p \le p - 1$を満たす。さらに$n_p$は必ず**素数**である。
+
+**証明.** <!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->直後の$\sum_{a=1}^{p-1}\left(\frac{a}{p}\right) = 0$より$\{1, \dots, p - 1\}$の中に$\left(\frac{a}{p}\right) = -1$となる元が$\frac{p - 1}{2} \ge 1$個存在し、また$\left(\frac{1}{p}\right) = +1$ゆえ$2 \le n_p \le p - 1$である。
+
+もし$n_p$が合成数であったとすると、$1 < a \le b < n_p$を満たす整数$a, b$で$n_p = ab$と書ける。$n_p < p$より$p \nmid a$かつ$p \nmid b$であり、$n_p$の最小性から$\left(\frac{a}{p}\right) = \left(\frac{b}{p}\right) = +1$となる。
+
+完全乗法性より$\left(\frac{n_p}{p}\right) = \left(\frac{a}{p}\right)\left(\frac{b}{p}\right) = +1$となり矛盾する。よって$n_p$は素数である。$\blacksquare$
+
+### アンケニーの評価の現代的導出
+
+これで、$x$を$(\log p)^2$の適当な定数倍にとって$S(x) \ge x/2$と$\lvert\operatorname{Re} S(x, \chi_p)\rvert \le C_1\sqrt{x}\log p$を突き合わせる準備が整った。ここで定数を選ぶ順序が重要である。先に絶対定数$C_1$を見てから$p$に依存しない定数$A$を固定し、そのあとで十分大きな$p$を考えれば、循環なしに矛盾を導ける。
+
+<a id="thm-89-2"></a>
+> **定理 89.2（最小平方非剰余の対数二乗上界）**
+> <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->（文献[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理に基づくディリクレGRH）および[`[LLS16]`](../references/bibliography.md#bib-lls16) Lemma 2.2（式(89.2)）のもとで、ある絶対定数$C_2 > 0$が存在し、すべての奇素数$p \ge 3$に対して
+>
+> $$
+> n_p \le C_2 (\log p)^2 \tag{89.4}
+> $$
+>
+> が成り立つ。
+
+**証明.** 命題 89.1 の絶対定数$x_0 \ge 2$と定理 89.1 の絶対定数$C_1 > 0$を固定し、
+
+$$
+A := 4C_1^2 + 1 > 4C_1^2
+$$
+
+とおく。$\lim_{p \to \infty} A(\log p)^2 = \infty$かつ$\lim_{p \to \infty}\frac{A(\log p)^2}{p} = 0$であるから、ある絶対定数$p_0 \ge 3$が存在して、$p \ge p_0$を満たすすべての奇素数$p$に対し、実数$x := A(\log p)^2$は$x \ge x_0 \ge 2$と$x < p$をともに満たす。
+
+まず$p \ge p_0$なる奇素数$p$について$n_p \le x$を示そう。背理法により$n_p > x$と仮定する。任意の素数冪$m = \ell^k \le x$（$\ell \in \mathcal{P},\ k \in \mathbb{N}$）をとると、$\ell \le m \le x < \min(n_p, p)$であるから$p \nmid \ell$であり、$n_p$の最小性により$\chi_p(\ell) = \left(\frac{\ell}{p}\right) = +1$が成り立つ。
+
+完全乗法性より$\chi_p(m) = \chi_p(\ell)^k = 1$となるから、定義 89.1 の和ではすべての非零項で$\chi_p(n) = 1$となり、
+
+$$
+S(x, \chi_p) = S(x) \in \mathbb{R}
+$$
+
+が成立する。ここで$\chi_p$は導手$q = p \ge 3$の原始非主ディリクレ指標（<!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->）であるから、命題 89.1 (2)（$x \ge x_0$）および定理 89.1（$x \ge 2$）を同時に適用でき、
+
+$$
+\frac{x}{2} \le S(x) = \operatorname{Re} S(x, \chi_p) \le C_1\sqrt{x}\log p
+$$
+
+を得る。両辺は正であり、$\sqrt{x}/2 > 0$で割って$2$乗すると$x \le 4C_1^2(\log p)^2$、すなわち$A(\log p)^2 \le 4C_1^2(\log p)^2$となるが、$\log p > 0$および$A > 4C_1^2$に矛盾する。したがって$p \ge p_0$を満たすすべての奇素数$p$に対して$n_p \le A(\log p)^2$が成り立つ。
+
+最後に、残る有限個の奇素数$3 \le p < p_0$については$\log p \ge \log 3 > 1$より$\frac{n_p}{(\log p)^2} < p$であるから、
+
+$$
+C_2 := \max\left(\{A\} \cup \left\{\frac{n_p}{(\log p)^2} : 3 \le p < p_0,\ p \in \mathcal{P}\right\}\right)
+$$
+
+とおけば、これは$p$に依らない絶対定数であり、すべての奇素数$p \ge 3$に対して(89.4)が成立する。$\blacksquare$
+
+定理 89.2 の証明を振り返ると、奇素数$p$が動くたびに異なる指標$\chi_p \bmod p$に対して同じ定数$C_1$で定理 89.1 を適用しており、素数ごとに異なる指標を同時に扱う<!--mn:mn-89-2-->点が決定的に効いている。<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->の固定した法$q$の誤差評価は法が動く族に対して一様でないため、こうした応用にはそのまま使えない。
+
+::: margin mn-89-2 | 導手一様性が必要な理由 | 素数ごとに異なる指標を同時に扱う
+固定法$q$の定理では定数$C(q)$が$q$に依存するため、$q = p$を動かすと$C(p)$が$p$とともに増大する可能性を排除できません。定理 89.1 が全原始非主指標で共通の絶対定数$C_1$を与えるからこそ、$p$に対して$x = A(\log p)^2$をとって不等式を破綻させられます。
+:::
+
+歴史的には、1952年に**アンケニー**（N. C. Ankeny [`[Ank52]`](../references/bibliography.md#bib-ank52)）がディリクレGRHのもとで初めて$n_p = O\bigl((\log p)^2\bigr)$を証明した（ただし[`[Ank52]`](../references/bibliography.md#bib-ank52)では重み関数を固定した導出が用いられており、上の導出は[`[LLS16]`](../references/bibliography.md#bib-lls16)の明示公式に沿う現代的な再構成である）。また定理 89.2 の$O$-評価の証明は$(\log x)^2 \ll \sqrt{x}$の粗い最大値評価と有限個の素数$p < p_0$の定数吸収を含んでいるため、この論法単独から小さな具体的数値定数$C_2$は得られない。
+
+これに対し[`[LLS16]`](../references/bibliography.md#bib-lls16) Corollary 1.1 は、最適化された平滑化重みと小素数の直接処理により、GRHのもとで**すべての素数$p \ge 5$に対して明示的な定数$1$の上界**$n_p < (\log p)^2$を与えている（例外となる$p = 3$では$n_3 = 2$であるのに対し$e > 2.7$より$\log 3 < 1.1,\ (\log 3)^2 < 1.21 < 2$となり不成立である）。
+
+---
+
+<a id="sec-89-4"></a>
+## §89.4 強い素数判定と単元群の真部分群
+
+::: prereq
+### ユークリッドの補題と体上の多項式の根 | <!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->
+素数と互いに素の性質、および体上の$2$次多項式$X^2 - 1$が持つ根が高々$2$個であること。
+
+### 有限体の乗法群の巡回性とべき乗の位数 | <!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->・<!--ref:finite-fields#thm-33-1|定理 {n}.1-->[定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref-->
+奇素数$p$に対する$U_p = \mathbb{F}_p^\times$の巡回性と、べき乗の位数公式$\operatorname{ord}_p(g^k) = (p - 1)/\gcd(k, p - 1)$。
+
+### 中国剰余定理と約数法への単元群射影の全射性 | <!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->
+互いに素な法に対する$U_{q_1 q_2} \cong U_{q_1} \times U_{q_2}$と、任意の約数$d \mid n$への還元$\pi_{n, d}\colon U_n \to U_d$の全射性。
+
+### ルジャンドル記号と補充法則・相互法則 | <!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-48-2|定理 {n}.2-->[定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->
+法$p$の二次指標$\left(\frac{a}{p}\right)$の性質と、具体的な数値での計算手段。
+:::
+
+### 強い素数判定と通過集合が群にならない落とし穴
+
+最小平方非剰余の評価では、素数$p$が与えられていたので直接指標$\chi_p$を作れた。しかし素数判定では、与えられた奇数$n \ge 3$の素因数分解が未知であるため、$n$が合成数なら$U_n$の真部分群を作り、次の節でその上に非主指標を構成して$n$の小さい証人を取り出す。
+
+奇数$n \ge 3$に対して$n - 1$は正の偶数であるから、一意な整数$s \in \mathbb{N}$と奇数$d \in \mathbb{N}$を用いて
+
+$$
+n - 1 = 2^s d
+$$
+
+と分解できる。この分解に沿って、底$a$のべき乗の$2$乗列を調べる判定条件を定式化しよう。
+
+<a id="def-89-3"></a>
+> **定義 89.3（強い素数判定の通過集合$P_n$とミラー型の証人）**
+> 奇数$n \ge 3$をとり、$n - 1 = 2^s d$（$s \in \mathbb{N}$、$d \in \mathbb{N}$は奇数）と記す。
+>
+> 1. 整数$a \in \mathbb{Z}$が$\gcd(a, n) = 1$を満たし、かつ次のいずれかが成り立つとき、$n$は**底$a$の強いテストを通過する**という：
+>
+>    $$
+>    a^d \equiv 1 \pmod n \qquad \text{または} \qquad \exists j \in \{0, 1, \dots, s - 1\},\ a^{2^j d} \equiv -1 \pmod n.
+>    $$
+>
+>    この条件は剰余類$a + n\mathbb{Z} \in U_n$にのみ依存するため、通過する単元類全体の部分集合を$P_n \subseteq U_n$と記す。
+> 2. 整数$a \in \{2, \dots, n - 1\}$について、$\gcd(a, n) > 1$（このとき$\gcd(a, n)$は$n$の自明でない約数を与える）、または$\gcd(a, n) = 1$かつ$a + n\mathbb{Z} \notin P_n$（すなわち$a^d \not\equiv 1 \pmod n$かつすべての$0 \le j < s$で$a^{2^j d} \not\equiv -1 \pmod n$）のとき、$a$を$n$が合成数であることの**ミラー型の証人**（または単に**証人**）という。
+
+注意すべきは、$P_n$の定義が単なるフェルマーの合同式$a^{n - 1} \equiv 1 \pmod n$よりも厳しいことである。実際、カーマイケル数$n = 561 = 3 \cdot 11 \cdot 17$（$561 - 1 = 560 = 2^4 \cdot 35$、$s = 4,\ d = 35$）で底$a = 2$を計算すると、$2^{35} \equiv 263,\ 2^{70} \equiv 166,\ 2^{140} \equiv 67,\ 2^{280} \equiv 1,\ 2^{560} \equiv 1 \pmod{561}$となり、最終項$2^{560}$は$1$になってフェルマーの合同式を満たす一方、$1$の手前に$-1 \equiv 560$が現れず$67$からいきなり$1$に跳ぶため、$a = 2$は強いテストで証人になる（計算詳細は<!--ex:least-nonresidue-primality#exr-89-3|問題 {n}.3-->[問題 89.3](../exercises/ex89.md#exr-89-3)<!--/ex-->）。
+
+ここで$P_n$をそのまま$U_n$の「部分群」だと思い込んではならない。通過する底の集合自体は積で閉じない<!--mn:mn-89-3-->例がすぐに見つかる。
+
+::: margin mn-89-3 | 通過集合と真部分群の違い | 通過する底の集合自体は積で閉じない
+異なる指標$j$で$-1$に到達する元同士（あるいは奇合成数の各素因数で符号の揃う位置が異なる元同士）を掛けると、$-1$を飛び越えて$1$へ落ちることがあります。そのため$P_n$を部分群と呼んではならず、$P_n$を外側から包み込む真部分群$H \subsetneq U_n$を構成する必要があります。
+:::
+
+たとえば$n = 65 = 5 \cdot 13$（$n - 1 = 64 = 2^6 \cdot 1,\ s = 6,\ d = 1$）では、$8^2 = 64 \equiv -1 \pmod{65}$かつ$18^2 = 324 = 5 \cdot 65 - 1 \equiv -1 \pmod{65}$であるから$\overline{8}, \overline{18} \in P_{65}$となる。しかし積$8 \cdot 18 = 144 \equiv 14 \pmod{65}$をとると、$14^1 = 14 \not\equiv \pm 1 \pmod{65}$であり、次の$2$乗で$14^2 = 196 = 3 \cdot 65 + 1 \equiv 1 \pmod{65}$となって以後の$2$乗列もすべて$1$になるため、$\overline{14} \notin P_{65}$である。
+
+### 巡回群における平方性と奇合成数の真部分群
+
+$P_n$を内部に含む真部分群$H \subsetneq U_n$を無平方な奇合成数に対して構成するため、巡回群$U_p = \mathbb{F}_p^\times$の元が平方剰余かどうかと、乗法位数の$2$進付値$\nu_2$との対応を押さえよう。
+
+<a id="lem-89-3"></a>
+> **補題 89.3（乗法位数の$2$進付値と通過底の統一性）**
+> 1. 奇素数$p \ge 3$に対し、$e := \nu_2(p - 1) \ge 1$とおく。$p \nmid a$を満たす任意の整数$a$について、$U_p = \mathbb{F}_p^\times$における$a + p\mathbb{Z}$の乗法位数$\operatorname{ord}_p(a) := \operatorname{ord}_{U_p}(a + p\mathbb{Z})$は、
+>
+>    $$
+>    \begin{aligned}
+>    \left(\frac{a}{p}\right) = +1 &\iff \nu_2\bigl(\operatorname{ord}_p(a)\bigr) < e, \\
+>    \left(\frac{a}{p}\right) = -1 &\iff \nu_2\bigl(\operatorname{ord}_p(a)\bigr) = e
+>    \end{aligned}
+>    $$
+>
+>    を満たす。
+> 2. 奇数$n \ge 3$（$n - 1 = 2^s d,\ d$奇数）に対して$a + n\mathbb{Z} \in P_n$とする。もし$a^d \equiv 1 \pmod n$ならば、$n$のすべての素因数$p \mid n$で$\nu_2\bigl(\operatorname{ord}_p(a)\bigr) = 0$である。もしある$j \in \{0, \dots, s - 1\}$で$a^{2^j d} \equiv -1 \pmod n$ならば、$n$のすべての素因数$p \mid n$で一斉に$\nu_2\bigl(\operatorname{ord}_p(a)\bigr) = j + 1$が成り立つ。
+
+**証明.** **(1)** <!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref--> (2)より$U_p$は巡回群であるから原始根$g \in U_p$がとれ、ある$k \in \mathbb{Z}_{\ge 0}$で$a + p\mathbb{Z} = g^k$と書ける。$g^{(p - 1)/2} \equiv -1 \pmod p$ゆえ、$a^{(p - 1)/2} \equiv (-1)^k \pmod p$であり、オイラーの規準より$\left(\frac{a}{p}\right) = (-1)^k$である。
+
+一方、<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref--> (1)より$\operatorname{ord}_p(a) = \frac{p - 1}{\gcd(k, p - 1)}$であり、$k = 0$なら$\operatorname{ord}_p(a) = 1$で$\nu_2(1) = 0 < e$、$k \ge 1$なら
+
+$$
+\nu_2\bigl(\operatorname{ord}_p(a)\bigr)
+= \nu_2(p - 1) - \min\bigl(\nu_2(k), \nu_2(p - 1)\bigr)
+= e - \min\bigl(\nu_2(k), e\bigr)
+$$
+
+となる。$k$が偶数ならば$\nu_2(k) \ge 1$ゆえ$\nu_2(\operatorname{ord}_p(a)) \le e - 1 < e$であり、$k$が奇数ならば$\nu_2(k) = 0$ゆえ$\nu_2(\operatorname{ord}_p(a)) = e$である。
+
+**(2)** $n$は奇数ゆえすべての素因数$p \mid n$は奇素数である。$a^d \equiv 1 \pmod n$のときは各$p \mid n$で$a^d \equiv 1 \pmod p$ゆえ$\operatorname{ord}_p(a) \mid d$（<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref--> (1)）となり、$d$は奇数なので$\nu_2(\operatorname{ord}_p(a)) = 0$である。
+
+次に$a^{2^j d} \equiv -1 \pmod n$のとき、各$p \mid n$について$p \ge 3$より$-1 \not\equiv 1 \pmod p$であるから$a^{2^j d} \equiv -1 \not\equiv 1 \pmod p$かつ$a^{2^{j+1} d} \equiv (-1)^2 = 1 \pmod p$が成り立つ。よって$\operatorname{ord}_p(a) \mid 2^{j+1}d$かつ$\operatorname{ord}_p(a) \nmid 2^j d$である。$d$が奇数ゆえ、もし$\nu_2(\operatorname{ord}_p(a)) \le j$であれば$\operatorname{ord}_p(a)$は$2^j d$を割り切るはずであるから矛盾であり、$\nu_2(\operatorname{ord}_p(a)) = j + 1$がすべての$p \mid n$で同時に確定する。$\blacksquare$
+
+<a id="thm-89-3"></a>
+> **定理 89.3（素数の全通過性と奇合成数における真部分群の存在）**
+> 1. $n = p \ge 3$が奇素数ならば、すべての$a \in \{2, \dots, p - 1\}$は強いテストを通過する（すなわち$P_p = U_p$であり、証人は存在しない）。
+> 2. $n \ge 9$が奇合成数ならば、$P_n \subseteq H$を満たす$U_n$の**真部分群**$H \subsetneq U_n$が存在する。
+
+**証明.** **(1)** $p \ge 3$を奇素数、$p - 1 = 2^s d$（$d$奇数）、$a \in \{2, \dots, p - 1\}$とする。$\gcd(a, p) = 1$かつフェルマーの小定理より$a^{2^s d} = a^{p - 1} \equiv 1 \pmod p$である。
+
+もし$a^d \equiv 1 \pmod p$なら通過する。もし$a^d \not\equiv 1 \pmod p$ならば、$a^{2^k d} \equiv 1 \pmod p$となる最小の$k \in \{1, \dots, s\}$が存在し、$j := k - 1 \in \{0, \dots, s - 1\}$とおくと$x := a^{2^j d} \bmod p$は$x^2 \equiv 1 \pmod p$かつ$x \not\equiv 1 \pmod p$を満たす。$\mathbb{F}_p$は体ゆえ<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$X^2 - 1$の根は$\pm 1$のみであり、$x \equiv -1 \pmod p$となって通過する。
+
+**(2)** 奇合成数$n \ge 9$（$n - 1 = 2^s d$）を、平方因子をもつ場合と無平方な場合に分けて$H \subsetneq U_n$を構成する。
+
+**場合①：$p^2 \mid n$を満たす奇素数$p$が存在するとき**
+部分集合$H := \{u \in U_n : u^{n - 1} = \overline{1}\}$は写像$u \mapsto u^{n - 1}$の核であるから$U_n$の部分群である。$a + n\mathbb{Z} \in P_n$なら定義より$a^d \equiv 1 \pmod n$またはある$0 \le j < s$で$a^{2^j d} \equiv -1 \pmod n$ゆえ、いずれにせよ$a^{n - 1} = a^{2^s d} \equiv 1 \pmod n$となり、$P_n \subseteq H$である。
+
+ここで$n = p^2 m$（$m \in \mathbb{N}$）と書き、$b := 1 + \frac{n}{p} = 1 + pm$とおく。$b \equiv 1 \pmod p$より$p \nmid b$であり、また$p$以外の任意の素因数$r \mid n$に対しては$r \mid m$ゆえ$b \equiv 1 \pmod r$となるから$\gcd(b, n) = 1$、すなわち$\overline{b} := b + n\mathbb{Z} \in U_n$である。二項定理で$b^{n - 1} = (1 + n/p)^{n - 1}$を展開すると、$k \ge 2$の項には$(n/p)^2 = p^2 m^2 = nm \equiv 0 \pmod n$が掛かるため$2$次以上がすべて$0 \pmod n$となり、
+
+$$
+b^{n - 1} \equiv 1 + (n - 1)\frac{n}{p} \equiv 1 - \frac{n}{p} \not\equiv 1 \pmod n
+$$
+
+を得る（$0 < \frac{n}{p} < n$ゆえ$n \nmid \frac{n}{p}$）。よって$\overline{b} \in U_n \setminus H$であり、$H \subsetneq U_n$が示された。
+
+**場合②：$n$が無平方な奇合成数$n = p_1 \cdots p_k$（$k \ge 2$、相異なる奇素数）のとき**
+各$i$について$e_i := \nu_2(p_i - 1) \ge 1$とおき、$e_1, \dots, e_k$の最大値がただ$1$つに揃っているか否かで$2$通りに分ける。
+
+**（②-a）$e_1, \dots, e_k$がすべては等しくないとき**：
+最大値$e := \max_{1 \le i \le k} e_i$を達成する素因数$p \mid n$（$\nu_2(p - 1) = e$）と、それより小さい$\nu_2(r - 1) < e$をもつ素因数$r \mid n$を$1$つずつ選ぶ。写像$\psi_p\colon U_n \to \{\pm 1\}$を$\psi_p(a + n\mathbb{Z}) := \left(\frac{a}{p}\right)$で定めると、$p \mid n$ゆえ良定義な群準同型であり、その核$H := \ker(\psi_p)$は$U_n$の部分群である。
+
+任意の$a + n\mathbb{Z} \in P_n$に対して補題 89.3 (2)より$\nu_2(\operatorname{ord}_p(a)) = \nu_2(\operatorname{ord}_r(a))$である一方、<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref--> (1)より$\operatorname{ord}_r(a) \mid (r - 1)$ゆえ
+
+$$
+\nu_2\bigl(\operatorname{ord}_p(a)\bigr) = \nu_2\bigl(\operatorname{ord}_r(a)\bigr) \le \nu_2(r - 1) < e
+$$
+
+となる。したがって補題 89.3 (1)から$\left(\frac{a}{p}\right) = +1$、すなわち$P_n \subseteq H$である。一方、法$p$の平方非剰余$c$（$1 \le c \le p - 1$）をとると、還元写像$\pi_{n, p}\colon U_n \to U_p$は全射（<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (2)）であるから$u \equiv c \pmod p$なる$u + n\mathbb{Z} \in U_n$が存在し、$\psi_p(u + n\mathbb{Z}) = \left(\frac{c}{p}\right) = -1$ゆえ$H \subsetneq U_n$である。
+
+**（②-b）$e_1 = \cdots = e_k =: e$がすべて等しいとき**：
+相異なる$2$つの素因数$p, r \mid n$を選び、準同型$\psi_{p, r}\colon U_n \to \{\pm 1\}$を$\psi_{p, r}(a + n\mathbb{Z}) := \left(\frac{a}{p}\right)\left(\frac{a}{r}\right)$で定めて核$H := \ker(\psi_{p, r})$とおく。任意の$a + n\mathbb{Z} \in P_n$に対して補題 89.3 (2)から$v := \nu_2(\operatorname{ord}_p(a)) = \nu_2(\operatorname{ord}_r(a)) \le e$が成り立つ。$v < e$ならば補題 89.3 (1)より$\left(\frac{a}{p}\right) = \left(\frac{a}{r}\right) = +1$、$v = e$ならば同様に$\left(\frac{a}{p}\right) = \left(\frac{a}{r}\right) = -1$となるため、いずれの場合も積は$\left(\frac{a}{p}\right)\left(\frac{a}{r}\right) = +1$であり、$P_n \subseteq H$が従う。
+
+一方、法$p$の平方非剰余$c$をとれば、<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (1), (2)（$U_{pr} \cong U_p \times U_r$と$\pi_{n, pr}\colon U_n \to U_{pr}$の全射性）により$u \equiv c \pmod p$かつ$u \equiv 1 \pmod r$を満たす$u + n\mathbb{Z} \in U_n$が存在し、$\psi_{p, r}(u + n\mathbb{Z}) = (-1)(+1) = -1$ゆえ$H \subsetneq U_n$である。$\blacksquare$
+
+冒頭の例$n = 2047 = 23 \cdot 89$と落とし穴の例$n = 65 = 5 \cdot 13$に定理 89.3 の構造を当てはめてみよう。$2047$では$\nu_2(23 - 1) = \nu_2(22) = 1 < 3 = \nu_2(88) = \nu_2(89 - 1)$であるから場合②-a（$p = 89$）に該当し、通過底はすべて$H = \{a + 2047\mathbb{Z} \in U_{2047} : \left(\frac{a}{89}\right) = +1\}$に収まる。$89 \equiv 1 \pmod 8$ゆえ第$2$補充法則から$\left(\frac{2}{89}\right) = +1$で$2$は$H$に入る一方、$3$は相互法則より$\left(\frac{3}{89}\right) = \left(\frac{89}{3}\right) = \left(\frac{2}{3}\right) = -1$で$H$から弾かれるため、$3^{1023} \bmod 2047$を計算する前から$3$が必ず証人になることが見えてくる。
+
+また$n = 65$では$\nu_2(4) = \nu_2(12) = 2$と揃って場合②-bになり、$H = \{a + 65\mathbb{Z} \in U_{65} : \left(\frac{a}{5}\right)\left(\frac{a}{13}\right) = +1\}$が$\overline{8}, \overline{18}$と積$\overline{14} \in H \setminus P_{65}$を包み込みつつ、$\left(\frac{3}{5}\right)\left(\frac{3}{13}\right) = (-1)(+1) = -1$を満たす底$3$を外へ閉め出している。
+
+---
+
+<a id="sec-89-5"></a>
+## §89.5 導手に一様な小さい証人と計算量
+
+::: prereq
+### 有限アーベル群の非自明元の指標分離 | <!--ref:dirichlet-characters#lem-44-1|第{n}章 補題 {n}.1-->[第44章 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref-->・<!--ref:dirichlet-characters#prop-44-1|命題 {n}.1-->[命題 44.1](./ch44-dirichlet-characters-and-l-functions.md#prop-44-1)<!--/ref-->
+ラグランジュの定理と、有限アーベル群の非自明元$g \ne 1$に対する分離指標の存在。
+
+### 導手と誘導元の原始指標の一意存在 | <!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->
+任意の非主指標$\chi \bmod n$を誘導する導手$q \mid n$の原始指標$\chi^* \bmod q$の存在と$\chi(a) = \chi_{0, n}(a)\chi^*(a)$。
+
+### 対数平滑化和の下界と導手一様上界 | <!--ref:least-nonresidue-primality#prop-89-1|§{n}.1 命題 {n}.1-->[§89.1 命題 89.1](#prop-89-1)<!--/ref-->・<!--ref:least-nonresidue-primality#thm-89-1|定理 {n}.1-->[定理 89.1](#thm-89-1)<!--/ref-->
+RH下の主項下界$S(x) \ge x/2$と、導手$q \ge 3$の原始非主指標に対する一様評価$\lvert\operatorname{Re} S(x, \chi^*)\rvert \le C_1\sqrt{x}\log q$。
+
+### 強いテストの通過集合を包む真部分群 | <!--ref:least-nonresidue-primality#def-89-3|§{n}.4 定義 {n}.3-->[§89.4 定義 89.3](#def-89-3)<!--/ref-->・<!--ref:least-nonresidue-primality#thm-89-3|定理 {n}.3-->[定理 89.3](#thm-89-3)<!--/ref-->
+奇合成数$n \ge 9$におけるミラー型の証人の定義と、$P_n \subseteq H \subsetneq U_n$の存在。
+:::
+
+### 真部分群を消す非主指標と小さい証人の存在
+
+前節で得た真部分群$H \subsetneq U_n$から定理 89.1 へ橋を架けるため、$H$上で恒等的に$1$をとる非主ディリクレ指標$\chi \bmod n$と、その原始代表$\chi^* \bmod q$を構成する。
+
+<a id="lem-89-4"></a>
+> **補題 89.4（商群からの指標引き戻しと原始代表の導手）**
+> 整数$n \ge 3$と真部分群$H \subsetneq U_n$が与えられたとする。このとき法$n$の非主ディリクレ指標$\chi \bmod n$が存在して、すべての$a + n\mathbb{Z} \in H$に対して$\chi(a) = 1$を満たす。さらに$\chi$を誘導する原始指標を$\chi^* \bmod q$（<!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref--> (1)）とおくと、その導手$q$は$q \mid n$かつ$3 \le q \le n$を満たす。
+
+**証明.** 剰余類の集合$U_n / H := \{uH : u \in U_n\}$（<!--ref:dirichlet-characters#lem-44-1|第{n}章 補題 {n}.1-->[第44章 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref--> (1)）に積$(u_1 H)(u_2 H) := (u_1 u_2)H$を入れる。もし$u_1 H = u_1' H$かつ$u_2 H = u_2' H$なら$u_1^{-1}u_1', u_2^{-1}u_2' \in H$より$(u_1 u_2)^{-1}(u_1' u_2') = (u_1^{-1}u_1')(u_2^{-1}u_2') \in H$となり、演算は代表元の選び方に依らない。単位元は$1_{U_n} H = H$、逆元は$(uH)^{-1} = u^{-1}H$であり、$U_n / H$は位数$[U_n : H] \ge 2$（$H \subsetneq U_n$ゆえ）の有限アーベル群をなす。
+
+$u_0 \in U_n \setminus H$をとれば$u_0 H \ne H$であるから、<!--ref:dirichlet-characters#prop-44-1|第{n}章 命題 {n}.1-->[第44章 命題 44.1](./ch44-dirichlet-characters-and-l-functions.md#prop-44-1)<!--/ref--> (3)により$\overline{\psi}(u_0 H) \ne 1$を満たす群指標$\overline{\psi} \in \widehat{U_n / H}$が存在する。自然射影$\pi\colon U_n \to U_n / H$（$\pi(u) := uH$）と合成して$\widetilde{\chi}(u) := \overline{\psi}(uH)$と定めれば、$\widetilde{\chi} \in \widehat{U_n}$であり、これを単元外で$0$拡張して得られる法$n$のディリクレ指標$\chi \bmod n$は、$\chi(a) = \overline{\psi}(H) = 1$（$\forall a + n\mathbb{Z} \in H$）および$u_0 = a_0 + n\mathbb{Z}$に対する$\chi(a_0) = \overline{\psi}(u_0 H) \ne 1$を満たす非主指標である。
+
+<!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref--> (1)により$\chi$を誘導する一意の原始指標$\chi^* \bmod q$をとると、$q \mid n$（とくに$q \le n$）かつ$\chi \ne \chi_{0, n}$より導手は$q \ne 1$である。さらに法$2$の単元群$U_2 = \{\overline{1}\}$には自明指標$\chi_{0, 2}$（導手$1$）しか存在しないため法$2$の原始指標は存在せず、$q \ne 2$ゆえ$3 \le q \le n$が成り立つ。$\blacksquare$
+
+<a id="thm-89-4"></a>
+> **定理 89.4（奇合成数におけるミラー型の小さな素数証人の存在）**
+> <!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->（文献[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理に基づくディリクレGRH）および[`[LLS16]`](../references/bibliography.md#bib-lls16) Lemma 2.2（式(89.2)）のもとで、ある絶対定数$C_3 > 0$が存在し、すべての奇合成数$n \ge 9$に対して
+>
+> $$
+> 2 \le \ell \le C_3 (\log n)^2 \qquad \text{かつ} \qquad \ell < n
+> $$
+>
+> を満たす**素数**$\ell \in \mathcal{P}$であって、$n$が合成数であることのミラー型の証人となるものが存在する。
+
+**証明.** 命題 89.1 の絶対定数$x_0 \ge 2$と定理 89.1 の絶対定数$C_1 > 0$に対して、再び$A := 4C_1^2 + 1 > 4C_1^2$と固定する。$\lim_{n \to \infty} A(\log n)^2 = \infty$かつ$\lim_{n \to \infty}\frac{A(\log n)^2}{n} = 0$であるから、ある絶対閾値$n_0 \ge 9$が存在して、$n \ge n_0$を満たすすべての整数$n$で$x := A(\log n)^2$が$x \ge x_0 \ge 2$かつ$x < n$を同時に満たす。
+
+まず$n \ge n_0$なる奇合成数$n$をとる。定理 89.3 (2)より$P_n \subseteq H \subsetneq U_n$なる真部分群$H$が存在し、補題 89.4 より$H$上で$1$をとる非主指標$\chi \bmod n$とその原始代表$\chi^* \bmod q$（$3 \le q \le n$）が得られる。ここで背理法により、$2 \le \ell \le x$を満たすどの素数$\ell$も$n$の証人ではないと仮定する。
+
+この仮定のもとでは、まずすべての素数$\ell \le x$について$\gcd(\ell, n) = 1$である（なぜなら$\ell \le x < n$で$\gcd(\ell, n) > 1$となれば$\ell$自身が直ちに証人となるため）。さらに同じ仮定から$\ell + n\mathbb{Z} \in P_n \subseteq H$ゆえ$\chi(\ell) = 1$、かつ<!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref--> (1)の$\chi(\ell) = \chi_{0, n}(\ell)\chi^*(\ell)$より$\chi^*(\ell) = 1$が従う。したがって完全乗法性からすべての素数冪$m = \ell^k \le x$で$\chi^*(m) = 1$となり、$S(x, \chi^*) = S(x) \in \mathbb{R}$が成立する（$n$の素因数が$x$以下に一切現れないため、非原始指標$\chi$と原始代表$\chi^*$の局所因子の違いによる誤差項は一切生じない）。
+
+$\chi^*$は導手$q \ge 3$の原始非主指標であり$q \le n$ゆえ$\log q \le \log n$であるから、命題 89.1 (2)（$x \ge x_0$）と定理 89.1（$x \ge 2$）より
+
+$$
+\frac{x}{2} \le S(x) = \operatorname{Re} S(x, \chi^*) \le C_1\sqrt{x}\log q \le C_1\sqrt{x}\log n
+$$
+
+を得る。$\sqrt{x}/2 > 0$で割って$2$乗すれば$A(\log n)^2 = x \le 4C_1^2(\log n)^2$となり、$\log n > 0$と$A > 4C_1^2$に矛盾する。よって$n \ge n_0$のとき、$2 \le \ell \le A(\log n)^2 < n$を満たす素数の証人$\ell$が存在する。
+
+残る有限範囲$9 \le n < n_0$の各奇合成数$n$については、$n$の最小素因数$p_{\min}(n)$が$3 \le p_{\min}(n) \le \sqrt{n} < n$かつ$\gcd(p_{\min}(n), n) = p_{\min}(n) > 1$を満たす素数証人を与える。ゆえに
+
+$$
+C_3 := \max\left(\{A\} \cup \left\{\frac{p_{\min}(n)}{(\log n)^2} : 9 \le n < n_0,\ n\text{ は奇合成数}\right\}\right)
+$$
+
+とおけば、すべての奇合成数$n \ge 9$に対して$2 \le \ell \le C_3(\log n)^2$かつ$\ell < n$を満たす素数証人$\ell$が存在する。$\blacksquare$
+
+### 具体定数・有限範囲の検算と多項式時間判定
+
+定理 89.4 の定数$C_3$をさらに具体的に詰めた評価として、次の2つの文献結果を区別して整理しておこう。
+
+1. **エリック・バック**（Eric Bach）は1990年の論文 *Explicit bounds for primality testing and related problems*（[`[Bac90]`](../references/bibliography.md#bib-bac90)；以下の定数は[`[LLS16]`](../references/bibliography.md#bib-lls16) §1.1 冒頭の定式化に従う）において、ディリクレGRHのもとで、奇合成数$n$の単元群$U_n$の任意の真部分群$H \subsetneq U_n$の外にある最小の素数$\ell$を次のように評価した：$n$を割り切る非単元の素数も許すならば$\ell < 2(\log n)^2$、さらに$\gcd(\ell, n) = 1$を満たす単元の中の最小素数に限っても$\ell < 3(\log n)^2$が成り立つ。したがって$H \supseteq P_n$と組み合わせれば、$n$が奇合成数である限り$2(\log n)^2$未満に必ず素数証人が存在する。
+2. ラムズーリ・Li・サウンダララジャン（[`[LLS16]`](../references/bibliography.md#bib-lls16) Theorem 1.1 (2)）は、ディリクレGRHのもとで$n \ge 3000$なる整数が$(\log n)^2$未満の素因数を持たないならば、任意の真部分群$H \subsetneq U_n$の外に素数$\ell \le (\log n)^2$が存在することを証明した。もし$(\log n)^2$未満に$n$の素因数$p$があるなら$p$自体が$\gcd(p, n) = p > 1$の素数証人となるから、**$n \ge 3000$なるすべての奇合成数については解析的評価のみで$\ell \le (\log n)^2$なる素数証人の存在が従う**。
+
+ここで上界が平方根$\sqrt{n}$ではなく**対数の$2$乗$(\log n)^2$**である点に注意したい。対数の二乗はべき乗よりはるかに遅く増える<!--mn:mn-89-4-->ため、たとえば$n \approx 10^{300}$という巨大な数に対して$\sqrt{n} \approx 10^{150}$が天文学的であるのに対し、$(\log n)^2 \approx (300\log 10)^2 \approx 4.77 \times 10^5$は現実的に全探索できる大きさにとどまる。
+
+::: margin mn-89-4 | 平方根と対数の二乗の尺度差 | 対数の二乗はべき乗よりはるかに遅く増える
+試し割り法が要する範囲$\sqrt{n}$は$n$の$2$進桁数$L$に対して$2^{L/2}$の指数関数ですが、$(\log n)^2 \asymp L^2$は桁数の$2$次関数にすぎません。桁数が$2$倍になると$\sqrt{n}$は$2$乗に跳ね上がる一方、$(\log n)^2$は$4$倍にしかなりません。
+:::
+
+では[`[LLS16]`](../references/bibliography.md#bib-lls16) Theorem 1.1 (2)の対象外である有限範囲$9 \le n < 3000$はどうだろうか。この範囲の奇数は$1496$個、そのうち奇素数が$426$個、奇合成数がちょうど$1070$個存在する。この$1070$個の奇合成数に対して底$2$の強いテストを実行すると、通過するのは冒頭の$2047 = 23 \cdot 89$ただ$1$つだけであり、しかも$2047$は底$3$で落ちる。
+
+一方、$e < \frac{11}{4} < 3$より$e^2 < 9$すなわち$(\log 9)^2 > 4 > 3$となるため、$9 \le n < 3000$の全奇合成数でも証人$2$または$3$は$(\log n)^2$以下である。このように、$n \ge 3000$の解析的評価と$9 \le n < 3000$の有限検算（再現できるPythonコードは<!--ex:least-nonresidue-primality#exr-89-4|問題 {n}.4-->[問題 89.4](../exercises/ex89.md#exr-89-4)<!--/ex-->）を合わせて初めて全範囲$n \ge 9$の上界$\ell \le (\log n)^2$が完結する点は、理論の依存関係として明確に区別しておく必要がある。
+
+最後に、得られた上界を計算機上の**決定的多項式時間アルゴリズム**へ落とし込む手順とコストを確かめよう。アルゴリズムの中で超越数$\log n$の床関数$\lfloor(\log n)^2\rfloor$を数値誤差なしで計算する代わりに、奇数$n \ge 3$の$2$進ビット長$L := \lfloor\log_2 n\rfloor + 1 \in \mathbb{N}$（すなわち$2^{L - 1} \le n < 2^L$）を直接の尺度に採る。$e^{7/10} > 2$から$\log 2 < 0.7$、したがって$2(\log 2)^2 < 0.98 < 1$が成り立つため、すべての$n \ge 3$で
+
+$$
+(\log n)^2 < 2(\log n)^2 < 2(L\log 2)^2 < L^2
+$$
+
+が従う（手計算による検証は<!--ex:least-nonresidue-primality#exr-89-4|問題 {n}.4-->[問題 89.4](../exercises/ex89.md#exr-89-4)<!--/ex-->）。よって$B(n) := \min(n - 1, L^2)$とおき（本書の定理 89.4 だけを根拠にする場合でも定数$\lceil C_3 \rceil L^2$をとればよい）、$a = 2, 3, \dots, B(n)$を順に調べて$\gcd(a, n) > 1$または$a + n\mathbb{Z} \notin P_n$となる$a$が$1$つでも見つかれば「合成数」、すべて通過すれば「素数」と出力する。
+
+入力長$L$に対するビット演算回数は次のように抑えられる。
+
+1. $n - 1 = 2^s d$の分解は下位ビットの$0$を数えて右シフトするだけであり、$O(L)$ビット演算で終わる。
+2. ユークリッドの互除法による$\gcd(a, n)$は高々$2L$回の除算、各$L$ビット整数の除算は筆算で$O(L^2)$ビット演算ゆえ、$1$底あたり$O(L^3)$ビット演算である。
+3. $a^d \bmod n$は$d < 2^L$の$2$進展開に沿った**繰り返し二乗法**（各ステップで法$n$の$2$乗と条件付き乗算・剰余を行う）により高々$2L$回の$L$ビット乗除算で求まり、続く$s - 1 < L$回の$2$乗列の生成も高々$L$回の乗除算であるため、やはり$1$底あたり$O(L^3)$ビット演算で完了する。
+4. 試す底は高々$L^2$個（または$\lceil C_3\rceil L^2$個）であるから、アルゴリズム全体の時間計算量は合計$O(L^5)$ビット演算となり、乱択を使わずに決定的な多項式時間で素数判定が完結する。
+
+---
+
+<a id="sec-89-6"></a>
+## §89.6 演習問題
+
+---
+
+<a id="col-89-01"></a>
+::: info 章末余白コラム：小さな証人と素数判定の三つの道——ミラー、ラビン、AKS法
+1952年に**アンケニー**（[`[Ank52]`](../references/bibliography.md#bib-ank52)）がGRHのもとで最小平方非剰余の上界$n_p = O((\log p)^2)$を得た流れを受け、1976年に**ゲイリー・ミラー**（Gary L. Miller [`[Mil76]`](../references/bibliography.md#bib-mil76), *"Riemann's Hypothesis and Tests for Primality"*）は、同論文で Extended Riemann Hypothesis（ERH）と呼んだディリクレ$L$関数に対するGRHを仮定して、決定的多項式時間で動作する素数判定アルゴリズムを構成した。
+
+ミラーが仮定したERHは一般の保型$L$関数ではなくディリクレ$L$関数のGRHにあたり、<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->（および[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理から<!--ref:grh-rh-completion#thm-81-2|第{n}章 定理 {n}.2-->[第81章 定理 81.2](./ch81-two-scale-interpolation-and-grh-completion.md#thm-81-2)<!--/ref-->で帰着した命題）の守備範囲に収まる。ただし[`[Mil76]`](../references/bibliography.md#bib-mil76)の原論文の判定法はフェルマー合同式・指数列での最大公約数計算・素数冪判定を組み合わせた形であり、本書の§89.4〜§89.5で採用した単一の$2$乗列による強いテストおよび[`[LLS16]`](../references/bibliography.md#bib-lls16)の明示公式による導出は、後の研究で整理・洗練された現代的再構成である。
+
+続いて1980年、**マイケル・ラビン**（Michael O. Rabin [`[Rab80]`](../references/bibliography.md#bib-rab80), *"Probabilistic algorithm for testing primality"*）は、GRHなどの未解決予想を一切使わずに、奇合成数$n$に対して強いテストを通過してしまう底$a \in \{1, \dots, n - 1\}$の割合が全体の高々$1/4$以下であることを無条件に証明した。これにより、一様ランダムに独立な底を$k$個選ぶだけで誤判定確率を$4^{-k}$以下に抑える確率的素数判定法（ミラー＝ラビン法）が確立されたが、そこには常に確率的な誤差と「どの$k$個なら確実か」という問いが残る。
+
+さらに「素数判定が決定性多項式時間クラス$\mathrm{P}$に属するか」という計算量理論上の存在問題そのものは、2026年の証明より前に、$L$関数の零点を一切経由しない代数的手法によって**マニンドラ・アグラワル**（Manindra Agrawal）・**ニーラジ・カヤル**（Neeraj Kayal）・**ニティン・サクセナ**（Nitin Saxena）の論文 *"PRIMES is in P"*（[`[AKS04]`](../references/bibliography.md#bib-aks04)；2002年公表・2004年刊行、2019年に著者らにより補題4.3の証明が訂正されている）で無条件に解決されている。それでも、無条件のAKS法が補助剰余環$(\mathbb{Z}/n\mathbb{Z})[X]/(X^r - 1)$上の多項式合同式という重い代数計算を課すのに対し、ディリクレGRHと[`[Bac90]`](../references/bibliography.md#bib-bac90)・[`[LLS16]`](../references/bibliography.md#bib-lls16)の上界は、通常の整数演算だけでわずか$(\log n)^2$以下の底を調べるだけで決定的判定が終わるという計算範囲の小ささを保証している。
+
+<!--ch:unconditional-consequences-->[第87章](./ch87-consequences-for-primes.md)<!--/ch-->で見た算術級数の誤差評価も、本章で導いた最小平方非剰余や素数判定の証人上界も、本質的には「対数重みなどで素数や合同類を束ねた平均」を零点スペクトルで制御する手法の産物であった。では、そのような平均化だけではどうしてもこぼれ落ちてしまう狭い区間の素数や双子素数の問い、あるいはディリクレ指標を越えた高次保型$L$関数の世界では、何がなお壁として立ちはだかっているのだろうか——<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->でその先の山脈を見渡そう。
+:::

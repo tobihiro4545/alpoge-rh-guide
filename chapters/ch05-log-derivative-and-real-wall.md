@@ -103,8 +103,7 @@ $$
 \frac{P'(s)}{P(s)} = \sum_{j=1}^d \frac{1}{s - \rho_j}
 $$
 
-となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極やガンマ因子由来の項も伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第9章](./ch09-laurent-series-and-residues.md)・[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$（正確には跳びの点で左右極限の平均をとった$\psi_0(x)$）を主項$x$と零点たちの波へ分解する**明示公式**が誕生する。
-
+となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極やガンマ因子由来の項も伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第9章](./ch09-laurent-series-and-residues.md)・[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$（正確には跳びの点で左右極限の平均をとった$\psi_0(x)$）を主項$x$と零点たちの波へ分解する**明示公式**が誕生する。
 
 ---
 
@@ -205,7 +204,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：メリン変換と「誤差の大きさ」が零点の位置を縛る仕組み
-<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref-->に現れた積分$\int_1^\infty \frac{\psi(x)}{x^{s+1}}\,dx$は、$0 < x < 1$では$0$に延長し$x \ge 1$では$f(x) = \psi(x)$とおいた関数に対して、フィンランドの数学者**ヤルマール・メリン**（Hjalmar Mellin）に因む通常の**メリン変換**（Mellin transform）$\int_0^\infty f(x) x^{z-1}\,dx$の変数を$z = -s$に取った形$\int_0^\infty f(x) x^{-s-1}\,dx$であり、<!--ch:mellin-->[第21章](./ch21-mellin-transform-and-smoothing.md)<!--/ch-->で本格的に導入します。
+<!--ref:zeta-wall#thm-5-2|定理 {n}.2-->[定理 5.2](#thm-5-2)<!--/ref-->に現れた積分$\int_1^\infty \frac{\psi(x)}{x^{s+1}}\,dx$は、$0 < x < 1$では$0$に延長し$x \ge 1$では$f(x) = \psi(x)$とおいた関数に対して、フィンランドの数学者**ヤルマール・メリン**（Hjalmar Mellin）に因む通常の**メリン変換**（Mellin transform）$\int_0^\infty f(x) x^{z-1}\,dx$の変数を$z = -s$に取った形$\int_0^\infty f(x) x^{-s-1}\,dx$であり、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->で本格的に導入します。
 
 いま実数$s > 1$に対して得られた等式
 
@@ -221,11 +220,10 @@ $$
 
 と抑えられます。$s - \frac{1}{2} - \varepsilon > 0$なので、べき関数の広義積分$\int_1^\infty x^{-1 - (s - 1/2 - \varepsilon)}\,dx < \infty$との比較から、右辺の積分はすべての実数$s > \frac{1}{2}$で絶対収束します。
 
-ここから先は複素平面へ進んだ後（<!--ch:complex-powers..functional-equation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->および<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->）の予告です。変数$s = \sigma + it$を複素数に広げても$\lvert x^{-s-1}\rvert = x^{-\sigma - 1}$であるため同じべき比較が成り立ち、右辺の積分は半平面$\operatorname{Re}(s) > \frac{1}{2}$上で局所一様に収束して正則関数を定めます。一方、左辺の$-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1}$は複素平面へ有理型に接続でき、$s = 1$の極は両項の差で打ち消されます。したがって実数$s > 1$での一致だけで有理型関数に対する複素解析の**一致の定理**が適用でき、左辺は$\operatorname{Re}(s) > \frac{1}{2}$に極を持てません。もし仮に$\beta = \operatorname{Re}(\rho) > \frac{1}{2}$を満たす非自明零点$\rho = \beta + i\gamma$が存在すると、左辺は$s = \rho$で極を生じて矛盾します。
+ここから先は複素平面へ進んだ後（<!--ch:complex-powers..functional-equation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->および<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->）の予告です。変数$s = \sigma + it$を複素数に広げても$\lvert x^{-s-1}\rvert = x^{-\sigma - 1}$であるため同じべき比較が成り立ち、右辺の積分は半平面$\operatorname{Re}(s) > \frac{1}{2}$上で局所一様に収束して正則関数を定めます。一方、左辺の$-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s - 1}$は複素平面へ有理型に接続でき、$s = 1$の極は両項の差で打ち消されます。したがって実数$s > 1$での一致だけで有理型関数に対する複素解析の**一致の定理**が適用でき、左辺は$\operatorname{Re}(s) > \frac{1}{2}$に極を持てません。もし仮に$\beta = \operatorname{Re}(\rho) > \frac{1}{2}$を満たす非自明零点$\rho = \beta + i\gamma$が存在すると、左辺は$s = \rho$で極を生じて矛盾します。
 
-つまり「任意の$\varepsilon > 0$に対して誤差$\psi(x) - x$が$O_\varepsilon(x^{1/2 + \varepsilon})\ (x \ge 1)$に収まる」ことは、非自明零点の実部の上限$\Theta := \sup_\rho \operatorname{Re}(\rho)$が$\frac{1}{2}$以下であることを含意します（さらに後の関数等式による$\rho$と$1 - \rho$の対称性と合わせることで、すべての非自明零点の実部が$\frac{1}{2}$であるというリーマン予想が従います）。なお、積分の絶対収束域と解析接続できる限界は一般には同一ではないため、逆向きに「$\Theta$から誤差$\psi(x) - x$の上界を導く」段階には単なる積分の収束判定では足りず、本書では<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->の**明示公式**を用います。
+つまり「任意の$\varepsilon > 0$に対して誤差$\psi(x) - x$が$O_\varepsilon(x^{1/2 + \varepsilon})\ (x \ge 1)$に収まる」ことは、非自明零点の実部の上限$\Theta := \sup_\rho \operatorname{Re}(\rho)$が$\frac{1}{2}$以下であることを含意します（さらに後の関数等式による$\rho$と$1 - \rho$の対称性と合わせることで、すべての非自明零点の実部が$\frac{1}{2}$であるというリーマン予想が従います）。なお、積分の絶対収束域と解析接続できる限界は一般には同一ではないため、逆向きに「$\Theta$から誤差$\psi(x) - x$の上界を導く」段階には単なる積分の収束判定では足りず、本書では<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の**明示公式**を用います。
 :::
-
 
 ---
 
@@ -352,7 +350,6 @@ $$
 ::: figure fig-05-01 対話型図解 5.1：区間$(0, 1)$での$\zeta(s)$の負値と$\zeta(s) - \frac{1}{s-1}$の連続性
 実軸$s > 0$上で$\zeta(s)$、$\frac{1}{s-1}$、および差$\zeta(s) - \frac{1}{s-1}$のグラフを比較し、区間$(0, 1)$で$\zeta(s) < 0$となることと、$s = 1$の極を引いた差が$s \to 1$で$\gamma_{\mathrm{E}}$に収束して連続に繋がる様子を観察する。
 :::
-
 
 ---
 
@@ -516,7 +513,7 @@ $$
 - **壁を迂回し、延長先をただ1通りに定める（<!--ch:complex-powers..functional-equation-->[第6章](./ch06-holomorphic-and-complex-powers.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）**
 
   2次元の複素平面では、$s = 1$は領域を分断する壁ではなく「ぐるりと回り込んで反対側へ渡れるたった1つの点」であり、$\mathbb{C} \setminus \{1\}$は連結な開集合になる。そして連結な開集合の全点で複素微分可能な関数（正則関数）には、小さな領域で値が決まれば延長先が存在する限りただ1通りにしか定まらないという驚異の剛性（**一致の定理**）が備わっている。<!--ch:continuation..functional-equation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->では、まずハンケル積分表示によって$\zeta(s)$の$\mathbb{C} \setminus \{1\}$への正則な延長（$s = 1$では$1$位の極）を具体的に構成してその**存在**を示し、一致の定理によってその**一意性**を保証する。こうして定まった大域的な$\zeta(s)$の上に、**完璧な鏡像対称性（関数等式）**が姿を現す。
-- **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-1859-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)〜[第25章](./ch25-reading-riemann-1859.md)<!--/ch-->）**
+- **波を取り出し、零点の正体を暴く（<!--ch:zeros..riemann-prime-formula-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）**
 
   $s = \sigma + it$に対して$n^{-s}$を計算すると、
 
@@ -532,7 +529,6 @@ $$
 
 さあ、第I部の準備は整った。<!--ch:complex-powers-->[第6章](./ch06-holomorphic-and-complex-powers.md)<!--/ch-->から始まる第II部では、この旅に欠かせない複素解析という船を自分たちの手で一から組み上げ、虚数の次元へと漕ぎ出していこう。
 
-
 ---
 
 <a id="sec-5-5"></a>
@@ -546,7 +542,7 @@ $$
 
 オイラー積から100年が過ぎた1837年、ドイツの数学者**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は、初項となる自然数$a$と公差となる正の整数$q$が互いに素な算術級数$a, a+q, a+2q, \dots$の中に無数の素数が存在することを証明した記念碑的論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837)）を発表した。
 
-この論文でディリクレが取った戦略は、実数変数$s > 1$の$L$級数の対数$\log L(s, \chi)$を$s \to 1+$へと近づける「$s \to 1+$の極限法」であった。法$q$の主指標を$\chi_0$とおくと、現代の記法では$L(s, \chi_0) = \zeta(s)\prod_{p \mid q}(1 - p^{-s})$と表される。$s \to 1+$では$\zeta(s)$が$\frac{1}{s-1}$の大きさで発散し、有限積$\prod_{p \mid q}(1 - p^{-s})$は正の定数$\prod_{p \mid q}(1 - p^{-1})$に収束するので、主指標に対応する対数は$\log L(s, \chi_0) = \log\frac{1}{s-1} + O_q(1)$となって$+\infty$へ発散する。一方、非主指標$\chi$については$s > 1$でオイラー積から連続に選んだ対数の枝$\log L(s, \chi)$を考えると、$L(s, \chi)$が$s = 1$で有限値に収束し、しかも**非零**（$L(1, \chi) \ne 0$）であれば$s \to 1+$で$\log L(s, \chi)$は有界に留まる（もし$L(1, \chi) = 0$なら対数が発散して主指標の$\log\frac{1}{s-1}$と打ち消し合いかねないため、非主指標での$L(1, \chi) \ne 0$を示すことこそが証明の核心となった）。<!--ref:zeta-euler#col-04-01|第{n}章の章末余白コラム-->[第4章の章末余白コラム](./ch04-zeta-and-euler-product.md#col-04-01)<!--/ref-->で見たように、オイラー自身は18世紀の無限級数計算によってオイラー積と調和級数の発散から素数全体の逆数和の発散を見抜いた（その論法を$s \to 1+$の極限として現代的に再構成したものが<!--ref:zeta-euler#cor-4-1|第{n}章 系 {n}.1-->[第4章 系 4.1](./ch04-zeta-and-euler-product.md#cor-4-1)<!--/ref--> (3)である）。ディリクレはその発想を実変数$s \to 1+$の厳密な極限操作と指標$\chi$に結びつけることで、現代の解析的整数論すべての雛形を作り上げたのである（このディリクレの定理は<!--ch:primes-in-progressions-->[第40章](./ch40-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で完全証明する）。
+この論文でディリクレが取った戦略は、実数変数$s > 1$の$L$級数の対数$\log L(s, \chi)$を$s \to 1+$へと近づける「$s \to 1+$の極限法」であった。法$q$の主指標を$\chi_0$とおくと、現代の記法では$L(s, \chi_0) = \zeta(s)\prod_{p \mid q}(1 - p^{-s})$と表される。$s \to 1+$では$\zeta(s)$が$\frac{1}{s-1}$の大きさで発散し、有限積$\prod_{p \mid q}(1 - p^{-s})$は正の定数$\prod_{p \mid q}(1 - p^{-1})$に収束するので、主指標に対応する対数は$\log L(s, \chi_0) = \log\frac{1}{s-1} + O_q(1)$となって$+\infty$へ発散する。一方、非主指標$\chi$については$s > 1$でオイラー積から連続に選んだ対数の枝$\log L(s, \chi)$を考えると、$L(s, \chi)$が$s = 1$で有限値に収束し、しかも**非零**（$L(1, \chi) \ne 0$）であれば$s \to 1+$で$\log L(s, \chi)$は有界に留まる（もし$L(1, \chi) = 0$なら対数が発散して主指標の$\log\frac{1}{s-1}$と打ち消し合いかねないため、非主指標での$L(1, \chi) \ne 0$を示すことこそが証明の核心となった）。<!--ref:zeta-euler#col-04-01|第{n}章の章末余白コラム-->[第4章の章末余白コラム](./ch04-zeta-and-euler-product.md#col-04-01)<!--/ref-->で見たように、オイラー自身は18世紀の無限級数計算によってオイラー積と調和級数の発散から素数全体の逆数和の発散を見抜いた（その論法を$s \to 1+$の極限として現代的に再構成したものが<!--ref:zeta-euler#cor-4-1|第{n}章 系 {n}.1-->[第4章 系 4.1](./ch04-zeta-and-euler-product.md#cor-4-1)<!--/ref--> (3)である）。ディリクレはその発想を実変数$s \to 1+$の厳密な極限操作と指標$\chi$に結びつけることで、現代の解析的整数論すべての雛形を作り上げたのである（このディリクレの定理は<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で完全証明する）。
 
 #### 2. チェビシェフの1848年論文が示した「実軸解析の到達点と限界」
 

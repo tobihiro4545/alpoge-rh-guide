@@ -141,7 +141,7 @@ const RIGHT_ANGLE_STROKE = [
 ].join(' ');
 
 /* ============================================================================
- * メイン静止図コンポーネント：fig-52-01（球面の狭義凸性と弦の内分点）
+ * メイン静止図コンポーネント：fig-68-01（球面の狭義凸性と弦の内分点）
  * ============================================================================ */
 
 export function BehrendSphereFigure() {
@@ -157,14 +157,14 @@ export function BehrendSphereFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="静止図 52.1 球面の狭義凸性と弦の内分点"
-      title="静止図 52.1　球面の狭義凸性と弦の内分点"
+      ariaLabel="静止図 68.1 球面の狭義凸性と弦の内分点"
+      title="静止図 68.1　球面の狭義凸性と弦の内分点"
       subtitle={
         <>
           円周 <MathInline tex="x_1^2+x_2^2=25" /> 上の2点 <MathInline tex="U,W" /> を結ぶと、弦の両端を除くどの点も開円板に入ります。
         </>
       }
-      disclaimer="一般の場合は補題 52.1 で証明します。"
+      disclaimer="一般の場合は補題 68.1 で証明します。"
     >
       <div className="bs-panel">
         <div className="bs-svg-stage">

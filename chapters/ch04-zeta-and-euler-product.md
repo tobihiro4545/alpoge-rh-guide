@@ -245,7 +245,6 @@ $$
 
 となるので、$\sum u_n$の一様収束も従う。$\blacksquare$
 
-
 ---
 
 <a id="sec-4-2"></a>
@@ -343,7 +342,6 @@ $(a, b)$平面上で、$F_N G_N$は正方形$[1, N] \times [1, N]$の上の和�
 
 正方形のうち小さな正方形$[1, M] \times [1, M]$（$M = \lfloor\sqrt{N}\rfloor$）は完全に双曲線の下側に収まるため、2つの和の差が残るのは$M < a \le N$の領域と$M < b \le N$の領域だけです。面積としては大きいものの、級数が絶対収束すればこれらの尾部領域上の和は$M \to \infty$で消滅します。
 :::
-
 
 ---
 
@@ -584,7 +582,6 @@ $$
 $s > 1$では有限オイラー積$\prod_{p \le P}(1 - p^{-s})^{-1}$と有限和$\sum_{1 \le n \le N} n^{-s}$が上限を増やすとともに$\zeta(s)$へ近づく一方、$s = 1$でも固定した上限のもとでは両者とも有限値を保ち、上限を増やすにつれて発散していく様子を観察する。
 :::
 
-
 ---
 
 <a id="sec-4-4"></a>
@@ -742,9 +739,9 @@ $$
 1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:infinite-products,hadamard-product,zeros-->[第11章](./ch11-infinite-products-and-sine.md)・[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)・[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）**
 
    <!--ref:zeta-euler#thm-4-4|定理 {n}.4-->[定理 4.4](#thm-4-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$を根で因数分解しました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
-2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:doubling-rallis..main-inequality-->[第56章](./ch56-doubling-method-and-rallis-formula.md)〜[第58章](./ch58-main-inequality-and-completion.md)<!--/ch-->）**
+2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
 
-   $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:doubling-rallis..main-inequality-->[第56章](./ch56-doubling-method-and-rallis-formula.md)〜[第58章](./ch58-main-inequality-and-completion.md)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
+   $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（解説草稿[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
 :::
 
 

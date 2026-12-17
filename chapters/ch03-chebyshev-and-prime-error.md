@@ -171,7 +171,6 @@ $$
 
 したがって(1)の第1式を$x$で割ると$\frac{\vartheta(x)}{x} = \frac{\pi(x)}{x/\log x} - \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt$となり、誤差の積分項は$0 \le \frac{1}{x}\int_2^x \frac{\pi(t)}{t}\,dt \le \frac{C'}{(\log 2)\sqrt{x}} + \frac{2C'}{\log x} \to 0\ (x \to \infty)$と挟まれるため$0$に収束する。ゆえに$\lim_{x\to\infty}\frac{\vartheta(x)}{x} = 1$が成り立つ。$\blacksquare$
 
-
 ---
 
 <a id="sec-3-2"></a>
@@ -342,7 +341,6 @@ $$
 
 なお、<!--ref:prime-map#thm-3-2|定理 {n}.2-->[定理 3.2](#thm-3-2)<!--/ref-->の定数は$\frac{\log 2}{4} \approx 0.173$から$4\log 2 + 2 \approx 4.773$まで開きがあるが、二項係数の工夫で$\vartheta(x)$の上界定数を半減させる改良は<!--ex:prime-map#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->で扱い、さらに進んだ初等評価により$\psi(x)/x$の上下極限を$1$の前後にまで近づけるチェビシェフのより精密な評価は章末余白コラムで紹介する。
 
-
 ---
 
 <a id="sec-3-3"></a>
@@ -448,7 +446,6 @@ $$
 
 で抑えられるため、$\sum_{p \le x} \frac{1}{p} = \log\log x + B_{\mathrm{M}} + O\left(\frac{1}{\log x}\right)$が証明された。$x \to \infty$で$\log\log x \to +\infty$であるから、素数の逆数和は無限大に発散する。$\blacksquare$
 
-
 ---
 
 <a id="sec-3-4"></a>
@@ -483,7 +480,7 @@ $\operatorname{Li}(x) := \int_2^x \frac{dt}{\log t}\ (x \ge 2)$。
 >
 > が成り立つ。特に$\operatorname{Li}(x) \sim \frac{x}{\log x}$であり、したがって極限$\pi(x) \sim \operatorname{Li}(x)$は$\pi(x) \sim \frac{x}{\log x}$、$\vartheta(x) \sim x$、$\psi(x) \sim x$のいずれとも完全に同値である。
 
-**証明.** $x \ge 2$とする。<!--ex:preface#exr-1-5|問題 1.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->で導出した部分積分$\operatorname{Li}(x) = \frac{x}{\log x} - \frac{2}{\log 2} + \int_2^x \frac{dt}{(\log t)^2}$から出発し、残余積分にもう一度$(t)' = 1$として部分積分を行う：
+**証明.** $x \ge 2$とする。<!--ex:preface#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->で導出した部分積分$\operatorname{Li}(x) = \frac{x}{\log x} - \frac{2}{\log 2} + \int_2^x \frac{dt}{(\log t)^2}$から出発し、残余積分にもう一度$(t)' = 1$として部分積分を行う：
 
 $$
 \begin{aligned}
@@ -525,7 +522,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    初等的な数論と微積分の部分和分だけで、$\psi(x)$は確かに$x$に比例する大きさ（$c_1 x \le \psi(x) \le c_2 x$）を持ち、$\sum_{p\le x}1/p$の主要項が$\log\log x$になることまで厳密に証明できた。
 2. **まだ届かない壁（素数定理）**
 
-   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第26章](./ch26-pnt-and-classical-wall.md)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
+   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
 3. **さらにその先の真の問い（誤差の大きさ）**
 
    だが、素数定理$\psi(x) \sim x$さえも、まだ「平均の地図」が完成したにすぎない。私たちが本当に知りたいのは、その平均からの**誤差**
@@ -539,7 +536,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    ::: margin mn-3-4 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
    任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、$\log x$や$(\log x)^2$といった対数因子は$O_\varepsilon(x^\varepsilon)$に吸収されます。
 
-   後半の平滑化和でもこのべき評価を使います。<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->で予告した通り、<!--ch:mellin-->[第21章](./ch21-mellin-transform-and-smoothing.md)<!--/ch-->のコンパクト台の滑らかな重み$w \in C_c^\infty((0,\infty))$に対する和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$から主項$X\int_0^\infty w(u)\,du$を引いた誤差では、すべての$w \in C_c^\infty((0,\infty))$と任意の$\varepsilon > 0$にわたる$O_{w,\varepsilon}(X^{1/2+\varepsilon})$の両側評価がリーマン予想と同値になります。これに対し、非負かつ恒等的に$0$でない$w \in C_c^\infty((0,\infty))$を固定し、そのメリン変換$\widetilde{w}(s)$が$\operatorname{Re} s > 1/2$に零点を持たない場合は、$X$が十分大きいとき、任意の$\varepsilon > 0$に対する片側評価（誤差が上から$C_{w,\varepsilon}X^{1/2+\varepsilon}$以下）を仮定すれば、$\operatorname{Re} s > 1/2$で$\zeta(s)$は零点を持ちません（<!--ex:smoothed-reduction#exr-37-1|第{n}章 問題 {n}.1-->[第37章 問題 37.1](../exercises/ex37.md#exr-37-1)<!--/ex-->）。一方、本編の帰着ではこの滑らかな$w$をそのまま使わず、<!--ch:smoothed-reduction-->[第37章](./ch37-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$に対し、各$1/2 < \theta < 1$での$x^\theta$の片側上界を使います。さらに<!--ch:dirichlet-grh-->[第42章](./ch42-gauss-sums-and-dirichlet-grh.md)<!--/ch-->・<!--ch:main-inequality-->[第58章](./ch58-main-inequality-and-completion.md)<!--/ch-->では、$(x/n - 1)_+$を$x$で割った重み$(1/n - 1/x)_+$に合同類条件と二次指標因子を掛けた残差$R_q(x)$に対し、各$1/2 < \beta < 1$について十分大きい実数$x$での$x^{\beta - 1}$（$x$で割った分だけ指数が$1$ずれたスケール）の上界を扱います。
+   後半の平滑化和でもこのべき評価を使います。<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->で予告した通り、<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->のコンパクト台の滑らかな重み$w \in C_c^\infty((0,\infty))$に対する和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$から主項$X\int_0^\infty w(u)\,du$を引いた誤差では、すべての$w \in C_c^\infty((0,\infty))$と任意の$\varepsilon > 0$にわたる$O_{w,\varepsilon}(X^{1/2+\varepsilon})$の両側評価がリーマン予想と同値になります。これに対し、非負かつ恒等的に$0$でない$w \in C_c^\infty((0,\infty))$を固定し、そのメリン変換$\widetilde{w}(s)$が$\operatorname{Re} s > 1/2$に零点を持たない場合は、$X$が十分大きいとき、任意の$\varepsilon > 0$に対する片側評価（誤差が上から$C_{w,\varepsilon}X^{1/2+\varepsilon}$以下）を仮定すれば、$\operatorname{Re} s > 1/2$で$\zeta(s)$は零点を持ちません（<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex-->）。一方、本編の帰着ではこの滑らかな$w$をそのまま使わず、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$に対し、各$1/2 < \theta < 1$での$x^\theta$の片側上界を使います。さらに<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->・<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->では、$(x/n - 1)_+$を$x$で割った重み$(1/n - 1/x)_+$に合同類条件と二次指標因子を掛けた残差$R_q(x)$に対し、各$1/2 < \beta < 1$について十分大きい実数$x$での$x^{\beta - 1}$（$x$で割った分だけ指数が$1$ずれたスケール）の上界を扱います。
    :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：なぜ$\pi(x)$ではなく$\psi(x)$が主戦場になるのか
@@ -553,11 +550,10 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    <!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->の部分和分を使うだけで、「もし$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが機械的に導けます（この翻訳は本書の<!--ex:prime-map#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->で実際に体験します）。
 3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
 
-   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに<!--ch:mellin-->[第21章](./ch21-mellin-transform-and-smoothing.md)<!--/ch-->ではこの$\Lambda(n)$にコンパクト台の滑らかな重み$w$を掛けた平滑化素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$とメリン変換を整え、その発想を土台としつつ別の重みと正規化を用いて、<!--ch:smoothed-reduction-->[第37章](./ch37-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$を、<!--ch:dirichlet-grh,main-inequality-->[第42章](./ch42-gauss-sums-and-dirichlet-grh.md)・[第58章](./ch58-main-inequality-and-completion.md)<!--/ch-->の証明本編では合同類$n \equiv 1 \pmod q$と二次指標因子$1 - \chi_{-d}(n)$および重み$(1/n - 1/x)_+$を掛けた残差$R_q(x)$を最終的に評価します。
+   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->ではこの$\Lambda(n)$にコンパクト台の滑らかな重み$w$を掛けた平滑化素数冪和$\sum_{n=1}^\infty \Lambda(n)w(n/X)$とメリン変換を整え、その発想を土台としつつ別の重みと正規化を用いて、<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では重み$(x/n - 1)_+$の残差$G(x)$を、<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の証明本編では合同類$n \equiv 1 \pmod q$と二次指標因子$1 - \chi_{-d}(n)$および重み$(1/n - 1/x)_+$を掛けた残差$R_q(x)$を最終的に評価します。
 :::
 
 「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。
-
 
 ---
 

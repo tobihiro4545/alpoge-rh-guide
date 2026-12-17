@@ -1,0 +1,381 @@
+# 第<!--chnum:prime-splitting-quadratic-->54<!--/chnum-->章 素イデアルの分岐・惰性と分解法則——2次体の分解条件と補助法$18480$
+
+<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->では、代数体$K$の整数環$\mathcal{O}_K$において任意の非零真イデアルが素イデアルの積へ順序を除き一意に分解されること（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->）を確立した。
+
+では、ガウス整数環$\mathbb{Z}[i]$で有理素数$p$が生成するイデアル$p\mathbb{Z}[i]$はどう振る舞うだろうか。$3\mathbb{Z}[i]$は素イデアルのまま残り、$5 = (2 + i)(2 - i)$に対する$5\mathbb{Z}[i]$は相異なる$2$つの素イデアル$(2 + i)\mathbb{Z}[i],\ (2 - i)\mathbb{Z}[i]$の積へ割れ、$2 = -i(1 + i)^2$に対する$2\mathbb{Z}[i]$は単一の素イデアル$(1 + i)\mathbb{Z}[i]$の平方になる。しかもこの違いは、合同式$T^2 + 1 \equiv 0 \pmod p$が法$p$で「根を持たない」「相異なる$2$根を持つ」「重根を持つ」という姿そのままに読み取れる。
+
+$2$次体（$[K : \mathbb{Q}] = 2$）ではこの$3$通り（不活性・分解・分岐）で尽きるが、一般の$n$次代数体では素因子の個数$g$・分岐指数$e_i$・剰余次数$f_i$が基本等式$\sum_{i=1}^g e_i f_i = n$を満たす範囲で多様な分解を取り、$n \ge 3$では同じ$p$の上に異なる$(e_i, f_i)$を持つ素イデアルも共存し得る。本章ではこの一般論から$2$次体（および補助法$18480 \mid q_0$）と内在的な複素共役を備える**CM体**・円分体の分解法則を導き、「なぜ剰余体では複素共役がべき乗になるのか」という問いを相対不活性素イデアル上のフロベニウス作用として解き明かす。ここで育てる**不活性素数**とCM体は、第VII部の格子・保型形式を経て、第VIII部で正規化したCMテータ微分に高い可除性をもたらす土台となる。
+
+---
+
+<a id="sec-54-1"></a>
+## §54.1 ガウス整数環$\mathbb{Z}[i]$における素数$5, 3, 2$の分解実験
+
+::: prereq
+### 準同型定理と極大イデアルの体性 | <!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->
+環準同型の第一同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$、および$R/I$が体であることと$I$が極大イデアルであることの同値性。
+
+### 多項式環の一意分解と剰余環の要素数 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->
+体上の$1$変数多項式環$\mathbb{F}[T]$のベズーの等式・一意分解、および$\mathbb{F}_p[T]/(P(T))$の要素数$p^{\deg P}$。
+
+### 有限体の素数べき位数と同型一意性 | <!--ref:finite-fields#prop-33-1|第{n}章 §{n}.1 命題 {n}.1-->[第33章 §33.1 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref-->・<!--ref:finite-fields#thm-33-1|定理 {n}.1-->[定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref-->
+有限体$F$が素数標数$p$と位数$p^r$を持ち、同じ位数$p^r$の有限体がすべて互いに同型であること。
+
+### 整基底・絶対ノルムと素イデアル分解 | <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+整数環$\mathcal{O}_K$の自由$\mathbb{Z}$-基底、素イデアル一意分解、絶対ノルム$\mathrm{N}(\mathfrak{a}) = \#(\mathcal{O}_K/\mathfrak{a})$の乗法性と中国剰余定理。
+:::
+
+### ガウス整数環 $\mathbb{Z}[i]$ における $p = 5, 3, 2$ の手計算
+
+$K = \mathbb{Q}(i)$（$D = -1,\ \Delta = -4$）の整数環$\mathcal{O}_K = \mathbb{Z}[i] = \{a + bi : a, b \in \mathbb{Z}\}$（<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->）で$p = 5, 3, 2$を確かめよう。$\mathbb{Z}[i]$の単元群は$\mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$である（<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->）。
+
+任意の素数$p$について、$\mathbb{Z}[i]/p\mathbb{Z}[i]$と多項式剰余環$\mathbb{F}_p[T]/(T^2 + 1)$の対応を直接確かめておく。写像
+
+$$
+\begin{aligned}
+\psi_p\colon \mathbb{Z}[i] &\to \mathbb{F}_p[T]/(T^2 + 1), \\
+\psi_p(a + bi) &:= (\overline{a} + \overline{b}T) + (T^2 + 1)
+\end{aligned}
+$$
+
+は（$1, i$の表現の一意性から良定義であり）加法と単位元を保ち、$T^2 \equiv -1 \pmod{T^2 + 1}$より
+
+$$
+\begin{aligned}
+\psi_p\bigl((a + bi)(c + di)\bigr)
+&= \bigl(\overline{ac - bd} + \overline{ad + bc}\,T\bigr) + (T^2 + 1) \\
+&= (\overline{a} + \overline{b}T)(\overline{c} + \overline{d}T) + (T^2 + 1)
+\end{aligned}
+$$
+
+となって全射環準同型をなす。また$\deg(\overline{a} + \overline{b}T) < 2 = \deg(T^2 + 1)$ゆえ$\psi_p(a + bi) = 0 \iff p \mid a \text{ かつ } p \mid b \iff a + bi \in p\mathbb{Z}[i]$となるから、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)より
+
+$$
+\mathbb{Z}[i]/p\mathbb{Z}[i] \cong \mathbb{F}_p[T]/(T^2 + 1)
+$$
+
+が成り立つ。それでは$p = 5, 3, 2$での挙動を比べよう。
+
+1. **素数 $p = 5$（分解と合同式の符号）**
+   $5 = 2^2 + 1^2 = (2 + i)(2 - i)$より、単項イデアル$\mathfrak{p}_1 := (2 + i)\mathbb{Z}[i]$と$\mathfrak{p}_2 := (2 - i)\mathbb{Z}[i]$を考える。<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (3)から$\mathrm{N}(\mathfrak{p}_1) = \mathrm{N}(\mathfrak{p}_2) = 5$であり、素数位数の剰余環$\mathbb{Z}[i]/\mathfrak{p}_j \cong \mathbb{F}_5$は体ゆえ$\mathfrak{p}_1, \mathfrak{p}_2$は素イデアルである。さらに$(2 + i) + (2 - i) = 4$と$5$より$1 \in \mathfrak{p}_1 + \mathfrak{p}_2$（互いに素）だから、中国剰余定理から$\mathbb{Z}[i]/5\mathbb{Z}[i] \cong \mathbb{F}_5 \times \mathbb{F}_5$および$5\mathbb{Z}[i] = \mathfrak{p}_1 \mathfrak{p}_2$を得る。
+
+   一方、$\mathbb{F}_5[T]$で$T^2 + 1 = (T - 2)(T - 3)$と分解する。根$t = 2, 3$が$\mathfrak{p}_1, \mathfrak{p}_2$のどちらに対応するかを見ると、$i - 2 = -(2 - i)$かつ$i - 3 = (2 + i)(-1 + i)$、$2 + i = 5 + (i - 3)$であるから、
+
+   $$
+   \begin{aligned}
+   5\mathbb{Z}[i] + (i - 2)\mathbb{Z}[i] &= (2 - i)\mathbb{Z}[i] = \mathfrak{p}_2, \\
+   5\mathbb{Z}[i] + (i - 3)\mathbb{Z}[i] &= (2 + i)\mathbb{Z}[i] = \mathfrak{p}_1
+   \end{aligned}
+   $$
+
+   となる<!--mn:mn-54-1-->。$i$の像が$t \in \mathbb{F}_5$に一致するのは、直積環$\mathbb{Z}[i]/5\mathbb{Z}[i]$全体ではなく、素イデアルごとの剰余体$\mathbb{Z}[i]/(5, i - t) \cong \mathbb{F}_5$においてである。
+
+   ::: margin mn-54-1 | 符号の向きと剰余体の区別 | 素イデアルごとの剰余体
+   奇素数$p$が$p = (x_0 + iy_0)(x_0 - iy_0)$と分解する場合（$x_0, y_0 \in \mathbb{Z},\ p \nmid y_0$）、剰余体$\mathbb{Z}[i]/(x_0 - iy_0) \cong \mathbb{F}_p$で$i$の像が$x_0 y_0^{-1} \bmod p$に、剰余体$\mathbb{Z}[i]/(x_0 + iy_0) \cong \mathbb{F}_p$で$-x_0 y_0^{-1} \bmod p$に一致します。直積環$\mathbb{Z}[i]/p\mathbb{Z}[i]$全体では$i$がスカラー合同にはならず、各成分の剰余体での像を別々に表しています。
+   :::
+
+2. **素数 $p = 3$（不活性）**
+   $\mathbb{F}_3[T]$で$T^2 + 1$は$T = 0, 1, 2$で値$1, 2, 2 \ne 0$をとるため、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$\mathbb{F}_3$上既約である。したがって先に導いた同型$\psi_3$から$\mathbb{Z}[i]/3\mathbb{Z}[i] \cong \mathbb{F}_3[T]/(T^2 + 1) \cong \mathbb{F}_9$は体となり、<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (2)より$3\mathbb{Z}[i]$自身が極大イデアル（よって素イデアル）で$\mathrm{N}(3\mathbb{Z}[i]) = 9$となる。
+
+   幾何学的に見ると、$x^2 + y^2 = 3$に整数格子点が存在しないことと$3$の不活性が噛み合っているが、これは$\mathbb{Z}[i]$のすべてのイデアルが単項イデアルであるという特殊な性質（<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で証明する）に依拠している。実際、次節で見る$\mathbb{Z}[\sqrt{-5}]$では$x^2 + 5y^2 = 3$に整数解がないにもかかわらず$3$は分解する。
+
+3. **素数 $p = 2$（分岐）**
+   $2 = (1 + i)(1 - i)$において$1 - i = -i(1 + i)$と単元$-i \in \mathbb{Z}[i]^\times$で結ばれるため、元としての分解は単元を伴う$2 = -i(1 + i)^2$である一方、イデアルとしては単元が吸収されて
+
+   $$
+   2\mathbb{Z}[i] = \bigl((1 + i)\mathbb{Z}[i]\bigr)^2
+   $$
+
+   となる（$\mathrm{N}\bigl((1 + i)\mathbb{Z}[i]\bigr) = 2$より$(1 + i)\mathbb{Z}[i]$は素イデアル）。対応して$\mathbb{F}_2[T]$で$T^2 + 1 = (T - 1)^2$は重根$t = 1$を持ち、$\mathbb{Z}[i]/2\mathbb{Z}[i] \cong \mathbb{F}_2[T]/((T - 1)^2) \cong \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$（$\varepsilon = (1 + i) + 2\mathbb{Z}[i] \ne 0,\ \varepsilon^2 = 0$）は零因子を含む。
+
+<a id="fig-54-01"></a>
+::: figure fig-54-01 対話型図解 54.1：ガウス整数で素数はどう分かれるか
+素数$p \le 41$を切り替え、左図のノルム円$x^2 + y^2 = p$上の単元倍$4$点軌道と、右図の$t \mapsto (t^2 + 1) \bmod p$の根の個数（$2$根・重根$1$つ・根なし）がどう連動するかを観察しよう。点や剰余$t$を選ぶと、根$t$に対応する$(p, i - t)$は対応軌道の素イデアルに一致し、非根の$t$では単位イデアル$\mathbb{Z}[i]$になることが下の分解結果で確認できる。
+:::
+
+---
+
+<a id="sec-54-2"></a>
+## §54.2 分岐指数・剰余次数の基本等式と単生成整環の分解定理
+
+<a id="def-54-1"></a>
+> **定義 54.1（素数上の素イデアル・分岐指数・剰余次数・分解・不活性・分岐）**
+> $n := [K : \mathbb{Q}]$次の代数体$K$とその整数環$\mathcal{O}_K$、および有理素数$p \in \mathcal{P}$を考える。
+>
+> 1. **非零素イデアルの下への交わりと「上にある」関係**
+>    $\mathcal{O}_K$の非零素イデアル$\mathfrak{p}$に対して、有限体$\mathcal{O}_K/\mathfrak{p}$の標数（<!--ref:finite-fields#prop-33-1|第{n}章 命題 {n}.1-->[第33章 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref--> (2)）は唯一の素数$p$に定まり、$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$が成り立つ。このとき「$\mathfrak{p}$は$p$の**上にある**（lie above $p$）」または「$p$は$\mathfrak{p}$の下にある」という。これは$p\mathcal{O}_K \subseteq \mathfrak{p}$（つまり$p\mathcal{O}_K$の素因子に$\mathfrak{p}$が現れること）と同値である。
+> 2. **分岐指数と剰余次数**
+>    非零真イデアル$p\mathcal{O}_K$の素イデアル分解（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)）を
+>
+>    $$
+>    p\mathcal{O}_K = \mathfrak{p}_1^{e_1} \mathfrak{p}_2^{e_2} \cdots \mathfrak{p}_g^{e_g} \qquad (g \ge 1,\ e_i \in \mathbb{N})
+>    $$
+>
+>    と表す（$\mathfrak{p}_1, \dots, \mathfrak{p}_g$は相異なる素イデアル）。各$i \in \{1, \dots, g\}$に対して、指数$e(\mathfrak{p}_i/p) := e_i \in \mathbb{N}$を**分岐指数**（ramification index）、剰余体$\mathcal{O}_K/\mathfrak{p}_i$の素体$\mathbb{F}_p$上の拡大次数
+>
+>    $$
+>    f(\mathfrak{p}_i/p) := f_i := [\mathcal{O}_K/\mathfrak{p}_i : \mathbb{F}_p] \in \mathbb{N}
+>    $$
+>
+>    （すなわち$\mathrm{N}(\mathfrak{p}_i) = \#(\mathcal{O}_K/\mathfrak{p}_i) = p^{f_i}$）を**剰余次数**（inertia degree）という。
+> 3. **分岐・不分岐・完全分解・不活性**
+>    素数$p$（およびイデアル$p\mathcal{O}_K$）の振る舞いを次のように分類する。
+>    - **分岐**（ramified）：ある$i$で$e_i \ge 2$となるときをいう（すべての$e_i = 1$のとき**不分岐** unramified という）。
+>    - **完全分解**（split completely）：$g = n$かつすべての$i$で$e_i = f_i = 1$となるときをいう（$2$次体では単に**分解する** split という）。
+>    - **不活性**（inert）：$g = 1$、$e_1 = 1$、かつ$f_1 = n$となるとき、すなわち**分岐せずに$p\mathcal{O}_K$が素イデアルのまま残る**ときをいう。
+
+$p\mathcal{O}_K$が常に非零真イデアルであることは、もし$p\mathcal{O}_K = \mathcal{O}_K$なら$p \in \mathcal{O}_K^\times$となって<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (1)の$\mathrm{N}_{K/\mathbb{Q}}(p) = p^n = \pm 1$に反することから従う。また$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z} \implies p\mathcal{O}_K \subseteq \mathfrak{p}$は明らかであり、逆に$p\mathcal{O}_K \subseteq \mathfrak{p}$なら$p \in \mathfrak{p} \cap \mathbb{Z} \subsetneq \mathbb{Z}$（$1 \notin \mathfrak{p}$）から極大イデアル$p\mathbb{Z}$と一致して$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$となる。さらに$\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g} = p\mathcal{O}_K \subseteq \mathfrak{p}$のとき$\mathfrak{p}$の素イデアル性からある$\mathfrak{p}_i \subseteq \mathfrak{p}$が存在し、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (2)の極大性から$\mathfrak{p}_i = \mathfrak{p}$が従う。
+
+なお、相異なる素イデアルの個数$g$だけを見て不活性と分岐を混同してはならない<!--mn:mn-54-2-->。$2$次体の$\mathbb{Z}[i]$で$p = 3$と$p = 2$はどちらも$g = 1$だが、前者は$(e, f) = (1, 2)$（不活性）、後者は$(e, f) = (2, 1)$（分岐）である。
+
+::: margin mn-54-2 | 個数だけでは区別できない | 不活性と分岐を混同してはならない
+不活性は「$g = 1$」ではなく「$e_1 = 1$かつ$f_1 = n$」、つまり分岐せず素イデアルのまま残ることを指します。分岐指数$e_i$はイデアル分解の重複度、剰余次数$f_i$は剰余体の拡大次数を測る不変量です。
+:::
+
+---
+
+### 基本等式と単生成整数環の分解定理
+
+整数環が$1$つの元$\theta$の多項式で$\mathcal{O}_K = \mathbb{Z}[\theta]$と書けるとき（**単生成** monogenic という）、素数$p$の分解は最小多項式の法$p$での因数分解に完全に翻訳される。これはクンマーの円分整数の仕事とデデキントのイデアル論（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）を現代の商環の言葉で定式化した**デデキント＝クンマーの分解定理**であり、ミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 3.41 に対応する結果をここで完全証明する。
+
+<a id="thm-54-1"></a>
+> **定理 54.1（基本等式 $\sum e_i f_i = [K : \mathbb{Q}]$ と単生成整数環の分解定理）**
+> $K$を拡大次数$n := [K : \mathbb{Q}]$の代数体、$\mathcal{O}_K$をその整数環、$p \in \mathcal{P}$を素数とする。
+>
+> 1. **基本等式（任意の代数体）**
+>    $p\mathcal{O}_K = \mathfrak{p}_1^{e_1} \cdots \mathfrak{p}_g^{e_g}$を素イデアル分解、$f_i := [\mathcal{O}_K/\mathfrak{p}_i : \mathbb{F}_p]$を剰余次数とするとき、
+>
+>    $$
+>    \sum_{i=1}^g e_i f_i = [K : \mathbb{Q}] = n
+>    $$
+>
+>    が成り立つ。
+> 2. **単生成整数環の分解定理（$\mathcal{O}_K = \mathbb{Z}[\theta]$ のもとで）**
+>    ある元$\theta \in \mathcal{O}_K$が存在して$\mathcal{O}_K = \mathbb{Z}[\theta]$と書けるとし、$\theta$の$\mathbb{Q}$上のモニック最小多項式を$f(T) \in \mathbb{Z}[T]$（$\deg f = n$）とおく。$f(T)$を法$p$へ還元した多項式$\overline{f}(T) \in \mathbb{F}_p[T]$の相異なるモニック既約因子分解を
+>
+>    $$
+>    \overline{f}(T) = \overline{P}_1(T)^{\varepsilon_1} \overline{P}_2(T)^{\varepsilon_2} \cdots \overline{P}_r(T)^{\varepsilon_r} \qquad (\varepsilon_i \in \mathbb{N})
+>    $$
+>
+>    とし、$d_i := \deg \overline{P}_i$とおく。各$\overline{P}_i(T)$をモニック多項式$P_i(T) \in \mathbb{Z}[T]$に持ち上げてイデアル
+>
+>    $$
+>    \mathfrak{p}_i := p\mathcal{O}_K + P_i(\theta)\mathcal{O}_K
+>    $$
+>
+>    を定めると、次がすべて成り立つ。
+>    - (a) 環同型$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p[T]/(\overline{f}(T))$が成り立つ。
+>    - (b) 各$\mathfrak{p}_i$は$P_i$の選び方に依らない$\mathcal{O}_K$の非零素イデアルで、$\mathfrak{p}_1, \dots, \mathfrak{p}_r$は互いに相異なる。また$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T)) \cong \mathbb{F}_{p^{d_i}}$ゆえ$f_i = d_i$かつ$\mathrm{N}(\mathfrak{p}_i) = p^{d_i}$である。
+>    - (c) $p\mathcal{O}_K = \mathfrak{p}_1^{\varepsilon_1} \mathfrak{p}_2^{\varepsilon_2} \cdots \mathfrak{p}_r^{\varepsilon_r}$が成り立ち、$g = r$および$e_i = \varepsilon_i$である。
+
+**証明.** **(1)** <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)より$\mathcal{O}_K \cong \mathbb{Z}^n$で$p\mathcal{O}_K \cong (p\mathbb{Z})^n$に対応するから、$\mathrm{N}(p\mathcal{O}_K) = p^n$である。一方<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (2)の絶対ノルムの乗法性と$\mathrm{N}(\mathfrak{p}_i) = p^{f_i}$より
+
+$$
+\begin{aligned}
+p^n &= \mathrm{N}(p\mathcal{O}_K) \\
+&= \prod_{i=1}^g \mathrm{N}(\mathfrak{p}_i)^{e_i} \\
+&= \prod_{i=1}^g \bigl(p^{f_i}\bigr)^{e_i} = p^{\sum_{i=1}^g e_i f_i}
+\end{aligned}
+$$
+
+となり、$p \ge 2$のべき指数を比較して$\sum_{i=1}^g e_i f_i = n$を得る。
+
+**(2)** <!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (2)の分母払いから$K$は$\mathcal{O}_K$の$\mathbb{Q}$-線形包であるため、$\mathcal{O}_K = \mathbb{Z}[\theta]$より$K = \mathbb{Q}(\theta)$が従う。また$\theta \in \mathcal{O}_K$ゆえ同補題(3)から最小多項式$f(T)$は$f(T) \in \mathbb{Z}[T]$であり、<!--ref:number-fields#sec-52-1|第{n}章 §{n}.1-->[第52章 §52.1](./ch52-number-fields-and-inert-primes.md#sec-52-1)<!--/ref-->の$\mathbb{Q}$-基底$(1, \theta, \dots, \theta^{\deg f - 1})$より$\deg f = [K : \mathbb{Q}] = n$である。
+
+**(a) 商環の同型.**
+代入準同型$\mathrm{ev}_\theta\colon \mathbb{Z}[T] \to \mathcal{O}_K$（$g(T) \mapsto g(\theta)$）は仮定$\mathcal{O}_K = \mathbb{Z}[\theta]$より全射である。任意の$u \in \mathbb{Z}[T]$をモニック多項式$f \in \mathbb{Z}[T]$で割れば$u = qf + r$（$q, r \in \mathbb{Z}[T],\ \deg r < n$）と書け、$u(\theta) = 0 \implies r(\theta) = 0 \implies r = 0$（$f$の最小性）より$\ker(\mathrm{ev}_\theta) = f(T)\mathbb{Z}[T]$となる。したがって射影との合成$\phi\colon \mathbb{Z}[T] \twoheadrightarrow \mathcal{O}_K/p\mathcal{O}_K$は核$\ker\phi = p\mathbb{Z}[T] + f(T)\mathbb{Z}[T]$を持つ。係数還元$\mathbb{Z}[T] \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T))$も同じ核を持つため、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)から環同型
+
+$$
+\Phi\colon \mathcal{O}_K/p\mathcal{O}_K \xrightarrow{\sim} \mathbb{F}_p[T]/(\overline{f}(T)), \qquad g(\theta) + p\mathcal{O}_K \mapsto \overline{g}(T) + (\overline{f}(T))
+$$
+
+を得る。
+
+**(b) 素イデアル性・次数・相異性.**
+同型$\Phi$は商イデアル$\mathfrak{p}_i / p\mathcal{O}_K$を$\overline{P}_i(T) + (\overline{f}(T))$が生成するイデアルへ写すため、$\mathfrak{p}_i$は持ち上げ$P_i$に依らない。$\overline{P}_i \mid \overline{f}$より合成全射$\mathcal{O}_K \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T)) \twoheadrightarrow \mathbb{F}_p[T]/(\overline{P}_i(T))$の核は$\mathfrak{p}_i$であり、準同型定理から$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T))$を得る。$\overline{P}_i$は既約ゆえ$\mathbb{F}_p[T]/(\overline{P}_i(T))$は体（よって<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (2)より$\mathfrak{p}_i$は極大イデアル、とくに非零素イデアル）であり、<!--ref:polynomial-rings#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (1)から元の個数は$\#\bigl(\mathbb{F}_p[T]/(\overline{P}_i(T))\bigr) = p^{d_i}$となる。さらに<!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref--> (3)の同位数有限体の一意性より$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T)) \cong \mathbb{F}_{p^{d_i}}$となり、$f_i = d_i$かつ$\mathrm{N}(\mathfrak{p}_i) = p^{d_i}$である。
+
+$i \ne j$のとき$\gcd(\overline{P}_i, \overline{P}_j) = 1$ゆえ<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)のベズーの等式より$\overline{A}\overline{P}_i + \overline{B}\overline{P}_j = 1$が成り立つ。$\Phi^{-1}$で$\mathcal{O}_K/p\mathcal{O}_K$へ戻して$1$の代表元を比較すれば$1 \in A(\theta)P_i(\theta) + B(\theta)P_j(\theta) + p\mathcal{O}_K \subseteq \mathfrak{p}_i + \mathfrak{p}_j$となり、$\mathfrak{p}_i + \mathfrak{p}_j = \mathcal{O}_K$とくに$\mathfrak{p}_i \ne \mathfrak{p}_j$を得る。
+
+**(c) 積の包含と指数の一致.**
+$\mathfrak{b} := \prod_{i=1}^r \mathfrak{p}_i^{\varepsilon_i}$とおく。各$\mathfrak{p}_i = p\mathcal{O}_K + P_i(\theta)\mathcal{O}_K$の積を展開すると、因子$p$を$1$つ以上含む項は$p\mathcal{O}_K$に属する。残る$\prod_{i=1}^r P_i(\theta)^{\varepsilon_i}$も、$\overline{f} = \prod_{i=1}^r \overline{P}_i^{\varepsilon_i}$より$\prod_{i=1}^r P_i(T)^{\varepsilon_i} - f(T) \in p\mathbb{Z}[T]$へ$T = \theta$を代入して$f(\theta) = 0$を使えば$p\mathcal{O}_K$に属するから、$\mathfrak{b} \subseteq p\mathcal{O}_K$である。
+
+一方、<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (2)の絶対ノルムの乗法性と$\sum_{i=1}^r \varepsilon_i d_i = \deg \overline{f} = n$より、
+
+$$
+\begin{aligned}
+\mathrm{N}(\mathfrak{b})
+&= \prod_{i=1}^r \mathrm{N}(\mathfrak{p}_i)^{\varepsilon_i} \\
+&= \prod_{i=1}^r p^{d_i \varepsilon_i} \\
+&= p^{\sum_{i=1}^r \varepsilon_i d_i} = p^n = \mathrm{N}(p\mathcal{O}_K)
+\end{aligned}
+$$
+
+が成り立つ<!--mn:mn-54-3-->。包含$\mathfrak{b} \subseteq p\mathcal{O}_K$が誘導する全射写像$\mathcal{O}_K/\mathfrak{b} \twoheadrightarrow \mathcal{O}_K/p\mathcal{O}_K$は要素数が等しい有限集合間の全射であるため全単射となり、$\mathfrak{b} = p\mathcal{O}_K$を得る。素イデアル一意分解から$g = r$かつ$e_i = \varepsilon_i$が確定する。$\blacksquare$
+
+::: margin mn-54-3 | 有限商の要素数比較 | 要素数が等しい有限集合間の全射
+逆包含$p\mathcal{O}_K \subseteq \mathfrak{b}$を多項式から直接示す代わりに、絶対ノルム（商の元の個数）がともに$p^n$で一致することを用いると、$\mathfrak{b} \subseteq p\mathcal{O}_K$から直ちに$\mathfrak{b} = p\mathcal{O}_K$が得られます。
+:::
+
+単生成仮定$\mathcal{O}_K = \mathbb{Z}[\theta]$の役割に注意しよう。選んだ元$\theta \in \mathcal{O}_K$（$K = \mathbb{Q}(\theta)$）が整数環全体を生成しないとき、指数$[\mathcal{O}_K : \mathbb{Z}[\theta]]$を素数$p$が割り切るならば、最小多項式の法$p$分解が$p\mathcal{O}_K$の素イデアル分解を与えるとは保証されない（前章<!--ex:prime-ideal-factorization#exr-53-2|第{n}章 問題 {n}.2-->[第53章 問題 53.2](../exercises/ex53.md#exr-53-2)<!--/ex-->や本章<!--ex:prime-splitting-quadratic#exr-54-2|問題 {n}.2-->[問題 54.2](../exercises/ex54.md#exr-54-2)<!--/ex--> (2)でそのずれを直接確かめる）。幸い、次節のすべての$2$次体（<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->）と<!--ref:cm-fields-inert-primes#sec-55-2|第{n}章 §{n}.2-->[第55章 §55.2](./ch55-cm-fields-and-inert-primes.md#sec-55-2)<!--/ref-->の円分体では整数環が単生成になり、定理 54.1 (2)をそのまま適用できる。
+
+---
+
+<a id="sec-54-3"></a>
+## §54.3 2次体の分解法則と補助法
+
+::: prereq
+### 算術級数定理と平方剰余の相互法則 | <!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->・<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->
+既約剰余類に属する素数の無限性、ルジャンドル記号の定義・乗法性、および相互法則と第1・第2補充法則。
+
+### 素数$d \equiv 7 \pmod 8$の指標と片側帰着 | <!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->・<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->
+$\chi_{-d}(n) = \left(\frac{n}{d}\right)$、奇素数$p$での$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$、および目標法$q'$と$\beta$に応じた素数$d$の選択。
+
+### 2次体の整数環と素イデアル分解 | <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->
+無平方整数$D$と基本判別式$\Delta$による$\mathcal{O}_{\mathbb{Q}(\sqrt{D})} = \mathbb{Z}[\omega]$の単生成表示、素イデアル分解の一意性と中国剰余定理。
+
+### 低次既約判定と単生成分解定理 | <!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-1|§{n}.2 定理 {n}.1-->[§54.2 定理 54.1](#thm-54-1)<!--/ref-->
+体上の$2$次多項式の既約判定法、および$\mathcal{O}_K = \mathbb{Z}[\theta]$における法$p$分解定理。
+:::
+
+### 基本判別式 $\Delta$ の記号 $\chi_\Delta$ と2次体の分解法則
+
+無平方整数$D \in \mathbb{Z} \setminus \{0, 1\}$に対する$2$次体$K := \mathbb{Q}(\sqrt{D})$の整数環$\mathcal{O}_K = \mathbb{Z}[\omega]$と基本判別式$\Delta$は、<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref--> (2)より次で与えられる：
+
+$$
+\begin{aligned}
+D \equiv 1 \pmod 4 &\implies \omega = \frac{1 + \sqrt{D}}{2},\quad \Delta = D, \\
+D \equiv 2, 3 \pmod 4 &\implies \omega = \sqrt{D},\quad \Delta = 4D.
+\end{aligned}
+$$
+
+素数$p = 2$の分岐は$D$の偶奇ではなく$\Delta$（とくに$D = -1$で$\Delta = -4$）に支配されるため、$D$と$\Delta$を厳格に区別する。
+
+<a id="def-54-2"></a>
+> **定義 54.2（基本判別式 $\Delta$ に対応する記号 $\chi_\Delta$）**
+> 無平方整数$D \in \mathbb{Z} \setminus \{0, 1\}$に対する$2$次体$\mathbb{Q}(\sqrt{D})$の基本判別式を$\Delta$とする。各素数$p \in \mathcal{P}$に対して$\chi_\Delta(p) \in \{-1, 0, 1\}$を次のように定める。
+>
+> 1. **奇素数 $p \ge 3$**：ルジャンドル記号（<!--ref:gauss-sums-functional-eq#def-48-2|第{n}章 定義 {n}.2-->[第48章 定義 48.2](./ch48-gauss-sums-and-functional-equation.md#def-48-2)<!--/ref-->）を用いて
+>
+>    $$
+>    \chi_\Delta(p) := \left(\frac{\Delta}{p}\right) = \left(\frac{D}{p}\right)
+>    $$
+>
+>    と定める（$p \ge 3$ゆえ$\left(\frac{4}{p}\right) = 1$より両者は一致する）。
+> 2. **素数 $p = 2$**：
+>
+>    $$
+>    \chi_\Delta(2) :=
+>    \begin{cases}
+>    0 & (2 \mid \Delta,\ \text{すなわち } D \equiv 2, 3 \pmod 4), \\
+>    +1 & (\Delta \equiv 1 \pmod 8,\ \text{すなわち } D \equiv 1 \pmod 8), \\
+>    -1 & (\Delta \equiv 5 \pmod 8,\ \text{すなわち } D \equiv 5 \pmod 8).
+>    \end{cases}
+>    $$
+>
+> さらに任意の正整数$n \in \mathbb{N}$に対し、$n$を割る素因数のみを動く積として
+>
+> $$
+> \chi_\Delta(n) := \prod_{\substack{p \in \mathcal{P} \\ p \mid n}} \chi_\Delta(p)^{\nu_p(n)}
+> $$
+>
+> （$n = 1$では空積$1$）と完全乗法的に拡張する。
+
+すべての$\Delta$で$\chi_\Delta$が法$\lvert\Delta\rvert$の原始実ディリクレ指標を与えることは<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で示す<!--mn:mn-54-4-->。本節で使うのは各素数$p$での定義値$\chi_\Delta(p)$（および<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->で証明済みの素数$d \equiv 7 \pmod 8$に対する$\chi_{-d}$）だけである。
+
+::: margin mn-54-4 | 今ここで証明することの境界 | 原始実ディリクレ指標を与えること
+この段階では、一般の$\Delta$について$\chi_\Delta$が法$\lvert\Delta\rvert$の周期性を持つディリクレ指標であることまでは主張しません。素数ごとの値$\chi_\Delta(p)$の定義だけで、定理 54.2の分解法則は完全に証明できます。
+:::
+
+<a id="thm-54-2"></a>
+> **定理 54.2（$2$次体 $\mathbb{Q}(\sqrt{D})$ における素数の分解法則）**
+> $D \in \mathbb{Z} \setminus \{0, 1\}$を無平方整数、$K := \mathbb{Q}(\sqrt{D})$、$\Delta$を基本判別式とし、$\sigma \in \operatorname{Aut}(K)$を$\sigma(a + b\sqrt{D}) := a - b\sqrt{D}$とする。任意の素数$p \in \mathcal{P}$の$p\mathcal{O}_K$の分解は$\chi_\Delta(p)$により次のように定まる。
+>
+> 1. **$\chi_\Delta(p) = +1$（分解）**：$p\mathcal{O}_K = \mathfrak{p}_1 \mathfrak{p}_2$（$\mathfrak{p}_1 \ne \mathfrak{p}_2,\ \mathfrak{p}_2 = \sigma(\mathfrak{p}_1)$）、$(e_1, f_1) = (e_2, f_2) = (1, 1)$（$g = 2$）、$\mathrm{N}(\mathfrak{p}_1) = \mathrm{N}(\mathfrak{p}_2) = p$、および$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p \times \mathbb{F}_p$。
+> 2. **$\chi_\Delta(p) = -1$（不活性）**：$p\mathcal{O}_K$自身が素イデアルのまま残り、$(e_1, f_1) = (1, 2)$（$g = 1$）、$\mathrm{N}(p\mathcal{O}_K) = p^2$、および$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_{p^2}$。
+> 3. **$\chi_\Delta(p) = 0$（分岐、すなわち $p \mid \Delta$）**：$p\mathcal{O}_K = \mathfrak{p}^2$（$\sigma(\mathfrak{p}) = \mathfrak{p}$）、$(e_1, f_1) = (2, 1)$（$g = 1$）、$\mathrm{N}(\mathfrak{p}) = p$、および$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p[\varepsilon]/(\varepsilon^2)$。
+
+**証明.** <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->より$\mathcal{O}_K = \mathbb{Z}[\omega]$であり、$u \in \{0, 1\}$を用いて$\omega$の最小多項式は統一的に
+
+$$
+f(T) = T^2 - uT + v \in \mathbb{Z}[T]
+$$
+
+（$D \equiv 2, 3 \pmod 4$では$u = 0,\ v = -D,\ \Delta = 4D$；$D \equiv 1 \pmod 4$では$u = 1,\ v = \frac{1 - D}{4},\ \Delta = D$）と書ける。このとき$\sigma(\omega) = u - \omega$および多項式恒等式
+
+$$
+(2T - u)^2 - \Delta = 4f(T)
+$$
+
+が成り立つ。以下、<!--ref:prime-splitting-quadratic#thm-54-1|定理 {n}.1-->[定理 54.1](#thm-54-1)<!--/ref--> (2)を$\overline{f}(T) \in \mathbb{F}_p[T]$へ適用する。
+
+**場合1：奇素数 $p \ge 3$ のとき.**
+$2$が$\mathbb{F}_p$で可逆なので$U := 2T - \overline{u}$と変数変換すれば、$\overline{f}(T)$の根と重複度は$U^2 - \overline{\Delta}$に$1$対$1$に対応する。
+
+- **$\chi_\Delta(p) = \left(\frac{\Delta}{p}\right) = +1$**：$U^2 = \overline{\Delta} \ne 0$が相異なる$2$根を持つため$\overline{f}(T) = (T - \overline{t}_1)(T - \overline{t}_2)$（$\overline{t}_1 \ne \overline{t}_2$、和は$\overline{t}_1 + \overline{t}_2 = \overline{u}$）と分解し、定理 54.1 (2)より$p\mathcal{O}_K = \mathfrak{p}_1 \mathfrak{p}_2$（$\mathfrak{p}_j = p\mathcal{O}_K + (\omega - t_j)\mathcal{O}_K$）を得る。$u - t_1 \equiv t_2 \pmod p$と$\sigma(\omega) = u - \omega$から$\sigma(\omega - t_1) = u - t_1 - \omega \equiv -(\omega - t_2) \pmod{p\mathcal{O}_K}$となるため、$\sigma(\mathfrak{p}_1) = \mathfrak{p}_2$である。また$\mathfrak{p}_1 + \mathfrak{p}_2 = \mathcal{O}_K$への中国剰余定理（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 定理 {n}.1-->[第53章 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (2)）より$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p \times \mathbb{F}_p$となる。
+- **$\chi_\Delta(p) = -1$**：$\overline{f}(T)$は$\mathbb{F}_p$に根を持たず<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より既約ゆえ、$p\mathcal{O}_K$は不活性で$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_{p^2}$である。
+- **$\chi_\Delta(p) = 0$（$p \mid \Delta$）**：$4\overline{f}(T) = (2T - \overline{u})^2$より$\overline{f}(T) = (T - r)^2$（重根$r := 2^{-1}\overline{u} \in \mathbb{F}_p$）となるため$p\mathcal{O}_K = \mathfrak{p}^2$である。$\sigma(p\mathcal{O}_K) = p\mathcal{O}_K$と素イデアル一意分解より$\sigma(\mathfrak{p}) = \mathfrak{p}$が従い、$\varepsilon := (T - r) + ((T - r)^2)$とおけば$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p[T]/((T - r)^2) \cong \mathbb{F}_p[\varepsilon]/(\varepsilon^2)$を得る。
+
+**場合2：素数 $p = 2$ のとき.**
+$2 = 0$の$\mathbb{F}_2[T]$では直接$D \bmod 8$ごとに$\overline{f}(T)$を計算する。
+
+| $D$ の剰余類 | $\Delta$ | $\chi_\Delta(2)$ | $\overline{f}(T) \in \mathbb{F}_2[T]$ | $2\mathcal{O}_K$ の分解と剰余環 |
+| :--- | :--- | :--- | :--- | :--- |
+| $D \equiv 2 \pmod 4$ | $4D$ | $0$ | $T^2$（重根$0$） | $\mathfrak{p}^2,\ \mathfrak{p} = (2, \sqrt{D}),\ \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$ |
+| $D \equiv 3 \pmod 4$ | $4D$ | $0$ | $(T - 1)^2$（重根$1$） | $\mathfrak{p}^2,\ \mathfrak{p} = (2, 1 + \sqrt{D}),\ \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$ |
+| $D \equiv 1 \pmod 8$ | $D$ | $+1$ | $T(T - 1)$（$2$単根） | $\mathfrak{p}_1\mathfrak{p}_2,\ \mathfrak{p}_1 = (2, \omega),\ \mathfrak{p}_2 = (2, 1 - \omega),\ \mathbb{F}_2 \times \mathbb{F}_2$ |
+| $D \equiv 5 \pmod 8$ | $D$ | $-1$ | $T^2 + T + 1$（既約） | $2\mathcal{O}_K$は素イデアル（不活性）、$\mathbb{F}_4$ |
+
+$2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathfrak{p}) = \mathfrak{p}$、$D \equiv 1 \pmod 8$では$\sigma(\omega) = 1 - \omega$より$\sigma(\mathfrak{p}_1) = \mathfrak{p}_2$となる。$\blacksquare$
+
+定理 54.2 を$2$つの具体例で確かめよう。$\mathbb{Q}(\sqrt{-3})$（$D = -3 \equiv 5 \pmod 8,\ \Delta = -3$）では$\chi_{-3}(2) = -1$より$2$は不活性、$\chi_{-3}(3) = 0$より$3$は分岐する（元としては$(\sqrt{-3})^2 = -3$だが、イデアルとしては単元$-1$が吸収されて$3\mathcal{O}_K = (\sqrt{-3}\,\mathcal{O}_K)^2$となる）。奇素数$p \ge 5$では$\left(\frac{-3}{p}\right) = \left(\frac{p}{3}\right)$（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$p \equiv 1 \pmod 3$で分解、$p \equiv 2 \pmod 3$で不活性である。
+
+一方、前章<!--ex:prime-ideal-factorization#exr-53-1|第{n}章 問題 {n}.1-->[第53章 問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->の$K = \mathbb{Q}(\sqrt{-5})$（$D = -5 \equiv 3 \pmod 4,\ \Delta = -20,\ \mathcal{O}_K = \mathbb{Z}[\sqrt{-5}]$）では$2, 5 \mid \Delta$ゆえ$p = 2, 5$が分岐する。$p = 3$では$\chi_{-20}(3) = \left(\frac{-5}{3}\right) = \left(\frac{1}{3}\right) = +1$ゆえ$3\mathcal{O}_K = \mathfrak{p}_3\mathfrak{p}_3'$（$\mathfrak{p}_3 = (3, \sqrt{-5} - 1),\ \mathfrak{p}_3' = (3, \sqrt{-5} + 1)$、各ノルム$3$）と**分解する**にもかかわらず、$a^2 + 5b^2 = 3$に整数解がないため$\mathbb{Z}[\sqrt{-5}]$にはノルム$3$の元自体が存在しない（非単項素イデアルへの分解；<!--ex:prime-splitting-quadratic#exr-54-1|問題 {n}.1-->[問題 54.1](../exercises/ex54.md#exr-54-1)<!--/ex--> (2)）。
+
+---
+
+### 素数 $d \equiv 7 \pmod 8$ と補助法 $18480 \mid q_0$ の分解条件
+
+<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の二重フィルタで選んだ虚$2$次体$\mathbb{Q}(\sqrt{-d})$では、補助法$q_0$を割る小さな素数はすべて分解し、かつ残りの素数の中に無数の不活性素数が現れる。
+
+<a id="cor-54-1"></a>
+> **系 54.1（素数 $d \equiv 7 \pmod 8$ の虚$2$次体と補助法 $18480 \mid q_0$ の分解条件）**
+>
+> 1. **素数 $d \equiv 7 \pmod 8$ での分解法則**
+>    $d \equiv 7 \pmod 8$を満たす素数$d$に対し、$K = \mathbb{Q}(\sqrt{-d})$の基本判別式は$\Delta = -d \equiv 1 \pmod 8$であり、定義 54.2 の$\chi_{-d}$は<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->の原始実奇指標$\chi_{-d}(n) = \left(\frac{n}{d}\right)$と一致する。よって$p = 2$は分解、$p = d$は分岐、奇素数$p \notin \{2, d\}$は$\left(\frac{p}{d}\right) = +1$で分解、$\left(\frac{p}{d}\right) = -1$で不活性である。
+> 2. **補助法 $18480 \mid q_0$ と $d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$**
+>    $18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11$の任意の正の倍数$q_0 \in \mathbb{N}$に対し、$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たす素数$d$をとる。このとき$d \equiv 7 \pmod 8$が成り立ち、さらに$q_0$を割るすべての素数$p \mid q_0$（とくに$2, 3, 5, 7, 11$）は$\mathbb{Q}(\sqrt{-d})$で分解する。
+
+**証明.** **(1)** $-d \equiv 1 \pmod 8$かつ$d$は素数ゆえ無平方であり、基本判別式は$\Delta = -d$である。定理 54.2、定義 54.2、および<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->（$\chi_{-d}(2) = 1$および奇素数$p$で$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$）から従う。
+
+**(2)** $16 \mid q_0$より$\frac{q_0}{2}$は$8$の倍数ゆえ$d \equiv -1 \equiv 7 \pmod 8$であり、(1)から$p = 2$は分解する。また任意の奇素数$p \mid q_0$に対し$p \mid \frac{q_0}{2}$ゆえ$d \equiv -1 \pmod p$、すなわち$-d \equiv 1 \pmod p$（$p \ne d$）となるため、$\chi_{-d}(p) = \left(\frac{-d}{p}\right) = \left(\frac{1}{p}\right) = +1$となり定理 54.2 (1)より分解する。$\blacksquare$
+
+ここで$\mathbb{Q}(\sqrt{-d})$に無数の不活性素数が存在する理由も確認しておこう。$d$は奇素数ゆえ法$d$の平方非剰余$a \in \{1, \dots, d - 1\}$（$\left(\frac{a}{d}\right) = -1$、したがって$\gcd(a, d) = 1$）が存在する。ディリクレの算術級数定理（<!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref--> (3)）より$p \equiv a \pmod d$を満たす奇素数$p \notin \{2, d\}$は無数に存在し、そのすべてで$\chi_{-d}(p) = \left(\frac{p}{d}\right) = \left(\frac{a}{d}\right) = -1$（不活性）となる。
+
+$q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}{2} - 1 = 9239$について、$9240 = 2^3 \cdot 3 \cdot 5 \cdot 7 \cdot 11$より$p \in \{2, 3, 5, 7, 11\}$では$9239 \equiv -1 \not\equiv 0 \pmod p$であり、$\lfloor\sqrt{9239}\rfloor = 96$以下の残り$19$素数での余りは次の通りすべて非零ゆえ$d = 9239$は素数（$9239 \equiv 7 \pmod 8$）である。
+
+| $p$ | $9239 \bmod p$ | $p$ | $9239 \bmod p$ | $p$ | $9239 \bmod p$ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| $13$ | $9$ | $37$ | $26$ | $67$ | $60$ |
+| $17$ | $8$ | $41$ | $14$ | $71$ | $9$ |
+| $19$ | $5$ | $43$ | $37$ | $73$ | $41$ |
+| $23$ | $16$ | $47$ | $27$ | $79$ | $75$ |
+| $29$ | $17$ | $53$ | $17$ | $83$ | $26$ |
+| $31$ | $1$ | $59$ | $35$ | $89$ | $72$ |
+| | | $61$ | $28$ | | |
+
+系 54.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解する一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になる。
+
+ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-54-5-->。<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->・<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->では、補助法$q_0 = 18480 q'$は目標の法$q'$だけから定まり、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$は$q'$、$\beta \in (\frac{1}{2}, 1)$、および目標零点候補の高さに応じて$1$つ選んで固定する。そしてその固定した$d$ごとに、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が十分大きなすべての実数$x \ge X_d$に対する上界を示す（$x$に応じて動かすのは第VIII部の構成補助データであり、$d$ではない）。
+
+::: margin mn-54-5 | 具体例と証明構造の区別 | パラメータ依存を混同してはならない
+$d = 9239$は$q' = 1,\ q_0 = 18480$に対する最小の具体例です。一般証明では目標の$q',\ \beta$と零点高さに応じて選んだ素数$d$を先に固定し、その$d$に対して十分大きい全$x \ge X_d$での片側上界を示します。
+:::
+
+---
+
+<a id="sec-54-4"></a>
+## §54.4 演習問題
+
+---
+
+<a id="col-54-01"></a>

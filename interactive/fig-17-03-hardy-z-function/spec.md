@@ -4,7 +4,7 @@
 
 - **図解 ID**：`fig-17-03`
 - **タイトル**：対話型図解 17.3：ハーディの $Z(t)$ 関数のグラフと臨界線上の符号変化
-- **配置先**：第17章 §17.4（`chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-17-03`）
+- **配置先**：第17章 §17.5（`chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md` `#fig-17-03`）
 - **実装ファイル**：
   - `src/components/ChapterThirteenFigures.tsx`（エクスポート：`HardyZFunctionFigure`、`computeRiemannSiegelTheta`、`evaluateHardyZ`）
   - `src/components/ChapterThirteenFigures.css`

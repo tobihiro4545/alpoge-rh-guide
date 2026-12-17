@@ -1,0 +1,399 @@
+# 第<!--chnum:chain-determinant-hecke-ratios-->77<!--/chnum-->章 比較リフトと鎖のグラム行列式比——部分ヘッケ$L$値比と比較作用素の積公式
+
+<a id="sec-77-1"></a>
+## §77.1 補助リフトの真空和と部分ヘッケ$L$値
+
+::: prereq
+### 平方剰余の相互法則と2次体の素数分解 | <!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->・<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref-->
+奇素数に対するルジャンドル記号の相互法則・第$2$補充法則、および$2$次体における素数の分解・不活性・分岐。
+
+### イデール類指標と$\mathbb{Q}(i)$の無限位数ヘッケ量指標 | <!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-1|命題 {n}.1-->[命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->
+イデール類指標と量指標の対応、および$\mathbb{Q}(i)$上の$\psi_{\mathrm{H}}((\alpha)) = (\alpha/\lvert\alpha\rvert)^4$の素イデアルでの値。
+
+### ヘッケ$L$関数とオイラー積 | <!--ref:hecke-l-functions#def-57-2|第{n}章 定義 {n}.2-->[第57章 定義 57.2](./ch57-hecke-characters-and-l-functions.md#def-57-2)<!--/ref-->・<!--ref:hecke-l-functions#prop-57-2|命題 {n}.2-->[命題 57.2](./ch57-hecke-characters-and-l-functions.md#prop-57-2)<!--/ref-->
+ヘッケ$L$関数$L(z, \psi_{\mathrm{H}})$の定義、$\operatorname{Re}(z) > 1$での絶対収束・非零性とオイラー積表示。
+
+### ラリス内積公式とラリス級数への分離 | <!--ref:doubling-rallis#thm-76-2|第{n}章 §{n}.3 定理 {n}.2-->[第76章 §76.3 定理 76.2](./ch76-doubling-method-and-rallis-formula.md#thm-76-2)<!--/ref-->・<!--ref:doubling-rallis#thm-76-3|定理 {n}.3-->[定理 76.3](./ch76-doubling-method-and-rallis-formula.md#thm-76-3)<!--/ref-->
+安定範囲$u > 2n$でのラリス内積公式(76.1)と、条件`IsSharp`による実積分およびラリス級数$\mathcal{R}y$への分離(76.2)。
+:::
+
+### ノルム1トーラスの指標移送と部分$L$関数
+
+$1$次元エルミート空間のユニタリ群$\mathrm{U}(1)$（ノルム$1$トーラス、有理点は$\{x \in E^\times : \tau_E(x)x = 1\}$）は可換群である。一般の$\mathrm{U}(1)$保型指標$\nu$に対して前節のラリス級数$(\mathcal{R}y)(g) = \sum_t \operatorname{mc}(t)\,y(gt)$を作用させると、$\nu(gt) = \nu(g)\nu(t)$より固有値は$\sum_t \operatorname{mc}(t)\,\nu(t)$となり、無条件に$\nu(t)$を含まない和になるわけではない。これに対し、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean`における**真空和**（`vacuumSum`）は定数関数$1$を入力にとったときの和$\sum_t \operatorname{mc}(t)$である。後述の定理 77.1では、行列係数$\operatorname{mc}(t)$を決めるヴェイユ表現側の指標$b$に分裂指標$\upsilon$でずらした$b = \nu\upsilon^z$をとり、その真空和$\sum_t \operatorname{mc}(t)$を評価することで$\nu$に付随する$L$値を取り出す。
+
+この真空和をヘッケ$L$関数で表すため、$\mathrm{U}(1)$の保型指標$\nu$をヒルベルトの定理$90$型の移送写像（ベースチェンジ）
+
+$$
+\widetilde{\nu}(x) := \nu\!\left(\frac{x}{\tau_E(x)}\right) \qquad (x \in \mathbb{A}_E^\times)
+$$
+
+によって$E$のイデール類指標（<!--ref:hecke-l-functions#def-57-1|第{n}章 定義 {n}.1-->[第57章 定義 57.1](./ch57-hecke-characters-and-l-functions.md#def-57-1)<!--/ref-->および<!--ref:hecke-l-functions#sec-57-1|§{n}.1-->[§57.1](./ch57-hecke-characters-and-l-functions.md#sec-57-1)<!--/ref-->）へ移す。主元$\alpha \in E^\times$に対して$\alpha/\tau_E(\alpha) \in \mathrm{U}(1)(F)$ゆえ$\widetilde{\nu}$は主イデール上自明である。以下では記号$\nu$や$\widetilde{\nu}$と$L$関数の値とを区別しつつ、移送指標$\widetilde{\nu}$の$L$関数を$L(z, \nu) := L(z, \widetilde{\nu})$と記す。
+
+さらに$E$の有限素点の有限集合$S$に対して、記号$L^S(z, \nu)$は**$S$だけでなくその複素共役$\tau_E(S)$に属する素点も合わせた$S \cup \tau_E(S)$の局所因子を除いた部分$L$関数**として定義する<!--mn:mn-77-1-->。
+
+::: margin mn-77-1 | 共役素点を含む除外規約 | 局所因子を除いた部分$L$関数
+$w \in S$の共役$\tau_E(w)$は$\mathrm{U}(1)(F_v)$の局所構造では同じ$F$の素点$v$の上に載っています。そのため$\mathrm{U}(1)$の局所因子を1つ落とすと$E$側では$w$と$\tau_E(w)$の双方を除くことになります。
+:::
+
+各有限素点$w$の完備化$E_w$における一様化元を$\varpi_w$と書くとき、**$S \cup \tau_E(S)$によって$\widetilde{\nu}$の分岐素点をすべて取り除いた場合**（すなわちすべての$w \notin S \cup \tau_E(S)$で$\widetilde{\nu}$が未分岐である場合）に限って、
+
+$$
+L^S(z, \nu) := \prod_{w \notin S \cup \tau_E(S)} \left(1 - \frac{\widetilde{\nu}(\varpi_w)}{(\mathrm{N}w)^z}\right)^{-1} \qquad (\operatorname{Re}(z) > 1)
+$$
+
+というオイラー積表示が定まる（$S \cup \tau_E(S)$の外に分岐素点が残っている場合はこのオイラー積は使えない）。なお$z > 1$の実点では<!--ref:hecke-l-functions#prop-57-2|第{n}章 命題 {n}.2-->[第57章 命題 57.2](./ch57-hecke-characters-and-l-functions.md#prop-57-2)<!--/ref--> (1)よりこの積は絶対収束して非零となる。一方、境界点$z = 1$は絶対収束域に入らないため、次節で$z = 1$の値を扱う際には使う指標に対して実軸上の右極限$\lim_{\sigma \to 1+} L^S(\sigma, \nu)$として評価する。
+
+### 真空和のオイラー積商公式と分岐素点の注意
+
+$n = 1$の$\mathrm{U}(1)$から階数$u = 2z$の標準総正定値空間$\mathrm{U}(2z)$への補助リフトにおいて、[`[Ser26]`](../references/bibliography.md#bib-ser26)（`SharpData.lean`）の宣言`vacuumSum_eq_L_div_eulerProd`は次の公式を与えている。ここでは$z > 1$の整数をとり、$u = 2z > 2 = 2n$により<!--ref:doubling-rallis#thm-76-2|第{n}章 定理 {n}.2-->[第76章 定理 76.2](./ch76-doubling-method-and-rallis-formula.md#thm-76-2)<!--/ref-->の安定範囲が満たされる。
+
+<a id="thm-77-1"></a>
+> **定理 77.1（$1$次元補助リフトの真空和と部分ヘッケ$L$値）**
+> 整数$z > 1$、$E$の有限素点の有限集合$S$、および$\mathrm{U}(1)$の保型指標$\nu$をとる。$\nu$が指定された無限重み条件（`HasWeight`）を満たし、剰余指標が$S$の外で自明であると仮定する（したがって$\widetilde{\nu}$は$S \cup \tau_E(S)$の外で未分岐である）。このとき[`[Ser26]`](../references/bibliography.md#bib-ser26)の分裂指標$\upsilon$を用いて指標$b = \nu\upsilon^z$から作る$n = 1,\ u = 2z$の補助リフトの$S \cup \tau_E(S)$外真空和（`vacuumSum`）は、
+>
+> $$
+> \frac{L^S(z, \nu^{-1})}{\displaystyle\prod_{w \notin S \cup \tau_E(S)} \bigl(1 - s_w (\mathrm{N}w)^{-z}\bigr)^{-1}}
+> \tag{77.1}
+> $$
+>
+> に等しい。ここで符号$s_w \in \{\pm 1\}$は、$\tau_E(w) \ne w$の共役対$\{w, \tau_E(w)\}$では一方が$s_w = -1$・他方が$s_{\tau_E(w)} = +1$であり、$\tau_E(w) = w$なる自己共役素点では$s_w = +1$をとる。
+
+式`(77.1)`の分母に現れるオイラー積を基礎の総実体$F$の素点ごとにまとめると、分岐素点での違いがはっきりと見える。これはオイラー積の定義から初等的に確かめられる。
+
+<a id="prop-77-1"></a>
+> **命題 77.1（分母オイラー積の基礎体素点ごとの集約と分岐素点の例外）**
+> 定理 77.1の分母$\prod_{w \notin S \cup \tau_E(S)} (1 - s_w (\mathrm{N}w)^{-z})^{-1}$を$F$の有限素点$v$ごとに集約すると、$v$の上の素点が$S \cup \tau_E(S)$に属さないとき各局所因子は次の$3$通りに分類される（$z > 1$で絶対収束）。
+>
+> 1. **$v$が$E/F$で分解するとき**（$v\mathcal{O}_E = w \bar{w},\ w \ne \bar{w},\ \mathrm{N}w = \mathrm{N}\bar{w} = \mathrm{N}v$）：$\{s_w, s_{\bar{w}}\} = \{-1, +1\}$より積は
+>
+>    $$
+>    \bigl(1 + (\mathrm{N}v)^{-z}\bigr)^{-1}\bigl(1 - (\mathrm{N}v)^{-z}\bigr)^{-1} = \bigl(1 - (\mathrm{N}v)^{-2z}\bigr)^{-1}.
+>    $$
+>
+> 2. **$v$が$E/F$で不活性のとき**（$v\mathcal{O}_E = w,\ \mathrm{N}w = (\mathrm{N}v)^2$）：$s_w = +1$より因子は
+>
+>    $$
+>    \bigl(1 - (\mathrm{N}v)^{-2z}\bigr)^{-1}.
+>    $$
+>
+> 3. **$v$が$E/F$で分岐するとき**（$v\mathcal{O}_E = w^2,\ \mathrm{N}w = \mathrm{N}v$）：$s_w = +1$より因子は
+>
+>    $$
+>    \bigl(1 - (\mathrm{N}v)^{-z}\bigr)^{-1} \ne \bigl(1 - (\mathrm{N}v)^{-2z}\bigr)^{-1}.
+>    $$
+
+**証明.** 剰余次数と絶対ノルムの関係から、(1)では$\mathrm{N}w = \mathrm{N}\bar{w} = \mathrm{N}v$かつ$\{s_w, s_{\bar{w}}\} = \{-1, +1\}$ゆえ和差の積$(1 + x)(1 - x) = 1 - x^2$（$x = (\mathrm{N}v)^{-z}$）により$(1 - (\mathrm{N}v)^{-2z})^{-1}$を得る。(2)では$\mathrm{N}w = (\mathrm{N}v)^2$かつ$s_w = +1$から直接$(1 - (\mathrm{N}v)^{-2z})^{-1}$となる。ところが(3)では$w = \tau_E(w)$ゆえ$s_w = +1$かつ剰余次数$1$より$\mathrm{N}w = \mathrm{N}v$であり、$(1 - (\mathrm{N}v)^{-z})^{-1}$が残る。$\blacksquare$
+
+命題 77.1 (3)が示す通り、$E/F$の**分岐素点を$S$で除かない限り**、式`(77.1)`の分母は一般に総実体$F$の部分デデキントゼータ$\zeta_F^S(2z)$とは一致しないため、分岐素点の有無を確認せずに分母を$\zeta_F$の値と即断してはならない。
+
+### ガウス数体 $\mathbb{Q}(i)$ における $s = 2$ の部分オイラー積比の手計算
+
+定理 77.1の右辺にある「有限素点集合の除外」と「指標による捻り」が有限積の比にどう効くかを、<!--ref:hecke-l-functions#prop-57-1|第{n}章 命題 {n}.1-->[第57章 命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref-->の$\mathbb{Q}(i)$上の無限位数ヘッケ量指標$\psi_{\mathrm{H}}((\alpha)) = (\alpha/\lvert\alpha\rvert)^4$で手計算してみよう。ここでは比較用の模型として、素数$7$を法とするイデアルノルムのルジャンドル記号
+
+$$
+\eta(\mathfrak{a}) := \left(\frac{\mathrm{N}\mathfrak{a}}{7}\right)
+$$
+
+を掛けた捻りを考える（$7 \equiv 3 \pmod 4$は$\mathbb{Q}(i)$で不活性な自己共役素点であるため、この$\eta$は共役素点と交わらないことを要請する本番の許容捻りとは異なる模型である）。
+
+いま$s = 2$において、捻り付き部分$L$関数（素点$(7)$の局所因子を除いたもの）と無捻り$L$関数（素点$(7)$の局所因子を残したもの）の比、すなわち「$7$の上の素点は分子では除き、分母では残す」オイラー積比の素数$p \le 7$の寄与$r_p$を順に計算する。
+
+- **$p = 2$（分岐）**：$2\mathbb{Z}[i] = \mathfrak{p}_2^2$、$\mathfrak{p}_2 = (1 + i)$、$\mathrm{N}(\mathfrak{p}_2) = 2$。$\eta(\mathfrak{p}_2) = \left(\frac{2}{7}\right) = +1$（$3^2 \equiv 2 \pmod 7$）ゆえ分子と分母の因子が一致し、$r_2 = 1$である。
+- **$p = 3$（不活性）**：$(3)$は素イデアルで$\mathrm{N}((3)) = 9$。$\eta((3)) = \left(\frac{9}{7}\right) = +1$より同じく$r_3 = 1$となる。
+- **$p = 5$（分解）**：$5\mathbb{Z}[i] = \mathfrak{p}_5 \overline{\mathfrak{p}}_5$（$\mathfrak{p}_5 = (2 + i)$）、$\mathrm{N}(\mathfrak{p}_5) = \mathrm{N}(\overline{\mathfrak{p}}_5) = 5$、<!--ref:hecke-l-functions#prop-57-1|第{n}章 命題 {n}.1-->[第57章 命題 57.1](./ch57-hecke-characters-and-l-functions.md#prop-57-1)<!--/ref--> (2)より$\psi_{\mathrm{H}}(\mathfrak{p}_5) = \frac{-7 + 24i}{25}$、$\psi_{\mathrm{H}}(\overline{\mathfrak{p}}_5) = \frac{-7 - 24i}{25}$である。両者の和は$-\frac{14}{25}$、積は$\frac{(-7)^2 + 24^2}{25^2} = 1$となる。さらに$\eta(\mathfrak{p}_5) = \eta(\overline{\mathfrak{p}}_5) = \left(\frac{5}{7}\right) = -1$である。よって$s = 2$（$5^{-2} = \frac{1}{25}$）での対の$2$局所因子の逆数は、分母（無捻り）と分子（捻り）でそれぞれ
+
+  $$
+  \begin{aligned}
+  \left(1 - \frac{\psi_{\mathrm{H}}(\mathfrak{p}_5)}{25}\right)\left(1 - \frac{\psi_{\mathrm{H}}(\overline{\mathfrak{p}}_5)}{25}\right)
+  &= 1 - \left(-\frac{14}{25}\right)\frac{1}{25} + \frac{1}{625} \\
+  &= \frac{640}{625}, \\
+  \left(1 - \frac{\eta(\mathfrak{p}_5)\psi_{\mathrm{H}}(\mathfrak{p}_5)}{25}\right)\left(1 - \frac{\eta(\overline{\mathfrak{p}}_5)\psi_{\mathrm{H}}(\overline{\mathfrak{p}}_5)}{25}\right)
+  &= 1 + \left(-\frac{14}{25}\right)\frac{1}{25} + \frac{1}{625} \\
+  &= \frac{612}{625}
+  \end{aligned}
+  $$
+
+  となり、それらの逆数の比（捻り／無捻り）は
+
+  $$
+  r_5 = \frac{625/612}{625/640} = \frac{640}{612} = \frac{160}{153}
+  $$
+
+  である。
+- **$p = 7$（不活性・分子から除外）**：$\mathrm{N}((7)) = 49$かつ$\psi_{\mathrm{H}}((7)) = 1$ゆえ、分母の局所因子は$(1 - 49^{-2})^{-1} = \frac{2401}{2400}$、分子は除外のため$1$であり、比は$r_7 = \frac{2400}{2401}$となる。
+
+したがって$p \le 7$の部分積は
+
+$$
+r_2 r_3 r_5 r_7 = 1 \cdot 1 \cdot \frac{160}{153} \cdot \frac{2400}{2401} = \frac{128000}{122451}
+$$
+
+である（なおこれは$p \le 7$の有限積であり、$p = 13$で$\frac{7200}{7081}$が現れるような無限積全体とは別である。一般式と$p = 13, 17$の計算は<!--ex:chain-determinant-hecke-ratios#exr-77-1|問題 {n}.1-->[問題 77.1](../exercises/ex77.md#exr-77-1)<!--/ex-->で確かめる）。
+
+---
+
+<a id="sec-77-2"></a>
+## §77.2 比較リフトと鎖のグラム行列式比
+
+::: prereq
+### 下段のテータリフト鎖と許容捻り | <!--ref:seesaw-theta-chains#sec-71-3|第{n}章 §{n}.3-->[第71章 §71.3](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-3)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-71-1|定理 {n}.1-->[定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->
+下段のテータリフト鎖$\iota_\xi$、許容捻り$\xi$（`MFoldTwist`）、および素点集合$Q$と$q = \prod_{w \in Q}\mathrm{N}w$の条件。
+
+### 中心直交射影 $e_0$ と目標形式空間 $\mathcal{H}_0$ | <!--ref:second-moment-preimage#def-72-2|第{n}章 定義 {n}.2-->[第72章 定義 72.2](./ch72-second-moment-and-preimage-dimension.md#def-72-2)<!--/ref-->・<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->
+中心冪等元が定める直交射影$e_0$、標的空間$\mathcal{H}_0$（次元$d_T = \dim_{\mathbb{C}} \mathcal{H}_0 > 0$）、および定理B。
+
+### 終点の類和内積と短い独立列の抽出 | <!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->・<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->
+終点の標準類和内積規約、制限リフト$\Theta_\xi$、および短い独立列の解析的上界。
+
+### 補助リフトの真空和と部分ヘッケ$L$関数 | <!--ref:chain-determinant-hecke-ratios#thm-77-1|§{n}.1 定理 {n}.1-->[§77.1 定理 77.1](#thm-77-1)<!--/ref-->
+ノルム$1$トーラスの指標移送、$S \cup \tau_E(S)$を除く部分$L$関数$L^S(z, \nu)$、および真空和公式(77.1)。
+:::
+
+### 鎖のグラム行列式 $Z(\xi)$ とは別に用意する比較用リフト
+
+<!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の全条件を満たすデータ$D$を固定する。<!--ref:theta-lifts#thm-73-2|第{n}章 定理 {n}.2-->[第73章 定理 73.2](./ch73-chained-theta-lifts-and-second-moment.md#thm-73-2)<!--/ref-->の標的空間を$\mathcal{H}_0$とし、その次元を$d_T := \dim_{\mathbb{C}} \mathcal{H}_0 > 0$とおく。許容捻り$\xi$は<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の`MFoldTwist`である。すなわち$\xi$は重み$0$の$\mathrm{U}(1)$保型指標であり、非自明な剰余指標を与える有限素点集合$Q$は$Q \cap \tau_E(Q) = \varnothing$を満たし、$q := \prod_{w \in Q}\mathrm{N}w$は$MN$と互いに素であり、各$1 \le a \le m$に対して$\xi^a$の剰余指標がすべての$w \in Q$で非自明である（$Q = \varnothing$では$q = 1$となり、$w \in Q$に関する冪条件は空になるため自明指標$\xi = 1$も含まれる）。
+
+各許容捻り$\xi$に対し、<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖の合成$\iota_\xi$を$\mathcal{H}_0$に制限した線形写像を$\Theta_\xi$と書き（<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->）、$\mathcal{H}_0$全体の$d_T$本の正規直交基底の像が定めるグラム行列式（外積ノルムの二乗）を
+
+$$
+Z(\xi) := \det(\Theta_\xi^* \Theta_\xi)
+$$
+
+とおく（比$Z(\xi)/Z(1)$が$\mathcal{H}_0$の任意の基底に対するグラム行列式比に一致することは<!--ex:chain-determinant-hecke-ratios#exr-77-2|問題 {n}.2-->[問題 77.2](../exercises/ex77.md#exr-77-2)<!--/ex-->で確かめる）。ここで$Z(\xi)$は$\mathcal{H}_0$の$d_T$本全体の像が定める量であり、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->で選んだ独立列$n$本（$n \le d_T$、前半のエルミート空間の階数$n$とは別）のグラム行列式とは異なる。また同定理で無捻り像$\Theta_1 y$に作用させた体自己同型$\sigma \in \operatorname{Aut}(\mathbb{C})$と指標捻り$\xi$は別の操作であるため、各$\Theta_\xi$の単射性は後述の定理 77.2で$Z(\xi) > 0$を得て初めて保証される。
+
+終域$\mathcal{A}(Y_m)$や次段の比較リフト終域の内積は、<!--ref:covolume-simultaneous-index#def-74-2|第{n}章 定義 {n}.2-->[第74章 定義 74.2](./ch74-gram-determinant-and-simultaneous-index.md#def-74-2)<!--/ref-->（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/Adelic/AutomorphicForms/PAdicGauge.lean`、`New/Reduction/IntegralTargetForms.lean`）と同じ各レベルの標準類和（安定化群の位数の逆数重み）である。<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->の式`(65.1)`と異なり体積因子$\operatorname{vol}(U)$を掛けず、<!--ref:doubling-rallis#sec-76-3|第{n}章 §{n}.3-->[第76章 §76.3](./ch76-doubling-method-and-rallis-formula.md#sec-76-3)<!--/ref-->の式`(76.1)`の商積分とも別規約であるため区別する。
+
+<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の下段の鎖は階数$r,\ r + t,\ r + 2t,\ \dots,\ r + mt$（$t = 5r$）の空間を順に渡っていくが、途中の保型形式空間どうしに同じ次元や正方行列でつなぐ前提はないため、$Z(\xi)$に正方行列の積公式$\det(AB) = \det A\det B$をそのまま適用して「鎖の途中の矢印の行列式の積」へ分解することはできない。
+
+そこで[`[Ser26]`](../references/bibliography.md#bib-ser26)（宣言`targetDim_eq_finrank_goodForms_spaceW`および`New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq`）では、鎖の途中の矢印とは別に、$1 \le j \le m$と$\eta := \xi^j$に対して$m$個の独立した**比較用リフト**
+
+$$
+u_{j, \eta}\colon \mathcal{W}_j \longrightarrow \mathcal{V}_{j, \eta}
+$$
+
+を構成する。始域$\mathcal{W}_j$は階数$r$の空間$W_j$上で<!--ref:second-moment-preimage#def-72-2|第{n}章 定義 {n}.2-->[第72章 定義 72.2](./ch72-second-moment-and-preimage-dimension.md#def-72-2)<!--/ref-->の射影$e_0$に対応する良い型を切り出した内積空間で、`targetDim_eq_finrank_goodForms_spaceW`により$\dim_{\mathbb{C}} \mathcal{W}_j = d_T$を満たす。終域$\mathcal{V}_{j, \eta}$は階数$r + t$の標準総正定値空間$V_j$側の内積空間であり、重み・レベル・中心指標を通じて$\eta$に依存し得る。各$j$について$u_{j, \eta}$のグラム行列式を
+
+$$
+Z_j(\eta) := \det(u_{j, \eta}^* u_{j, \eta})
+$$
+
+と定める。$Z_j(\xi^j)$はすべて同じ始域次元$d_T$をもつ$m$個の比較用リフトのグラム行列式であり、鎖の連続する段どうしを結ぶ写像の行列式ではない。
+
+### 鎖の行列式比の分解定理
+
+次に$Z(\xi)/Z(1)$と$\prod_{j=1}^m Z_j(\xi^j)/Z_j(1)$の差を埋める部分$L$値の比を定義しよう。$S_M$をレベル$\pi_M$を割る指定素点集合とする。指定された$\mathrm{U}(1)$保型指標$\nu$と整数$z \ge 1$（[`[Ser26]`](../references/bibliography.md#bib-ser26)で現れる`CriticalPair`）、および許容捻り指標$\eta$に対し、部分$L$値の絶対値比を
+
+$$
+\rho(\nu, \eta, z) := \frac{\bigl\lvert L^{S_M \cup Q}\bigl(z, (\nu\eta)^{-1}\bigr)\bigr\rvert}{\bigl\lvert L^{S_M}(z, \nu^{-1})\bigr\rvert}
+$$
+
+とおく。$z = 1$では<!--ref:chain-determinant-hecke-ratios#sec-77-1|§{n}.1-->[§77.1](#sec-77-1)<!--/ref-->の通り右極限$\lim_{\sigma \to 1+}$として読む。ここで使う`CriticalPair`については、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Lib/ClassField/Avatar/HeckeBaseChange.lean`内の`HasWeight.L_ne_zero`（非零無限重み・有限素点の有限集合・実点$s \ge 1$に対する非零性）および`Lib/ClassField/HeckeL/EulerProduct.lean`・`New/Determinant/Chain/Moduli.lean`により、分子・分母の極限の有限性と分母の非零性が保証される。
+
+ここで補助リフトの規格化ノルムとの関係も押さえておこう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New/OneLift/HeckeValues/TwistedRatio.lean`の宣言`ratio_eq_algPart_div`は、指定された組$(\nu, z)$が階数$2z$の条件`HasLiftRank`（とくに$z \ge 2$）を満たすとき、
+
+$$
+\begin{aligned}
+\rho(\nu, \eta, z)
+&= \frac{\operatorname{algPart}(\eta)}{\operatorname{algPart}(1)}, \\
+\operatorname{algPart}(\eta)
+&:= \frac{\lVert\operatorname{trivialLift}(\eta)\rVert^2}{q^{2z - 1}}
+\end{aligned}
+$$
+
+という補助リフトの二乗ノルム比に等しいことを与えている。他方、$z = 1$では$2z = 2$なので$2z > 2$を満たさず<!--ref:doubling-rallis#thm-76-2|第{n}章 定理 {n}.2-->[第76章 定理 76.2](./ch76-doubling-method-and-rallis-formula.md#thm-76-2)<!--/ref-->の安定範囲から外れるため、そこでは**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) v1.5.15 §14(4) で扱われる別の階数$2$の周期計算が用いられる。
+
+さらに$1 \le j \le m$の無捻りの各段に対応する指標を$\mu_j^0$と記す。任意の異なる$2$段$1 \le i < j \le m$の指標の比は
+
+$$
+\frac{\mu_j^0}{\mu_i^0} = \bigl(\upsilon^{-\Delta}\chi_M\bigr)^{j - i} \qquad (1 \le i < j \le m)
+$$
+
+で与えられ（ここで$\Delta := 2r^8$は正整数指数、$\chi_M$はデータ$D$に固定された重み$0$の補助指標）、これらから交差因子（`quotientRatio`）を
+
+$$
+D_{ij}(\xi) := \prod_{z=1}^t \rho\!\left(\frac{\mu_j^0}{\mu_i^0},\ \xi^{j - i},\ z\right) \qquad (1 \le i < j \le m)
+$$
+
+と定める。すると[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq`は、次の正値性と行列式比の因数分解を保証する（適用範囲はデータ$D$と許容捻り`MFoldTwist`である）。
+
+<a id="thm-77-2"></a>
+> **定理 77.2（連鎖テータリフトのグラム行列式比と比較リフトへの分解）**
+> <!--ch:behrend-iwasawa-tower..gram-upper-bound-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の条件を満たすデータ$D$に対して、ある整数$e \in \mathbb{Z}$が存在し、すべての許容捻り$\xi$（`MFoldTwist`）について次の$2$点が成り立つ。
+>
+> 1. **正値性（非退化性）**
+>    鎖のグラム行列式および$m$個の比較用リフトのグラム行列式はすべて正であり、
+>
+>    $$
+>    \begin{aligned}
+>    Z(\xi) &> 0, \\
+>    Z_j(\xi^j) &> 0 \qquad (1 \le j \le m).
+>    \end{aligned}
+>    $$
+>
+> 2. **比較リフトへの因数分解**
+>
+>    $$
+>    \frac{Z(\xi)}{Z(1)}
+>    = \left(q^{e/2} \prod_{1 \le i < j \le m} D_{ij}(\xi)\right)^{d_T} \prod_{j=1}^m \frac{Z_j(\xi^j)}{Z_j(1)}.
+>    \tag{77.2}
+>    $$
+
+定理 77.2の正値性(1)により、各許容捻り$\xi$に対する鎖の制限写像$\Theta_\xi\colon \mathcal{H}_0 \to \mathcal{A}(Y_m)$が単射となり、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->で選んだ$\mathcal{H}_0$内の$n$本の線形独立列の像$\Theta_\xi y_1, \dots, \Theta_\xi y_n$も各$\xi$ごとに線形独立であることがここで初めて保証される（$n < d_T$の不足分$d_T - n$本の補充は<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->で行う）。また途中の空間が同次元とは限らない鎖のグラム行列式比には単純な行列式積法則が使えないため、内積空間での展開を二重化法で組み直すことで初めて式`(77.2)`の因数分解が現れる。
+
+---
+
+<a id="sec-77-3"></a>
+## §77.3 比較作用素の積公式と逆比の帰結
+
+::: prereq
+### 許容データの基本尺度 $m, r, k, t$ | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->
+$2$冪$m$、$3$冪$r$、基本尺度$k = r + 1 - m$、および$t = 5r$の定義と偶奇性。
+
+### 直交射影とグラム行列の表現 | <!--ref:second-moment-preimage#lem-72-1|第{n}章 補題 {n}.1-->[第72章 補題 72.1](./ch72-second-moment-and-preimage-dimension.md#lem-72-1)<!--/ref-->・<!--ref:covolume-simultaneous-index#thm-74-1|第{n}章 定理 {n}.1-->[第74章 定理 74.1](./ch74-gram-determinant-and-simultaneous-index.md#thm-74-1)<!--/ref-->
+部分空間$\mathfrak{M} \subseteq \mathcal{V}_{j, \eta}$への直交射影$P_\eta\colon \mathcal{V}_{j, \eta} \to \mathfrak{M}$（随伴$P_\eta^*\colon \mathfrak{M} \hookrightarrow \mathcal{V}_{j, \eta}$は包含写像であり、終域を含め直した射影$P_\eta^* P_\eta$が自己随伴）、表現行列、および正方行列の行列式積法則。
+
+### 連鎖テータリフトと比較リフトへの分解 | <!--ref:chain-determinant-hecke-ratios#thm-77-2|§{n}.2 定理 {n}.2-->[§77.2 定理 77.2](#thm-77-2)<!--/ref-->
+グラム行列式の正値性$Z(\xi) > 0,\ Z_j(\xi^j) > 0$と因数分解公式(77.2)。
+:::
+
+### 特別に構成された比較作用素族と圧縮行列式
+
+残る因子$Z_j(\xi^j)/Z_j(1)$を読み解くため、$1 \le j \le m$と$\eta := \xi^j$を固定し、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New/OneLift/LiftVolumeHeight.lean`（宣言`isComparisonOperator_comparisonOp`および`IsComparisonOperator.exists_normDet_sq_mul_det_eq`、ルビンスタインの短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) v1.5.15 式(8.28)にも対応）で与えられる比較作用素の線形代数へ進もう。
+
+ここでの$U_\eta \in \operatorname{End}_{\mathbb{C}}(\mathcal{V}_{j, \eta})$は任意の線形作用素ではなく、`isComparisonOperator_comparisonOp`により特別に構成された**比較作用素**（`comparisonOp`）の族である。レベル記号$M$や行列空間$M_{d_T}(\mathbb{C})$との衝突を避けて像部分空間を$\mathfrak{M} := \operatorname{im} u_{j, \eta} \subseteq \mathcal{V}_{j, \eta}$と書き、$\mathfrak{M}$への直交射影を$P_\eta\colon \mathcal{V}_{j, \eta} \to \mathfrak{M}$とする。このとき$P_\eta U_\eta|_{\mathfrak{M}}$は$\mathfrak{M}$上の線形変換であり、その行列式（圧縮行列式）を
+
+$$
+D_j(\eta) := \det\bigl(P_\eta U_\eta|_{\mathfrak{M}}\bigr)
+$$
+
+と定める。$\mathcal{V}_{j, \eta}$上でのラリス内積評価（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`IsComparisonOperator`）から、始域$\mathcal{W}_j$上に**$\eta$に依らない正定値自己随伴作用素**$U^\circ \in \operatorname{End}_{\mathbb{C}}(\mathcal{W}_j)$と正の実数スカラー$\rho_j(\eta) > 0$が存在して
+
+$$
+u_{j, \eta}^*\,U_\eta\,u_{j, \eta} = \rho_j(\eta)\,U^\circ
+$$
+
+が成り立つことが導かれる。スカラー$\rho_j(\eta)$が厳密に正となるのは、比較作用素族の非零性（`ratio_ne_zero`）から$\rho_j(\eta) \ne 0$が従い、後述する積`heckeValueProd`の比の表示（$q$冪と部分$L$値二乗比の積）から非負性$\rho_j(\eta) \ge 0$が従うためである。ここで$U_\eta$が終域$\mathcal{V}_{j, \eta}$上の作用素であるのに対し、$U^\circ$は始域$\mathcal{W}_j$上の$\eta$不変な基準作用素であり、働く空間そのものが異なる<!--mn:mn-77-2-->。
+
+::: margin mn-77-2 | 比較作用素と基準作用素 | 働く空間そのものが異なる
+$U_\eta$は階数$r + t$側の終域$\mathcal{V}_{j, \eta}$上に働く比較作用素であり、$U^\circ$は階数$r$側の始域$\mathcal{W}_j$（次元$d_T$）上に働く$\eta$に依らない正定値自己随伴作用素です。
+:::
+
+なぜ$u_{j, \eta}^* U_\eta u_{j, \eta} = \rho_j(\eta) U^\circ$から$Z_j(\eta) D_j(\eta)$が決まるのかを、$d_T = 1$（$u\colon \mathbb{C} \to \mathbb{C}^2$）の極小例で確かめよう。$u(1) = (1, 1)^t \in \mathbb{C}^2$、$U_\eta = \operatorname{diag}(3, 1)$とおくと$Z_j(\eta) = u^* u = 2$であり、像$\mathfrak{M} = \mathbb{C}(1, 1)^t$の単位基底ベクトルは$f_1 = \frac{1}{\sqrt{2}}(1, 1)^t$ゆえ、$u(1) = \sqrt{2} f_1$および
+
+$$
+D_j(\eta) = \langle f_1, U_\eta f_1 \rangle = \frac{1}{2}(3 + 1) = 2
+$$
+
+を得る。一方$u^* U_\eta u = (1, 1)\operatorname{diag}(3, 1)(1, 1)^t = 4$であるから、$1$次元ではスカラーとして$Z_j(\eta)D_j(\eta) = 2 \cdot 2 = 4 = u^* U_\eta u$と一致し、$1$次元を超えると行列式の等式$Z_j(\eta)D_j(\eta) = \det(u^* U_\eta u)$になる。一般の次元$d_T \ge 1$でこの行列式の等式を線形代数のみで証明しよう。
+
+<a id="thm-77-3"></a>
+> **定理 77.3（比較作用素の圧縮行列式とグラム行列式の積公式）**
+> $\dim_{\mathbb{C}} \mathcal{W}_j = d_T \ge 1$とする。単射線形写像$u := u_{j, \eta}\colon \mathcal{W}_j \to \mathcal{V}_{j, \eta}$、終域上の線形作用素$U_\eta \in \operatorname{End}_{\mathbb{C}}(\mathcal{V}_{j, \eta})$、像$\mathfrak{M} := \operatorname{im} u$への直交射影$P_\eta\colon \mathcal{V}_{j, \eta} \to \mathfrak{M}$、および$\mathcal{W}_j$上の正定値自己随伴作用素$U^\circ$とスカラー$\rho_j(\eta) > 0$が
+>
+> $$
+> u^* U_\eta u = \rho_j(\eta)\,U^\circ
+> $$
+>
+> を満たすとき、$Z_j(\eta) = \det(u^* u)$および$D_j(\eta) = \det(P_\eta U_\eta|_{\mathfrak{M}})$に対して
+>
+> $$
+> Z_j(\eta)\,D_j(\eta) = (\det U^\circ)\,\rho_j(\eta)^{d_T}
+> \tag{77.3}
+> $$
+>
+> が成り立つ。
+
+**証明.** $u$は単射であるから$\dim_{\mathbb{C}} \mathfrak{M} = d_T$である。$\mathcal{W}_j$の正規直交基底$(e_1, \dots, e_{d_T})$と$\mathfrak{M}$の正規直交基底$(f_1, \dots, f_{d_T})$をそれぞれ$1$組ずつ固定する。各$1 \le l \le d_T$に対し$u e_l \in \mathfrak{M}$を$(f_1, \dots, f_{d_T})$で展開し、
+
+$$
+u e_l = \sum_{b=1}^{d_T} A_{bl}\,f_b \qquad \bigl(A = (A_{bl}) \in M_{d_T}(\mathbb{C})\bigr)
+$$
+
+とおく。また$\mathfrak{M}$上の圧縮作用素$P_\eta U_\eta|_{\mathfrak{M}}$の基底$(f_1, \dots, f_{d_T})$に関する表現行列を$B = (B_{ab}) \in M_{d_T}(\mathbb{C})$とすると、直交射影$P_\eta$の定義（任意の$f_a \in \mathfrak{M}$と任意の$w \in \mathcal{V}_{j, \eta}$で$\langle f_a, P_\eta w \rangle = \langle f_a, w \rangle$）より、
+
+$$
+B_{ab} = \langle f_a, P_\eta U_\eta f_b \rangle = \langle f_a, U_\eta f_b \rangle
+$$
+
+が成り立つ。すると正規直交性から、$u^* u$と$u^* U_\eta u$の$(e_1, \dots, e_{d_T})$に関する表現行列の$(k, l)$成分はそれぞれ
+
+$$
+\begin{aligned}
+\langle e_k, u^* u e_l \rangle
+&= \langle u e_k, u e_l \rangle \\
+&= \sum_{a, b=1}^{d_T} \overline{A_{ak}} A_{bl} \langle f_a, f_b \rangle \\
+&= (A^* A)_{kl}, \\
+\langle e_k, u^* U_\eta u e_l \rangle
+&= \langle u e_k, U_\eta u e_l \rangle \\
+&= \sum_{a, b=1}^{d_T} \overline{A_{ak}} A_{bl} \langle f_a, U_\eta f_b \rangle \\
+&= (A^* B A)_{kl}
+\end{aligned}
+$$
+
+と計算される。よって正方行列の行列式の乗法性$\det(A^* B A) = \det(A^* A)\det B$により、
+
+$$
+\det(u^* U_\eta u) = \det(u^* u)\,\det(P_\eta U_\eta|_{\mathfrak{M}}) = Z_j(\eta)\,D_j(\eta)
+$$
+
+を得る。一方、仮定$u^* U_\eta u = \rho_j(\eta) U^\circ$の行列式をとれば$\dim_{\mathbb{C}} \mathcal{W}_j = d_T$ゆえ$\det(\rho_j(\eta) U^\circ) = \rho_j(\eta)^{d_T}\det U^\circ$となるから、両者を等値して式`(77.3)`が証明された。$\blacksquare$
+
+ここで定理 77.2 (1)により$Z_j(\eta) > 0$であり、さらに$U^\circ$の正定値性から$\det U^\circ > 0$、および$\rho_j(\eta) > 0$であるから、式`(77.3)`よりすべての$1 \le j \le m$と$\eta = \xi^j$（とくに$\eta = 1$を含む）に対して$D_j(\eta) > 0$が従う。したがって後の比$D_j(\xi^j)/D_j(1)$で分母が$0$になることはない。
+
+### 係数 $\rho_j(\eta)$ の分解と逆比 $Z(1)/Z(\xi)$
+
+スカラー係数$\rho_j(\eta)$は[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New/OneLift/HeckeValues/TwistedValueHeights.lean`における宣言`heckeValueProd_eq_mul_prod_ratio_sq`により、量`heckeValueProd`を$\Gamma_j(\eta)$と記して$\rho_j(\eta) = \Gamma_j(\eta)/\Gamma_j(1)$（とくに$\eta = 1$では$\rho_j(1) = 1$）と表される。具体的には、交換対（`exchangePair`）の$3$つの添字$a \in \{-, +, *\}$ごとに$\prod_{z=1}^{z_a} q^{2z - 1} = q^{z_a^2}$の$q$冪と部分ヘッケ$L$値の比が組み合わさって
+
+$$
+\begin{aligned}
+\Gamma_j(\eta)
+&= \Gamma_j(1)\,q^{\sum_{a \in \{-, +, *\}} z_a^2}
+\prod_{a \in \{-, +, *\}} \prod_{z=1}^{z_a} \rho(\nu_a, \eta^{s_a}, z)^2, \\
+\rho_j(\eta)
+&= q^{\sum_{a \in \{-, +, *\}} z_a^2}
+\prod_{a \in \{-, +, *\}} \prod_{z=1}^{z_a} \rho(\nu_a, \eta^{s_a}, z)^2
+\end{aligned}
+$$
+
+と分解する。各添字の上限$z_a$、符号$s_a$、無捻り指標$\nu_a$は次の表の通りに与えられる（ただし$k$は<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->の基本尺度$k = r + 1 - m$であり、$m$は$2$以上の$2$冪で偶数、$r$は$3$冪で奇数ゆえ$k$も偶数、$t = 5r$は奇数であるため、表中の$m/2$、$(7m + k)/2$、$(t - 11m - 1)/2$はいずれも整数になる）。
+
+| 添字 $a$ | 上限 $z_a$ | 符号 $s_a$ | 指標 $\nu_a$ |
+| :--- | :--- | :--- | :--- |
+| $-$ | $m/2$ | $-1$ | $\upsilon^{-z_-}\chi_M^{-j}$ |
+| $+$ | $m$ | $+1$ | $\upsilon^{-z_+}\chi_M^{+j}$ |
+| $*$ | $(7m + k)/2$ | $+1$ | $\mu_j^0\,\upsilon^{j + (t - 11m - 1)/2}$ |
+
+<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->で数体の積公式へ代入するのは無捻りを分子に置いた比$Z(1)/Z(\xi)$である。式`(77.2)`の逆数をとり、各$1 \le j \le m$について式`(77.3)`を$\eta = \xi^j$と$\eta = 1$（$\rho_j(1) = 1$ゆえ$Z_j(1)D_j(1) = \det U^\circ$）へ適用して$Z_j(1)/Z_j(\xi^j)$を求めると、正定値基準作用素の行列式$\det U^\circ > 0$が約分されて
+
+$$
+\frac{Z_j(1)}{Z_j(\xi^j)} = \frac{1}{\rho_j(\xi^j)^{d_T}}\cdot\frac{D_j(\xi^j)}{D_j(1)}
+$$
+
+となる。これを式`(77.2)`の逆比へ代入すれば、
+
+$$
+\frac{Z(1)}{Z(\xi)}
+= \left(q^{-e/2} \prod_{1 \le i < j \le m} D_{ij}(\xi)^{-1} \prod_{j=1}^m \rho_j(\xi^j)^{-1}\right)^{d_T}
+\prod_{j=1}^m \frac{D_j(\xi^j)}{D_j(1)}
+\tag{77.4}
+$$
+
+が得られる。無捻り$Z(1)$を分子に反転させたため、右辺では$D_{ij}(\xi)$と$\rho_j(\xi^j)$が逆数で入り、圧縮行列式比は$D_j(\xi^j)/D_j(1)$の向きで残る。
+
+以上で章冒頭の問い「個々の保型形式の内積を一つずつ計算せずに、なぜグラム行列式の比から素数ごとの局所因子を取り出せるのか」への答えが揃った。二重化空間$V \oplus (-V)$の幾何学と`IsClean`によるラリス内積公式（<!--ref:doubling-rallis#thm-76-2|第{n}章 定理 {n}.2-->[第76章 定理 76.2](./ch76-doubling-method-and-rallis-formula.md#thm-76-2)<!--/ref-->）が$2$つの保型商上の内積を相対位置積分に畳み込み、安定範囲$z \ge 2$では$1$次元補助リフトの真空和のオイラー積商（定理 77.1）、絶対収束域外の境界点$z = 1$では実軸上の右極限$\lim_{\sigma \to 1+}$による部分ヘッケ$L$値比と周期評価を合わせて、比較リフトと比較作用素の積公式（定理 77.2・定理 77.3）が比$Z(1)/Z(\xi)$を式`(77.4)`の$q$冪・部分ヘッケ$L$値比・圧縮行列式比へ分解する。<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->では不足列の補充・同時整化指数・不活性素数での可除性をこの式`(77.4)`と結合し、数体の積公式からグラム行列式の算術的下界（定理C）を導く。
+
+---
+
+<a id="sec-77-4"></a>
+## §77.4 演習問題
+
+---
+
+<a id="col-77-01"></a>
+::: info 章末余白コラム：像は消えるか、体積はどこまで縮むか——ラリスの内積公式から2026年の行列式比へ
+<!--ref:doubling-rallis#sec-76-2|第{n}章 §{n}.2-->[第76章 §76.2](./ch76-doubling-method-and-rallis-formula.md#sec-76-2)<!--/ref-->の有限群$C_4$の計算では、$L = I + R_1$が指標$c_2$を$L c_2 = 0$と消し、係数を変えた$L' = I + i R_1$は$c_1$を消した。「テータリフトによって送った先で、保型形式の像は消えずに生き残るのか」——この問いこそ、20世紀後半のテータ対応を牽引した基本問題であった。
+
+1984年の論文 *Injectivity properties of liftings associated to Weil representations*（[`[Ral84]`](../references/bibliography.md#bib-ral84)）において、ラリスはシンプレクティック群$\mathrm{Sp}$と直交群$\mathrm{O}$の双対対に対し、テータリフトの像の内積を元の空間上の積分に結び付ける視点から持ち上げの非消滅条件や単射性を体系的に調べた。続いて1987年には、ピアテツキ＝シャピロとの共著論考 *L-functions for the classical groups*（[`[PSR87]`](../references/bibliography.md#bib-psr87)、LNM 1254 所収 pp. 1–52）およびラリス単著の講義録 *L-Functions and the Oscillator Representation*（[`[Ral87]`](../references/bibliography.md#bib-ral87)、LNM 1245）という異なる$2$著作において、二重化空間$V \oplus (-V)$の退化アイゼンシュタイン級数とゼータ積分を開展して内積を保型$L$関数の特殊値に結び付ける枠組みが展開された（なお、ユニタリ群上の条件`IsClean`や`IsSharp`といった2026年の証明特有の定式化は、これら1984年・1987年の著作に直接含まれるものではなく現代の再構成に属する）。
+
+それからおよそ40年後の2026年、**レヴェント・アルポゲ**（Levent Alpöge）らの形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)およびサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)は、ラリスの内積公式を連鎖テータリフトの定量評価へと接続した。古典理論でも$1$つの方向で像が非零に残ることと空間全体での単射性は一般には別問題であるが、2026年の証明ではさらに進んで、$\mathcal{H}_0$の$d_T$本の正規直交基底の像が張る体積の二乗——すなわちグラム行列式$Z(\xi)$——が、無捻りのときと捻り$\xi$を掛けたときとでどう比をとるかを測った。行列式の比の分解（定理 77.2）と比較作用素の圧縮行列式（定理 77.3）を組み合わせて得た式`(77.4)`は、<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の$n$本（$n \le d_T$）に不足分$d_T - n$本を補った基底の上で積公式と高さ評価に結び付き、無捻りグラム行列式の算術的下界（定理C）を生む。
+:::

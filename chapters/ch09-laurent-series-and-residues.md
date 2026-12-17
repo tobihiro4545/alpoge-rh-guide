@@ -64,9 +64,9 @@
 >    対称部分和$\lim_{N\to\infty}\sum_{n=-N}^N c_n(z-z_0)^n$だけで収束を定めると、両側が発散しながら相殺する例が混ざります。正則部・主要部それぞれの項順を保ったまま独立に収束させることで、$\lim_{M, N \to \infty}\sum_{n=-M}^{N} c_n(z - z_0)^n$のように正負の打ち切り幅$M, N$の取り方に依らず和が定まります（これは任意の並べ替え不変性とは別ですが、<!--ref:residues#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref-->によって正則関数のローラン展開は円環内で絶対収束します）。
 >    :::
 
-ここで証明の工夫に注目しよう。未証明の「多重連結版コーシーの積分公式」は一切使わない。固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$の$w = z$の穴を<!--ref:cauchy-integral#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref-->で埋めれば、$g_z$は円環$A$全体で正則となり、内円と外円を<!--ref:cauchy-integral#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-cauchy-integral-and-analyticity.md#thm-7-3)<!--/ref-->の自由ホモトピーでそのまま結べるのである<!--mn:mn-9-4-->。
+ここで証明の工夫に注目しよう。未証明の「多重連結版コーシーの積分公式」は一切使わない。固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$の$w = z$の穴を<!--ref:cauchy-integral#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref-->で埋めれば、$g_z$は円環$A$全体で正則となり、内円と外円を<!--ref:cauchy-integral#thm-7-3|第{n}章 定理 {n}.3-->[第7章 定理 7.3](./ch07-cauchy-integral-and-analyticity.md#thm-7-3)<!--/ref-->の自由ホモトピーでそのまま結べるのである<!--mn:mn-9-2-->。
 
-::: margin mn-9-4 | 具体例での確認 | 固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$
+::: margin mn-9-2 | 具体例での確認 | 固定点$z \in A$に対し差分商$g_z(w) := \frac{f(w) - f(z)}{w - z}$
 同じ関数$f(z) = \frac{1}{z(1 - z)} = \frac{1}{z} + \frac{1}{1 - z}$であっても、展開する円環によって姿がまったく変わります。
 
 原点中心の円環$0 < \lvert z\rvert < 1$では$\frac{1}{1 - z} = \sum_{n=0}^\infty z^n$ゆえ$f(z) = \frac{1}{z} + 1 + z + z^2 + \cdots$となり（負べきは$\frac{1}{z}$だけ）、一方外側の円環$\lvert z\rvert > 1$では$\frac{1}{1 - z} = -\sum_{k=1}^\infty z^{-k}$ゆえ$f(z) = -\sum_{k=2}^\infty z^{-k}$となります。ローラン展開は「どのドーナツ型円環の上で見ているか」まで含めて一意に定まります。
@@ -196,7 +196,7 @@ $$
 $A_1$（内半径$0$の穿孔近傍）では$c_{-1} = 1$が$z = 0$単独の寄与（次節で定める$z = 0$での留数）を表すのに対し、外の円環$A_2$での$c_{-1} = 0$は$C(0, 2)$が$z = 0$と$z = 1$の両方を囲んで寄与が打ち消し合った和であり、$z = 0$での留数と同じ意味ではない。
 
 ::: tip ここを覚えておこう（後の章への伏線）：係数$c_{-1}$だけが周回積分で生き残る理由
-<!--ref:residues#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref--> (1)で$n = -1$とおくと$\int_{C(z_0, r)} f(w)\,dw = 2\pi i\, c_{-1}$となります。$n \ne -1$の単項$(w - z_0)^n$は円環$A$上に原始関数$\frac{(w - z_0)^{n+1}}{n+1}$を持つため一周積分で$0$になり、原始関数が一価に閉じない$(w - z_0)^{-1}$の係数$c_{-1}$だけが残ります。とくに**孤立特異点の穿孔近傍（内半径$R_1 = 0$）での展開**の$c_{-1}$が次節で定義する中心$z_0$での**留数**であり、<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->や<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->の心臓部になります。
+<!--ref:residues#thm-9-1|定理 {n}.1-->[定理 9.1](#thm-9-1)<!--/ref--> (1)で$n = -1$とおくと$\int_{C(z_0, r)} f(w)\,dw = 2\pi i\, c_{-1}$となります。$n \ne -1$の単項$(w - z_0)^n$は円環$A$上に原始関数$\frac{(w - z_0)^{n+1}}{n+1}$を持つため一周積分で$0$になり、原始関数が一価に閉じない$(w - z_0)^{-1}$の係数$c_{-1}$だけが残ります。とくに**孤立特異点の穿孔近傍（内半径$R_1 = 0$）での展開**の$c_{-1}$が次節で定義する中心$z_0$での**留数**であり、<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->や<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の心臓部になります。
 :::
 
 ---
@@ -228,9 +228,9 @@ $D^*(a, R)$上の展開、半径独立性、一意性。
 
 <a id="def-9-2"></a>
 > **定義 9.2（孤立特異点の3分類と留数）**
-> 1. 関数$f$の定義域から点$a$が除かれており、ある半径$R > 0$の穿孔開円板$D^*(a, R) = D(a, R) \setminus \{a\}$上で$f$が正則であるとき、$a$を$f$の**孤立特異点**（isolated singularity）という<!--mn:mn-9-2-->。なお、$a$での値が既に与えられている関数であっても、$a$を取り除いた$D^*(a, R)$への制限について以下の分類や留数を考えることはできるが、元の定義域上で正則な点そのものを特異点と呼ぶわけではない。
+> 1. 関数$f$の定義域から点$a$が除かれており、ある半径$R > 0$の穿孔開円板$D^*(a, R) = D(a, R) \setminus \{a\}$上で$f$が正則であるとき、$a$を$f$の**孤立特異点**（isolated singularity）という<!--mn:mn-9-3-->。なお、$a$での値が既に与えられている関数であっても、$a$を取り除いた$D^*(a, R)$への制限について以下の分類や留数を考えることはできるが、元の定義域上で正則な点そのものを特異点と呼ぶわけではない。
 >
->    ::: margin mn-9-2 | 孤立しない特異点の反例 | $a$を$f$の**孤立特異点**（isolated singularity）という
+>    ::: margin mn-9-3 | 孤立しない特異点の反例 | $a$を$f$の**孤立特異点**（isolated singularity）という
 >    $\operatorname{Log} z$の原点$0$は負の実軸$(-\infty, 0]$上の分岐切断に接しており、また$\frac{1}{\sin(\pi/z)}$の原点$0$には極$z_n = \frac{1}{n}\ (n \in \mathbb{Z} \setminus \{0\})$が集積しているため、いずれも孤立特異点ではありません。
 >    :::
 >
@@ -356,7 +356,6 @@ $D^*(a, R)$上の展開、半径独立性、一意性。
 
    $e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2!z^2} + \cdots$と$\cos(1/z) = 1 - \frac{1}{2!z^2} + \cdots$はともに$z = 0$に真性特異点を持ち、留数はそれぞれ$1$と$0$である。ここから大切な誤解への警告が見える：**「$\operatorname{Res}_{z=a} f(z) = 0$だからといって$a$が除去可能特異点とは限らない」**（反例：$1/z^2$は2位の極、$\cos(1/z)$は真性特異点だがともに留数$0$）。また2位以上の極に$m = 1$の公式を誤用すると発散して破綻する一方、実際の位数以上の$m$を使えば同命題(2)は常に正しい値を与える（練習は<!--ex:residues#exr-9-2|問題 {n}.2-->[問題 9.2](../exercises/ex09.md#exr-9-2)<!--/ex-->で行う）。
 
-
 ---
 
 <a id="sec-9-3"></a>
@@ -424,9 +423,9 @@ $a \to a_0$で$0$ゆえ連続で、整数値連続関数は各連結成分上定
 > 区分的$C^1$級閉曲線$\gamma\colon [t_0, t_1] \to \mathbb{C}$、$a \notin \gamma([t_0, t_1])$、$\alpha \in \mathbb{R}$に対し、開半直線$R_{a, \alpha} := \{a + \rho e^{i\alpha} : \rho > 0\}$と$\widetilde{\gamma}(t) := e^{-i\alpha}(\gamma(t) - a) = u(t) + iv(t)$（実数値$u, v$）を考える。次を仮定する：
 >
 > 1. **始点・終点回避**：$\gamma(t_0) = \gamma(t_1) \notin R_{a, \alpha}$。
-> 2. **頂点回避と有限交差**：$S := \{t \in (t_0, t_1) : \gamma(t) \in R_{a, \alpha}\}$は有限集合で、各$t_* \in S$は$\gamma$の$C^1$分割点（折れ角）でなく開近傍で$C^1$級である<!--mn:mn-9-3-->。
+> 2. **頂点回避と有限交差**：$S := \{t \in (t_0, t_1) : \gamma(t) \in R_{a, \alpha}\}$は有限集合で、各$t_* \in S$は$\gamma$の$C^1$分割点（折れ角）でなく開近傍で$C^1$級である<!--mn:mn-9-4-->。
 >
->    ::: margin mn-9-3 | 自己交差の扱い | $S := \{t \in (t_0, t_1) : \gamma(t) \in R_{a, \alpha}\}$は有限集合で
+>    ::: margin mn-9-4 | 自己交差の扱い | $S := \{t \in (t_0, t_1) : \gamma(t) \in R_{a, \alpha}\}$は有限集合で
 >    同一点を別時刻に通る**自己交差**でも、各時刻で条件(2)・(3)を満たせば別個に数えて成立します。頂点や接点は除外されますが、$\alpha$を少しずらせば通常回避できます。
 >    :::
 >
@@ -583,7 +582,7 @@ $$
 を得る。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：留数定理と鍵穴路が支える後半の展開
-留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと分岐から係数差を取り出す仕組み）、<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。なお、本章の鍵穴路が$z^{s-1}$から係数$1 - e^{2\pi i s}$を取り出すのに対し、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路では$(-z)^{s-1}$を採り、上岸$\infty \to r$・下岸$r \to \infty$の合計から正規化前の係数$e^{i\pi(s-1)} - e^{-i\pi(s-1)} = -2i\sin(\pi s)$が生じます。
+留数定理と鍵穴周回路の手法は、<!--ch:argument-products-->[第10章](./ch10-argument-principle-and-rouche.md)<!--/ch-->の偏角の原理（$f'/f$の留数和で零点と極の個数の差を重複度込みで数える）、<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->の相補公式とハンケル路（両岸の向きと分岐から係数差を取り出す仕組み）、<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式（長方形路で$s = 1$と非自明零点の留数を拾う）の中核です。なお、本章の鍵穴路が$z^{s-1}$から係数$1 - e^{2\pi i s}$を取り出すのに対し、<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->のハンケル路では$(-z)^{s-1}$を採り、上岸$\infty \to r$・下岸$r \to \infty$の合計から正規化前の係数$e^{i\pi(s-1)} - e^{-i\pi(s-1)} = -2i\sin(\pi s)$が生じます。
 :::
 
 <a id="fig-09-01"></a>

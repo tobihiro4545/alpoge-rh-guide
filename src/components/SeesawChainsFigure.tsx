@@ -821,8 +821,8 @@ export function SeesawChainsFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="静止図 53.1 二本のテータリフト鎖と終点での比較"
-      title="静止図 53.1　二本のテータリフト鎖と終点での比較"
+      ariaLabel="静止図 71.1 二本のテータリフト鎖と終点での比較"
+      title="静止図 71.1　二本のテータリフト鎖と終点での比較"
       subtitle={
         <>
           分岐出発形式 <MathInline tex="\varphi" /> から二本の道をたどり、共通の終点{' '}
@@ -875,7 +875,7 @@ export function SeesawChainsFigure() {
               </span>
             </div>
             <p className="ssc-compare-cond">
-              定理 53.2：<MathInline tex="\xi" /> を固定した <MathInline tex="Y_m" /> の形式空間で比較し、
+              定理 71.1：<MathInline tex="\xi" /> を固定した <MathInline tex="Y_m" /> の形式空間で比較し、
               <MathInline tex="g, t_0" /> を固定すると定数 <MathInline tex="c_{\mathrm{ss}} \neq 0" />{' '}
               は <MathInline tex="\xi, \varphi" /> に依りません。
             </p>

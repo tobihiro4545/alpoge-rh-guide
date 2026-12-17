@@ -44,20 +44,26 @@ const TOC_TITLES: Record<string, string> = {
   'stirling-jensen': 'スターリングとイェンセン',
   'hadamard-product': '整関数の種数とアダマール積',
   zeros: '臨界帯の零点とリーマン予想',
-  'improper-schwartz': '広義積分とシュワルツ空間',
-  fourier: 'フーリエ変換と反転公式',
+  'improper-integrals-fubini': '広義積分の極限と順序交換',
+  'improper-schwartz': 'シュワルツ空間とガウス関数',
+  fourier: 'フーリエ反転と内積の保存',
   'poisson-theta': 'ポアソン和とテータ反転',
-  mellin: 'メリン変換と平滑化素数和',
-  'distributions-weil': 'シュワルツ超関数と明示公式',
+  mellin: '対数座標とメリン反転公式',
+  'mollifiers-smoothed-primes': '軟化子と平滑化ペロン表示',
+  'distributions-weil': '超関数微分とディラックの櫛',
+  'weil-explicit-formula': 'ヴェイユ型平滑化明示公式',
   'perron-distributions': 'ペロン公式と複素線積分',
   'explicit-formula': '明示公式と零点スペクトル',
-  'riemann-1859': '1859年リーマン原論文',
-  pnt: '素数定理と古典的手法の壁',
+  'riemann-1859': '1859年原論文と関数等式',
+  'riemann-prime-formula': '素数計数公式とグラム級数',
+  pnt: '無零点領域と素数定理の証明',
+  'zero-free-classical-wall': '素数誤差同値と古典法の壁',
   'polynomial-rings': '環とイデアル・多項式環',
   'finite-fields': '有限体の構造と存在一意性',
   'frobenius-orbits': 'フロベニウスと軌道分解',
   'frobenius-function-field': '関数体のゼータと関数等式',
-  'curve-models-zeta': '射影モデルと合同ゼータ',
+  'curve-models-zeta': '二重被覆の射影モデルと種数',
+  'closed-points-euler-product': '合同ゼータと閉点オイラー積',
   'congruence-zeta': '合同ゼータと曲線版RH',
   'hasse-derivatives': 'ハッセ微分と重複度評価',
   'quadratic-twists-auxiliary': '二次ひねりと補助多項式',
@@ -66,29 +72,49 @@ const TOC_TITLES: Record<string, string> = {
   'smoothed-reduction': '平滑化と長い窓の上界',
   'dirichlet-characters': 'ディリクレ指標と直交性',
   'dirichlet-l-continuation': 'ディリクレL関数の接続',
-  'primes-in-progressions': '算術級数定理の完全証明',
-  'gauss-sums-functional-eq': 'ガウス和と関数等式',
-  'dirichlet-grh': 'ディリクレGRHと片側帰着',
-  'number-fields': '数体の整数環とイデアル',
+  'l1-nonvanishing': '非主L関数のs=1非消滅',
+  'primes-in-progressions': '算術級数定理と素数の密度',
+  'gauss-sums-functional-eq': 'ガウス和と平方剰余相互法則',
+  'twisted-theta-functional-eq': '指標テータ反転とL関数等式',
+  'dirichlet-grh': 'L関数の零点とGRH定式化',
+  'quadratic-twist-reduction': '二次ひねり残差と片側帰着',
+  'number-fields': '代数体の整数環と2次体',
+  'prime-ideal-factorization': '素イデアル分解と絶対ノルム',
+  'prime-splitting-quadratic': '素数の分解法則と2次体',
   'cm-fields-inert-primes': 'CM体と相対不活性素数',
-  'dedekind-hecke': 'デデキントゼータとヘッケL',
+  'dedekind-hecke': 'デデキントゼータと二平方和',
+  'hecke-l-functions': 'ヘッケ量指標とヘッケL関数',
   'lattice-poisson-theta': '格子とテータ級数',
-  'modular-forms-theta': '基本領域と零点公式',
-  'lattice-theta-poincare': 'E₈の点数と係数の抽出',
-  'hermitian-lattices': 'エルミート格子と類数',
-  'algebraic-automorphic-forms': '代数的保型形式と内積',
-  'cm-theta-behrend': 'CMテータと可除性',
-  'behrend-iwasawa-tower': 'ベーレントの球面',
-  'seesaw-theta-chains': '二本のテータリフト鎖',
-  'theta-lifts': '二次モーメントと独立性',
-  'gram-upper-bound': '行列式の上界と定理A',
-  'doubling-rallis': 'ラリス内積公式',
-  'arithmetic-lower-bound': '行列式の下界と定理C',
-  'main-inequality': '主要不等式とGRH',
-  'long-window-comparison': '原版との比較と全体像',
-  'lean-verification': 'Leanと命題の定義',
-  'verification-stages': '形式証明の公開検証',
-  'unconditional-consequences': '素数分布の平方根誤差',
+  'modular-forms-theta': '基本領域とモジュラー変換則',
+  'valence-formula-eisenstein': '零点公式とE₈の約数和',
+  'lattice-theta-poincare': 'ポアンカレ級数と係数の抽出',
+  'hermitian-lattices': 'エルミート格子の双対と属',
+  'hermitian-class-finiteness': '正定値簡約と類数の有限性',
+  'algebraic-automorphic-forms': '総定値群と代数的保型形式',
+  'mass-inner-product-theta': '質量内積と二つの保型形式',
+  'cm-theta-behrend': 'CM周期と原点微分の整性',
+  'inert-prime-divisibility': '不活性可除性と衝突の損失',
+  'behrend-iwasawa-tower': 'ベーレント球面と疎集合構成',
+  'admissible-data-scales': '許容データの尺度と存在定理',
+  'theta-kernels-seesaw': 'テータ核とシーソー双対対',
+  'seesaw-theta-chains': '二本の鎖と保型シーソー等式',
+  'second-moment-preimage': '二次モーメントと逆像の次元',
+  'theta-lifts': '貪欲法と独立列抽出・定理B',
+  'covolume-simultaneous-index': '余体積上界と同時整化指数',
+  'gram-upper-bound': 'グラム行列式の上界と定理A',
+  'doubling-rallis': '二重化法とラリス内積公式',
+  'chain-determinant-hecke-ratios': '比較リフトと鎖の行列式比',
+  'height-product-formula': '基底補充と積公式・対数高さ',
+  'arithmetic-lower-bound': '正則捻り族と定理Cの下界',
+  'main-inequality': '主要不等式と二尺度分解',
+  'grh-rh-completion': '二尺度補間とGRHの完結',
+  'original-main-inequality-cells': '原版の主要不等式とセル展開',
+  'long-window-comparison': '長い窓帰着と二経路の比較',
+  'lean-verification': 'Leanと関数の定義監査',
+  'final-theorems-statement-comparison': '最終定理の照合と検証三条件',
+  'verification-stages': '公理監査・独立検査と六段階',
+  'unconditional-consequences': '算術級数の素数と平方根誤差',
+  'abelian-dedekind-short-intervals': 'アーベル拡大と短区間の素数',
   'least-nonresidue-primality': '最小非剰余と素数判定',
   epilogue: 'その先の数学',
   appendix: '現代数学への四つの架け橋',
@@ -104,33 +130,57 @@ function getPartGroupInfo(
   }
   if (kind === 'chapter') {
     if (chapterNumber <= 5) {
-      return { groupKey: 'part-1', groupLabel: '第I部', groupTitle: '素数の階段とゼータの誕生' };
+      return { groupKey: 'part-1', groupLabel: '第I部', groupTitle: '数えるものを選ぶ' };
+    }
+    if (chapterNumber <= 11) {
+      return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素関数の零点を読む' };
     }
     if (chapterNumber <= 17) {
-      return { groupKey: 'part-2', groupLabel: '第II部', groupTitle: '複素平面への船出と零点の姿' };
+      return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: 'ゼータの対称性と零点' };
     }
-    if (chapterNumber <= 26) {
-      return { groupKey: 'part-3', groupLabel: '第III部', groupTitle: '明示公式と1859年原論文' };
+    if (chapterNumber <= 25) {
+      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '滑らかな窓で階段を戻す' };
+    }
+    if (chapterNumber <= 31) {
+      return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '鋭い階段と古典論の到達点' };
     }
     if (chapterNumber <= 35) {
-      return { groupKey: 'part-4', groupLabel: '第IV部', groupTitle: '有限体と曲線上のリーマン予想' };
+      return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '有限体で素数を数え直す' };
     }
-    if (chapterNumber <= 42) {
-      return { groupKey: 'part-5', groupLabel: '第V部', groupTitle: '片側帰着とディリクレL関数' };
+    if (chapterNumber <= 41) {
+      return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: '曲線で平方根誤差を作る' };
     }
-    if (chapterNumber <= 45) {
-      return { groupKey: 'part-6', groupLabel: '第VI部', groupTitle: '数体・CM体とヘッケL関数' };
+    if (chapterNumber <= 47) {
+      return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '正値性と素数の分布' };
     }
-    if (chapterNumber <= 50) {
-      return { groupKey: 'part-7', groupLabel: '第VII部', groupTitle: '格子テータ級数と二つの保型形式' };
+    if (chapterNumber <= 51) {
+      return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: 'ひねった和に目標を移す' };
     }
-    if (chapterNumber <= 59) {
-      return { groupKey: 'part-8', groupLabel: '第VIII部', groupTitle: '連鎖テータリフトと主要不等式' };
+    if (chapterNumber <= 57) {
+      return { groupKey: 'part-10', groupLabel: '第X部', groupTitle: '数体で素数を分ける' };
     }
-    return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };
+    if (chapterNumber <= 61) {
+      return { groupKey: 'part-11', groupLabel: '第XI部', groupTitle: '格子から係数を取り出す' };
+    }
+    if (chapterNumber <= 65) {
+      return { groupKey: 'part-12', groupLabel: '第XII部', groupTitle: '格子の対称性と内積' };
+    }
+    if (chapterNumber <= 69) {
+      return { groupKey: 'part-13', groupLabel: '第XIII部', groupTitle: '可除性の得と損' };
+    }
+    if (chapterNumber <= 75) {
+      return { groupKey: 'part-14', groupLabel: '第XIV部', groupTitle: '独立な像と体積の上限' };
+    }
+    if (chapterNumber <= 81) {
+      return { groupKey: 'part-15', groupLabel: '第XV部', groupTitle: '体積の下限から零点へ' };
+    }
+    if (chapterNumber <= 86) {
+      return { groupKey: 'part-16', groupLabel: '第XVI部', groupTitle: '証明の版と検証' };
+    }
+    return { groupKey: 'part-17', groupLabel: '第XVII部', groupTitle: '素数の問いに帰る' };
   }
   if (kind === 'epilogue') {
-    return { groupKey: 'part-9', groupLabel: '第IX部', groupTitle: '形式検証とリーマン予想のその先' };
+    return { groupKey: 'part-17', groupLabel: '第XVII部', groupTitle: '素数の問いに帰る' };
   }
   return { groupKey: 'closing', groupLabel: '巻末', groupTitle: '補遺と参考文献' };
 }

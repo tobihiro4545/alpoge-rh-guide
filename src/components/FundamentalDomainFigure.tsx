@@ -217,7 +217,7 @@ const Y_TICKS = [
 ] as const;
 
 /* ============================================================================
- * メイン静止図コンポーネント：fig-47-01（基本領域の辺はどこと重なるか）
+ * メイン静止図コンポーネント：fig-59-01（基本領域の辺はどこと重なるか）
  * ============================================================================ */
 
 export function FundamentalDomainFigure() {
@@ -234,8 +234,8 @@ export function FundamentalDomainFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="静止図 47.1 基本領域の辺はどこと重なるか"
-      title="静止図 47.1　基本領域の辺はどこと重なるか"
+      ariaLabel="静止図 59.1 基本領域の辺はどこと重なるか"
+      title="静止図 59.1　基本領域の辺はどこと重なるか"
       subtitle={
         <>
           基本領域 <MathInline tex="\mathcal{F}=\{\tau=x+iy\in\mathbb{H}:|x|\le\tfrac{1}{2},\ |\tau|\ge 1\}" />{' '}
@@ -248,7 +248,7 @@ export function FundamentalDomainFigure() {
           縦横同縮尺（円は原点中心・半径 <MathInline tex="1" />）。
           <MathInline tex="T,S" /> 自体は正則写像で上半平面の向きを保ちますが、隣接領域{' '}
           <MathInline tex="T(\mathcal{F}),S(\mathcal{F})" /> の内部が境界の反対側にあるため、
-          <MathInline tex="\partial\mathcal{F}" /> の進行方向とは逆向きに重なります（定理 47.1・定理 47.3）。
+          <MathInline tex="\partial\mathcal{F}" /> の進行方向とは逆向きに重なります（定理 59.1・定理 60.1）。
         </>
       }
     >

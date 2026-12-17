@@ -74,7 +74,7 @@ function buildLinearTicks(lo: number, hi: number, step: number): readonly number
 }
 
 /* ============================================================================
- * fig-36-01 検算用純関数：ランダウの定理のテイラー円板と実特異点
+ * fig-42-01 検算用純関数：ランダウの定理のテイラー円板と実特異点
  * ============================================================================ */
 
 export const LANDAU_K_MAX = 60;
@@ -228,7 +228,7 @@ export function computeLandauTaylorData(
 }
 
 /* ============================================================================
- * fig-36-01 左図：複素平面の同縮尺 SVG（近接点ラベルを避け凡例へ整理）
+ * fig-42-01 左図：複素平面の同縮尺 SVG（近接点ラベルを避け凡例へ整理）
  * ============================================================================ */
 
 function LandauComplexPlaneSvg({
@@ -424,7 +424,7 @@ function LandauComplexPlaneSvg({
 }
 
 /* ============================================================================
- * 対話型図解 36.1：ランダウの定理のテイラー円板と実特異点（fig-36-01）
+ * 対話型図解 42.1：ランダウの定理のテイラー円板と実特異点（fig-42-01）
  * ============================================================================ */
 
 const FIG31_1_X_TICKS = [0, 10, 20, 30, 40, 50, 60] as const;
@@ -506,8 +506,8 @@ export function LandauTaylorDiskFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図36.1 ランダウの定理のテイラー円板と実特異点の対話図解"
-      title="図 36.1　ランダウの定理のテイラー円板と実特異点"
+      ariaLabel="図42.1 ランダウの定理のテイラー円板と実特異点の対話図解"
+      title="図 42.1　ランダウの定理のテイラー円板と実特異点"
       subtitle={
         <>
           左図は収束軸 <MathInline tex="\sigma_c = 1" /> に対し、仮に <MathInline tex="1" /> の半径 <MathInline tex="r" /> 近傍へ正則延長できたとしたときの <MathInline tex="\sigma = 1 + r/4" />・半径 <MathInline tex="R = r/2" /> のテイラー円板です（右の具体例の実際の正則域ではありません）。右図は実際に <MathInline tex="s = 1" /> に極を持つ級数 <MathInline tex="F(s) = \sum_{k\ge 0} 2^{k(1-s)}" /> の <MathInline tex="K = 0..60" /> 部分和と内側 <MathInline tex="j = 0..J" /> 打切り展開を比較します。
@@ -668,7 +668,7 @@ export function LandauTaylorDiskFigure() {
           </div>
 
           <div className="p3-control-block">
-            <div className="p3-btn-row" role="group" aria-label="図36.1 プリセット">
+            <div className="p3-btn-row" role="group" aria-label="図42.1 プリセット">
               <button
                 type="button"
                 className={`p3-chip-btn is-sm${safeRatioStep === 6 ? ' is-active' : ''}`}
@@ -782,7 +782,7 @@ export function LandauTaylorDiskFigure() {
 }
 
 /* ============================================================================
- * fig-37-01 検算用純関数：仮想の零点と片側上界（単一共役対モデル）
+ * fig-43-01 検算用純関数：仮想の零点と片側上界（単一共役対モデル）
  * ============================================================================ */
 
 export const ZERO_MODEL_U_MAX = 60;
@@ -981,7 +981,7 @@ export function computeZeroPairModelData(
 }
 
 /* ============================================================================
- * 対話型図解 37.1：仮想の零点と片側上界（fig-37-01）
+ * 対話型図解 43.1：仮想の零点と片側上界（fig-43-01）
  * ============================================================================ */
 
 const FIG31_2_LEFT_X_TICKS = [0, 10, 20, 30, 40, 50, 60] as const;
@@ -1149,11 +1149,11 @@ export function LandauZeroModelFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="図37.1 仮想の零点と片側上界の対話図解"
-      title="図 37.1　仮想の零点と片側上界（単一共役対モデル）"
+      ariaLabel="図43.1 仮想の零点と片側上界の対話図解"
+      title="図 43.1　仮想の零点と片側上界（単一共役対モデル）"
       subtitle={
         <>
-          定理 37.1 の <MathInline tex="G(x) = \sum \Lambda(n)(x/n - 1)_+ - x\log x + (1 + \gamma_E)x" /> のメリン変換{' '}
+          定理 43.1 の <MathInline tex="G(x) = \sum \Lambda(n)(x/n - 1)_+ - x\log x + (1 + \gamma_E)x" /> のメリン変換{' '}
           <MathInline tex="-\zeta'(s)/[\zeta(s)s(s-1)] - 1/(s-1)^2 + (1+\gamma_E)/(s-1)" /> を念頭に、実際の零点を主張せず<strong>仮想の単純零点</strong> <MathInline tex="\rho = \beta + i\tau" /> と共役 <MathInline tex="\bar\rho" /> の寄与だけを <MathInline tex="x^{1/2}" /> で割ったモデル <MathInline tex="W(u) = 2e^{(\beta-1/2)u}\operatorname{Re}[e^{i\tau u}/(\rho(1-\rho))]" />（<MathInline tex="u=\log x" />）を観察します。
         </>
       }
@@ -1170,7 +1170,7 @@ export function LandauZeroModelFigure() {
           </div>
         </div>
       }
-      disclaimer="注意：本図は実際の ζ(s) の零点の存在を主張するものではなく、仮想の単一共役対（τ は教材用仮値）だけを取り出した模型です。位相の山は cos(τu−φ)=1 の点であり W(u) 自体の極大点とは限りません。窓内で W(u*) > 1 となっても、他の零点や残余項の相殺を含む G(x) 本体の証明にはなりません。定理 37.1 の厳密な証明は本文の高階微分とコーシーの評価式を参照してください。"
+      disclaimer="注意：本図は実際の ζ(s) の零点の存在を主張するものではなく、仮想の単一共役対（τ は教材用仮値）だけを取り出した模型です。位相の山は cos(τu−φ)=1 の点であり W(u) 自体の極大点とは限りません。窓内で W(u*) > 1 となっても、他の零点や残余項の相殺を含む G(x) 本体の証明にはなりません。定理 43.1 の厳密な証明は本文の高階微分とコーシーの評価式を参照してください。"
     >
       <PartThreeColumns placement="top" ratio="1:1">
         <PartThreePlotCard
@@ -1324,7 +1324,7 @@ export function LandauZeroModelFigure() {
           </div>
 
           <div className="p3-control-block">
-            <div className="p3-btn-row" role="group" aria-label="図37.1 プリセット">
+            <div className="p3-btn-row" role="group" aria-label="図43.1 プリセット">
               <button
                 type="button"
                 className={`p3-chip-btn is-sm${safeBetaTick === 50 && safeTauTick === 30 && safeU === 16 ? ' is-active' : ''}`}
@@ -1444,7 +1444,7 @@ export function LandauZeroModelFigure() {
 
           <div className="p3-insight-box is-info">
             <strong>読み取りの注意点：</strong>
-            ここでの山は余弦が <MathInline tex="1" /> になる<strong>位相の山</strong>であり、<MathInline tex="\beta > 0.5" /> では振幅が増えるため <MathInline tex="W(u)" /> 自体の極大点とは少しずれます。また複数零点の相殺を含む定理 37.1 の証明は、単一零点の波ではなく本文の高階微分で行います。
+            ここでの山は余弦が <MathInline tex="1" /> になる<strong>位相の山</strong>であり、<MathInline tex="\beta > 0.5" /> では振幅が増えるため <MathInline tex="W(u)" /> 自体の極大点とは少しずれます。また複数零点の相殺を含む定理 43.1 の証明は、単一零点の波ではなく本文の高階微分で行います。
           </div>
         </div>
       </PartThreeColumns>

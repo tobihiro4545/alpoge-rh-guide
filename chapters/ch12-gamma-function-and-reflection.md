@@ -672,7 +672,7 @@ $$
 ゆえにすべての$s \in \Omega$で$F(s) = 2^{1 - 2s}\sqrt{\pi}$、すなわち$\Gamma(s)\Gamma\bigl(s + \frac{1}{2}\bigr) = 2^{1 - 2s}\sqrt{\pi}\,\Gamma(2s)$が成り立つ。$\blacksquare$
 
 ::: tip ここを覚えておこう（後の章への伏線）：相補公式と倍数公式がリーマンの関数等式を対称形へ変える
-<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1 - s)/2}\Gamma\bigl((1 - s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は第III部（<!--ch:fourier-->[第19章](./ch19-fourier-transform-and-inversion.md)<!--/ch-->）のフーリエ解析の土台にもなります。
+<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->・<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->でハンケル積分表示から最初に得られる$\zeta(s)$の関数等式は、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$を含む非対称な形をしています。そこに<!--ref:gamma-function#thm-12-3|定理 {n}.3-->[定理 12.3](#thm-12-3)<!--/ref--> (1)の相補公式と(3)の倍数公式を適用すると、$\Gamma(1 - s)$と$\sin\bigl(\frac{\pi s}{2}\bigr)$が組み替わり、$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1 - s)/2}\Gamma\bigl((1 - s)/2\bigr)\zeta(1 - s)$という$s \leftrightarrow 1 - s$の対称な形が得られます。また(2)のガウス積分は第III部（<!--ch:improper-schwartz..fourier-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)〜[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）のフーリエ解析の土台にもなります。
 :::
 
 ---

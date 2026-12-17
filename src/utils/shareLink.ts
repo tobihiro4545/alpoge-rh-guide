@@ -39,39 +39,39 @@ const LEGACY_SECTION_SHARE_ALIASES = new Map<
   [
     'finite-fields',
     new Map([
-      ['sec-26-1', { pageId: 'polynomial-rings', sectionId: 'sec-27-1' }],
-      ['sec-26-2', { pageId: 'polynomial-rings', sectionId: 'sec-27-2' }],
-      ['sec-26-3', { pageId: 'polynomial-rings', sectionId: 'sec-27-3' }],
-      ['sec-26-4', { pageId: 'polynomial-rings', sectionId: 'sec-27-4' }],
-      ['sec-26-5', { pageId: 'finite-fields', sectionId: 'sec-28-1' }],
-      ['sec-26-6', { pageId: 'finite-fields', sectionId: 'sec-28-2' }],
-      ['sec-26-7', { pageId: 'finite-fields', sectionId: 'sec-28-3' }],
-      ['sec-26-8', { pageId: 'finite-fields', sectionId: 'sec-28-4' }],
-      ['col-26-01', { pageId: 'finite-fields', sectionId: 'col-28-01' }]
+      ['sec-26-1', { pageId: 'polynomial-rings', sectionId: 'sec-32-1' }],
+      ['sec-26-2', { pageId: 'polynomial-rings', sectionId: 'sec-32-2' }],
+      ['sec-26-3', { pageId: 'polynomial-rings', sectionId: 'sec-32-3' }],
+      ['sec-26-4', { pageId: 'polynomial-rings', sectionId: 'sec-32-4' }],
+      ['sec-26-5', { pageId: 'finite-fields', sectionId: 'sec-33-1' }],
+      ['sec-26-6', { pageId: 'finite-fields', sectionId: 'sec-33-2' }],
+      ['sec-26-7', { pageId: 'finite-fields', sectionId: 'sec-33-3' }],
+      ['sec-26-8', { pageId: 'finite-fields', sectionId: 'sec-33-4' }],
+      ['col-26-01', { pageId: 'finite-fields', sectionId: 'col-33-01' }]
     ])
   ],
   [
     'frobenius-function-field',
     new Map([
-      ['sec-27-1', { pageId: 'frobenius-orbits', sectionId: 'sec-29-1' }],
-      ['sec-27-2', { pageId: 'frobenius-orbits', sectionId: 'sec-29-2' }],
-      ['sec-27-3', { pageId: 'frobenius-function-field', sectionId: 'sec-30-1' }],
-      ['sec-27-4', { pageId: 'frobenius-orbits', sectionId: 'sec-29-3' }],
-      ['sec-27-5', { pageId: 'frobenius-function-field', sectionId: 'sec-30-3' }],
-      ['sec-27-6', { pageId: 'frobenius-function-field', sectionId: 'sec-30-4' }],
-      ['sec-27-7', { pageId: 'frobenius-function-field', sectionId: 'sec-30-5' }],
-      ['col-27-01', { pageId: 'frobenius-function-field', sectionId: 'col-30-01' }]
+      ['sec-27-1', { pageId: 'frobenius-orbits', sectionId: 'sec-34-1' }],
+      ['sec-27-2', { pageId: 'frobenius-orbits', sectionId: 'sec-34-2' }],
+      ['sec-27-3', { pageId: 'frobenius-function-field', sectionId: 'sec-35-1' }],
+      ['sec-27-4', { pageId: 'frobenius-orbits', sectionId: 'sec-34-3' }],
+      ['sec-27-5', { pageId: 'frobenius-function-field', sectionId: 'sec-35-3' }],
+      ['sec-27-6', { pageId: 'frobenius-function-field', sectionId: 'sec-35-4' }],
+      ['sec-27-7', { pageId: 'frobenius-function-field', sectionId: 'sec-35-5' }],
+      ['col-27-01', { pageId: 'frobenius-function-field', sectionId: 'col-35-01' }]
     ])
   ],
   [
     'congruence-zeta',
     new Map([
-      ['sec-28-1', { pageId: 'curve-models-zeta', sectionId: 'sec-31-1' }],
-      ['sec-28-2', { pageId: 'curve-models-zeta', sectionId: 'sec-31-3' }],
-      ['sec-28-3', { pageId: 'congruence-zeta', sectionId: 'sec-32-1' }],
-      ['sec-28-4', { pageId: 'congruence-zeta', sectionId: 'sec-32-3' }],
-      ['sec-28-5', { pageId: 'congruence-zeta', sectionId: 'sec-32-4' }],
-      ['col-28-01', { pageId: 'congruence-zeta', sectionId: 'col-32-01' }]
+      ['sec-28-1', { pageId: 'curve-models-zeta', sectionId: 'sec-36-1' }],
+      ['sec-28-2', { pageId: 'closed-points-euler-product', sectionId: 'sec-37-1' }],
+      ['sec-28-3', { pageId: 'congruence-zeta', sectionId: 'sec-38-1' }],
+      ['sec-28-4', { pageId: 'congruence-zeta', sectionId: 'sec-38-3' }],
+      ['sec-28-5', { pageId: 'congruence-zeta', sectionId: 'sec-38-4' }],
+      ['col-28-01', { pageId: 'congruence-zeta', sectionId: 'col-38-01' }]
     ])
   ]
 ]);
@@ -91,33 +91,167 @@ function getCurrentNumericChapter(page: BookPageNavItem): number | undefined {
   return undefined;
 }
 
-function resolveShiftedV52SectionId(
+type LegacySectionTarget = number | readonly [pageId: string, target: number | string];
+type LegacyColumnTarget = string | readonly [pageId: string, sectionId: string];
+
+interface LegacyChapterShareEntry {
+  readonly ch: number;
+  readonly s: readonly LegacySectionTarget[];
+  readonly col?: LegacyColumnTarget;
+}
+
+// v5.3 公開章（1..61）および v5.2（旧章番号 - 1、sec-0-* / col-00-01 を含む）の共有 URL 互換表
+const LEGACY_V5_CHAPTER_SHARE_MAP: Readonly<Record<string, LegacyChapterShareEntry>> = {
+  preface: { ch: 1, s: [1, 2, 3, 4] },
+  'arithmetic-abel': { ch: 2, s: [1, 2, 3, 4] },
+  'prime-map': { ch: 3, s: [1, 2, 3, 4, 5] },
+  'zeta-euler': { ch: 4, s: [1, 2, 3, 4, 5] },
+  'zeta-wall': { ch: 5, s: [1, 2, 3, 4, 5] },
+  'complex-powers': { ch: 6, s: [1, 2, 3, 4, 5] },
+  'cauchy-integral': { ch: 7, s: [1, 2, 3, 4, 5] },
+  'identity-continuation': { ch: 8, s: [1, 2, 3, 4, 5] },
+  residues: { ch: 9, s: [1, 2, 3, 4, 5] },
+  'argument-products': { ch: 10, s: [1, 2, 3, 4] },
+  'infinite-products': { ch: 11, s: [1, 2, 3, 4] },
+  'gamma-function': { ch: 12, s: [1, 2, 3, 4] },
+  continuation: { ch: 13, s: [1, 2, 3, 4] },
+  'functional-equation': { ch: 14, s: [1, 2, 3, 4] },
+  'stirling-jensen': { ch: 15, s: [1, 2, 3, 4] },
+  'hadamard-product': { ch: 16, s: [1, 2, 3, 4] },
+  zeros: { ch: 17, s: [1, 2, 3, 5, 6] },
+  'improper-schwartz': { ch: 18, s: [['improper-integrals-fubini', 1], ['improper-integrals-fubini', 2], 1, 3], col: 'improper-integrals-fubini' },
+  fourier: { ch: 19, s: [['improper-schwartz', 2], 1, 3, 4] },
+  'poisson-theta': { ch: 20, s: [1, 2, 3, 4] },
+  mellin: { ch: 21, s: [1, ['mollifiers-smoothed-primes', 1], ['mollifiers-smoothed-primes', 3], 3], col: 'mollifiers-smoothed-primes' },
+  'distributions-weil': { ch: 22, s: [1, 2, ['weil-explicit-formula', 1], 4], col: 'weil-explicit-formula' },
+  'perron-distributions': { ch: 23, s: [1, 2, 3, 4] },
+  'explicit-formula': { ch: 24, s: [1, 2, 3, 4] },
+  'riemann-1859': { ch: 25, s: [1, 2, 3, ['riemann-prime-formula', 2], 4], col: 'riemann-prime-formula' },
+  pnt: { ch: 26, s: [1, 3, ['zero-free-classical-wall', 1], 4] },
+  'polynomial-rings': { ch: 27, s: [1, 2, 3, 4, 6] },
+  'finite-fields': { ch: 28, s: [1, 2, 3, 4] },
+  'frobenius-orbits': { ch: 29, s: [1, 2, 3, 4] },
+  'frobenius-function-field': { ch: 30, s: [1, 2, 3, 4, 5] },
+  'curve-models-zeta': { ch: 31, s: [1, 3, ['closed-points-euler-product', 1], ['closed-points-euler-product', 2], 4], col: 'closed-points-euler-product' },
+  'congruence-zeta': { ch: 32, s: [1, 2, 3, 4] },
+  'hasse-derivatives': { ch: 33, s: [1, 2, 3, 5] },
+  'quadratic-twists-auxiliary': { ch: 34, s: [1, 2, 3, 4, 6] },
+  stepanov: { ch: 35, s: [1, 2, 3, 4, 5] },
+  'landau-positivity': { ch: 36, s: [1, 2, 3, 4] },
+  'smoothed-reduction': { ch: 37, s: [1, 2, 3, 4] },
+  'dirichlet-characters': { ch: 38, s: [1, 2, 3, 4] },
+  'dirichlet-l-continuation': { ch: 39, s: [1, 2, 3, 4, 5] },
+  'primes-in-progressions': { ch: 40, s: [['l1-nonvanishing', 1], ['l1-nonvanishing', 2], 1, 2, 3], col: 'l1-nonvanishing' },
+  'gauss-sums-functional-eq': { ch: 41, s: [1, 2, ['twisted-theta-functional-eq', 1], ['twisted-theta-functional-eq', 3], 4] },
+  'dirichlet-grh': { ch: 42, s: [1, ['quadratic-twist-reduction', 1], ['quadratic-twist-reduction', 2], ['quadratic-twist-reduction', 3], 3], col: 'quadratic-twist-reduction' },
+  'number-fields': { ch: 43, s: [1, 2, 3, ['prime-ideal-factorization', 1], ['prime-ideal-factorization', 2], 4], col: 'prime-ideal-factorization' },
+  'cm-fields-inert-primes': { ch: 44, s: [['prime-splitting-quadratic', 1], ['prime-splitting-quadratic', 3], 1, 2, 3, 4] },
+  'dedekind-hecke': { ch: 45, s: [1, 3, ['hecke-l-functions', 1], ['hecke-l-functions', 2], 4], col: 'hecke-l-functions' },
+  'lattice-poisson-theta': { ch: 46, s: [1, 2, 4, 5, 6] },
+  'modular-forms-theta': { ch: 47, s: [1, 2, 3, ['valence-formula-eisenstein', 2], 4] },
+  'lattice-theta-poincare': { ch: 48, s: [['valence-formula-eisenstein', 3], 1, 2, 3, 5] },
+  'hermitian-lattices': { ch: 49, s: [1, 2, 3, ['hermitian-class-finiteness', 1], 4], col: 'hermitian-class-finiteness' },
+  'algebraic-automorphic-forms': { ch: 50, s: [1, 2, 4, ['mass-inner-product-theta', 1], ['mass-inner-product-theta', 2], 5], col: 'mass-inner-product-theta' },
+  'cm-theta-behrend': { ch: 51, s: [1, 3, ['inert-prime-divisibility', 1], ['inert-prime-divisibility', 3], 5] },
+  'behrend-iwasawa-tower': { ch: 52, s: [1, 2, 3, ['admissible-data-scales', 1], ['admissible-data-scales', 2], 4], col: 'admissible-data-scales' },
+  'seesaw-theta-chains': { ch: 53, s: [['theta-kernels-seesaw', 1], ['theta-kernels-seesaw', 2], ['theta-kernels-seesaw', 3], 1, 2, 3, 4] },
+  'theta-lifts': { ch: 54, s: [['second-moment-preimage', 1], ['second-moment-preimage', 2], ['second-moment-preimage', 3], ['second-moment-preimage', 4], 1, 2, 4], col: 'second-moment-preimage' },
+  'gram-upper-bound': { ch: 55, s: [['covolume-simultaneous-index', 1], ['covolume-simultaneous-index', 2], ['covolume-simultaneous-index', 3], ['covolume-simultaneous-index', 4], 1, 3, 4], col: 'covolume-simultaneous-index' },
+  'doubling-rallis': { ch: 56, s: [1, 2, 3, ['chain-determinant-hecke-ratios', 1], ['chain-determinant-hecke-ratios', 2], ['chain-determinant-hecke-ratios', 3], 4], col: 'chain-determinant-hecke-ratios' },
+  'arithmetic-lower-bound': { ch: 57, s: [['height-product-formula', 1], ['height-product-formula', 2], ['height-product-formula', 3], 1, 2, 4, 5], col: 'height-product-formula' },
+  'main-inequality': { ch: 58, s: [1, 3, 4, ['grh-rh-completion', 1], ['grh-rh-completion', 2], 5], col: 'grh-rh-completion' },
+  'long-window-comparison': { ch: 59, s: [['original-main-inequality-cells', 1], ['original-main-inequality-cells', 2], ['original-main-inequality-cells', 3], 1, 2, 3, 4] },
+  'lean-verification': { ch: 60, s: [1, 2, 3, ['final-theorems-statement-comparison', 1], 4] },
+  'verification-stages': { ch: 61, s: [['final-theorems-statement-comparison', 3], 1, 2, 3, 4, 5] }
+};
+
+function resolveLegacyV5ShareTarget(
   page: BookPageNavItem,
   rawSection: string
-): string | undefined {
-  const currentChapterNum = getCurrentNumericChapter(page);
-  if (currentChapterNum === undefined) {
+): { pageId: string; sectionId: string } | undefined {
+  if (!Object.prototype.hasOwnProperty.call(LEGACY_V5_CHAPTER_SHARE_MAP, page.id)) {
     return undefined;
   }
-  const previousChapterNum = currentChapterNum - 1;
+  const legacy = LEGACY_V5_CHAPTER_SHARE_MAP[page.id];
+  const v53Ch = String(legacy.ch);
+  const v52Ch = String(legacy.ch - 1);
 
   const secMatch = rawSection.match(/^sec-(\d+)-(\d+)$/);
-  if (secMatch && secMatch[1] === String(previousChapterNum)) {
-    const shiftedId = `sec-${currentChapterNum}-${secMatch[2]}`;
-    if (page.sections.some((s) => s.id === shiftedId)) {
-      return shiftedId;
+  if (secMatch && (secMatch[1] === v53Ch || secMatch[1] === v52Ch)) {
+    const oldSecNum = Number.parseInt(secMatch[2], 10);
+    if (secMatch[2] !== String(oldSecNum) || oldSecNum < 1 || oldSecNum > legacy.s.length) {
+      return undefined;
+    }
+    const target = legacy.s[oldSecNum - 1];
+    const targetPageId = typeof target === 'number' ? page.id : target[0];
+    const targetPage = PUBLIC_BOOK_PAGE_MAP.get(targetPageId);
+    if (!targetPage) {
+      return undefined;
+    }
+    const targetRef = typeof target === 'number' ? target : target[1];
+    let targetSectionId: string | undefined;
+    if (typeof targetRef === 'string') {
+      targetSectionId = targetRef;
+    } else {
+      const targetCh = getCurrentNumericChapter(targetPage);
+      if (targetCh !== undefined) {
+        targetSectionId = `sec-${targetCh}-${targetRef}`;
+      }
+    }
+    if (targetSectionId && targetPage.sections.some((s) => s.id === targetSectionId)) {
+      return { pageId: targetPage.id, sectionId: targetSectionId };
     }
     return undefined;
   }
 
   const colMatch = rawSection.match(/^col-(\d{2,})-(\d+)$/);
-  if (colMatch && colMatch[1] === String(previousChapterNum).padStart(2, '0')) {
-    const shiftedId = `col-${String(currentChapterNum).padStart(2, '0')}-${colMatch[2]}`;
-    if (page.sections.some((s) => s.id === shiftedId)) {
-      return shiftedId;
+  if (
+    colMatch &&
+    colMatch[2] === '01' &&
+    (colMatch[1] === v53Ch.padStart(2, '0') || colMatch[1] === v52Ch.padStart(2, '0'))
+  ) {
+    const colTarget = legacy.col;
+    const targetPageId =
+      colTarget === undefined
+        ? page.id
+        : typeof colTarget === 'string'
+          ? colTarget
+          : colTarget[0];
+    const targetPage = PUBLIC_BOOK_PAGE_MAP.get(targetPageId);
+    if (!targetPage) {
+      return undefined;
+    }
+    let targetSectionId: string | undefined;
+    if (colTarget !== undefined && typeof colTarget !== 'string') {
+      targetSectionId = colTarget[1];
+    } else {
+      const targetCh = getCurrentNumericChapter(targetPage);
+      if (targetCh !== undefined) {
+        targetSectionId = `col-${String(targetCh).padStart(2, '0')}-01`;
+      }
+    }
+    if (targetSectionId && targetPage.sections.some((s) => s.id === targetSectionId)) {
+      return { pageId: targetPage.id, sectionId: targetSectionId };
     }
   }
 
+  return undefined;
+}
+
+const SHARE_EDITION_PARAM = 'edition';
+const CURRENT_SHARE_EDITION = '6';
+
+function resolveConflictingLegacyV5ShareTarget(
+  page: BookPageNavItem,
+  sectionId: string
+): { pageId: string; sectionId: string } | undefined {
+  const legacyTarget = resolveLegacyV5ShareTarget(page, sectionId);
+  if (
+    legacyTarget &&
+    (legacyTarget.pageId !== page.id || legacyTarget.sectionId !== sectionId)
+  ) {
+    return legacyTarget;
+  }
   return undefined;
 }
 
@@ -189,7 +323,10 @@ export function buildPublicShareUrl(pageId?: string, sectionId?: string): string
   if (sectionId) {
     const validSection = page.sections.find((s) => s.id === sectionId);
     if (validSection) {
-      return `${baseUrl}?page=${encodeURIComponent(page.id)}&section=${encodeURIComponent(validSection.id)}`;
+      const editionSuffix = resolveConflictingLegacyV5ShareTarget(page, validSection.id)
+        ? `&${SHARE_EDITION_PARAM}=${CURRENT_SHARE_EDITION}`
+        : '';
+      return `${baseUrl}?page=${encodeURIComponent(page.id)}&section=${encodeURIComponent(validSection.id)}${editionSuffix}`;
     }
   }
 
@@ -214,13 +351,20 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
 
   const rawSection = params.get('section')?.trim() ?? '';
   if (rawSection) {
+    const rawEdition = params.get(SHARE_EDITION_PARAM)?.trim() ?? '';
     if (page.sections.some((s) => s.id === rawSection)) {
+      if (rawEdition !== CURRENT_SHARE_EDITION) {
+        const conflictingLegacyTarget = resolveConflictingLegacyV5ShareTarget(page, rawSection);
+        if (conflictingLegacyTarget) {
+          return conflictingLegacyTarget;
+        }
+      }
       return { pageId: page.id, sectionId: rawSection };
     }
 
-    const shiftedSectionId = resolveShiftedV52SectionId(page, rawSection);
-    if (shiftedSectionId) {
-      return { pageId: page.id, sectionId: shiftedSectionId };
+    const legacyV5Target = resolveLegacyV5ShareTarget(page, rawSection);
+    if (legacyV5Target) {
+      return legacyV5Target;
     }
 
     const legacyTarget = LEGACY_SECTION_SHARE_ALIASES.get(page.id)?.get(rawSection);
@@ -241,11 +385,16 @@ export function clearShareQueryParams(): void {
   }
   try {
     const url = new URL(window.location.href);
-    if (!url.searchParams.has('page') && !url.searchParams.has('section')) {
+    if (
+      !url.searchParams.has('page') &&
+      !url.searchParams.has('section') &&
+      !url.searchParams.has(SHARE_EDITION_PARAM)
+    ) {
       return;
     }
     url.searchParams.delete('page');
     url.searchParams.delete('section');
+    url.searchParams.delete(SHARE_EDITION_PARAM);
     const nextSearch = url.searchParams.toString();
     const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
     window.history.replaceState(window.history.state, '', nextUrl);

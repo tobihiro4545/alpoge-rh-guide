@@ -1,0 +1,520 @@
+# 第<!--chnum:algebraic-automorphic-forms-->64<!--/chnum-->章 総定値ユニタリ群と二重剰余類——局所格子の貼り合わせと代数的保型形式の空間
+
+<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->ではガウス整数環$\mathbb{Z}[i]$上に、すべての素数$p$で局所同型でありながら大域的には同型でない$2$つのエルミート格子$L_1, L_2$（グラム行列$H_1 = \operatorname{diag}(1, 5)$と$H_2 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$）を構成した。同じ属に含まれる大域的等長同型類は常に有限個であり、この例ではちょうど$2$つに限られる。
+
+この$2$個の格子類に数の組$(2, -1)$を載せ、それぞれの自己同型群の位数$16$と$8$で割って<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数を組み合わせた関数
+
+$$
+\frac{1}{8}\bigl(\theta_{L_1}(\tau) - \theta_{L_2}(\tau)\bigr) = \frac{1}{2}e(\tau) + \cdots
+$$
+
+を作ると、定数項が消えるだけでなく、上半平面$\mathbb{H}$上で重さ$2$の反転則$\tau \mapsto -\frac{1}{20\tau}$が現れる。なぜ大域非同型な$2$つの格子$L_1, L_2$のテータ級数が**共通の反転則**をもつのか。そしてなぜ自己同型群の位数の逆数$\frac{1}{16}, \frac{1}{8}$で測った内積で**定数形式と直交する組**$(2, -1)$をとると定数項が消えるのか。
+
+さらに、すべての実素点で正定値なユニタリ群の上では、連続的な上半平面$\mathbb{H}$の代わりに何が保型形式の舞台になり、どのような内積が入るのか。本章は第VII部の結びとして総定値ユニタリ群上の**代数的保型形式**と質量重み付き内積を定式化し、古典的モジュラー形式との違いとつながりを具体例で確かめる。
+
+---
+
+<a id="sec-64-1"></a>
+## §64.1 総定値ユニタリ群
+
+::: prereq
+### CM体と内在的複素共役 | <!--ref:cm-fields-inert-primes#def-55-1|第{n}章 §{n}.1 定義 {n}.1-->[第55章 §55.1 定義 55.1](./ch55-cm-fields-and-inert-primes.md#def-55-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-55-1|命題 {n}.1-->[命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref-->
+総実体$F = E^+$上の総虚$2$次拡大としてのCM体$E$、すべての複素埋め込みで複素共役に一致する内在的複素共役$\tau_E$、および$\sigma(\beta^2) < 0$なる生成元$\beta$。
+
+### 総正定値エルミート空間・$\mathcal{O}_E$-格子と有理トレース形式 | <!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->・<!--ref:hermitian-lattices#def-62-2|定義 {n}.2-->[定義 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-2)<!--/ref-->・<!--ref:hermitian-lattices#thm-62-1|定理 {n}.1-->[定理 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-1)<!--/ref-->
+第$1$変数$\tau_E$-反線形・第$2$変数$E$-線形の総正定値エルミート形式$h$、ユニタリ群$\mathrm{U}(V, h)$、$\mathcal{O}_E$-格子の$\mathbb{Z}$-自由性、および有理トレース形式$B$。
+
+### $p$進整数環・属と合同レベル構造 | <!--ref:hermitian-lattices#def-62-3|第{n}章 定義 {n}.3-->[第62章 定義 62.3](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-3)<!--/ref-->・<!--ref:hermitian-lattices#lem-62-1|補題 {n}.1-->[補題 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#lem-62-1)<!--/ref-->・<!--ref:hermitian-lattices#def-62-4|定義 {n}.4-->[定義 62.4](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-4)<!--/ref-->・<!--ref:hermitian-lattices#thm-62-2|定理 {n}.2-->[定理 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-2)<!--/ref-->
+$\mathbb{Z}_p$と有限分岐逆極限、属$\operatorname{Gen}(L_0)$と表現行列、法$N$の合同レベル構造、および$p$進同型からの$h$座標の自動一致。
+:::
+
+### 実素点のコンパクト性と対称領域の退化
+
+<!--ref:cm-fields-inert-primes#def-55-1|第{n}章 定義 {n}.1-->[第55章 定義 55.1](./ch55-cm-fields-and-inert-primes.md#def-55-1)<!--/ref-->および<!--ref:cm-fields-inert-primes#prop-55-1|命題 {n}.1-->[命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref-->のCM体$E$とその最大総実部分体$F := E^+$（$[F : \mathbb{Q}] = d \ge 1,\ [E : F] = 2$）、内在的複素共役$\tau_E$を固定する。この上で、<!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->の有限次元$E$-ベクトル空間$V$（$\dim_E V = r \ge 1$）と総正定値エルミート形式$h\colon V \times V \to E$を$1$つ固定しよう。以下、大域ユニタリ群$\mathrm{U}(V, h)$を$F$-有理点の群として$G(F) := \mathrm{U}(V, h)$と記す。前章の定義どおり属の格子はいずれもこの$V$内で考えるため、各格子$L$の自己同型群$\operatorname{Aut}(L)$はすべて$G(F)$の部分群になる。
+
+まず、群$G$の**実素点**における局所群を定めよう。総実体$F$は$[F : \mathbb{Q}] = d$個の相異なる実埋め込み$\sigma\colon F \hookrightarrow \mathbb{R}$をもち、各$\sigma$（またはそれによる完備化$F_\sigma \cong \mathbb{R}$）を$F$の**実素点**（real place）とよぶ。<!--ref:cm-fields-inert-primes#prop-55-1|第{n}章 命題 {n}.1-->[第55章 命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref--> (1)により$E = F(\beta)$かつ$\delta := \beta^2 \in F^\times$は全$\sigma$で$\sigma(\delta) < 0$を満たすから、各$\sigma$に対し
+
+$$
+\iota_\sigma(x + y\beta) := \sigma(x) + i\sqrt{-\sigma(\delta)}\,\sigma(y) \qquad (x, y \in F)
+$$
+
+とおけば$E$の複素埋め込み$\iota_\sigma\colon E \hookrightarrow \mathbb{C}$が定まり、$\iota_\sigma \circ \tau_E = \overline{\iota_\sigma}$を満たす。そこで$V$の$E$-基底$(e_1, \dots, e_r)$を$1$つ選び、$h$のグラム行列$H := (h(e_j, e_k)) \in M_r(E)$の像$H_\sigma := \iota_\sigma(H) \in M_r(\mathbb{C})$を用いて、実素点$\sigma$におけるユニタリ群を
+
+$$
+G(F_\sigma) := \bigl\{A \in \mathrm{GL}_r(\mathbb{C}) : A^* H_\sigma A = H_\sigma\bigr\}
+$$
+
+と定義する。基底や複素埋め込みを取り替えても同型な位相群が定まる<!--mn:mn-64-1-->。
+
+::: margin mn-64-1 | 基底と埋め込みの取り替え | 基底や複素埋め込みを取り替えても同型な位相群が定まる
+基底を$(e_1, \dots, e_r)C$（$C \in \mathrm{GL}_r(E)$）へ変えると$A \mapsto \iota_\sigma(C)^{-1} A \iota_\sigma(C)$が同型を与え、共役な埋め込み$\overline{\iota_\sigma}$を選んだ場合も$\overline{H_\sigma} = {}^t H_\sigma$より$A \mapsto \overline{A}$が位相群の同型を与えます。
+:::
+
+ここで、<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の$\mathrm{SL}_2(\mathbb{R})$と何が違うのかを直接の計算で比べよう。たとえば不定値対称行列$\operatorname{diag}(1, -1)$を保つ双曲回転行列$\begin{pmatrix} \cosh u & \sinh u \\ \sinh u & \cosh u \end{pmatrix}$（$u \in \mathbb{R}$）では成分が$u \to \infty$で発散し、$\mathrm{SL}_2(\mathbb{R})$も非有界（非コンパクト）な群である。$\mathrm{SL}_2(\mathbb{R})$が上半平面$\mathbb{H}$に一次分数変換$g \cdot \tau = \frac{a\tau + b}{c\tau + d}$で作用するとき、任意の$x + iy \in \mathbb{H}$（$y > 0$）に対して
+
+$$
+g_{x, y} := \begin{pmatrix} \sqrt{y} & x/\sqrt{y} \\ 0 & 1/\sqrt{y} \end{pmatrix} \in \mathrm{SL}_2(\mathbb{R})
+$$
+
+が$g_{x, y} \cdot i = x + iy$を与えるため基点$i$の軌道は$\mathbb{H}$全体に広がる。さらに$i$の固定部分群は
+
+$$
+\begin{aligned}
+\frac{ai + b}{ci + d} = i
+&\iff ai + b = -c + di \\
+&\iff a = d,\ b = -c
+\end{aligned}
+$$
+
+および$ad - bc = 1$より$a^2 + c^2 = 1$、すなわちコンパクト部分群$\mathrm{SO}(2)$に一致し、商空間$\mathrm{SL}_2(\mathbb{R})/\mathrm{SO}(2)$が$2$次元の連続的な対称領域$\mathbb{H}$と全単射に対応した。
+
+これに対し、総正定値エルミート空間$(V, h)$ではすべての実素点$\sigma$で形式$H_\sigma$が正定値となる。次節の<!--ref:algebraic-automorphic-forms#thm-64-1|§{n}.2 定理 {n}.1-->[§64.2 定理 64.1](#thm-64-1)<!--/ref--> (1)で証明する通り、各実素点のユニタリ群$G(F_\sigma)$自体がコンパクト群になる。したがって極大コンパクト部分群として$G(F_\sigma)$自身をとることになり、商空間$G(F_\sigma)/G(F_\sigma)$は$1$点に退化する。実素点に連続的な自由度が残らない代わりに、有限素点側の離散的な二重剰余類集合が算術の舞台になる。
+
+### 合同レベル模型との差異と持ち上げの反例
+
+有限素点側の舞台となる原型は<!--ref:hermitian-lattices#def-62-4|第{n}章 定義 {n}.4-->[第62章 定義 62.4](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-4)<!--/ref-->と<!--ref:hermitian-class-finiteness#thm-63-1|第{n}章 定理 {n}.1-->[第63章 定理 63.1](./ch63-hermitian-reduction-and-class-finiteness.md#thm-63-1)<!--/ref-->に現れていた。基準格子$L_0 \subset V$の属$\operatorname{Gen}(L_0)$に属する格子$L \subset V$と、法$N \in \mathbb{N}$の合同レベル構造$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$の組$(L, \eta)$に対し、$\gamma \in G(F)$は誘導同型$\overline{\gamma}\colon L/NL \xrightarrow{\sim} \gamma(L)/N\gamma(L)$を介して左から
+
+$$
+\gamma \cdot (L, \eta) := \bigl(\gamma(L),\ \eta \circ \overline{\gamma}^{-1}\bigr)
+$$
+
+と作用する。安定化群$\operatorname{Aut}(L, \eta)$も同型類集合$X(L_0; N)$も有限であった。
+
+ただし<!--ex:hermitian-class-finiteness#exr-63-1|第{n}章 問題 {n}.1-->[第63章 問題 63.1](../exercises/ex63.md#exr-63-1)<!--/ex-->で$\Sigma_N(L)$と記した法$N$の合同レベル構造の集合と、有限アデール群の主合同レベルには決定的な違いがある。$E = \mathbb{Q}(i),\ V = E,\ h(x, y) = \overline{x}y,\ L = L_0 = \mathbb{Z}[i],\ c_0 = 1,\ N = 4$の具体例を確かめよう。法$4$で$1 + 2i$を掛ける写像$\eta\colon \mathbb{Z}[i]/4\mathbb{Z}[i] \to \mathbb{Z}[i]/4\mathbb{Z}[i]$をとると、
+
+$$
+\begin{aligned}
+\overline{(1 + 2i)}(1 + 2i)
+&= (1 - 2i)(1 + 2i) \\
+&= 5 \equiv 1 \pmod 4
+\end{aligned}
+$$
+
+が成り立つため、$\eta$は$\mathbb{Z}[i]$-作用と$h$およびトレース形式を法$4$で保つ可逆写像であり、$\Sigma_4(L_0)$に属する。ところが、$\eta(1) \equiv 1 + 2i \pmod 4$を法$8$へ持ち上げようとすると、$1$の像の候補はすべて$z = (1 + 4a) + (2 + 4b)i$（$a, b \in \mathbb{Z}$）の形をとり、そのノルムは
+
+$$
+\begin{aligned}
+\overline{z}z
+&= (1 + 4a)^2 + (2 + 4b)^2 \\
+&= 5 + 8a + 16a^2 + 16b + 16b^2 \\
+&\equiv 5 \not\equiv 1 \pmod 8
+\end{aligned}
+$$
+
+となるため、法$8$の等長写像にすら（したがって$2$進等長写像には決して）持ち上がらない。
+
+<!--ref:hermitian-lattices#lem-62-1|第{n}章 補題 {n}.1-->[第62章 補題 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#lem-62-1)<!--/ref--> (2)と<!--ref:hermitian-lattices#thm-62-2|定理 {n}.2-->[定理 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-2)<!--/ref--> (1)で示したのは「すべての素数冪$p^m$に各々少なくとも$1$つ解があるときに整合的な列を$1$本選べる」ことであり、「法$N$で先に固定した$1$つの解$\eta$をより高い素数冪へ続けられる」こととは別である。そのため、法$N$の主合同部分群$K_0(N)$を調べるアデール側の二重剰余類では、各素数の局所等長変換から来る<!--mn:mn-64-2-->持ち上げ可能な印$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$だけに対象を限定している（次節で証明する）。異なる素数やレベルを一体に扱うため、全素数の局所群を束ねた**有限アデール群**$G_f$を導入しよう。
+
+::: margin mn-64-2 | 合同レベル構造と主合同レベルの差異 | 各素数の局所等長変換から来る
+<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->では類数有限性を初等的に示すため、法$N$の座標条件を満たす同型$\eta$をすべて$\Sigma_N(L)$に含めました。一方、アデール群の主合同レベル$K_0(N)$による二重剰余類は各素数$p$の$p$進局所等長写像から来るレベル構造だけを追跡します。
+:::
+
+### 有限アデール群の構成と基準レベル
+
+ここでは一般の環のテンソル積を既知とせず、<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->の行列表示をそのまま用いて有理素数ごとに局所群を並べる（専門書のテンソル積表示との対応は<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch--> §A.4 参照）。
+
+$R := \dim_{\mathbb{Q}} V = 2dr$とおき、$\mathcal{O}_E$の整基底$(\omega_1, \dots, \omega_{2d})$、基準格子$L_0 \subset V$の$\mathbb{Z}$-基底$\mathcal{U} = (u_1, \dots, u_R)$、および$c_0 h(L_0, L_0) \subseteq \mathcal{O}_E$なる正整数$c_0 \in \mathbb{N}$を固定する。基底$\mathcal{U}$によって$V = \mathbb{Q}^R,\ L_0 = \mathbb{Z}^R$と同一視し、<!--ref:hermitian-lattices#def-62-4|第{n}章 定義 {n}.4-->[第62章 定義 62.4](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-4)<!--/ref-->の表現行列$G_0, M_{0, s}, H_{0, l} \in M_R(\mathbb{Z})$（$1 \le s, l \le 2d$）をとる。
+
+各素数$p \in \mathcal{P}$に対して$V_p := \mathbb{Q}_p^R$、$L_{0, p} := \mathbb{Z}_p^R$と定める。整基底$(\omega_1, \dots, \omega_{2d})$の乗法表をそのまま$\mathbb{Q}_p$へ延長した可換$\mathbb{Q}_p$-代数を$E_p := \bigoplus_{s=1}^{2d}\mathbb{Q}_p\omega_s$と書く（次節の$p = 5$の例で見るように、$E_p$は体になるとは限らない）。また任意の$\mathcal{O}_E$-格子$L \subset V$に対し、$L$の$\mathbb{Z}$-基底が$V_p$内で張る$\mathbb{Z}_p$-部分加群を$L_p \subset V_p$と表す。
+
+各素数$p$における**局所ユニタリ群**$G_p$を、$V_p$上で$\mathcal{O}_E$の各乗法と可換かつトレース形式を保つ自己同型全体
+
+$$
+G_p := \left\{g_p \in \mathrm{GL}_R(\mathbb{Q}_p) :
+\begin{aligned}
+{}^t g_p\,G_0\,g_p &= G_0, \\
+M_{0, s}\,g_p &= g_p\,M_{0, s}\ (1 \le s \le 2d)
+\end{aligned}
+\right\}
+$$
+
+として定める。<!--ref:hermitian-lattices#thm-62-2|第{n}章 定理 {n}.2-->[第62章 定理 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-2)<!--/ref--> (1)のトレース行列の可逆性による復元から、$g_p \in G_p$はエルミート形式$h$の全係数行列$H_{0, l}$も自動的に保つ。また$L_{0, p}$を保つ局所部分群を
+
+$$
+K_{0, p} := \bigl\{k_p \in G_p : k_p L_{0, p} = L_{0, p}\bigr\} = G_p \cap \mathrm{GL}_R(\mathbb{Z}_p)
+$$
+
+とおく。
+
+$\mathbb{Z}_p$上の位相を確認しよう。各有限剰余環$\mathbb{Z}/p^m\mathbb{Z}$に離散位相を入れると、可算直積$\prod_{m=1}^\infty (\mathbb{Z}/p^m\mathbb{Z})$は直積位相のもとでコンパクトなハウスドルフ空間になる（チコノフの定理；可算個の有限集合の積ゆえ対角線論法による点列コンパクト性からも従う）。各射影が連続であるため、整合条件$\pi_{m+1, m}(x_{m+1}) = x_m$の共通部分は閉集合をなし、$\mathbb{Z}_p$はコンパクトなハウスドルフ位相環である。さらに$M_R(\mathbb{Z}_p)$の中で$\mathrm{GL}_R(\mathbb{Z}_p)$は$\pi_1(\det P) \ne 0 \in \mathbb{Z}/p\mathbb{Z}$という法$p$の条件で決まる開かつ閉な部分集合であり、$G_p$の等式条件も閉集合を定めるから、$K_{0, p}$はコンパクトなハウスドルフ位相群をなす。
+
+そこで**有限アデール群**$G_f$（$G(\mathbb{A}_{F, f})$とも記す）と**基準開コンパクト部分群**$K_0$を
+
+$$
+\begin{aligned}
+G_f &:= \left\{(g_p)_{p \in \mathcal{P}} \in \prod_{p \in \mathcal{P}} G_p : \text{有限個を除く全 } p \text{ で } g_p \in K_{0, p}\right\}, \\
+K_0 &:= \prod_{p \in \mathcal{P}} K_{0, p} \subset G_f
+\end{aligned}
+$$
+
+で定める。各$M \in \mathbb{N}$に対して主合同部分群を
+
+$$
+K_0(M) := \bigl\{(k_p)_p \in K_0 : p \mid M \text{ なる各 } p \text{ で } k_p \equiv I_R \pmod{p^{\nu_p(M)}}\bigr\}
+$$
+
+とおく。$K_0$には直積位相（チコノフの定理よりコンパクト・ハウスドルフ）を入れ、単位元$1 \in K_0$の開近傍の基本系として$\{K_0(M)\}_{M \in \mathbb{N}}$をとる。さらに$G_f$の位相は、各元$g \in G_f$の開近傍基を平行移動$\{g K_0(M)\}_{M \in \mathbb{N}}$として定める（各$K_0(M)$は部分群ゆえ$h \in g K_0(M)$なら$h K_0(M) = g K_0(M)$となり、整合的な開集合系を定める）。
+
+この位相で$G_f$がハウスドルフな局所コンパクト位相群になることを確かめよう。任意の$x = (x_p)_p \in G_f$と$M \in \mathbb{N}$に対し、有限個を除くすべての素数$p$で$x_p, x_p^{-1} \in M_R(\mathbb{Z}_p)$ゆえ、すべての$p \in \mathcal{P}$で$D x_p, D x_p^{-1} \in M_R(\mathbb{Z}_p)$となる共通の正整数$D \in \mathbb{N}$を選べる。任意の$k = (k_p)_p \in K_0(M D^2)$をとると、全$p \in \mathcal{P}$で$k_p - I_R \in M D^2 M_R(\mathbb{Z}_p)$であり
+
+$$
+\begin{aligned}
+x_p(k_p - I_R)x_p^{-1}
+&= \frac{1}{D^2}(D x_p)(k_p - I_R)(D x_p^{-1}) \\
+&\in M \cdot M_R(\mathbb{Z}_p)
+\end{aligned}
+$$
+
+となる。ゆえに$x_p k_p x_p^{-1} \in M_R(\mathbb{Z}_p)$かつ$p \mid M$なる各$p$で$x_p k_p x_p^{-1} \equiv I_R \pmod{p^{\nu_p(M)}}$を満たす。しかも$k^{-1} \in K_0(M D^2)$に対しても同様に$(x_p k_p x_p^{-1})^{-1} = x_p k_p^{-1} x_p^{-1} \in M_R(\mathbb{Z}_p)$が得られるため、$x_p k_p x_p^{-1} \in K_{0, p}$となる。これより共役包含関係
+
+$$
+x K_0(M D^2) x^{-1} \subseteq K_0(M)
+$$
+
+（対称に$x^{-1}$の役割を入れ替えて$x^{-1} K_0(M D^2) x \subseteq K_0(M)$）が成り立つ。
+
+各$K_0(M)$が部分群であることから、$x, y \in G_f$に対してそれぞれ分母を払う$D_x, D_y \in \mathbb{N}$をとれば
+
+$$
+\begin{aligned}
+\bigl(x K_0(M D_y^2)\bigr)\bigl(y K_0(M)\bigr)
+&= x y \bigl(y^{-1} K_0(M D_y^2) y\bigr) K_0(M) \\
+&\subseteq x y K_0(M), \\
+\bigl(x K_0(M D_x^2)\bigr)^{-1}
+&= x^{-1}\bigl(x K_0(M D_x^2) x^{-1}\bigr) \\
+&\subseteq x^{-1} K_0(M)
+\end{aligned}
+$$
+
+となり、積と逆元の連続性が従う。
+
+また$\bigcap_{M \in \mathbb{N}} K_0(M) = \{1\}$より、異なる$2$元$g \ne h \in G_f$には$g^{-1} h \notin K_0(M)$なる$M$が存在し、開近傍$g K_0(M)$と$h K_0(M)$が交わらないからハウスドルフである。各$g \in G_f$は$K_0$と同相なコンパクト開近傍$g K_0$をもつため、$G_f$は局所コンパクト位相群をなす。
+
+また大域群$G(F)$の元$\gamma$の表現行列$A_\gamma \in \mathrm{GL}_R(\mathbb{Q})$と$A_\gamma^{-1}$も分母をもつ素数が有限個に限られるため、対角埋め込み$G(F) \hookrightarrow G_f$が得られる。本章を通じて**$G(F)$は$G_f$に左から、レベルを表すコンパクト開部分群$K \subset G_f$は右から作用する**規約をとる。
+
+<a id="def-64-1"></a>
+> **定義 64.1（総定値ユニタリ群の二重剰余類と安定化群）**
+> CM体$E/F$（$F = E^+$）上の総正定値エルミート空間$(V, h)$（$\dim_E V = r \ge 1$）のユニタリ群を$G := \mathrm{U}(V, h)$とする。
+>
+> 1. 有限アデール群$G_f$のコンパクト開部分群$K \subset G_f$を**レベル**（level）といい、$G(F)$の左乗算と$K$の右乗算による両側軌道集合
+>
+>    $$
+>    X_K := G(F) \backslash G_f / K
+>    $$
+>
+>    をレベル$K$の**二重剰余類集合**（または類集合）という。
+> 2. 各元$g \in G_f$に対し、左$G(F)$-集合$G_f/K$の点$gK$を固定する元全体の群
+>
+>    $$
+>    \Gamma_{g, K} := \operatorname{Stab}_{G(F)}(gK) = \bigl\{\gamma \in G(F) : \gamma g K = g K\bigr\}
+>    $$
+>
+>    を$gK$の**安定化群**（stabilizer）という。$X_K$の代表元$g_1, \dots, g_t$を固定したときは$\Gamma_i := \Gamma_{g_i, K}$と略記する。
+
+---
+
+<a id="sec-64-2"></a>
+## §64.2 局所格子の貼り合わせ——属との全単射と二重剰余類の有限性
+
+::: prereq
+### 中国剰余定理 | <!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->
+互いに素な法に対する環同型$\mathbb{Z}/N\mathbb{Z} \cong \prod_{p \mid N} \mathbb{Z}/p^{\nu_p(N)}\mathbb{Z}$。
+
+### エルミート格子の$\mathbb{Z}$-基底と$p$進共通部分 | <!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->・<!--ref:hermitian-lattices#thm-62-1|定理 {n}.1-->[定理 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-1)<!--/ref-->・<!--ref:hermitian-lattices#lem-62-1|補題 {n}.1-->[補題 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#lem-62-1)<!--/ref-->
+総正定値性、$\mathcal{O}_E$-格子の自由$\mathbb{Z}$-基底、および$\mathbb{Q} \cap \mathbb{Z}_p = \mathbb{Z}_{(p)}$と$\bigcap_p \mathbb{Z}_{(p)} = \mathbb{Z}$。
+
+### 属・合同レベル構造と類数有限性 | <!--ref:hermitian-lattices#def-62-4|第{n}章 定義 {n}.4-->[第62章 定義 62.4](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-4)<!--/ref-->・<!--ref:hermitian-lattices#thm-62-2|定理 {n}.2-->[定理 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-2)<!--/ref-->・<!--ref:hermitian-class-finiteness#thm-63-1|第{n}章 定理 {n}.1-->[第63章 定理 63.1](./ch63-hermitian-reduction-and-class-finiteness.md#thm-63-1)<!--/ref-->
+属$\operatorname{Gen}(L_0)$と法$N$の合同レベル構造の存在、および自己同型群・類数の有限性。
+
+### ガウス整数上の2類と有限アデール群 | <!--ref:hermitian-lattices#sec-62-3|第{n}章 §{n}.3-->[第62章 §62.3](./ch62-hermitian-lattices-and-definite-unitary.md#sec-62-3)<!--/ref-->・<!--ex:hermitian-class-finiteness#exr-63-2|第{n}章 問題 {n}.2-->[第63章 問題 63.2](../exercises/ex63.md#exr-63-2)<!--/ex-->・<!--ref:algebraic-automorphic-forms#sec-64-1|§{n}.1-->[§64.1](#sec-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#def-64-1|定義 {n}.1-->[定義 64.1](#def-64-1)<!--/ref-->
+$H_1 = \operatorname{diag}(1, 5)$と$H_2$で代表される$2$類$L_1, L_2$、および$G_f, K_0, K_0(M), X_K$の定義。
+:::
+
+### 属との対応と二重剰余類の有限性
+
+総定値群上の代数的保型形式を体系化した**ベネディクト・グロス**（Benedict H. Gross）の論文[`[Gro99]`](../references/bibliography.md#bib-gro99)に続き、**マシュー・グリーンバーグ**（Matthew Greenberg）と**ジョン・ヴォイト**（John Voight）の論文[`[GV]`](../references/bibliography.md#bib-gv)は古典群上の格子法を整備した。[`[GV]`](../references/bibliography.md#bib-gv) Definition 3.4 とその直後（pp. 10–11）は剰余類と属の対応を、Proposition 2.3 と Lemma 2.4 直前の記述（p. 5）はそれぞれ類集合と安定化群の有限性を述べる。Lemma 2.4 の直和分解は次節で導く。本書の設定では、次の定理 64.1 の(1)〜(4)をすべて<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->から直接証明できる。
+
+<a id="thm-64-1"></a>
+> **定理 64.1（実素点のコンパクト性・属との対応および二重剰余類の有限性）**
+> CM体$E/F$（$[F : \mathbb{Q}] = d,\ [E : F] = 2$）上の総正定値エルミート空間$(V, h)$（$\dim_E V = r \ge 1$）、基準$\mathcal{O}_E$-格子$L_0 \subset V$、および基準レベル$K_0 \subset G_f$について次が成り立つ。
+>
+> 1. **すべての実素点におけるコンパクト性**：任意の実素点$\sigma\colon F \hookrightarrow \mathbb{R}$に対し、$G(F_\sigma)$は$r$次ユニタリ群$\mathrm{U}(r) := \{A \in M_r(\mathbb{C}) : A^* A = I_r\}$と位相群として同型であり、とくにコンパクトである。有限積$\prod_{\sigma\colon F \hookrightarrow \mathbb{R}} G(F_\sigma) \cong \mathrm{U}(r)^d$もコンパクトである。
+> 2. **安定化群の表示と代表変更の共役性**：任意のレベル$K \subset G_f$と$g \in G_f$に対し$\Gamma_{g, K} = G(F) \cap g K g^{-1}$が成り立つ。同じ二重剰余類$x = G(F)gK \in X_K$の別の代表元$g' = \gamma_0 g k_0$（$\gamma_0 \in G(F),\ k_0 \in K$）に対して$\Gamma_{g', K} = \gamma_0 \Gamma_{g, K} \gamma_0^{-1}$が成り立ち、安定化群の位数は$x \in X_K$のみに依存する。
+> 3. **基準レベル$K_0$と属$\operatorname{Gen}(L_0)$の等変全単射**：各元$g = (g_p)_p \in G_f$に対し
+>
+>    $$
+>    L_g := V \cap \prod_{p \in \mathcal{P}} g_p L_{0, p} = \bigl\{v \in V : \text{全 } p \in \mathcal{P} \text{ で } v \in g_p L_{0, p}\bigr\}
+>    $$
+>
+>    とおくと、$L_g \in \operatorname{Gen}(L_0)$かつ全$p \in \mathcal{P}$で$(L_g)_p = g_p L_{0, p}$が成り立つ。写像$g K_0 \mapsto L_g$は左$G(F)$-等変な全単射$G_f / K_0 \xrightarrow{\sim} \operatorname{Gen}(L_0)$を与え、軌道商の全単射$X_{K_0} \xrightarrow{\sim} \operatorname{Gen}(L_0)/{\cong}$および各$g \in G_f$での等式$\Gamma_{g, K_0} = \operatorname{Aut}(L_g)$が成り立つ。
+> 4. **任意のレベル$K$における二重剰余類と安定化群の有限性**：任意のコンパクト開部分群$K \subset G_f$に対し、$X_K = \{x_1, \dots, x_t\}$（$t \in \mathbb{N}$）は非空の有限集合であり、各代表元$g_i$の安定化群$\Gamma_i = \Gamma_{g_i, K}$は$G(F)$の有限部分群である。
+
+**証明.** **(1)** <!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->の総正定値性より、$V$の任意の$E$-基底に$h$に関するグラム＝シュミット直交化を$E$上で実行できる（各段階の残差$w \ne 0$は全$\sigma$で$\sigma(h(w, w)) > 0$ゆえ$h(w, w) \in F^\times$で割れる）。得られる直交基底$(e_1, \dots, e_r)$では$h(e_j, e_k) = \delta_{jk} c_j$（$c_j \in F^\times$、全$\sigma$で$\sigma(c_j) > 0$）となり、$H_\sigma = \operatorname{diag}(\sigma(c_1), \dots, \sigma(c_r))$となる。対角行列$D_\sigma := \operatorname{diag}\bigl(\sigma(c_1)^{-1/2}, \dots, \sigma(c_r)^{-1/2}\bigr)$による共役$A \mapsto D_\sigma^{-1} A D_\sigma$が位相群の同型$G(F_\sigma) \xrightarrow{\sim} \mathrm{U}(r)$を与える。
+
+写像$\Phi\colon M_r(\mathbb{C}) \to M_r(\mathbb{C})$を$\Phi(A) := A^* A$と定めると、$\Phi$は成分の実部・虚部の多項式ゆえ連続であり、$\mathrm{U}(r) = \Phi^{-1}(\{I_r\})$は$M_r(\mathbb{C}) \cong \mathbb{R}^{2r^2}$の閉集合である。さらに$A \in \mathrm{U}(r)$では対角成分$(A^* A)_{kk} = \sum_{j=1}^r \lvert A_{jk}\rvert^2 = 1$（$1 \le k \le r$）より$\sum_{j, k=1}^r \lvert A_{jk}\rvert^2 = r$となり$\mathrm{U}(r)$は有界である。ハイネ＝ボレルの定理により$\mathrm{U}(r)$と$G(F_\sigma)$はコンパクトであり、有限積$\prod_\sigma G(F_\sigma) \cong \mathrm{U}(r)^d$もコンパクトである。
+
+**(2)** $\gamma \in G(F)$と$g \in G_f$に対して、$\gamma g K = g K$は$g^{-1}\gamma g K = K$すなわち$\gamma \in g K g^{-1}$と同値ゆえ$\Gamma_{g, K} = G(F) \cap g K g^{-1}$を得る。また$g' = \gamma_0 g k_0$（$\gamma_0 \in G(F),\ k_0 \in K$）では$k_0 K k_0^{-1} = K$および$\gamma_0 G(F)\gamma_0^{-1} = G(F)$より
+
+$$
+\begin{aligned}
+\Gamma_{g', K}
+&= G(F) \cap \bigl(\gamma_0 g k_0 K k_0^{-1} g^{-1} \gamma_0^{-1}\bigr) \\
+&= \gamma_0 \bigl(G(F) \cap g K g^{-1}\bigr) \gamma_0^{-1} \\
+&= \gamma_0 \Gamma_{g, K} \gamma_0^{-1}
+\end{aligned}
+$$
+
+が成り立つ。内部自己同型$\gamma \mapsto \gamma_0 \gamma \gamma_0^{-1}$は群同型$\Gamma_{g, K} \xrightarrow{\sim} \Gamma_{g', K}$を与えるため、位数は$x \in X_K$のみに依存する。
+
+**(3)** $g = (g_p)_p \in G_f$をとる。有限個を除く全$p$で$g_p \in K_{0, p}$（$g_p L_{0, p} = L_{0, p}$）であり、残る有限個の$p$でも$g_p, g_p^{-1} \in M_R(\mathbb{Q}_p)$の分母を払えるから、ある正整数$M \in \mathbb{N}$が存在して全$p \in \mathcal{P}$で
+
+$$
+M L_{0, p} \subseteq g_p L_{0, p} \subseteq M^{-1} L_{0, p}
+$$
+
+が成り立つ。各$g_p$は乗法行列$M_{0, s}$と可換ゆえ$g_p L_{0, p}$は$\mathcal{O}_E$-安定であり、共通部分$L_g$も$V$の$\mathcal{O}_E$-部分加群である。さらに$v \in V = \mathbb{Q}^R$が全$p$で$M^{-1}L_{0, p} = M^{-1}\mathbb{Z}_p^R$に入ることと$Mv \in \bigcap_p (\mathbb{Q}^R \cap \mathbb{Z}_p^R) = \mathbb{Z}^R = L_0$（<!--ref:hermitian-lattices#lem-62-1|第{n}章 補題 {n}.1-->[第62章 補題 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#lem-62-1)<!--/ref--> (1)）は同値ゆえ$M L_0 \subseteq L_g \subseteq M^{-1} L_0$を得る。商$M^{-1}L_0 / M L_0 \cong (\mathbb{Z}/M^2\mathbb{Z})^R$は有限であるため$L_g / M L_0$も有限であり、$L_g$は$\mathbb{Z}$上（したがって$\mathcal{O}_E$上）有限生成で$V$を張り、$V$内の$\mathcal{O}_E$-格子をなす。
+
+次に$(L_g)_p = g_p L_{0, p}$を示すため$M L_0 \subseteq L_g \subseteq M^{-1}L_0$の商を調べる。$p \nmid M$では$M \in \mathbb{Z}_p^\times$より$M L_{0, p} = g_p L_{0, p} = M^{-1}L_{0, p}$となり$(L_g)_p = g_p L_{0, p}$が従う。$p \mid M$では同補題(1)と中国剰余定理（<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (1)を法$M^2$へ適用）から同型
+
+$$
+M^{-1}L_0 / M L_0 \xrightarrow{\;\sim\;} \prod_{p \mid M} \bigl(M^{-1}L_{0, p} / M L_{0, p}\bigr)
+$$
+
+が得られる。部分群$\prod_{p \mid M} (g_p L_{0, p} / M L_{0, p})$の逆像が$L_g / M L_0$に一致するため、各$p \mid M$への射影は$g_p L_{0, p} / M L_{0, p}$への全射となり$g_p L_{0, p} = L_g + M L_{0, p}$を得る。$(L_g)_p \subseteq g_p L_{0, p}$と$M L_{0, p} \subseteq (L_g)_p$を合わせて全$p \in \mathcal{P}$で$(L_g)_p = g_p L_{0, p}$が成り立つ。
+
+<!--ref:hermitian-lattices#thm-62-1|第{n}章 定理 {n}.1-->[第62章 定理 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-1)<!--/ref--> (2)より$L_g$の$\mathbb{Z}$-基底$\mathcal{W} = \mathcal{U}Q$（$Q \in \mathrm{GL}_R(\mathbb{Q})$）をとると、各$p$で$Q \mathbb{Z}_p^R = (L_g)_p = g_p \mathbb{Z}_p^R$ゆえ$P_p := g_p^{-1}Q \in \mathrm{GL}_R(\mathbb{Z}_p)$である。$g_p \in G_p$より${}^t P_p G_0 P_p = {}^t Q G_0 Q = G$と$M_{0, s}P_p = P_p M_s$（$1 \le s \le 2d$）を満たし、$L_g \in \operatorname{Gen}(L_0)$となる。
+
+$k \in K_0$なら全$p$で$k_p L_{0, p} = L_{0, p}$ゆえ$L_{gk} = L_g$となり写像$g K_0 \mapsto L_g$は良定義である。逆に$L_g = L_{g'}$なら全$p$で$g_p L_{0, p} = (L_g)_p = (L_{g'})_p = g'_p L_{0, p}$ゆえ$g^{-1}g' \in K_0$（$g K_0 = g' K_0$）となり単射である。
+
+全射性を示すため任意の$L \in \operatorname{Gen}(L_0)$（$\mathbb{Z}$-基底$\mathcal{W} = \mathcal{U}Q$、$Q \in \mathrm{GL}_R(\mathbb{Q})$、$L = Q\mathbb{Z}^R$）をとる。$Q, Q^{-1}$の分母に現れない素数$p$では$L_p = Q\mathbb{Z}_p^R = L_{0, p}$ゆえ$g_p := I_R \in K_{0, p}$とおく。残る有限個の素数$p$では$L \cong_p L_0$を与える$P_p \in \mathrm{GL}_R(\mathbb{Z}_p)$により$g_p := Q P_p^{-1}$とおくと、$g_p L_{0, p} = Q\mathbb{Z}_p^R = L_p$であり、$G = {}^t Q G_0 Q = {}^t P_p G_0 P_p$から${}^t g_p G_0 g_p = G_0$、また$\mathbb{Z}$-基底を変えた乗法行列の関係$M_{0, s}Q = Q M_s$と$M_{0, s}P_p = P_p M_s$から$M_{0, s} g_p = g_p M_{0, s}$が従い$g_p \in G_p$となる。
+
+こうして定まる$g = (g_p)_p \in G_f$は全$p \in \mathcal{P}$で$(L_g)_p = g_p L_{0, p} = L_p = Q\mathbb{Z}_p^R$を満たす。各$p$の共通部分$V \cap L_p$に$Q^{-1}$を作用させると、<!--ref:hermitian-lattices#lem-62-1|第{n}章 補題 {n}.1-->[第62章 補題 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#lem-62-1)<!--/ref--> (1)より$Q^{-1}(V \cap L_p) = \mathbb{Q}^R \cap \mathbb{Z}_p^R = \mathbb{Z}_{(p)}^R$となる。全$p \in \mathcal{P}$にわたり共通部分をとると$\bigcap_{p \in \mathcal{P}} \mathbb{Z}_{(p)}^R = \mathbb{Z}^R$が得られるから、$L_g = \bigcap_{p \in \mathcal{P}}(V \cap L_p) = Q\mathbb{Z}^R = L$が従う。
+
+最後に$\gamma \in G(F)$では全$p$で$\gamma g_p L_{0, p} = (\gamma(L_g))_p$ゆえ$L_{\gamma g} = \gamma(L_g)$（左$G(F)$-等変性）が成り立つ。これより軌道商の全単射$X_{K_0} \xrightarrow{\sim} \operatorname{Gen}(L_0)/{\cong}$と安定化群の一致$\Gamma_{g, K_0} = \operatorname{Aut}(L_g)$を得る。
+
+**(4)** $K' := K \cap K_0$は$K, K_0$双方の開部分群である。$K_0$の左剰余類$k K'$は互いに素な開被覆をなすため$K_0$のコンパクト性から$[K_0 : K'] < \infty$、同様に$[K : K'] < \infty$が従う。
+
+$K_0 = \bigsqcup_{a=1}^n u_a K'$（$n = [K_0 : K']$）と分解すると、自然な全射$X_{K'} \twoheadrightarrow X_{K_0}$で各点$G(F)gK_0$の繊維は$\{G(F)g u_a K' : 1 \le a \le n\}$に含まれ高々$n$点である。(3)と<!--ref:hermitian-class-finiteness#thm-63-1|第{n}章 定理 {n}.1-->[第63章 定理 63.1](./ch63-hermitian-reduction-and-class-finiteness.md#thm-63-1)<!--/ref--> (2)より$1 \le \#X_{K_0} < \infty$ゆえ$1 \le \#X_{K'} \le n\,\#X_{K_0} < \infty$、さらに全射$X_{K'} \twoheadrightarrow X_K$から$1 \le \#X_K \le \#X_{K'} < \infty$が従う。
+
+各$g \in G_f$でも$\Gamma_{g, K'} \subseteq \Gamma_{g, K_0} = \operatorname{Aut}(L_g)$は同定理(1)より有限群である。また$\gamma \in \Gamma_{g, K}$に対し$g^{-1}\gamma g \in K$であり、写像$\gamma\Gamma_{g, K'} \mapsto (g^{-1}\gamma g)K'$は$\Gamma_{g, K}/\Gamma_{g, K'}$から$K/K'$への単射を定める（$g^{-1}\gamma_1 g K' = g^{-1}\gamma_2 g K'$は$\gamma_2^{-1}\gamma_1 \in G(F) \cap g K' g^{-1} = \Gamma_{g, K'}$と同値）。よって$\#\Gamma_{g, K} \le [K : K']\,\#\Gamma_{g, K'} < \infty$が示された。$\blacksquare$
+
+---
+
+<a id="sec-64-3"></a>
+## §64.3 主合同部分群$K_0(N)$と持ち上げ可能なレベル構造
+
+ここで<!--ref:algebraic-automorphic-forms#sec-64-1|§{n}.1-->[§64.1](#sec-64-1)<!--/ref-->で触れた主合同部分群$K_0(N)$（$N \in \mathbb{N}$）と持ち上げ可能な合同レベル構造の全単射を確かめよう。$N = 1$では$K_0(1) = K_0$であり定理 64.1 (3)そのものゆえ、以下$N \ge 2$とする。
+
+$g = (g_p)_p \in G_f$をとると、$L_g \in \operatorname{Gen}(L_0)$の$\mathbb{Z}$-基底$\mathcal{W} = \mathcal{U}Q$（$Q \in \mathrm{GL}_R(\mathbb{Q})$）について全$p$で$(L_g)_p = g_p L_{0, p}$が成り立つ。素数$p \mid N$の冪$p^v \parallel N$（$v := \nu_p(N) \ge 1$）ごとに、包含$L_g \hookrightarrow (L_g)_p$と$L_0 \hookrightarrow L_{0, p}$は基底の剰余類を通じて同型
+
+$$
+\begin{aligned}
+L_g / p^v L_g &\xrightarrow{\;\sim\;} (L_g)_p / p^v (L_g)_p, \\
+L_0 / p^v L_0 &\xrightarrow{\;\sim\;} L_{0, p} / p^v L_{0, p}
+\end{aligned}
+$$
+
+を誘導する。局所等長同型$g_p^{-1}\colon (L_g)_p \xrightarrow{\sim} L_{0, p}$（表現行列$P_p = g_p^{-1}Q \in \mathrm{GL}_R(\mathbb{Z}_p)$）を法$p^v$へ落とし、中国剰余定理で$p \mid N$にわたり貼り合わせれば、<!--ref:hermitian-lattices#thm-62-2|第{n}章 定理 {n}.2-->[第62章 定理 62.2](./ch62-hermitian-lattices-and-definite-unitary.md#thm-62-2)<!--/ref--> (2)と同様に法$N$の合同レベル構造$\eta_g\colon L_g / N L_g \xrightarrow{\sim} L_0 / N L_0$が得られる。
+
+まず組$(L_g, \eta_g)$が剰余類$g K_0(N)$のみに依存すること（良定義性）を確認する。$k \in K_0(N)$なら$L_{gk} = L_g$であり、各$p^v \parallel N$で$k_p^{-1} \equiv I_R \pmod{p^v}$ゆえ$(g_p k_p)^{-1} = k_p^{-1}g_p^{-1}$は法$p^v$で$g_p^{-1}$と同じ写像を誘導し、$\eta_{gk} = \eta_g$となる。
+
+次に$g K_0(N) \mapsto (L_g, \eta_g)$の単射性を確かめる。$(L_g, \eta_g) = (L_{g'}, \eta_{g'})$ならば$L_g = L_{g'}$より$k := g^{-1}g' \in K_0$であり、各$p^v \parallel N$で$(g'_p)^{-1} = k_p^{-1} g_p^{-1}$が$g_p^{-1}$と法$p^v$で一致するため$k_p^{-1}$が$L_{0, p}/p^v L_{0, p}$上の恒等写像、すなわち$k_p \equiv I_R \pmod{p^v}$が従う。よって$g^{-1}g' \in K_0(N)$となる。
+
+逆に全射性として、$L \in \operatorname{Gen}(L_0)$（基底$\mathcal{W} = \mathcal{U}Q$）上の印$\eta\colon L/NL \xrightarrow{\sim} L_0/NL_0$が各$p^v \parallel N$で局所等長同型$\varphi_p\colon L_p \xrightarrow{\sim} L_{0, p}$（表現行列$P_p \in \mathrm{GL}_R(\mathbb{Z}_p)$が$L \cong_p L_0$を満たし法$p^v$への還元が$\eta \bmod p^v$に一致）へ持ち上がるとする。$p \mid N$では$g_p := Q P_p^{-1} \in G_p$をとり、$p \nmid N$では定理 64.1 (3)の証明と同様に選べば（$Q, Q^{-1}$の分母に現れない素数かつ$p \nmid N$では$g_p = I_R \in K_{0, p}$）、$g = (g_p)_p \in G_f$は$(L_g, \eta_g) = (L, \eta)$を実現する。
+
+さらに$\gamma \in G(F)$に対して$(\gamma g_p)^{-1} = g_p^{-1}\gamma^{-1}$ゆえ$(L_{\gamma g}, \eta_{\gamma g}) = \bigl(\gamma(L_g),\ \eta_g \circ \overline{\gamma}^{-1}\bigr)$と左$G(F)$-作用も整合する。よって$X_{K_0(N)}$は「各$p^v \parallel N$で$p$進局所等長同型へ持ち上がる法$N$の印をもつ組$(L, \eta)$」の$G(F)$-同型類全体の集合と全単射に対応し、安定化群は$\Gamma_{g, K_0(N)} = \operatorname{Aut}(L_g, \eta_g)$に一致する。
+
+### ガウス整数上の二つの類とアデール代表元
+
+定理 64.1 の働きを、<!--ref:hermitian-lattices#sec-62-3|第{n}章 §{n}.3-->[第62章 §62.3](./ch62-hermitian-lattices-and-definite-unitary.md#sec-62-3)<!--/ref-->の$2$つの類で組み立てよう。$E = \mathbb{Q}(i)$（$F = \mathbb{Q},\ \mathcal{O}_E = \mathbb{Z}[i]$）、$V = E^2$とおき、標準基底$(e_1, e_2)$に対して$H_1 := \operatorname{diag}(1, 5)$、$h(x, y) := x^* H_1 y = \overline{x}_1 y_1 + 5\overline{x}_2 y_2$、基準格子を$L_1 := \mathbb{Z}[i]^2$（$c_0 = 1$）とする。同節の行列
+
+$$
+\begin{aligned}
+C &:= \frac{1}{3}\begin{pmatrix} 3 + 2i & -1 + i \\ 1 & 2 - i \end{pmatrix}, \\
+C' &:= \frac{1}{7}\begin{pmatrix} 7 + 2i & -4 + i \\ 3 & 5 - i \end{pmatrix}, \\
+H_2 &:= \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}
+\end{aligned}
+$$
+
+によって格子$L_2 := C L_1 \subset V$を定める（$\det C = \det C' = 1$、$C^* H_1 C = (C')^* H_1 C' = H_2$、$L_1 \not\cong L_2$）。
+
+この座標変換行列$C, C'$から$G_f$の代表元を構成しよう。各素数$p$で商環$\mathbb{Q}_p[i] := \mathbb{Q}_p[T]/(T^2 + 1)$および$\mathbb{Z}_p[i] := \mathbb{Z}_p[T]/(T^2 + 1)$をとる（$T$の剰余類を$i$と書き、<!--ref:algebraic-automorphic-forms#sec-64-1|§{n}.1-->[§64.1](#sec-64-1)<!--/ref-->の$E_p$とその整部分環にあたる）。置換$T \mapsto -T$は$(-T)^2 + 1 = T^2 + 1$を保つから、商環上の共役$\overline{a + bi} := a - bi$（$a, b \in \mathbb{Q}_p$）と随伴行列$A^* := {}^t\overline{A}$が定まる。
+
+なお$\mathbb{Q}_p[i]$は体になるとは限らない。実際$p = 5$では$a_1 := 2$（$2^2 + 1 = 5$）から始め、$a_m^2 + 1 = 5^m q_m$のとき$2a_m \equiv 4 \in (\mathbb{Z}/5\mathbb{Z})^\times$ゆえ$2a_m t \equiv -q_m \pmod 5$なる$t$で$a_{m+1} := a_m + 5^m t$とおけば$a_{m+1}^2 + 1 \equiv 0 \pmod{5^{m+1}}$となり、整合列$\alpha \in \mathbb{Z}_5$が$\alpha^2 = -1$を満たす。基底$1, i$における$i$の係数が$1 \ne 0$ゆえ$i \pm \alpha \ne 0$であり、$(i - \alpha)(i + \alpha) = 0$から零因子が生じる。
+
+それでも、同節の実ブロック対応$X \mapsto P_X$を$\mathbb{Q}_p$係数へ適用すると、$G_p$は$g_p \in \mathrm{GL}_2(\mathbb{Q}_p[i])$であって$g_p^* H_1 g_p = H_1$を満たす群に一致し、$K_{0, p}$はそのうち$\mathrm{GL}_2(\mathbb{Z}_p[i])$に入る元全体になる。
+
+格子$L_2$の$\mathbb{Z}[i]$-基底は$(f_1, f_2) := (Ce_1, Ce_2)$（グラム行列$H_2$）である。$p = 3$では$7 \in \mathbb{Z}_3^\times$かつ$\det C' = 1$ゆえ$C' \in \mathrm{GL}_2(\mathbb{Z}_3[i])$であり、局所元を
+
+$$
+g_p := \begin{cases}
+I_2 & (p \ne 3), \\
+C(C')^{-1} & (p = 3)
+\end{cases}
+$$
+
+とおけば、$p = 3$では
+
+$$
+\begin{aligned}
+g_3^* H_1 g_3
+&= \bigl((C')^{-1}\bigr)^* (C^* H_1 C) (C')^{-1} \\
+&= \bigl((C')^{-1}\bigr)^* H_2 (C')^{-1} \\
+&= H_1
+\end{aligned}
+$$
+
+より$g_3 \in G_3$である。さらに$p \ne 3$では$3 \in \mathbb{Z}_p^\times$と$\det C = 1$から$C \in \mathrm{GL}_2(\mathbb{Z}_p[i])$ゆえ$(L_2)_p = C L_{1, p} = L_{1, p} = g_p L_{1, p}$、$p = 3$では$C' L_{1, 3} = L_{1, 3}$から$g_3 L_{1, 3} = C L_{1, 3} = (L_2)_3$となる。よって$g^{(1)} := (I_2)_p,\ g^{(2)} := (g_p)_p \in G_f$は定理 64.1 (3)により
+
+$$
+\begin{aligned}
+L_{g^{(1)}} &= L_1, \\
+L_{g^{(2)}} &= L_2
+\end{aligned}
+$$
+
+を実現する。
+
+<!--ex:hermitian-class-finiteness#exr-63-2|第{n}章 問題 {n}.2-->[第63章 問題 63.2](../exercises/ex63.md#exr-63-2)<!--/ex-->で示した通り、属$\operatorname{Gen}(L_1)$は$L_1, L_2$のちょうど$2$類からなり、$\#\operatorname{Aut}(L_1) = 16,\ \#\operatorname{Aut}(L_2) = 8$であった。よって定理 64.1 (3)より$X_{K_0} = \{x_1, x_2\}$（代表元$g^{(1)}, g^{(2)}$）で$\#\Gamma_1 = 16,\ \#\Gamma_2 = 8$となり、全類の質量は$\frac{1}{16} + \frac{1}{8} = \frac{3}{16}$となる。
+
+---
+
+<a id="sec-64-4"></a>
+## §64.4 代表元と固定ベクトル
+
+::: prereq
+### 総定値ユニタリ群の二重剰余類と安定化群 | <!--ref:algebraic-automorphic-forms#def-64-1|§{n}.1 定義 {n}.1-->[§64.1 定義 64.1](#def-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-1|§{n}.2 定理 {n}.1-->[§64.2 定理 64.1](#thm-64-1)<!--/ref-->
+有限アデール群$G_f$、コンパクト開部分群$K \subset G_f$に対する有限二重剰余類集合$X_K$、代表元$g_i$の安定化群$\Gamma_i = G(F) \cap g_i K g_i^{-1}$の有限性と代表変更に伴う共役変換。
+:::
+
+### 重み表現と代数的保型形式の定義
+
+<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の古典的モジュラー形式は、上半平面$\mathbb{H}$上の正則関数であって、$\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$に対して変換因子$(c\tau + d)^k$を伴って変換する対象であった。実素点の対称領域が$1$点に退化した総定値ユニタリ群$G = \mathrm{U}(V, h)$では、この変換因子にあたる役割を、大域群$G(F)$の有限次元複素線形表現$(\rho, W)$（$\dim_{\mathbb{C}} W < \infty$、群準同型$\rho\colon G(F) \to \mathrm{GL}_{\mathbb{C}}(W)$）が担う。
+
+ここで文献の定式化と本書の範囲を区別しておこう。グロス[`[Gro99]`](../references/bibliography.md#bib-gro99)では代数群の代数的表現を、グリーンバーグとヴォイト[`[GV]`](../references/bibliography.md#bib-gv) Definition 2.2 およびその直後の式(1)では数体上の既約表現を重みに選ぶが、本章以降の有限直和分解と有限和の計算は、一般の有限次元複素線形表現$(\rho, W)$までそのまま成り立つ。たとえば$W = \mathbb{C}$（すべての$\gamma \in G(F)$で$\rho(\gamma) = \operatorname{id}_{\mathbb{C}}$）という**自明表現**や、定理 64.1 (1)の実素点群$\prod_{\sigma\colon F \hookrightarrow \mathbb{R}} G(F_\sigma) \cong \mathrm{U}(r)^d$の連続有限次元複素表現を対角埋め込み$G(F) \hookrightarrow \prod_\sigma G(F_\sigma)$で制限した表現も、この枠組みに収まる。
+
+<a id="def-64-2"></a>
+> **定義 64.2（総定値ユニタリ群上の代数的保型形式と滑らかな形式）**
+> <!--ref:algebraic-automorphic-forms#def-64-1|§{n}.1 定義 {n}.1-->[§64.1 定義 64.1](#def-64-1)<!--/ref-->の$G = \mathrm{U}(V, h)$および$G(F)$の有限次元複素線形表現$(\rho, W)$をとる。
+>
+> 1. **レベル$K$・重み$W$の代数的保型形式**：コンパクト開部分群$K \subset G_f$を固定するとき、写像$f\colon G_f \to W$がすべての$g \in G_f,\ k \in K,\ \gamma \in G(F)$について
+>
+>    $$
+>    \begin{aligned}
+>    f(gk) &= f(g), \\
+>    f(\gamma g) &= \rho(\gamma)f(g)
+>    \end{aligned}
+>    $$
+>
+>    を満たすならば、$f$をレベル$K$・重み$(\rho, W)$の**代数的保型形式**（algebraic automorphic form、または**代数的モジュラー形式** algebraic modular form）という。その全体がなす$\mathbb{C}$-ベクトル空間を$M(K, W)$（または表現を明示して$M(K, \rho)$）と記す。
+> 2. **滑らかな代数的保型形式**：写像$f\colon G_f \to W$がすべての$g \in G_f,\ \gamma \in G(F)$に対して左等変性$f(\gamma g) = \rho(\gamma)f(g)$を満たし、かつ**ある**コンパクト開部分群$K \subset G_f$（$f$に依存してよい）に対して右$K$-不変となるとき、$f$を**滑らかな代数的保型形式**（smooth algebraic automorphic form）といい、その全体$M^\infty(W) := \bigcup_{K} M(K, W)$を滑らかな形式の空間とよぶ。
+
+和集合$M^\infty(W)$が$\mathbb{C}$-ベクトル空間をなす理由は、$f_1 \in M(K_1, W)$と$f_2 \in M(K_2, W)$に対して共通部分$K_1 \cap K_2$も$G_f$のコンパクト開部分群であり、$f_1, f_2$がともに$M(K_1 \cap K_2, W)$に属するからである。一般には$K$を小さくすると$X_K$の点数が増え得るため、和集合$M^\infty(W)$全体は有限次元とは限らない。これに対し、レベル$K$を$1$つ固定した部分空間$M(K, W)$は常に次の有限次元直和へ分解する。
+
+### 安定化群の固定空間への有限直和分解
+
+代表元$g_i$と安定化群$\Gamma_i$を固定すると、左$G(F)$-等変性と右$K$-不変性の両方により、値$f(g_i)$は$\Gamma_i$で固定されるベクトルに限られる。
+
+<a id="thm-64-2"></a>
+> **定理 64.2（安定化群の固定空間への有限直和分解）**
+> レベル$K \subset G_f$と有限次元複素線形表現$(\rho, W)$をとり、<!--ref:algebraic-automorphic-forms#thm-64-1|§{n}.2 定理 {n}.1-->[§64.2 定理 64.1](#thm-64-1)<!--/ref--> (4)の二重剰余類集合$X_K = \{x_1, \dots, x_t\}$に対し代表元$g_1, \dots, g_t \in G_f$および安定化群$\Gamma_i = G(F) \cap g_i K g_i^{-1}$を選ぶ。各$\Gamma_i$の固定部分空間を$W^{\Gamma_i} := \{w \in W : \rho(\gamma)w = w\ (\forall \gamma \in \Gamma_i)\}$とおくと次が成り立つ。
+>
+> 1. **有限直和への線形同型**：評価写像
+>
+>    $$
+>    \begin{aligned}
+>    \operatorname{ev}_{g_1, \dots, g_t}\colon M(K, W) &\longrightarrow \bigoplus_{i=1}^t W^{\Gamma_i}, \\
+>    f &\longmapsto \bigl(f(g_1), \dots, f(g_t)\bigr)
+>    \end{aligned}
+>    $$
+>
+>    は$\mathbb{C}$-線形同型である。とくに$\dim_{\mathbb{C}} M(K, W) = \sum_{i=1}^t \dim_{\mathbb{C}} W^{\Gamma_i} \le t \dim_{\mathbb{C}} W < \infty$である。
+> 2. **代表元の取り替えによる変換則**：別の代表元$g_i' = \gamma_i g_i k_i$（$\gamma_i \in G(F),\ k_i \in K$）をとると、$\rho(\gamma_i)$は$W^{\Gamma_i}$から$W^{\Gamma_i'}$（$\Gamma_i' = \gamma_i \Gamma_i \gamma_i^{-1}$）への$\mathbb{C}$-線形同型を与え、任意の$f \in M(K, W)$について$f(g_i') = \rho(\gamma_i)f(g_i)$が成り立つ。
+> 3. **自明な$1$次元表現の特別場合**：$(\rho, W)$が自明な$1$次元表現$W = \mathbb{C}$（すべての$\gamma \in G(F)$で$\rho(\gamma) = \operatorname{id}_{\mathbb{C}}$）であるとき、任意の$f \in M(K, \mathbb{C})$の値は二重剰余類$x = G(F)gK$のみに依存して定まり、$M(K, \mathbb{C})$は有限集合$X_K$上の複素数値関数空間$\mathbb{C}^{X_K}$（次元$t = \#X_K$）と自然に同一視される。
+
+**証明.** **(1)** まず$f \in M(K, W)$と$\gamma \in \Gamma_i = G(F) \cap g_i K g_i^{-1}$に対して$k := g_i^{-1}\gamma g_i \in K$ゆえ、定義 64.2 (1)より
+
+$$
+\rho(\gamma)f(g_i) = f(\gamma g_i) = f(g_i k) = f(g_i)
+$$
+
+となり、$f(g_i) \in W^{\Gamma_i}$である。評価写像$\operatorname{ev}_{g_1, \dots, g_t}$の$\mathbb{C}$-線形性は点ごとの和とスカラー倍から従う。
+
+単射性を示すため、$\operatorname{ev}_{g_1, \dots, g_t}(f) = 0$（すべての$1 \le i \le t$で$f(g_i) = 0$）とする。任意の$g \in G_f$は$X_K$の分割からある$i$と$\gamma \in G(F),\ k \in K$によって$g = \gamma g_i k$と書けるため、$f(g) = \rho(\gamma)f(g_i) = 0$となり$f = 0$を得る。
+
+全射性を示すため、任意の組$(w_1, \dots, w_t) \in \bigoplus_{i=1}^t W^{\Gamma_i}$をとる。$g = \gamma g_i k \in G_f$に対し$f(g) := \rho(\gamma)w_i$と定めたい。同じ元$g$が$g = \gamma g_i k = \gamma' g_j k'$と$2$通りに表されたとすると、二重剰余類の非交和分解より$i = j$であり、さらに$g_i^{-1}\gamma^{-1}\gamma' g_i = k(k')^{-1} \in K$が成り立つ。したがって$\delta := \gamma^{-1}\gamma' \in G(F) \cap g_i K g_i^{-1} = \Gamma_i$となり、$w_i \in W^{\Gamma_i}$ゆえ$\rho(\delta)w_i = w_i$、よって
+
+$$
+\rho(\gamma')w_i = \rho(\gamma\delta)w_i = \rho(\gamma)\rho(\delta)w_i = \rho(\gamma)w_i
+$$
+
+が成立するため$f$は代表表示に依らず良定義である。任意の$k_0 \in K$と$\gamma_0 \in G(F)$に対し、$g = \gamma g_i k$について$g k_0 = \gamma g_i (k k_0)$から$f(g k_0) = \rho(\gamma)w_i = f(g)$、また$\gamma_0 g = (\gamma_0 \gamma) g_i k$から$f(\gamma_0 g) = \rho(\gamma_0 \gamma)w_i = \rho(\gamma_0)f(g)$が従い、$f \in M(K, W)$かつ$f(g_i) = \rho(1)w_i = w_i$となる。
+
+**(2)** $g_i' = \gamma_i g_i k_i$では定理 64.1 (2)より$\Gamma_i' = \gamma_i \Gamma_i \gamma_i^{-1}$である。$w \in W^{\Gamma_i}$と任意の$\gamma' = \gamma_i \gamma \gamma_i^{-1} \in \Gamma_i'$（$\gamma \in \Gamma_i$）に対し、$\rho(\gamma')\rho(\gamma_i)w = \rho(\gamma_i)\rho(\gamma)w = \rho(\gamma_i)w$より$\rho(\gamma_i)W^{\Gamma_i} \subseteq W^{\Gamma_i'}$、同様に$\rho(\gamma_i)^{-1}W^{\Gamma_i'} \subseteq W^{\Gamma_i}$が従う。また$f(g_i') = f(\gamma_i g_i k_i) = \rho(\gamma_i)f(g_i)$である。
+
+**(3)** $\rho(\gamma) = \operatorname{id}_{\mathbb{C}}$ならばすべての$\gamma \in \Gamma_i$で$W^{\Gamma_i} = \mathbb{C}$、かつすべての$\gamma \in G(F),\ k \in K$で$f(\gamma g k) = f(g)$となる。よって写像$x = G(F)gK \mapsto f(g)$が$X_K \to \mathbb{C}$の関数として代表元に依らずに定まり、$M(K, \mathbb{C})$と$\mathbb{C}^{X_K}$の自然な同一視を得る。$\blacksquare$
+
+なお定理 64.2 (3)が保証するのは「自明な$1$次元表現ならば$\mathbb{C}^{X_K}$と自然に同一視できる」ことであり、逆に「この場合に限って空間の次元が$t$になる」わけではない。たとえば$1$次元の非自明な指標$\rho$であっても、すべての$\Gamma_i$が$\ker(\rho)$に含まれれば代表元を固定した評価写像は$\mathbb{C}^t$と同型になる。しかし代表元を$g_i$から$\gamma_i g_i$へ変えると値が$\rho(\gamma_i)$倍されてしまうため、次元が一致することと、値が商集合上の関数として代表元に依らず定まることとは別である<!--mn:mn-64-3-->。
+
+::: margin mn-64-3 | 自明表現と非自明な一次元表現の違い | 値が商集合上の関数として代表元に依らず定まることとは別である
+たとえば位数$2$の群$\{\pm 1\}$が$2$点集合$\{+1, -1\}$へ自由かつ推移的に作用し、非自明な符号表現$\rho(\varepsilon) = \varepsilon$をとると、等変写像$f(\varepsilon x) = \varepsilon f(x)$の空間は代表元$+1$での値$f(+1) \in \mathbb{C}$で決まり$1$次元ですが、$f(-1) = -f(+1)$となるため代表元を変えると符号が反転します。
+:::
+
+### 有限集合モデル：$S_3$による$3$桁の$0, 1$の列の並べ替え
+
+定理 64.2 の仕組みを小さな有限集合で直接確かめておこう。有限群$\Gamma$が有限集合$\Omega$に左から作用するとき、有限次元$\Gamma$-表現$(\rho, W)$に対する$\Gamma$-等変写像空間
+
+$$
+\operatorname{Hom}_\Gamma(\Omega, W) := \bigl\{f\colon \Omega \to W : f(\sigma \cdot b) = \rho(\sigma)f(b)\ (\forall \sigma \in \Gamma,\ \forall b \in \Omega)\bigr\}
+$$
+
+は、$\Omega$を$\Gamma$-軌道$\bigsqcup_{m=1}^s \Gamma \cdot \tilde{x}_m$に分ければ定理 64.2 (1)と同じ論理で$\bigoplus_{m=1}^s W^{\Gamma_m}$（$\Gamma_m := \operatorname{Stab}_\Gamma(\tilde{x}_m)$）と同型になる。
+
+具体例として$\Gamma := S_3$（位数$6$）が$3$桁の$0, 1$の列全体の集合$\Omega := \{0, 1\}^3$（全$8$点）の添字を並べ替える作用
+
+$$
+\sigma \cdot (b_1, b_2, b_3) := (b_{\sigma^{-1}(1)}, b_{\sigma^{-1}(2)}, b_{\sigma^{-1}(3)})
+$$
+
+を考える。第$j$座標が$\sigma$で移った先の座標に元の$b_j$を置く操作ゆえ、添字に$\sigma^{-1}$をとることで
+
+$$
+\begin{aligned}
+\bigl(\tau \cdot (\sigma \cdot b)\bigr)_k
+&= (\sigma \cdot b)_{\tau^{-1}(k)} \\
+&= b_{\sigma^{-1}(\tau^{-1}(k))} \\
+&= b_{(\tau\sigma)^{-1}(k)}
+= \bigl((\tau\sigma) \cdot b\bigr)_k
+\end{aligned}
+$$
+
+と正しい左作用になる。$1$の個数$m \in \{0, 1, 2, 3\}$によって$\Omega$はちょうど$4$個の軌道に分かれ、代表元を$\tilde{x}_0 = (0, 0, 0)$、$\tilde{x}_1 = (1, 0, 0)$、$\tilde{x}_2 = (1, 1, 0)$、$\tilde{x}_3 = (1, 1, 1)$にとると、各安定化群と位数は次の表の通りである。
+
+| 軌道代表$\tilde{x}_m$ | 軌道サイズ | 安定化群$\Gamma_m$ | 位数$\#\Gamma_m$ | $\dim_{\mathbb{C}} W_{\mathrm{std}}^{\Gamma_m}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $\tilde{x}_0 = (0, 0, 0)$ | $1$ | $S_3$ | $6$ | $0$ |
+| $\tilde{x}_1 = (1, 0, 0)$ | $3$ | $\{\operatorname{id}, (2\;3)\}$ | $2$ | $1$ |
+| $\tilde{x}_2 = (1, 1, 0)$ | $3$ | $\{\operatorname{id}, (1\;2)\}$ | $2$ | $1$ |
+| $\tilde{x}_3 = (1, 1, 1)$ | $1$ | $S_3$ | $6$ | $0$ |
+
+表の最後の列にある重み表現として、$S_3$の標準$2$次元表現
+
+$$
+\begin{aligned}
+W_{\mathrm{std}} &:= \bigl\{(u, v, w) \in \mathbb{C}^3 : u + v + w = 0\bigr\}, \\
+\rho(\sigma)(u_1, u_2, u_3) &:= (u_{\sigma^{-1}(1)}, u_{\sigma^{-1}(2)}, u_{\sigma^{-1}(3)})
+\end{aligned}
+$$
+
+をとろう。$\tilde{x}_0$と$\tilde{x}_3$では$\Gamma_0 = \Gamma_3 = S_3$ゆえ固定ベクトルは$u = v = w$を満たし、$u + v + w = 0$と合わせて$W_{\mathrm{std}}^{\Gamma_0} = W_{\mathrm{std}}^{\Gamma_3} = \{0\}$（次元$0$）になる。他方、$\tilde{x}_1$では$(2\;3)$が$v$と$w$を入れ替えるため$v = w$かつ$u = -2v$となり、$W_{\mathrm{std}}^{\Gamma_1} = \mathbb{C}(-2, 1, 1)$（次元$1$）が残る。同様に$\tilde{x}_2$では$(1\;2)$が$u = v$を課して$W_{\mathrm{std}}^{\Gamma_2} = \mathbb{C}(1, 1, -2)$（次元$1$）が残る。自明表現$W = \mathbb{C}$では$4$次元であった空間が、重みを$W_{\mathrm{std}}$に替えると各軌道の対称性により$0 + 1 + 1 + 0 = 2$次元へと縮む。
+
+各軌道が$\Omega$内で代表する点数が$1, 3, 3, 1$と不均一なこの空間に、上階の和やレベル変更と整合する内積を次節で定める。
+
+---
+
+<a id="sec-64-5"></a>
+## §64.5 演習問題
+
+---
+
+<a id="col-64-01"></a>

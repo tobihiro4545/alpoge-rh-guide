@@ -1,0 +1,589 @@
+# 第<!--chnum:dirichlet-l-continuation-->45<!--/chnum-->章 ディリクレ$L$関数の解析接続と素数和の指標分解
+
+第V部では素数和の片側評価と零点を結ぶ帰着（<!--ch:landau-positivity..smoothed-reduction-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->）に続き、<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->で既約剰余類を仕分けるディリクレ指標$\chi \bmod q$の直交関係と導手・周期の構造を確立した。しかし、合同類$n \equiv a \pmod q$（$\gcd(a, q) = 1$）を取り出す指示関数そのものは一般に乗法的でないため、そのままディリクレ級数の係数に置くと素因数分解と直結するオイラー積が失われてしまう。完全乗法性を保つ各指標$\chi$に従って整数列に重みを付けた級数$L(s, \chi) = \sum_{n=1}^\infty \chi(n)n^{-s}$を先に組めば、どのように素数ごとの積と合同類ごとの素数和が結びつくのか、そして境界$s = 1$を越えてどこまで解析接続できるのか——これが本章の問いである。
+
+本章ではまず<!--ref:dirichlet-l-continuation#sec-45-1|§{n}.1-->[§45.1](#sec-45-1)<!--/ref-->で$\operatorname{Re}(s) > 1$におけるディリクレ$L$関数のオイラー積・誘導指標の有限因子分解・正則対数と対数微分を確立する。続く<!--ref:dirichlet-l-continuation#sec-45-2|§{n}.2-->[§45.2](#sec-45-2)<!--/ref-->では、**非主指標**$\chi \ne \chi_0$の累積和が一様に有界にとどまることから、アーベルの部分和分によって非主指標の$L(s, \chi)$が開半平面$\operatorname{Re}(s) > 0$全体へ正則に解析接続されることを証明する。対照的に主指標$L(s, \chi_0)$は$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ接続され、$s = 1$に留数$\frac{\varphi(q)}{q}$の$1$位の極を持つ。
+
+後半の<!--ref:dirichlet-l-continuation#sec-45-3|§{n}.3-->[§45.3](#sec-45-3)<!--/ref-->では$\gcd(a, q) = 1$の素数和を指標平均で表し、$2$乗以上の高次素数冪の寄与が$\operatorname{Re}(s) > 1$で一様に有界であることを示す。さらに<!--ref:dirichlet-l-continuation#sec-45-4|§{n}.4-->[§45.4](#sec-45-4)<!--/ref-->では$s = 1$の近くで複素対数の枝を正しく選び、主指標の発散と、非主指標で**$L(1, \chi) \ne 0$を仮定したときの有界性**を切り分ける。本章では$L(1, \chi) \ne 0$を個別例の計算または明示的な仮定にとどめ、すべての非主指標に対する$L(1, \chi) \ne 0$の一般証明とディリクレの算術級数定理の完結は次章（<!--ch:l1-nonvanishing..primes-in-progressions-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で行う。
+
+---
+
+<a id="sec-45-1"></a>
+## §45.1 オイラー積と対数微分
+
+::: prereq
+### 算術の基本定理・メビウス関数・$\log = \mathbf{1} * \Lambda$ | <!--ref:arithmetic-abel#thm-2-1|第{n}章 §{n}.1 定理 {n}.1-->[第2章 §2.1 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->・<!--ref:arithmetic-abel#prop-2-1|§{n}.2 命題 {n}.1-->[§2.2 命題 2.1](./ch02-arithmetic-and-abel-summation.md#prop-2-1)<!--/ref-->・<!--ref:arithmetic-abel#thm-2-2|定理 {n}.2-->[定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref-->
+素因数分解の一意性、$\mu * \mathbf{1} = \delta_1$、および$\log = \mathbf{1} * \Lambda$。
+
+### ディリクレ級数の項別微分と畳み込み積 | <!--ref:zeta-euler#thm-4-2|第{n}章 §{n}.2 定理 {n}.2-->[第4章 §4.2 定理 4.2](./ch04-zeta-and-euler-product.md#thm-4-2)<!--/ref-->
+実数$s > 1$での$\zeta'(s) = -\sum_{n=1}^\infty (\log n)n^{-s}$の絶対収束と、絶対収束ディリクレ級数の畳み込み積公式。
+
+### 複素対数の主値・一致の定理・$\operatorname{Re}(s) > 1$のディリクレ級数 | <!--ref:complex-powers#thm-6-4|第{n}章 §{n}.4 定理 {n}.4-->[第6章 §6.4 定理 6.4](./ch06-holomorphic-and-complex-powers.md#thm-6-4)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:infinite-products#thm-11-1|第{n}章 §{n}.1 定理 {n}.1-->[第11章 §11.1 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->
+$\operatorname{Log}(1 + w)$のべき級数展開、一致の定理、$\operatorname{Re}(s) > 1$でのディリクレ級数の正則性・項別微分・オイラー積、および正則関数の無限積の収束。
+
+### ディリクレ指標の乗法性・直交関係と導手・原始指標 | <!--ref:dirichlet-characters#def-44-2|第{n}章 §{n}.2 定義 {n}.2-->[第44章 §44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->・<!--ref:dirichlet-characters#thm-44-1|定理 {n}.1-->[定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref-->・<!--ref:dirichlet-characters#thm-44-2|§{n}.3 定理 {n}.2-->[§44.3 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->
+法$q$のディリクレ指標の完全乗法性、合同類検出公式、および$\chi(n) = \chi_{0, q}(n)\chi^*(n)$なる導手$f \mid q$の原始指標$\chi^*$の一意存在。
+:::
+
+法$4$の非主実指標$\chi_4$（$n \equiv 1, 3 \pmod 4$でそれぞれ$1, -1$、偶数で$0$）を係数とするディリクレ級数を$\operatorname{Re}(s) > 1$で書き並べると
+
+$$
+\sum_{n=1}^\infty \frac{\chi_4(n)}{n^s} = 1 - \frac{1}{3^s} + \frac{1}{5^s} - \frac{1}{7^s} + \frac{1}{9^s} - \cdots
+$$
+
+となる。素数ごとの因子$(1 - \chi_4(p)p^{-s})^{-1}$を$p = 2, 3, 5$だけ掛けると、$\chi_4(2) = 0$で$p = 2$の因子が$1$、$(1 + 3^{-s})^{-1}(1 - 5^{-s})^{-1}$の展開には$\chi_4(3^a 5^b) = (-1)^a$を伴う$3^a 5^b$（$a, b \in \mathbb{Z}_{\ge 0}$）が$1$回ずつ現れ、$7$など全素数まで積を伸ばせば算術の基本定理と$\chi_4$の完全乗法性によりすべての奇数が正しい符号を伴って$1$回ずつ現れる。
+
+<a id="def-45-1"></a>
+> **定義 45.1（ディリクレ$L$関数）**
+> 正整数$q \in \mathbb{N}$と法$q$のディリクレ指標$\chi \bmod q$に対し、$\operatorname{Re}(s) > 1$において絶対収束するディリクレ級数
+>
+> $$
+> L(s, \chi) := \sum_{n=1}^\infty \frac{\chi(n)}{n^s} \qquad (\operatorname{Re}(s) > 1)
+> $$
+>
+> が定める関数を、$\chi$に付随する**ディリクレ$L$関数**（Dirichlet $L$-function）という（$q = 1$では$L(s, \chi) = \zeta(s)$）。
+
+<a id="prop-45-1"></a>
+> **命題 45.1（$\operatorname{Re}(s) > 1$における$L(s, \chi)$の正則性・オイラー積・有限因子と対数微分）**
+> 正整数$q \in \mathbb{N}$と$\chi \bmod q$に対し、$\operatorname{Re}(s) > 1$上で次が成り立つ。
+>
+> 1. **正則性・オイラー積・逆数級数と無零点性**
+>    $\sum_{n=1}^\infty \chi(n)n^{-s}$は$\operatorname{Re}(s) > 1$上で絶対かつ広義一様収束して正則関数$L(s, \chi)$を定め、項別微分$L^{(k)}(s, \chi) = (-1)^k \sum_{n=1}^\infty \chi(n)(\log n)^k n^{-s}$（$k \in \mathbb{N}$）が成り立つ。さらに絶対収束するオイラー積と逆数級数
+>
+>    $$
+>    \begin{aligned}
+>    L(s, \chi) &= \prod_{p \in \mathcal{P}} \frac{1}{1 - \chi(p)p^{-s}} = \prod_{\substack{p \in \mathcal{P} \\ p \nmid q}} \frac{1}{1 - \chi(p)p^{-s}}, \\
+>    \frac{1}{L(s, \chi)} &= \sum_{n=1}^\infty \frac{\mu(n)\chi(n)}{n^s}
+>    \end{aligned}
+>    $$
+>
+>    が成り立ち、$\operatorname{Re}(s) > 1$上で$L(s, \chi) \ne 0$である。
+> 2. **誘導指標と原始指標の有限因子関係**
+>    <!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref--> (1)の導手$f \mid q$と原始指標$\chi^* \bmod f$に対し、
+>
+>    $$
+>    L(s, \chi) = L(s, \chi^*) \prod_{\substack{p \in \mathcal{P} \\ p \mid q,\ p \nmid f}} \bigl(1 - \chi^*(p)p^{-s}\bigr)
+>    $$
+>
+>    が成り立つ。とくに主指標$\chi_0$（$f = 1$）では$L(s, \chi_0) = \zeta(s) \prod_{p \mid q}(1 - p^{-s})$である。
+> 3. **対数微分・正則対数の級数定義と合同類への分解**
+>    $\operatorname{Re}(s) > 1$において次の$2$つの級数
+>
+>    $$
+>    \begin{aligned}
+>    -\frac{L'(s, \chi)}{L(s, \chi)} &= \sum_{n=1}^\infty \frac{\chi(n)\Lambda(n)}{n^s}, \\
+>    \log L(s, \chi) &:= \sum_{p \in \mathcal{P}} \sum_{k=1}^\infty \frac{\chi(p)^k}{k\,p^{ks}} = \sum_{n=2}^\infty \frac{\chi(n)\Lambda(n)}{(\log n)\,n^s}
+>    \end{aligned}
+>    $$
+>
+>    はいずれも絶対かつ広義一様収束し、級数で直接定義される正則関数$\log L(s, \chi)$は$\exp\bigl(\log L(s, \chi)\bigr) = L(s, \chi)$および$\frac{d}{ds}\log L(s, \chi) = \frac{L'(s, \chi)}{L(s, \chi)}$を満たす（値$L(s, \chi)$に主値対数$\operatorname{Log}$を直接合成したものではない）。さらに$\gcd(a, q) = 1$なる任意の$a \in \mathbb{Z}$に対し
+>
+>    $$
+>    \sum_{\substack{n=1 \\ n \equiv a \pmod q}}^\infty \frac{\Lambda(n)}{n^s}
+>    = -\frac{1}{\varphi(q)}\sum_{\chi \bmod q} \overline{\chi(a)}\,\frac{L'(s, \chi)}{L(s, \chi)}
+>    $$
+>
+>    が成り立つ。
+
+**証明.** **(1)** すべての$n \in \mathbb{N}$で$\lvert\chi(n)\rvert \le 1$ゆえ、任意の$\sigma_1 > 1$で$\sum_{n=1}^\infty \lvert\chi(n)\rvert n^{-\sigma_1} \le \zeta(\sigma_1) < \infty$である。よって<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (1)から$L(s, \chi)$は$\operatorname{Re}(s) > 1$で正則であり、項別微分公式が従う。
+
+オイラー積を示す。$\sigma := \operatorname{Re}(s) > 1$を固定し、$P \ge 2$以下の素因数のみをもつ自然数集合$\mathcal{N}_P$（$1 \in \mathcal{N}_P$）と指数が$K$以下の部分集合$\mathcal{N}_{P, K}$をとる。$P$以下の素数を$p_1 < \dots < p_m$と並べると、$p_j \mid q$（$\chi(p_j) = 0$）の場合も含め$k = 0$の項を$\chi(p_j)^0 := 1 = \chi(1)$と規約すれば、完全乗法性と算術の基本定理（<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->）より
+
+$$
+\prod_{j=1}^m \left(\sum_{k=0}^K \frac{\chi(p_j)^k}{p_j^{ks}}\right) = \sum_{n \in \mathcal{N}_{P, K}} \frac{\chi(n)}{n^s}
+$$
+
+となる。$\lvert\chi(p_j)p_j^{-s}\rvert \le 2^{-\sigma} < 1$より$K \to \infty$で左辺は$\prod_{p \le P}(1 - \chi(p)p^{-s})^{-1}$へ、右辺は残差$\sum_{n \ge 2^{K+1}} n^{-\sigma} \to 0$から$\sum_{n \in \mathcal{N}_P} \chi(n)n^{-s}$へ収束する。さらに$\{1, \dots, \lfloor P\rfloor\} \subseteq \mathcal{N}_P$ゆえ
+
+$$
+\left\lvert L(s, \chi) - \prod_{p \le P}\frac{1}{1 - \chi(p)p^{-s}}\right\rvert \le \sum_{n > P}\frac{1}{n^\sigma} \xrightarrow{P \to \infty} 0
+$$
+
+となってオイラー積を得る（$p \mid q$では因子が$1$）。また$f_p(s) := (1 - \chi(p)p^{-s})^{-1} - 1$は$\operatorname{Re}(s) \ge \sigma_1 > 1$で$\lvert f_p(s)\rvert \le \frac{p^{-\sigma_1}}{1 - 2^{-\sigma_1}}$かつ$\sum_p p^{-\sigma_1} < \infty$ゆえ、<!--ref:infinite-products#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref--> (1)の意味でも無限積は絶対・広義一様収束する。
+
+次に逆数公式を示す。$\lvert\mu(n)\chi(n)\rvert \le 1$ゆえ$M_\chi(s) := \sum_{n=1}^\infty \mu(n)\chi(n)n^{-s}$はまず複素半平面$\operatorname{Re}(s) > 1$上で<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (1)により絶対・広義一様収束し正則である。次に実数$s \in (1, \infty)$上でディリクレ畳み込み積公式（<!--ref:zeta-euler#thm-4-2|第{n}章 定理 {n}.2-->[第4章 定理 4.2](./ch04-zeta-and-euler-product.md#thm-4-2)<!--/ref--> (2)）を適用すると、完全乗法性と$\mu * \mathbf{1} = \delta_1$（<!--ref:arithmetic-abel#prop-2-1|第{n}章 命題 {n}.1-->[第2章 命題 2.1](./ch02-arithmetic-and-abel-summation.md#prop-2-1)<!--/ref--> (2)）から
+
+$$
+\bigl(\chi * (\mu\chi)\bigr)(n) = \chi(n)\sum_{d \mid n}\mu(d) = \delta_1(n)
+$$
+
+となり、$(1, \infty)$上で$L(s, \chi)M_\chi(s) = 1$が成り立つ。両辺は連結開領域$\{\operatorname{Re}(s) > 1\}$上正則ゆえ、一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）により$\operatorname{Re}(s) > 1$全域で$L(s, \chi)M_\chi(s) = 1$、とくに$L(s, \chi) \ne 0$を得る。
+
+**(2)** <!--ref:dirichlet-characters#thm-44-2|第{n}章 定理 {n}.2-->[第44章 定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref--> (1)より、素数$p$に対し$p \nmid q$で$\chi(p) = \chi^*(p)$、$p \mid f$で$\chi(p) = \chi^*(p) = 0$、そして$p \mid q$かつ$p \nmid f$で$\chi(p) = 0$である。(1)の$\chi^*$のオイラー積から有限個の$p \mid q,\ p \nmid f$の因子$(1 - \chi^*(p)p^{-s})^{-1}$だけを分離して移項すれば有限因子関係式を得る（$\chi_0$では$f = 1,\ L(s, \chi^*) = \zeta(s)$）。
+
+**(3)** 任意の$\sigma_1 > 1$に対し$\lvert\chi(n)\Lambda(n)\rvert \le \log n$であり、<!--ref:zeta-euler#thm-4-2|第{n}章 定理 {n}.2-->[第4章 定理 4.2](./ch04-zeta-and-euler-product.md#thm-4-2)<!--/ref--> (1)より$\sum_{n=1}^\infty (\log n)n^{-\sigma_1} = -\zeta'(\sigma_1) < \infty$である。よって<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (1)により$\sum_{n=1}^\infty \chi(n)\Lambda(n)n^{-s}$は$\operatorname{Re}(s) > 1$で絶対・広義一様収束し正則である。
+
+完全乗法性と$\log = \mathbf{1} * \Lambda$（<!--ref:arithmetic-abel#thm-2-2|第{n}章 定理 {n}.2-->[第2章 定理 2.2](./ch02-arithmetic-and-abel-summation.md#thm-2-2)<!--/ref--> (2)）より$\bigl(\chi * (\chi\Lambda)\bigr)(n) = \chi(n)\log n$となる。そこで(1)と同様に実数$s > 1$で畳み込み積公式を適用すると
+
+$$
+L(s, \chi)\sum_{n=1}^\infty \frac{\chi(n)\Lambda(n)}{n^s} = -L'(s, \chi)
+$$
+
+が得られ、一致の定理と$L(s, \chi) \ne 0$から対数微分の式を得る。
+
+$\log L(s, \chi)$の級数については、$\operatorname{Re}(s) \ge \sigma_1 > 1$において絶対値の二重和が
+
+$$
+\begin{aligned}
+\sum_{p \in \mathcal{P}} \sum_{k=1}^\infty \left\lvert\frac{\chi(p)^k}{k\,p^{ks}}\right\rvert
+&\le \sum_{p \in \mathcal{P}} \sum_{k=1}^\infty \frac{p^{-k\sigma_1}}{k} \\
+&\le \frac{1}{1 - 2^{-\sigma_1}}\sum_{p \in \mathcal{P}} \frac{1}{p^{\sigma_1}} < \infty
+\end{aligned}
+$$
+
+で上から抑えられる。したがって和は$\operatorname{Re}(s) > 1$で絶対・広義一様収束して正則関数を定め、$n = p^k$を束ね直す順序交換も無条件に正当化されて$\sum_{n=2}^\infty \frac{\chi(n)\Lambda(n)}{(\log n)\,n^s}$に一致する。一方、各素数$p$では$\lvert\chi(p)p^{-s}\rvert \le \frac{1}{2} < 1$ゆえ<!--ref:complex-powers#thm-6-4|第{n}章 定理 {n}.4-->[第6章 定理 6.4](./ch06-holomorphic-and-complex-powers.md#thm-6-4)<!--/ref--> (3)より$\sum_{k=1}^\infty \frac{\chi(p)^k}{k p^{ks}} = -\operatorname{Log}(1 - \chi(p)p^{-s})$が成り立つ。指数の連続性から有限積の極限として
+
+$$
+\begin{aligned}
+\exp\bigl(\log L(s, \chi)\bigr)
+&= \lim_{P \to \infty} \prod_{p \le P} \exp\bigl(-\operatorname{Log}(1 - \chi(p)p^{-s})\bigr) \\
+&= \prod_{p \in \mathcal{P}} \frac{1}{1 - \chi(p)p^{-s}} = L(s, \chi)
+\end{aligned}
+$$
+
+となり、両辺を$s$で微分して$\frac{d}{ds}\log L(s, \chi) = \frac{L'(s, \chi)}{L(s, \chi)}$を得る。
+
+最後に$\gcd(a, q) = 1$のとき、第1式に$\frac{1}{\varphi(q)}\overline{\chi(a)}$を掛けて有限和$\sum_{\chi \bmod q}$と絶対収束和$\sum_{n=1}^\infty$を交換すれば、<!--ref:dirichlet-characters#thm-44-1|第{n}章 定理 {n}.1-->[第44章 定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref--> (2)の合同類検出公式より最後の等式が従う。$\blacksquare$
+
+ここで<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (2)の有限因子$1 - p^{-s}$および$1 - \chi^*(p)p^{-s}$（$\lvert\chi^*(p)\rvert = 1$）の零点を点検しておこう。これらが$0$になるのは$\lvert p^{-s}\rvert = p^{-\operatorname{Re}(s)} = 1$、すなわち**虚軸$\operatorname{Re}(s) = 0$上の点**に限られ、$\operatorname{Re}(s) > 0$（とくに$s = 1$）では零にならない<!--mn:mn-45-1-->。
+
+::: margin mn-45-1 | 零点と極の混同防止 | $\operatorname{Re}(s) > 0$（とくに$s = 1$）では零にならない
+$1 - p^{-s}$や$1 - \chi^*(p)p^{-s}$の零点はすべて虚軸$\operatorname{Re}(s) = 0$の上に並びます。交代ゼータ関数$\eta(s) = (1 - 2^{1-s})\zeta(s)$（<!--ex:identity-continuation#exr-8-2|第{n}章 問題 {n}.2-->[第8章 問題 8.2](../exercises/ex08.md#exr-8-2)<!--/ex-->）と異なり、$1 - p^{-1} > 0$ゆえ主指標$L(s, \chi_0)$では$\zeta(s)$の単純極$s = 1$が打ち消されません。
+:::
+
+なお、この関係式から「$\operatorname{Re}(s) > 0$における$L(s, \chi)$と$L(s, \chi^*)$の零点集合が重複度も含めて一致する」ことを結論するには、両者の$\operatorname{Re}(s) > 0$への解析接続がまず必要である。これは次節で接続を確立した直後に回収する。
+
+---
+
+<a id="sec-45-2"></a>
+## §45.2 部分和から正則接続へ
+
+::: prereq
+### アーベルの部分和分 | <!--ref:arithmetic-abel#thm-2-3|第{n}章 §{n}.3 定理 {n}.3-->[第2章 §2.3 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->
+離散和と階段関数の積分の関係。
+
+### 複素べき・解析接続・留数・有理型関数の局所構造 | <!--ref:complex-powers#prop-6-3|第{n}章 §{n}.4 命題 {n}.3-->[第6章 §6.4 命題 6.3](./ch06-holomorphic-and-complex-powers.md#prop-6-3)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-3|§{n}.2 定理 {n}.3-->[§8.2 定理 8.3](./ch08-identity-theorem-and-zeta-extension.md#thm-8-3)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:residues#prop-9-1|第{n}章 §{n}.2 命題 {n}.1-->[第9章 §9.2 命題 9.1](./ch09-laurent-series-and-residues.md#prop-9-1)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->・<!--ref:continuation#thm-13-1|第{n}章 §{n}.2 定理 {n}.1-->[第13章 §13.2 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->
+一致の定理、ワイエルシュトラスの収束定理、単純極の留数、穿孔領域の連結性と対数微分の留数、および$\zeta(s)$の$\Omega_+$と$\mathbb{C} \setminus \{1\}$への解析接続。
+
+### ランダウの定理（背景比較） | <!--ref:landau-positivity#thm-42-1|第{n}章 §{n}.1 定理 {n}.1-->[第42章 §42.1 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->
+収束軸が有限の実数である非負係数ディリクレ級数の実特異点。
+
+### 直交関係・全射性・有限因子関係 | <!--ref:dirichlet-characters#thm-44-1|第{n}章 §{n}.2 定理 {n}.1-->[第44章 §44.2 定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref-->・<!--ref:dirichlet-characters#lem-44-2|§{n}.3 補題 {n}.2-->[§44.3 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->・<!--ref:dirichlet-characters#thm-44-2|定理 {n}.2-->[定理 44.2](./ch44-dirichlet-characters-and-l-functions.md#thm-44-2)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->
+第1直交関係$\sum_{n=1}^q \chi(n) = 0$（$\chi \ne \chi_0$）、$\pi_{q, f}$の全射性、$\varphi(q)/q = \prod_{p \mid q}(1 - 1/p)$、および有限因子関係。
+:::
+
+前節の等式は$\operatorname{Re}(s) > 1$に限られていた。<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->でディリクレの算術級数定理を証明する段階では臨界帯$0 < \operatorname{Re}(s) < 1$の零点の知識は不要であり、$s = 1$の近くにおける主指標$L(s, \chi_0)$の発散と非主指標$\chi \ne \chi_0$に対する$L(1, \chi) \ne 0$を捉えることが目的となる。さらに**非主指標**$\chi \ne \chi_0$の$L(s, \chi)$を半平面$\operatorname{Re}(s) > 0$全体へ正則接続しておけば（主指標$L(s, \chi_0)$は$s = 1$の$1$位の極を除いた$\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$へ正則接続される）、<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->以降の臨界帯とGRHの舞台も同時に整う。
+
+主指標$L(s, \chi_0)$の係数は非負（$0$または$1$）である。実点$s = 1$では長さ$q$の各周期ごとに和が$\sum_{n=(k-1)q+1}^{kq} \chi_0(n)n^{-1} \ge \frac{\varphi(q)}{kq}$（$k = 1, 2, \dots$）となるため級数は発散し、一方で$\sigma > 1$では絶対収束するから、収束軸は$\sigma_c = 1$に確定する。
+
+<!--ref:landau-positivity#thm-42-1|第{n}章 定理 {n}.1-->[第42章 定理 42.1](./ch42-landau-positivity-and-oscillation.md#thm-42-1)<!--/ref-->（ランダウの定理）は収束軸が有限のとき実点$s = 1$に特異点があることを告げる（極であることや境界の全点での発散までは同定理からは出ない）。一方、$s = 1$が単純極である直接の根拠は$\zeta(s)$の単純極と有限因子表示$L(s, \chi_0) = \zeta(s)\prod_{p \mid q}(1 - p^{-s})$にある。
+
+ところが**非主指標$\chi \ne \chi_0$**では部分和$A_\chi(N) := \sum_{n=1}^N \chi(n)$に打ち消しが起こる。たとえば$\chi_4$では部分和が$1, 1, 0, 0, 1, 1, 0, 0, \dots$と周期ごとに$0$に戻り、一般の非主指標でも第1直交関係によって部分和が一様に有界にとどまる。
+
+<a id="lem-45-1"></a>
+> **補題 45.1（非主指標の累積和の一様有界性）**
+> 正整数$q \in \mathbb{N}$と法$q$の非主指標$\chi \ne \chi_0 \bmod q$（したがって$\varphi(q) \ge 2$ゆえ$q \ge 3$）および任意の実数$x \ge 0$に対し、累積和$A_\chi(x) := \sum_{1 \le n \le x} \chi(n)$（$0 \le x < 1$では$0$）は
+>
+> $$
+> \lvert A_\chi(x)\rvert \le \frac{\varphi(q)}{2}
+> $$
+>
+> を満たす。
+
+**証明.** $N := \lfloor x\rfloor$を$N = mq + r\ (m \in \mathbb{Z}_{\ge 0},\ 0 \le r \le q - 1)$と割る。周期性と<!--ref:dirichlet-characters#thm-44-1|第{n}章 定理 {n}.1-->[第44章 定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref--> (2)の第1直交関係$\sum_{j=1}^q \chi(j) = 0$より$m$周期分が消え、
+
+$$
+A_\chi(x) = \sum_{j=1}^r \chi(j) = -\sum_{j=r+1}^q \chi(j)
+$$
+
+（$r = 0$は空和$0$）と$2$通りに表される。$\{1, \dots, r\}$と$\{r + 1, \dots, q\}$に含まれる$q$と互いに素な整数の個数をそれぞれ$c_1, c_2$とおくと、$c_1 + c_2 = \varphi(q)$ゆえ$\min(c_1, c_2) \le \frac{1}{2}\varphi(q)$である。三角不等式から$\lvert A_\chi(x)\rvert \le \min(c_1, c_2) \le \frac{1}{2}\varphi(q)$を得る。$\blacksquare$
+
+<a id="thm-45-1"></a>
+> **定理 45.1（ディリクレ$L$関数の$\operatorname{Re}(s) > 0$への解析接続と$s = 1$の挙動）**
+> 正整数$q \in \mathbb{N}$と法$q$のディリクレ指標$\chi \bmod q$に対して次が成り立つ。
+>
+> 1. **非主指標$\chi \ne \chi_0$のコンパクト一様収束と正則接続**
+>    $\chi \ne \chi_0$のとき、部分和$S_N(s, \chi) := \sum_{n=1}^N \chi(n)n^{-s}$は$\Omega := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\}$内の任意のコンパクト集合$K \subset \Omega$上で一様に収束する。したがって
+>
+>    $$
+>    L(s, \chi) = \sum_{n=1}^\infty \frac{\chi(n)}{n^s} \qquad (\operatorname{Re}(s) > 0)
+>    $$
+>
+>    は$\Omega$全体（とくに$s = 1$）で正則であり、すべての$s \in \Omega$と$k \in \mathbb{N}$に対し項別微分$L^{(k)}(s, \chi) = (-1)^k \sum_{n=1}^\infty \chi(n)(\log n)^k n^{-s}$（$\Omega$上広義一様収束）および絶対収束積分表示
+>
+>    $$
+>    L(s, \chi) = s \int_1^\infty \frac{A_\chi(x)}{x^{s + 1}}\,dx \qquad (\operatorname{Re}(s) > 0)
+>    $$
+>
+>    が成り立つ。
+> 2. **主指標$\chi = \chi_0$の接続と$s = 1$における留数**
+>    主指標$\chi_0 \bmod q$の$L(s, \chi_0)$は、穿孔領域$\Omega_+ := \{s \in \mathbb{C} : \operatorname{Re}(s) > 0\} \setminus \{1\}$上の正則関数として
+>
+>    $$
+>    L(s, \chi_0) := \zeta(s) \prod_{p \mid q}\bigl(1 - p^{-s}\bigr) \qquad (s \in \Omega_+)
+>    $$
+>
+>    によりただ$1$通りに解析接続される（<!--ref:continuation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->により$\mathbb{C} \setminus \{1\}$上で正則、$\mathbb{C}$全体で有理型に接続される）。さらに$L(s, \chi_0)$は$s = 1$に$1$位の極を持ち、その留数は
+>
+>    $$
+>    \operatorname{Res}_{s=1} L(s, \chi_0) = \lim_{s \to 1}(s - 1)L(s, \chi_0) = \prod_{p \mid q}\left(1 - \frac{1}{p}\right) = \frac{\varphi(q)}{q} > 0
+>    $$
+>
+>    である。
+
+**証明.** **(1)** <!--ref:complex-powers#prop-6-3|第{n}章 命題 {n}.3-->[第6章 命題 6.3](./ch06-holomorphic-and-complex-powers.md#prop-6-3)<!--/ref--> (1)より各部分和$S_N(s, \chi)$は$\Omega$上正則である。$\chi(n) = A_\chi(n) - A_\chi(n - 1)$と$s\int_n^{n+1} x^{-s-1}\,dx = n^{-s} - (n + 1)^{-s}$を用いて、$1 \le M \le N$に対する部分和の差を整理すると（$S_0(s, \chi) := 0,\ A_\chi(0) := 0$とし、$M = N$のときは左辺は単項$\chi(M)M^{-s}$であり、空和$0$および零区間積分$0$となるのは右辺の$\sum_{n=M}^{N-1}$と$\int_M^N$のみである）、
+
+$$
+\begin{aligned}
+S_N(s, \chi) - S_{M-1}(s, \chi)
+&= \frac{A_\chi(N)}{N^s} - \frac{A_\chi(M - 1)}{M^s} \\
+&\quad + \sum_{n=M}^{N-1} A_\chi(n)\bigl(n^{-s} - (n + 1)^{-s}\bigr) \\
+&= \frac{A_\chi(N)}{N^s} - \frac{A_\chi(M - 1)}{M^s} \\
+&\quad + s\int_M^N \frac{A_\chi(x)}{x^{s + 1}}\,dx
+\end{aligned}
+$$
+
+が成り立つ。
+
+非空コンパクト集合$K \subset \Omega$上で$\sigma_0 := \min_{s \in K}\operatorname{Re}(s) > 0$および$R_0 := \max_{s \in K}\lvert s\rvert < \infty$をとる。<!--ref:dirichlet-l-continuation#lem-45-1|補題 {n}.1-->[補題 45.1](#lem-45-1)<!--/ref-->より$\lvert A_\chi(x)\rvert \le B_q := \frac{1}{2}\varphi(q)$であり、$s \in K,\ x \ge 1$で$\lvert x^{-s}\rvert \le x^{-\sigma_0}$ゆえ、
+
+$$
+\begin{aligned}
+\bigl\lvert S_N(s, \chi) - S_{M-1}(s, \chi)\bigr\rvert
+&\le \frac{B_q}{N^{\sigma_0}} + \frac{B_q}{M^{\sigma_0}} + R_0 B_q \int_M^N \frac{dx}{x^{\sigma_0 + 1}} \\
+&\le B_q\left(2 + \frac{R_0}{\sigma_0}\right)\frac{1}{M^{\sigma_0}} \xrightarrow{M \to \infty} 0
+\end{aligned}
+$$
+
+となる。右辺は$s \in K,\ N \ge M$に依らないため、$S_N(s, \chi)$は$K$上で一様収束する。ワイエルシュトラスの収束定理（<!--ref:identity-continuation#thm-8-3|第{n}章 定理 {n}.3-->[第8章 定理 8.3](./ch08-identity-theorem-and-zeta-extension.md#thm-8-3)<!--/ref--> (2)）により$L(s, \chi)$は$\Omega$上正則かつ項別微分可能である。上式で$M = 1$として$N \to \infty$をとれば、絶対収束積分表示$L(s, \chi) = s\int_1^\infty A_\chi(x)x^{-s-1}\,dx$を得る<!--mn:mn-45-2-->。
+
+::: margin mn-45-2 | 絶対収束の境界 | 絶対収束積分表示$L(s, \chi) = s\int_1^\infty A_\chi(x)x^{-s-1}\,dx$
+元の級数$\sum \chi(n)n^{-s}$は$0 < \operatorname{Re}(s) \le 1$では絶対収束しませんが、部分和分で有界な$A_\chi(x)$にまとめた積分表示の方は$\operatorname{Re}(s) > 0$全域で絶対収束します。
+:::
+
+**(2)** <!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (3)より$\zeta(s)$は$\Omega_+$上正則であり、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref--> (1)より穿孔領域$\Omega_+$は連結である。$F_0(s) := \zeta(s)\prod_{p \mid q}(1 - p^{-s})$は$\Omega_+$上正則で$\operatorname{Re}(s) > 1$では<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (2)より$L(s, \chi_0)$に一致するため、一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）から$\Omega_+$への正則接続は$F_0$に限られる。
+
+さらに$\lim_{s \to 1}(s - 1)\zeta(s) = 1$と<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (1)より$\lim_{s \to 1}(s - 1)L(s, \chi_0) = \varphi(q)/q > 0$となり、<!--ref:residues#prop-9-1|第{n}章 命題 {n}.1-->[第9章 命題 9.1](./ch09-laurent-series-and-residues.md#prop-9-1)<!--/ref--> (2)から$s = 1$は留数$\varphi(q)/q$の$1$位の極である。$\blacksquare$
+
+ここで前節で予告した「$\operatorname{Re}(s) > 0$における誘導指標と原始指標の零点集合の一致」を回収しよう。<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (2)による還元写像$\pi_{q, f}\colon U_q \to U_f$の全射性より、$\widetilde{\chi} = \widetilde{\chi^*} \circ \pi_{q, f}$が自明指標であることと$\widetilde{\chi^*}$が自明指標であることは同値である。したがって**$\chi$と$\chi^*$は同時に主指標であるか、同時に非主指標である**。
+
+よって<!--ref:dirichlet-l-continuation#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref-->により、<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (2)の有限因子関係式
+
+$$
+L(s, \chi) = L(s, \chi^*) \prod_{\substack{p \in \mathcal{P} \\ p \mid q,\ p \nmid f}} \bigl(1 - \chi^*(p)p^{-s}\bigr)
+$$
+
+の両辺は連結領域$\Omega_+$上で正則であるから、一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）により$\Omega_+$全域へ延長される。さらに非主指標であれば両辺とも$s = 1$を含む$\operatorname{Re}(s) > 0$全体で正則であるため、$s = 1$へもそのまま伸びる。各因子$1 - \chi^*(p)p^{-s}$（$\lvert\chi^*(p)\rvert = 1$）は$\operatorname{Re}(s) > 0$上で非零であるから、$\operatorname{Re}(s) > 0$における$L(s, \chi)$と$L(s, \chi^*)$の零点集合は重複度も含めて完全に一致する。法$3, 4$での$L(1, \chi)$の具体値は<!--ex:dirichlet-l-continuation#exr-45-1|問題 {n}.1-->[問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->で、法$3$から誘導される法$12$の非原始指標における有限因子とその虚軸上の零点は<!--ex:dirichlet-l-continuation#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->で、主指標の有限オイラー因子と留数は<!--ex:dirichlet-l-continuation#exr-45-3|問題 {n}.3-->[問題 45.3](../exercises/ex45.md#exr-45-3)<!--/ex-->でそれぞれ検算する。
+
+::: tip ここを覚えておこう（後の章への伏線）：条件収束の落とし穴と$L(1, \chi) \ne 0$への道
+<!--ref:dirichlet-l-continuation#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref--> (1)で非主指標$\chi \ne \chi_0$の級数$\sum_{n=1}^\infty \chi(n)n^{-s}$が$\operatorname{Re}(s) > 0$で収束し$s = 1$で有限値を持つことが分かりました。しかし$0 < \sigma := \operatorname{Re}(s) \le 1$の全域では各項で$n^{-\sigma} \ge n^{-1}$が成り立つため、
+
+$$
+\sum_{n=1}^\infty \left\lvert\frac{\chi(n)}{n^s}\right\rvert
+= \sum_{\substack{n=1 \\ \gcd(n, q) = 1}}^\infty \frac{1}{n^\sigma}
+\ge \sum_{\substack{n=1 \\ \gcd(n, q) = 1}}^\infty \frac{1}{n}
+\ge \sum_{k=1}^\infty \frac{\varphi(q)}{kq} = +\infty
+$$
+
+となり条件収束にとどまります。そのため$\operatorname{Re}(s) > 1$でオイラー積から直ちに得られた無零点性は、境界$s = 1$ではこの議論だけでは結論できません。
+
+仮にある非主指標$\chi \ne \chi_0$が$s = 1$に位数$m \in \mathbb{N}$の零点をもつと、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref--> (2)より$-L'(s, \chi)/L(s, \chi)$の$s = 1$における留数は$-m$となります。すると<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (3)の和$-\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\frac{L'(s, \chi)}{L(s, \chi)}$における$s = 1$の留数への寄与は、主指標$\chi_0$の$+\frac{1}{\varphi(q)}$に対して$-\frac{m\overline{\chi(a)}}{\varphi(q)}$となり、とくに$a = 1$では他項と相殺し得ます。
+
+この最大の関所$L(1, \chi) \ne 0$を<!--ch:l1-nonvanishing..primes-in-progressions-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->で突破して算術級数定理を完結し、<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->でGRHへ進みます。
+:::
+
+---
+
+<a id="sec-45-3"></a>
+## §45.3 素数和と指標平均
+
+::: prereq
+### ゼータ級数の収束判定と対数重み評価 | <!--ref:zeta-euler#lem-4-1|第{n}章 §{n}.1 補題 {n}.1-->[第4章 §4.1 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->
+$s > 1$におけるゼータ級数の積分比較評価、および任意の$\delta > 0$と$n \in \mathbb{N}$に対する$\log n \le \delta^{-1} n^\delta$（指数$k = 1$の場合）。
+
+### 法$q$の指標直交性とディリクレ$L$関数の正則対数・対数微分 | <!--ref:dirichlet-characters#def-44-2|第{n}章 §{n}.2 定義 {n}.2-->[第44章 §44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->・<!--ref:dirichlet-characters#thm-44-1|定理 {n}.1-->[定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->
+法$q$の指標$\chi$（総数$\varphi(q)$個）の完全乗法性、$\gcd(a, q) = 1$のときの直交関係$\mathbf{1}_{n \equiv a \pmod q} = \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\chi(n)$、および$\operatorname{Re}(s) > 1$上の絶対収束級数$\log L(s, \chi)$と$-L'(s, \chi)/L(s, \chi)$。
+:::
+
+まず具体的な小さな法$q = 4$で、指標の平均がどのように合同類ごとの素数和を取り出すかを手で確かめよう。法$4$の既約剰余類群$(\mathbb{Z}/4\mathbb{Z})^\times = \{1 \bmod 4,\, 3 \bmod 4\}$は位数$\varphi(4) = 2$であり、指標は主指標$\chi_0$と実非主指標$\chi_4$（$\chi_4(1) = 1,\ \chi_4(3) = -1$、偶数で$0$）の$2$個だけである。
+
+<!--ref:dirichlet-l-continuation#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref--> (3)によると、実数$s > 1$（さらには$\operatorname{Re}(s) > 1$）に対して正則対数級数$\log L(s, \chi)$が素数冪の和で表される。法$4$で$\chi_0$と$\chi_4$の級数を$k = 1$（素数そのもの）と$k \ge 2$（平方以上の素数冪）に分け、最初の数項を書き並べると次のようになる。
+
+$$
+\begin{aligned}
+\log L(s, \chi_0)
+&= \left(\frac{1}{3^s} + \frac{1}{5^s} + \frac{1}{7^s} + \frac{1}{11^s} + \cdots\right) \\
+&\quad + \sum_{p \ge 3}\sum_{k=2}^\infty \frac{1}{k\,p^{ks}}, \\
+\log L(s, \chi_4)
+&= \left(-\frac{1}{3^s} + \frac{1}{5^s} - \frac{1}{7^s} - \frac{1}{11^s} + \cdots\right) \\
+&\quad + \sum_{p \ge 3}\sum_{k=2}^\infty \frac{\chi_4(p)^k}{k\,p^{ks}}.
+\end{aligned}
+$$
+
+両式の和と差をそれぞれ$2 = \varphi(4)$で割ってみよう。素数$p$そのもの（$k = 1$）の項では、$p \equiv 1 \pmod 4$のとき$\frac{1 + 1}{2} = 1$かつ$\frac{1 - 1}{2} = 0$、$p \equiv 3 \pmod 4$のとき$\frac{1 + (-1)}{2} = 0$かつ$\frac{1 - (-1)}{2} = 1$となり、$p \equiv 1 \pmod 4$と$p \equiv 3 \pmod 4$の素数和がきれいに分離される。
+
+一方、$k = 2$の項を見ると、$p = 3 \equiv 3 \pmod 4$であっても平方した$3^2 = 9$は$9 \equiv 1 \pmod 4$となるため、$\chi_4(3)^2 = (-1)^2 = +1$となって$\frac{1}{2\cdot 3^{2s}}$は$1 \pmod 4$側の和に加わり、高次冪が合同類の間を行き来する<!--mn:mn-45-3-->。同じように$k = 2$ではすべての奇素数$p \ge 3$の平方が$1 \pmod 4$側へ混入し、$k = 3$では$p \equiv 3 \pmod 4$の$3$乗が再び$3 \pmod 4$側へ戻ってくる。
+
+::: margin mn-45-3 | 高次素数冪の役割 | 高次冪が合同類の間を行き来する
+指標の直交性は$n = p^k$が$a \pmod q$に属するかどうかを識別するため、$k = 1$だけでなく$p^2, p^3, \dots$という素数の高次冪も拾い上げます。しかし$k \ge 2$の総和は$\operatorname{Re}(s) > 1$で一様に有界ゆえ、$s \to 1+$で発散があるとすれば一次項（$k = 1$）からしか現れません。
+:::
+
+同じ分離は対数微分$-L'(s, \chi)/L(s, \chi) = \sum_{n=1}^\infty \chi(n)\Lambda(n)n^{-s}$でも起きる。そこで一般の法$q \in \mathbb{N}$と互いに素な剰余類$a$（$\gcd(a, q) = 1$）に対して、$\operatorname{Re}(s) > 1$上で素数の$1$次寄与と高次素数冪の寄与を切り分け、後者が$q, a, s$によらず一様に有界であることを対数と対数微分の両方について証明しよう。
+
+<a id="prop-45-2"></a>
+> **命題 45.2（素数和の指標平均表示と高次素数冪の一様有界性）**
+> $q \in \mathbb{N}$とし、$a \in \mathbb{Z}$は$\gcd(a, q) = 1$を満たすとする。任意の複素数$s \in \mathbb{C}$（$\sigma := \operatorname{Re}(s) > 1$とおく）に対して、以下のすべての無限級数は絶対収束し、次の等式および一様評価が成り立つ。
+>
+> 1. **対数による$p^{-s}$和の分解**
+>
+>    $$
+>    \sum_{\substack{p \in \mathcal{P} \\ p \equiv a \pmod q}} \frac{1}{p^s}
+>    = \frac{1}{\varphi(q)}\sum_{\chi \bmod q} \overline{\chi(a)}\log L(s, \chi) - R_{\log}(s; q, a)
+>    $$
+>
+>    が成り立つ。ただし$\log L(s, \chi)$は<!--ref:dirichlet-l-continuation#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref--> (3)で定められた級数による正則対数であり、高次素数冪の誤差項
+>
+>    $$
+>    R_{\log}(s; q, a) := \sum_{\substack{p \in \mathcal{P},\, k \ge 2 \\ p^k \equiv a \pmod q}} \frac{1}{k\,p^{ks}}
+>    $$
+>
+>    は$q, a$および$\operatorname{Re}(s) > 1$なる$s$について一様に
+>
+>    $$
+>    \lvert R_{\log}(s; q, a)\rvert \le \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \frac{1}{k\,p^{k\sigma}} \le 1
+>    $$
+>
+>    を満たす。また各指標$\chi \bmod q$についても、一様に$\bigl\lvert \log L(s, \chi) - \sum_{p \in \mathcal{P}}\frac{\chi(p)}{p^s}\bigr\rvert \le 1$が成り立つ。
+> 2. **対数微分による$(\log p)p^{-s}$和の分解**
+>
+>    $$
+>    \sum_{\substack{p \in \mathcal{P} \\ p \equiv a \pmod q}} \frac{\log p}{p^s}
+>    = -\frac{1}{\varphi(q)}\sum_{\chi \bmod q} \overline{\chi(a)}\frac{L'(s, \chi)}{L(s, \chi)} - R_{\mathrm{dlog}}(s; q, a)
+>    $$
+>
+>    が成り立つ。高次素数冪の誤差項
+>
+>    $$
+>    R_{\mathrm{dlog}}(s; q, a) := \sum_{\substack{p \in \mathcal{P},\, k \ge 2 \\ p^k \equiv a \pmod q}} \frac{\log p}{p^{ks}}
+>    $$
+>
+>    は$q, a$および$\operatorname{Re}(s) > 1$なる$s$について一様に
+>
+>    $$
+>    \lvert R_{\mathrm{dlog}}(s; q, a)\rvert \le \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \frac{\log p}{p^{k\sigma}} \le 8
+>    $$
+>
+>    を満たす。また各指標$\chi \bmod q$についても、一様に$\bigl\lvert -\frac{L'(s, \chi)}{L(s, \chi)} - \sum_{p \in \mathcal{P}}\frac{\chi(p)\log p}{p^s}\bigr\rvert \le 8$が成り立つ。
+
+**証明.** 複素数$s$（$\sigma = \operatorname{Re}(s) > 1$）を固定する。
+
+**(1)** <!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (3)の正則対数の級数は、任意の$p \in \mathcal{P},\ k \in \mathbb{N}$に対して$\bigl\lvert \frac{\chi(p)^k}{k p^{ks}}\bigr\rvert \le \frac{1}{p^{k\sigma}}$を満たす。<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref--> (1)より$\sum_{n=2}^\infty n^{-\sigma} < \infty$であるため、同じ素数冪の二重和を$n = p^k$と並べ替えても絶対収束する。
+
+したがって級数を$k = 1$と$k \ge 2$の$2$つの絶対収束級数に分けることができ、
+
+$$
+\log L(s, \chi) = \sum_{p \in \mathcal{P}} \frac{\chi(p)}{p^s} + \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \frac{\chi(p)^k}{k\,p^{ks}}
+$$
+
+が成り立つ。これに$\frac{1}{\varphi(q)}\overline{\chi(a)}$を掛けて法$q$のすべての指標$\chi$（正確に$\varphi(q)$個の**有限和**）にわたって足し合わせる。有限和と収束無限級数の和は部分和の極限の線形性により自由に交換できるため、$\chi(p)^k = \chi(p^k)$（<!--ref:dirichlet-characters#def-44-2|第{n}章 §{n}.2 定義 {n}.2-->[第44章 §44.2 定義 44.2](./ch44-dirichlet-characters-and-l-functions.md#def-44-2)<!--/ref-->）を用いて
+
+$$
+\begin{aligned}
+&\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\log L(s, \chi) \\
+&\quad = \sum_{p \in \mathcal{P}} \left(\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\chi(p)\right)\frac{1}{p^s} \\
+&\qquad + \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \left(\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\chi(p^k)\right)\frac{1}{k\,p^{ks}}
+\end{aligned}
+$$
+
+を得る。
+
+ここで仮定$\gcd(a, q) = 1$のもとで<!--ref:dirichlet-characters#thm-44-1|第{n}章 定理 {n}.1-->[第44章 定理 44.1](./ch44-dirichlet-characters-and-l-functions.md#thm-44-1)<!--/ref--> (2)（法$q$の直交関係）を適用する。$n \in \mathbb{N}$が$\gcd(n, q) = 1$ならば$\frac{1}{\varphi(q)}\sum_{\chi \bmod q}\overline{\chi(a)}\chi(n)$は$n \equiv a \pmod q$のとき$1$、そうでなければ$0$に等しい。一方、$\gcd(n, q) > 1$のときはすべての$\chi$で$\chi(n) = 0$であり、かつ$\gcd(a, q) = 1$より$n \equiv a \pmod q$は起こり得ないため、やはり両辺とも$0$で一致する（$q = 1$でも$\varphi(1) = 1$、$\chi_0(n) = 1$として全自然数で一致する）。よって$n = p$および$n = p^k$に適用すれば主張の等式が得られる。
+
+一様評価を示すため、$\sigma > 1$より$p \ge 2$で$p^{-\sigma} < \frac{1}{2}$、したがって$1 - p^{-\sigma} > \frac{1}{2}$であることに注意する。よってすべての素数$p$で
+
+$$
+\begin{aligned}
+\sum_{k=2}^\infty \frac{1}{k\,p^{k\sigma}}
+&\le \frac{1}{2}\sum_{k=2}^\infty p^{-k\sigma} = \frac{1}{2}\cdot\frac{p^{-2\sigma}}{1 - p^{-\sigma}} \\
+&< \frac{1}{p^{2\sigma}} < \frac{1}{p^2}
+\end{aligned}
+$$
+
+が成り立つ。素数全体は$2$以上の整数の一部であるから、望遠鏡和を用いて
+
+$$
+\begin{aligned}
+\lvert R_{\log}(s; q, a)\rvert
+&\le \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \frac{1}{k\,p^{k\sigma}} \\
+&< \sum_{n=2}^\infty \frac{1}{n^2} < \sum_{n=2}^\infty \frac{1}{n(n - 1)} \\
+&= \sum_{n=2}^\infty \left(\frac{1}{n - 1} - \frac{1}{n}\right) = 1
+\end{aligned}
+$$
+
+を得る。各指標についても$\lvert\chi(p)^k\rvert \le 1$ゆえ同じ上界$1$が従う。
+
+**(2)** <!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (3)の対数微分の級数は、<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref--> (2)により$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^\sigma} \le \sum_{n=2}^\infty \frac{\log n}{n^\sigma} < \infty$と絶対収束する。したがって同様に$k = 1$と$k \ge 2$に分けて$\frac{1}{\varphi(q)}\overline{\chi(a)}$を掛けて有限和$\sum_{\chi \bmod q}$と交換し、直交関係を適用すると主張の等式が得られる。
+
+一様評価は、$\sigma > 1$と$1 - p^{-\sigma} > \frac{1}{2}$より
+
+$$
+\sum_{k=2}^\infty \frac{\log p}{p^{k\sigma}}
+= \frac{\log p}{p^{2\sigma}(1 - p^{-\sigma})}
+< \frac{2\log p}{p^2}
+$$
+
+となり、<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref--> (2)で$k = 1,\ \delta = \frac{1}{2}$とおいた不等式$\log p \le 2 p^{1/2}$を代入すれば、単調減少関数$t^{-3/2}$の積分比較から
+
+$$
+\begin{aligned}
+\lvert R_{\mathrm{dlog}}(s; q, a)\rvert
+&\le \sum_{p \in \mathcal{P}}\sum_{k=2}^\infty \frac{\log p}{p^{k\sigma}}
+< 4\sum_{n=2}^\infty \frac{1}{n^{3/2}} \\
+&\le 4\int_1^\infty t^{-3/2}\,dt = 4\bigl[-2t^{-1/2}\bigr]_1^\infty = 8
+\end{aligned}
+$$
+
+が成り立つ。各指標についても$\lvert\chi(p)^k\rvert \le 1$ゆえ同じ上界$8$で抑えられる。$\blacksquare$
+
+法$4$の各剰余類において$2$乗以上の素数冪がどの合同類へ振り分けられ、実際の寄与がどれだけ小さく抑えられるかは<!--ex:dirichlet-l-continuation#exr-45-4|問題 {n}.4-->[問題 45.4](../exercises/ex45.md#exr-45-4)<!--/ex-->で具体的に確かめる。では実数$s > 1$を右から$1$へ近づけるとき、<!--ref:dirichlet-l-continuation#prop-45-2|命題 {n}.2-->[命題 45.2](#prop-45-2)<!--/ref-->の右辺に並ぶ$\log L(s, \chi)$と$-L'(s, \chi)/L(s, \chi)$はどう振る舞うだろうか——次節では複素対数の枝の扱いに注意しながら、主指標の極と非主指標の条件を切り分けよう。
+
+---
+
+<a id="sec-45-4"></a>
+## §45.4 $s = 1$の近くで対数を選ぶ
+
+::: prereq
+### 漸近記号$O(\cdot)$の規約 | <!--ref:arithmetic-abel#def-2-4|第{n}章 §{n}.3 定義 {n}.4-->[第2章 §2.3 定義 2.4](./ch02-arithmetic-and-abel-summation.md#def-2-4)<!--/ref-->
+パラメータ依存を添字で表す有界評価$O_q(1), O_{q, \chi}(1)$の規約。
+
+### 導関数零の定数判定・指数周期性・単連結領域の複素対数枝 | <!--ref:complex-powers#prop-6-1|第{n}章 §{n}.2 命題 {n}.1-->[第6章 §6.2 命題 6.1](./ch06-holomorphic-and-complex-powers.md#prop-6-1)<!--/ref-->・<!--ref:complex-powers#prop-6-2|§{n}.3 命題 {n}.2-->[§6.3 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref-->・<!--ref:complex-powers#def-6-4|§{n}.4 定義 {n}.4-->[§6.4 定義 6.4](./ch06-holomorphic-and-complex-powers.md#def-6-4)<!--/ref-->・<!--ref:cauchy-integral#cor-7-1|第{n}章 §{n}.2 系 {n}.1-->[第7章 §7.2 系 7.1](./ch07-cauchy-integral-and-analyticity.md#cor-7-1)<!--/ref-->
+領域上で導関数が恒等零となる正則関数の定数性、$\exp(z) = \exp(w) \iff z - w \in 2\pi i\mathbb{Z}$、スリット平面の主値$\operatorname{Log} z$、および原点を含まない単連結領域上の正則対数枝の存在。
+
+### $\zeta(s)$の$\Omega_+$接続と対数微分の留数 | <!--ref:identity-continuation#thm-8-5|第{n}章 §{n}.4 定理 {n}.5-->[第8章 §8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:argument-products#lem-10-1|第{n}章 §{n}.1 補題 {n}.1-->[第10章 §10.1 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->
+$(s - 1)\zeta(s)$の$\operatorname{Re}(s) > 0$への正則延長と$s = 1$での値$1$、および恒等零でない有理型関数の対数微分$f'/f$が$m$位零点・極に留数$\pm m$を持つこと。
+
+### ディリクレ$L$関数の正則対数・解析接続と素数和分解 | <!--ref:dirichlet-l-continuation#prop-45-1|§{n}.1 命題 {n}.1-->[§45.1 命題 45.1](#prop-45-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#thm-45-1|§{n}.2 定理 {n}.1-->[§45.2 定理 45.1](#thm-45-1)<!--/ref-->・<!--ref:dirichlet-l-continuation#prop-45-2|§{n}.3 命題 {n}.2-->[§45.3 命題 45.2](#prop-45-2)<!--/ref-->
+$\operatorname{Re}(s) > 1$上の正則対数$\log L(s, \chi)$（$\exp(\log L(s, \chi)) = L(s, \chi)$）、$\operatorname{Re}(s) > 0$への接続と$\lim_{s \to 1}(s - 1)L(s, \chi_0) = \frac{\varphi(q)}{q}$、および素数和の指標平均表示。
+:::
+
+<!--ref:dirichlet-l-continuation#prop-45-2|§{n}.3 命題 {n}.2-->[§45.3 命題 45.2](#prop-45-2)<!--/ref--> (1)で$s \to 1+$の極限を扱う前に、複素解析の議論で陥りやすい**対数の枝（branch）の落とし穴**を丁寧に取り除いておこう。同命題に現れた$\log L(s, \chi)$は、$\operatorname{Re}(s) > 1$上で級数$\sum_{p}\sum_{k=1}^\infty \frac{\chi(p)^k}{k p^{ks}}$によって定義された正則関数であり、$\operatorname{Re}(s) \to +\infty$で$0$に近づく特定の対数枝である。
+
+これを、<!--ref:complex-powers#def-6-4|第{n}章 §{n}.4 定義 {n}.4-->[第6章 §6.4 定義 6.4](./ch06-holomorphic-and-complex-powers.md#def-6-4)<!--/ref--> (2)で定めたスリット平面$\mathbb{C} \setminus (-\infty, 0]$上の主値対数を値に合成した$\operatorname{Log}\bigl(L(s, \chi)\bigr)$と無条件に同一視してはならない。$\operatorname{Re}(s) > 1$の途中で$L(s, \chi)$の軌跡が負の実軸$(-\infty, 0]$を横切る点では主値対数が使えず枝のずれが生じ得ること、さらに非実指標の$s = 1$での値$L(1, \chi)$が負の実数である場合にはその点で主値は定義されない<!--mn:mn-45-4-->からである。
+
+::: margin mn-45-4 | 対数の枝の選択 | その点で主値は定義されない
+途中の負の実軸の横断自体は$s = 1$近傍での不連続を意味しませんが、横断点では主値$\operatorname{Log} w$が使えず枝の差が生じ得ます。また$L(1, \chi)$が負の実数であればその点でも主値は定義されません。
+
+$L(1, \chi) \ne 0$さえ分かれば、点$w_1 = L(1, \chi)$を中心とする小さな円板上では原点$0$を避ける局所対数枝$\ell_1$が必ずとれ、連結な領域上の定数差$2\pi i k_\chi$を調整するだけで$\log L(s, \chi)$と安全に結びつけられます。
+:::
+
+そこで次の補題では、まず$L(1, \chi) \ne 0$を仮定したときに点$s = 1$の周りの小円板上に正則対数$G_\chi(s)$を構成し、連結な実開区間$(1, 1 + r)$上で$\log L(s, \chi)$との差が$2\pi i$の定数倍に固定されることを確かめる。あわせて実数$s \in (1, 2]$上で主指標$\chi_0$の項が発散する速さも確定しておこう。
+
+<a id="lem-45-2"></a>
+> **補題 45.2（$s = 1$近傍の局所正則対数と実数$s \to 1+$での評価）**
+> 1. **非主指標$\chi \ne \chi_0$に対する有界性（$L(1, \chi) \ne 0$のもとで）**
+>    法$q \in \mathbb{N}$の非主ディリクレ指標$\chi \bmod q$が$L(1, \chi) \ne 0$を満たすと仮定する。このとき、ある半径$r \in (0, 1)$と、開円板$D(1, r)$上の正則関数$G_\chi\colon D(1, r) \to \mathbb{C}$、および整数$k_\chi \in \mathbb{Z}$が存在して、$\exp\bigl(G_\chi(s)\bigr) = L(s, \chi)$が$D(1, r)$上で成り立ち、かつ共通の連結開集合$D(1, r) \cap \{\operatorname{Re}(s) > 1\}$（とくに実開区間$(1, 1 + r)$）上で
+>
+>    $$
+>    \log L(s, \chi) = G_\chi(s) + 2\pi i k_\chi
+>    $$
+>
+>    が成り立つ。したがって**実数$s \in (1, 2]$**上を動くとき、$s \to 1+$で$\log L(s, \chi)$と$-\frac{L'(s, \chi)}{L(s, \chi)}$はともに有限極限（それぞれ$G_\chi(1) + 2\pi i k_\chi$と$-\frac{L'(1, \chi)}{L(1, \chi)}$）を持ち、区間$(1, 2]$上で
+>
+>    $$
+>    \begin{aligned}
+>    \log L(s, \chi) &= O_{q, \chi}(1), \\
+>    -\frac{L'(s, \chi)}{L(s, \chi)} &= O_{q, \chi}(1)
+>    \end{aligned}
+>    $$
+>
+>    が成り立つ。
+> 2. **主指標$\chi_0$（法$q \in \mathbb{N}$）の実数$s \in (1, 2]$における発散**
+>    主指標$\chi_0 \bmod q$に対し、すべての**実数$s \in (1, 2]$**において$L(s, \chi_0) > 0$であり、正則対数$\log L(s, \chi_0)$は通常の実自然対数$\log\bigl(L(s, \chi_0)\bigr) \in \mathbb{R}$に一致して、
+>
+>    $$
+>    \begin{aligned}
+>    \log L(s, \chi_0) &= \log\frac{1}{s - 1} + O_q(1), \\
+>    -\frac{L'(s, \chi_0)}{L(s, \chi_0)} &= \frac{1}{s - 1} + O_q(1)
+>    \end{aligned}
+>    $$
+>
+>    が成り立つ（より詳しく$\lim_{s \to 1+}\bigl(\log L(s, \chi_0) - \log\frac{1}{s - 1}\bigr) = \log\frac{\varphi(q)}{q}$）。
+
+**証明.** **(1)** <!--ref:dirichlet-l-continuation#thm-45-1|§{n}.2 定理 {n}.1-->[§45.2 定理 45.1](#thm-45-1)<!--/ref--> (1)より、$\chi \ne \chi_0$に対し$L(s, \chi)$は開半平面$\operatorname{Re}(s) > 0$上で正則（とくに連続）である。$w_1 := L(1, \chi) \ne 0$とし、$\rho_1 := \lvert w_1\rvert > 0$とおく。連続性によりある$r \in (0, 1)$を選べば、すべての$s \in D(1, r)$に対して$\lvert L(s, \chi) - w_1\rvert < \frac{\rho_1}{2}$、すなわち$L(s, \chi) \in D(w_1, \rho_1/2)$が成り立つ。
+
+開円板$D(w_1, \rho_1/2)$は凸ゆえ単連結であり、かつ$\lvert w - w_1\rvert < \frac{\rho_1}{2} \implies \lvert w\rvert > \frac{\rho_1}{2} > 0$より原点$0$を含まない。したがって<!--ref:cauchy-integral#cor-7-1|第{n}章 §{n}.2 系 {n}.1-->[第7章 §7.2 系 7.1](./ch07-cauchy-integral-and-analyticity.md#cor-7-1)<!--/ref-->によって、$D(w_1, \rho_1/2)$上に正則な複素対数の枝$\ell_1$（$\exp(\ell_1(w)) = w$、$\ell_1'(w) = \frac{1}{w}$）がとれる。合成関数$G_\chi(s) := \ell_1\bigl(L(s, \chi)\bigr)$は$D(1, r)$上で正則であり、$\exp\bigl(G_\chi(s)\bigr) = L(s, \chi)$かつ$G_\chi'(s) = \frac{L'(s, \chi)}{L(s, \chi)}$を満たす。
+
+ここで共通部分$V_r := D(1, r) \cap \{\operatorname{Re}(s) > 1\}$を考える。$V_r$は$2$つの開凸集合（円板と右半平面）の交わりなので空でない凸開集合、とくに連結な領域であり、実開区間$(1, 1 + r)$を含む。$V_r$上で<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (3)の級数$\log L(s, \chi)$も$G_\chi(s)$も正則であり、その導関数はともに$\frac{L'(s, \chi)}{L(s, \chi)}$に等しい。よって$\bigl(\log L(s, \chi) - G_\chi(s)\bigr)' = 0$が$V_r$上で成り立つ。
+
+<!--ref:complex-powers#prop-6-1|第{n}章 命題 {n}.1-->[第6章 命題 6.1](./ch06-holomorphic-and-complex-powers.md#prop-6-1)<!--/ref--> (1)より$\log L(s, \chi) - G_\chi(s)$は領域$V_r$全体で定数であり、しかも$\exp(\log L(s, \chi)) = L(s, \chi) = \exp(G_\chi(s))$（<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (3)）であるから、<!--ref:complex-powers#prop-6-2|第{n}章 命題 {n}.2-->[第6章 命題 6.2](./ch06-holomorphic-and-complex-powers.md#prop-6-2)<!--/ref--> (3)によってその定数はある単一の整数$k_\chi \in \mathbb{Z}$に対する$2\pi i k_\chi$に固定される。
+
+よって$s \in (1, 1 + r)$で$s \to 1+$とすれば、$\log L(s, \chi) = G_\chi(s) + 2\pi i k_\chi \to G_\chi(1) + 2\pi i k_\chi$（有限値）となる。一方、閉区間$[1 + \frac{r}{2}, 2]$上では級数$\log L(s, \chi)$は連続で有限値しかとらないため有界である。ゆえに$(1, 2]$全体で$\log L(s, \chi) = O_{q, \chi}(1)$である。対数微分$-\frac{L'(s, \chi)}{L(s, \chi)}$も、$s \in D(1, r)$で正則な$-G_\chi'(s)$として$s \to 1+$で$-\frac{L'(1, \chi)}{L(1, \chi)}$へ収束し、$[1 + \frac{r}{2}, 2]$上でも連続で有界（<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (1)により$L(s, \chi) \ne 0$）ゆえ、$(1, 2]$上で$O_{q, \chi}(1)$となる。
+
+**(2)** 実数$s > 1$において、<!--ref:dirichlet-l-continuation#prop-45-1|命題 {n}.1-->[命題 45.1](#prop-45-1)<!--/ref--> (2)より
+
+$$
+L(s, \chi_0) = \zeta(s)\prod_{p \mid q}\left(1 - \frac{1}{p^s}\right)
+$$
+
+が成り立つ（$q = 1$のときは空積$1$として$L(s, \chi_0) = \zeta(s)$）。各$p \mid q$で$0 < 1 - p^{-s} < 1$、かつ$\zeta(s) > 1$ゆえ$L(s, \chi_0) > 0$である。また$\log L(s, \chi_0) = \sum_{p \nmid q}\sum_{k=1}^\infty \frac{1}{k p^{ks}}$はすべての項が正の実数であり、$\exp(\log L(s, \chi_0)) = L(s, \chi_0)$を満たすため、正の実数の実自然対数$\log(L(s, \chi_0))$に一致する。
+
+<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (3)より$g_0(s) := (s - 1)\zeta(s)$は$\operatorname{Re}(s) > 0$上で正則で$g_0(1) = 1$を満たす。したがって$g_1(s) := g_0(s)\prod_{p \mid q}(1 - p^{-s}) = (s - 1)L(s, \chi_0)$は$\operatorname{Re}(s) > 0$上で正則であり、$[1, 2]$上で正の値をとり（とくに<!--ref:dirichlet-l-continuation#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref--> (2)により$\lim_{s \to 1+} g_1(s) = \prod_{p \mid q}(1 - p^{-1}) = \frac{\varphi(q)}{q} > 0$）、連続性から$[1, 2]$上で$\log g_1(s)$は有界である。よって実数$s \in (1, 2]$で
+
+$$
+\log L(s, \chi_0)
+= \log\frac{1}{s - 1} + \log g_1(s)
+= \log\frac{1}{s - 1} + O_q(1)
+$$
+
+および$\lim_{s \to 1+}\bigl(\log L(s, \chi_0) - \log\frac{1}{s - 1}\bigr) = \log\frac{\varphi(q)}{q}$が成り立つ。
+
+対数微分については、<!--ref:dirichlet-l-continuation#thm-45-1|定理 {n}.1-->[定理 45.1](#thm-45-1)<!--/ref--> (2)と<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref--> (2)より$s = 1$は$L(s, \chi_0)$の$1$位の極であるから、$g_1(s) = (s - 1)L(s, \chi_0)$を用いて$\operatorname{Re}(s) > 1$で
+
+$$
+-\frac{L'(s, \chi_0)}{L(s, \chi_0)}
+= \frac{1}{s - 1} - \frac{g_1'(s)}{g_1(s)}
+$$
+
+と表される。$g_1'/g_1$は$[1, 2]$上で連続で有界であるため、$s \in (1, 2]$上で$-\frac{L'(s, \chi_0)}{L(s, \chi_0)} = \frac{1}{s - 1} + O_q(1)$が従う。$\blacksquare$
+
+<!--ref:dirichlet-l-continuation#prop-45-2|§{n}.3 命題 {n}.2-->[§45.3 命題 45.2](#prop-45-2)<!--/ref-->の$2$形式は、この先の章でそれぞれ明確に異なる役割を担う。次章（<!--ch:l1-nonvanishing..primes-in-progressions-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）でディリクレの算術級数定理を証明する際には、$\log p$の重みがつかない**対数形式（$p^{-s}$の和）**から直接$\sum_{p \equiv a \pmod q}\frac{1}{p} = +\infty$と素数の均等な割合（ディリクレ密度$\frac{1}{\varphi(q)}$）を導く。他方、**対数微分形式**は対数の枝を気にせず有理型関数として扱えるため、後の<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で二次指標によって捩った実数値の平滑化素数冪和を構成し、その片側評価から無零点性とディリクレ$L$関数の一般化リーマン予想（GRH）へ帰着させる出発点となる。
+
+ここで本章における証明済み事項と仮定の境界を確認しておこう。法$3, 4$や法$12$の誘導指標$\chi^{(3)}$のような個別の非主指標では直接計算から$L(1, \chi) \ne 0$を確かめられるものの（<!--ex:dirichlet-l-continuation#exr-45-1|問題 {n}.1-->[問題 45.1](../exercises/ex45.md#exr-45-1)<!--/ex-->・<!--ex:dirichlet-l-continuation#exr-45-2|問題 {n}.2-->[問題 45.2](../exercises/ex45.md#exr-45-2)<!--/ex-->）、一般の$q \ge 3$における<!--ref:dirichlet-l-continuation#lem-45-2|補題 {n}.2-->[補題 45.2](#lem-45-2)<!--/ref--> (1)はあくまで**$L(1, \chi) \ne 0$を仮定した条件付き評価**である。もしある非主指標$\chi \ne \chi_0$で$L(1, \chi) = 0$（重複度$m_\chi \ge 1$）が起きたとすると、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref--> (2)より実数$s \in (1, 2]$で
+
+$$
+-\frac{L'(s, \chi)}{L(s, \chi)} = -\frac{m_\chi}{s - 1} + O_{q, \chi}(1)
+$$
+
+となり、対数形式でも$\operatorname{Re}\log L(s, \chi) = -m_\chi\log\frac{1}{s - 1} + O_{q, \chi}(1)$となる。
+
+たとえば$q = 4,\ a = 1$では$\overline{\chi_0(1)} = \overline{\chi_4(1)} = 1$である。もし仮に$L(1, \chi_4) = 0$かつ$m_{\chi_4} = 1$（$1$位の零点）であったなら、対数微分では主指標の$+\frac{1}{s - 1}$と$\chi_4$の$-\frac{1}{s - 1}$がちょうど打ち消し合い、<!--ref:dirichlet-l-continuation#prop-45-2|命題 {n}.2-->[命題 45.2](#prop-45-2)<!--/ref--> (2)の右辺は$O(1)$に留まって素数和の発散を導けなくなる。実際の$\chi_4$では、本章で収束を示した$s = 1$の級数$1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots$を隣り合う$2$項ずつ組にすると$L(1, \chi_4) \ge \frac{2}{3} > 0$となり、このような相殺は起こらない。
+
+しかし一般の法$q$では符号の並びが単純な交代級数にならず、級数の収束を示しただけでは総和が$0$でないとは分からない。しかも指標平均のなかに$L(1, \chi) = 0$となる実非主指標が$1$つでもあれば、主指標の発散が打ち消され得る。ディリクレが1837年の論文（[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §11）で一般の実非主指標の非消滅を別途論じなければならなかったのはそのためである。次章（<!--ch:l1-nonvanishing-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)<!--/ch-->）では、すべての非主指標に対して無条件に$L(1, \chi) \ne 0$を証明する。
+
+---
+
+<a id="sec-45-5"></a>
+## §45.5 演習問題
+
+---
+
+<a id="col-45-01"></a>
+::: info 章末余白コラム：条件収束の帯とアーベル部分和分の威力
+#### 1. 絶対収束の境界$\operatorname{Re}(s) = 1$と幅$1$の条件収束帯
+
+べき級数$\sum_{n=0}^\infty c_n z^n$では収束円板$D(0, R)$の内部全体で自動的に絶対収束し、条件収束が起こり得るのは境界円周$\lvert z\rvert = R$の上に限られる（<!--ref:complex-powers#thm-6-2|第{n}章 §{n}.3 定理 {n}.2-->[第6章 §6.3 定理 6.2](./ch06-holomorphic-and-complex-powers.md#thm-6-2)<!--/ref-->）。これに対して一般のディリクレ級数$\sum_{n=1}^\infty a_n n^{-s}$（体系的理論は[`[HR1915]`](../references/bibliography.md#bib-hr1915)・[`[MV06]`](../references/bibliography.md#bib-mv06)参照）では、級数が収束する領域と絶対収束する領域の間に幅$1$までの垂直な帯が開き得る。
+
+本章で扱った非主指標$\chi \ne \chi_0 \bmod q$の$L(s, \chi) = \sum_{n=1}^\infty \chi(n)n^{-s}$はその典型例である。各項の絶対値をとった級数$\sum_{n=1}^\infty \lvert\chi(n)n^{-s}\rvert = \sum_{\gcd(n, q) = 1} n^{-\sigma}$（$\sigma = \operatorname{Re}(s)$）は符号の打ち消しをすべて失って主指標の級数に帰着するため、絶対収束するのは$\operatorname{Re}(s) > 1$に限られる。一方、元の符号付き級数は<!--ref:dirichlet-l-continuation#thm-45-1|§{n}.2 定理 {n}.1-->[§45.2 定理 45.1](#thm-45-1)<!--/ref--> (1)で示した通り$\operatorname{Re}(s) > 0$の全域で収束する。なお$\sigma \le 0$では$\gcd(n, q) = 1$を満たす無数の$n$で$\lvert\chi(n)n^{-s}\rvert = n^{-\sigma} \ge 1$となり、一般項が$0$へ収束しないため発散する。こうして垂直帯$0 < \operatorname{Re}(s) \le 1$は、級数が収束しながら絶対収束しない**条件収束の帯**となる。この帯の中では、絶対収束に支えられていた無条件の項の並べ替えやオイラー積$\prod_p (1 - \chi(p)p^{-s})^{-1}$の直接展開がそのままでは使えなくなり、とりわけ境界上の点$s = 1$でもオイラー積だけから直ちに$L(1, \chi) \ne 0$を引き出すことはできない。
+
+#### 2. 有界な累積和を絶対収束積分へ変えるアーベル部分和分
+
+本章の非主指標について、絶対収束境界$\operatorname{Re}(s) = 1$を越え、条件収束の帯$0 < \operatorname{Re}(s) \le 1$を含む開半平面$\operatorname{Re}(s) > 0$で正則性を保証した仕掛けが、1826年に**ニールス・ヘンリック・アーベル**（Niels Henrik Abel）が二項級数の収束解析で用いた部分和の組み替え（[`[Abe1826]`](../references/bibliography.md#bib-abel1826)）と、非主指標の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（1837年のディリクレ論文[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10における$1$の冪根和の消滅に対応する周期ごとの相殺）の組み合わせである。
+
+個々の項$\chi(n)n^{-s}$の減衰は$n^{-\sigma}$にとどまるが、部分和分で$\chi(n) = A_\chi(n) - A_\chi(n - 1)$とまとめ直すと、重み側の階差$n^{-s} - (n + 1)^{-s} = s\int_n^{n+1} x^{-s-1}\,dx$からもう$1$乗分の減衰$x^{-\sigma - 1}$が引き出される。主指標$\chi_0$では累積和$A_{\chi_0}(x)$自体が$x$に比例して増大するため$x \cdot x^{-\sigma - 1} = x^{-\sigma}$に戻って$s = 1$の極が残るのに対し、非主指標$\chi \ne \chi_0$では<!--ref:dirichlet-l-continuation#lem-45-1|§{n}.2 補題 {n}.1-->[§45.2 補題 45.1](#lem-45-1)<!--/ref-->の通り$\lvert A_\chi(x)\rvert \le \frac{1}{2}\varphi(q)$と一様に有界に抑えられるため、積分表示
+
+$$
+L(s, \chi) = s \int_1^\infty \frac{A_\chi(x)}{x^{s + 1}}\,dx
+$$
+
+の被積分関数は$\frac{1}{2}\varphi(q)\lvert s\rvert x^{-\sigma - 1}$で上から抑えられ、$\operatorname{Re}(s) > 0$の全域で**絶対収束する積分**へと生まれ変わる。級数のままでは条件収束にとどまる$0 < \operatorname{Re}(s) \le 1$の振る舞いを、階段関数の有界性によって絶対収束積分とコンパクト一様収束へ変換するところに、アーベルの部分和分の威力がある。
+:::

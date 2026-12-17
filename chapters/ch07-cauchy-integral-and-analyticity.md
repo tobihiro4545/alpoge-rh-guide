@@ -169,7 +169,6 @@ $$
 $$
 を得る。$\lambda \in (0, 1)$は任意であるため$\lambda \to 0+$として$\int_{\partial\Delta} f(z)\,dz = 0$が従う。$\blacksquare$
 
-
 ---
 
 <a id="sec-7-2"></a>
@@ -313,13 +312,13 @@ $$
 
 1. **長方形周回路（rectangle contour）**
 
-   実軸の区間$[-R, R]$と高さ$y$の対応する線分を2本の垂直辺で結んだ長方形（あるいは垂直帯$\sigma_1 \le \operatorname{Re}(s) \le \sigma_2$の左右2本の垂直線分を2本の水平辺で結んだ長方形）です。<!--ch:fourier-->[第19章](./ch19-fourier-transform-and-inversion.md)<!--/ch-->のガウス自己双対性（<!--ex:cauchy-integral#exr-7-1|問題 {n}.1-->[問題 7.1](../exercises/ex07.md#exr-7-1)<!--/ex-->で先取りします）や<!--ch:explicit-formula-->[第24章](./ch24-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式では、辺上に特異点がない長方形周回路をとり、内部で正則ならば積分が$0$になること、また内部に有限個の極を持ち、それらを除いて正則な場合は、正の向きの周回積分は$2\pi i$と留数和の積になること（<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->の留数定理で証明します）を使って、上下または左右の辺を無限遠へ飛ばして積分路を平行移動します。
+   実軸の区間$[-R, R]$と高さ$y$の対応する線分を2本の垂直辺で結んだ長方形（あるいは垂直帯$\sigma_1 \le \operatorname{Re}(s) \le \sigma_2$の左右2本の垂直線分を2本の水平辺で結んだ長方形）です。<!--ch:improper-schwartz-->[第19章](./ch19-improper-integrals-and-schwartz-space.md)<!--/ch-->のガウス自己双対性（<!--ex:cauchy-integral#exr-7-1|問題 {n}.1-->[問題 7.1](../exercises/ex07.md#exr-7-1)<!--/ex-->で先取りします）や<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式では、辺上に特異点がない長方形周回路をとり、内部で正則ならば積分が$0$になること、また内部に有限個の極を持ち、それらを除いて正則な場合は、正の向きの周回積分は$2\pi i$と留数和の積になること（<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->の留数定理で証明します）を使って、上下または左右の辺を無限遠へ飛ばして積分路を平行移動します。
 2. **鍵穴周回路（keyhole contour）**
 
    本書の主値$\operatorname{Log} z$は負の実軸および$0$すなわち$(-\infty, 0]$を除いたスリット平面上で定義されます。こうした主値$\operatorname{Log} z$や分岐切断を持つ複素べきを扱うとき、切断をわずかに避ける上下2本の線分を、原点周りの小円弧（半径$\varepsilon$）と大円弧（半径$R$）で繋いだ「鍵穴型」の閉曲線をとります。たとえば$(-\infty, 0]$を切断とするスリット平面内で、反時計回りに大円弧を回り、負の実軸の上側を原点側へ進み、小円弧を時計回りに回って下側を遠方へ戻ると、閉曲線全体が切断と交わらず正則な領域内に収まります。その後、2本の線分を切断へ近づける極限をとることで、逆向きに走る上下の積分の和から境界値の差（主値$\operatorname{Log} z$なら負の実軸上で上岸の極限値$-$下岸の極限値$= 2\pi i$）を取り出せるため、<!--ch:residues-->[第9章](./ch09-laurent-series-and-residues.md)<!--/ch-->のオイラーの反射積分などで活躍します。
 3. **ハンケル路（Hankel contour）**
 
-   19世紀の数学者**ヘルマン・ハンケル**（Hermann Hankel）に名をちなむ、主値$\operatorname{Log} z$の切断$(-\infty, 0]$とは区別して正の実軸$[0, +\infty)$に切断を入れた領域で、$+\infty$側から正の実軸の上側を原点付近へ進み、原点周りを小さな半径$r$の円弧で反時計回りに回って正の実軸の下側を再び$+\infty$側へ戻る**開いた積分路**$\mathcal{H}$です。これは<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$を$s = 1$の壁を越えて全平面へ解析接続し、さらに<!--ch:riemann-1859-->[第25章](./ch25-reading-riemann-1859.md)<!--/ch-->でリーマンの1859年論文を読み解く際の決定的な道具になります。
+   19世紀の数学者**ヘルマン・ハンケル**（Hermann Hankel）に名をちなむ、主値$\operatorname{Log} z$の切断$(-\infty, 0]$とは区別して正の実軸$[0, +\infty)$に切断を入れた領域で、$+\infty$側から正の実軸の上側を原点付近へ進み、原点周りを小さな半径$r$の円弧で反時計回りに回って正の実軸の下側を再び$+\infty$側へ戻る**開いた積分路**$\mathcal{H}$です。これは<!--ch:continuation-->[第13章](./ch13-hankel-continuation-and-trivial-zeros.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$を$s = 1$の壁を越えて全平面へ解析接続し、さらに<!--ch:riemann-1859..riemann-prime-formula-->[第28章](./ch28-reading-riemann-1859.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->でリーマンの1859年論文を読み解く際の決定的な道具になります。
 
    ハンケル路は閉路や有限長方形ではなく無限長の開路であり、厳密にはまず$0 < r < R$で打ち切り、正の実軸の上側と下側に遠方端点を固定した**打ち切り開路**として扱います。被積分関数が正則な開集合（切断$[0, +\infty)$と他の特異点を除いた領域）の中で端点を固定して連続変形すれば、<!--ref:cauchy-integral#thm-7-3|定理 {n}.3-->[定理 7.3](#thm-7-3)<!--/ref--> (2)により半径$r$を変えても打ち切り開路の積分値は不変に保たれます。そのうえで$R \to +\infty$の極限の存在や無限遠での挙動は、被積分関数の減衰評価によって別途正当化します。
 :::
@@ -328,7 +327,6 @@ $$
 ::: figure fig-07-01 対話型図解 7.1：正則な領域内での積分路の連続変形
 複素平面上に特異点（極）や分岐切断を配置し、積分路$\gamma$の制御点をドラッグして正則な領域内にとどめたまま、閉路または端点を固定した開路として連続変形しながら、線積分$\int_\gamma f(z)\,dz$の数値近似（実部・虚部）が数値誤差の範囲内で不変に保たれる様子を実験的に観察できる図解。あわせて、閉曲線である長方形路・鍵穴路と、打ち切り開路として扱うハンケル路の形状プリセットを比較できる（表示される積分値は数値求積による近似実験であり、数学的証明は<!--ref:cauchy-integral#thm-7-2|定理 {n}.2-->[定理 7.2](#thm-7-2)<!--/ref-->および<!--ref:cauchy-integral#thm-7-3|定理 {n}.3-->[定理 7.3](#thm-7-3)<!--/ref-->による）。
 :::
-
 
 ---
 
@@ -407,7 +405,6 @@ $$
 \int_{C(z_0, r)} \frac{dw}{w - z} = \sum_{n=0}^\infty (z - z_0)^n \int_{C(z_0, r)} \frac{dw}{(w - z_0)^{n+1}} = 2\pi i
 $$
 となる。これを上の式に代入すれば$2\pi i f(z) = \int_{C(z_0, r)} \frac{f(w)}{w - z}\,dw$が得られる。$z = z_0$とおき$w = z_0 + re^{i\theta},\ dw = ire^{i\theta}\,d\theta$を代入すれば平均値の性質も直ちに従う。$\blacksquare$
-
 
 ---
 

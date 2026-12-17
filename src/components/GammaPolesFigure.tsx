@@ -1698,7 +1698,7 @@ export function GammaPolesFigure() {
         <MathInline tex="\Gamma(x) = \Gamma(x + 1)/x" /> に基づく倍精度浮動小数点計算による数値実験です
         （非正整数での <MathInline tex="1/\Gamma(-n) = 0" />、正整数での <MathInline tex="\Gamma(k) = (k - 1)!" />、
         および留数 <MathInline tex="(-1)^n/n!" /> は定義・定理による厳密値）。
-        <MathInline tex="\Gamma(s)" /> の有理型解析接続・極の留数・無零点性と、逆数 <MathInline tex="1/\Gamma(s)" /> の正則な延長が非正整数だけを単純零点とする整関数になることの厳密な証明は、本文 §12.1〜§12.2（定理 12.1・定理 12.2）によります。
+        <MathInline tex="\Gamma(s)" /> の有理型解析接続・極の留数・無零点性と、逆数 <MathInline tex="1/\Gamma(s)" /> の正則な延長が非正整数だけを単純零点とする整関数になることの厳密な証明は、本文 §12.1〜12.2（定理 12.1・定理 12.2）によります。
       </p>
     </section>
   );

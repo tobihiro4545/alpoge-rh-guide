@@ -93,8 +93,8 @@ export function MainInequalityFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="静止図 58.1 同じ独立列に対する上下界の結合と指数補正"
-      title="静止図 58.1　同じ独立列に対する上下界の結合と指数補正"
+      ariaLabel="静止図 80.1 同じ独立列に対する上下界の結合と指数補正"
+      title="静止図 80.1　同じ独立列に対する上下界の結合と指数補正"
       subtitle="上下の矢印が、同じ列で出会います。"
       disclaimer="矢印の長さは数値の大小を表しません。"
     >

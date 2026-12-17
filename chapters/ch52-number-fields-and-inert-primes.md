@@ -1,0 +1,483 @@
+# 第<!--chnum:number-fields-->52<!--/chnum-->章 代数体と代数的整数環——トレース・ノルムと2次体の基本判別式
+
+有理整数環$\mathbb{Z}$では、$6 = 2 \cdot 3$のように$2$以上の整数は素数の積として順序を除いてただ$1$通りに分解される。この算術の基本定理が、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->でリーマンゼータ関数$\zeta(s)$のオイラー積を組む出発点であった。ところが$\mathbb{Q}$に$\sqrt{-5}$を付け加えた世界の整数環$\mathbb{Z}[\sqrt{-5}]$に足を踏み入れると、同じ数$6$に
+
+$$
+6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})
+$$
+
+という$2$通りの掛け算が現れる。後の<!--ref:prime-ideal-factorization#sec-53-1|第{n}章 §{n}.1-->[第53章 §53.1](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-1)<!--/ref-->で確かめる通り、$2, 3, 1 + \sqrt{-5}, 1 - \sqrt{-5}$はいずれもこの環の中でそれ以上分解できない。$6$に$2$通りの分解が存在する世界で、どうやって一意分解を取り戻し、再びゼータ関数の積表示を組み立てられるのだろうか。
+
+この問いは<!--ch:dirichlet-grh..quadratic-twist-reduction-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->から続く本書の展開に直結している。前章ではディリクレ$L$関数の一般化リーマン予想（$q = 1$として$\zeta(s)$のリーマン予想を含む；<!--ref:dirichlet-grh#def-50-1|第{n}章 定義 {n}.1-->[第50章 定義 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#def-50-1)<!--/ref-->）を、$18480 \mid q_0$を満たす法$q_0$と素数$d \equiv q_0/2 - 1 \pmod{q_0}$（とくに$d \equiv 7 \pmod 8$）のもとで、原始実奇指標$\chi_{-d}$（<!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->）による重み$1 - \chi_{-d}(n)$と$n \equiv 1 \pmod{q_0}$をもつ残差$R_{q_0}(x)$（<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->）の片側上界へ帰着させた（<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）。
+
+<!--ref:stepanov#sec-41-4|第{n}章 §{n}.4-->[第41章 §41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->で見た通り、整数$\mathbb{Z}$では$2$以上の整数乗$x \mapsto x^q$（$q \ge 2$）は和を保たず有限体上のステパノフ法を移植できないため、本章から舞台を代数体とその整数環$\mathcal{O}_K$へ広げる。予告として、$\chi_{-d}(p) = -1$の素数は<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->で虚$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数として捉え直され、<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で導入するデデキントゼータ関数・ヘッケ$L$関数、さらにそれに続く第VII部の格子テータ級数と第VIII部の連鎖テータリフト（[`[Alp26]`](../references/bibliography.md#bib-alp26)・[`[Ser26]`](../references/bibliography.md#bib-ser26)）を経て、上記の$q_0, d$に対する<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式へつながる。
+
+本章ではまず行列式トリックとトレース・判別式で代数的整数の環構造と整基底を確立し（<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->〜<!--ref:number-fields#sec-52-2|§{n}.2-->[§52.2](#sec-52-2)<!--/ref-->）、$2$次体の整数環と基本判別式$\Delta$を決定したうえで（<!--ref:number-fields#sec-52-3|§{n}.3-->[§52.3](#sec-52-3)<!--/ref-->）、イデアルの素イデアル一意分解と絶対ノルムの乗法性を自力で証明する（<!--ref:prime-ideal-factorization#sec-53-1|第{n}章 §{n}.1-->[第53章 §53.1](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-1)<!--/ref-->〜<!--ref:prime-ideal-factorization#sec-53-2|§{n}.2-->[§53.2](./ch53-ideals-and-prime-ideal-factorization.md#sec-53-2)<!--/ref-->）。
+
+---
+
+<a id="sec-52-1"></a>
+## §52.1 代数的整数の和と積
+
+::: prereq
+### ユークリッドの補題と算術の基本定理 | <!--ref:arithmetic-abel#lem-2-1|第{n}章 §{n}.1 補題 {n}.1-->[第2章 §2.1 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->・<!--ref:arithmetic-abel#thm-2-1|定理 {n}.1-->[定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->
+整数におけるユークリッドの補題$p \mid ab \implies p \mid a \text{ または } p \mid b$と素因数分解の一意性。
+
+### 可換環・分数体と準同型定理 | <!--ref:polynomial-rings#def-32-1|第{n}章 §{n}.1 定義 {n}.1-->[第32章 §32.1 定義 32.1](./ch32-ideals-and-polynomial-rings.md#def-32-1)<!--/ref-->・<!--ref:polynomial-rings#prop-32-1|§{n}.2 命題 {n}.1-->[§32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->
+単位的可換環、部分環、整域、体、環準同型、第一同型定理および分数体$\operatorname{Frac}(R)$。
+
+### 素体と多項式環の整域性・単項イデアル性 | <!--ref:polynomial-rings#lem-32-1|第{n}章 §{n}.2 補題 {n}.1-->[第32章 §32.2 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|§{n}.3 補題 {n}.2-->[§32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->
+素体$\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$の体性、体$F$上の$F[X]$における割り算と単項イデアル性。
+
+### 既約多項式と剰余体 | <!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->
+既約多項式$P$による剰余体$F[X]/(P)$の構成。
+:::
+
+有理数$\mathbb{Q}$に虚数単位$i = \sqrt{-1}$を付け加えた集合$\mathbb{Q}(i) := \{r + si : r, s \in \mathbb{Q}\}$を考えよう。非零元$r + si \ne 0$（$(r, s) \ne (0, 0)$）に対しては非零実数の平方が正なので$r^2 + s^2 > 0$となり、
+
+$$
+(r + si)^{-1} = \frac{r - si}{r^2 + s^2} \in \mathbb{Q}(i)
+$$
+
+を得る。したがって$\mathbb{Q}(i)$は$(1, i)$を基底とする$\mathbb{Q}$上の$2$次元ベクトル空間であり、体をなす。
+
+では、こうした体の内部で有理整数$\mathbb{Z}$にあたる「整数」はどの元だろうか。$\mathbb{Q}(i)$の元$3 + 2i$は整数係数の方程式$(X - 3)^2 + 4 = X^2 - 6X + 13 = 0$の根である。一方$\mathbb{Q}(\sqrt{-3}) := \{r + s\sqrt{-3} : r, s \in \mathbb{Q}\}$（$\sqrt{-3} := i\sqrt{3}$）へ移ると、見かけの分母が$2$である$\omega := \frac{1 + \sqrt{-3}}{2}$が
+
+$$
+\begin{aligned}
+\omega^2 - \omega + 1
+&= \frac{-2 + 2\sqrt{-3}}{4} - \frac{1 + \sqrt{-3}}{2} + 1 \\
+&= 0
+\end{aligned}
+$$
+
+を満たす。逆に後の<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (2)で確かめる通り、有理数$\frac{1}{2}$は$2X - 1 = 0$の根であっても最高次係数$1$（モニック）の整数係数多項式の根にはならない。この「モニックな整数係数多項式の根」が一般の代数体における整数の定義である。
+
+ところが、この定義だけでは$1$つの疑問が生じる。$\alpha = \sqrt{2}$は$X^2 - 2 = 0$の根、$\beta = \sqrt{3}$は$X^2 - 3 = 0$の根であるが、和$\alpha + \beta = \sqrt{2} + \sqrt{3}$もモニック整数係数多項式の根になるだろうか。直接消去を試みると$(\alpha + \beta)^2 = 5 + 2\sqrt{6}$から
+
+$$
+\bigl((\alpha + \beta)^2 - 5\bigr)^2 - 24 = 0
+$$
+
+と$4$次式が現れるが、一般の拡大次数で手計算の消去を続けるのは現実的でない。ここでは、有限個の元の整数係数一次結合全体（有限生成$\mathbb{Z}$加群）と余因子行列を用いる**行列式トリック**によって、和・差・積の閉性をまとめて証明する。
+
+<a id="def-52-1"></a>
+> **定義 52.1（代数体・拡大次数・最小多項式と整数環$\mathcal{O}_K$）**
+> 1. **代数体と拡大次数**
+>    $\mathbb{Q}$を部分体として含む体$K$であって、$\mathbb{Q}$-ベクトル空間としての次元$n := [K : \mathbb{Q}] := \dim_{\mathbb{Q}} K$が有限の正整数であるものを**代数体**（algebraic number field、または**数体** number field）といい、$n = [K : \mathbb{Q}]$を$K$の**拡大次数**（degree）という。
+> 2. **最小多項式**
+>    代数体$K$の任意の元$\alpha \in K$に対し、$n + 1$個の元$1, \alpha, \dots, \alpha^n$は$\mathbb{Q}$上線形従属であるため、代入環準同型$\operatorname{ev}_\alpha\colon \mathbb{Q}[X] \to K$（$f(X) \mapsto f(\alpha)$）の核$\ker(\operatorname{ev}_\alpha)$は非零イデアルである。<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (3)により$\ker(\operatorname{ev}_\alpha) = (m_\alpha(X))$となる一意なモニック多項式$m_\alpha(X) \in \mathbb{Q}[X]$（$\deg m_\alpha \ge 1$）が存在し、これを$\alpha$の$\mathbb{Q}$上の**最小多項式**（minimal polynomial）という。
+> 3. **代数的整数と整数環$\mathcal{O}_K$**
+>    元$\alpha \in K$に対し、ある$m \in \mathbb{N}$とモニック整数係数多項式
+>
+>    $$
+>    f(X) = X^m + c_{m-1}X^{m-1} + \cdots + c_0 \in \mathbb{Z}[X]
+>    $$
+>
+>    が存在して$f(\alpha) = 0$を満たすとき、$\alpha$を**代数的整数**（algebraic integer）という。$K$に属する代数的整数全体の集合
+>
+>    $$
+>    \mathcal{O}_K := \{\alpha \in K : \alpha \text{ は代数的整数}\}
+>    $$
+>
+>    を$K$の**整数環**（ring of integers）と呼ぶ。
+
+定義 52.1 (2)で像$\mathbb{Q}[\alpha] := \operatorname{Im}(\operatorname{ev}_\alpha)$は$K$の部分環をなす。$d := \deg m_\alpha \ge 1$とおくと任意の$f(X) \in \mathbb{Q}[X]$は<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)により$f = Q m_\alpha + R$（$\deg R < d$）と割れるため$f(\alpha) = R(\alpha)$となり、$1, \alpha, \dots, \alpha^{d-1}$が$\mathbb{Q}[\alpha]$を$\mathbb{Q}$上張る。また$\sum_{j=0}^{d-1} c_j \alpha^j = 0$（$c_j \in \mathbb{Q}$）なら$R_0(X) := \sum_{j=0}^{d-1} c_j X^j \in \ker(\operatorname{ev}_\alpha) = (m_\alpha)$かつ$\deg R_0 < d$ゆえ$R_0 = 0$であり、$(1, \alpha, \dots, \alpha^{d-1})$は$\mathbb{Q}[\alpha]$の$\mathbb{Q}$-基底（$\dim_{\mathbb{Q}} \mathbb{Q}[\alpha] = d$）である。
+
+$\mathbb{Q}$上有限次元の整域では非零元$y \ne 0$の左乗法$x \mapsto yx$が単射ゆえ全射となり逆元が存在する。よって$\mathbb{Q}[\alpha]$は$\alpha$を含む最小の部分体$\mathbb{Q}(\alpha)$に一致し、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)と<!--ref:polynomial-rings#thm-32-1|定理 {n}.1-->[定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (1)より$\mathbb{Q}[\alpha] \cong \mathbb{Q}[X]/(m_\alpha(X))$が体となるため、$m_\alpha(X)$は$\mathbb{Q}[X]$で既約である<!--mn:mn-52-1-->。
+
+::: margin mn-52-1 | 最小多項式の性質 | $m_\alpha(X)$は$\mathbb{Q}[X]$で既約である
+行列の最小多項式は可約になり得ますが、体の元の最小多項式（定義 52.1 (2)）は$\mathbb{Q}[\alpha] = \mathbb{Q}(\alpha)$が体になるため常に$\mathbb{Q}[X]$上既約です。また$\ker(\operatorname{ev}_\alpha) = (m_\alpha(X))$より、$g \in \mathbb{Q}[X]$について$g(\alpha) = 0 \iff m_\alpha(X) \mid g(X)$が成り立ちます。
+:::
+
+<a id="lem-52-1"></a>
+> **補題 52.1（行列式トリック・代数的整数の環閉性と最小多項式の整性）**
+> $K$を拡大次数$n = [K : \mathbb{Q}]$の代数体とする。
+>
+> 1. **有限生成$\mathbb{Z}$加群による特徴づけ（行列式トリック）**
+>    元$\alpha \in K$について、次の$2$条件は同値である。
+>    - (a) $\alpha \in \mathcal{O}_K$。
+>    - (b) すべてが$0$ではない有限個の元$v_1, \dots, v_m \in K$（$\mathbb{Q}$上線形独立である必要はない）の整数係数一次結合全体$M := \mathbb{Z}v_1 + \cdots + \mathbb{Z}v_m \ne \{0\}$が存在して、$\alpha M \subseteq M$を満たす。
+> 2. **環閉性・有理数のうちの代数的整数と分母払い**
+>    $\mathcal{O}_K$は$K$の部分環（整域）であり、$\mathcal{O}_K \cap \mathbb{Q} = \mathbb{Z}$が成り立つ。さらに任意の$\beta \in K$に対し、ある$c \in \mathbb{N}$が存在して$c\beta \in \mathcal{O}_K$となる（とくに$\operatorname{Frac}(\mathcal{O}_K) = K$）。
+> 3. **モニック版ガウスの補題と最小多項式判定**
+>    モニック多項式$f(X) \in \mathbb{Z}[X]$がモニック多項式$g(X), h(X) \in \mathbb{Q}[X]$の積$f(X) = g(X)h(X)$に分解するならば、$g(X), h(X) \in \mathbb{Z}[X]$である。したがって任意の$\alpha \in K$に対して
+>
+>    $$
+>    \alpha \in \mathcal{O}_K \iff m_\alpha(X) \in \mathbb{Z}[X]
+>    $$
+>
+>    が成り立つ。
+
+**証明.** **(1) (a) $\implies$ (b)**
+$\alpha \in \mathcal{O}_K$ならある$X^m + c_{m-1}X^{m-1} + \cdots + c_0 \in \mathbb{Z}[X]$（$m \ge 1$）で$\alpha^m = -\sum_{j=0}^{m-1} c_j \alpha^j$となる。$v_j := \alpha^{j-1}$（$1 \le j \le m$）とおけば$v_1 = 1 \ne 0$ゆえ$M := \mathbb{Z}v_1 + \cdots + \mathbb{Z}v_m \ne \{0\}$であり、$\alpha v_j = v_{j+1} \in M$（$1 \le j < m$）かつ$\alpha v_m = \alpha^m \in M$から$\alpha M \subseteq M$を得る。
+
+**(b) $\implies$ (a)**
+$M = \mathbb{Z}v_1 + \cdots + \mathbb{Z}v_m \ne \{0\}$が$\alpha M \subseteq M$を満たすとき、各$\alpha v_i \in M$からある整数行列$A = (a_{ij}) \in M_m(\mathbb{Z})$が存在して
+
+$$
+\alpha v_i = \sum_{j=1}^m a_{ij} v_j \qquad (1 \le i \le m)
+$$
+
+と書ける。$B := \alpha I_m - A \in M_m(K)$と列ベクトル$\mathbf{v} := {}^t(v_1, \dots, v_m) \in K^m$とおけば$B\mathbf{v} = \mathbf{0}$である。$B$の余因子行列$\widetilde{B} \in M_m(K)$を左から掛けると恒等式$\widetilde{B}B = (\det B)I_m$より
+
+$$
+(\det B)\mathbf{v} = \widetilde{B}(B\mathbf{v}) = \mathbf{0}
+$$
+
+となる（$v_1, \dots, v_m$が線形従属でも成り立つ）。$M \ne \{0\}$ゆえある成分$v_{j_0} \ne 0$が存在し、$(\det B)v_{j_0} = 0$を$v_{j_0}$で割って$\det(\alpha I_m - A) = \det B = 0$を得る。特性多項式$f(X) := \det(X I_m - A) \in \mathbb{Z}[X]$はモニックで$f(\alpha) = 0$を満たすから、$\alpha \in \mathcal{O}_K$を得る<!--mn:mn-52-2-->。
+
+::: margin mn-52-2 | 基底を選ばない利点 | $\alpha \in \mathcal{O}_K$を得る
+行列式トリックでは生成元$v_1, \dots, v_m$に線形独立性を課さないため、次に使う積の族が一次従属でもそのまま行列$A$を組んで環閉性を導けます。
+:::
+
+**(2)**
+$0, 1 \in \mathcal{O}_K$は$X = 0,\ X - 1 = 0$より明らかである。任意の$\alpha, \beta \in \mathcal{O}_K$に対し、それぞれのモニック整数係数多項式の次数$r, s \ge 1$を用いて
+
+$$
+M := \sum_{i=0}^{r-1}\sum_{j=0}^{s-1} \mathbb{Z}\,\alpha^i\beta^j \subseteq K
+$$
+
+と定めると、$1 \in M$ゆえ$M \ne \{0\}$であり、$\alpha^r$と$\beta^s$がそれぞれ下位の冪$1, \dots, \alpha^{r-1}$および$1, \dots, \beta^{s-1}$の整数係数一次結合に戻ることから$\alpha M \subseteq M$かつ$\beta M \subseteq M$が成り立つ。よって$(\alpha \pm \beta)M \subseteq M$、$(\alpha\beta)M \subseteq M$となり、(1)から$\alpha \pm \beta,\ \alpha\beta \in \mathcal{O}_K$、すなわち$\mathcal{O}_K$は$K$の部分環（整域）である（たとえば$\alpha = \sqrt{2},\ \beta = \sqrt{3}$では$M = \mathbb{Z} + \mathbb{Z}\sqrt{2} + \mathbb{Z}\sqrt{3} + \mathbb{Z}\sqrt{6}$が$\alpha + \beta$倍で閉じるため、消去計算なしに$\sqrt{2} + \sqrt{3} \in \mathcal{O}_K$を得る）。
+
+次に$q = a/b \in \mathcal{O}_K \cap \mathbb{Q}$（$a \in \mathbb{Z},\ b \in \mathbb{N},\ \gcd(a, b) = 1$）をとると、ある$c_0, \dots, c_{m-1} \in \mathbb{Z}$で$(a/b)^m + c_{m-1}(a/b)^{m-1} + \cdots + c_0 = 0$、すなわち$a^m = -b(c_{m-1}a^{m-1} + \cdots + c_0 b^{m-1})$が成り立つ。もし$b > 1$なら素因数$p \mid b$が$a^m$を割り切り、<!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref--> (2)より$p \mid a$となって$\gcd(a, b) = 1$に反する。よって$b = 1$であり、$\mathbb{Z} \subseteq \mathcal{O}_K$と合わせて$\mathcal{O}_K \cap \mathbb{Q} = \mathbb{Z}$を得る。
+
+さらに任意の$\beta \in K$に対し、最小多項式$m_\beta(X) = X^d + \sum_{j=0}^{d-1} b_j X^j \in \mathbb{Q}[X]$（$d \ge 1$）の係数$b_j$の分母の公倍数$c \in \mathbb{N}$を選ぶと、全$0 \le j < d$で$c b_j \in \mathbb{Z}$となる。$m_\beta(\beta) = 0$に$c^d$を掛けて
+
+$$
+(c\beta)^d + \sum_{j=0}^{d-1} c^{d-j} b_j (c\beta)^j = 0
+$$
+
+を得、$c^{d-j} b_j = c^{d-1-j}(c b_j) \in \mathbb{Z}$ゆえ$c\beta \in \mathcal{O}_K$、従って$\beta = (c\beta)/c \in \operatorname{Frac}(\mathcal{O}_K)$から$\operatorname{Frac}(\mathcal{O}_K) = K$である。
+
+**(3)**
+モニック$f \in \mathbb{Z}[X]$がモニック$g, h \in \mathbb{Q}[X]$の積$f = gh$に分解したとする。$g, h$の係数の分母の最小公倍数$a, b \in \mathbb{N}$をとると、$\widetilde{g} := a g \in \mathbb{Z}[X]$と$\widetilde{h} := b h \in \mathbb{Z}[X]$を得る。$\widetilde{g}$の最高次係数は$a$ゆえ、もし素数$p$が$\widetilde{g}$の全係数を割るなら$p \mid a$となり$(a/p)g \in \mathbb{Z}[X]$が$a$の最小性に反する（$\widetilde{h}$も同様）。
+
+$ab f = \widetilde{g}\widetilde{h}$において、もし$ab > 1$なら素因数$p \mid ab$に対し還元準同型$\pi_p\colon \mathbb{Z}[X] \to \mathbb{F}_p[X]$を適用すると$\pi_p(ab f) = 0$の一方$\pi_p(\widetilde{g}), \pi_p(\widetilde{h}) \ne 0$となり、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (1)の整域性に反する。よって$ab = 1$（$a = b = 1$）、すなわち$g, h \in \mathbb{Z}[X]$である。
+
+後半は、$m_\alpha \in \mathbb{Z}[X] \implies \alpha \in \mathcal{O}_K$が定義から明らか。逆に$\alpha \in \mathcal{O}_K$ならあるモニック$f \in \mathbb{Z}[X]$で$f(\alpha) = 0$、よって$f \in (m_\alpha)$となり$\mathbb{Q}[X]$で$f = m_\alpha q$（$q$もモニック）と書けるから前半より$m_\alpha \in \mathbb{Z}[X]$を得る。$\blacksquare$
+
+---
+
+<a id="sec-52-2"></a>
+## §52.2 トレース・ノルム・判別式と整基底
+
+::: prereq
+### 環と体の標数 | <!--ref:finite-fields#prop-33-1|第{n}章 §{n}.1 命題 {n}.1-->[第33章 §33.1 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref-->
+体$K$の標数$\operatorname{char}(K)$の定義（$\mathbb{Q}$を含む代数体では$\operatorname{char}(K) = 0$）。
+
+### 代数体・最小多項式と代数的整数の環閉性 | <!--ref:number-fields#def-52-1|§{n}.1 定義 {n}.1-->[§52.1 定義 52.1](#def-52-1)<!--/ref-->・<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref-->
+拡大次数$n = [K : \mathbb{Q}]$、最小多項式$m_\alpha(X)$の既約性、$\mathcal{O}_K$の環閉性、$\alpha \in \mathcal{O}_K \iff m_\alpha \in \mathbb{Z}[X]$、分母払い。
+:::
+
+次に整数環$\mathcal{O}_K$が有理整数環$\mathbb{Z}$と同様に階数$n = [K : \mathbb{Q}]$の自由アーベル群をなすかを調べるため、左乗法の跡と行列式による**トレース**、**ノルム**、**判別式**を導入する。
+
+たとえば$K = \mathbb{Q}(i)$の基底$(1, i)$上で元$\alpha = a + bi$の左乗法$L_\alpha(x) := \alpha x$を調べると、$L_\alpha(1) = a + bi$、$L_\alpha(i) = -b + ai$から表現行列は
+
+$$
+M_\alpha = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}
+$$
+
+となり、跡$2a$と行列式$a^2 + b^2$は$\alpha \in \mathbb{Z}[i]$で整数をとる。また$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(i) = 0,\ \operatorname{Tr}(i^2) = -2$から判別式$\det\begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = -4$を得る。これを一般の$n$次代数体へ定式化しよう。
+
+<a id="def-52-2"></a>
+> **定義 52.2（トレース・ノルムと基底の判別式）**
+> $K$を拡大次数$n = [K : \mathbb{Q}]$の代数体とする。
+>
+> 1. **トレースとノルム**
+>    任意の$\alpha \in K$に対し、左乗法写像$L_\alpha\colon K \to K$（$L_\alpha(x) := \alpha x$）は$\mathbb{Q}$-線形写像である。$K$の任意の$\mathbb{Q}$-基底$(v_1, \dots, v_n)$に関する$L_\alpha$の表現行列を$M_\alpha \in M_n(\mathbb{Q})$（$\alpha v_j = \sum_{i=1}^n (M_\alpha)_{ij} v_i$）とおくとき、$\alpha$の**トレース**（trace）および**ノルム**（norm）を
+>
+>    $$
+>    \begin{aligned}
+>    \operatorname{Tr}_{K/\mathbb{Q}}(\alpha) &:= \operatorname{tr}(M_\alpha) \in \mathbb{Q}, \\
+>    \mathrm{N}_{K/\mathbb{Q}}(\alpha) &:= \det(M_\alpha) \in \mathbb{Q}
+>    \end{aligned}
+>    $$
+>
+>    と定める（基底を取り替えても$M_\alpha$は$P^{-1}M_\alpha P$と相似変換されるため、基底の選び方に依らず一意に定まる）。文脈上$K$が明らかなときは$\operatorname{Tr}(\alpha),\ \mathrm{N}(\alpha)$と略記する。
+> 2. **元の組の判別式**
+>    組$(v_1, \dots, v_n) \in K^n$に対し、その**判別式**（discriminant）を
+>
+>    $$
+>    \operatorname{disc}(v_1, \dots, v_n) := \det\Bigl(\operatorname{Tr}_{K/\mathbb{Q}}(v_i v_j)\Bigr)_{1 \le i, j \le n} \in \mathbb{Q}
+>    $$
+>
+>    と定義する。
+
+これらの基本性質と整基底の存在を示そう。
+
+<a id="prop-52-1"></a>
+> **命題 52.1（トレースとノルムの性質、整基底の存在）**
+> $K$を拡大次数$n = [K : \mathbb{Q}]$の代数体とする。
+>
+> 1. **最小多項式表示・整数値性と単元判定**
+>    $\operatorname{Tr}_{K/\mathbb{Q}}\colon K \to \mathbb{Q}$は$\mathbb{Q}$-線形で$\operatorname{Tr}_{K/\mathbb{Q}}(1) = n$を満たし、$\mathrm{N}_{K/\mathbb{Q}}\colon K \to \mathbb{Q}$は乗法的（$\mathrm{N}_{K/\mathbb{Q}}(\alpha\beta) = \mathrm{N}_{K/\mathbb{Q}}(\alpha)\mathrm{N}_{K/\mathbb{Q}}(\beta)$）で$c \in \mathbb{Q}$に対し$\mathrm{N}_{K/\mathbb{Q}}(c) = c^n$を満たす。また$\alpha \in K$の最小多項式を$m_\alpha(X) = X^d + \sum_{i=0}^{d-1} c_i X^i \in \mathbb{Q}[X]$とおくと、$d \mid n$（$r := n/d \in \mathbb{N}$）であり、
+>
+>    $$
+>    \begin{aligned}
+>    \operatorname{Tr}_{K/\mathbb{Q}}(\alpha) &= -r\,c_{d-1}, \\
+>    \mathrm{N}_{K/\mathbb{Q}}(\alpha) &= (-1)^n c_0^r
+>    \end{aligned}
+>    $$
+>
+>    が成り立つ。とくに$\alpha \in \mathcal{O}_K$なら$\operatorname{Tr}_{K/\mathbb{Q}}(\alpha), \mathrm{N}_{K/\mathbb{Q}}(\alpha) \in \mathbb{Z}$であり、さらに$\alpha \in \mathcal{O}_K$について
+>
+>    $$
+>    \alpha \in \mathcal{O}_K^\times \iff \mathrm{N}_{K/\mathbb{Q}}(\alpha) = \pm 1
+>    $$
+>
+>    が成り立つ。
+> 2. **トレース対の非退化性と判別式の変換則**
+>    対称$\mathbb{Q}$-双線形形式$B(x, y) := \operatorname{Tr}_{K/\mathbb{Q}}(xy)$は$K$上非退化である（$x \in K \setminus \{0\}$に対し$B(x, y) \ne 0$なる$y \in K$が存在する）。よって$K$の任意の$\mathbb{Q}$-基底$(v_1, \dots, v_n)$で$\operatorname{disc}(v_1, \dots, v_n) \ne 0$であり、$w_j = \sum_{i=1}^n p_{ij} v_i$（$P = (p_{ij}) \in M_n(\mathbb{Q})$）と変換するとき
+>
+>    $$
+>    \operatorname{disc}(w_1, \dots, w_n) = (\det P)^2\,\operatorname{disc}(v_1, \dots, v_n)
+>    $$
+>
+>    が成り立つ。
+> 3. **整基底と代数体の判別式$d_K$**
+>    $\mathcal{O}_K$は加法群として階数$n$の自由アーベル群である。すなわち$\mathcal{O}_K = \mathbb{Z}\omega_1 \oplus \cdots \oplus \mathbb{Z}\omega_n$を満たす組$(\omega_1, \dots, \omega_n) \in \mathcal{O}_K^n$（$K$の**整基底** integral basis）が存在し、
+>
+>    $$
+>    d_K := \operatorname{disc}(\omega_1, \dots, \omega_n) \in \mathbb{Z} \setminus \{0\}
+>    $$
+>
+>    は整基底の選び方に依らず一意に定まる。これを$K$の**判別式**（discriminant）という。
+
+**証明.** **(1)**
+$L_{\alpha + \beta} = L_\alpha + L_\beta$、$L_{c\alpha} = c L_\alpha$（$c \in \mathbb{Q}$）、$L_{\alpha\beta} = L_\alpha \circ L_\beta$であり、また$c \in \mathbb{Q}$に対し$L_c$は恒等写像$\operatorname{id}_K$の$c$倍であるため、表現行列はそれぞれ$M_{\alpha+\beta} = M_\alpha + M_\beta$、$M_{c\alpha} = c M_\alpha$、$M_{\alpha\beta} = M_\alpha M_\beta$、$M_c = c I_n$となる。よって$\operatorname{Tr}$の$\mathbb{Q}$-線形性と$\operatorname{Tr}(1) = n$、および$\mathrm{N}$の乗法性と$\mathrm{N}(c) = c^n$が従う。
+
+次に$\alpha \in K$をとり、部分体$F := \mathbb{Q}(\alpha) \subseteq K$を考える。$F$は<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->より$\mathbb{Q}$-基底$(1, \alpha, \dots, \alpha^{d-1})$（$d = \deg m_\alpha$）をもち、$K$は$F$上有限次元ゆえ$F$-基底$(w_1, \dots, w_r)$（$r := \dim_F K \ge 1$）をとれる。任意の$x \in K$は$F$-基底で一意に表され、その各係数も$F$の$\mathbb{Q}$-基底で一意に展開されるから、$x = \sum_{j=1}^r \sum_{i=0}^{d-1} a_{ij}(\alpha^i w_j)$（$a_{ij} \in \mathbb{Q}$）の展開も一意である。よって積の族$\{\alpha^i w_j : 0 \le i \le d - 1,\ 1 \le j \le r\}$は$K$の$\mathbb{Q}$-基底をなし、$n = dr$すなわち$d \mid n$を得る。
+
+この基底を$j = 1, \dots, r$ごとのブロック$(w_j, \alpha w_j, \dots, \alpha^{d-1} w_j)$の順に並べる。$\alpha(\alpha^i w_j) = \alpha^{i+1} w_j$（$0 \le i < d - 1$）および$\alpha(\alpha^{d-1} w_j) = -\bigl(\sum_{i=0}^{d-1} c_i \alpha^i\bigr)w_j$より、$M_\alpha$は$d = 1$なら$(-c_0)$、$d \ge 2$なら$d \times d$同伴行列
+
+$$
+C(m_\alpha) := \begin{pmatrix}
+0 & 0 & \cdots & 0 & -c_0 \\
+1 & 0 & \cdots & 0 & -c_1 \\
+0 & 1 & \cdots & 0 & \vdots \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \cdots & 1 & -c_{d-1}
+\end{pmatrix}
+$$
+
+を対角線上に$r$個並べたブロック対角行列になる。
+
+対角和から$\operatorname{Tr}(\alpha) = -r c_{d-1}$を得る。また$C(m_\alpha)$の第$1$行に関する余因子展開（$d \ge 2$では第$(1, d)$成分$-c_0$の小行列式$\det I_{d-1} = 1$に符号$(-1)^{1+d}$が付く）より$\det C(m_\alpha) = (-1)^d c_0$ゆえ、
+
+$$
+\mathrm{N}(\alpha) = \bigl((-1)^d c_0\bigr)^r = (-1)^{dr} c_0^r = (-1)^n c_0^r
+$$
+
+となる。とくに$\alpha \in \mathcal{O}_K$なら<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (3)より$m_\alpha \in \mathbb{Z}[X]$ゆえ$c_{d-1}, c_0 \in \mathbb{Z}$、従って$\operatorname{Tr}(\alpha), \mathrm{N}(\alpha) \in \mathbb{Z}$である。
+
+単元判定について、$\alpha \in \mathcal{O}_K^\times$なら$\alpha\beta = 1$なる$\beta \in \mathcal{O}_K$に対し$\mathrm{N}(\alpha)\mathrm{N}(\beta) = 1$（ともに整数）から$\mathrm{N}(\alpha) = \pm 1$を得る。逆に$\alpha \in \mathcal{O}_K$で$\mathrm{N}(\alpha) = \pm 1$なら$c_0^r = \pm 1$かつ$c_0 \in \mathbb{Z}$ゆえ$c_0 = \pm 1$。$m_\alpha(X) = X g(X) + c_0$（$g \in \mathbb{Z}[X]$；$d = 1$では$g = 1$）とおくと$m_\alpha(\alpha) = 0$から
+
+$$
+\alpha\bigl(-c_0\,g(\alpha)\bigr) = c_0^2 = 1
+$$
+
+となり、$-c_0 g(\alpha) \in \mathcal{O}_K$ゆえ$\alpha \in \mathcal{O}_K^\times$である。
+
+**(2)**
+任意の$x \in K \setminus \{0\}$に$y := x^{-1} \in K$をとると、標数$0$より$B(x, x^{-1}) = \operatorname{Tr}(1) = n \ne 0$となるため、双線形形式$B$は非退化である<!--mn:mn-52-3-->。
+
+::: margin mn-52-3 | 簡潔な非退化性証明 | 双線形形式$B$は非退化である
+標数$p > 0$の体拡大では$p \mid n$のとき$\operatorname{Tr}(1) = n \cdot 1 = 0$となるため、$y = x^{-1}$をとる同じ方法は使えません。標数$0$の代数体では$n \ne 0$から直ちに非退化性が従います。
+:::
+
+$\mathbb{Q}$-基底$(v_1, \dots, v_n)$に対する行列$T_v := \bigl(\operatorname{Tr}(v_i v_j)\bigr)$が$T_v \mathbf{c} = \mathbf{0}$（$\mathbf{c} = {}^t(c_1, \dots, c_n) \in \mathbb{Q}^n$）を満たせば、$x := \sum_{j=1}^n c_j v_j$は全$i$で$\operatorname{Tr}(v_i x) = 0$、線形性より全$y \in K$で$\operatorname{Tr}(yx) = 0$となる。非退化性から$x = 0$、基底の独立性から$\mathbf{c} = \mathbf{0}$ゆえ$T_v$は正則（$\operatorname{disc}(v_1, \dots, v_n) = \det T_v \ne 0$）である。さらに$w_j = \sum_{i=1}^n p_{ij} v_i$では
+
+$$
+\begin{aligned}
+(T_w)_{kl} = \operatorname{Tr}(w_k w_l)
+&= \sum_{i, j} p_{ik} \operatorname{Tr}(v_i v_j) p_{jl} \\
+&= ({}^t P T_v P)_{kl}
+\end{aligned}
+$$
+
+すなわち$T_w = {}^t P T_v P$ゆえ、$\det T_w = (\det P)^2 \det T_v$を得る。
+
+**(3)**
+$K$の$\mathbb{Q}$-基底をとり<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (2)で分母を払えば、$\mathcal{O}_K$に属する$\mathbb{Q}$-基底$e_1, \dots, e_n \in \mathcal{O}_K$を得る。$L := \bigoplus_{j=1}^n \mathbb{Z}e_j \subseteq \mathcal{O}_K$とおく。
+
+(2)より正則な$T_e$の逆行列$U = (u_{kj}) := T_e^{-1} \in M_n(\mathbb{Q})$で双対基底$e_j^* := \sum_{k=1}^n u_{kj} e_k \in K$を定めると、$\operatorname{Tr}(e_i e_j^*) = (T_e U)_{ij} = \delta_{ij}$を満たす。任意の$\alpha \in \mathcal{O}_K$を$\alpha = \sum_{j=1}^n a_j e_j^*$（$a_j \in \mathbb{Q}$）と展開すれば、$e_i \alpha \in \mathcal{O}_K$と(1)より
+
+$$
+a_i = \sum_{j=1}^n a_j \operatorname{Tr}(e_i e_j^*) = \operatorname{Tr}(e_i \alpha) \in \mathbb{Z}
+$$
+
+となり、$L \subseteq \mathcal{O}_K \subseteq L^* := \bigoplus_{j=1}^n \mathbb{Z}e_j^*$で挟まれる。
+
+ここで「階数$m$の自由アーベル群$F_m = \bigoplus_{j=1}^m \mathbb{Z}f_j$の任意の部分群$H \subseteq F_m$は階数$k \le m$の自由アーベル群である」ことを$m$の帰納法で示す。$m = 0$は$H = \{0\}$（階数$0$）で自明。$m \ge 1$とし第$m$座標射影$\pi_m\colon F_m \to \mathbb{Z}$をとると、$\pi_m(H) = \{0\}$なら$H \subseteq \ker\pi_m = \bigoplus_{j=1}^{m-1} \mathbb{Z}f_j$に帰納法の仮定が使える。$\pi_m(H) = d\mathbb{Z}$（$d \in \mathbb{N}$）なら$\pi_m(h_0) = d$なる$h_0 \in H$をとれば、任意の$h \in H$で$\pi_m(h) = qd$（$q \in \mathbb{Z}$）として$h - qh_0 \in H \cap \ker\pi_m$と一意に書け、$H = (H \cap \ker\pi_m) \oplus \mathbb{Z}h_0$から$H \cap \ker\pi_m$の階数$k' \le m - 1$の基底に$h_0$を加えて階数$k' + 1 \le m$の基底を得る。
+
+$H = \mathcal{O}_K \subseteq L^* \cong \mathbb{Z}^n$に適用すると$\mathcal{O}_K = \bigoplus_{j=1}^k \mathbb{Z}\omega_j$（$k \le n$）となるが、$k < n$なら$L$の$\mathbb{Q}$-線形独立な$n$元が$k$個の$\omega_j$で表されて矛盾する。よって$k = n$となり整基底$(\omega_1, \dots, \omega_n)$が存在する。
+
+$2$つの整基底$(\omega_j)$と$(\omega_j')$は$\omega_j' = \sum_{i=1}^n p_{ij}\omega_i$なる$P \in M_n(\mathbb{Z})$と逆変換$Q \in M_n(\mathbb{Z})$（$PQ = I_n$）で結ばれ、$\det P = \pm 1$ゆえ(2)より$\operatorname{disc}(\omega_1', \dots, \omega_n') = \operatorname{disc}(\omega_1, \dots, \omega_n)$となる。また$\omega_i\omega_j \in \mathcal{O}_K$と(1)より$\operatorname{Tr}(\omega_i\omega_j) \in \mathbb{Z}$、かつ$(\omega_1, \dots, \omega_n)$は$L$を含む$\mathcal{O}_K$を生成して$K$を$\mathbb{Q}$上張る$n$元の$\mathbb{Q}$-基底ゆえ、(2)より$d_K \in \mathbb{Z} \setminus \{0\}$を得る。$\blacksquare$
+
+$K$の$\mathbb{Q}$-基底をなす$v_1, \dots, v_n \in \mathcal{O}_K$を整基底$(\omega_1, \dots, \omega_n)$で$v_i = \sum_{j=1}^n p_{ji}\omega_j$（$P = (p_{ji}) \in M_n(\mathbb{Z})$）と表すと、$\operatorname{disc}(v_1, \dots, v_n) = (\det P)^2 d_K$は$(v_1, \dots, v_n)$が整基底か否かの判定を与える。この判別式が無平方なら$\det P = \pm 1$に限られ、余因子行列より$P^{-1} \in M_n(\mathbb{Z})$となるから$(v_1, \dots, v_n)$は整基底である。一方、平方因子を含むときは真の部分群にとどまる余地があり、次節の$2$次体のように半整数の有無を直接調べる。
+
+---
+
+<a id="sec-52-3"></a>
+## §52.3 2次体の整数環と基本判別式
+
+::: prereq
+### ユークリッドの補題と無平方整数 | <!--ref:arithmetic-abel#lem-2-1|第{n}章 §{n}.1 補題 {n}.1-->[第2章 §2.1 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->・<!--ref:arithmetic-abel#def-2-2|§{n}.2 定義 {n}.2-->[§2.2 定義 2.2](./ch02-arithmetic-and-abel-summation.md#def-2-2)<!--/ref-->
+素数に関するユークリッドの補題と、$1$より大きい平方数で割り切れない無平方整数の定義。
+
+### 原始実奇指標$\chi_{-d}$ | <!--ref:gauss-sums-functional-eq#cor-48-1|第{n}章 系 {n}.1-->[第48章 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->
+素数$d \equiv 7 \pmod 8$に付随する原始実奇指標$\chi_{-d}$。
+
+### 多項式の既約性と最小多項式の整性 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:number-fields#lem-52-1|§{n}.1 補題 {n}.1-->[§52.1 補題 52.1](#lem-52-1)<!--/ref-->
+多項式の既約性判定、$\mathcal{O}_K \cap \mathbb{Q} = \mathbb{Z}$、および$\alpha \in \mathcal{O}_K \iff m_\alpha(X) \in \mathbb{Z}[X]$。
+
+### トレース・ノルムと整基底・判別式 | <!--ref:number-fields#def-52-2|§{n}.2 定義 {n}.2-->[§52.2 定義 52.2](#def-52-2)<!--/ref-->・<!--ref:number-fields#prop-52-1|命題 {n}.1-->[命題 52.1](#prop-52-1)<!--/ref-->
+トレース・ノルムの整数値性と、整基底および体の判別式$d_K$。
+:::
+
+拡大次数$[K : \mathbb{Q}] = 2$の**$2$次体**では、整基底と判別式$d_K$をすべて具体的に決定できる。以下、非零整数$D \in \mathbb{Z} \setminus \{0\}$が**無平方**であるとは、$\lvert D\rvert$が無平方であること（どの素数$p$についても$p^2 \nmid D$；$D = -1$を含む）をいう。
+
+任意の$2$次体$K$から$\alpha \in K \setminus \mathbb{Q}$をとると、<!--ref:number-fields#prop-52-1|命題 {n}.1-->[命題 52.1](#prop-52-1)<!--/ref--> (1)より$\deg m_\alpha \mid 2$かつ$\deg m_\alpha > 1$ゆえ$\deg m_\alpha = 2$で$K = \mathbb{Q}(\alpha)$となる。$m_\alpha(X) = X^2 + bX + c \in \mathbb{Q}[X]$の平方完成$(\alpha + b/2)^2 = (b^2 - 4c)/4$を既約分数$u/v$（$v \in \mathbb{N}$）と表すと、$\alpha \notin \mathbb{Q}$より$\alpha + b/2 \ne 0$ゆえ$u \ne 0$である。
+
+非零整数$uv$から最大の正の平方因子$s^2$を括り出して$D := uv/s^2 \in \mathbb{Z} \setminus \{0\}$とおけば$D$は無平方整数、$\gamma := \frac{v(\alpha + b/2)}{s} \in K$は$\gamma^2 = D$を満たし、$\gamma \notin \mathbb{Q}$より$D \ne 1$である。$\mathbb{C}$内で$D > 0$なら$\sqrt{D} > 0$、$D < 0$なら$\sqrt{D} := i\sqrt{\lvert D\rvert}$と選べば、$K = \mathbb{Q}(\gamma)$は$\gamma \mapsto \sqrt{D}$によって$\mathbb{Q}(\sqrt{D})$と同型になる。
+
+たとえば$D = -1$の$\mathbb{Q}(i)$では$\frac{1 + i}{2}$の最小多項式が$X^2 - X + \frac{1}{2}$で$\mathcal{O}_K$に入らないのに対し、$D = -3$の$\mathbb{Q}(\sqrt{-3})$では$\frac{1 + i\sqrt{3}}{2}$が$X^2 - X + 1 = 0$を満たし、$D = 5$の$\mathbb{Q}(\sqrt{5})$でも$\frac{1 + \sqrt{5}}{2}$が$X^2 - X - 1 = 0$を満たして$\mathcal{O}_K$に入る。この違いは$D \bmod 4$から生じる（$D$は無平方ゆえ$D \equiv 1, 2, 3 \pmod 4$）。この分岐を捉えるため、**基本判別式$\Delta$**を定義しよう。
+
+<a id="def-52-3"></a>
+> **定義 52.3（2次体・実2次体と虚2次体・基本判別式$\Delta$）**
+> $D \in \mathbb{Z} \setminus \{0, 1\}$を無平方整数とする。
+>
+> 1. **2次体の分類**
+>    体$K := \mathbb{Q}(\sqrt{D}) = \{r + s\sqrt{D} : r, s \in \mathbb{Q}\}$を**$2$次体**（quadratic field）といい、$D > 0$のとき**実$2$次体**（real quadratic field）、$D < 0$のとき**虚$2$次体**（imaginary quadratic field）と呼ぶ。
+> 2. **基本判別式$\Delta$**
+>    $2$次体$K = \mathbb{Q}(\sqrt{D})$の**基本判別式**（fundamental discriminant）$\Delta \in \mathbb{Z}$を
+>
+>    $$
+>    \Delta := \begin{cases}
+>    D & (D \equiv 1 \pmod 4), \\
+>    4D & (D \equiv 2, 3 \pmod 4)
+>    \end{cases}
+>    $$
+>
+>    と定める。
+
+$D \equiv 2, 3 \pmod 4$では$\Delta = 4D$となるため、無平方整数$D$と基本判別式$\Delta$は別記号で区別する<!--mn:mn-52-4-->。
+
+::: margin mn-52-4 | 基本判別式と無平方数 | 無平方整数$D$と基本判別式$\Delta$は別記号で区別する
+$D = -3$（$\Delta = -3$）や$D = 5$（$\Delta = 5$）のように$D \equiv 1 \pmod 4$では$\Delta = D$ですが、$D = -1$（$\Delta = -4$）、$D = -5$（$\Delta = -20$）、$D = 2$（$\Delta = 8$）など$D \equiv 2, 3 \pmod 4$では$\Delta = 4D$となります。<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の素数$d \equiv 7 \pmod 8$では$D = -d \equiv 1 \pmod 4$ゆえ$\Delta = -d$です。
+:::
+
+<a id="thm-52-1"></a>
+> **定理 52.1（2次体$\mathbb{Q}(\sqrt{D})$の整基底と判別式$d_K = \Delta$の決定）**
+> $D \in \mathbb{Z} \setminus \{0, 1\}$を無平方整数とし、$K := \mathbb{Q}(\sqrt{D})$とおく。
+>
+> 1. **共役自己同型・トレース・ノルムと整性判定**
+>    多項式$X^2 - D \in \mathbb{Q}[X]$は既約で$[K : \mathbb{Q}] = 2$であり、$\sigma(r + s\sqrt{D}) := r - s\sqrt{D}$（$r, s \in \mathbb{Q}$）は$\mathbb{Q}$を固定する$K$の体自己同型である。任意の$\alpha = r + s\sqrt{D} \in K$に対し
+>
+>    $$
+>    \begin{aligned}
+>    \operatorname{Tr}_{K/\mathbb{Q}}(\alpha) &= \alpha + \sigma(\alpha) = 2r, \\
+>    \mathrm{N}_{K/\mathbb{Q}}(\alpha) &= \alpha\,\sigma(\alpha) = r^2 - D s^2
+>    \end{aligned}
+>    $$
+>
+>    が成り立ち、$\alpha \in \mathcal{O}_K$の必要十分条件は
+>
+>    $$
+>    2r \in \mathbb{Z} \quad \text{かつ} \quad r^2 - D s^2 \in \mathbb{Z}
+>    $$
+>
+>    である。
+> 2. **整基底と判別式の一致**
+>    $D \bmod 4$に応じて元$\omega \in K$を
+>
+>    $$
+>    \omega := \begin{cases}
+>    \dfrac{1 + \sqrt{D}}{2} & (D \equiv 1 \pmod 4), \\[1.4ex]
+>    \sqrt{D} & (D \equiv 2, 3 \pmod 4)
+>    \end{cases}
+>    $$
+>
+>    と定めると、$(1, \omega)$は$K$の整基底をなす：
+>
+>    $$
+>    \mathcal{O}_K = \mathbb{Z}[\omega] = \mathbb{Z} \oplus \mathbb{Z}\omega = \{a + b\omega : a, b \in \mathbb{Z}\}.
+>    $$
+>
+>    また$K$の判別式$d_K$は基本判別式$\Delta$に一致する：$d_K = \Delta$。
+
+**証明.** **(1)**
+モニック多項式$X^2 - D \in \mathbb{Z}[X]$が有理根$a \in \mathbb{Q}$をもてば<!--ref:number-fields#lem-52-1|補題 {n}.1-->[補題 52.1](#lem-52-1)<!--/ref--> (2)より$a \in \mathbb{Z}$かつ$D = a^2$となるが、$D \in \mathbb{Z} \setminus \{0, 1\}$は無平方ゆえ平方数になり得ない。よって<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$X^2 - D$は$\mathbb{Q}[X]$で既約であり、$(1, \sqrt{D})$は$K$の$\mathbb{Q}$-基底をなして$[K : \mathbb{Q}] = 2$となる。また基底$(1, \sqrt{D})$上の計算から$\sigma$が$\sigma \circ \sigma = \operatorname{id}_K$を満たす体自己同型であることも従う。
+
+$\alpha = r + s\sqrt{D}$について$\alpha \cdot 1 = r + s\sqrt{D}$、$\alpha \cdot \sqrt{D} = Ds + r\sqrt{D}$より、$(1, \sqrt{D})$に関する左乗法行列は
+
+$$
+M_\alpha = \begin{pmatrix} r & Ds \\ s & r \end{pmatrix}
+$$
+
+となり、$\operatorname{Tr}(\alpha) = 2r = \alpha + \sigma(\alpha)$および$\mathrm{N}(\alpha) = r^2 - Ds^2 = \alpha\,\sigma(\alpha)$を得る。$\alpha \in \mathcal{O}_K$なら<!--ref:number-fields#prop-52-1|命題 {n}.1-->[命題 52.1](#prop-52-1)<!--/ref--> (1)より$2r, r^2 - Ds^2 \in \mathbb{Z}$である。逆に$2r \in \mathbb{Z}$かつ$r^2 - Ds^2 \in \mathbb{Z}$なら$\alpha$はモニック多項式
+
+$$
+(X - \alpha)\bigl(X - \sigma(\alpha)\bigr) = X^2 - 2r X + (r^2 - Ds^2) \in \mathbb{Z}[X]
+$$
+
+の根ゆえ$\alpha \in \mathcal{O}_K$である（$3$次以上の体ではトレースとノルムの整性だけでは$\mathcal{O}_K$に入るとは限らない；反例は<!--ex:number-fields#exr-52-1|問題 {n}.1-->[問題 52.1](../exercises/ex52.md#exr-52-1)<!--/ex--> (2)で扱う）。
+
+**(2)**
+どちらの場合も$\sqrt{D} \notin \mathbb{Q}$より$(1, \omega)$は$\mathbb{Q}$上一次独立で$\mathbb{Z} + \mathbb{Z}\omega = \mathbb{Z} \oplus \mathbb{Z}\omega$をなす。また$D \equiv 2, 3 \pmod 4$なら$\omega^2 - D = 0$、$D \equiv 1 \pmod 4$なら$\omega^2 - \omega - \frac{D - 1}{4} = 0$（$D \equiv 1 \pmod 4$より定数項は整数）を満たすから$\omega \in \mathcal{O}_K$であり、環閉性より$\mathbb{Z}[\omega] = \mathbb{Z} \oplus \mathbb{Z}\omega \subseteq \mathcal{O}_K$が成り立つ。
+
+逆に$\alpha = r + s\sqrt{D} \in \mathcal{O}_K$をとると、(1)より$u := 2r \in \mathbb{Z}$かつ$m := r^2 - Ds^2 \in \mathbb{Z}$、すなわち$D(2s)^2 = u^2 - 4m \in \mathbb{Z}$である。有理数$2s$を既約分数$v/w$（$v \in \mathbb{Z},\ w \in \mathbb{N},\ \gcd(v, w) = 1$）と書くと$D v^2 = (u^2 - 4m)w^2$となる。もし$w > 1$なら素因数$p \mid w$に対し$p^2 \mid D v^2$かつ$p \nmid v$ゆえ<!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref--> (2)から$p^2 \mid D$となり無平方性に反する。よって$w = 1$、すなわち$v := 2s \in \mathbb{Z}$であり、
+
+$$
+u^2 - D v^2 = 4m \equiv 0 \pmod 4
+$$
+
+が従う。整数の平方は法$4$で$0$または$1$のみをとるため、$D \bmod 4$で分ける。
+
+- **$D \equiv 2, 3 \pmod 4$の場合**
+  $v$が奇数なら$u^2 \equiv D \equiv 2 \text{ または } 3 \pmod 4$となり矛盾するから$v$は偶数であり、$u^2 = Dv^2 + 4m \equiv 0 \pmod 4$より$u$も偶数になる。よって$a := u/2 \in \mathbb{Z},\ b := v/2 \in \mathbb{Z}$とおけて$\alpha = a + b\omega \in \mathbb{Z} \oplus \mathbb{Z}\omega$となる。このとき$\operatorname{Tr}(1) = 2$、$\operatorname{Tr}(\omega) = 0$、$\operatorname{Tr}(\omega^2) = \operatorname{Tr}(D) = 2D$より
+
+  $$
+  d_K = \operatorname{disc}(1, \sqrt{D}) = \det\begin{pmatrix} 2 & 0 \\ 0 & 2D \end{pmatrix} = 4D = \Delta
+  $$
+
+  を得る。
+- **$D \equiv 1 \pmod 4$の場合**
+  $u^2 \equiv v^2 \pmod 4$より$u$と$v$の偶奇は一致する（$u \equiv v \pmod 2$）。そこで$a := \frac{u - v}{2} \in \mathbb{Z},\ b := v \in \mathbb{Z}$とおけば
+
+  $$
+  \alpha = \frac{u + v\sqrt{D}}{2} = a + b\omega \in \mathbb{Z} \oplus \mathbb{Z}\omega
+  $$
+
+  と表せる。また$\omega^2 = \omega + \frac{D - 1}{4}$より$\operatorname{Tr}(\omega) = 1$、$\operatorname{Tr}(\omega^2) = \frac{1 + D}{2}$であるから、
+
+  $$
+  d_K = \operatorname{disc}(1, \omega) = \det\begin{pmatrix} 2 & 1 \\ 1 & \frac{1 + D}{2} \end{pmatrix} = D = \Delta
+  $$
+
+  が成り立つ。$\blacksquare$
+
+実$2$次体（$D > 0$）と虚$2$次体（$D < 0$）では、$\mathcal{O}_K$の幾何学的な姿と単元群が大きく異なる。実$2$次体では、$D = 2$の$\varepsilon_1 := 1 + \sqrt{2} > 1$（$\mathrm{N}(\varepsilon_1) = -1$）や$D = 5$の$\varepsilon_2 := \frac{1 + \sqrt{5}}{2} > 1$（$\mathrm{N}(\varepsilon_2) = -1$）のべき乗$\{\varepsilon_j^k : k \in \mathbb{Z}\}$が無限個の単元を与える（<!--ex:number-fields#exr-52-2|問題 {n}.2-->[問題 52.2](../exercises/ex52.md#exr-52-2)<!--/ex--> (2)）。これに対して虚$2$次体では、共役$\sigma(\alpha)$が複素共役$\overline{\alpha}$に一致するため
+
+$$
+\mathrm{N}_{K/\mathbb{Q}}(\alpha) = \alpha\overline{\alpha} = \lvert\alpha\rvert^2 \ge 0
+$$
+
+となり、$\operatorname{Im}(1) = 0$と$\operatorname{Im}(\omega) > 0$より$\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\omega$は$\mathbb{C}$内で離散的な$2$次元格子を形作る（単元$\lvert\alpha\rvert^2 = 1$は有限個に限られる；<!--ex:number-fields#exr-52-2|問題 {n}.2-->[問題 52.2](../exercises/ex52.md#exr-52-2)<!--/ex--> (1)）。以下の静止図で$D = -1, -3, -5$の格子を比較しよう。
+
+<a id="fig-52-01"></a>
+::: figure fig-52-01 静止図 52.1：虚2次体の整数環を格子で見る
+虚$2$次体$D = -1, -3, -5$の整数環$\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\omega$を複素平面の同一縮尺で並べた比較である。$D = -1, -5$の長方形格子に対して$D = -3$では実部が整数の行と半整数の行が交互に$\frac{1}{2}$ずつずれて並ぶこと、また$D = -5$ではノルム$2, 3$の円周上に格子点が見当たらずノルム$6$の円周上に$\pm 1 \pm i\sqrt{5}$（複号任意）が乗ることを見て取れる。
+:::
+
+次節では$D = -5$の観察を代数的に証明し、冒頭で見た$\mathbb{Z}[\sqrt{-5}]$における$6$の$2$通りの分解の謎を解き明かす。
+
+---
+
+<a id="sec-52-4"></a>
+## §52.4 演習問題
+
+---
+
+<a id="col-52-01"></a>
