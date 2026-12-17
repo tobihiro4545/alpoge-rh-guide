@@ -4,7 +4,7 @@
 
 <!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）が素数ごとのオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$に分解されることを見た。いま**第VIII部「正値性と素数の分布」**の後半（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で挑む問いは、奇素数を$4$で割った余り$1$と$3$に分けるように、互いに素な合同類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）ごとに素数を切り分けて数えられるかである。ここで整える仕組みは、続く**第IX部**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の二次ひねり残差$R_{q_0}(x)$の片側帰着でも土台となる。
 
-ところが、一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し合同類$n \equiv a \pmod q$だけを選り分ける指示関数$\mathbf{1}_{n \equiv a \pmod q}$は、$q = 1, 2$を除いて乗法性を失う。たとえば$q = 4,\ a = 1$として、$n \equiv 1 \pmod 4$の自然数だけを素朴に拾った級数（$\operatorname{Re}(s) > 1$）と、$p \equiv 1 \pmod 4$の素数だけを掛けたオイラー積を並べて比べてみよう：
+ところが、一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し合同類$n \equiv a \pmod q$だけを選り分ける指示関数$f(n) := \mathbf{1}_{n \equiv a \pmod q}$は、$q = 1, 2$を除いて乗法性を失う。実際、$q \ge 3$のとき、$a \not\equiv 1 \pmod q$なら正の代表元$b \equiv a \pmod q$をとれば$\gcd(1, b) = 1$でも$f(1)f(b) = 0 \ne 1 = f(1 \cdot b)$となり、$a \equiv 1 \pmod q$でも互いに素な$q - 1$と$2q - 1$はともに$-1 \not\equiv 1 \pmod q$の類にあって$f(q - 1)f(2q - 1) = 0$となるのに、積$(q - 1)(2q - 1) \equiv 1 \pmod q$だけは$1$の類に入って$f\bigl((q - 1)(2q - 1)\bigr) = 1$となる。たとえば$q = 4,\ a = 1$として、$n \equiv 1 \pmod 4$の自然数だけを素朴に拾った級数（$\operatorname{Re}(s) > 1$）と、$p \equiv 1 \pmod 4$の素数だけを掛けたオイラー積を並べて比べてみよう：
 
 $$
 \begin{aligned}
@@ -390,7 +390,7 @@ $$
 
 となる。
 
-このとき見かけの法は**$q = 12$**、単元群$U_{12} = \{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$上の値を決める本質的な最小の法（**導手**）は**$f = 3$**、そして整数全体上の関数$\chi\colon \mathbb{Z} \to \mathbb{C}$としての**最小正周期は$h = 6$**と$3$つの数が食い違う。その理由は、法$3$では互いに素であった$p = 2$（$12$を割り切るが$3$は割り切らない素数）の倍数を、法$12$へ移したときに新たに$0$へ落としたことにある（たとえば$\chi_3(4) = +1$が$\chi(4) = 0$へ変わるため周期$3$が壊れ、最小正周期は$\operatorname{lcm}(3, 2) = 6$に伸びる）。このとき取り除かれた素数$p = 2$が、次章<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->のオイラー積で抜ける有限因子になる。
+このとき見かけの法は**$q = 12$**、単元群$U_{12} = \{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$上の値を決める本質的な最小の法（**導手**）は**$f = 3$**、そして整数全体上の関数$\chi\colon \mathbb{Z} \to \mathbb{C}$としての**最小正周期は$h = 6$**と$3$つの数が食い違う。その理由は、$12$を割り切るが$3$は割り切らない素数$p = 2$が加わったことで、法$3$では非零であった$3$の倍数でない偶数を、法$12$へ移したときに新たに$0$へ落としたことにある（$6, 12$などは$\chi_3$でも$0$だが、たとえば$\chi_3(4) = +1$が$\chi(4) = 0$へ変わるため周期$3$が壊れ、最小正周期は$\operatorname{lcm}(3, 2) = 6$に伸びる）。このとき取り除かれた素数$p = 2$が、次章<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->のオイラー積で抜ける有限因子になる。
 
 この違いを一般の法$q$で解明するため、まず直積と群準同型の言葉を補ったうえで中国剰余定理と還元写像の全射性を示す。$2$つの可換環$R_1, R_2$に対し、成分ごとの加法と乗法をもつ直積集合$R_1 \times R_2$を**直積環**といい（単位元は$(1_{R_1}, 1_{R_2})$）、群$G_1, G_2$に対し成分ごとの積をもつ$G_1 \times G_2$を**直積群**という（$r$個の直積も同様）。
 
