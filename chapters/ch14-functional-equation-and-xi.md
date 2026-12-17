@@ -339,7 +339,7 @@ $$
 $$
 Q(s) := \left(\left(s - \frac{1}{2}\right)^2 - \left(\frac{1}{4} + it\right)^2\right)\left(\left(s - \frac{1}{2}\right)^2 - \left(\frac{1}{4} - it\right)^2\right)
 $$
-を作ると、展開係数はすべて実数かつ$\bigl(s - \frac{1}{2}\bigr)^2$の偶関数なので$Q(1 - s) = Q(s)$と$Q(\overline{s}) = \overline{Q(s)}$の両方を満たすが、根の実部は$\frac{1}{4}$と$\frac{3}{4}$であって臨界線上にはない。つまり反射対称性だけでは臨界線外の$4$点組を排除できないのである。
+を作ろう。$z = s - \frac{1}{2}$、$a = \frac{1}{4} + it$と置くと、$Q(s)$は互いに複素共役な定数項を持つ$2$つの因子$(z^2 - a^2)$と$(z^2 - \overline{a}^2)$の積$z^4 - (a^2 + \overline{a}^2)z^2 + |a|^4$となって$z^2$について実係数の多項式であり、したがって$z$の偶関数である。ゆえに反射$s \mapsto 1 - s$では$z \mapsto -z$となることから$z$の偶関数性により$Q(1 - s) = Q(s)$が成り立ち、複素共役$s \mapsto \overline{s}$では$z \mapsto \overline{z}$となることから実係数性により$Q(\overline{s}) = \overline{Q(s)}$が成り立つ。それでも根の実部は$\frac{1}{4}$と$\frac{3}{4}$であって臨界線上にはないから、これら$2$つの対称性だけでは臨界線外の$4$点組を排除できないのである。
 
 ---
 
