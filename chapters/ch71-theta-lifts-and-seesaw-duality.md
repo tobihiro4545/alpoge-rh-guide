@@ -2,7 +2,7 @@
 
 <!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->では、重み付き有限集合の上で順方向と逆向きのリフトが部分空間への制限を介して内積で釣り合うこと（<!--ref:theta-kernels-seesaw#prop-70-1|第{n}章 命題 {n}.1-->[第70章 命題 70.1](./ch70-theta-kernels-and-seesaw-duality.md#prop-70-1)<!--/ref-->）を示し、二つのユニタリ群を同じ空間に載せるシンプレクティック双対対を定式化した。しかし有限模型だけでは、連続変数をもつ商空間上の周期積分が収束するかどうかも、総定値側と不定値側をどの段数・どの制限位置で繋げば終点の同じ空間で比較できるかもまだ決まっていない。
 
-比較する二本の写像の始域・終域と制限の位置を先に確かめよう。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で固定する許容データ$D$のもとで、二本の鎖はともに**左端の分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$（総正定値エルミート空間$X_0$上の代数的保型形式の部分空間）を始域**とし、捻り指標$\xi$に依らない**右端の総正定値空間$Y_m$上の（固定した重みの）滑らかな代数的保型形式全体の空間$\mathcal{A}(Y_m)$を共通の終域**とする（許容される各捻り指標$\xi$ごとに、両者の像は$\xi$に応じたレベル等の条件を満たす部分空間に入る）：
+比較する二本の写像の始域・終域と制限の位置を先に確かめよう。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で固定する許容データ$D$のもとで、二本の鎖はともに**左端の分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$（総正定値エルミート空間$X_0$上の代数的保型形式の部分空間）を始域**とし、捻り指標$\xi$に依らない**右端の総正定値空間$Y_m$上の（固定した重みの）滑らかな代数的保型形式全体の空間$\mathcal{A}(Y_m)$を共通の終域**とする（許容される各捻り指標$\xi$ごとに、両者の像は$\xi$に応じたレベル等の条件を満たす部分空間に入る）。全体の配置は<!--ref:seesaw-theta-chains#sec-71-3|§{n}.3-->[§71.3](#sec-71-3)<!--/ref-->の<!--ref:seesaw-theta-chains#fig-71-01|静止図 {n}.1-->[静止図 71.1](#fig-71-01)<!--/ref-->も先に見られる：
 
 - **上の道（$B_{\xi, \Psi_\xi}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：全段が総正定値な空間列$X_0 \to X_1 \to \cdots \to X_m$を各固定レベルの有限類集合上の重み付き和で進み、右端$X_m$に到達したあと**最後に階数が$1$小さい$Y_m$のユニタリ群へ制限**して$\mathcal{A}(Y_m)$に入る。
 - **下の道（$\iota_\xi \circ \Pi_{g, t_0}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：まず左端でベッセル周期と有限次元空間のリース表現から作る**ポアンカレ写像$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$**によって、$X_0$上の形式を不定値空間$Y_0$上の離散系列空間$\mathcal{P}(Y_0)$へ移し、そこから$Y_0 \to Y_1 \to \cdots \to Y_m$の$m$段のテータリフト合成$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$で同じ終点へ届く。
@@ -167,26 +167,38 @@ $$
 
 [`[Ser26]`](../references/bibliography.md#bib-ser26)の`principalForms`は、$Y_0$上で指定された離散系列型——非コンパクトな無限素点群$\mathrm{U}(Y_0)_\infty$の作用のもとで二乗可積分な既約表現に由来する無限素点側の表現の種類（変換型）を指定する条件——をもち、有限素点側では$\pi_M$に関する主レベルの部分群で右不変な保型形式からなる空間$\mathcal{P}(Y_0)$である。同文献において$\mathcal{P}(Y_0)$は、商空間上の積分による正定値エルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$（本書の規約に従い第$1$変数反線形・第$2$変数線形）をもち、しかも**$\mathbb{C}$上有限次元である**ことが証明されている。
 
-では、総正定値空間$X_0$上の出発形式$\varphi \in \mathcal{A}_0(X_0)$を用いて、連続商空間上の形式$y \in \mathcal{P}(Y_0)$のどの成分をどう測ればよいだろうか。古典的モジュラー形式で周期線上に$e(-nx)$を掛けて積分し第$n$フーリエ係数を取り出したのと同じ発想で、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`besselPeriod`および`inner_poincareAt`では$\mathrm{U}(Y_0)$内のベッセル部分群$R_0 = U_0 \rtimes H_0$上で周期積分をとる。ここで$U_0$はユニポテント部分群、$\psi_{U_0}$はその上の**非退化な指標**（generic character）、$H_0$は$\mathrm{U}(X_0)$に対応する部分群である。値空間$W_0$上の線形汎関数$t_0\colon W_0 \to \mathbb{C}$と無限成分$g \in \mathrm{U}(Y_0)_\infty$を固定し、元$r = uh \in R_0(\mathbb{A}_F)$と$\varphi \in \mathcal{A}_0(X_0)$に対してテスト重み関数
+では、総正定値空間$X_0$上の出発形式$\varphi \in \mathcal{A}_0(X_0)$を用いて、連続商空間上の形式$y \in \mathcal{P}(Y_0)$のどの成分をどう測ればよいだろうか。<!--ch:algebraic-automorphic-forms-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)<!--/ch-->では有限素点側だけを束ねた有限アデールを扱ったが、不定値空間$Y_0$上の$y$は実素点にも連続変数をもつため、ここでは基礎体$F$の無限素点側と有限素点側を合わせたアデール環$\mathbb{A}_F$上の群を舞台にとる。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`besselPeriod`および`inner_poincareAt`では、$\mathrm{U}(Y_0)$内のベッセル部分群$R_0 = U_0 \rtimes H_0$上で周期積分を定める。ここで$U_0$はユニポテント部分群、$\psi_{U_0}$はその上の**非退化な指標**（generic character）、$H_0$は$\mathrm{U}(X_0)$に対応する部分群であり、**半直積**（semidirect product）の記号$\rtimes$は、各元$r \in R_0$が$r = uh$（$u \in U_0,\ h \in H_0$）と一意に書け、$H_0$が共役$huh^{-1} \in U_0$によって$U_0$を保つ積構造を表す（$u$と$h$は一般には可換でない）。
+
+$H_0(\mathbb{A}_F)$の元$h$を無限素点成分$h_\infty$と有限素点成分$h_f$に分け、値空間$W_0$（無限素点群の表現を$\rho$とする）上の線形汎関数$t_0\colon W_0 \to \mathbb{C}$と無限成分$g \in \mathrm{U}(Y_0)_\infty$を固定する。元$r = uh \in R_0(\mathbb{A}_F)$と出発形式$\varphi \in \mathcal{A}_0(X_0)$に対し、$U_0$方向には指標$\psi_{U_0}(u)$を掛け、$H_0$方向には有限素点側の値$\varphi(h_f) \in W_0$を$\rho(h_\infty^{-1})$でアデール群上へ引き上げて$t_0$で複素数値に読み出したテスト重み関数
 
 $$
 W_\varphi(uh) := \psi_{U_0}(u)\,t_0\bigl(\rho(h_\infty^{-1})\varphi(h_f)\bigr)
 $$
 
-（$\rho$は$W_0$上の無限素点群の表現）を定める。これは$U_0$方向では振動指標$\psi_{U_0}(u)$を掛け、$H_0$方向では$\varphi(h_f) \in W_0$に無限成分$\rho(h_\infty^{-1})$を作用させて$t_0$で複素数値に読み出した関数である。この$W_\varphi(r)$を、無限成分を$g$だけ右移動した$y\bigl(r(g, 1)\bigr)$の複素共役と掛け合わせて商空間$R_0(F) \backslash R_0(\mathbb{A}_F)$上で積分することで、$y$の$U_0$方向における$\psi_{U_0}$-フーリエ成分と$H_0$方向における$\varphi$方向の成分とを同時に測る**ベッセル周期**
+を定める（総定値群について無限素点側と有限素点側を合わせたアデール群の構成、および$\rho(h_\infty^{-1})\varphi(h_f)$による引き上げと線形汎関数でのスカラー化は<!--ref:appendix#sec-A-5|{label} §{n}.5-->[巻末補遺 §A.5](./appendix.md#sec-A-5)<!--/ref-->で確認できる）。左からの大域有理点$R_0(F)$の移動で移り合う点を同一視して基本周期ごとに一度ずつ測る商空間$R_0(F) \backslash R_0(\mathbb{A}_F)$の上で、この$W_\varphi(r)$と、無限素点成分だけを右から$g$（有限素点側は単位元$1$）で動かした$y\bigl(r(g, 1)\bigr)$の複素共役を掛けて積分することで、$y$の$U_0$方向の$\psi_{U_0}$-振動成分と$H_0$方向の$\varphi$成分を同時に測る**ベッセル周期**
 
 $$
 \Lambda_{g, t_0, \varphi}(y)
 := \int_{R_0(F) \backslash R_0(\mathbb{A}_F)} W_\varphi(r)\,\overline{y\bigl(r(g, 1)\bigr)}\,dr
 $$
 
-が定まり、任意の$y \in \mathcal{P}(Y_0)$に対して絶対収束する（同文献の収束保証による）。
+が定まる。なお、不定値群$\mathrm{U}(Y_0)$内における$R_0$と$\psi_{U_0}$の厳密な群設定、および任意の$y \in \mathcal{P}(Y_0)$に対するこの積分の絶対収束は[`[Ser26]`](../references/bibliography.md#bib-ser26)からの入力である。
 
 ### リース表現によるポアンカレ写像と選んだ組での級数表示
 
-上の積分表示において、被積分関数の$y$には複素共役$\overline{y(r(g, 1))}$が掛かり、一方$W_\varphi(r)$は$\varphi$について線形である。また積分は絶対収束するため線形結合に対して積分と和を交換でき、したがって$(y, \varphi) \mapsto \Lambda_{g, t_0, \varphi}(y)$は**$y \in \mathcal{P}(Y_0)$に関して反線形**、**$\varphi \in \mathcal{A}_0(X_0)$に関して$\mathbb{C}$-線形**な汎関数を定める。
+ここで、通常のフーリエ係数抽出$\int_0^1 y(x)e(-x)\,dx$とは複素共役を掛ける向きが逆になっていることを、区間$[0, 1]$上の最小例で確かめておこう。$y(x) = a_0 + a_1 e(x)$に対して重み$W(x) = c\,e(x)$（$a_0, a_1, c \in \mathbb{C}$）をとり、$W(x)$と$\overline{y(x)} = \overline{a_0} + \overline{a_1}\,e(-x)$を掛けて積分すると、$\int_0^1 e(x)\,dx = 0$と$e(x)e(-x) = 1$より
 
-ここで$\mathcal{P}(Y_0)$は有限次元正定値エルミート内積空間であるから（無限次元の連続性議論を借りることなく）、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)を各$\varphi \in \mathcal{A}_0(X_0)$ごとの反線形汎関数$y \mapsto \Lambda_{g, t_0, \varphi}(y)$へ直接適用できる。よって、すべての$y \in \mathcal{P}(Y_0)$に対して
+$$
+\begin{aligned}
+\int_0^1 W(x)\,\overline{y(x)}\,dx
+&= c\,\overline{a_0}\int_0^1 e(x)\,dx + c\,\overline{a_1}\int_0^1 1\,dx \\
+&= c\,\overline{a_1}
+\end{aligned}
+$$
+
+となる。重み側の係数$c$（$\varphi$に対応）はそのまま線形に出る一方、測られる$y$の係数$a_1$には複素共役$\overline{a_1}$が付く。これと同じく上のベッセル周期でも、$W_\varphi(r)$は$\varphi$について線形、被積分関数の$y$には複素共役$\overline{y(r(g, 1))}$が掛かり、絶対収束により線形結合と積分を交換できるため、$(y, \varphi) \mapsto \Lambda_{g, t_0, \varphi}(y)$は**測られる$y \in \mathcal{P}(Y_0)$に関して反線形**、**$\varphi \in \mathcal{A}_0(X_0)$に関して$\mathbb{C}$-線形**な汎関数になる。
+
+本書のエルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$は第$1$変数反線形・第$2$変数線形であり、しかも$\mathcal{P}(Y_0)$は有限次元正定値エルミート内積空間であるから（無限次元の連続性議論を借りることなく）、この$y$に関する反線形性によって<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)を各$\varphi \in \mathcal{A}_0(X_0)$ごとの汎関数$y \mapsto \Lambda_{g, t_0, \varphi}(y)$へそのまま適用できる。よって、すべての$y \in \mathcal{P}(Y_0)$に対して
 
 $$
 \langle y, \Pi_{g, t_0}\varphi\rangle_{Y_0}
@@ -228,9 +240,9 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 
 ### 捻り指標と二本のテータリフト鎖
 
-左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。まず後の章（<!--ch:doubling-rallis..chain-determinant-hecke-ratios-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->・<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->）で用いる**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って正確に押さえよう。
+左端$X_0$と$Y_0$をポアンカレ写像$\Pi_{g, t_0}$で結んだので、次は$X_0 \to \cdots \to X_m$の上の鎖と$Y_0 \to \cdots \to Y_m$の下の鎖を定め、終点$Y_m$の空間で両者を比較する。後の<!--ch:doubling-rallis..chain-determinant-hecke-ratios-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->・<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->では、下の鎖を制限する出発側部分空間全体の同じ基底を、$\xi = 1$で何も変えずに送る無捻りの鎖と、各段に指標$\xi$のべきを掛けて捻った鎖の双方に通して像のグラム行列式を比べる。この比較が、後に選んだ独立列で、無捻り像の座標を複素数体の各自己同型で移したグラム行列式に共通の対数上界と、分母を払う費用の合計に下限をつける材料になる。その比較で動かす**捻り指標**を[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Twist`に沿って先に押さえよう。
 
-データ$D$に許容される**捻り指標**（`Twist`）とは、$\mathrm{U}(1)$保型指標$\xi$、$E$の有限素点の有限集合$Q$、および$Q$の各素点$w \in Q$に指定された局所剰余指標の族からなる組であって、次の$3$条件を満たすものをいう：
+ここで**$\mathrm{U}(1)$保型指標**とは、相対ノルム$\tau_E(x)x = 1$で定まる$1$次元ユニタリ群$\mathrm{U}(1)$のアデール点$\mathrm{U}(1)(\mathbb{A}_F)$上で定義され、大域点$\mathrm{U}(1)(F) = \{x \in E^\times : \tau_E(x)x = 1\}$上で自明となる連続指標（大域点上で$1$をとる連続な乗法的準同型）をいう。データ$D$に許容される**捻り指標**（`Twist`）とは、$\mathrm{U}(1)$保型指標$\xi$、$E$の有限素点の有限集合$Q$、および$Q$の各素点$w \in Q$に指定された局所剰余指標の族からなる組であって、次の$3$条件を満たすものである：
 
 1. $Q$とその内在的複素共役$\overline{Q}$は交わらず（$Q \cap \overline{Q} = \emptyset$、すなわち共役対$\{w, \overline{w}\}$の片方のみで指定する）、ノルム積$q := \prod_{w \in Q}\mathrm{N}(w)$（$Q = \emptyset$では$q = 1$）は$\gcd(q, MN) = 1$を満たす。
 2. $Q$で指定された各局所剰余指標はいずれも非自明である。

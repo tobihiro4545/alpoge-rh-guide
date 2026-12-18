@@ -1,8 +1,14 @@
 # 第<!--chnum:admissible-data-scales-->69<!--/chnum-->章 許容データの尺度設計と分解素数の選択——二尺度パラメータの存在定理
 
-<!--ref:behrend-iwasawa-tower#thm-68-2|第{n}章 定理 {n}.2-->[第68章 定理 68.2](./ch68-behrend-sphere-and-iwasawa-tower.md#thm-68-2)<!--/ref-->は、条件`(68.4)`のもとで疎な集合$T \subseteq \Phi_-$を構成する一般的な道具を与えた。しかし$x = 5$の検算で確かめた通り、前章末で選んだ箱$(n, H) = (3, 5)$では大きさ$5^3 = 125$に由来して$\#T \le 125$にとどまり、$D_s = 3\ell_0 2^s = 6561 \cdot 2^{44}$に対して窓条件$\log b \in [x^\varepsilon, x^\varepsilon + 1]$（$0 < \varepsilon < 1/100$）と個数条件$\#T \log b \ge D_s$を同時には満たせない。そこで本章では動く自然数$x \ge 2$に応じて全パラメータの尺度を具体的に設計し（<!--ref:admissible-data-scales#sec-69-1|§{n}.1-->[§69.1](#sec-69-1)<!--/ref-->）、対数窓内に合同条件付きの素数が存在すること自体は原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部結果として用いたうえで、十分大きな$x$に対してその適用仮定と分解素数$p_0, p_1, N$の相対ノルム表示まで一組のデータ上に同時に実現できることを示す（<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->〜<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->）。
+<!--ref:behrend-iwasawa-tower#thm-68-2|第{n}章 定理 {n}.2-->[第68章 定理 68.2](./ch68-behrend-sphere-and-iwasawa-tower.md#thm-68-2)<!--/ref-->は、条件`(68.4)`のもとで疎な集合$T \subseteq \Phi_-$を構成する一般的な道具を与えた。しかし$x = 5$の検算で確かめた通り、前章末で選んだ箱$(n, H) = (3, 5)$では大きさ$5^3 = 125$に由来して$\#T \le 125$にとどまり、$D_s = 3\ell_0 2^s = 6561 \cdot 2^{44}$に対して窓条件$\log b \in [x^\varepsilon, x^\varepsilon + 1]$（$0 < \varepsilon < 1/100$）と個数条件$\#T \log b \ge D_s$を同時には満たせない。そこで本章では動く自然数$x \ge 2$に応じて全パラメータの尺度を具体的に設計し（<!--ref:admissible-data-scales#sec-69-1|§{n}.1-->[§69.1](#sec-69-1)<!--/ref-->）、対数窓内に合同条件付きの素数が存在すること自体は原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部結果として用いたうえで、十分大きな$x$に対してその適用仮定に加えて分解素数$p_0$と$p_1$の積$M$、および別に選ぶ素数$N$の相対ノルム表示まで一組のデータ上に同時に実現できることを示す（<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->〜<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->）。
 
-ここで選ぶ量が後続の式でどう使われるかも正確に確かめておこう。$m$は<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で組むテータリフト鎖の段数であり、<!--ref:main-inequality#thm-80-2|第{n}章 定理 {n}.2-->[第80章 定理 80.2](./ch80-main-inequality-and-completion.md#thm-80-2)<!--/ref-->の二尺度上界`(80.3)`の第$1$項$\varphi(q_0)(\log b)^6 / m$は、$\log b \asymp x^\varepsilon$に対して$\sqrt{x} \le m < 2\sqrt{x}$ととることで$x^{-1/2 + 6\varepsilon}$の規模へ小さくなる。また$D_s = \#\Phi_+ = \#\Phi_-$は法$q_0$への還元写像の繊維の大きさであり、式`(80.2)`を式`(80.1)`に代入し両辺を$m a \#T$で割って`(80.3)`を導く際、個数条件$\#T \log b \ge D_s$すなわち$D_s / \#T \le \log b$が第$1$項の比$D_s / \#T$と残差$R_1(x_1)$に掛かる係数$D_s / \#T$をともに$\log b$以下に抑える。なお、$\Phi \setminus T$と$T$の重み比$(a/x_1)/b = x/x_1$が小さいというだけで誤差が消えるわけではなく、`(80.3)`の右辺には大きな副尺度$x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$における残差$2$項$\lvert R_{q_0}(x_1)\rvert$と$(\log b)\lvert R_1(x_1)\rvert$が残る。この$2$項に対しては、<!--ref:grh-rh-completion#prop-81-1|第{n}章 命題 {n}.1-->[第81章 命題 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#prop-81-1)<!--/ref-->で別途、固定法（$q = q_0, 1$）に対する無条件の素数定理（対数任意冪減衰）を適用して各残差$\lvert R_{q_0}(x_1)\rvert, \lvert R_1(x_1)\rvert$を$x^{-2}$以下に抑え、$(\log b)\lvert R_1(x_1)\rvert$のほうは$2x^{\varepsilon - 2}$以下と評価して単一尺度の冪上界`(81.1)`を導く。
+ここで設計に組み込む三つの工夫が、後の評価のどこに効くかを先に押さえておこう。
+
+第$1$に、<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で組むテータリフト鎖の段数$m$を$x$に応じて$\sqrt{x} \le m < 2\sqrt{x}$と$\sqrt{x}$程度にとることで、$\log b \asymp x^\varepsilon$に対して主項に現れる$\varphi(q_0)(\log b)^6 / m$の規模を$x^{-1/2 + 6\varepsilon}$へ小さくする。
+
+第$2$に、衝突を避けようとして集合$T$を疎にしすぎ、法$q_0$への還元写像の繊維の大きさ$D_s = \#\Phi_+ = \#\Phi_-$に対する比$D_s / \#T$が大きくなると、$\#T$個の座標の和から単一の残差を取り出す割り算でせっかくの利得を失ってしまうため、個数条件$\#T \log b \ge D_s$によって比$D_s / \#T$を$\log b$以下に抑える。
+
+第$3$に、$T$の外に軽い重みを置いても重み比が小さいというだけで誤差が消えるわけではなく、大きな副尺度$x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$での副尺度項が別に残るため、後で固定法に対する無条件の対数任意冪評価を別途適用して抑えられるよう$x_1$を大きくとっておく（二尺度分解と副尺度項の評価は<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で行う）。
 
 <a id="sec-69-1"></a>
 ## §69.1 尺度と疎集合の個数
@@ -23,7 +29,9 @@ $\#\Phi_\pm = D_s$、$\varphi(q_1) = D_s \varphi(q_0)$、および条件`(68.4)`
 
 ここからは補助組$P = (q_0, d)$と実数$\varepsilon \in (0, 1/100)$を固定し、動く自然数$x$に応じてテータリフト鎖に必要なパラメータ一式を組む。
 
-**ルーク・サーナウ**（Luke Sernau）の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)では、後続の解析・算術評価が直接入力として受け取る一般の許容組`New.Data`と、具体的な$2$冪・$3$冪などの尺度選択のもとで条件を課す`New.Parameters.IsAdmissibleData`とが区別されている。対応する数学的解説は**マイケル・ルビンスタイン**（Michael Rubinstein）[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 にある。すべての`New.Data`の定義に「最小の$2$冪・$3$冪」といった具体的な選び方が入っているわけではない。次の定義 69.1は後者の具体的な尺度選択と基本条件の組を定式化したものであり、`New.Data`がさらに要求する追加の尺度不等式群は、十分大きな$x$において同じ選択から従う別の帰結として命題 69.1の直後で個別に確かめる。構成の手順は「固定した$P = (q_0, d)$と$\varepsilon$に対し、十分大きな$x$をとって基本尺度$(m, r, s, L, q_2)$と体$E$を定め $\to$ 疎集合$T$と重み$(b, a, \kappa_\tau)$を決め $\to$ 分解素数対$p_0, p_1$から$M = \alpha\overline{\alpha}$を作り $\to$ $(\bar{\kappa}, M, \mathrm{rd}_E)$から定まる窓$[\log N_-, \log N_- + \sqrt{\log b}]$内で素数$N = \beta\overline{\beta}$を選ぶ」という一方向の順序になっている。
+**ルーク・サーナウ**（Luke Sernau）の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)では、後続の解析・算術評価が直接入力として受け取る一般の許容組`New.Data`と、具体的な$2$冪・$3$冪などの尺度選択のもとで条件を課す`New.Parameters.IsAdmissibleData`とが区別されている。対応する数学的解説は**マイケル・ルビンスタイン**（Michael Rubinstein）[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 にある。すべての`New.Data`の定義に「最小の$2$冪・$3$冪」といった具体的な選び方が入っているわけではない。次の定義 69.1は後者の具体的な尺度選択と基本条件の組を定式化したものであり、`New.Data`がさらに要求する追加の尺度不等式群は、十分大きな$x$において同じ選択から従う別の帰結として命題 69.1の直後で個別に確かめる。
+
+構成の手順は「固定した$P = (q_0, d)$と$\varepsilon$に対し、十分大きな$x$をとって基本尺度$(m, r, s, L, q_2)$と体$E$を定め $\to$ 疎集合$T$と重み$(b, a, \kappa_\tau)$を決め $\to$ 分解素数対$p_0, p_1$から$M = \alpha\overline{\alpha}$を作り $\to$ $(\bar{\kappa}, M, \mathrm{rd}_E)$から定まる窓$[\log N_-, \log N_- + \sqrt{\log b}]$内で素数$N = \beta\overline{\beta}$を選ぶ」という一方向の順序になっている。
 
 <a id="def-69-1"></a>
 > **定義 69.1（許容データ）**
@@ -251,9 +259,11 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
    が成り立ち、$N = u^2 + v^2$を満たす整数$u, v \in \mathbb{Z}$が存在する。$4 \mid q_1$より$i = e(1/4) \in \mathcal{O}_E$であり$\tau_E(i) = -i$ゆえ、$\beta := u + iv \in \mathcal{O}_E$とおけば$\beta\overline{\beta} = u^2 + v^2 = N$を得る。
 
+ここまでで、法$q_2^2$で$1$に合同な素数の候補さえあれば、$M = \alpha\overline{\alpha}$を得るには相異なる$h + 1$個から$2$つ、$N = \beta\overline{\beta}$には$1$個の素数でよいことが分かった。残るのはこの候補を本当に選べる区間かどうかであり、次は式`(69.3)`から確かめる。
+
 ### 幾何平均重み$\bar{\kappa}$・根判別式$\mathrm{rd}_E$と窓下端$\log N_-$の評価
 
-次節で短い対数窓から素数$N$を取り出すには、<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (4)の窓下端$\log N_-$（式`(69.3)`）を、$x$や$T \subseteq \Phi$、個々の分解素数対$(p_0, p_1) \in [b^{10}, b^{11}]^2$の選び方に依らない暗黙定数によって$x^{1/2 + \varepsilon}$の上下界で抑えておく必要がある。その準備として、$\bar{\kappa}$、根判別式$\mathrm{rd}_E$、および$\log N_-$の一様な漸近評価をこの場で証明しておこう。
+<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (4)の式`(69.3)`には$\log\bar{\kappa}$、根判別式$\mathrm{rd}_E$、および未確定の積$M = p_0 p_1$が含まれるため、$x$や$T \subseteq \Phi$、個々の分解素数対$(p_0, p_1) \in [b^{10}, b^{11}]^2$の選び方に依らない暗黙定数で$\log N_-$を$x^{1/2 + \varepsilon}$の上下界に挟む評価を順に示そう。
 
 1. **幾何平均重み$\log\bar{\kappa}$の上下界**：
    定義 69.1 (2)および$\#\Phi = \varphi(q_1)$、$a/x_1 = x b/x_1$から、$\theta := \#T/\varphi(q_1) \in [0, 1]$とおくと
@@ -416,7 +426,15 @@ $$
 
 以上により、固定した$(P, \varepsilon)$のもとで任意の十分大きな自然数$x \ge X_1$ごとに、$\Phi_+$の元$g = 1 + 3\ell_0 q_0$から組んだ疎集合$T = \{-g^e \bmod q_1 : e \in S\} \subseteq \Phi_-$、重み分布$\kappa_\tau$、全素数$\ell \le L$への疎条件の上限$L$、分解素数対$(p_0, p_1)$、および窓素数$N$に関する**すべての条件を同時に満たす許容データが少なくとも一組は存在すること**が導かれた。この定理では外部の窓素数存在定理（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.exists_prime_modEq_one_log_mem`）を採用しており、本書で示したのはその仮定の照合と、個別に準備してきた尺度・疎集合・ノルム表示の各条件を一組の許容データへ組み合わせる部分である。
 
-この許容データを入力として進む後続の部では、一般の定理A・定理B・定理Cのうち原典[`[Ser26]`](../references/bibliography.md#bib-ser26)に頼る保型・算術的入力の範囲と本書で証明する範囲を明確に分けて議論を進める。次の第XIV部（<!--ch:theta-kernels-seesaw..gram-upper-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）では、原典の保型シーソー恒等式（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）、不定値鎖上の一次・二次モーメント評価（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）および分岐部分空間の余次元評価を入力として貪欲法による独立列抽出（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の定理B）を本書で証明し、さらに$m$段鎖にわたる短い整形式の生成系と同時整化指数の上界を与える一般の定理Aそのものを原典から導入してグラム行列式の解析的上界（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の定理A＋B）を導く。続く第XV部（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、倍化法とラリス内積公式、ヘッケ$L$値比の高さ評価をもつ正則捻り族、補充形式の存在と内積の局所整性を原典からの入力とし、基底補充と積公式の結合を本書で証明して同じ独立列に対する算術的下界（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の定理C）を確立したのち、<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で上下界から共通項を消して素数冪残差の片側上界とリーマン予想へ到達する。
+こうして揃えた許容データは、第XIII部の不活性素数の可除性と衝突を抑えた重み配置を、後続の$m$段のリフト鎖で動かす土台になる。その狙いは、終点像の座標を各埋め込み（複素数体の各自己同型）で移した体積の二乗（グラム行列式）すべてに共通の対数上界へ、調べたい素数冪の和を負号付きで組み込むことにある。しかし、どれほど強い可除性があっても、像が少数の従属な方向へ重なったり終点で$0$に潰れたりすれば、グラム行列式は$0$になって何の制約も引き出せない。
+
+しかも終点のグラム行列式が$0$でなくても、たとえば分母をもたない$3 - 2\sqrt{2} > 0$のべき乗は、共役$3 + 2\sqrt{2}$の同じべき乗との積を$1$に保ったまま通常の値だけをいくらでも小さくできる。さらに座標の分母でも値が縮み得るため、通常の埋め込み一つのグラム行列式や個々の体積には特定の下界がつかず、単独では上下から比較できない。
+
+そこで独立な列を十分多く確保し、終点で$0$に潰れないことも別途確かめたうえで、**各埋め込みに共通の対数上界と分母を払う費用の合計**を考える。この合計について、上からの評価と、全埋め込みで同時に小さくなりすぎないことから出る下界とを比較し、主項を整理して<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の目標（素数冪残差の片側上界）へ戻す。
+
+後続の部では、定理A・定理B・定理Cのうち原典[`[Ser26]`](../references/bibliography.md#bib-ser26)から受け取る保型・算術的入力と本書で証明する部分を分けて進む。第XIV部（<!--ch:theta-kernels-seesaw..gram-upper-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）では、二本の鎖を結ぶ恒等式（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）や像の集中・部分空間の次元評価（<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）を原典から受け取り、独立列を選び出す定理B（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）を本書で証明する。さらに$m$段鎖上の短い整形式と分母の上界を与える一般の定理Aを原典から導入し、選んだ独立列に対し、終点像の共通の対数上界と、分母を払う対数尺度の上界（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の定理A＋B）を導く。
+
+続く第XV部（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、鎖全体のグラム行列式が$0$にならない正値性や、指標で捻った鎖との内積・行列式比、補充用の形式に関する入力を原典から受け取る。これに欠けた方向の補充と数体の積公式を本書で結びつけ、同じ独立列について、共通の対数上界と分母を払う費用（内積の両側に掛かるため片側の対数尺度の$2$倍）の合計に下界を与える（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の定理C）。そのうえで<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で、この合計の上界と下界を突き合わせて素数冪残差の片側上界とリーマン予想へ到達する。まずは可除性を担う鎖と独立な方向を取り出す鎖という二つの操作を、同じ終点でどう結び合わせるかが最初の問いになる。次章（<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->）では有限集合上の重み付き内積に戻り、順方向の和と逆向きの和が部分空間への制限を介してどう釣り合うかを手で計算しよう。
 
 ---
 
