@@ -130,7 +130,7 @@ $m_\theta(T) \in \mathbb{Z}[T]$、加法群としての$\mathcal{O}_K \cong \mat
 >    f(\mathfrak{p}_i/p) := f_i := [\mathcal{O}_K/\mathfrak{p}_i : \mathbb{F}_p] \in \mathbb{N}
 >    $$
 >
->    （すなわち$\mathrm{N}(\mathfrak{p}_i) = \#(\mathcal{O}_K/\mathfrak{p}_i) = p^{f_i}$）を**剰余次数**（inertia degree）という。
+>    （すなわち$\mathrm{N}(\mathfrak{p}_i) = \#(\mathcal{O}_K/\mathfrak{p}_i) = p^{f_i}$）を**剰余次数**（または**惰性次数**、inertia degree）という。
 > 3. **分岐・不分岐・完全分解・不活性**
 >    素数$p$（およびイデアル$p\mathcal{O}_K$）の代表的な振る舞いを次のように定める。$n = 2$の$2$次体では分岐・完全分解・不活性の$3$通りで尽くされるが、$n \ge 3$の高次代数体では、不分岐でも完全分解・不活性以外の部分的な分解があり得るほか、分岐に含まれる中でも$e_i = 1$の素因子と$e_i \ge 2$の素因子の混在があり得る。
 >    - **分岐**（ramified）：ある$i$で$e_i \ge 2$となるときをいう（すべての$e_i = 1$のとき**不分岐** unramified という）。
@@ -139,7 +139,7 @@ $m_\theta(T) \in \mathbb{Z}[T]$、加法群としての$\mathcal{O}_K \cong \mat
 
 $p\mathcal{O}_K$が常に非零真イデアルであることは、もし$p\mathcal{O}_K = \mathcal{O}_K$なら$p \in \mathcal{O}_K^\times$となって<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (1)の$\mathrm{N}_{K/\mathbb{Q}}(p) = p^n = \pm 1$に反することから従う。また$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z} \implies p\mathcal{O}_K \subseteq \mathfrak{p}$は明らかであり、逆に$p\mathcal{O}_K \subseteq \mathfrak{p}$なら$p \in \mathfrak{p} \cap \mathbb{Z} \subsetneq \mathbb{Z}$（$1 \notin \mathfrak{p}$）から極大イデアル$p\mathbb{Z}$と一致して$\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$となる。さらに$\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g} = p\mathcal{O}_K \subseteq \mathfrak{p}$のとき$\mathfrak{p}$の素イデアル性からある$\mathfrak{p}_i \subseteq \mathfrak{p}$が存在し、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (2)の極大性から$\mathfrak{p}_i = \mathfrak{p}$が従う。
 
-なお、相異なる素イデアルの個数$g$だけを見て不活性と分岐を混同してはならない<!--mn:mn-54-2-->。$2$次体の$\mathbb{Z}[i]$で$p = 3$と$p = 2$はどちらも$g = 1$だが、前者は$(e, f) = (1, 2)$（不活性）、後者は$(e, f) = (2, 1)$（分岐）である。
+なお、**惰性次数**（剰余次数）$f_i$は分解や分岐を含むどの素因子$\mathfrak{p}_i$にも定まる拡大次数の**数**（$f_i \in \mathbb{N}$）であるのに対し、**不活性**（inert）は$g = 1,\ e_1 = 1$でその数が$f_1 = n$をとる（$p\mathcal{O}_K$が素イデアルのまま残る）という分解の**場合**を指す。また、相異なる素イデアルの個数$g$だけを見て不活性と分岐を混同してはならない<!--mn:mn-54-2-->。$2$次体の$\mathbb{Z}[i]$で$p = 3$と$p = 2$はどちらも$g = 1$だが、前者は$(e, f) = (1, 2)$（不活性）、後者は$(e, f) = (2, 1)$（分岐）である。
 
 ::: margin mn-54-2 | 個数だけでは区別できない | 不活性と分岐を混同してはならない
 不活性は「$g = 1$」ではなく「$e_1 = 1$かつ$f_1 = n$」、つまり分岐せず素イデアルのまま残ることを指します。分岐指数$e_i$はイデアル分解の重複度、剰余次数$f_i$は剰余体の拡大次数を測る不変量です。
@@ -413,7 +413,13 @@ $q' = 1,\ q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}
 | $31$ | $1$ | $59$ | $35$ | $89$ | $72$ |
 | | | $61$ | $28$ | | |
 
-系 54.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解するため、これらの素数冪では$1 - \chi_{-9239}(p^k) = 0$となる。一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になり、奇数冪に$1 - \chi_{-9239}(p^k) = 2$が立つ（ただし$R_{18480}(x)$に実際に入るには$p^k \equiv 1 \pmod{18480}$が必要であり、$16 \mid 18480$かつ単元群$(\mathbb{Z}/16\mathbb{Z})^\times$の位数は$8$であるため、いずれも$p \not\equiv 1 \pmod{16}$である$19, 23, 29, 31$は$k = 1$どころか$\gcd(k, 8) = 1$となるすべての奇数冪$k$で$p^k \not\equiv 1 \pmod{16}$となって落ちる）。また分岐素数$p = d = 9239$では$9239 \not\equiv 1 \pmod{18480}$ゆえ$\lambda(9239) = 0$であるが、$9239^2 = 18480 \cdot 4619 + 1 \equiv 1 \pmod{18480}$より$\lambda(9239^2) = \log 9239$として残る。
+系 54.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解するため、これらの素数冪では$1 - \chi_{-9239}(p^k) = 0$となる。一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になり、奇数冪に$1 - \chi_{-9239}(p^k) = 2$が立つ（ただし$R_{18480}(x)$に実際に入るには$p^k \equiv 1 \pmod{18480}$が必要であり、$16 \mid 18480$かつ単元群$(\mathbb{Z}/16\mathbb{Z})^\times$の位数は$8$であるため、いずれも$p \not\equiv 1 \pmod{16}$である$19, 23, 29, 31$は$k = 1$どころか$\gcd(k, 8) = 1$となるすべての奇数冪$k$で$p^k \not\equiv 1 \pmod{16}$となって落ちる）。
+
+対照として、同じ$q' = 1,\ q_0 = 18480,\ d = 9239$で両方の条件を通る素数を$1$つ確かめよう。$p := 258721 = 14 \times 18480 + 1$とおくと、$508^2 = 258064 < p < 259081 = 509^2$（$\sqrt{p} < 509$）であり、$2$から$508$までのどの整数（とくに$508$以下の素数）でも割り切れないことから$p$は素数である。$18480 = 2 \cdot 9239 + 2$より$p \equiv 14 \cdot 2 + 1 = 29 \pmod{9239}$であり、$29 \equiv 1 \pmod 4$に対する相互法則と上の表の$9239 \equiv 17 \pmod{29}$から$\chi_{-9239}(p) = \left(\frac{29}{9239}\right) = \left(\frac{9239}{29}\right) = \left(\frac{17}{29}\right) = -1$を得る（$1$から$14$までの平方を$29$で割った余りに$17$は現れない）。
+
+したがって$p = 258721$は$K$で不活性かつ$p \equiv 1 \pmod{18480}$を満たして$\lambda(p) = 2\log p$となり、実数$u \ge p$に対する$R_{18480}(u)$の$n = p$の項$2(\log p)\bigl(\frac{1}{p} - \frac{1}{u}\bigr)$は、境界$u = p$では$0$、$u > p$では正の値を与える。
+
+また分岐素数である$d = 9239$自身は$9239 \not\equiv 1 \pmod{18480}$ゆえ$\lambda(9239) = 0$であるが、平方では$9239^2 = 18480 \cdot 4619 + 1 \equiv 1 \pmod{18480}$より$\lambda(9239^2) = \log 9239$として残る。
 
 ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-54-5-->。任意の対象法$q' \in \mathbb{N}$（補助法$q_0 = 18480 q'$）と$\beta \in (\frac{1}{2}, 1)$に対し、供給側である<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->は（零点の高さとは無関係に）条件$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たすすべての対象素数$d$の各々について、ある閾値$X_d \ge 1$以上の全実数$x \ge X_d$に対する上界$R_{q_0}(x) \le x^{\beta - 1}$を示す（各$d$を固定した証明の中で$x$に応じて動かすのは第XIII部・<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で選ぶ許容データであり、$d$ではない）。一方、<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 §{n}.3 定理 {n}.2-->[第51章 §51.3 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->・<!--ref:quadratic-twist-reduction#cor-51-1|§{n}.4 系 {n}.1-->[§51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の適用時には、目標零点候補の高さに応じて同時非消滅を満たす素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を$1$つ選び、その$d$に対する上界を用いる。
 
@@ -421,7 +427,7 @@ $q' = 1,\ q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}
 $d = 9239$は$q' = 1,\ q_0 = 18480$に対する最小の具体例です。一般証明では、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が対象剰余類$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$のすべての素数$d$の各々に対して十分大きい全$x \ge X_d$での片側上界を示し、帰着の適用時に零点候補の高さに応じた$1$つの$d$を選んで当てはめます。
 :::
 
-ここまでで$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数と$R_{q_0}(x)$の重みが結ばれた。しかし$2$次体$K/\mathbb{Q}$では拡大次数が$2$に固定されているため、第XIII部の<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の可除性を保ちつつ多数の座標を衝突なく並べるには自由度が足りない。そこで次章<!--ch:cm-fields-inert-primes-->[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では、$1$の冪根を付け加えた高次の**CM体**と円分体へ舞台を移し、基礎体が$\mathbb{Q}$から総実体$F$へ広がったとき「複素共役」と「不活性」の関係がどう変わるかを調べる。
+ここまでで$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数と$R_{q_0}(x)$の重みが結ばれた。しかし$2$次体$K/\mathbb{Q}$では拡大次数が$2$に固定されているため、第XIII部の<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の可除性を保ちつつ、選んだ座標の中へ戻って損をする回数を抑えながら多くの座標を選ぶには自由度が足りない。そこで次章<!--ch:cm-fields-inert-primes-->[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では、$1$の冪根を付け加えた高次の**CM体**と円分体へ舞台を移し、基礎体が$\mathbb{Q}$から総実体$F$へ広がったとき「複素共役」と「不活性」の関係がどう変わるかを調べる。
 
 ---
 

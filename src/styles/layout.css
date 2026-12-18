@@ -741,6 +741,16 @@
   max-width: var(--prose-max-width);
 }
 
+.tufte-grid.is-single-column {
+  width: 100%;
+  max-width: calc(var(--prose-max-width) + var(--margin-col-width) + var(--column-gap));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tufte-grid.is-single-column > .prose-column {
+  max-width: none;
+}
+
 .margin-column {
   position: relative;
   min-height: 100%;
@@ -763,6 +773,10 @@
     width: 100%;
     max-width: max(840px, 87.5%);
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tufte-grid.is-single-column {
+    max-width: none;
   }
 
   .margin-column {

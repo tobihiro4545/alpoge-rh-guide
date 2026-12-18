@@ -1,0 +1,824 @@
+/* リーマン予想への俯瞰図（TheoremOverview）
+ * 書籍の生成り・ダークスレート組版と調和するフラットな分岐ダイアグラム
+ */
+
+.theorem-overview {
+  --to-font-serif: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
+    "Hiragino Mincho Pro", "BIZ UDPMincho", "Noto Serif JP", Georgia, "Times New Roman", serif;
+  --to-surface: var(--bg-main);
+  --to-card-bg: var(--bg-elevated);
+  --to-panel-bg: var(--bg-sub);
+  --to-left: var(--accent);
+  --to-left-soft: var(--bg-accent-soft);
+  --to-left-border: #8EAED4;
+  --to-right: #0F6B63;
+  --to-right-soft: #E8F4F2;
+  --to-right-border: #7EB5AE;
+  --to-note-bg: var(--bg-note-warm);
+  --to-note-border: #D9B982;
+  --to-note-text: #8A4A0F;
+  --to-aside: #6B5D4D;
+  --to-aside-soft: #F3EFE7;
+  --to-aside-border: #CFC5B6;
+
+  margin: 12px 0 22px;
+  padding: 15px 16px 14px;
+  background-color: var(--to-surface);
+  border-top: 1.5px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
+  color: var(--text-main);
+  max-width: 100%;
+}
+
+[data-theme='dark'] .theorem-overview {
+  --to-left: var(--accent);
+  --to-left-soft: var(--bg-accent-soft);
+  --to-left-border: #3B6094;
+  --to-right: #34D399;
+  --to-right-soft: #132C28;
+  --to-right-border: #2B6B5F;
+  --to-note-bg: var(--bg-note-warm);
+  --to-note-border: #6B5324;
+  --to-note-text: #FBBF24;
+  --to-aside: #C2B5A3;
+  --to-aside-soft: #23201B;
+  --to-aside-border: #4A4338;
+}
+
+.to-nowrap {
+  white-space: nowrap;
+}
+
+.to-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ステージ全体（SVG 接続線の座標基準） */
+.to-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-edges-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.to-edge-path {
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.to-edge-path.is-left {
+  stroke: var(--to-left);
+}
+
+.to-edge-path.is-right {
+  stroke: var(--to-right);
+}
+
+.to-edge-path.is-equiv {
+  stroke: var(--to-left);
+  stroke-width: 2.15;
+}
+
+.to-edge-path.is-dashed {
+  stroke-dasharray: 6.5 4.5;
+}
+
+.to-edge-path.is-left.is-dashed {
+  stroke-dasharray: 2.2 5.2;
+}
+
+.to-marker-left path {
+  fill: var(--to-left);
+}
+
+.to-marker-right path {
+  fill: var(--to-right);
+}
+
+/* 線上の文字ラベル（背景色で線を抜いて視認性を確保） */
+.to-edge-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.to-edge-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--to-surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.to-edge-chip.is-left {
+  border-color: var(--to-left-border);
+  color: var(--to-left);
+}
+
+.to-edge-chip.is-right {
+  border-color: var(--to-right-border);
+  color: var(--to-right);
+}
+
+.to-edge-chip.is-join {
+  border-color: var(--to-right-border);
+  background-color: var(--to-surface);
+  color: var(--text-sub);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 2px 9px;
+}
+
+/* =========================================================
+ * 上段：頂点（リーマン予想）と広幅時の左右道筋見出し
+ * ========================================================= */
+
+.to-top-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 14px;
+}
+
+.theorem-overview.is-wide .to-top-row {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 410px) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 52px;
+}
+
+.to-branch-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0 4px 11px;
+  border-left: 2.5px solid var(--border);
+  min-width: 0;
+}
+
+.to-branch-heading.is-left {
+  border-left-color: var(--to-left);
+}
+
+.to-branch-heading.is-right {
+  border-left-color: var(--to-right);
+}
+
+.to-branch-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  color: var(--text-sub);
+}
+
+.to-branch-heading.is-left .to-branch-kicker {
+  color: var(--to-left);
+}
+
+.to-branch-heading.is-right .to-branch-kicker {
+  color: var(--to-right);
+}
+
+.to-branch-title {
+  margin: 0;
+  font-family: var(--to-font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+
+.to-branch-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.to-source-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--to-note-bg);
+  border: 1px solid var(--to-note-border);
+  color: var(--to-note-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 頂点ボタン（リーマン予想） */
+.to-apex-wrap {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.to-apex-btn {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 18px 13px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--to-left);
+  background-color: var(--to-card-bg);
+  box-shadow: inset 0 0 0 3px var(--to-surface), inset 0 0 0 4px var(--border);
+  color: var(--text-main);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.to-apex-btn:hover {
+  background-color: var(--to-left-soft);
+}
+
+.to-apex-btn.is-selected {
+  background-color: var(--to-left-soft);
+  border-color: var(--to-left);
+  box-shadow: inset 0 0 0 2px var(--to-left);
+}
+
+.to-apex-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.to-apex-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--to-left);
+  line-height: 1.3;
+}
+
+.to-apex-title {
+  font-family: var(--to-font-serif);
+  font-size: clamp(1.22rem, calc(var(--font-size-body, 18px) * 1.24), 1.54rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.to-apex-sub {
+  font-family: var(--to-font-serif);
+  font-size: clamp(13px, calc(var(--font-size-body, 18px) * 0.78), 15.5px);
+  line-height: 1.5;
+  color: var(--text-sub);
+  text-wrap: balance;
+}
+
+/* =========================================================
+ * 中段：左右 2 経路の本体グリッド
+ * ========================================================= */
+
+.to-branches-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.theorem-overview.is-wide .to-branches-grid {
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  column-gap: 32px;
+  align-items: start;
+  margin-top: 0;
+}
+
+.theorem-overview.is-wide .to-branches-grid.is-single-branch {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+}
+
+.to-branch-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.to-branch-col.is-left {
+  align-items: center;
+}
+
+/* 狭幅時のセクションヘッダーと頂点接続アンカー */
+.to-compact-header {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.to-compact-anchor-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.to-compact-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--to-panel-bg);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.to-compact-anchor-btn.is-left {
+  border-color: var(--to-left-border);
+  color: var(--to-left);
+  background-color: var(--to-left-soft);
+}
+
+.to-compact-anchor-btn.is-right {
+  border-color: var(--to-right-border);
+  color: var(--to-right);
+  background-color: var(--to-right-soft);
+}
+
+.to-compact-anchor-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 問いの出発点：下から上へ辿る 5 節点 */
+.to-left-chain {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.theorem-overview.is-compact .to-left-chain {
+  max-width: none;
+  gap: 20px;
+}
+
+/* 右経路：2 段階の合流をもつ分岐構造 */
+.to-right-tree {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.to-right-tier + .to-right-tier,
+.to-right-tier + .to-right-pair,
+.to-right-pair + .to-right-tier,
+.to-right-pair + .to-right-pair {
+  margin-top: 16px;
+}
+
+.to-right-tier {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.to-right-tier.is-single > .to-node-btn {
+  width: min(100%, 360px);
+}
+
+.to-right-pair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.to-right-pair.is-single-child {
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+}
+
+.to-right-gap-merge {
+  height: 38px;
+}
+
+.to-right-gap-step {
+  height: 28px;
+}
+
+.to-right-gap-sandwich {
+  height: 56px;
+}
+
+.theorem-overview.is-compact .to-right-pair {
+  gap: 8px;
+}
+
+.theorem-overview.is-compact .to-right-gap-merge {
+  height: 36px;
+}
+
+.theorem-overview.is-compact .to-right-gap-step {
+  height: 28px;
+}
+
+.theorem-overview.is-compact .to-right-gap-sandwich {
+  height: 58px;
+}
+
+/* =========================================================
+ * 各定理ノードボタン
+ * ========================================================= */
+
+.to-node-btn {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left-width: 3.5px;
+  background-color: var(--to-card-bg);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.to-node-btn.is-left {
+  border-left-color: var(--to-left);
+}
+
+.to-node-btn.is-right {
+  border-left-color: var(--to-right);
+}
+
+.to-node-btn.is-aside {
+  border-left-color: var(--to-aside);
+  background-color: var(--to-card-bg);
+}
+
+.to-node-btn.is-left:hover {
+  border-color: var(--to-left);
+  background-color: var(--to-left-soft);
+}
+
+.to-node-btn.is-right:hover {
+  border-color: var(--to-right);
+  background-color: var(--to-right-soft);
+}
+
+.to-node-btn.is-aside:hover {
+  border-color: var(--to-aside);
+  background-color: var(--to-aside-soft);
+}
+
+.to-node-btn.is-selected.is-left {
+  border-color: var(--to-left);
+  background-color: var(--to-left-soft);
+  box-shadow: inset 0 0 0 1px var(--to-left);
+}
+
+.to-node-btn.is-selected.is-right {
+  border-color: var(--to-right);
+  background-color: var(--to-right-soft);
+  box-shadow: inset 0 0 0 1px var(--to-right);
+}
+
+.to-node-btn.is-selected.is-aside {
+  border-color: var(--to-aside);
+  background-color: var(--to-aside-soft);
+  box-shadow: inset 0 0 0 1px var(--to-aside);
+}
+
+.to-node-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.to-node-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.to-node-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--text-sub);
+}
+
+.to-node-btn.is-left .to-node-label {
+  color: var(--to-left);
+}
+
+.to-node-btn.is-right .to-node-label {
+  color: var(--to-right);
+}
+
+.to-node-btn.is-aside .to-node-label {
+  color: var(--to-aside);
+}
+
+.to-node-role {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background-color: var(--to-aside-soft);
+  border: 1px solid var(--to-aside-border);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--to-aside);
+  white-space: nowrap;
+}
+
+.to-node-title {
+  font-family: var(--to-font-serif);
+  font-size: clamp(14px, calc(var(--font-size-body, 18px) * 0.84), 16.5px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.to-node-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, calc(var(--font-size-wb, 15.5px) * 0.78), 13.2px);
+  line-height: 1.48;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+/* 狭幅（320〜390px を含む）での可読性とタップ領域の両立 */
+.theorem-overview.is-compact {
+  padding: 16px 10px 14px;
+}
+
+.theorem-overview.is-compact .to-apex-btn {
+  padding: 13px 14px 14px;
+}
+
+.theorem-overview.is-compact .to-apex-title {
+  font-size: clamp(1.18rem, calc(var(--font-size-body, 18px) * 1.12), 1.38rem);
+}
+
+.theorem-overview.is-compact .to-apex-sub {
+  font-size: clamp(12.5px, calc(var(--font-size-body, 18px) * 0.74), 14.5px);
+}
+
+.theorem-overview.is-compact .to-node-btn {
+  min-height: 50px;
+  padding: 9px 10px 10px;
+}
+
+.theorem-overview.is-compact .to-node-title {
+  font-size: clamp(13px, calc(var(--font-size-body, 18px) * 0.76), 15px);
+  line-height: 1.38;
+}
+
+.theorem-overview.is-compact .to-node-sub {
+  font-size: clamp(11.5px, calc(var(--font-size-wb, 15.5px) * 0.74), 12.8px);
+  line-height: 1.42;
+}
+
+/* =========================================================
+ * 下段：対比と別経路、照合と応用（頂点への前提ではない）
+ * ========================================================= */
+
+.to-aside-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 18px auto 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.to-aside-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 9px;
+}
+
+.to-aside-title {
+  margin: 0;
+  font-family: var(--to-font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.to-aside-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.to-aside-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.theorem-overview.is-wide .to-aside-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theorem-overview.is-compact .to-aside-grid {
+  gap: 8px;
+}
+
+/* =========================================================
+ * 凡例と誠実な注記
+ * ========================================================= */
+
+.to-legend {
+  max-width: 1040px;
+  margin: 14px auto 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+.to-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+}
+
+.to-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.to-legend-line {
+  width: 28px;
+  height: 10px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.to-legend-line line {
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.to-legend-line.is-equiv line {
+  stroke: var(--to-left);
+  stroke-width: 2.15;
+}
+
+.to-legend-line.is-direct line {
+  stroke: var(--to-right);
+}
+
+.to-legend-line.is-dashed-proof line {
+  stroke: var(--to-right);
+  stroke-dasharray: 6 4.5;
+}
+
+.to-legend-line.is-dashed-order line {
+  stroke: var(--to-left);
+  stroke-dasharray: 2 4.5;
+}
+
+.to-legend-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+/* 超狭幅 360px 以下での微調整（横はみ出しゼロを保証） */
+@media (max-width: 360px) {
+  .theorem-overview.is-compact {
+    padding: 14px 6px 12px;
+  }
+
+  .theorem-overview.is-compact .to-right-pair,
+  .theorem-overview.is-compact .to-aside-grid {
+    gap: 6px;
+  }
+
+  .theorem-overview.is-compact .to-node-btn {
+    padding: 8px 8px 9px;
+  }
+
+  .theorem-overview.is-compact .to-node-title {
+    font-size: 13px;
+  }
+
+  .theorem-overview.is-compact .to-node-sub {
+    font-size: 11px;
+  }
+
+  .to-edge-chip.is-join {
+    font-size: 11px;
+    padding: 2px 7px;
+  }
+
+  .theorem-overview.is-board .to-edge-chip.is-join {
+    font-size: 11.5px;
+    padding: 2px 9px;
+  }
+}
+
+/* 拡大・移動ボード内の固定論理幅ワイド配置 */
+.theorem-overview.is-board {
+  width: 1080px;
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--to-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.theorem-overview.is-board .to-stage {
+  max-width: none;
+}
+
+.theorem-overview.is-board .to-aside-section,
+.theorem-overview.is-board .to-legend {
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-apex-btn,
+  .to-node-btn,
+  .to-compact-anchor-btn {
+    transition: none;
+  }
+}

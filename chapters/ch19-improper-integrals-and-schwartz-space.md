@@ -19,15 +19,37 @@
 反復絶対収束のもとでの2重積分の順序交換。
 :::
 
-無限積分の極限交換と順序交換という「解析学の安全ベルト」を完全に手に入れたところで、いよいよ関数を「波（周波数）」へ分解する**フーリエ変換**の舞台を整えよう。
-
-任意の絶対可積分関数$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に対してそのフーリエ変換
+<!--ref:complex-powers#sec-6-4|第{n}章 §{n}.4-->[第6章 §6.4](./ch06-holomorphic-and-complex-powers.md#sec-6-4)<!--/ref-->でゼータ級数の各項$n^{-s} = n^{-\sigma}e^{-it\log n}$を調べたとき、長さ$1$の因子$n^{-it} = e^{-it\log n}$は対数変数$u = \log n$に対して単位円周上を一定の速さで回る波であった（$t = 2\pi y$とおけば$e^{-2\pi i u y}$と書ける）。一般の実数変数$x$の上でも、$e^{2\pi i y x} = \cos(2\pi y x) + i\sin(2\pi y x)$は$x$が$1$増えるあいだに単位円周を反時計回りに$y$周（$y < 0$では時計回りに$\lvert y\rvert$周）する波を表す。では、絶対可積分な関数$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に逆向きの回転$e^{-2\pi i x y}$を掛けて積分する**フーリエ変換**
 
 $$
 \widehat{f}(y) := \int_{-\infty}^{\infty} f(x) e^{-2\pi i x y}\,dx
 $$
 
-を定めたとき、次章以降でやりたいのは「周波数側$\widehat{f}(y)$を足し戻して元の$f(x)$を復元する」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する」といった操作である。そのためにまず、関数にどんな性質を課せば**微分しても多項式を掛けても$\mathbb{R}$上で積分可能なままであり、変換先でも同じ性質が返ってくるのか**を見極めたい。片方の性質だけでは困る次の$2$つの具体例を比べてみよう。
+を作ると、なぜ波の強さが読み取れるのだろうか。
+
+まず$1$つの区間$[0, 1]$の外では$0$、$[0, 1]$の上では$f(x) = 2e^{2\pi i x} + e^{4\pi i x}$で定まる小さな例で検算してみよう。$x$が$0$から$1$まで$1$だけ動くあいだに、$e^{2\pi i x}$は単位円を$1$周、$e^{4\pi i x}$は$2$周する。これに逆回転$e^{-2\pi i x y}$を掛けて積分すると、$[0, 1]$の外では被積分関数が$0$だから
+
+$$
+\begin{aligned}
+\widehat{f}(y)
+&= \int_0^1 \bigl(2e^{2\pi i x} + e^{4\pi i x}\bigr)e^{-2\pi i x y}\,dx \\
+&= 2\int_0^1 e^{2\pi i(1 - y)x}\,dx + \int_0^1 e^{2\pi i(2 - y)x}\,dx
+\end{aligned}
+$$
+
+となる。同じ周波数どうし（ずれが$0$）では回転が打ち消し合って定数$e^0 = 1$になり、$\int_0^1 1\,dx = 1$を返す。一方、周波数のずれ$m \in \mathbb{Z} \setminus \{0\}$が$0$でない整数のときは、$e^{2\pi i m x}$が$[0, 1]$上でちょうど$\lvert m\rvert$周して始点$e^{2\pi i m} = 1$へ戻るため、
+
+$$
+\begin{aligned}
+\int_0^1 e^{2\pi i m x}\,dx
+&= \left[\frac{e^{2\pi i m x}}{2\pi i m}\right]_0^1 \\
+&= \frac{1 - 1}{2\pi i m} = 0
+\end{aligned}
+$$
+
+と積分が$0$になる。したがって$y = 1$では第$1$項だけ定数$2$が残って$\widehat{f}(1) = 2\cdot 1 + 1\cdot 0 = 2$となり、$y = 2$では第$2$項だけ定数$1$が残って$\widehat{f}(2) = 2\cdot 0 + 1\cdot 1 = 1$となって、確かにそれぞれの波の係数が取り出される。もっとも、ここで他方の波が消えたのは区間$[0, 1]$上で周波数のずれが$0$でない整数だったからであり、ずれが整数でないときには個々の積分が$0$になるとは限らないうえ（たとえばずれ$\frac{1}{2}$では$\int_0^1 e^{\pi i x}\,dx = \frac{2i}{\pi} \ne 0$）、$\mathbb{R}$全体では純粋な波$e^{2\pi i y x}$自体が可積分でないので、一般の実周波数どうしが直交しているわけではない。また、こうして得た$\widehat{f}(y)$から元の$f(x)$を積分で戻せるかどうか（反転公式）もまだ示していない。
+
+次章以降でやりたいのは、「連続な周波数$y \in \mathbb{R}$にわたって$\widehat{f}(y)$を積分し元の$f(x)$を復元する」や「整数点の和$\sum_{n\in\mathbb{Z}} f(n)$を$\sum_{n\in\mathbb{Z}} \widehat{f}(n)$へ変換する」といった操作である。そのためにまず、関数にどんな性質を課せば**微分しても多項式を掛けても$\mathbb{R}$上で積分可能なままであり、変換先でも同じ性質が返ってくるのか**を見極めたい。片方の性質だけでは困る次の$2$つの具体例を比べてみよう。
 
 1. **減衰は最高だが滑らかでない例（矩形窓と三角窓）**
    不連続な矩形窓$f(x) = \mathbf{1}_{[-1, 1]}(x)$は$[-1, 1]$の外で$0$ゆえどんな$x^m$を掛けても可積分だが、区間$[-1, 1]$上で部分積分しても端点の跳びにより境界項$\bigl[\frac{e^{-2\pi i x y}}{-2\pi i y}\bigr]_{-1}^1$が消えずに残るため、そのフーリエ変換は$y = 0$で$\widehat{f}(0) = 2$、$y \ne 0$で$\widehat{f}(y) = \frac{\sin(2\pi y)}{\pi y}$となる。この関数は各区間$[n/2, (n+1)/2]$（$n \in \mathbb{N}$）上の絶対値積分が$\frac{2}{\pi^2(n+1)}$以上で下から抑えられ調和級数により発散するため、**$\widehat{f}(y)$自身が絶対可積分ではなくなってしまう**。また連続だが折れ目を持つ偶関数・三角窓$\Delta(x) := \max(0, 1 - \lvert x\rvert)$でも、$\widehat{\Delta}(0) = 1$であり、$y \ne 0$では$\widehat{\Delta}(y) = 2\int_0^1 (1 - x)\cos(2\pi x y)\,dx$を部分積分すると$\widehat{\Delta}(y) = \frac{1 - \cos(2\pi y)}{2\pi^2 y^2} = \bigl(\frac{\sin(\pi y)}{\pi y}\bigr)^2$となって$O(\lvert y\rvert^{-2})$の減衰にとどまる。このとき$y^2\widehat{\Delta}(y) = \frac{\sin^2(\pi y)}{\pi^2}$は恒等的に$0$でない非負の周期$1$関数ゆえ$\mathbb{R}$上の積分が$+\infty$へ発散し、もはや可積分ではない。
@@ -442,7 +464,7 @@ $$
 へと変身する。この「幅$\varepsilon$で鋭く尖り、面積は常に$1$の釣鐘」こそが、次章（<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）でフーリエ反転公式を証明する鍵である。
 
 ::: tip ここを覚えておこう（後の章への伏線）：シュワルツ空間$\mathcal{S}(\mathbb{R})$とガウス関数が第IV部を貫く
-<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->の極限・順序交換定理と本章の$\mathcal{S}(\mathbb{R})$・ガウス自己双対性は、第IV部の以降の展開を支える共通の土台になります。<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->では$K_\varepsilon$を用いてフーリエ反転公式と$L^2$内積保存を示し、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の周期化とガウス関数からポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:mellin..weil-explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->では、対数変数変換によって素数階段の平滑化和をメリン反転で戻し、加法座標では$\mathcal{S}(\mathbb{R})$上の緩増加超関数$\mathcal{S}'(\mathbb{R})$として超関数フーリエ変換を整備する一方、対数座標では素数階段が指数増大して$\mathcal{S}'(\mathbb{R})$から外れるため、コンパクト台の試験関数$\mathcal{D}(\mathbb{R})$と超関数$\mathcal{D}'(\mathbb{R})$（および強い減衰を持つガウス型窓）に即して明示公式を定式化します。
+<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->の極限・順序交換定理と本章の$\mathcal{S}(\mathbb{R})$・ガウス自己双対性は、第IV部の以降の展開を支える共通の土台になります。<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->では$K_\varepsilon$を用いてフーリエ反転公式と$L^2$内積保存を示し、<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->では$\mathcal{S}(\mathbb{R})$の周期化とガウス関数からポアソン和公式とヤコビのテータ反転を導きます。さらに<!--ch:mellin..weil-explicit-formula-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->で横軸を対数$u = \log x$へ取り直して素数の階段$\psi(e^u)$を扱う段階では、階段の高さが$e^u$程度の速さで増えるため、任意のべき$\lvert u\rvert^{-m}$より速いだけの減衰では遠方の積分を抑えきれなくなります。そこで対数横軸では、有限区間の外で$0$になる滑らかな関数やガウス関数のようにさらに速く落ちる窓を選び直して、平滑化した素数和をメリン反転と零点の和へ結びつけます。
 :::
 
 もっとも、本章で証明したのは「$\mathcal{F}$が$\mathcal{S}(\mathbb{R})$を$\mathcal{S}(\mathbb{R})$の中へ写すこと（$\mathcal{F}(\mathcal{S}(\mathbb{R})) \subset \mathcal{S}(\mathbb{R})$）」と「ガウス関数族の具体的な変換」までである。任意の$f \in \mathcal{S}(\mathbb{R})$について、分解された波$\widehat{f}(y)$から元の$f(x)$を本当に取り戻せるのか、また空間側と周波数側のエネルギーは保存されるのかという問いはまだ残っている。次章（<!--ch:fourier-->[第20章](./ch20-fourier-transform-and-inversion.md)<!--/ch-->）では、いま作った狭幅の釣鐘$K_\varepsilon$を使ってこのフーリエ反転公式を証明する。

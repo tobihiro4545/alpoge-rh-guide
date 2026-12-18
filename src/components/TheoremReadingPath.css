@@ -1,0 +1,604 @@
+/* ==========================================================================
+   リーマン予想への道順図（TheoremReadingPath）
+   選択項目から def-17-3（リーマン予想）までを縦一列で俯瞰する独立コンポーネント
+   ========================================================================== */
+
+.trp-root {
+  --trp-edge-use: var(--tg-edge-use, #1E4E8C);
+  --trp-edge-idea: var(--tg-edge-idea, #9A5513);
+  --trp-edge-compare: var(--tg-edge-compare, #0F6B64);
+  --trp-edge-apply: var(--tg-edge-apply, #4F468E);
+  --trp-edge-verify: var(--tg-edge-verify, #2F6B43);
+  --trp-edge-use-bg: var(--tg-edge-use-bg, rgba(30, 78, 140, 0.08));
+  --trp-edge-idea-bg: var(--tg-edge-idea-bg, rgba(154, 85, 19, 0.08));
+  --trp-edge-compare-bg: var(--tg-edge-compare-bg, rgba(15, 107, 100, 0.08));
+  --trp-edge-apply-bg: var(--tg-edge-apply-bg, rgba(79, 70, 142, 0.08));
+  --trp-edge-verify-bg: var(--tg-edge-verify-bg, rgba(47, 107, 67, 0.08));
+
+  --trp-reverse-bg: var(--bg-note-warm, #F9F4E8);
+  --trp-reverse-border: #D9B982;
+  --trp-reverse-text: #8A4A0F;
+  --trp-cond-bg: var(--badge-writing-bg, #FBF1DF);
+  --trp-cond-text: var(--badge-writing-text, #8A530B);
+  --trp-cond-border: var(--badge-writing-border, #EDD5A7);
+  --trp-apex-bg: var(--bg-accent-soft, #EBF2FA);
+  --trp-apex-border: var(--accent-border, #2B5E9E);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--text-main, #1F242B);
+  font-family: var(--font-sans, sans-serif);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.94);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+[data-theme='dark'] .trp-root {
+  --trp-edge-use: var(--tg-edge-use, #6EA8FE);
+  --trp-edge-idea: var(--tg-edge-idea, #E3A65C);
+  --trp-edge-compare: var(--tg-edge-compare, #52C6B8);
+  --trp-edge-apply: var(--tg-edge-apply, #A99EF5);
+  --trp-edge-verify: var(--tg-edge-verify, #6EC48A);
+  --trp-edge-use-bg: var(--tg-edge-use-bg, rgba(110, 168, 254, 0.13));
+  --trp-edge-idea-bg: var(--tg-edge-idea-bg, rgba(227, 166, 92, 0.13));
+  --trp-edge-compare-bg: var(--tg-edge-compare-bg, rgba(82, 198, 184, 0.13));
+  --trp-edge-apply-bg: var(--tg-edge-apply-bg, rgba(169, 158, 245, 0.13));
+  --trp-edge-verify-bg: var(--tg-edge-verify-bg, rgba(110, 196, 138, 0.13));
+
+  --trp-reverse-bg: var(--bg-note-warm, #232018);
+  --trp-reverse-border: #6B5324;
+  --trp-reverse-text: #FBBF24;
+  --trp-cond-bg: var(--badge-writing-bg, #362A16);
+  --trp-cond-text: var(--badge-writing-text, #FCD34D);
+  --trp-cond-border: var(--badge-writing-border, #5A4522);
+  --trp-apex-bg: var(--bg-accent-soft, #1B293D);
+  --trp-apex-border: var(--accent-border, #6EA8FE);
+}
+
+.trp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.trp-root .math-inline-wrap {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   上部ヘッダー・注意書き
+   ========================================================================== */
+
+.trp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-sub, #F3F1EC);
+  min-width: 0;
+}
+
+.trp-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.trp-direction-summary {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.88);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.trp-step-count {
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-sub, #57606A);
+  max-width: 100%;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trp-notice {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.55;
+  color: var(--text-sub, #57606A);
+  overflow-wrap: break-word;
+}
+
+.trp-cond-banner {
+  margin: 2px 0 0;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--trp-cond-border);
+  background-color: var(--trp-cond-bg);
+  color: var(--trp-cond-text);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.79);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   縦一列の道順リスト
+   ========================================================================== */
+
+.trp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.trp-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   項目カード（押せるノード）
+   ========================================================================== */
+
+.trp-node-btn {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #DEDAD0);
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.trp-node-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.trp-node-btn:focus-visible {
+  outline: 2px solid var(--accent, #1E4E8C);
+  outline-offset: 2px;
+}
+
+.trp-node-btn.is-role-conditional {
+  border-left: 3.5px dashed var(--trp-cond-border);
+}
+
+.trp-node-btn.is-role-source,
+.trp-node-btn.is-role-mixed {
+  border-left: 3.5px solid var(--text-sub, #57606A);
+}
+
+.trp-node-btn.is-start {
+  border-color: var(--accent-border, #2B5E9E);
+  border-left: 4px solid var(--accent, #1E4E8C);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(31, 36, 43, 0.06));
+}
+
+.trp-node-btn.is-start.is-role-conditional {
+  border-left-style: dashed;
+  border-left-color: var(--trp-cond-border);
+}
+
+.trp-node-btn.is-target {
+  border-color: var(--trp-apex-border);
+  background-color: var(--trp-apex-bg);
+}
+
+.trp-node-btn.is-start.is-target {
+  border-left: 4px solid var(--accent, #1E4E8C);
+}
+
+.trp-node-btn.is-target:hover {
+  border-color: var(--accent, #1E4E8C);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(31, 36, 43, 0.06));
+}
+
+/* 読む順の番号バッジ（数学の矢印と明確に区別する円形・中性表示） */
+.trp-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  margin-top: 1px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+  color: var(--text-sub, #57606A);
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  font-weight: 700;
+  line-height: 1;
+  justify-self: center;
+  flex-shrink: 0;
+}
+
+.trp-node-btn.is-start .trp-step-badge {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--accent, #1E4E8C);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .trp-node-btn.is-start .trp-step-badge {
+  color: #0D1117;
+}
+
+.trp-node-btn.is-target:not(.is-start) .trp-step-badge {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--accent, #1E4E8C);
+}
+
+.trp-node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.trp-node-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.trp-entry-label {
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.84);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent, #1E4E8C);
+  flex-shrink: 0;
+}
+
+.trp-node-btn.is-entry-def .trp-entry-label {
+  color: var(--text-main, #1F242B);
+}
+
+.trp-pos-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.74);
+  font-weight: 700;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.trp-pos-chip.is-start {
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  border: 1px solid var(--accent-border, #2B5E9E);
+  color: var(--accent, #1E4E8C);
+}
+
+.trp-pos-chip.is-target {
+  background-color: var(--bg-elevated, #FFFFFF);
+  border: 1px solid var(--accent-border, #2B5E9E);
+  color: var(--accent, #1E4E8C);
+}
+
+.trp-role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+  color: var(--text-main, #1F242B);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.75);
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.trp-role-chip.is-role-conditional {
+  border-color: var(--trp-cond-border);
+  background-color: var(--trp-cond-bg);
+  color: var(--trp-cond-text);
+}
+
+.trp-role-chip.is-def {
+  border-color: var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-sub, #57606A);
+}
+
+.trp-node-title {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.94);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   カード間の関係コネクタ（線種・元の向き・理由 why）
+   ========================================================================== */
+
+.trp-connector {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  padding: 4px 12px;
+  min-width: 0;
+}
+
+.trp-connector-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.trp-edge-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.trp-edge-glyph-svg {
+  display: block;
+  width: 24px;
+  height: 44px;
+}
+
+.trp-edge-glyph.is-kind-use,
+.trp-kind-tag.is-kind-use {
+  color: var(--trp-edge-use);
+}
+
+.trp-edge-glyph.is-kind-idea,
+.trp-kind-tag.is-kind-idea {
+  color: var(--trp-edge-idea);
+}
+
+.trp-edge-glyph.is-kind-compare,
+.trp-kind-tag.is-kind-compare {
+  color: var(--trp-edge-compare);
+}
+
+.trp-edge-glyph.is-kind-apply,
+.trp-kind-tag.is-kind-apply {
+  color: var(--trp-edge-apply);
+}
+
+.trp-edge-glyph.is-kind-verify,
+.trp-kind-tag.is-kind-verify {
+  color: var(--trp-edge-verify);
+}
+
+.trp-connector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 10px 8px;
+  border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  border-left-width: 2.5px;
+  background-color: var(--bg-sub, #F3F1EC);
+}
+
+.trp-connector.is-kind-use .trp-connector-card {
+  border-left-style: solid;
+  border-left-color: var(--trp-edge-use);
+}
+
+.trp-connector.is-kind-idea .trp-connector-card {
+  border-left-style: dashed;
+  border-left-color: var(--trp-edge-idea);
+}
+
+.trp-connector.is-kind-compare .trp-connector-card {
+  border-left-style: dotted;
+  border-left-color: var(--trp-edge-compare);
+}
+
+.trp-connector.is-kind-apply .trp-connector-card {
+  border-left-width: 3.5px;
+  border-left-style: double;
+  border-left-color: var(--trp-edge-apply);
+}
+
+.trp-connector.is-kind-verify .trp-connector-card {
+  border-left-style: solid;
+  border-left-color: var(--trp-edge-verify);
+}
+
+.trp-connector.is-reverse .trp-connector-card {
+  background-color: var(--trp-reverse-bg);
+  border-top-color: var(--trp-reverse-border);
+  border-right-color: var(--trp-reverse-border);
+  border-bottom-color: var(--trp-reverse-border);
+}
+
+.trp-connector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.trp-kind-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.76);
+  font-weight: 700;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.trp-kind-tag.is-kind-use {
+  background-color: var(--trp-edge-use-bg);
+}
+
+.trp-kind-tag.is-kind-idea {
+  background-color: var(--trp-edge-idea-bg);
+}
+
+.trp-kind-tag.is-kind-compare {
+  background-color: var(--trp-edge-compare-bg);
+}
+
+.trp-kind-tag.is-kind-apply {
+  background-color: var(--trp-edge-apply-bg);
+}
+
+.trp-kind-tag.is-kind-verify {
+  background-color: var(--trp-edge-verify-bg);
+}
+
+.trp-reverse-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--trp-reverse-border);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--trp-reverse-text);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.74);
+  font-weight: 700;
+  line-height: 1.45;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.trp-origin-dir {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.79);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--trp-reverse-text);
+  overflow-wrap: anywhere;
+}
+
+.trp-edge-why {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.85);
+  line-height: 1.58;
+  color: var(--text-sub, #57606A);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   頂点自身・到達不能時の表示
+   ========================================================================== */
+
+.trp-apex-note {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-sub, #F3F1EC);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.84);
+  line-height: 1.58;
+  color: var(--text-sub, #57606A);
+  overflow-wrap: break-word;
+}
+
+.trp-empty {
+  padding: 12px 14px;
+  border: 1px dashed var(--border, #DEDAD0);
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--bg-sub, #F3F1EC);
+}
+
+.trp-empty-text {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.88);
+  line-height: 1.62;
+  color: var(--text-sub, #57606A);
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   狭幅（〜320px）・モーション抑制対応
+   ========================================================================== */
+
+@media (max-width: 420px) {
+  .trp-header {
+    padding: 8px 10px;
+  }
+
+  .trp-node-btn {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .trp-step-badge {
+    min-width: 24px;
+    height: 24px;
+  }
+
+  .trp-connector {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 4px 10px;
+  }
+
+  .trp-connector-card {
+    padding: 6px 8px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trp-node-btn {
+    transition: none;
+  }
+}

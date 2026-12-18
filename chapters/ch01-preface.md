@@ -190,17 +190,33 @@ $$
 
 ここで一度立ち止まって、**「比が$1$に近づくこと」と「差が小さいこと」は全く別の問題である**ことを小さな計算で確かめておこう。たとえば$x$に対して$x + x^{3/4}$を比べると、比は$\frac{x + x^{3/4}}{x} = 1 + x^{-1/4}$となり、$x \to \infty$で確かに$1$に近づく。ところが両者の差$(x + x^{3/4}) - x = x^{3/4}$を$\sqrt{x}\log x = x^{1/2}\log x$で割ると、$\frac{x^{1/4}}{\log x} \to +\infty$となってしまい、差は$\sqrt{x}\log x$よりはるかに大きく膨らむ（たとえば$x = 10^8$で$x^{3/4} = 10^6$を比べると、$\sqrt{x} = 10^4$だけとの比は$100$であるのに対し、$\sqrt{x}\log x \approx 1.84 \times 10^5$との比は約$5.43$であり、桁を上げるとこの比も限りなく大きくなる）。したがって以後の探求では、**「比$\pi(x)/\operatorname{Li}(x)$は$1$に近づくか」**と**「差$\pi(x) - \operatorname{Li}(x)$はどこまで大きくなれるか」**という$2$つの異なる問いを切り分けて進める必要がある。
 
-2つ目は**誤差と$\sqrt{x}$の比較**である。表の$10^1 \le x \le 10^8$のどの行を見ても、誤差$\lvert\operatorname{Li}(x)-\pi(x)\rvert$は$\sqrt{x}$より小さく収まっている。なぜここに平方根の指数$\frac{1}{2}$が現れるのか、その直感を与える発見的な確率模型として、1936年に**ハラルド・クラメール**（Harald Cramér）が導入したランダム模型（[`[Cra36]`](../references/bibliography.md#bib-cra36)）にならい、$n \ge 3$の各整数が独立に確率$p_n = \frac{1}{\log n} \in (0, 1)$で選ばれる模型を見てみよう（$\frac{1}{\log 2} \approx 1.4427 > 1$は確率にならないため、ここでは初期値の約束として$n = 2$は確定的に選ばれるものとする）。$x$以下で選ばれる個数を$S(x)$とおくと、期待値の線形性から期待値は$\mathbb{E}[S(x)] = \operatorname{Li}(x) + O(1) \sim \frac{x}{\log x}$となり、独立な確率変数の分散の加法性から標準偏差は$\sigma(x) \sim \sqrt{x / \log x}$となる<!--mn:mn-1-7-->。$\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ漸近的なオーダーが異なるが、対数因子を無視して$x$のべき乗の指数に注目すると$\frac{1}{2}$が現れる。もちろん実際の素数はサイコロを振って決まるわけではなく、この確率模型はあくまで発見的な直感にすぎないが、決定論的な素数の世界でも誤差の上界が対数因子を除いて$x^{1/2}$のスケール以下に抑えられることを主張するのが、後述するリーマン予想なのである。
+2つ目は**誤差と$\sqrt{x}$の比較**である。表の$10^1 \le x \le 10^8$のどの行を見ても、誤差$\lvert\operatorname{Li}(x)-\pi(x)\rvert$は$\sqrt{x}$より小さく収まっている。なぜここに平方根の指数$\frac{1}{2}$が現れるのか、まずは確率$p \in (0, 1)$で当たり（値$1$）、確率$1 - p$で外れ（値$0$）となる$0/1$のくじ$X \in \{0, 1\}$を$1$回引く計算から確かめよう。各値にその確率を掛けて足した平均（**期待値**）は$\mathbb{E}[X] := 1 \cdot p + 0 \cdot (1 - p) = p$である。平均$p$からのずれ$X - p$は、そのまま平均すると$(1 - p)p + (0 - p)(1 - p) = 0$と正負が打ち消し合うため、ずれの二乗$(X - p)^2$の平均（**分散**）を計算すると
 
-::: margin mn-1-7 | 確率モデルの計算と注意 | 独立な確率変数の分散の加法性から標準偏差は$\sigma(x) \sim \sqrt{x / \log x}$となる
-ここでは初期値の約束として$X_2 := 1$（確率$1$、分散$0$；原典の初期項の置き方とは定数差のみで漸近評価は変わりません）とし、各整数$n \ge 3$に対して$\log n \ge \log 3 > 1$より$0 < p_n := \frac{1}{\log n} < 1$を成功確率とする独立な（ただし同一分布ではない）ベルヌーイ確率変数$X_n \in \{0, 1\}$を考え、和$S(x) := 1 + \sum_{3 \le n \le x} X_n$をおきます。
+$$
+\begin{aligned}
+\operatorname{Var}(X) &:= \mathbb{E}\bigl[(X - p)^2\bigr] \\
+&= (1 - p)^2 p + (0 - p)^2 (1 - p) \\
+&= p(1 - p)\bigl((1 - p) + p\bigr) = p(1 - p)
+\end{aligned}
+$$
 
-**期待値の線形性**から$\mathbb{E}[S(x)] = 1 + \sum_{3 \le n \le x} \frac{1}{\log n}$です。$t \mapsto \frac{1}{\log t}$は$t \ge 2$で正かつ単調減少なので、$x \ge 3$に対して各整数$n \ge 3$での不等式$\int_n^{n+1}\frac{dt}{\log t} \le \frac{1}{\log n} \le \int_{n-1}^n\frac{dt}{\log t}$を$3 \le n \le \lfloor x\rfloor$で足し合わせると、$\operatorname{Li}(x) - \int_2^3\frac{dt}{\log t} \le \sum_{3 \le n \le x}\frac{1}{\log n} \le \operatorname{Li}(x)$となります。したがって$\mathbb{E}[S(x)] = \operatorname{Li}(x) + O(1)$であり、$\operatorname{Li}(x) \sim \frac{x}{\log x}$（<!--ex:preface#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->の解答末尾）より$\mathbb{E}[S(x)] \sim \frac{x}{\log x}$が得られます。
+となる。
 
-また**独立な確率変数の分散の加法性**から$\operatorname{Var}(S(x)) = \sum_{3 \le n \le x} p_n(1 - p_n) = \sum_{3 \le n \le x} p_n - \sum_{3 \le n \le x} p_n^2$です。任意の$\varepsilon > 0$に対し、$p_n = \frac{1}{\log n} \to 0$より$n > M$で$p_n < \varepsilon$となる整数$M \ge 3$をとって和を$n \le M$と$M < n \le x$に分けると、$\sum_{3 \le n \le x} p_n^2 \le \sum_{3 \le n \le M} p_n^2 + \varepsilon\sum_{3 \le n \le x} p_n$となります。右辺第1項は定数で$\sum_{3 \le n \le x} p_n \to \infty$なので、$\sum_{3 \le n \le x} p_n$で割った比は$x \to \infty$で$0$に収束します（すなわち$\sum_{3 \le n \le x} p_n^2 = o\bigl(\sum_{3 \le n \le x} p_n\bigr)$）。ゆえに$\operatorname{Var}(S(x)) \sim \sum_{3 \le n \le x} p_n \sim \frac{x}{\log x}$、したがって標準偏差$\sigma(x) := \sqrt{\operatorname{Var}(S(x))} \sim \sqrt{x / \log x}$が導かれます。
+次に、有限個（$N$個）のくじ$X_1, \dots, X_N \in \{0, 1\}$（各$X_n$の当たり確率を$p_n \in (0, 1)$とする）を足し合わせた有限和$S := \sum_{n=1}^N X_n$を考えると、期待値は$\mathbb{E}[S] = \sum_{n=1}^N p_n$である。さらに異なる番号$m \ne n$のくじが**独立**（どの結果の組も同時に起こる確率がそれぞれの確率の積になること）であれば、ずれの積$(X_m - p_m)(X_n - p_n)$の平均は$0$となって交差項が消えるため、$(S - \mathbb{E}[S])^2$の平均は各回の分散の和$\operatorname{Var}(S) = \sum_{n=1}^N p_n(1 - p_n)$になる。分散は「個数の二乗」の尺度になっているため、元の個数と同じ尺度で典型的なずれの大きさ（**標準偏差**）を測るには平方根$\sigma := \sqrt{\operatorname{Var}(S)}$をとる。これが独立な足し算の揺らぎに平方根が現れる理由である。
 
-一方、期待値や標準偏差そのものの算出とは別に、この模型では$\operatorname{Var}(S(x))/\bigl(\mathbb{E}[S(x)]\bigr)^2 \to 0$（$x \to \infty$）より比$S(x)/\mathbb{E}[S(x)]$が$1$へ確率収束し（**大数の法則**）、また各偏差が$\lvert X_n - p_n\rvert \le 1$と有界かつ全体の標準偏差が$\sigma(x) \to \infty$と発散することから正規化した揺らぎ$(S(x)-\mathbb{E}[S(x)])/\sigma(x)$は標準正規分布へ法則収束します（非同一分布に対する**中心極限定理**）。もっとも、実際の素数には「$2$より大きい偶数は素数でない」といった相関があるため、確率模型の直感と素数自身の数学的定理は厳格に区別する必要があります。
+この計算を、1936年に**ハラルド・クラメール**（Harald Cramér）が導入したランダム模型（[`[Cra36]`](../references/bibliography.md#bib-cra36)）にならい、$x$以下の各整数$n \ge 3$が独立に確率$p_n = \frac{1}{\log n} \in (0, 1)$で選ばれる有限和$S(x) := 1 + \sum_{3 \le n \le x} X_n$（$\frac{1}{\log 2} > 1$のため$n = 2$は確定値$1$とする）に当てはめてみよう。期待値$\mathbb{E}[S(x)] = 1 + \sum_{3 \le n \le x} \frac{1}{\log n}$は$\operatorname{Li}(x)$との差が$x$によらない定数の範囲に収まり（有界な項を$O(1)$と書く）、$x \to \infty$で$\frac{x}{\log x}$との比が$1$に近づく（これを$\mathbb{E}[S(x)] \sim \frac{x}{\log x}$と書く）。一方、分散$\operatorname{Var}(S(x)) = \sum_{3 \le n \le x} p_n(1 - p_n)$では$p_n \to 0$より$\sum_{3 \le n \le x} p_n^2$の割合が消えるため、平方根をとった標準偏差は$\sqrt{x / \log x}$との比が$1$に近づき、$\sigma(x) \sim \sqrt{x / \log x}$となる<!--mn:mn-1-7-->。
+
+::: margin mn-1-7 | 確率モデルの計算と注意 | 平方根をとった標準偏差は$\sqrt{x / \log x}$との比が$1$に近づき、$\sigma(x) \sim \sqrt{x / \log x}$となる
+ここでは初期値の約束として$X_2 := 1$（確率$1$、分散$0$；原典の初期項の置き方とは定数差のみで比の極限は変わりません）とし、各整数$n \ge 3$に対して$\log n \ge \log 3 > 1$より$0 < p_n := \frac{1}{\log n} < 1$の確率で$1$、確率$1 - p_n$で$0$をとる独立なくじ$X_n \in \{0, 1\}$を考え、和$S(x) := 1 + \sum_{3 \le n \le x} X_n$をおきます。なお$m \ne n$のとき、$4$通りの組$(a, b) \in \{0, 1\}^2$の同時確率がそれぞれの確率の積に分かれるため、中心化した積の平均は$\bigl((1 - p_m)p_m + (-p_m)(1 - p_m)\bigr)\bigl((1 - p_n)p_n + (-p_n)(1 - p_n)\bigr) = 0 \cdot 0 = 0$と確かに消えます。
+
+和の平均は$\mathbb{E}[S(x)] = 1 + \sum_{3 \le n \le x} \frac{1}{\log n}$です。$t \mapsto \frac{1}{\log t}$は$t \ge 2$で正かつ単調減少なので、$x \ge 3$に対して各整数$n \ge 3$での面積比較$\int_n^{n+1}\frac{dt}{\log t} \le \frac{1}{\log n} \le \int_{n-1}^n\frac{dt}{\log t}$を$3 \le n \le \lfloor x\rfloor$で足し合わせると、$\operatorname{Li}(x) - \int_2^3\frac{dt}{\log t} \le \sum_{3 \le n \le x}\frac{1}{\log n} \le \operatorname{Li}(x)$となります。したがって$1 - \int_2^3\frac{dt}{\log t} \le \mathbb{E}[S(x)] - \operatorname{Li}(x) \le 1$と差は定数の範囲に収まり（$\mathbb{E}[S(x)] = \operatorname{Li}(x) + O(1)$）、$\operatorname{Li}(x)$と$\frac{x}{\log x}$の比が$1$に収束すること（<!--ex:preface#exr-1-5|問題 {n}.5-->[問題 1.5](../exercises/ex01.md#exr-1-5)<!--/ex-->の解答末尾）から$\mathbb{E}[S(x)] \sim \frac{x}{\log x}$が得られます。
+
+また分散は$\operatorname{Var}(S(x)) = \sum_{3 \le n \le x} p_n(1 - p_n) = \sum_{3 \le n \le x} p_n - \sum_{3 \le n \le x} p_n^2$です。任意の$\varepsilon > 0$に対し、$p_n = \frac{1}{\log n} \to 0$より$n > M$で$p_n < \varepsilon$となる整数$M \ge 3$をとって和を$n \le M$と$M < n \le x$に分けると、$0 \le \sum_{3 \le n \le x} p_n^2 \le \sum_{3 \le n \le M} p_n^2 + \varepsilon\sum_{3 \le n \le x} p_n$となります。右辺第1項は定数で$\sum_{3 \le n \le x} p_n \to \infty$（$x \to \infty$）なので、$\sum_{3 \le n \le x} p_n$で割った比は$x \to \infty$で$0$に収束します。ゆえに$\operatorname{Var}(S(x))$を$\sum_{3 \le n \le x} p_n$で割った比は$1$に収束し、$\operatorname{Var}(S(x)) \sim \sum_{3 \le n \le x} p_n \sim \frac{x}{\log x}$、したがって標準偏差$\sigma(x) := \sqrt{\operatorname{Var}(S(x))} \sim \sqrt{x / \log x}$が導かれます。
+
+もっとも、実際の素数には「$2$より大きい偶数は素数でない」「$3$より大きい$3$の倍数は素数でない」といった決定論的な相関があるため、確率模型の直感と素数自身の数学的定理は厳格に区別する必要があります。
 :::
+
+$\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なるが、対数因子を除いて$x$のべき乗の指数に注目すると$\frac{1}{2}$が現れる。もちろん実際の素数はくじ引きで決まるわけではなく、この確率模型はあくまで発見的な直感にすぎないが、決定論的な素数の世界でも誤差の上界が対数因子を除いて$x^{1/2}$のスケール以下に抑えられることを主張するのが、後述するリーマン予想なのである。
 
 ただし注意しよう。上の表のような数値実験は私たちの直感を導く大切な道標ではあるが、**数学の証明の代わりには一切ならない**。どれほど巨大な一例や有限区間を確かめても、その先の数で振る舞いが覆る可能性は否定できないからである。実際、本書のオフセット付き対数積分$\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$では、小さな$x = 2, 3, 5, 7$において$\pi(x) > \operatorname{Li}(x)$（たとえば$\pi(2) = 1 > 0 = \operatorname{Li}(2)$）となったあと、$x \ge 8$からは表の$10^8$に至るまで一貫して$\pi(x) < \operatorname{Li}(x)$が続く。さらにコーシーの主値による対数積分$\operatorname{li}(x) = \operatorname{Li}(x) + \operatorname{li}(2)$（$\operatorname{li}(2) \approx 1.04516$）で比較すると、$x = 2$の時点から$\pi(2) = 1 < \operatorname{li}(2)$であり、$2 \le x \le 10^{19}$のすべての実数$x$で例外なく$\pi(x) < \operatorname{li}(x)$が成り立つことが証明されている（[`[But18]`](../references/bibliography.md#bib-but18)）。それにもかかわらず、1914年に**ジョン・エデンサー・リトルウッド**（J. E. Littlewood）は、$x \to \infty$において差$\pi(x) - \operatorname{li}(x)$と$\pi(x) - \operatorname{Li}(x)$の符号がいずれも無限回逆転する<!--mn:mn-1-8-->ことを証明の概略とともに発表した（[`[Lit1914]`](../references/bibliography.md#bib-lit1914)）。これが**リトルウッドの定理**であり、有限のデータだけを見て不等式を信じることの危うさを素数の世界は鮮烈に突きつける。
 
@@ -239,22 +255,67 @@ $$
 <a id="sec-1-3"></a>
 ## §1.3 なぜゼータ関数なのか——1859年から2026年へ至る本書の登山地図
 
-なぜ「素数計数関数の誤差が対数因子を除いて$\sqrt{x}$のスケール以下に抑えられること」を証明するために、複素数の関数であるリーマンゼータ関数$\zeta(s)$が登場し、しかも現代数学のあらゆる分野を横断することになるのだろうか。その理由は、ゼータ関数が単なる計算道具ではなく、次の**4つの意味で数学の中心軸**だからである。
+「素数の個数$\pi(x)$と対数積分$\operatorname{Li}(x)$の誤差が、対数因子を除いて$\sqrt{x}$のスケール以下に抑えられるか」という問いが、なぜ複素数の関数であるリーマンゼータ関数$\zeta(s)$の零点（値が$0$になる場所）へつながり、そこからどう素数へ戻ってくるのだろうか。後の章で学ぶ専門用語を並べる前に、大学初年次の微積分と複素数の計算だけで、その骨格となる**3つの仕組み**を自分の手で確かめてみよう。
 
-1. **離散（素数）と連続（解析）を結ぶロゼッタ・ストーン**（<!--ch:zeta-euler..zeta-wall-->[第4章](./ch04-zeta-and-euler-product.md)〜[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->）
+1. **素数の掛け算から各自然数が一度だけ現れる**（<!--ch:zeta-euler..zeta-wall-->[第4章](./ch04-zeta-and-euler-product.md)〜[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->）
 
-   18世紀に**レオンハルト・オイラー**（Leonhard Euler）が発見したオイラー積$\zeta(s) = \sum_{n=1}^\infty n^{-s} = \prod_{p \in \mathcal{P}}(1-p^{-s})^{-1}$（$\operatorname{Re}(s) > 1$）は、級数と無限積がともに絶対収束する半平面$\operatorname{Re}(s) > 1$において素数の掛け算を解析関数の言葉に翻訳し、$\zeta(2)=\frac{\pi^2}{6}$という驚きを通じて離散と連続の繋がりを見せる。なお、後の解析接続によって$\zeta(s)$自体は$s \ne 1$なる全複素平面へ延びるが、この無限積表示が絶対収束して成り立つのは$\operatorname{Re}(s) > 1$の領域であり、臨界帯$0 < \operatorname{Re}(s) < 1$でオイラー積をそのまま使うことはできない。
-2. **有限素点と無限素点が合流する大域的対称性**（<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）
+   $\pi(x)$は素数を足し算の順に数えるため掛け算の分解と直接噛み合わない。そこで微積分の等比級数$\frac{1}{1 - r} = 1 + r + r^2 + r^3 + \cdots$（$\lvert r\rvert < 1$）を使い、たとえば実数$s > 1$（このとき$0 < 2^{-s} < 1,\ 0 < 3^{-s} < 1$）に対して素数$2$と$3$の因子だけを掛け合わせてみよう：
 
-   各素数$p$に対応する**有限素点**（finite place）の局所因子に、実数体の構造に由来する**無限素点**（infinite place）のガンマ関数$\Gamma$因子が合流することで、リーマンが1859年に見出した$\operatorname{Re}(s)=\frac{1}{2}$を鏡とする関数等式$\xi(s)=\xi(1-s)$が初めて完結する。
-3. **数の世界が奏でる固有スペクトルとしての零点**（<!--ch:explicit-formula..riemann-prime-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）
+   $$
+   \begin{aligned}
+   &\frac{1}{1 - 2^{-s}}\cdot\frac{1}{1 - 3^{-s}} \\
+   &\quad = \left(1 + \frac{1}{2^s} + \frac{1}{2^{2s}} + \cdots\right)\left(1 + \frac{1}{3^s} + \frac{1}{3^{2s}} + \cdots\right).
+   \end{aligned}
+   $$
 
-   リーマンと**ハンス・フォン・マンゴルト**（Hans von Mangoldt）の明示公式により、ゼータ関数の零点$\rho=\beta+i\gamma$は、素数の揺らぎを合成する波の「振幅を決める指数（$\beta$）と周波数（$\gamma$）」そのものであることが判明する。
-4. **幾何・合同式・数体を貫く共通言語**（<!--ch:curve-models-zeta..congruence-zeta,dirichlet-l-continuation,dedekind-hecke..hecke-l-functions,theta-kernels-seesaw..grh-rh-completion-->[第36章](./ch36-curves-and-closed-points.md)〜[第38章](./ch38-congruence-zeta-and-weil-rh.md)・[第45章](./ch45-dirichlet-l-and-prime-sums.md)・[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)・[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->・<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->）
+   指数法則$a^{-s}b^{-s} = (ab)^{-s}$で展開して$\frac{1}{12^s}$の項を探すと、$12 = 2^2 \times 3$と分解されることから、左の括弧の$\frac{1}{2^{2s}}$と右の括弧の$\frac{1}{3^s}$を掛けた$\frac{1}{2^{2s}}\cdot\frac{1}{3^s} = \frac{1}{12^s}$として**ちょうど一度だけ**現れる。この積をすべての素数$p \in \mathcal{P}$へ広げたとき、「$2$以上の自然数の素因数分解が順序を除いてただ一通りであること」（<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で証明する算術の基本定理）を示せば、すべての自然数$n \ge 1$の項$\frac{1}{n^s}$が係数$1$で一度ずつ揃う。これが18世紀に**レオンハルト・オイラー**（Leonhard Euler）が発見したオイラー積
 
-   ゼータ関数は、対象の世界を広げるにつれて、有限体上の曲線に付随する「合同ゼータ関数」、**ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）が導入した合同式の「ディリクレ$L$関数」、**リヒャルト・デデキント**（Richard Dedekind）や**エーリッヒ・ヘッケ**（Erich Hecke）が築いた数体の「デデキントゼータ・ヘッケ$L$関数」へと自在に姿を変える。この合同ゼータ関数については、**アンドレ・ヴェイユ**（André Weil）が一般の滑らかな射影曲線に対するリーマン予想を証明し、**セルゲイ・ステパノフ**（Sergei Stepanov）が初等的な別証明の手法を開いた（本書のステパノフ法で扱う対象は後の第VII部参照）。そして最後には、こうして広がったゼータの仲間（ヘッケ$L$関数）の値が、あとで見る箱の体積を下から支えることで、ディリクレ$L$関数に対する**一般化リーマン予想**（generalized Riemann hypothesis; GRH）と本家$\zeta(s)$のリーマン予想の証明そのものを結び合わせることになる。
+   $$
+   \zeta(s) = \sum_{n=1}^\infty \frac{1}{n^s} = \prod_{p \in \mathcal{P}} \frac{1}{1 - p^{-s}} \qquad (\operatorname{Re}(s) > 1)
+   $$
 
-本書の旅は、序章に続く**17の部**（第XVII部の末尾に<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を置く）と、標準的専門書への架け橋となる<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->から構成され、大きく**4つの流れ**で進んでいく。各部が前の部からどの問いを受け取り、次に何を残すかを見渡しておこう。
+   であり、$s = 2$では同じ和$\sum_{n=1}^\infty \frac{1}{n^2}$の値が円周率を含む$\zeta(2) = \frac{\pi^2}{6}$になることを<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->で別途求め、素数だけの無限積と円周率が結ばれる。
+
+   さらに積の対数をとって微分すると$\frac{\zeta'(s)}{\zeta(s)}$になり、**さらに符号を反転させた**$-\frac{\zeta'(s)}{\zeta(s)}$では素数の「積」が正の重みをもつ素数冪の「和」へ変わって、左辺の**分母に$\zeta(s)$が現れる**。素数の和を積分で取り出すときに「分母$\zeta(s)$が$0$になる点（零点）」が主役として現れる出発点はここにある。ただし複素数$s = \sigma + it$（$\sigma, t \in \mathbb{R}$）に対して正の数$n$の複素べきを$n^{-s} := e^{-s\log n}$と定めるとき、上の級数と無限積がともに絶対収束して等号が成り立つのは実部$\operatorname{Re}(s) = \sigma > 1$の半平面に限られる。のちに$\zeta(s)$自体は$s \ne 1$なる全複素平面へ一意に延ばされるが、帯$0 < \operatorname{Re}(s) < 1$の内部で無限積の式をそのまま代入することはできない。
+2. **関数等式の半回転と複素共役を合わせて直線$\operatorname{Re}(s) = \frac{1}{2}$の鏡映になる**（<!--ch:gamma-function..functional-equation-->[第12章](./ch12-gamma-function-and-reflection.md)〜[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->）
+
+   リーマンは$\zeta(s)$を$s \ne 1$へ延ばしたうえで、階乗を連続へ広げたガンマ関数などの既知の因子を補って$s = 1$での発散（極）と負の偶数$s = -2, -4, \dots$での**自明な零点**（trivial zeros）をちょうど打ち消し、残る**非自明零点**（nontrivial zeros）だけをそのまま零点に持つ、全複素平面で複素微分可能な**整関数**（entire function）$\xi(s)$を完成させて対称性（関数等式）
+
+   $$
+   \xi(s) = \xi(1 - s)
+   $$
+
+   を導いた。$\operatorname{Re}(s) > 1$の無零点性だけでは零点を閉帯に絞れないが、右側の$\operatorname{Re}(s) > 1$ではオイラー積から$\zeta(s) \ne 0$（ゆえに$\xi(s) \ne 0$）が分かり、左側の$\operatorname{Re}(s) < 0$も完成した$\xi(s)$の対称性$\xi(s) = \xi(1 - s)$によって右側の$\operatorname{Re}(1 - s) > 1$へ移せるため、非自明零点はすべて閉帯$0 \le \operatorname{Re}(s) \le 1$の中に絞られる。
+
+   ここで$s = \sigma + it$（$\sigma, t \in \mathbb{R}$）に対して変換$s \mapsto 1 - s$を計算すると$1 - s = (1 - \sigma) - it$となり、実部$\sigma$が$1 - \sigma$へ折り返されるだけでなく虚部（高さ）$t$の符号も反転する。つまり**関数等式の$s \mapsto 1 - s$だけでは点$s = \frac{1}{2}$を中心とする半回転**であり、同じ高さでの鏡映にはならない。
+
+   ところが$\xi(s)$は実軸上で実数値をとる整関数であるため、複素共役$\overline{s} = \sigma - it$に対しても$\xi(\overline{s}) = \overline{\xi(s)}$が成り立つ（$\xi(s)$の整関数性とこれらの対称性の証明は<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で行う）。したがって$\rho = \beta + i\gamma$（$\beta, \gamma \in \mathbb{R},\ \gamma \ne 0$）が非自明零点なら共役$\overline{\rho} = \beta - i\gamma$も零点であり、これに関数等式の$s \mapsto 1 - s$を組み合わせることで初めて、**同じ高さ$\gamma$での直線$\operatorname{Re}(s) = \frac{1}{2}$に関する鏡映**
+
+   $$
+   1 - \overline{\rho} = (1 - \beta) + i\gamma
+   $$
+
+   も零点になると分かる。もっとも、この対称性が保証するのは「もし$\beta \ne \frac{1}{2}$の零点があれば$\{\beta \pm i\gamma,\ (1 - \beta) \pm i\gamma\}$の$4$点組で現れる」ことまでであり、左右対称な組のまま直線$\operatorname{Re}(s) = \frac{1}{2}$から外れる可能性は対称性だけでは排除できない。
+3. **一対の零点が作る波では実部$\beta$がべき$x^\beta$を決め、$\beta = \frac{1}{2}$で$\sqrt{x}$が現れる**（<!--ch:explicit-formula..riemann-prime-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）
+
+   では、零点の位置がどうやって素数の個数へ戻るのだろうか。$x$以下の素数冪$p^k\ (k \ge 1)$ごとに重み$\log p$を足す階段関数が<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の$\psi(x)$であり、$-\frac{\zeta'(s)}{\zeta(s)}$の複素積分が返すのは、元の$\pi(x)$ではなく、跳びの点を左右の平均にした$\psi_0(x)$である（<!--ch:perron-distributions..explicit-formula-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->；たとえば$x = 8 = 2^3$では$\psi(8)$が跳び$\log 2$をそのまま足すのに対し、$\psi_0(8)$はその半分の$\frac{1}{2}\log 2$だけを足す）。リーマンの原論文の着想（そこで扱われた別の重みの階段と$\psi_0(x)$の違いは<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で区別する）を受け、**ハンス・フォン・マンゴルト**（Hans von Mangoldt）がこの重み付き階段$\psi_0(x)$に対して証明した明示公式（[`[Man1895]`](../references/bibliography.md#bib-man1895)、第IV部〜第V部で導出）では、主項$x$からのずれの中に各非自明零点$\rho$からの項$-\frac{x^\rho}{\rho}$が現れる。
+
+   $x > 1$とし、共役な非自明零点の一対$\rho = \beta + i\gamma$と$\overline{\rho} = \beta - i\gamma$（$\gamma > 0$）についてオイラーの公式$e^{i\theta} = \cos\theta + i\sin\theta$で$x^\rho$を計算すると、$x = e^{\log x}$より
+
+   $$
+   \begin{aligned}
+   x^\rho &= e^{(\beta + i\gamma)\log x} \\
+   &= x^\beta\bigl(\cos(\gamma\log x) + i\sin(\gamma\log x)\bigr)
+   \end{aligned}
+   $$
+
+   である。括弧内の絶対値は$\sqrt{\cos^2(\gamma\log x) + \sin^2(\gamma\log x)} = 1$だから、虚部$\gamma$は$\log x$に沿う振動の周期を決める一方で$\lvert x^\rho\rvert$を変えず、$\lvert x^\rho\rvert = x^\beta$となる。ただし項$-\frac{x^\rho}{\rho}$には分母$\rho$があるため、共役な一対を合わせた実数の波$-\bigl(\frac{x^\rho}{\rho} + \frac{x^{\overline{\rho}}}{\overline{\rho}}\bigr) = -2\operatorname{Re}\bigl(\frac{x^\rho}{\rho}\bigr)$を上から抑える振幅$\frac{2}{\lvert\rho\rvert}\,x^\beta$では、$\gamma$は各項の係数$\frac{1}{\lvert\rho\rvert}$（一対の和では$\frac{2}{\lvert\rho\rvert} = \frac{2}{\sqrt{\beta^2 + \gamma^2}}$）に効き、$x$を大きくしたときの増大度は**指数**$\beta$（べき$x^\beta$）が決める。たとえば$x = 10^4$でべき$x^\beta$を比べると、$\beta = \frac{1}{2}$なら$x^{1/2} = \sqrt{10^4} = 100$であるのに対し、$\beta = \frac{3}{4}$なら$x^{3/4} = (10^4)^{3/4} = 1000$と$10$倍（数表の$x = 10^8$では$10^4$と$10^6$で$100$倍）に広がる。これが一対の波で実部$\beta = \frac{1}{2}$と$\sqrt{x}$が結びつく仕組みである。
+
+   もちろん、**この一対の波だけで全体の誤差は決まらない**。非自明零点は無限個あり、単純な無限和の収束を見るだけでは誤差評価は出ないため、零点の和を有限の高さで打ち切って残りの誤差と合わせて評価する必要がある。<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->ではこの有限打ち切りによって、すべての非自明零点で$\beta = \frac{1}{2}$ならば重み付き階段で$\psi(x) - x = O\bigl(\sqrt{x}\,(\log x)^2\bigr)$、そこから$p^2, p^3, \dots$の寄与を除き重み$\log p$を外した元の個数で$\pi(x) - \operatorname{Li}(x) = O(\sqrt{x}\log x)$が成り立つことを示し、逆にその誤差上界から「ほかの無数の波と打ち消し合って$\beta > \frac{1}{2}$の零点が隠れることはない」ことも証明して両方向の同値性を確定する。ただし素数定理を導く<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->の無零点領域の評価では、高さとともに境界から押し返せる幅が縮んでしまい、$\operatorname{Re}(s) = \frac{1}{2}$までは届かない。
+
+初読の段階では、いま手を動かして確かめた3点——「素数ごとの因子の積から$12$のような各自然数の項が一度だけ出ること」「$s \mapsto 1 - s$の半回転と複素共役を合わせて直線$\operatorname{Re}(s) = \frac{1}{2}$での鏡映になること」「零点$\rho = \beta + i\gamma$に対する$\lvert x^\rho\rvert = x^\beta$から実部$\beta = \frac{1}{2}$と$\sqrt{x}$が結びつくこと」——さえ掴めていれば十分である。
+
+<!--ch:prologue-->[序章](./ch00-prologue.md)<!--/ch-->の次の「定理のつながり」の図では、全体像を見渡せる。ここでは、先の章で迷ったときに部ごとの問いを引けるよう、続く**17の部**（第XVII部末尾の<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を含む）と、標準的専門書への架け橋となる<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->を案内する。後の章でそのつど基礎から定義する用語も現れるため、**今は覚えず後で戻って読めばよい**。初読ならここで「$\pi(12)$が数え飛ばした$12$に、どんな素数の情報が残るか」という問いを持って<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->へ進んでほしい。
 
 **第1の流れ：素数の誤差を零点の問いへ移し、古典論の到達点と同値性を見極める（第I部〜第V部）**
 
@@ -287,9 +348,9 @@ $$
   素数の誤差は正負の両側に揺れるのに、重み付きの和を**上からしか抑えられないとき、なぜ零点の位置を縛れるのだろうか**。項の符号が揃う性質から片側評価で足りる理由を示し、割る数（法）と互いに素な余りごとに素数が無限にあることも証明するが（たとえば$4$で割って$2$余る素数は$2$だけである）、余りごとに素数を分けられただけでは誤差を平方根まで抑える保証は得られない。
 - **第IX部　ひねった和に目標を移す**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）
 
-  $\zeta(s)$とディリクレ$L$関数のすべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。法と互いに素な余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての実数$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
+  $\zeta(s)$のリーマン予想と、ディリクレ$L$関数に対する同様の主張である**一般化リーマン予想**（generalized Riemann hypothesis; GRH）を合わせて示し、すべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。法と互いに素な余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての実数$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
 
-**第3の流れ：数体と格子の対称性から独立な像の体積を上下で挟み、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
+**第3の流れ：数体と格子の対称性から独立な像を選び、体積の上限と分母を払う手間の合計を下から押さえて<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
 
 - **第X部　数体で素数を分ける**（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）
 
@@ -308,7 +369,7 @@ $$
   **同じ向きの矢印ばかりではいくら長くても面積や体積を作れない**ように、格子から写した矢印（ベクトル）たちが独立な向きを張ることはどう保証できるだろうか。平均とばらつきの評価で独立な矢印の本数を確保し、短い矢印に選び直して「素数で割り切れる分」をくくり出すと箱の体積を素数和つきの式で**上から**抑えられるが、体積が$0$に近づき得る限り素数和はまだ縛れない。
 - **第XV部　体積の下限から零点へ**（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）
 
-  第XIV部と同じ矢印たちが張る$0$でない体積を、「$0$でない整数の絶対値は$1$以上である」という事実とヘッケ$L$関数の値で**下からも**測れないだろうか。**同じ体積を上下から測って比べることで余計な共通項を消し去り、文献の諸定理を入力として<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数のGRHとその法$1$の場合にあたる$\zeta(s)$のリーマン予想を導いて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻る**が、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
+  第XIV部と同じ矢印を送った先で体積を測り、すべての測り方に共通の上限と分母を払う手間を合わせると、それ以上は小さくできない理由があるだろうか。まず、送った先でも体積が$0$にならないことを確かめる。次にヘッケ$L$関数の値を使ってこの共通の上限と分母を払う手間の合計を下から押さえ、第XIV部の上からの評価と突き合わせて<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成する。こうして文献の諸定理とあわせ、**<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->でディリクレ$L$関数のGRHとその法$1$の場合にあたる$\zeta(s)$のリーマン予想を導き**、<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻るが、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
 
 **第4の流れ：証明の版と形式検証の意味を確かめ、素数の問いへ帰る（第XVI部〜第XVII部）**
 

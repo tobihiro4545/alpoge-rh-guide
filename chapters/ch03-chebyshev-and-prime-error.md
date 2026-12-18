@@ -2,7 +2,7 @@
 
 <!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->で私たちは、算術の基本定理・メビウス反転・アーベルの部分和分という解析的整数論の$3$つの基礎道具を手に入れ、$\sum_{1 \le n \le x}\log n = x\log x - x + O(\log x)$と$\log n = \sum_{d \mid n}\Lambda(d)$まで辿り着いた。しかし素数の個数$\pi(x)$がどれくらいの大きさで増えるのか、また$\log p$の重みから$\pi(x)$をどう取り戻すのかは、まだこれから示す課題である。いよいよ本章では、これらを素数の数え上げへと実戦投入する。
 
-素数を単純に$1$個ずつ数える$\pi(x)$の代わりに、素数$p$を$\log p$で重みづけし素数冪$p^k$も込めた**チェビシェフの階段関数**$\psi(x)$を主役に据えると、$\pi(x)$を上下から$\frac{x}{\log x}$の正の定数倍で挟めること（**チェビシェフの不等式**）、そして素数の逆数和$\sum_{p\le x}\frac{1}{p}$が$\log\log x$の速さで発散すること（**メルテンスの初等評価**）が初等的な計算だけで次々と証明できる。さらに部分和分によって$\psi(x)$の誤差と$\pi(x)$の誤差を互いに翻訳したうえで、最後に漸近式$\psi(x)\sim x$の先にある「誤差$\psi(x) - x$の限界」という本書の到達目標を定め、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のゼータ関数へと乗り出す理由を明確にする。
+素数を単純に$1$個ずつ数える$\pi(x)$の代わりに、素数$p$を$\log p$で重みづけし素数冪$p^k$も込めた**チェビシェフの階段関数**$\psi(x)$を主役に据えると、$\pi(x)$を上下から$\frac{x}{\log x}$の正の定数倍で挟めること（**チェビシェフの不等式**）、そして素数の逆数和$\sum_{p\le x}\frac{1}{p}$が$\log\log x$の速さで発散すること（**メルテンスの初等評価**）が初等的な計算だけで次々と証明できる。さらに部分和分によって素数定理の主張（$\pi(x)\sim \frac{x}{\log x}$と$\psi(x)\sim x$）が互いに同値であること、および誤差評価については$\psi(x)$から$\pi(x)$への翻訳を本章で導けることを確かめたうえで（逆向きの$\pi(x)$から$\psi(x)$への誤差の翻訳は<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で示す）、最後に漸近式$\psi(x)\sim x$の先にある「誤差$\psi(x) - x$の限界」という本書の到達目標を定め、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のゼータ関数へと乗り出す理由を明確にする。
 
 ---
 
@@ -450,6 +450,21 @@ $$
 
 で抑えられるため、$\sum_{p \le x} \frac{1}{p} = \log\log x + B_{\mathrm{M}} + O\left(\frac{1}{\log x}\right)$が証明された。$x \to \infty$で$\log\log x \to +\infty$であるから、素数の逆数和は無限大に発散する。$\blacksquare$
 
+ここで一度立ち止まり、<!--ref:prime-map#thm-3-3|定理 {n}.3-->[定理 3.3](#thm-3-3)<!--/ref--> (1)で主要項$\log x$の係数$1$が厳密に決まったにもかかわらず、なぜこれだけでは素数定理$\psi(x)/x \to 1$（同値に$\vartheta(x)/x \to 1$）を言えないのかを確かめておこう。たとえば上限が増えて素数$p$が$1$個加わったとき、$\sum_{q \le x}\frac{\log q}{q}$への新しい寄与は$\frac{\log p}{p}$にすぎないのに対し、素数階段$\vartheta(x) = \sum_{q \le x}\log q$の跳びはその$p$倍の$\log p$である。同様に、証明の途中で得た$A(x) := \sum_{d \le x}\frac{\Lambda(d)}{d} = \log x + R_0(x)$（$R_0(x) = O(1)$）でも、大きな$d$における$1$回の寄与$\frac{\Lambda(d)}{d}$は$0$へ縮んでいくため、$O(1)$の誤差がある限り個々の跳びや区間ごとの偏りを区別できない。
+
+実際、(2)では減少する重み$\frac{1}{\log t}$を掛けたため、端点の$\frac{R_1(x)}{\log x}$に加え、$R_1$の積分から定数$B_{\mathrm{M}}$の一部となる$\int_2^\infty \frac{R_1(t)}{t(\log t)^2}\,dt$を先に分離した残りも$O(1/\log x)$へと縮んだ。これに対し、分母$d$を払って$\psi(x) = \sum_{2 \le d \le x}\frac{\Lambda(d)}{d}\cdot d$へ戻そうとして$f(t) = t$に部分和分（<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref--> (2)、$m_0 = 2$）を適用すると、$\int_2^x \log t\,dt = \bigl[t\log t - t\bigr]_2^x$よりすべての$x \ge 2$で
+
+$$
+\begin{aligned}
+\psi(x)
+&= x A(x) - \int_2^x A(t)\,dt \\
+&= x\bigl(\log x + R_0(x)\bigr) - \int_2^x \bigl(\log t + R_0(t)\bigr)\,dt \\
+&= x + 2\log 2 - 2 + x R_0(x) - \int_2^x R_0(t)\,dt
+\end{aligned}
+$$
+
+となる。主項からは確かに係数$1$の$x$が現れるものの、$R_0(t) = O(1)$から残余項$x R_0(x) - \int_2^x R_0(t)\,dt$について保証できるのは$O(x)$までで、主項$x$に比べて無視できる$o(x)$とはまだ言えない。これは素数定理の初等的証明が原理的に不可能だという意味ではなく、分母$d$で割った和の$O(1)$評価と部分和分だけでは、階段そのものの比$\psi(x)/x \to 1$を決める情報が足りないのである。
+
 ---
 
 <a id="sec-3-4"></a>
@@ -532,7 +547,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    初等的な数論と微積分の部分和分だけで、$\psi(x)$は確かに$x$に比例する大きさ（$c_1 x \le \psi(x) \le c_2 x$）を持ち、$\sum_{p\le x}1/p$の主要項が$\log\log x$になることまで厳密に証明できた。
 2. **まだ届かない壁（素数定理）**
 
-   しかし、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることは、このままの初等的評価の延長では極めて難しい。実際、この比が$1$であることを人類が最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）は、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示すことで初めて達成された。
+   しかし、前節末で確かめた通り、本章の二項係数による上下界と<!--ref:prime-map#thm-3-3|定理 {n}.3-->[定理 3.3](#thm-3-3)<!--/ref-->の$O(1)$評価だけでは、$c_1$と$c_2$の間を埋めて**$\lim_{x\to\infty}\frac{\psi(x)}{x} = 1$（素数定理）**を言い切ることはできない。この比が$1$であることを最初に証明した1896年の定理（[`[Had1896]`](../references/bibliography.md#bib-had1896)・[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)、本書<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->）では、$s$を複素数に広げてリーマンゼータ関数$\zeta(s)$が$s = 1$に極を持つ一方で、すべての実数$t \ne 0$に対して$\zeta(1+it) \ne 0$であることを示す道が採られた。
 3. **さらにその先の真の問い（誤差の大きさ）**
 
    だが、素数定理$\psi(x) \sim x$さえも、まだ「平均の地図」が完成したにすぎない。私たちが本当に知りたいのは、その平均からの**誤差**
@@ -546,7 +561,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    ::: margin mn-3-4 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
    任意の固定した$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$が成り立つため、一般の固定した$k$では定数が$k$にも依存して$(\log x)^k = O_{\varepsilon, k}(x^\varepsilon)$となり、ここで使う$k = 1, 2$の$\log x$や$(\log x)^2$では定数は$\varepsilon$のみに依存して$O_\varepsilon(x^\varepsilon)$に吸収されます。
 
-   このべき評価は<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で平滑化した素数冪和や、第VIII部・第IX部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で導入する片側帰着の残差でも中心的な役割を果たします。ただし重み$w$のかけ方によっては零点の作る波が打ち消されて残差から位置を読み取れなくなるため、位置を調べたいゼータ関数の零点$\rho$で重み$w$のメリン変換が消えないという条件が必要になります（その片側帰着の例は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex--> (2)で確認します）。
+   このべき評価は<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で段差を滑らかにした素数冪和や、第VIII部・第IX部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で導入する片側評価による帰着の残差でも中心的な役割を果たします。ただし重みのかけ方によっては、位置を調べたいゼータ関数の零点の寄与が重みの積分変換で$0$倍されて消え、残差から位置を読み取れなくなることがあるため、調べたい零点の寄与を消さない重みと評価範囲を選ぶ条件が必要になります（固定した重みが零点を取りこぼす具体例は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex--> (2)で確認します）。
    :::
 
 では、$\psi(x)$の誤差評価から本当に$\pi(x)$の誤差評価が返ってくるのだろうか。<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->と<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->を組み合わせるだけで、その仕組みが$1$本の式で読み取れる。たとえば$\psi(t) = t + O\bigl(\sqrt{t}(\log t)^2\bigr)$が成り立つと仮定しよう。<!--ref:prime-map#lem-3-1|補題 {n}.1-->[補題 3.1](#lem-3-1)<!--/ref--> (2)より$\psi(t) - \vartheta(t) \le \sqrt{t}\log t$であるから、誤差$E_\vartheta(t) := \vartheta(t) - t$もまた$E_\vartheta(t) = O\bigl(\sqrt{t}(\log t)^2\bigr)$（$t \ge 2$）を満たす。これを<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref--> (1)の$\pi(x) = \frac{\vartheta(x)}{\log x} + \int_2^x \frac{\vartheta(t)}{t(\log t)^2}\,dt$へ代入し、<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の証明冒頭で導いた$\frac{x}{\log x} + \int_2^x \frac{dt}{(\log t)^2} = \operatorname{Li}(x) + \frac{2}{\log 2}$を用いれば、主項どうしが組み合わさって
@@ -572,9 +587,9 @@ $$
 2. **$\psi(x)$の誤差評価から$\pi(x)$の誤差評価が直ちに従う**
 
    いま上で確認した通り、<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](#thm-3-1)<!--/ref-->と<!--ref:prime-map#thm-3-4|定理 {n}.4-->[定理 3.4](#thm-3-4)<!--/ref-->の計算だけで「$\psi(x) = x + O(\sqrt{x}(\log x)^2)$ならば$\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\log x)$になる」ことが導けます（この翻訳は<!--ex:prime-map#exr-3-3|問題 {n}.3-->[問題 3.3](../exercises/ex03.md#exr-3-3)<!--/ex-->で一般化し、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->の双方向同値$(\mathrm{E}_\psi) \iff (\mathrm{E}_\pi)$として再登場します）。
-3. **$\Lambda(n)$がゼータ関数とアルポゲの証明へ直結する**
+3. **$\Lambda(n)$がゼータ関数と零点の位置の証明へ直結する**
 
-   $\Lambda(n)$のディリクレ級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素半平面$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は$\psi_0(x)$を主項$x$と零点の波に分解します。さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で滑らかな重みを掛けた平滑化素数冪和の考え方を整えたあと、後半では異なる重みを付けた残差——<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の$G(x)$および<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の証明本編の$R_q(x)$——によって零点の位置を捉えます。
+   $\Lambda(n)$を係数とする級数$\sum_{n=1}^\infty \Lambda(n)n^{-s}$は、まず<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->で実数$s > 1$に対して$-\zeta'(s)/\zeta(s)$に等しいことが証明され、さらに<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->で複素数の領域$\operatorname{Re}(s) > 1$へ拡張されます。これを通じて<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式は、$x > 1$において段差の点を左右の平均に整えた$\psi(x)$を、主項$x$と非自明零点の波に、定数項と自明な零点から来る項を加えた形で表します。さらに<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で段差を滑らかな重みで丸めた素数冪和を整えたあと、後半では異なる重みを付けた素数冪和の主項からの残差を上から抑えることで（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の長い窓による帰着、および<!--ch:dirichlet-grh..quadratic-twist-reduction,main-inequality..grh-rh-completion-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)・[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の証明本編の帰着）、零点の位置そのものを制限します。
 :::
 
 「平均$\psi(x) \sim x$の係数$1$を確定すること」そして「誤差$\psi(x) - x$の振動を支配する正体を暴くこと」——そのためには、いま手に入れた$\Lambda(n)$と$\psi(x)$を関数の世界へ運び込む必要がある。<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では、いよいよ**リーマンゼータ関数**$\zeta(s)$と**オイラー積**の扉を開く。

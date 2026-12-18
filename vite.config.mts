@@ -4,6 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type ModuleNode, type Plugin, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { extractPublishedSections } from './src/data/extractSections';
+import {
+  buildTheoremGuideResults,
+  THEOREM_GUIDE_DATA_FILES,
+  type PublishedTheoremSourcePage,
+  type RawTheoremGuideJsonFile
+} from './src/data/buildTheoremGuide';
 import type { SectionNavItem } from './src/types/content';
 import {
   collectPageBibBacklinks,
@@ -18,6 +24,7 @@ const PUBLIC_STATUSES = new Set<ChapterStatus>(['ai-reviewed', 'verified']);
 interface RawChapterMeta {
   id: string;
   kind: 'preface' | 'chapter' | 'epilogue' | 'appendix';
+  code?: string;
   stem?: string;
   file?: string;
   exFile?: string;
@@ -26,6 +33,8 @@ interface RawChapterMeta {
 
 interface PublishedPageEntry {
   id: string;
+  kind: 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference';
+  chapterCode?: string;
   chapterAbsPath: string;
   exerciseAbsPath?: string;
 }
@@ -34,6 +43,7 @@ interface PublishedCatalog {
   list: PublishedPageEntry[];
   byId: Map<string, PublishedPageEntry>;
   watchDirs: string[];
+  unpublishedChapterCodes: Set<string>;
 }
 
 type FigureImportSpec = readonly [componentFile: string, exportName?: string];
@@ -44,11 +54,14 @@ const VIRTUAL_PAGE_PREFIX = 'virtual:published-book-page/';
 const RESOLVED_VIRTUAL_PAGE_PREFIX = `\0${VIRTUAL_PAGE_PREFIX}`;
 const VIRTUAL_BIB_BACKLINKS_ID = 'virtual:published-bib-backlinks';
 const RESOLVED_VIRTUAL_BIB_BACKLINKS_ID = `\0${VIRTUAL_BIB_BACKLINKS_ID}`;
+const VIRTUAL_THEOREM_GUIDE_ID = 'virtual:theorem-guide';
+const RESOLVED_VIRTUAL_THEOREM_GUIDE_ID = `\0${VIRTUAL_THEOREM_GUIDE_ID}`;
 const INITIAL_PAGE_ID = 'prologue';
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CHAPTERS_JSON_PATH = path.join(ROOT_DIR, 'macros', 'chapters.json');
 const CHAPTERS_DIR = path.join(ROOT_DIR, 'chapters');
 const EXERCISES_DIR = path.join(ROOT_DIR, 'exercises');
+const THEOREMS_DATA_DIR = path.join(ROOT_DIR, 'src', 'data', 'theorems');
 
 // 公開章の本文・演習から参照される図IDとコンポーネントの対応表（writing 章の専用図は公開されるまで一切 import されない）
 const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
@@ -147,27 +160,33 @@ function collectPublishedCatalog(): PublishedCatalog {
   let chapterNum = 0;
 
   const published: PublishedPageEntry[] = [];
+  const unpublishedChapterCodes = new Set<string>();
 
   for (const entry of rawList) {
     let fileName = '';
     let exFileName = '';
+    let chapterCode = '';
 
     if (entry.kind === 'preface') {
       fileName = `ch00-${entry.stem}.md`;
       exFileName = entry.exFile || '';
+      chapterCode = '0';
     } else if (entry.kind === 'chapter') {
       chapterNum += 1;
       const pad = String(chapterNum).padStart(2, '0');
       fileName = `ch${pad}-${entry.stem}.md`;
       exFileName = `ex${pad}.md`;
+      chapterCode = String(chapterNum);
     } else if (entry.kind === 'epilogue') {
       const idx = totalChapters + 1;
       const pad = String(idx).padStart(2, '0');
       fileName = `ch${pad}-${entry.stem}.md`;
       exFileName = `ex${pad}.md`;
+      chapterCode = String(idx);
     } else {
       fileName = entry.file || '';
       exFileName = entry.exFile || '';
+      chapterCode = entry.code || 'A';
     }
 
     if (typeof entry.status !== 'string' || !VALID_STATUSES.has(entry.status)) {
@@ -178,7 +197,10 @@ function collectPublishedCatalog(): PublishedCatalog {
     const status = entry.status as ChapterStatus;
 
     // status が公開対象（"verified" / "ai-reviewed"）の章のみをビルド成果物に含める（"writing" は原稿・演習・専用図ともに一切読み込まない）
-    if (!PUBLIC_STATUSES.has(status)) continue;
+    if (!PUBLIC_STATUSES.has(status)) {
+      unpublishedChapterCodes.add(chapterCode);
+      continue;
+    }
 
     if (!fileName) {
       throw new Error(
@@ -196,6 +218,8 @@ function collectPublishedCatalog(): PublishedCatalog {
     const exAbs = exFileName ? path.join(EXERCISES_DIR, exFileName) : undefined;
     published.push({
       id: entry.id,
+      kind: entry.kind,
+      chapterCode,
       chapterAbsPath: chapAbs,
       exerciseAbsPath: exAbs && fs.existsSync(exAbs) ? exAbs : undefined
     });
@@ -207,6 +231,7 @@ function collectPublishedCatalog(): PublishedCatalog {
   }
   published.push({
     id: 'bibliography',
+    kind: 'reference',
     chapterAbsPath: bibAbs
   });
 
@@ -214,7 +239,8 @@ function collectPublishedCatalog(): PublishedCatalog {
   return {
     list: published,
     byId: new Map(published.map((page) => [page.id, page])),
-    watchDirs
+    watchDirs,
+    unpublishedChapterCodes
   };
 }
 
@@ -230,31 +256,44 @@ function isBookContentPath(file: string): boolean {
   );
 }
 
-function invalidateBookModules(server: ViteDevServer, file?: string): ModuleNode[] {
+function isTheoremGuideDataPath(file: string): boolean {
+  const norm = file.replace(/\\/g, '/');
+  return norm.includes('/src/data/theorems/') || norm.endsWith('/src/data/theorems');
+}
+
+const BOOK_VIRTUAL_IDS = [
+  RESOLVED_VIRTUAL_INDEX_ID,
+  RESOLVED_VIRTUAL_BIB_BACKLINKS_ID,
+  RESOLVED_VIRTUAL_THEOREM_GUIDE_ID
+] as const;
+
+function invalidateVirtualModules(
+  server: ViteDevServer,
+  virtualIds: readonly string[],
+  includeVirtualPages: boolean,
+  file?: string
+): ModuleNode[] {
   const affected: ModuleNode[] = [];
-  const indexMod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_INDEX_ID);
-  if (indexMod) {
-    server.moduleGraph.invalidateModule(indexMod);
-    affected.push(indexMod);
+  const invalidate = (mod: ModuleNode | undefined) => {
+    if (!mod) return;
+    server.moduleGraph.invalidateModule(mod);
+    affected.push(mod);
+  };
+
+  for (const id of virtualIds) {
+    invalidate(server.moduleGraph.getModuleById(id));
   }
-  const bibBacklinksMod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_BIB_BACKLINKS_ID);
-  if (bibBacklinksMod) {
-    server.moduleGraph.invalidateModule(bibBacklinksMod);
-    affected.push(bibBacklinksMod);
-  }
-  for (const [modId, mod] of server.moduleGraph.idToModuleMap) {
-    if (modId.startsWith(RESOLVED_VIRTUAL_PAGE_PREFIX)) {
-      server.moduleGraph.invalidateModule(mod);
-      affected.push(mod);
+  if (includeVirtualPages) {
+    for (const [modId, mod] of server.moduleGraph.idToModuleMap) {
+      if (modId.startsWith(RESOLVED_VIRTUAL_PAGE_PREFIX)) {
+        invalidate(mod);
+      }
     }
   }
   if (file) {
     const fileMods = server.moduleGraph.getModulesByFile(file.replace(/\\/g, '/'));
     if (fileMods) {
-      for (const mod of fileMods) {
-        server.moduleGraph.invalidateModule(mod);
-        affected.push(mod);
-      }
+      for (const mod of fileMods) invalidate(mod);
     }
   }
   return affected;
@@ -269,6 +308,17 @@ function publishedBookContentPlugin(): Plugin {
       cachedCatalog = collectPublishedCatalog();
     }
     return cachedCatalog;
+  };
+
+  const invalidateForFile = (server: ViteDevServer, file: string): ModuleNode[] | null => {
+    if (isBookContentPath(file)) {
+      cachedCatalog = null;
+      return invalidateVirtualModules(server, BOOK_VIRTUAL_IDS, true, file);
+    }
+    if (isTheoremGuideDataPath(file)) {
+      return invalidateVirtualModules(server, [RESOLVED_VIRTUAL_THEOREM_GUIDE_ID], false, file);
+    }
+    return null;
   };
 
   return {
@@ -287,6 +337,7 @@ function publishedBookContentPlugin(): Plugin {
     resolveId(id) {
       if (id === VIRTUAL_INDEX_ID) return RESOLVED_VIRTUAL_INDEX_ID;
       if (id === VIRTUAL_BIB_BACKLINKS_ID) return RESOLVED_VIRTUAL_BIB_BACKLINKS_ID;
+      if (id === VIRTUAL_THEOREM_GUIDE_ID) return RESOLVED_VIRTUAL_THEOREM_GUIDE_ID;
       if (id.startsWith(VIRTUAL_PAGE_PREFIX)) return `\0${id}`;
       return undefined;
     },
@@ -381,6 +432,65 @@ function publishedBookContentPlugin(): Plugin {
         ].join('\n');
       }
 
+      if (id === RESOLVED_VIRTUAL_THEOREM_GUIDE_ID) {
+        this.addWatchFile(CHAPTERS_JSON_PATH);
+
+        const catalog = getPublishedCatalog();
+        if (isBuild) {
+          for (const dir of catalog.watchDirs) {
+            this.addWatchFile(dir);
+          }
+          if (fs.existsSync(THEOREMS_DATA_DIR)) {
+            this.addWatchFile(THEOREMS_DATA_DIR);
+          }
+        }
+
+        const publishedPages: PublishedTheoremSourcePage[] = [];
+        for (const page of catalog.list) {
+          if (page.kind === 'reference' || !page.chapterCode) continue;
+          this.addWatchFile(page.chapterAbsPath);
+          const rawMarkdown = readPublishedMarkdown(page.id, page.chapterAbsPath);
+          publishedPages.push({
+            pageId: page.id,
+            chapterCode: page.chapterCode,
+            relPath: path.relative(ROOT_DIR, page.chapterAbsPath).replace(/\\/g, '/'),
+            rawMarkdown
+          });
+        }
+
+        const missingFiles: string[] = [];
+        const metadataFiles: RawTheoremGuideJsonFile[] = [];
+        for (const fileName of THEOREM_GUIDE_DATA_FILES) {
+          const absPath = path.join(THEOREMS_DATA_DIR, fileName);
+          const relPath = `src/data/theorems/${fileName}`;
+          if (!fs.existsSync(absPath)) {
+            missingFiles.push(relPath);
+            continue;
+          }
+          this.addWatchFile(absPath);
+          metadataFiles.push({
+            relPath,
+            rawText: fs.readFileSync(absPath, 'utf8')
+          });
+        }
+
+        if (missingFiles.length > 0) {
+          throw new Error(
+            `[virtual:theorem-guide] 必須の編集データファイルが見つかりません:\n${missingFiles
+              .map((f) => `  - ${f}`)
+              .join('\n')}`
+          );
+        }
+
+        const results = buildTheoremGuideResults({
+          publishedPages,
+          unpublishedChapterCodes: catalog.unpublishedChapterCodes,
+          metadataFiles
+        });
+
+        return `export const RESULTS = ${JSON.stringify(results)};`;
+      }
+
       if (id.startsWith(RESOLVED_VIRTUAL_PAGE_PREFIX)) {
         const pageId = id.slice(RESOLVED_VIRTUAL_PAGE_PREFIX.length).split('?')[0];
         this.addWatchFile(CHAPTERS_JSON_PATH);
@@ -433,11 +543,12 @@ function publishedBookContentPlugin(): Plugin {
     },
     configureServer(server) {
       const onFsEvent = (file: string, triggerReload: boolean) => {
-        if (!isBookContentPath(file)) return;
-        cachedCatalog = null;
-        if (!triggerReload) return;
-        const affected = invalidateBookModules(server, file);
-        if (affected.length > 0) {
+        if (!triggerReload) {
+          if (isBookContentPath(file)) cachedCatalog = null;
+          return;
+        }
+        const affected = invalidateForFile(server, file);
+        if (affected && affected.length > 0) {
           server.ws.send({ type: 'full-reload' });
         }
       };
@@ -446,12 +557,11 @@ function publishedBookContentPlugin(): Plugin {
       server.watcher.on('change', (file) => onFsEvent(file, false));
     },
     handleHotUpdate({ file, modules, server }) {
-      if (!isBookContentPath(file)) return undefined;
-      cachedCatalog = null;
+      const affected = invalidateForFile(server, file);
+      if (!affected) return undefined;
       for (const mod of modules) {
         server.moduleGraph.invalidateModule(mod);
       }
-      const affected = invalidateBookModules(server, file);
       if (affected.length > 0 || modules.length > 0) {
         server.ws.send({ type: 'full-reload' });
         return [];

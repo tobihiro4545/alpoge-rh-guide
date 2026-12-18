@@ -15,3 +15,9 @@ declare module 'virtual:published-bib-backlinks' {
   export const BIB_BACKLINKS: BibBacklinksMap;
   export const BIB_BACKLINK_TOTAL: number;
 }
+
+declare module 'virtual:theorem-guide' {
+  type GuideEntry = import('./data/theoremGuide').GuideEntry;
+
+  export const RESULTS: GuideEntry[];
+}

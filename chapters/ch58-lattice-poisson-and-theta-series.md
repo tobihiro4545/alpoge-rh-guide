@@ -416,6 +416,8 @@ $$
 
 となる（$6 e^{-8\pi/3}$までの部分和は約$1.011202$であり、$12 e^{-14\pi/3}/\sqrt{3} \approx 0.000003$を加えると$1.011205$で揃う）。第$1$項の体積逆数$1/\sqrt{3} \approx 0.577350$に、双対格子の初項群$6e^{-2\pi/3}/\sqrt{3} \approx 0.426586$のほかに残りの殻の寄与も合わさって左右が一致することが分かる。
 
+ここまでで、一般の急減少関数$f \in \mathcal{S}(V)$に対して原格子$L$上の和を、体積の逆数$\operatorname{vol}(L)^{-1}$を掛けた双対格子$L^\vee$側の$\widehat{f}$の和へ書き換える公式（<!--ref:lattice-poisson-theta#thm-58-2|定理 {n}.2-->[定理 58.2](#thm-58-2)<!--/ref-->）が一つ完成した。長い本章を途中で区切って読み直すときはこの等式から再開すればよく、次節では上の検算にならってここにガウス関数を入れ、同じ長さの格子点を束ねた母関数とその反転公式を導く。
+
 ---
 
 <a id="sec-58-4"></a>
@@ -684,7 +686,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
 式$(58.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で基本領域とモジュラー形式の空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$を定め、続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を一斉に決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
 
-さらに第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）でCM体上のエルミート格子と代数的保型形式を構築し、第XIII部〜第XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、第XIII部のうち<!--ch:cm-theta-behrend-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)<!--/ch-->のCMテータの原点微分や第XIV部のうち<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の二本のテータリフト鎖などを経て、<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式から<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の片側上界へと進みます。
+もっとも、$E_8$の$240$本という個数自体から素数計数の誤差が抑えられるわけではありません。長さごとに束ねた点の個数を関数の係数に並べ、関数が従う変換則を利用して係数を調べる発想が、第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）以降のCM体上の重み付きの格子に生き、第XIII部〜第XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）を通じて<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で立てた素数冪残差の片側上界という目標へ結び付きます。
 :::
 
 ---

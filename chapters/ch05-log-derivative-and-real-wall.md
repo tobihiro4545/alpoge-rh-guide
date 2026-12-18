@@ -111,7 +111,7 @@ $$
 \frac{P'(s)}{P(s)} = \sum_{j=1}^d \frac{1}{s - \rho_j}
 $$
 
-となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極やガンマ因子由来の項も伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第9章](./ch09-laurent-series-and-residues.md)・[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$（正確には跳びの点で左右極限の平均をとった$\psi_0(x)$）を主項$x$と零点たちの波へ分解する**明示公式**が誕生する。
+となる。もし同じ値$\rho$が重複度$m$の零点（因子$(s - \rho)^m$）として現れれば、右辺には係数$m$の項$\frac{m}{s - \rho}$が立つ。すなわち、元の関数の零点$\rho$が対数微分をとった瞬間に$1$位の極へと姿を変え、その係数が重複度$m$を記録するのである。符号を反転させたゼータの対数微分$-\frac{\zeta'(s)}{\zeta(s)}$でも、複素平面へ延長した先で（<!--ch:zeros-->[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->の予告になるが）重複度$m$の零点$\rho$の近くには係数$-m$の項$-\frac{m}{s - \rho}$が現れる（もっとも、実際の$-\frac{\zeta'(s)}{\zeta(s)}$には$s = 1$の極や無限個の零点を足し合わせるための補正項なども伴い、零点だけの単純和そのものではない）。<!--ch:residues,explicit-formula-->[第9章](./ch09-laurent-series-and-residues.md)・[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->で複素積分と留数定理を手にすると、この「数論側の素数和$\sum \Lambda(n)n^{-s}$」と「解析側の零点に由来する極の情報」が結びつき、素数の階段$\psi(x)$（正確には跳びの点で左右極限の平均をとった$\psi_0(x)$）を主項$x$と非自明零点たちの波、さらに定数項と自明な零点からの項へ分解する**明示公式**が誕生する。
 
 ---
 
@@ -516,10 +516,32 @@ $$
 
 と表せる。重み$w_s(u) := (s - 1)e^{-(s - 1)u}$は$u \ge 0$で正かつ積分$\int_0^\infty w_s(u)\,du = 1$を持つから、<!--ref:zeta-wall#thm-5-4|定理 {n}.4-->[定理 5.4](#thm-5-4)<!--/ref--> (1)は「$\frac{\psi(e^u)}{e^u}$を指数重み$(s - 1)e^{-(s - 1)u}$で平均した値が$s \to 1+$で$1$に近づく」ことを意味している。
 
-しかし平均が$1$に近づくだけでは、関数自身も$1$に収束するとは言えない。試しに$h(u) := 1 + \sin u$（$u \ge 0$）という振動する関数で同じ平均を計算してみよう。$a := s - 1 > 0$とおいて部分積分を$2$回行うと$\int_0^\infty (\sin u)e^{-au}\,du = \frac{1}{a^2 + 1}$であるから、
+しかし平均が$1$に近づくだけでは、関数自身も$1$に収束するとは言えない。試しに$h(u) := 1 + \sin u$（$u \ge 0$）という振動する関数で同じ平均を計算してみよう。$a := s - 1 > 0$とおくと、$\lvert e^{-au}\sin u\rvert \le e^{-au}$および$\lvert e^{-au}\cos u\rvert \le e^{-au}$かつ$\int_0^\infty e^{-au}\,du = \frac{1}{a} < \infty$であるから、広義積分
 
 $$
-\int_0^\infty (1 + \sin u)\,a e^{-au}\,du = 1 + \frac{a}{a^2 + 1} \xrightarrow{a \to 0+} 1 \qquad (s \to 1+)
+\begin{aligned}
+I &:= \int_0^\infty e^{-au}\sin u\,du, \\
+J &:= \int_0^\infty e^{-au}\cos u\,du
+\end{aligned}
+$$
+
+はともに絶対収束する。任意の$U > 0$に対して区間$[0, U]$でそれぞれ部分積分を行うと、$(\cos u)' = -\sin u$および$(\sin u)' = \cos u$より
+
+$$
+\begin{aligned}
+\int_0^U e^{-au}\sin u\,du
+&= \bigl[-e^{-au}\cos u\bigr]_0^U - a\int_0^U e^{-au}\cos u\,du \\
+&= 1 - e^{-aU}\cos U - a\int_0^U e^{-au}\cos u\,du, \\
+\int_0^U e^{-au}\cos u\,du
+&= \bigl[e^{-au}\sin u\bigr]_0^U + a\int_0^U e^{-au}\sin u\,du \\
+&= e^{-aU}\sin U + a\int_0^U e^{-au}\sin u\,du
+\end{aligned}
+$$
+
+となる。下端$u = 0$では$-e^0\cos 0 = -1$から$1$が出現し、$e^0\sin 0 = 0$は消える。一方、上端$U \to \infty$では$a > 0$より$\lvert e^{-aU}\cos U\rvert \le e^{-aU} \to 0$かつ$\lvert e^{-aU}\sin U\rvert \le e^{-aU} \to 0$であるから、$U \to \infty$の極限をとれば関係式$I = 1 - aJ$および$J = aI$が得られる。$J = aI$を第1式へ代入すると$(1 + a^2)I = 1$より$I = \frac{1}{a^2 + 1}$となる。ここで積分$I = \frac{1}{a^2 + 1}$自体は$a \to 0+$で$1$へ近づき$0$にはならないが、平均重み$a e^{-au}$の係数$a$を掛けて初めて振動項の寄与$aI = \frac{a}{a^2 + 1}$が$a \to 0+$で$0$へ近づき、
+
+$$
+\int_0^\infty (1 + \sin u)\,a e^{-au}\,du = 1 + aI = 1 + \frac{a}{a^2 + 1} \xrightarrow{a \to 0+} 1 \qquad (s \to 1+)
 $$
 
 となる。平均は$1$に近づくのに、比$\frac{\psi(e^u)}{e^u}$の位置に置いた$h(u) = 1 + \sin u$自身は$0$と$2$の間をいつまでも振動し続ける。ここで実際の素数階段で単調非減少なのは分子の$\psi(e^u)$であって比較対象の比$\frac{\psi(e^u)}{e^u}$ではない（$h(u) = 1 + \sin u$では対応する分子$e^u h(u)$も単調にならないが、比を$1 + \frac{1}{3}\sin u$に取り直せば分子$e^u(1 + \frac{1}{3}\sin u)$の導関数は$e^u(1 + \frac{1}{3}\sin u + \frac{1}{3}\cos u) \ge \frac{1}{3}e^u > 0$となって単調増加であるにもかかわらず、平均は$1 + \frac{a}{3(a^2+1)} \to 1$となり比は振動し続ける）。すなわち「$s \to 1+$での平均極限だけからは比$\frac{\psi(e^u)}{e^u}$自身の振動を排除できない」という推論の限界がここから一目で分かる。こうして実軸上の解析には、次の**2つの大きな壁**が残る。

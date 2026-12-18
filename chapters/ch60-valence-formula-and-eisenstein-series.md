@@ -435,7 +435,11 @@ $$
 
 を得る。
 
-任意の$r \in (0, 1)$に対して$\sum_{n=1}^\infty n^k r^n$は比の判定法（$\frac{(n + 1)^k r^{n + 1}}{n^k r^n} \to r < 1$）により収束する。各$n \in \mathbb{N}$で$n = am$となる組$(a, m)$は高々$n$個かつ$m^{k - 1} \le n^{k - 1}$ゆえ、$u = e(\tau)$で$\lvert u\rvert \le r$とおくと二重和の絶対値和は$\sum_{n=1}^\infty n^k r^n < \infty$で抑えられる。よって$n = am$で括り直せて式$(60.3)$が従い、$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k r^n$からべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は$D(0, 1)$上正則である。<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->より$G_k, E_k \in M_k$であり、任意の$f \in M_k$は$f - a_f(0)E_k \in S_k$を満たし$\mathbb{C}E_k \cap S_k = \{0\}$（$a_{E_k}(0) = 1$）ゆえ$M_k = \mathbb{C}E_k \oplus S_k$となる。
+任意の$r \in (0, 1)$に対して$\sum_{n=1}^\infty n^k r^n$は比の判定法（$\frac{(n + 1)^k r^{n + 1}}{n^k r^n} \to r < 1$）により収束する。各$n \in \mathbb{N}$で$n = am$となる組$(a, m)$は高々$n$個かつ$m^{k - 1} \le n^{k - 1}$ゆえ、$u = e(\tau)$で$\lvert u\rvert \le r$とおくと二重和の絶対値和は$\sum_{n=1}^\infty n^k r^n < \infty$で抑えられる。よって絶対収束のもとで二重和$\sum_{a=1}^\infty \sum_{m=1}^\infty m^{k - 1}u^{am}$を$n = am$ごとに括り直せる。各$n \in \mathbb{N}$に対し$m$は$n$の正の約数全体を動くため、二重和の前に掛かる共通係数$\frac{2(-2\pi i)^k}{(k - 1)!}$とは別に、二重和内部の$u^n$の係数が$\sum_{m \mid n} m^{k - 1} = \sigma_{k - 1}(n)$へまとまる。
+
+たとえば$k = 4,\ n = 6$なら、$am = 6$を満たす組$(a, m) = (1, 6), (2, 3), (3, 2), (6, 1)$から、この二重和内部における$u^6$の係数は$6^3 + 3^3 + 2^3 + 1^3 = 252 = \sigma_3(6)$となる。
+
+一般の$n \in \mathbb{N}$でこの$\sigma_{k - 1}(n)$に共通係数$\frac{2(-2\pi i)^k}{(k - 1)!}$を掛ければ$G_k(\tau)$の展開が得られ、さらに全体を定数項$2\zeta(k)$で割って正規化すれば$2$が約分されて係数$c_k = \frac{(-2\pi i)^k}{(k - 1)!\,\zeta(k)}$の$E_k(\tau)$となり、式$(60.3)$が従う。また$\sigma_{k - 1}(n)\lvert u\rvert^n \le n^k r^n$からべき級数$1 + c_k\sum_{n=1}^\infty \sigma_{k - 1}(n)u^n$は$D(0, 1)$上正則である。<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->より$G_k, E_k \in M_k$であり、任意の$f \in M_k$は$f - a_f(0)E_k \in S_k$を満たし$\mathbb{C}E_k \cap S_k = \{0\}$（$a_{E_k}(0) = 1$）ゆえ$M_k = \mathbb{C}E_k \oplus S_k$となる。
 
 **(2) $E_8$の全殻計数公式.** <!--ref:lattice-poisson-theta#thm-58-4|第{n}章 定理 {n}.4-->[第58章 定理 58.4](./ch58-lattice-poisson-and-theta-series.md#thm-58-4)<!--/ref-->および<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->・<!--ref:valence-formula-eisenstein#thm-60-2|定理 {n}.2-->[定理 60.2](#thm-60-2)<!--/ref-->(1), (3)より$\theta_{E_8} \in M_4$、$S_4 = \{0\}$、および$\dim_{\mathbb{C}} M_4 = 1$である。(1)より$E_4 \in M_4$かつ$a_{E_4}(0) = 1 = a_{\theta_{E_8}}(0)$ゆえ$\theta_{E_8} - E_4 \in S_4 = \{0\}$、すなわち$\mathbb{H}$全体で$\theta_{E_8}(\tau) = E_4(\tau)$が成り立つ。
 
@@ -479,7 +483,7 @@ $$
 
 となる。すでに$\operatorname{ord}_\infty(\Delta) = 1$であり、$\Delta$は$\mathbb{H}$上正則ゆえ残りの各位数は非負整数であるから、それらはすべて$0$でなければならない。したがって$\Delta$は$\mathcal{F}$上に零点をもたず、<!--ref:valence-formula-eisenstein#lem-60-1|第{n}章 補題 {n}.1-->[第60章 補題 60.1](#lem-60-1)<!--/ref-->(1)の軌道不変性から$\mathbb{H}$全体で$\Delta(\tau) \ne 0$である。$\blacksquare$
 
-公式$(60.4)$により、$n = 1$の最短ベクトル$240$本だけでなく、$n = 2$の$r_{E_8}(2) = 240(1 + 2^3) = 2160$本（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->の座標計数と一致する）、$n = 3$の$r_{E_8}(3) = 240(1 + 3^3) = 6720$本をはじめ、すべての正整数$n$の表現個数が一度に決定された。
+公式$(60.4)$により、$n = 1$の最短ベクトル$240$本だけでなく、$n = 2$の$r_{E_8}(2) = 240(1 + 2^3) = 2160$本（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->の座標計数と一致する）や$n = 3$の$r_{E_8}(3) = 240(1 + 3^3) = 6720$本をはじめ、すべての正整数$n$の表現個数が一度に決定された。たとえば$n = 6$（長さの二乗$12$）では、(1)で確かめた$\sigma_3(6) = 252$から$r_{E_8}(6) = 240 \times 252 = 60480$本となる。
 
 しかし定数項だけで全係数を決める手法は$S_k = \{0\}$の場合に限られる。重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$となるため、無限遠の定数項に加えて$u$の係数をもう$1$個知る必要がある（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:valence-formula-eisenstein#exr-60-5|問題 {n}.5-->[問題 60.5](../exercises/ex60.md#exr-60-5)<!--/ex-->で調べる）。より一般に偶数$k \ge 4$の尖点形式$f \in S_k$と整数$m \ge 1$について、モジュラー変換則と両立する方法でフーリエ係数$a_f(m)$を取り出すにはどうすればよいだろうか。それが次章<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の主題である。
 
