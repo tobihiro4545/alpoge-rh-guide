@@ -2,9 +2,11 @@
 
 前章（<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->）の<!--ref:height-product-formula#prop-78-1|命題 {n}.1-->[命題 78.1](./ch78-basis-completion-and-product-formula.md#prop-78-1)<!--/ref-->（式`(78.1)`）と<!--ref:height-product-formula#thm-78-1|定理 {n}.1-->[定理 78.1](./ch78-basis-completion-and-product-formula.md#thm-78-1)<!--/ref-->（式`(78.2)`）により、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->が与えた$n$本の一次独立列$y = (y_1, \dots, y_n)$に欠けた$n' = d_T - n$本の列$z = (z_1, \dots, z_{n'})$を補って同じ基底$w = (y, z)$を組めば、単一の正定数$G(1) = G(\xi)Z(1)/Z(\xi)$に対して全共役上界と対数高さ上界から不等式$0 \le A + (\text{高さ上界})$を立てられるようになった。
 
-しかし前章の代数的な枠組みだけでは、求める算術的下界（定理C）にはまだ届かない。<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の上界$c, \delta$と比較するには**同じ列$y$をそのまま基底の一部として使い続けなければならず**、そのうえで$3$つの関門が残っている。第$1$に、終点空間の内積が第$1$変数について複素共役線形であるため、体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$で内積を送ると第$1$変数側に共役合成$\iota'(a) := \iota(\overline{a})$が現れ、整化が二重に要る。第$2$に、$Z(\xi)$自体は鎖のグラム行列式であり、<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の式`(77.4)`で部分ヘッケ$L$値比や圧縮行列式比へ分解される逆比の族$\bigl(Z(1)/Z(\xi_\iota)\bigr)_{\iota \in \mathcal{I}}$に対して、場所ごとの単なる絶対値条件ではなく共通乗数$H$を伴う対数高さ上界$\mathrm{HeightLe}$を抑えられるよう、各$\iota$に応じた許容捻り$\xi_\iota$を選び抜かねばならない。第$3$に、欠けた$n'$方向を補う外部の補助形式$z_k$は$1$本あたり$b^2$を含む大きな二乗ノルムの対数上界をもつため、補充の費用が主項$d_T h_{\mathrm{main}}$を押し潰さない保証が要る。
+<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の解析的上界$c, \delta$と突き合わせるには、**同じ列$y$をそのまま基底の一部として保ったまま**、$G(1)$に対する無限素点側の全共役上界と有限素点側の対数高さ上界を組み合わせなければならない。有理座標で共役が$1$通りだった前章の小模型と異なり、一般には無捻り終点像$\Theta_1 y$の座標を体自己同型で移すと、グラム行列式の値が変わらない場合もあれば、自己同型の選び方によって値が変わる場合もある。ここで下から制限されるのは、各埋め込みでのグラム行列式の値でも、$c$や$\delta$の個々の値でもない。すべての体自己同型に共通なグラム行列式の対数上界$c$と、同時整化の対数費用$\delta$の$2$倍の和$c + 2\delta$に対して、算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）が得られる。そこに到達するために、次の$3$つの問いを順に確かめる。
 
-本章の問いは明快である。同じ独立列$y$（二重の同時整化費用$2\delta$は右辺に残す）に欠けた$n' = d_T - n$方向を補助形式で補い、場所ごとに正則な捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$を選んだとき、なぜ補充と捻りの比に由来する誤差が$3 d_T \mathcal{E}$へ吸収され、算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）が成り立つのか。<!--ref:arithmetic-lower-bound#sec-79-1|§{n}.1-->[§79.1](#sec-79-1)<!--/ref-->で抽象下界不等式を立て、<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->で正則捻り族から鎖の比の高さ上界$B_v$を導き、<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->で補充列を結合して定理Cを閉じる。
+- グラム行列では内積の両変数に整化行列が掛かるため、片側の対数尺度$\delta$で測った整化の費用は$2$倍の$2\delta$になる。さらに終点空間の内積は第$1$変数について複素共役線形であるため、体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$で内積を送ると第$1$変数側には$\iota$をそのまま使えず、同じ素数$\ell$上の別の体同型となる共役合成$\iota'(a) := \iota(\overline{a})$が現れる。この$2$つの同型に対する整化をどう噛み合わせて費用を$2\delta$に収めるのか（<!--ref:arithmetic-lower-bound#sec-79-1|§{n}.1-->[§79.1](#sec-79-1)<!--/ref-->）。
+- 無捻りの単一定数$G(1)$を左辺に保ったまま、右辺$G(\xi_\iota)Z(1)/Z(\xi_\iota)$の許容捻り$\xi_\iota$だけを場所$\iota$ごとに取り替えられるか。さらに<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の式`(77.4)`で部分ヘッケ$L$値比や圧縮行列式比に分かれる逆比の族$\bigl(Z(1)/Z(\xi_\iota)\bigr)_{\iota \in \mathcal{I}}$に対し、共通乗数$H$を伴う対数高さ上界$\mathrm{HeightLe}$をどう抑えて主項$-d_T h_{\mathrm{main}}$を引き出すか（<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->）。
+- 欠けた$n' = d_T - n$方向を補う補助形式$z_k$は、$1$本あたりの二乗ノルムの対数上界に$b^2$を含む大きな長さを持つ。それでも補う本数$n'$が十分少なければ、補充の損失は主項$d_T h_{\mathrm{main}}$を打ち消さず誤差$3 d_T \mathcal{E}$の内に収まるか（<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->）。
 
 ---
 
@@ -209,7 +211,7 @@ $$
 
 が得られ、式`(79.1)`が証明された。$\blacksquare$
 
-残る仕事は$2$つである。第$1$に、第$3$群である鎖の行列式比$Z(1)/Z(\xi_\iota)$の具体的な高さ上界$B_v$を、よい捻り族$\xi_\iota$の選択によって評価すること（<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->）。第$2$に、定理 79.1の仮定を満たす補充列$z_1, \dots, z_{n'}$と$\gamma(\xi)$を構成し、$B_s, B_d$を代入して定理Cへ結びつけること（<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->）である。
+ここで一度区切ろう。与えられた独立列$y$に対する$c + 2\delta$は既に<!--ref:arithmetic-lower-bound#thm-79-1|定理 {n}.1-->[定理 79.1](#thm-79-1)<!--/ref-->の式`(79.1)`に入ったので、これ以降は式`(79.1)`に未計算のまま残っている$3$つの量$B_v$と$B_s, B_d$を順に埋める作業になる。まず<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->で場所ごとの捻り$\xi_\iota$を選んで第$3$群の$B_v$を定め、続いて<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->で補充列$z_1, \dots, z_{n'}$と分母スカラー$\gamma(\xi)$をとって$B_s$と$B_d$を代入し、$c + 2\delta$の下界を導く。
 
 ---
 
@@ -580,7 +582,7 @@ $$
 
 たとえば$d_T = b^2$の規模で独立列が$n = b^2 - 4$本取れていれば、欠けた$n' = 4$本に$1$本あたり二乗ノルムの対数上界$B_s = 2x_1^2 b^2$を割り当てても、その合計上界は$8x_1^2 b^2 = 8x_1^2 d_T$にとどまり、$1$本ごとの大きな因子$b^2$が消えて$d_T b \le d_T\mathcal{E}$へ吸収される。
 
-こうして、本章冒頭の問いおよび<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->冒頭から引き継いだ$2$つの問いがすべて閉じた。第$1$に、$n$本の同じ列$y$を補助形式の生成集合から補った$n' = d_T - n$本で延長して基底$w = (y, z)$を組むことで式`(78.1)`により空間全体の行列式比$Z(1)/Z(\xi)$と結び、さらに$n' \le \frac{4}{b^2}d_T$という不足本数の上界によって補充コストの$b^2$が相殺されて誤差項$3 d_T \mathcal{E}$の中に吸収された。
+こうして、本章冒頭の問いおよび<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->冒頭から引き継いだ$2$つの問いにすべて答えが出た。第$1$に、$n$本の同じ列$y$を補助形式の生成集合から補った$n' = d_T - n$本で延長して基底$w = (y, z)$を組むことで式`(78.1)`により空間全体の行列式比$Z(1)/Z(\xi)$と結び、さらに$n' \le \frac{4}{b^2}d_T$という不足本数の上界によって補充コストの$b^2$が相殺されて誤差項$3 d_T \mathcal{E}$の中に吸収された。
 
 第$2$に、素数側で得た高い可除性（$\ell$進絶対値の上界）と無限素点での共役一様上界が、数体の積公式を土台とする<!--ref:height-product-formula#thm-78-1|第{n}章 定理 {n}.1-->[第78章 定理 78.1](./ch78-basis-completion-and-product-formula.md#thm-78-1)<!--/ref-->の結合不等式によって向きを反転し、$c + 2\delta$に対する算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$を生み出したのである。
 
