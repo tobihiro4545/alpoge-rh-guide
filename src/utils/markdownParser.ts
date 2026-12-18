@@ -74,6 +74,7 @@ export type MarkdownBlock =
       title: string;
       titleTokens: InlineToken[];
       captionTokens: InlineToken[];
+      captionLines?: InlineToken[][];
     }
   | { type: 'svgFigure'; figureKey: 'ch01-log-integral'; alt: string }
   | { type: 'blockquote'; blocks: MarkdownBlock[] }
@@ -1097,17 +1098,26 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         const figureId = spaceIdx === -1 ? rest : rest.slice(0, spaceIdx);
         const rawTitle = spaceIdx === -1 ? rest : rest.slice(spaceIdx + 1).trim();
         const titleTokens = parseInlineTokens(rawTitle);
-        const captionRaw = innerLines
+        const captionLines = innerLines
           .map((l) => l.trim())
           .filter(Boolean)
-          .join(' ');
+          .map((l) => parseInlineTokens(l))
+          .filter((toks) => toks.some((tok) => tok.type !== 'text' || tok.value.trim().length > 0));
+        const captionTokens: InlineToken[] = [];
+        captionLines.forEach((lineTokens, lineIdx) => {
+          if (lineIdx > 0) {
+            captionTokens.push({ type: 'text', value: ' ' });
+          }
+          captionTokens.push(...lineTokens);
+        });
         rawBlocks.push({
           type: 'figureWidget',
           id: anchorId ?? figureId,
           figureId,
           title: inlineTokensToPlainText(titleTokens),
           titleTokens,
-          captionTokens: parseInlineTokens(captionRaw)
+          captionTokens,
+          captionLines
         });
       } else if (kind === 'details') {
         const rawSummary = rest || '詳細を表示';

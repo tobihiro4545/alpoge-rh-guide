@@ -2,6 +2,10 @@ import {
   createContext,
   Fragment,
   useContext,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
   type ReactNode
@@ -257,6 +261,229 @@ function collectBibAnchorIdsFromTokens(tokens: InlineToken[], out: string[]): vo
       collectBibAnchorIdsFromTokens(tok.children, out);
     }
   }
+}
+
+interface FigureInternalRef {
+  key: string;
+  pageId: string;
+  anchorId?: string;
+  labelTokens: InlineToken[];
+}
+
+function hasVisibleTokens(tokens: InlineToken[]): boolean {
+  return tokens.some((tok) => tok.type !== 'text' || tok.value.trim().length > 0);
+}
+
+function tokensContainAnchorId(tokens: InlineToken[], anchorId: string): boolean {
+  for (const tok of tokens) {
+    if (tok.type === 'link') {
+      if (tok.citationId === anchorId) {
+        return true;
+      }
+      if (tokensContainAnchorId(tok.children, anchorId)) {
+        return true;
+      }
+    } else if (tok.type === 'anchor') {
+      if (tok.id === anchorId) {
+        return true;
+      }
+    } else if (tok.type === 'strong' || tok.type === 'em') {
+      if (tokensContainAnchorId(tok.children, anchorId)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function sanitizeRefLabelTokens(tokens: InlineToken[]): InlineToken[] {
+  const out: InlineToken[] = [];
+  for (const tok of tokens) {
+    switch (tok.type) {
+      case 'text':
+      case 'math':
+      case 'code':
+        out.push(tok);
+        break;
+      case 'strong':
+      case 'em':
+        out.push({ ...tok, children: sanitizeRefLabelTokens(tok.children) });
+        break;
+      case 'link':
+        out.push(...sanitizeRefLabelTokens(tok.children));
+        break;
+      case 'anchor':
+      case 'marginRef':
+        break;
+    }
+  }
+  return out;
+}
+
+function extractFigureInternalRefs(
+  tokens: InlineToken[],
+  currentPageId: string
+): FigureInternalRef[] {
+  const refs: FigureInternalRef[] = [];
+  const seenTargets = new Set<string>();
+
+  const walk = (toks: InlineToken[]) => {
+    for (const tok of toks) {
+      if (tok.type === 'link') {
+        if (tok.citationId || tok.bibTargetId) {
+          continue;
+        }
+        const resolved = resolveBookHref(tok.href, currentPageId);
+        if (resolved.kind !== 'internal' || !resolved.pageId) {
+          continue;
+        }
+        const targetPage = BOOK_PAGE_MAP[resolved.pageId];
+        if (!targetPage || !isPublicStatus(targetPage.status)) {
+          continue;
+        }
+        if (targetPage.id === 'bibliography' || targetPage.kind === 'reference') {
+          continue;
+        }
+        if (targetPage.id === currentPageId && !resolved.anchorId) {
+          continue;
+        }
+        const labelTokens = sanitizeRefLabelTokens(tok.children);
+        const plainLabel = inlineTokensToPlainText(labelTokens).replace(/\s+/g, ' ').trim();
+        if (!plainLabel) {
+          continue;
+        }
+        const targetKey = `${targetPage.id}#${resolved.anchorId ?? ''}`;
+        if (seenTargets.has(targetKey)) {
+          continue;
+        }
+        seenTargets.add(targetKey);
+        refs.push({
+          key: targetKey,
+          pageId: targetPage.id,
+          anchorId: resolved.anchorId,
+          labelTokens
+        });
+      } else if (tok.type === 'strong' || tok.type === 'em') {
+        walk(tok.children);
+      }
+    }
+  };
+
+  walk(tokens);
+  return refs;
+}
+
+function getFigureShortLabel(title: string, figureId: string): string | undefined {
+  const trimmed = title.trim();
+  if (!trimmed || trimmed === figureId) {
+    return undefined;
+  }
+  const prefix = trimmed.split(/[：:]/)[0]?.trim();
+  if (!prefix || prefix === figureId) {
+    return undefined;
+  }
+  return prefix;
+}
+
+interface FigureGuideProps {
+  figureId: string;
+  figureTitle: string;
+  captionTokens: InlineToken[];
+  captionLines: InlineToken[][];
+  currentPageId: string;
+  onNavigateInternal: InternalNavigateHandler;
+  onJumpMarginNote?: (noteId: string) => void;
+  marginNotesById?: Record<string, MarginNoteItem>;
+  autoExpandAnchor?: AutoExpandAnchorRequest | null;
+}
+
+function FigureGuide({
+  figureId,
+  figureTitle,
+  captionTokens,
+  captionLines,
+  currentPageId,
+  onNavigateInternal,
+  onJumpMarginNote,
+  marginNotesById,
+  autoExpandAnchor
+}: FigureGuideProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const bodyId = useId();
+  const lastHandledTokenRef = useRef<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    if (!autoExpandAnchor) return;
+    if (lastHandledTokenRef.current === autoExpandAnchor.token) return;
+    if (tokensContainAnchorId(captionTokens, autoExpandAnchor.anchorId)) {
+      lastHandledTokenRef.current = autoExpandAnchor.token;
+      setIsOpen(true);
+    }
+  }, [autoExpandAnchor, captionTokens]);
+
+  const internalRefs = useMemo(
+    () => extractFigureInternalRefs(captionTokens, currentPageId),
+    [captionTokens, currentPageId]
+  );
+
+  if (captionLines.length === 0) {
+    return null;
+  }
+
+  const shortLabel = getFigureShortLabel(figureTitle, figureId);
+  const toggleAriaLabel = shortLabel ? `図の読み方（${shortLabel}）` : undefined;
+
+  return (
+    <div className="figure-guide">
+      <div className="figure-guide-bar">
+        <button
+          type="button"
+          className="figure-guide-toggle"
+          aria-expanded={isOpen}
+          aria-controls={bodyId}
+          aria-label={toggleAriaLabel}
+          onClick={() => setIsOpen((prev) => !prev)}
+        >
+          <span className="figure-guide-chevron" aria-hidden="true">
+            ▶
+          </span>
+          <span>図の読み方</span>
+        </button>
+        {internalRefs.length > 0 && (
+          <span className="figure-guide-refs">
+            {internalRefs.map((ref) => (
+              <a
+                key={ref.key}
+                href={`#${ref.anchorId ?? ref.pageId}`}
+                className="figure-guide-ref-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateInternal(ref.pageId, ref.anchorId);
+                }}
+              >
+                {renderInlineTokens(ref.labelTokens, currentPageId, onNavigateInternal)}
+              </a>
+            ))}
+          </span>
+        )}
+      </div>
+      {isOpen && (
+        <div id={bodyId} className="figure-guide-body">
+          {captionLines.map((lineTokens, lineIdx) => (
+            <p key={lineIdx}>
+              {renderInlineTokens(
+                lineTokens,
+                currentPageId,
+                onNavigateInternal,
+                onJumpMarginNote,
+                marginNotesById
+              )}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 interface MarkdownRendererProps {
@@ -823,10 +1050,38 @@ export function MarkdownRenderer({
             const FigureComponent = Object.prototype.hasOwnProperty.call(pageFigures, blk.figureId)
               ? pageFigures[blk.figureId]
               : undefined;
+            const captionLines =
+              blk.captionLines !== undefined
+                ? blk.captionLines
+                : hasVisibleTokens(blk.captionTokens)
+                  ? [blk.captionTokens]
+                  : [];
+            const hasCaption = captionLines.length > 0;
             return (
-              <div key={idx} id={blk.id}>
+              <div
+                key={idx}
+                id={blk.id}
+                className={
+                  FigureComponent && hasCaption ? 'figure-widget-block has-guide' : undefined
+                }
+              >
                 {FigureComponent ? (
-                  <FigureComponent />
+                  <>
+                    <FigureComponent />
+                    {hasCaption && (
+                      <FigureGuide
+                        figureId={blk.figureId}
+                        figureTitle={blk.title}
+                        captionTokens={blk.captionTokens}
+                        captionLines={captionLines}
+                        currentPageId={currentPageId}
+                        onNavigateInternal={onNavigateInternal}
+                        onJumpMarginNote={onJumpMarginNote}
+                        marginNotesById={marginNotesById}
+                        autoExpandAnchor={autoExpandAnchor}
+                      />
+                    )}
+                  </>
                 ) : (
                   <CalloutNote
                     title={
@@ -843,15 +1098,17 @@ export function MarkdownRenderer({
                     ariaLabel={hasTitle ? inlineTokensToPlainText(blk.titleTokens) : undefined}
                     variant="tip"
                   >
-                    <p>
-                      {renderInlineTokens(
-                        blk.captionTokens,
-                        currentPageId,
-                        onNavigateInternal,
-                        onJumpMarginNote,
-                        marginNotesById
-                      )}
-                    </p>
+                    {captionLines.map((lineTokens, lineIdx) => (
+                      <p key={lineIdx}>
+                        {renderInlineTokens(
+                          lineTokens,
+                          currentPageId,
+                          onNavigateInternal,
+                          onJumpMarginNote,
+                          marginNotesById
+                        )}
+                      </p>
+                    ))}
                   </CalloutNote>
                 )}
               </div>
