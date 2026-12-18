@@ -286,7 +286,7 @@ export function PerronFigure() {
         id: 'lp-env',
         kind: 'dashed',
         color: 'amber',
-        label: <MathInline tex="\psi_0(x) \pm E_\Lambda(x, T)" />
+        label: <MathInline tex="\psi_0(x) \pm B_\Lambda(x, T)" />
       });
     }
     legend.push({
@@ -441,7 +441,7 @@ export function PerronFigure() {
         color: 'amber',
         label: (
           <>
-            理論上界 <MathInline tex={`E_\\Lambda(${probeX}, T)`} />
+            理論上界 <MathInline tex={`B_\\Lambda(${probeX}, T)`} />
           </>
         )
       });
@@ -515,10 +515,10 @@ export function PerronFigure() {
           type="button"
           className={`p3-chip-btn${viewPreset === 'wide' ? ' is-active' : ''}`}
           aria-pressed={viewPreset === 'wide'}
-          aria-label="低域の跳び拡大（x ∈ [1.5, 16]、2 から 16 の素数冪ジャンプを観察）"
+          aria-label="低域の跳び拡大（x ∈ [1.5, 16.4]、2 から 16 の素数冪ジャンプを観察）"
           onClick={() => setViewPreset('wide')}
         >
-          低域の跳び拡大（x ∈ [1.5, 16]）
+          低域の跳び拡大（x ∈ [1.5, 16.4]）
         </button>
         <button
           type="button"
@@ -581,8 +581,9 @@ export function PerronFigure() {
         <>
           ※ <strong>数値計算・上界表示と証明の区別</strong>：本図の <MathInline tex="P_T(x)" /> は
           Euler-Maclaurin 公式（<MathInline tex="N=120,\, B_2\text{–}B_{18}" />）と Gauss-Legendre
-          求積による直接数値積分であり、定理 26.1(1) の理論上界{' '}
-          <MathInline tex="E_\Lambda(x, T)" /> は <MathInline tex="n \le 128" /> の有限和と{' '}
+          求積による直接数値積分であり、定理 26.1(1) の{' '}
+          <MathInline tex="\lvert E_\Lambda(x, T)\rvert" /> を上から抑える理論上界{' '}
+          <MathInline tex="B_\Lambda(x, T)" /> は <MathInline tex="n \le 128" /> の有限和と{' '}
           <MathInline tex="n > 128" /> の積分尾部上界を浮動小数点で近似表示したものです
           （区間演算等による検証済み保証ではなく、厳密な数学的証明を代替しません）。
         </>
@@ -599,8 +600,8 @@ export function PerronFigure() {
           note={
             viewPreset === 'wide'
               ? leftPlot.envelopeClipped
-                ? 'x ∈ [1.5, 16]（16=2⁴ 跳び含む・上界は主曲線優先でクリップ）'
-                : 'x ∈ [1.5, 16]（2,3,4,5,7,8,9,11,13,16 の跳び）'
+                ? 'x ∈ [1.5, 16.4]（16=2⁴ 跳び含む・上界は主曲線優先でクリップ）'
+                : 'x ∈ [1.5, 16.4]（2,3,4,5,7,8,9,11,13,16 の跳び）'
               : leftPlot.envelopeClipped
                 ? 'x = 13 近傍拡大（上界は主曲線優先でクリップ）'
                 : 'x = 13 近傍拡大（12.5, 13.0, 13.02 を対比）'
@@ -773,12 +774,12 @@ export function PerronFigure() {
                 type="checkbox"
                 className="p3-toggle-input"
                 checked={showBound}
-                aria-label="補題 26.1・定理 26.1(1) の理論誤差包絡線 ±E_Λ(x, T) を表示"
+                aria-label="補題 26.1・定理 26.1(1) の理論誤差包絡線 ±B_Λ(x, T) を表示"
                 onChange={(e) => setShowBound(e.target.checked)}
               />
               <span>
                 補題 26.1・定理 26.1(1) の理論誤差包絡線{' '}
-                <MathInline tex="\pm E_\Lambda(x, T)" /> を表示
+                <MathInline tex="\pm B_\Lambda(x, T)" /> を表示
               </span>
             </label>
           </div>
@@ -822,7 +823,7 @@ export function PerronFigure() {
             </div>
             <div className="p3-readout-row">
               <dt className="p3-readout-key">
-                定理 26.1(1) 理論上界（浮動小数点近似）
+                定理 26.1(1) 理論上界 <MathInline tex="B_\Lambda(x_0, T)" />（浮動小数点近似）
               </dt>
               <dd className="p3-readout-val is-amber">
                 {formatScientific(readout.bound.total, 3)}
