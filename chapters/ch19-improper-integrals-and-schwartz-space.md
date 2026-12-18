@@ -70,13 +70,13 @@ $$
 
 がすべての$x \in \mathbb{R}$で成り立つため、すべての$m, k \in \mathbb{Z}_{\ge 0}$で$\lVert g_a\rVert_{m, k} < \infty$、すなわち$g_a \in \mathcal{S}(\mathbb{R})$である。さらに多項式と$g_a$の積$P(x)e^{-\pi a x^2}$も、あるいは<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で構成するコンパクト台を持つ滑らかな関数族$C_c^\infty(\mathbb{R})$（台が有界閉区間$[-R, R]$に収まる$C^\infty$級関数は$\lvert x\rvert > R$で恒等的に$0$ゆえ、自動的に$\lVert f\rVert_{m,k} < \infty$となる）もすべて$\mathcal{S}(\mathbb{R})$に属する！
 
-また、任意の$f \in \mathcal{S}(\mathbb{R})$に対して、$\lvert x\rvert \le 1$では$\lvert f(x)\rvert \le \lVert f\rVert_{0,0}$、$\lvert x\rvert > 1$では$\lvert f(x)\rvert \le \lVert f\rVert_{2,0} x^{-2}$であるから、すべての$x \in \mathbb{R}$で
+また、任意の$f \in \mathcal{S}(\mathbb{R})$に対して、$(1 + x^2)\lvert f(x)\rvert = \lvert f(x)\rvert + \lvert x^2 f(x)\rvert \le \lVert f\rVert_{0,0} + \lVert f\rVert_{2,0}$と足せば、すべての$x \in \mathbb{R}$で直ちに
 
 $$
 \lvert f(x)\rvert \le \frac{\lVert f\rVert_{0,0} + \lVert f\rVert_{2,0}}{1 + x^2}
 $$
 
-（より一般に任意の$m \in \mathbb{Z}_{\ge 0}$と$k \in \mathbb{Z}_{\ge 0}$に対し$\lvert f^{(k)}(x)\rvert \le \frac{\lVert f\rVert_{0,k} + \lVert f\rVert_{m,k}}{1 + \lvert x\rvert^m}$）が成り立つ。$\int_{-\infty}^{\infty}\frac{dx}{1 + x^2} = \pi < \infty$ゆえ、$f$およびすべての導関数$x^m f^{(k)}(x)$は$\mathbb{R}$上で**絶対可積分**であり、$\widehat{f}(y)$はすべての$y \in \mathbb{R}$で絶対収束する。
+が従う。同様に任意の$m, k \in \mathbb{Z}_{\ge 0}$に対しても、$(1 + x^2)\lvert x^m f^{(k)}(x)\rvert = \lvert x^m f^{(k)}(x)\rvert + \lvert x^{m+2} f^{(k)}(x)\rvert \le \lVert f\rVert_{m,k} + \lVert f\rVert_{m+2,k}$より$\lvert x^m f^{(k)}(x)\rvert \le \frac{\lVert f\rVert_{m,k} + \lVert f\rVert_{m+2,k}}{1 + x^2}$がすべての$x \in \mathbb{R}$で成り立つ。$\int_{-\infty}^{\infty}\frac{dx}{1 + x^2} = \pi < \infty$ゆえ、$f$および多項式$x^m$を掛けたすべての導関数$x^m f^{(k)}(x)$（したがって任意の多項式を掛けた導関数）は$\mathbb{R}$上で**絶対可積分**であり、$\widehat{f}(y)$はすべての$y \in \mathbb{R}$で絶対収束する。
 
 さらに$\mathcal{S}(\mathbb{R})$は線型空間であり、$f, g \in \mathcal{S}(\mathbb{R})$の積$fg$（ライプニッツ則より）、多項式乗算$x^m f(x)$、微分$f^{(k)}(x)$について閉じている（<!--ex:improper-schwartz#exr-19-2|問題 {n}.2-->[問題 19.2](../exercises/ex19.md#exr-19-2)<!--/ex-->）。加えて平行移動$f_h(x) := f(x - h)$（$h \in \mathbb{R}$）と定数倍スケーリング$D_a f(x) := f(ax)$（$a \in \mathbb{R} \setminus \{0\}$）についても閉じている：実際、$u = x - h$とおいて$x^m = (u + h)^m$を二項展開すれば$\lVert f_h\rVert_{m, k} \le \sum_{j=0}^m \binom{m}{j}\lvert h\rvert^{m-j}\lVert f\rVert_{j, k} < \infty$が得られ、また$u = ax$とおけば$(D_a f)^{(k)}(x) = a^k f^{(k)}(u)$より$\lVert D_a f\rVert_{m, k} = \lvert a\rvert^{k - m}\lVert f\rVert_{m, k} < \infty$となる。
 
