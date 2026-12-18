@@ -853,7 +853,7 @@ function useElementWidth(ref: RefObject<HTMLElement>, fallbackWidth: number): nu
 }
 
 /* ============================================================================
- * メインコンポーネント：対話型図解 15.1
+ * メインコンポーネント：対話型図解 16.1
  * ============================================================================ */
 
 export function HadamardFigure() {
@@ -1477,11 +1477,11 @@ export function HadamardFigure() {
   return (
     <section
       className="hf-fig"
-      aria-label="対話型図解 15.1：一次標準因子 E_1(w) とアダマール標準積の収束・下界挙動"
+      aria-label="対話型図解 16.1：一次標準因子 E_1(w) とアダマール標準積の収束・下界挙動"
     >
       <div className="hf-head">
         <h4 className="hf-title">
-          対話型図解 15.1：一次標準因子 <MathInline tex="E_1(w)" /> とアダマール標準積の収束・下界挙動
+          対話型図解 16.1：一次標準因子 <MathInline tex="E_1(w)" /> とアダマール標準積の収束・下界挙動
         </h4>
         <p className="hf-sub">
           単純因子 <MathInline tex="E_0(w) = 1 - w" /> と一次標準因子{' '}
@@ -2007,7 +2007,7 @@ export function HadamardFigure() {
           >
             {leftTab === 'cancel' ? (
               <>
-                <MathInline tex="\lvert w\rvert \le 1" /> に限れば <MathInline tex="\lvert E_1(w) - 1\rvert \le \lvert w\rvert^2" />（補題 15.2 (3)）がすべての偏角で成り立ち、<MathInline tex="w \to 0" /> で <MathInline tex="\lvert E_0(w) - 1\rvert = \lvert w\rvert" /> より速く 2 次で 0 へ潰れます。<MathInline tex="\lvert w\rvert > 1" /> では一般には成り立ちません（例：<MathInline tex="w = 2" /> で <MathInline tex="\lvert E_1(2) - 1\rvert = e^2 + 1 \approx 8.39 > 4" />）。
+                <MathInline tex="\lvert w\rvert \le 1" /> に限れば <MathInline tex="\lvert E_1(w) - 1\rvert \le \lvert w\rvert^2" />（補題 16.2 (3)）がすべての偏角で成り立ち、<MathInline tex="w \to 0" /> で <MathInline tex="\lvert E_0(w) - 1\rvert = \lvert w\rvert" /> より速く 2 次で 0 へ潰れます。<MathInline tex="\lvert w\rvert > 1" /> では一般には成り立ちません（例：<MathInline tex="w = 2" /> で <MathInline tex="\lvert E_1(2) - 1\rvert = e^2 + 1 \approx 8.39 > 4" />）。
               </>
             ) : model === 'gamma-inv' ? (
               <>
@@ -2933,8 +2933,8 @@ export function HadamardFigure() {
               <dd className="hf-readout-sub">
                 最近零点半径 <MathInline tex={`\\rho_{\\text{near}} = ${avoidance.nearestZeroRadius.toFixed(4)}`} />（区間上下端の外側も含めて判定）。
                 {avoidance.isOrderLe1Model
-                  ? '定理 15.1 の R⁻² 下界保証は位数 1 以下かつ十分大きい R で成立（小さい R では無条件保証ではない）。'
-                  : '位数 2 モデルでは定理 15.1 のステップ 2 保証の対象外（数値観察と証明を区別）。'}
+                  ? '定理 16.1 の R⁻² 下界保証は位数 1 以下かつ十分大きい R で成立（小さい R では無条件保証ではない）。'
+                  : '位数 2 モデルでは定理 16.1 のステップ 2 保証の対象外（数値観察と証明を区別）。'}
               </dd>
             </div>
 
@@ -2965,7 +2965,7 @@ export function HadamardFigure() {
           >
             {model === 'gamma-inv' && factor === 'E1' ? (
               <>
-                <strong>1/Γ 型 × <MathInline tex="E_1" />（定理 15.1 の標準状況）：</strong>
+                <strong>1/Γ 型 × <MathInline tex="E_1" />（定理 16.1 の標準状況）：</strong>
                 <MathInline tex="\sum \lvert a_n\rvert^{-1} = \sum 1/n = \infty" /> でも、任意のコンパクト集合 <MathInline tex="\lvert z\rvert \le M" /> 上では <MathInline tex="n \ge \max(1, M)" /> で <MathInline tex="\lvert -z/n\rvert \le 1" /> となり、1 次打消し <MathInline tex="\lvert E_1(w) - 1\rvert \le \lvert w\rvert^2" />（<MathInline tex="\lvert w\rvert \le 1" />）から尾部の各項が <MathInline tex="\lvert E_1(-z/n) - 1\rvert \le M^2/n^2" /> で抑えられ <MathInline tex="\sum M^2/n^2 < \infty" /> となるため、標準積は絶対・広義一様収束します。
               </>
             ) : model === 'gamma-inv' && factor === 'E0' ? (
@@ -2986,7 +2986,7 @@ export function HadamardFigure() {
             ) : (
               <>
                 <strong>位数 2 の 4 点組（<MathInline tex="\pm\sqrt{n},\ \pm i\sqrt{n}" />）：</strong>
-                <MathInline tex="E_1(w) - 1 = -w^2/2 + O(\lvert w\rvert^3)" /> より <MathInline tex="z = 1/2" /> では 1 因子当たり <MathInline tex="\sim 1/(8n)" />（各組 <MathInline tex="\sim 1/(2n)" />）となるため、<strong><MathInline tex="E_1" /> でも因子別偏差の絶対値和は <MathInline tex="N \to \infty" /> で対数的に発散</strong>します（<MathInline tex="E_0" /> は各組 <MathInline tex="2/\sqrt{n}" /> でより速く増大）。一方で各 <MathInline tex="n" /> の 4 点を組にして掛けると指数の和が <MathInline tex="0" />（指数因子の積が <MathInline tex="1" />）となって <MathInline tex="j = 0, 1" /> に対し <MathInline tex="\prod_{\varepsilon \in \{\pm 1, \pm i\}} E_j(z/(\varepsilon\sqrt{n})) = 1 - z^4/n^2" /> を満たすため、組単位の部分積列 <MathInline tex="P_N(z)" /> は <MathInline tex="N \to \infty" /> で <MathInline tex="E_0,\ E_1" /> ともに <MathInline tex="\sin(\pi z^2)/(\pi z^2)" />（<MathInline tex="z = 0" /> では値 <MathInline tex="1" /> に延長）へ収束します（固定比較点 <MathInline tex="z = 1/2" /> では対数絶対値が <MathInline tex="\log(2\sqrt{2}/\pi)" /> へ収束）。また半径 <MathInline tex="R" /> 以下の零点数 <MathInline tex="4\lfloor R^2\rfloor" /> は補題 15.2 の位数 1 以下での上界 <MathInline tex="O(R^{3/2})" /> と両立しないため、定理 15.1 の位数 1 以下を仮定する下界・回避証明は適用できません。
+                <MathInline tex="E_1(w) - 1 = -w^2/2 + O(\lvert w\rvert^3)" /> より <MathInline tex="z = 1/2" /> では 1 因子当たり <MathInline tex="\sim 1/(8n)" />（各組 <MathInline tex="\sim 1/(2n)" />）となるため、<strong><MathInline tex="E_1" /> でも因子別偏差の絶対値和は <MathInline tex="N \to \infty" /> で対数的に発散</strong>します（<MathInline tex="E_0" /> は各組 <MathInline tex="2/\sqrt{n}" /> でより速く増大）。一方で各 <MathInline tex="n" /> の 4 点を組にして掛けると指数の和が <MathInline tex="0" />（指数因子の積が <MathInline tex="1" />）となって <MathInline tex="j = 0, 1" /> に対し <MathInline tex="\prod_{\varepsilon \in \{\pm 1, \pm i\}} E_j(z/(\varepsilon\sqrt{n})) = 1 - z^4/n^2" /> を満たすため、組単位の部分積列 <MathInline tex="P_N(z)" /> は <MathInline tex="N \to \infty" /> で <MathInline tex="E_0,\ E_1" /> ともに <MathInline tex="\sin(\pi z^2)/(\pi z^2)" />（<MathInline tex="z = 0" /> では値 <MathInline tex="1" /> に延長）へ収束します（固定比較点 <MathInline tex="z = 1/2" /> では対数絶対値が <MathInline tex="\log(2\sqrt{2}/\pi)" /> へ収束）。また半径 <MathInline tex="R" /> 以下の零点数 <MathInline tex="4\lfloor R^2\rfloor" /> は補題 16.2 の位数 1 以下での上界 <MathInline tex="O(R^{3/2})" /> と両立しないため、定理 16.1 の位数 1 以下を仮定する下界・回避証明は適用できません。
               </>
             )}
           </div>
@@ -3004,14 +3004,14 @@ export function HadamardFigure() {
             「正弦型・<MathInline tex="E_0" />」と「位数2・<MathInline tex="E_1" />」で、上段の<strong>因子別偏差の累積和</strong>は <MathInline tex="N" /> とともに増え続けるのに、下段の<strong>組単位の部分積列の対数絶対値</strong>は <MathInline tex="N \to \infty" /> で収束する理由を、組ごとの積 <MathInline tex="1 - z^2/n^2" /> および <MathInline tex="1 - z^4/n^2" /> と結びつけて確かめてください。
           </li>
           <li>
-            「位数2」モデルで <MathInline tex="R = 1.5,\ 2.0,\ 3.0,\ 6.0" /> と動かし、区間 <MathInline tex="[R, 2R]" /> の最大隙間の中点 <MathInline tex="r" /> の最近距離 <MathInline tex="d_{\min}(r)" /> が小さい <MathInline tex="R" /> では <MathInline tex="R^{-2}" /> を下回ること、そして定理 15.1 の結論が「位数 1 以下かつ十分大きい <MathInline tex="R" />」でのみ保証されることを確認してください。
+            「位数2」モデルで <MathInline tex="R = 1.5,\ 2.0,\ 3.0,\ 6.0" /> と動かし、区間 <MathInline tex="[R, 2R]" /> の最大隙間の中点 <MathInline tex="r" /> の最近距離 <MathInline tex="d_{\min}(r)" /> が小さい <MathInline tex="R" /> では <MathInline tex="R^{-2}" /> を下回ること、そして定理 16.1 の結論が「位数 1 以下かつ十分大きい <MathInline tex="R" />」でのみ保証されることを確認してください。
           </li>
         </ol>
       </div>
 
       {/* 数値観察と証明の区別 */}
       <p className="hf-disclaimer">
-        ※ 本図解のグラフと読み取り値は、有限組数 <MathInline tex="N \in [2, 60]" />・評価半径 <MathInline tex="R \in [1.5, 10.0]" /> に対する倍精度浮動小数点演算（小引数領域での級数展開・<MathInline tex="\operatorname{log1p}" /> を用いた安定計算）による<strong>有限の数値観察</strong>です。区間 <MathInline tex="[R, 2R]" /> の隙間中点 <MathInline tex="r" /> と最近距離 <MathInline tex="d_{\min}(r)" /> は打切り <MathInline tex="N" /> と独立に全無限零点列と区間端点（および区間上下端の外側）から算出しています。特定の有限例や対称配置で <MathInline tex="d_{\min}(r) \ge R^{-2}" /> や群化積の収束が観察されても、それは一般の位数 1 以下整関数に対する補題 15.2・定理 15.1（位数 1 以下かつ十分大きい <MathInline tex="R" /> での零点回避と標準積の下界・分解）の厳密な証明を代替するものではありません。
+        ※ 本図解のグラフと読み取り値は、有限組数 <MathInline tex="N \in [2, 60]" />・評価半径 <MathInline tex="R \in [1.5, 10.0]" /> に対する倍精度浮動小数点演算（小引数領域での級数展開・<MathInline tex="\operatorname{log1p}" /> を用いた安定計算）による<strong>有限の数値観察</strong>です。区間 <MathInline tex="[R, 2R]" /> の隙間中点 <MathInline tex="r" /> と最近距離 <MathInline tex="d_{\min}(r)" /> は打切り <MathInline tex="N" /> と独立に全無限零点列と区間端点（および区間上下端の外側）から算出しています。特定の有限例や対称配置で <MathInline tex="d_{\min}(r) \ge R^{-2}" /> や群化積の収束が観察されても、それは一般の位数 1 以下整関数に対する補題 16.2・定理 16.1（位数 1 以下かつ十分大きい <MathInline tex="R" /> での零点回避と標準積の下界・分解）の厳密な証明を代替するものではありません。
       </p>
     </section>
   );

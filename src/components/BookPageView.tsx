@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useMemo, useRef, type RefObject } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
 import { BOOK_PAGES } from '../data/bookCatalog';
 import { useMarginNotesLayout, type MarginSlotDescriptor } from '../hooks/useMarginNotesLayout';
 import type {
@@ -8,92 +8,75 @@ import type {
 } from '../types/content';
 import {
   extractPageMarginData,
-  inlineTokensToPlainText,
-  parseInlineTokens,
-  parseMarkdownBlocks,
-  type MarkdownBlock
+  parseInlineTokens
 } from '../utils/markdownParser';
+import {
+  preparePageMarkdownWithCitations,
+  type BibBacklinkEntry,
+  type BibBacklinksMap
+} from '../utils/citationBacklinks';
 import { isPublicStatus } from '../utils/pageStatus';
+import { BibBacklinksProvider, type ActiveBibOrigin } from './BibBacklinks';
 import { MarginNoteCard } from './MarginNoteCard';
-import { MarkdownRenderer, renderInlineTokens } from './MarkdownRenderer';
+import {
+  CitationRenderScopeProvider,
+  MarkdownRenderer,
+  renderInlineTokens,
+  type AutoExpandAnchorRequest,
+  type NavigationOriginMeta
+} from './MarkdownRenderer';
 import { PrerequisitesBox } from './PrerequisitesBox';
 import { StatusBadge } from './StatusBadge';
 
 interface BookPageViewProps {
   page: BookPageNavItem;
   proseRef: RefObject<HTMLElement>;
-  onNavigatePage: (pageId: string, anchorId?: string, recordReturn?: boolean, targetDesc?: string) => void;
+  bibBacklinks?: BibBacklinksMap;
+  activeBibOrigin?: ActiveBibOrigin | null;
+  autoExpandAnchor?: AutoExpandAnchorRequest | null;
+  onNavigatePage: (
+    pageId: string,
+    anchorId?: string,
+    recordReturn?: boolean,
+    targetDesc?: string,
+    originMeta?: NavigationOriginMeta
+  ) => void;
   onNavigateSource: (ref: PrerequisiteSourceRef) => void;
-}
-
-function splitChapterForIntegratedExercises(blocks: MarkdownBlock[]): {
-  beforeExercises: MarkdownBlock[];
-  exercisesSectionHeading: Extract<MarkdownBlock, { type: 'heading' }> | null;
-  exercisesIntro: MarkdownBlock[];
-  afterExercises: MarkdownBlock[];
-} {
-  const exIdx = blocks.findIndex(
-    (b) =>
-      b.type === 'heading' &&
-      b.level === 2 &&
-      inlineTokensToPlainText(b.tokens).includes('演習問題')
-  );
-  if (exIdx === -1) {
-    return {
-      beforeExercises: blocks,
-      exercisesSectionHeading: null,
-      exercisesIntro: [],
-      afterExercises: []
-    };
-  }
-
-  let endExIdx = blocks.length;
-  for (let i = exIdx + 1; i < blocks.length; i += 1) {
-    const b = blocks[i];
-    if (
-      b.type === 'hr' ||
-      (b.type === 'callout' && b.isHistoricalColumn) ||
-      (b.type === 'heading' && b.level === 2)
-    ) {
-      endExIdx = i;
-      break;
-    }
-  }
-
-  return {
-    beforeExercises: blocks.slice(0, exIdx),
-    exercisesSectionHeading: blocks[exIdx] as Extract<MarkdownBlock, { type: 'heading' }>,
-    exercisesIntro: blocks.slice(exIdx + 1, endExIdx),
-    afterExercises: blocks.slice(endExIdx)
-  };
+  onNavigateFromBibliography?: (
+    entry: BibBacklinkEntry,
+    bibKey?: string,
+    focusTarget?: boolean
+  ) => void;
 }
 
 export function BookPageView({
   page,
   proseRef,
+  bibBacklinks,
+  activeBibOrigin = null,
+  autoExpandAnchor = null,
   onNavigatePage,
-  onNavigateSource
+  onNavigateSource,
+  onNavigateFromBibliography
 }: BookPageViewProps) {
   const marginRef = useRef<HTMLDivElement>(null);
   const isPublic = isPublicStatus(page.status);
+  const isBibliography = page.id === 'bibliography';
 
-  const parsedMain = useMemo(() => {
-    if (!page.rawMarkdown || !isPublic) return [];
-    return parseMarkdownBlocks(page.rawMarkdown, { stripTopH1: true });
-  }, [page.rawMarkdown, isPublic]);
-
-  const parsedExercises = useMemo(() => {
-    if (!page.rawExerciseMarkdown || !isPublic) return [];
-    return parseMarkdownBlocks(page.rawExerciseMarkdown, { stripTopH1: true });
-  }, [page.rawExerciseMarkdown, isPublic]);
-
-  const splitContent = useMemo(
-    () =>
-      isPublic && page.rawExerciseMarkdown
-        ? splitChapterForIntegratedExercises(parsedMain)
-        : null,
-    [isPublic, page.rawExerciseMarkdown, parsedMain]
-  );
+  const { parsedMain, parsedExercises, splitContent } = useMemo(() => {
+    if (!isPublic || !page.rawMarkdown) {
+      return {
+        parsedMain: [],
+        parsedExercises: [],
+        splitContent: null
+      };
+    }
+    return preparePageMarkdownWithCitations(
+      page.id,
+      page.rawMarkdown,
+      page.rawExerciseMarkdown
+    );
+  }, [page.id, page.rawMarkdown, page.rawExerciseMarkdown, isPublic]);
 
   const titleTokens = useMemo(() => parseInlineTokens(page.title), [page.title]);
 
@@ -126,6 +109,32 @@ export function BookPageView({
     hasMarginContent
   );
 
+  useEffect(() => {
+    if (!hasMarginContent) return;
+    if (typeof document === 'undefined' || typeof document.fonts?.ready?.then !== 'function') {
+      return;
+    }
+    let cancelled = false;
+    let rafId = 0;
+    document.fonts.ready.then(
+      () => {
+        if (cancelled) return;
+        rafId = window.requestAnimationFrame(() => {
+          if (!cancelled) {
+            recalculate();
+          }
+        });
+      },
+      () => {
+        // ignore font loading rejection
+      }
+    );
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [hasMarginContent, recalculate]);
+
   const jumpToMarginNote = useCallback((noteId: string) => {
     const inlineEl = document.getElementById(`inline-${noteId}`);
     if (inlineEl && inlineEl.offsetParent !== null) {
@@ -142,10 +151,26 @@ export function BookPageView({
   }, []);
 
   const handleLinkNavigate = useCallback(
-    (targetPageId: string, anchorId?: string, targetDesc?: string) => {
-      onNavigatePage(targetPageId, anchorId, true, targetDesc);
+    (
+      targetPageId: string,
+      anchorId?: string,
+      targetDesc?: string,
+      originMeta?: NavigationOriginMeta
+    ) => {
+      onNavigatePage(targetPageId, anchorId, true, targetDesc, originMeta);
     },
     [onNavigatePage]
+  );
+
+  const handleBacklinkJump = useCallback(
+    (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => {
+      if (onNavigateFromBibliography) {
+        onNavigateFromBibliography(entry, bibKey, focusTarget);
+        return;
+      }
+      onNavigatePage(entry.pageId, entry.id, true, bibKey);
+    },
+    [onNavigateFromBibliography, onNavigatePage]
   );
 
   const currentIdx = BOOK_PAGES.findIndex((p) => p.id === page.id);
@@ -268,6 +293,12 @@ export function BookPageView({
           </h1>
         </header>
 
+        {isBibliography && (
+          <p className="bib-backlinks-guide" data-bib-backlinks-guide="true">
+            引用先が1か所なら<strong>↑章名</strong>から、複数なら件数ボタンを開いて章ごとの節名から移動できます。本文から来た場合は<strong>↩ 元の箇所</strong>で戻れます。
+          </p>
+        )}
+
         {splitContent ? (
           <>
             <MarkdownRenderer
@@ -277,6 +308,7 @@ export function BookPageView({
               onJumpMarginNote={jumpToMarginNote}
               onNavigateInternal={handleLinkNavigate}
               onNavigateSourceRef={onNavigateSource}
+              autoExpandAnchor={autoExpandAnchor}
             />
 
             {splitContent.exercisesSectionHeading && (
@@ -297,6 +329,7 @@ export function BookPageView({
                   onJumpMarginNote={jumpToMarginNote}
                   onNavigateInternal={handleLinkNavigate}
                   onNavigateSourceRef={onNavigateSource}
+                  autoExpandAnchor={autoExpandAnchor}
                 />
                 <MarkdownRenderer
                   blocks={parsedExercises}
@@ -305,6 +338,7 @@ export function BookPageView({
                   onJumpMarginNote={jumpToMarginNote}
                   onNavigateInternal={handleLinkNavigate}
                   onNavigateSourceRef={onNavigateSource}
+                  autoExpandAnchor={autoExpandAnchor}
                   groupExercises
                 />
               </Fragment>
@@ -317,8 +351,25 @@ export function BookPageView({
               onJumpMarginNote={jumpToMarginNote}
               onNavigateInternal={handleLinkNavigate}
               onNavigateSourceRef={onNavigateSource}
+              autoExpandAnchor={autoExpandAnchor}
             />
           </>
+        ) : isBibliography ? (
+          <BibBacklinksProvider
+            backlinksByBibId={bibBacklinks}
+            activeOrigin={activeBibOrigin}
+            onJumpToCitation={handleBacklinkJump}
+          >
+            <MarkdownRenderer
+              blocks={parsedMain}
+              currentPageId={page.id}
+              marginNotesById={marginNotesById}
+              onJumpMarginNote={jumpToMarginNote}
+              onNavigateInternal={handleLinkNavigate}
+              onNavigateSourceRef={onNavigateSource}
+              autoExpandAnchor={autoExpandAnchor}
+            />
+          </BibBacklinksProvider>
         ) : (
           <MarkdownRenderer
             blocks={parsedMain}
@@ -327,6 +378,7 @@ export function BookPageView({
             onJumpMarginNote={jumpToMarginNote}
             onNavigateInternal={handleLinkNavigate}
             onNavigateSourceRef={onNavigateSource}
+            autoExpandAnchor={autoExpandAnchor}
           />
         )}
 
@@ -339,34 +391,38 @@ export function BookPageView({
         aria-label="前提知識とマージンノート"
         style={hasMarginContent && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
       >
-        {hasMarginContent &&
-          marginSlots.map((slot) => (
-            <div
-              key={slot.id}
-              data-margin-card={slot.id}
-              className="margin-item-positioned"
-              style={{
-                top: positions[slot.id],
-                visibility: positions[slot.id] === undefined ? 'hidden' : undefined
-              }}
-            >
-              {slot.kind === 'prereq' ? (
-                <PrerequisitesBox
-                  items={slot.items}
-                  currentPageId={page.id}
-                  onNavigateInternal={handleLinkNavigate}
-                  onNavigateSource={onNavigateSource}
-                  onExpandChange={recalculate}
-                />
-              ) : (
-                <MarginNoteCard
-                  note={slot.note}
-                  currentPageId={page.id}
-                  onNavigate={handleLinkNavigate}
-                />
-              )}
-            </div>
-          ))}
+        <CitationRenderScopeProvider scope="margin-desktop">
+          {hasMarginContent &&
+            marginSlots.map((slot) => (
+              <div
+                key={slot.id}
+                data-margin-card={slot.id}
+                className="margin-item-positioned"
+                style={{
+                  top: positions[slot.id],
+                  visibility: positions[slot.id] === undefined ? 'hidden' : undefined
+                }}
+              >
+                {slot.kind === 'prereq' ? (
+                  <PrerequisitesBox
+                    items={slot.items}
+                    currentPageId={page.id}
+                    onNavigateInternal={handleLinkNavigate}
+                    onNavigateSource={onNavigateSource}
+                    onExpandChange={recalculate}
+                    autoExpandAnchorId={autoExpandAnchor?.anchorId}
+                    autoExpandToken={autoExpandAnchor?.token}
+                  />
+                ) : (
+                  <MarginNoteCard
+                    note={slot.note}
+                    currentPageId={page.id}
+                    onNavigate={handleLinkNavigate}
+                  />
+                )}
+              </div>
+            ))}
+        </CitationRenderScopeProvider>
       </aside>
     </div>
   );

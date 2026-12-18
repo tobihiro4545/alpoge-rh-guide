@@ -857,7 +857,7 @@ const DEGREE_SOFT_VAR: Record<PartThreeColorToken, string> = {
 };
 
 /* ============================================================================
- * 対話型図解 28.1：フロベニウス軌道・固定体・最小多項式（fig-28-01）
+ * 対話型図解 34.1：フロベニウス軌道・固定体・最小多項式（fig-34-01）
  * ============================================================================ */
 
 export function FrobeniusFigure() {
@@ -1035,10 +1035,10 @@ export function FrobeniusFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 28.1：フロベニウス写像の軌道分解、固定体と部分体束、および最小多項式の対応"
+      ariaLabel="対話型図解 34.1：フロベニウス写像の軌道分解、固定体と部分体束、および最小多項式の対応"
       title={
         <>
-          対話型図解 28.1：フロベニウス写像 <MathInline tex="\sigma(x)=x^q" /> の軌道・固定体・最小多項式
+          対話型図解 34.1：フロベニウス写像 <MathInline tex="\sigma(x)=x^q" /> の軌道・固定体・最小多項式
         </>
       }
       subtitle={

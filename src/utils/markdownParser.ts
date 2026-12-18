@@ -12,7 +12,13 @@ export type InlineToken =
   | { type: 'code'; value: string }
   | { type: 'strong'; children: InlineToken[] }
   | { type: 'em'; children: InlineToken[] }
-  | { type: 'link'; href: string; children: InlineToken[] }
+  | {
+      type: 'link';
+      href: string;
+      children: InlineToken[];
+      citationId?: string;
+      bibTargetId?: string;
+    }
   | { type: 'anchor'; id: string }
   | { type: 'marginRef'; noteId: string; markerNumber: number };
 
@@ -68,8 +74,9 @@ export type MarkdownBlock =
       title: string;
       titleTokens: InlineToken[];
       captionTokens: InlineToken[];
+      captionLines?: InlineToken[][];
     }
-  | { type: 'svgFigure'; figureKey: 'ch00-log-integral'; alt: string }
+  | { type: 'svgFigure'; figureKey: 'ch01-log-integral'; alt: string }
   | { type: 'blockquote'; blocks: MarkdownBlock[] }
   | { type: 'table'; id?: string; headers: InlineToken[][]; rows: InlineToken[][][] }
   | { type: 'list'; ordered: boolean; start?: number; items: ListItemAst[] }
@@ -391,7 +398,7 @@ export function parseInlineTokens(raw: string): InlineToken[] {
 }
 
 function splitTableCells(line: string): string[] {
-  let trimmed = line.trim();
+  let trimmed = stripSyncComments(line).trim();
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
   if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
 
@@ -1091,17 +1098,26 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
         const figureId = spaceIdx === -1 ? rest : rest.slice(0, spaceIdx);
         const rawTitle = spaceIdx === -1 ? rest : rest.slice(spaceIdx + 1).trim();
         const titleTokens = parseInlineTokens(rawTitle);
-        const captionRaw = innerLines
+        const captionLines = innerLines
           .map((l) => l.trim())
           .filter(Boolean)
-          .join(' ');
+          .map((l) => parseInlineTokens(l))
+          .filter((toks) => toks.some((tok) => tok.type !== 'text' || tok.value.trim().length > 0));
+        const captionTokens: InlineToken[] = [];
+        captionLines.forEach((lineTokens, lineIdx) => {
+          if (lineIdx > 0) {
+            captionTokens.push({ type: 'text', value: ' ' });
+          }
+          captionTokens.push(...lineTokens);
+        });
         rawBlocks.push({
           type: 'figureWidget',
           id: anchorId ?? figureId,
           figureId,
           title: inlineTokensToPlainText(titleTokens),
           titleTokens,
-          captionTokens: parseInlineTokens(captionRaw)
+          captionTokens,
+          captionLines
         });
       } else if (kind === 'details') {
         const rawSummary = rest || '詳細を表示';
@@ -1171,10 +1187,10 @@ export function parseMarkdownBlocks(rawMd: string, options: ParseOptions = {}): 
     const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       pendingAnchor = undefined;
-      if (imgMatch[2].includes('ch00-log-integral.svg')) {
+      if (imgMatch[2].includes('ch01-log-integral.svg')) {
         rawBlocks.push({
           type: 'svgFigure',
-          figureKey: 'ch00-log-integral',
+          figureKey: 'ch01-log-integral',
           alt: imgMatch[1]
         });
       }

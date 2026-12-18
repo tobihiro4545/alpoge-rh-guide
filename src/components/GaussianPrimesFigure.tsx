@@ -967,7 +967,7 @@ function ResidueModPSvg({
 }
 
 /* ============================================================================
- * メイン対話図コンポーネント：fig-43-01（ガウス整数で素数はどう分かれるか）
+ * メイン対話図コンポーネント：fig-54-01（ガウス整数で素数はどう分かれるか）
  * ============================================================================ */
 
 export function GaussianPrimesFigure() {
@@ -1039,8 +1039,8 @@ export function GaussianPrimesFigure() {
   return (
     <div className="gp-root">
       <PartThreeFigure
-        ariaLabel="図 43.1 ガウス整数で素数はどう分かれるか"
-        title={<>図 43.1　ガウス整数で素数はどう分かれるか（<MathInline tex={`p=${analysis.p}`} />）</>}
+        ariaLabel="図 54.1 ガウス整数で素数はどう分かれるか"
+        title={<>図 54.1　ガウス整数で素数はどう分かれるか（<MathInline tex={`p=${analysis.p}`} />）</>}
         subtitle="点を選ぶと、対応する根と単元倍の4点が一緒に光ります。"
         toolbar={
           <div className="p3-toolbar">
@@ -1078,7 +1078,7 @@ export function GaussianPrimesFigure() {
         }
         disclaimer={
           <>
-            注記：本図は <MathInline tex="p\le 41" /> の具体計算の観察であり、証明の代わりにはなりません（分解法則の証明は本文 §43.1〜43.2）。ここで円上の点がないときに不活性といえるのは、ガウス整数環 <MathInline tex="\mathbb{Z}[i]" /> のイデアルがすべて単項だからです。一方、<MathInline tex="\mathbb{Z}[\sqrt{-5}]" /> では <MathInline tex="3" /> は分解しますが、ノルム <MathInline tex="3" /> の元はありません（本文 §43.2）。
+            注記：本図は <MathInline tex="p\le 41" /> の具体計算の観察であり、証明の代わりにはなりません（分解法則の証明は本文 §54.1〜54.3）。ここで円上の点がないときに不活性といえるのは、ガウス整数環 <MathInline tex="\mathbb{Z}[i]" /> のイデアルがすべて単項だからです。一方、<MathInline tex="\mathbb{Z}[\sqrt{-5}]" /> では <MathInline tex="3" /> は分解しますが、ノルム <MathInline tex="3" /> の元はありません（本文 §54.3）。
           </>
         }
       >

@@ -1333,10 +1333,10 @@ export function KeyholeResidueFigure() {
   const rightRealClipId = `${uid}-rreal-clip`;
 
   return (
-    <section className="krf-fig" aria-label="対話型図解 8.1：鍵穴周回路と極の留数">
+    <section className="krf-fig" aria-label="対話型図解 9.1：鍵穴周回路と極の留数">
       <div className="krf-fig-head">
         <h4 className="krf-fig-title">
-          対話型図解 8.1：鍵穴周回路と極 <MathInline tex="z = -1" /> の留数
+          対話型図解 9.1：鍵穴周回路と極 <MathInline tex="z = -1" /> の留数
         </h4>
         <p className="krf-fig-sub">
           正実軸 <MathInline tex="[0, +\infty)" /> を切断して{' '}

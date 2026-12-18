@@ -1,6 +1,6 @@
 # 参考文献・一次資料一覧
 
-本書で参照する古典数論の歴史的原典、リーマンの1859年論文と標準教科書、ならびに2026年11月に公開された形式証明およびその検証・解説資料の一覧である。細部の記述が一次資料との照合待ちである箇所には「**要確認**」と付記し、確認できた事実と進行中の研究・査読状況を明確に区別している。
+本書で参照する古典数論の歴史的原典、リーマンの1859年論文と標準教科書、ならびに2026年11月〜12月に公開された形式証明・比較用命題およびその検証・解説資料の一覧である。各一次資料の対象範囲と確認時点を区別し、確認できた事実と進行中の研究・査読状況を明確に分けて記している。
 
 ---
 
@@ -25,8 +25,8 @@
    - ベキ級数および算術的積の反転公式を通じて、後にメビウス関数$\mu(n)$と呼ばれる係数とメビウスの反転公式を導入した原論文。
 9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81（Ralf Stephan 英訳 arXiv:0808.1408v2: https://arxiv.org/pdf/0808.1408v2#page=19 ）.
    - §10で1の冪根の和により合同類を取り出す。一般の法における実非主指標の $L(1,\chi)\ne 0$ については、§11で発表時の証明を省き二次形式の類数との関係を説明し、別の研究を参照している。続く1838〜1839年の二部作は[DirHist](#bib-dirhist) p.2を参照。
-10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
-    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から素数の頻度に関心を持ち、対数表・素数表を用いて$100$万までは長さ$1000$の区間ごとに集計し、のちに$300$万まで調べた経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料（集計表の解説: https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 ）。
+10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付；書簡原文PDF: https://gdz.sub.uni-goettingen.de/download/pdf/PPN23599524X/LOG_0067.pdf ）.
+    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*、上記書簡原文PDF）に収録された一次資料。1792〜1793年頃から素数の頻度に関心を持ち、数表を用いて長さ$1000$の区間ごとに素数を数え始め、最初の$100$万までに残っていた欠落をゴルトシュミット（Goldschmidt）が補ったのち$300$万まで集計した経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$を当時の集計値に一致させる$A$を算出した比較（この$A$は上限によって上下し常に$1.08366$より小さいわけでもなく、さらに先へ進んだときの平均的な減少傾向や極限については「それについて私はいかなる推測もあえてしない（*darüber wage ich keine Vermuthung*）」と推測を留保している）を直接記している（集計表に関する現代の解説は https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 を参照し、書簡原文とは区別する）。
 11. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
     - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
 12. <a id="bib-rie1851"></a>**`[Rie1851]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse*（ゲッティンゲン大学学位論文, Göttingen, 1851年12月16日；転写版: https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Grund/）.
@@ -36,7 +36,7 @@
 14. <a id="bib-rie1859"></a>**`[Rie1859]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*, *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, November 1859, pp. 671–680.
     - 一次資料（原論文）。リーマンゼータ関数の解析接続、関数等式、非自明零点、素数計数関数$\Pi(x)$に対する明示公式、およびリーマン予想の定式化を含む短い原論文（ページ数は版により異なる）。
     - **Clay Mathematics Institute (CMI)** によるゲッティンゲン大学図書館所蔵の自筆草稿デジタルアーカイブおよび歴史的解説: https://www.claymath.org/collections/riemanns-1859-manuscript/
-15. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Primes Less Than a Given Magnitude"*（Trinity College Dublin 公開の英訳テキスト）.
+15. <a id="bib-wilk"></a>**`[Wilk]`** **D. R. Wilkins (訳)**, *"On the Number of Prime Numbers less than a Given Quantity"*（1998年12月、Trinity College Dublin 公開の英訳テキスト: https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/EZeta.pdf ）.
     - 1859年論文の標準的なオンライン英訳。
 16. <a id="bib-edw74"></a>**`[Edw74]`** **Harold M. Edwards**, *Riemann's Zeta Function*, Academic Press (1974), Dover Publications 再刊 (2001).
     - 原論文の英訳を付録に収録し、1859年論文を段落・論証ごとに現代数学の立場から補完・解説した古典的専門書。解析接続・関数等式・明示公式の主要参考文献。
@@ -53,7 +53,7 @@
 22. <a id="bib-gou1900"></a>**`[Gou1900]`** **エドゥアール・グルサ**（Édouard Goursat）, *"Sur la définition générale des fonctions analytiques, d'après Cauchy"*, *Transactions of the American Mathematical Society* **1** (1900), no. 1, pp. 14–16（https://www.jstor.org/stable/1986398）.
     - コーシーの積分定理において「導関数$f'(z)$の連続性」という余分な仮定を除去し、複素微分可能性のみから定理が成り立つことを証明した論文。
 23. <a id="bib-lit1914"></a>**`[Lit1914]`** **ジョン・エデンサー・リトルウッド**（J. E. Littlewood）, *"Sur la distribution des nombres premiers"*, *Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences* **158** (1914), pp. 1869–1872.
-    - 主値積分$\operatorname{li}(x) = \lim_{\varepsilon \to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t} + \int_{1+\varepsilon}^x \frac{dt}{\log t}\bigr)$に対して$\pi(x) - \operatorname{li}(x) = \Omega_{\pm}\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$（$x \to \infty$）を示し、差$\pi(x) - \operatorname{li}(x)$および定数$\operatorname{li}(2)$だけ異なる$\pi(x) - \operatorname{Li}(x)$の符号が$x \to \infty$で無限回逆転することを証明した原論文（最初の逆転位置の具体的な数値上界は与えていない）。
+    - 主値積分$\operatorname{li}(x) = \lim_{\varepsilon \to +0}\bigl(\int_0^{1-\varepsilon}\frac{dt}{\log t} + \int_{1+\varepsilon}^x \frac{dt}{\log t}\bigr)$に対する$\pi(x) - \operatorname{li}(x) = \Omega_{\pm}\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$（$x \to \infty$）と、差$\pi(x) - \operatorname{li}(x)$および定数$\operatorname{li}(2)$だけ異なる$\pi(x) - \operatorname{Li}(x)$の符号の無限回逆転を証明の概略とともに発表した報告（最初の逆転位置の具体的な数値上界は与えていない）。詳しい証明は G. H. Hardy & J. E. Littlewood, *"Contributions to the theory of the Riemann zeta-function and the theory of the distribution of primes"*, *Acta Mathematica* **41**, 119–196, §5（[DOI](https://doi.org/10.1007/BF02422942)）を参照。
 24. <a id="bib-cra36"></a>**`[Cra36]`** **ハラルド・クラメール**（Harald Cramér）, *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2** (1936), pp. 23–46.
     - 素数分布の揺らぎに関する発見的な確率模型（$n \ge 3$の各整数が独立に確率$1/\log n$で選ばれるベルヌーイ試行）を導入し、素数間隔や誤差の確率論的予想を論じた論文。
 25. <a id="bib-std15"></a>**`[STD15]`** **Yannick Saouter, Timothy S. Trudgian & Patrick Demichel**, *"A still sharper region where $\pi(x) - \operatorname{li}(x)$ is positive"*, *Mathematics of Computation* **84** (2015), No. 295, pp. 2433–2446.
@@ -73,11 +73,11 @@
 32. <a id="bib-sie1932"></a>**`[Sie1932]`** **カール・ルートヴィヒ・ジーゲル**（Carl Ludwig Siegel）, *"Über Riemanns Nachlaß zur analytischen Zahlentheorie"*, *Quellen und Studien zur Geschichte der Mathematik, Astronomie und Physik*, Abt. B, Bd. **2** (1932), pp. 45–80（1966年の論文集収録版に基づく英訳草稿、Eric Barkan・David Sklar、2018年、https://arxiv.org/abs/1810.05198 ）.
     - ゲッティンゲン大学図書館所蔵のリーマンの遺稿・計算草稿を精査し、リーマンが臨界線上の初期零点を数値的に手計算していた手法（後にリーマン・ジーゲル公式として知られる漸近展開）を復元・解析した研究論文。
 33. <a id="bib-rou1862"></a>**`[Rou1862]`** **ウジェーヌ・ルーシェ**（Eugène Rouché）, *« Mémoire sur la série de Lagrange »*, *Journal de l’École impériale polytechnique*, tome **XXII**, cahier 39 (1862), pp. 193–224（原典: https://gallica.bnf.fr/ark:/12148/bpt6k433694t/f222.item ）.
-    - ラグランジュ級数の解析の中で、閉曲線上の不等式条件から内部の零点個数が一致することを論じた原論文であり、第9章のルーシェの定理の古典的原典に対応する。
+    - ラグランジュ級数の解析の中で、閉曲線上の不等式条件から内部の零点個数が一致することを論じた原論文であり、第10章のルーシェの定理の古典的原典に対応する。
 34. <a id="bib-han1864"></a>**`[Han1864]`** **ヘルマン・ハンケル**（Hermann Hankel）, *Die Euler’schen Integrale bei unbeschränkter Variabilität des Argumentes*（Leipzig 1863の教授資格論文、抄録 *Zeitschrift für Mathematik und Physik* **9** (1864), pp. 1–21；書誌の照合先: https://arxiv.org/pdf/1707.01883#page=42 ）.
     - 複素変数に対するオイラー積分（ガンマ関数および逆ガンマ関数）の周回積分表示と解析接続を論じた原典資料。現代の逆ガンマ関数の周回路の公式は NIST DLMF（https://dlmf.nist.gov/5.9#E2 ）で参照できる。
 35. <a id="bib-tat1950"></a>**`[Tat1950]`** **ジョン・テイト**（John Tate）, *Fourier Analysis in Number Fields and Hecke’s Zeta-Functions*（Princeton 1950年博士論文；https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf ）.
-    - 第13章における有限・無限素点の局所因子の解説の出典となる博士論文。
+    - 第14章における有限・無限素点の局所因子の解説の出典となる博士論文。
 36. <a id="bib-stirhist"></a>**`[StirHist]`** **MacTutor History of Mathematics Archive**（University of St Andrews）, *"James Stirling"*（https://mathshistory.st-andrews.ac.uk/Biographies/Stirling/ ）.
     - 1730年のスターリングとド・モアブルの交流の伝記資料。
 37. <a id="bib-sti1889"></a>**`[Sti1889]`** **T.-J. Stieltjes**, *« Sur le développement de $\log\Gamma(a)$ »*, *Journal de Mathématiques Pures et Appliquées*, série 4, t. **5** (1889), pp. 425–444（https://www.numdam.org/item/JMPA_1889_4_5__425_0/ ）.
@@ -104,7 +104,7 @@
     - テータ関数を扱う著作。
 49. <a id="bib-mel1910"></a>**`[Mel1910]`** **ヤルマル・メリン**（Hjalmar Mellin）, *"Abriss einer einheitlichen Theorie der Gamma- und der hypergeometrischen Funktionen"*, *Mathematische Annalen* **68** (1910), 305–337（https://doi.org/10.1007/BF01475775 ）.
     - 一連の論文の書誌は https://mathshistory.st-andrews.ac.uk/Extras/Mellin_publications/ を参照。
-50. <a id="bib-cah1894"></a>**`[Cah1894]`** **ウジェーヌ・カーエン**（Eugène Cahen）, *"Sur la fonction $\zeta(s)$ de Riemann et sur des fonctions analogues"*, *Annales scientifiques de l'École normale supérieure*, 3e série, **11** (1894), 75–164（https://www.numdam.org/articles/10.24033/asens.401/ ）.
+50. <a id="bib-cah1894"></a>**`[Cah1894]`** **ウジェーヌ・カエン**（Eugène Cahen）, *"Sur la fonction $\zeta(s)$ de Riemann et sur des fonctions analogues"*, *Annales scientifiques de l'École normale supérieure*, 3e série, **11** (1894), 75–164（https://www.numdam.org/articles/10.24033/asens.401/ ）.
 51. <a id="bib-hr1915"></a>**`[HR1915]`** **G. H. Hardy & Marcel Riesz**, *The General Theory of Dirichlet's Series*, Cambridge University Press, 1915（https://assets.cambridge.org/97811074/93872/frontmatter/9781107493872_frontmatter.pdf ）.
     - ディリクレ級数の理論を扱った著作。
 52. <a id="bib-wei1952"></a>**`[Wei1952]`** **アンドレ・ヴェイユ**（André Weil）, *"Sur les « formules explicites » de la théorie des nombres premiers"*, *Communications du Séminaire mathématique de l'Université de Lund*, tome supplémentaire (1952), 252–265.
@@ -123,24 +123,24 @@
 59. <a id="bib-mty24"></a>**`[MTY24]`** **Michael J. Mossinghoff, Timothy S. Trudgian & Andrew Yang**, *"Explicit zero-free regions for the Riemann zeta-function"*, *Research in Number Theory* **10**, article 11 (2024)（https://doi.org/10.1007/s40993-023-00498-y ）.
     - ヴィノグラードフ＝コロボフ型の無零点領域の現代的な定量評価。
 60. <a id="bib-gal1830"></a>**`[Gal1830]`** **エヴァリスト・ガロア**（Évariste Galois）, *"Sur la théorie des nombres"*, *Bulletin de Férussac* **XIII**（1830年6月）, p. 428以下（再録: https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31 ）.
-    - 第27章で扱う有限体$\mathbb{F}_q$の構成とその歴史的背景について、ガロアの1830年論文の書誌と再録を確認できる。
+    - 第33章で扱う有限体$\mathbb{F}_q$の構成とその歴史的背景について、ガロアの1830年論文の書誌と再録を確認できる。
 61. <a id="bib-art1924"></a>**`[Art1924]`** **エミール・アルティン**（Emil Artin）, *"Quadratische Körper im Gebiete der höheren Kongruenzen, I, II"*, *Mathematische Zeitschrift* **19** (1924), pp. 153–206, 207–246.
-    - 第29章で扱う関数体$\mathbb{F}_q(T)$と数体$\mathbb{Q}$の対応および2次関数体のゼータの歴史的出典として、アルティンの1924年論文の書誌を確認できる。
+    - 第35章で扱う関数体$\mathbb{F}_q(T)$と数体$\mathbb{Q}$の対応および2次関数体のゼータの歴史的出典として、アルティンの1924年論文の書誌を確認できる。
 62. <a id="bib-weil1940"></a>**`[Weil1940]`** **アンドレ・ヴェイユ**（André Weil）, シモーヌ・ヴェイユ（Simone Weil）宛書簡（1940年3月・ルーアン）；英訳 *"A 1940 Letter of André Weil on Analogy in Mathematics"*, *Notices of the AMS* **52**, no. 3 (2005)（https://wstein.org/129-05/refs/Weil-Letter_on_Analogy.pdf ）.
-    - 第31章で述べる数体と関数体の類比および合同ゼータ関数の背景について、1940年3月にルーアンから送られた書簡の英訳を確認できる。
+    - 第38章で述べる数体と関数体の類比および合同ゼータ関数の背景について、1940年3月にルーアンから送られた書簡の英訳を確認できる。
 63. <a id="bib-has1936"></a>**`[Has1936]`** **ヘルムート・ハッセ**（Helmut Hasse）, *"Theorie der höheren Differentiale in einem algebraischen Funktionenkörper mit vollkommenem Konstantenkörper bei beliebiger Charakteristik"*, pp. 50–54；**オスヴァルト・タイヒミュラー**（Oswald Teichmüller）, *"Differentialrechnung bei Charakteristik p"*, pp. 89–99（別論文としていずれも *J. reine angew. Math.* **175** (1936) に収録；https://www.degruyterbrill.com/journal/key/crll/1936/175/html ）.
-    - 第32章で導入する標数$p$の高階微分（ハッセ微分作用素）の原典として、同一巻に収められた両者の別論文の書誌を確認できる。
+    - 第39章で導入する標数$p$の高階微分（ハッセ微分作用素）の原典として、同一巻に収められた両者の別論文の書誌を確認できる。
     - 背景史の参照として、Peter Roquette, *The Riemann hypothesis in characteristic p, its origin and development, Part 3. The elliptic case* (2006年9月18日版), p.10『1936 Higher differentials』（ https://www.mathi.uni-heidelberg.de/~roquette/rv3.pdf#page=10 ）を併記する。
 64. <a id="bib-ste1969"></a>**`[Ste1969]`** **S. A. Stepanov**, *"On the number of points of a hyperelliptic curve over a finite prime field"*, *Math. USSR-Izv.* **3** (1969), pp. 1103–1114（https://doi.org/10.1070/IM1969v003n05ABEH000834 ）.
-    - 第33章・第34章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
+    - 第40章・第41章で証明する有限体上の超楕円曲線に対するステパノフ法について、その原論文の書誌を確認できる。
 65. <a id="bib-bom1973"></a>**`[Bom1973]`** **エンリコ・ボンビエリ**（Enrico Bombieri）, *"Counting points on curves over finite fields"*, *Séminaire Bourbaki* 1972/73, exposé 430（1974年刊；https://www.numdam.org/item/SB_1972-1973__15__234_0/ ）.
-    - 第33章・第34章のステパノフ法と有限体上の曲線への展開について、ブルバキ・セミナー講演録の書誌と原文を確認できる。
+    - 第40章・第41章のステパノフ法と有限体上の曲線への展開について、ブルバキ・セミナー講演録の書誌と原文を確認できる。
 66. <a id="bib-lan1905"></a>**`[Lan1905]`** **エドムント・ランダウ**（Edmund Landau）, *"Über einen Satz von Tschebyschef"*, *Math. Ann.* **61** (1905), pp. 527–550（Göttingen 原典: https://www.digizeitschriften.de/download/pdf/235181684_0061/log53.pdf#page=1 ）.
-    - 非負係数のディリクレ級数の収束軸上の実点についての出典。第35章では積分の形に広げ、第39章では実非主指標に応用する。
+    - 非負係数のディリクレ級数の収束軸上の実点についての出典。第42章では積分の形に広げ、第46章では実非主指標に応用する。
 67. <a id="bib-dirhist"></a>**`[DirHist]`** **Dictionary of Scientific Biography**, ディリクレ伝（https://mathshistory.st-andrews.ac.uk/DSB/Dirichlet.pdf ）.
-    - 第37章〜第39章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
+    - 第44章〜第47章で扱うディリクレ指標・ディリクレ$L$関数と算術級数定理の背景について、ディリクレの伝記事項を確認できる。
 68. <a id="bib-gau1811"></a>**`[Gau1811]`** **カール・フリードリヒ・ガウス**（C. F. Gauss）, *Summatio quarumdam serierum singularium*, Göttingen (1811)（原典: https://gdz.sub.uni-goettingen.de/id/PPN602151724 ）.
-    - 第40章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
+    - 第48章で扱うガウス和とその歴史的背景について、ガウスの1811年論文の書誌を確認できる。
     - 符号決定の年次と初期史の参照として、Samuel James Patterson, *Gauß Sums*, Oberwolfach Report No. 26/2001, p. 8（ https://publications.mfo.de/bitstream/handle/mfo/2662/Report_01_26.pdf?isAllowed=y&sequence=1#page=8 ）を併記する。
 69. <a id="bib-moore1896"></a>**`[Moore1896]`** **E. H. Moore**, *"A doubly-infinite system of simple groups"*, *Mathematical Papers Read at the International Mathematical Congress (Chicago, 1893)*, Macmillan, 1896, pp. 208–242.
     - 初版の1893年の主張と改訂稿の証明の区別については、Frédéric Brechenmacher, *"Self-portraits with Évariste Galois (and the shadow of Camille Jordan)"*, *Revue d'histoire des mathématiques* **17** (2011), 273–371, p. 321（ https://www.numdam.org/item/RHM_2011__17_2_273_0.pdf#page=51 ）を併記する。
@@ -196,7 +196,7 @@
 93. <a id="bib-et36"></a>**`[ET36]`** **P. Erdős and P. Turán**, *"On Some Sequences of Integers"*, *Journal of the London Mathematical Society* **s1-11**(4) (1936), pp. 261–264（[原文](https://www.renyi.hu/~p_erdos/1936-05.pdf#page=1)、[doi:10.1112/jlms/s1-11.4.261](https://doi.org/10.1112/jlms/s1-11.4.261)）.
     - 3項等差数列を含まない整数集合の最大の大きさを問う。
 94. <a id="bib-pz32"></a>**`[PZ32]`** **R. E. A. C. Paley and A. Zygmund**, *"On some series of functions, (3)"*, *Proceedings of the Cambridge Philosophical Society* **28**(2) (1932), 190–205（[doi:10.1017/S0305004100010860](https://doi.org/10.1017/S0305004100010860)）.
-    - 関数級数と二次モーメント法の歴史的背景。第53章では、有限確率空間と行列の場合をそれぞれ証明する。
+    - 関数級数と二次モーメント法の歴史的背景。第72章では、有限確率空間と行列の場合をそれぞれ証明する。
 95. <a id="bib-haddet93"></a>**`[HadDet93]`** **Jacques Hadamard**, *«Résolution d'une question relative aux déterminants»*, *Bulletin des Sciences Mathématiques*, 2e série **17** (1893), 240–246（[英訳](https://maths.nuigalway.ie/~padraig/Docs/HadamardTranslation.pdf)）.
     - 行列式の上界。
 96. <a id="bib-min1896"></a>**`[Min1896]`** **Hermann Minkowski**, *«Sur les propriétés des nombres entiers qui sont dérivées de l'intuition de l'espace»*, *Nouvelles annales de mathématiques*, 3e série t. **15** (1896), 393–403, §§I,III（[原文](https://www.numdam.org/item/NAM_1896_3_15__393_0.pdf)）.
@@ -209,6 +209,36 @@
     - 付値の積公式と局所条件による体の特徴づけ、Theorem 3 および§5の Axiom 2a。
 100. <a id="bib-mathlib20"></a>**`[Mathlib20]`** **The mathlib Community**, *"The Lean Mathematical Library"*, *CPP '20* (2020)（[doi:10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824)、[論文](https://leanprover-community.github.io/papers/mathlib-paper.pdf)）.
      - Lean 4より前の数学ライブラリおよび型クラスの設計を確認できる。
+101. <a id="bib-dgm15"></a>**`[DGM15]`** **Adrian W. Dudek, Loïc Grenié, Giuseppe Molteni**, *"Primes in explicit short intervals on RH"*, [arXiv:1503.05403v2](https://arxiv.org/pdf/1503.05403v2) (2015).
+     - Theorem 1.1 を参照し、RHのもとで中心を指定した短区間に入る素数を扱う。
+102. <a id="bib-lls16"></a>**`[LLS16]`** **Youness Lamzouri, Xiannan Li, Kannan Soundararajan**, *"Conditional bounds for the least quadratic non-residue and related problems"*, [arXiv:1309.3595v3](https://arxiv.org/pdf/1309.3595v3)（2016年12月8日改訂版）.
+     - §1.1、Theorem 1.1(2)、Corollary 1.1、Lemma 2.2 を最小非剰余・部分群の外の素数・素数判定に参照（v3の改訂は旧版のLemma 6.1とTheorems 1.2、1.3関連）。
+103. <a id="bib-ank52"></a>**`[Ank52]`** **N. C. Ankeny**, *"The Least Quadratic Non Residue"*, *Annals of Mathematics* (1952)（[doi:10.2307/1969420](https://doi.org/10.2307/1969420)）.
+     - 二次非剰余の評価の原典として参照。
+104. <a id="bib-bac90"></a>**`[Bac90]`** **Eric Bach**, *"Explicit bounds for primality testing and related problems"*, *Mathematics of Computation* (1990)（[doi:10.1090/S0025-5718-1990-1023756-8](https://doi.org/10.1090/S0025-5718-1990-1023756-8)）.
+     - 素数判定などの明示的上界の原典で、上界の使い分けは`[LLS16]` §1.1と照合する。
+105. <a id="bib-mil76"></a>**`[Mil76]`** **Gary L. Miller**, *"Riemann's Hypothesis and Tests for Primality"*, *Journal of Computer and System Sciences* **13** (1976)（[論文](https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi76.pdf)）.
+     - 仮定付きの決定的素数判定の原論文として参照。
+106. <a id="bib-rab80"></a>**`[Rab80]`** **Michael O. Rabin**, *"Probabilistic algorithm for testing primality"*, *Journal of Number Theory* (1980)（[DOI](https://doi.org/10.1016/0022-314X%2880%2990084-0)）.
+     - 乱択の素数判定の原論文として参照。
+107. <a id="bib-aks04"></a>**`[AKS04]`** **Manindra Agrawal, Neeraj Kayal, Nitin Saxena**, *"PRIMES is in P"*, *Annals of Mathematics* **160** (2004), 781–793（[原論文](https://annals.math.princeton.edu/2004/160-2/p12)、[2019年の訂正](https://doi.org/10.4007/annals.2019.189.1.6)）.
+     - 決定性多項式時間での素数判定の原論文および Lemma 4.3 の訂正を参照。
+108. <a id="bib-hoo67"></a>**`[Hoo67]`** **Christopher Hooley**, *"On Artin's conjecture"*, *J. reine angew. Math.* **225** (1967), 209–220（[論文](https://doi.org/10.1515/crll.1967.225.209)）.
+     - 数体のゼータ関数の仮定のもとでアルティンの原始根予想を示す原論文を読める。
+109. <a id="bib-mor12"></a>**`[Mor12]`** **Pieter Moree**, *"Artin's primitive root conjecture — a survey"*, [arXiv:math/0412262v2](https://arxiv.org/pdf/math/0412262v2)（2012改訂）.
+     - 式(7)直後の完全分解条件および式(9)の密度を含む原始根予想の概説を読める。
+110. <a id="bib-cclm14"></a>**`[CCLM14]`** **Emanuel Carneiro, Vorrapan Chandee, Friedrich Littmann, Micah B. Milinovich**, *"Hilbert spaces and the pair correlation of zeros of the Riemann zeta-function"*, [arXiv:1406.5462v1](https://arxiv.org/pdf/1406.5462v1) (2014).
+     - 序論でリーマンゼータ関数の零点の二点相関の定式化と背景を読める。
+111. <a id="bib-wilesbsd"></a>**`[WilesBSD]`** **Andrew Wiles**, *"The Birch and Swinnerton-Dyer Conjecture"*, Clay Mathematics Institute（[公式解説](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf)）.
+     - p.1のモーデルの定理、p.2の Conjecture（楕円曲線の階数と零点位数）、pp.3–4のコリヴァギンの結果を読める。
+112. <a id="bib-pol14"></a>**`[Pol14]`** **D. H. J. Polymath**, *"Variants of the Selberg sieve, and bounded intervals containing many primes"*, [arXiv:1407.4897v4](https://arxiv.org/pdf/1407.4897v4) (2014).
+     - 定理1.4(i)の上界246および§8における篩とパリティの議論を読める。
+113. <a id="bib-hil00"></a>**`[Hil00]`** **David Hilbert**, *"Mathematical Problems"*, 1900年パリ講演に基づく公刊問題集の[英訳](https://mathcs.clarku.edu/~djoyce/hilbert/problems.html).
+     - 第8問題の射程を公刊問題集の英訳で確認できる。
+114. <a id="bib-lang67"></a>**`[Lang67]`** **Robert P. Langlands**, *Letter to André Weil*, January 1967（[書簡](https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01_rpl_3.pdf)）.
+     - 冒頭で提示されるオイラー積の構想を一次資料で確認できる。
+115. <a id="bib-egai60"></a>**`[EGAI60]`** **A. Grothendieck**（J. Dieudonné の協力）, *Éléments de géométrie algébrique I. Le langage des schémas*, *Publ. Math. IHÉS* **4** (1960)（[DOI](https://doi.org/10.1007/BF02684778)、[原文](https://www.numdam.org/item/PMIHES_1960__4__5_0.pdf)）.
+     - スキームの言葉の基礎定式化を原典で読める。
 
 ---
 
@@ -223,10 +253,10 @@
    - 解析的基礎（部分和分、ペロン公式、明示公式、RHの同値条件など）の現代的標準テキスト。
 4. <a id="bib-ik04"></a>**`[IK04]`** **Henryk Iwaniec & Emmanuel Kowalski**, *Analytic Number Theory*, American Mathematical Society Colloquium Publications Vol. 53 (2004).
    - 古典解析的整数論からステパノフ法（Ch. 11）、保型形式・$L$関数論・指数和までを結ぶ大学院レベルの標準的総合書。
-5. <a id="bib-bom00"></a>**`[Bom00]`** **Enrico Bombieri**, *"Problems of the Millennium: The Riemann Hypothesis"*, Clay Mathematics Institute (2000).
+5. <a id="bib-bom00"></a>**`[Bom00]`** **Enrico Bombieri**, [*"Problems of the Millennium: The Riemann Hypothesis"*](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf), Clay Mathematics Institute (2000).
    - CMI ミレニアム懸賞問題としての公式問題解説。
-6. <a id="bib-sug"></a>**解析学基礎・複素解析・フーリエ解析**:
-   - **`[Sug]`** 杉浦光夫『解析入門 I・II』（東京大学出版会）
+6. **解析学基礎・複素解析・フーリエ解析**:
+   - <a id="bib-sug"></a>**`[Sug]`** 杉浦光夫『解析入門 I・II』（東京大学出版会）
    - <a id="bib-rud76"></a>**`[Rud76]`** Walter Rudin, *Principles of Mathematical Analysis* (3rd ed.)
    - <a id="bib-ss03-fa"></a>**`[SS03-FA]`** Elias M. Stein & Rami Shakarchi, *Fourier Analysis: An Introduction* (Princeton Lectures in Analysis I, 2003)
    - <a id="bib-ss03-ca"></a>**`[SS03-CA]`** Elias M. Stein & Rami Shakarchi, *Complex Analysis* (Princeton Lectures in Analysis II, 2003)
@@ -236,11 +266,11 @@
 8. <a id="bib-lmfdb-zeta"></a>**`[LMFDB]`** **The LMFDB Collaboration**, *Zeros of the Riemann zeta function*（https://www.lmfdb.org/zeros/zeta/ ）.
    - リーマンゼータ関数の非自明零点の数値データベース。本書の図版・数値観察例における初期零点表の参照資料（初期零点の独立検算には`mpmath`の`zetazero`、$Z(t)$の数値計算には`mpmath`の`siegelz`を使用）。
 9. <a id="bib-han96"></a>**`[Han96]`** **Søren Have Hansen**, *Rational Points on Curves over Finite Fields*, 1996, Thm. 2.4（https://gkorpal.github.io/files/hansen_curves-over-finite-fields.pdf#page=16 ）.
-   - 第31章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
+   - 第38章の合同ゼータ関数に関する記述で、有理性と関数等式のみを引用して曲線版リーマン予想の循環論法を防ぐための参照先として確認できる。
 10. <a id="bib-roq18"></a>**`[Roq18]`** **Peter Roquette**, *The Riemann Hypothesis in Characteristic p in Historical Perspective*, Springer, 2018（https://doi.org/10.1007/978-3-319-99067-5 ；著者による冒頭の公開版: https://www.mathi.uni-heidelberg.de/~roquette/SEITEN1-20.pdf ；アルティンの非自明零点の検算例を扱う著者公開稿 §3.1: https://www.mathi.uni-heidelberg.de/~roquette/2017rv_with_pictures.pdf#page=38 ）.
-    - 第29章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
+    - 第35章で扱うアルティンの業績の歴史的整理として、1921年の学位論文、数値例、および1924年の刊行論文（`[Art1924]`）の区別を確認できる。
 11. <a id="bib-poo06"></a>**`[Poo06]`** **Bjorn Poonen**, *Lectures on rational points on curves*, 2006年3月5日版 §2.8.1（https://math.mit.edu/~poonen/papers/curves.pdf#page=42 ）.
-    - 第30章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
+    - 第36章で扱う標数$2$以外の二重被覆について、$2$枚の座標表示と種数の記述を確認できる。
 12. <a id="bib-roq10"></a>**`[Roq10]`** **Peter Roquette**, *In Memoriam Ernst Steinitz (1871–1928)*, 2010年9月12日稿, pp. 2–3（https://www.mathi.uni-heidelberg.de/~roquette/STEINITZ.pdf#page=2 ）.
     - 数体・関数体・有限体を抽象体論で統一した背景を述べ、ウェーバーの定義とシュタイニッツによる研究を区別している。
 13. <a id="bib-sl96"></a>**`[SL96]`** **P. Stevenhagen and H. W. Lenstra, Jr.**, *"Chebotarëv and his density theorem"*, 著者公開稿 1995年3月23日版, pp. 14, 16, 文献[17]（https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1996d/cheb.pdf#page=14 ）.
@@ -253,7 +283,7 @@
     - 代数的整数論の講義録。参照箇所は Propositions 4.1, 4.2 および Theorems 3.7, 3.29, 3.34, 3.41, 4.4, 6.4。
 17. <a id="bib-rv99"></a>**`[RV99]`** **Dinakar Ramakrishnan & Robert J. Valenza**, *Fourier Analysis on Number Fields*, Springer GTM 186, 1999（[doi:10.1007/978-1-4757-3085-2](https://doi.org/10.1007/978-1-4757-3085-2)）.
     - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
-18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[https://math.mit.edu/~poonen/papers/Qpoints.pdf](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
+18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[著者公開版（PDF）](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
     - §7.4 Theorem 7.4.1、§7.5.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化、曲線でのヴェイユの証明と高次元への発展の歴史、およびフロベニウスの跡による点数表示の出典。
 19. <a id="bib-cft20"></a>**`[CFT20]`** **J. S. Milne**, *Class Field Theory*, v4.03, August 6, 2020.
     - 参照箇所は [Chapter I, Theorem 4.16](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=58)（クロネッカー＝ウェーバー）および [Explicit global class field theory](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=176)（クロネッカーの青春の夢とヒルベルト第12問題）。
@@ -285,14 +315,26 @@
     - 関数・命題・公理・コンパイルの仕様と、Lean v4.35.0 における使用公理の収集および `compareAt` による依存宣言の照合の実装を確認できる。
     - Lean v4.35.0 の公理の宣言　[propext](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L1612)、[Classical.choice](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L865)、[Quot.sound](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L543)、[sorryAx](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Prelude.lean#L794)
     - Lean v4.35.0 で `Setoid` として与えた同値関係のときの逆向きの定理　[Quotient.exact](https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Core.lean#L2208-L2209)
+33. <a id="bib-sut17"></a>**`[Sut17]`** **Andrew V. Sutherland**, *18.785 Number Theory I*, MIT, Fall 2017.
+    - [Lecture 13](https://math.mit.edu/classes/18.785/2017fa/LectureNotes13.pdf) Theorem 13.5（完備化への分解）、[Lecture 19](https://math.mit.edu/classes/18.785/2017fa/LectureNotes19.pdf) Theorem 19.15（デデキントゼータの分解）、[Lecture 20](https://math.mit.edu/classes/18.785/2017fa/LectureNotes20.pdf) Theorem 20.1（クロネッカー＝ウェーバー）の参照先。
+34. <a id="bib-hunmt"></a>**`[HunMT]`** **John K. Hunter**, *Measure Theory*, 2011（[講義録](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf)）.
+    - 定理4.6, 4.24, 4.27, 4.28（リーマン積分との一致）, 5.18, 5.21, 7.10 で単調収束と優収束、コンパクト台連続関数の$L^1$稠密性、積分の順序、リース＝フィッシャーの定理を読める。
+35. <a id="bib-tao11"></a>**`[Tao11]`** **Terence Tao**, *An Introduction to Measure Theory*, Graduate Studies in Mathematics 126, AMS (2011)（[著者公開の予備版](https://terrytao.wordpress.com/wp-content/uploads/2012/12/gsm-126-tao5-measure-book.pdf)）.
+    - §1.4 および定理1.6.11、1.7.18、1.7.21 で測度論と積分の基礎事項を読める（リンク先は出版版ではなく著者公開の予備版）。
+36. <a id="bib-milneec13"></a>**`[MilneEC13]`** **J. S. Milne**, *Lectures on Étale Cohomology*, v2.21, March 22, 2013（[講義録](https://www.jmilne.org/math/CourseNotes/LEC.pdf)）.
+    - §14 Proposition 14.2 および §27 Proposition 27.3, Lemma 27.5, Theorem 27.6 で曲線のコホモロジー、有限体上の点数とゼータ関数を読める。
+37. <a id="bib-stacksfrob"></a>**`[StacksFrob]`** **The Stacks Project Authors**, *The Stacks Project*, [Frobenii](https://stacks.math.columbia.edu/tag/03SL) §64.3, Tag 03SL, Definitions 64.3.4, 64.3.8, Theorem 64.3.9.
+    - 算術フロベニウスの作用と幾何フロベニウスによる引き戻しの関係を読める。
+38. <a id="bib-stackssch"></a>**`[StacksSch]`** **The Stacks Project Authors**, *The Stacks Project*, [Affine schemes](https://stacks.math.columbia.edu/tag/01HR) §26.5, [Lemma 26.6.4](https://stacks.math.columbia.edu/tag/01I1), [Glueing schemes](https://stacks.math.columbia.edu/tag/01JA) §26.14 Lemmas 26.14.1–26.14.2.
+    - 主開集合と構造層、アフィンスキームへの射、および貼り合わせの定式化を読める。
 
 ---
 
 <a id="sec-bib-c"></a>
-## C. レヴェント・アルポゲによる2026年の証明資料と検証状況
+## C. 2026年のリーマン予想とその拡張をめぐる証明資料と検証状況
 
 > [!IMPORTANT] 検証区分に関する注記
-> 以下の資料群については、①**形式証明の公開**、②**Lean 4 カーネルによる機械検証**、③**独立した証明チェッカーによる検証**、④**人間が読める形への書き直しと数学的検証**、⑤**学術誌での論文査読**、⑥**クレイ数学研究所（CMI）によるミレニアム懸賞問題の正式認定**の6段階を厳密に区別して扱う。また、証明対象はリーマンゼータ関数$\zeta(s)$のリーマン予想（RH）およびディリクレ$L$関数$L(s,\chi)$に対する一般化リーマン予想（GRH）であり、あらゆる一般の$L$関数に対するGRHではない。
+> 以下の資料群については、①**形式証明の公開**、②**Lean 4 カーネルによる機械検証**、③**独立した証明チェッカーによる検証**、④**人間が読める形への書き直しと数学的検証**、⑤**学術誌での論文査読**、⑥**クレイ数学研究所（CMI）によるミレニアム懸賞問題の正式認定**の6項目を厳密に区別して扱う（この区別は進行の順番を意味しない）。また、証明対象は資料ごとに分けて扱い、2026年11月のアルポゲらの原版・短縮版が扱うリーマンゼータ関数$\zeta(s)$のリーマン予想（RH）およびディリクレ$L$関数$L(s,\chi)$の一般化リーマン予想（GRH）と、終章で別に検討する2026年12月の全数体のデデキントゼータ関数などに関する公表命題および検査記録とを区別する。いずれの資料からも、すべての保型$L$関数に対する一般化まで一括して主張するものではない。
 
 ### C-1. 一次発表・アルポゲ本人の資料
 
@@ -303,14 +345,14 @@
 
 ### C-2. 形式証明のミラー・短縮版・読書支援リポジトリ
 
-1. <a id="bib-riemirror"></a>**`[RieMirror]`** **コミュニティミラー**: `Tomodovodoo/Riemann`（GitHub）
+1. <a id="bib-riemirror"></a>**`[RieMirror]`** **コミュニティミラー**: [`Tomodovodoo/Riemann`](https://github.com/Tomodovodoo/Riemann)（GitHub）
    - 元アーカイブの Lean 4 ソースツリー（約1,740万行・175,000超モジュール）のミラー。
 2. <a id="bib-leancomm26"></a>**`[LeanComm26]`** **Lean コミュニティ検証・整理リポジトリ**: https://github.com/leanprover-community/riemann-hypothesis
    - Lean コミュニティにより公開された検証・整理用リポジトリ。
-3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: `nasqret/riemann-rev`（GitHub）
+3. <a id="bib-rierev"></a>**`[RieRev]`** **ダッシュボード・宣言マップ**: [`nasqret/riemann-rev`](https://github.com/nasqret/riemann-rev)（GitHub）
    - 形式証明の構成要素・検証状況・宣言対応の整理用リポジトリ。
 4. <a id="bib-ser26"></a>**`[Ser26]`** **短縮・再構成版 Lean 証明**: **Luke Sernau**（Anthropic）, **`lsernau/grh-lean`**（GitHub, 2026年11月25日公開；読みやすい版への直接リンク: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh ）
-   - Claude との協力により元の巨大証明を整理・圧縮したバージョン（readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
+   - Claude との協力により元の巨大証明を整理・圧縮したバージョン（空白・コメントを除いた数で readable edition 約30万行、compact edition 約7.6万行規模と報告されている）。
    - 上記リンク先は2026年11月25日公開の読みやすい版（Lean v4.35.0、Mathlib `56a00585`；`GUIDE.md`、`src/Statements.lean`、`src/Main.lean`）。
    - 重みと余り項の定義: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L43-L66
    - 二次ひねりの同時非消滅: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L789-L800
@@ -341,11 +383,14 @@
    - 級数の収束　[不収束の場合の値](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean#L133-L146)、[有限次元での絶対収束](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L605-L608)
    - フルヴィッツゼータとガンマ因子　[フルヴィッツゼータ](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean#L51-L76)、[実素点のガンマ因子](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean#L46-L76)
    - 指標とL関数　[乗法指標](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/MulChar/Basic.lean#L73)、[ディリクレ指標と導手](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L39-L291)、[剰余類上の関数のL関数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/ZMod.lean#L85)、[ディリクレL関数の解析接続](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L60-L99)
+6. <a id="bib-oai26"></a>**`[OAI26]`** **OpenAI**, **`openai/math`**, family 384, *"The extended Riemann hypothesis for Dedekind zeta functions"*（2026年12月12日公開版、コミット `0a7d702ba75db81ba09de7600adeefcd637588c1`）
+   - 11月のアルポゲらの原版（`[Alp26]`）とは別の資料であり、family 384 の比較用命題（デデキントゼータおよびヘッケ・アルティンの Lean 定式化）と、対象範囲・公開履歴・全体概要の解説を区別して読める。
+   - [対象範囲](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md)、[デデキントゼータの命題](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L98-L111)、[ヘッケとアルティンの命題](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HeckeArtin.lean)、[公開履歴](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md)、[全体概要](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/overview.tex)
 
 ### C-3. 独立した計算機検証・公式声明
 
 1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/）
-   - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
+   - 原版（`[Alp26]`）について、コンパイル、`Mathlib` に登録された `RiemannHypothesis`（リーマン予想RH）との命題照合、および複数の検査器による証明検査を確認したことを報告（標準3公理のみへの依存に関する具体的な検算根拠は次項 `[Sut26]` を参照）。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
    - MIT の独立検算ログ: 原版 https://math.mit.edu/~drew/grh/ （Lean v4.33.1、175,187ファイル、総17,374,215行）、短縮版 https://math.mit.edu/~drew/shortgrh/ （readable は `src` 配下803ファイル、総477,124行うち空白・コメント除外299,902行、compact は794ファイル、総112,827行うち空白・コメント除外76,149行）。いずれも同ログの報告による。
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
@@ -353,6 +398,10 @@
 3. <a id="bib-cmi26"></a>**`[CMI26]`** **Clay Mathematics Institute（クレイ数学研究所）公式声明（2026年12月4日）およびミレニアム懸賞問題公式規定**（声明: https://www.claymath.org/news/millennium-prize-problems-update/ 、公式規定: https://www.claymath.org/millennium-problems/rules/ ）
    - **2026年12月4日の公式声明**では、2026年11月の発表を歴史的に重要な節目と認めつつ、計算機による形式検証の完了と人間の数学者による深い数学的理解・検証とは区別されることを表明している。
    - [ミレニアム懸賞問題の公式規定](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf)（2018年9月26日）§§4,6 では、審査に先立つ公式案内の3条件（§4(a)–(c)）として所定の出版媒体（Qualifying Outlet）での出版、その出版から最低2年の経過、世界の数学界での広い受容を定めており、§6(a) には媒体の要件に関する緩和規定がある。さらに授賞基準 §4(d) では、これら事前の3点とは別に、公式問題文の問いに満足に答えていると CMI が判断することも求めている。
+4. <a id="bib-suterh26"></a>**`[SutERH26]`** **Andrew Sutherland (MIT)**, [The extended Riemann hypothesis](https://math.mit.edu/~drew/erh/index.html), 2026年12月12日公開、12月14日01:05 UTC更新.
+   - `openai/math` family 384（`[OAI26]`）の5命題に対する検査記録を読める（11月の原版検査ログ`[Sut26]`とは別の資料であり、別の検証として [OpenAI ERH Lean Check](https://mrubinst.github.io/openai-erh-lean-check/) も併記する）。
+5. <a id="bib-sutzeros26"></a>**`[SutZeros26]`** **Andrew Sutherland (MIT)**, [project-zeros](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html), 2026年12月13日.
+   - Alpöge・匿名共同研究者・Claudeによる4命題の検査記録を読める（11月の原版`[Alp26]`や`[OAI26]`とは別の資料群で、[一覧](https://math.mit.edu/~drew/alpoge-anon-claude/)および[デデキントゼータ](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ExtendedRiemannHypothesis.lean)・[アルティンの正則性](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/logs/ArtinHolomorphy.lean)の定式化を確認できる）。
 
 ### C-4. 人間が読める形への書き直しと数学的検証・学術分析（進行中）
 
@@ -361,7 +410,7 @@
    - 原版ゼータ専用解説 v2（2026年12月9日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf ）は (M) を H0〜H12 へ帰着し、短縮版解説 v1.5.15（2026年12月11日改訂: https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf ）は3定理の証明を Lean に依拠する。
 2. <a id="bib-ask26"></a>**`[Ask26]`** **Leonidas Askianakis（Stanford University）**, *"Recombining earlier mathematics in an AI-assisted proof: The Alpöge–Claude Lean proof of the Riemann hypothesis"*, **arXiv:2612.00887**（2026年12月1日公開）
    - 形式証明の主要ステップを逆向きに辿って58個の鍵ステップを監査した論文。Behrend の1946年の球面構成の算術的変奏による岩澤塔（Iwasawa tower）の選択など、既存手法の再結合構造を分析。一方で人間の数学的理解・総合的な査読整理は継続課題であることも指摘。
-3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: `ArtificialZeng/riemann-hypothesis-auditing`（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
+3. <a id="bib-auditrepo"></a>**`[AuditRepo]`** **監査リポジトリ**: [`ArtificialZeng/Riemann-hypothesis-Auditing`](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing)（GitHub）など、形式コードの論理分岐を精査するコミュニティ活動。
 
 ---
 

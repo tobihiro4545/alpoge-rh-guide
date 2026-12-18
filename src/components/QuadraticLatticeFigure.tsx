@@ -681,7 +681,7 @@ function QuadraticLatticePanel({ data }: { readonly data: QuadraticLatticePanelD
 }
 
 /* ============================================================================
- * メイン静止図コンポーネント：fig-42-01（虚2次体の整数環を格子で見る）
+ * メイン静止図コンポーネント：fig-52-01（虚2次体の整数環を格子で見る）
  * ============================================================================ */
 
 export function QuadraticLatticeFigure() {
@@ -692,8 +692,8 @@ export function QuadraticLatticeFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="静止図 42.1 虚2次体の整数環を格子で見る"
-      title={<>静止図 42.1　虚2次体の整数環を格子で見る（<MathInline tex="D=-1,-3,-5" />）</>}
+      ariaLabel="静止図 52.1 虚2次体の整数環を格子で見る"
+      title={<>静止図 52.1　虚2次体の整数環を格子で見る（<MathInline tex="D=-1,-3,-5" />）</>}
       subtitle={
         <>
           <MathInline tex="K=\mathbb{Q}(\sqrt{D})" /> の格子を並べて比べます。隣の行で点が半目盛りずれるのはどの格子でしょうか。
@@ -701,7 +701,7 @@ export function QuadraticLatticeFigure() {
       }
       disclaimer={
         <>
-          三つの格子は同じ縮尺です。整基底を本文 §42.3 で求め、§42.4 で、図から予想した{' '}
+          三つの格子は同じ縮尺です。整基底を本文 §52.3 で求め、§53.1 で、図から予想した{' '}
           <MathInline tex="6=2\cdot 3=(1+\sqrt{-5})(1-\sqrt{-5})" />{' '}
           が本当に二通りの既約分解になることを証明します。
         </>

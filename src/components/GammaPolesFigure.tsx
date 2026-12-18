@@ -792,11 +792,11 @@ export function GammaPolesFigure() {
   return (
     <section
       className="gpf-fig"
-      aria-label="対話型図解 11.1：実軸上のガンマ関数と逆数 1/Γ(x) の極・零点構造"
+      aria-label="対話型図解 12.1：実軸上のガンマ関数と逆数 1/Γ(x) の極・零点構造"
     >
       <div className="gpf-head">
         <h4 className="gpf-title">
-          対話型図解 11.1：実軸上のガンマ関数と逆数 <MathInline tex="1/\Gamma(x)" /> の極・零点構造
+          対話型図解 12.1：実軸上のガンマ関数と逆数 <MathInline tex="1/\Gamma(x)" /> の極・零点構造
         </h4>
         <p className="gpf-sub">
           実区間 <MathInline tex="x \in [-4.5, 4.5]" /> 上で <MathInline tex="\Gamma(x)" />（縦軸{' '}
@@ -1668,7 +1668,7 @@ export function GammaPolesFigure() {
 
       {/* 観察の問い */}
       <div className="gpf-questions-box">
-        <p className="gpf-questions-title">観察の問い（定理 11.1・定理 11.2 との照合）</p>
+        <p className="gpf-questions-title">観察の問い（定理 12.1・定理 12.2 との照合）</p>
         <ol className="gpf-questions-list">
           <li>
             各極 <MathInline tex="x = 0, -1, -2, -3, -4" /> を選び、<MathInline tex="h = \pm 0.1, \pm 0.01, \pm 0.001" />{' '}
@@ -1676,7 +1676,7 @@ export function GammaPolesFigure() {
             <MathInline tex="h \to 0" /> のとき <MathInline tex="\Gamma(-n + h)" /> の絶対値は発散し左右（
             <MathInline tex="h < 0" /> と <MathInline tex="h > 0" />）で符号は反対になる一方、積{' '}
             <MathInline tex="h\Gamma(-n + h) = (x + n)\Gamma(x)" /> は左右どちらから近づけても同じ留数{' '}
-            <MathInline tex="(-1)^n / n!" /> へ収束していくことを確かめよう（定理 11.1）。
+            <MathInline tex="(-1)^n / n!" /> へ収束していくことを確かめよう（定理 12.1）。
           </li>
           <li>
             <MathInline tex="h = 0" />（極上）にしたとき、<MathInline tex="\Gamma(-n)" /> と積{' '}
@@ -1688,7 +1688,7 @@ export function GammaPolesFigure() {
             および各零点 <MathInline tex="x = -n" /> での傾き{' '}
             <MathInline tex="(1/\Gamma)'(-n) = (-1)^n n!" />（留数の逆数）が{' '}
             <MathInline tex="n = 0, 1, 2, 3, 4" /> で符号を交互に変えながら、絶対値{' '}
-            <MathInline tex="1, 1, 2, 6, 24" /> をとる様子を確かめよう（定理 11.2）。
+            <MathInline tex="1, 1, 2, 6, 24" /> をとる様子を確かめよう（定理 12.2）。
           </li>
         </ol>
       </div>
@@ -1698,7 +1698,7 @@ export function GammaPolesFigure() {
         <MathInline tex="\Gamma(x) = \Gamma(x + 1)/x" /> に基づく倍精度浮動小数点計算による数値実験です
         （非正整数での <MathInline tex="1/\Gamma(-n) = 0" />、正整数での <MathInline tex="\Gamma(k) = (k - 1)!" />、
         および留数 <MathInline tex="(-1)^n/n!" /> は定義・定理による厳密値）。
-        <MathInline tex="\Gamma(s)" /> の有理型解析接続・極の留数・無零点性と、逆数 <MathInline tex="1/\Gamma(s)" /> の正則な延長が非正整数だけを単純零点とする整関数になることの厳密な証明は、本文 §11.1〜§11.2（定理 11.1・定理 11.2）によります。
+        <MathInline tex="\Gamma(s)" /> の有理型解析接続・極の留数・無零点性と、逆数 <MathInline tex="1/\Gamma(s)" /> の正則な延長が非正整数だけを単純零点とする整関数になることの厳密な証明は、本文 §12.1〜12.2（定理 12.1・定理 12.2）によります。
       </p>
     </section>
   );

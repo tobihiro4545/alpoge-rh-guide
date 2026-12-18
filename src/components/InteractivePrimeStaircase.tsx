@@ -256,12 +256,12 @@ export function InteractivePrimeStaircase() {
     <div
       className="complex-lab prime-fig-lab"
       role="region"
-      aria-label="対話型図解 0.2：ズームアウトする素数の階段と誤差の揺らぎ"
+      aria-label="対話型図解 1.2：ズームアウトする素数の階段と誤差の揺らぎ"
     >
       <div className="complex-lab-head">
         <div>
           <h4 className="complex-lab-title">
-            対話型図解 0.2：ズームアウトする素数の階段と誤差の揺らぎ
+            対話型図解 1.2：ズームアウトする素数の階段と誤差の揺らぎ
           </h4>
           <p className="complex-lab-sub">
             上限 <MathInline tex={`X = ${upperX.toLocaleString('en-US')}`} /> まで表示範囲を変えながら、不連続な階段{' '}

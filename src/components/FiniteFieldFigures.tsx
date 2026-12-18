@@ -320,7 +320,7 @@ function eulerPhi(n: number): number {
 }
 
 /* ============================================================================
- * 対話型図解 26.1：既約な法と可約な法の商環・演算表と拡張互除法（fig-26-01）
+ * 対話型図解 32.1：既約な法と可約な法の商環・演算表と拡張互除法（fig-32-01）
  * ============================================================================ */
 
 type Fig2601PresetId = 'f2-d2-split' | 'f2-d2-sq' | 'f2-d3' | 'f3-d2';
@@ -765,10 +765,10 @@ export function QuotientRingTableFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 26.1：既約な法と可約な法による多項式商環の演算表と拡張互除法の比較"
+      ariaLabel="対話型図解 32.1：既約な法と可約な法による多項式商環の演算表と拡張互除法の比較"
       title={
         <>
-          対話型図解 26.1：既約な法と可約な法による商環 <MathInline tex="\mathbb{F}_p[T]/(f)" /> の演算表と拡張互除法
+          対話型図解 32.1：既約な法と可約な法による商環 <MathInline tex="\mathbb{F}_p[T]/(f)" /> の演算表と拡張互除法
         </>
       }
       subtitle={
@@ -954,7 +954,7 @@ export function QuotientRingTableFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 27.1：有限体の乗法群 F_q^× の巡回軌道・位数分布と最小多項式（fig-27-01）
+ * 対話型図解 33.1：有限体の乗法群 F_q^× の巡回軌道・位数分布と最小多項式（fig-33-01）
  * ============================================================================ */
 
 type Fig2602FieldId = 'F4' | 'F5' | 'F7' | 'F8' | 'F9';
@@ -1397,10 +1397,10 @@ export function MultiplicativeCycleFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 27.1：有限体の乗法群の巡回軌道、位数ごとの個数と φ(d)、および最小多項式"
+      ariaLabel="対話型図解 33.1：有限体の乗法群の巡回軌道、位数ごとの個数と φ(d)、および最小多項式"
       title={
         <>
-          対話型図解 27.1：乗法群 <MathInline tex="\mathbb{F}_q^{\times}" /> の巡回軌道、位数分布 <MathInline tex="\varphi(d)" />、および最小多項式
+          対話型図解 33.1：乗法群 <MathInline tex="\mathbb{F}_q^{\times}" /> の巡回軌道、位数分布 <MathInline tex="\varphi(d)" />、および最小多項式
         </>
       }
       subtitle={

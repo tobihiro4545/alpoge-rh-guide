@@ -136,7 +136,7 @@ export function LogIntegralFigure() {
         </text>
       </svg>
       <figcaption className="inline-figure-caption">
-        図 0.1：関数 <MathInline tex="y = \frac{1}{\log t}" /> のグラフと「なぜ <MathInline tex="t = 2" /> から積分するのか」
+        図 1.1：関数 <MathInline tex="y = \frac{1}{\log t}" /> のグラフと「なぜ <MathInline tex="t = 2" /> から積分するのか」
       </figcaption>
     </figure>
   );

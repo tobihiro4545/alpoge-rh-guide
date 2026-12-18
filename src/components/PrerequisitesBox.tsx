@@ -1,16 +1,36 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
+import { findPrerequisiteItemIdByAnchor } from '../utils/citationBacklinks';
 import { inlineTokensToPlainText } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
-import { renderCompactBlocks, renderInlineTokens } from './MarkdownRenderer';
+import {
+  renderCompactBlocks,
+  renderInlineTokens,
+  type InternalNavigateHandler
+} from './MarkdownRenderer';
+
+function isPrerequisitesContainerVisible(el: HTMLElement | null): boolean {
+  if (!el) return false;
+  const inlineMargin = el.closest<HTMLElement>('.inline-margin-only');
+  if (inlineMargin) {
+    return window.getComputedStyle(inlineMargin).display !== 'none';
+  }
+  const marginColumn = el.closest<HTMLElement>('.margin-column');
+  if (marginColumn) {
+    return window.getComputedStyle(marginColumn).display !== 'none';
+  }
+  return window.getComputedStyle(el).display !== 'none';
+}
 
 interface PrerequisitesBoxProps {
   items: PrerequisiteItem[];
   currentPageId: string;
-  onNavigateInternal: (pageId: string, anchorId?: string, targetDesc?: string) => void;
+  onNavigateInternal: InternalNavigateHandler;
   onNavigateSource?: (ref: PrerequisiteSourceRef) => void;
   onExpandChange?: () => void;
+  autoExpandAnchorId?: string;
+  autoExpandToken?: number;
 }
 
 export function PrerequisitesBox({
@@ -18,9 +38,53 @@ export function PrerequisitesBox({
   currentPageId,
   onNavigateInternal,
   onNavigateSource,
-  onExpandChange
+  onExpandChange,
+  autoExpandAnchorId,
+  autoExpandToken
 }: PrerequisitesBoxProps) {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+  const cardRef = useRef<HTMLDivElement>(null);
+  const lastHandledTokenRef = useRef<number | undefined>(undefined);
+  const hasInteractedExpandRef = useRef(false);
+  const onExpandChangeRef = useRef(onExpandChange);
+  onExpandChangeRef.current = onExpandChange;
+
+  useLayoutEffect(() => {
+    if (!autoExpandAnchorId || autoExpandToken === undefined) return;
+    if (lastHandledTokenRef.current === autoExpandToken) return;
+    const matchedId = findPrerequisiteItemIdByAnchor(items, autoExpandAnchorId);
+    if (!matchedId) return;
+
+    const tryAutoExpand = (): boolean => {
+      if (lastHandledTokenRef.current === autoExpandToken) return true;
+      if (!isPrerequisitesContainerVisible(cardRef.current)) return false;
+
+      lastHandledTokenRef.current = autoExpandToken;
+      setOpenIds((prev) => (prev[matchedId] ? prev : { ...prev, [matchedId]: true }));
+      onExpandChangeRef.current?.();
+      return true;
+    };
+
+    if (tryAutoExpand()) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      tryAutoExpand();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [autoExpandAnchorId, autoExpandToken, items]);
+
+  useLayoutEffect(() => {
+    const hasOpenState = Object.keys(openIds).length > 0;
+    if (!hasOpenState && !hasInteractedExpandRef.current) return;
+    hasInteractedExpandRef.current = true;
+    if (!onExpandChange) return;
+
+    onExpandChange();
+    const rafId = window.requestAnimationFrame(() => {
+      onExpandChange();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [openIds, onExpandChange]);
 
   if (items.length === 0) return null;
 
@@ -32,7 +96,7 @@ export function PrerequisitesBox({
   };
 
   return (
-    <div className="prereq-card" role="region" aria-label="必要な前提知識">
+    <div ref={cardRef} className="prereq-card" role="region" aria-label="必要な前提知識">
       <div className="prereq-card-header">
         <h3 className="prereq-card-title">必要な前提知識</h3>
         <span className="prereq-card-hint">クリックで展開</span>
@@ -63,7 +127,7 @@ export function PrerequisitesBox({
             : [];
 
           return (
-            <li key={item.id} className="prereq-item">
+            <li key={item.id} className="prereq-item" data-prereq-item={item.id}>
               <button
                 type="button"
                 className="prereq-item-btn"

@@ -57,9 +57,9 @@ function makeLinearTicks(lo: number, hi: number, count = 4): number[] {
 }
 
 /* ============================================================================
- * 対話型図解 17.1：滑らかさと無限遠減衰のフーリエ双対性（fig-17-01）
- *   def-17-2（シュワルツ空間 S(R) とフーリエ変換）
- *   thm-17-3（微分と多項式乗算の交換則・S(R) の不変性）
+ * 対話型図解 19.1：滑らかさと無限遠減衰のフーリエ双対性（fig-19-01）
+ *   def-19-1（シュワルツ空間 S(R) とフーリエ変換）
+ *   thm-19-1（微分と多項式乗算の交換則・S(R) の不変性）
  * ============================================================================ */
 
 type Fig17PresetId = 'rect' | 'tri' | 'gauss' | 'hermite1';
@@ -607,12 +607,12 @@ export function SchwartzSmoothnessDecayFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 17.1：滑らかさと無限遠減衰のフーリエ双対性"
-      title="対話型図解 17.1：滑らかさと無限遠減衰のフーリエ双対性"
+      ariaLabel="対話型図解 19.1：滑らかさと無限遠減衰のフーリエ双対性"
+      title="対話型図解 19.1：滑らかさと無限遠減衰のフーリエ双対性"
       subtitle={
         <>
           空間側 <MathInline tex="f(x)" /> の滑らかさ（微分可能性）と周波数側{' '}
-          <MathInline tex="\widehat{f}(y) = \int_{-\infty}^{\infty} f(x)e^{-2\pi i x y}\,dx" /> の無限遠減衰（定義 17.2・定理 17.3）を対比します。
+          <MathInline tex="\widehat{f}(y) = \int_{-\infty}^{\infty} f(x)e^{-2\pi i x y}\,dx" /> の無限遠減衰（定義 19.1・定理 19.1）を対比します。
           矩形窓・三角窓では <MathInline tex="a" /> を増やすと空間側が拡幅し周波数側が縮小するのに対し、ガウス系では指数係数{' '}
           <MathInline tex="e^{-\pi a x^2}" /> のため <MathInline tex="a" /> 増で空間側が縮小・周波数側が拡幅します。
         </>
@@ -674,7 +674,7 @@ export function SchwartzSmoothnessDecayFigure() {
         <>
           <strong>証明との区別：</strong>
           本図解は有限区間 <MathInline tex="[-12, 12]" /> 上で閉形式のフーリエ像を数値描画し、滑らかさと高周波減衰の双対性を直感的に確認するための実験です（矩形窓・三角窓の周波数式は{' '}
-          <MathInline tex="y=0" /> でそれぞれ連続補完値 <MathInline tex="2a,\ a" /> をとります）。全実軸上の無限積分に対する定理 17.3（微分と多項式乗算の交換則・
+          <MathInline tex="y=0" /> でそれぞれ連続補完値 <MathInline tex="2a,\ a" /> をとります）。全実軸上の無限積分に対する定理 19.1（微分と多項式乗算の交換則・
           <MathInline tex="\mathcal{S}(\mathbb{R})" /> の不変性）の厳密な証明を代替するものではありません。
         </>
       }
@@ -872,7 +872,7 @@ export function SchwartzSmoothnessDecayFigure() {
           <h5 className="p3-card-title">滑らかさ・半ノルム双対の読み取り</h5>
 
           <div className="p3-subhead">
-            <span>空間側と周波数側の対応（定理 17.3）</span>
+            <span>空間側と周波数側の対応（定理 19.1）</span>
             <span className={`p3-kind-tag ${meta.inSchwartz ? 'is-exact' : 'is-amber'}`}>
               {meta.inSchwartz ? 'S(ℝ) 不変' : 'S(ℝ) 外'}
             </span>
@@ -917,7 +917,7 @@ export function SchwartzSmoothnessDecayFigure() {
               <>
                 <strong>多項式乗算と微分の交換則：</strong>
                 <MathInline tex="g_a(x) = e^{-\pi a x^2}" /> とおくと{' '}
-                <MathInline tex="f(x) = 2\pi x g_a(x) = -\frac{1}{a}g_a'(x)" /> です。定理 17.3 の交換則により、前者から{' '}
+                <MathInline tex="f(x) = 2\pi x g_a(x) = -\frac{1}{a}g_a'(x)" /> です。定理 19.1 の交換則により、前者から{' '}
                 <MathInline tex="\widehat{f}(y) = i\,\frac{d}{dy}\widehat{g_a}(y)" />、後者から{' '}
                 <MathInline tex="\widehat{f}(y) = -\frac{2\pi i y}{a}\widehat{g_a}(y)" /> を得ます。ともに純虚関数{' '}
                 <MathInline tex="(-2\pi i y)a^{-3/2}e^{-\pi y^2/a}" /> に一致し、
@@ -980,11 +980,11 @@ export function SchwartzSmoothnessDecayFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 18.1：ガウス窓幅と周波数広がりの不確定性および反転復元（fig-18-01）
- *   thm-18-1（ガウス自己双対性・スケール変換）
- *   lem-18-2（ガウス近似単位元による収束）
- *   thm-18-2（フーリエ反転公式）
- *   thm-18-3（パーセバル・プランシュレル等式）
+ * 対話型図解 20.1：ガウス窓幅と周波数広がりの不確定性および反転復元（fig-20-01）
+ *   thm-19-2（ガウス自己双対性・スケール変換）
+ *   lem-20-1（ガウス近似単位元による収束）
+ *   thm-20-1（フーリエ反転公式）
+ *   thm-20-2（パーセバル・プランシュレル等式）
  * ============================================================================ */
 
 type Fig18PresetId = 'gauss' | 'modulated' | 'tri' | 'rect';
@@ -1565,14 +1565,14 @@ export function GaussianUncertaintyInversionFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 18.1：ガウス窓幅と周波数広がりの不確定性および反転復元"
-      title="対話型図解 18.1：ガウス窓幅と周波数広がりの不確定性および反転復元"
+      ariaLabel="対話型図解 20.1：ガウス窓幅と周波数広がりの不確定性および反転復元"
+      title="対話型図解 20.1：ガウス窓幅と周波数広がりの不確定性および反転復元"
       subtitle={
         <>
-          ガウス関数の自己双対性 <MathInline tex="\widehat{e^{-\pi a x^2}}(y)=a^{-1/2}e^{-\pi y^2/a}" />（定理 18.1）、
+          ガウス関数の自己双対性 <MathInline tex="\widehat{e^{-\pi a x^2}}(y)=a^{-1/2}e^{-\pi y^2/a}" />（定理 19.2）、
           ガウス近似単位元 <MathInline tex="K_\varepsilon(x)=\varepsilon^{-1}e^{-\pi x^2/\varepsilon^2}" /> による反転復元{' '}
-          <MathInline tex="I_\varepsilon = f \star K_\varepsilon" />（補題 18.2・定理 18.2）、およびプランシュレル等式{' '}
-          <MathInline tex="\|f\|_2^2 = \|\widehat{f}\|_2^2" />（定理 18.3）を同時に確認します（定理 18.3・問題 18.4 は{' '}
+          <MathInline tex="I_\varepsilon = f \star K_\varepsilon" />（補題 20.1・定理 20.1）、およびプランシュレル等式{' '}
+          <MathInline tex="\|f\|_2^2 = \|\widehat{f}\|_2^2" />（定理 20.2）を同時に確認します（定理 20.2・問題 20.4 は{' '}
           <MathInline tex="\mathcal{S}(\mathbb{R})" /> の関数に対する命題であり、三角窓・矩形窓は別途の計算例として並置しています）。
         </>
       }
@@ -1639,7 +1639,7 @@ export function GaussianUncertaintyInversionFigure() {
       disclaimer={
         <>
           <strong>証明との区別：</strong>
-          本図解のグラフとエネルギーゲージは不確定性関係・反転復元・プランシュレル等式の直感を掴むための数値確認であり、定理 18.1〜18.3 および問題 18.4 の解析的証明を代替するものではありません。定理 18.3・問題 18.4 は{' '}
+          本図解のグラフとエネルギーゲージは不確定性関係・反転復元・プランシュレル等式の直感を掴むための数値確認であり、定理 19.2・定理 20.1〜20.2 および問題 20.4 の解析的証明を代替するものではありません。定理 20.2・問題 20.4 は{' '}
           <MathInline tex="\mathcal{S}(\mathbb{R})" /> の関数に対する命題であり、三角窓・矩形窓は別途の計算例です。エネルギーの棒は空間側・周波数側とも解析式による同一の値を表示しており、正則化像{' '}
           <MathInline tex="\|I_\varepsilon\|_2^2" /> は矩形窓では誤差関数{' '}
           <MathInline tex="\operatorname{erf}" /> の有理近似を用いた解析式による近似値、三角窓では 400 点中点則による近似値です。
@@ -1816,7 +1816,7 @@ export function GaussianUncertaintyInversionFigure() {
 
           <div className="p3-subhead">
             <span>
-              プランシュレル等式（定理 18.3
+              プランシュレル等式（定理 20.2
               {preset === 'tri' || preset === 'rect' ? '・窓は別途計算例' : ''}）
             </span>
             <span className="p3-kind-tag is-exact">解析式一致</span>
@@ -1879,10 +1879,10 @@ export function GaussianUncertaintyInversionFigure() {
           <div className="p3-subhead">
             <span>
               {preset === 'rect'
-                ? '空間標準偏差と周波数二次モーメント（問題 18.4・窓は別途計算例）'
+                ? '空間標準偏差と周波数二次モーメント（問題 20.4・窓は別途計算例）'
                 : preset === 'tri'
-                  ? '標準偏差と不確定性積（問題 18.4・窓は別途計算例）'
-                  : '標準偏差と不確定性積（問題 18.4）'}
+                  ? '標準偏差と不確定性積（問題 20.4・窓は別途計算例）'
+                  : '標準偏差と不確定性積（問題 20.4）'}
             </span>
             <span className={`p3-kind-tag ${Number.isFinite(metrics.product) ? 'is-approx' : 'is-amber'}`}>
               {Number.isFinite(metrics.product) ? '標準偏差積' : '二次モーメント発散'}
@@ -1992,9 +1992,9 @@ export function GaussianUncertaintyInversionFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 19.1：フーリエ部分和のギブズ現象と不連続点における中点収束（fig-19-01）
- *   def-19-1（周期 1 関数のフーリエ係数・部分和・ディリクレ核）
- *   thm-19-1（ディリクレ＝ジョルダンの定理（中点収束））
+ * 対話型図解 21.1：フーリエ部分和のギブズ現象と不連続点における中点収束（fig-21-01）
+ *   def-21-1（周期 1 関数のフーリエ係数・部分和・ディリクレ核）
+ *   thm-21-1（ディリクレ＝ジョルダンの定理（中点収束））
  * ============================================================================ */
 
 type Fig19_1PresetId = 'sawtooth' | 'square' | 'triangle';
@@ -2508,13 +2508,13 @@ export function GibbsMidpointConvergenceFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 19.1：フーリエ部分和のギブズ現象と不連続点における中点収束"
-      title="対話型図解 19.1：フーリエ部分和のギブズ現象と不連続点における中点収束"
+      ariaLabel="対話型図解 21.1：フーリエ部分和のギブズ現象と不連続点における中点収束"
+      title="対話型図解 21.1：フーリエ部分和のギブズ現象と不連続点における中点収束"
       subtitle={
         <>
           周期 1 の区分的 <MathInline tex="C^1" /> 級関数に対する対称部分和{' '}
           <MathInline tex="S_N(F; x)=\sum_{n=-N}^{N} c_n(F)e^{2\pi i n x}" /> とチェザロ（フェイェール）平均{' '}
-          <MathInline tex="\sigma_N(F; x)=\frac{1}{N+1}\sum_{k=0}^{N} S_k(F; x)" /> を比較し、ディリクレ＝ジョルダンの定理（定理 19.1）の中点収束とギブズ現象の仕組みを観察します。
+          <MathInline tex="\sigma_N(F; x)=\frac{1}{N+1}\sum_{k=0}^{N} S_k(F; x)" /> を比較し、ディリクレ＝ジョルダンの定理（定理 21.1）の中点収束とギブズ現象の仕組みを観察します。
         </>
       }
       toolbar={
@@ -2571,7 +2571,7 @@ export function GibbsMidpointConvergenceFigure() {
       disclaimer={
         <>
           <strong>証明との区別：</strong>
-          本図解の有限部分和 <MathInline tex="S_N" /> とフェイェール平均 <MathInline tex="\sigma_N" /> のグラフは中点収束とギブズ現象の直感的理解を補助する視覚確認であり、ディリクレ＝ジョルダンの定理（定理 19.1）およびフェイェールの定理（問題 19.2）の厳密な極限証明を代替するものではありません。
+          本図解の有限部分和 <MathInline tex="S_N" /> とフェイェール平均 <MathInline tex="\sigma_N" /> のグラフは中点収束とギブズ現象の直感的理解を補助する視覚確認であり、ディリクレ＝ジョルダンの定理（定理 21.1）およびフェイェールの定理（問題 21.2）の厳密な極限証明を代替するものではありません。
         </>
       }
     >
@@ -2827,7 +2827,7 @@ export function GibbsMidpointConvergenceFigure() {
             <span>
               <MathInline tex="x = 0" /> における左右極限と中点
             </span>
-            <span className="p3-kind-tag is-exact">定理 19.1</span>
+            <span className="p3-kind-tag is-exact">定理 21.1</span>
           </div>
 
           <dl className="p3-readout-list">
@@ -2930,10 +2930,10 @@ export function GibbsMidpointConvergenceFigure() {
 }
 
 /* ============================================================================
- * 対話型図解 19.2：ポアソン和公式の双対格子和とヤコビのテータ反転（fig-19-02）
- *   thm-19-2（ポアソン和公式）
- *   def-19-2（ヤコビのテータ関数 θ(t)）
- *   thm-19-3（テータ反転対称性と漸近評価）
+ * 対話型図解 21.2：ポアソン和公式の双対格子和とヤコビのテータ反転（fig-21-02）
+ *   thm-21-2（ポアソン和公式）
+ *   def-21-2（ヤコビのテータ関数 θ(t)）
+ *   thm-21-3（テータ反転対称性と漸近評価）
  * ============================================================================ */
 
 type Fig19_2Mode = 'bars' | 'wave-curve';
@@ -3041,7 +3041,7 @@ export function PoissonThetaDualityFigure() {
     const log10NextDual =
       Math.log10(2 / Math.sqrt(t)) - ((Math.PI * (N + 1) * (N + 1)) / t) * LOG10_E;
 
-    // 主項（t < 1 で 1/√t、t ≥ 1 で 1）との差の近似（第 1 尾部対）と定理 19.3(3) の理論尾部上界
+    // 主項（t < 1 で 1/√t、t ≥ 1 で 1）との差の近似（第 1 尾部対）と定理 21.3(3) の理論尾部上界
     const log10MainTailApprox =
       t >= 1
         ? Math.log10(2) - Math.PI * t * LOG10_E
@@ -3263,11 +3263,11 @@ export function PoissonThetaDualityFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 19.2：ポアソン和公式の双対格子和とヤコビのテータ反転"
-      title="対話型図解 19.2：ポアソン和公式の双対格子和とヤコビのテータ反転"
+      ariaLabel="対話型図解 21.2：ポアソン和公式の双対格子和とヤコビのテータ反転"
+      title="対話型図解 21.2：ポアソン和公式の双対格子和とヤコビのテータ反転"
       subtitle={
         <>
-          シフト付きポアソン和公式（定理 19.2・定理 19.3）
+          シフト付きポアソン和公式（定理 21.2・定理 21.3）
           <MathInline tex="\sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2} = \frac{1}{\sqrt{t}}\sum_{n\in\mathbb{Z}} e^{-\pi n^2/t}\cos(2\pi n x)" />
           （<MathInline tex="x=0" /> でヤコビのテータ反転 <MathInline tex="\theta(t)=t^{-1/2}\theta(1/t)" />）において、
           <strong>収束値の一致</strong>と<strong>有限打切り半径 N での収束速度の交換</strong>を区別して確認します。
@@ -3322,7 +3322,7 @@ export function PoissonThetaDualityFigure() {
         <>
           <strong>証明との区別：</strong>
           本図解における有限打切り和（<MathInline tex="|m|,|n|\le N" />）および高精度参照和（
-          <MathInline tex="|m|,|n|\le 40" />）の数値一致はポアソン和公式とテータ反転の実験的確認であり、定理 19.2 および定理 19.3 の厳密な解析的証明を代替するものではありません。
+          <MathInline tex="|m|,|n|\le 40" />）の数値一致はポアソン和公式とテータ反転の実験的確認であり、定理 21.2 および定理 21.3 の厳密な解析的証明を代替するものではありません。
         </>
       }
     >
@@ -3630,8 +3630,8 @@ export function PoissonThetaDualityFigure() {
               <dd className="p3-readout-sub">
                 {isIntegerShift
                   ? t < 1
-                    ? `主項 1/√t = ${(1 / Math.sqrt(t)).toFixed(10)}、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 19.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
-                    : `主項 1、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 19.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
+                    ? `主項 1/√t = ${(1 / Math.sqrt(t)).toFixed(10)}、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 21.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
+                    : `主項 1、主項との差の近似 ≈ ${formatLog10Magnitude(sums.log10MainTailApprox)}、定理 21.3(3) 理論上界の概算 ${formatLog10Magnitude(sums.log10ThmBound)}${isUnitShift ? '（x = 1 は無限和のみ θ(t) と等しく、空間側有限和は x = 0 と異なる）' : ''}`
                   : `シフト x = ${shiftX.toFixed(2)} のため cos(2πnx) 因子により双対和が F_t(x) に一致`}
               </dd>
             </div>

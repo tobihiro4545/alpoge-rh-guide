@@ -8,3 +8,10 @@ declare module 'virtual:published-book-content' {
   export const PRELOADED_PAGE_CONTENTS: Partial<Record<string, PageContent>>;
   export const PUBLISHED_PAGE_LOADERS: Partial<Record<string, () => Promise<PageContent>>>;
 }
+
+declare module 'virtual:published-bib-backlinks' {
+  type BibBacklinksMap = import('./utils/citationBacklinks').BibBacklinksMap;
+
+  export const BIB_BACKLINKS: BibBacklinksMap;
+  export const BIB_BACKLINK_TOTAL: number;
+}

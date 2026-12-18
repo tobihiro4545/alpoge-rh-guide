@@ -426,7 +426,7 @@ export function MellinFigure() {
         <button
           type="button"
           className="p3-chip-btn is-reset"
-          aria-label="図 20.1 の設定を初期値に戻す"
+          aria-label="図 23.1 の設定を初期値に戻す"
           onClick={handleReset}
         >
           初期値に戻す
@@ -437,10 +437,10 @@ export function MellinFigure() {
 
   return (
     <PartThreeFigure
-      ariaLabel="対話型図解 20.1：軟化子の空間バンド幅 ε とメリン像 w̃_ε(c+it) の急減衰双対"
+      ariaLabel="対話型図解 23.1：軟化子の空間バンド幅 ε とメリン像 w̃_ε(c+it) の急減衰双対"
       title={
         <>
-          対話型図解 20.1：軟化子の空間バンド幅 <MathInline tex="\varepsilon" /> とメリン像{' '}
+          対話型図解 23.1：軟化子の空間バンド幅 <MathInline tex="\varepsilon" /> とメリン像{' '}
           <MathInline tex="\widetilde{w_\varepsilon}(c+it)" /> の急減衰双対
         </>
       }
@@ -477,7 +477,7 @@ export function MellinFigure() {
           ※ <strong>数値実験と証明の区別</strong>：本図の{' '}
           <MathInline tex="\psi_\varepsilon(x)" />・<MathInline tex="\widetilde{\kappa_\varepsilon}(s)" />・
           <MathInline tex="\widetilde{w_\varepsilon}(s)" /> は 64 点 Gauss-Legendre
-          求積法による浮動小数点近似であり、直感的理解のための可視化です。定理 20.2・定理 20.3
+          求積法による浮動小数点近似であり、直感的理解のための可視化です。定理 23.1・定理 23.2
           の厳密な数学的証明を代替するものではありません。また対数表示では{' '}
           <MathInline tex="\log_{10} 0" /> を避けるため下限 <MathInline tex="10^{-8}" />{' '}
           未満を切り詰めて描画しています。

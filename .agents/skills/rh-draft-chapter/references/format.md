@@ -18,13 +18,13 @@
 [章台帳](../../../../macros/chapters.json)の`stem`に合わせ、`chapters/chNN-<stem>.md`と`exercises/exNN.md`を使う。補遺等は`file`・`exFile`を確認。章番号、章間・定理・演習参照には章IDに基づく[変数タグ](../../../../macros/README.md)を開始・終了とも付ける。
 
 ```md
-# 第<!--chnum:zeta-euler-->3<!--/chnum-->章 …
-<!--ch:prime-map-->[第2章](./ch02-chebyshev-and-prime-error.md)<!--/ch-->
-<!--ref:prime-map#thm-2-3|定理 {n}.3-->[定理 2.3](#thm-2-3)<!--/ref-->
-<!--ex:prime-map#exr-2-1|問題 {n}.1-->[問題 2.1](../exercises/ex02.md#exr-2-1)<!--/ex-->
+# 第<!--chnum:zeta-euler-->4<!--/chnum-->章 …
+<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->
+<!--ref:prime-map#thm-3-3|定理 {n}.3-->[定理 3.3](#thm-3-3)<!--/ref-->
+<!--ex:prime-map#exr-3-1|問題 {n}.1-->[問題 3.1](../exercises/ex03.md#exr-3-1)<!--/ex-->
 ```
 
-見出しは第3章、リンクは第2章本文内の例。未公開章のタグも残し、Webでは公開済みの参照だけを有効にする。同期は各作業モードの手順に従う。
+見出しは第4章、リンクは第3章本文内の例。未公開章のタグも残し、Webでは公開済みの参照だけを有効にする。同期は各作業モードの手順に従う。
 
 - 節の直前は`<a id="sec-N-1"></a>`。定義・補題・定理・演習は`def-N-1`、`lem-N-1`、`thm-N-1`、`exr-N-1`。図・コラムは`fig-NN-01`・`col-NN-01`。
 - `::: figure fig-NN-01 …`、`::: details ヒント`、`::: details 解答`、`::: info 章末余白コラム：…`を使い`:::`で閉じる。[前提と注釈](notes.md)は本文に埋め込む。

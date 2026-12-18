@@ -69,7 +69,7 @@ function formatTick(v: number): string {
 }
 
 /* ============================================================================
- * 対話型図解 1.1：面積分解としてのアーベルの部分和分
+ * 対話型図解 2.1：面積分解としてのアーベルの部分和分
  * ========================================================================== */
 
 type AbelFuncId = 'log1p' | 'linear' | 'sqrt1p' | 'quad';
@@ -379,12 +379,12 @@ export function AbelFigure() {
   return (
     <section
       className="ch1-fig"
-      aria-label="対話型図解 1.1：面積分解としてのアーベルの部分和分"
+      aria-label="対話型図解 2.1：面積分解としてのアーベルの部分和分"
     >
       <header className="ch1-fig-head">
         <div className="ch1-fig-title-row">
           <h4 className="ch1-fig-title">
-            対話型図解 1.1：面積分解としてのアーベルの部分和分
+            対話型図解 2.1：面積分解としてのアーベルの部分和分
           </h4>
           <span className="ch1-interactive-badge">
             <span className="ch1-interactive-dot" aria-hidden="true" />
@@ -402,7 +402,7 @@ export function AbelFigure() {
       </header>
 
       <div className="ch1-stage">
-        <div className="ch1-legend" aria-label="図解 1.1 の凡例">
+        <div className="ch1-legend" aria-label="図解 2.1 の凡例">
           <span className="ch1-legend-item">
             <span className="ch1-swatch is-sum" aria-hidden="true" />
             <span>
@@ -915,14 +915,14 @@ export function AbelFigure() {
       <p className="ch1-disclaimer">
         ※ この図解は <MathInline tex="y = 0" /> および非負・単調増加の具体例（
         <MathInline tex="a_n \ge 0,\ f \ge 0,\ f' \ge 0" />
-        ）を用いた数値・幾何学的な確認であり、一般の複素数列や符号が変わる関数に対する定理 1.3 の証明そのものではありません。
+        ）を用いた数値・幾何学的な確認であり、一般の複素数列や符号が変わる関数に対する定理 2.3 の証明そのものではありません。
       </p>
     </section>
   );
 }
 
 /* ============================================================================
- * 対話型図解 2.1：π(x)、x / log x、Li(x) の精度レースとチェビシェフ帯
+ * 対話型図解 3.1：π(x)、x / log x、Li(x) の精度レースとチェビシェフ帯
  * ========================================================================== */
 
 const RACE_MIN_X = 10;
@@ -931,7 +931,7 @@ const RACE_MIN_LOG = 1;
 const RACE_MAX_LOG = 5;
 const RACE_PRESETS = [10, 100, 1000, 10000, 100000];
 
-// 定理 2.2 の π(x) / (x / log x) に対する明示的チェビシェフ定数
+// 定理 3.2 の π(x) / (x / log x) に対する明示的チェビシェフ定数
 const CHEB_C1 = Math.LN2 / 4; // ≈ 0.173287
 const CHEB_C2 = 8 * Math.LN2 + 2; // ≈ 7.545177
 
@@ -1128,12 +1128,12 @@ export function PrimeRaceFigure() {
   return (
     <section
       className="ch1-fig"
-      aria-label="対話型図解 2.1：π(x)、x / log x、Li(x) の精度レースとチェビシェフ帯"
+      aria-label="対話型図解 3.1：π(x)、x / log x、Li(x) の精度レースとチェビシェフ帯"
     >
       <header className="ch1-fig-head">
         <div className="ch1-fig-title-row">
           <h4 className="ch1-fig-title">
-            対話型図解 2.1：<MathInline tex="\pi(x)" />、<MathInline tex="x/\log x" />、
+            対話型図解 3.1：<MathInline tex="\pi(x)" />、<MathInline tex="x/\log x" />、
             <MathInline tex="\operatorname{Li}(x)" /> の精度レースとチェビシェフ帯
           </h4>
           <span className="ch1-interactive-badge">
@@ -1146,7 +1146,7 @@ export function PrimeRaceFigure() {
           <MathInline tex="\frac{\pi(x)}{x/\log x}" /> とオフセット付き対数積分{' '}
           <MathInline tex="\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}" /> の比{' '}
           <MathInline tex="\frac{\operatorname{Li}(x)}{x/\log x}" />{' '}
-          を描きます。拡大表示と定理 2.2 のチェビシェフ帯{' '}
+          を描きます。拡大表示と定理 3.2 のチェビシェフ帯{' '}
           <MathInline tex="\left[\frac{\log 2}{4},\ 8\log 2 + 2\right]" />{' '}
           全体表示を切り替えながら、<MathInline tex="1" /> への接近と{' '}
           <MathInline tex="\operatorname{Li}(x)" /> の精度を比較できます。
@@ -1154,7 +1154,7 @@ export function PrimeRaceFigure() {
       </header>
 
       <div className="ch1-stage">
-        <div className="ch1-legend" aria-label="図解 2.1 の凡例">
+        <div className="ch1-legend" aria-label="図解 3.1 の凡例">
           <span className="ch1-legend-item">
             <span className="ch1-line-swatch" aria-hidden="true" />
             <span>
@@ -1177,7 +1177,7 @@ export function PrimeRaceFigure() {
             <span className="ch1-legend-item">
               <span className="ch1-swatch is-band" aria-hidden="true" />
               <span>
-                定理 2.2 チェビシェフ帯 <MathInline tex="[c_1, c_2]" />
+                定理 3.2 チェビシェフ帯 <MathInline tex="[c_1, c_2]" />
               </span>
             </span>
           )}
@@ -1285,7 +1285,7 @@ export function PrimeRaceFigure() {
               );
             })}
 
-            {/* 定理 2.2 チェビシェフ帯の境界線と注記 */}
+            {/* 定理 3.2 チェビシェフ帯の境界線と注記 */}
             {showBand && viewMode === 'band' && (
               <>
                 <line
@@ -1354,7 +1354,7 @@ export function PrimeRaceFigure() {
                   fontWeight="700"
                   fill="var(--ch1-band-text)"
                 >
-                  ↑ 定理 2.2 上界 c₂ ≈ {CHEB_C2.toFixed(2)}（帯の内側を表示中）
+                  ↑ 定理 3.2 上界 c₂ ≈ {CHEB_C2.toFixed(2)}（帯の内側を表示中）
                 </text>
                 <text
                   className="ch1-svg-note ch1-svg-narrow-hide"
@@ -1365,7 +1365,7 @@ export function PrimeRaceFigure() {
                   fontWeight="700"
                   fill="var(--ch1-band-text)"
                 >
-                  ↓ 定理 2.2 下界 c₁ ≈ {CHEB_C1.toFixed(3)}（枠外）
+                  ↓ 定理 3.2 下界 c₁ ≈ {CHEB_C1.toFixed(3)}（枠外）
                 </text>
               </>
             )}
@@ -1575,7 +1575,7 @@ export function PrimeRaceFigure() {
           </span>
           <span className="ch1-metric-value">{chart.curXLogX.toFixed(2)}</span>
           <span className="ch1-metric-sub">
-            定理 2.2 帯 [{CHEB_C1.toFixed(3)}, {CHEB_C2.toFixed(2)}] の内側
+            定理 3.2 帯 [{CHEB_C1.toFixed(3)}, {CHEB_C2.toFixed(2)}] の内側
           </span>
         </div>
       </div>
@@ -1649,7 +1649,7 @@ export function PrimeRaceFigure() {
                 onChange={(e) => setShowBand(e.target.checked)}
               />
               <span>
-                定理 2.2 のチェビシェフ帯{' '}
+                定理 3.2 のチェビシェフ帯{' '}
                 <MathInline tex="\left[\frac{\log 2}{4},\ 8\log 2 + 2\right]" /> を表示
               </span>
             </label>
@@ -1660,7 +1660,7 @@ export function PrimeRaceFigure() {
       <p className="ch1-disclaimer">
         ※ この図解は <MathInline tex="10 \le x \le 100{,}000" /> の有限範囲における数値計算の例であり、素数定理{' '}
         <MathInline tex="\lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = 1" />{' '}
-        や誤差評価の証明ではありません（定理 2.2 の上下界は本章で証明済みですが、比が極限 1 へ収束することの証明は複素解析を用いる後半の章で行います）。なお、<MathInline tex="x > 120" /> の範囲の線は代表点を結んで描画しており、選択位置では実際の素数個数 <MathInline tex="\pi(x)" /> を用いています。
+        や誤差評価の証明ではありません（定理 3.2 の上下界は本章で証明済みですが、比が極限 1 へ収束することの証明は複素解析を用いる後半の章で行います）。なお、<MathInline tex="x > 120" /> の範囲の線は代表点を結んで描画しており、選択位置では実際の素数個数 <MathInline tex="\pi(x)" /> を用いています。
       </p>
     </section>
   );

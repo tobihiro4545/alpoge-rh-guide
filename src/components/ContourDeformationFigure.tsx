@@ -1498,11 +1498,11 @@ export function ContourDeformationFigure() {
   return (
     <section
       className="cdf-fig"
-      aria-label="対話型図解 6.1：正則な領域内での積分路の連続変形"
+      aria-label="対話型図解 7.1：正則な領域内での積分路の連続変形"
     >
       <div className="cdf-fig-head">
         <h4 className="cdf-fig-title">
-          対話型図解 6.1：正則な領域内での積分路の連続変形
+          対話型図解 7.1：正則な領域内での積分路の連続変形
         </h4>
         <p className="cdf-fig-sub">
           複素平面上の積分路 <MathInline tex="\gamma" /> を変形しながら、被積分関数{' '}
@@ -2147,7 +2147,7 @@ export function ContourDeformationFigure() {
 
               <div className="cdf-insight-box">
                 下辺が実軸上の区間 <MathInline tex="[-R, R]" /> に乗るため、初期例には極のない整関数{' '}
-                <MathInline tex="e^{-z^2}" />（問題 6.1 の <MathInline tex="e^{-\pi z^2}" /> から{' '}
+                <MathInline tex="e^{-z^2}" />（問題 7.1 の <MathInline tex="e^{-\pi z^2}" /> から{' '}
                 <MathInline tex="\pi" /> 係数を省いた簡明な例）を選んでいます。実軸上に極をもつ関数を選ぶと、極が下辺上に乗るため近接ガードが働きます。
               </div>
             </>
@@ -2654,7 +2654,7 @@ export function ContourDeformationFigure() {
       <p className="cdf-disclaimer">
         注記：本図解の複素線積分は、各線分・円弧の厳密なパラメータ表示に対して8点ガウス＝ルジャンドル求積法（特異点近傍での再帰細分付き）を適用した数値実験であり、閉路の巻き数も各線分・適応細分円弧の近似偏角増分の和を{' '}
         <MathInline tex="2\pi" /> で割って最近接整数を得る数値処理により求めています。また、特異点までの最小距離{' '}
-        <MathInline tex="d_{\min}" /> の警告（<MathInline tex="\le 0.01" />）・計算停止（<MathInline tex="< 0.001" />）の判定では、浮動小数演算の誤差（<MathInline tex="10^{-13}" /> 程度）を境界上とみなしています。いずれもホモトピー不変性やコーシーの積分定理（定理 6.2・定理 6.3）の幾何学的挙動を体感するための補助であり、厳密な数学的証明を代替するものではありません。
+        <MathInline tex="d_{\min}" /> の警告（<MathInline tex="\le 0.01" />）・計算停止（<MathInline tex="< 0.001" />）の判定では、浮動小数演算の誤差（<MathInline tex="10^{-13}" /> 程度）を境界上とみなしています。いずれもホモトピー不変性やコーシーの積分定理（定理 7.2・定理 7.3）の幾何学的挙動を体感するための補助であり、厳密な数学的証明を代替するものではありません。
       </p>
     </section>
   );
