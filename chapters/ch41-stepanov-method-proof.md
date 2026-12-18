@@ -495,7 +495,9 @@ $\mathbb{F}_5$上の$P(X) = 2X(X - 1)^2(X - 4)^2$（<!--ref:quadratic-twists-aux
 2. **一般化リーマン予想をひねった素数冪和の片側条件へ帰着する（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
    割り算の余りごとの素数を扱うディリクレ指標と関数等式を整えたうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って、ディリクレ$L$関数の一般化リーマン予想（および法$1$の自明指標にあたる$\zeta(s)$のリーマン予想）を、特定の合同類と実二次指標でひねった素数冪残差$R_{q_0}(x)$の片側上界条件へと帰着します。
 3. **独立性と上限・下限から条件を満たして導く（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
-   数体で割れないまま残る素数の可除性と格子の保型形式を舞台に、原版の形式証明・概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の諸評価を入力として用いながら、独立な像の本数を確保してそれらが張る体積の上限と下限を比べることで、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側条件を満たし、ディリクレ$L$関数の一般化リーマン予想と$\zeta(s)$のリーマン予想を導きます。
+   数体で割れないまま残る素数の可除性と格子の保型形式を舞台に、原版の形式証明・概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の諸評価を入力として用い、十分な本数の一次独立な組を確保します。
+
+   さらにその組を送った先で体積を測り、どの測り方にも通用する上界と分母を払うための費用を合わせた量を上下から挟むことで、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側条件を満たし、ディリクレ$L$関数の一般化リーマン予想と$\zeta(s)$のリーマン予想を導きます。
 :::
 
 ---
