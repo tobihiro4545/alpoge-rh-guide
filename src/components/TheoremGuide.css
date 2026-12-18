@@ -46,13 +46,48 @@
   border: 0;
 }
 
+/* 定理図ページ専用のヘッダー余白調整（本文・索引へ影響させない） */
+.main-workspace:has(.theorem-guide--map) {
+  padding-top: 20px;
+}
+
+.prose-column:has(> .theorem-guide--map) > .chapter-header {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.prose-column:has(> .theorem-guide--map) > .chapter-header > .chapter-eyebrow {
+  margin-bottom: 4px;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.prose-column:has(> .theorem-guide--map) > .chapter-header > .chapter-title {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  line-height: 1.28;
+}
+
 /* 導入ブロック */
 .tg-intro {
   min-width: 0;
 }
 
 .tg-intro--map {
-  margin: 0;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto 8px;
+}
+
+.tg-map-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin-bottom: 8px;
+  min-width: 0;
 }
 
 .tg-intro--index {
@@ -71,6 +106,12 @@
   line-height: 1.65;
 }
 
+.tg-intro--map .tg-intro-text {
+  margin: 0;
+  font-size: calc(var(--font-size-wb) * 0.88);
+  line-height: 1.45;
+}
+
 .tg-intro--index .tg-intro-text {
   margin: 0;
 }
@@ -80,6 +121,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.tg-intro--map .tg-intro-links {
+  gap: 2px 10px;
 }
 
 .tg-inline-action {
@@ -139,6 +184,49 @@
   color: var(--accent-hover);
 }
 
+.tg-inline-action.is-board-all {
+  border-color: var(--border);
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+}
+
+.tg-inline-action.is-board-all:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
+.tg-intro--map .tg-intro-links .tg-inline-action {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--text-sub);
+  font-size: calc(var(--font-size-wb) * 0.84);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.tg-intro--map .tg-intro-links .tg-inline-action:hover {
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
+.tg-intro--map .tg-intro-links .tg-inline-action.is-primary {
+  border: none;
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.tg-intro--map .tg-intro-links .tg-inline-action.is-primary:hover {
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
 .tg-inline-action.is-path {
   border: 1.5px solid var(--accent-border);
   background-color: var(--bg-elevated);
@@ -157,12 +245,15 @@
   flex-shrink: 0;
 }
 
+.tg-board-label-full,
+.tg-board-label-short,
 .tg-path-label-full,
 .tg-path-label-short {
   min-width: 0;
   overflow-wrap: break-word;
 }
 
+.tg-board-label-short,
 .tg-path-label-short {
   display: none;
 }
@@ -171,6 +262,7 @@
 .tg-tool-btn:focus-visible,
 .tg-tier-jump:focus-visible,
 .tg-text-btn:focus-visible,
+.tg-map-view-btn:focus-visible,
 .tg-scope-btn:focus-visible,
 .tg-search-input:focus-visible,
 .tg-search-result-btn:focus-visible,
@@ -198,7 +290,7 @@
 }
 
 .tg-overview-section {
-  margin-bottom: 8px;
+  margin-bottom: 24px;
 }
 
 .tg-section:last-child {
@@ -231,10 +323,144 @@
   color: var(--text-sub);
 }
 
-/* 全体見取り図ラッパー */
+/* 全体見取り図の切替行とラッパー */
+.tg-map-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0;
+  min-width: 0;
+}
+
+.tg-map-toolbar-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.tg-map-board-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board {
+  min-height: 36px;
+  padding: 5px 10px;
+  border-color: var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: calc(var(--font-size-wb) * 0.84);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board .tg-board-icon {
+  color: var(--accent);
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board-all {
+  background-color: var(--bg-sub);
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board-all .tg-board-icon {
+  color: var(--text-sub);
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-hover);
+}
+
+.tg-intro--map .tg-map-board-actions .tg-inline-action.is-board:hover .tg-board-icon {
+  color: currentColor;
+}
+
+.tg-map-view-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-sub);
+}
+
+.tg-map-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: calc(var(--font-size-wb) * 0.85);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tg-map-view-btn:first-child {
+  border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px);
+}
+
+.tg-map-view-btn:last-child {
+  border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0;
+}
+
+.tg-map-view-btn + .tg-map-view-btn {
+  border-left: 1px solid var(--border);
+}
+
+.tg-map-view-btn:hover:not(.is-active) {
+  background-color: var(--bg-accent-soft);
+  color: var(--text-main);
+}
+
+.tg-map-view-btn.is-active {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tg-map-view-btn.is-active {
+  color: #0D1117;
+}
+
+.tg-map-view-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.tg-map-reset-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  font-size: calc(var(--font-size-wb) * 0.84);
+  white-space: nowrap;
+}
+
 .tg-overview-frame {
   min-width: 0;
   max-width: 100%;
+}
+
+.tg-overview-frame > .theorem-overview {
+  margin: 0;
+}
+
+.tg-overview-frame > .ttm-root.is-inline {
+  margin-top: 0;
 }
 
 /* 共通検索バー・操作ボタン */
@@ -1209,10 +1435,38 @@
 }
 
 /* タッチ・狭幅レスポンシブ（〜320px・文字大対応） */
+@media (max-width: 899px) {
+  .main-workspace:has(.theorem-guide--map) {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 719px) {
+  .tg-map-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .tg-map-toolbar-primary {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .tg-map-board-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+}
+
 @media (pointer: coarse), (max-width: 640px) {
   .tg-inline-action,
+  .tg-intro--map .tg-intro-links .tg-inline-action,
+  .tg-intro--map .tg-map-board-actions .tg-inline-action.is-board,
   .tg-tool-btn,
   .tg-tier-jump,
+  .tg-map-view-btn,
   .tg-scope-btn,
   .tg-def-note-link,
   .tg-row-link,
@@ -1223,6 +1477,37 @@
 
   .tg-row-link {
     padding: 8px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .prose-column:has(> .theorem-guide--map) > .chapter-header {
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+
+  .tg-intro--map {
+    margin-bottom: 6px;
+  }
+
+  .tg-map-head-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 4px;
+  }
+
+  .tg-intro--map .tg-intro-text {
+    font-size: calc(var(--font-size-wb) * 0.85);
+  }
+
+  .tg-intro--map .tg-intro-links {
+    margin-left: -4px;
+    gap: 0 8px;
+  }
+
+  .tg-intro--map .tg-intro-links .tg-inline-action {
+    padding: 4px 5px;
   }
 }
 
@@ -1254,10 +1539,12 @@
 }
 
 @media (max-width: 420px) {
+  .tg-board-label-full,
   .tg-path-label-full {
     display: none;
   }
 
+  .tg-board-label-short,
   .tg-path-label-short {
     display: inline;
   }
@@ -1275,6 +1562,38 @@
     padding: 6px 9px;
   }
 
+  .tg-intro--map .tg-intro-text {
+    font-size: clamp(12px, calc(var(--font-size-wb) * 0.82), 14.5px);
+  }
+
+  .tg-intro--map .tg-intro-links {
+    gap: 0 6px;
+  }
+
+  .tg-intro--map .tg-intro-links .tg-inline-action {
+    padding: 4px;
+    font-size: calc(var(--font-size-wb) * 0.82);
+  }
+
+  .tg-intro--map .tg-map-board-actions .tg-inline-action.is-board {
+    padding: 6px 9px;
+    font-size: calc(var(--font-size-wb) * 0.82);
+  }
+
+  .tg-map-toolbar {
+    gap: 6px;
+  }
+
+  .tg-map-view-btn {
+    padding: 5px 9px;
+    font-size: calc(var(--font-size-wb) * 0.82);
+  }
+
+  .tg-map-reset-btn {
+    padding: 4px;
+    font-size: calc(var(--font-size-wb) * 0.8);
+  }
+
   .tg-row-link {
     margin-left: 0;
   }
@@ -1284,6 +1603,7 @@
   .tg-inline-action,
   .tg-tool-btn,
   .tg-tier-jump,
+  .tg-map-view-btn,
   .tg-scope-btn,
   .tg-search-input,
   .tg-search-result-btn,

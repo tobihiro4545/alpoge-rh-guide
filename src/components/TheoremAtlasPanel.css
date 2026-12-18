@@ -1,0 +1,1143 @@
+/* ==========================================================================
+   全項目図 探索パネル（TheoremAtlasPanel）
+   .tb-atlas-frame 内で .tb-viewport の隣にマウントされる補助ドック／オーバーレイ
+   ========================================================================== */
+
+.tapanel {
+  --tapanel-edge-use: var(--tg-edge-use, #1E4E8C);
+  --tapanel-edge-idea: var(--tg-edge-idea, #9A5513);
+  --tapanel-edge-compare: var(--tg-edge-compare, #0F6B64);
+  --tapanel-edge-apply: var(--tg-edge-apply, #4F468E);
+  --tapanel-edge-verify: var(--tg-edge-verify, #2F6B43);
+  --tapanel-edge-use-bg: var(--tg-edge-use-bg, rgba(30, 78, 140, 0.08));
+  --tapanel-edge-idea-bg: var(--tg-edge-idea-bg, rgba(154, 85, 19, 0.08));
+  --tapanel-edge-compare-bg: var(--tg-edge-compare-bg, rgba(15, 107, 100, 0.08));
+  --tapanel-edge-apply-bg: var(--tg-edge-apply-bg, rgba(79, 70, 142, 0.08));
+  --tapanel-edge-verify-bg: var(--tg-edge-verify-bg, rgba(47, 107, 67, 0.08));
+
+  position: relative;
+  z-index: 6;
+  flex: 0 0 auto;
+  width: clamp(320px, 28vw, 375px);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-main, #FAF9F6);
+  color: var(--text-main, #1F242B);
+  border-left: 1px solid var(--border, #DEDAD0);
+  font-family: var(--font-sans, sans-serif);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.92);
+  line-height: 1.55;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+[data-theme='dark'] .tapanel {
+  --tapanel-edge-use: var(--tg-edge-use, #6EA8FE);
+  --tapanel-edge-idea: var(--tg-edge-idea, #E3A65C);
+  --tapanel-edge-compare: var(--tg-edge-compare, #52C6B8);
+  --tapanel-edge-apply: var(--tg-edge-apply, #A99EF5);
+  --tapanel-edge-verify: var(--tg-edge-verify, #6EC48A);
+  --tapanel-edge-use-bg: var(--tg-edge-use-bg, rgba(110, 168, 254, 0.13));
+  --tapanel-edge-idea-bg: var(--tg-edge-idea-bg, rgba(227, 166, 92, 0.13));
+  --tapanel-edge-compare-bg: var(--tg-edge-compare-bg, rgba(82, 198, 184, 0.13));
+  --tapanel-edge-apply-bg: var(--tg-edge-apply-bg, rgba(169, 158, 245, 0.13));
+  --tapanel-edge-verify-bg: var(--tg-edge-verify-bg, rgba(110, 196, 138, 0.13));
+}
+
+.tapanel *,
+.tapanel *::before,
+.tapanel *::after {
+  box-sizing: border-box;
+}
+
+.tapanel .math-inline-wrap {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* EdgeLineGlyph のパネル内自己完結スタイル */
+.tapanel .tg-edge-glyph {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 14px;
+}
+
+.tapanel .tg-edge-glyph-svg {
+  display: block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 14px;
+}
+
+.tapanel .tg-edge-glyph.is-kind-use {
+  color: var(--tapanel-edge-use);
+}
+
+.tapanel .tg-edge-glyph.is-kind-idea {
+  color: var(--tapanel-edge-idea);
+}
+
+.tapanel .tg-edge-glyph.is-kind-compare {
+  color: var(--tapanel-edge-compare);
+}
+
+.tapanel .tg-edge-glyph.is-kind-apply {
+  color: var(--tapanel-edge-apply);
+}
+
+.tapanel .tg-edge-glyph.is-kind-verify {
+  color: var(--tapanel-edge-verify);
+}
+
+/* ==========================================================================
+   固定ヘッダー（見出し・閉じる）
+   ========================================================================== */
+
+.tapanel-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 12px;
+  background-color: var(--bg-main, #FAF9F6);
+  border-bottom: 1px solid var(--border, #DEDAD0);
+}
+
+.tapanel-header-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tapanel-heading {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 1.02);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.tapanel-header-meta {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-sub, #57606A);
+  white-space: nowrap;
+}
+
+.tapanel-close-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.84);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.tapanel-close-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+/* ==========================================================================
+   スクロール可能な内部領域
+   ========================================================================== */
+
+.tapanel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 共通フォーカスリング */
+.tapanel-close-btn:focus-visible,
+.tapanel-search-input:focus-visible,
+.tapanel-btn:focus-visible,
+.tapanel-link-btn:focus-visible,
+.tapanel-entry-btn:focus-visible,
+.tapanel-edge-btn:focus-visible,
+.tapanel-selected-btn:focus-visible,
+.tapanel-details-summary:focus-visible {
+  outline: 2px solid var(--accent, #1E4E8C);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   検索入力・ボタン・共通チップ
+   ========================================================================== */
+
+.tapanel-search-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tapanel-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.94);
+  line-height: 1.4;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tapanel-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tapanel-search-input::placeholder {
+  color: var(--text-sub, #57606A);
+  opacity: 0.85;
+}
+
+.tapanel-search-input:hover {
+  border-color: var(--accent-border, #2B5E9E);
+}
+
+.tapanel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.85);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.tapanel-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+.tapanel-btn--subtle {
+  flex: 0 0 auto;
+  background-color: var(--bg-elevated, #FFFFFF);
+  white-space: nowrap;
+}
+
+.tapanel-btn--full {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.tapanel-btn--primary {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--accent, #1E4E8C);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tapanel-btn--primary {
+  color: #0D1117;
+}
+
+.tapanel-btn--primary:hover {
+  border-color: var(--accent-hover, #163B6B);
+  background-color: var(--accent-hover, #163B6B);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tapanel-btn--primary:hover {
+  color: #0D1117;
+}
+
+.tapanel-btn--accent {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+.tapanel-btn--accent:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--accent, #1E4E8C);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tapanel-btn--accent:hover {
+  color: #0D1117;
+}
+
+.tapanel-btn.is-toggled {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+.tapanel-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent, #1E4E8C);
+  font-family: inherit;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.82);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tapanel-link-btn:hover {
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent-hover, #163B6B);
+}
+
+.tapanel-entry-code {
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.83);
+  font-weight: 700;
+  color: var(--accent, #1E4E8C);
+  white-space: nowrap;
+}
+
+.tapanel-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+  color: var(--text-sub, #57606A);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.74);
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.tapanel-chip.is-active {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--accent, #1E4E8C);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tapanel-chip.is-active {
+  color: #0D1117;
+}
+
+.tapanel-chip.is-selected {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+.tapanel-chip.is-center {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+.tapanel-chip.is-page {
+  background-color: transparent;
+  border-color: var(--border-subtle, #EAE6DC);
+}
+
+.tapanel-chip.is-role-book {
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+}
+
+.tapanel-chip.is-role-conditional {
+  border-color: var(--badge-writing-border, #EDD5A7);
+  background-color: var(--badge-writing-bg, #FBF1DF);
+  color: var(--badge-writing-text, #8A530B);
+}
+
+.tapanel-chip.is-role-source,
+.tapanel-chip.is-role-mixed {
+  border-color: var(--badge-ai-reviewed-border, #BFDBFE);
+  background-color: var(--badge-ai-reviewed-bg, #E8F0FE);
+  color: var(--badge-ai-reviewed-text, #1D4ED8);
+}
+
+.tapanel-chip.is-def {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--accent, #1E4E8C);
+}
+
+/* ==========================================================================
+   セクション・検索結果・初期節目リスト
+   ========================================================================== */
+
+.tapanel-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-selection-summary {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.tapanel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tapanel-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.tapanel-section-title {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.88);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main, #1F242B);
+}
+
+.tapanel-section-note,
+.tapanel-result-count {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.45;
+  color: var(--text-sub, #57606A);
+}
+
+.tapanel-entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tapanel-entry-item {
+  min-width: 0;
+}
+
+.tapanel-entry-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tapanel-entry-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-sub, #F3F1EC);
+}
+
+.tapanel-entry-btn.is-selected {
+  border-color: var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-entry-btn.is-active {
+  border-color: var(--accent, #1E4E8C);
+  border-left: 3.5px solid var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-entry-btn.is-entry-def .tapanel-entry-code {
+  color: var(--text-main, #1F242B);
+}
+
+.tapanel-entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.tapanel-entry-title {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.92);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.tapanel-entry-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.tapanel-entry-short {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.45;
+  color: var(--text-sub, #57606A);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* 初期表示の小さな凡例・注記 */
+.tapanel-legend-box {
+  padding: 10px 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  background-color: var(--bg-sub, #F3F1EC);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapanel-legend-note {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.55;
+  color: var(--text-sub, #57606A);
+}
+
+.tapanel-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  line-height: 1.4;
+}
+
+.tapanel-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-main, #1F242B);
+  white-space: nowrap;
+}
+
+/* 空表示・未選択ガイド */
+.tapanel-empty-box {
+  padding: 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapanel-empty-text {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.9);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-main, #1F242B);
+}
+
+.tapanel-empty-hint {
+  margin: 0;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.82);
+  line-height: 1.6;
+  color: var(--text-sub, #57606A);
+}
+
+.tapanel-empty-action {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   詳細モード：選択中の項目カード・操作ボタン
+   ========================================================================== */
+
+.tapanel-detail-card {
+  padding: 12px 13px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border, #DEDAD0);
+  border-left: 4px solid var(--accent, #1E4E8C);
+  background-color: var(--bg-elevated, #FFFFFF);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+[data-theme='dark'] .tapanel-detail-card {
+  background-color: var(--bg-sub, #1C2026);
+}
+
+.tapanel-detail-card.is-entry-def {
+  border-left-color: var(--text-sub, #57606A);
+}
+
+.tapanel-detail-card.is-role-conditional {
+  border-left-color: var(--badge-writing-text, #8A530B);
+}
+
+.tapanel-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.tapanel-detail-title {
+  margin: 0;
+  font-size: calc(var(--font-size-body, 18px) * 0.96);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--text-main, #1F242B);
+  overflow-wrap: break-word;
+}
+
+.tapanel-role-notice {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.tapanel-role-notice.is-role-conditional {
+  border: 1px solid var(--badge-writing-border, #EDD5A7);
+  background-color: var(--badge-writing-bg, #FBF1DF);
+  color: var(--badge-writing-text, #8A530B);
+}
+
+.tapanel-role-notice.is-role-source,
+.tapanel-role-notice.is-role-mixed {
+  border: 1px solid var(--badge-ai-reviewed-border, #BFDBFE);
+  background-color: var(--badge-ai-reviewed-bg, #E8F0FE);
+  color: var(--badge-ai-reviewed-text, #1D4ED8);
+}
+
+.tapanel-detail-summary {
+  margin: 0;
+  font-size: calc(var(--font-size-body, 18px) * 0.86);
+  line-height: 1.72;
+  color: var(--text-main, #1F242B);
+  overflow-wrap: break-word;
+}
+
+.tapanel-action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle, #EAE6DC);
+}
+
+.tapanel-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 6px;
+}
+
+.tapanel-action-subgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tapanel-action-subgrid .tapanel-btn {
+  flex: 1 1 auto;
+}
+
+.tapanel-route-status {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--text-main, #1F242B);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   直接の接続（入／出）・小さな details・複数選択一覧
+   ========================================================================== */
+
+.tapanel-edge-caution {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  background-color: var(--bg-sub, #F3F1EC);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  line-height: 1.52;
+  color: var(--text-sub, #57606A);
+}
+
+.tapanel-edge-empty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px dashed var(--border, #DEDAD0);
+  background-color: var(--bg-sub, #F3F1EC);
+}
+
+.tapanel-details {
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #EAE6DC);
+  background-color: var(--bg-sub, #F3F1EC);
+  min-width: 0;
+}
+
+.tapanel-details-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 10px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.tapanel-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tapanel-details-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.86);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main, #1F242B);
+  min-width: 0;
+}
+
+.tapanel-details > .tapanel-details-summary .tapanel-details-label::before {
+  content: '▸';
+  font-size: 0.85em;
+  color: var(--text-sub, #57606A);
+  flex-shrink: 0;
+}
+
+.tapanel-details[open] > .tapanel-details-summary .tapanel-details-label::before {
+  content: '▾';
+}
+
+.tapanel-details-count {
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  font-weight: 600;
+  color: var(--text-sub, #57606A);
+  white-space: nowrap;
+}
+
+.tapanel-edge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tapanel-edge-item {
+  min-width: 0;
+}
+
+.tapanel-edge-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tapanel-edge-btn.is-kind-use {
+  border-left: 3.5px solid var(--tapanel-edge-use);
+}
+
+.tapanel-edge-btn.is-kind-idea {
+  border-left: 3.5px dashed var(--tapanel-edge-idea);
+}
+
+.tapanel-edge-btn.is-kind-compare {
+  border-left: 3.5px dotted var(--tapanel-edge-compare);
+}
+
+.tapanel-edge-btn.is-kind-apply {
+  border-left: 4px double var(--tapanel-edge-apply);
+}
+
+.tapanel-edge-btn.is-kind-verify {
+  border-left: 3.5px solid var(--tapanel-edge-verify);
+}
+
+.tapanel-edge-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-edge-btn.is-selected {
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-edge-kind-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.tapanel-kind-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.76);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.tapanel-kind-tag.is-kind-use {
+  color: var(--tapanel-edge-use);
+  background-color: var(--tapanel-edge-use-bg);
+}
+
+.tapanel-kind-tag.is-kind-idea {
+  color: var(--tapanel-edge-idea);
+  background-color: var(--tapanel-edge-idea-bg);
+}
+
+.tapanel-kind-tag.is-kind-compare {
+  color: var(--tapanel-edge-compare);
+  background-color: var(--tapanel-edge-compare-bg);
+}
+
+.tapanel-kind-tag.is-kind-apply {
+  color: var(--tapanel-edge-apply);
+  background-color: var(--tapanel-edge-apply-bg);
+}
+
+.tapanel-kind-tag.is-kind-verify {
+  color: var(--tapanel-edge-verify);
+  background-color: var(--tapanel-edge-verify-bg);
+}
+
+.tapanel-edge-dir {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.76);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-sub, #57606A);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.tapanel-edge-peer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.tapanel-edge-peer-short {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.89);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-main, #1F242B);
+  overflow-wrap: break-word;
+}
+
+.tapanel-edge-why {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.81);
+  line-height: 1.55;
+  color: var(--text-sub, #57606A);
+  overflow-wrap: break-word;
+}
+
+/* 複数選択一覧 */
+.tapanel-selection-body {
+  padding: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tapanel-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 0 2px;
+}
+
+.tapanel-selected-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tapanel-selected-item {
+  min-width: 0;
+}
+
+.tapanel-selected-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #DEDAD0);
+  background-color: var(--bg-elevated, #FFFFFF);
+  color: var(--text-main, #1F242B);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tapanel-selected-btn:hover {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-selected-btn.is-active {
+  border-color: var(--accent, #1E4E8C);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+}
+
+.tapanel-selected-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.tapanel-selected-title {
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.84);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-main, #1F242B);
+  overflow-wrap: break-word;
+}
+
+.tapanel-multi-hint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px dashed var(--accent-border, #2B5E9E);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.52;
+  color: var(--text-main, #1F242B);
+}
+
+/* ==========================================================================
+   レスポンシブ：.tb-atlas-frame 内のオーバーレイ切替（900px以下・低高さ・320px幅）
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .tapanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(360px, 100%);
+    height: auto;
+    max-height: 100%;
+    box-shadow: var(--shadow-lg, 0 12px 32px rgba(31, 36, 43, 0.14));
+  }
+}
+
+@media (max-width: 600px) and (min-height: 521px) {
+  .tapanel {
+    position: absolute;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: min(76%, calc(100% - 12px));
+    border-left: none;
+    border-top: 1px solid var(--border, #DEDAD0);
+    border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+    box-shadow: 0 -8px 28px rgba(31, 36, 43, 0.16);
+  }
+
+  [data-theme='dark'] .tapanel {
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .tapanel-header {
+    border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+  }
+}
+
+/* 横長の狭い高さでは常に右オーバーレイとして図の縦領域を保つ */
+@media (max-height: 520px) {
+  .tapanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(350px, 100%);
+    height: auto;
+    max-height: 100%;
+    border-top: none;
+    border-left: 1px solid var(--border, #DEDAD0);
+    border-radius: 0;
+    box-shadow: var(--shadow-lg, 0 12px 32px rgba(31, 36, 43, 0.14));
+  }
+
+  .tapanel-header {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 0;
+  }
+
+  .tapanel-body {
+    padding: 10px 12px 14px;
+    gap: 10px;
+  }
+}
+
+@media (pointer: coarse) {
+  .tapanel-close-btn,
+  .tapanel-btn,
+  .tapanel-details-summary {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tapanel-header {
+    padding: 7px 10px;
+  }
+
+  .tapanel-body {
+    padding: 10px 10px 14px;
+    gap: 12px;
+  }
+
+  .tapanel-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapanel-close-btn,
+  .tapanel-search-input,
+  .tapanel-btn,
+  .tapanel-entry-btn,
+  .tapanel-edge-btn,
+  .tapanel-selected-btn {
+    transition: none;
+  }
+}
