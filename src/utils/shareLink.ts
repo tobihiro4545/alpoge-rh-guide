@@ -2,6 +2,7 @@ import { siteConfig } from '../config/siteConfig';
 import {
   BOOK_PAGES,
   DEFAULT_HOME_PAGE_ID,
+  isTheoremGuidePageId,
   PREFERRED_HOME_PAGE_ID
 } from '../data/bookCatalog';
 import { stripInlineMathForPlainTitle } from '../data/extractSections';
@@ -25,6 +26,7 @@ export interface InitialShareTarget {
   pageId: string;
   sectionId?: string;
   citeId?: string;
+  itemId?: string;
 }
 
 const MAX_SHARE_TEXT_LENGTH = 110;
@@ -242,9 +244,78 @@ function resolveLegacyV5ShareTarget(
 const SHARE_EDITION_PARAM = 'edition';
 const CURRENT_SHARE_EDITION = '6';
 const SHARE_CITE_PARAM = 'cite';
+const SHARE_ITEM_PARAM = 'item';
 const MAX_CITE_ID_LENGTH = 96;
+const MAX_ITEM_ID_LENGTH = 32;
 const BIB_CITE_ID_RE = /^bib-[A-Za-z0-9_-]+$/;
 const POSITIVE_CITE_SEQ_RE = /^[1-9][0-9]{0,5}$/;
+const THEOREM_ITEM_ID_RE = /^(?:thm|lem|prop|cor)-([1-9]|[1-8][0-9]|90|A)-([1-9][0-9]{0,3})$/;
+const ALLOWED_DEF_ITEM_CHAPTERS: Readonly<Record<string, string>> = {
+  'def-17-3': '17',
+  'def-50-1': '50'
+};
+
+function getPageItemChapterCode(page: BookPageNavItem): string | undefined {
+  if (page.kind === 'appendix') {
+    return 'A';
+  }
+  const numericChapter = getCurrentNumericChapter(page);
+  return numericChapter !== undefined ? String(numericChapter) : undefined;
+}
+
+const PUBLIC_CHAPTER_CODE_TO_PAGE_ID = new Map<string, string>();
+for (const page of PUBLIC_BOOK_PAGE_MAP.values()) {
+  const code = getPageItemChapterCode(page);
+  if (code) {
+    PUBLIC_CHAPTER_CODE_TO_PAGE_ID.set(code, page.id);
+  }
+}
+
+function getItemChapterCode(itemId: string): string | undefined {
+  if (!itemId || itemId.length > MAX_ITEM_ID_LENGTH) {
+    return undefined;
+  }
+  if (Object.prototype.hasOwnProperty.call(ALLOWED_DEF_ITEM_CHAPTERS, itemId)) {
+    return ALLOWED_DEF_ITEM_CHAPTERS[itemId];
+  }
+  const match = itemId.match(THEOREM_ITEM_ID_RE);
+  return match ? match[1] : undefined;
+}
+
+export function isValidTheoremItemId(itemId: string): boolean {
+  return getItemChapterCode(itemId) !== undefined;
+}
+
+export function isValidItemAnchorForPage(pageId: string, anchorId: string): boolean {
+  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  if (!page) {
+    return false;
+  }
+  const itemChapterCode = getItemChapterCode(anchorId);
+  if (!itemChapterCode) {
+    return false;
+  }
+  const ownerPageId = PUBLIC_CHAPTER_CODE_TO_PAGE_ID.get(itemChapterCode);
+  if (!ownerPageId) {
+    return false;
+  }
+  if (isTheoremGuidePageId(page.id)) {
+    return true;
+  }
+  return ownerPageId === page.id;
+}
+
+export function buildItemRelativeHref(pageId: string, itemId?: string): string {
+  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  if (!page) {
+    return '#';
+  }
+  const encodedPage = encodeURIComponent(page.id);
+  if (itemId && isValidItemAnchorForPage(page.id, itemId)) {
+    return `?page=${encodedPage}&${SHARE_ITEM_PARAM}=${encodeURIComponent(itemId)}`;
+  }
+  return `?page=${encodedPage}`;
+}
 
 export function isValidCiteAnchorForPage(pageId: string, anchorId: string): boolean {
   if (!anchorId || anchorId.length > MAX_CITE_ID_LENGTH) {
@@ -489,6 +560,11 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
     return { pageId: page.id, citeId: rawCite };
   }
 
+  const rawItem = params.get(SHARE_ITEM_PARAM)?.trim() ?? '';
+  if (rawItem && isValidItemAnchorForPage(page.id, rawItem)) {
+    return { pageId: page.id, itemId: rawItem };
+  }
+
   return { pageId: page.id };
 }
 
@@ -502,7 +578,8 @@ export function clearShareQueryParams(): void {
       !url.searchParams.has('page') &&
       !url.searchParams.has('section') &&
       !url.searchParams.has(SHARE_EDITION_PARAM) &&
-      !url.searchParams.has(SHARE_CITE_PARAM)
+      !url.searchParams.has(SHARE_CITE_PARAM) &&
+      !url.searchParams.has(SHARE_ITEM_PARAM)
     ) {
       return;
     }
@@ -510,6 +587,7 @@ export function clearShareQueryParams(): void {
     url.searchParams.delete('section');
     url.searchParams.delete(SHARE_EDITION_PARAM);
     url.searchParams.delete(SHARE_CITE_PARAM);
+    url.searchParams.delete(SHARE_ITEM_PARAM);
     const nextSearch = url.searchParams.toString();
     const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
     window.history.replaceState(window.history.state, '', nextUrl);
@@ -606,6 +684,12 @@ function getPageScopeLabels(page: BookPageNavItem): {
         selectorLabel: '参考文献の先頭',
         contextLabel: 'ページの先頭',
         copyButtonLabel: '参考文献のURLをコピー'
+      };
+    case 'guide':
+      return {
+        selectorLabel: 'このページ',
+        contextLabel: 'このページ',
+        copyButtonLabel: 'このページのURLをコピー'
       };
     default:
       return {

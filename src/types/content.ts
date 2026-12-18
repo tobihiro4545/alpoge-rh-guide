@@ -3,17 +3,31 @@ import type { InlineToken, MarkdownBlock } from '../utils/markdownParser';
 
 export type FigureComponentMap = Record<string, ComponentType>;
 
+export interface TheoremGuideProps {
+  pageId: 'theorem-map' | 'theorem-index';
+  initialItemId?: string;
+  onNavigatePage: (
+    pageId: string,
+    anchorId?: string,
+    recordReturn?: boolean,
+    targetDesc?: string
+  ) => void;
+}
+
+export type TheoremGuidePageId = TheoremGuideProps['pageId'];
+
 export interface LoadedBookPageContent {
   rawMarkdown: string;
   rawExerciseMarkdown?: string;
   figures: FigureComponentMap;
+  Guide?: ComponentType<TheoremGuideProps>;
 }
 
 export type ThemeMode = 'light' | 'dark';
 
 export type FontSizeScale = 'sm' | 'md' | 'lg';
 
-export type PageKind = 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference';
+export type PageKind = 'preface' | 'chapter' | 'epilogue' | 'appendix' | 'reference' | 'guide';
 
 export type PublicPageStatus = 'verified' | 'ai-reviewed';
 

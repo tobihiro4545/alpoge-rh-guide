@@ -182,7 +182,13 @@ export function LeftTocSidebar({
                   {group.pages.map((page) => {
                     const isActive = page.id === activePageId;
                     const isPublic = isPublicStatus(page.status);
-                    const fullLabel = `${page.label} ${formatPlainMathText(page.title)}`;
+                    const plainTitle = formatPlainMathText(page.title);
+                    const fullLabel =
+                      !plainTitle || plainTitle === page.label
+                        ? page.label
+                        : plainTitle.startsWith(page.label)
+                          ? plainTitle
+                          : `${page.label} ${plainTitle}`;
                     return (
                       <li key={page.id} className="toc-chapter-item">
                         <button

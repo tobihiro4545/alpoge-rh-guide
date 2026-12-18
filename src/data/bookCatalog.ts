@@ -7,6 +7,7 @@ import chaptersJson from '../../macros/chapters.json';
 import type {
   BookPageNavItem,
   LoadedBookPageContent,
+  TheoremGuidePageId,
   TocGroupKey
 } from '../types/content';
 import { isPublicStatus, parsePageStatus } from '../utils/pageStatus';
@@ -27,6 +28,7 @@ interface RawChapterMeta {
 // 左目次で 15px 表示・幅 308px において折り返しや「...」省略を出さない短縮タイトル（全角13文字以内）
 const TOC_TITLES: Record<string, string> = {
   prologue: 'なぜこの本を作ったのか',
+  'theorem-map': '定理のつながり',
   preface: 'なぜ素数に惹かれるのか',
   'arithmetic-abel': '算術の基本定理と部分和分',
   'prime-map': '素数階段と誤差という問い',
@@ -118,7 +120,8 @@ const TOC_TITLES: Record<string, string> = {
   'least-nonresidue-primality': '最小非剰余と素数判定',
   epilogue: 'その先の数学',
   appendix: '現代数学への四つの架け橋',
-  bibliography: '参考文献一覧'
+  bibliography: '参考文献一覧',
+  'theorem-index': '分野別の定理索引'
 };
 
 function getPartGroupInfo(
@@ -126,7 +129,7 @@ function getPartGroupInfo(
   chapterNumber: number
 ): { groupKey: TocGroupKey; groupLabel: string; groupTitle: string } {
   if (kind === 'preface') {
-    return { groupKey: 'intro', groupLabel: '導入', groupTitle: '制作の動機' };
+    return { groupKey: 'intro', groupLabel: '導入', groupTitle: '制作の動機と見取り図' };
   }
   if (kind === 'chapter') {
     if (chapterNumber <= 5) {
@@ -182,7 +185,11 @@ function getPartGroupInfo(
   if (kind === 'epilogue') {
     return { groupKey: 'part-17', groupLabel: '第XVII部', groupTitle: '素数の問いに帰る' };
   }
-  return { groupKey: 'closing', groupLabel: '巻末', groupTitle: '補遺と参考文献' };
+  return { groupKey: 'closing', groupLabel: '巻末', groupTitle: '補遺・参考文献・索引' };
+}
+
+export function isTheoremGuidePageId(pageId: string): pageId is TheoremGuidePageId {
+  return pageId === 'theorem-map' || pageId === 'theorem-index';
 }
 
 function buildBookPages(): BookPageNavItem[] {
@@ -190,7 +197,8 @@ function buildBookPages(): BookPageNavItem[] {
   const totalChapters = rawList.filter((c) => c.kind === 'chapter').length;
   let chapterNum = 0;
 
-  const pages: BookPageNavItem[] = rawList.map((entry) => {
+  const pages: BookPageNavItem[] = [];
+  for (const entry of rawList) {
     let badge = '';
     let label = '';
     let fileName = '';
@@ -232,7 +240,7 @@ function buildBookPages(): BookPageNavItem[] {
       );
     }
 
-    return {
+    pages.push({
       id: entry.id,
       kind: entry.kind,
       badge,
@@ -246,8 +254,24 @@ function buildBookPages(): BookPageNavItem[] {
       filePath: fileName ? `chapters/${fileName}` : undefined,
       exerciseFilePath: exFileName ? `exercises/${exFileName}` : undefined,
       sections: isPublic ? (PUBLISHED_PAGE_SECTIONS[entry.id] ?? []) : []
-    };
-  });
+    });
+
+    if (entry.id === 'prologue') {
+      pages.push({
+        id: 'theorem-map',
+        kind: 'guide',
+        badge: '図',
+        label: '定理のつながり',
+        groupKey: 'intro',
+        groupLabel: '導入',
+        groupTitle: '制作の動機と見取り図',
+        title: '定理のつながり',
+        tocTitle: TOC_TITLES['theorem-map'],
+        status: 'ai-reviewed',
+        sections: []
+      });
+    }
+  }
 
   if (!PUBLISHED_PAGE_LOADERS.bibliography) {
     throw new Error('Missing bundled loader for public page "bibliography"');
@@ -260,12 +284,26 @@ function buildBookPages(): BookPageNavItem[] {
     label: '参考文献',
     groupKey: 'closing',
     groupLabel: '巻末',
-    groupTitle: '補遺と参考文献',
+    groupTitle: '補遺・参考文献・索引',
     title: '参考文献・一次資料一覧',
     tocTitle: TOC_TITLES.bibliography,
     status: 'verified',
     filePath: 'references/bibliography.md',
     sections: PUBLISHED_PAGE_SECTIONS.bibliography ?? []
+  });
+
+  pages.push({
+    id: 'theorem-index',
+    kind: 'guide',
+    badge: '索',
+    label: '分野別の定理索引',
+    groupKey: 'closing',
+    groupLabel: '巻末',
+    groupTitle: '補遺・参考文献・索引',
+    title: '分野別の定理索引',
+    tocTitle: TOC_TITLES['theorem-index'],
+    status: 'ai-reviewed',
+    sections: []
   });
 
   return pages;
@@ -309,6 +347,28 @@ export function loadBookPageContent(pageId: string): Promise<LoadedBookPageConte
   const inFlight = inFlightPageLoads.get(pageId);
   if (inFlight) {
     return inFlight;
+  }
+
+  if (isTheoremGuidePageId(pageId)) {
+    const promise = import('./../components/TheoremGuide')
+      .then((mod) => {
+        if (typeof mod.TheoremGuide !== 'function') {
+          throw new Error(`Missing TheoremGuide export for "${pageId}"`);
+        }
+        const content: LoadedBookPageContent = {
+          rawMarkdown: '',
+          figures: {},
+          Guide: mod.TheoremGuide
+        };
+        loadedPageCache.set(pageId, content);
+        return content;
+      })
+      .finally(() => {
+        inFlightPageLoads.delete(pageId);
+      });
+
+    inFlightPageLoads.set(pageId, promise);
+    return promise;
   }
 
   const loader = PUBLISHED_PAGE_LOADERS[pageId];
@@ -407,10 +467,10 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
     return { kind: 'internal', pageId: byFile, anchorId: defaultExAnchor };
   }
 
-  const exNumMatch = fileNameOnly.match(/^ex(\d\d)\.md$/);
+  const exNumMatch = fileNameOnly.match(/^ex(\d+)\.md$/);
   if (exNumMatch) {
-    const idx = Number(exNumMatch[1]);
-    const matched = BOOK_PAGES[idx];
+    const expectedExPath = `exercises/ex${String(Number(exNumMatch[1])).padStart(2, '0')}.md`;
+    const matched = BOOK_PAGES.find((p) => p.exerciseFilePath === expectedExPath);
     if (matched?.exerciseFilePath) {
       return {
         kind: 'internal',
@@ -421,7 +481,9 @@ export function resolveBookHref(href: string, currentPageId: string): ResolvedHr
   }
   const chSlugMatch = fileNameOnly.match(/^ch\d\d-(.+)\.md$/);
   if (chSlugMatch) {
-    const found = BOOK_PAGES.find((p) => p.filePath?.endsWith(fileNameOnly));
+    const found = BOOK_PAGES.find(
+      (p) => p.filePath === fileNameOnly || p.filePath?.endsWith(`/${fileNameOnly}`)
+    );
     if (found) return { kind: 'internal', pageId: found.id, anchorId: rawAnchor || undefined };
   }
 

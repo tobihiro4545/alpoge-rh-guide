@@ -1,10 +1,19 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
-import { BOOK_PAGES } from '../data/bookCatalog';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  type ComponentType,
+  type RefObject
+} from 'react';
+import { BOOK_PAGES, isTheoremGuidePageId } from '../data/bookCatalog';
 import { useMarginNotesLayout, type MarginSlotDescriptor } from '../hooks/useMarginNotesLayout';
 import type {
   BookPageNavItem,
   MarginSlotItem,
-  PrerequisiteSourceRef
+  PrerequisiteSourceRef,
+  TheoremGuideProps
 } from '../types/content';
 import {
   extractPageMarginData,
@@ -31,6 +40,8 @@ import { StatusBadge } from './StatusBadge';
 interface BookPageViewProps {
   page: BookPageNavItem;
   proseRef: RefObject<HTMLElement>;
+  guideComponent?: ComponentType<TheoremGuideProps>;
+  guideInitialItemId?: string;
   bibBacklinks?: BibBacklinksMap;
   activeBibOrigin?: ActiveBibOrigin | null;
   autoExpandAnchor?: AutoExpandAnchorRequest | null;
@@ -49,9 +60,24 @@ interface BookPageViewProps {
   ) => void;
 }
 
+function formatPagerPageName(target: BookPageNavItem): string {
+  const shortTitle = target.tocTitle.trim();
+  if (!shortTitle || shortTitle === target.label) {
+    return target.label;
+  }
+  return `${target.label}：${shortTitle}`;
+}
+
+function getPagerDirectionLabel(target: BookPageNavItem, dir: 'prev' | 'next'): string {
+  const unit = target.kind === 'guide' ? 'ページ' : '章';
+  return dir === 'prev' ? `前の${unit}へ` : `次の${unit}へ`;
+}
+
 export function BookPageView({
   page,
   proseRef,
+  guideComponent: GuideComponent,
+  guideInitialItemId,
   bibBacklinks,
   activeBibOrigin = null,
   autoExpandAnchor = null,
@@ -162,6 +188,13 @@ export function BookPageView({
     [onNavigatePage]
   );
 
+  const handleGuideNavigatePage = useCallback(
+    (targetPageId: string, anchorId?: string, recordReturn?: boolean, targetDesc?: string) => {
+      onNavigatePage(targetPageId, anchorId, recordReturn, targetDesc);
+    },
+    [onNavigatePage]
+  );
+
   const handleBacklinkJump = useCallback(
     (entry: BibBacklinkEntry, bibKey?: string, focusTarget?: boolean) => {
       if (onNavigateFromBibliography) {
@@ -186,23 +219,19 @@ export function BookPageView({
           <button
             type="button"
             className="chapter-pager-btn is-prev"
-            aria-label={`前の章へ：${prevPage.label} ${prevPage.tocTitle}`}
+            aria-label={`${getPagerDirectionLabel(prevPage, 'prev')}：${formatPagerPageName(prevPage)}`}
             onClick={() => onNavigatePage(prevPage.id)}
           >
-            <span className="chapter-pager-dir">← 前の章へ</span>
-            <span className="chapter-pager-name">
-              {prevPage.label}：{prevPage.tocTitle}
-            </span>
+            <span className="chapter-pager-dir">← {getPagerDirectionLabel(prevPage, 'prev')}</span>
+            <span className="chapter-pager-name">{formatPagerPageName(prevPage)}</span>
           </button>
         ) : (
           <div
             className="chapter-pager-btn is-prev is-writing"
-            aria-label={`前の章（執筆中）：${prevPage.label} ${prevPage.tocTitle}`}
+            aria-label={`前の章（執筆中）：${formatPagerPageName(prevPage)}`}
           >
             <span className="chapter-pager-dir">前の章（執筆中）</span>
-            <span className="chapter-pager-name">
-              {prevPage.label}：{prevPage.tocTitle}
-            </span>
+            <span className="chapter-pager-name">{formatPagerPageName(prevPage)}</span>
           </div>
         )
       ) : (
@@ -214,23 +243,19 @@ export function BookPageView({
           <button
             type="button"
             className="chapter-pager-btn is-next"
-            aria-label={`次の章へ：${nextPage.label} ${nextPage.tocTitle}`}
+            aria-label={`${getPagerDirectionLabel(nextPage, 'next')}：${formatPagerPageName(nextPage)}`}
             onClick={() => onNavigatePage(nextPage.id)}
           >
-            <span className="chapter-pager-dir">次の章へ →</span>
-            <span className="chapter-pager-name">
-              {nextPage.label}：{nextPage.tocTitle}
-            </span>
+            <span className="chapter-pager-dir">{getPagerDirectionLabel(nextPage, 'next')} →</span>
+            <span className="chapter-pager-name">{formatPagerPageName(nextPage)}</span>
           </button>
         ) : (
           <div
             className="chapter-pager-btn is-next is-writing"
-            aria-label={`次の章（執筆中）：${nextPage.label} ${nextPage.tocTitle}`}
+            aria-label={`次の章（執筆中）：${formatPagerPageName(nextPage)}`}
           >
             <span className="chapter-pager-dir">次の章（執筆中）</span>
-            <span className="chapter-pager-name">
-              {nextPage.label}：{nextPage.tocTitle}
-            </span>
+            <span className="chapter-pager-name">{formatPagerPageName(nextPage)}</span>
           </div>
         )
       ) : (
@@ -274,6 +299,34 @@ export function BookPageView({
           {renderPager()}
         </article>
         <aside ref={marginRef} className="margin-column" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  if (isTheoremGuidePageId(page.id) && GuideComponent) {
+    return (
+      <div className="tufte-grid is-single-column">
+        <article ref={proseRef} className="prose-column" aria-label={page.label}>
+          <header className="chapter-header">
+            <div className="chapter-eyebrow">
+              <span>
+                {page.groupLabel} {page.groupTitle} ／ {page.label}
+              </span>
+              <StatusBadge status={page.status} />
+            </div>
+            <h1 className="chapter-title">
+              {renderInlineTokens(titleTokens, page.id, handleLinkNavigate)}
+            </h1>
+          </header>
+
+          <GuideComponent
+            pageId={page.id}
+            initialItemId={guideInitialItemId}
+            onNavigatePage={handleGuideNavigatePage}
+          />
+
+          {renderPager()}
+        </article>
       </div>
     );
   }

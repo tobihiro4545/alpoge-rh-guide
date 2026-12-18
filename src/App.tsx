@@ -21,6 +21,7 @@ import {
   BOOK_PAGE_MAP,
   DEFAULT_HOME_PAGE_ID,
   getLoadedBookPageContent,
+  isTheoremGuidePageId,
   loadBookPageContent
 } from './data/bookCatalog';
 import { useScrollSpy } from './hooks/useScrollSpy';
@@ -28,24 +29,76 @@ import { useTheme } from './hooks/useTheme';
 import type {
   BookPageNavItem,
   FontSizeScale,
-  PrerequisiteSourceRef
+  PrerequisiteSourceRef,
+  TheoremGuidePageId
 } from './types/content';
 import type { BibBacklinkEntry, BibBacklinksMap } from './utils/citationBacklinks';
 import { isPublicStatus } from './utils/pageStatus';
 import {
+  buildItemRelativeHref,
   clearShareQueryParams,
+  isValidItemAnchorForPage,
+  isValidTheoremItemId,
   parseInitialShareTarget
 } from './utils/shareLink';
 
-type ReturnToastKind = 'reading' | 'prose-to-bib' | 'bibliography';
+type ReturnToastKind = 'reading' | 'prose-to-bib' | 'bibliography' | 'guide';
 
-interface ReturnLocationState {
+interface ReturnLocationBase {
   pageId: string;
   label: string;
   scrollY: number;
   anchorId?: string;
+  guideReturnHref?: string;
+  guideReturnViewportTop?: number;
   targetLabel: string;
   kind: ReturnToastKind;
+}
+
+interface ReturnLocationState extends ReturnLocationBase {
+  previousGuideReturn?: ReturnLocationBase;
+}
+
+function getPreservedPreviousGuideReturn(
+  prev: ReturnLocationState | null,
+  fromPageId: string,
+  targetPage: BookPageNavItem,
+  isCitationToBib: boolean
+): ReturnLocationBase | undefined {
+  if (
+    !prev ||
+    prev.kind !== 'guide' ||
+    prev.anchorId ||
+    !isTheoremGuidePageId(fromPageId) ||
+    !isTheoremGuidePageId(prev.pageId) ||
+    prev.pageId === fromPageId
+  ) {
+    return undefined;
+  }
+
+  const isTargetNormalProse =
+    targetPage.id !== fromPageId &&
+    !isTheoremGuidePageId(targetPage.id) &&
+    targetPage.id !== 'bibliography' &&
+    targetPage.kind !== 'guide' &&
+    targetPage.kind !== 'reference' &&
+    !isCitationToBib &&
+    isPublicStatus(targetPage.status);
+
+  if (!isTargetNormalProse) {
+    return undefined;
+  }
+
+  return {
+    pageId: prev.pageId,
+    label: prev.label,
+    scrollY: prev.scrollY,
+    anchorId: prev.anchorId,
+    guideReturnHref: prev.guideReturnHref,
+    guideReturnViewportTop: prev.guideReturnViewportTop,
+    targetLabel: prev.targetLabel,
+    kind: prev.kind
+  };
 }
 
 type PendingScrollAction =
@@ -60,7 +113,16 @@ type PendingScrollAction =
       focusTarget?: boolean;
       requestId: number;
     }
-  | { kind: 'scrollY'; pageId: string; scrollY: number; instant?: boolean; requestId: number };
+  | {
+      kind: 'scrollY';
+      pageId: string;
+      scrollY: number;
+      instant?: boolean;
+      guideReturnHref?: string;
+      guideReturnViewportTop?: number;
+      focusGuideLink?: boolean;
+      requestId: number;
+    };
 
 interface ActiveCitationSession {
   pageId: string;
@@ -171,7 +233,7 @@ function isLayoutContainerVisible(el: HTMLElement): boolean {
 interface ResolvedAnchorTarget {
   scrollTarget: HTMLElement;
   highlightTarget: HTMLElement;
-  highlightKind: 'citation' | 'bib' | 'none';
+  highlightKind: 'citation' | 'bib' | 'item' | 'none';
   inMarginDesktop: boolean;
 }
 
@@ -232,6 +294,15 @@ function resolveAnchorTargets(anchorId: string): ResolvedAnchorTarget | null {
     };
   }
 
+  if (isValidTheoremItemId(anchorId)) {
+    return {
+      scrollTarget: el,
+      highlightTarget: el,
+      highlightKind: 'item',
+      inMarginDesktop: Boolean(el.closest('.margin-column'))
+    };
+  }
+
   return {
     scrollTarget: el,
     highlightTarget: el,
@@ -258,10 +329,56 @@ function isMarginItemPendingPosition(target: HTMLElement): boolean {
   return Boolean(positioned && positioned.style.visibility === 'hidden');
 }
 
-function getFixedHeaderOffset(): number {
+function getFixedHeaderHeight(): number {
   const headerEl = document.querySelector<HTMLElement>('.site-header');
-  const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
-  return Math.round(headerHeight) + 24;
+  return headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 56;
+}
+
+function getFixedHeaderOffset(): number {
+  return getFixedHeaderHeight() + 24;
+}
+
+function findGuideLinkByHref(
+  container: HTMLElement | null,
+  href: string,
+  preferActive = false
+): HTMLAnchorElement | null {
+  if (!container || !href) return null;
+  if (preferActive) {
+    const activeEl = document.activeElement;
+    if (
+      activeEl instanceof HTMLAnchorElement &&
+      container.contains(activeEl) &&
+      activeEl.getAttribute('href') === href &&
+      isLayoutContainerVisible(activeEl) &&
+      activeEl.getClientRects().length > 0
+    ) {
+      return activeEl;
+    }
+  }
+  const escapedHref = escapeAttrSelectorValue(href);
+  const candidates = Array.from(
+    container.querySelectorAll<HTMLAnchorElement>(`a[href="${escapedHref}"]`)
+  );
+  return (
+    candidates.find((el) => isLayoutContainerVisible(el) && el.getClientRects().length > 0) ?? null
+  );
+}
+
+function getGuideLinkRestoreScrollY(
+  linkEl: HTMLAnchorElement,
+  savedViewportTop?: number
+): number {
+  const rect = linkEl.getBoundingClientRect();
+  const minTop = getFixedHeaderHeight() + 8;
+  const linkHeight = Math.max(Math.round(rect.height), 24);
+  const maxTop = Math.max(minTop, window.innerHeight - linkHeight - 8);
+  const rawDesiredTop =
+    typeof savedViewportTop === 'number' && Number.isFinite(savedViewportTop)
+      ? savedViewportTop
+      : getFixedHeaderOffset();
+  const desiredTop = Math.min(maxTop, Math.max(minTop, rawDesiredTop));
+  return Math.max(0, Math.round(rect.top + window.scrollY - desiredTop));
 }
 
 function scrollWindowTo(top: number, instant: boolean): void {
@@ -323,6 +440,14 @@ export function App() {
     parseInitialShareTarget(typeof window !== 'undefined' ? window.location.search : '')
   );
   const [activePageId, setActivePageId] = useState<string>(initialShareTarget.pageId);
+  const [guideInitialItem, setGuideInitialItem] = useState<{
+    pageId: TheoremGuidePageId;
+    itemId: string;
+  } | null>(() =>
+    initialShareTarget.itemId && isTheoremGuidePageId(initialShareTarget.pageId)
+      ? { pageId: initialShareTarget.pageId, itemId: initialShareTarget.itemId }
+      : null
+  );
   const [fontSize, setFontSize] = useState<FontSizeScale>(getInitialFontSize);
   const [tocCollapsed, setTocCollapsed] = useState<boolean>(getInitialTocCollapsed);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
@@ -358,11 +483,23 @@ export function App() {
         requestId: 1
       };
     }
+    if (initialShareTarget.itemId) {
+      return {
+        kind: 'anchor',
+        pageId: initialShareTarget.pageId,
+        anchorId: initialShareTarget.itemId,
+        instant: true,
+        highlight: true,
+        focusTarget: true,
+        requestId: 1
+      };
+    }
     return null;
   });
   const [loadStatus, setLoadStatus] = useState<{ pageId: string; error: boolean } | null>(null);
 
   const proseRef = useRef<HTMLElement>(null);
+  const returnToastBtnRef = useRef<HTMLButtonElement>(null);
   const highlightCleanupRef = useRef<(() => void) | null>(null);
   const activeCitationSessionRef = useRef<ActiveCitationSession | null>(null);
 
@@ -515,15 +652,22 @@ export function App() {
       highlightCleanupRef.current?.();
       highlightCleanupRef.current = null;
 
-      const cls = kind === 'citation' ? 'is-citation-highlight' : 'is-bib-entry-highlight';
+      const cls =
+        kind === 'citation'
+          ? 'is-citation-highlight'
+          : kind === 'bib'
+            ? 'is-bib-entry-highlight'
+            : 'is-item-highlight';
+      const highlightAttr =
+        kind === 'item' ? 'data-item-highlighted' : 'data-citation-highlighted';
       target.classList.remove(cls);
       void target.offsetWidth;
       target.classList.add(cls);
-      target.setAttribute('data-citation-highlighted', 'true');
+      target.setAttribute(highlightAttr, 'true');
 
       const timeoutId = window.setTimeout(() => {
         target.classList.remove(cls);
-        target.removeAttribute('data-citation-highlighted');
+        target.removeAttribute(highlightAttr);
         highlightCleanupRef.current = null;
         onExpire?.();
       }, 2800);
@@ -531,7 +675,7 @@ export function App() {
       highlightCleanupRef.current = () => {
         window.clearTimeout(timeoutId);
         target.classList.remove(cls);
-        target.removeAttribute('data-citation-highlighted');
+        target.removeAttribute(highlightAttr);
       };
     },
     []
@@ -683,8 +827,9 @@ export function App() {
 
   useEffect(() => {
     if (!pendingScroll) return;
+    const currentRequestId = pendingScroll.requestId;
     if (pendingScroll.pageId !== activePage.id) {
-      setPendingScroll(null);
+      setPendingScroll((prev) => (prev?.requestId === currentRequestId ? null : prev));
       return;
     }
     if (!isPageContentReady) {
@@ -699,6 +844,18 @@ export function App() {
             prev.focusTarget
               ? { ...prev, focusTarget: false }
               : prev
+          );
+        });
+      }
+      if (
+        pendingScroll.kind === 'scrollY' &&
+        (pendingScroll.guideReturnHref || pendingScroll.focusGuideLink)
+      ) {
+        const pendingRequestId = pendingScroll.requestId;
+        return addInteractionListeners((event) => {
+          if (isNonNavigationInteraction(event)) return;
+          setPendingScroll((prev) =>
+            prev && prev.kind === 'scrollY' && prev.requestId === pendingRequestId ? null : prev
           );
         });
       }
@@ -780,7 +937,7 @@ export function App() {
     const finish = () => {
       if (cancelled) return;
       detachActiveListeners();
-      setPendingScroll(null);
+      setPendingScroll((prev) => (prev?.requestId === currentRequestId ? null : prev));
     };
 
     if (session) {
@@ -812,7 +969,18 @@ export function App() {
       const applyFocusForResolved = (resolved: ResolvedAnchorTarget) => {
         if (!focusTarget || isAborted()) return;
         const target = resolved.highlightTarget;
-        if (!(target instanceof HTMLAnchorElement) || !target.hasAttribute('data-citation-link')) {
+        const isCitationLink =
+          target instanceof HTMLAnchorElement && target.hasAttribute('data-citation-link');
+        const isItemTarget = resolved.highlightKind === 'item';
+        if (!isCitationLink && !isItemTarget) {
+          return;
+        }
+        if (
+          isItemTarget &&
+          (target instanceof HTMLInputElement ||
+            target instanceof HTMLTextAreaElement ||
+            target instanceof HTMLSelectElement)
+        ) {
           return;
         }
         if (
@@ -836,15 +1004,40 @@ export function App() {
         if (!isBodyOrNone && !isHiddenActive) {
           return;
         }
+        if (isItemTarget) {
+          const isNativelyFocusable = target.matches(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]'
+          );
+          if (!isNativelyFocusable) {
+            target.setAttribute('tabindex', '-1');
+            target.setAttribute('data-item-focus-target', 'true');
+            target.addEventListener(
+              'blur',
+              () => {
+                if (target.getAttribute('data-item-focus-target') === 'true') {
+                  target.removeAttribute('tabindex');
+                  target.removeAttribute('data-item-focus-target');
+                }
+              },
+              { once: true }
+            );
+          }
+        }
         target.focus({ preventScroll: true });
       };
+
+      let highlightedElement: HTMLElement | null = null;
 
       const applyHighlightForResolved = (
         resolved: ResolvedAnchorTarget,
         preserveIfSame: boolean
       ) => {
         if (!highlight || resolved.highlightKind === 'none') return;
-        if (preserveIfSame && session && session.element === resolved.highlightTarget) {
+        if (
+          preserveIfSame &&
+          ((session && session.element === resolved.highlightTarget) ||
+            highlightedElement === resolved.highlightTarget)
+        ) {
           return;
         }
         flashHighlight(
@@ -858,6 +1051,7 @@ export function App() {
               }
             : undefined
         );
+        highlightedElement = resolved.highlightTarget;
         if (session) {
           session.element = resolved.highlightTarget;
         }
@@ -1090,20 +1284,119 @@ export function App() {
       return cleanupAll;
     }
 
+    const targetScrollY = pendingScroll.scrollY;
+    const useInstantScrollY = Boolean(pendingScroll.instant);
+    const guideReturnHref = pendingScroll.guideReturnHref;
+    const guideReturnViewportTop = pendingScroll.guideReturnViewportTop;
+    const focusGuideLink = Boolean(pendingScroll.focusGuideLink);
+    const shouldObserveGuideHeight = isTheoremGuidePageId(activePage.id);
+    let focusedGuideLink = false;
+
+    const resolveGuideLink = (): HTMLAnchorElement | null =>
+      guideReturnHref ? findGuideLinkByHref(proseRef.current, guideReturnHref) : null;
+
+    const computeRestoreScrollY = (linkEl: HTMLAnchorElement | null): number =>
+      linkEl ? getGuideLinkRestoreScrollY(linkEl, guideReturnViewportTop) : targetScrollY;
+
+    const applyGuideLinkFocus = (linkEl: HTMLAnchorElement | null) => {
+      if (!focusGuideLink || focusedGuideLink || isAborted() || !linkEl) return;
+      if (!isLayoutContainerVisible(linkEl) || linkEl.getClientRects().length === 0) return;
+      const activeEl = document.activeElement;
+      if (activeEl === linkEl) {
+        focusedGuideLink = true;
+        return;
+      }
+      const isBodyOrNone =
+        !activeEl ||
+        activeEl === document.body ||
+        activeEl === document.documentElement;
+      const isHiddenActive =
+        activeEl instanceof HTMLElement &&
+        (!activeEl.isConnected ||
+          !isLayoutContainerVisible(activeEl) ||
+          activeEl.getClientRects().length === 0);
+      const isReturnToastBtn =
+        returnToastBtnRef.current !== null && activeEl === returnToastBtnRef.current;
+      if (!isBodyOrNone && !isHiddenActive && !isReturnToastBtn) {
+        return;
+      }
+      linkEl.focus({ preventScroll: true });
+      focusedGuideLink = true;
+    };
+
+    if (guideReturnHref || focusGuideLink) {
+      attachInteractionListeners();
+    }
+
     raf1 = window.requestAnimationFrame(() => {
-      if (cancelled) return;
+      if (isAborted()) return;
       raf2 = window.requestAnimationFrame(() => {
-        if (cancelled) return;
-        if (pendingScroll.instant) {
-          scrollWindowTo(pendingScroll.scrollY, true);
-          setPendingScroll(null);
-        } else {
+        if (isAborted()) return;
+        if (!useInstantScrollY) {
           timer = window.setTimeout(() => {
-            if (cancelled) return;
-            scrollWindowTo(pendingScroll.scrollY, false);
-            setPendingScroll(null);
+            if (isAborted()) return;
+            const linkEl = resolveGuideLink();
+            scrollWindowTo(computeRestoreScrollY(linkEl), false);
+            applyGuideLinkFocus(linkEl);
+            finish();
           }, 40);
+          return;
         }
+
+        const initialLinkEl = resolveGuideLink();
+        const initialTargetY = computeRestoreScrollY(initialLinkEl);
+        scrollWindowTo(initialTargetY, true);
+        applyGuideLinkFocus(initialLinkEl);
+        if (
+          !shouldObserveGuideHeight ||
+          initialTargetY <= 0 ||
+          Math.abs(window.scrollY - initialTargetY) <= 4 ||
+          typeof ResizeObserver !== 'function' ||
+          !proseRef.current
+        ) {
+          finish();
+          return;
+        }
+
+        attachInteractionListeners();
+
+        let maxTimer = 0;
+        let adjustRaf = 0;
+        let resizeObserver: ResizeObserver | undefined;
+
+        const stopScrollYSettle = () => {
+          window.clearTimeout(maxTimer);
+          window.cancelAnimationFrame(adjustRaf);
+          resizeObserver?.disconnect();
+          resizeObserver = undefined;
+        };
+        settleCleanup = stopScrollYSettle;
+
+        const tryRestoreScrollY = () => {
+          if (isAborted()) return;
+          const linkEl = resolveGuideLink();
+          const nextTargetY = computeRestoreScrollY(linkEl);
+          scrollWindowTo(nextTargetY, true);
+          applyGuideLinkFocus(linkEl);
+          if (Math.abs(window.scrollY - nextTargetY) <= 4) {
+            finish();
+          }
+        };
+
+        resizeObserver = new ResizeObserver(() => {
+          if (isAborted()) return;
+          window.cancelAnimationFrame(adjustRaf);
+          adjustRaf = window.requestAnimationFrame(tryRestoreScrollY);
+        });
+        resizeObserver.observe(proseRef.current);
+
+        maxTimer = window.setTimeout(() => {
+          if (isAborted()) return;
+          const linkEl = resolveGuideLink();
+          scrollWindowTo(computeRestoreScrollY(linkEl), true);
+          applyGuideLinkFocus(linkEl);
+          finish();
+        }, 600);
       });
     });
 
@@ -1147,7 +1440,10 @@ export function App() {
         setActiveBibOrigin(null);
       }
 
-      if (recordReturn && (nextPageId !== activePage.id || anchorId || window.scrollY > 120)) {
+      const isCrossPage = nextPageId !== activePage.id;
+      const isItemJump = Boolean(anchorId && isValidItemAnchorForPage(nextPageId, anchorId));
+
+      if (recordReturn && (isCrossPage || anchorId || window.scrollY > 120)) {
         const activeSec = activePage.sections.find((s) => s.id === resolvedActiveSectionId);
         const fromLabel = activeSec
           ? /^[0-9A-Z]+\.[0-9]+$/.test(activeSec.label)
@@ -1155,26 +1451,60 @@ export function App() {
             : `${activePage.label} ${activeSec.label}`
           : activePage.label;
 
-        setReturnLocation({
+        const isFromGuide = isTheoremGuidePageId(activePage.id);
+        let guideReturnHref: string | undefined;
+        let guideReturnViewportTop: number | undefined;
+        if (isFromGuide && !isCitationToBib && anchorId && isItemJump) {
+          const candidateHref = buildItemRelativeHref(nextPageId, anchorId);
+          const originLink = findGuideLinkByHref(proseRef.current, candidateHref, true);
+          if (originLink) {
+            guideReturnHref = candidateHref;
+            guideReturnViewportTop = originLink.getBoundingClientRect().top;
+          }
+        }
+
+        const nextReturnBase: ReturnLocationBase = {
           pageId: activePage.id,
           label: fromLabel,
           scrollY: window.scrollY,
           anchorId: isCitationToBib ? originMeta?.citationId : undefined,
+          guideReturnHref,
+          guideReturnViewportTop,
           targetLabel: targetDesc ?? targetPage.label,
-          kind: isCitationToBib ? 'prose-to-bib' : 'reading'
+          kind: isCitationToBib ? 'prose-to-bib' : isFromGuide ? 'guide' : 'reading'
+        };
+
+        setReturnLocation((prev) => {
+          const previousGuideReturn = getPreservedPreviousGuideReturn(
+            prev,
+            activePage.id,
+            targetPage,
+            isCitationToBib
+          );
+          return previousGuideReturn
+            ? { ...nextReturnBase, previousGuideReturn }
+            : nextReturnBase;
         });
       } else if (!recordReturn) {
         setReturnLocation(null);
       }
 
-      const isCrossPage = nextPageId !== activePage.id;
       if (isCrossPage) {
+        if (isTheoremGuidePageId(nextPageId) && anchorId && isItemJump) {
+          setGuideInitialItem({ pageId: nextPageId, itemId: anchorId });
+        } else {
+          setGuideInitialItem(null);
+        }
         setLoadStatus((prev) => (prev?.error ? null : prev));
         setActivePageId(nextPageId);
+      } else if (isTheoremGuidePageId(nextPageId)) {
+        setGuideInitialItem(
+          anchorId && isItemJump ? { pageId: nextPageId, itemId: anchorId } : null
+        );
       }
 
       const shouldHighlight = Boolean(
-        anchorId && (anchorId.startsWith('cit-') || anchorId.startsWith('bib-'))
+        anchorId && (anchorId.startsWith('cit-') || anchorId.startsWith('bib-') || isItemJump)
       );
 
       setPendingScroll(
@@ -1185,6 +1515,7 @@ export function App() {
               anchorId,
               instant: isCrossPage,
               highlight: shouldHighlight,
+              focusTarget: isItemJump,
               requestId: nextScrollRequestId()
             }
           : {
@@ -1224,6 +1555,7 @@ export function App() {
 
       const isCrossPage = targetPage.id !== activePage.id;
       if (isCrossPage) {
+        setGuideInitialItem(null);
         setLoadStatus((prev) => (prev?.error ? null : prev));
         setActivePageId(targetPage.id);
       }
@@ -1266,13 +1598,28 @@ export function App() {
     (e: ReactMouseEvent<HTMLButtonElement>) => {
       if (!returnLocation) return;
       const saved = returnLocation;
-      setReturnLocation(null);
+      const nextReturnLocation =
+        saved.previousGuideReturn &&
+        saved.kind === 'guide' &&
+        isTheoremGuidePageId(saved.pageId) &&
+        saved.previousGuideReturn.kind === 'guide' &&
+        isTheoremGuidePageId(saved.previousGuideReturn.pageId) &&
+        saved.previousGuideReturn.pageId !== saved.pageId
+          ? saved.previousGuideReturn
+          : null;
+      setReturnLocation(nextReturnLocation);
+      if (nextReturnLocation && e.detail > 0) {
+        e.currentTarget.blur();
+      }
       clearShareQueryParams();
 
       const isCrossPage = saved.pageId !== activePage.id;
       if (isCrossPage) {
+        setGuideInitialItem(null);
         setLoadStatus((prev) => (prev?.error ? null : prev));
         setActivePageId(saved.pageId);
+      } else if (saved.kind === 'guide') {
+        setGuideInitialItem(null);
       }
 
       if (saved.anchorId) {
@@ -1287,11 +1634,15 @@ export function App() {
           requestId: nextScrollRequestId()
         });
       } else {
+        const isGuideLinkReturn = saved.kind === 'guide' && Boolean(saved.guideReturnHref);
         setPendingScroll({
           kind: 'scrollY',
           pageId: saved.pageId,
           scrollY: saved.scrollY,
           instant: isCrossPage,
+          guideReturnHref: isGuideLinkReturn ? saved.guideReturnHref : undefined,
+          guideReturnViewportTop: isGuideLinkReturn ? saved.guideReturnViewportTop : undefined,
+          focusGuideLink: isGuideLinkReturn && e.detail === 0,
           requestId: nextScrollRequestId()
         });
       }
@@ -1324,6 +1675,12 @@ export function App() {
     }
     return null;
   }, [pendingScroll, hydratedActivePage.id]);
+
+  const isActiveGuidePage = isTheoremGuidePageId(activePage.id);
+  const activeGuideInitialItemId =
+    guideInitialItem && guideInitialItem.pageId === hydratedActivePage.id
+      ? guideInitialItem.itemId
+      : undefined;
 
   return (
     <>
@@ -1361,6 +1718,8 @@ export function App() {
                 key={hydratedActivePage.id}
                 page={hydratedActivePage}
                 proseRef={proseRef}
+                guideComponent={resolvedContent?.Guide}
+                guideInitialItemId={activeGuideInitialItemId}
                 bibBacklinks={isBibliographyPage ? bibBacklinks : undefined}
                 activeBibOrigin={isBibliographyPage ? activeBibOrigin : null}
                 autoExpandAnchor={autoExpandAnchor}
@@ -1370,7 +1729,7 @@ export function App() {
               />
             </PageFiguresProvider>
           ) : (
-            <div className="tufte-grid">
+            <div className={`tufte-grid${isActiveGuidePage ? ' is-single-column' : ''}`}>
               <div className="prose-column">
                 <div
                   className="draft-chapter-card"
@@ -1394,7 +1753,7 @@ export function App() {
                   )}
                 </div>
               </div>
-              <aside className="margin-column" aria-hidden="true" />
+              {!isActiveGuidePage && <aside className="margin-column" aria-hidden="true" />}
             </div>
           )}
         </main>
@@ -1408,6 +1767,7 @@ export function App() {
           data-return-kind={returnLocation.kind}
         >
           <button
+            ref={returnToastBtnRef}
             type="button"
             className="return-toast-btn"
             onClick={handleReturnToReading}
@@ -1418,7 +1778,9 @@ export function App() {
                 : '↩ 参考文献へ戻る'
               : returnLocation.kind === 'prose-to-bib'
                 ? `↩ 本文へ戻る（${returnLocation.label}）`
-                : `↩ 読んでいた箇所（${returnLocation.label}）へ戻る`}
+                : returnLocation.kind === 'guide'
+                  ? `↩ ${returnLocation.label}へ戻る`
+                  : `↩ 読んでいた箇所（${returnLocation.label}）へ戻る`}
           </button>
           <button
             type="button"
