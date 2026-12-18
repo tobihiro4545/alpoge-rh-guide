@@ -65,6 +65,35 @@ interface HudFlags {
   showMinimap: boolean;
 }
 
+interface TouchButtonTapCandidate {
+  pointerId: number;
+  button: HTMLButtonElement;
+  startX: number;
+  startY: number;
+  startTime: number;
+  viewKey: string;
+  camera: CameraState;
+  pointMatched: boolean;
+}
+
+interface PendingTouchTap {
+  pointerId: number;
+  button: HTMLButtonElement;
+  viewKey: string;
+  endClientX: number;
+  endClientY: number;
+  pointMatched: boolean;
+  camera: CameraState;
+  timerId: number;
+}
+
+interface SyntheticTapGuard {
+  button: HTMLButtonElement;
+  clientX: number;
+  clientY: number;
+  until: number;
+}
+
 const MAX_SCALE = 3.5;
 const MIN_SCALE_FLOOR = 0.1;
 const MIN_FIT_SCALE_FLOOR = 0.03;
@@ -75,6 +104,12 @@ const ZOOM_STEP_FACTOR = 1.25;
 const MAX_BOARD_HISTORY = 40;
 const MINIMAP_MAX_W = 116;
 const MINIMAP_MAX_H = 76;
+const MOUSE_DRAG_THRESHOLD_PX = 6;
+const TOUCH_DRAG_THRESHOLD_PX = 9;
+const TOUCH_TAP_MAX_DURATION_MS = 400;
+const TOUCH_TAP_FALLBACK_DELAY_MS = 80;
+const SYNTHETIC_TAP_GUARD_MS = 500;
+const GHOST_CLICK_RADIUS_PX = 48;
 const INTERACTIVE_TAP_SELECTOR =
   'button, a, [role="button"], .tbl-center-card, [data-tbl-center="true"]';
 
@@ -82,6 +117,61 @@ function getEventElement(target: EventTarget | null): Element | null {
   if (target instanceof Element) return target;
   if (target instanceof Node) return target.parentElement;
   return null;
+}
+
+function isCanvasButtonActive(
+  button: HTMLButtonElement | null,
+  surfaceEl: HTMLElement | null
+): button is HTMLButtonElement {
+  if (!button || !surfaceEl) return false;
+  if (!button.isConnected || !surfaceEl.isConnected) return false;
+  if (!surfaceEl.contains(button)) return false;
+  if (
+    button.disabled ||
+    button.hasAttribute('disabled') ||
+    (typeof button.matches === 'function' && button.matches(':disabled'))
+  ) {
+    return false;
+  }
+  if (button.getAttribute('aria-disabled') === 'true') return false;
+  if (button.closest('[aria-hidden="true"], [inert]')) return false;
+  if (button.getClientRects().length === 0) return false;
+  return true;
+}
+
+function getEnabledCanvasButton(
+  target: EventTarget | null,
+  surfaceEl: HTMLElement | null
+): HTMLButtonElement | null {
+  if (!surfaceEl) return null;
+  const el = getEventElement(target);
+  const button = el?.closest('button');
+  if (!(button instanceof HTMLButtonElement)) return null;
+  return isCanvasButtonActive(button, surfaceEl) ? button : null;
+}
+
+function getEnabledCanvasButtonFromPoint(
+  clientX: number,
+  clientY: number,
+  surfaceEl: HTMLElement | null
+): HTMLButtonElement | null {
+  if (
+    !surfaceEl ||
+    typeof document === 'undefined' ||
+    typeof document.elementFromPoint !== 'function'
+  ) {
+    return null;
+  }
+  if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return null;
+  return getEnabledCanvasButton(document.elementFromPoint(clientX, clientY), surfaceEl);
+}
+
+function isCameraNearlyEqual(a: CameraState, b: CameraState): boolean {
+  return (
+    Math.abs(a.x - b.x) <= 2 &&
+    Math.abs(a.y - b.y) <= 2 &&
+    Math.abs(a.scale - b.scale) <= 0.005
+  );
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -386,6 +476,10 @@ export function TheoremBoardModal({
     lastTapY: 0
   });
   const minimapDragIdRef = useRef<number | null>(null);
+  const touchTapCandidateRef = useRef<TouchButtonTapCandidate | null>(null);
+  const pendingTouchTapRef = useRef<PendingTouchTap | null>(null);
+  const syntheticTapGuardRef = useRef<SyntheticTapGuard | null>(null);
+  const isDispatchingSyntheticTapRef = useRef<boolean>(false);
 
   const activeEntry = activeItemId ? graph.byId.get(activeItemId) : undefined;
   const prevHistoryId =
@@ -422,6 +516,25 @@ export function TheoremBoardModal({
       animRafRef.current = 0;
     }
   }, []);
+
+  const clearPendingTouchTap = useCallback(() => {
+    const pending = pendingTouchTapRef.current;
+    if (pending) {
+      window.clearTimeout(pending.timerId);
+      pendingTouchTapRef.current = null;
+    }
+  }, []);
+
+  const clearTouchTapState = useCallback(
+    (clearGuard = false) => {
+      touchTapCandidateRef.current = null;
+      clearPendingTouchTap();
+      if (clearGuard) {
+        syntheticTapGuardRef.current = null;
+      }
+    },
+    [clearPendingTouchTap]
+  );
 
   const updateMinimapVisual = useCallback((cam: CameraState) => {
     const miniCanvas = minimapCanvasRef.current;
@@ -780,6 +893,7 @@ export function TheoremBoardModal({
   // ビュー（全体図 / 個別項目の前後関係）が切り替わるたびに初期カメラを同期計算
   useLayoutEffect(() => {
     cancelAnimation();
+    clearTouchTapState(false);
     activePointersRef.current.clear();
     minimapDragIdRef.current = null;
     gestureRef.current.hasDragged = false;
@@ -807,7 +921,7 @@ export function TheoremBoardModal({
       contentSizeRef.current = { width: cw, height: ch };
       applyInitialViewCamera(false);
     }
-  }, [viewKey, cancelAnimation, applyInitialViewCamera]);
+  }, [viewKey, cancelAnimation, applyInitialViewCamera, clearTouchTapState]);
 
   // 外側の #root を inert 化する前にモーダル内フォーカスを確立し、背面スクロールをロック
   useLayoutEffect(() => {
@@ -835,6 +949,7 @@ export function TheoremBoardModal({
 
     return () => {
       cancelAnimation();
+      clearTouchTapState(true);
       htmlEl.style.overflow = prevHtmlOverflow;
       bodyEl.style.overflow = prevBodyOverflow;
       bodyEl.style.overscrollBehavior = prevBodyOverscroll;
@@ -849,7 +964,7 @@ export function TheoremBoardModal({
         }
       }
     };
-  }, [cancelAnimation, ensureFocusInsideDialog]);
+  }, [cancelAnimation, clearTouchTapState, ensureFocusInsideDialog]);
 
   // モード・項目切替やボタン消滅・無効化でフォーカスが失われたときのみモーダル内へ回収
   const hasBoardHistory = boardHistory.length > 0;
@@ -880,6 +995,7 @@ export function TheoremBoardModal({
 
       // 画面回転・実際のリサイズ時に進行中の古い RAF がカメラを上書きしないよう停止
       cancelAnimation();
+      clearTouchTapState(false);
 
       const prevFit = fitScaleRef.current;
       const prevCam = cameraRef.current;
@@ -940,6 +1056,7 @@ export function TheoremBoardModal({
       if (dx === 0 && dy === 0) return;
 
       cancelAnimation();
+      clearTouchTapState(true);
 
       // 縦一列の道順図に限り、通常ホイールは上下（・横）移動で自然に読み進められるようにする。
       // Ctrl/Meta 付きホイールおよびトラックパッドのピンチ（ctrlKey=true）は下のズームへ通す。
@@ -1000,6 +1117,7 @@ export function TheoremBoardModal({
     };
 
     const clearStuckPointers = () => {
+      clearTouchTapState(true);
       activePointersRef.current.clear();
       minimapDragIdRef.current = null;
       gestureRef.current.hasDragged = false;
@@ -1027,6 +1145,7 @@ export function TheoremBoardModal({
     applyCamera,
     applyInitialViewCamera,
     cancelAnimation,
+    clearTouchTapState,
     fitView,
     focusCenterCard,
     refreshLocalReadableScale
@@ -1083,6 +1202,7 @@ export function TheoremBoardModal({
   const handleDialogKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
+      clearTouchTapState(true);
 
       if (e.key === 'Enter' || e.key === ' ') {
         // 直前のポインタ操作によるクリック抑止がキーボード起動を妨げないよう解除
@@ -1186,6 +1306,7 @@ export function TheoremBoardModal({
     },
     [
       animateToCamera,
+      clearTouchTapState,
       ensureFocusInsideDialog,
       fitView,
       handleResetToOneHundred,
@@ -1242,12 +1363,18 @@ export function TheoremBoardModal({
       pointerId: number,
       target: EventTarget | null,
       isCancel: boolean,
-      allowSuppressClick = true
+      allowSuppressClick = true,
+      pointerUpInfo?: { clientX: number; clientY: number; hasModifier: boolean }
     ) => {
       const viewportEl = viewportRef.current;
       const pointers = activePointersRef.current;
       const tracked = pointers.get(pointerId);
       if (!tracked) return;
+
+      const candidate = touchTapCandidateRef.current;
+      if (candidate && candidate.pointerId === pointerId) {
+        touchTapCandidateRef.current = null;
+      }
 
       lastPointerEndTimeRef.current = performance.now();
 
@@ -1266,6 +1393,7 @@ export function TheoremBoardModal({
 
       // 2本→1本へ切り替わった場合は残りの指でジャンプせずにパン継続
       if (pointers.size === 1) {
+        touchTapCandidateRef.current = null;
         const remaining = Array.from(pointers.values())[0];
         if (remaining) {
           remaining.startX = remaining.x;
@@ -1285,6 +1413,7 @@ export function TheoremBoardModal({
       viewportEl?.classList.remove('is-panning');
 
       if (gesture.hasDragged || gesture.wasPinch) {
+        touchTapCandidateRef.current = null;
         if (allowSuppressClick) {
           gesture.suppressNextClick = true;
           gesture.suppressClickUntil = performance.now() + 350;
@@ -1318,13 +1447,107 @@ export function TheoremBoardModal({
               fitView(true);
             }
           }
+        } else if (
+          candidate &&
+          candidate.pointerId === pointerId &&
+          pointers.size === 0 &&
+          pointerUpInfo &&
+          !pointerUpInfo.hasModifier
+        ) {
+          const now = performance.now();
+          const elapsed = now - candidate.startTime;
+          const surfaceEl = surfaceRef.current;
+          const rect = viewportEl?.getBoundingClientRect();
+          const endVx = rect ? pointerUpInfo.clientX - rect.left : tracked.lastX;
+          const endVy = rect ? pointerUpInfo.clientY - rect.top : tracked.lastY;
+          const moved = Math.hypot(endVx - candidate.startX, endVy - candidate.startY);
+          const endTargetButton = getEnabledCanvasButton(target, surfaceEl);
+          const endPointButton = getEnabledCanvasButtonFromPoint(
+            pointerUpInfo.clientX,
+            pointerUpInfo.clientY,
+            surfaceEl
+          );
+          const endPointOk = candidate.pointMatched
+            ? endPointButton === candidate.button
+            : endPointButton === null || endPointButton === candidate.button;
+
+          if (
+            elapsed >= 0 &&
+            elapsed <= TOUCH_TAP_MAX_DURATION_MS &&
+            moved < TOUCH_DRAG_THRESHOLD_PX &&
+            lastViewKeyRef.current === candidate.viewKey &&
+            isCameraNearlyEqual(cameraRef.current, candidate.camera) &&
+            endTargetButton === candidate.button &&
+            endPointOk &&
+            isCanvasButtonActive(candidate.button, surfaceEl)
+          ) {
+            clearPendingTouchTap();
+            const pendingButton = candidate.button;
+            const pendingViewKey = candidate.viewKey;
+            const pendingPointMatched = candidate.pointMatched;
+            const pendingClientX = pointerUpInfo.clientX;
+            const pendingClientY = pointerUpInfo.clientY;
+            const pendingCamera = { ...cameraRef.current };
+            const timerId = window.setTimeout(() => {
+              const current = pendingTouchTapRef.current;
+              if (!current || current.timerId !== timerId) return;
+              pendingTouchTapRef.current = null;
+
+              const currentSurface = surfaceRef.current;
+              if (
+                activePointersRef.current.size > 0 ||
+                minimapDragIdRef.current !== null ||
+                lastViewKeyRef.current !== current.viewKey ||
+                !isCameraNearlyEqual(cameraRef.current, current.camera) ||
+                !isCanvasButtonActive(current.button, currentSurface)
+              ) {
+                return;
+              }
+
+              if (
+                current.pointMatched &&
+                typeof document.elementFromPoint === 'function' &&
+                getEnabledCanvasButtonFromPoint(
+                  current.endClientX,
+                  current.endClientY,
+                  currentSurface
+                ) !== current.button
+              ) {
+                return;
+              }
+
+              syntheticTapGuardRef.current = {
+                button: current.button,
+                clientX: current.endClientX,
+                clientY: current.endClientY,
+                until: performance.now() + SYNTHETIC_TAP_GUARD_MS
+              };
+              isDispatchingSyntheticTapRef.current = true;
+              try {
+                current.button.click();
+              } finally {
+                isDispatchingSyntheticTapRef.current = false;
+              }
+            }, TOUCH_TAP_FALLBACK_DELAY_MS);
+
+            pendingTouchTapRef.current = {
+              pointerId,
+              button: pendingButton,
+              viewKey: pendingViewKey,
+              endClientX: pendingClientX,
+              endClientY: pendingClientY,
+              pointMatched: pendingPointMatched,
+              camera: pendingCamera,
+              timerId
+            };
+          }
         }
       }
 
       gesture.hasDragged = false;
       gesture.wasPinch = false;
     },
-    [fitView, zoomToScaleAtPoint]
+    [clearPendingTouchTap, fitView, zoomToScaleAtPoint]
   );
 
   // capture 前に図の外（上部バー等）で離されたポインタを確実に後始末する
@@ -1374,6 +1597,34 @@ export function TheoremBoardModal({
       const targetEl = getEventElement(e.target);
       const startedOnInteractive = Boolean(targetEl?.closest(INTERACTIVE_TAP_SELECTOR));
 
+      if (
+        pointers.size === 0 &&
+        e.pointerType === 'touch' &&
+        (!e.isTrusted || e.isPrimary) &&
+        e.button === 0 &&
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
+        !e.isDefaultPrevented()
+      ) {
+        const surfaceEl = surfaceRef.current;
+        const startButton = getEnabledCanvasButton(e.target, surfaceEl);
+        if (startButton) {
+          const pointButton = getEnabledCanvasButtonFromPoint(e.clientX, e.clientY, surfaceEl);
+          touchTapCandidateRef.current = {
+            pointerId: e.pointerId,
+            button: startButton,
+            startX: vx,
+            startY: vy,
+            startTime: performance.now(),
+            viewKey: lastViewKeyRef.current,
+            camera: { ...cameraRef.current },
+            pointMatched: pointButton === startButton
+          };
+        }
+      }
+
       pointers.set(e.pointerId, {
         id: e.pointerId,
         x: vx,
@@ -1388,6 +1639,7 @@ export function TheoremBoardModal({
       });
 
       if (pointers.size === 2) {
+        touchTapCandidateRef.current = null;
         gesture.wasPinch = true;
         gesture.hasDragged = true;
         const [p1, p2] = Array.from(pointers.values());
@@ -1435,10 +1687,14 @@ export function TheoremBoardModal({
 
       if (pointers.size === 1) {
         if (!gesture.hasDragged) {
-          const threshold = tracked.pointerType === 'mouse' ? 6 : 9;
+          const threshold =
+            tracked.pointerType === 'mouse'
+              ? MOUSE_DRAG_THRESHOLD_PX
+              : TOUCH_DRAG_THRESHOLD_PX;
           if (Math.hypot(vx - tracked.startX, vy - tracked.startY) < threshold) {
             return;
           }
+          touchTapCandidateRef.current = null;
           gesture.hasDragged = true;
           viewPresetRef.current = 'manual';
           if (!tracked.captured) {
@@ -1463,6 +1719,7 @@ export function TheoremBoardModal({
       }
 
       if (pointers.size === 2) {
+        touchTapCandidateRef.current = null;
         tracked.x = vx;
         tracked.y = vy;
         const [p1, p2] = Array.from(pointers.values());
@@ -1493,7 +1750,11 @@ export function TheoremBoardModal({
 
   const handleViewportPointerUp = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      finishPointer(e.pointerId, e.target, false);
+      finishPointer(e.pointerId, e.target, false, true, {
+        clientX: e.clientX,
+        clientY: e.clientY,
+        hasModifier: e.altKey || e.ctrlKey || e.metaKey || e.shiftKey
+      });
     },
     [finishPointer]
   );
@@ -1516,7 +1777,60 @@ export function TheoremBoardModal({
     [finishPointer]
   );
 
+  const handleViewportContextMenuCapture = useCallback(() => {
+    clearTouchTapState(false);
+  }, [clearTouchTapState]);
+
+  const handleDialogPointerDownCapture = useCallback(() => {
+    clearTouchTapState(true);
+  }, [clearTouchTapState]);
+
+  const handleDialogClickCapture = useCallback(
+    (e: ReactMouseEvent<HTMLDivElement>) => {
+      if (isDispatchingSyntheticTapRef.current) {
+        return;
+      }
+
+      // 通常の click が来た場合は補完予約を破棄し、元の動作をそのまま通す
+      if (pendingTouchTapRef.current) {
+        clearPendingTouchTap();
+        return;
+      }
+
+      const guard = syntheticTapGuardRef.current;
+      if (!guard) return;
+
+      // キーボード起動（Enter / Space）や支援技術の click（detail === 0）は抑止しない
+      if (e.detail === 0) {
+        syntheticTapGuardRef.current = null;
+        return;
+      }
+
+      if (performance.now() >= guard.until) {
+        syntheticTapGuardRef.current = null;
+        return;
+      }
+
+      const targetEl = getEventElement(e.target);
+      const clickedButton = targetEl?.closest('button') ?? null;
+      const isSameButton = clickedButton === guard.button;
+      const isNearTapPoint =
+        Math.hypot(e.clientX - guard.clientX, e.clientY - guard.clientY) <=
+        GHOST_CLICK_RADIUS_PX;
+
+      if (isSameButton || isNearTapPoint) {
+        e.preventDefault();
+        e.stopPropagation();
+        syntheticTapGuardRef.current = null;
+      }
+    },
+    [clearPendingTouchTap]
+  );
+
   const handleViewportClickCapture = useCallback((e: ReactMouseEvent<HTMLDivElement>) => {
+    if (isDispatchingSyntheticTapRef.current) {
+      return;
+    }
     const gesture = gestureRef.current;
     // キーボード起動（Enter / Space）や支援技術の click（detail === 0）は抑止しない
     if (e.detail === 0) {
@@ -1718,6 +2032,8 @@ export function TheoremBoardModal({
       aria-labelledby={dialogTitleId}
       tabIndex={-1}
       onBlurCapture={handleDialogBlurCapture}
+      onPointerDownCapture={handleDialogPointerDownCapture}
+      onClickCapture={handleDialogClickCapture}
     >
       <header className="tb-header">
         <div className="tb-header-left">
@@ -1831,6 +2147,7 @@ export function TheoremBoardModal({
         onPointerUp={handleViewportPointerUp}
         onPointerCancel={handleViewportPointerCancel}
         onLostPointerCapture={handleViewportLostPointerCapture}
+        onContextMenuCapture={handleViewportContextMenuCapture}
         onClickCapture={handleViewportClickCapture}
         onDoubleClick={handleViewportDoubleClick}
         onFocusCapture={handleViewportFocusCapture}
