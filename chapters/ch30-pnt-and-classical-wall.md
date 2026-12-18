@@ -343,7 +343,21 @@ $$
 
 となる。$c_2 := \frac{c_1}{2} < \frac{c_1}{\sqrt{2}}$とおけば、$x \ge 4$で$\pi(x) - \operatorname{Li}(x) = O(x\exp(-c_2\sqrt{\log x}))$であり、残る有界区間$2 \le x < 4$は暗黙定数に吸収してすべての$x \ge 2$で$\pi(x) = \operatorname{Li}(x) + O(x\exp(-c_2\sqrt{\log x}))$が成り立つ。さらに$\operatorname{li}(x) - \operatorname{Li}(x) = \operatorname{li}(2) = O(1)$より$\operatorname{li}(x)$版も同様であり、また部分積分$\operatorname{Li}(x) = \frac{x}{\log x} + O\bigl(\frac{x}{(\log x)^2}\bigr)$と合わせて$\lim_{x \to \infty}\frac{\pi(x)}{x/\log x} = 1$が完全に証明された。$\blacksquare$
 
-こうして<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->冒頭の$2$つの問いのうち第$1$の問い——比$\pi(x)/\operatorname{Li}(x)$が$1$に収束すること——は無条件の定理として決着した。しかし$x$に対する具体的なべき乗減衰$x^{-\delta}$（$\delta > 0$、たとえば$\delta = \frac{1}{4}$に対応する誤差$x^{3/4}$）や、対数損失を伴うため$x$との比が厳密な$x^{-1/2}$ではなく$(\log x)/\sqrt{x}$となるリーマン予想下の$\pi(x)$の誤差$\sqrt{x}\log x$（$\psi(x)$では対数の冪が$1$つ大きい$\sqrt{x}(\log x)^2$、比$(\log x)^2/\sqrt{x}$）と比べると、$\sqrt{\log x}/\log x = 1/\sqrt{\log x} \to 0$ゆえ本章の無条件因子$\exp(-c_1\sqrt{\log x})$はどんな$x^{-\delta}$よりも遅い。なぜこれほど粗い誤差にとどまったのかと言えば、無零点領域の幅$\frac{c_0}{\log T}$が$T \to \infty$で$0$へ痩せていくからであった。では逆に、無零点半平面$\operatorname{Re}(s) > \Theta_0$は$\psi(x)$の誤差$O(x^{\Theta_0}(\log x)^2)$（部分和分で対数の冪が$1$つ下がる$\pi(x)$では$O(x^{\Theta_0}\log x)$）と論理的にどう結び付き、なぜ本章のメルテンス法では固定幅の帯領域を越えられないのか。それを次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で見極めよう。
+こうして<!--ref:preface#sec-1-2|第{n}章 §{n}.2-->[第1章 §1.2](./ch01-preface.md#sec-1-2)<!--/ref-->の数値表と伏線コラムで切り分けた$2$つの問いのうち、第$1$の問いは無条件の定理として決着した。(3)と$\operatorname{Li}(x) \sim \frac{x}{\log x}$から比$\pi(x)/\operatorname{Li}(x)$は$1$に近づいた。しかし、残る第$2$の問い「差$\pi(x) - \operatorname{Li}(x)$や$\psi(x) - x$はどれほど小さいか」についてはどこまで言えたのだろうか。
+
+まず<!--ref:pnt#thm-30-2|定理 {n}.2-->[定理 30.2](#thm-30-2)<!--/ref--> (1)の$\lvert\psi(x) - x\rvert$の上界$O\bigl(x\exp(-c_1\sqrt{\log x})\bigr)$を、<!--ref:preface#sec-1-2|第{n}章 §{n}.2-->[第1章 §1.2](./ch01-preface.md#sec-1-2)<!--/ref-->で例に挙げた差$x^{3/4} = x\cdot x^{-1/4}$と比べてみよう。主項$x$に対する減衰因子の比を計算すると
+
+$$
+\begin{aligned}
+\frac{\exp\bigl(-c_1\sqrt{\log x}\bigr)}{x^{-1/4}}
+&= \exp\!\left(\frac{\log x}{4} - c_1\sqrt{\log x}\right) \\
+&\xrightarrow{x \to \infty} +\infty
+\end{aligned}
+$$
+
+となる（$\frac{1}{4}$を任意の正数$\delta > 0$に替えても同じである）。つまり**この証明が与える上界だけでは、誤差$\lvert\psi(x) - x\rvert$が$x^{3/4}$以下かどうかさえ分からない**。もちろんこれは今回の証明で得た上界の限界であって、実際の誤差が大きいと結論するものではない。また(3)のように部分和分で$\psi(x)$から$\pi(x)$へ移すと$\log x$で割る分だけ対数因子が$1$つ減り、固定した$\Theta_0$（$\frac{1}{2} \le \Theta_0 < 1$）に対して仮に$\psi(x) - x = O\bigl(x^{\Theta_0}(\log x)^2\bigr)$が言えれば$\pi(x) - \operatorname{Li}(x) = O(x^{\Theta_0}\log x)$（とくに$\Theta_0 = \frac{1}{2}$のリーマン予想下では$O(\sqrt{x}\log x)$）へ移るが、本章で得た$\lvert\pi(x) - \operatorname{Li}(x)\rvert$の上界$O\bigl(x\exp(-c_2\sqrt{\log x})\bigr)$からは、任意の固定した$\delta > 0$に対する$O(x^{1 - \delta})$までは導けない。
+
+上界がここで止まった原因は、<!--ref:pnt#thm-30-1|定理 {n}.1-->[定理 30.1](#thm-30-1)<!--/ref--> (2)で切り出した無零点領域の幅$\frac{c_0}{\log(T + 2)}$が高さ$T$とともに$0$へ痩せていくことにあった。では高さに依らない固定幅の無零点半平面$\operatorname{Re}(s) > \Theta_0$があれば上のべき乗誤差が従い、**逆に素数側のべき乗誤差から無零点半平面$\operatorname{Re}(s) > \Theta_0$を導くこともできるのだろうか**。そしてなぜ本章の非負三角多項式では固定幅の帯領域へ踏み込めないのかを、次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で見極めよう。
 
 ---
 
