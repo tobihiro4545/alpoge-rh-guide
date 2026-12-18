@@ -332,12 +332,12 @@ $$
 > 3. **$\Omega$記法（$o$の否定と振動）**：実数値関数$f(x)$に対し、$\limsup_{x\to\infty}\frac{\lvert f(x)\rvert}{g(x)} > 0$のとき$f(x) = \Omega\bigl(g(x)\bigr)$と書く<!--mn:mn-2-5-->。さらに$\limsup_{x\to\infty}\frac{f(x)}{g(x)} > 0$かつ$\liminf_{x\to\infty}\frac{f(x)}{g(x)} < 0$の両方が成り立つとき、$f(x) = \Omega_\pm\bigl(g(x)\bigr)$と書く。
 >
 >    ::: margin mn-2-5 | 記号の補足 | $\limsup_{x\to\infty}\frac{\lvert f(x)\rvert}{g(x)} > 0$のとき$f(x) = \Omega\bigl(g(x)\bigr)$と書く
->    上極限$\limsup_{x\to\infty} h(x)$は「十分大きい$x$をとり続けたときに$h(x)$が到達し得る最大側の集積値（$\lim_{X\to\infty}\sup_{x\ge X} h(x)$）」、下極限$\liminf_{x\to\infty} h(x)$はその最小側の集積値です。
+>    上極限$\limsup_{x\to\infty} h(x) := \lim_{X\to\infty}\sup_{x\ge X} h(x)$と下極限$\liminf_{x\to\infty} h(x) := \lim_{X\to\infty}\inf_{x\ge X} h(x)$は、$\pm\infty$も値として許し、十分大きい$x$で$h(x)$がとり得る最大側・最小側の極限値を表します（$+\infty > 0$、$-\infty < 0$も成り立つものとします）。
 >
 >    したがって$f(x) = \Omega(g(x))$は「ある$1$つの固定された定数$c > 0$が存在して、いくら大きい$X$を選んでも$\lvert f(x)\rvert \ge c\,g(x)$となる点$x \ge X$が絶えず現れる」ことを意味し、$\Omega_\pm$は同様に正の側（$f(x) \ge c\,g(x)$）にも負の側（$f(x) \le -c\,g(x)$）にも無限回大きく振れることを表します。
 >    :::
 >
-> **暗黙の定数の約束**：添字のない$O(\cdot)$や$\ll$に現れる定数$C$は、特に断らない限り他のパラメータに依存しない**絶対定数**を表す。定数$C$や開始点$x_1$がパラメータ$\varepsilon, q, N$等に依存する場合は、必ず$O_\varepsilon(\cdot), \ll_{\varepsilon, q}$のように添字で明示する。
+> **暗黙の定数の約束**：添字のない$O(\cdot)$や$\ll$に現れる定数$C$は、特に断らない限り他のパラメータに依存しない**絶対定数**を表す。定数$C$や開始点$x_1$がパラメータ$\varepsilon, q, N$等に依存する場合は、$O_\varepsilon(\cdot), \ll_{\varepsilon, q}$のように添字で示すか、本文中で明記する。
 
 **パウル・バッハマン**（Paul Bachmann）が導入した$O$記法と、**エドムント・ランダウ**（Edmund Landau）が導入し$O$記法とともに広めた$o$記法（ランダウの記号）、ならびに**イヴァン・マトヴェーヴィチ・ヴィノグラードフ**（Ivan Matveevich Vinogradov）の$\ll$記号を使ううえで、初学者が陥りやすい落とし穴が3つある。
 

@@ -231,7 +231,7 @@ $$
 
 が成り立つ。$\blacksquare$
 
-ここで$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$という**中心二項係数**<!--mn:mn-3-2-->の素因数分解にルジャンドルの公式を適用するだけで、素数定理の真のオーダー$x/\log x$を上下から定数倍で挟み撃ちにするチェビシェフの大定理が驚くほど鮮やかに証明できる。
+チェビシェフが原論文（[`[Che1852]`](../references/bibliography.md#bib-che1852)）で与えた$1$に近い歴史的評価（章末余白コラム参照）に比べれば定数は粗くなるが、$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$という**中心二項係数**<!--mn:mn-3-2-->の素因数分解にルジャンドルの公式を適用するだけで、素数定理の真のオーダー$x/\log x$を上下から明示的な正の定数倍で挟み撃ちにする不等式が鮮やかに証明できる。
 
 ::: margin mn-3-2 | 発想のポイント | 中心二項係数
 $\binom{2m}{m} = \frac{2m(2m-1)\cdots(m+1)}{m!}$の形から分かる通り、$m < p \le 2m$の範囲にある素数$p$は分子には1回だけ現れ、分母の$m!$には一切現れません。
@@ -241,7 +241,7 @@ $\binom{2m}{m} = \frac{2m(2m-1)\cdots(m+1)}{m!}$の形から分かる通り、$m
 
 <a id="thm-3-2"></a>
 > **定理 3.2（チェビシェフの不等式）**
-> すべての実数$x \ge 2$に対して、次の明示的な上下界が成り立つ（[`[Che1852]`](../references/bibliography.md#bib-che1852)）：
+> すべての実数$x \ge 2$に対して、次の明示的な上下界が成り立つ：
 >
 > $$
 > \begin{aligned}
@@ -374,9 +374,9 @@ $\log(n!) = \sum_{d=1}^n \Lambda(d)\lfloor n/d \rfloor$、およびすべての$
 >    が成り立つ。特に、素数の逆数和は発散する（$\sum_{p \in \mathcal{P}} \frac{1}{p} = \infty$）<!--mn:mn-3-3-->。
 >
 >    ::: margin mn-3-3 | 後の章への伏線 | 素数の逆数和は発散する
->    たとえば平方数の逆数和$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$は収束しますが、素数の逆数和は$\log\log x$という極めて遅い速度ながらも無限大へ発散します。
+>    $x$以下の平方数の個数が$\lfloor\sqrt{x}\rfloor \le \sqrt{x}$にとどまり逆数和$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$が収束するのに対し、素数の個数は<!--ref:prime-map#thm-3-2|定理 {n}.2-->[定理 3.2](#thm-3-2)<!--/ref-->の下界$\pi(x) \ge \frac{\log 2}{4}\frac{x}{\log x}$と$\sqrt{x}$を比べれば分かる通り（$\frac{\sqrt{x}}{\log x} \to \infty$）平方数よりずっと密に分布しており、その逆数和は$\log\log x$という遅い速度ながら無限大へ発散します。
 >
->    これは素数が平方数よりずっと密に分布している証拠であり、<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->〜<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->ではオイラー積を通じてこの発散を$\zeta(s)$の極$s = 1$と直接結びつけます。
+>    <!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->〜<!--ch:zeta-wall-->[第5章](./ch05-log-derivative-and-real-wall.md)<!--/ch-->では、オイラー積を通じてこの発散を$\zeta(s)$の極$s = 1$と直接結びつけます。
 >    :::
 
 **証明.** 1. $N := \lfloor x \rfloor \ge 2$とおく。<!--ref:prime-map#lem-3-2|補題 {n}.2-->[補題 3.2](#lem-3-2)<!--/ref-->において$\lfloor N/d\rfloor = \frac{N}{d} - \{N/d\}$を用いると、
@@ -544,7 +544,7 @@ $\frac{\pi(x)}{x/\log x}$と$\frac{\operatorname{Li}(x)}{x/\log x}$の推移を�
    の成長の限界である。<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->で眺めた表では、$E_\pi(x)$はおおよそ$\sqrt{x}$程度に抑え込まれていた。これが偶然の狭い範囲の錯覚ではなく、すべての$x \ge 2$に対して対数因子を込めて$E_\pi(x) = O(\sqrt{x}\log x)$や$E_\psi(x) = O(\sqrt{x}(\log x)^2)$、あるいは両者とも任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$<!--mn:mn-3-4-->に収まっているのか——後の章で同値性を証明する通り、この平方根スケールの誤差評価こそが**リーマン予想**（RH）の核心なのである。
 
    ::: margin mn-3-4 | 記号の補足 | 任意の$\varepsilon > 0$に対し$O_\varepsilon(x^{1/2 + \varepsilon})$
-   任意の$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$であるため、$\log x$や$(\log x)^2$といった対数因子は$O_\varepsilon(x^\varepsilon)$に吸収されます。
+   任意の固定した$\varepsilon > 0$と$k > 0$について$\lim_{x\to\infty} (\log x)^k / x^\varepsilon = 0$が成り立つため、一般の固定した$k$では定数が$k$にも依存して$(\log x)^k = O_{\varepsilon, k}(x^\varepsilon)$となり、ここで使う$k = 1, 2$の$\log x$や$(\log x)^2$では定数は$\varepsilon$のみに依存して$O_\varepsilon(x^\varepsilon)$に吸収されます。
 
    このべき評価は<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->で平滑化した素数冪和や、第VIII部・第IX部（<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->・<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）で導入する片側帰着の残差でも中心的な役割を果たします。ただし重み$w$のかけ方によっては零点の作る波が打ち消されて残差から位置を読み取れなくなるため、位置を調べたいゼータ関数の零点$\rho$で重み$w$のメリン変換が消えないという条件が必要になります（その片側帰着の例は<!--ex:smoothed-reduction#exr-43-1|第{n}章 問題 {n}.1-->[第43章 問題 43.1](../exercises/ex43.md#exr-43-1)<!--/ex--> (2)で確認します）。
    :::
