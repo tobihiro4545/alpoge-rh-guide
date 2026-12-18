@@ -25,8 +25,8 @@
    - ベキ級数および算術的積の反転公式を通じて、後にメビウス関数$\mu(n)$と呼ばれる係数とメビウスの反転公式を導入した原論文。
 9. <a id="bib-dir1837"></a>**`[Dir1837]`** **ペーター・グスタフ・ディリクレ**（Peter Gustav Lejeune Dirichlet）, *"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält"*, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837), pp. 45–81（Ralf Stephan 英訳 arXiv:0808.1408v2: https://arxiv.org/pdf/0808.1408v2#page=19 ）.
    - §10で1の冪根の和により合同類を取り出す。一般の法における実非主指標の $L(1,\chi)\ne 0$ については、§11で発表時の証明を省き二次形式の類数との関係を説明し、別の研究を参照している。続く1838〜1839年の二部作は[DirHist](#bib-dirhist) p.2を参照。
-10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付）.
-    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*）に収録。1792〜1793年頃から素数の頻度に関心を持ち、対数表・素数表を用いて$100$万までは長さ$1000$の区間ごとに集計し、のちに$300$万まで調べた経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$において実測値に合わせる量$A$が$n$の増大とともに$1.08366$より減少していくことの指摘（ただし$n \to \infty$での極限が$1$かそれ以外の値かについては書簡中で「あえて推測しない（*wage nicht zu vermuthen*）」と慎重に留保している）を直接記した一次資料（集計表の解説: https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 ）。
+10. <a id="bib-gauss1849"></a>**`[Gau1849]`** **カール・フリードリヒ・ガウス**（Carl Friedrich Gauss）, ヨハン・フランツ・エンケ宛書簡（1849年12月24日付；書簡原文PDF: https://gdz.sub.uni-goettingen.de/download/pdf/PPN23599524X/LOG_0067.pdf ）.
+    - ガウスの没後に刊行された『ガウス全集』 *Carl Friedrich Gauß Werke*, Band II, Königliche Gesellschaft der Wissenschaften zu Göttingen (1863), pp. 444–447（*"Tafel der Frequenz der Primzahlen"*、上記書簡原文PDF）に収録された一次資料。1792〜1793年頃から素数の頻度に関心を持ち、数表を用いて長さ$1000$の区間ごとに素数を数え始め、最初の$100$万までに残っていた欠落をゴルトシュミット（Goldschmidt）が補ったのち$300$万まで集計した経緯、積分$\int \frac{dn}{\log n}$による近似、ならびにルジャンドル1808年第2版の式$\frac{n}{\log n - A}$を当時の集計値に一致させる$A$を算出した比較（この$A$は上限によって上下し常に$1.08366$より小さいわけでもなく、さらに先へ進んだときの平均的な減少傾向や極限については「それについて私はいかなる推測もあえてしない（*darüber wage ich keine Vermuthung*）」と推測を留保している）を直接記している（集計表に関する現代の解説は https://math.berkeley.edu/~serganov/ilyaz.org/papers/in_preparation/Reciprocity_Langlands/Gauss-missed-2023-09-12.pdf#page=5 を参照し、書簡原文とは区別する）。
 11. <a id="bib-che1850"></a>**`[Che1850]`** **パフヌティ・チェビシェフ**（Pafnuty Chebyshev）, *"Sur la fonction qui détermine la totalité des nombres premiers inférieurs à une limite donnée"*, サンクトペテルブルク帝国科学アカデミー提出（1848年；1851年刊）；仏語再録 *Journal de Mathématiques Pures et Appliquées* (1) **17** (1852), pp. 341–365.
     - 実変数$s > 1$のゼータ級数と対数積分の比較から、$\pi(x)/(x/\log x)$が極限を持つならばその値は$1$に限られること等を示した第1論文。
 12. <a id="bib-rie1851"></a>**`[Rie1851]`** **ベルンハルト・リーマン**（Bernhard Riemann）, *Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse*（ゲッティンゲン大学学位論文, Göttingen, 1851年12月16日；転写版: https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Grund/）.
@@ -283,7 +283,7 @@
     - 代数的整数論の講義録。参照箇所は Propositions 4.1, 4.2 および Theorems 3.7, 3.29, 3.34, 3.41, 4.4, 6.4。
 17. <a id="bib-rv99"></a>**`[RV99]`** **Dinakar Ramakrishnan & Robert J. Valenza**, *Fourier Analysis on Number Fields*, Springer GTM 186, 1999（[doi:10.1007/978-1-4757-3085-2](https://doi.org/10.1007/978-1-4757-3085-2)）.
     - §7.4 Theorem 7-19（ヘッケ指標の完備$L$関数）の参照先。
-18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[https://math.mit.edu/~poonen/papers/Qpoints.pdf](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
+18. <a id="bib-poo17"></a>**`[Poo17]`** **Bjorn Poonen**, *Rational Points on Varieties*, AMS, 2017（[著者公開版（PDF）](https://math.mit.edu/~poonen/papers/Qpoints.pdf)）.
     - §7.4 Theorem 7.4.1、§7.5.1、§7.5.5–7.5.7 (7.5.18)：滑らかな射影多様体についてのヴェイユ予想の定式化、曲線でのヴェイユの証明と高次元への発展の歴史、およびフロベニウスの跡による点数表示の出典。
 19. <a id="bib-cft20"></a>**`[CFT20]`** **J. S. Milne**, *Class Field Theory*, v4.03, August 6, 2020.
     - 参照箇所は [Chapter I, Theorem 4.16](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=58)（クロネッカー＝ウェーバー）および [Explicit global class field theory](https://www.jmilne.org/math/CourseNotes/CFTc.pdf#page=176)（クロネッカーの青春の夢とヒルベルト第12問題）。
@@ -390,7 +390,7 @@
 ### C-3. 独立した計算機検証・公式声明
 
 1. <a id="bib-leanfro26"></a>**`[LeanFRO26]`** **Lean FRO & Mathlib Initiative 共同声明**（2026年11月21日, Lean Community Blog: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/）
-   - ライブラリがエラーなくコンパイルされ、`Mathlib` のみに依存し、標準公理のみを用いて `Mathlib` に登録された `RiemannHypothesis` の命題を論理的に証明していることを認証。
+   - 原版（`[Alp26]`）について、コンパイル、`Mathlib` に登録された `RiemannHypothesis`（リーマン予想RH）との命題照合、および複数の検査器による証明検査を確認したことを報告（標準3公理のみへの依存に関する具体的な検算根拠は次項 `[Sut26]` を参照）。
 2. <a id="bib-sut26"></a>**`[Sut26]`** **Andrew Sutherland（MIT）らによる独立検証ログ**
    - MIT の独立検算ログ: 原版 https://math.mit.edu/~drew/grh/ （Lean v4.33.1、175,187ファイル、総17,374,215行）、短縮版 https://math.mit.edu/~drew/shortgrh/ （readable は `src` 配下803ファイル、総477,124行うち空白・コメント除外299,902行、compact は794ファイル、総112,827行うち空白・コメント除外76,149行）。いずれも同ログの報告による。
    - 分離環境でのビルド、公理監査（`propext`, `Classical.choice`, `Quot.sound` のみに依存し追加公理がないことの確認）、および独立カーネル/証明チェッカー（`con-leche`, `con-ron`, `nanoda`, `lean4lean`）や命題照合ツール（`comparator`, `con-leche --compare`）による検証が報告されている。
