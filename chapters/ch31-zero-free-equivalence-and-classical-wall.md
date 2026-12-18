@@ -15,7 +15,7 @@
 ### 素数計数関数間の相互変換 | <!--ref:prime-map#lem-3-1|第{n}章 §{n}.1 補題 {n}.1-->[第3章 §3.1 補題 3.1](./ch03-chebyshev-and-prime-error.md#lem-3-1)<!--/ref-->・<!--ref:prime-map#thm-3-1|定理 {n}.1-->[定理 3.1](./ch03-chebyshev-and-prime-error.md#thm-3-1)<!--/ref-->
 $0 \le \psi(x) - \vartheta(x) \le \sqrt{x}\log x$および$\vartheta(x) = \pi(x)\log x - \int_2^x \frac{\pi(t)}{t}\,dt$。
 ### パラメータ付き広義積分の正則性・一致の定理・$(s - 1)\zeta(s)$の正則延長 | <!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-4|§{n}.3 定理 {n}.4-->[§8.3 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->
-誤差上界から積分表示を左半平面へ正則延長し、$g(s) = (s - 1)\zeta(s)$に対する正則版一致の定理から無零点性を導くための武器。
+誤差上界を用いて、主項に由来する$s = 1$の極を除いた$-\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s - 1}$の積分表示を$\operatorname{Re}(s) > 1$から境界を左へ広げた半平面$\operatorname{Re}(s) > \Theta_0$へ正則延長し、$g(s) = (s - 1)\zeta(s)$に対する正則版一致の定理から無零点性を導くための武器。
 ### リーマン予想と実部の上限$\Theta$ | <!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->
 非自明零点の実部の上限$\Theta := \sup\{\operatorname{Re}(\rho) : \rho \in Z_\xi\} \in [\frac{1}{2}, 1]$の定義と、RHが$\Theta = \frac{1}{2}$と同値であること。
 :::

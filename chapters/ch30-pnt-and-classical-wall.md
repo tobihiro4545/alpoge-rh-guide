@@ -15,14 +15,14 @@ $$
 ---
 
 <a id="sec-30-1"></a>
-## §30.1 メルテンスの$3$・$4$・$1$三角不等式とゼータ積の下界
+## §30.1 $3$・$4$・$1$の三角多項式の非負性とゼータ積の下界
 
 ::: prereq
 ### $\zeta(s)$と$\zeta'/\zeta$のオイラー積・級数表示と実数$s > 1$の対数級数 | <!--ref:zeta-wall#thm-5-1|第{n}章 §{n}.1 定理 {n}.1-->[第5章 §5.1 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:identity-continuation#thm-8-5|§{n}.4 定理 {n}.5-->[§8.4 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->
 実数$s > 1$での対数級数$\log\zeta(s) = \sum_{n=2}^\infty \frac{\Lambda(n)}{\log n}n^{-s}$（<!--ref:zeta-wall#thm-5-1|第{n}章 定理 {n}.1-->[第5章 定理 5.1](./ch05-log-derivative-and-real-wall.md#thm-5-1)<!--/ref--> (3)）、$\operatorname{Re}(s) > 1$上での絶対収束表示$-\frac{\zeta'(s)}{\zeta(s)} = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^s}$（<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)）、および$\operatorname{Re}(s) > 1$上の正則関数に対する一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）。
 :::
 
-なぜ$t \ne 0$のとき$\zeta(1 + it)$はゼロにならないのだろうか。直観的な手がかりとして、$\sigma > 1$における標準枝の実部$\log\lvert\zeta(\sigma + it)\rvert = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^\sigma\log n}\cos(t\log n)$を眺めてみよう。もしある$t \ne 0$で$\zeta(1 + it) = 0$が起きたなら、$\sigma \to 1+$で$\log\lvert\zeta(\sigma + it)\rvert \to -\infty$とならねばならず、重み付き和の中で$\cos(t\log n)$が負（とくに$-1$付近）に強く偏る寄与が支配的になるはずである。ところが、角度$\theta = t\log n$が$\pi$付近にあり$\cos\theta \approx -1$となるとき、その倍角$2\theta = 2t\log n$は$2\pi$付近に回り込み、$\cos(2\theta) \approx +1$となって**正の向きに跳ね返ってしまう**！ この「倍角の位相を打ち消せない」という幾何学的制約を厳密な数式に落とし込んだのが、次の**メルテンスの三角不等式**である<!--mn:mn-30-1-->。
+なぜ$t \ne 0$のとき$\zeta(1 + it)$はゼロにならないのだろうか。直観的な手がかりとして、$\sigma > 1$における標準枝の実部$\log\lvert\zeta(\sigma + it)\rvert = \sum_{n=2}^\infty \frac{\Lambda(n)}{n^\sigma\log n}\cos(t\log n)$を眺めてみよう。もしある$t \ne 0$で$\zeta(1 + it) = 0$が起きたなら、$\sigma \to 1+$で$\log\lvert\zeta(\sigma + it)\rvert \to -\infty$とならねばならず、重み付き和の中で$\cos(t\log n)$が負（とくに$-1$付近）に強く偏る寄与が支配的になるはずである。ところが、角度$\theta = t\log n$が$\pi$付近にあり$\cos\theta \approx -1$となるとき、その倍角$2\theta = 2t\log n$は$2\pi$付近に回り込み、$\cos(2\theta) \approx +1$となって**正の向きに跳ね返ってしまう**！ この「倍角の位相を打ち消せない」という幾何学的制約を厳密な数式に落とし込んだのが、メルテンスが活用した次の**$3$・$4$・$1$の三角多項式の非負性**である<!--mn:mn-30-1-->。
 
 ::: margin mn-30-1 | 1と倍角の自動的釣り合い | 倍角の位相を打ち消せない
 $\theta = t\log n$が$\pi$（$\bmod\, 2\pi$）に一致すると$\cos\theta = -1$で$4\cos\theta = -4$と最も強く足を引っ張りますが、同時に$2\theta \equiv 0 \pmod{2\pi}$で$\cos 2\theta = +1$となるため、$3 + 4(-1) + 1 = 0$となって負には落ち込みません。$\theta$が$\pi$に近いだけの場合も$\cos\theta \approx -1$かつ$\cos 2\theta \approx +1$であり、$3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 > 0$と厳密に正に留まります。この非負性こそが、$s = 1 + it$（$t \ne 0$）に零点を作ろうとすると$s = 1$の極と$s = 1 + 2it$の正則性との間で矛盾を引き起こす仕掛けです。
@@ -101,7 +101,7 @@ $$
 $\Omega_+ = \{\operatorname{Re}(s) > 0\} \setminus \{1\}$上の正則延長と$s = 1$の単純極、および有界閉領域内の零点の有限性。
 ### 複素スターリング評価・$\xi$の零点対称性・$\zeta'/\zeta$の部分分数展開 | <!--ref:stirling-jensen#thm-15-1|第{n}章 §{n}.2 定理 {n}.1-->[第15章 §15.2 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref-->・<!--ref:zeros#thm-17-1|第{n}章 §{n}.1 定理 {n}.1-->[第17章 §17.1 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref-->・<!--ref:zeros#thm-17-2|§{n}.2 定理 {n}.2-->[§17.2 定理 17.2](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-2)<!--/ref-->
 $\Gamma'(s)/\Gamma(s)$の対数漸近、$0 \le \beta \le 1$および$\rho \mapsto 1 - \rho$の対称性、$\zeta'(s)/\zeta(s)$の部分分数表示。
-### メルテンスの三角不等式とゼータ積の下界 | <!--ref:pnt#lem-30-1|§{n}.1 補題 {n}.1-->[§30.1 補題 30.1](#lem-30-1)<!--/ref-->
+### $3$・$4$・$1$の三角多項式の非負性とゼータ積の下界 | <!--ref:pnt#lem-30-1|§{n}.1 補題 {n}.1-->[§30.1 補題 30.1](#lem-30-1)<!--/ref-->
 $\operatorname{Re}(s) > 1$上の対数微分不等式と$\lvert\zeta(\sigma)\rvert^3\lvert\zeta(\sigma + it)\rvert^4\lvert\zeta(\sigma + 2it)\rvert \ge 1$。
 :::
 
@@ -362,11 +362,11 @@ $$
 
 #### 2. 1898年、メルテンスによる不等式の活用と劇的な単純化
 
-アダマールとド・ラ・ヴァレ・プーサンの最初の1896年論文は、複素解析の議論が入り組んでいた。ところがわずか2年後の**1898年**、オーストリア＝ポーランドの数学者**フランツ・メルテンス**（Franz Mertens、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->のメルテンスの初等評価の提唱者）が、その初等評価とは別の1898年の仕事（[`[Mer1898]`](../references/bibliography.md#bib-mer1898)）で、あのわずか1行の非負不等式
+アダマールとド・ラ・ヴァレ・プーサンの最初の1896年論文は、複素解析の議論が大部であった。その2年後の**1898年**、オーストリア＝ポーランドの数学者**フランツ・メルテンス**（Franz Mertens、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->のメルテンスの初等評価の提唱者）が、その初等評価とは別の1898年の仕事（[`[Mer1898]`](../references/bibliography.md#bib-mer1898)）で、わずか1行の非負不等式
 
 $$
 3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0
 $$
 
-を$\zeta(1 + it) \ne 0$（$t \ne 0$）の証明へ活用したことで、議論は数行へと劇的に縮まった（[`[Edw74]`](../references/bibliography.md#bib-edw74), [`[Dav00]`](../references/bibliography.md#bib-dav00)）。そしてこの「1896年の奇跡」をもって古典的な複素解析による素数定理の理論は一つの頂点を極めるとともに、次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で確かめる「古典的手法の壁」を経て、第VI部以降のより深い構造への冒険が始まるのである。
+を$\zeta(1 + it) \ne 0$（$t \ne 0$）の証明へ直接活用したことで、本章の議論のように証明は数行へと見通しよく整理された（[`[Edw74]`](../references/bibliography.md#bib-edw74), [`[Dav00]`](../references/bibliography.md#bib-dav00)；なお[`[MV06]`](../references/bibliography.md#bib-mv06) Ch. 6 の注記にある通り、ド・ラ・ヴァレ・プーサンの1896年の長論文[`[dlVP1896]`](../references/bibliography.md#bib-dlvp1896)の第2証明にも同値な不等式$1 - \cos(2\theta) \le 4(1 + \cos\theta)$がすでに現れており、発案の優先権を一方へ断定することはしない）。そしてこの「1896年の奇跡」をもって古典的な複素解析による素数定理の理論は一つの頂点を極めるとともに、次章<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->で確かめる「古典的手法の壁」を経て、第VI部以降のより深い構造への冒険が始まるのである。
 :::

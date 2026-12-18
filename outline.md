@@ -106,7 +106,7 @@
 | 第VIII部 | 第43章 | 平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化 | `chapters/ch43-landau-theorem-and-smoothed-reduction.md` |
 | 第VIII部 | 第44章 | 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造 | `chapters/ch44-dirichlet-characters-and-l-functions.md` |
 | 第VIII部 | 第45章 | ディリクレ$L$関数の解析接続と素数和の指標分解 | `chapters/ch45-dirichlet-l-and-prime-sums.md` |
-| 第VIII部 | 第46章 | なぜ$L(1,\chi)$はゼロにならないのか——非実指標の三角不等式と実指標の正値性 | `chapters/ch46-nonvanishing-of-dirichlet-l-at-one.md` |
+| 第VIII部 | 第46章 | なぜ$L(1,\chi)$はゼロにならないのか——非実指標の積不等式と実指標の正値性 | `chapters/ch46-nonvanishing-of-dirichlet-l-at-one.md` |
 | 第VIII部 | 第47章 | ディリクレの算術級数定理と素数密度——有限打切りと二つの極限 | `chapters/ch47-nonvanishing-l1-and-dirichlet-theorem.md` |
 | 第IX部 | 第48章 | ガウス和と平方剰余の相互法則——二次指標$\chi_{-d}$の構成 | `chapters/ch48-gauss-sums-and-functional-equation.md` |
 | 第IX部 | 第49章 | 指標付きテータ反転とルート数——ディリクレ$L$関数の完備化と関数等式 | `chapters/ch49-twisted-theta-and-dirichlet-functional-equation.md` |
@@ -859,7 +859,7 @@ flowchart TD
 - **ファイル**: `chapters/ch30-pnt-and-classical-wall.md` / `exercises/ex30.md`
 - **動機**: 第3章からの最大の宿題である**素数定理**$\pi(x)\sim\operatorname{Li}(x)$を、無条件かつ誤差項付きで完全証明する。非負三角多項式$3+4\cos\theta+\cos 2\theta\ge 0$というわずか1行の不等式が$\zeta(1+it)\ne 0$と古典的無零点領域を切り開き、第26章の打ち切り明示公式と噛み合って素数定理を完結させる劇的な展開を追い、次章でその限界を見極める。
 - **節構成**:
-  - **§30.1 メルテンスの$3$・$4$・$1$三角不等式とゼータ積の下界**：$3+4\cos\theta+\cos 2\theta=2(1+\cos\theta)^2\ge 0$の非負性と、$\operatorname{Re}(s)>1$での対数微分・絶対値積不等式$\zeta(\sigma)^3\lvert\zeta(\sigma+it)\rvert^4\lvert\zeta(\sigma+2it)\rvert\ge 1$（`lem-30-1`）の証明。
+  - **§30.1 $3$・$4$・$1$の三角多項式の非負性とゼータ積の下界**：$3+4\cos\theta+\cos 2\theta=2(1+\cos\theta)^2\ge 0$の非負性と、$\operatorname{Re}(s)>1$での対数微分・絶対値積不等式$\zeta(\sigma)^3\lvert\zeta(\sigma+it)\rvert^4\lvert\zeta(\sigma+2it)\rvert\ge 1$（`lem-30-1`）の証明。
   - **§30.2 直線$\operatorname{Re}(s)=1$上の非零性と古典的無零点領域**：$\zeta(1+it)\ne 0$およびド・ラ・ヴァレ・プサンの古典的無零点領域$\sigma \ge 1 - \frac{c}{\log(\lvert t\rvert+2)}$（`thm-30-1`）の完全証明、`fig-30-01`（3点の係数釣り合いと$\sigma=1$の極押し出し）。
   - **§30.3 素数定理の完全証明（無条件・誤差項付き）**：打ち切り明示公式と無零点領域の最適結合による$\psi(x)=x+O(x\exp(-c\sqrt{\log x}))$、$\pi(x)=\operatorname{Li}(x)+O(x\exp(-c'\sqrt{\log x}))$（`thm-30-2`）の完全証明。
   - **§30.4 演習問題（全2問）**＋**章末余白コラム（`col-30-01`）**：1896年の奇跡——アダマール、ド・ラ・ヴァレ・プサン、メルテンスの着想。
@@ -1034,7 +1034,7 @@ flowchart TD
   - **§45.5 演習問題（全4問）**＋**章末余白コラム（`col-45-01`）**：ディリクレ級数の条件収束帯とアーベル部分和分の威力。
 
 <a id="ch-l1-nonvanishing"></a>
-#### 第46章 なぜ$L(1,\chi)$はゼロにならないのか——非実指標の三角不等式と実指標の正値性
+#### 第46章 なぜ$L(1,\chi)$はゼロにならないのか——非実指標の積不等式と実指標の正値性
 - **ファイル**: `chapters/ch46-nonvanishing-of-dirichlet-l-at-one.md` / `exercises/ex46.md`
 - **動機（段階4-2中盤・前段）**: 前章で分離した算術級数素数和の鍵は、すべての非主ディリクレ指標に対する$L(1,\chi)\ne 0$の証明である。非実指標（$\chi^2\ne\chi_0$）は$3+4\cos\theta+\cos 2\theta\ge 0$の積不等式で処理できるが、実非主指標（$\chi^2=\chi_0$）には使えない。第42章の**ランダウの正値性定理**を$\zeta(s)L(s,\chi)$へ適用して$s=1$での実非主指標の非消滅（$L(1,\chi)>0$）を証明し、さらに複素$3$-$4$-$1$不等式で直線$\operatorname{Re}(s)=1$と閉半平面$\operatorname{Re}(s)\ge 1$全域の非消滅へ拡張して、第47章の算術級数定理と第49〜50章の零点配置へ渡す。
 - **節構成**:

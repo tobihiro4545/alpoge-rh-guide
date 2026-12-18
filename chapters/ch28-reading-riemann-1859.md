@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$
 
-（プライム付きの和$\sum'$は、$x$が素数$p$または素数冪$p^k$に一致するとき終項に重み$\frac{1}{2}$を掛ける規約であり、$0 < x < 2$ではいずれも空和$= 0$である）。原論文の記述（[`[Rie1859]`](../references/bibliography.md#bib-rie1859), [`[Wilk]`](../references/bibliography.md#bib-wilk), [`[Edw74]`](../references/bibliography.md#bib-edw74)）と本書の現代記号を次の完全対照表に整理しておこう。
+（プライム付きの和$\sum'$は、$\pi_0(x)$では$p = x$、$\Pi_0(x)$では$p^k = x$または$n = x$のように、それぞれの和の添字がちょうど$x$に一致した項だけに重み$\frac{1}{2}$を掛ける規約である。たとえば後の<!--ref:riemann-1859#sec-28-3|§{n}.3-->[§28.3](#sec-28-3)<!--/ref-->で検算する$x = 8 = 2^3$では、$\Pi_0(8)$の$2^3 = 8$の項$\frac{1}{3}$だけが半分になって$\frac{1}{6}$となる一方、$\pi_0(8)$では$p = 8$となる項がないため最後の素数$7$も丸々$1$と数える。なお$0 < x < 2$ではいずれも空和$= 0$である）。原論文の記述（[`[Rie1859]`](../references/bibliography.md#bib-rie1859), [`[Wilk]`](../references/bibliography.md#bib-wilk), [`[Edw74]`](../references/bibliography.md#bib-edw74)）と本書の現代記号を次の完全対照表に整理しておこう。
 
 <a id="table-28-1"></a>
 | 概念・対象 | リーマン原論文（1859）の記法 | 本書・現代の標準記法 | 関係・補足 |
@@ -212,7 +212,7 @@ $$
 - **空間側の関数**
   1次元格子$\mathbb{Z}$上のガウス和$\theta(x) = \sum_{n\in\mathbb{Z}} e^{-\pi n^2 x}$は$\theta(1/x) = \sqrt{x}\,\theta(x)$という反転対称性を持ちます。
 - **メリン積分による変換**
-  この$\theta(x)$から極成分を引いて核$x^{s/2}$と積分することで、$\zeta(s)$の完備化関数$\xi(s)$が現れ、テータ反転の対称性がそのまま$\xi(s) = \xi(1 - s)$へ翻訳されました。
+  この$\theta(x)$から定数項$1$を引いたテータ和$\frac{1}{2}\bigl(\theta(x) - 1\bigr)$をメリン積分し、$(0, 1]$でのテータ反転から$s = 0, 1$の極項$\frac{1}{s(s - 1)}$を取り出したうえで$\frac{1}{2}s(s - 1)$を掛けると完備化関数$\xi(s)$が現れ、テータ反転の対称性がそのまま$\xi(s) = \xi(1 - s)$へ翻訳されました。
 
 このテータ反転の原理は、第IX部の<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->で指標付きテータ反転とディリクレ$L$関数の関数等式を生み、さらに第XI部の<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->で多次元ポアソン和公式による格子テータ級数の変換法則へと一般化されます。そして第XIV部の<!--ch:theta-kernels-seesaw..theta-lifts-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->では、2026年11月20日に公表されたレヴェント・アルポゲらの概説ノート[`[Alp26]`](../references/bibliography.md#bib-alp26)と、11月25日に公開された**ルーク・サーナウ**（Luke Sernau）の短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)が柱に据える**連鎖テータリフト**（chained theta lifts）へと発展します。もちろん後半の証明はテータ変換だけで閉じるわけではなく、[`[Ser26]`](../references/bibliography.md#bib-ser26)等で示された外部の評価も出典と仮定を明示して証明なしで併用しますが、テータ核の変換と対称性から数論的情報を引き出すという着想の遠い出発点として、1859年のリーマンのこの第2証明を心に留めておきましょう。
 :::

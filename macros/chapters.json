@@ -45,7 +45,7 @@
   { "id": "smoothed-reduction", "kind": "chapter", "stem": "landau-theorem-and-smoothed-reduction", "status": "ai-reviewed", "title": "平滑化素数冪和と長い窓区間の片側帰着——高階微分による局所化" },
   { "id": "dirichlet-characters", "kind": "chapter", "stem": "dirichlet-characters-and-l-functions", "status": "ai-reviewed", "title": "有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造" },
   { "id": "dirichlet-l-continuation", "kind": "chapter", "stem": "dirichlet-l-and-prime-sums", "status": "ai-reviewed", "title": "ディリクレ$L$関数の解析接続と素数和の指標分解" },
-  { "id": "l1-nonvanishing", "kind": "chapter", "stem": "nonvanishing-of-dirichlet-l-at-one", "status": "ai-reviewed", "title": "なぜ$L(1,\\chi)$はゼロにならないのか——非実指標の三角不等式と実指標の正値性" },
+  { "id": "l1-nonvanishing", "kind": "chapter", "stem": "nonvanishing-of-dirichlet-l-at-one", "status": "ai-reviewed", "title": "なぜ$L(1,\\chi)$はゼロにならないのか——非実指標の積不等式と実指標の正値性" },
   { "id": "primes-in-progressions", "kind": "chapter", "stem": "nonvanishing-l1-and-dirichlet-theorem", "status": "ai-reviewed", "title": "ディリクレの算術級数定理と素数密度——有限打切りと二つの極限" },
   { "id": "gauss-sums-functional-eq", "kind": "chapter", "stem": "gauss-sums-and-functional-equation", "status": "ai-reviewed", "title": "ガウス和と平方剰余の相互法則——二次指標$\\chi_{-d}$の構成" },
   { "id": "twisted-theta-functional-eq", "kind": "chapter", "stem": "twisted-theta-and-dirichlet-functional-equation", "status": "ai-reviewed", "title": "指標付きテータ反転とルート数——ディリクレ$L$関数の完備化と関数等式" },
