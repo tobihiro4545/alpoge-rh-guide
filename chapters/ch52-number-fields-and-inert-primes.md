@@ -170,15 +170,15 @@ $ab f = \widetilde{g}\widetilde{h}$において、もし$ab > 1$なら素因数$
 拡大次数$n = [K : \mathbb{Q}]$、最小多項式$m_\alpha(X)$の既約性、$\mathcal{O}_K$の環閉性、$\alpha \in \mathcal{O}_K \iff m_\alpha \in \mathbb{Z}[X]$、分母払い。
 :::
 
-次に、有理整数環$\mathbb{Z}$が階数$1$の自由アーベル群であるのに対し、整数環$\mathcal{O}_K$が階数$n = [K : \mathbb{Q}]$の自由アーベル群をなすかを調べるため、左乗法の跡と行列式による**トレース**、**ノルム**、**判別式**を導入する。
+ガウス整数の集合$\mathbb{Z}[i] = \{a + bi : a, b \in \mathbb{Z}\}$では、$1$と$i$の$2$個を基準に選べば、どの元も$a \cdot 1 + b i$と整数係数$a, b \in \mathbb{Z}$で**ただ$1$通り**に書ける。では一般の$n = [K : \mathbb{Q}]$次代数体$K$の整数環$\mathcal{O}_K$でも、$n$個の基準$\omega_1, \dots, \omega_n \in \mathcal{O}_K$を選べば、どの元も整数係数でただ$1$通りに書けるだろうか。<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->の行列式トリックで使った生成元$v_1, \dots, v_m$は表示の一意性を要求しておらず、一方で体$K$の$\mathbb{Q}$-基底は表示が一意になる代わりに係数に分母を許してしまう。$\mathcal{O}_K$の元から整数座標を取り出して分母の大きさを抑えるため、本節では左乗法の跡と行列式による**トレース**、**ノルム**、**判別式**を導入する。
 
-たとえば$K = \mathbb{Q}(i)$の基底$(1, i)$上で元$\alpha = a + bi$の左乗法$L_\alpha(x) := \alpha x$を調べると、$L_\alpha(1) = a + bi$、$L_\alpha(i) = -b + ai$から表現行列は
+たとえば$K = \mathbb{Q}(i)$の$\mathbb{Q}$-基底$(1, i)$上で元$\alpha = a + bi$の左乗法$L_\alpha(x) := \alpha x$を調べると、$L_\alpha(1) = a + bi$、$L_\alpha(i) = -b + ai$から表現行列は
 
 $$
 M_\alpha = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}
 $$
 
-となり、跡$2a$と行列式$a^2 + b^2$は$\alpha \in \mathbb{Z}[i]$で整数をとる。また$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(i) = 0,\ \operatorname{Tr}(i^2) = -2$から判別式$\det\begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = -4$を得る。これに対し、<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->で分母$2$の代数的整数を見た$K = \mathbb{Q}(\sqrt{-3})$で素朴な基底$(1, \sqrt{-3})$を並べると、$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(\sqrt{-3}) = 0,\ \operatorname{Tr}(-3) = -6$から判別式は$\det\begin{pmatrix} 2 & 0 \\ 0 & -6 \end{pmatrix} = -12 = 2^2 \cdot (-3)$となり、平方因子$2^2$が$1, \sqrt{-3}$に関する半整数係数の元$\frac{1 + \sqrt{-3}}{2}$の入り込む余地を知らせる。これを一般の$n$次代数体へ定式化しよう。
+となり、跡$2a$と行列式$a^2 + b^2$は$\alpha \in \mathbb{Z}[i]$で整数をとる。また$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(i) = 0,\ \operatorname{Tr}(i^2) = -2$から判別式$\det\begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = -4$を得る。他方、<!--ref:number-fields#sec-52-1|§{n}.1-->[§52.1](#sec-52-1)<!--/ref-->で分母$2$の代数的整数$\frac{1 + \sqrt{-3}}{2}$を見た$K = \mathbb{Q}(\sqrt{-3})$で素朴な基底$(1, \sqrt{-3})$を並べると、$\operatorname{Tr}(1) = 2,\ \operatorname{Tr}(\sqrt{-3}) = 0,\ \operatorname{Tr}(-3) = -6$から判別式は$\det\begin{pmatrix} 2 & 0 \\ 0 & -6 \end{pmatrix} = -12 = 2^2 \cdot (-3)$となる。後で見る通り、より広い整数格子があれば判別式はその拡大指数の平方で割れるため、平方因子$2^2$は半整数係数の元が入り込む余地を示す。ただし上の$\mathbb{Q}(i)$の判別式$-4 = 2^2 \cdot (-1)$にも同じ平方因子$4$があるのに（<!--ref:number-fields#sec-52-3|§{n}.3-->[§52.3](#sec-52-3)<!--/ref-->で確かめる通り$\frac{1 + i}{2} \notin \mathcal{O}_{\mathbb{Q}(i)}$であり）$(1, i)$はそれ以上広がらないから、判別式の平方因子は拡大の余地を知らせるだけで、単独で拡大を結論するものではない。この仕組みを一般の$n$次代数体へ定式化しよう。
 
 <a id="def-52-2"></a>
 > **定義 52.2（トレース・ノルムと基底の判別式）**
@@ -204,7 +204,11 @@ $$
 >
 >    と定義する。
 
-これらの基本性質と整基底の存在を示そう。
+整基底の存在を述べるため、加法に関する直和と自由アーベル群の用語を定めておく。可換な加法群（たとえば体$K$の加法部分群）において、部分群$A_1, \dots, A_m$の和$A_1 + \cdots + A_m$の各元が$a_1 + \cdots + a_m$（$a_j \in A_j$）と**ただ$1$通り**に表せるとき、この和を**直和**（direct sum）といい$A_1 \oplus \cdots \oplus A_m$（または$\bigoplus_{j=1}^m A_j$）と記す。
+
+とくに可換な加法群$H$がある$m$個の元$f_1, \dots, f_m \in H$（$m \in \mathbb{Z}_{\ge 0}$；$m = 0$では$H = \{0\}$）を持ち、$H$のどの元も整数係数一次結合$c_1 f_1 + \cdots + c_m f_m$（$c_j \in \mathbb{Z}$）として係数$(c_1, \dots, c_m) \in \mathbb{Z}^m$まで込めて**ただ$1$通り**に表せるとき（このとき$c_j f_j = 0 \implies c_j = 0$ゆえ$H = \mathbb{Z}f_1 \oplus \cdots \oplus \mathbb{Z}f_m$となる）、$H$を**階数**（rank）$m$の**自由アーベル群**（free abelian group）、組$(f_1, \dots, f_m)$をその**$\mathbb{Z}$-基底**という。
+
+$2H := \{2h : h \in H\}$による剰余類$h + 2H$は各係数の偶奇$c_j \bmod 2 \in \{0, 1\}$で一意に決まりちょうど$2^m$個あるため、階数$m$は基底の選び方に依らず定まる。それではトレース・ノルムの性質と整基底の存在を示そう。
 
 <a id="prop-52-1"></a>
 > **命題 52.1（トレースとノルムの性質、整基底の存在）**

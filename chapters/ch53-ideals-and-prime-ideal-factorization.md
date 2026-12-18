@@ -102,7 +102,11 @@ $$
 
 たとえば$R = \mathbb{Z}[\sqrt{-5}]$の$\mathfrak{p}_2 = 2R + (1 + \sqrt{-5})R$について$\mathfrak{p}_2^2$を定義通りに計算しよう。生成元の積は$2 \cdot 2 = 4$、$2(1 + \sqrt{-5})$、$(1 + \sqrt{-5})^2 = 2(-2 + \sqrt{-5})$であり、どの有限和も$2R$に属するため$\mathfrak{p}_2^2 \subseteq 2R$となる。逆に、積の差による有限和$2 = 2(1 + \sqrt{-5}) - 2 \cdot 2 - (1 + \sqrt{-5})^2 \in \mathfrak{p}_2^2$が成り立つから$2R \subseteq \mathfrak{p}_2^2$、すなわち$\mathfrak{p}_2^2 = 2R$を得る（$-5 \equiv 1 \pmod 2$より$a + b\sqrt{-5} \mapsto (a + b) \bmod 2$は$R \to \mathbb{F}_2$の全射環準同型で$\mathfrak{p}_2$はその核に入る真イデアルであり、$2$は既約ゆえ$x, y \in \mathfrak{p}_2$の単なる積$xy$には$2$が含まれず、有限和をとることで初めて回収される）。
 
-素イデアル分解の一意性を証明する鍵は、各非零素イデアル$\mathfrak{p}$に対して$R := \mathcal{O}_K$を真に含み体$K$内にある**逆イデアル**$\mathfrak{p}^{-1}$を構成することにある。ここで**$K$内の$R$-部分加群**とは、$R$の元を掛けても閉じる$K$の加法部分群をいう。$K$内の$R$-部分加群$M, N \subseteq K$どうしの積も同様に積の有限和$MN := \{\sum_{i=1}^m x_i y_i : m \in \mathbb{N},\ x_i \in M,\ y_i \in N\} \subseteq K$と定める（これも$K$内の$R$-部分加群であり、結合律・交換律・分配律が成り立つ）。それでは$\mathcal{O}_K$のデデキント性と逆イデアルの存在を証明しよう。
+では、$\mathfrak{p}_2$のように$1$つの元では生成されない素イデアルを、どうやってイデアルの式から「割り算で取り除く」のだろうか。まず有理整数環$\mathbb{Z}$で$6 = 2 \cdot 3$から素因子$2$を$1$つ取り除く操作をイデアルで見直すと、$6$の倍数全体$(6) = 6\mathbb{Z}$は$2$の倍数全体$(2) = 2\mathbb{Z}$の部分集合$6\mathbb{Z} \subsetneq 2\mathbb{Z}$である。
+
+ここで分母$2$を許して有理数体$\mathbb{Q}$の中に$(2)^{-1} := \frac{1}{2}\mathbb{Z} = \{\frac{m}{2} : m \in \mathbb{Z}\}$をとると、イデアルと同じく元の積の有限和で積を定めるとき、$(2a)(\frac{b}{2}) = ab \in \mathbb{Z}$かつ$2 \cdot \frac{1}{2} = 1$より$2\mathbb{Z} \cdot \frac{1}{2}\mathbb{Z} = \mathbb{Z}$となる。さらに$(6) = 6\mathbb{Z}$へ$(2)^{-1} = \frac{1}{2}\mathbb{Z}$を掛ければ$6\mathbb{Z} \cdot \frac{1}{2}\mathbb{Z} = 3\mathbb{Z} = (3)$となり、$6\mathbb{Z} \subsetneq 2\mathbb{Z}$から$3\mathbb{Z} \subsetneq \mathbb{Z}$が得られるとともに、素因子を$1$つ取り除いたのに倍数全体の集合としては$6\mathbb{Z} \subsetneq 3\mathbb{Z}$と**真に大きくなる**。
+
+一般の$R := \mathcal{O}_K$でも同じように、分母を許すため分数体$K$の中で考え、各非零素イデアル$\mathfrak{p}$に対して「$\mathfrak{p}$のどの元を掛けても$R$へ戻る$K$の元全体」として$R$を真に含む**逆イデアル**$\mathfrak{p}^{-1} \subseteq K$を構成するのが素イデアル一意分解の鍵になる。ここで**$K$内の$R$-部分加群**とは、$R$の元を掛けても閉じる$K$の加法部分群をいう。$K$内の$R$-部分加群$M, N \subseteq K$どうしの積も同様に積の有限和$MN := \{\sum_{i=1}^m x_i y_i : m \in \mathbb{N},\ x_i \in M,\ y_i \in N\} \subseteq K$と定める（これも$K$内の$R$-部分加群であり、結合律・交換律・分配律が成り立つ）。それでは$\mathcal{O}_K$のデデキント性と逆イデアルの存在を証明しよう。
 
 <a id="lem-53-1"></a>
 > **補題 53.1（剰余環の有限性・$\mathcal{O}_K$のデデキント性と素イデアルの逆イデアル）**
@@ -186,9 +190,11 @@ $$
 イデアルの積と冪・互いに素、$I$を含むイデアルの有限性、非零素イデアルの極大性、および逆イデアル$\mathfrak{p}^{-1}$。
 :::
 
-<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->の<!--ref:prime-ideal-factorization#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref--> (3)では、個々の非零素イデアル$\mathfrak{p}$に対して$\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$を満たす逆イデアル$\mathfrak{p}^{-1} \supsetneq \mathcal{O}_K$を構成した。しかし、それだけでは$6\mathcal{O}_K$のような一般の非零真イデアル$\mathfrak{a} \subsetneq \mathcal{O}_K$が有限回の分解で必ず素イデアルの積に行き着くか、また$2$通りの分解から出発したときに同じ素イデアルの組へ揃うかはまだ分からない。さらに分解$\mathfrak{a} = \prod_{i=1}^s \mathfrak{p}_i^{e_i}$を得たあと、剰余環$\mathcal{O}_K/\mathfrak{a}$を素イデアル冪ごとの剰余環$\mathcal{O}_K/\mathfrak{p}_i^{e_i}$へ切り分けられなければ、次章で合同式を素イデアルごとに調べることもできない。
+<!--ref:prime-ideal-factorization#sec-53-1|§{n}.1-->[§53.1](#sec-53-1)<!--/ref-->では、$\mathbb{Z}$で$6\mathbb{Z} \subsetneq 2\mathbb{Z}$の両辺に$(2)^{-1} = \frac{1}{2}\mathbb{Z}$を掛けると$3\mathbb{Z} \subsetneq \mathbb{Z}$となり、素因子が$1$つ外れて元の$6\mathbb{Z}$より大きなイデアル$3\mathbb{Z}$へ移ることを見本に、各非零素イデアル$\mathfrak{p}$に対して体$K$内の逆イデアル$\mathfrak{p}^{-1} \supsetneq \mathcal{O}_K$（$\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$）を構成した（<!--ref:prime-ideal-factorization#lem-53-1|補題 {n}.1-->[補題 53.1](#lem-53-1)<!--/ref--> (3)）。
 
-そこで本節では、逆イデアル$\mathfrak{p}^{-1}$を掛けて非零真イデアルを段階的に押し上げる真上昇列により$\mathcal{O}_K$での素イデアル一意分解を証明し、あわせて互いに素なイデアルに対する中国剰余定理と、素イデアルの場合に極大性を利用して従う冪の互いの素性を確立する。なおミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20)では数体の整数環のデデキント性が Theorem 3.29、一般のデデキント環での素イデアル一意分解が Theorem 3.7 で扱われており、ここでは$\mathcal{O}_K$に対して直接証明を与える。
+すると一般の非零真イデアル$\mathfrak{a} \subsetneq \mathcal{O}_K$に対しても、$\mathfrak{a}$を含む素イデアル$\mathfrak{p}$を$1$つ選んで$\mathfrak{p}^{-1}$を掛ければ$\mathfrak{a} \subsetneq \mathfrak{p}^{-1}\mathfrak{a} \subseteq \mathcal{O}_K$と集合が真に大きくなり、$\mathfrak{a}$を含む$\mathcal{O}_K$のイデアルは有限個しかない（同補題(1)）から有限回で必ず$\mathcal{O}_K$へ到達して素イデアル分解が得られるし、$2$通りの分解の両辺に$\mathfrak{p}_1^{-1}$を掛ければ素因子を$1$つずつ消去して一意性も示せる。さらに分解$\mathfrak{a} = \prod_{i=1}^s \mathfrak{p}_i^{e_i}$を得たあと、剰余環$\mathcal{O}_K/\mathfrak{a}$を素イデアル冪ごとの剰余環$\mathcal{O}_K/\mathfrak{p}_i^{e_i}$へ切り分けられれば、次章で合同式を素イデアルごとに調べられるようになる。
+
+本節ではこの方針で$\mathcal{O}_K$における素イデアル一意分解を証明し、あわせて互いに素なイデアルに対する中国剰余定理と、素イデアルの極大性から従う冪の互いの素性を確立する。なおミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20)では数体の整数環のデデキント性が Theorem 3.29、一般のデデキント環での素イデアル一意分解が Theorem 3.7 で扱われており、ここでは$\mathcal{O}_K$に対して直接証明を与える。
 
 <a id="thm-53-1"></a>
 > **定理 53.1（整数環の素イデアル一意分解と逆イデアル）**
