@@ -2,7 +2,7 @@
 
 <!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の終わりに到達した地点を確かめよう。固定した許容データと標的空間$\mathcal{H}_0$に対し、<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->（<!--ref:gram-upper-bound#thm-75-3|定理 {n}.3-->[定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->）は$\mathcal{H}_0$から抽出した$n$本の一次独立列$y$に対してグラム行列式の対数上界$c = n(h_{\mathrm{main}} - mR + \mathcal{E})$と同時整化指数の対数上界$\delta = 10 d_T\log(1 + 2b^2)\,\mathcal{E}_0$を与え、<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->（<!--ref:arithmetic-lower-bound#thm-79-3|定理 {n}.3-->[定理 79.3](./ch79-rallis-inner-product-and-lower-bound.md#thm-79-3)<!--/ref-->）はその同じ列$y$と同じ対$(c, \delta)$に対して算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$を築いた。
 
-しかし、この$2$本の不等式を並べただけでは、まだ第IX部末尾の<!--ref:quadratic-twist-reduction#sec-51-4|第{n}章 §{n}.4-->[第51章 §51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->（<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）が求める単一法$q_0$の残差評価$R_{q_0}(u) \le u^{\beta - 1}$へ直ちに渡せるわけではない。第1に、独立列の本数は$(1 - 4/b^2)d_T \le n \le d_T$としか保証されないため、上界と下界をそのまま突き合わせても主項の差$(n - d_T)h_{\mathrm{main}}$が残り、$h_{\mathrm{main}}$が十分大きいか非負であることを確かめない限りこの差を捨てられない。第2に、そこから合計残差$R$の片側上界を引き出せたとしても、$R$はなおレベル$q_1$の剰余類$\Phi_a$と$2$つの尺度$x, x_1$が絡み合った和であり、法$q_0$の単一残差$R_{q_0}(x)$と補助尺度$x_1$の項をずれなく切り離さなければならない。
+しかし、この$2$本の不等式を並べただけでは、まだ第IX部末尾の<!--ref:quadratic-twist-reduction#sec-51-4|第{n}章 §{n}.4-->[第51章 §51.4](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)<!--/ref-->（<!--ref:quadratic-twist-reduction#cor-51-1|系 {n}.1-->[系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->）が求める単一法$q_0$の残差評価$R_{q_0}(u) \le u^{\beta - 1}$へ直ちに渡せるわけではない。第1に、独立列の本数は$(1 - 4/b^2)d_T \le n \le d_T$としか保証されないため、上界と下界を突き合わせて組み替えると$n < d_T$のときに余次元項$(n - d_T)(h_{\mathrm{main}} + \mathcal{E})$が残り、$h_{\mathrm{main}} + \mathcal{E} \ge 0$（本章ではより強く$h_{\mathrm{main}} \ge 0$を示す）を確かめない限りこの項を非正として捨てられない。第2に、そこから合計残差$R$の片側上界を引き出せたとしても、$R$はなおレベル$q_1$の剰余類$\Phi_a$と$2$つの尺度$x, x_1$が絡み合った和であり、法$q_0$の単一残差$R_{q_0}(x)$と補助尺度$x_1$の項をずれなく切り離さなければならない。
 
 本章は[`[Ser26]`](../references/bibliography.md#bib-ser26)の経路（解説はルビンスタイン[`[Rub26]`](../references/bibliography.md#bib-rub26)短縮版v1.5.15）に沿って議論を進める。原版[`[Alp26]`](../references/bibliography.md#bib-alp26)の長い窓経路との対比は、第XVI部の<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->で扱う。
 
@@ -41,7 +41,7 @@
 
 ここで$18480 \mid q_0$を満たす正整数$q_0 \in \mathbb{N}$と、$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たす素数$d \in \mathcal{P}$を1組とり、組$P = (q_0, d)$として固定する。また後の冪調整に用いる指数幅として、実数$0 < \varepsilon < \frac{1}{100}$を1つ固定する。
 
-一般の許容データ（`New.Data`）全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->が供給する標準列に限るのは、2つの理由による。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるためである。第2に、十分大きな自然数$x$（とくに$x^\varepsilon \ge 128$を満たす閾値以上）では、<!--ref:admissible-data-scales#prop-69-1|第{n}章 命題 {n}.1-->[第69章 命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref--> (1), (2)（式`(69.1)`の$\log b \in [x^\varepsilon, x^\varepsilon + 1]$から$x^\varepsilon \le \log b \le 2x^\varepsilon$および$\log b \ge 128$が従う）および<!--ref:admissible-data-scales#def-69-1|同章 定義 {n}.1-->[同章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref--> (3)（分解素数対$p_0, p_1 \in [b^{10}, b^{11}]$）によって、標準列が次の尺度条件を確実に満たすからである：
+以下、本章で許容データというときは、一般の`New.Data`全体ではなく、固定した$(P, \varepsilon)$に対して十分大きな自然数$x \in \mathbb{N}$ごとに<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->が供給する標準列を指す。このように標準列へ限るのは、2つの理由による。第1に、後節で残差$R_{q_0}(x)$を十分大きなすべての自然数$x$について評価するには、各$x$につき1組の許容データがあれば足りるためである。第2に、十分大きな自然数$x$（とくに$x^\varepsilon \ge 128$を満たす閾値以上）では、<!--ref:admissible-data-scales#prop-69-1|第{n}章 命題 {n}.1-->[第69章 命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref--> (1), (2)（式`(69.1)`の$\log b \in [x^\varepsilon, x^\varepsilon + 1]$から$x^\varepsilon \le \log b \le 2x^\varepsilon$および$\log b \ge 128$が従う）および<!--ref:admissible-data-scales#def-69-1|同章 定義 {n}.1-->[同章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref--> (3)（分解素数対$p_0, p_1 \in [b^{10}, b^{11}]$）によって、標準列が次の尺度条件を確実に満たすからである：
 
 $$
 \begin{aligned}
@@ -480,7 +480,7 @@ $\gcd(\nu, q_1) > 1$とする。$\nu$が素数冪でなければ$\Lambda(\nu) = 
 
 **証明.**
 **(1)**
-まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算し、**非単元・未知定数$c_{q_0}$・未知定数$c_1$と主項対数**がどの順番で消えるかを段階ごとに追う。<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->では、$1 \le \nu \le a$と$\tau \in \Phi_a$の組について、$\gcd(\nu, q_1) = 1$かつ$-\nu\tau \bmod q_1 \in T$（すなわち$\tau \in A_\nu$）のときは重み$\kappa(-\nu\tau) = b = \frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のときは基準重み$\frac{a}{x_1}$が入る（非単元$\gcd(\nu, q_1) > 1$では<!--ref:main-inequality#lem-80-2|補題 {n}.2-->[補題 80.2](#lem-80-2)<!--/ref--> (2)により$\lambda_1(\nu) = 0$であり、さらに$q_0 \mid q_1$より$\nu \not\equiv 1 \pmod{q_0}$ゆえ$\lambda_{q_0}(\nu) = 0$となって両辺から消える）。
+まず$\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)$を計算し、**非単元・未知定数$c_{q_0}$・未知定数$c_1$と主項対数**がどの順番で消えるかを段階ごとに追う。<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->では、$1 \le \nu \le a$と$\tau \in \Phi_a$の組について、$\gcd(\nu, q_1) = 1$かつ$-\nu\tau \bmod q_1 \in T$（すなわち$\tau \in A_\nu$）のときは重み$\kappa(-\nu\tau) = b = \frac{a}{x}$、$\tau \in \Phi_a \setminus A_\nu$のときは基準重み$\frac{a}{x_1}$が入る（非単元$\gcd(\nu, q_1) > 1$では<!--ref:main-inequality#lem-80-2|補題 {n}.2-->[補題 80.2](#lem-80-2)<!--/ref--> (2)により$\lambda_1(\nu) = 0$であり、また$\nu$と$q_1$が共有する素因数は<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (2)より$q_0$も割るため$\nu \not\equiv 1 \pmod{q_0}$ともなって、$\lambda_{q_0}(\nu) = \lambda_1(\nu)\mathbf{1}_{\nu \equiv 1 \pmod{q_0}} = 0$ゆえ両辺から消える）。
 
 そこで$z \in \{x, x_1\}$に対して切り捨て因子を
 
@@ -591,7 +591,7 @@ $$
 
 <a id="col-80-01"></a>
 ::: info 章末余白コラム：二つの切り捨て窓の差は何を消しているのか——原点付近の平坦化と定数項の消滅
-<!--ref:main-inequality#thm-80-2|定理 {n}.2-->[定理 80.2](#thm-80-2)<!--/ref-->の証明で、$R_{q_0}(x) - R_{q_0}(x_1)$をとると未知定数$c_{q_0}$が消えることは、定義式の上では$+c_{q_0}$と$-c_{q_0}$の相殺として一瞬で確かめられる。しかし重み関数の側から見直すと、そこには微積分だけのきれいな理由が隠れている。
+<!--ref:main-inequality#thm-80-2|定理 {n}.2-->[定理 80.2](#thm-80-2)<!--/ref-->の証明において、離散の切り捨て和の差から未知定数$c_{q_0}$が消えた理由は明確である。<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 定義 {n}.1-->[第51章 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->の通り、$c_{q_0} = H(1)$は$s = 1$の極を除いた整関数$L^*$たちの対数微分と定数項を組み合わせた$H(s)$の$s = 1$での値であり、打ち切り点$z$に依らない。そのため$z = x$と$z = x_1$の切り捨て和をそれぞれ$R_{q_0}(z) + \frac{\log z}{\varphi(q_0)} + c_{q_0}$に書き換えるとどちらの式にも同じ定数$c_{q_0}$が現れ、差をとることで$c_{q_0} - c_{q_0} = 0$と消えるのである。そのうえで、$2$つの切り捨て窓の差をとると主要項がなぜ定数項なしの対数差$\log x - \log x_1$の形に揃うのかについては、連続模型の積分から直観を得ることができる（以下は連続模型の直観であり、連続積分から離散和での定数消去が証明されるわけではない）。
 
 $1 \le x < x_1$を固定し、連続変数$t > 0$に対して2つの切り捨て窓の差
 
@@ -599,7 +599,7 @@ $$
 W_{x, x_1}(t) := \left(\frac{1}{t} - \frac{1}{x}\right)_+ - \left(\frac{1}{t} - \frac{1}{x_1}\right)_+
 $$
 
-を考えてみよう。単独の窓$\bigl(\frac{1}{t} - \frac{1}{z}\bigr)_+$は$t \to 0+$で$\frac{1}{t}$と同じ速さで発散するため広義積分$\int_0^z \bigl(\frac{1}{t} - \frac{1}{z}\bigr)\,dt$は収束せず、離散和でも調和級数$\sum_{1 \le n \le z}\bigl(\frac{1}{n} - \frac{1}{z}\bigr) = \log z + (\gamma_{\mathrm{E}} - 1) + O(1/z)$（<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->）のように、原点付近の小さい$n$のずれに由来する定数項$\gamma_{\mathrm{E}} - 1$がつねに生き残る。残差$R_{q_0}(z)$の定義に入る定数$c_{q_0}$も、素数冪和の原点近くでの振る舞いがもたらす同じ型の定数項である。
+を考えてみよう。単独の窓$\bigl(\frac{1}{t} - \frac{1}{z}\bigr)_+$は$t \to 0+$で$\frac{1}{t}$と同じ速さで発散するため広義積分$\int_0^z \bigl(\frac{1}{t} - \frac{1}{z}\bigr)\,dt$は収束せず、一様重みの離散和でも調和級数$\sum_{1 \le n \le z}\bigl(\frac{1}{n} - \frac{1}{z}\bigr) = \log z + (\gamma_{\mathrm{E}} - 1) + O(1/z)$（<!--ref:zeta-wall#thm-5-3|第{n}章 定理 {n}.3-->[第5章 定理 5.3](./ch05-log-derivative-and-real-wall.md#thm-5-3)<!--/ref-->）のように定数項$\gamma_{\mathrm{E}} - 1$が現れる。
 
 ところが差$W_{x, x_1}(t)$を作ると、領域ごとに姿が一変する：
 
@@ -611,7 +611,7 @@ W_{x, x_1}(t) = \begin{cases}
 \end{cases}
 $$
 
-注目すべきは初期区間$0 < t \le x$である。ここでは両方の正部分が同時に正になるため、**発散していた$\frac{1}{t}$どうしが恒等的に打ち消し合い、原点付近の重みが定数$-\bigl(\frac{1}{x} - \frac{1}{x_1}\bigr)$へと完全に平坦化される**。その結果、$t = 0$の側まで含めた積分$\int_0^{x_1} W_{x, x_1}(t)\,dt$が有限に収束する。
+注目すべきは初期区間$0 < t \le x$である。端点$t = x$では最初の正部分は$0$になるが、$0 < t \le x$全体で両方の括弧内が非負になるため正部分記号が外れ、**発散していた$\frac{1}{t}$どうしが恒等的に打ち消し合って、原点付近の重みが定数$-\bigl(\frac{1}{x} - \frac{1}{x_1}\bigr)$へと平坦化される**。その結果、連続模型では$t = 0$の側まで含めた積分$\int_0^{x_1} W_{x, x_1}(t)\,dt$が有限に収束する。
 
 <!--ref:main-inequality#sec-80-3|§{n}.3-->[§80.3](#sec-80-3)<!--/ref-->の模型の数値$x = 4,\ x_1 = 12$で実際に手を動かして計算してみよう。$0 < t \le 4$上で$W_{4, 12}(t) = -\bigl(\frac{1}{4} - \frac{1}{12}\bigr) = -\frac{1}{6}$と一定値になるから、
 
@@ -625,5 +625,5 @@ $$
 \end{aligned}
 $$
 
-となり、有理数の端数$-\frac{2}{3}$と$+\frac{2}{3}$（一般の$1 \le x < x_1$でも$-1 + \frac{x}{x_1}$と$+1 - \frac{x}{x_1}$）までちょうど相殺して、定数項$0$の純粋な対数差$\log x - \log x_1$だけが残る。離散の素数冪和に引き戻せば、小さな$\nu$が背負っていた誤差定数は平坦化された範囲$1 \le \nu \le x$から一斉に消え、残る$\log x - \log x_1$は直後に基準主項和$\#\Phi_a\,s_{\mathrm{main}}$へ吸収される。定数$c_{q_0}$の正体も数値も知らぬまま二尺度差で消せる背後には、この原点付近の平坦化があるのである。
+となり、有理数の端数$-\frac{2}{3}$と$+\frac{2}{3}$（一般の$1 \le x < x_1$でも$-1 + \frac{x}{x_1}$と$+1 - \frac{x}{x_1}$）までちょうど相殺して、連続模型の積分値は定数項$0$の対数差$\log x - \log x_1$になる。実際の離散の素数冪和$\sum_{1 \le \nu \le x_1}\lambda_{q_0}(\nu)W_{x, x_1}(\nu)$では、小さな各$\nu \le x$の項自体が消えるわけではなく平坦な窓の上で定数重み$-\bigl(\frac{1}{x} - \frac{1}{x_1}\bigr)$を伴って残り、有限和には主要項$\frac{\log x - \log x_1}{\varphi(q_0)}$に加えて残差の差$R_{q_0}(x) - R_{q_0}(x_1)$も残るが、$2$尺度の窓の差が$t \to 0+$の発散を平坦化して純粋な対数差を取り出す感覚を、この面積計算がよく映し出している。
 :::
