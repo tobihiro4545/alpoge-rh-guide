@@ -314,7 +314,16 @@ $$
 - **条件（3）のみを欠く場合**
   $(\Gamma_0, a_0, P_1)$をとる。$\Gamma_0 \vdash a_0 : P_1$かつ$\operatorname{Ax}_{\Gamma_0}(a_0, P_1) = \{a_0\} \subseteq A_{\mathrm{perm}}$ゆえ（1）と（2）を満たすが、$P_1 \not\equiv_{\mathrm{def}} P_0$であるため（3）のみに反する。$\blacksquare$
 
-<!--ref:final-theorems-statement-comparison#prop-85-1|命題 {n}.1-->[命題 85.1](#prop-85-1)<!--/ref-->の$3$条件と[`[Ser26]`](../references/bibliography.md#bib-ser26)の実際の構成を対応づけよう。共通定義を置く基準環境$\Gamma_0$（`Mathlib`および`Statements`）の上で、`grh/Challenge.lean`が$5$つの`by sorry`によって比較対象の型$P_0$を固定し、解答側`grh/src/Main.lean`は共通定義`Statements`は使いつつ`Challenge`自体は読み込まずに証明を与える。`grh/comparator.json`は照合の設定ファイルであり、条件（3）の型照合を実行するのはその設定を受ける照合器（`lake comparator`など）である。また`grh/scripts/PrintAxioms.lean`の`#print axioms`が出力するのは依存公理名の一覧（$\operatorname{Ax}_\Gamma(T, P) \subseteq A_{\mathrm{perm}}$の確認）にとどまるため、条件（2）後半の「公理の主張内容$\operatorname{tp}_\Gamma(a)$が基準環境$\Gamma_0$と同一であること」はその出力だけでは足りず、基準環境・照合器側の検査と合わせて担保されたうえで、カーネル型検査の条件（1）と組み合わされる。そして<!--ref:final-theorems-statement-comparison#thm-85-1|定理 {n}.1-->[定理 85.1](#thm-85-1)<!--/ref-->により、$5$定理のうち最初の$2$つはリーマン予想（RH）に、後の$3$つはそれぞれディリクレ$L$関数の一般化リーマン予想（GRH、$N = 1$・$s = 1$・原始指標と非原始指標の対応を含む）に相当し、後者（ディリクレGRH）から前者（RH）が従う向きにあるから、$3$条件が揃えば素数分布へ渡す結論が定義のすり替えや未証明仮定から守られる。
+<!--ref:final-theorems-statement-comparison#prop-85-1|命題 {n}.1-->[命題 85.1](#prop-85-1)<!--/ref-->の証明で作った$3$つの反例を、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の構成では誰が何を確かめて塞いでいるのか、条件（1）〜（3）の順に確かめよう。まず土台として、共通定義を置く基準環境$\Gamma_0$（`Mathlib`と`Statements`）の上で、課題ファイル`grh/Challenge.lean`は$5$つの`by sorry`によって基準の型$P_0$を固定する問題枠にとどまり、解答本体`grh/src/Main.lean`は`Statements`を使いつつ`Challenge`自体は読み込まずに証明を構成する。
+
+1. **証明検査**
+   反例$(\Gamma_0, a_0, P_0)$のように目標の型を持たない項が通る抜け道は、Leanのカーネルが解答環境$\Gamma$のもとで各定理の証明項$T$と型$P$について型判断$\Gamma \vdash T : P$を検査することで塞ぐ。
+2. **公理制限**
+   反例$(\Gamma_1, a_1, P_0)$のように`sorryAx`などの未許可の公理を使う抜け道に対し、`grh/scripts/PrintAxioms.lean`の`#print axioms`は依存公理名の一覧を出力するだけであり、その出力を許可リスト$A_{\mathrm{perm}}$と比べることで初めて包含$\operatorname{Ax}_\Gamma(T, P) \subseteq A_{\mathrm{perm}}$を確かめられる。ただし公理名だけでは、条件（2）後半の「各公理の主張命題（型）$\operatorname{tp}_\Gamma(a)$が基準環境$\Gamma_0$と同一であること」までは保証できないため、この一致は基準環境・照合器側の検査と合わせて担保する。
+3. **命題照合**
+   反例$(\Gamma_0, a_0, P_1)$のように別の易しい命題$P_1$の証明へすり替える抜け道は、照合設定`grh/comparator.json`を受けた照合器（`lake comparator`など）が、`Challenge`側の基準型$P_0$と`Main`側の型$P$および共通定義の一致を検査することで塞ぐ。
+
+さらに、これら$3$条件の機械的検査が保証するのは「基準として置いた型$P_0$が標準公理のもとで証明されたこと」までである。条件（3）は基準との形式的な型の一致を照合するだけであり、その型$P_0$自体が意図した数学的主張を表していることは<!--ref:final-theorems-statement-comparison#thm-85-1|定理 {n}.1-->[定理 85.1](#thm-85-1)<!--/ref-->で紙の上で別途確かめた。$5$定理のうち最初の$2$つはリーマン予想（RH）に、後の$3$つはそれぞれディリクレ$L$関数の一般化リーマン予想（GRH、$N = 1$・$s = 1$・原始指標と非原始指標の対応を含む）に対応する。後者（ディリクレGRH）から前者（RH）が従う向きにあり、紙の上の意味照合と機械的な$3$条件が揃うことで、素数分布へ渡す結論が定義のすり替えや未証明仮定から守られる。
 
 しかし、ここで$2$つの具体的な問いがまだ残る。第$1$に、条件（2）の依存公理集合$\operatorname{Ax}_\Gamma(T, P)$は複雑な定義と定理の連鎖の中でどうやって漏れなく計算されるのか。第$2$に、条件（1）〜（3）を実行するカーネルや照合ツール自身のバグに対して、公開されている独立検査器や検証記録はどのように信頼を支えているのか。次章（<!--ch:verification-stages-->[第86章](./ch86-verification-stages.md)<!--/ch-->）では、これらの信頼計算基盤（TCB）と公開検証の6段階を厳密に調べる。
 
