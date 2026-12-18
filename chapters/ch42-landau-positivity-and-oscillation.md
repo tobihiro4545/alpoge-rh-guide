@@ -1,14 +1,14 @@
 # 第<!--chnum:landau-positivity-->42<!--/chnum-->章 ランダウの正値性定理と素数誤差の両方向振動——片側評価が零点を縛る理由
 
-<!--ch:polynomial-rings..stepanov-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、有限体上の曲線に対する平方根誤差を初等的に証明した。その結びである<!--ref:stepanov#sec-41-4|第{n}章 §{n}.4-->[第41章 §41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->では、符号ごとの点集合に対する**片側の上界**を作り、合同ゼータ関数の分子の極が打ち消し合わないことから逆根の大きさを決めた。しかし無限個の非自明零点をもつ整数上の$\zeta(s)$では、多項式次数による上界は使えない。
+<!--ch:polynomial-rings..stepanov-->[第32章](./ch32-ideals-and-polynomial-rings.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、有限体上の二重被覆曲線に対する平方根誤差を証明した。<!--ref:stepanov#sec-41-1|第{n}章 §{n}.1-->[第41章 §41.1](./ch41-stepanov-method-proof.md#sec-41-1)<!--/ref-->〜<!--ref:stepanov#sec-41-2|§{n}.2-->[§41.2](./ch41-stepanov-method-proof.md#sec-41-2)<!--/ref-->では符号ごとのアフィン点集合に対する**片側の上界**から初等的な平方根評価を導き、<!--ref:stepanov#sec-41-3|§{n}.3-->[§41.3](./ch41-stepanov-method-proof.md#sec-41-3)<!--/ref-->では合同ゼータ関数の有理性と関数等式を用いて拡大体上の評価を増幅し、分子多項式の対数微分の極が打ち消し合わないことから逆根の大きさを決めた。そして<!--ref:stepanov#sec-41-4|§{n}.4-->[§41.4](./ch41-stepanov-method-proof.md#sec-41-4)<!--/ref-->で整数へ話を戻した通り、無限個の非自明零点をもつ整数上の$\zeta(s)$では多項式次数による上界は使えない。
 
 そこで本章からは**第VIII部「正値性と素数の分布」**（<!--ch:landau-positivity..primes-in-progressions-->[第42章](./ch42-landau-positivity-and-oscillation.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）へ入り、有限体や抽象代数の前提をいったん離れて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->の整数の素数誤差へ戻る。ここからは<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->までに築いた複素解析と広義リーマン積分のみを出発点とする。
 
-<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->では、無零点条件$\Theta \le \Theta_0$が**両側評価**$\lvert\psi(x) - x\rvert = O_{\Theta_0}\bigl(x^{\Theta_0}(\log x)^2\bigr)$（$x \ge 2$）と同値であることを示した。それだけでは零点の位置を決めるのに上界と下界の双方を評価しなければならず、一方の不等式（たとえば上からの評価$\psi(x) - x \le C_\varepsilon x^{\Theta_0 + \varepsilon}$）しか得られない場合には届かない。では、なぜ十分大きなすべての$x$に対する**片側評価**だけで正負両方の振れや共役な零点の双方をまとめて防げるのだろうか。
+<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->では、無零点条件$\Theta \le \Theta_0$が**両側評価**$\lvert\psi(x) - x\rvert = O_{\Theta_0}\bigl(x^{\Theta_0}(\log x)^2\bigr)$（$x \ge 2$）と同値であることを示した。それだけでは零点の位置を決めるのに上界と下界の双方を評価しなければならず、一方の不等式（たとえば任意の$\varepsilon > 0$に対し十分大きなすべての$x \ge X_\varepsilon$で成り立つ上からの評価$\psi(x) - x \le C_\varepsilon x^{\Theta_0 + \varepsilon}$）しか得られない場合には届かない。誤差自体は後に<!--ref:landau-positivity#sec-42-3|§{n}.3-->[§42.3](#sec-42-3)<!--/ref-->で無条件の$\Omega_\pm$振動を示す通り正負の両側へ無限回振れ続けるが、なぜ**片側評価**だけで反対側への過大な振れや、目標線$\operatorname{Re}(s) = \Theta_0$より右側にある上半平面・下半平面の共役な零点の双方をまとめて排除できるのだろうか。
 
-仕組みの核心は次の2点にある。第1に、もし誤差が$-x^{3/4}$のように負の側へ一方的に逃げ続けられるなら、上からの評価$\le C x^{1/2}$だけでは排除できない。しかし$-x^{3/4}$のメリン積分$-\frac{1}{s - 3/4}$は**実軸上の点$s = \frac{3}{4}$**に極をもつのに対し、$\zeta(s)$は実軸$(0, 1)$上で負の値をとって零点をもたず、$s = 1$の極も主項$x$で取り除かれているため、$\psi(x) - x$のメリン積分に正の実軸上の極は存在しない。実軸から外れた非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）は必ず共役対$\beta \pm i\gamma$として現れ、正負に振動する波を作るため一方の符号だけに留まれない。第2に、上界$\psi(x) - x \le C_1 x^\theta$から非負の差$C_1 x^\theta - (\psi(x) - x) \ge 0$を作ってメリン積分をとると、非負関数の積分は収束境界の実点$s = \sigma_c$を越えて正則延長できない。実軸$(\theta, \infty)$に極がない以上、収束軸$\sigma_c$自体が$\theta$以下へ押し戻され、半平面$\{\operatorname{Re}(s) > \theta\}$全体（上半平面と下半平面の双方）の零点が一掃される。
+仕組みの核心は次の2点にある。第1に、もし誤差が$-x^{3/4}$のように負の側へ一方的に逃げ続けられるなら、上からの評価$\le C x^{1/2}$だけでは排除できない。しかし$-x^{3/4}$のメリン積分$-\frac{1}{s - 3/4}$は**実軸上の点$s = \frac{3}{4}$**に極をもつのに対し、$\zeta(s)$は実軸$(0, 1)$上で負の値をとって零点をもたず、$s = 1$の極も主項$x$で取り除かれているため、$\psi(x) - x$のメリン積分に正の実軸上の極は存在しない。実軸から外れた非自明零点$\rho = \beta + i\gamma$（$\gamma \ne 0$）は共役対$\beta \pm i\gamma$として現れ、**1組ごとには**正負に振動する波を作るという直観があるが、無限個の零点の総和では波の干渉を個別に追うだけでは済まない。そこで第2に、1つの指数$\theta \in (0, 1)$に対する十分大きな$x$での上界から定数$C_1 > 0$を取り直して全$x \ge 1$で非負の差$C_1 x^\theta - (\psi(x) - x) \ge 0$を作り、そのメリン積分（$\operatorname{Re}(s) > 1$で収束し収束軸は$\sigma_c \le 1$）をとる。この差の変換には$s = \theta$に極をもつ$\frac{C_1}{s - \theta}$が加わるが、$\psi(x) - x$の変換が正の実軸$(0, \infty)$上で無極であることから実区間$(\theta, \infty)$上には極をもたない。非負関数の積分は**収束軸$\sigma_c$が有限である限り**実境界点$s = \sigma_c$を越えて正則延長できないため、もし$\sigma_c > \theta$なら$\theta < \sigma_c \le 1$より$\sigma_c$は有限となる一方、この差の変換が実区間$(\theta, \infty)$上で無極であることと矛盾する。ゆえに収束軸$\sigma_c$自体が$\theta$以下（$\sigma_c = -\infty$を含む）へ押し戻され、総和のまま半平面$\{\operatorname{Re}(s) > \theta\}$全体（上半平面と下半平面の双方）の零点が一掃される。
 
-ここで論理の向きを明確にしておく。本章副題の「片側評価が零点を縛る理由」とは、零点の存在範囲を制限する目標を素数和の片側誤差評価という目標へ置き換える方針を指し、証明で確立する主結論の向きは一貫して**片側上界の仮定から無零点性へ**<!--mn:mn-42-1-->向かう。さらに$\Theta_0 = \frac{1}{2}$まで押し戻せば、関数等式の対称性$\rho \leftrightarrow 1 - \rho$によって左側の$\operatorname{Re}(s) < \frac{1}{2}$の零点も同時に消え、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->を通じて逆向きの下界も自動的に回復する。
+ここで論理の向きを明確にしておく。本章副題の「片側評価が零点を縛る理由」とは、零点の存在範囲を制限する目標を素数和の片側誤差評価という目標へ置き換える方針を指し、証明で確立する主結論の向きは一貫して**片側上界の仮定から無零点性へ**<!--mn:mn-42-1-->向かう。さらにすべての$\varepsilon > 0$に対する片側上界から$\Theta \le \Theta_0$を得て$\Theta_0 = \frac{1}{2}$まで押し戻せば、関数等式の対称性$\rho \leftrightarrow 1 - \rho$によって左側の$\operatorname{Re}(s) < \frac{1}{2}$における**非自明零点**も同時に排除され（負の偶数にある自明零点は残る）、<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 定理 {n}.1-->[第31章 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->を通じて逆向きの下界も自動的に回復する。
 
 ::: margin mn-42-1 | 論理の向き | 片側上界の仮定から無零点性へ
 帰着という言葉は目標の置き換えを指します。定理の結論としては「素数和の残差が上から抑えられれば、その指数より右側にゼータ関数の零点は存在しない」という向きが成り立ちます。対偶で述べれば、右側に零点がある限り片側上界が破綻します。
@@ -23,7 +23,7 @@
 
 ::: prereq
 ### アーベルの部分和分と対数べきの評価 | <!--ref:arithmetic-abel#thm-2-3|第{n}章 §{n}.3 定理 {n}.3-->[第2章 §2.3 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->・<!--ref:zeta-euler#lem-4-1|第{n}章 §{n}.1 補題 {n}.1-->[第4章 §4.1 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref-->・<!--ref:zeta-euler#thm-4-1|定理 {n}.1-->[定理 4.1](./ch04-zeta-and-euler-product.md#thm-4-1)<!--/ref-->
-アーベルの部分和分、任意の$\delta > 0$・$k \in \mathbb{Z}_{\ge 0}$・$n \in \mathbb{N}$に対する$(\log n)^k \le (k/\delta)^k n^\delta$、および一様収束のM判定法。
+アーベルの部分和分、任意の$\delta > 0$・$k \in \mathbb{Z}_{\ge 0}$・$n \in \mathbb{N}$に対する$(\log n)^k \le (k/\delta)^k n^\delta$（規約$0^0 := 1$）、および一様収束のM判定法。
 
 ### 正則関数のテイラー展開・一致の定理と除去可能特異点 | <!--ref:cauchy-integral#thm-7-5|第{n}章 §{n}.4 定理 {n}.5-->[第7章 §7.4 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref-->・<!--ref:identity-continuation#thm-8-1|第{n}章 §{n}.1 定理 {n}.1-->[第8章 §8.1 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->・<!--ref:residues#thm-9-2|第{n}章 §{n}.2 定理 {n}.2-->[第9章 §9.2 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->
 開円板$D(z_0, R)$上のテイラー級数展開、一致の定理、および有界な孤立特異点の正則補完。
@@ -35,7 +35,7 @@
 $\zeta(s)$の$\mathbb{C} \setminus \{1\}$への一意的有理型接続、および$\zeta(0) = -\frac{1}{2}$。
 
 ### 区分的連続関数と広義リーマン積分 | <!--ref:improper-integrals-fubini#def-18-1|第{n}章 §{n}.1 定義 {n}.1-->[第18章 §18.1 定義 18.1](./ch18-improper-integrals-and-fubini.md#def-18-1)<!--/ref-->・<!--ref:improper-integrals-fubini#thm-18-1|定理 {n}.1-->[定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->
-$\mathrm{PC}_{\mathrm{loc}}(I)$の定義、非負関数の単調有界収束、および有界閉区間上の極限と積分の交換。
+$\mathrm{PC}_{\mathrm{loc}}(I)$の定義、非負関数の単調有界収束、および有界閉区間上の一様収束における極限と積分の交換。
 :::
 
 具体的なディリクレ級数で、係数の符号が収束境界の振る舞いをどう分けるかを観察しよう。交代ゼータ関数$\eta(s) = \sum_{n=1}^\infty (-1)^{n-1}n^{-s}$は実軸$s > 0$で収束し$s \le 0$で発散する。しかし$\operatorname{Re}(s) > 1$では絶対収束により全項から偶数項の$2$倍を引いて
@@ -48,7 +48,7 @@ $$
 
 と変形できる。他方で係数$(-1)^{n-1}$の累積和$A_\eta(x) := \sum_{1 \le n \le x}(-1)^{n-1}$は常に$0$または$1$にとどまるため、アーベルの部分和分（<!--ref:arithmetic-abel#thm-2-3|第{n}章 定理 {n}.3-->[第2章 定理 2.3](./ch02-arithmetic-and-abel-summation.md#thm-2-3)<!--/ref-->）により$\eta(s) = s\int_1^\infty A_\eta(x)x^{-s-1}\,dx$と表され、<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->から開半平面$\{\operatorname{Re}(s) > 0\}$上で正則となる。よって一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）から$\{\operatorname{Re}(s) > 0\} \setminus \{1\}$全体で$\eta(s) = (1 - 2^{1 - s})\zeta(s)$が成り立つ。さらに<!--ref:continuation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->により$\zeta(s)$は$\mathbb{C} \setminus \{1\}$上正則で$s = 1$に単純極をもつが、その極も因子$1 - 2^{1 - s}$の零点で相殺されるため（<!--ref:residues#thm-9-2|第{n}章 定理 {n}.2-->[第9章 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref--> (1)）、$\eta(s)$は全平面へ正則延長され、境界上の実点$s = 0$でも<!--ref:continuation#thm-13-2|第{n}章 定理 {n}.2-->[第13章 定理 13.2](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-2)<!--/ref--> (1)の$\zeta(0) = -\frac{1}{2}$により$\eta(0) = (1 - 2)\zeta(0) = \frac{1}{2}$をとる（詳しい検証と$s = 0$の近傍における非負尾部級数との対比は<!--ex:identity-continuation#exr-8-2|第{n}章 問題 {n}.2-->[第8章 問題 8.2](../exercises/ex08.md#exr-8-2)<!--/ex-->および<!--ex:landau-positivity#exr-42-3|問題 {n}.3-->[問題 42.3](../exercises/ex42.md#exr-42-3)<!--/ex-->で確かめる）。
 
-ここで$\eta(s)$が収束境界の実点$s = 0$を越えて正則延長できる直接の根拠は表示$(1 - 2^{1 - s})\zeta(s)$の正則性であり、係数が交代することだけから一般に延長可能性が従うわけではないが、少なくとも符号の打ち消しがあるために境界の実点が特異点にならずに済んでいる。これに対し、係数がすべて非負（$a_n \ge 0$）の級数ではこうした打ち消し自体が起こり得ない。例えば$a_{2^k} = 2^k$（$k \in \mathbb{Z}_{\ge 0}$）、その他は$a_n = 0$とした級数
+ここで$\eta(s)$が収束境界の実点$s = 0$を越えて正則延長できる直接の根拠は表示$(1 - 2^{1 - s})\zeta(s)$の正則性であり、係数が交代することだけから一般に延長可能性が従うわけではないが、少なくとも符号の打ち消しがあるために境界の実点が特異点にならずに済んでいる。これに対し、係数がすべて非負（$a_n \ge 0$）の級数では、実軸上で各項$a_n n^{-\sigma}$がすべて非負となるためこうした符号の打ち消し自体が起こり得ない。例えば$a_{2^k} = 2^k$（$k \in \mathbb{Z}_{\ge 0}$）、その他は$a_n = 0$とした級数
 
 $$
 F_0(s) := \sum_{k = 0}^{\infty} 2^{k(1 - s)} = \frac{1}{1 - 2^{1 - s}}
@@ -120,7 +120,7 @@ $$
 
 中心と半径を$\sigma := \sigma_c + \frac{r}{4}$、$R := \frac{r}{2}$と定める。任意の$s \in D(\sigma, R)$は$\lvert s - \sigma_c\rvert \le \lvert s - \sigma\rvert + \frac{r}{4} < \frac{3}{4}r < r$を満たすため、$D(\sigma, R) \subset D(\sigma_c, r) \subset \Omega$である。また$\frac{r}{4} < h < \frac{r}{2}$を選べば、$\sigma - h \in D(\sigma, R)$かつ$\sigma - h < \sigma_c$となる。
 
-$\widetilde{F}$は$D(\sigma, R)$上正則ゆえ、<!--ref:cauchy-integral#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref--> (1)により$\sigma - h$でテイラー級数展開できる。$j = 0$の項は$\widetilde{F}(\sigma) = F(\sigma) = \sum_{n=1}^\infty a_n n^{-\sigma} \ge 0$であり（規約$0^0 := 1$のもとで$n = 1$を含め各$n \in \mathbb{N}$につき$\frac{(h\log n)^0}{0!} = 1$）、$j \ge 1$には<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (1)を適用すると、
+$\widetilde{F}$は$D(\sigma, R)$上正則ゆえ、<!--ref:cauchy-integral#thm-7-5|第{n}章 定理 {n}.5-->[第7章 定理 7.5](./ch07-cauchy-integral-and-analyticity.md#thm-7-5)<!--/ref--> (1)による$\sigma$を中心とするテイラー級数展開を$\sigma - h \in D(\sigma, R)$で評価できる。$j = 0$の項は$\widetilde{F}(\sigma) = F(\sigma) = \sum_{n=1}^\infty a_n n^{-\sigma} \ge 0$であり（規約$0^0 := 1$のもとで$n = 1$を含め各$n \in \mathbb{N}$につき$\frac{(h\log n)^0}{0!} = 1$）、$j \ge 1$には<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (1)を適用すると、
 
 $$
 \begin{aligned}
@@ -173,7 +173,7 @@ $$
 
 ::: prereq
 ### パラメータ付き広義積分の正則性 | <!--ref:identity-continuation#thm-8-4|第{n}章 §{n}.3 定理 {n}.4-->[第8章 §8.3 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->
-可積分優関数をもつ広義積分の正則性（とくに有界閉区間上の区分的連続関数のパラメータ積分が整関数となること）。
+可積分優関数をもつ広義積分の正則性（とくに各$x \in [1, X_0]$で$s$の整関数である核$x^{-s - 1}$に対する有界閉区間$[1, X_0]$上の区分的連続関数の積分が整関数となること）。
 
 ### 有理型関数の一致の定理 | <!--ref:argument-products#prop-10-1|第{n}章 §{n}.1 命題 {n}.1-->[第10章 §10.1 命題 10.1](./ch10-argument-principle-and-rouche.md#prop-10-1)<!--/ref-->
 有理型関数の四則と、共通領域内の集積点をもつ集合上で一致する有理型関数の一致の定理。
@@ -197,7 +197,7 @@ M_{B_2}(s)
 \end{aligned}
 $$
 
-となり、実軸$(\frac{1}{2}, \infty)$上に極がなく虚部非零の極$s = \frac{3}{4} \pm i\gamma$が現れる。実際、点列$x_k = e^{2\pi k/\gamma}$上で$B_2(x_k) = x_k^{3/4}$となるため、片側上界$B_2(x) \le C x^{1/2}$（$x \ge X_0$）は成り立ち得ない。しかも、$B_1$では実軸上の極$s = \frac{3}{4}$があるため負の側へ逃げ切れて上界$B_1(x) \le x^{1/2}$が許されたのに対し、$B_2$のように実軸$(\theta, \infty)$上に極がない限り、上からの片側評価$B(x) \le C x^\theta$を課すだけで上半平面・下半平面双方の非実極を一括して排除できる。
+となり、実軸$(\frac{1}{2}, \infty)$上に極がなく虚部非零の極$s = \frac{3}{4} \pm i\gamma$が現れる。実際、点列$x_k = e^{2\pi k/\gamma}$上で$B_2(x_k) = x_k^{3/4}$となるため、片側上界$B_2(x) \le C x^{1/2}$（$x \ge X_0$）は成り立ち得ない。しかも、$B_1$では実軸上の極$s = \frac{3}{4}$があるため負の側へ逃げ切れて上界$B_1(x) \le x^{1/2}$が許されたのに対し、$B_2$のように実軸$(\theta, \infty)$上に極がない限り、上からの片側評価$B(x) \le C x^\theta$を課すだけで開半平面$\{\operatorname{Re}(s) > \theta\}$内にある上半平面・下半平面双方の非実極を一括して排除できる。
 
 実数直線上の応用では、こうして「十分大きな$x \ge X_0$での片側上界」と「実軸$(\theta, \infty)$上の無極性」から「半平面$\{\operatorname{Re}(s) > \theta\}$全体の無極性」を何度も引き出す。次の系にその共通原理を1つにまとめよう。
 
@@ -210,7 +210,7 @@ $$
 **証明.** **(1)** 有界閉区間$[1, X_0]$上で$A$は区分的連続ゆえ有界（$\lvert A(x)\rvert \le M$）である。任意の非空コンパクト集合$K \subset \mathbb{C}$に対し$\sigma_{\min} := \min_{s \in K}\operatorname{Re}(s)$とおけば、$[1, X_0]$上で$\lvert A(x)x^{-s - 1}\rvert \le M\max(1, X_0^{-\sigma_{\min} - 1})$となり、<!--ref:identity-continuation#thm-8-4|第{n}章 定理 {n}.4-->[第8章 定理 8.4](./ch08-identity-theorem-and-zeta-extension.md#thm-8-4)<!--/ref-->より$I_1(s)$は整関数となる<!--mn:mn-42-4-->。よって$\int_1^\infty = I_1(s) + \int_{X_0}^\infty$に<!--ref:landau-positivity#thm-42-1|定理 {n}.1-->[定理 42.1](#thm-42-1)<!--/ref--> (2)を適用できる。有限和$\sum_{n=1}^{N_0 - 1} a_n n^{-s}$も整関数ゆえ数列版も同様である。
 
 ::: margin mn-42-4 | 有限区間の正則性 | 整関数となる
-有限閉区間$[1, X_0]$での積分には無限遠の収束条件がありません。区分的連続である限りその積分は複素平面全域で正則な整関数となり、境界の特異点には一切影響を与えません。
+有限閉区間$[1, X_0]$での積分には無限遠の収束条件がなく、積分の核$x^{-s - 1} = e^{-(s + 1)\log x}$は各$x \in [1, X_0]$で$s$の整関数です。したがって$A$が区分的連続である限り$I_1(s)$は複素平面全域で正則な整関数となり、境界の特異点には一切影響を与えません。
 :::
 
 **(2)** $[1, X_0]$上の$B$の上限$M_0 := \sup_{x \in [1, X_0]} B(x) < \infty$に対し、$C_1 := \max\bigl(C,\, M_0 X_0^{\max(0, -\theta)}\bigr)$とおけば、$x \in [1, X_0]$で$C_1 x^\theta \ge M_0 \ge B(x)$、$x \ge X_0$で$C_1 x^\theta \ge C x^\theta \ge B(x)$となる。
@@ -265,7 +265,7 @@ $$
 <!--ref:landau-positivity#cor-42-1|系 {n}.1-->[系 42.1](#cor-42-1)<!--/ref--> (3)を誤差$\psi(x) - x$のメリン表示へ適用すると、無限個の波の干渉を解かずに極の配置だけから正負両方向への振動が一挙に導かれる。ここで鍵になるのは、<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (2)で示した通り、$\zeta(s)$が**実軸の開区間$(0, 1)$上に零点をもたない事実**<!--mn:mn-42-5-->である。
 
 ::: margin mn-42-5 | 実軸上の無零点性の役割 | 実軸の開区間$(0, 1)$上に零点をもたない事実
-もし$(0, 1)$上の実点$\sigma_0$で$\zeta(\sigma_0) = 0$となったとすると、後の<!--ref:landau-positivity#thm-42-2|定理 {n}.2-->[定理 42.2](#thm-42-2)<!--/ref-->の証明で定義する関数$H(s) = -\frac{\zeta'(s)}{s\zeta(s)} - \frac{1}{s - 1}$が$\sigma_0$に極をもち、収束軸での正則延長不可能性と両立してしまうため背理法が破綻します。実際は$(0, 1)$上で$\zeta(\sigma) < 0$ゆえ、$\operatorname{Re}(s) > 0$の極はすべて虚部$\gamma \ne 0$をもち実軸から離れています。
+もし$(0, 1)$上の実点$\sigma_0 > \theta$で$\zeta(\sigma_0) = 0$となったとすると、後の<!--ref:landau-positivity#thm-42-2|定理 {n}.2-->[定理 42.2](#thm-42-2)<!--/ref-->の証明で定義する関数$H(s) = -\frac{\zeta'(s)}{s\zeta(s)} - \frac{1}{s - 1}$が実区間$(\theta, \infty)$内の$\sigma_0$に極をもち、収束軸での正則延長不可能性と両立してしまうため背理法が破綻します。実際は$(0, 1)$上で$\zeta(\sigma) < 0$ゆえ、$\operatorname{Re}(s) > 0$の極はすべて虚部$\gamma \ne 0$をもち実軸から離れています。
 :::
 
 <a id="thm-42-2"></a>
@@ -343,17 +343,17 @@ $$
 
 もし$\Theta = \frac{1}{2}$であれば、<!--ref:landau-positivity#thm-42-2|定理 {n}.2-->[定理 42.2](#thm-42-2)<!--/ref--> (1)の$\psi(x) - x = \Omega_\pm(x^{1/2 - \varepsilon})$で保証された下界の尺度$x^{1/2 - \varepsilon}$が$\psi(x) - \vartheta(x) \sim \sqrt{x}$の規模を下回るため、この評価だけからは$\vartheta(x) - x$が正になることを保証できない。実際、**ヤン・ビュテ**（Jan Büthe）[`[But18]`](../references/bibliography.md#bib-but18)はオフセット付き$\operatorname{Li}(x)$ではなく標準の主値対数積分$\operatorname{li}(x)$に対し、$2 \le x \le 10^{19}$のすべてで$\pi(x) < \operatorname{li}(x)$を検証している。
 
-$\pi(x) - \operatorname{li}(x)$が無限回符号を変えるという事実は、1914年に**ジョン・エデンサー・リトルウッド**（John Edensor Littlewood）が原論文[`[Lit1914]`](../references/bibliography.md#bib-lit1914)において
+$\pi(x) - \operatorname{li}(x)$の符号の無限回の逆転について、1914年に**ジョン・エデンサー・リトルウッド**（John Edensor Littlewood）が[`[Lit1914]`](../references/bibliography.md#bib-lit1914)において証明の概略とともに
 
 $$
 \pi(x) - \operatorname{li}(x) = \Omega_\pm\!\left(\frac{\sqrt{x}}{\log x}\log\log\log x\right) \qquad (x \to \infty)
 $$
 
-を証明して初めて確立された。この振動評価の証明は原論文に譲る（なおこの振動スケール$\frac{\sqrt{x}}{\log x}\log\log\log x$は$\pi(x)$側の基準$\frac{\sqrt{x}}{\log x}$に$\log\log\log x$を掛けたものであり、$\psi - \vartheta$で比較した$\sqrt{x}$そのものと混同しないこと；<!--ex:landau-positivity#exr-42-2|問題 {n}.2-->[問題 42.2](../exercises/ex42.md#exr-42-2)<!--/ex-->参照）。
+を発表した。詳しい証明はハーディとの共著論文（*Acta Mathematica* **41**, pp. 119–196, §5；書誌は[`[Lit1914]`](../references/bibliography.md#bib-lit1914)参照）で与えられた。本書ではこの振動評価の証明には立ち入らない（なおこの振動スケール$\frac{\sqrt{x}}{\log x}\log\log\log x$は$\pi(x)$側の基準$\frac{\sqrt{x}}{\log x}$に$\log\log\log x$を掛けたものであり、$\psi - \vartheta$で比較した$\sqrt{x}$そのものと混同しないこと；<!--ex:landau-positivity#exr-42-2|問題 {n}.2-->[問題 42.2](../exercises/ex42.md#exr-42-2)<!--/ex-->参照）。
 
 <!--ref:landau-positivity#thm-42-2|定理 {n}.2-->[定理 42.2](#thm-42-2)<!--/ref--> (2)により、階段関数$\psi(x)$から一次関数$x$を引いた不連続な誤差関数$\psi(x) - x$について十分大きなすべての$x$で片側上界が得られれば無零点性が従うことは証明された。ここで注意しておきたいのは、<!--ref:landau-positivity#cor-42-1|系 {n}.1-->[系 42.1](#cor-42-1)<!--/ref--> (3)をそのまま使えた背景には、$\zeta(s)$については実軸$(0, 1)$上で$\zeta(\sigma) < 0$（無零点）があらかじめ分かっていた事情があるという点である（実軸上の極があれば具体例$B_1(x) = -x^{3/4}$のように片側上界から無極性を引き出せない）。後に**第IX部**の<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で一般のディリクレ$L$関数を扱う際には実軸$(0, 1)$上の無零点性を前提にできないため、本章の<!--ref:landau-positivity#thm-42-1|定理 {n}.1-->[定理 42.1](#thm-42-1)<!--/ref--> (2)と<!--ref:landau-positivity#cor-42-1|系 {n}.1-->[系 42.1](#cor-42-1)<!--/ref--> (1)に立ち返り、万一実軸上に極があると仮定したときの留数の符号を調べて矛盾を導くことになる。
 
-そしてまた、本章の正値性定理の先に残る問いは大きく2つに分かれる。第1に、指示関数のメリン核$\frac{1}{s}$は垂直線上の減衰が遅いため、連続重みによる平滑化残差$G(x)$へ移したうえで、半直線全体ではなく長い窓区間$[Y, Y^{3/2}]$の上界だけで無零点性を導けるか——これを証明するのが次章<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->であり、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で用いる比較経路に備える。第2に、本書の主経路は<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の長い窓定理を通らず、本章の正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積から<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->のディリクレ指標へ進み、まず<!--ch:l1-nonvanishing-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)<!--/ch-->で<!--ref:landau-positivity#thm-42-1|定理 {n}.1-->[定理 42.1](#thm-42-1)<!--/ref--> (1)を用いて実ディリクレ指標の$L(1, \chi) \ne 0$を証明したうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で十分大きなすべての実数に対する片側帰着を確立する。
+そしてまた、本章の正値性定理の先に残る問いは大きく2つに分かれる。第1に、指示関数のメリン核$\frac{1}{s}$は垂直線上の減衰が遅いため、連続重みによる平滑化残差$G(x)$へ移したうえで、半直線全体ではなく、任意に大きい実数$Y$がとれて各長い窓区間$[Y, Y^{3/2}]$のすべての実数$x$で$Y$に依存しない定数$C > 0$により$G(x) \le C x^\theta$が成り立つという上界だけで無零点性を導けるか——これを証明するのが次章<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->であり、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で用いる比較経路に備える。第2に、本書の主経路は<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->の長い窓定理を通らず、本章の正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積から<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->のディリクレ指標へ進み、まず<!--ch:l1-nonvanishing-->[第46章](./ch46-nonvanishing-of-dirichlet-l-at-one.md)<!--/ch-->で<!--ref:landau-positivity#thm-42-1|定理 {n}.1-->[定理 42.1](#thm-42-1)<!--/ref--> (1)を用いて実ディリクレ指標の$L(1, \chi) \ne 0$を証明したうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で十分大きなすべての実数に対する片側帰着を確立する。
 
 ---
 
@@ -374,5 +374,5 @@ $$
 
 ガウス書簡[`[Gau1849]`](../references/bibliography.md#bib-gauss1849)以来、観測範囲では$\pi(x) < \operatorname{li}(x)$が続き、ビュテ[`[But18]`](../references/bibliography.md#bib-but18)は$2 \le x \le 10^{19}$でオフセット付き$\operatorname{Li}(x)$ではなく標準の$\operatorname{li}(x)$について$\pi(x) < \operatorname{li}(x)$を検証した。
 
-これに対しリトルウッドは[`[Lit1914]`](../references/bibliography.md#bib-lit1914)で$\pi(x) - \operatorname{li}(x) = \Omega_\pm\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$を証明し、符号の無限回逆転を確立した。この結果は<!--ref:landau-positivity#sec-42-3|§{n}.3-->[§42.3](#sec-42-3)<!--/ref-->の$\psi(x) - x$の振動から直ちに導かれるものではない。また後年の研究[`[STD15]`](../references/bibliography.md#bib-std15)は$e^{727.9513\dots}$付近に$\pi(x) > \operatorname{li}(x)$となる点が存在することを示して最初の逆転位置の上界を与えたものであり、最初の逆転位置そのものは確定していない。
+これに対しリトルウッドは1914年の[`[Lit1914]`](../references/bibliography.md#bib-lit1914)で$\pi(x) - \operatorname{li}(x) = \Omega_\pm\bigl(\frac{\sqrt{x}}{\log x}\log\log\log x\bigr)$を証明の概略とともに発表し（詳しい証明はハーディとの共著 *Acta Mathematica* **41**, §5）、符号の無限回逆転を示した。この結果は<!--ref:landau-positivity#sec-42-3|§{n}.3-->[§42.3](#sec-42-3)<!--/ref-->の$\psi(x) - x$の振動から直ちに導かれるものではない。また後年の研究[`[STD15]`](../references/bibliography.md#bib-std15)は$e^{727.9513\dots}$付近に$\pi(x) > \operatorname{li}(x)$となる点が存在することを示して最初の逆転位置の上界を与えたものであり、最初の逆転位置そのものは確定していない。
 :::

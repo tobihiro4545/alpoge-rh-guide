@@ -1,8 +1,8 @@
 # 第<!--chnum:cm-fields-inert-primes-->55<!--/chnum-->章 CM体と円分体の素数分解——内在的複素共役と「相対不活性素数」
 
-<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->では、虚$2$次体$\mathbb{Q}(\sqrt{-d})$で素数$p$が分解・不活性・分岐に分かれる法則を定め、残差$R_{q_0}(x)$で重み$2$をもって生き残る主役が不活性素数であることを確かめた。ところが$2$次体は$\mathbb{Q}$上の拡大次数が$2$に限られるため、後の第XIII部（<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->）で不活性素数の可除性を保ちながら多数の座標が同じ向きへ衝突するのを防ぐには、$1$の冪根を付け加えた高次の拡大体へ乗り換える必要がある。
+<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->では、虚$2$次体$\mathbb{Q}(\sqrt{-d})$で素数$p$が分解・不活性・分岐に分かれる法則を定め、同章の設定のもとで残差$R_{q_0}(x)$に$\lambda(p^k) = 2\log p$として生き残るのが、合同条件$p^k \equiv 1 \pmod{q_0}$も満たす不活性素数$p$の奇数冪に限られることを確かめた。ところが$2$次体は$\mathbb{Q}$上の拡大次数が$2$に限られるため、後の第XIII部のうち<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の可除性を保ちながら多数の座標が同じ向きへ衝突するのを防ぐには、$1$の冪根を付け加えた高次の拡大体へ乗り換える必要がある。
 
-高次の代数体へ移ると、$2$次体にはなかった$2$つの問題が現れる。第$1$に、$[E : \mathbb{Q}] = n$の代数体$E$には複素埋め込みが$n$通りあり、一般の総虚体では「複素共役をとる」操作がどの埋め込みを選んだかによって変わってしまう。どの複素埋め込みで見ても複素共役が体内部の**ただ$1$つの自己同型$\tau_E$**と一致し、固定体である総実な基礎体$F$（$[E : F] = 2$）を一意に決める特別な体が**CM体**である。第$2$に、基礎体が有理数体$\mathbb{Q}$から総実体$F$へ変わると、素数の分解は$\mathbb{Z} \subseteq \mathcal{O}_F \subset \mathcal{O}_E$の$2$段階になり、$E/\mathbb{Q}$としては分解している素数でも$E/F$の段階では**相対不活性**になったり、また基礎剰余体$\mathcal{O}_F/\mathfrak{p} \cong \mathbb{F}_q$が素体$\mathbb{F}_p$より大きくなることで共役の誘導写像が$p$乗から$q = \mathrm{N}\mathfrak{p}$乗へ変わったりする。
+高次の代数体へ移ると、$2$次体にはなかった$2$つの問題が現れる。第$1$に、$[E : \mathbb{Q}] = n$の代数体$E$には複素埋め込みが$n$通りあり、一般の総虚体では複素共役が埋め込み像$\iota(E)$を保たず$E$の自己同型すら誘導しないことがあり、誘導する場合でもどの埋め込みを選んだかによって自己同型が変わることがある。どの複素埋め込みで見ても複素共役が体内部の**ただ$1$つの自己同型$\tau_E$**と一致し、固定体である総実な基礎体$F$（$[E : F] = 2$）を一意に決める特別な体が**CM体**である。第$2$に、基礎体が有理数体$\mathbb{Q}$から総実体$F$へ変わると、素数の分解は$\mathbb{Z} \subseteq \mathcal{O}_F \subset \mathcal{O}_E$の$2$段階になる。そのため、$p\mathcal{O}_E$の上に複数の素イデアルが載る意味で$E/\mathbb{Q}$において分解している素数$p$でも、$E/F$の段階では各素イデアルが**相対不活性**になることがあり、また相対不活性のとき基礎剰余体$\mathcal{O}_F/\mathfrak{p} \cong \mathbb{F}_q$が素体$\mathbb{F}_p$より大きければ、剰余体上に誘導される共役の作用は$p$乗ではなく$q = \mathrm{N}\mathfrak{p}$乗になる。
 
 本章の問いは、この高次の舞台である**CM体**と**円分体**$K_m = \mathbb{Q}(e(1/m))$において、複素共役の内在化と相対不活性素イデアルの振る舞いを確立することである。<!--ref:cm-fields-inert-primes#sec-55-1|§{n}.1-->[§55.1](#sec-55-1)<!--/ref-->でCM体・内在的複素共役$\tau_E$・最大総実部分体の一意性を証明し、<!--ref:cm-fields-inert-primes#sec-55-2|§{n}.2-->[§55.2](#sec-55-2)<!--/ref-->で円分体$K_m$のCM構造と素数$p$の分解法則を導いたうえで、<!--ref:cm-fields-inert-primes#sec-55-3|§{n}.3-->[§55.3](#sec-55-3)<!--/ref-->で相対不活性素イデアル上の複素共役が$\mathrm{N}\mathfrak{p}$乗フロベニウスに一致することを標数$2$も含めて証明する。
 
@@ -29,7 +29,7 @@
 
 $2$次体$\mathbb{Q}(\sqrt{D})$にもすでに$\sqrt{D} \mapsto \pm\sqrt{D}$という$2$個の複素埋め込みがあり、実$2$次体（$D > 0$）ではともに$\mathbb{R}$に入り、虚$2$次体（$D < 0$）では互いに複素共役で結ばれた$2$個の虚埋め込みになる。高次の代数体では埋め込みの組合せがより豊かになるため、まず代数体の拡大$E/F$における複素埋め込みの延長を確かめよう。
 
-代数体$F, E$（$\mathbb{Q} \subseteq F \subseteq E$）と$F$の複素埋め込み（単射環準同型）$\iota_0\colon F \hookrightarrow \mathbb{C}$をとる。$E$は$F$上の有限次元ベクトル空間ゆえ単拡大の鎖$F = K_0 \subset K_1 \subset \cdots \subset K_s = E$（$K_j = K_{j-1}(\alpha_j)$）で結べる。各段で代入写像$\operatorname{ev}_{\alpha_j}\colon K_{j-1}[T] \to K_j$の像$K_{j-1}[\alpha_j]$は$\mathbb{Q}$上有限次元の整域ゆえ体となり$K_j$に一致し、準同型定理（<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)）から多項式環の商による表示
+代数体$F, E$（$\mathbb{Q} \subseteq F \subseteq E$）と$F$の複素埋め込み（単射環準同型）$\iota_0\colon F \hookrightarrow \mathbb{C}$をとる。$E$は$F$上の有限次元ベクトル空間ゆえ、$F$-基底の元を前の体に含まれないものだけ順に$1$つずつ付け加えることで、単拡大の鎖$F = K_0 \subset K_1 \subset \cdots \subset K_s = E$（$K_j = K_{j-1}(\alpha_j)$；$E = F$なら$s = 0$）で結べる。各段で代入写像$\operatorname{ev}_{\alpha_j}\colon K_{j-1}[T] \to K_j$の像$K_{j-1}[\alpha_j]$は$\mathbb{Q}$上有限次元の整域ゆえ体となり$K_j$に一致し、準同型定理（<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)）から多項式環の商による表示
 
 $$
 K_{j-1}[T]/\bigl(g_j(T)\bigr) \xrightarrow{\sim} K_j
@@ -91,7 +91,7 @@ $$
 ここで総虚体でありながらCM体でない例を確かめよう<!--mn:mn-55-1-->。多項式$T^3 - 2 \in \mathbb{Q}[T]$は、仮に有理根$u/v$（$\gcd(u, v) = 1$）を持てば$u^3 = 2v^3$となり、素数$2$の指数を$3$で割った余りが左辺で$0$・右辺で$1$となって<!--ref:arithmetic-abel#thm-2-1|第{n}章 定理 {n}.1-->[第2章 定理 2.1](./ch02-arithmetic-and-abel-summation.md#thm-2-1)<!--/ref-->に反するから、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$\mathbb{Q}$上既約で、実体$F_0 := \mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$は次数$3$を持つ。
 
 ::: margin mn-55-1 | 総虚体とCM体の違い | 総虚体でありながらCM体でない例
-複素数としての共役は「$\mathbb{C}$への埋め込み」を固定した外側の操作です。CM体ではそれが体の内部の自己同型$\tau_E$と完全に両立して埋め込みに依りませんが、一般の総虚体では埋め込みごとに共役の相手が変わってしまいます。
+複素数としての共役は「$\mathbb{C}$への埋め込み$\iota$」を固定した外側の操作です。CM体ではそれが体の内部のただ$1$つの自己同型$\tau_E$と両立して埋め込みに依りませんが、一般の総虚体では複素共役が$\iota(E)$を保たず体の自己同型すら誘導しないことがあり、誘導する場合でも埋め込みごとに異なる自己同型になり得ます。
 :::
 
 これに非実の$3$乗根$e(1/3) := e^{2\pi i/3}$を付加した$L := F_0(e(1/3)) = \mathbb{Q}(\sqrt[3]{2}, e(1/3))$では、$T^2 + T + 1$が実部分体$F_0 \subset \mathbb{R}$に根を持たず既約なため$[L : F_0] = 2$、よって$[L : \mathbb{Q}] = 6$である。しかも任意の埋め込み先で$e(1/3)$の像は$T^2 + T + 1 = 0$の非実根となるため$L$は総虚体である。しかし標準包含$\iota_1\colon L \hookrightarrow \mathbb{C}$（$\iota_1(\sqrt[3]{2}) = \sqrt[3]{2} \in \mathbb{R}$）と、$F_0$の埋め込み$\sqrt[3]{2} \mapsto \sqrt[3]{2}\,e(1/3)$を本節冒頭の延長によって$L$へ延ばした埋め込み$\iota_2\colon L \hookrightarrow \mathbb{C}$を比べると、内在的複素共役$\tau_L$があるなら$\iota_1$から$\tau_L(\sqrt[3]{2}) = \sqrt[3]{2}$が強制される一方、$\iota_2$では$\overline{\iota_2(\sqrt[3]{2})} = \sqrt[3]{2}\,e(-1/3) \ne \iota_2(\sqrt[3]{2})$となって矛盾する。
@@ -273,7 +273,7 @@ $$
 \sum_{i=1}^g e(\mathfrak{P}_i/\mathfrak{p})f(\mathfrak{P}_i/\mathfrak{p}) = [E : F]
 $$
 
-を満たす（$F = \mathbb{Q}$の場合は<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 §{n}.2 定理 {n}.1-->[第54章 §54.2 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)で証明済みである）。一般の基礎体$F$については、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (2)および<!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (1)により$\mathcal{O}_F$がデデキント環、標数$0$の有限次拡大$E/F$が分離的、かつ$\mathcal{O}_E$が$E$における$\mathcal{O}_F$の整閉包に一致することが確かめられるため、ミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 3.34 の仮定がすべて満たされ、上の相対次数等式が適用できる（本書ではこの定理を証明せずに用いる）。これを$[E : F] = 2$のCM拡大に適用すると、次の$3$通りのみが起こる。
+を満たす（$F = \mathbb{Q}$の場合は<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 §{n}.2 定理 {n}.1-->[第54章 §54.2 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)で証明済みである）。一般の基礎体$F$については、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (2)により$\mathcal{O}_F$がデデキント環であり、標数$0$の有限次拡大$E/F$は分離的である。また$\mathbb{Z} \subseteq \mathcal{O}_F$より$\mathcal{O}_E$の元は$\mathcal{O}_F$上整であり、逆に$z \in E$が$\mathcal{O}_F$上整（モニック多項式$f \in \mathcal{O}_F[T]$の根）ならば$\mathcal{O}_F[z]$は有限生成$\mathcal{O}_F$加群、したがって$\mathcal{O}_F$の整基底（<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)）を通じて$1$を含む有限生成$\mathbb{Z}$加群となって<!--ref:number-fields#lem-52-1|同章 補題 {n}.1-->[同章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (1)から$z \in \mathcal{O}_E$が従うため、$\mathcal{O}_E$は$E$における$\mathcal{O}_F$の整閉包に一致する。ゆえにミルンの講義録[`[Milne20]`](../references/bibliography.md#bib-milne20) Theorem 3.34 の仮定がすべて満たされ、上の相対次数等式が適用できる（本書ではこの定理を証明せずに用いる）。これを$[E : F] = 2$のCM拡大に適用すると、次の$3$通りのみが起こる。
 
 <a id="def-55-2"></a>
 > **定義 55.2（CM拡大 $E/F$ における相対分解・相対不活性・相対分岐）**
@@ -287,17 +287,17 @@ $$
 
 ### 相対不活性素イデアル上の $\mathrm{N}\mathfrak{p}$ 乗フロベニウス作用
 
-基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) \cong \mathbb{F}_p$（$q = p$）となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$（$r \ge 2$、すなわち$q = p^r > p$）になる場合もある<!--mn:mn-55-3-->。$\tau_E$は$F$を各点固定する自己同型だから、剰余体に誘導される写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）の全元を固定せねばならない。$q > p$では$p$乗写像が素体$\mathbb{F}_p$しか固定しないため、$\overline{\tau}_E$は$p$乗ではなく$\mathbb{F}_q$を固定体にもつ$q = \mathrm{N}\mathfrak{p}$乗フロベニウス（標数$2$でも同じ）に一致する。これを次の定理で証明しよう。
+基礎体$F \ne \mathbb{Q}$では、$\kappa(\mathfrak{p}) \cong \mathbb{F}_p$（$q = p$）となる場合だけでなく、素体の真の拡大体$\mathbb{F}_{p^r}$（$r \ge 2$、すなわち$q = p^r > p$）になる場合もある<!--mn:mn-55-3-->。$\mathfrak{p}$が$E/F$で相対不活性（$\kappa(\mathfrak{P}) \cong \mathbb{F}_{q^2}$）のとき、$\tau_E$は$F$を各点固定する自己同型だから、剰余体に誘導される写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）の全元を固定する（とくに$q > p$では素体$\mathbb{F}_p$しか固定しない$p$乗写像にはなり得ない）。ただし$\kappa(\mathfrak{p})$を各点固定する$\kappa(\mathfrak{P})$の自己同型には恒等写像と$q$乗写像の$2$つがあるため、相対不活性のもとで$\overline{\tau}_E$が$\kappa(\mathfrak{P})$上の恒等写像でないことも標数$2$を含めて示すことで、初めて$\overline{\tau}_E$が$q = \mathrm{N}\mathfrak{p}$乗フロベニウスに確定する。これを次の定理で証明しよう。
 
 ::: margin mn-55-3 | 素体 $\mathbb{F}_p$ との区別 | 素体の真の拡大体
-$\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）を各点固定します。$q = p$なら$q$乗は$p$乗ですが、$q > p$のときは$p$乗写像の固定点が素体$\mathbb{F}_p$に限られて$\kappa(\mathfrak{p})$上で恒等写像にならないため、$\overline{\tau}_E$は$p$乗と区別される$q$乗写像になります。
+$\tau_E$は$\mathcal{O}_F$を各点固定するため、誘導写像$\overline{\tau}_E$も基礎剰余体$\kappa(\mathfrak{p}) \cong \mathbb{F}_q$（$q = \mathrm{N}\mathfrak{p}$）を各点固定します。$q > p$では$p$乗写像の固定点が素体$\mathbb{F}_p$に限られるため$\overline{\tau}_E$は$p$乗にはなりませんが、基礎剰余体を固定することだけでは恒等写像の可能性が残ります。相対不活性（$\kappa(\mathfrak{P}) \cong \mathbb{F}_{q^2}$）のもとで$\overline{\tau}_E \ne \operatorname{id}$も確かめることで、$\overline{\tau}_E$が$q$乗写像であることが決まり、$q > p$では$p$乗と区別されます。
 :::
 
 <a id="thm-55-2"></a>
 > **定理 55.2（相対不活性素イデアル上の剰余体における複素共役と $\mathrm{N}\mathfrak{p}$ 乗フロベニウス）**
 > $E/F$をCM体、$\tau_E \in \operatorname{Aut}(E)$を内在的複素共役とし、$\mathfrak{p} \subset \mathcal{O}_F$を非零素イデアル、$q := \mathrm{N}(\mathfrak{p}) = \#\kappa(\mathfrak{p})$とする。
 >
-> 1. **$\tau_E$ による素イデアルの保ちと置換**
+> 1. **$\tau_E$ による素イデアルの置換と不変性**
 >    $\tau_E$は$\mathfrak{p}\mathcal{O}_E$の素因子集合を置換する。とくに$\mathfrak{p}$が相対不活性または相対分岐で$\mathfrak{p}$上の素イデアルが$\mathfrak{P}$ただ$1$つのとき、$\tau_E(\mathfrak{P}) = \mathfrak{P}$が成り立ち、$\tau_E$は$\kappa(\mathfrak{p})$-体自己同型
 >
 >    $$
@@ -355,7 +355,7 @@ $$
 ここまでで、任意の代数体の素イデアル分解と絶対ノルム、$2$次体の分解法則、そしてCM体の内在的複素共役と相対不活性素イデアル上のフロベニウス作用が揃った。それでは素イデアルとその絶対ノルム$\mathrm{N}(\mathfrak{p})$を用いて、リーマンゼータ関数やディリクレ$L$関数に対応する解析的関数（**デデキントゼータ関数**）を代数体上に組み立てると何が見えてくるだろうか——これが次章<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->の問いである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：不活性素数とCM体がつなぐ次の一手
-本章の結果は、同じ第X部の後半から第XI〜XV部にかけて次の役割を担います（証明はそれぞれの章で行います）。
+本章の結果は、同じ第X部の後半から第XI〜XV部にかけて次の役割を担います。
 
 1. **デデキントゼータ関数とCM体上の格子（<!--ch:dedekind-hecke..mass-inner-product-theta-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）**
    同じ第X部の後半（<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）では、<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref--> の分解法則から$\zeta_{\mathbb{Q}(\sqrt{D})}(s) = \zeta(s)L(s, \chi_\Delta)$を導き、ヘッケ量指標とヘッケ$L$関数を定義します。さらに第XI部で格子テータ級数とモジュラー形式（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）を築いたあと、第XII部ではCM体$E/F$と内在的複素共役$\tau_E$を舞台に正定値エルミート格子（<!--ch:hermitian-lattices..hermitian-class-finiteness-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->）と総定値ユニタリ群上の代数的保型形式（<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）を構築します。
@@ -380,7 +380,7 @@ $$
 
 #### 2. 1955年の東京——ヴェイユ、志村五郎、谷山豊
 
-1955年、<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で出会ったヴェイユが東京を訪れ、$1$次元の楕円曲線からより高次元の**アーベル多様体**（複素数上なら射影空間に埋め込める複素トーラス）への虚数乗法の一般化について話したとき、**志村五郎**（Goro Shimura）と**谷山豊**（Yutaka Taniyama）もすでにこの問題で大きな進展を遂げていたことを知った（[`[CMHist]`](../references/bibliography.md#bib-cmhist), p. 1）。
+1955年、<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->・<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で出会ったヴェイユが、$1$次元の楕円曲線からより高次元の**アーベル多様体**（複素数上なら射影空間に埋め込める複素トーラス）への虚数乗法の一般化について話す予定で東京に着いたとき、**志村五郎**（Goro Shimura）と**谷山豊**（Yutaka Taniyama）がすでにこの問題で大きな進展を遂げていたことを知った（[`[CMHist]`](../references/bibliography.md#bib-cmhist), p. 1）。
 
-志村と谷山はこの高次元の虚数乗法の研究を日本語の著書にまとめ、総実体$F$上の総虚$2$次拡大体$E$（本編で定義したCM体）を基礎に、一定の条件を満たすCM型アーベル多様体のゼータ関数が**ヘッケ$L$級数**によって記述される理論へと発展させた。本書ではこのアーベル多様体の高次元理論そのものを証明するわけではないが、ここで予告した**ヘッケ$L$関数**がなぜ解析的整数論と数論幾何の架け橋になるのかは、次章<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で正面から学ぶ。また本編<!--ref:cm-fields-inert-primes#sec-55-1|§{n}.1-->[§55.1](#sec-55-1)<!--/ref-->（<!--ref:cm-fields-inert-primes#prop-55-1|命題 {n}.1-->[命題 55.1](#prop-55-1)<!--/ref-->）で証明したCM体の内在的複素共役$\tau_E$と最大総実部分体$E^+$の剛性は、後の<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->でCM体上の正定値エルミート格子を定義する直接の足場となる。
+志村と谷山はこの高次元の虚数乗法の研究を日本語の著書にまとめ、総実体$F$上の総虚$2$次拡大体$E$（本編で定義したCM体）を基礎に、一定の条件を満たすCM型アーベル多様体のゼータ関数が**ヘッケ$L$級数**によって記述される理論へと発展させた。本書ではこのアーベル多様体の高次元理論そのものには立ち入らないが、その解析側の主役であるデデキントゼータ関数（とくに$2$次体のゼータ分解）と、ヘッケ量指標およびヘッケ$L$関数の導入・解析的性質は、続く<!--ch:dedekind-hecke..hecke-l-functions-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で学ぶ。また本編<!--ref:cm-fields-inert-primes#sec-55-1|§{n}.1-->[§55.1](#sec-55-1)<!--/ref-->（<!--ref:cm-fields-inert-primes#prop-55-1|命題 {n}.1-->[命題 55.1](#prop-55-1)<!--/ref-->）で証明したCM体の内在的複素共役$\tau_E$と最大総実部分体$E^+$の剛性は、後の<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->でCM体上の正定値エルミート格子を定義する直接の足場となる。
 :::

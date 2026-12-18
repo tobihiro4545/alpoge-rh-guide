@@ -74,7 +74,7 @@ $\mathcal{O}_K$における非零真イデアルの素イデアル一意分解�
 $\mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$、$p\mathcal{O}_K = \prod_{i=1}^g \mathfrak{p}_i^{e_i}$における$e_i, f_i, g$、および$\sum_{i=1}^g e_i f_i = [K : \mathbb{Q}]$。
 
 ### ガウス整数環の単項性と二平方和計数 | <!--ref:dedekind-hecke#lem-56-1|§{n}.1 補題 {n}.1-->[§56.1 補題 56.1](#lem-56-1)<!--/ref-->
-$\mathbb{Z}[i]$における$n = 1, \dots, 5$のイデアル計数と$a_{\mathbb{Q}(i)}(n) = r_2(n)/4$。
+$\mathbb{Z}[i]$のすべての非零イデアルの単項性、$\mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$、および$a_{\mathbb{Q}(i)}(n) = r_2(n)/4$。
 :::
 
 補題 56.1 (2)で$n = 1, \dots, 5$のイデアルを見ると、$n = 1$は$\mathbb{Z}[i]$（$1$個）、$n = 2$は$(1 + i) = (1 - i)$（$1$個）、$n = 3$は$0$個、$n = 4$は$(2) = (1 + i)^2$（$1$個）、$n = 5$は$x^2 + y^2 = 5$の$8$解が相異なる共役素イデアル$(2 + i)$と$(2 - i)$に分かれて$a_{\mathbb{Q}(i)}(5) = 2$となる。
@@ -146,7 +146,7 @@ $$
 \le \frac{1}{1 - 2^{-\sigma}}\cdot \frac{1}{\mathrm{N}(\mathfrak{p})^\sigma}
 $$
 
-が成り立つ。よって<!--ref:infinite-products#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->から無限積は$\operatorname{Re}(s) > 1$で絶対・広義一様収束して非零であり、素数$p$ごとの括り直しも値を変えない。さらに実数$P \ge 2$と$M \in \mathbb{N}$に対し、素因子がすべて$p \le P$の上にある（$\mathfrak{p} \mid p\mathcal{O}_K,\ p \le P$）非零整イデアルの集合を$\mathcal{I}_P$、指数$M$以下の部分集合を$\mathcal{I}_{P, M}$とすると、
+が成り立つ。よって<!--ref:infinite-products#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref-->から無限積は$\operatorname{Re}(s) > 1$で絶対・広義一様収束して非零であり、素数$p$ごとの括り直しも値を変えない。さらに実数$P \ge 2$と$M \in \mathbb{N}$に対し、素因子がすべて$p \le P$の上にある（$\mathfrak{p} \mid p\mathcal{O}_K,\ p \le P$）非零整イデアルの集合を$\mathcal{I}_P$、そのうち素イデアル分解における各素イデアルの指数がすべて$M$以下のものからなる部分集合を$\mathcal{I}_{P, M}$とすると、
 
 $$
 \prod_{p \le P}\prod_{\mathfrak{p} \mid p\mathcal{O}_K}\left(\sum_{k=0}^M \frac{1}{\mathrm{N}(\mathfrak{p})^{ks}}\right)
@@ -231,7 +231,7 @@ $3$つの体のどれをとっても、局所因子は$(1 - p^{-s})^{-1}(1 - \ch
 >
 >    と定め、$\psi_\Delta(n) := \psi_{\Delta_2}(n)\prod_{j=1}^r \bigl(\frac{n}{\ell_j}\bigr)$とおく。このとき$\psi_\Delta$は**導手$\lvert\Delta\rvert \ge 3$の原始実非主ディリクレ指標**（$\psi_\Delta(-1) = \operatorname{sgn}(\Delta)$）であり、すべての素数$p \in \mathcal{P}$（したがって全$n \in \mathbb{N}$）で$\psi_\Delta(p) = \chi_\Delta(p)$に一致する。
 
-**証明.** **(1)** $P^* := \prod_{j=1}^r \ell_j^*$（空積$1$）とおくと$P^* \equiv 1 \pmod 4$であり、$\lvert P^*\rvert$は$D$の最大奇約数ゆえ$D = 2^\delta D_{\mathrm{odd}}$（$\delta \in \{0, 1\},\ D_{\mathrm{odd}}$は奇数）に対して$D_{\mathrm{odd}}/P^* = \pm 1$である。$D \equiv 1 \pmod 4$なら$\delta = 0$かつ$D_{\mathrm{odd}}/P^* \equiv 1 \pmod 4$ゆえ$\Delta/P^* = 1$、$D \equiv 3 \pmod 4$なら$D_{\mathrm{odd}}/P^* = -1$ゆえ$\Delta/P^* = 4(-1) = -4$、$D = 2D_0$なら$D_0/P^* \equiv D_0 \pmod 4$ゆえ$\Delta/P^* = \pm 8$（$D_0 \equiv 1, 3 \pmod 4$）を得る。$D \ne 0, 1$より$(\Delta_2, r) \ne (1, 0)$、すなわち$\lvert\Delta\rvert \ge 3$である。
+**証明.** **(1)** $P^* := \prod_{j=1}^r \ell_j^*$（空積$1$）とおくと$P^* \equiv 1 \pmod 4$であり、$\lvert P^*\rvert$は$\lvert D\rvert$の最大奇約数ゆえ$D = 2^\delta D_{\mathrm{odd}}$（$\delta \in \{0, 1\},\ D_{\mathrm{odd}}$は奇数で$\lvert D_{\mathrm{odd}}\rvert = \lvert P^*\rvert$）に対して$D_{\mathrm{odd}}/P^* = \pm 1$である。$D \equiv 1 \pmod 4$なら$\delta = 0$かつ$D_{\mathrm{odd}}/P^* \equiv 1 \pmod 4$ゆえ$\Delta/P^* = 1$、$D \equiv 3 \pmod 4$なら$D_{\mathrm{odd}}/P^* = -1$ゆえ$\Delta/P^* = 4(-1) = -4$、$D = 2D_0$なら$D_0/P^* \equiv D_0 \pmod 4$ゆえ$\Delta/P^* = \pm 8$（$D_0 \equiv 1, 3 \pmod 4$）を得る。$D \ne 0, 1$より$(\Delta_2, r) \ne (1, 0)$、すなわち$\lvert\Delta\rvert \ge 3$である。
 
 **(2)** $\psi_1$は法$1$の自明指標。$\psi_{-4}$は法$4$の非主指標（$\psi_{-4}(3) = -1$）であり、法$2$の単元群$(\mathbb{Z}/2\mathbb{Z})^\times$は位数$1$で自明なため導手$4$の原始指標である。$\psi_8$では奇数$n$に対し$\frac{(n + 8)^2 - n^2}{8} = 2n + 8$が偶数ゆえ周期$8$をもち、さらに奇数$n, m$に対し$n^2 - 1,\ m^2 - 1$がともに$8$の倍数ゆえ積$(n^2 - 1)(m^2 - 1)$が$64$の倍数となり、
 
@@ -248,6 +248,8 @@ $$
 全素数$p \in \mathcal{P}$での$\psi_\Delta(p) = \chi_\Delta(p)$（<!--ref:prime-splitting-quadratic#def-54-2|第{n}章 定義 {n}.2-->[第54章 定義 54.2](./ch54-prime-splitting-and-quadratic-laws.md#def-54-2)<!--/ref-->）を確認する。$p \mid \Delta$では双方$0$。$p \ge 3,\ p \nmid \Delta$では相互法則と補充法則から$\bigl(\frac{p}{\ell_j}\bigr) = \bigl(\frac{\ell_j^*}{p}\bigr)$および$\psi_{\Delta_2}(p) = \bigl(\frac{\Delta_2}{p}\bigr)$が成り立ち、積が$\bigl(\frac{\Delta}{p}\bigr)$になる。
 
 $p = 2,\ 2 \nmid \Delta$（$\Delta_2 = 1$）では$\ell_j \equiv 1, 7 \pmod 8$で$\ell_j^* \equiv 1 \pmod 8,\ \bigl(\frac{2}{\ell_j}\bigr) = 1$、$\ell_j \equiv 3, 5 \pmod 8$で$\ell_j^* \equiv 5 \pmod 8,\ \bigl(\frac{2}{\ell_j}\bigr) = -1$、すなわち$\bigl(\frac{2}{\ell_j}\bigr) = (-1)^{(\ell_j^* - 1)/4}$となる。積則$(1 + 4a)(1 + 4b) \equiv 1 + 4(a + b) \pmod 8$より積$\Delta = \prod_{j=1}^r \ell_j^*$で$\psi_\Delta(2) = (-1)^{(\Delta - 1)/4} = \chi_\Delta(2)$を得る。完全乗法性より$\mathbb{N}$全体で一致する。$\blacksquare$
+
+以下ではこの原始ディリクレ指標$\psi_\Delta$によって$\chi_\Delta$を$\mathbb{Z}$全体へ$\chi_\Delta(n) := \psi_\Delta(n)$（$n \in \mathbb{Z}$；とくに$\chi_\Delta(0) = 0$、$\chi_\Delta(-1) = \operatorname{sgn}(\Delta)$）と拡張し、法$\lvert\Delta\rvert$のディリクレ指標$\chi_\Delta$として扱う。
 
 <a id="thm-56-2"></a>
 > **定理 56.2（$2$次体のデデキントゼータ分解公式・有理型接続と二平方和公式）**
@@ -266,9 +268,9 @@ $p = 2,\ 2 \nmid \Delta$（$\Delta_2 = 1$）では$\ell_j \equiv 1, 7 \pmod 8$�
 $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{N}(\mathfrak{p})^{-s})^{-2}$とするのは誤りです。オイラー積は相異なる素イデアルを$1$回ずつ走るため因子は$(1 - p^{-s})^{-1}$だけであり、$\chi_\Delta(p) = 0$で第$2$因子が$1$になることと対応します。
 :::
 
-また$n = \prod_{l=1}^t p_l^{k_l}$を素因数分解すると、相異なる素数$p$の上の素イデアルは互いに異なりそのノルムは$p$の冪であるため、素イデアル一意分解とノルムの乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)）により$\mathrm{N}(\mathfrak{a}) = n$は各$p_l$上の素イデアル冪積のノルムが$p_l^{k_l}$となることと同値であり、各素数$p_l$上の素イデアルの指数を独立に選べるから$a_K(n) = \prod_{l=1}^t a_K(p_l^{k_l})$となる。
+また$n = \prod_{l=1}^t p_l^{k_l}$（$n = 1$は$t = 0$の空積）を素因数分解すると、各非零素イデアルのノルムはただ$1$つの有理素数$p$の正冪（$\ge p$）であり相異なる素数の上の素イデアルは互いに異なるため、素イデアル一意分解とノルムの乗法性（<!--ref:prime-ideal-factorization#thm-53-1|第{n}章 §{n}.2 定理 {n}.1-->[第53章 §53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref--> (1)・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)）により、$\mathrm{N}(\mathfrak{a}) = n$は「$\mathfrak{a}$が$p_1, \dots, p_t$以外の素数の上の素イデアル因子をもたず（$n = 1$では素因子をもたず$\mathfrak{a} = \mathcal{O}_K$）、かつ各$p_l$上の素イデアル冪積のノルムが$p_l^{k_l}$となること」と同値である。よって各素数$p_l$上の素イデアルの指数を独立に選べて$a_K(n) = \prod_{l=1}^t a_K(p_l^{k_l})$（$n = 1$では空積$1 = a_K(1)$）となる。
 
-素数冪$p^k$では、分解のとき$\mathfrak{p}_1^j \mathfrak{p}_2^{k - j}$（$0 \le j \le k$）の$k + 1$個、不活性のとき素イデアルの剰余次数が$2$（$\mathrm{N}(\mathfrak{p}) = p^2$）ゆえ偶数$k$に$1$個・奇数$k$に$0$個、分岐のとき$\mathfrak{p}^k$だけの$1$個であるから常に$a_K(p^k) = \sum_{j=0}^k \chi_\Delta(p)^j$に等しく、$\chi_\Delta$の完全乗法性から積を展開して$a_K(n) = \sum_{a \mid n}\chi_\Delta(a)$を得る。
+素数冪$p^k$（$k \ge 1$）では、分解のとき$\mathfrak{p}_1^j \mathfrak{p}_2^{k - j}$（$0 \le j \le k$）の$k + 1$個、不活性のとき素イデアルの剰余次数が$2$（$\mathrm{N}(\mathfrak{p}) = p^2$）ゆえ偶数$k$に$1$個・奇数$k$に$0$個、分岐のとき$\mathfrak{p}^k$だけの$1$個である。分岐（$\chi_\Delta(p) = 0$）のときも$j = 0$の項は$\chi_\Delta(1) = 1$（規約$0^0 := 1$、$j \ge 1$は$0$）であるから、いずれの場合も$a_K(p^k) = \sum_{j=0}^k \chi_\Delta(p)^j = \sum_{j=0}^k \chi_\Delta(p^j)$に等しく、$\chi_\Delta$の完全乗法性から積を展開して$a_K(n) = \sum_{a \mid n}\chi_\Delta(a)$を得る。
 
 **(2)** <!--ref:dedekind-hecke#lem-56-2|補題 {n}.2-->[補題 56.2](#lem-56-2)<!--/ref-->より$\chi_\Delta$は導手$\lvert\Delta\rvert \ge 3$の原始実非主指標ゆえ、<!--ref:twisted-theta-functional-eq#thm-49-1|第{n}章 定理 {n}.1-->[第49章 定理 49.1](./ch49-twisted-theta-and-dirichlet-functional-equation.md#thm-49-1)<!--/ref--> (1)より$L(s, \chi_\Delta)$は整関数へ接続される。<!--ref:continuation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref-->の$\zeta(s)$の単純極と<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref--> (1)の$L(1, \chi_\Delta) > 0$から結論が従う。
 
@@ -276,9 +278,9 @@ $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{
 
 歴史上、ヤコビが1829年の著書[`[Jac1829]`](../references/bibliography.md#bib-jac1829)で$r_2(n)$の公式を得た原証明は楕円関数とテータ級数によるものであった（テータ級数と格子の視点には、第XI部冒頭の<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->で再会する）。上の導出はデデキントのイデアル論（[`[IdealHist]`](../references/bibliography.md#bib-idealhist)）を経た現代的な再構成である。
 
-ここで定理 56.2 の意味を2つの向きから押さえておこう。第$1$に、定理 56.2 (1)の積$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$の負の対数微分をとると（計算は<!--ex:dedekind-hecke#exr-56-2|問題 {n}.2-->[問題 56.2](../exercises/ex56.md#exr-56-2)<!--/ex--> (2)）、素数冪$p^k$の係数は$2$つの対数微分を**足した**$(1 + \chi_\Delta(p)^k)\log p$となり、$K$の素イデアル冪を数える重みを与える（不活性素数では初出が$p^2$の重み$2\log p$になる）。これは<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->で無捻り側とひねり側を差し引くために置いた重み$(1 - \chi_{-d}(p^k))\log p$とは符号も役割も異なる。
+ここで定理 56.2 の意味を2つの向きから押さえておこう。第$1$に、定理 56.2 (1)の積$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$の負の対数微分をとると（計算は<!--ex:dedekind-hecke#exr-56-2|問題 {n}.2-->[問題 56.2](../exercises/ex56.md#exr-56-2)<!--/ex--> (2)）、素数冪$p^k$の係数は$2$つの対数微分を**足した**$(1 + \chi_\Delta(p)^k)\log p$となり、$K$の素イデアル冪を数える重みを与える（不活性素数では初出が$p^2$の重み$2\log p$になる）。これは<!--ref:quadratic-twist-reduction#sec-51-1|第{n}章 §{n}.1-->[第51章 §51.1](./ch51-quadratic-twist-one-sided-reduction.md#sec-51-1)<!--/ref-->で無捻り側とひねり側を差し引き合同条件も掛けた重み$\bigl(1 - \chi_{-d}(p^k)\bigr)\mathbf{1}_{p^k \equiv 1 \pmod q}\log p$とは符号も役割も異なる。
 
-第$2$に、後の第XVII部<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で$2$次体の素イデアル冪和と$\zeta_K(s)$のリーマン予想を導く際には、本章の**定理 56.2 と補題 56.2 の両方**を使う。すなわち定理 56.2 (1), (2)で素イデアル冪和の等式と$\mathbb{C} \setminus \{1\}$上の分解$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$（$s = 1$は単純極）を取り出し、そこへディリクレGRHによる非主指標の上界と零点閉じ込めを適用するために、「$\chi_\Delta$が法$\lvert\Delta\rvert \ge 3$の**原始実非主ディリクレ指標**である」という補題 56.2 (2)の事実が不可欠になる。
+第$2$に、後の第XVII部<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->で$2$次体の素イデアル冪和と$\zeta_K(s)$のリーマン予想を導く際には、本章の**定理 56.2 と補題 56.2 の両方**を使う。すなわち定理 56.2 (1), (2)が与える$\zeta_K(s) = \zeta(s)L(s, \chi_\Delta)$と複素平面$\mathbb{C}$全域への有理型接続（$s = 1$のみ単純極）をもとに、分解の対数微分から素イデアル冪の重みと和を導き（<!--ex:dedekind-hecke#exr-56-2|問題 {n}.2-->[問題 56.2](../exercises/ex56.md#exr-56-2)<!--/ex--> (2)、<!--ch:abelian-dedekind-short-intervals-->[第88章](./ch88-abelian-fields-and-short-interval-primes.md)<!--/ch-->）、そこへディリクレGRHによる非主指標の上界と零点閉じ込めを適用するために、「$\chi_\Delta$が法$\lvert\Delta\rvert \ge 3$の**原始実非主ディリクレ指標**である」という補題 56.2 (2)の事実が不可欠になる。
 
 その一方で、$n = 5$の係数$a_{\mathbb{Q}(i)}(5) = 2$は同じノルム$5$をもつ共役素イデアル$(2 + i)$と$(2 - i)$を$1 + 1 = 2$と合算しており、デデキントゼータ関数$\zeta_{\mathbb{Q}(i)}(s)$のままでは両者を見分けることができない。それでは、同じノルムをもつ共役素イデアルを複素平面上の向き（偏角）によって区別しつつ、なおオイラー積と関数等式を保つ重みはどのように定義できるのか——これが次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->の問いである。
 
@@ -301,9 +303,9 @@ $p\mathcal{O}_K = \mathfrak{p}^2$のとき指数$2$につられて$(1 - \mathrm{
    (2 + i)(3 - 2i) &= 8 - i \quad (\text{共役 } 8 + i)
    \end{aligned}
    $$
-   という非同伴な$4$個の素イデアル積（$2$組の共役対）が現れる。これが本質的に異なる$2$通りの二平方和$65 = 4^2 + 7^2 = 8^2 + 1^2$を生み、符号と$x, y$の入替え（$8$通りずつ）を合わせてちょうど$16$個を尽くす。
+   という互いに非同伴な$4$個のガウス整数（$2$組の共役対）が得られ、それぞれが異なる$4$個のイデアル（素イデアルの積）を生成する。これが本質的に異なる$2$通りの二平方和$65 = 4^2 + 7^2 = 8^2 + 1^2$を生み、符号と$x, y$の入替え（$8$通りずつ）を合わせてちょうど$16$個を尽くす。
 2. **$n = 45 = 3^2 \cdot 5$（不活性素数が作る非原始解）**
    $9$の約数では$\sum_{a \mid 9}\chi_{-4}(a) = 1 - 1 + 1 = 1$ゆえ$a_{\mathbb{Q}(i)}(45) = 2$、$r_2(45) = 8$となる。$3$は$\mathbb{Z}[i]$で不活性（素イデアル$(3)$のノルムが$9$）であるため、ノルム$45$のイデアルはすべて$(3)$を因子に含む$(3)(2 \pm i) = (6 \pm 3i)$に限られ、$\gcd(x, y) = 3$を持つ解$45 = 6^2 + 3^2$（$8$通り）しか生まない。
 3. **$n = 25 = 5^2$（ピタゴラス数の生成元）**
-   $a_{\mathbb{Q}(i)}(25) = 1 + 1 + 1 = 3$、$r_2(25) = 12$である。$(2 + i)(2 - i) = 5$は自明な解$5^2 + 0^2 = 25$（$4$個）を与える一方、同じ素イデアルを$2$乗した$(2 + i)^2 = 3 + 4i$と$(2 - i)^2 = 3 - 4i$が互いに素なピタゴラス数$3^2 + 4^2 = 5^2$（$8$個）を与える。さらに$4$乗した$(2 + i)^4 = (3 + 4i)^2 = -7 + 24i$の方向比$\frac{-7 + 24i}{25}$こそ、次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で同じノルム$5$の$(2 + i)$と$(2 - i)$を見分ける最初のヘッケ量指標の値になる。
+   $a_{\mathbb{Q}(i)}(25) = 1 + 1 + 1 = 3$、$r_2(25) = 12$である。ノルム$25$の$3$個のイデアル$5\mathbb{Z}[i],\ (2 + i)^2\mathbb{Z}[i],\ (2 - i)^2\mathbb{Z}[i]$を生成元で見ると、ガウス整数の積$(2 + i)(2 - i) = 5$は自明な解$5^2 + 0^2 = 25$（単元倍$4$個）を与える一方、生成元の$2$乗$(2 + i)^2 = 3 + 4i$と$(2 - i)^2 = 3 - 4i$が互いに素なピタゴラス数$3^2 + 4^2 = 5^2$（$8$個）を与える。さらにガウス整数$2 + i$を$4$乗した$(2 + i)^4 = (3 + 4i)^2 = -7 + 24i$の方向比$\frac{-7 + 24i}{25}$こそ、次章<!--ch:hecke-l-functions-->[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で同じノルム$5$の素イデアル$(2 + i)\mathbb{Z}[i]$と$(2 - i)\mathbb{Z}[i]$を見分ける最初のヘッケ量指標の値になる。
 :::
