@@ -6,6 +6,7 @@ interface MarginNoteCardProps {
   note: MarginNoteItem;
   currentPageId: string;
   inline?: boolean;
+  inlineBodyId?: string;
   onNavigate: (pageId: string, anchorId?: string, targetDesc?: string) => void;
 }
 
@@ -38,6 +39,7 @@ export function MarginNoteCard({
   note,
   currentPageId,
   inline = false,
+  inlineBodyId,
   onNavigate
 }: MarginNoteCardProps) {
   if (inline) {
@@ -50,7 +52,7 @@ export function MarginNoteCard({
             {renderInlineTokens(note.quoteTokens, currentPageId, onNavigate)}
           </span>
         </summary>
-        <div style={{ marginTop: 10 }}>
+        <div id={import.meta.env.SSR ? inlineBodyId : undefined} style={{ marginTop: 10 }}>
           {renderCompactBlocks(note.blocks, currentPageId, onNavigate)}
         </div>
       </details>

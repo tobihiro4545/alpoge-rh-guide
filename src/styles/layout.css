@@ -935,3 +935,107 @@
     font-size: 11.5px;
   }
 }
+
+/* 本文検索からの移動先（通常ブロック向け）の一時的な控えめ強調 */
+@keyframes searchTargetFlash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--bg-accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.is-search-target-highlight {
+  border-radius: var(--radius-sm);
+  animation: searchTargetFlash 2.2s ease-out;
+}
+
+[data-search-focus-target='true']:focus {
+  outline: none;
+}
+
+[data-search-focus-target='true']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-search-target-highlight {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
+/* 静的HTML保持時の初期読込失敗リトライ通知 */
+.static-boot-retry {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.static-boot-retry-text {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.static-boot-retry-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.static-boot-retry-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-theme='dark'] .static-boot-retry-btn {
+  color: #0D1117;
+}
+
+.static-boot-retry-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.static-boot-retry-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-sub);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.static-boot-retry-close:hover {
+  color: var(--text-main);
+  border-color: var(--accent);
+}

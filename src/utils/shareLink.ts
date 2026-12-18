@@ -29,11 +29,115 @@ export interface InitialShareTarget {
   itemId?: string;
 }
 
-const MAX_SHARE_TEXT_LENGTH = 110;
+export interface BookLocationTarget {
+  pageId: string;
+  anchorId?: string;
+}
 
-const PUBLIC_BOOK_PAGE_MAP = new Map<string, BookPageNavItem>(
-  BOOK_PAGES.filter((page) => isPublicStatus(page.status)).map((page) => [page.id, page])
-);
+export interface BookPageMeta {
+  title: string;
+  description: string;
+  canonical: string;
+}
+
+const MAX_SHARE_TEXT_LENGTH = 110;
+const MAX_ANCHOR_ID_LENGTH = 128;
+const MAX_META_DESCRIPTION_LENGTH = 160;
+const SAFE_ANCHOR_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]*$/;
+const UNSAFE_ANCHOR_SCHEME_RE = /^(?:javascript|vbscript|data):/i;
+
+type ImportMetaWithOptionalEnv = {
+  readonly env?: {
+    readonly BASE_URL?: string;
+  };
+};
+
+let cachedPublicBookPageMap: Map<string, BookPageNavItem> | null = null;
+
+function getPublicBookPageMap(): Map<string, BookPageNavItem> {
+  if (!cachedPublicBookPageMap) {
+    cachedPublicBookPageMap = new Map<string, BookPageNavItem>(
+      BOOK_PAGES.filter((page) => isPublicStatus(page.status)).map((page) => [page.id, page])
+    );
+  }
+  return cachedPublicBookPageMap;
+}
+
+function normalizeBasePath(rawBase: string | undefined): string {
+  const trimmed = rawBase?.trim() ?? '';
+  if (!trimmed || trimmed === './' || trimmed === '.') {
+    return '/';
+  }
+  let pathname = trimmed;
+  if (/^https?:\/\//i.test(pathname)) {
+    try {
+      pathname = new URL(pathname).pathname;
+    } catch {
+      return '/';
+    }
+  }
+  const stripped = pathname.replace(/^\/+/, '').replace(/\/+$/, '');
+  return stripped ? `/${stripped}/` : '/';
+}
+
+function getCurrentBasePath(): string {
+  return normalizeBasePath((import.meta as ImportMetaWithOptionalEnv).env?.BASE_URL);
+}
+
+function getPublicBasePath(): string {
+  try {
+    return normalizeBasePath(new URL(siteConfig.publicUrl).pathname);
+  } catch {
+    return '/';
+  }
+}
+
+function safeDecodeURIComponent(raw: string): string | undefined {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return undefined;
+  }
+}
+
+function isValidBookAnchorId(anchorId: string): boolean {
+  if (!anchorId || anchorId.length > MAX_ANCHOR_ID_LENGTH) {
+    return false;
+  }
+  if (UNSAFE_ANCHOR_SCHEME_RE.test(anchorId)) {
+    return false;
+  }
+  return SAFE_ANCHOR_ID_RE.test(anchorId);
+}
+
+function parseHashAnchor(rawHash: string): string | undefined {
+  if (!rawHash) {
+    return undefined;
+  }
+  const stripped = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+  if (!stripped || stripped.length > MAX_ANCHOR_ID_LENGTH * 3) {
+    return undefined;
+  }
+  const decoded = safeDecodeURIComponent(stripped);
+  if (!decoded || !isValidBookAnchorId(decoded)) {
+    return undefined;
+  }
+  return decoded;
+}
+
+export function bookHref(pageId: string, anchorId?: string): string {
+  const page = getPublicBookPageMap().get(pageId);
+  if (!page) {
+    return '#';
+  }
+  const basePath = getCurrentBasePath();
+  const pagePath =
+    page.id === DEFAULT_HOME_PAGE_ID ? basePath : `${basePath}${encodeURIComponent(page.id)}/`;
+  if (anchorId && isValidBookAnchorId(anchorId)) {
+    return `${pagePath}#${encodeURIComponent(anchorId)}`;
+  }
+  return pagePath;
+}
 
 const LEGACY_SECTION_SHARE_ALIASES = new Map<
   string,
@@ -187,7 +291,7 @@ function resolveLegacyV5ShareTarget(
     }
     const target = legacy.s[oldSecNum - 1];
     const targetPageId = typeof target === 'number' ? page.id : target[0];
-    const targetPage = PUBLIC_BOOK_PAGE_MAP.get(targetPageId);
+    const targetPage = getPublicBookPageMap().get(targetPageId);
     if (!targetPage) {
       return undefined;
     }
@@ -220,7 +324,7 @@ function resolveLegacyV5ShareTarget(
         : typeof colTarget === 'string'
           ? colTarget
           : colTarget[0];
-    const targetPage = PUBLIC_BOOK_PAGE_MAP.get(targetPageId);
+    const targetPage = getPublicBookPageMap().get(targetPageId);
     if (!targetPage) {
       return undefined;
     }
@@ -263,12 +367,20 @@ function getPageItemChapterCode(page: BookPageNavItem): string | undefined {
   return numericChapter !== undefined ? String(numericChapter) : undefined;
 }
 
-const PUBLIC_CHAPTER_CODE_TO_PAGE_ID = new Map<string, string>();
-for (const page of PUBLIC_BOOK_PAGE_MAP.values()) {
-  const code = getPageItemChapterCode(page);
-  if (code) {
-    PUBLIC_CHAPTER_CODE_TO_PAGE_ID.set(code, page.id);
+let cachedPublicChapterCodeToPageId: Map<string, string> | null = null;
+
+function getPublicChapterCodeToPageId(): Map<string, string> {
+  if (!cachedPublicChapterCodeToPageId) {
+    const map = new Map<string, string>();
+    for (const page of getPublicBookPageMap().values()) {
+      const code = getPageItemChapterCode(page);
+      if (code) {
+        map.set(code, page.id);
+      }
+    }
+    cachedPublicChapterCodeToPageId = map;
   }
+  return cachedPublicChapterCodeToPageId;
 }
 
 function getItemChapterCode(itemId: string): string | undefined {
@@ -287,7 +399,7 @@ export function isValidTheoremItemId(itemId: string): boolean {
 }
 
 export function isValidItemAnchorForPage(pageId: string, anchorId: string): boolean {
-  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  const page = getPublicBookPageMap().get(pageId);
   if (!page) {
     return false;
   }
@@ -295,7 +407,7 @@ export function isValidItemAnchorForPage(pageId: string, anchorId: string): bool
   if (!itemChapterCode) {
     return false;
   }
-  const ownerPageId = PUBLIC_CHAPTER_CODE_TO_PAGE_ID.get(itemChapterCode);
+  const ownerPageId = getPublicChapterCodeToPageId().get(itemChapterCode);
   if (!ownerPageId) {
     return false;
   }
@@ -306,22 +418,21 @@ export function isValidItemAnchorForPage(pageId: string, anchorId: string): bool
 }
 
 export function buildItemRelativeHref(pageId: string, itemId?: string): string {
-  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  const page = getPublicBookPageMap().get(pageId);
   if (!page) {
     return '#';
   }
-  const encodedPage = encodeURIComponent(page.id);
   if (itemId && isValidItemAnchorForPage(page.id, itemId)) {
-    return `?page=${encodedPage}&${SHARE_ITEM_PARAM}=${encodeURIComponent(itemId)}`;
+    return bookHref(page.id, itemId);
   }
-  return `?page=${encodedPage}`;
+  return bookHref(page.id);
 }
 
 export function isValidCiteAnchorForPage(pageId: string, anchorId: string): boolean {
   if (!anchorId || anchorId.length > MAX_CITE_ID_LENGTH) {
     return false;
   }
-  if (!PUBLIC_BOOK_PAGE_MAP.has(pageId)) {
+  if (!getPublicBookPageMap().has(pageId)) {
     return false;
   }
   if (pageId === 'bibliography') {
@@ -335,15 +446,14 @@ export function isValidCiteAnchorForPage(pageId: string, anchorId: string): bool
 }
 
 export function buildCitationRelativeHref(pageId: string, anchorId?: string): string {
-  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  const page = getPublicBookPageMap().get(pageId);
   if (!page) {
     return '#';
   }
-  const encodedPage = encodeURIComponent(page.id);
   if (anchorId && isValidCiteAnchorForPage(page.id, anchorId)) {
-    return `?page=${encodedPage}&${SHARE_CITE_PARAM}=${encodeURIComponent(anchorId)}`;
+    return bookHref(page.id, anchorId);
   }
-  return `?page=${encodedPage}`;
+  return bookHref(page.id);
 }
 
 export function isPlainNavigationClick(event: {
@@ -438,16 +548,36 @@ const TEX_SYMBOL_MAP = new Map<string, string>([
   ['Xi', 'Ξ'],
   ['Gamma', 'Γ'],
   ['gamma', 'γ'],
+  ['Pi', 'Π'],
   ['pi', 'π'],
+  ['Psi', 'Ψ'],
   ['psi', 'ψ'],
-  ['theta', 'θ'],
+  ['Phi', 'Φ'],
+  ['phi', 'φ'],
+  ['varphi', 'φ'],
   ['Theta', 'Θ'],
+  ['theta', 'θ'],
+  ['vartheta', 'ϑ'],
   ['Lambda', 'Λ'],
   ['lambda', 'λ'],
+  ['Sigma', 'Σ'],
+  ['sigma', 'σ'],
+  ['Delta', 'Δ'],
+  ['delta', 'δ'],
+  ['Omega', 'Ω'],
+  ['omega', 'ω'],
+  ['alpha', 'α'],
+  ['beta', 'β'],
+  ['epsilon', 'ε'],
+  ['varepsilon', 'ε'],
   ['chi', 'χ'],
   ['mu', 'μ'],
-  ['sigma', 'σ'],
+  ['nu', 'ν'],
+  ['tau', 'τ'],
+  ['kappa', 'κ'],
   ['rho', 'ρ'],
+  ['ell', 'ℓ'],
+  ['star', '⋆'],
   ['infty', '∞'],
   ['le', '≤'],
   ['leq', '≤'],
@@ -455,16 +585,56 @@ const TEX_SYMBOL_MAP = new Map<string, string>([
   ['geq', '≥'],
   ['ne', '≠'],
   ['neq', '≠'],
+  ['sim', '∼'],
+  ['approx', '≈'],
+  ['equiv', '≡'],
+  ['pm', '±'],
+  ['mp', '∓'],
   ['times', '×'],
-  ['cdot', '·']
+  ['cdot', '·'],
+  ['to', '→'],
+  ['mapsto', '↦'],
+  ['implies', '⇒'],
+  ['iff', '⇔'],
+  ['mid', '∣'],
+  ['nmid', '∤'],
+  ['in', '∈'],
+  ['notin', '∉'],
+  ['subset', '⊂'],
+  ['subseteq', '⊆'],
+  ['emptyset', '∅'],
+  ['varnothing', '∅']
 ]);
 
 function sanitizeSharePlainText(raw: string): string {
   return stripInlineMathForPlainTitle(raw)
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\$/g, '')
-    .replace(/\\(?:operatorname|text|mathrm|mathbf|mathcal|mathbb)\{([^}]+)\}/g, '$1')
+    .replace(/\\\\/g, ' ')
+    .replace(/\\(?:left|right|[Bb]ig{1,2}[lr]?)\b/g, '')
+    .replace(/\\(?:q?quad|enspace|thinspace|[,;:!])/g, ' ')
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+    .replace(/\\sqrt(?:\[([^\]]+)\])?\{([^{}]+)\}/g, (_, deg: string | undefined, inner: string) =>
+      deg ? `${deg}√${inner}` : `√${inner}`
+    )
+    .replace(
+      /\\(?:operatorname|text|mathrm|mathbf|mathcal|mathbb|mathfrak|mathsf|mathit)\{([^{}]+)\}/g,
+      '$1'
+    )
+    .replace(
+      /\\(?:operatorname|text|mathrm|mathbf|mathcal|mathbb|mathfrak|mathsf|mathit)\{([^{}]+)\}/g,
+      '$1'
+    )
+    .replace(
+      /\\(sin|cos|tan|log|exp|det|dim|gcd|lcm|lim|sup|inf|max|min)\b(?=\s*\\|\s*[A-Za-z0-9])/g,
+      '$1 '
+    )
     .replace(/\\([a-zA-Z]+)/g, (_, cmd: string) => TEX_SYMBOL_MAP.get(cmd) ?? cmd)
+    .replace(/\^\{([^{}]+)\}/g, (_, exp: string) => (exp.length === 1 ? `^${exp}` : `^(${exp})`))
+    .replace(/_\{([^{}]+)\}/g, '_$1')
     .replace(/[{}]/g, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -483,7 +653,19 @@ function getNormalizedBasePublicUrl(): string {
   const base = new URL(siteConfig.publicUrl);
   base.search = '';
   base.hash = '';
+  if (!base.pathname.endsWith('/')) {
+    base.pathname = `${base.pathname}/`;
+  }
   return base.toString();
+}
+
+function buildPageCanonicalUrl(pageId: string): string {
+  const baseUrl = getNormalizedBasePublicUrl();
+  const page = getPublicBookPageMap().get(pageId);
+  if (!page || page.id === DEFAULT_HOME_PAGE_ID) {
+    return baseUrl;
+  }
+  return `${baseUrl}${encodeURIComponent(page.id)}/`;
 }
 
 export function buildPublicShareUrl(pageId?: string, sectionId?: string): string {
@@ -492,26 +674,20 @@ export function buildPublicShareUrl(pageId?: string, sectionId?: string): string
     return baseUrl;
   }
 
-  const page = PUBLIC_BOOK_PAGE_MAP.get(pageId);
+  const page = getPublicBookPageMap().get(pageId);
   if (!page) {
     return baseUrl;
   }
 
+  const pageUrl = buildPageCanonicalUrl(page.id);
   if (sectionId) {
     const validSection = page.sections.find((s) => s.id === sectionId);
-    if (validSection) {
-      const editionSuffix = resolveConflictingLegacyShareTarget(page, validSection.id)
-        ? `&${SHARE_EDITION_PARAM}=${CURRENT_SHARE_EDITION}`
-        : '';
-      return `${baseUrl}?page=${encodeURIComponent(page.id)}&section=${encodeURIComponent(validSection.id)}${editionSuffix}`;
+    if (validSection && isValidBookAnchorId(validSection.id)) {
+      return `${pageUrl}#${encodeURIComponent(validSection.id)}`;
     }
   }
 
-  if (page.id === PREFERRED_HOME_PAGE_ID) {
-    return baseUrl;
-  }
-
-  return `${baseUrl}?page=${encodeURIComponent(page.id)}`;
+  return pageUrl;
 }
 
 export function parseInitialShareTarget(search: string): InitialShareTarget {
@@ -521,7 +697,8 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
     return { pageId: DEFAULT_HOME_PAGE_ID };
   }
 
-  const page = PUBLIC_BOOK_PAGE_MAP.get(rawPage);
+  const publicPages = getPublicBookPageMap();
+  const page = publicPages.get(rawPage);
   if (!page) {
     return { pageId: DEFAULT_HOME_PAGE_ID };
   }
@@ -548,7 +725,7 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
 
     const legacyTarget = LEGACY_SECTION_SHARE_ALIASES.get(page.id)?.get(rawSection);
     if (legacyTarget) {
-      const targetPage = PUBLIC_BOOK_PAGE_MAP.get(legacyTarget.pageId);
+      const targetPage = publicPages.get(legacyTarget.pageId);
       if (targetPage && targetPage.sections.some((s) => s.id === legacyTarget.sectionId)) {
         return { pageId: targetPage.id, sectionId: legacyTarget.sectionId };
       }
@@ -566,6 +743,94 @@ export function parseInitialShareTarget(search: string): InitialShareTarget {
   }
 
   return { pageId: page.id };
+}
+
+function getLegacyPageParam(search: string): string {
+  if (!search) {
+    return '';
+  }
+  try {
+    return new URLSearchParams(search).get('page')?.trim() ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function stripKnownBasePath(pathname: string): string {
+  const collapsed = (pathname || '/').replace(/\/{2,}/g, '/');
+  const normalized = collapsed.startsWith('/') ? collapsed : `/${collapsed}`;
+  const candidateBases = Array.from(
+    new Set([getCurrentBasePath(), getPublicBasePath()].filter((b) => b !== '/'))
+  ).sort((a, b) => b.length - a.length);
+
+  for (const base of candidateBases) {
+    const baseNoSlash = base.slice(0, -1);
+    if (normalized === baseNoSlash || normalized === base) {
+      return '';
+    }
+    if (normalized.startsWith(base)) {
+      return normalized.slice(base.length);
+    }
+  }
+  return normalized.replace(/^\/+/, '');
+}
+
+function resolvePathnamePageId(pathname: string): { pageId: string; matched: boolean } {
+  const rel = stripKnownBasePath(pathname);
+  if (!rel || rel === 'index.html') {
+    return { pageId: DEFAULT_HOME_PAGE_ID, matched: true };
+  }
+
+  const candidate = rel.endsWith('/index.html')
+    ? rel.slice(0, -'/index.html'.length)
+    : rel.replace(/\/+$/, '');
+
+  if (!candidate) {
+    return { pageId: DEFAULT_HOME_PAGE_ID, matched: true };
+  }
+  if (candidate.includes('/')) {
+    return { pageId: DEFAULT_HOME_PAGE_ID, matched: false };
+  }
+
+  const decoded = safeDecodeURIComponent(candidate);
+  if (!decoded) {
+    return { pageId: DEFAULT_HOME_PAGE_ID, matched: false };
+  }
+
+  const page = getPublicBookPageMap().get(decoded);
+  if (!page) {
+    return { pageId: DEFAULT_HOME_PAGE_ID, matched: false };
+  }
+
+  return { pageId: page.id, matched: true };
+}
+
+export function resolveBookLocation(
+  loc: Pick<Location, 'pathname' | 'search' | 'hash'>
+): BookLocationTarget {
+  const rawLegacyPage = getLegacyPageParam(loc.search);
+  if (rawLegacyPage) {
+    const legacy = parseInitialShareTarget(loc.search);
+    const legacyAnchor = legacy.sectionId ?? legacy.citeId ?? legacy.itemId;
+    if (legacyAnchor) {
+      return { pageId: legacy.pageId, anchorId: legacyAnchor };
+    }
+    if (getPublicBookPageMap().has(rawLegacyPage)) {
+      const hashAnchor = parseHashAnchor(loc.hash);
+      return hashAnchor
+        ? { pageId: legacy.pageId, anchorId: hashAnchor }
+        : { pageId: legacy.pageId };
+    }
+    return { pageId: legacy.pageId };
+  }
+
+  const resolved = resolvePathnamePageId(loc.pathname);
+  if (!resolved.matched) {
+    return { pageId: resolved.pageId };
+  }
+
+  const anchorId = parseHashAnchor(loc.hash);
+  return anchorId ? { pageId: resolved.pageId, anchorId } : { pageId: resolved.pageId };
 }
 
 export function clearShareQueryParams(): void {
@@ -624,12 +889,128 @@ export function formatSectionShortLabel(page: BookPageNavItem, section: SectionN
   return shortTitle || section.label;
 }
 
+function isColumnSection(section: SectionNavItem): boolean {
+  return section.id.startsWith('col-') || section.label === '余白';
+}
+
+function isExerciseSection(section: SectionNavItem): boolean {
+  return section.tocTitle.includes('演習問題') || section.title.includes('演習問題');
+}
+
+function formatPageFullLabel(page: BookPageNavItem): string {
+  const fullTitle = sanitizeSharePlainText(page.title);
+  if (!fullTitle || fullTitle === page.label) {
+    return page.label;
+  }
+  if (fullTitle.startsWith(page.label)) {
+    return fullTitle;
+  }
+  return `${page.label} ${fullTitle}`;
+}
+
+const SPECIAL_PAGE_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  prologue:
+    'リーマン予想を自分の頭で理解するために作ったオンライン数学書。素数を数える問いが関数の零点とどう結びつくのかを、途中の計算や理由を省かず一行ずつ追う本書の動機と読み方を紹介する。',
+  'theorem-map':
+    'リーマン予想を頂点に、本書で扱う定義・補題・命題・定理どうしのつながりを「まとまり」図や要点図でたどる案内ページ。証明に使う関係や発想・比較・応用・照合の別を切り替えながら全体像を見渡せる。',
+  'theorem-index':
+    '本書に登場する定理・補題・命題・系を初等整数論・複素解析・保型形式・形式検証などの分野別に一覧し、番号や名称・別名から検索できる索引ページ。各項目から該当箇所や定理のつながりへ直接移動できる。',
+  bibliography:
+    '本書で参照する古典数論の原典、リーマンの1859年論文、標準的な教科書、ならびに2026年に公開された形式証明・検証関連の一次資料を整理した参考文献一覧。各文献から本文の引用箇所へ往復できる。'
+};
+
+function buildPageDescription(page: BookPageNavItem): string {
+  if (Object.prototype.hasOwnProperty.call(SPECIAL_PAGE_DESCRIPTIONS, page.id)) {
+    return SPECIAL_PAGE_DESCRIPTIONS[page.id];
+  }
+
+  const fullTitle = sanitizeSharePlainText(page.title);
+  const leadCore =
+    !fullTitle || fullTitle === page.label
+      ? page.label
+      : fullTitle.startsWith(page.label)
+        ? fullTitle
+        : `${page.label}：${fullTitle}`;
+  const firstSentence = /[。？！?!]$/.test(leadCore) ? leadCore : `${leadCore}。`;
+
+  const topicTitles: string[] = [];
+  let hasExercise = false;
+  let hasColumn = false;
+
+  for (const section of page.sections) {
+    if (isColumnSection(section)) {
+      hasColumn = true;
+      continue;
+    }
+    if (isExerciseSection(section)) {
+      hasExercise = true;
+      continue;
+    }
+    const plain = sanitizeSharePlainText(section.tocTitle || section.title);
+    if (plain && !topicTitles.includes(plain)) {
+      topicTitles.push(plain);
+    }
+  }
+
+  const extras =
+    hasExercise && hasColumn
+      ? '演習問題と章末余白コラムを収録。'
+      : hasExercise
+        ? '演習問題を収録。'
+        : hasColumn
+          ? '章末余白コラムを収録。'
+          : '';
+
+  if (topicTitles.length === 0) {
+    return extras
+      ? `${firstSentence}${extras}`
+      : `${firstSentence}${siteConfig.siteTitle}の一章。`;
+  }
+
+  const buildSecondSentence = (topics: string[], truncated: boolean): string => {
+    const joined = topics.join('、');
+    if (extras) {
+      return `${joined}${truncated ? 'などを扱い' : 'を扱い'}、${extras}`;
+    }
+    return `${joined}${truncated ? 'などを扱う。' : 'を扱う。'}`;
+  };
+
+  let chosen = topicTitles;
+  let truncated = false;
+  while (
+    chosen.length > 2 &&
+    firstSentence.length + buildSecondSentence(chosen, truncated).length >
+      MAX_META_DESCRIPTION_LENGTH
+  ) {
+    chosen = chosen.slice(0, -1);
+    truncated = true;
+  }
+
+  return `${firstSentence}${buildSecondSentence(chosen, truncated)}`;
+}
+
+export function bookPageMeta(pageId: string): BookPageMeta {
+  const publicPages = getPublicBookPageMap();
+  const page = publicPages.get(pageId) ?? publicPages.get(DEFAULT_HOME_PAGE_ID);
+  if (!page) {
+    return {
+      title: siteConfig.siteTitle,
+      description: SPECIAL_PAGE_DESCRIPTIONS.prologue,
+      canonical: getNormalizedBasePublicUrl()
+    };
+  }
+  return {
+    title: `${formatPageFullLabel(page)}｜${siteConfig.siteTitle}`,
+    description: buildPageDescription(page),
+    canonical: buildPageCanonicalUrl(page.id)
+  };
+}
+
 function getSectionScopeLabels(
   page: BookPageNavItem,
   section: SectionNavItem
 ): { selectorLabel: string; copyButtonLabel: string } {
-  const isColumn = section.id.startsWith('col-') || section.label === '余白';
-  if (isColumn) {
+  if (isColumnSection(section)) {
     return {
       selectorLabel: 'このコラム',
       copyButtonLabel: 'このコラムのURLをコピー'
@@ -641,9 +1022,7 @@ function getSectionScopeLabels(
       copyButtonLabel: 'この項目のURLをコピー'
     };
   }
-  const isExercise =
-    section.tocTitle.includes('演習問題') || section.title.includes('演習問題');
-  if (isExercise) {
+  if (isExerciseSection(section)) {
     return {
       selectorLabel: 'この演習',
       copyButtonLabel: 'この演習のURLをコピー'
@@ -701,9 +1080,10 @@ function getPageScopeLabels(page: BookPageNavItem): {
 }
 
 function buildTopShareOption(isUnpublishedCurrent: boolean): ShareOption {
+  const publicPages = getPublicBookPageMap();
   const topPage =
-    PUBLIC_BOOK_PAGE_MAP.get(PREFERRED_HOME_PAGE_ID) ??
-    PUBLIC_BOOK_PAGE_MAP.get(DEFAULT_HOME_PAGE_ID);
+    publicPages.get(PREFERRED_HOME_PAGE_ID) ??
+    publicPages.get(DEFAULT_HOME_PAGE_ID);
   const isPrologueTop = topPage?.id === PREFERRED_HOME_PAGE_ID;
   return {
     scope: 'top',
@@ -723,7 +1103,7 @@ export function buildShareOptions(
   activePage: BookPageNavItem,
   activeSection?: SectionNavItem
 ): ShareOption[] {
-  const publicPage = PUBLIC_BOOK_PAGE_MAP.get(activePage.id);
+  const publicPage = getPublicBookPageMap().get(activePage.id);
   if (!publicPage) {
     return [buildTopShareOption(true)];
   }

@@ -6,6 +6,7 @@ import {
   type InlineToken,
   type MarkdownBlock
 } from './markdownParser';
+import { assignSearchAnchorsToPreparedBlocks } from './searchAnchors';
 
 export type CitationContainerKind =
   | 'prose'
@@ -251,6 +252,7 @@ export function preparePageMarkdownWithCitations(
     : null;
 
   if (pageId === 'bibliography') {
+    assignSearchAnchorsToPreparedBlocks(pageId, parsedMain, parsedExercises, splitContent);
     return {
       parsedMain,
       parsedExercises,
@@ -438,6 +440,8 @@ export function preparePageMarkdownWithCitations(
     }
   }
 
+  assignSearchAnchorsToPreparedBlocks(pageId, parsedMain, parsedExercises, splitContent);
+
   return {
     parsedMain,
     parsedExercises,
@@ -478,7 +482,7 @@ function tokensContainTargetAnchor(tokens: InlineToken[], anchorId: string): boo
 
 function blocksContainTargetAnchor(blocks: MarkdownBlock[], anchorId: string): boolean {
   for (const blk of blocks) {
-    if ('id' in blk && blk.id === anchorId) {
+    if (('id' in blk && blk.id === anchorId) || blk.searchId === anchorId) {
       return true;
     }
     switch (blk.type) {
@@ -572,7 +576,7 @@ export function findPrerequisiteItemIdByAnchor(
 ): string | undefined {
   if (!anchorId) return undefined;
   for (const item of items) {
-    if (blocksContainTargetAnchor(item.blocks, anchorId)) {
+    if (item.id === anchorId || blocksContainTargetAnchor(item.blocks, anchorId)) {
       return item.id;
     }
   }

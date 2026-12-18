@@ -69,12 +69,18 @@ export function ProofBlock({ id, children }: ProofBlockProps) {
 interface CalculationAccordionProps {
   id?: string;
   summary: ReactNode;
+  defaultOpen?: boolean;
   children: ReactNode;
 }
 
-export function CalculationAccordion({ id, summary, children }: CalculationAccordionProps) {
+export function CalculationAccordion({
+  id,
+  summary,
+  defaultOpen = false,
+  children
+}: CalculationAccordionProps) {
   return (
-    <details id={id} className="calc-accordion">
+    <details id={id} className="calc-accordion" open={defaultOpen || undefined}>
       <summary className="calc-accordion-summary">
         <span>{summary}</span>
         <span className="calc-accordion-chevron" aria-hidden="true">

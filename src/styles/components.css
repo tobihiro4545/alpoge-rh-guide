@@ -61,6 +61,22 @@
   background-color: var(--bg-accent-soft);
 }
 
+.prereq-item-summary {
+  list-style: none;
+}
+
+.prereq-item-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prereq-item-details .prereq-item-toggle::before {
+  content: '+';
+}
+
+.prereq-item-details[open] .prereq-item-toggle::before {
+  content: '−';
+}
+
 .prereq-item-name {
   font-size: calc(var(--font-size-wb) * 0.94);
   font-weight: 600;
@@ -112,6 +128,7 @@
   font-size: calc(var(--font-size-wb) * 0.88);
   font-weight: 600;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -123,6 +140,7 @@
 .prereq-source-link:hover {
   border-color: var(--accent);
   background-color: var(--bg-sub);
+  color: var(--accent);
 }
 
 /* 記載箇所ジャンプ後の復帰ピルバー */
@@ -1052,6 +1070,7 @@
   flex-direction: column;
   gap: 4px;
   text-align: left;
+  text-decoration: none;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
@@ -1073,6 +1092,7 @@
 .chapter-pager-btn:hover {
   border-color: var(--accent);
   background-color: var(--bg-accent-soft);
+  color: var(--text-main);
 }
 
 .chapter-pager-dir {
@@ -1558,4 +1578,24 @@
     max-height: 176px;
     padding: 5px 4px 5px 8px;
   }
+}
+
+/* 左目次リンク化時のデフォルト下線抑止 */
+a.toc-chapter-btn {
+  text-decoration: none;
+}
+
+/* 静的HTML（SSR）表示：PC幅でもインライン注釈・前提知識を表示し、1カラムで読めるようにする */
+.static-book .tufte-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.static-book .margin-column {
+  display: none;
+}
+
+.static-book .inline-margin-only {
+  display: block;
+  margin: 18px 0 24px;
 }

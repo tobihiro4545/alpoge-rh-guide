@@ -331,3 +331,97 @@
     white-space: nowrap;
   }
 }
+
+/* ==========================================================================
+   静的 HTML（JS なし）向けネイティブ MathML 表示・横スクロール制御
+   ========================================================================== */
+
+/* KaTeX 既定 CSS のスクリーンリーダー専用クリップで MathML が隠れないようにする */
+.static-book .katex .katex-mathml,
+.static-book .katex-mathml {
+  position: static;
+  -webkit-clip-path: none;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+/* ディスプレイ数式：幅を問わず式番号を保ちつつ横スクロール可能にする */
+.static-book .math-display-row > .math-display-scroll {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 8px;
+}
+
+.static-book .math-display-scroll > .math-native {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+}
+
+.static-book .math-display-scroll > .math-native > .katex {
+  display: block;
+}
+
+/* 注釈・前提知識カード内の独立数式ラッパー */
+.static-book .prereq-formula-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.static-book .prereq-formula-wrap > .math-inline-wrap,
+.static-book .prereq-formula-wrap > .math-inline-wrap.is-static-wide {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  overflow: visible;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+/* 長いインライン数式・表・見出し内数式が狭いスマホでページをはみ出さないようにする */
+.static-book .math-inline-wrap.is-static-wide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  vertical-align: middle;
+  padding: 0.12em 0.05em;
+}
+
+.static-book .md-table-cell-label,
+.static-book .md-table-cell-value {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 0.12em;
+}
+
+.static-book .calc-accordion-summary > span:first-child,
+.static-book .margin-note-summary > span:not(.margin-note-num),
+.static-book .prereq-item-name {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* SSR フォールバック（原文 TeX の安全な可読表示） */
+.static-book .math-static-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.static-book .math-display-scroll > .math-native.math-static-fallback {
+  width: auto;
+  max-width: 100%;
+  white-space: pre-wrap;
+  text-align: left;
+}

@@ -57,11 +57,14 @@ const RESOLVED_VIRTUAL_BIB_BACKLINKS_ID = `\0${VIRTUAL_BIB_BACKLINKS_ID}`;
 const VIRTUAL_THEOREM_GUIDE_ID = 'virtual:theorem-guide';
 const RESOLVED_VIRTUAL_THEOREM_GUIDE_ID = `\0${VIRTUAL_THEOREM_GUIDE_ID}`;
 const INITIAL_PAGE_ID = 'prologue';
+const PROD_BASE = '/alpoge-rh-guide/';
+const DEV_SEARCH_INDEX_PATH = '/__book-search.json';
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CHAPTERS_JSON_PATH = path.join(ROOT_DIR, 'macros', 'chapters.json');
 const CHAPTERS_DIR = path.join(ROOT_DIR, 'chapters');
 const EXERCISES_DIR = path.join(ROOT_DIR, 'exercises');
 const THEOREMS_DATA_DIR = path.join(ROOT_DIR, 'src', 'data', 'theorems');
+const BOOK_CATALOG_PATH = path.join(ROOT_DIR, 'src', 'data', 'bookCatalog.ts');
 
 // 公開章の本文・演習から参照される図IDとコンポーネントの対応表（writing 章の専用図は公開されるまで一切 import されない）
 const FIGURE_IMPORTS: Record<string, FigureImportSpec> = {
@@ -261,6 +264,18 @@ function isTheoremGuideDataPath(file: string): boolean {
   return norm.includes('/src/data/theorems/') || norm.endsWith('/src/data/theorems');
 }
 
+function isSearchIndexSourcePath(file: string): boolean {
+  if (isBookContentPath(file) || isTheoremGuideDataPath(file)) {
+    return true;
+  }
+  const norm = file.replace(/\\/g, '/');
+  return (
+    norm.includes('/src/data/') ||
+    norm.includes('/src/utils/') ||
+    norm.endsWith('/src/entry-ssg.tsx')
+  );
+}
+
 const BOOK_VIRTUAL_IDS = [
   RESOLVED_VIRTUAL_INDEX_ID,
   RESOLVED_VIRTUAL_BIB_BACKLINKS_ID,
@@ -302,6 +317,15 @@ function invalidateVirtualModules(
 function publishedBookContentPlugin(): Plugin {
   let cachedCatalog: PublishedCatalog | null = null;
   let isBuild = false;
+  let cachedDevSearchJson: string | null = null;
+  let inFlightDevSearchJson: Promise<string> | null = null;
+  let devSearchGeneration = 0;
+
+  const clearDevSearchCache = () => {
+    devSearchGeneration += 1;
+    cachedDevSearchJson = null;
+    inFlightDevSearchJson = null;
+  };
 
   const getPublishedCatalog = (): PublishedCatalog => {
     if (!cachedCatalog) {
@@ -311,12 +335,23 @@ function publishedBookContentPlugin(): Plugin {
   };
 
   const invalidateForFile = (server: ViteDevServer, file: string): ModuleNode[] | null => {
+    if (isSearchIndexSourcePath(file)) {
+      clearDevSearchCache();
+    }
     if (isBookContentPath(file)) {
       cachedCatalog = null;
       return invalidateVirtualModules(server, BOOK_VIRTUAL_IDS, true, file);
     }
     if (isTheoremGuideDataPath(file)) {
-      return invalidateVirtualModules(server, [RESOLVED_VIRTUAL_THEOREM_GUIDE_ID], false, file);
+      const affected = invalidateVirtualModules(server, [RESOLVED_VIRTUAL_THEOREM_GUIDE_ID], false, file);
+      const catalogMods = server.moduleGraph.getModulesByFile(BOOK_CATALOG_PATH.replace(/\\/g, '/'));
+      if (catalogMods) {
+        for (const mod of catalogMods) {
+          server.moduleGraph.invalidateModule(mod);
+          affected.push(mod);
+        }
+      }
+      return affected;
     }
     return null;
   };
@@ -333,6 +368,9 @@ function publishedBookContentPlugin(): Plugin {
       if (isBookContentPath(id)) {
         cachedCatalog = null;
       }
+      if (isSearchIndexSourcePath(id)) {
+        clearDevSearchCache();
+      }
     },
     resolveId(id) {
       if (id === VIRTUAL_INDEX_ID) return RESOLVED_VIRTUAL_INDEX_ID;
@@ -341,7 +379,7 @@ function publishedBookContentPlugin(): Plugin {
       if (id.startsWith(VIRTUAL_PAGE_PREFIX)) return `\0${id}`;
       return undefined;
     },
-    load(id) {
+    load(id, options) {
       if (id === RESOLVED_VIRTUAL_INDEX_ID) {
         this.addWatchFile(CHAPTERS_JSON_PATH);
 
@@ -516,6 +554,14 @@ function publishedBookContentPlugin(): Plugin {
           rawExerciseMarkdown = fs.readFileSync(target.exerciseAbsPath, 'utf8');
         }
 
+        if (options?.ssr) {
+          return [
+            `export const rawMarkdown = ${JSON.stringify(rawMarkdown)};`,
+            `export const rawExerciseMarkdown = ${rawExerciseMarkdown === undefined ? 'undefined' : JSON.stringify(rawExerciseMarkdown)};`,
+            'export const figures = {};'
+          ].join('\n');
+        }
+
         const figureIds = extractUsedFigureIds(
           rawExerciseMarkdown ? [rawMarkdown, rawExerciseMarkdown] : [rawMarkdown]
         );
@@ -543,6 +589,9 @@ function publishedBookContentPlugin(): Plugin {
     },
     configureServer(server) {
       const onFsEvent = (file: string, triggerReload: boolean) => {
+        if (isSearchIndexSourcePath(file)) {
+          clearDevSearchCache();
+        }
         if (!triggerReload) {
           if (isBookContentPath(file)) cachedCatalog = null;
           return;
@@ -555,6 +604,57 @@ function publishedBookContentPlugin(): Plugin {
       server.watcher.on('add', (file) => onFsEvent(file, true));
       server.watcher.on('unlink', (file) => onFsEvent(file, true));
       server.watcher.on('change', (file) => onFsEvent(file, false));
+
+      server.middlewares.use(async (req, res, next) => {
+        const reqUrl = req.url ?? '';
+        const pathname = reqUrl.split('?')[0];
+        if (pathname !== DEV_SEARCH_INDEX_PATH || (req.method !== 'GET' && req.method !== 'HEAD')) {
+          next();
+          return;
+        }
+
+        try {
+          let body = cachedDevSearchJson;
+          if (body === null) {
+            if (!inFlightDevSearchJson) {
+              const gen = devSearchGeneration;
+              const promise = server
+                .ssrLoadModule('/src/entry-ssg.tsx')
+                .then((mod) => {
+                  if (typeof mod.buildBookSearchIndex !== 'function') {
+                    throw new Error('src/entry-ssg.tsx does not export buildBookSearchIndex');
+                  }
+                  return mod.buildBookSearchIndex();
+                })
+                .then((rows) => {
+                  const json = JSON.stringify(rows);
+                  if (gen === devSearchGeneration) {
+                    cachedDevSearchJson = json;
+                  }
+                  return json;
+                })
+                .finally(() => {
+                  if (inFlightDevSearchJson === promise) {
+                    inFlightDevSearchJson = null;
+                  }
+                });
+              inFlightDevSearchJson = promise;
+            }
+            body = await inFlightDevSearchJson;
+          }
+
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          if (req.method === 'HEAD') {
+            res.end();
+          } else {
+            res.end(body);
+          }
+        } catch (err) {
+          next(err);
+        }
+      });
     },
     handleHotUpdate({ file, modules, server }) {
       const affected = invalidateForFile(server, file);
@@ -571,20 +671,28 @@ function publishedBookContentPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), publishedBookContentPlugin()],
-  base: './',
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          const norm = id.replace(/\\/g, '/');
-          if (norm.includes('/node_modules/katex/') && !norm.endsWith('.css')) {
-            return 'katex';
+export default defineConfig(({ command, isSsrBuild, isPreview }) => {
+  const base = command === 'build' || isPreview ? PROD_BASE : '/';
+
+  return {
+    plugins: [react(), publishedBookContentPlugin()],
+    base,
+    ...(isSsrBuild
+      ? {}
+      : {
+          build: {
+            rollupOptions: {
+              output: {
+                manualChunks(id) {
+                  const norm = id.replace(/\\/g, '/');
+                  if (norm.includes('/node_modules/katex/') && !norm.endsWith('.css')) {
+                    return 'katex';
+                  }
+                  return undefined;
+                }
+              }
+            }
           }
-          return undefined;
-        }
-      }
-    }
-  }
+        })
+  };
 });

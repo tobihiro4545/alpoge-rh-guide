@@ -2132,6 +2132,27 @@ function shouldObserveInline(tex: string): boolean {
 }
 
 // ============================================================================
+// 静的 HTML（SSR）向け軽量 MathML 描画（クライアントビルドでは除去される）
+// ============================================================================
+
+function isStaticWideInlineTex(tex: string): boolean {
+  return tex.length >= 24 || tex.includes('\\begin{');
+}
+
+function renderStaticKatex(tex: string, displayMode: boolean): string | null {
+  try {
+    return katex.renderToString(tex, {
+      displayMode,
+      output: 'mathml',
+      throwOnError: false,
+      strict: false
+    });
+  } catch {
+    return null;
+  }
+}
+
+// ============================================================================
 // 公開コンポーネント（既存の MathInline / MathBlock インターフェースを維持）
 // ============================================================================
 
@@ -2139,7 +2160,21 @@ interface MathInlineProps {
   tex: string;
 }
 
-export function MathInline({ tex }: MathInlineProps) {
+function renderStaticMathInline({ tex }: MathInlineProps) {
+  const wideClass = isStaticWideInlineTex(tex) ? ' is-static-wide' : '';
+  const html = renderStaticKatex(tex, false);
+  if (html === null) {
+    return <span className={`math-inline-wrap${wideClass} math-static-fallback`}>{tex}</span>;
+  }
+  return (
+    <span
+      className={`math-inline-wrap${wideClass}`}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+function ClientMathInline({ tex }: MathInlineProps) {
   const spanRef = useRef<HTMLSpanElement>(null);
 
   const html = useMemo(() => renderKatexSafe(tex, false, true), [tex]);
@@ -2181,13 +2216,39 @@ export function MathInline({ tex }: MathInlineProps) {
   );
 }
 
+export function MathInline(props: MathInlineProps) {
+  if (import.meta.env.SSR) {
+    return renderStaticMathInline(props);
+  }
+  return <ClientMathInline {...props} />;
+}
+
 interface MathBlockProps {
   tex: string;
   eqNumber?: string;
   id?: string;
 }
 
-export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
+function renderStaticMathBlock({ tex, eqNumber, id }: MathBlockProps) {
+  const html = renderStaticKatex(tex, true);
+  return (
+    <span
+      className={`math-display-row${eqNumber ? ' has-eq-number' : ''}`}
+      id={id}
+    >
+      <span className="math-display-scroll">
+        {html === null ? (
+          <span className="math-native math-static-fallback">{tex}</span>
+        ) : (
+          <span className="math-native" dangerouslySetInnerHTML={{ __html: html }} />
+        )}
+      </span>
+      {eqNumber ? <span className="math-eq-number">({eqNumber})</span> : null}
+    </span>
+  );
+}
+
+function ClientMathBlock({ tex, eqNumber, id }: MathBlockProps) {
   const rowRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const entryRef = useRef<BlockEntry | null>(null);
@@ -2348,4 +2409,11 @@ export function MathBlock({ tex, eqNumber, id }: MathBlockProps) {
       {eqNumber ? <span className="math-eq-number">({eqNumber})</span> : null}
     </div>
   );
+}
+
+export function MathBlock(props: MathBlockProps) {
+  if (import.meta.env.SSR) {
+    return renderStaticMathBlock(props);
+  }
+  return <ClientMathBlock {...props} />;
 }

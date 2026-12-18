@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { BookPageNavItem, FontSizeScale, SectionNavItem, ThemeMode } from '../types/content';
+import { BookSearch } from './BookSearch';
 import { ShareMenu } from './ShareMenu';
 
 interface HeaderProps {
@@ -14,6 +15,7 @@ interface HeaderProps {
   onChangeFontSize: (size: FontSizeScale) => void;
   onOpenMobileDrawer: () => void;
   onSelectHomeChapter: () => void;
+  onBookSearchNavigate: (pageId: string, anchorId?: string) => void;
 }
 
 const FONT_SIZE_OPTIONS: { value: FontSizeScale; label: string }[] = [
@@ -33,7 +35,8 @@ export function Header({
   onToggleTheme,
   onChangeFontSize,
   onOpenMobileDrawer,
-  onSelectHomeChapter
+  onSelectHomeChapter,
+  onBookSearchNavigate
 }: HeaderProps) {
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
   const displayMenuRef = useRef<HTMLDivElement>(null);
@@ -100,6 +103,7 @@ export function Header({
       </div>
 
       <div className="header-right">
+        <BookSearch onNavigate={onBookSearchNavigate} />
         <ShareMenu activePage={activePage} activeSection={activeSection} />
 
         <div className="desktop-display-controls">

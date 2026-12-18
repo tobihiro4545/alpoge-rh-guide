@@ -28,7 +28,7 @@ export interface DagNode {
   label: string;
 }
 
-export type MarkdownBlock =
+type MarkdownBlockBase =
   | { type: 'heading'; level: 1 | 2 | 3 | 4; id?: string; tokens: InlineToken[] }
   | {
       type: 'paragraph';
@@ -91,6 +91,8 @@ export type MarkdownBlock =
       blocks: MarkdownBlock[];
     }
   | { type: 'hr' };
+
+export type MarkdownBlock = MarkdownBlockBase & { searchId?: string };
 
 export interface ListItemAst {
   marginAnchorId?: string;
