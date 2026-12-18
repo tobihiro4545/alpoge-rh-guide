@@ -121,7 +121,7 @@ $$
 この積分表示において、$u = 0$の近傍以外の寄与が$N \to \infty$で消滅することを保証するのが、次に証明する**リーマン＝ルベーグの補題**（Riemann–Lebesgue lemma）の区分的連続版である<!--mn:mn-21-1-->。
 
 ::: margin mn-21-1 | 高速振動の積分がゼロへ潰れる理由 | リーマン＝ルベーグの補題
-$\sin(\lambda u)$や$e^{i\lambda u}$のように周波数$\lambda \to \infty$で激しく符号を反転させる波を滑らかな重み$\varphi(u)$に掛けて積分すると、隣り合う山と谷の面積が打ち消し合い、部分積分1回分の$\frac{1}{\lambda}$の速さでゼロへ潰れます。区分的連続関数$\psi$の場合も、各連続小区間ごとに連続延長して折れ線（区分的$C^1$級関数）で一様近似してから部分積分すれば、ルベーグ積分なしで完全に証明できます。
+$\sin(\lambda u)$や$e^{i\lambda u}$のように周波数$\lambda \to \infty$で激しく符号を反転させる波を$C^1$級の滑らかな重み$\varphi(u)$に掛けて積分すると、隣り合う山と谷の面積が打ち消し合い、部分積分1回分の$\frac{1}{\lvert\lambda\rvert}$の速さでゼロへ潰れます。一般の区分的連続関数$\psi$でも、各連続小区間ごとに連続延長して折れ線（区分的$C^1$級関数）で一様近似してから部分積分すれば、ルベーグ積分なしで極限が$0$になることを証明できます。ただし近似誤差を詰めるたびに折れ線の傾きの定数が変わるため、区分的連続性だけの仮定ではこの証明から$1/\lvert\lambda\rvert$という収束の速さまで主張しているわけではありません。
 :::
 
 <a id="lem-21-1"></a>
@@ -542,10 +542,10 @@ $$
 2. シフト$x \in [0, 1]$を動かして、$0 < x < 1$では双対側に$\cos(2\pi n x)$因子が現れて正負の項が打ち消し合いながら周期和$F_t(x) = \sum_{m\in\mathbb{Z}} e^{-\pi t(x+m)^2}$の極限に一致する様子と、$t$が小さいほど$F_t(x)$が定数$1/\sqrt{t}$へ平坦化する挙動を観察しよう（なお$x = 0, 1$では$\cos(2\pi n x)$因子はすべて$1$となり無限和はいずれも$\theta(t)$に一致するが、$x = 1$の空間側有限打切り和は$x = 0$の有限和と必ずしも同じではない）。
 :::
 
-::: tip ここを覚えておこう（後の章への伏線）：何を足す対象が変わるかで$3$度主役になるテータ反転
-本章の<!--ref:poisson-theta#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref-->は、何を足し上げるかに応じて第V部から第XV部まで形を変えながら$3$度主役になります。
+::: tip ここを覚えておこう（後の章への伏線）：ポアソン和とガウス自己双対性の発想がどんな和に広がるか
+周期化によるポアソン和公式にガウス関数の自己双対性を組み合わせる本章の発想は、何を足し上げるかに応じて、単一の定理番号の使い回しではなく用いる公式自体を広げながら次の$3$つの和へ展開します。
 1. **整数$\mathbb{Z}$上のガウス和：1859年リーマン論文の第2証明（第V部・<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->）**
-   $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を$\theta(1/t) = \sqrt{t}\,\theta(t)$で折り返すと、上の境界項から$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出し、関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
+   $\operatorname{Re} s > 1$で成り立つメリン積分$\pi^{-s/2}\Gamma(s/2)\zeta(s) = \int_0^\infty \frac{\theta(t)-1}{2}t^{s/2-1}\,dt$の$[0, 1]$区間を<!--ref:poisson-theta#thm-21-3|定理 {n}.3-->[定理 21.3](#thm-21-3)<!--/ref--> (2) のテータ反転$\theta(1/t) = \sqrt{t}\,\theta(t)$そのもので折り返すと、上の境界項から$\frac{1}{s - 1} - \frac{1}{s} = -\frac{1}{s(1 - s)}$が飛び出し、関数等式$\xi(s) = \xi(1 - s)$が一瞬で完結します。
 2. **周期的指標$\chi(n)$付きの整数和：ディリクレ$L$関数の関数等式（第IX部・<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->）**
    <!--ref:poisson-theta#thm-21-2|定理 {n}.2-->[定理 21.2](#thm-21-2)<!--/ref--> (4)（シフト・変調付きポアソン和公式）とガウス和$G(\chi)$を組み合わせることで、原始指標$\chi \bmod q$に付随するテータ級数$\theta(t, \chi)$の反転公式が得られ、ディリクレ$L$関数$L(s, \chi)$の関数等式が証明されます。
 3. **高次元格子上のベクトル和：格子テータ級数と連鎖テータリフト（第XI部・<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->、第XII部・<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->、第XIV部〜第XV部・<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
