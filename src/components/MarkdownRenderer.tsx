@@ -10,6 +10,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode
 } from 'react';
+import ch01LogIntegralSvgRaw from '../../chapters/figures/ch01-log-integral.svg?raw';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type {
   FigureComponentMap,
@@ -23,7 +24,7 @@ import {
   type MarkdownBlock
 } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
-import { buildCitationRelativeHref, isPlainNavigationClick } from '../utils/shareLink';
+import { bookHref, isPlainNavigationClick } from '../utils/shareLink';
 import {
   BibBacklinksInline,
   BibBacklinksPanel,
@@ -78,6 +79,10 @@ export function CitationRenderScopeProvider({
 const EMPTY_FIGURES: FigureComponentMap = {};
 const PageFiguresContext = createContext<FigureComponentMap>(EMPTY_FIGURES);
 
+const STATIC_CH01_LOG_INTEGRAL_SRC = import.meta.env.SSR
+  ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ch01LogIntegralSvgRaw.trim())}`
+  : '';
+
 export function PageFiguresProvider({
   figures,
   children
@@ -112,7 +117,7 @@ function CitationRefLink({
   children
 }: CitationRefLinkProps) {
   const scope = useContext(CitationRenderScopeContext);
-  const href = buildCitationRelativeHref(targetPageId, anchorId ?? bibTargetId);
+  const href = bookHref(targetPageId, anchorId ?? bibTargetId);
 
   const handleClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     if (!isPlainNavigationClick(e)) {
@@ -134,7 +139,8 @@ function CitationRefLink({
     );
   }
 
-  const domAnchorId = scope === 'margin-inline' ? `${citationId}--inline` : citationId;
+  const domAnchorId =
+    !import.meta.env.SSR && scope === 'margin-inline' ? `${citationId}--inline` : citationId;
 
   return (
     <>
@@ -164,7 +170,7 @@ function InlineAnchorTarget({ id }: { id: string }) {
   if (scope === 'table-cell-label') {
     return null;
   }
-  const domId = scope === 'margin-inline' ? `${id}--inline` : id;
+  const domId = !import.meta.env.SSR && scope === 'margin-inline' ? `${id}--inline` : id;
   return <span id={domId} className="inline-anchor-target" />;
 }
 
@@ -201,7 +207,7 @@ function BibEntryParagraph({
 
   return (
     <div
-      id={block.id}
+      id={block.id ?? block.searchId}
       className="prose-block bib-entry-block"
       data-bib-entry={primaryBibId}
     >
@@ -386,8 +392,11 @@ function getFigureShortLabel(title: string, figureId: string): string | undefine
 }
 
 interface FigureGuideProps {
+  blockId: string;
+  blockSearchId?: string;
   figureId: string;
   figureTitle: string;
+  titleTokens: InlineToken[];
   captionTokens: InlineToken[];
   captionLines: InlineToken[][];
   currentPageId: string;
@@ -398,8 +407,11 @@ interface FigureGuideProps {
 }
 
 function FigureGuide({
+  blockId,
+  blockSearchId,
   figureId,
   figureTitle,
+  titleTokens,
   captionTokens,
   captionLines,
   currentPageId,
@@ -415,11 +427,18 @@ function FigureGuide({
   useLayoutEffect(() => {
     if (!autoExpandAnchor) return;
     if (lastHandledTokenRef.current === autoExpandAnchor.token) return;
-    if (tokensContainAnchorId(captionTokens, autoExpandAnchor.anchorId)) {
+    const targetId = autoExpandAnchor.anchorId;
+    const matchesFigure =
+      targetId === blockId ||
+      (blockSearchId !== undefined && targetId === blockSearchId) ||
+      targetId === figureId ||
+      tokensContainAnchorId(titleTokens, targetId) ||
+      tokensContainAnchorId(captionTokens, targetId);
+    if (matchesFigure) {
       lastHandledTokenRef.current = autoExpandAnchor.token;
       setIsOpen(true);
     }
-  }, [autoExpandAnchor, captionTokens]);
+  }, [autoExpandAnchor, blockId, blockSearchId, figureId, titleTokens, captionTokens]);
 
   const internalRefs = useMemo(
     () => extractFigureInternalRefs(captionTokens, currentPageId),
@@ -454,9 +473,12 @@ function FigureGuide({
             {internalRefs.map((ref) => (
               <a
                 key={ref.key}
-                href={`#${ref.anchorId ?? ref.pageId}`}
+                href={bookHref(ref.pageId, ref.anchorId)}
                 className="figure-guide-ref-link"
                 onClick={(e) => {
+                  if (!isPlainNavigationClick(e)) {
+                    return;
+                  }
                   e.preventDefault();
                   onNavigateInternal(ref.pageId, ref.anchorId);
                 }}
@@ -483,6 +505,96 @@ function FigureGuide({
         </div>
       )}
     </div>
+  );
+}
+
+interface StaticFigureCardProps {
+  blockId?: string;
+  figureId: string;
+  figureTitle: string;
+  titleTokens: InlineToken[];
+  captionTokens: InlineToken[];
+  captionLines: InlineToken[][];
+  currentPageId: string;
+  onNavigateInternal: InternalNavigateHandler;
+  onJumpMarginNote?: (noteId: string) => void;
+  marginNotesById?: Record<string, MarginNoteItem>;
+}
+
+function StaticFigureCard({
+  blockId,
+  figureId,
+  figureTitle,
+  titleTokens,
+  captionTokens,
+  captionLines,
+  currentPageId,
+  onNavigateInternal,
+  onJumpMarginNote,
+  marginNotesById
+}: StaticFigureCardProps) {
+  const hasTitle = titleTokens.length > 0;
+  const accessibleLabel =
+    (hasTitle ? inlineTokensToPlainText(titleTokens) : figureTitle).trim() || figureId;
+  const internalRefs = extractFigureInternalRefs(captionTokens, currentPageId);
+  const hasCaption = captionLines.length > 0;
+
+  return (
+    <figure
+      id={blockId}
+      className="inline-figure-card"
+      data-figure-id={figureId}
+      aria-label={accessibleLabel}
+    >
+      <figcaption className="inline-figure-caption">
+        <strong>
+          {hasTitle
+            ? renderInlineTokens(
+                titleTokens,
+                currentPageId,
+                onNavigateInternal,
+                onJumpMarginNote,
+                marginNotesById
+              )
+            : accessibleLabel}
+        </strong>
+      </figcaption>
+      <p className="inline-figure-caption">
+        この対話型図解は JavaScript を有効にすると操作できます。
+      </p>
+      {hasCaption && (
+        <div className="figure-guide">
+          {internalRefs.length > 0 && (
+            <div className="figure-guide-bar">
+              <span className="figure-guide-refs">
+                {internalRefs.map((ref) => (
+                  <a
+                    key={ref.key}
+                    href={bookHref(ref.pageId, ref.anchorId)}
+                    className="figure-guide-ref-link"
+                  >
+                    {renderInlineTokens(ref.labelTokens, currentPageId, onNavigateInternal)}
+                  </a>
+                ))}
+              </span>
+            </div>
+          )}
+          <CalculationAccordion summary="図の読み方" defaultOpen>
+            {captionLines.map((lineTokens, lineIdx) => (
+              <p key={lineIdx}>
+                {renderInlineTokens(
+                  lineTokens,
+                  currentPageId,
+                  onNavigateInternal,
+                  onJumpMarginNote,
+                  marginNotesById
+                )}
+              </p>
+            ))}
+          </CalculationAccordion>
+        </div>
+      )}
+    </figure>
   );
 }
 
@@ -555,6 +667,20 @@ export function renderInlineTokens(
         return <InlineAnchorTarget key={idx} id={tok.id} />;
       case 'marginRef': {
         const num = marginNotesById?.[tok.noteId]?.markerNumber ?? tok.markerNumber;
+        if (import.meta.env.SSR) {
+          return (
+            <a
+              key={idx}
+              href={`#inline-${tok.noteId}`}
+              className="margin-marker"
+              style={{ textDecoration: 'none' }}
+              data-margin-anchor={tok.noteId}
+              aria-label={`マージンノート 注${num} へ移動`}
+            >
+              注{num}
+            </a>
+          );
+        }
         return (
           <button
             key={idx}
@@ -627,8 +753,11 @@ export function renderInlineTokens(
         return (
           <a
             key={idx}
-            href={`#${resolved.anchorId ?? targetPage.id}`}
+            href={bookHref(targetPage.id, resolved.anchorId)}
             onClick={(e) => {
+              if (!isPlainNavigationClick(e)) {
+                return;
+              }
               e.preventDefault();
               onNavigateInternal(targetPage.id, resolved.anchorId);
             }}
@@ -779,35 +908,38 @@ export function MarkdownRenderer({
           </div>
         )}
         <div className="exercise-cards-stack">
-          {cards.map((card, cIdx) => (
-            <section
-              key={card.heading.id ?? cIdx}
-              id={card.heading.id}
-              className="exercise-card"
-              aria-label="演習問題"
-            >
-              <h3 className="exercise-card-title">
-                {renderInlineTokens(
-                  card.heading.tokens,
-                  currentPageId,
-                  onNavigateInternal,
-                  onJumpMarginNote,
-                  marginNotesById
-                )}
-              </h3>
-              <div className="exercise-card-body">
-                <MarkdownRenderer
-                  blocks={card.body}
-                  currentPageId={currentPageId}
-                  marginNotesById={marginNotesById}
-                  onJumpMarginNote={onJumpMarginNote}
-                  onNavigateInternal={onNavigateInternal}
-                  onNavigateSourceRef={onNavigateSourceRef}
-                  autoExpandAnchor={autoExpandAnchor}
-                />
-              </div>
-            </section>
-          ))}
+          {cards.map((card, cIdx) => {
+            const cardId = card.heading.id ?? card.heading.searchId;
+            return (
+              <section
+                key={cardId ?? cIdx}
+                id={cardId}
+                className="exercise-card"
+                aria-label="演習問題"
+              >
+                <h3 className="exercise-card-title">
+                  {renderInlineTokens(
+                    card.heading.tokens,
+                    currentPageId,
+                    onNavigateInternal,
+                    onJumpMarginNote,
+                    marginNotesById
+                  )}
+                </h3>
+                <div className="exercise-card-body">
+                  <MarkdownRenderer
+                    blocks={card.body}
+                    currentPageId={currentPageId}
+                    marginNotesById={marginNotesById}
+                    onJumpMarginNote={onJumpMarginNote}
+                    onNavigateInternal={onNavigateInternal}
+                    onNavigateSourceRef={onNavigateSourceRef}
+                    autoExpandAnchor={autoExpandAnchor}
+                  />
+                </div>
+              </section>
+            );
+          })}
         </div>
       </>
     );
@@ -821,11 +953,12 @@ export function MarkdownRenderer({
             return <hr key={idx} className="section-divider" />;
 
           case 'heading': {
+            const headingId = blk.id ?? blk.searchId;
             if (blk.level === 2) {
               return (
                 <h2
                   key={idx}
-                  id={blk.id}
+                  id={headingId}
                   className="section-heading"
                   data-margin-anchor={blk.id}
                 >
@@ -841,7 +974,7 @@ export function MarkdownRenderer({
             }
             if (blk.level === 3) {
               return (
-                <h3 key={idx} id={blk.id} className="subsection-heading">
+                <h3 key={idx} id={headingId} className="subsection-heading">
                   {renderInlineTokens(
                     blk.tokens,
                     currentPageId,
@@ -853,7 +986,7 @@ export function MarkdownRenderer({
               );
             }
             return (
-              <h4 key={idx} id={blk.id} className="minor-heading">
+              <h4 key={idx} id={headingId} className="minor-heading">
                 {renderInlineTokens(
                   blk.tokens,
                   currentPageId,
@@ -887,7 +1020,7 @@ export function MarkdownRenderer({
               }
             }
             return (
-              <div key={idx} id={blk.id} className="prose-block">
+              <div key={idx} id={blk.id ?? blk.searchId} className="prose-block">
                 <p>
                   {renderInlineTokens(
                     blk.tokens,
@@ -926,12 +1059,18 @@ export function MarkdownRenderer({
           case 'marginBlock': {
             const note = marginNotesById?.[blk.noteId];
             if (!note) return null;
+            const inlineAnchorId = `inline-${note.id}`;
             return (
-              <div key={idx} id={`inline-${note.id}`} className="inline-margin-only">
+              <div
+                key={idx}
+                id={import.meta.env.SSR ? undefined : inlineAnchorId}
+                className="inline-margin-only"
+              >
                 <CitationRenderScopeProvider scope="margin-inline">
                   <MarginNoteCard
                     note={note}
                     inline
+                    inlineBodyId={import.meta.env.SSR ? inlineAnchorId : undefined}
                     currentPageId={currentPageId}
                     onNavigate={onNavigateInternal}
                   />
@@ -941,7 +1080,7 @@ export function MarkdownRenderer({
           }
 
           case 'mathDisplay':
-            return <MathBlock key={idx} tex={blk.tex} />;
+            return <MathBlock key={idx} id={blk.searchId} tex={blk.tex} />;
 
           case 'mathCard': {
             return (
@@ -991,7 +1130,7 @@ export function MarkdownRenderer({
             return (
               <CalloutNote
                 key={idx}
-                id={blk.id}
+                id={blk.id ?? blk.searchId}
                 title={
                   hasTitle
                     ? renderInlineTokens(
@@ -1024,7 +1163,7 @@ export function MarkdownRenderer({
             return (
               <CalculationAccordion
                 key={idx}
-                id={blk.id}
+                id={blk.id ?? blk.searchId}
                 summary={renderInlineTokens(
                   blk.summaryTokens,
                   currentPageId,
@@ -1047,20 +1186,38 @@ export function MarkdownRenderer({
 
           case 'figureWidget': {
             const hasTitle = blk.titleTokens.length > 0;
-            const FigureComponent = Object.prototype.hasOwnProperty.call(pageFigures, blk.figureId)
-              ? pageFigures[blk.figureId]
-              : undefined;
+            const blockId = blk.id ?? blk.searchId;
             const captionLines =
               blk.captionLines !== undefined
                 ? blk.captionLines
                 : hasVisibleTokens(blk.captionTokens)
                   ? [blk.captionTokens]
                   : [];
+            if (import.meta.env.SSR) {
+              return (
+                <StaticFigureCard
+                  key={idx}
+                  blockId={blockId}
+                  figureId={blk.figureId}
+                  figureTitle={blk.title}
+                  titleTokens={blk.titleTokens}
+                  captionTokens={blk.captionTokens}
+                  captionLines={captionLines}
+                  currentPageId={currentPageId}
+                  onNavigateInternal={onNavigateInternal}
+                  onJumpMarginNote={onJumpMarginNote}
+                  marginNotesById={marginNotesById}
+                />
+              );
+            }
+            const FigureComponent = Object.prototype.hasOwnProperty.call(pageFigures, blk.figureId)
+              ? pageFigures[blk.figureId]
+              : undefined;
             const hasCaption = captionLines.length > 0;
             return (
               <div
                 key={idx}
-                id={blk.id}
+                id={blockId}
                 className={
                   FigureComponent && hasCaption ? 'figure-widget-block has-guide' : undefined
                 }
@@ -1070,8 +1227,11 @@ export function MarkdownRenderer({
                     <FigureComponent />
                     {hasCaption && (
                       <FigureGuide
+                        blockId={blk.id}
+                        blockSearchId={blk.searchId}
                         figureId={blk.figureId}
                         figureTitle={blk.title}
+                        titleTokens={blk.titleTokens}
                         captionTokens={blk.captionTokens}
                         captionLines={captionLines}
                         currentPageId={currentPageId}
@@ -1116,13 +1276,58 @@ export function MarkdownRenderer({
           }
 
           case 'svgFigure': {
+            if (import.meta.env.SSR) {
+              const figureKey: string = blk.figureKey;
+              if (figureKey === 'ch01-log-integral') {
+                const altText =
+                  blk.alt || '関数 y = 1 / log t のグラフと t = 2 から始まる積分区間';
+                return (
+                  <figure
+                    key={idx}
+                    id={blk.searchId}
+                    className="inline-figure-card static-svg-figure"
+                    data-figure-key={figureKey}
+                    aria-label={altText}
+                  >
+                    <div className="static-svg-figure-scroll">
+                      <img
+                        src={STATIC_CH01_LOG_INTEGRAL_SRC}
+                        alt={altText}
+                        width={760}
+                        height={410}
+                        className="static-svg-figure-img"
+                        decoding="async"
+                      />
+                    </div>
+                    <figcaption className="inline-figure-caption">{altText}</figcaption>
+                  </figure>
+                );
+              }
+              return (
+                <figure
+                  key={idx}
+                  id={blk.searchId}
+                  className="inline-figure-card"
+                  data-figure-key={figureKey}
+                  aria-label={blk.alt || undefined}
+                >
+                  <figcaption className="inline-figure-caption">
+                    {blk.alt || '図版'}（図版は JavaScript を有効にすると表示されます）
+                  </figcaption>
+                </figure>
+              );
+            }
             const SvgFigureComponent = Object.prototype.hasOwnProperty.call(
               pageFigures,
               blk.figureKey
             )
               ? pageFigures[blk.figureKey]
               : undefined;
-            return SvgFigureComponent ? <SvgFigureComponent key={idx} /> : null;
+            return SvgFigureComponent ? (
+              <div key={idx} id={blk.searchId}>
+                <SvgFigureComponent />
+              </div>
+            ) : null;
           }
 
           case 'blockquote':
@@ -1142,7 +1347,7 @@ export function MarkdownRenderer({
 
           case 'table':
             return (
-              <div key={idx} id={blk.id} className="md-table-wrap">
+              <div key={idx} id={blk.id ?? blk.searchId} className="md-table-wrap">
                 <table className="md-table">
                   <thead>
                     <tr>
@@ -1213,14 +1418,20 @@ export function MarkdownRenderer({
 
           case 'codeBlock':
             return (
-              <pre key={idx} className="md-code-block">
+              <pre key={idx} id={blk.searchId} className="md-code-block">
                 <code>{blk.code}</code>
               </pre>
             );
 
           case 'dagMap':
             return (
-              <div key={idx} className="dag-card" role="region" aria-label="全体の論理依存マップ">
+              <div
+                key={idx}
+                id={blk.searchId}
+                className="dag-card"
+                role="region"
+                aria-label="全体の論理依存マップ"
+              >
                 <div className="dag-card-title">論理依存マップ（公開済みの章をクリックで移動）</div>
                 <div className="dag-grid">
                   {blk.nodes.map((node) => {
@@ -1239,16 +1450,23 @@ export function MarkdownRenderer({
                       );
                     }
                     return (
-                      <button
+                      <a
                         key={node.code}
-                        type="button"
+                        href={bookHref(page.id)}
                         className="dag-node-btn is-public"
+                        style={{ textDecoration: 'none' }}
                         aria-label={`${node.code} ${node.label}`}
-                        onClick={() => onNavigateInternal(node.chapterId)}
+                        onClick={(e) => {
+                          if (!isPlainNavigationClick(e)) {
+                            return;
+                          }
+                          e.preventDefault();
+                          onNavigateInternal(page.id);
+                        }}
                       >
                         <span className="dag-node-code">{node.code}</span>
                         <span className="dag-node-label">{node.label}</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>

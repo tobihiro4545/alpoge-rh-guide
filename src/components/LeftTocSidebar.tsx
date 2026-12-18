@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { BookPageNavItem, TocGroupKey } from '../types/content';
 import { isPublicStatus } from '../utils/pageStatus';
+import { bookHref, isPlainNavigationClick } from '../utils/shareLink';
 
 const TEX_SYMBOL_MAP: Record<string, string> = {
   psi: 'ψ',
@@ -189,24 +190,47 @@ export function LeftTocSidebar({
                         : plainTitle.startsWith(page.label)
                           ? plainTitle
                           : `${page.label} ${plainTitle}`;
+                    const chapterLabelContent = (
+                      <>
+                        <span className="toc-chapter-num">{page.badge}</span>
+                        <span className="toc-chapter-title">
+                          {formatPlainMathText(page.tocTitle)}
+                        </span>
+                      </>
+                    );
                     return (
                       <li key={page.id} className="toc-chapter-item">
-                        <button
-                          type="button"
-                          className={`toc-chapter-btn${isPublic ? ' is-public' : ' is-writing'}${isActive ? ' is-active' : ''}`}
-                          title={fullLabel}
-                          aria-label={fullLabel}
-                          aria-current={isActive ? 'page' : undefined}
-                          onClick={() => {
-                            onSelectPage(page.id);
-                            onCloseMobileDrawer();
-                          }}
-                        >
-                          <span className="toc-chapter-num">{page.badge}</span>
-                          <span className="toc-chapter-title">
-                            {formatPlainMathText(page.tocTitle)}
-                          </span>
-                        </button>
+                        {isPublic ? (
+                          <a
+                            href={bookHref(page.id)}
+                            className={`toc-chapter-btn is-public${isActive ? ' is-active' : ''}`}
+                            title={fullLabel}
+                            aria-label={fullLabel}
+                            aria-current={isActive ? 'page' : undefined}
+                            onClick={(e) => {
+                              if (!isPlainNavigationClick(e)) return;
+                              e.preventDefault();
+                              onSelectPage(page.id);
+                              onCloseMobileDrawer();
+                            }}
+                          >
+                            {chapterLabelContent}
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            className={`toc-chapter-btn is-writing${isActive ? ' is-active' : ''}`}
+                            title={fullLabel}
+                            aria-label={fullLabel}
+                            aria-current={isActive ? 'page' : undefined}
+                            onClick={() => {
+                              onSelectPage(page.id);
+                              onCloseMobileDrawer();
+                            }}
+                          >
+                            {chapterLabelContent}
+                          </button>
+                        )}
 
                         {isActive && isPublic && page.sections.length > 0 && (
                           <ul className="toc-section-list">
@@ -216,11 +240,12 @@ export function LeftTocSidebar({
                               return (
                                 <li key={sec.id}>
                                   <a
-                                    href={`#${sec.id}`}
+                                    href={bookHref(page.id, sec.id)}
                                     title={`${sec.label} ${plainSecTitle}`}
                                     className={`toc-section-link${isCurrent ? ' is-current' : ''}`}
                                     aria-current={isCurrent ? 'location' : undefined}
                                     onClick={(e) => {
+                                      if (!isPlainNavigationClick(e)) return;
                                       e.preventDefault();
                                       onSelectSection(page.id, sec.id);
                                       onCloseMobileDrawer();

@@ -288,6 +288,9 @@ function formatForwardSrRelation(edge: ResolvedGuideEdge): string {
 }
 
 function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean }) {
+  // 下（手順1）から上（リーマン予想）へ並ぶため、順方向は上向き、逆向きにたどる辺は元の向きどおり下向き
+  const pointsDown = reverse;
+
   return (
     <span
       className={`trp-edge-glyph is-kind-${kind}${reverse ? ' is-reverse' : ''}`}
@@ -302,20 +305,7 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
         focusable="false"
       >
         {kind === 'use' &&
-          (reverse ? (
-            <>
-              <line
-                x1="12"
-                y1="10.5"
-                x2="12"
-                y2="41"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-              />
-              <polygon points="12,3 6.8,12.2 17.2,12.2" fill="currentColor" />
-            </>
-          ) : (
+          (pointsDown ? (
             <>
               <line
                 x1="12"
@@ -328,31 +318,23 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
               />
               <polygon points="12,41 6.8,31.8 17.2,31.8" fill="currentColor" />
             </>
-          ))}
-
-        {kind === 'idea' &&
-          (reverse ? (
+          ) : (
             <>
               <line
                 x1="12"
-                y1="7"
+                y1="10.5"
                 x2="12"
                 y2="41"
                 stroke="currentColor"
-                strokeWidth="1.9"
-                strokeDasharray="4.4 3.1"
+                strokeWidth="2.1"
                 strokeLinecap="round"
               />
-              <polyline
-                points="7.2,11 12,4.6 16.8,11"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <polygon points="12,3 6.8,12.2 17.2,12.2" fill="currentColor" />
             </>
-          ) : (
+          ))}
+
+        {kind === 'idea' &&
+          (pointsDown ? (
             <>
               <line
                 x1="12"
@@ -373,32 +355,31 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
                 strokeLinejoin="round"
               />
             </>
+          ) : (
+            <>
+              <line
+                x1="12"
+                y1="7"
+                x2="12"
+                y2="41"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeDasharray="4.4 3.1"
+                strokeLinecap="round"
+              />
+              <polyline
+                points="7.2,11 12,4.6 16.8,11"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </>
           ))}
 
         {kind === 'apply' &&
-          (reverse ? (
-            <>
-              <line
-                x1="9.9"
-                y1="11.2"
-                x2="9.9"
-                y2="41"
-                stroke="currentColor"
-                strokeWidth="1.45"
-                strokeLinecap="round"
-              />
-              <line
-                x1="14.1"
-                y1="11.2"
-                x2="14.1"
-                y2="41"
-                stroke="currentColor"
-                strokeWidth="1.45"
-                strokeLinecap="round"
-              />
-              <polygon points="12,3 6.8,12.2 17.2,12.2" fill="currentColor" />
-            </>
-          ) : (
+          (pointsDown ? (
             <>
               <line
                 x1="9.9"
@@ -419,6 +400,28 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
                 strokeLinecap="round"
               />
               <polygon points="12,41 6.8,31.8 17.2,31.8" fill="currentColor" />
+            </>
+          ) : (
+            <>
+              <line
+                x1="9.9"
+                y1="11.2"
+                x2="9.9"
+                y2="41"
+                stroke="currentColor"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+              />
+              <line
+                x1="14.1"
+                y1="11.2"
+                x2="14.1"
+                y2="41"
+                stroke="currentColor"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+              />
+              <polygon points="12,3 6.8,12.2 17.2,12.2" fill="currentColor" />
             </>
           ))}
 
@@ -454,27 +457,7 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
         )}
 
         {kind === 'verify' &&
-          (reverse ? (
-            <>
-              <line
-                x1="12"
-                y1="13.5"
-                x2="12"
-                y2="41"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeDasharray="5.8 2.6 1.7 2.6"
-                strokeLinecap="round"
-              />
-              <polygon
-                points="12,3.4 16.2,8.4 12,13.4 7.8,8.4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.65"
-                strokeLinejoin="round"
-              />
-            </>
-          ) : (
+          (pointsDown ? (
             <>
               <line
                 x1="12"
@@ -488,6 +471,26 @@ function ReadingEdgeGlyph({ kind, reverse }: { kind: LinkKind; reverse: boolean 
               />
               <polygon
                 points="12,30.6 16.2,35.6 12,40.6 7.8,35.6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinejoin="round"
+              />
+            </>
+          ) : (
+            <>
+              <line
+                x1="12"
+                y1="13.5"
+                x2="12"
+                y2="41"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeDasharray="5.8 2.6 1.7 2.6"
+                strokeLinecap="round"
+              />
+              <polygon
+                points="12,3.4 16.2,8.4 12,13.4 7.8,8.4"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.65"
@@ -661,7 +664,9 @@ export function TheoremReadingPath({
           )}
         </div>
         <p id={noticeId} className="trp-notice">
-          読み進め方の一例です。証明で使う関係のほか、発想・比較・応用・照合を含みます。番号は読む順、間の線は元の関係の向きを示します。
+          {pathState === 'path'
+            ? '下の①から上へたどる読み方の一例です。番号は読む順、間の線は元の関係の向き（証明のほか発想・比較・応用・照合）を示します。'
+            : '読み方の一例を表示します。番号は読む順、間の線は元の関係の向き（証明のほか発想・比較・応用・照合）を示します。'}
         </p>
         {hasConditional && (
           <p className="trp-cond-banner" data-trp-conditional-note="true">
@@ -711,6 +716,18 @@ export function TheoremReadingPath({
               );
             })}
           </ol>
+
+          {steps.length > 0 && (
+            <p className="trp-start-guide" data-trp-start-guide="true">
+              <span className="trp-start-guide-arrow" aria-hidden="true">
+                ↑
+              </span>
+              <span className="trp-start-guide-text">
+                ①から上へたどると{targetLabel}（全{steps.length}
+                個のつながり）。番号は読む順、線は元の向きです。
+              </span>
+            </p>
+          )}
 
           {steps.length === 0 && (
             <p className="trp-apex-note">

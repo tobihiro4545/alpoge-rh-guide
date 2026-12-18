@@ -330,13 +330,14 @@ function computePathInitialCamera(
   const availW = Math.max(40, vw - padX * 2);
   const availH = Math.max(40, vh - padY * 2);
 
-  // 幅基準で 100% 前後の読みやすい倍率を保ち、長い道順を豆粒縮小で始めない
+  // 幅基準で 100% 前後の読みやすい倍率を保ち、長い道順を豆粒縮小で始めない。
+  // 下端（手順1＝選択中）から上端（リーマン予想）へ読むため、長い場合は開始項目を下寄りに表示する。
   const widthScale = availW / Math.max(cw, 1);
   const scale = clamp(Math.min(1.0, widthScale), MIN_FIT_SCALE_FLOOR, 1.0);
   const scaledW = cw * scale;
   const scaledH = ch * scale;
   const x = (vw - scaledW) / 2;
-  const y = scaledH <= availH ? Math.max(padY, (vh - scaledH) / 2) : padY;
+  const y = scaledH <= availH ? Math.max(padY, (vh - scaledH) / 2) : vh - padY - scaledH;
   return { x, y, scale };
 }
 
@@ -374,13 +375,12 @@ function computeLocalFocusCamera(
   return { x, y, scale };
 }
 
-function toShortPlainTitle(raw: string): string {
-  return raw
-    .replace(/\\Theta\b/g, 'Θ')
-    .replace(/\$([^$]+)\$/g, '$1')
-    .replace(/[{}]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+function getHeaderContextTitle(title: string, short: string): string {
+  const normalizedTitle = title.replace(/\s+/g, ' ').trim();
+  if (/[$\\]/.test(normalizedTitle)) {
+    return short.trim() || normalizedTitle;
+  }
+  return normalizedTitle;
 }
 
 function pushBoardHistory(
@@ -1381,6 +1381,27 @@ export function TheoremBoardModal({
         {
           x: vw / 2 - box.cx,
           y: vh / 2 - box.cy,
+          scale: 1.0
+        },
+        true
+      );
+      return;
+    }
+
+    if (
+      mode === 'path' &&
+      cw > 0 &&
+      ch > 0 &&
+      (viewPresetRef.current === 'fit' ||
+        Math.abs(cameraRef.current.scale - fitScaleRef.current) < 0.04)
+    ) {
+      const padY = vh < 440 ? 10 : 20;
+      const availH = Math.max(40, vh - padY * 2);
+      viewPresetRef.current = 'manual';
+      animateToCamera(
+        {
+          x: (vw - cw) / 2,
+          y: ch > availH ? vh - padY - ch : Math.max(padY, (vh - ch) / 2),
           scale: 1.0
         },
         true
@@ -3311,7 +3332,7 @@ export function TheoremBoardModal({
                   <div className="tb-context-pill" id={dialogTitleId}>
                     <span className="tb-context-code">{activeEntry.label}</span>
                     <span className="tb-context-title">
-                      {toShortPlainTitle(activeEntry.title)}
+                      {getHeaderContextTitle(activeEntry.title, activeEntry.short)}
                     </span>
                   </div>
                 </>
@@ -3489,7 +3510,7 @@ export function TheoremBoardModal({
               : mode === 'topics'
                 ? '本の主な問いのまとまり図（最上段はリーマン予想。枝を押して開き、項目を押すと前後の図を開きます。ホイールやドラッグで移動、Ctrl付きホイールやピンチで拡大縮小できます）'
                 : mode === 'path' && activeEntry
-                  ? `${activeEntry.label}からリーマン予想までの読み進め方の道順図（ホイールやドラッグで上下移動、Ctrl付きホイールやピンチで拡大縮小できます）`
+                  ? `${activeEntry.label}からリーマン予想までを下から上へたどる読み進め方の道順図（ホイールやドラッグで上下移動、Ctrl付きホイールやピンチで拡大縮小できます）`
                   : mode === 'item' && activeEntry
                     ? `${activeEntry.label}の前後のつながりの図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）`
                     : '全体の見取り図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）'
@@ -3670,7 +3691,7 @@ export function TheoremBoardModal({
                 : mode === 'path'
                   ? 'ホイールで上下移動・Ctrl＋ホイールで拡大／項目を押すと前後図へ'
                   : mode === 'item'
-                    ? '関連項目を選ぶと続けてたどれます'
+                    ? '下から上へ／関連項目を選ぶと続けてたどれます'
                     : '定理を選ぶと前後のつながりを開きます'}
           </span>
           <span className="tb-footer-hint-short">
@@ -3683,7 +3704,7 @@ export function TheoremBoardModal({
                 : mode === 'path'
                   ? 'ホイールで移動・項目で前後図へ'
                   : mode === 'item'
-                    ? '関連項目を選ぶと続けてたどれます'
+                    ? '下から上へ／関連項目を続けてたどれます'
                     : '定理を選ぶと前後図を開きます'}
           </span>
         </p>
@@ -3701,7 +3722,7 @@ export function TheoremBoardModal({
               : mode === 'path'
                 ? '指で移動・拡大／項目タップで前後図へ'
                 : mode === 'item'
-                  ? '指で移動・広げて拡大／左右に関連項目'
+                  ? '指で移動・広げて拡大／下から上へ'
                   : '指で移動・広げて拡大／定理をタップ'}
         </p>
       </footer>

@@ -25,6 +25,7 @@ import {
   type BibBacklinksMap
 } from '../utils/citationBacklinks';
 import { isPublicStatus } from '../utils/pageStatus';
+import { bookHref, isPlainNavigationClick } from '../utils/shareLink';
 import { BibBacklinksProvider, type ActiveBibOrigin } from './BibBacklinks';
 import { MarginNoteCard } from './MarginNoteCard';
 import {
@@ -86,6 +87,7 @@ export function BookPageView({
   onNavigateFromBibliography
 }: BookPageViewProps) {
   const marginRef = useRef<HTMLDivElement>(null);
+  const isSsr = import.meta.env.SSR;
   const isPublic = isPublicStatus(page.status);
   const isBibliography = page.id === 'bibliography';
 
@@ -121,7 +123,7 @@ export function BookPageView({
     return extractPageMarginData(groups);
   }, [isPublic, splitContent, parsedMain, parsedExercises]);
 
-  const hasMarginContent = isPublic && marginSlots.length > 0;
+  const hasMarginContent = !isSsr && isPublic && marginSlots.length > 0;
 
   const layoutDescriptors = useMemo<MarginSlotDescriptor[]>(
     () => marginSlots.map((s) => ({ id: s.id, anchorId: s.anchorId })),
@@ -216,15 +218,19 @@ export function BookPageView({
     <nav className="chapter-pager" aria-label="前後の章への移動">
       {prevPage ? (
         isPublicStatus(prevPage.status) ? (
-          <button
-            type="button"
+          <a
+            href={bookHref(prevPage.id)}
             className="chapter-pager-btn is-prev"
             aria-label={`${getPagerDirectionLabel(prevPage, 'prev')}：${formatPagerPageName(prevPage)}`}
-            onClick={() => onNavigatePage(prevPage.id)}
+            onClick={(e) => {
+              if (!isPlainNavigationClick(e)) return;
+              e.preventDefault();
+              onNavigatePage(prevPage.id);
+            }}
           >
             <span className="chapter-pager-dir">← {getPagerDirectionLabel(prevPage, 'prev')}</span>
             <span className="chapter-pager-name">{formatPagerPageName(prevPage)}</span>
-          </button>
+          </a>
         ) : (
           <div
             className="chapter-pager-btn is-prev is-writing"
@@ -240,15 +246,19 @@ export function BookPageView({
 
       {nextPage ? (
         isPublicStatus(nextPage.status) ? (
-          <button
-            type="button"
+          <a
+            href={bookHref(nextPage.id)}
             className="chapter-pager-btn is-next"
             aria-label={`${getPagerDirectionLabel(nextPage, 'next')}：${formatPagerPageName(nextPage)}`}
-            onClick={() => onNavigatePage(nextPage.id)}
+            onClick={(e) => {
+              if (!isPlainNavigationClick(e)) return;
+              e.preventDefault();
+              onNavigatePage(nextPage.id);
+            }}
           >
             <span className="chapter-pager-dir">{getPagerDirectionLabel(nextPage, 'next')} →</span>
             <span className="chapter-pager-name">{formatPagerPageName(nextPage)}</span>
-          </button>
+          </a>
         ) : (
           <div
             className="chapter-pager-btn is-next is-writing"
@@ -366,7 +376,13 @@ export function BookPageView({
 
             {splitContent.exercisesSectionHeading && (
               <Fragment>
-                <h2 id={splitContent.exercisesSectionHeading.id} className="section-heading">
+                <h2
+                  id={
+                    splitContent.exercisesSectionHeading.id ??
+                    splitContent.exercisesSectionHeading.searchId
+                  }
+                  className="section-heading"
+                >
                   {renderInlineTokens(
                     splitContent.exercisesSectionHeading.tokens,
                     page.id,
@@ -438,45 +454,47 @@ export function BookPageView({
         {renderPager()}
       </article>
 
-      <aside
-        ref={marginRef}
-        className="margin-column"
-        aria-label="前提知識とマージンノート"
-        style={hasMarginContent && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
-      >
-        <CitationRenderScopeProvider scope="margin-desktop">
-          {hasMarginContent &&
-            marginSlots.map((slot) => (
-              <div
-                key={slot.id}
-                data-margin-card={slot.id}
-                className="margin-item-positioned"
-                style={{
-                  top: positions[slot.id],
-                  visibility: positions[slot.id] === undefined ? 'hidden' : undefined
-                }}
-              >
-                {slot.kind === 'prereq' ? (
-                  <PrerequisitesBox
-                    items={slot.items}
-                    currentPageId={page.id}
-                    onNavigateInternal={handleLinkNavigate}
-                    onNavigateSource={onNavigateSource}
-                    onExpandChange={recalculate}
-                    autoExpandAnchorId={autoExpandAnchor?.anchorId}
-                    autoExpandToken={autoExpandAnchor?.token}
-                  />
-                ) : (
-                  <MarginNoteCard
-                    note={slot.note}
-                    currentPageId={page.id}
-                    onNavigate={handleLinkNavigate}
-                  />
-                )}
-              </div>
-            ))}
-        </CitationRenderScopeProvider>
-      </aside>
+      {!isSsr && (
+        <aside
+          ref={marginRef}
+          className="margin-column"
+          aria-label="前提知識とマージンノート"
+          style={hasMarginContent && totalHeight > 0 ? { minHeight: totalHeight } : undefined}
+        >
+          <CitationRenderScopeProvider scope="margin-desktop">
+            {hasMarginContent &&
+              marginSlots.map((slot) => (
+                <div
+                  key={slot.id}
+                  data-margin-card={slot.id}
+                  className="margin-item-positioned"
+                  style={{
+                    top: positions[slot.id],
+                    visibility: positions[slot.id] === undefined ? 'hidden' : undefined
+                  }}
+                >
+                  {slot.kind === 'prereq' ? (
+                    <PrerequisitesBox
+                      items={slot.items}
+                      currentPageId={page.id}
+                      onNavigateInternal={handleLinkNavigate}
+                      onNavigateSource={onNavigateSource}
+                      onExpandChange={recalculate}
+                      autoExpandAnchorId={autoExpandAnchor?.anchorId}
+                      autoExpandToken={autoExpandAnchor?.token}
+                    />
+                  ) : (
+                    <MarginNoteCard
+                      note={slot.note}
+                      currentPageId={page.id}
+                      onNavigate={handleLinkNavigate}
+                    />
+                  )}
+                </div>
+              ))}
+          </CitationRenderScopeProvider>
+        </aside>
+      )}
     </div>
   );
 }

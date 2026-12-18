@@ -770,6 +770,10 @@
   transform: rotate(90deg);
 }
 
+.tg-local-section .tg-edge-glyph.is-vertical .tg-edge-glyph-svg {
+  transform: rotate(-90deg);
+}
+
 .tg-edge-glyph.is-kind-use,
 .tg-kind-tag.is-kind-use {
   color: var(--tg-edge-use);
@@ -931,11 +935,11 @@
   flex: 1 1 auto;
 }
 
-.tg-edge-connector.is-incoming {
+.tg-edge-connector.is-outgoing {
   border-top: 1px solid var(--border-subtle);
 }
 
-.tg-edge-connector.is-outgoing {
+.tg-edge-connector.is-incoming {
   border-bottom: 1px solid var(--border-subtle);
 }
 

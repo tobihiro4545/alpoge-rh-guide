@@ -48,11 +48,20 @@ interface LocalGeometry {
   curves: LocalCurvePath[];
 }
 
-function buildSmoothCurve(x1: number, y1: number, x2: number, y2: number): string {
-  const dx = Math.max(24, (x2 - x1) * 0.48);
-  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(
+function buildSmoothVerticalCurve(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  ctrlYOffset = 0
+): string {
+  const span = Math.max(0, y1 - y2);
+  const dy = Math.max(24, span * 0.48);
+  const c1y = y1 - dy + ctrlYOffset;
+  const c2y = y2 + dy + ctrlYOffset;
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${c1y.toFixed(
     1
-  )} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  )} ${x2.toFixed(1)} ${c2y.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 }
 
 function createCurvePath(
@@ -64,40 +73,59 @@ function createCurvePath(
   y2: number
 ): LocalCurvePath {
   if (kind === 'apply') {
-    const tipX = x2 - 2;
-    const endLineX = tipX - 7;
+    const startLineY = y1 - 1.5;
+    const tipY = y2 + 3.5;
+    const endLineY = tipY + 7;
+    const baseY = tipY + 8.2;
     const offset = 1.9;
+    const effSpan = Math.max(0, startLineY - endLineY);
+    const dy = Math.max(24, effSpan * 0.48);
+    // 中央点 (t = 0.5) の法線に合わせて制御点をわずかにずらし、横広がりでも二重線の間隔を一定に保つ
+    const tx = 1.5 * (x2 - x1);
+    const ty = -1.5 * Math.max(1, effSpan - dy);
+    const tangentLen = Math.hypot(tx, ty) || 1;
+    const nx = ty / tangentLen;
+    const ny = -tx / tangentLen;
+    const nyOffset = ((4 / 3) * offset * ny) / (1 + Math.abs(nx));
+
     return {
       key,
       kind,
-      d: buildSmoothCurve(x1 + 1, y1 - offset, endLineX, y2 - offset),
-      dSecondary: buildSmoothCurve(x1 + 1, y1 + offset, endLineX, y2 + offset),
-      arrowPoints: `${tipX.toFixed(1)},${y2.toFixed(1)} ${(tipX - 8.2).toFixed(1)},${(
-        y2 - 4.3
-      ).toFixed(1)} ${(tipX - 8.2).toFixed(1)},${(y2 + 4.3).toFixed(1)}`
+      d: buildSmoothVerticalCurve(x1 - offset, startLineY, x2 - offset, endLineY, nyOffset),
+      dSecondary: buildSmoothVerticalCurve(
+        x1 + offset,
+        startLineY,
+        x2 + offset,
+        endLineY,
+        -nyOffset
+      ),
+      arrowPoints: `${x2.toFixed(1)},${tipY.toFixed(1)} ${(x2 - 4.3).toFixed(1)},${baseY.toFixed(
+        1
+      )} ${(x2 + 4.3).toFixed(1)},${baseY.toFixed(1)}`
     };
   }
 
-  const startGap = kind === 'compare' ? 6 : 1.5;
-  const endGap = 5.5;
+  const startGap = kind === 'compare' ? 4.8 : 1.5;
+  const endGap = 4.5;
   return {
     key,
     kind,
-    d: buildSmoothCurve(x1 + startGap, y1, x2 - endGap, y2)
+    d: buildSmoothVerticalCurve(x1, y1 - startGap, x2, y2 + endGap)
   };
 }
 
-function distributeAnchors(top: number, bottom: number, count: number): number[] {
+function distributeAnchors(left: number, right: number, count: number): number[] {
   if (count <= 0) return [];
-  const height = bottom - top;
-  if (count === 1 || height <= 20) {
-    const mid = (top + bottom) / 2;
+  const span = right - left;
+  const mid = (left + right) / 2;
+  if (count === 1 || span <= 24) {
     return Array.from({ length: count }, () => mid);
   }
-  const pad = Math.min(28, height * 0.18);
-  const start = top + pad;
-  const end = bottom - pad;
-  return Array.from({ length: count }, (_, i) => start + ((end - start) * i) / (count - 1));
+  const pad = Math.min(34, span * 0.12);
+  const maxSpread = Math.max(0, span - pad * 2);
+  const desiredSpread = Math.min(maxSpread, (count - 1) * 52);
+  const start = mid - desiredSpread / 2;
+  return Array.from({ length: count }, (_, i) => start + (desiredSpread * i) / (count - 1));
 }
 
 function LocalPeerCard({
@@ -133,7 +161,7 @@ function LocalPeerCard({
   const relationBand = (
     <span className={`tbl-peer-relation is-${direction} is-kind-${edge.kind}`}>
       <span className="tbl-peer-relation-head">
-        <EdgeLineGlyph kind={edge.kind} orientation="horizontal" />
+        <EdgeLineGlyph kind={edge.kind} orientation="vertical" />
         <span className={`tg-kind-tag is-kind-${edge.kind}`}>{kindMeta.label}</span>
       </span>
       <span className="tbl-peer-why">{edge.why}</span>
@@ -151,13 +179,13 @@ function LocalPeerCard({
       >
         {direction === 'incoming' ? (
           <>
-            {peerHead}
             {relationBand}
+            {peerHead}
           </>
         ) : (
           <>
-            {relationBand}
             {peerHead}
+            {relationBand}
           </>
         )}
       </button>
@@ -209,38 +237,40 @@ export function TheoremBoardLocalCanvas({
       const centerBox = getLogicalRelativeBox(centerEl, stageEl);
 
       if (incomingEdges.length > 0) {
-        const anchors = distributeAnchors(centerBox.top, centerBox.bottom, incomingEdges.length);
+        const anchors = distributeAnchors(centerBox.left, centerBox.right, incomingEdges.length);
         incomingEdges.forEach((edge, idx) => {
           const cardEl = stageEl.querySelector<HTMLElement>(`[data-tbl-edge="in-${idx}"]`);
           if (!cardEl) return;
           const cardBox = getLogicalRelativeBox(cardEl, stageEl);
+          if (cardBox.top <= centerBox.bottom + 4) return;
           curves.push(
             createCurvePath(
               `in-${edge.from.id}-${edge.kind}-${idx}`,
               edge.kind,
-              cardBox.right,
-              cardBox.cy,
-              centerBox.left,
-              anchors[idx]
+              cardBox.cx,
+              cardBox.top,
+              anchors[idx],
+              centerBox.bottom
             )
           );
         });
       }
 
       if (outgoingEdges.length > 0) {
-        const anchors = distributeAnchors(centerBox.top, centerBox.bottom, outgoingEdges.length);
+        const anchors = distributeAnchors(centerBox.left, centerBox.right, outgoingEdges.length);
         outgoingEdges.forEach((edge, idx) => {
           const cardEl = stageEl.querySelector<HTMLElement>(`[data-tbl-edge="out-${idx}"]`);
           if (!cardEl) return;
           const cardBox = getLogicalRelativeBox(cardEl, stageEl);
+          if (centerBox.top <= cardBox.bottom + 4) return;
           curves.push(
             createCurvePath(
               `out-${edge.to.id}-${edge.kind}-${idx}`,
               edge.kind,
-              centerBox.right,
               anchors[idx],
-              cardBox.left,
-              cardBox.cy
+              centerBox.top,
+              cardBox.cx,
+              cardBox.bottom
             )
           );
         });
@@ -305,12 +335,16 @@ export function TheoremBoardLocalCanvas({
           })
         : null;
     const centerEl = stageEl.querySelector<HTMLElement>('[data-tbl-center="true"]');
+    const edgeLists = stageEl.querySelectorAll<HTMLElement>('.tbl-edge-list');
     if (ro) {
       ro.observe(rootEl);
       ro.observe(stageEl);
       if (centerEl) {
         ro.observe(centerEl);
       }
+      edgeLists.forEach((listEl) => {
+        ro.observe(listEl);
+      });
     }
 
     const mo =
@@ -360,7 +394,9 @@ export function TheoremBoardLocalCanvas({
   const stageClass = [
     'tbl-stage',
     incomingEdges.length === 0 ? 'is-empty-in' : '',
-    outgoingEdges.length === 0 ? 'is-empty-out' : ''
+    outgoingEdges.length === 0 ? 'is-empty-out' : '',
+    incomingEdges.length >= 4 ? 'is-wide-in' : '',
+    outgoingEdges.length >= 4 ? 'is-wide-out' : ''
   ]
     .filter(Boolean)
     .join(' ');
@@ -368,7 +404,7 @@ export function TheoremBoardLocalCanvas({
   return (
     <div ref={rootRef} className="tbl-board">
       <div className="tbl-topbar">
-        <p className="tbl-direction-note">左から右へ：元の結果 → この項目 → 次の展開</p>
+        <p className="tbl-direction-note">下から上へ。手がかりが下、その先が上です</p>
         <div className="tbl-legend" aria-label="関係の線種と意味">
           <span className="tbl-legend-caption">線種：</span>
           {LINK_KIND_ORDER.map((kind) => (
@@ -495,20 +531,20 @@ export function TheoremBoardLocalCanvas({
           </svg>
         )}
 
-        <section className="tbl-col is-incoming" aria-label="元の結果・手がかり">
-          <div className="tbl-col-head">
-            <span className="tbl-col-title">元の結果・手がかり</span>
-            <span className="tbl-col-count">{incomingEdges.length}件</span>
+        <section className="tbl-col is-outgoing" aria-label="次の結果・展開">
+          <div className="tbl-col-head is-outgoing">
+            <span className="tbl-col-title">次の結果・展開</span>
+            <span className="tbl-col-count">{outgoingEdges.length}件</span>
           </div>
-          {incomingEdges.length === 0 ? (
-            <p className="tbl-empty-note">この図で選んだ元の結果・手がかりはありません。</p>
+          {outgoingEdges.length === 0 ? (
+            <p className="tbl-empty-note">この図で選んだ次の結果・展開はありません。</p>
           ) : (
             <ul className="tbl-edge-list">
-              {incomingEdges.map((edge, idx) => (
+              {outgoingEdges.map((edge, idx) => (
                 <LocalPeerCard
-                  key={`in-${edge.from.id}-${edge.kind}-${idx}`}
+                  key={`out-${edge.to.id}-${edge.kind}-${idx}`}
                   edge={edge}
-                  direction="incoming"
+                  direction="outgoing"
                   index={idx}
                   onSelectItem={onSelectItem}
                 />
@@ -597,26 +633,26 @@ export function TheoremBoardLocalCanvas({
           </article>
         </div>
 
-        <section className="tbl-col is-outgoing" aria-label="次の結果・展開">
-          <div className="tbl-col-head">
-            <span className="tbl-col-title">次の結果・展開</span>
-            <span className="tbl-col-count">{outgoingEdges.length}件</span>
-          </div>
-          {outgoingEdges.length === 0 ? (
-            <p className="tbl-empty-note">この図で選んだ次の結果・展開はありません。</p>
+        <section className="tbl-col is-incoming" aria-label="元の結果・手がかり">
+          {incomingEdges.length === 0 ? (
+            <p className="tbl-empty-note">この図で選んだ元の結果・手がかりはありません。</p>
           ) : (
             <ul className="tbl-edge-list">
-              {outgoingEdges.map((edge, idx) => (
+              {incomingEdges.map((edge, idx) => (
                 <LocalPeerCard
-                  key={`out-${edge.to.id}-${edge.kind}-${idx}`}
+                  key={`in-${edge.from.id}-${edge.kind}-${idx}`}
                   edge={edge}
-                  direction="outgoing"
+                  direction="incoming"
                   index={idx}
                   onSelectItem={onSelectItem}
                 />
               ))}
             </ul>
           )}
+          <div className="tbl-col-head is-incoming">
+            <span className="tbl-col-title">元の結果・手がかり</span>
+            <span className="tbl-col-count">{incomingEdges.length}件</span>
+          </div>
         </section>
       </div>
     </div>

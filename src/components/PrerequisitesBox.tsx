@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { BOOK_PAGE_MAP, resolveBookHref } from '../data/bookCatalog';
 import type { PrerequisiteItem, PrerequisiteSourceRef } from '../types/content';
 import { findPrerequisiteItemIdByAnchor } from '../utils/citationBacklinks';
-import { inlineTokensToPlainText } from '../utils/markdownParser';
+import { inlineTokensToPlainText, type InlineToken } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
+import { bookHref, isPlainNavigationClick } from '../utils/shareLink';
 import {
   renderCompactBlocks,
   renderInlineTokens,
@@ -21,6 +22,14 @@ function isPrerequisitesContainerVisible(el: HTMLElement | null): boolean {
     return window.getComputedStyle(marginColumn).display !== 'none';
   }
   return window.getComputedStyle(el).display !== 'none';
+}
+
+interface JumpablePrerequisiteSource {
+  key: string;
+  pageId: string;
+  anchorId?: string;
+  label: string;
+  labelTokens?: InlineToken[];
 }
 
 interface PrerequisitesBoxProps {
@@ -42,6 +51,7 @@ export function PrerequisitesBox({
   autoExpandAnchorId,
   autoExpandToken
 }: PrerequisitesBoxProps) {
+  const isSsr = import.meta.env.SSR;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
   const cardRef = useRef<HTMLDivElement>(null);
   const lastHandledTokenRef = useRef<number | undefined>(undefined);
@@ -95,6 +105,44 @@ export function PrerequisitesBox({
     }
   };
 
+  const renderItemBody = (
+    item: PrerequisiteItem,
+    jumpableSources: JumpablePrerequisiteSource[],
+    bodyId?: string
+  ) => (
+    <div id={bodyId} className="prereq-item-body">
+      {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
+      {jumpableSources.map((src) => (
+        <a
+          key={src.key}
+          href={bookHref(src.pageId, src.anchorId)}
+          className="prereq-source-link"
+          aria-label={`${src.label}へ移動`}
+          onClick={
+            onNavigateSource
+              ? (e) => {
+                  if (!isPlainNavigationClick(e)) return;
+                  e.preventDefault();
+                  onNavigateSource({
+                    pageId: src.pageId,
+                    anchorId: src.anchorId,
+                    label: src.label
+                  });
+                }
+              : undefined
+          }
+        >
+          <span>
+            {src.labelTokens
+              ? renderInlineTokens(src.labelTokens, currentPageId, onNavigateInternal)
+              : src.label}
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  );
+
   return (
     <div ref={cardRef} className="prereq-card" role="region" aria-label="必要な前提知識">
       <div className="prereq-card-header">
@@ -104,70 +152,60 @@ export function PrerequisitesBox({
       <ul className="prereq-list">
         {items.map((item) => {
           const isOpen = Boolean(openIds[item.id]);
-          const jumpableSources = onNavigateSource
-            ? item.sources.flatMap((source, sourceIdx) => {
-                const resolved = source.href ? resolveBookHref(source.href, currentPageId) : null;
-                const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
-                if (!targetPage || !isPublicStatus(targetPage.status)) {
-                  return [];
-                }
-                const hasLabelTokens = source.labelTokens.length > 0;
-                const plainLabel = hasLabelTokens ? inlineTokensToPlainText(source.labelTokens) : '';
-                const sourceLabel = plainLabel || targetPage.label;
-                return [
-                  {
-                    key: `${item.id}-source-${sourceIdx}-${source.href}`,
-                    pageId: targetPage.id,
-                    anchorId: resolved?.anchorId,
-                    label: sourceLabel,
-                    labelTokens: hasLabelTokens && plainLabel ? source.labelTokens : undefined
+          const jumpableSources: JumpablePrerequisiteSource[] =
+            isSsr || onNavigateSource
+              ? item.sources.flatMap((source, sourceIdx) => {
+                  const resolved = source.href ? resolveBookHref(source.href, currentPageId) : null;
+                  const targetPage = resolved?.pageId ? BOOK_PAGE_MAP[resolved.pageId] : undefined;
+                  if (!targetPage || !isPublicStatus(targetPage.status)) {
+                    return [];
                   }
-                ];
-              })
-            : [];
+                  const hasLabelTokens = source.labelTokens.length > 0;
+                  const plainLabel = hasLabelTokens ? inlineTokensToPlainText(source.labelTokens) : '';
+                  const sourceLabel = plainLabel || targetPage.label;
+                  return [
+                    {
+                      key: `${item.id}-source-${sourceIdx}-${source.href}`,
+                      pageId: targetPage.id,
+                      anchorId: resolved?.anchorId,
+                      label: sourceLabel,
+                      labelTokens: hasLabelTokens && plainLabel ? source.labelTokens : undefined
+                    }
+                  ];
+                })
+              : [];
+          const titleNode = renderInlineTokens(item.titleTokens, currentPageId, onNavigateInternal);
 
           return (
-            <li key={item.id} className="prereq-item" data-prereq-item={item.id}>
-              <button
-                type="button"
-                className="prereq-item-btn"
-                aria-expanded={isOpen}
-                onClick={() => toggleItem(item.id)}
-              >
-                <span className="prereq-item-name">
-                  {renderInlineTokens(item.titleTokens, currentPageId, onNavigateInternal)}
-                </span>
-                <span className="prereq-item-toggle" aria-hidden="true">
-                  {isOpen ? '−' : '+'}
-                </span>
-              </button>
-              {isOpen && (
-                <div className="prereq-item-body">
-                  {renderCompactBlocks(item.blocks, currentPageId, onNavigateInternal)}
-                  {onNavigateSource &&
-                    jumpableSources.map((src) => (
-                      <button
-                        key={src.key}
-                        type="button"
-                        className="prereq-source-link"
-                        aria-label={`${src.label}へ移動`}
-                        onClick={() =>
-                          onNavigateSource({
-                            pageId: src.pageId,
-                            anchorId: src.anchorId,
-                            label: src.label
-                          })
-                        }
-                      >
-                        <span>
-                          {src.labelTokens
-                            ? renderInlineTokens(src.labelTokens, currentPageId, onNavigateInternal)
-                            : src.label}
-                        </span>
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    ))}
-                </div>
+            <li
+              key={item.id}
+              className="prereq-item"
+              data-prereq-item={item.id}
+              data-prereq-id={item.id}
+            >
+              {isSsr ? (
+                <details className="prereq-item-details">
+                  <summary className="prereq-item-btn prereq-item-summary">
+                    <span className="prereq-item-name">{titleNode}</span>
+                    <span className="prereq-item-toggle" aria-hidden="true" />
+                  </summary>
+                  {renderItemBody(item, jumpableSources, item.id)}
+                </details>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="prereq-item-btn"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleItem(item.id)}
+                  >
+                    <span className="prereq-item-name">{titleNode}</span>
+                    <span className="prereq-item-toggle" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  {isOpen && renderItemBody(item, jumpableSources)}
+                </>
               )}
             </li>
           );
