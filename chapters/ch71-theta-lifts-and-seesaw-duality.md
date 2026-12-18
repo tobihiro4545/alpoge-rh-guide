@@ -1,13 +1,13 @@
 # 第<!--chnum:seesaw-theta-chains-->71<!--/chnum-->章 二本のテータリフト鎖と保型シーソー恒等式——ベッセル周期とポアンカレ写像
 
-<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->では、重み付き有限集合の上で順方向と逆向きのリフトが部分空間への制限を介して内積で釣り合うこと（<!--ref:theta-kernels-seesaw#prop-70-1|第{n}章 命題 {n}.1-->[第70章 命題 70.1](./ch70-theta-kernels-and-seesaw-duality.md#prop-70-1)<!--/ref-->）を示し、二つのユニタリ群を同じ空間に載せるシンプレクティック双対対を定式化した。しかし有限模型だけでは、非コンパクト商空間上の周期積分が収束するかどうかも、総定値側と不定値側をどの段数・どの制限位置で繋げば終点の同じ空間で比較できるかもまだ決まっていない。
+<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->では、重み付き有限集合の上で順方向と逆向きのリフトが部分空間への制限を介して内積で釣り合うこと（<!--ref:theta-kernels-seesaw#prop-70-1|第{n}章 命題 {n}.1-->[第70章 命題 70.1](./ch70-theta-kernels-and-seesaw-duality.md#prop-70-1)<!--/ref-->）を示し、二つのユニタリ群を同じ空間に載せるシンプレクティック双対対を定式化した。しかし有限模型だけでは、連続変数をもつ商空間上の周期積分が収束するかどうかも、総定値側と不定値側をどの段数・どの制限位置で繋げば終点の同じ空間で比較できるかもまだ決まっていない。
 
-比較する二本の写像の始域・終域と制限の位置を先に確かめよう。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で固定する許容データ$D$のもとで、二本の鎖はともに**左端の分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$（総正定値エルミート空間$X_0$上の代数的保型形式の部分空間）を始域**とし、許容される捻り指標$\xi$ごとに定まる**右端の総正定値空間$Y_m$上の代数的保型形式空間$\mathcal{A}(Y_m)$を終域**とする：
+比較する二本の写像の始域・終域と制限の位置を先に確かめよう。<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->で固定する許容データ$D$のもとで、二本の鎖はともに**左端の分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$（総正定値エルミート空間$X_0$上の代数的保型形式の部分空間）を始域**とし、捻り指標$\xi$に依らない**右端の総正定値空間$Y_m$上の（固定した重みの）滑らかな代数的保型形式全体の空間$\mathcal{A}(Y_m)$を共通の終域**とする（許容される各捻り指標$\xi$ごとに、両者の像は$\xi$に応じたレベル等の条件を満たす部分空間に入る）：
 
-- **上の道（$B_{\xi, \Psi_\xi}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：全段が総正定値な空間列$X_0 \to X_1 \to \cdots \to X_m$を有限類集合上の重み付き和で進み、右端$X_m$に到達したあと**最後に階数が$1$小さい$Y_m$のユニタリ群へ制限**して$\mathcal{A}(Y_m)$に入る。
+- **上の道（$B_{\xi, \Psi_\xi}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：全段が総正定値な空間列$X_0 \to X_1 \to \cdots \to X_m$を各固定レベルの有限類集合上の重み付き和で進み、右端$X_m$に到達したあと**最後に階数が$1$小さい$Y_m$のユニタリ群へ制限**して$\mathcal{A}(Y_m)$に入る。
 - **下の道（$\iota_\xi \circ \Pi_{g, t_0}\colon \mathcal{A}_0^{\mathrm{ram}}(X_0) \to \mathcal{A}(Y_m)$）**：まず左端でベッセル周期と有限次元空間のリース表現から作る**ポアンカレ写像$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$**によって、$X_0$上の形式を不定値空間$Y_0$上の離散系列空間$\mathcal{P}(Y_0)$へ移し、そこから$Y_0 \to Y_1 \to \cdots \to Y_m$の$m$段のテータリフト合成$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$で同じ終点へ届く。
 
-そこで本章では、この配置を支える$X_j, Y_j$の階数差・符号変化と出発形式の平均射影を整えたうえで（§71.1）、周期積分から$\Pi_{g, t_0}$を厳密に構成し（§71.2）、定数$c_{\mathrm{ss}} \ne 0$を一度だけ吸収してすべての許容捻り指標$\xi$とすべての分岐出発形式$\varphi$で成り立つ一斉シーソー等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$を確立する（§71.3）。
+そこで本章では、この配置を支える$X_j, Y_j$の階数差・符号変化と出発形式の平均射影を整えたうえで（§71.1）、原典のベッセル部分群と収束保証のもとで周期積分から$\Pi_{g, t_0}$をリース表現により構成し（§71.2）、終点で二本の鎖を比較する保型シーソー恒等式(71.4)を文献から受け取って非零定数$c_{\mathrm{ss}} \ne 0$を一度だけ吸収し、すべての許容捻り指標$\xi$とすべての分岐出発形式$\varphi$で成り立つ一斉等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$を導く（§71.3）。
 
 ---
 
@@ -24,7 +24,7 @@ CM拡大$E/F$の内在的複素共役$\tau_E$、CM型$\Phi$、および総正定
 ### 総定値ユニタリ群のコンパクト性と代数的保型形式 | <!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#def-64-2|定義 {n}.2-->[定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref-->
 実素点でのコンパクト性、二重剰余類の有限性、および代数的保型形式空間の定義。
 
-### 許容データの存在と尺度・分解素数 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
+### 許容データの存在と尺度・分解素数 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#lem-69-1|補題 {n}.1-->[補題 69.1](./ch69-admissible-data-and-scale-parameters.md#lem-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
 十分大きな自然数$x$に対する許容データ$D$の存在と、尺度$m, r, k, t, a = xb$および分解$M = p_0 p_1 = \alpha\overline{\alpha},\ N = \beta\overline{\beta}$。
 :::
 
@@ -32,7 +32,7 @@ CM拡大$E/F$の内在的複素共役$\tau_E$、CM型$\Phi$、および総正定
 
 ここからは有限集合の模型を離れ、実際の証明に使う二本の鎖の空間列を固定する。**ルーク・サーナウ**（Luke Sernau [`[Ser26]`](../references/bibliography.md#bib-ser26)）の`New.eventually_exists_data`にあたり、**マイケル・ルビンスタイン**（Michael Rubinstein [`[Rub26]`](../references/bibliography.md#bib-rub26)）の短縮版解説 Step 11 とも照合した<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->により、固定した補助組$P = (q_0, d)$と$0 < \varepsilon < \frac{1}{100}$に対し、十分大きな自然数$x$において具体的な尺度で選んだ許容データ一式$D$（`New.Data`）を$1$つ固定する。
 
-一般の`New.Data`自体に最小の$2$冪・$3$冪が定義されているわけではないが、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->に従って具体的な尺度で選んだこの$D$では、$m$が$\sqrt{x}$以上の最小の$2$冪（$x \ge 2$より$m$は正の偶数）、$r$が$x^5$以上の最小の$3$冪であり、$k := r + 1 - m > 0$、$t := 5r$が定まっている。また円分CM体$E$（最大総実部分体$F = E^+$）とそのCM型$\Phi$（$f := \#\Phi$）、および相異なる完全分解素数$p_0, p_1, N$の分解$M := p_0 p_1 = \alpha\overline{\alpha}$（$\pi_M = \alpha$）、$N = \beta\overline{\beta}$（`D.piN` $= \beta$）も組として固定されている。
+一般の`New.Data`自体に最小の$2$冪・$3$冪が定義されているわけではないが、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->に従って具体的な尺度で選んだこの$D$では、$m$が$\sqrt{x}$以上の最小の$2$冪（$x \ge 2$より$m$は正の偶数）、$r$が$x^5$以上の最小の$3$冪であり、$k := r + 1 - m > 0$、$t := 5r$が定まっている。また円分CM体$E$（最大総実部分体$F = E^+$）とそのCM型$\Phi$（$f := \#\Phi$）、および相異なる完全分解素数$p_0, p_1, N$の分解$M := p_0 p_1 = \alpha\overline{\alpha}$、$N = \beta\overline{\beta}$も組として固定されている。ここで<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->から引き継ぐ$\alpha \in \mathcal{O}_K$は[`[Ser26]`](../references/bibliography.md#bib-ser26)では`D.piMBar` $= \alpha$にあたり、主レベルを定める元は$\alpha$を$\mathcal{O}_E$に写してから内在的複素共役をとった$\pi_M = \mathrm{D.piM} = \overline{\alpha}$（したがって$\overline{\pi_M} = \alpha$）、また$\pi_N = \mathrm{D.piN} = \beta$である。
 
 [`[Ser26]`](../references/bibliography.md#bib-ser26)（`X`, `RowIndex`, `Y`, `signsY`, `isStd_spaceY_of_le`）の空間設定に従い、上段と下段のエルミート空間を定めよう。ここでも「エルミート空間」と「そのユニタリ群上の保型形式空間」を明確に区別する。各添字$j \in \{0, 1, \dots, m\}$に対し、上段の$E$上エルミート空間$X_j$は階数
 
@@ -46,7 +46,7 @@ $$
 n_j - (r + jt) = 1 - m + j \qquad (0 \le j \le m)
 $$
 
-となるため、$j = 0$の$1 - m < 0$から$j = m - 1$の$0$を経て、終点$j = m$では$+1$（$Y_m$の階数は$X_m$より$1$小さい$n_m - 1$）へと途中で符号を反転させる。この反転こそが、章冒頭で見た両端の矢印の向きを決めている：左端$j = 0$では$X_0$の階数$k$が$Y_0$の階数$r = k + m - 1$より小さいため$X_0$を小さい部分群側において$Y_0$上のベッセル周期で$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$を定義でき、右端$j = m$では逆に$Y_m$の階数が$X_m$より$1$小さいため$X_m$から$Y_m$へ制限して終点空間$\mathcal{A}(Y_m)$に揃えられる。
+となるため、$j = 0$の$1 - m < 0$から$j = m - 1$の$0$を経て、終点$j = m$では$+1$（$Y_m$の階数は$X_m$より$1$小さい$n_m - 1$）へと途中で符号を反転させる。この階数差の反転は、章冒頭で見た両端の包含と写像の向きに整合している：左端$j = 0$では$X_0$の階数$k$が$Y_0$の階数$r = k + m - 1$より小さく、右端$j = m$では逆に$Y_m$の階数が$X_m$より$1$小さい。ただし、階数差だけから部分群や写像が自動的に決まるわけではなく、左端でベッセル部分群と周期写像$\Pi_{g, t_0}\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$を定め、右端で$X_m$から$Y_m$への制限付き写像を組んで終域$\mathcal{A}(Y_m)$に揃える構成は、具体的なエルミート形式の選び方と[`[Ser26]`](../references/bibliography.md#bib-ser26)の定義による。
 
 さらに$Y_j$のエルミート形式の符号（無限素点での対角符号、実埋め込みごとに共通）は、最初の$r$個の基底番号$u \in \{0, 1, \dots, r - 1\}$について$A(u) := \max(u + 1 - k, 0)$とおくとき
 
@@ -58,7 +58,7 @@ $$
 
 この式を手で分解すると構造が見える。$0 \le u \le k - 1$では$A(u) = 0$ゆえ全段で$\varepsilon_{j, u} = +1$である。一方$k \le u \le r - 1$では（重み尺度$a = xb$と区別して）$c := A(u) = u + 1 - k$とおくと、$c$は$1$から$r - k = m - 1$までを動き、$c \le j$となる項では指数が$2c$（偶数）になって符号$+1$へ切り替わり、$c > j$となる項では$(-1)^{c + j}$が交互に$\pm 1$をとる（一般の負符号数$\lfloor (m - j)/2\rfloor$は<!--ex:seesaw-theta-chains#exr-71-1|問題 {n}.1-->[問題 71.1](../exercises/ex71.md#exr-71-1)<!--/ex--> (2)）。とくに$j = 0$では負符号がちょうど$m/2 \ge 1$個現れて$Y_0$は不定値空間になり、$j = m - 1, m$ではすべての符号が$+1$となって$Y_{m-1}, Y_m$はともに標準正定値空間である。
 
-尺度の式だけを確認するため、<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->の参考尺度$x = 5$（許容データの存在条件ではなく単なる尺度代入の例）を当てはめると、$m = 4,\ r = 6561,\ k = 6558,\ t = 32805$となり、負符号の個数は$j = 0, 1, 2, 3, 4$で順に$2, 1, 1, 0, 0$となる。
+尺度の式だけを確認するため、<!--ref:behrend-iwasawa-tower#sec-68-3|第{n}章 §{n}.3-->[第68章 §68.3](./ch68-behrend-sphere-and-iwasawa-tower.md#sec-68-3)<!--/ref-->末の検算と同じ$x = 5$に<!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->の尺度式を当てはめると（許容データの存在条件ではなく単なる尺度代入の例）、$m = 4,\ r = 6561,\ k = 6558,\ t = 32805$となり、負符号の個数は$j = 0, 1, 2, 3, 4$で順に$2, 1, 1, 0, 0$となる。
 
 | 段$j$ | $c = 1$ | $c = 2$ | $c = 3$ | $Y_j$の負符号数 | 空間の定値性 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ $$
 | $3$ | $+1$ | $+1$ | $+1$ | $0$ | 標準正定値 |
 | $4$ | $+1$ | $+1$ | $+1$ | $0$ | 標準正定値 |
 
-総正定値な$X_j$（および終点$Y_m$）では、<!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->の通り無限素点のユニタリ群がコンパクトであるため、固定レベルの代数的保型形式は有限個の二重剰余類上の関数に帰着し、内積も有限和で計算できる。これに対し不定値空間$Y_0$では、符号$+1$の基底（$u = 0$）と符号$-1$の基底（$u = k,\ c = 1$）が張るグラム行列$I_{1, 1} = \operatorname{diag}(1, -1)$の$2$次元部分空間上で、任意の実数$\eta \in \mathbb{R}$に対して双曲線ブロック
+総正定値な$X_j$（および終点$Y_m$）では、<!--ref:algebraic-automorphic-forms#thm-64-1|第{n}章 定理 {n}.1-->[第64章 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->の通り無限素点のユニタリ群がコンパクトであるため、固定レベルの代数的保型形式は有限個の二重剰余類の代表元における値（安定化群不変ベクトルの組）に帰着し、内積もその固定レベルでの有限類和で計算できる。これに対し不定値空間$Y_0$では、具体的なエルミート形式の選択（次節のベッセル部分群の構成もこの具体的な形式に基づく）を実素点で見ると、符号$+1$の基底（$u = 0$）と符号$-1$の基底（$u = k,\ c = 1$）が張るグラム行列$I_{1, 1} = \operatorname{diag}(1, -1)$の$2$次元部分空間上で、任意の実数$\eta \in \mathbb{R}$に対して双曲線ブロック
 
 $$
 B(\eta) := \begin{pmatrix} \cosh\eta & \sinh\eta \\ \sinh\eta & \cosh\eta \end{pmatrix}
@@ -79,14 +79,22 @@ $$
 そのため次節で導入する$Y_0$上の離散系列空間は、指定レベルと無限素点の離散系列型条件に対する[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理によって$\mathbb{C}$上有限次元に抑えられるものの、各元は連続変数の商空間上の関数<!--mn:mn-71-1-->であり、内積や周期は商空間上の連続積分として測られる。
 
 ::: margin mn-71-1 | 空間の有限次元性と定義域の違い | 各元は連続変数の商空間上の関数
-ベクトル空間として有限次元であることと、有限集合上の重み付き和で表せることとは別です。$Y_0$上の空間は指定レベルと無限素点の離散系列型条件により[`[Ser26]`](../references/bibliography.md#bib-ser26)で有限次元と定められますが、関数自体は連続変数の商空間上で定義されるため、内積や周期には連続積分が必要です。
+ベクトル空間として有限次元であることと、有限集合上の重み付き和で表せることとは別です。$Y_0$上の空間は指定レベルと無限素点の離散系列型条件により[`[Ser26]`](../references/bibliography.md#bib-ser26)で有限次元であることが示されますが、関数自体は連続変数の商空間上で定義されるため、内積や周期には連続積分が必要です。
 :::
 
 ### 出発形式空間と中心作用の平均射影
 
-次に鎖の左端（$j = 0$）の$X_0$側における出発形式の空間を定めよう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.SourceForm`（これを$\mathcal{A}_0(X_0)$と記す）は、$X_0$上でレベル`levelX 0`（$\pi_M = \alpha$に関する主レベル`chosenLevel`に属し、さらに最終行が法$\beta = \mathrm{D.piN}$で$(0, \dots, 0, 1)$に合同という条件を課したコンパクト開部分群）をもち、指定重み表現$W_0$に値をとる代数的保型形式全体の空間である。
+次に鎖の左端（$j = 0$）の$X_0$側における出発形式の空間を定めよう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.SourceForm`（これを$\mathcal{A}_0(X_0)$と記す）は、$X_0$上でレベル`levelX 0`（$\pi_M = \overline{\alpha}$に関する主レベル`chosenLevel`に属し、さらに最終行が法$\pi_N = \beta$で$(0, \dots, 0, 1)$に合同という条件を課したコンパクト開部分群）をもち、無限素点群$\mathrm{U}(X_0)_\infty$の指定された群作用（重み表現）$\rho$を備えた値空間$W_0$に値をとる代数的保型形式全体の空間である。
 
-ここで素数$N = \beta\overline{\beta}$は$E$で完全分解するため、$\beta$を割る各素点$w \mid \beta$の剰余体は位数$N$をもち、その単元群は位数$N - 1$の巡回群である（<!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref--> (2)）。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`scalingGenerator`は、$w$（およびユニタリ条件に対応する共役$\overline{w}$）にこの剰余単元生成元から定まる成分を置き、$w$と$\overline{w}$以外のすべての素点では成分が$1$となる有限アデール中心元である。これが中心表現`centralRep`を通じて$\mathcal{A}_0(X_0)$上に定める線形作用素を$Z_w$と書くと、同文献の`centralRep_scalingGenerator_pow_eq_one`より
+ここで$\zeta := e(1/q_1)$とおくと、<!--ref:admissible-data-scales#sec-69-2|第{n}章 §{n}.2-->[第69章 §69.2](./ch69-admissible-data-and-scale-parameters.md#sec-69-2)<!--/ref-->で構成した$E = K(\zeta)$の$\mathbb{Q}$-基底$\mathcal{E}$（$n_E := [E : \mathbb{Q}] = 2\varphi(q_1)$個の積単項式$\zeta^a(\sqrt{-d})^b$）は、$\Phi_{q_1}(\zeta) = 0$と$(\sqrt{-d})^2 + d = 0$により$\mathcal{O}_E$の部分環$R := \mathbb{Z}[\zeta, \sqrt{-d}] \subseteq \mathcal{O}_E$の$\mathbb{Z}$-基底をなす。<!--ref:admissible-data-scales#lem-69-1|第{n}章 補題 {n}.1-->[第69章 補題 69.1](./ch69-admissible-data-and-scale-parameters.md#lem-69-1)<!--/ref--> (1)の条件$p \equiv 1 \pmod{q_2^2}$を満たす各素数$p \in \{N, p_0, p_1\}$では、$q_1 \mid p - 1$、$K$での分解、および$p \nmid 2d$（$2d \mid q_2$）により、円分多項式$\Phi_{q_1}(X)$と$Y^2 + d$は法$p$でともに相異なる一次因子の積へ分解する（<!--ref:cm-fields-inert-primes#thm-55-1|第{n}章 定理 {n}.1-->[第55章 定理 55.1](./ch55-cm-fields-and-inert-primes.md#thm-55-1)<!--/ref--> (2)・<!--ref:prime-splitting-quadratic#thm-54-2|第{n}章 定理 {n}.2-->[第54章 定理 54.2](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-2)<!--/ref--> (1)）。したがって積基底に関する$\mathbb{F}_p$-次元$n_E$の比較と各一次因子への中国剰余定理（<!--ref:prime-ideal-factorization#prop-53-1|第{n}章 命題 {n}.1-->[第53章 命題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#prop-53-1)<!--/ref--> (1)）から、$\mathbb{F}_p$-代数の同型
+
+$$
+R/pR \cong \mathbb{F}_p[X, Y]/\bigl(\overline{\Phi}_{q_1}(X),\, Y^2 + \overline{d}\bigr) \cong \mathbb{F}_p^{n_E}
+$$
+
+が成り立つ。この直積代数$\mathbb{F}_p^{n_E}$上で乗法表現行列のトレースによる双線形形式$(x, y) \mapsto \sum_{l=1}^{n_E} x_l y_l$は各成分の積の和となって非退化であり、これは$R$の$\mathbb{Z}$-基底$\mathcal{E}$に関する乗法表現行列を法$p$へ還元したトレース対に等しいから、$p$は$R$の判別式$\operatorname{disc}(\mathcal{E})$を割らない。ゆえに<!--ref:admissible-data-scales#sec-69-2|第{n}章 §{n}.2-->[第69章 §69.2](./ch69-admissible-data-and-scale-parameters.md#sec-69-2)<!--/ref-->の$\mathcal{O}_E$の整基底からの変換行列式$\det P$（$\operatorname{disc}(\mathcal{E}) = (\det P)^2 d_E$）は法$p$で可逆となり、包含が誘導する$R/pR \to \mathcal{O}_E/p\mathcal{O}_E$も同型となって$\mathcal{O}_E/p\mathcal{O}_E \cong \mathbb{F}_p^{n_E}$を与える。各成分への射影の核から$p\mathcal{O}_E$を含む剰余次数$1$の相異なる極大イデアルが$n_E$個得られるため、<!--ref:prime-splitting-quadratic#thm-54-1|第{n}章 定理 {n}.1-->[第54章 定理 54.1](./ch54-prime-splitting-and-quadratic-laws.md#thm-54-1)<!--/ref--> (1)より素数$N$（ならびに同条件のもとで<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->が用いる$p_0, p_1$）は合成体$E$でも完全分解する。
+
+したがって$p = N = \beta\overline{\beta}$において$\beta$を割る各素点$w \mid \beta$の剰余体は位数$N$をもち、その単元群は位数$N - 1$の巡回群である（<!--ref:finite-fields#thm-33-1|第{n}章 定理 {n}.1-->[第33章 定理 33.1](./ch33-polynomial-rings-and-finite-fields.md#thm-33-1)<!--/ref--> (2)）。[`[Ser26]`](../references/bibliography.md#bib-ser26)の`scalingGenerator`は、$w$（およびユニタリ条件に対応する共役$\overline{w}$）にこの剰余単元生成元から定まる成分を置き、$w$と$\overline{w}$以外のすべての素点では成分が$1$となる有限アデール中心元である。これが中心表現`centralRep`を通じて$\mathcal{A}_0(X_0)$上に定める線形作用素を$Z_w$と書くと、同文献の`centralRep_scalingGenerator_pow_eq_one`より
 
 $$
 Z_w^{N - 1} = \operatorname{id}
@@ -100,7 +108,7 @@ $$
 \sum_{i=0}^{N-2} Z_w^i \varphi = 0
 $$
 
-を満たす部分空間である。たとえば最小の位数$d = 2$で$\mathbb{C}^2$上の対合$Z(v_0, v_1) = (v_0, -v_1)$を試すと、平均条件$v + Zv = (2v_0, 0) = (0, 0)$は$Z$-不変な第$1$座標$v_0 = 0$だけを取り除き、$Z$で符号が反転する第$2$座標$(0, v_1)$の空間を残す。一般の有限位数作用素でも、この平均条件が取り除くのは$Z_w$の自明成分（不変部分空間）にほかならない。なお、中心作用の自明成分かどうかということと、より大きな群に関する不変性とは区別する。たとえば中心作用が自明であることだけから形式の$w$における不分岐性は言えない。
+を満たす部分空間（指定された各平均作用の核の共通部分）である。たとえば最小の非自明な位数$d = 2$の例として$\mathbb{C}^2$上の対合$Z(v_0, v_1) = (v_0, -v_1)$を試すと、平均条件$v + Zv = (2v_0, 0) = (0, 0)$は第$1$成分が$v_0 = 0$であるという条件にあたり、$Z$-不変な第$1$座標方向$\{(v_0, 0)\}$を取り除いて、$Z$で符号が反転する第$2$座標方向$\{(0, v_1)\}$の空間を残す。一般の有限位数作用素でも$1$つの平均条件が取り除くのは$Z_w$の自明成分（不変部分空間）にほかならず、複数の素点$w \mid \beta$にわたって課すときはそれらの核の共通部分をとることになる。なお、中心作用の自明成分かどうかということと、より大きな群に関する不変性とは区別する。たとえば中心作用が自明であることだけから形式の$w$における不分岐性は言えない。
 
 <a id="lem-71-1"></a>
 > **補題 71.1（有限位数作用の平均射影と分岐部分空間の分解）**
@@ -138,7 +146,7 @@ $$
 
 さらに$v \in V^Z \cap \ker(P_Z)$なら$v = P_Z v = 0$となるので直和分解$V = V^Z \oplus \ker(P_Z)$が従う。$Z$がユニタリなら$Z^{-1} = Z^*$より$\langle Z^i u, v\rangle_V = \langle u, Z^{-i} v\rangle_V$ゆえ$P_Z^* = \frac{1}{d}\sum_{i=0}^{d-1} Z^{d-i} = P_Z$となり、$u \in V^Z,\ w \in \ker(P_Z)$に対して$\langle u, w\rangle_V = \langle P_Z u, w\rangle_V = \langle u, P_Z w\rangle_V = 0$を得る。$\blacksquare$
 
-補題 71.1 を$d = N - 1$の中心作用$Z_w$に適用すると、$\sum_{i=0}^{N-2} Z_w^i \varphi = 0$という条件は、この中心作用$Z_w$の自明成分（不変部分空間$V^{Z_w}$）だけを平均射影で取り除く条件であることが分かる（巡回固有空間への詳しい直交分解は<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (1)）。
+補題 71.1 を$d = N - 1$の各中心作用$Z_w$（$w \mid \beta$）に適用すると、個々の$\sum_{i=0}^{N-2} Z_w^i \varphi = 0$は$Z_w$の自明成分（不変部分空間$V^{Z_w}$）を取り除いて核$\ker(P_{Z_w})$へ落とす条件であり、$\mathcal{A}_0^{\mathrm{ram}}(X_0)$はすべての$w \mid \beta$にわたるそれらの核の共通部分$\bigcap_{w \mid \beta}\ker(P_{Z_w})$であることが分かる（巡回固有空間への詳しい直交分解は<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (1)）。
 
 ---
 
@@ -150,31 +158,31 @@ $$
 有限次元正定値エルミート内積空間上の反線形汎関数を表現する元の一意存在。
 
 ### 二本の鎖の空間列と出発形式空間 | <!--ref:seesaw-theta-chains#sec-71-1|§{n}.1-->[§71.1](#sec-71-1)<!--/ref-->
-許容データ$D$、エルミート空間$X_0, Y_0$、および重み表現$W_0$の出発形式空間$\mathcal{A}_0(X_0)$。
+許容データ$D$、エルミート空間$X_0, Y_0$、および無限素点側の群作用$\rho$を備えた値空間$W_0$の出発形式空間$\mathcal{A}_0(X_0)$。
 :::
 
 ### 主レベル離散系列空間とベッセル周期
 
 左端の空間$X_0$と$Y_0$は前節で定めたが、不定値空間$Y_0$上の空間$\mathcal{P}(Y_0)$は有限集合の重み付き和ではなく連続商空間上の関数空間である。そのため出発形式$\varphi \in \mathcal{A}_0(X_0)$を$Y_0$側の元へ移すには、商空間上の周期積分が絶対収束することと、<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (3)（有限次元のリース表現定理）を適用できるだけの正定値内積と有限次元性が備わっていることの両方を押さえる必要がある。
 
-[`[Ser26]`](../references/bibliography.md#bib-ser26)の`principalForms`は、$Y_0$上の指定された離散系列型をもち、$\pi_M$に関する主レベルの部分群で不変な保型形式からなる空間$\mathcal{P}(Y_0)$である。同文献において$\mathcal{P}(Y_0)$は、商空間上の積分による正定値エルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$（本書の規約に従い第$1$変数反線形・第$2$変数線形）をもち、しかも**$\mathbb{C}$上有限次元である**ことが証明されている。
+[`[Ser26]`](../references/bibliography.md#bib-ser26)の`principalForms`は、$Y_0$上で指定された離散系列型——非コンパクトな無限素点群$\mathrm{U}(Y_0)_\infty$の作用のもとで二乗可積分な既約表現に由来する無限素点側の表現の種類（変換型）を指定する条件——をもち、有限素点側では$\pi_M$に関する主レベルの部分群で右不変な保型形式からなる空間$\mathcal{P}(Y_0)$である。同文献において$\mathcal{P}(Y_0)$は、商空間上の積分による正定値エルミート内積$\langle \cdot, \cdot\rangle_{Y_0}$（本書の規約に従い第$1$変数反線形・第$2$変数線形）をもち、しかも**$\mathbb{C}$上有限次元である**ことが証明されている。
 
-さらに[`[Ser26]`](../references/bibliography.md#bib-ser26)の`besselPeriod`および`inner_poincareAt`に従い、$W_0$上の線形汎関数$t_0\colon W_0 \to \mathbb{C}$と無限成分$g \in \mathrm{U}(Y_0)_\infty$を固定する。ベッセル部分群$R_0 = U_0 \rtimes H_0$において、$U_0$はユニポテント部分群、$\psi_{U_0}$はその上の**非退化な指標**（generic character）、$H_0$は$\mathrm{U}(X_0)$に対応する部分群である。元$r = uh \in R_0(\mathbb{A}_F)$と$\varphi \in \mathcal{A}_0(X_0)$に対し、
+では、総正定値空間$X_0$上の出発形式$\varphi \in \mathcal{A}_0(X_0)$を用いて、連続商空間上の形式$y \in \mathcal{P}(Y_0)$のどの成分をどう測ればよいだろうか。古典的モジュラー形式で周期線上に$e(-nx)$を掛けて積分し第$n$フーリエ係数を取り出したのと同じ発想で、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`besselPeriod`および`inner_poincareAt`では$\mathrm{U}(Y_0)$内のベッセル部分群$R_0 = U_0 \rtimes H_0$上で周期積分をとる。ここで$U_0$はユニポテント部分群、$\psi_{U_0}$はその上の**非退化な指標**（generic character）、$H_0$は$\mathrm{U}(X_0)$に対応する部分群である。値空間$W_0$上の線形汎関数$t_0\colon W_0 \to \mathbb{C}$と無限成分$g \in \mathrm{U}(Y_0)_\infty$を固定し、元$r = uh \in R_0(\mathbb{A}_F)$と$\varphi \in \mathcal{A}_0(X_0)$に対してテスト重み関数
 
 $$
 W_\varphi(uh) := \psi_{U_0}(u)\,t_0\bigl(\rho(h_\infty^{-1})\varphi(h_f)\bigr)
 $$
 
-（$\rho$は無限成分の表現）とおくと、任意の$y \in \mathcal{P}(Y_0)$に対する**ベッセル周期**
+（$\rho$は$W_0$上の無限素点群の表現）を定める。これは$U_0$方向では振動指標$\psi_{U_0}(u)$を掛け、$H_0$方向では$\varphi(h_f) \in W_0$に無限成分$\rho(h_\infty^{-1})$を作用させて$t_0$で複素数値に読み出した関数である。この$W_\varphi(r)$を、無限成分を$g$だけ右移動した$y\bigl(r(g, 1)\bigr)$の複素共役と掛け合わせて商空間$R_0(F) \backslash R_0(\mathbb{A}_F)$上で積分することで、$y$の$U_0$方向における$\psi_{U_0}$-フーリエ成分と$H_0$方向における$\varphi$方向の成分とを同時に測る**ベッセル周期**
 
 $$
 \Lambda_{g, t_0, \varphi}(y)
 := \int_{R_0(F) \backslash R_0(\mathbb{A}_F)} W_\varphi(r)\,\overline{y\bigl(r(g, 1)\bigr)}\,dr
 $$
 
-は絶対収束する（同文献の収束保証による）。
+が定まり、任意の$y \in \mathcal{P}(Y_0)$に対して絶対収束する（同文献の収束保証による）。
 
-### リース表現によるポアンカレ写像と級数表示
+### リース表現によるポアンカレ写像と選んだ組での級数表示
 
 上の積分表示において、被積分関数の$y$には複素共役$\overline{y(r(g, 1))}$が掛かり、一方$W_\varphi(r)$は$\varphi$について線形である。また積分は絶対収束するため線形結合に対して積分と和を交換でき、したがって$(y, \varphi) \mapsto \Lambda_{g, t_0, \varphi}(y)$は**$y \in \mathcal{P}(Y_0)$に関して反線形**、**$\varphi \in \mathcal{A}_0(X_0)$に関して$\mathbb{C}$-線形**な汎関数を定める。
 
@@ -197,7 +205,7 @@ $$
 
 となるから、$\Pi_{g, t_0}(a\varphi_1 + b\varphi_2) = a\,\Pi_{g, t_0}\varphi_1 + b\,\Pi_{g, t_0}\varphi_2$（$\mathbb{C}$-線形性）も直ちに成り立つ。
 
-さらに[`[Ser26]`](../references/bibliography.md#bib-ser26)の`poincare_eq_poincareMap_comp`は、許容データ$D$から定まる選んだ組$(t_0, g) = (\mathrm{D.besselForm}, \mathrm{D.besselPoint})$に対して、$\Pi_{g, t_0}\varphi$が中心平行移動後の類座標を用いたベッセル関数の**ポアンカレ級数**に一致することを示している。以下ではこの選んだ組$(t_0, g)$に対する写像を単に$\Pi\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$と略記する（すべての$(t_0, g)$で同様の級数表示になるとは主張しない）。
+さらに[`[Ser26]`](../references/bibliography.md#bib-ser26)の`poincare_eq_poincareMap_comp`は、許容データ$D$から定まる選んだ組$(t_0, g) = (\mathrm{D.besselForm}, \mathrm{D.besselPoint})$に対してのみ、$\Pi_{g, t_0}\varphi$が中心平行移動後の類座標を用いたベッセル関数の**ポアンカレ級数**表示に一致することを示している（一般の$(t_0, g)$すべてで同様の級数表示になるとは主張しない）。以下ではこの選んだ組$(t_0, g)$に対する写像を単に$\Pi\colon \mathcal{A}_0(X_0) \to \mathcal{P}(Y_0)$と略記する。
 
 ---
 
@@ -205,8 +213,8 @@ $$
 ## §71.3 合成を比べる恒等式
 
 ::: prereq
-### 総定値ユニタリ群上の質量重み付き内積 | <!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->・<!--ref:mass-inner-product-theta#thm-65-1|定理 {n}.1-->[定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->
-体積因子と安定化群位数の逆数を重みとする有限類和の内積。
+### 滑らかな代数的保型形式と質量重み付き内積 | <!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref-->・<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->・<!--ref:mass-inner-product-theta#thm-65-1|定理 {n}.1-->[定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->
+固定した重みに対する滑らかな代数的保型形式全体の空間と、固定レベルにおける体積因子・安定化群位数逆数を重みとする有限類和の内積。
 
 ### $\mathbb{C}_\ell$上の付値と$\ell$整性 | <!--ref:cm-theta-behrend#def-66-2|第{n}章 定義 {n}.2-->[第66章 定義 66.2](./ch66-cm-theta-and-inert-divisibility.md#def-66-2)<!--/ref-->
 単位的環準同型$\iota\colon \mathbb{C} \to \mathbb{C}_\ell$と$\ell$進絶対値による$\ell$整性の定義。
@@ -230,14 +238,14 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 
 ここで$Q = \emptyset$（$q = 1$）のとき、指定剰余指標に関する条件は空条件として満たされるため自明指標$\xi = 1$はこの族に含まれるが、逆に$Q = \emptyset$であっても整単元上で自明な大域的非自明指標が存在し得るため、$\xi$が大域的に自明であるとは限らない。また鎖の各段$j \in \{1, \dots, m\}$の捻りには、固定された基準指標$\mu_j^0$に冪$\xi^j$を掛けた指標（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`chainChar`）を用いる。そのため後で使う`MFoldTwist`は「各$w \in Q$において、その指定剰余指標のすべての冪（$1$乗から$m$乗まで）が非自明である」という条件を課す（$Q = \emptyset$なら空条件により`MFoldTwist`にも含まれる）。本章の定理は一般の`Twist`全体で成り立つ。
 
-なお各段と終点$Y_m$の空間における重み・レベル・中心指標の条件は$\xi$を固定するごとに定まり、下の鎖・上の鎖の像はともにその$\xi$に対応する同じ終点空間に属する。表記の煩雑さを避けるため、以下の空間記号$\mathcal{A}(Y_m), \mathcal{A}(X_m)$では$\xi$を省略する。
+ここで終域の空間と捻り$\xi$ごとの部分空間を明確に区別しておこう。[`[Ser26]`](../references/bibliography.md#bib-ser26)において、下の鎖`lowerChain`と上の合成リフト`compositeLift`が共通の終域にとる空間$\mathcal{A}(Y_m)$（形式証明の`AlgForm`、同様に上段右端の$\mathcal{A}(X_m)$）は、終点$Y_m$（または$X_m$）上で**固定した重み表現に対する滑らかな代数的保型形式全体の空間**（<!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref--> (2)）であり、この終域自体は捻り指標$\xi$に依存しない。これに対し、各段および終点におけるレベルや中心指標などの条件は$\xi$を固定するごとに定まり、下の鎖・上の鎖の像はいずれも$\mathcal{A}(Y_m)$の中でその$\xi$に応じたレベル等の条件を満たす部分空間に入る。
 
 許容される捻り指標$\xi$ごとに、二本の鎖は次のように定義される（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`liftY`, `lowerChain`, `IsChainDatum`, `compositeLift`, `restrictToY`）。
 
 - **下の鎖$\iota_\xi$（`liftY`と`lowerChain`）**
-  各段$j \to j + 1$（$0 \le j \le m - 1$）では、$\mathrm{U}(Y_j) \times \mathrm{U}(Y_{j+1})$上の指定テータ核（第$j + 1$段の指標$\mu_{j+1}^0\xi^{j+1}$を伴う）に対し、<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->の順方向リフトで入力側の添字$i$について和をとったのと同じ構造で、入力形式の変数（$\mathrm{U}(Y_j)$の商空間上の変数）について積分して$\mathrm{U}(Y_{j+1})$側の変数を残し、レベル指数倍を掛けた線形リフト`liftY`を定める。これを$Y_0$から$Y_m$まで$m$段合成した写像`lowerChain`を$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$とおく。終点$Y_m$は標準正定値ゆえ、$\mathcal{A}(Y_m)$は有限類集合上の代数的保型形式空間になる。
+  各段$j \to j + 1$（$0 \le j \le m - 1$）では、$\mathrm{U}(Y_j) \times \mathrm{U}(Y_{j+1})$上の指定テータ核（第$j + 1$段の指標$\mu_{j+1}^0\xi^{j+1}$を伴う）に対し、<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->の順方向リフトで入力側の添字$i$について和をとったのと同じ構造で、入力形式の変数（$\mathrm{U}(Y_j)$の商空間上の変数）について積分して$\mathrm{U}(Y_{j+1})$側の変数を残し、レベル指数倍を掛けた線形リフト`liftY`を定める。これを$Y_0$から$Y_m$まで$m$段合成した写像`lowerChain`を$\iota_\xi\colon \mathcal{P}(Y_0) \to \mathcal{A}(Y_m)$とおく。終点$Y_m$は標準正定値ゆえ、$\mathcal{A}(Y_m)$全体ではなく各固定レベルの部分空間へ絞ったときに有限二重剰余類上の代数的保型形式となり、内積も固定レベルでの有限類和として計算される。
 - **上の鎖と制限込み合成リフト$B_{\xi, \Psi}$（`compositeLift`）**
-  上段$X_0 \to \cdots \to X_m$は全段が総正定値であるため、各段のリフトは連続積分ではなく、<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref--> の$(Lf)_j = \sum_i \mu_i K_{ji} f_i$と同様に二重剰余類の代表元にわたる安定化群重み付きの有限和になる。正の偶数$m$に対しては、各段$1$個ずつの有限アデール平行移動をまとめた組$z$から連続する$2$段ずつを貼り合わせてテンソル$T(z)$を作り、上の鎖全体で使う有限台の係数関数$\Psi$（[`[Ser26]`](../references/bibliography.md#bib-ser26)で係数関数に課される条件が`IsChainDatum`である）により一次結合$\sum_z \Psi(z)\,T(z)$を組んで、入力側の類変数を足し上げて$\mathrm{U}(X_m)$側の変数を残すことで$\mathcal{A}(X_m)$へリフトする（$\Psi$はこの和自体ではなく係数関数を表す）。さらに`compositeLift`は$X_m$（階数$n_m$）に到達した後に`restrictToY`——部分群埋め込み$h \mapsto \operatorname{diag}(h, 1)$への制限、値空間の分岐写像、およびスカラー因子$\prod_{\tau \in \Phi} \tau(\overline{\beta})^{-\mathrm{branchExponent}(\tau)}$の乗算——を内部に含んだ合成写像であり、これを$B_{\xi, \Psi}\colon \mathcal{A}_0(X_0) \to \mathcal{A}(Y_m)$と記す。
+  上段$X_0 \to \cdots \to X_m$は全段が総正定値であるため、各固定レベルでのリフトは連続積分ではなく、<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->の$(Lf)_j = \sum_i \mu_i K_{ji} f_i$と同様に二重剰余類の代表元にわたる安定化群重み付きの有限類和になる。正の偶数$m$に対しては、各段$1$個ずつの有限アデール平行移動をまとめた組$z$から連続する$2$段ずつを貼り合わせてテンソル$T(z)$を作り、上の鎖全体で使う有限台の係数関数$\Psi$（[`[Ser26]`](../references/bibliography.md#bib-ser26)で係数関数に課される条件が`IsChainDatum`である）により一次結合$\sum_z \Psi(z)\,T(z)$を組んで、固定レベルの入力側の類変数を足し上げて$\mathrm{U}(X_m)$側の変数を残すことで$\mathcal{A}(X_m)$へリフトする（$\Psi$はこの和自体ではなく係数関数を表す）。さらに`compositeLift`は$X_m$（階数$n_m$）に到達した後に`restrictToY`——部分群埋め込み$h \mapsto \operatorname{diag}(h, 1)$への制限、値空間の分岐写像、およびスカラー因子$\prod_{\tau \in \Phi} \tau(\overline{\beta})^{-\mathrm{branchExponent}(\tau)}$の乗算——を内部に含んだ合成写像であり、これを$B_{\xi, \Psi}\colon \mathcal{A}_0(X_0) \to \mathcal{A}(Y_m)$と記す。
 
 二つの鎖の配置と終点での比較を次の静止図に整理する。
 
@@ -263,7 +271,7 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 >
 >    が$\mathcal{A}(Y_m)$において成り立つ。
 > 2. **係数関数$\Psi_\xi$の台・整性・レベル不変性と係数和上界**
->    - $\Psi_\xi$の台に現れる平行移動の組$z$は、$Mq$と互いに素なすべての有限素点で$0$であり、$\overline{\pi_M}$を掛ければ$q$と互いに素なすべての有限素点で整になる。
+>    - $\Psi_\xi$の台に現れる平行移動の組$z$は、$Mq$と互いに素なすべての有限素点で$0$であり、$\overline{\pi_M} = \alpha$を掛ければ$q$と互いに素なすべての有限素点で整になる。
 >    - 各係数$\Psi_\xi(z) \in \mathbb{C}$は$q$の外で整（`integralAway`、すなわち$\ell \nmid q$なるすべての素数$\ell \in \mathcal{P}$とすべての単位的環準同型$\iota\colon \mathbb{C} \to \mathbb{C}_\ell$に対して$\bigl\lvert\iota\bigl(\Psi_\xi(z)\bigr)\bigr\rvert_\ell \le 1$）である。さらに$2$段ずつ貼り合わせたテンソル$T(z)$の一次結合$\sum_z \Psi_\xi(z)\,T(z)$は、作用をとる際に終点$X_m$の成分へ単位元$1$を入れ、$X_0$から$X_{m-1}$までの各成分をそれぞれのレベル内で動かした同時作用のもとで不変である。
 >    - とくに$Q = \emptyset$（したがって$q = 1$）のとき、$f := \#\Phi$として、任意の体自己同型$\sigma\colon \mathbb{C} \to \mathbb{C}$に対して
 >
@@ -273,7 +281,7 @@ $2$変数核による順逆リフトと多段合成の随伴順序反転、お�
 >
 >      が成り立つ。
 
-定理 71.1 の証明の骨格は、<!--ref:theta-kernels-seesaw#sec-70-1|第{n}章 §{n}.1-->[第70章 §70.1](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-1)<!--/ref-->〜<!--ref:theta-kernels-seesaw#sec-70-2|§{n}.2-->[§70.2](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-2)<!--/ref-->で組んだ有限模型の仕組みを保型積分へ押し広げたものである。終点$\mathcal{A}(Y_m)$の試験形式との内積をとり、下の鎖$\iota_\xi$を<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (2)と同様に逆順の随伴で$Y_0$へ戻したうえでベッセル周期(71.3)と組み合わせ、各段を開展する。すると無限素点側の積分や局所因子から定数$c_{\mathrm{ss}}$が切り出され、有限素点側の安定化群重み$\operatorname{vol}(K)/\#\Gamma_i$（<!--ref:mass-inner-product-theta#thm-65-1|第{n}章 定理 {n}.1-->[第65章 定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->）を伴う有限類和が、上段全体の係数関数$\Psi_\xi$と$2$段ずつ貼り合わせたテンソル$T(z)$による有限一次結合$\sum_z \Psi_\xi(z)\,T(z)$のリフトへ集約される。
+定理 71.1 の証明の骨格は、<!--ref:theta-kernels-seesaw#sec-70-1|第{n}章 §{n}.1-->[第70章 §70.1](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-1)<!--/ref-->〜<!--ref:theta-kernels-seesaw#sec-70-2|§{n}.2-->[§70.2](./ch70-theta-kernels-and-seesaw-duality.md#sec-70-2)<!--/ref-->で組んだ有限模型の仕組みを保型積分へ押し広げたものである。終点$\mathcal{A}(Y_m)$の試験形式との内積をとり、下の鎖$\iota_\xi$を<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref--> (2)と同様に逆順の随伴で$Y_0$へ戻したうえでベッセル周期(71.3)と組み合わせ、各段を開展すると、無限素点側の積分や局所因子からまず比例係数$c_0$が切り出され、有限素点側の固定レベルにおける安定化群重み$\operatorname{vol}(K)/\#\Gamma_i$（<!--ref:mass-inner-product-theta#thm-65-1|第{n}章 定理 {n}.1-->[第65章 定理 65.1](./ch65-mass-inner-product-and-genus-theta.md#thm-65-1)<!--/ref-->）を伴う有限類和が$2$段ずつ貼り合わせたテンソル$T(z)$の一次結合によるリフトへ集約される。このとき非零定数が積分から直接出るとは限らないため、原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の`seesaw_identity`の証明では初めの比例係数$c_0$に非零性を要求せず、有限台の係数関数との間で改めて規格化（`normUnit`により、対象のスカラーが$0$のときは$1$を選んで零を係数関数$\Psi_\xi$側に持たせる操作）を施すことで最終的な定数$c_{\mathrm{ss}} \in \mathbb{C}^\times$を非零としている。
 
 ただし実際の証明では、無限和や連続積分の操作を有限和から安易に類推してはならない。非コンパクトな無限素点群$\mathrm{U}(Y_j)_\infty$（$j < m - 1$）とアデール商空間の性質を区別しつつ多段テータ積分の絶対収束と順序交換を保証し、$2$段ずつの貼り合わせに現れる平行移動$z$の分母と各係数$\Psi_\xi(z)$の`integralAway`整性を制御し、さらに$Q = \emptyset$のときに任意の体自己同型$\sigma$のもとで係数絶対和を$M^{3 f m n_m^2}$以下に抑える緻密な評価が必要になる。
 
@@ -315,11 +323,11 @@ $$
 
 がすべての$\xi$と$\varphi \in \mathcal{A}_0^{\mathrm{ram}}(X_0)$について同時に成立する。$\blacksquare$
 
-定理 71.2 において$z_\varphi = c_{\mathrm{ss}}^{-1}\Pi\varphi$がすべての許容捻り指標$\xi$で**共通の**出発ベクトルになり、上の鎖の係数関数$\Psi_\xi$だけが$\xi$に応じて選ばれることは、後の計算で決定的に効く。実際、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で無捻りのグラム行列式と捻り$\xi$付きグラム行列式の比をとるとき、同じ$Y_0$上のベクトル列を異なる$\iota_\xi$で送って比較できるのは、左端のベクトル$z_\varphi$が$\xi$ごとに取り替わらないおかげである。
+定理 71.2 では、下の鎖$\iota_\xi$や上の鎖の写像$B_{\xi, \Psi_\xi}$および係数関数$\Psi_\xi$がいずれも捻り指標$\xi$に依存するのに対し、左端のベクトル$z_\varphi = c_{\mathrm{ss}}^{-1}\Pi\varphi \in \mathcal{P}(Y_0)$がすべての許容捻り指標$\xi$に**共通**にとれることが後の計算で決定的に効く。後の比較では$z_\varphi$をそのまま使うのではなく、有限群による平行移動と良い型への射影および有理正規化因子倍（さらに不足方向への補助形式の補充）を経て$Y_0$上のベクトル列を作るが、<!--ch:doubling-rallis..arithmetic-lower-bound-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で無捻りのグラム行列式と捻り$\xi$付きグラム行列式の比をとるとき、この同じ$Y_0$上の列を異なる$\iota_\xi$で送って比較できるのは、出発点となる$z_\varphi$が$\xi$に依らず共通に定まっているおかげである。
 
-しかし同時に、定理 71.1 と定理 71.2 が解いていない問題も明確に見ておく必要がある。$c_{\mathrm{ss}} \ne 0$のもとで等式(71.4)や(71.6)が成り立っても、$\Pi\varphi = 0$や$\iota_\xi(z_\varphi) = 0$のときは両辺がともに$0$で一致する。たとえば$\mathbb{C}^2$上の有限次元模型として$\Pi\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 \\ 0 \end{pmatrix},\ \iota\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} = \begin{pmatrix} 0 \\ y_2 \end{pmatrix},\ B = 0$とおけば、$c_{\mathrm{ss}} = 3 \ne 0$でもすべての$\varphi$で$\iota(c_{\mathrm{ss}}^{-1}\Pi\varphi) = 0 = B\varphi$が成り立ってしまう（<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (2)）。したがって、定理 71.1 と定理 71.2 だけからは各像の非零性も$\Pi, \iota_\xi$の単射性も従わない。
+しかし同時に、定理 71.1 と定理 71.2 が単独では解いていない問題も明確に見ておく必要がある。$c_{\mathrm{ss}} \ne 0$のもとで等式(71.4)や(71.6)が成り立っても、$\Pi\varphi = 0$や$\iota_\xi(z_\varphi) = 0$のときは両辺がともに$0$で一致する。たとえば$\mathbb{C}^2$上の有限次元模型として$\Pi\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 \\ 0 \end{pmatrix},\ \iota\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} = \begin{pmatrix} 0 \\ y_2 \end{pmatrix},\ B = 0$とおけば、$c_{\mathrm{ss}} = 3 \ne 0$でもすべての$\varphi$で$\iota(c_{\mathrm{ss}}^{-1}\Pi\varphi) = 0 = B\varphi$が成り立ってしまう（<!--ex:seesaw-theta-chains#exr-71-2|問題 {n}.2-->[問題 71.2](../exercises/ex71.md#exr-71-2)<!--/ex--> (2)）。したがって、この等式単独からは各像の非零性も$\Pi, \iota_\xi$の単射性も出ない（下の鎖$\iota_\xi$を良い型の目標部分空間へ制限した写像の単射性は、後に<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->で鎖のグラム行列式の正値性から別途得る）。
 
-いま残った課題は、$Y_0$側のポアンカレ像を有限群の作用で平行移動し良い型へ射影したとき、その像が$0$や狭い部分空間へ集中せずに目標空間の大部分を張るだけの一次独立な列を取り出せるか、である。次章（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）ではトレースと二次モーメント評価を用いて「逆像空間の次元の上界」を確立し、それが<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の独立列抽出（定理B）へと繋がる。
+まず直後に取り組むべき課題は、$Y_0$側のポアンカレ像を有限群の作用で平行移動し良い型へ射影したとき、その像が$0$や狭い部分空間へ集中せずに目標空間の大部分を張るだけの一次独立な列を取り出せるか、である。次章（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）ではトレースと二次モーメント評価を用いて「逆像空間の次元の上界」を確立し、それが<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の独立列抽出（定理B）へと繋がる。
 
 ---
 

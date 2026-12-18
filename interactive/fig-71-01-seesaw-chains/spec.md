@@ -7,7 +7,7 @@
 - **副題**: 分岐出発形式$\varphi$から二本の道をたどり、共通の終点$Y_m$で比べます（$X_j, Y_j$は対応する形式空間の略記）。
 
 ## 2. 目的
-- 本編<!--ref:seesaw-theta-chains#thm-71-1|定理 {n}.2-->[定理 71.1](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->において、総正定値な上段を進み右端で制限する「上の道$B_{\xi, \Psi_\xi}$」（実線）と、左端$\Pi = \Pi_{g, t_0}$で不定値の$Y_0$へ降りて$\iota_\xi$で進む「下の道」（破線）が両端だけで縦に結ばれ、共通の終点$Y_m$（標準正定値）の形式空間で定数$c_{\mathrm{ss}}$倍を介して一致することを一目で把握できるようにする。
+- 本編<!--ref:seesaw-theta-chains#thm-71-1|定理 {n}.1-->[定理 71.1](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->において、総正定値な上段を進み右端で制限する「上の道$B_{\xi, \Psi_\xi}$」（実線）と、左端$\Pi = \Pi_{g, t_0}$で不定値の$Y_0$へ降りて$\iota_\xi$で進む「下の道」（破線）が両端だけで縦に結ばれ、共通の終点$Y_m$（標準正定値）の形式空間で定数$c_{\mathrm{ss}}$倍を介して一致することを一目で把握できるようにする。
 - 図版内で「$2$段ずつ組にする」貼り合わせの構造と、下段凡例で説明する「上段全体で使う係数$\Psi_\xi$」の役割を混同せず区別して示す。
 
 ## 3. 操作（UI コントロール）
@@ -41,7 +41,7 @@
 
 ## 5. 対応する定理・定義 ID
 - 主対応：`thm-71-1`（二本の鎖の保型シーソー恒等式）
-- 補助対応：`lem-71-1`（有限位数作用の平均射影）、<!--ref:seesaw-theta-chains#sec-71-1|§{n}.4-->[§71.1](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->（$X_j, Y_j$の階数・符号と$\mathcal{A}_0^{\mathrm{ram}}(X_0)$）、<!--ref:seesaw-theta-chains#sec-71-2|§{n}.5-->[§71.2](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-2)<!--/ref-->（$\mathcal{P}(Y_0)$とポアンカレ写像$\Pi_{g, t_0},\ \Pi$）、<!--ref:seesaw-theta-chains#sec-71-3|§{n}.6-->[§71.3](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-3)<!--/ref-->（二本の鎖$\iota_\xi, B_{\xi, \Psi_\xi}$と終点比較）
+- 補助対応：`lem-71-1`（有限位数作用の平均射影）、<!--ref:seesaw-theta-chains#sec-71-1|§{n}.1-->[§71.1](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->（$X_j, Y_j$の階数・符号と$\mathcal{A}_0^{\mathrm{ram}}(X_0)$）、<!--ref:seesaw-theta-chains#sec-71-2|§{n}.2-->[§71.2](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-2)<!--/ref-->（$\mathcal{P}(Y_0)$とポアンカレ写像$\Pi_{g, t_0},\ \Pi$）、<!--ref:seesaw-theta-chains#sec-71-3|§{n}.3-->[§71.3](../../chapters/ch71-theta-lifts-and-seesaw-duality.md#sec-71-3)<!--/ref-->（二本の鎖$\iota_\xi, B_{\xi, \Psi_\xi}$と終点比較）
 
 ## 6. データ出典と数値アルゴリズム
 - **構造出典**：[`[Ser26]`](../../references/bibliography.md#bib-ser26)（`New.Data.seesaw_identity`, `New.Data.SourceForm`, `ramifiedSourceForms`, `principalForms`, `inner_poincareAt`, `liftY`, `lowerChain`, `IsChainDatum`, `compositeLift`, `restrictToY`）および [`[Rub26]`](../../references/bibliography.md#bib-rub26) Step 11。
