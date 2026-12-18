@@ -88,6 +88,39 @@ export function extractBibKeyFromTokens(tokens: InlineToken[]): string | undefin
   return undefined;
 }
 
+function normalizeBibKey(bibKey?: string): string | undefined {
+  const trimmed = bibKey?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
+function buildCitationJumpAriaLabel(
+  fullLabel: string,
+  isOrigin: boolean,
+  bibKey?: string
+): string {
+  const key = normalizeBibKey(bibKey);
+  if (key) {
+    return isOrigin
+      ? `${key} の元の引用箇所へ戻る：${fullLabel}`
+      : `${key} の引用箇所へ移動：${fullLabel}`;
+  }
+  return isOrigin
+    ? `元の引用箇所へ戻る：${fullLabel}`
+    : `引用箇所へ移動：${fullLabel}`;
+}
+
+function buildToggleAriaLabel(count: number, isExpanded: boolean, bibKey?: string): string {
+  const key = normalizeBibKey(bibKey);
+  if (key) {
+    return isExpanded
+      ? `${key} の引用箇所一覧を閉じる（全${count}か所）`
+      : `${key} の引用箇所を表示（全${count}か所）`;
+  }
+  return isExpanded
+    ? `引用箇所の一覧を閉じる（全${count}か所）`
+    : `全${count}か所の引用箇所を表示`;
+}
+
 interface BibBacklinksInlineProps {
   bibId: string;
   bibKey?: string;
@@ -139,11 +172,7 @@ export function BibBacklinksInline({
               ? `元の引用箇所（${fullLabel}）へ戻る`
               : `${fullLabel} へ移動`
           }
-          aria-label={
-            isOrigin
-              ? `元の引用箇所へ戻る：${fullLabel}`
-              : `引用箇所へ移動：${fullLabel}`
-          }
+          aria-label={buildCitationJumpAriaLabel(fullLabel, isOrigin, bibKey)}
           onClick={(e) => {
             if (!isPlainNavigationClick(e)) return;
             e.preventDefault();
@@ -179,11 +208,7 @@ export function BibBacklinksInline({
             ? `引用箇所の一覧を閉じる（全${entries.length}か所）`
             : `全${entries.length}か所の引用箇所を表示`
         }
-        aria-label={
-          isExpanded
-            ? `引用箇所の一覧を閉じる（全${entries.length}か所）`
-            : `全${entries.length}か所の引用箇所を表示`
-        }
+        aria-label={buildToggleAriaLabel(entries.length, isExpanded, bibKey)}
         onClick={onToggleExpand}
         onKeyDown={(e) => {
           if (e.key === 'Escape' && isExpanded) {
@@ -214,7 +239,7 @@ export function BibBacklinksInline({
           data-bib-origin="true"
           aria-current="location"
           title={`元の引用箇所（${originFullLabel}）へ戻る`}
-          aria-label={`元の引用箇所へ戻る：${originFullLabel}`}
+          aria-label={buildCitationJumpAriaLabel(originFullLabel, true, bibKey)}
           onClick={(e) => {
             if (!isPlainNavigationClick(e)) return;
             e.preventDefault();
@@ -379,7 +404,8 @@ export function BibBacklinksPanel({
 
   if (!ctx || !entries || entries.length <= 1) return null;
 
-  const headingLabel = bibKey ? `${bibKey} の引用箇所一覧` : '引用箇所一覧';
+  const normalizedBibKey = normalizeBibKey(bibKey);
+  const headingLabel = normalizedBibKey ? `${normalizedBibKey} の引用箇所一覧` : '引用箇所一覧';
 
   const renderCitationLink = ({ entry, isOrigin }: CitationLinkItem) => {
     const fullLabel = formatCitationFullLocation(entry);
@@ -398,11 +424,7 @@ export function BibBacklinksPanel({
             ? `元の引用箇所（${fullLabel}）へ戻る`
             : `${fullLabel} へ移動`
         }
-        aria-label={
-          isOrigin
-            ? `元の引用箇所へ戻る：${fullLabel}`
-            : `引用箇所へ移動：${fullLabel}`
-        }
+        aria-label={buildCitationJumpAriaLabel(fullLabel, isOrigin, normalizedBibKey)}
         onClick={(e) => {
           if (!isPlainNavigationClick(e)) return;
           e.preventDefault();
@@ -451,7 +473,7 @@ export function BibBacklinksPanel({
         className="bib-backlinks-panel-close"
         onClick={handleCloseWithFocusRestore}
         title="引用箇所一覧を閉じる"
-        aria-label="引用箇所一覧を閉じる"
+        aria-label={`${headingLabel}を閉じる`}
       >
         ×
       </button>
