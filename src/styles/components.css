@@ -1402,6 +1402,10 @@
 }
 
 .citation-ref-link {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
   border-radius: 4px;
   scroll-margin-top: calc(var(--header-height) + 52px);
 }
