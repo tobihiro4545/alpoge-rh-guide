@@ -1,6 +1,6 @@
 # 第<!--chnum:mass-inner-product-theta-->65<!--/chnum-->章 質量重み付き内積と二つの保型形式——総定値群から上半平面のテータ級数へ
 
-前章<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->で、総定値ユニタリ群上の代数的保型形式空間$M(K, W)$が有限個の代表元ごとの固定部分空間の直和$\bigoplus_{i=1}^t W^{\Gamma_i}$に分解することを証明し、<!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->ではガウス整数環上の$2$類$L_1, L_2$が$X_{K_0} = \{x_1, x_2\}$、安定化群位数$\#\Gamma_1 = 16,\ \#\Gamma_2 = 8$、自明表現で$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$を与えることを見た。
+前章<!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->ではガウス整数環上の$2$類$L_1, L_2$が$X_{K_0} = \{x_1, x_2\}$と安定化群位数$\#\Gamma_1 = 16,\ \#\Gamma_2 = 8$を与えることを見、続く<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 §{n}.4 定理 {n}.2-->[第64章 §64.4 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->で総定値ユニタリ群上の代数的保型形式空間$M(K, W)$が代表元ごとの固定部分空間の直和$\bigoplus_{i=1}^t W^{\Gamma_i}$に分解し、上の$2$類では自明表現で$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$となることを証明した。
 
 しかし空間を直和へ分けただけでは、異なる類や異なるレベル$K$の間を比べる「計量」がまだ定まらない。実際$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$上で定数形式$\mathbf{1} = (1, 1)$と組$f_0 := (2, -1)$を比べると、重みを付けない単純和では$1 \cdot 2 + 1 \cdot (-1) = 1 \ne 0$となり、さらにレベル$K$を細かくして$1$つの類が複数点に分裂すれば単純和の値自体が変わってしまう。ところが各類に安定化群位数の逆数$\frac{1}{16}, \frac{1}{8}$を重みに付けて足すと
 
@@ -49,11 +49,11 @@ $$
 \frac{1}{6} + \frac{1}{2} + \frac{1}{2} + \frac{1}{6} = \frac{4}{3} = \frac{8}{6} = \frac{\#\Omega}{\#S_3}
 $$
 
-となり、平均$1$にはならない。理由は明快である。各軌道$\Gamma \cdot \tilde{x}_m$上では等変性と$W$の内積の$\Gamma$-不変性から$\langle f_1(b), f_2(b)\rangle_W$が一定値$\langle f_1(\tilde{x}_m), f_2(\tilde{x}_m)\rangle_W$をとり、しかも軌道点数$\#(\Gamma \cdot \tilde{x}_m) = \frac{\#\Gamma}{\#\Gamma_m}$を掛けると$\frac{1}{\#\Gamma}$と約分されて重み$\frac{1}{\#\Gamma_m}$になる。実際、位数$2$の安定化群をもつ$\tilde{x}_1, \tilde{x}_2$の各軌道は位数$6$の軌道$\tilde{x}_0, \tilde{x}_3$の$3$倍にあたる$3$点ずつを$\Omega$内で代表しているため、$\frac{1}{\#\Gamma_m}$の重みを付けることで初めて上階の集合$\Omega$全体の一様な和$\frac{1}{\#\Gamma}\sum_{b \in \Omega}\langle f_1(b), f_2(b)\rangle_W$に一致する（一般の等式と正規直交基底の計算例は<!--ex:algebraic-automorphic-forms#exr-64-2|第{n}章 問題 {n}.2-->[第64章 問題 64.2](../exercises/ex64.md#exr-64-2)<!--/ex-->）。
+となり、平均$1$にはならない。理由は明快である。各軌道$\Gamma \cdot \tilde{x}_m$上では等変性と$W$の内積の$\Gamma$-不変性から$\langle f_1(b), f_2(b)\rangle_W$が一定値$\langle f_1(\tilde{x}_m), f_2(\tilde{x}_m)\rangle_W$をとり、しかも軌道点数$\#(\Gamma \cdot \tilde{x}_m) = \frac{\#\Gamma}{\#\Gamma_m}$を掛けると$\frac{1}{\#\Gamma}$と約分されて重み$\frac{1}{\#\Gamma_m}$になる。実際、位数$2$の安定化群をもつ$\tilde{x}_1, \tilde{x}_2$の各軌道は、位数$6$の安定化群をもち各$1$点からなる$\tilde{x}_0, \tilde{x}_3$の軌道の$3$倍にあたる$3$点ずつを$\Omega$内で代表しているため、$\frac{1}{\#\Gamma_m}$の重みを付けることで初めて上階の集合$\Omega$全体の一様な和$\frac{1}{\#\Gamma}\sum_{b \in \Omega}\langle f_1(b), f_2(b)\rangle_W$に一致する（一般の等式と正規直交基底の計算例は<!--ex:algebraic-automorphic-forms#exr-64-2|第{n}章 問題 {n}.2-->[第64章 問題 64.2](../exercises/ex64.md#exr-64-2)<!--/ex-->）。
 
 ### 体積因子と質量重み付き内積
 
-同じ理由から、レベル$K$を別の部分群へ細かくするときも注意が要る。$K \subseteq K_0$で指数$[K_0 : K]$だけレベルを細かくすると、左剰余類の空間$G_f / K$は各点が$[K_0 : K]$個の点に分かれて膨張するため、同じ関数をどちらのレベルで測っても同じ内積値を保つには、レベル$K$の**体積因子**$\operatorname{vol}(K)$を掛ける必要がある。たとえば指数$[K_0 : K] = 4$の細分によって、位数$16$の安定化群を持っていた$1$個の類が、各々位数$4$の安定化群を持つ$4$個の類へ分かれたとしよう。このとき$\operatorname{vol}(K) = \frac{1}{4}$を掛けて足せば$4 \times \frac{1/4}{4} = \frac{1}{16}$となり、元の類$1$つ分の重みが正確に保たれる。基準レベル$K_0 \subset G_f$を固定して$\operatorname{vol}(K_0) := 1$と正規化すると、$K \subseteq K_0$のときの体積は$\operatorname{vol}(K) := [K_0 : K]^{-1}$、一般のコンパクト開部分群$K \subset G_f$に対しては共通の開部分群$K \cap K_0$を介した指数比
+同じ理由から、レベル$K$を別の部分群へ細かくするときも注意が要る。$K \subseteq K_0$で指数$[K_0 : K]$だけレベルを細かくすると、自然な写像$G_f / K \to G_f / K_0$において右の$1$点$g K_0$の上に$[K_0 : K]$個の点$g u K$（$u \in K_0$）が載って空間が膨張するため、同じ関数をどちらのレベルで測っても同じ内積値を保つには、レベル$K$の**体積因子**$\operatorname{vol}(K)$を掛ける必要がある。ここで$1$点$g K_0$の上にある$G_f / K$の繊維の点数$[K_0 : K]$と、その繊維を$g K_0$の安定化群$G(F) \cap g K_0 g^{-1}$で割った軌道の個数（対応する$X_{K_0}$の$1$つの類の上にある$X_K$の類の個数であり、$X_K$全体の類数ではない）とを混同してはならない。抽象的な場合分けとして、指数$[K_0 : K] = 4$（$\operatorname{vol}(K) = \frac{1}{4}$）の細分で、位数$16$の安定化群をもっていた$X_{K_0}$のある$1$類の代表点$g K_0$の上に載る$G_f / K$の$4$点を考えよう。もし位数$16$の安定化群がこの$4$点を推移的に動かすなら、その$1$類の上にある$X_K$の類は$1$つのままで安定化群の位数が$\frac{16}{4} = 4$へ縮み、重みは$\frac{1/4}{4} = \frac{1}{16}$となる。逆に$4$点すべてを固定するなら、その$1$類の上で$X_K$の$4$つの類へ分かれる代わりに各安定化群の位数は$16$のまま保たれ、重みの和は$4 \times \frac{1/4}{16} = \frac{1}{16}$となる。いずれの場合も元の類$1$つ分の重み$\frac{1}{16}$が正確に保たれるのである。基準レベル$K_0 \subset G_f$を固定して$\operatorname{vol}(K_0) := 1$と正規化すると、$K \subseteq K_0$のときの体積は$\operatorname{vol}(K) := [K_0 : K]^{-1}$、一般のコンパクト開部分群$K \subset G_f$に対しては共通の開部分群$K \cap K_0$を介した指数比
 
 $$
 \operatorname{vol}(K) := \frac{[K : K \cap K_0]}{[K_0 : K \cap K_0]} > 0
@@ -130,7 +130,7 @@ $$
 \end{aligned}
 $$
 
-を得る（この繊維ごとの軌道分割の具体例を<!--ex:mass-inner-product-theta#exr-65-1|問題 {n}.1-->[問題 65.1](../exercises/ex65.md#exr-65-1)<!--/ex-->で手計算する）。一方、$f_1, f_2 \in M(K', W)$は右$K'$-不変かつ$u_{a_s} \in K'$ゆえ$f_\ell(g_{j, s}) = f_\ell(g_j u_{a_s}) = f_\ell(g_j)$（$\ell = 1, 2$）が成り立つ。したがって
+を得る（同じ数え方をする有限群模型を<!--ex:mass-inner-product-theta#exr-65-1|問題 {n}.1-->[問題 65.1](../exercises/ex65.md#exr-65-1)<!--/ex-->で手計算する）。一方、$f_1, f_2 \in M(K', W)$は右$K'$-不変かつ$u_{a_s} \in K'$ゆえ$f_\ell(g_{j, s}) = f_\ell(g_j u_{a_s}) = f_\ell(g_j)$（$\ell = 1, 2$）が成り立つ。したがって
 
 $$
 \begin{aligned}
@@ -150,11 +150,11 @@ $$
 
 となる。よって$M^\infty(W)$上の正定値エルミート内積が定まる。$\blacksquare$
 
-ここで**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（「数体と類和」の箇所）との対応を整理しておこう。[`[Ser26]`](../references/bibliography.md#bib-ser26)では、左$G(F)$-等変な写像$f\colon G_f \to W$の空間`New.Space.forms`において、右固定部分群$H_f := \{h \in G_f : f(gh) = f(g)\ (\forall g \in G_f)\}$が$G_f$の開部分群となる条件として滑らかさを定めている。これは<!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref--> (2)の「あるコンパクト開部分群$K \subset G_f$に対して右$K$-不変」と同値である。
+ここで**ルーク・サーナウ**（Luke Sernau）らによる短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（「数体と類和」の箇所）との対応を整理しておこう。[`[Ser26]`](../references/bibliography.md#bib-ser26)の空間`New.Space.forms`では重みは任意の表現$W$ではなく各空間に所定の重み表現`weightRep`に固定されており、そこへ値をとる左$G(F)$-等変写像$f$に対し、右固定部分群$H_f := \{h \in G_f : f(gh) = f(g)\ (\forall g \in G_f)\}$が$G_f$の開部分群となる条件として滑らかさを定めている。この滑らかさの条件は、$W$をその所定の重み表現にとったときの<!--ref:algebraic-automorphic-forms#def-64-2|第{n}章 定義 {n}.2-->[第64章 定義 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#def-64-2)<!--/ref--> (2)の「あるコンパクト開部分群$K \subset G_f$に対して右$K$-不変」と同値である。
 
 実際、右$K$-不変なら$K \subseteq H_f$より各$h \in H_f$は$H_f$内の開近傍$hK$をもつため$H_f$は開であり、逆に$H_f$が開部分群なら単位元$1 \in H_f$の基本開近傍としてある主合同部分群$K_0(M) \subseteq H_f$がとれ、$K_0(M)$はコンパクト開部分群ゆえ右$K_0(M)$-不変となる。
 
-この空間上で[`[Ser26]`](../references/bibliography.md#bib-ser26)は、複素数体$\mathbb{C}$の環準同型$\sigma$に関して第$1$変数$\sigma$-半線形・第$2$変数線形な$G(F)$-不変形式に対するペアリング`New.smoothPairing`（展開補題`smoothPairing_apply`）を定義している。本節の式(65.1)は、$\sigma$を複素共役に選び不変形式を正定値エルミート内積$\langle \cdot, \cdot \rangle_W$とした場合にあたる。
+この空間上で[`[Ser26]`](../references/bibliography.md#bib-ser26)は、複素数体$\mathbb{C}$の環準同型$\sigma$に関して第$1$変数$\sigma$-半線形・第$2$変数線形な`weightRep`上の$G(F)$-不変形式に対するペアリング`New.smoothPairing`（展開補題`smoothPairing_apply`）を定義している。本節の式(65.1)は、$W$を所定の`weightRep`にとり、$\sigma$を複素共役、不変形式を正定値エルミート内積$\langle \cdot, \cdot \rangle_W$とした場合に対応する。
 
 さらに`New.classAut`は各類の安定化群を与え、類集合と安定化群が有限となる有限型の設定で$K \subseteq K_0$かつ被積分関数が左$G(F)$-不変・右$K$-不変であるとき、安定化群位数の逆数を重みにした類和`New.classSum`に対する宣言`New.classIntegral_eq_inv_smul_classSum`は
 
@@ -171,7 +171,7 @@ $$
 
 ::: prereq
 ### モジュラー形式の零点公式とピーターソン内積による係数抽出 | <!--ref:valence-formula-eisenstein#thm-60-1|第{n}章 定理 {n}.1-->[第60章 定理 60.1](./ch60-valence-formula-and-eisenstein-series.md#thm-60-1)<!--/ref-->・<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->
-$\mathrm{SL}_2(\mathbb{Z})$上の重さ$k$のモジュラー形式に対する零点の位数公式、およびピーターソン内積によるフーリエ係数抽出。
+$\mathrm{SL}_2(\mathbb{Z})$上の重さ$k$のモジュラー形式に対する零点の位数公式、および偶数$k \ge 4$の尖点形式に対するピーターソン内積によるフーリエ係数抽出。
 
 ### 二重剰余類・代数的保型形式の直和分解と質量重み付き内積 | <!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-1|§{n}.2 定理 {n}.1-->[§64.2 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-2|§{n}.4 定理 {n}.2-->[§64.4 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->・<!--ref:mass-inner-product-theta#thm-65-1|§{n}.1 定理 {n}.1-->[§65.1 定理 65.1](#thm-65-1)<!--/ref-->
 $X_{K_0}$の$2$類$L_1, L_2$、直和分解$M(K, W) \cong \bigoplus_{i=1}^t W^{\Gamma_i}$（自明表現で$\mathbb{C}^{X_K}$）、および代表元に依らない質量重み付き内積。
@@ -213,12 +213,12 @@ $$
 有理トレース形式$B(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(h(x, y))$の$\mathbb{R}^R$への実延長の実正定値性と$\det G_B > 0$。
 
 ### ガウス格子の2類と代数的保型形式の質量内積 | <!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-1|§{n}.2 定理 {n}.1-->[§64.2 定理 64.1](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-1)<!--/ref-->・<!--ref:algebraic-automorphic-forms#thm-64-2|§{n}.4 定理 {n}.2-->[§64.4 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->・<!--ref:mass-inner-product-theta#def-65-1|§{n}.1 定義 {n}.1-->[§65.1 定義 65.1](#def-65-1)<!--/ref-->
-$X_{K_0}$の$2$類$L_1, L_2$と代表元$g^{(1)}, g^{(2)}$、$\Gamma_1, \Gamma_2$の不変性、直和分解$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$、および質量重み付き内積。
+$X_{K_0}$の$2$類$L_1, L_2$と代表元$g^{(1)}, g^{(2)}$、代表元の取り替えに対する安定化群の共役性と位数$\#\Gamma_1, \#\Gamma_2$の不変性、直和分解$M(K_0, \mathbb{C}) \cong \mathbb{C}^2$、および質量重み付き内積。
 :::
 
 ### 双対格子の相似と共通のレベル$20$反転則
 
-前節の式$c_0\bigl(\Theta(f)\bigr) = \langle \mathbf{1}, f \rangle_{K_0}$により、質量$\frac{1}{16}, \frac{1}{8}$のもとで定数形式$\mathbf{1} = (1, 1)$と直交する$f_0 = (2, -1)$を選べば定数項が消えることは見通せた。しかし、大域非同型な$2$つの格子$L_1, L_2$のテータ級数$\theta_{L_1}(\tau), \theta_{L_2}(\tau)$を重ね合わせた関数が上半平面$\mathbb{H}$全体で$1$つの保型変換則を保つには、個々の$\theta_{L_1}(\tau)$と$\theta_{L_2}(\tau)$が同じ反転則を共有していなければならない。そこで章冒頭の$1$つ目の疑問——なぜ大域非同型な$L_1, L_2$のテータ級数が$\mathbb{H}$上で**共通の反転則**$\tau \mapsto -\frac{1}{20\tau}$を満たすのか——を<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->のテータ反転公式から定数と符号まで確かめて証明しよう。
+前節の式$c_0\bigl(\Theta(f)\bigr) = \langle \mathbf{1}, f \rangle_{K_0}$により、質量$\frac{1}{16}, \frac{1}{8}$のもとで定数形式$\mathbf{1} = (1, 1)$と直交する$f_0 = (2, -1)$を選べば定数項が消えることは見通せた。しかし、特定の線形結合$1$個だけでなく、任意の組$f = (f_1, f_2) \in M(K_0, \mathbb{C})$に対して重ね合わせ$\frac{f_1}{16}\theta_{L_1}(\tau) + \frac{f_2}{8}\theta_{L_2}(\tau)$が上半平面$\mathbb{H}$全体で共通の変換則を満たすことを保証したい（それには個々の$\theta_{L_1}(\tau)$と$\theta_{L_2}(\tau)$が同じ反転則を共有していればよい）。そこで章冒頭の$1$つ目の疑問——なぜ大域非同型な$L_1, L_2$のテータ級数が$\mathbb{H}$上で**共通の反転則**$\tau \mapsto -\frac{1}{20\tau}$を満たすのか——を<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->のテータ反転公式から定数と符号まで確かめて証明しよう。
 
 <!--ref:algebraic-automorphic-forms#sec-64-3|第{n}章 §{n}.3-->[第64章 §64.3](./ch64-definite-unitary-and-algebraic-modular-forms.md#sec-64-3)<!--/ref-->の$E = \mathbb{Q}(i)$上の$2$類$L_1, L_2 \subset V = \mathbb{Q}(i)^2$（固定$\mathbb{Z}[i]$-基底$(e_1, e_2), (f_1, f_2)$のグラム行列$H_1, H_2$はいずれも行列式$5$の実対称行列）を考える。
 
@@ -292,7 +292,7 @@ $$
 
 が成り立つ。また$(L_j, B_{\mathbb{R}})$が偶格子であるため<!--ref:lattice-poisson-theta#prop-58-3|第{n}章 命題 {n}.3-->[第58章 命題 58.3](./ch58-lattice-poisson-and-theta-series.md#prop-58-3)<!--/ref--> (2)より周期性$\theta_{L_j}(\tau + 1) = \theta_{L_j}(\tau)$も従う。
 
-なお、双対格子$L_j^\vee$が$J \in \mathrm{SL}_2(\mathbb{Z})$によって元の格子$L_j$自身のスケール変換と等長になり、$\theta_{L_j^\vee}(\tau) = \theta_{L_j}(\tau/20)$と単独の格子のテータ級数へ戻ったのは、グラム行列$H_1, H_2$がともに$\det H = 5$の$2$次実対称行列であり、$2$次実対称行列の恒等式$J^t H J = (\det H)H^{-1}$を使ったこの$2$類模型固有の計算である。たとえば$3$次対角行列$\operatorname{diag}(1, 1, 5)$では$5\operatorname{diag}(1, 1, 5)^{-1} = \operatorname{diag}(5, 5, 1)$となって最小非零値$1$を与える格子点の本数自体が変わるように、一般の格子では双対格子が元の格子と相似になるとは限らない。
+なお、双対格子$L_j^\vee$が$J \in \mathrm{SL}_2(\mathbb{Z})$によって元の格子$L_j$自身のスケール変換と等長になり、$\theta_{L_j^\vee}(\tau) = \theta_{L_j}(\tau/20)$と単独の格子のテータ級数へ戻ったのは、グラム行列$H_1, H_2$がともに（$\det H = 5$の）$2$次実対称行列であり、可逆な$2$次実対称行列がもつ性質$J^t H J = (\det H)H^{-1}$をそのまま使えたためである。たとえば$3$次対角行列$\operatorname{diag}(1, 1, 5)$では$5\operatorname{diag}(1, 1, 5)^{-1} = \operatorname{diag}(5, 5, 1)$となって最小非零値$1$を与える格子点の本数自体が変わるように、一般の格子では双対格子が元の格子と相似になるとは限らない。
 
 ### 質量重み付きテータ写像$\Theta$と定数項の消滅
 
@@ -353,7 +353,7 @@ $$
 **(2)** 各$n \in \{0, 1, 2\}$に対して$r_{L_1}(n)$と$r_{L_2}(n)$を固定基底の座標$(z_1, z_2) \in \mathbb{Z}[i]^2$で数えよう。
 
 - **$L_1$の計数**：$Q_{H_1}(z_1, z_2) = \lvert z_1\rvert^2 + 5\lvert z_2\rvert^2$である。$n \le 2$では$z_2 \ne 0$なら$5\lvert z_2\rvert^2 \ge 5$となるため$z_2 = 0$に限られ、$\lvert z_1\rvert^2 = n$を数えればよい。$n = 0$では$(0, 0)$の$1$個、$n = 1$では$(\pm 1, 0), (\pm i, 0)$の$4$個、$n = 2$では$(\pm 1 \pm i, 0)$の$4$個であり、$r_{L_1}(0) = 1,\ r_{L_1}(1) = 4,\ r_{L_1}(2) = 4$を得る。
-- **$L_2$の計数**：基底$(f_1, f_2)$の座標$(z_1, z_2) \in \mathbb{Z}[i]^2$に対し$Q_{H_2}(z_1, z_2) = 2\bigl\lvert z_1 + \frac{z_2}{2}\bigr\rvert^2 + \frac{5}{2}\lvert z_2\rvert^2$である。$n \le 2$では$z_2 \ne 0$なら$\frac{5}{2}\lvert z_2\rvert^2 \ge \frac{5}{2} > 2$となるため再び$z_2 = 0$に限られ、$2\lvert z_1\rvert^2 = n$を数える。$n = 0$では$z_1 = 0$の$1$個、$n = 1$では整数解がなく$0$個、$n = 2$では$(\pm 1, 0), (\pm i, 0)$の$4$個となり、$r_{L_2}(0) = 1,\ r_{L_2}(1) = 0,\ r_{L_2}(2) = 4$を得る。
+- **$L_2$の計数**：グラム行列$H_2$を与える$L_2$の固定$\mathbb{Z}[i]$-基底$(v_1, v_2)$（<!--ref:hermitian-lattices#sec-62-3|第{n}章 §{n}.3-->[第62章 §62.3](./ch62-hermitian-lattices-and-definite-unitary.md#sec-62-3)<!--/ref-->の基底$(e_1, e_2)C$を、定理中の$f$の値の組$(f_1, f_2)$と区別して上と同様に$(v_1, v_2)$と書く）に関する座標$(z_1, z_2) \in \mathbb{Z}[i]^2$に対し、$Q_{H_2}(z_1, z_2) = 2\bigl\lvert z_1 + \frac{z_2}{2}\bigr\rvert^2 + \frac{5}{2}\lvert z_2\rvert^2$である。$n \le 2$では$z_2 \ne 0$なら$\frac{5}{2}\lvert z_2\rvert^2 \ge \frac{5}{2} > 2$となるため再び$z_2 = 0$に限られ、$2\lvert z_1\rvert^2 = n$を数える。$n = 0$では$z_1 = 0$の$1$個、$n = 1$では整数解がなく$0$個、$n = 2$では$(\pm 1, 0), (\pm i, 0)$の$4$個となり、$r_{L_2}(0) = 1,\ r_{L_2}(1) = 0,\ r_{L_2}(2) = 4$を得る。
 
 次に$f = (f_1, f_2) \in M(K_0, \mathbb{C})$が$\mathbf{1} = (1, 1)$と直交する条件は
 
@@ -373,18 +373,18 @@ $$
 
 それにもかかわらず$\Theta(f_0)$が非零として生き残れたのは、双対格子$L_j^\vee$の座標$(2H)^{-1}w$と$Jw$（$w \in \mathbb{Z}[i]^2$）の比較が与える相似$Q_H\bigl((2H)^{-1}w\bigr) = \frac{1}{20}Q_H(Jw)$から$\theta_{L_j^\vee}(\tau) = \theta_{L_j}(\tau/20)$となり、反転則が$\tau \mapsto -\frac{1}{\tau}$から$\tau \mapsto -\frac{1}{20\tau}$へと変わったからである（その固定点$\tau = \frac{i}{\sqrt{20}}$での変換因子は$-20\bigl(\frac{i}{\sqrt{20}}\bigr)^2 = +1$であり、零点が強制されない）。さらに定理 65.2 (1)の周期$1$と反転$\tau \mapsto -\frac{1}{20\tau}$を組み合わせると、追加の$1$元$\begin{pmatrix} 1 & 0 \\ 20 & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$に対する重さ$2$の変換則も従う（<!--ex:mass-inner-product-theta#exr-65-2|問題 {n}.2-->[問題 65.2](../exercises/ex65.md#exr-65-2)<!--/ex--> (1)で証明する）。
 
-同時に、ここで証明した射程を正確に区切っておこう。無限遠点$u \to 0$で定数項が消えるのは$\mathbf{1}$と直交する$f = f_0$の定数倍であり、$\Theta$の像全体ではない。また定理 65.2 と<!--ex:mass-inner-product-theta#exr-65-2|問題 {n}.2-->[問題 65.2](../exercises/ex65.md#exr-65-2)<!--/ex--> (1)で確認するのは周期$\tau \mapsto \tau + 1$、反転$\tau \mapsto -\frac{1}{20\tau}$、および$\begin{pmatrix} 1 & 0 \\ 20 & 1 \end{pmatrix}$の変換則と無限遠点$\infty$での定数項消滅までであり、レベル$20$の合同部分群全体の変換則や、残りの尖点での振る舞いまでは扱わない<!--mn:mn-65-1-->。
+同時に、ここで証明した射程を正確に区切っておこう。無限遠点$u \to 0$で定数項が消えるのは$\mathbf{1}$と直交する$f = f_0$の定数倍であり、$\Theta$の像全体ではない。また定理 65.2 と<!--ex:mass-inner-product-theta#exr-65-2|問題 {n}.2-->[問題 65.2](../exercises/ex65.md#exr-65-2)<!--/ex--> (1)で確認するのは周期$\tau \mapsto \tau + 1$、反転$\tau \mapsto -\frac{1}{20\tau}$、および$\begin{pmatrix} 1 & 0 \\ 20 & 1 \end{pmatrix}$の変換則と、無限遠点$\infty$での定数項消滅ならびに虚軸$\tau = iy$に沿う$y \to 0+$の挙動までであり、レベル$20$の合同部分群全体の変換則や、すべての尖点での性質までは示さない<!--mn:mn-65-1-->。
 
-::: margin mn-65-1 | 合同部分群$\Gamma_0(20)$の尖点 | 残りの尖点での振る舞いまでは扱わない
-合同部分群$\Gamma_0(20) := \bigl\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z}) : c \equiv 0 \pmod{20}\bigr\}$の元$\gamma$は、$\infty$を$c = 0$のとき$\infty$へ、$c \ne 0$のとき$a/c$へ移します。$ad - bc = 1$と$20 \mid c$より$\gcd(a, c) = \gcd(b, d) = 1$かつ$\gcd(d, 20) = 1$（$d \ne 0$）となるため、$\infty$の像は分母$c$が$0$（すなわち$\infty$）か既約分母$\lvert c\rvert$が$20$の倍数である一方、$0$の像$b/d$の既約分母$\lvert d\rvert$は$20$と互いに素となり、$\infty$・$0 = \frac{0}{1}$・$\frac{1}{2}$は互いに別軌道の尖点をなします。ここでの手計算だけでは全尖点を尽くしません。
+::: margin mn-65-1 | 合同部分群$\Gamma_0(20)$の尖点 | すべての尖点での性質までは示さない
+合同部分群$\Gamma_0(20) := \bigl\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z}) : c \equiv 0 \pmod{20}\bigr\}$の元$\gamma$は、$\infty$を$c = 0$のとき$\infty$へ、$c \ne 0$のとき$a/c$へ移します。$ad - bc = 1$と$20 \mid c$より$\gcd(a, c) = \gcd(b, d) = 1$かつ$\gcd(d, 20) = 1$（$d \ne 0$）となるため、$\infty$の像は分母$c$が$0$（すなわち$\infty$）か既約分母$\lvert c\rvert$が$20$の倍数である一方、$0$の像$b/d$の既約分母$\lvert d\rvert$は$20$と互いに素となり、$\infty$・$0 = \frac{0}{1}$・$\frac{1}{2}$は互いに別軌道の尖点をなします。$\infty$と虚軸に沿う$y \to 0+$の手計算だけでは全尖点の性質までは尽くしません。
 :::
 
-ここで**質量重み付き内積と$1$変数テータ写像$\Theta$の使い分け**をはっきりさせておこう。第XIV部と第XV部のうち、<!--ch:theta-kernels-seesaw..arithmetic-lower-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で扱う連鎖テータリフト、および第XV部後半の<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->におけるGRH・RH帰着へそのまま持ち込む基盤は、<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->の有限次元空間$M(K, W)$と定理 65.1 のレベル精密化に不変な**質量重み付き内積**$\langle \cdot, \cdot \rangle$である（この重みと内積が、$2$変数テータ核のリフト・逆向きリフトの随伴関係とグラム行列式の計量を支える）。これに対し、定理 65.2 で扱った$1$変数の**格子テータ写像**$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、質量重み付き和が離散的な類集合上の関数を別の群の変換対称性をもつ保型形式へ移す仕組みを手計算で確かめる模型であり、この$2$次元例で最初の$2$係数から従った定理 65.2 (3)の$\Theta$の単射性を一般のテータリフト鎖へ移すことはできず、一般のリフト鎖の非消滅や独立列の本数がここから直ちに従うわけではない（一般のリフト鎖の次元や内積を評価するには、後に<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の二次モーメント評価や<!--ch:doubling-rallis..chain-determinant-hecke-ratios-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->のラリス内積公式を改めて要する）。
+ここで**質量重み付き内積と$1$変数テータ写像$\Theta$の使い分け**をはっきりさせておこう。第XIV部と第XV部のうち、<!--ch:theta-kernels-seesaw..arithmetic-lower-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で扱う連鎖テータリフト、および第XV部後半の<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->におけるGRH・RH帰着へそのまま持ち込む基盤は、<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->の有限次元空間$M(K, W)$と定理 65.1 のレベル精密化に不変な**質量重み付き内積**$\langle \cdot, \cdot \rangle$である（この重みと内積が、$2$変数テータ核のリフト・逆向きリフトの随伴関係とグラム行列式の計量を支える）。これに対し、定理 65.2 で扱った$1$変数の**格子テータ写像**$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、質量重み付き和が離散的な類集合上の関数を上半平面上の周期性とレベル$20$の反転則をもつ正則関数へ移す仕組みを手計算で確かめる模型であり、この$2$次元例で最初の$2$係数から従った定理 65.2 (3)の$\Theta$の単射性を一般のテータリフト鎖へ移すことはできず、一般のリフト鎖の非消滅や独立列の本数がここから直ちに従うわけではない（一般のリフト鎖の次元や内積を評価するには、後に<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の二次モーメント評価や<!--ch:doubling-rallis..chain-determinant-hecke-ratios-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->のラリス内積公式を改めて要する）。
 
 第XII部では、総定値ユニタリ群上の有限な類空間とレベルに依らない質量重み付き内積が整った。次に第XIII部（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）の入口となる次章<!--ch:cm-theta-behrend-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)<!--/ch-->では、有限体のステパノフ法に代わる「素数ごとの可除性」を生み出すため、CM体上のテータ関数の原点における高階偏微分へと進む。
 
 ::: tip ここを覚えておこう（後の章への伏線）：有限集合上の保型形式から第XIV〜XV部の連鎖テータリフトへ
-本節の$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、同じ属上の代数的保型形式を格子テータ級数と重ねて上半平面の反転対称性をもつ正則関数へ移す$1$変数の原型である。第XIII部の<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->でCMテータ関数の原点高階微分による不活性素数での可除性を確立したのち、第XIV部と第XV部のうち、<!--ch:theta-kernels-seesaw..arithmetic-lower-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で$2$変数テータ核を用いてユニタリ群どうしの間で保型形式を移す連鎖テータリフトを組む。そのとき総定値側の空間を支えるのが、第XII部で確立した固定空間への直和分解（<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->）と質量重み付き内積のレベル精密化不変性（<!--ref:mass-inner-product-theta#thm-65-1|定理 {n}.1-->[定理 65.1](#thm-65-1)<!--/ref-->）である。
+本節の$\Theta\colon M(K_0, \mathbb{C}) \to \mathcal{O}(\mathbb{H})$は、同じ属上の代数的保型形式を格子テータ級数と重ねて上半平面の反転対称性をもつ正則関数へ移す$1$変数の原型である。第XIII部の<!--ch:cm-theta-behrend..inert-prime-divisibility-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で外部の整性評価とCM正規形を入力としてCMテータ関数の原点高階微分による不活性素数での可除性（付値下界）を導いたのち、第XIV部と第XV部のうち、<!--ch:theta-kernels-seesaw..arithmetic-lower-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->で$2$変数テータ核を用いてユニタリ群どうしの間で保型形式を移す連鎖テータリフトを組む。そのとき総定値側の空間を支えるのが、第XII部で確立した固定空間への直和分解（<!--ref:algebraic-automorphic-forms#thm-64-2|第{n}章 定理 {n}.2-->[第64章 定理 64.2](./ch64-definite-unitary-and-algebraic-modular-forms.md#thm-64-2)<!--/ref-->）と質量重み付き内積のレベル精密化不変性（<!--ref:mass-inner-product-theta#thm-65-1|定理 {n}.1-->[定理 65.1](#thm-65-1)<!--/ref-->）である。
 :::
 
 ---
@@ -400,7 +400,7 @@ $$
 
 この重み付きの属の視点を、実素点群がコンパクトとなる簡約代数群（正定値直交群や総定値ユニタリ群などの総定値群）上の保型形式として体系化したのがグロスの1999年論文[`[Gro99]`](../references/bibliography.md#bib-gro99)である。グロスは$\mathbb{H}$上の微分方程式を介さず、二重剰余類と重み表現の固定空間による直和$M(K, W) \cong \bigoplus_{i=1}^t W^{\Gamma_i}$の上に保型形式・ヘッケ作用素・質量内積を純粋に代数的に定式化した。
 
-続いてグリーンバーグとヴォイトの論文[`[GV]`](../references/bibliography.md#bib-gv)がこの有限次元直和と軌道分解を用いる計算手法を整備した。**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)を再構成したサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（解説[`[Rub26]`](../references/bibliography.md#bib-rub26)）でも、総定値ユニタリ群上の有限類和空間がテータリフト鎖の舞台として実装されている。
+続いてグリーンバーグとヴォイトの論文[`[GV]`](../references/bibliography.md#bib-gv)がこの有限次元直和と軌道分解を用いる計算手法を整備した。**レヴェント・アルポゲ**（Levent Alpöge）らの2026年の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)を再構成したサーナウらの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)（短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26)）でも、総定値ユニタリ群上の有限類和空間がテータリフト鎖の舞台として実装されている。
 
 ### 格子の殻の差と楕円曲線の点数
 
@@ -413,7 +413,7 @@ F(\tau) &:= 2\,\Theta(f_0)(\tau) \\
 \end{aligned}
 $$
 
-を考えよう。各テータ級数が$\mathbb{H}$上絶対収束する（<!--ref:lattice-poisson-theta#prop-58-2|第{n}章 命題 {n}.2-->[第58章 命題 58.2](./ch58-lattice-poisson-and-theta-series.md#prop-58-2)<!--/ref--> (1)）ため実部と虚部に分離でき、$\theta_{L_1}(\tau) = A_1(u)^2$および$\theta_{L_2}(\tau) = A_2(u)^2$（$A_1, A_2$はそれぞれ$2$変数二次形式$a^2 + 5b^2$と$2a^2 + 2ab + 3b^2$のテータ級数）となる。$0 \le n \le 5$の係数は<!--ex:mass-inner-product-theta#exr-65-2|問題 {n}.2-->[問題 65.2](../exercises/ex65.md#exr-65-2)<!--/ex--> (2)で計算した通り$F(\tau) = u - 2u^3 - u^5 + O(u^6)$（とくに$a_3 = -2$）である。
+を考えよう。各テータ級数が$\mathbb{H}$上絶対収束する（<!--ref:lattice-poisson-theta#prop-58-2|第{n}章 命題 {n}.2-->[第58章 命題 58.2](./ch58-lattice-poisson-and-theta-series.md#prop-58-2)<!--/ref--> (1)）ため格子点の複素座標$(z_1, z_2) \in \mathbb{Z}[i]^2$を実部と虚部に分けた和を積へ分離でき、$\theta_{L_1}(\tau) = A_1(u)^2$および$\theta_{L_2}(\tau) = A_2(u)^2$（$A_1, A_2$はそれぞれ$2$変数二次形式$a^2 + 5b^2$と$2a^2 + 2ab + 3b^2$のテータ級数）となる。$0 \le n \le 5$の係数は<!--ex:mass-inner-product-theta#exr-65-2|問題 {n}.2-->[問題 65.2](../exercises/ex65.md#exr-65-2)<!--/ex--> (2)で計算した通り$F(\tau) = u - 2u^3 - u^5 + O(u^6)$（とくに$a_3 = -2$）である。
 
 ここで$n = 6, 7$の新しい係数だけを確かめ足してみよう。$a^2 + 5b^2 = 6, 7$の整数解を調べると、$n = 6$は$(\pm 1, \pm 1)$の$4$個、$n = 7$は解がない。一方、$2a^2 + 2ab + 3b^2 = 2\bigl(a + \frac{b}{2}\bigr)^2 + \frac{5}{2}b^2 \in \{6, 7\}$では$\lvert b\rvert \le 1$に限られ、$n = 6$に解はなく、$n = 7$には$(1, 1), (-2, 1), (-1, -1), (2, -1)$の$4$個があるため、
 
