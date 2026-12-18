@@ -275,7 +275,7 @@ function EdgeNodeCard({
 
   return (
     <li className={`tg-edge-card is-${direction} is-kind-${edge.kind}`}>
-      {direction === 'incoming' ? (
+      {direction === 'outgoing' ? (
         <>
           {nodeButton}
           {connector}
@@ -911,7 +911,9 @@ function TheoremMapView({
             <h2 id={localHeadingId} className="tg-section-title">
               選んだ定理のつながり
             </h2>
-            <p className="tg-section-note">上から下へ：元の結果 → この定理 → 次の展開</p>
+            <p className="tg-section-note">
+              下から上へ読みます。手がかりが下、その先の展開が上です。
+            </p>
           </div>
 
           <div className="tg-legend" aria-label="関係の線種と意味">
@@ -925,24 +927,24 @@ function TheoremMapView({
           </div>
 
           <div className="tg-diagram">
-            <div ref={incomingTierRef} tabIndex={-1} className="tg-tier tg-tier--incoming">
+            <div ref={outgoingTierRef} tabIndex={-1} className="tg-tier tg-tier--outgoing">
               <div className="tg-tier-header">
-                <span className="tg-tier-label">元の結果・手がかり</span>
-                <span className="tg-tier-count">{incomingEdges.length}件</span>
+                <span className="tg-tier-label">次の結果・展開</span>
+                <span className="tg-tier-count">{outgoingEdges.length}件</span>
               </div>
-              {incomingEdges.length === 0 ? (
+              {outgoingEdges.length === 0 ? (
                 <p className="tg-tier-empty">
-                  この図で選んだ元の結果・手がかりはありません。
+                  この図で選んだ次の結果・展開はありません。
                 </p>
               ) : (
                 <ul
-                  className={`tg-edge-grid${incomingEdges.length === 1 ? ' is-single' : ''}`}
+                  className={`tg-edge-grid${outgoingEdges.length === 1 ? ' is-single' : ''}`}
                 >
-                  {incomingEdges.map((edge, idx) => (
+                  {outgoingEdges.map((edge, idx) => (
                     <EdgeNodeCard
-                      key={`in-${edge.from.id}-${edge.kind}-${idx}`}
+                      key={`out-${edge.to.id}-${edge.kind}-${idx}`}
                       edge={edge}
-                      direction="incoming"
+                      direction="outgoing"
                       onSelectTarget={handleSelectFromEdge}
                     />
                   ))}
@@ -1059,20 +1061,20 @@ function TheoremMapView({
                 <button
                   type="button"
                   className="tg-tier-jump"
-                  disabled={incomingEdges.length === 0}
-                  aria-label={`上にある元の結果・手がかり（${incomingEdges.length}件）へ移動`}
-                  onClick={() => handleJumpToTier('incoming')}
+                  disabled={outgoingEdges.length === 0}
+                  aria-label={`上にある次の結果・展開（${outgoingEdges.length}件）へ移動`}
+                  onClick={() => handleJumpToTier('outgoing')}
                 >
-                  ↑ 手がかり {incomingEdges.length}件
+                  ↑ その先 {outgoingEdges.length}件
                 </button>
                 <button
                   type="button"
                   className="tg-tier-jump"
-                  disabled={outgoingEdges.length === 0}
-                  aria-label={`下にある次の結果・展開（${outgoingEdges.length}件）へ移動`}
-                  onClick={() => handleJumpToTier('outgoing')}
+                  disabled={incomingEdges.length === 0}
+                  aria-label={`下にある元の結果・手がかり（${incomingEdges.length}件）へ移動`}
+                  onClick={() => handleJumpToTier('incoming')}
                 >
-                  ↓ その先 {outgoingEdges.length}件
+                  ↓ 手がかり {incomingEdges.length}件
                 </button>
               </div>
             </article>
@@ -1081,24 +1083,24 @@ function TheoremMapView({
               <span className="tg-spine-line" />
             </div>
 
-            <div ref={outgoingTierRef} tabIndex={-1} className="tg-tier tg-tier--outgoing">
+            <div ref={incomingTierRef} tabIndex={-1} className="tg-tier tg-tier--incoming">
               <div className="tg-tier-header">
-                <span className="tg-tier-label">次の結果・展開</span>
-                <span className="tg-tier-count">{outgoingEdges.length}件</span>
+                <span className="tg-tier-label">元の結果・手がかり</span>
+                <span className="tg-tier-count">{incomingEdges.length}件</span>
               </div>
-              {outgoingEdges.length === 0 ? (
+              {incomingEdges.length === 0 ? (
                 <p className="tg-tier-empty">
-                  この図で選んだ次の結果・展開はありません。
+                  この図で選んだ元の結果・手がかりはありません。
                 </p>
               ) : (
                 <ul
-                  className={`tg-edge-grid${outgoingEdges.length === 1 ? ' is-single' : ''}`}
+                  className={`tg-edge-grid${incomingEdges.length === 1 ? ' is-single' : ''}`}
                 >
-                  {outgoingEdges.map((edge, idx) => (
+                  {incomingEdges.map((edge, idx) => (
                     <EdgeNodeCard
-                      key={`out-${edge.to.id}-${edge.kind}-${idx}`}
+                      key={`in-${edge.from.id}-${edge.kind}-${idx}`}
                       edge={edge}
-                      direction="outgoing"
+                      direction="incoming"
                       onSelectTarget={handleSelectFromEdge}
                     />
                   ))}

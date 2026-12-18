@@ -622,8 +622,9 @@
    ========================================================================== */
 
 .tbl-board {
+  box-sizing: border-box;
   width: max-content;
-  padding: 24px 28px 26px;
+  padding: 22px 28px 26px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--bg-main);
@@ -632,11 +633,14 @@
 }
 
 .tbl-topbar {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 18px;
+  justify-content: center;
+  gap: 8px 22px;
   margin-bottom: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-subtle);
@@ -647,6 +651,7 @@
   font-size: calc(var(--font-size-wb) * 0.84);
   font-weight: 600;
   line-height: 1.45;
+  text-align: center;
   color: var(--text-sub);
 }
 
@@ -654,6 +659,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px 14px;
   font-size: calc(var(--font-size-wb) * 0.82);
   line-height: 1.45;
@@ -673,26 +679,13 @@
   white-space: nowrap;
 }
 
-/* 3列空間ステージ（左：手がかり ／ 中央：選択項目 ／ 右：次の展開） */
+/* 3段空間ステージ（上：次の結果・展開 ／ 中央：選択項目 ／ 下：元の結果・手がかり） */
 .tbl-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: 312px 396px 312px;
-  column-gap: 88px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-}
-
-.tbl-stage.is-empty-in {
-  grid-template-columns: 220px 396px 312px;
-}
-
-.tbl-stage.is-empty-out {
-  grid-template-columns: 312px 396px 220px;
-}
-
-.tbl-stage.is-empty-in.is-empty-out {
-  grid-template-columns: 220px 396px 220px;
-  column-gap: 52px;
+  min-width: 408px;
 }
 
 .tbl-edges-svg {
@@ -772,16 +765,56 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+}
+
+.tbl-col.is-outgoing {
+  margin-bottom: 84px;
+}
+
+.tbl-col.is-incoming {
+  margin-top: 84px;
+}
+
+.tbl-stage.is-wide-out .tbl-col.is-outgoing {
+  margin-bottom: 98px;
+}
+
+.tbl-stage.is-wide-in .tbl-col.is-incoming {
+  margin-top: 98px;
+}
+
+.tbl-stage.is-empty-out .tbl-col.is-outgoing {
+  margin-bottom: 28px;
+}
+
+.tbl-stage.is-empty-in .tbl-col.is-incoming {
+  margin-top: 28px;
+}
+
+.tbl-col.is-center {
+  width: 408px;
 }
 
 .tbl-col-head {
+  width: 100%;
+  min-width: 292px;
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding-bottom: 6px;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.tbl-col-head.is-outgoing {
+  margin-bottom: 12px;
+  padding-bottom: 7px;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.tbl-col-head.is-incoming {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .tbl-col-title {
@@ -798,6 +831,9 @@
 }
 
 .tbl-empty-note {
+  box-sizing: border-box;
+  width: 408px;
+  max-width: 100%;
   margin: 0;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
@@ -805,6 +841,7 @@
   background-color: var(--bg-sub);
   font-size: calc(var(--font-size-wb) * 0.84);
   line-height: 1.6;
+  text-align: center;
   color: var(--text-sub);
 }
 
@@ -813,16 +850,24 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
 }
 
 .tbl-edge-item {
+  flex: 0 0 292px;
+  width: 292px;
   min-width: 0;
+  display: flex;
 }
 
 .tbl-peer-card {
+  box-sizing: border-box;
   width: 100%;
+  height: 100%;
   padding: 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -867,6 +912,8 @@
 }
 
 .tbl-peer-main {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -883,6 +930,7 @@
 }
 
 .tbl-peer-title {
+  min-width: 0;
   font-size: calc(var(--font-size-wb) * 0.94);
   font-weight: 700;
   line-height: 1.48;
@@ -891,6 +939,8 @@
 }
 
 .tbl-peer-relation {
+  flex: 0 0 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -899,11 +949,11 @@
 }
 
 .tbl-peer-relation.is-incoming {
-  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .tbl-peer-relation.is-outgoing {
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .tbl-peer-relation-head {
@@ -913,7 +963,12 @@
   gap: 5px 7px;
 }
 
+.tbl-peer-card .tg-edge-glyph.is-vertical .tg-edge-glyph-svg {
+  transform: rotate(-90deg);
+}
+
 .tbl-peer-why {
+  min-width: 0;
   font-size: calc(var(--font-size-wb) * 0.84);
   line-height: 1.58;
   color: var(--text-sub);
@@ -922,6 +977,7 @@
 
 /* 中央の選択中カード */
 .tbl-center-card {
+  box-sizing: border-box;
   width: 100%;
   padding: 18px 20px 16px;
   border-radius: var(--radius-md);

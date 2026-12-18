@@ -145,7 +145,7 @@
 }
 
 /* ==========================================================================
-   縦一列の道順リスト
+   縦一列の道順リスト（DOM・操作順は 1→2 を保ちつつ下から上へ視覚配置）
    ========================================================================== */
 
 .trp-list {
@@ -153,13 +153,13 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   min-width: 0;
 }
 
 .trp-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   min-width: 0;
 }
 
@@ -536,8 +536,49 @@
 }
 
 /* ==========================================================================
-   頂点自身・到達不能時の表示
+   手順1直下の開始導線・頂点自身・到達不能時の表示
    ========================================================================== */
+
+.trp-start-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 7px 11px;
+  border: 1px solid var(--accent-border, #2B5E9E);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-accent-soft, #EBF2FA);
+  color: var(--text-main, #1F242B);
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.8);
+  line-height: 1.52;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.trp-start-guide-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background-color: var(--accent, #1E4E8C);
+  color: #FFFFFF;
+  font-size: calc(var(--font-size-wb, 15.5px) * 0.78);
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .trp-start-guide-arrow {
+  color: #0D1117;
+}
+
+.trp-start-guide-text {
+  min-width: 0;
+  font-weight: 600;
+}
 
 .trp-apex-note {
   margin: 8px 0 0;
@@ -594,6 +635,11 @@
 
   .trp-connector-card {
     padding: 6px 8px 7px;
+  }
+
+  .trp-start-guide {
+    padding: 6px 9px;
+    gap: 6px;
   }
 }
 
