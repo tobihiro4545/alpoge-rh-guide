@@ -287,7 +287,9 @@ $\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なる
 
    を導いた。$\operatorname{Re}(s) > 1$の無零点性だけでは零点を閉帯に絞れないが、右側の$\operatorname{Re}(s) > 1$ではオイラー積から$\zeta(s) \ne 0$（ゆえに$\xi(s) \ne 0$）が分かり、左側の$\operatorname{Re}(s) < 0$も完成した$\xi(s)$の対称性$\xi(s) = \xi(1 - s)$によって右側の$\operatorname{Re}(1 - s) > 1$へ移せるため、非自明零点はすべて閉帯$0 \le \operatorname{Re}(s) \le 1$の中に絞られる。
 
-   ここで$s = \sigma + it$（$\sigma, t \in \mathbb{R}$）に対して変換$s \mapsto 1 - s$を計算すると$1 - s = (1 - \sigma) - it$となり、実部$\sigma$が$1 - \sigma$へ折り返されるだけでなく虚部（高さ）$t$の符号も反転する。つまり**関数等式の$s \mapsto 1 - s$だけでは点$s = \frac{1}{2}$を中心とする半回転**であり、同じ高さでの鏡映にはならない。ところが$\xi(s)$は実軸上で実数値をとる整関数であるため、複素共役$\overline{s} = \sigma - it$に対しても$\xi(\overline{s}) = \overline{\xi(s)}$が成り立つ（$\xi(s)$の整関数性とこれらの対称性の証明は<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で行う）。したがって$\rho = \beta + i\gamma$（$\beta, \gamma \in \mathbb{R},\ \gamma \ne 0$）が非自明零点なら共役$\overline{\rho} = \beta - i\gamma$も零点であり、これに関数等式の$s \mapsto 1 - s$を組み合わせることで初めて、**同じ高さ$\gamma$での直線$\operatorname{Re}(s) = \frac{1}{2}$に関する鏡映**
+   ここで$s = \sigma + it$（$\sigma, t \in \mathbb{R}$）に対して変換$s \mapsto 1 - s$を計算すると$1 - s = (1 - \sigma) - it$となり、実部$\sigma$が$1 - \sigma$へ折り返されるだけでなく虚部（高さ）$t$の符号も反転する。つまり**関数等式の$s \mapsto 1 - s$だけでは点$s = \frac{1}{2}$を中心とする半回転**であり、同じ高さでの鏡映にはならない。
+
+   ところが$\xi(s)$は実軸上で実数値をとる整関数であるため、複素共役$\overline{s} = \sigma - it$に対しても$\xi(\overline{s}) = \overline{\xi(s)}$が成り立つ（$\xi(s)$の整関数性とこれらの対称性の証明は<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で行う）。したがって$\rho = \beta + i\gamma$（$\beta, \gamma \in \mathbb{R},\ \gamma \ne 0$）が非自明零点なら共役$\overline{\rho} = \beta - i\gamma$も零点であり、これに関数等式の$s \mapsto 1 - s$を組み合わせることで初めて、**同じ高さ$\gamma$での直線$\operatorname{Re}(s) = \frac{1}{2}$に関する鏡映**
 
    $$
    1 - \overline{\rho} = (1 - \beta) + i\gamma
@@ -296,7 +298,7 @@ $\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なる
    も零点になると分かる。もっとも、この対称性が保証するのは「もし$\beta \ne \frac{1}{2}$の零点があれば$\{\beta \pm i\gamma,\ (1 - \beta) \pm i\gamma\}$の$4$点組で現れる」ことまでであり、左右対称な組のまま直線$\operatorname{Re}(s) = \frac{1}{2}$から外れる可能性は対称性だけでは排除できない。
 3. **一対の零点が作る波では実部$\beta$がべき$x^\beta$を決め、$\beta = \frac{1}{2}$で$\sqrt{x}$が現れる**（<!--ch:explicit-formula..riemann-prime-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)〜[第29章](./ch29-riemann-explicit-formula-and-gram-series.md)<!--/ch-->）
 
-   では、零点の位置がどうやって素数の個数へ戻るのだろうか。$-\frac{\zeta'(s)}{\zeta(s)}$の複素積分からは、元の$\pi(x)$ではなく、$x$以下の素数冪$p^k\ (k \ge 1)$ごとに重み$\log p$を加える階段関数$\psi(x)$（跳びの点では左右の中点の値）がまず取り出される。リーマンが提示し**ハンス・フォン・マンゴルト**（Hans von Mangoldt）がこの重み付き階段に対して厳密に証明した明示公式（第IV部〜第V部で導出）では、主項$x$からのずれの中に各非自明零点$\rho$からの項$-\frac{x^\rho}{\rho}$が現れる。
+   では、零点の位置がどうやって素数の個数へ戻るのだろうか。$x$以下の素数冪$p^k\ (k \ge 1)$ごとに重み$\log p$を足す階段関数が<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の$\psi(x)$であり、$-\frac{\zeta'(s)}{\zeta(s)}$の複素積分が返すのは、元の$\pi(x)$ではなく、跳びの点を左右の平均にした$\psi_0(x)$である（<!--ch:perron-distributions..explicit-formula-->[第26章](./ch26-perron-formula-and-horizontal-contours.md)〜[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->；たとえば$x = 8 = 2^3$では$\psi(8)$が跳び$\log 2$をそのまま足すのに対し、$\psi_0(8)$はその半分の$\frac{1}{2}\log 2$だけを足す）。リーマンの原論文の着想（そこで扱われた別の重みの階段と$\psi_0(x)$の違いは<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->で区別する）を受け、**ハンス・フォン・マンゴルト**（Hans von Mangoldt）がこの重み付き階段$\psi_0(x)$に対して証明した明示公式（[`[Man1895]`](../references/bibliography.md#bib-man1895)、第IV部〜第V部で導出）では、主項$x$からのずれの中に各非自明零点$\rho$からの項$-\frac{x^\rho}{\rho}$が現れる。
 
    $x > 1$とし、共役な非自明零点の一対$\rho = \beta + i\gamma$と$\overline{\rho} = \beta - i\gamma$（$\gamma > 0$）についてオイラーの公式$e^{i\theta} = \cos\theta + i\sin\theta$で$x^\rho$を計算すると、$x = e^{\log x}$より
 
@@ -311,7 +313,9 @@ $\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なる
 
    もちろん、**この一対の波だけで全体の誤差は決まらない**。非自明零点は無限個あり、単純な無限和の収束を見るだけでは誤差評価は出ないため、零点の和を有限の高さで打ち切って残りの誤差と合わせて評価する必要がある。<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->ではこの有限打ち切りによって、すべての非自明零点で$\beta = \frac{1}{2}$ならば重み付き階段で$\psi(x) - x = O\bigl(\sqrt{x}\,(\log x)^2\bigr)$、そこから$p^2, p^3, \dots$の寄与を除き重み$\log p$を外した元の個数で$\pi(x) - \operatorname{Li}(x) = O(\sqrt{x}\log x)$が成り立つことを示し、逆にその誤差上界から「ほかの無数の波と打ち消し合って$\beta > \frac{1}{2}$の零点が隠れることはない」ことも証明して両方向の同値性を確定する。ただし素数定理を導く<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->の無零点領域の評価では、高さとともに境界から押し返せる幅が縮んでしまい、$\operatorname{Re}(s) = \frac{1}{2}$までは届かない。
 
-初読の段階では、いま手を動かして確かめた3点——「素数ごとの因子の積から$12$のような各自然数の項が一度だけ出ること」「$s \mapsto 1 - s$の半回転と複素共役を合わせて直線$\operatorname{Re}(s) = \frac{1}{2}$での鏡映になること」「零点$\rho = \beta + i\gamma$に対する$\lvert x^\rho\rvert = x^\beta$から実部$\beta = \frac{1}{2}$と$\sqrt{x}$が結びつくこと」——さえ掴めていれば十分である。すぐ下に続く**17の部**（第XVII部の末尾に<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を置く）と、標準的専門書への架け橋となる<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->の全体地図には、後の章でそのつど基礎から定義する専門用語も現れるが、**初読でこれらの用語や17部の構成を覚える必要はまったくない**。先の章で「いま全体のどの問いを解いているのか」を確かめたくなったときに立ち返る道標として眺め、まずは地図の末尾にある「$12$という数」の問いから<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->へ進んでほしい。
+初読の段階では、いま手を動かして確かめた3点——「素数ごとの因子の積から$12$のような各自然数の項が一度だけ出ること」「$s \mapsto 1 - s$の半回転と複素共役を合わせて直線$\operatorname{Re}(s) = \frac{1}{2}$での鏡映になること」「零点$\rho = \beta + i\gamma$に対する$\lvert x^\rho\rvert = x^\beta$から実部$\beta = \frac{1}{2}$と$\sqrt{x}$が結びつくこと」——さえ掴めていれば十分である。
+
+<!--ch:prologue-->[序章](./ch00-prologue.md)<!--/ch-->の次の「定理のつながり」の図では、全体像を見渡せる。ここでは、先の章で迷ったときに部ごとの問いを引けるよう、続く**17の部**（第XVII部末尾の<!--ch:epilogue-->[終章](./ch90-beyond-riemann-hypothesis.md)<!--/ch-->を含む）と、標準的専門書への架け橋となる<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->を案内する。後の章でそのつど基礎から定義する用語も現れるため、**今は覚えず後で戻って読めばよい**。初読ならここで「$\pi(12)$が数え飛ばした$12$に、どんな素数の情報が残るか」という問いを持って<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->へ進んでほしい。
 
 **第1の流れ：素数の誤差を零点の問いへ移し、古典論の到達点と同値性を見極める（第I部〜第V部）**
 
@@ -346,7 +350,7 @@ $\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なる
 
   $\zeta(s)$のリーマン予想と、ディリクレ$L$関数に対する同様の主張である**一般化リーマン予想**（generalized Riemann hypothesis; GRH）を合わせて示し、すべての非自明零点を直線$\operatorname{Re}(s) = \frac{1}{2}$へ閉じ込めるには、どんな素数の和をどこまで上から抑えれば十分だろうか。法と互いに素な余りごとの素数を扱うディリクレ$L$関数の対称性を整えたうえで、**<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では特定の余りと符号でひねった素数冪の和について、十分大きいすべての実数$x$で示すべき片側上界の条件を確定する**が、今度はその上界を実際に作り出す手段が問われる。
 
-**第3の流れ：数体と格子の対称性から独立な像の体積を上下で挟み、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
+**第3の流れ：数体と格子の対称性から独立な像を選び、体積の上限と分母を払う手間の合計を下から押さえて<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を満たす（第X部〜第XV部）**
 
 - **第X部　数体で素数を分ける**（<!--ch:number-fields..hecke-l-functions-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->）
 
@@ -365,7 +369,7 @@ $\sqrt{x / \log x}$と$\sqrt{x}$は対数因子の分だけ大きさが異なる
   **同じ向きの矢印ばかりではいくら長くても面積や体積を作れない**ように、格子から写した矢印（ベクトル）たちが独立な向きを張ることはどう保証できるだろうか。平均とばらつきの評価で独立な矢印の本数を確保し、短い矢印に選び直して「素数で割り切れる分」をくくり出すと箱の体積を素数和つきの式で**上から**抑えられるが、体積が$0$に近づき得る限り素数和はまだ縛れない。
 - **第XV部　体積の下限から零点へ**（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）
 
-  第XIV部と同じ矢印たちが張る$0$でない体積を、「$0$でない整数の絶対値は$1$以上である」という事実とヘッケ$L$関数の値で**下からも**測れないだろうか。**同じ体積を上下から測って比べることで余計な共通項を消し去り、文献の諸定理を入力として<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数のGRHとその法$1$の場合にあたる$\zeta(s)$のリーマン予想を導いて<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻る**が、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
+  第XIV部と同じ矢印を送った先で体積を測り、すべての測り方に共通の上限と分母を払う手間を合わせると、それ以上は小さくできない理由があるだろうか。まず、送った先でも体積が$0$にならないことを確かめる。次にヘッケ$L$関数の値を使ってこの共通の上限と分母を払う手間の合計を下から押さえ、第XIV部の上からの評価と突き合わせて<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成する。こうして文献の諸定理とあわせ、**<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->でディリクレ$L$関数のGRHとその法$1$の場合にあたる$\zeta(s)$のリーマン予想を導き**、<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->から素数の誤差評価へ戻るが、計算機が検査した形式証明がこの主張と本当に一致するかが次に残る。
 
 **第4の流れ：証明の版と形式検証の意味を確かめ、素数の問いへ帰る（第XVI部〜第XVII部）**
 
