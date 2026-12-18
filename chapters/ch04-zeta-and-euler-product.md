@@ -1,6 +1,6 @@
 # 第<!--chnum:zeta-euler-->4<!--/chnum-->章 ゼータ関数の誕生とオイラー積——なぜこの関数が数学の「ロゼッタ・ストーン」なのか
 
-<!--ch:arithmetic-abel..prime-map-->[第2章](./ch02-arithmetic-and-abel-summation.md)〜[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->では、$\log = \mathbf{1} * \Lambda$とアーベルの部分和分・中心二項係数によってチェビシェフの不等式とメルテンスの素数逆数和の発散を初等的に証明した。しかし$n!$の素因数分解や初等評価だけでは、$\psi(x)/x \to 1$（素数定理）はおろか誤差$\psi(x) - x$の振動の大きさを捉えることにもまだ届いていない。
+<!--ch:arithmetic-abel..prime-map-->[第2章](./ch02-arithmetic-and-abel-summation.md)〜[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->では、$\log = \mathbf{1} * \Lambda$とアーベルの部分和分・中心二項係数によってチェビシェフの不等式とメルテンスの素数逆数和の発散を初等的に証明した。しかしここまでの$n!$の素因数分解や初等的評価だけでは、$\psi(x)/x \to 1$（素数定理）はおろか誤差$\psi(x) - x$の振動の大きさを捉えることにもまだ届いていない。
 
 なぜ素数の問題はこのように手強いのだろうか。<!--ch:preface-->[第1章](./ch01-preface.md)<!--/ch-->のユークリッドの証明を振り返ると、その根源は**「足し算（自然数の並び）」と「掛け算（素因数分解）」の断絶**にあった。また<!--ch:arithmetic-abel-->[第2章](./ch02-arithmetic-and-abel-summation.md)<!--/ch-->の$\log = \mathbf{1} * \Lambda$は約数という掛け算に沿う和であったのに対し、<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->で数えた$\psi(x) = \sum_{n \le x}\Lambda(n)$は足し算の順序で並べた和である。掛け算の規則で結びついた素数の情報を、どうすれば解析学の関数へ載せられるだろうか。
 
@@ -603,7 +603,9 @@ $$
 > \zeta(2) = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}.
 > $$
 
-**証明.** 証明は2つのステップからなる。まず三角関数の倍角の恒等式から$\cot^2\theta$を根に持つ$m$次多項式を構成し、根と係数の関係によって有限和を厳密に計算する。続いて初等的な大小比較とはさみうちの原理で極限をとる。
+**証明.** 証明を始める前に、なぜ平方数の逆数$\frac{1}{k^2}$を足したいのに突然$\cot^2\theta$が現れるのかを、目標から逆に辿っておこう。角を$\theta_k := \frac{k\pi}{2m + 1}\ (k = 1, \dots, m)$にとれば、$\frac{1}{\theta_k^2} = \frac{(2m + 1)^2}{\pi^2}\cdot\frac{1}{k^2}$は$\frac{1}{k^2}$の共通定数倍になる。また$0 < \theta < \frac{\pi}{2}$での不等式$\sin\theta < \theta < \tan\theta$（ステップ2で微分により確かめる）の逆数を$2$乗すると$\cot^2\theta < \frac{1}{\theta^2} < \frac{1}{\sin^2\theta} = 1 + \cot^2\theta$となるから、$\frac{1}{\theta_k^2}$の和を上下から挟む候補は$\cot^2\theta_k$と$1 + \cot^2\theta_k$であり、両方の和を知るには根の和$\sum_{k=1}^m \cot^2\theta_k$が一つ分かれば足りる。
+
+ここで$(2m + 1)\theta_k = k\pi$だから$\theta = \theta_k$では$\sin\bigl((2m + 1)\theta\bigr) = 0$となる。したがって$\sin\bigl((2m + 1)\theta\bigr)$を$\cot^2\theta$の多項式と結びつけて根と係数の関係を使えば、個々の根の値を求めずにこの和を計算できる。
 
 **ステップ1：$\cot^2\theta$に関する多項式と有限和の計算.**
 任意の正の整数$m \in \mathbb{N}$と実数$\theta \in \left(0, \frac{\pi}{2}\right)$をとる。正整数乗に対する**アブラーム・ド・モアブル**（Abraham de Moivre）の公式（三角関数の加法定理と数学的帰納法から直ちに従う）と二項定理より、
@@ -728,14 +730,14 @@ $$
 :::
 
 ::: tip ここを覚えておこう（後の章への伏線）：有限多項式からの「無限積」と「特殊値」の2本の伏線
-本節の<!--ref:zeta-euler#thm-4-4|定理 {n}.4-->[定理 4.4](#thm-4-4)<!--/ref-->と<!--ref:zeta-euler#cor-4-2|系 {n}.2-->[系 4.2](#cor-4-2)<!--/ref-->には、本書の後半を貫く**2本の巨大な伏線**が仕込まれています。
+本節の<!--ref:zeta-euler#thm-4-4|定理 {n}.4-->[定理 4.4](#thm-4-4)<!--/ref-->と<!--ref:zeta-euler#cor-4-2|系 {n}.2-->[系 4.2](#cor-4-2)<!--/ref-->は、後の章で次の2つの具体的な問いへつながります。
 
-1. **多項式の極限としての無限積$\to$複素解析の「アダマール積」（<!--ch:infinite-products,hadamard-product,zeros-->[第11章](./ch11-infinite-products-and-sine.md)・[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)・[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）**
+1. **有限個の根の因数分解から「無限個の零点の積」へ（<!--ch:infinite-products,hadamard-product,zeros-->[第11章](./ch11-infinite-products-and-sine.md)・[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)・[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->）**
 
-   <!--ref:zeta-euler#thm-4-4|定理 {n}.4-->[定理 4.4](#thm-4-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限多項式$P_m(X)$が根だけで完全に因数分解されました。章末余白コラムで触れる通り、実はオイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を発見したのです。しかし無限個の根になると、有限多項式のように自動的に因数分解が尽きるわけではなく、積の収束と「零点を持たない指数因子$e^{g(z)}$が掛かっていないか」という新しい問いが生まれます。<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->で複素解析の無限積を確立したあと、<!--ch:hadamard-product..zeros-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->ではまさにこの同じ思想をゼータ関数自身（完備化$\xi(s)$）へ適用し、**非自明零点$\rho$の全体からゼータを再構成する「アダマール積」**を導きます。
-2. **「ゼータや$L$関数の特殊値」とテータリフトの内積のつながり（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
+   <!--ref:zeta-euler#thm-4-4|定理 {n}.4-->[定理 4.4](#thm-4-4)<!--/ref-->の証明では、$\sin\bigl((2m+1)\theta\bigr)$の零点を捉える有限次多項式$P_m(X)$が$m$個の根だけで完全に因数分解されました。章末余白コラムで触れる通り、オイラーはもともと$\frac{\sin x}{x} = \prod_{n=1}^\infty\bigl(1 - \frac{x^2}{n^2\pi^2}\bigr)$という「零点だけの無限積」の展開から$\zeta(2)=\frac{\pi^2}{6}$を見出しましたが、根が無限個になると、積が収束するかどうかだけでなく「実関数でも$e^x\frac{\sin x}{x}$が$\frac{\sin x}{x}$と同じ実零点を持つように、決して$0$にならない因子が余分に掛かっていないか」を示さなければなりません。<!--ch:infinite-products-->[第11章](./ch11-infinite-products-and-sine.md)<!--/ch-->でこの正弦の無限積を正当化したあと、<!--ch:hadamard-product..zeros-->[第16章](./ch16-borel-caratheodory-and-hadamard-product.md)〜[第17章](./ch17-critical-strip-zeros-and-riemann-hypothesis.md)<!--/ch-->では極と自明な零点を取り除いた完備化関数$\xi(s)$についてもこの余分な因子の形を絞り込み、**非自明零点全体の積から$\xi(s)$（ひいては$\zeta(s)$）を復元する公式**を導きます。
+2. **オイラー積をもつ別の$L$関数の値による内積の評価（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
 
-   $\zeta(2) = \frac{\pi^2}{6}$のようなゼータや$L$関数の特殊値は、単なる観賞用の美しい数値にとどまりません。後の<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->でレヴェント・アルポゲらの証明の枠組み（短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)および解説[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を扱う際には、総定値ユニタリ群上のテータリフトの内積が、ラリス内積公式を通じて$L$関数の特殊値と結びつく構造が重要な役割を果たします。
+   <!--ref:zeta-euler#cor-4-2|系 {n}.2-->[系 4.2](#cor-4-2)<!--/ref-->のように「素数ごとの因子の無限積が固定した点で具体的な$0$でない値に定まる」という事実は、単なる観賞用の数値にとどまりません。本章の$\zeta(2)$自体が下界を与えるわけではありませんが、後の<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->でレヴェント・アルポゲらの証明（短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)および解説[`[Rub26]`](../references/bibliography.md#bib-rub26)等）を辿る際には、オイラー積をもつ別の$L$関数の値を他の因子とともに用いて、構成したベクトルの内積を評価する場面が現れます。
 :::
 
 
