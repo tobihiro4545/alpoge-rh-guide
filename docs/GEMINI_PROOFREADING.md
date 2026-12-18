@@ -29,18 +29,20 @@
 | 8は素数でないのに、なぜ数えるのか | [§3.1](../chapters/ch03-chebyshev-and-prime-error.md#sec-3-1) → [§5.1](../chapters/ch05-log-derivative-and-real-wall.md#sec-5-1) → [§23.2](../chapters/ch23-mollifiers-and-smoothed-prime-sums.md#sec-23-2) → [§24.1](../chapters/ch24-distributions-and-weil-explicit-formula.md#sec-24-1) → [§26.1](../chapters/ch26-perron-formula-and-horizontal-contours.md#sec-26-1) → [§26.3](../chapters/ch26-perron-formula-and-horizontal-contours.md#sec-26-3) → [§28.3](../chapters/ch28-reading-riemann-1859.md#sec-28-3) | 最小公倍数が420から840へ増える。対数微分に現れる重みは $\log 2$。隣の跳びが入らない幅の対称な軟化子で得る中点までの増分と、階段の微分が拾う跳び全体を比べる。ペロン積分で $x=n=8$ とすると係数は $\arctan(T/c)/\pi$。$c>0$ を固定して $T\to\infty$ としたときの $1/2$ と、有限の高さでの値を区別する。$\Pi_0(8)=14/3$ に反転を施すと素数は4個に戻る。 |
 | 零点の個数を知れば、位置まで分かるのか | [§10.1](../chapters/ch10-argument-principle-and-rouche.md#sec-10-1) → [§10.2](../chapters/ch10-argument-principle-and-rouche.md#sec-10-2) → [§14.2](../chapters/ch14-functional-equation-and-xi.md#sec-14-2) → [§17.1](../chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md#sec-17-1) → [§17.4](../chapters/ch17-critical-strip-zeros-and-riemann-hypothesis.md#sec-17-4) → [§27.3](../chapters/ch27-explicit-formula-and-spectrum.md#sec-27-3) → [§31.1](../chapters/ch31-zero-free-equivalence-and-classical-wall.md#sec-31-1) | 二重零点で対数微分の留数が2となる計算をし、境界積分でどう数えるかを言う。多項式の反例と実際の零点の対称性を区別する。対称性だけで実部が $1/2$ と決まるか。一つの波を描いても、ほかの波との相殺は排除できない。逆向きには誤差から作る積分がどこで正則かを使う。 |
 | 有限体で得た平方根誤差を、整数にそのまま移せるか | [第32章](../chapters/ch32-ideals-and-polynomial-rings.md) → [§34.3](../chapters/ch34-frobenius-orbits.md#sec-34-3) → [第37章](../chapters/ch37-rational-points-and-congruence-euler-product.md) → [§38.2](../chapters/ch38-congruence-zeta-and-weil-rh.md#sec-38-2) → [§41.3](../chapters/ch41-stepanov-method-proof.md#sec-41-3) → [§41.4](../chapters/ch41-stepanov-method-proof.md#sec-41-4) | 4を法とする環と4元体を区別する。5元体と25元体で数えた9点と27点から次数2の閉点を $(27-9)/2=9$ 個と数え直す。拡大体での一様な評価にどの性質を加えると鋭い評価が出るか。整数で同じ手順を試し、$q$ 乗が和を保つ段階で何が壊れるかを確かめる。 |
-| 片側の上界をどう作り、零点の制約に戻すのか | [第51章](../chapters/ch51-quadratic-twist-one-sided-reduction.md) → [第65章](../chapters/ch65-mass-inner-product-and-genus-theta.md) → [第69章](../chapters/ch69-admissible-data-and-scale-parameters.md) → [§72.4](../chapters/ch72-second-moment-and-preimage-dimension.md#sec-72-4) → [§73.1](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-1) → [§73.2](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-2) → [§73.3](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-3) → [§75.3](../chapters/ch75-inert-factor-extraction-and-gram-upper-bound.md#sec-75-3) → [§79.4](../chapters/ch79-rallis-inner-product-and-lower-bound.md#sec-79-4) → [§80.2](../chapters/ch80-main-inequality-and-completion.md#sec-80-2) → [§80.3](../chapters/ch80-main-inequality-and-completion.md#sec-80-3) → [§80.4](../chapters/ch80-main-inequality-and-completion.md#sec-80-4) → [§81.1](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-1) → [§81.2](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2) → [§81.3](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3) → [§31.1](../chapters/ch31-zero-free-equivalence-and-classical-wall.md#sec-31-1) | $(2,-1)$ の単純和は1だが、質量を掛けると $2/16-1/8=0$。逆像の次元の上界から、分岐部分空間への制限を経て独立な像の個数の下界へ進む。同じ独立列のグラム行列式の上下界を比べ、片側の上界を取り出す。二尺度分解、整数から実数への補間を辿り、どの量を固定してから閾値を選ぶかを第51章の条件と照らす。法1に戻ったとき、素数計数の誤差を結論するのはどの定理か。 |
+| 片側の上界をどう作り、零点の制約に戻すのか | [第51章](../chapters/ch51-quadratic-twist-one-sided-reduction.md) → [第65章](../chapters/ch65-mass-inner-product-and-genus-theta.md) → [第69章](../chapters/ch69-admissible-data-and-scale-parameters.md) → [§72.4](../chapters/ch72-second-moment-and-preimage-dimension.md#sec-72-4) → [§73.1](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-1) → [§73.2](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-2) → [§73.3](../chapters/ch73-chained-theta-lifts-and-second-moment.md#sec-73-3) → [§74.1](../chapters/ch74-gram-determinant-and-simultaneous-index.md#sec-74-1) → [§74.4](../chapters/ch74-gram-determinant-and-simultaneous-index.md#sec-74-4) → [§75.3](../chapters/ch75-inert-factor-extraction-and-gram-upper-bound.md#sec-75-3) → [§76.3](../chapters/ch76-doubling-method-and-rallis-formula.md#sec-76-3) → [§77.2](../chapters/ch77-comparison-lifts-and-hecke-ratios.md#sec-77-2) → [§77.3](../chapters/ch77-comparison-lifts-and-hecke-ratios.md#sec-77-3) → [§78.1](../chapters/ch78-basis-completion-and-product-formula.md#sec-78-1) → [§78.3](../chapters/ch78-basis-completion-and-product-formula.md#sec-78-3) → [§79.4](../chapters/ch79-rallis-inner-product-and-lower-bound.md#sec-79-4) → [§80.2](../chapters/ch80-main-inequality-and-completion.md#sec-80-2) → [§80.3](../chapters/ch80-main-inequality-and-completion.md#sec-80-3) → [§80.4](../chapters/ch80-main-inequality-and-completion.md#sec-80-4) → [§81.1](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-1) → [§81.2](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-2) → [§81.3](../chapters/ch81-two-scale-interpolation-and-grh-completion.md#sec-81-3) → [§31.1](../chapters/ch31-zero-free-equivalence-and-classical-wall.md#sec-31-1) | $(2,-1)$ の単純和は1だが、質量を掛けると $2/16-1/8=0$。逆像の次元の上界から、分岐部分空間への制限を経て独立な像の個数の下界へ進む。同じ独立列を使う理由を述べる。像が独立でも体積が小さくなる例を計算する。足りない列を補って行列式の比を取り、分母を払う費用を含む $c+2\delta$ の下界から、残差の片側の上界をどう得るか。二尺度分解、整数から実数への補間を辿り、どの量を固定してから閾値を選ぶかを第51章の条件と照らす。法1に戻ったとき、素数計数の誤差を結論するのはどの定理か。 |
 | 証明のどこを機械が確かめ、何が素数について言えるのか | [第84章](../chapters/ch84-lean-formal-verification.md) → [第85章](../chapters/ch85-final-theorems-and-statement-comparison.md) → [第86章](../chapters/ch86-verification-stages.md) → [§87.1](../chapters/ch87-consequences-for-primes.md#sec-87-1) → [§51.1](../chapters/ch51-quadratic-twist-one-sided-reduction.md#sec-51-1) → [§88.1](../chapters/ch88-abelian-fields-and-short-interval-primes.md#sec-88-1) → [§87.4](../chapters/ch87-consequences-for-primes.md#sec-87-4) → [第89章](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md) → [終章](../chapters/ch90-beyond-riemann-hypothesis.md) | 命題の意味、証明の検査、検査に許す公理を別々に問う。9が法4の素数冪として残る一方、第51章の $(d,q)=(7,4)$ のひねりでは消える例と、ガウス整数でノルム9の素イデアルを数える例を並べる。$x=A(\log q)^2$ を代入し、固定した法で得た評価を法が動く問題にも使えるかを問う。 |
 
-第43章から第82・83章へ進む長い窓の議論と、第51章から第80・81章で閉じる議論を混ぜない。第84〜86章の照合が本書内の論証に不足した仮定を補うこともない。ある論証を借りるときは、該当する定理・宣言、必要な条件を満たす計算、そこから本書が導く結論を示す。読者が参照しないと理解できない核心を演習へ追い出さない。
+第43章から第82・83章へ進む長い窓の議論では、窓の各点で必要なデータが同時にそろうことを比較用の解説が仮定している。主要不等式だけでは進めない。[§83.1](../chapters/ch83-long-window-comparison.md#sec-83-1)で三つのひねりの評価と大きな尺度での評価をどこに使うか確かめる。第51章から第80・81章で閉じる議論には、この仮定を持ち込まない。第84〜86章の照合が本書内の論証に不足した仮定を補うこともない。ある論証を借りるときは、該当する定理・宣言、必要な条件を満たす計算、そこから本書が導く結論を示す。読者が参照しないと理解できない核心を演習へ追い出さない。
 
 ### 参考文献から引用箇所へ戻る
 
 Wikipediaの脚注と同じように、読者は[文献一覧](../references/bibliography.md)から出典の使い道を探す。外部の論文を開くリンクと、本書中の引用を選ぶリンクを区別する。書名キーには既存の `bib-…` を使い、根拠が必要になる文に標準の文献リンクを置く。図の数値の出典も、読者が確認できるように本文や図の説明文に文献リンクを置く。プログラムや図の内部だけに書かれた出典は、逆引き一覧に現れない。自動生成する記号や引用回数を原稿に手入力しない。
 
-- 一か所なら「↑章名」で直接戻る。複数なら件数から一覧を開き、章ごとに節名や「冒頭」「余白コラム」などを直接選ぶ。通しの英字は付けない。同じ場所に複数ある場合だけ出現順を添える。本文から来た場合は「↩ 元の箇所」でも戻れること。
+- 一か所なら「↑章名」で直接戻る。複数なら件数から一覧を開き、章ごとに節名や「冒頭」「余白コラム」などを直接選ぶ。通しの英字は付けない。読み上げ名には文献キーを含め、件数の同じ別文献と区別する。同じ場所に複数ある場合だけ出現順を添える。本文から来た場合は「↩ 元の箇所」でも戻れること。
 - 章頭へ戻しただけで終えない。前提知識、右注釈、表、演習・解答、章末コラムの実際の引用が見える位置まで進み、強調と元の文献への移動を確かめる。PC・スマホの両方で、タップ、キーボード、別タブでの移動を試す。別タブで開いた直後の Tab が引用の続きから進むか。読み込み中に読者が別の場所へ移った場合は、その操作を優先する。
 - 公開対象にある引用だけを一覧に出す。執筆中の章や、紹介だけで本文に引用がない資料に、数合わせのリンクを付けない。本文に本当に必要な出典が抜けていた場合は、資料の役割を確かめて補う。
+
+図の下の「図の読み方」を開き、本文で比べた二つの量を読者が図でも見分けられるか確認する。原稿の説明にある参照先は、閉じていても同じ図から一つずつ選べるようにする。たとえば第26章では、符号のある誤差とその絶対値の上界を取り違えず、補題と定理へ戻れるか試す。
 
 ### 執筆者の再レビューで変えた箇所
 
@@ -67,36 +69,49 @@ Geminiが五つの道順を実際の章節へ戻って点検した。第10章で
 | 同じ内容を比較する範囲 | v5.3 第39〜62章 | v6.0 第45〜88章 |
 | --- | --- | --- |
 | 章数 | 24 | 44 |
-| 本文の1章平均 | 52,347字 | 36,427字 |
-| 最長の章の本文 | 69,602字 | 50,661字 |
-| 本文4万字超 | 24章 | 14章 |
-| 本文合計 | 1,256,324字 | 1,602,782字 |
+| 本文の1章平均 | 52,347字 | 37,966字 |
+| 最長の章の本文 | 69,602字 | 52,420字 |
+| 本文4万字超 | 24章 | 17章 |
+| 本文合計 | 1,256,324字 | 1,670,489字 |
 | 演習問題 | 96問 | 96問 |
 | 演習1万8千字超 | 20章 | 4章 |
 
-本文は1章平均で約30％減った。各章の導入と前提、途中計算や例を補ったこともあり、総量は約28％増えた。第1〜89章全体では23章が4万字を超える。前後の節で同じ証明を繰り返していないかをまず調べる。重複を除いても独立した二つの問いが残るときは、部や章を増やす判断を自分で行う。分ける前に両側の結論と演習の前提を書き出す。
+比較した範囲では、本文は1章平均で約27％減った。各章の導入と前提、途中計算や例を補ったこともあり、総量は約33％増えた。第1〜89章全体では28章が4万字を超える。前後の節で同じ証明を繰り返していないかをまず調べる。重複を除いても独立した二つの問いが残るときは、部や章を増やす判断を自分で行う。分ける前に両側の結論と演習の前提を書き出す。
 
-とくに長い§50.1は誘導で現れる有限因子と零点の分類、§78.3は同型の延長から高さの結合不等式までを小見出しで区切って追う。第51章で定める片側上界の条件、第58章の格子点数、第79章で同じ独立列に適用する下界は、それぞれの結論までを一章とする。
+序盤と中盤にも、一度手を止める場所を作る。第6章では[§6.3](../chapters/ch06-holomorphic-and-complex-powers.md#sec-6-3)で複素指数関数を作り、[§6.4](../chapters/ch06-holomorphic-and-complex-powers.md#sec-6-4)で $t=\pi/\log 2$ を代入する。$2^{-it}$ と $4^{-it}$ の向きが反対になる理由を説明できるか。第17章では、同じ正の高さで臨界線を挟む二つの単純零点を仮定し、臨界線上の一つの二重零点と数え比べる。第32章は[§32.2](../chapters/ch32-ideals-and-polynomial-rings.md#sec-32-2)で一度区切り、[§32.5](../chapters/ch32-ideals-and-polynomial-rings.md#sec-32-5)で $T(T+1)$ が一方の環では0、もう一方では1となる理由を説明する。ここで剰余環の作り方と使い道が結び付く。
+
+長い節を読み直すときは次の境目で本文を閉じ、中央の計算を再現してから右の問いに答える。前半で作った式や例を後半ですぐ使うため、ここは節内の小見出しで区切った。
+
+| 区切る位置 | ここまでを手で確かめる | 続きを読む理由 |
+| --- | --- | --- |
+| [§26.1](../chapters/ch26-perron-formula-and-horizontal-contours.md#sec-26-1) 補題26.1の直後 | 跳びの位置では有限の高さ $T$ で積分の値が $\arctan(T/c)/\pi$ になる。 | 各項の積分を足し、$T$ を無限大にすると、なぜ端点に一致した項だけを半分に数えるのか。 |
+| [§50.1](../chapters/ch50-gauss-sums-and-dirichlet-grh.md#sec-50-1) 法3から12、法4から8への誘導の直後 | 素因数2が新たに加わるのは法3から12に移るときだけである。 | 増えた因子が臨界帯の内部に零点を作らないのはなぜか。 |
+| [§69.2](../chapters/ch69-admissible-data-and-scale-parameters.md#sec-69-2) 二平方和の計算の直後 | $N=u^2+v^2$ を $u+vi$ とその共役の積に戻す。 | どのくらい大きな素数を選ぶ必要があるか。 |
+| [§78.3](../chapters/ch78-basis-completion-and-product-formula.md#sec-78-3) 高さの演算規則の直後 | 共通の分母を払うと、どこにその費用が現れるかを式で示す。 | 定数族1に積公式を使うと、二つの評価がどう結び付くか。 |
+
+第51章では[§51.3](../chapters/ch51-quadratic-twist-one-sided-reduction.md#sec-51-3)で一般の帰着を閉じ、[§51.4](../chapters/ch51-quadratic-twist-one-sided-reduction.md#sec-51-4)で後続章に必要な条件だけを書き出す。第58章ではテータ級数の反転を示し、$E_8$ の最短ベクトルを座標から $112+128=240$ 本と数える。次の長さでも座標をすべて調べるのか、変換則を使えるのかを問うところで区切る。第79章は、上界に使ったのと同じ独立列の体積に下界を与えるところまでを一章とする。第83章は[§83.2](../chapters/ch83-long-window-comparison.md#sec-83-2)で比較経路が完結する。[§83.3](../chapters/ch83-long-window-comparison.md#sec-83-3)は全巻のつながりを見失ったときに戻る節である。
 
 **v5.3の第62章から先を、どこで区切って読めるか。** 次の表は v6.0 の番号。字数は上と同じ方法で測り、左が本文、右が演習・解答。終章と補遺Aの演習はそれぞれの節へ戻るときに使い、全問を続けて解くことを読了の条件にしない。
 
 | 範囲 | 本文／演習・解答 | 結論を確かめてから次へ進む位置 |
 | --- | --- | --- |
-| 第87章 | 38,846字／11,189字 | [§87.3](../chapters/ch87-consequences-for-primes.md#sec-87-3)で非主指標を一つ選び、素数冪にわたる和を抑える。[§87.4](../chapters/ch87-consequences-for-primes.md#sec-87-4)で指標を足し戻し、どの段階で法を固定したかを言う。 |
-| 第88章 | 37,143字／13,230字 | [§88.2](../chapters/ch88-abelian-fields-and-short-interval-primes.md#sec-88-2)までに、どの拡大で積に分けられたかを確かめる。[§88.3](../chapters/ch88-abelian-fields-and-short-interval-primes.md#sec-88-3)では短い区間の長さと誤差を比べる。 |
-| 第89章 | 54,351字／17,804字 | [§89.3](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-3)で一度止める。[§89.4](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-4)で2047を見逃す底がどの真部分群に入るかを確かめる。[§89.5](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-5)で[§89.2](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-2)の評価をもう一度使って、小さな証人を探す問いに答える。 |
-| 終章 | 62,959字／23,929字 | [§90.2](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-2)で二つの公開命題がどの零点を扱うかを比べる。[§90.3](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-3)で零点の位置と重複度を分け、[§90.4](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-4)で双子素数の例を確かめる。[§90.5](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-5)で素数の個数と予測値の比と差について、それぞれ何が分かったかを答える。 |
-| 補遺A | 76,327字／24,167字 | 通読を前提にしない。積分は[§A.1](../chapters/appendix.md#sec-A-1)、超関数は[§A.2](../chapters/appendix.md#sec-A-2)、曲線は[§A.3](../chapters/appendix.md#sec-A-3)、イデールは[§A.4](../chapters/appendix.md#sec-A-4)、保型表現は[§A.5](../chapters/appendix.md#sec-A-5)から、参照元の計算へ戻る。 |
+| 第87章 | 41,290字／11,189字 | [§87.3](../chapters/ch87-consequences-for-primes.md#sec-87-3)で非主指標を一つ選び、素数冪にわたる和を抑える。[§87.4](../chapters/ch87-consequences-for-primes.md#sec-87-4)で指標を足し戻し、どの段階で法を固定したかを言う。 |
+| 第88章 | 39,535字／13,230字 | [§88.2](../chapters/ch88-abelian-fields-and-short-interval-primes.md#sec-88-2)までに、どの拡大で積に分けられたかを確かめる。[§88.3](../chapters/ch88-abelian-fields-and-short-interval-primes.md#sec-88-3)では短い区間の長さと誤差を比べる。 |
+| 第89章 | 57,010字／18,708字 | [§89.3](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-3)で一度止める。[§89.4](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-4)で2047を見逃す底がどの真部分群に入るかを確かめる。[§89.5](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-5)で[§89.2](../chapters/ch89-conductor-uniformity-and-primality-witnesses.md#sec-89-2)の評価をもう一度使って、小さな証人を探す問いに答える。 |
+| 終章 | 68,855字／25,043字 | [§90.2](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-2)で二つの公開命題がどの零点を扱うかを比べる。[§90.3](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-3)で零点の位置と重複度を分け、[§90.4](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-4)で双子素数の例を確かめる。[§90.5](../chapters/ch90-beyond-riemann-hypothesis.md#sec-90-5)で素数の個数と予測値の比と差について、それぞれ何が分かったかを答える。 |
+| 補遺A | 80,839字／25,281字 | 通読を前提にしない。積分は[§A.1](../chapters/appendix.md#sec-A-1)、超関数は[§A.2](../chapters/appendix.md#sec-A-2)、曲線は[§A.3](../chapters/appendix.md#sec-A-3)、イデールは[§A.4](../chapters/appendix.md#sec-A-4)、保型表現は[§A.5](../chapters/appendix.md#sec-A-5)から、参照元の計算へ戻る。 |
 
-第89章以降をさらに分ける場合、分けた両方に独立した結論と検算があるか、往復が増えて読者が最初の例を見失わないかを再確認する。
+第89章は、どれほど小さな数まで試せば十分かという問いを一章で追う。§89.3で法7を試したあと、同じ指標和の評価を§89.4〜5で2047の例に戻して使う。終章は双子素数を追う人が§90.4へ、数体と形式証明の関係を追う人が§90.1〜3へ進める。補遺Aは冒頭に五つの入口を置いた。節の間で中断でき、最初の問いと答えを同時に見渡せるため、三つとも今回の章立てを保つ。
 
-**現時点の判定。** 序章の疑問に戻る手順と、途中で自分の理解を確かめる例を本文に置いた。初学者による通読試験は未実施。読者が最初につまずいた式と、その直前まで自力で説明できたことを記録してから直す。第87〜89章、終章、補遺Aは執筆中。通常版の引用は147文献819か所、全原稿では172文献1,007か所。これは今回の点検値で、改稿のたびに集計し直す。
+**全巻改稿後の判定。** 序章、17部89章、終章、巻末補遺Aの本文と、全263問の演習・ヒント・解答を査読した。番号のある図は対話型42点と静止図5点。参考文献は172件で、本文・演習からの引用は1,042か所ある。公開区分は全巻「AIによる執筆」。旧「序文」を改稿した第1章も、発案者本人が新しい本文を校正して明示的に指示するまではこの区分を保つ。
+
+素数の個数から出発し、零点の位置を調べる理由、片側の評価がその位置を制限する仕組み、素数の個数へ戻って言えることを、上の五つの問いで追えるようにした。文献から使う結果は、その仮定と本書で使う式を照合する。外部の証明すべての再現や、初学者による通読試験までは行っていない。次の校正では、読者が最初につまずいた式と、その直前まで自力で説明できたことを記録する。
 
 <a id="version6"></a>
 
 ## 再編の決定と執筆者レビュー　v6.0
 
-**序章、17部89章と終章、巻末補遺Aで計92単位。** 先に全巻の構成を決め、その後に各章を執筆する。元の第62章を先に完成させてから割ると、導入、結論、演習の前提を二度書き直すことになる。v5.3 の第62章は第87章と第88章に分けてから改稿する。v6.0 の第62章の主題はエルミート格子である。
+**序章、17部89章と終章、巻末補遺Aで計92単位。** 全巻の構成を先に定め、v5.3 の第62章を第87章と第88章に分けてから、導入、結論、演習をそれぞれの問いに合わせて改稿した。v6.0 の第62章の主題はエルミート格子である。
 
 Geminiは旧稿の指摘と全24か所の分割候補を読み、さらに境目と章数を再検討した。短い部を合わせる15部案も検討した。第XV部で主要不等式から零点の問題に戻れるか、第XVI部で検査した命題が何か、第XVII部で素数についてどこまで言えるかは、別々に読者が答えるべき問いである。この区別を保ち、各部の入口で同じ概要を繰り返さない。
 
@@ -116,7 +131,7 @@ Geminiは旧稿の指摘と全24か所の分割候補を読み、さらに境目
 | XII　格子の対称性と内積 | 49〜50 | 62〜65 | 二つの双対と属の定義を確かめ、自己同型群の位数で重みをつける。素数ごとに得た割り切れ方をどの量で比較するか。 |
 | XIII　可除性の得と損 | 51〜52 | 66〜69 | 不活性素数が与える可除性と補助データの費用を計算する。像が重なれば利得が消える理由を小さい例で確かめる。 |
 | XIV　独立な像と体積の上限 | 53〜55 | 70〜75 | 逆像の次元の上界から独立列の個数を確保し、短い生成系で選び直す。同じ列の体積は小さい側からも制限できるか。 |
-| XV　体積の下限から零点へ | 56〜58 | 76〜81 | 同じ列に上下界を当て、共通項を消す。第51章の範囲へ戻り、法1を経て第3章の誤差を読み直す。何を文献から借りたかも言う。 |
+| XV　体積の下限から零点へ | 56〜58 | 76〜81 | 同じ独立列の上界と下界を比べる。列の本数と空間の次元が違っても、残る項が非正であることを確かめる。第51章の範囲へ戻り、法1を経て第3章の誤差を読み直す。何を文献から借りたかも言う。 |
 | XVI　証明の版と検証 | 59〜61 | 82〜86 | 長い窓の経路と今回の証明を区別する。形式化された命題の意味を照合してから、証明項・検査・人間の理解の違いを確かめる。 |
 | XVII　素数の問いに帰る | 62〜63 | 87〜89・終章 | 9を素数冪として数え、二次体では何が何回現れるかを確かめる。固定した体の誤差、短い区間の限界、導手に一様な評価の違いを示す。 |
 
