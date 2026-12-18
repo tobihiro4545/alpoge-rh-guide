@@ -105,16 +105,30 @@ const TEX_DISPLAY_SYMBOLS: Readonly<Record<string, string>> = {
   approx: '≈',
   simeq: '≃',
   cong: '≅',
+  ncong: '≇',
   equiv: '≡',
+  nequiv: '≢',
   sim: '∼',
+  nsim: '≁',
+  asymp: '≍',
+  coloneqq: '≔',
+  eqqcolon: '≕',
   propto: '∝',
   ll: '≪',
   gg: '≫',
   times: '×',
+  rtimes: '⋊',
+  ltimes: '⋉',
   cdot: '·',
+  cdotp: '·',
   cdots: '…',
   ldots: '…',
   dots: '…',
+  dotsb: '…',
+  dotsc: '…',
+  dotsi: '…',
+  dotsm: '…',
+  dotso: '…',
   vdots: '⋮',
   ddots: '⋱',
   pm: '±',
@@ -123,24 +137,60 @@ const TEX_DISPLAY_SYMBOLS: Readonly<Record<string, string>> = {
   rightarrow: '→',
   longrightarrow: '→',
   leftarrow: '←',
+  longleftarrow: '←',
+  leftrightarrow: '↔',
+  longleftrightarrow: '↔',
   mapsto: '↦',
   longmapsto: '↦',
   Rightarrow: '⇒',
+  Longrightarrow: '⇒',
+  implies: '⇒',
   Leftarrow: '⇐',
+  Longleftarrow: '⇐',
+  impliedby: '⇐',
   Leftrightarrow: '⇔',
+  Longleftrightarrow: '⇔',
   iff: '⇔',
   hookrightarrow: '↪',
+  hookleftarrow: '↩',
   twoheadrightarrow: '↠',
+  uparrow: '↑',
+  downarrow: '↓',
+  Uparrow: '⇑',
+  Downarrow: '⇓',
+  updownarrow: '↕',
+  Updownarrow: '⇕',
+  nearrow: '↗',
+  searrow: '↘',
+  swarrow: '↙',
+  nwarrow: '↖',
+  curvearrowright: '↷',
+  curvearrowleft: '↶',
+  nrightarrow: '↛',
+  nleftarrow: '↚',
+  nleftrightarrow: '↮',
   in: '∈',
   notin: '∉',
   ni: '∋',
   subset: '⊂',
   subseteq: '⊆',
+  subsetneq: '⊊',
+  subsetneqq: '⫋',
+  nsubseteq: '⊈',
   supset: '⊃',
   supseteq: '⊇',
+  supsetneq: '⊋',
+  supsetneqq: '⫌',
+  nsupseteq: '⊉',
   cup: '∪',
+  bigcup: '⋃',
   cap: '∩',
+  bigcap: '⋂',
+  sqcup: '⊔',
+  bigsqcup: '⨆',
+  sqcap: '⊓',
   setminus: '\\',
+  backslash: '\\',
   emptyset: '∅',
   varnothing: '∅',
   sum: '∑',
@@ -155,17 +205,42 @@ const TEX_DISPLAY_SYMBOLS: Readonly<Record<string, string>> = {
   exists: '∃',
   neg: '¬',
   land: '∧',
+  wedge: '∧',
+  bigwedge: '⋀',
   lor: '∨',
+  vee: '∨',
+  bigvee: '⋁',
+  vdash: '⊢',
+  dashv: '⊣',
+  models: '⊨',
+  top: '⊤',
+  bot: '⊥',
   oplus: '⊕',
+  bigoplus: '⨁',
   otimes: '⊗',
+  bigotimes: '⨂',
   circ: '∘',
+  bullet: '•',
   star: '★',
   ast: '*',
   dagger: '†',
   mid: '|',
+  nmid: '∤',
+  lvert: '|',
+  rvert: '|',
+  vert: '|',
+  lVert: '‖',
+  rVert: '‖',
+  Vert: '‖',
   parallel: '‖',
   perp: '⊥',
   angle: '∠',
+  colon: ':',
+  sharp: '♯',
+  flat: '♭',
+  natural: '♮',
+  square: '□',
+  blacksquare: '■',
   ell: 'ℓ',
   Re: 'Re',
   Im: 'Im',
@@ -176,11 +251,55 @@ const TEX_DISPLAY_SYMBOLS: Readonly<Record<string, string>> = {
   degree: '°',
   langle: '⟨',
   rangle: '⟩',
+  llbracket: '⟦',
+  rrbracket: '⟧',
   lfloor: '⌊',
   rfloor: '⌋',
   lceil: '⌈',
   rceil: '⌉',
   bmod: ' mod '
+};
+
+const TEX_NOT_SYMBOLS: Readonly<Record<string, string>> = {
+  '=': '≠',
+  '<': '≮',
+  '>': '≯',
+  '|': '∤',
+  equiv: '≢',
+  to: '↛',
+  rightarrow: '↛',
+  longrightarrow: '↛',
+  leftarrow: '↚',
+  longleftarrow: '↚',
+  leftrightarrow: '↮',
+  longleftrightarrow: '↮',
+  Rightarrow: '⇏',
+  Longrightarrow: '⇏',
+  Leftarrow: '⇍',
+  Longleftarrow: '⇍',
+  Leftrightarrow: '⇎',
+  Longleftrightarrow: '⇎',
+  sim: '≁',
+  simeq: '≄',
+  approx: '≉',
+  cong: '≇',
+  asymp: '≭',
+  in: '∉',
+  ni: '∌',
+  subset: '⊄',
+  subseteq: '⊈',
+  supset: '⊅',
+  supseteq: '⊉',
+  le: '≰',
+  leq: '≰',
+  leqslant: '≰',
+  ge: '≱',
+  geq: '≱',
+  geqslant: '≱',
+  mid: '∤',
+  parallel: '∦',
+  vdash: '⊬',
+  models: '⊭'
 };
 
 const BLACKBOARD_BOLD_MAP: Readonly<Record<string, string>> = {
@@ -250,6 +369,8 @@ const TEX_UNWRAP_MACROS = new Set([
   'bar',
   'overline',
   'underline',
+  'underbrace',
+  'overbrace',
   'vec',
   'dot',
   'ddot',
@@ -321,16 +442,33 @@ const COMPACT_OPERATOR_CHARS = new Set([
   '(',
   ')',
   '[',
-  ']'
+  ']',
+  '|',
+  '‖'
 ]);
 
-const OPERATOR_SPACE_RE = /\s*([=<>≤≥≠/+×·±()[\]])\s*/g;
+const OPERATOR_SPACE_RE = /\s*([=<>≤≥≠/+×·±()[\]|‖])\s*/g;
 const QUERY_BINARY_OP_SPACE_RE = /\s*([=<>≤≥≠/])\s*/g;
+const QUERY_DELIMITER_AFTER_CLOSE_RE = /[\s,.;:、。！？!?)\]}⟩⌋⌉=<>≤≥≠/+\-×·±_^'′]/;
 const SIMPLE_SCRIPT_RE = /^[A-Za-z0-9α-ωΑ-Ω∞′'*]{1,3}$/;
 const LBRACE_PLACEHOLDER = '\uE001';
 const RBRACE_PLACEHOLDER = '\uE002';
+const LVERT_PLACEHOLDER = '\uE003';
+const RVERT_PLACEHOLDER = '\uE004';
+const LDOUBLE_VERT_PLACEHOLDER = '\uE005';
+const RDOUBLE_VERT_PLACEHOLDER = '\uE006';
 const LBRACE_PLACEHOLDER_RE = /\uE001/g;
 const RBRACE_PLACEHOLDER_RE = /\uE002/g;
+const LVERT_PLACEHOLDER_RE = /\uE003/g;
+const RVERT_PLACEHOLDER_RE = /\uE004/g;
+const LDOUBLE_VERT_PLACEHOLDER_RE = /\uE005/g;
+const RDOUBLE_VERT_PLACEHOLDER_RE = /\uE006/g;
+const TEX_DELIMITER_PLACEHOLDERS: Readonly<Record<string, string>> = {
+  lvert: LVERT_PLACEHOLDER,
+  rvert: RVERT_PLACEHOLDER,
+  lVert: LDOUBLE_VERT_PLACEHOLDER,
+  rVert: RDOUBLE_VERT_PLACEHOLDER
+};
 
 function readBracedGroup(
   src: string,
@@ -411,6 +549,27 @@ function wrapMathPartIfCompound(part: string): string {
   return trimmed;
 }
 
+function tryConsumeNegatedSymbol(
+  src: string,
+  startIdx: number
+): { symbol: string; endIdx: number } | null {
+  const token = readBracedGroup(src, startIdx);
+  if (!token) return null;
+
+  const inner = token.content.trim();
+  const key = /^\\[a-zA-Z]+$/.test(inner) ? inner.slice(1) : inner;
+  if (Object.prototype.hasOwnProperty.call(TEX_NOT_SYMBOLS, key)) {
+    return { symbol: TEX_NOT_SYMBOLS[key], endIdx: token.endIdx };
+  }
+  return null;
+}
+
+function trimTexDelimiterInnerSpaces(src: string): string {
+  return src
+    .replace(/([\uE003\uE005])\s+/g, '$1')
+    .replace(/\s+([\uE004\uE006])/g, '$1');
+}
+
 function expandStructuredTex(src: string, depth = 0): string {
   if (depth > 4 || !src.includes('\\')) return src;
 
@@ -477,6 +636,30 @@ function expandStructuredTex(src: string, depth = 0): string {
     if (cmd === 'operatorname' && src[j] === '*') {
       cmd = 'operatorname*';
       j += 1;
+    }
+
+    if (cmd === 'not') {
+      const negated = tryConsumeNegatedSymbol(src, j);
+      if (negated) {
+        out += negated.symbol;
+        i = negated.endIdx;
+        continue;
+      }
+    }
+
+    if (cmd === 'xrightarrow' || cmd === 'xleftarrow') {
+      const arrow = cmd === 'xrightarrow' ? '→' : '←';
+      const opt = readOptionalBracketGroup(src, j);
+      const argStart = opt ? opt.endIdx : j;
+      const body = readBracedGroup(src, argStart);
+      if (body) {
+        const above = expandStructuredTex(body.content, depth + 1).trim();
+        const below = opt ? expandStructuredTex(opt.content, depth + 1).trim() : '';
+        const label = above && below ? `${above}; ${below}` : above || below;
+        out += label ? ` ${arrow}[${label}] ` : ` ${arrow} `;
+        i = body.endIdx;
+        continue;
+      }
     }
 
     if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac' || cmd === 'cfrac') {
@@ -570,6 +753,12 @@ function expandStructuredTex(src: string, depth = 0): string {
       continue;
     }
 
+    if (Object.prototype.hasOwnProperty.call(TEX_DELIMITER_PLACEHOLDERS, cmd)) {
+      out += TEX_DELIMITER_PLACEHOLDERS[cmd];
+      i = j;
+      continue;
+    }
+
     if (Object.prototype.hasOwnProperty.call(TEX_DISPLAY_SYMBOLS, cmd)) {
       out += TEX_DISPLAY_SYMBOLS[cmd];
       i = j;
@@ -580,7 +769,7 @@ function expandStructuredTex(src: string, depth = 0): string {
     i = j;
   }
 
-  return out;
+  return trimTexDelimiterInnerSpaces(out);
 }
 
 function simplifyScriptBraces(src: string): string {
@@ -625,11 +814,17 @@ export function formatMathPlainText(raw: string): string {
   const expanded = expandStructuredTex(raw.replace(/\$/g, ''));
   const cleanedScripts = simplifyScriptBraces(expanded);
 
-  return cleanedScripts
-    .replace(/&/g, ' ')
-    .replace(LBRACE_PLACEHOLDER_RE, '{')
-    .replace(RBRACE_PLACEHOLDER_RE, '}')
-    .replace(/\s+/g, ' ')
+  return trimTexDelimiterInnerSpaces(
+    cleanedScripts
+      .replace(/&/g, ' ')
+      .replace(LBRACE_PLACEHOLDER_RE, '{')
+      .replace(RBRACE_PLACEHOLDER_RE, '}')
+      .replace(/\s+/g, ' ')
+  )
+    .replace(LVERT_PLACEHOLDER_RE, '|')
+    .replace(RVERT_PLACEHOLDER_RE, '|')
+    .replace(LDOUBLE_VERT_PLACEHOLDER_RE, '‖')
+    .replace(RDOUBLE_VERT_PLACEHOLDER_RE, '‖')
     .replace(/\s+([,.;:、。！？!?])/g, '$1')
     .replace(/([（(「『【])\s+/g, '$1')
     .replace(/\s+([）)」』】])/g, '$1')
@@ -744,13 +939,90 @@ function buildGreekAliasVariant(normToken: string): string | null {
   return changed && out !== normToken ? out : null;
 }
 
+function compactQueryDelimiterSpaces(query: string, delimiter: '|' | '‖'): string {
+  if (!query.includes(delimiter)) return query;
+
+  const positions: number[] = [];
+  for (let i = 0; i < query.length; i += 1) {
+    if (query[i] === delimiter) positions.push(i);
+  }
+
+  if (positions.length === 1) {
+    const pos = positions[0];
+    let left = pos - 1;
+    while (left >= 0 && /\s/.test(query[left])) left -= 1;
+    let right = pos + 1;
+    while (right < query.length && /\s/.test(query[right])) right += 1;
+    if (right < query.length && right > pos + 1) {
+      return left >= 0
+        ? `${query.slice(0, left + 1)}${delimiter}${query.slice(right)}`
+        : `${delimiter}${query.slice(right)}`;
+    }
+    return query;
+  }
+
+  const roles: Array<'open' | 'close'> = new Array(positions.length);
+  let depth = 0;
+
+  for (let idx = 0; idx < positions.length; idx += 1) {
+    const pos = positions[idx];
+    const remaining = positions.length - idx - 1;
+    const prevCh = pos > 0 ? query[pos - 1] : undefined;
+    const nextCh = pos + 1 < query.length ? query[pos + 1] : undefined;
+    const prevIsSpaceOrBoundary = !prevCh || /\s/.test(prevCh);
+
+    if (depth === 0) {
+      roles[idx] = 'open';
+      depth = 1;
+    } else if (
+      prevIsSpaceOrBoundary &&
+      nextCh !== undefined &&
+      !QUERY_DELIMITER_AFTER_CLOSE_RE.test(nextCh) &&
+      remaining > depth
+    ) {
+      roles[idx] = 'open';
+      depth += 1;
+    } else {
+      roles[idx] = 'close';
+      depth -= 1;
+    }
+  }
+
+  let out = '';
+  let cursor = 0;
+  for (let idx = 0; idx < positions.length; idx += 1) {
+    const pos = positions[idx];
+    if (roles[idx] === 'close') {
+      let beforeEnd = pos;
+      while (beforeEnd > cursor && /\s/.test(query[beforeEnd - 1])) {
+        beforeEnd -= 1;
+      }
+      out += query.slice(cursor, beforeEnd);
+      out += delimiter;
+      cursor = pos + 1;
+    } else {
+      out += query.slice(cursor, pos);
+      out += delimiter;
+      let afterStart = pos + 1;
+      while (afterStart < query.length && /\s/.test(query[afterStart])) {
+        afterStart += 1;
+      }
+      cursor = afterStart;
+    }
+  }
+  out += query.slice(cursor);
+  return out;
+}
+
 export function parseSearchQuery(rawQuery: string): SearchTerm[] {
   const trimmed = rawQuery.trim();
   if (!trimmed) return [];
 
-  const plainQuery = formatMathPlainText(trimmed)
-    .normalize('NFKC')
-    .replace(QUERY_BINARY_OP_SPACE_RE, '$1');
+  const formatted = formatMathPlainText(trimmed).normalize('NFKC');
+  const plainQuery = compactQueryDelimiterSpaces(
+    compactQueryDelimiterSpaces(formatted, '‖'),
+    '|'
+  ).replace(QUERY_BINARY_OP_SPACE_RE, '$1');
 
   const rawTokens = plainQuery.split(/\s+/).filter(Boolean);
   const terms: SearchTerm[] = [];
