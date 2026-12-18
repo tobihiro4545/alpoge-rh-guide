@@ -74,8 +74,8 @@ $$
 ### 無平方性とアフィン曲線の非特異性 | <!--ref:curve-models-zeta#lem-36-1|§{n}.1 補題 {n}.1-->[§36.1 補題 36.1](#lem-36-1)<!--/ref-->
 $f(X)$の無平方性と$\gcd(f, f') = 1$の同値性、および無平方性から従うベズー関係式$Af + Bf' = 1$と全拡大体$K \supseteq \mathbb{F}_q$上のアフィン曲線$y^2 = f(x)$の非特異性。
 
-### 多項式環の一意分解・付値と分解体 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->
-$K[X]$の単元が$K^\times$であること、$K[X]$の一意分解と付値$\nu_P$、および分解体の構成と単純根判定。
+### 剰余環と素イデアル・多項式環の一意分解と分解体 | <!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|§{n}.3 補題 {n}.2-->[§32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->
+環の準同型定理、剰余環の整域性と素イデアルの同値性、$K[X]$の単元・割り算・一意分解と付値$\nu_P$・剰余体の構成、および分解体の構成と単純根判定。
 :::
 
 補題 36.1 により、平面上の**アフィン部分**$C^{\mathrm{aff}}(\mathbb{F}_{q^n}) := \{(x, y) \in \mathbb{F}_{q^n}^2 : y^2 = f(x)\}$はどの点でも滑らかである。では、このアフィン点数$N_n^{\mathrm{aff}} := \#C^{\mathrm{aff}}(\mathbb{F}_{q^n})$だけを数えて母関数
@@ -169,13 +169,39 @@ $d \ge 4$で生じるこの無限遠の特異点を避け、すべての次数$d
 
 ここで$2$枚のチャート$U_0\colon y^2 = f(x)$と$U_\infty\colon z^2 = \widetilde{f}(w)$の貼り合わせが、$U_0$を稠密な開部分として含む**滑らかな射影モデル**$C/\mathbb{F}_q$を与え、定義 36.1 の$g = \bigl\lfloor\frac{d - 1}{2}\bigr\rfloor$がその**種数**（genus）に一致することは、本書では証明せず**ビョルン・プーネン**（Bjorn Poonen）の講義録[`[Poo06]`](../references/bibliography.md#bib-poo06) §2.8.1 の結果を用いる（一般の非特異射影曲線やスキーム論での定式化との対応は<!--ref:appendix#sec-A-3|{label} §{n}.3-->[巻末補遺 §A.3](./appendix.md#sec-A-3)<!--/ref-->で整理する）。
 
-さらに<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の合同ゼータ関数を経て<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->で有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は「滑らかな射影**幾何学的既約**曲線」を前提とするため、定義 36.1 の曲線$C$が幾何学的既約（$\mathbb{F}_q$の任意の拡大体$K \supseteq \mathbb{F}_q$上でも、したがって代数閉包上でも既約）であることをここで確かめておこう。
+ここで「$U_0$が稠密」「曲線が既約」と言うときの空間$C$を、定義 36.1 で個数を数えた単一の有限集合$C(\mathbb{F}_{q^n})$と混同しないようにしよう。有限個の有理点集合$C(\mathbb{F}_q)$に位相を入れて$C^{\mathrm{aff}}(\mathbb{F}_q)$が稠密だと言っているのではない。
+
+空間としての曲線$C$は拡大体まで含めた方程式系そのものが定める対象であり、<!--ref:appendix#sec-A-3|{label} §{n}.3-->[巻末補遺 §A.3](./appendix.md#sec-A-3)<!--/ref-->で扱う定式化では各チャートの座標環の素イデアル全体を点にとり、イデアル$I$に属する式がすべて消える集合$V(I) := \{\mathfrak{p} : I \subseteq \mathfrak{p}\}$を**閉集合**（ザリスキ閉集合）と定める（$x \ne 0$と$w \ne 0$で貼り合わせた空間$C = U_0 \cup U_\infty$では、両チャートとの交わりがともに閉集合となる部分集合を閉集合とする）。この位相で$U_0$を含む最小の閉集合（閉包）が$C$全体になることが「$U_0$が$C$で稠密」という意味であり、空でない空間が$2$つの真の閉部分集合の和に分かれないことを空間の**既約性**という。
+
+この意味での既約性について、<!--ch:closed-points-euler-product-->[第37章](./ch37-rational-points-and-congruence-euler-product.md)<!--/ch-->の合同ゼータ関数を経て<!--ref:congruence-zeta#sec-38-1|第{n}章 §{n}.1-->[第38章 §38.1](./ch38-congruence-zeta-and-weil-rh.md#sec-38-1)<!--/ref-->で有理性と関数等式に用いる[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 は、係数体を任意の拡大体$K \supseteq \mathbb{F}_q$（とくに代数閉包）へ広げても曲線が既約であり続ける「滑らかな射影**幾何学的既約**曲線」を前提とする。したがって、上で引用した滑らかな射影モデルに続けて次に確かめるべき仮定は、定義 36.1 の曲線$C$が幾何学的既約であることである。
 
 任意の拡大体$K \supseteq \mathbb{F}_q$をとり、<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (1)により多項式$f(X) \in K[X]$の$K$上の分解体$L \supseteq K$をとる。$d = \deg f \ge 1$ゆえ$f(X)$は$L$内に根$\gamma_1 \in L$を持ち、<!--ref:curve-models-zeta#lem-36-1|補題 {n}.1-->[補題 36.1](#lem-36-1)<!--/ref--> (2)のベズー関係式$A(\gamma_1)f(\gamma_1) + B(\gamma_1)f'(\gamma_1) = 1$より$f'(\gamma_1) \ne 0$である。したがって<!--ref:finite-fields#lem-33-1|第{n}章 §{n}.1 補題 {n}.1-->[第33章 §33.1 補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref--> (2)により$\gamma_1$は$f(X)$の単純根（$L[X]$の一意分解における因子$X - \gamma_1$の指数が$\nu_{X - \gamma_1}(f) = 1$）である。
 
-もし有理関数体$L(X)$内で$f(X) = \bigl(u(X)/v(X)\bigr)^2$（$u, v \in L[X],\ v \ne 0$）と書けたとすると、多項式環$L[X]$で$v(X)^2 f(X) = u(X)^2$が成り立つ。<!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (2)の付値$\nu_{X - \gamma_1}$を比較すると、左辺は$2\nu_{X - \gamma_1}(v) + 1$（奇数）、右辺は$2\nu_{X - \gamma_1}(u)$（偶数）となって矛盾する。ゆえに$f(X)$は$L(X)$内で平方元ではなく、$Y$の$2$次多項式$Y^2 - f(X) \in L(X)[Y]$は$L(X)$に根を持たないため、<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)により$L(X)[Y]$で既約である。
+もし有理関数体$L(X)$内で$f(X) = \bigl(u(X)/v(X)\bigr)^2$（$u, v \in L[X],\ v \ne 0$）と書けたとすると、多項式環$L[X]$で$v(X)^2 f(X) = u(X)^2$が成り立つ。<!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (2)の付値$\nu_{X - \gamma_1}$を比較すると、左辺は$2\nu_{X - \gamma_1}(v) + 1$（奇数）、右辺は$2\nu_{X - \gamma_1}(u)$（偶数）となって矛盾する。ゆえに$f(X)$は$L(X)$内で平方元ではなく、$Y$の$2$次多項式$Y^2 - f(X) \in L(X)[Y]$は$L(X)$（したがって部分体$K(X)$）に根を持たないため、<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)により$L(X)[Y]$でも$K(X)[Y]$でも既約である。
 
-さらに$Y^2 - f(X)$は$Y$についてモニックであるから、$2$変数多項式環$L[X, Y] = (L[X])[Y]$で$Y^2 - f(X) = G(X, Y)H(X, Y)$と分解したとする。$L(X)[Y]$での既約性より一方（たとえば$G$）は$Y$の次数が$0$、すなわち$G(X, Y) = g_0(X) \in L[X]$でなければならず、$Y^2$の係数を比べると$1 = g_0(X) h_2(X)$となるため<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (1)により$g_0 \in (L[X])^\times = L^\times$（非零定数）に確定する。よって$Y^2 - f(X)$は$L[X, Y]$で既約（したがって部分環$K[X, Y]$でも既約）であり、任意の拡大体$K \supseteq \mathbb{F}_q$上で$U_0$は既約である。さらに任意の$K \supseteq \mathbb{F}_q$に移しても稠密な開部分$U_0$の閉包は$C$全体であり、既約なものの閉包は既約になる（もし$C$が$2$つの閉部分の和に分かれたら、既約な$U_0$との交わりからどちらかが稠密な開部分$U_0$を含み、閉包をとって$C$全体になる）から、滑らかな射影モデル$C$は幾何学的既約である。
+さらに$Y^2 - f(X)$は$Y$についてモニックであるから、$2$変数多項式環$L[X, Y] = (L[X])[Y]$で$Y^2 - f(X) = G(X, Y)H(X, Y)$と分解したとする。$L(X)[Y]$での既約性より一方（たとえば$G$）は$Y$の次数が$0$、すなわち$G(X, Y) = g_0(X) \in L[X]$でなければならず、$Y^2$の係数を比べると$1 = g_0(X) h_2(X)$となるため<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (1)により$g_0 \in (L[X])^\times = L^\times$（非零定数）に確定し、$Y^2 - f(X)$は$L[X, Y]$（したがって部分環$K[X, Y]$）でも既約多項式である。
+
+この式の既約性から、任意の拡大体$K \supseteq \mathbb{F}_q$上でのチャート$U_0$と曲線$C$の空間としての既約性を導こう。任意の$P(X, Y) \in K[X, Y] = (K[X])[Y]$は、$Y^2$を$f(X)$へ繰り返し置き換えることで$P(X, Y) = Q(X, Y)\bigl(Y^2 - f(X)\bigr) + A(X) + B(X)Y$（$Q \in K[X, Y],\ A, B \in K[X]$）と表せる。体$K(X)$上の$1$変数多項式環$K(X)[Y]$における割り算の余り$A(X) + B(X)Y$の一意性（<!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)）により、$P(X, Y)$が$K(X)[Y]$内で$Y^2 - f(X)$に割り切れることと$A(X) = B(X) = 0$（すなわち$K[X, Y]$内で割り切れること）は同値である。よって準同型定理（<!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)）から、自然な環準同型
+
+$$
+R_{0, K} := K[X, Y]/\bigl(Y^2 - f(X)\bigr) \hookrightarrow K(X)[Y]/\bigl(Y^2 - f(X)\bigr)
+$$
+
+は単射になる。右辺は$K(X)$上の既約多項式による剰余環ゆえ体（<!--ref:polynomial-rings#thm-32-1|第{n}章 §{n}.4 定理 {n}.1-->[第32章 §32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (1)）であるから、その部分環に同型な座標環$R_{0, K}$は**整域**である。
+
+したがって$R_{0, K}$の素イデアルからなる$K$上のチャート$U_0$では零イデアル$(0)$が素イデアル（<!--ref:polynomial-rings#lem-32-1|第{n}章 §{n}.2 補題 {n}.1-->[第32章 §32.2 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (1)）であり、$(0)$を含む閉集合$V(I)$は$I \subseteq (0)$すなわち$I = (0)$に対する$U_0$全体しかない。つまり$1$点$\{(0)\}$の閉包が$U_0$全体に一致するため、$U_0$が$2$つの閉集合の和であれば$(0)$を含む側が$U_0$全体となって$U_0$は既約である。
+
+一方、無限遠チャート$U_\infty$側でも、変数変換$W = 1/X$により$f(X) = X^{2m}\widetilde{f}(1/X)$が成り立つ。もしある$h(W) \in K(W)$によって$\widetilde{f}(W) = h(W)^2$と書けたとすると、$f(X) = \bigl(X^m h(1/X)\bigr)^2$となって$f(X)$が$K(X)$の平方元でないことに反する。したがって$\widetilde{f}(W)$は$K(W)$の平方元になり得ず、$Z^2 - \widetilde{f}(W)$は$K(W)[Z]$で既約になる。
+
+よって直前の$U_0$の場合と同様に、$Z$に関するモニックな割り算から自然な環準同型
+
+$$
+R_{\infty, K} := K[W, Z]/\bigl(Z^2 - \widetilde{f}(W)\bigr) \hookrightarrow K(W)[Z]/\bigl(Z^2 - \widetilde{f}(W)\bigr)
+$$
+
+は体への単射となり、$R_{\infty, K}$も整域である。また$K(W)[Z]$で$W$を$Z^2 - \widetilde{f}(W)$で割った余りは$Z$について定数の$W \ne 0$であり、余りの一意性から$R_{\infty, K}$内で$W$の剰余類$\overline{W}$は$0$でない。ゆえに素イデアル$(0) \in U_\infty$は$V((\overline{W}))$の補集合（貼り合わせ領域$w \ne 0$）に属し、$U_\infty$でも$\{(0)\}$の閉包は$U_\infty$全体であるから、この開部分$w \ne 0$も$U_\infty$で稠密になる。
+
+したがって$2$枚を貼り合わせた$C = U_0 \cup U_\infty$で$U_0$を含む閉集合は、$U_\infty$との交わりが貼り合わせ領域$w \ne 0$を含むため$U_\infty$全体も含み、$U_0$の閉包は$C$全体に一致する。もし$C$が$2$つの閉部分集合の和に分かれたら、既約な$U_0$との交わりから一方の閉部分集合が$U_0$を含み、閉包をとって$C$全体になるため、既約な$U_0$の閉包である$C$も既約になる。任意の拡大体$K \supseteq \mathbb{F}_q$上でこれが成り立つから、滑らかな射影モデル$C$は幾何学的既約である。
 
 こうして$2$枚の座標の定義と幾何学的既約性が揃った。次節では無限遠点$w = 0$の近傍の非特異性と無限遠有理点の個数を決定する。
 
