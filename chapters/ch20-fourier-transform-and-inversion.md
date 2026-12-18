@@ -178,7 +178,7 @@ $\mathcal{S}(\mathbb{R})$の不変性と変調・スケーリング・共役反�
 ガウス核$K_\varepsilon$の面積$1$性・尾部集中と、有界な区分的連続関数に対する$\lim_{\varepsilon\to 0+}(f \star K_\varepsilon)(x)$。
 :::
 
-これでいよいよ、フーリエ反転公式を証明できる。ただし<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) が課す「$f$の有界連続性」と「$f, \widehat{f}$双方の絶対可積分性」を外すとどうなるかを確認しておこう。たとえば閉区間$\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$の指示関数である不連続な矩形窓$r(x) = \mathbf{1}_{[-1/2, 1/2]}(x)$を直接積分すると$\widehat{r}(y) = \frac{\sin(\pi y)}{\pi y}$（$y = 0$で$1$）となるが、互いに素な各区間$\bigl[k + \frac{1}{6}, k + \frac{5}{6}\bigr]$（$k = 0, 1, \dots, N - 1$、長さ$\frac{2}{3}$）上で$\lvert\sin(\pi y)\rvert \ge \frac{1}{2}$かつ$0 < y < k + 1$であることから、任意の$N \in \mathbb{N}$に対し$\int_0^N \lvert\widehat{r}(y)\rvert\,dy \ge \sum_{k=0}^{N-1}\frac{2}{3}\cdot\frac{1/2}{\pi(k+1)} = \frac{1}{3\pi}\sum_{m=1}^N \frac{1}{m}$となり、調和級数の発散により$\widehat{r}$は絶対可積分でなくこの定理の仮定から外れる。また両端$x = \pm\frac{1}{2}$における$r$の定義上の値はともに$1$であるが、左端$x = -\frac{1}{2}$の左極限は$0$・右極限は$1$であるのに対し、右端$x = \frac{1}{2}$の左極限は$1$・右極限は$0$である。この両端に対し、偶なガウス核の対称性$K_\varepsilon(-u) = K_\varepsilon(u)$と変数変換（左端は$v = \bigl(t + \frac{1}{2}\bigr)/\varepsilon$、右端は$v = \bigl(\frac{1}{2} - t\bigr)/\varepsilon$）および半直線積分$\int_0^\infty e^{-\pi v^2}\,dv = \frac{1}{2}$を用いれば、
+これでいよいよ、フーリエ反転公式を証明できる。ただし<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) が課す「$f$の有界連続性」と「$f, \widehat{f}$双方の絶対可積分性」を外すとどうなるかを確認しておこう。たとえば閉区間$\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$の指示関数である不連続な矩形窓$r(x) = \mathbf{1}_{[-1/2, 1/2]}(x)$を直接積分すると$\widehat{r}(y) = \frac{\sin(\pi y)}{\pi y}$（$y = 0$で$1$）となるが、互いに重ならない各区間$\bigl[k + \frac{1}{6}, k + \frac{5}{6}\bigr]$（$k = 0, 1, \dots, N - 1$、長さ$\frac{2}{3}$）上で$\lvert\sin(\pi y)\rvert \ge \frac{1}{2}$かつ$0 < y < k + 1$であることから、任意の$N \in \mathbb{N}$に対し$\int_0^N \lvert\widehat{r}(y)\rvert\,dy \ge \sum_{k=0}^{N-1}\frac{2}{3}\cdot\frac{1/2}{\pi(k+1)} = \frac{1}{3\pi}\sum_{m=1}^N \frac{1}{m}$となり、調和級数の発散により$\widehat{r}$は絶対可積分でなくこの定理の仮定から外れる。また両端$x = \pm\frac{1}{2}$における$r$の定義上の値はともに$1$であるが、左端$x = -\frac{1}{2}$の左極限は$0$・右極限は$1$であるのに対し、右端$x = \frac{1}{2}$の左極限は$1$・右極限は$0$である。この両端に対し、偶なガウス核の対称性$K_\varepsilon(-u) = K_\varepsilon(u)$と変数変換（左端は$v = \bigl(t + \frac{1}{2}\bigr)/\varepsilon$、右端は$v = \bigl(\frac{1}{2} - t\bigr)/\varepsilon$）および半直線積分$\int_0^\infty e^{-\pi v^2}\,dv = \frac{1}{2}$を用いれば、
 
 $$
 \begin{aligned}
@@ -322,7 +322,7 @@ $$
 \end{aligned}
 $$
 
-となり、ぴったり同じ値に一致する。この一般的な保存則が**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）であり、<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->のメリン＝パーセバル公式の直接の土台となる。
+となり、ぴったり同じ値に一致する。この一般的な保存則が**パーセバルの等式**（Parseval's identity）と**プランシュレル等式**（Plancherel's identity）である（<!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->のメリン＝パーセバル等式では$\mathcal{S}(\mathbb{R})$上の<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref-->を直接代入せず、共役なしの積に対して反転公式と積分順序交換を組み合わせる同じ考え方を引き継ぐ）。
 
 <a id="thm-20-2"></a>
 > **定理 20.2（パーセバルの等式とプランシュレル等式）**
@@ -387,12 +387,12 @@ $$
 
 が成り立ち、等号はまさにガウス関数$c e^{-\pi a x^2}$（$c \in \mathbb{C}\setminus\{0\},\ a > 0$）のときに限ることさえ、コーシー＝シュワルツの不等式と部分積分からわずか数行で証明できてしまう（<!--ex:fourier#exr-20-4|問題 {n}.4-->[問題 20.4](../exercises/ex20.md#exr-20-4)<!--/ex-->；同問で証明する上式は原点から測った二次モーメントであり、<!--ref:fourier#fig-20-01|図 {n}.1-->[図 20.1](#fig-20-01)<!--/ref-->の標準偏差は平均を引いたものであるため、変調ガウス波$c e^{2\pi i y_0 x}e^{-\pi a x^2}$では周波数の中心を$y_0$に移して比べると同じ最小積になる）。空間の広がりと周波数の広がりを同時にゼロに潰すことは原理的に不可能であり、その究極の均衡点に立っているのがガウス関数$e^{-\pi a x^2}$なのである。
 
-::: tip ここを覚えておこう（後の章への伏線）：フーリエ反転とプランシュレルが次の3つの扉を開く
-本章の2つの定理は、すぐ続く章での2つの用途（1・2）で決定的な働きをし、さらにその発想はずっと先の議論との類似（3）としても現れます。
+::: tip ここを覚えておこう（後の章への伏線）：連続の反転・内積保存と後続章との依存関係
+本章の2つの定理と、続く章で証明する公式との実際のつながりを区別しておきましょう。
 1. **周期化とポアソン和公式（<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->）**
-   $\mathcal{S}(\mathbb{R})$関数の周期和$\sum_{m\in\mathbb{Z}} f(x+m)$のフーリエ係数が$\widehat{f}(n)$であることからポアソン和公式が成り立ち、とくにガウス関数の自己双対性（<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->）を放り込むことで**ヤコビのテータ反転公式**$\theta(1/t) = \sqrt{t}\,\theta(t)$が誕生します。
+   <!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->のポアソン和公式は本章の反転公式を代入して導くのではなく、周期化$F(x) = \sum_{m\in\mathbb{Z}} f(x+m)$と滑らかな周期関数のフーリエ級数展開によって証明します。そのフーリエ係数が$c_n(F) = \widehat{f}(n)$となることから整数点の和が結ばれ、ガウス関数の自己双対性（<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->）と合わせて**ヤコビのテータ反転公式**$\theta(1/t) = \sqrt{t}\,\theta(t)$が得られます。
 2. **メリン反転と平滑化（<!--ch:mellin..mollifiers-smoothed-primes-->[第22章](./ch22-mellin-transform-and-smoothing.md)〜[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->）**
-   対数座標$x = e^u$で変数変換するだけで、フーリエ反転公式（<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref-->）とパーセバル等式（<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref-->）がそのまま**メリン反転公式**と**メリン＝パーセバル公式**へ変身し、素数和の平滑化表示を駆動します。
+   <!--ch:mellin-->[第22章](./ch22-mellin-transform-and-smoothing.md)<!--/ch-->の**メリン反転公式**（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (2)）には対数座標$x = e^u$のもとで実際に本章の<!--ref:fourier#thm-20-1|定理 {n}.1-->[定理 20.1](#thm-20-1)<!--/ref--> (2) を使い、この反転公式と<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->の和と積分の交換を組み合わせて<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の素数冪和の平滑化表示を導きます。一方、**メリン＝パーセバル等式**（<!--ref:mellin#thm-22-1|第{n}章 定理 {n}.1-->[第22章 定理 22.1](./ch22-mellin-transform-and-smoothing.md#thm-22-1)<!--/ref--> (3)）は$\mathcal{S}(\mathbb{R})$上の<!--ref:fourier#thm-20-2|定理 {n}.2-->[定理 20.2](#thm-20-2)<!--/ref-->を直接代入するのではなく、メリン反転公式と<!--ch:improper-integrals-fubini-->[第18章](./ch18-improper-integrals-and-fubini.md)<!--/ch-->の積分順序交換を用いた共役なしの双線形版として内積保存の考え方を引き継ぎます。
 3. **2次モーメント評価との概念的類似（第XIV部・<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）**
    実直線上のプランシュレル等式をそのまま適用するわけではありませんが、空間側の2乗平均と双対側の2乗平均を結びつける発想は、有限次元空間上の二本のテータリフト鎖における2次モーメント評価とも概念的に響き合います。
 :::
