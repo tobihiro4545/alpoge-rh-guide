@@ -1,14 +1,14 @@
 # 第<!--chnum:second-moment-preimage-->72<!--/chnum-->章 良い型への射影と二次モーメント評価——質量の消去と逆像空間の次元上界
 
-<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で確立した一斉シーソー等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$は、総定値側の上段と不定値側から始まる下段を同じ終点空間で結ぶ一方、両辺が零や従属な列に潰れていても成り立ってしまう。出発空間の次元$d_X$が目標空間の次元$d_T$より小さいとき、$Y_0$側のポアンカレ像を有限群で平行移動して動かした先に、目標空間の大部分を張るだけの新しい方向が本当に現れるだろうか。
+<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で確立した一斉シーソー等式$\iota_\xi(z_\varphi) = B_{\xi, \Psi_\xi}\varphi$は、総定値側の上段と不定値側から始まる下段を同じ終点空間$\mathcal{A}(Y_m)$で結ぶ一方、両辺が零や従属な列に潰れていても成り立ってしまう。これに対して、まず本章の目標は終点$\mathcal{A}(Y_m)$へ運ぶ前の下段主レベル空間内にある良い型の目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$である。$Y_0$側のポアンカレ像を有限群で平行移動して動かした先に$\mathcal{H}_0$の大部分を張るだけの新しい方向が本当に現れるかを確かめるため、まずは入力次元が目標次元より小さい（$d_X < d_T$を模した）小さな有限次元模型から始めよう。
 
-小さな有限次元の模型で確かめよう。標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
+標準正規直交基底$(v_0, v_1)$をもつ入力空間$V := \mathbb{C}^2$（次元$2$）から、標準正規直交基底$(u_0, u_1, u_2, u_3, u_4)$をもつ目標空間$\mathcal{H} := \mathbb{C}^5$（次元$5$）へ、先頭$2$座標に埋め込む線形写像$B\colon V \to \mathcal{H}$を$B v_0 := u_0$、$B v_1 := u_1$で定める。
 
 さらに有限群$G := \mathbb{Z}/5\mathbb{Z}$が$\mathcal{H}$上に添字の巡回シフト$\rho(h) u_j := u_{j + h \bmod 5}$でユニタリに作用するとする。すると平行移動$h = 0$の像は$\operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$で次元$2$、$h = 2$の像は$\operatorname{span}_{\mathbb{C}}\{u_2, u_3\}$、$h = 3$の像は$\operatorname{span}_{\mathbb{C}}\{u_3, u_4\}$となり、$1$回の像の次元が高々$2$であるため$2$個の移動では次元$4$以下にとどまって$\mathcal{H}$全体を張ることは不可能だが、$3$個の移動$h = 0, 2, 3$で次元$5$を達成する。
 
 この$3$回の平行移動で並べた$6$本の列$u_0, u_1, u_2, u_3, u_3, u_4$をよく見ると、同じ列$u_3$が重複して現れるため、候補の列がすべて一次独立になるわけではない。それでも重複を抱えたまま、$3$個の平行移動から目標空間の$5$本の一次独立な列を取り出せる。これに対し、もし群作用を自明表現$\rho(h) := \operatorname{id}_{\mathcal{H}}$に替えると、$1$回ごとの像の次元は同じ$2$のままであるにもかかわらず、どの$h$を足しても同じ$2$次元部分空間$\operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$に集中してしまい、外側の方向は$1$つも増えない。
 
-像が潰れず、かつ同じ部分空間へ集中しないことを何で測ればよいだろうか。本章ではまず、部分空間への射影の大きさを群平均と相性よく扱うためにトレースとヒルベルト＝シュミット内積を導入する（<!--ref:second-moment-preimage#sec-72-1|§{n}.1-->[§72.1](#sec-72-1)<!--/ref-->）。続いて、**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)から受け取る解析的入力として、部分空間ごとの一次評価（<!--ref:second-moment-preimage#sec-72-2|§{n}.2-->[§72.2](#sec-72-2)<!--/ref-->）と二次モーメント上界・目標次元上界（<!--ref:second-moment-preimage#sec-72-3|§{n}.3-->[§72.3](#sec-72-3)<!--/ref-->）の役割を切り分け、後者の$2$式を掛け合わせて未知の形式次数と格子の属の質量を消去する計算を本書で実行する。短縮版における対応箇所は、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 も参照できる。そのうえで平均作用素とコーシー＝シュワルツの不等式により、**目標空間の任意の部分空間$W \subseteq \mathcal{H}_0$に対してその中へ落ちる逆像の次元を上から抑える平行移動$h \in G$が存在する**こと（<!--ref:second-moment-preimage#thm-72-3|定理 {n}.3-->[定理 72.3](#thm-72-3)<!--/ref-->）を有限次元線形代数で証明する（<!--ref:second-moment-preimage#sec-72-4|§{n}.4-->[§72.4](#sec-72-4)<!--/ref-->）。この逆像次元の上界を商空間によって和空間の次元増分の下界へ書き換え、平行移動像から目標空間の大部分を張る独立列を取り出す定理Bは、次章（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）で確立する。
+像が潰れず、かつ同じ部分空間へ集中しないことを何で測ればよいだろうか。本章ではまず、部分空間への射影の大きさを群平均と相性よく扱うためにトレースとヒルベルト＝シュミット内積を導入する（<!--ref:second-moment-preimage#sec-72-1|§{n}.1-->[§72.1](#sec-72-1)<!--/ref-->）。続いて、**ルーク・サーナウ**（Luke Sernau）らの短縮版形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)から受け取る解析的入力として、部分空間ごとの一次評価（<!--ref:second-moment-preimage#sec-72-2|§{n}.2-->[§72.2](#sec-72-2)<!--/ref-->）と二次モーメント上界・目標次元上界（<!--ref:second-moment-preimage#sec-72-3|§{n}.3-->[§72.3](#sec-72-3)<!--/ref-->）の役割を切り分け、後者の$2$式を掛け合わせて未知の形式次数と格子の属の質量を消去する計算を本書で実行する。短縮版における対応箇所は、**マイケル・ルビンスタイン**（Michael Rubinstein）の短縮版解説[`[Rub26]`](../references/bibliography.md#bib-rub26) §13 も参照できる。そのうえで平均作用素とコーシー＝シュワルツの不等式により、**終点空間$\mathcal{A}(Y_m)$へ運ぶ前の目標空間$\mathcal{H}_0 \subseteq \mathcal{P}(Y_0)$において、任意の部分空間$W \subseteq \mathcal{H}_0$に対してその中へ落ちる逆像の次元を上から抑える平行移動$h \in G$が存在する**こと（<!--ref:second-moment-preimage#thm-72-3|定理 {n}.3-->[定理 72.3](#thm-72-3)<!--/ref-->）を有限次元線形代数で証明する（<!--ref:second-moment-preimage#sec-72-4|§{n}.4-->[§72.4](#sec-72-4)<!--/ref-->）。この逆像次元の上界を商空間によって和空間の次元増分の下界へ書き換え、平行移動像から目標空間$\mathcal{H}_0$の大部分を張る独立列を取り出す定理Bは、次章（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->）で確立する。
 
 ---
 
@@ -20,7 +20,7 @@
 第$1$変数反線形・第$2$変数線形の正定値エルミート内積、正規直交基底の存在、および随伴作用素の一意性と$(C_2 C_1)^* = C_1^* C_2^*$。
 :::
 
-ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、非零の定義域で単位ベクトル上の像の大きさの最大値をとる作用素ノルム（零空間上では$0$）は部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレースになり、線形写像の空間そのものに正定値エルミート内積が入る。たとえば$\mathbb{C}^5$の$2$次元部分空間$W_1 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$への直交射影にこれを当てはめると、基底での二乗ノルム和は$1 + 1 + 0 + 0 + 0 = 2$となって部分空間の次元そのものが読み取れる。
+ある部分空間$U \subseteq V$の上で線形写像$C\colon V \to \mathcal{H}$がどれだけの大きさを保っているかを測るとき、非零の定義域で単位ベクトル上の像の大きさの最大値をとる作用素ノルム（零空間上では$0$）は部分空間の和や群平均に関して線形にならず、二次モーメントとの相性が悪い。そこで$V$の正規直交基底にわたる像の二乗ノルムの和をとると、基底の選び方に依らないトレース$\operatorname{tr}(C^* C)$になり（部分空間$U \subseteq V$上に制限して測るときは直交射影$P_U$を用いて$\operatorname{tr}\bigl((C P_U)^* C P_U\bigr)$をとる）、トレース写像$L \mapsto \operatorname{tr}(L)$が線形であるため群平均とそのまま交換でき、線形写像の空間そのものに正定値エルミート内積が入る。たとえば$\mathbb{C}^5$の$2$次元部分空間$W_1 = \operatorname{span}_{\mathbb{C}}\{u_0, u_1\}$への直交射影$P_{W_1}$にこれを当てはめると、$\operatorname{tr}(P_{W_1}^* P_{W_1}) = 1 + 1 + 0 + 0 + 0 = 2$となって部分空間の次元そのものが読み取れる。
 
 本書では<!--ref:mass-inner-product-theta#def-65-1|第{n}章 定義 {n}.1-->[第65章 定義 65.1](./ch65-mass-inner-product-and-genus-theta.md#def-65-1)<!--/ref-->および<!--ref:theta-kernels-seesaw#def-70-1|第{n}章 定義 {n}.1-->[第70章 定義 70.1](./ch70-theta-kernels-and-seesaw-duality.md#def-70-1)<!--/ref-->と一貫して、すべての有限次元複素内積空間$E$の内積$\langle \cdot, \cdot \rangle_E$を第$1$変数について反線形、第$2$変数について線形にとる。このとき<!--ref:theta-kernels-seesaw#thm-70-1|第{n}章 定理 {n}.1-->[第70章 定理 70.1](./ch70-theta-kernels-and-seesaw-duality.md#thm-70-1)<!--/ref-->と同様に、線形写像$C\colon E_1 \to E_2$の随伴$C^*\colon E_2 \to E_1$は$\langle C^* y, x \rangle_{E_1} = \langle y, C x \rangle_{E_2}$（$\forall x \in E_1,\ \forall y \in E_2$）によって一意に定まる。
 
@@ -190,11 +190,11 @@ $$
 ### 有限体の乗法群の巡回性とフロベニウス軌道 | <!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->
 有限体の乗法群$\mathbb{F}_q^\times$の巡回性と位数$q - 1$の元の存在、および既約多項式とフロベニウス軌道の対応。
 
-### 許容データの尺度と分解素数 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
+### 許容データの尺度と分解素数 | <!--ref:admissible-data-scales#def-69-1|第{n}章 定義 {n}.1-->[第69章 定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#lem-69-1|補題 {n}.1-->[補題 69.1](./ch69-admissible-data-and-scale-parameters.md#lem-69-1)<!--/ref-->・<!--ref:admissible-data-scales#thm-69-1|定理 {n}.1-->[定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->
 十分大きな自然数$x$に対する許容データの存在と、尺度$q_2, b$および分解素数対$p_0, p_1$の条件。
 
-### 出発形式空間とポアンカレ写像 | <!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->・<!--ref:seesaw-theta-chains#sec-71-2|§{n}.2-->[§71.2](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-2)<!--/ref-->
-出発形式空間$\mathcal{A}_0(X_0)$、分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$、主レベル離散系列空間$\mathcal{P}(Y_0)$、およびポアンカレ写像$\Pi$。
+### 出発形式空間と保型シーソー | <!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->・<!--ref:seesaw-theta-chains#lem-71-1|補題 {n}.1-->[補題 71.1](./ch71-theta-lifts-and-seesaw-duality.md#lem-71-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-71-1|定理 {n}.1-->[定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-71-2|定理 {n}.2-->[定理 71.2](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-2)<!--/ref-->
+出発形式空間$\mathcal{A}_0(X_0)$、分岐出発形式空間$\mathcal{A}_0^{\mathrm{ram}}(X_0)$、主レベル離散系列空間$\mathcal{P}(Y_0)$、ポアンカレ写像$\Pi$、および$S$上のシーソー恒等式。
 
 ### ヒルベルト＝シュミット・ノルムと直交射影 | <!--ref:second-moment-preimage#def-72-1|§{n}.1 定義 {n}.1-->[§72.1 定義 72.1](#def-72-1)<!--/ref-->・<!--ref:second-moment-preimage#lem-72-1|補題 {n}.1-->[補題 72.1](#lem-72-1)<!--/ref-->
 ヒルベルト＝シュミット・ノルム、直交射影の性質、およびユニタリ同型による不変性。
@@ -202,9 +202,9 @@ $$
 
 前の有限模型の計算では、$B$が$V = \mathbb{C}^2$から$\mathcal{H} = \mathbb{C}^5$への等長埋め込みであったため各部分空間上で大きさの損失がなかった。実際の保型形式の舞台でも同じ議論を進めるには、まず下段$Y_0$の主レベル離散系列空間から中心直交射影$e_0$によって良い型の目標空間$\mathcal{H}_0$を切り出し、尺度付きポアンカレ写像$B$が任意の部分空間$U \subseteq V$上でどれだけの大きさを保つかを一次評価として押さえる必要がある。
 
-<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->および<!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->で定めた十分大きな自然数$x$における許容データ$D$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data`）を固定する。これに伴い、合成数$q_2 := (q_0 d)^{s + 6}$に対して$p_0 \equiv p_1 \equiv 1 \pmod{q_2^2}$を満たす分解素数$p_0, p_1$、その積の分解$M = p_0 p_1 = \alpha\overline{\alpha}$を与える虚$2$次体整数環$\mathcal{O}_K$の元$\pi_M = \alpha$、および誤差を制御する正整数$b$（以下$b^2 \ge 72$の領域で用いる）が定まる。
+<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->および<!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->で定めた十分大きな自然数$x$における許容データ$D$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data`）を固定する。これに伴い、合成数$q_2 := (q_0 d)^{s + 6}$に対して$p_0 \equiv p_1 \equiv 1 \pmod{q_2^2}$を満たす分解素数$p_0, p_1$、その積の分解$M = p_0 p_1 = \alpha\overline{\alpha}$を与える虚$2$次体整数環$\mathcal{O}_K$の元$\alpha$を$\mathcal{O}_E$へ写したうえで定まる共役元$\pi_M = \overline{\alpha}$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`HasFields.piMBar_eq`は共役側の`D.piMBar`を$\alpha$に一致させる）、および誤差を制御する正整数$b$（以下$b^2 \ge 72$の領域で用いる）が定まる。
 
-各$i \in \{0, 1\}$について、$\pi_M$により選んだ$p_i$上の$f = \#\Phi$個の素点$w$（計$2f$個の素点）では、$p_i$が$E$で完全分解するため剰余体$\mathbb{F}_w$は位数$p_i$そのものの有限体である（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.q_eq_levelPrime`）。この$2f$個の素点$w$にわたる直積有限群を
+各$i \in \{0, 1\}$について、$p_i$は総実体$F$（次数$f$）でも虚$2$次拡大体$E = F K$（次数$2f$）でも完全分解するため、$E$における$p_i$上の素点は全部で$2f$個あり、$E/F$の複素共役により$f$組の共役対をなす。ここで$p_0 \ne p_1$と$M = p_0 p_1 = \overline{\pi_M}\pi_M$から、$\pi_M$で割り切れる素イデアルだけをとることで各共役対からちょうど片方の素点$w$が選ばれ、各$p_i$ごとに$f = \#\Phi$個（計$2f$個）の素点$w$が得られて剰余体$\mathbb{F}_w$は位数$p_i$そのものの有限体となる（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.q_eq_levelPrime`）。この$2f$個の素点$w$にわたる直積有限群を
 
 $$
 G := \prod_{w} \mathrm{GL}_r(\mathbb{F}_w)
@@ -212,14 +212,14 @@ $$
 
 とおく（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`chosenGL`）。
 
-出発側の空間の取り方を確認しよう。<!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->および<!--ref:seesaw-theta-chains#lem-71-1|補題 {n}.1-->[補題 71.1](./ch71-theta-lifts-and-seesaw-duality.md#lem-71-1)<!--/ref-->の通り、テータリフト鎖のシーソー恒等式が成り立つのは分岐出発形式の空間$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$（`ramifiedSourceForms`）の上である。ところが最初から$S$だけに狭めると二重剰余類とベッセル座標の直積構造が崩れるため、まず全出発形式空間$V := \mathcal{A}_0(X_0)$（`SourceForm`、次元$d_X := \dim_{\mathbb{C}} V > 0$）の上で平行移動像の広がりを示し、<!--ref:theta-lifts#sec-73-2|第{n}章 §{n}.2-->[第73章 §73.2](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-2)<!--/ref-->で$S$へ制限を戻す。
+出発側の空間の取り方を確認しよう。<!--ref:seesaw-theta-chains#lem-71-1|第{n}章 補題 {n}.1-->[第71章 補題 71.1](./ch71-theta-lifts-and-seesaw-duality.md#lem-71-1)<!--/ref-->で定まる分岐出発形式の空間$S := \mathcal{A}_0^{\mathrm{ram}}(X_0)$（`ramifiedSourceForms`）の上では、<!--ref:seesaw-theta-chains#thm-71-1|定理 {n}.1-->[定理 71.1](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-1)<!--/ref-->・<!--ref:seesaw-theta-chains#thm-71-2|定理 {n}.2-->[定理 71.2](./ch71-theta-lifts-and-seesaw-duality.md#thm-71-2)<!--/ref-->によりテータリフト鎖のシーソー恒等式が成り立つ。一方、全出発形式空間$V := \mathcal{A}_0(X_0)$（`SourceForm`、次元$d_X := \dim_{\mathbb{C}} V > 0$）には二重剰余類とベッセル座標の直積構造が備わっており、一次評価と二次モーメント上界の解析評価を直接適用できる。そこでまず$V$全体の上で平行移動像の広がりを示し、次章の<!--ref:theta-lifts#sec-73-2|第{n}章 §{n}.2-->[第73章 §73.2](./ch73-chained-theta-lifts-and-second-moment.md#sec-73-2)<!--/ref-->で$S$へ制限を戻す。
 
 一方、下段$Y_0$は不定値エルミート空間であるため、主レベル離散系列空間$\mathcal{H} := \mathcal{P}(Y_0)$（`principalForms`）の正定値エルミート内積は<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の質量重み付き有限和ではなく、<!--ref:seesaw-theta-chains#sec-71-2|第{n}章 §{n}.2-->[第71章 §71.2](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-2)<!--/ref-->で導入した商空間上の積分（第$1$変数反線形・第$2$変数線形）で定まる。群$G$はこの内積に関してユニタリ表現$\rho\colon G \to \mathrm{U}(\mathcal{H})$として作用する。
 
 空間$\mathcal{H}$全体の中から一次評価が成り立つ良い部分を切り出すため、[`[Ser26]`](../references/bibliography.md#bib-ser26)では`New.IsLabel`、`New.goodTuples`、`New.Data.goodTupleFamilies`により、グリーンの指標対応のもとで多項式ラベルで表される$\mathrm{GL}_r(\mathbb{F}_w)$の既約表現の対象部分族を整理し、各$i \in \{0, 1\}$で次の$2$条件をともに満たすラベル組だけを**良い型**として選び出す：
 
-- 選んだ$p_i$上の$f$個の素点$w$のすべてにおいて、ラベルは$\mathbb{F}_w$上の$r$次モニック無平方多項式であり、定数項が非零で、かつ$\mathbb{F}_w$内の$1$の$q_2$乗根を根にもたない。
-- 選んだ$p_i$上の$f$個の素点$w$の少なくとも$1$つにおいて、ラベルは$\mathbb{F}_w$上の$r$次原始多項式である。すなわち$\mathbb{F}_w$上既約であり、その根が位数$p_i^r$の$r$次拡大体の乗法群（<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->）において最大の乗法位数$p_i^r - 1$をもつ。
+- 選んだ$p_i$上の$f$個の素点$w$のすべてにおいて、ラベルは$\mathbb{F}_w$上の$r$次モニック無平方多項式であり、定数項が非零で、かつ$\mathbb{F}_w$における根の乗法位数が$q_2$を割らない（$1$の$q_2$乗根を根にもたない）。
+- 選んだ$p_i$上の$f$個の素点$w$の少なくとも$1$つにおいて、ラベルは$\mathbb{F}_w$上の$r$次原始多項式である。すなわち$\mathbb{F}_w$上既約であり、その根が位数$p_i^r$の$r$次拡大体の巡回乗法群（<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->）において最大の乗法位数$p_i^r - 1$をもつ。
 
 この良い型の組に対応する互いに直交する中心冪等元の和<!--mn:mn-72-1-->を作用させることで、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.e₀`と`New.Data.isCentralProj_e₀`が定める直交射影作用素$e_0\colon \mathcal{H} \to \mathcal{H}$が得られる。
 
@@ -227,7 +227,9 @@ $$
 有限群$G$の既約指標$\chi$に対し、群環$\mathbb{C}[G]$の元$\frac{\chi(1)}{\#G}\sum_{g \in G}\chi(g^{-1})g$は指標の直交関係から中心冪等元となり、異なる既約指標同士の積は$0$になります。[`[Ser26]`](../references/bibliography.md#bib-ser26)では各良い型に対応する積冪等元`tupleIdem`を足し合わせた作用として$e_0$を構成し、エルミート射影性と群作用との可換性が保証されます。
 :::
 
-ここで「中心」とは群環$\mathbb{C}[G]$の表現像に関する可換性を意味し、$e_0$はすべての群元$h \in G$に対する作用$\rho(h)$および群環$\mathbb{C}[G]$の像と可換である（$\operatorname{End}_{\mathbb{C}}(\mathcal{H})$全体と可換なわけではない）。
+ここで「中心」とは群環$\mathbb{C}[G]$における中心性を意味し、表現像の上で$e_0$はすべての群元$h \in G$に対する作用$\rho(h)$と可換である（$\operatorname{End}_{\mathbb{C}}(\mathcal{H})$のすべての元との可換性までは仮定せず、本章の議論では各$\rho(h)$との可換性で十分である）。
+
+良い型を選んで目標空間$\mathcal{H}_0 := e_0(\mathcal{H})$を切り出す利点は$2$つある。第$1$に、次項の一次評価（式`(72.1)`）で確かめる通り、$e_0$で射影した後でも各部分空間$U \subseteq V$上で像のノルム二乗和の下界があり、とくに核$\ker(e_0 B)$の次元が$5 b^{-4} d_X$以下に抑えられることである。第$2$に、後の<!--ref:chain-determinant-hecke-ratios#sec-77-2|第{n}章 §{n}.2-->[第77章 §77.2](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-2)<!--/ref-->において、各段の比較テータリフトを共通の次元$d_T$をもつ空間へ渡して揃えるためにもこの良い型の部分空間が用いられる。
 
 次に、類とベッセル座標の標準エルミート空間$V_{\mathrm{coord}}$と$V$の間の線形同型$\Phi_{\mathrm{coord}}\colon V \xrightarrow{\sim} V_{\mathrm{coord}}$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.sourceFormCoords`）を用いて$V_{\mathrm{coord}}$の標準内積を$V$へ引き戻し、これと良い型の目標空間（`targetForms`）、尺度付きポアンカレ写像（`New.Data.scaledPoincare`）、および平行移動ポアンカレ写像（`goodPoincare`）を定める（写像$B$と定理Bは区別する）。
 
@@ -251,7 +253,7 @@ $$
 >    B := (\operatorname{vol}(J)\,\nu)^{-1/2}\,(\Pi \circ \Phi_{\mathrm{coord}}^{-1}) \colon V_{\mathrm{coord}} \to \mathcal{H}
 >    $$
 >
->    で定める（引き戻し内積のもとで$\Phi_{\mathrm{coord}}$により$V$と$V_{\mathrm{coord}}$を同一視するとき、$B\colon V \to \mathcal{H}$とも書く）。
+>    で定める（引き戻し内積のもとで$\Phi_{\mathrm{coord}}$により$V$と$V_{\mathrm{coord}}$を同一視するとき、$B\colon V \to \mathcal{H}$とも書く）。ここで導入する正数$\operatorname{vol}(J), \nu > 0$（および次項の$\#G > 0$）は、[`[Ser26]`](../references/bibliography.md#bib-ser26)の一次評価・二次モーメント上界の定数と正規化を合わせるためのものであり、後の次元評価自体は非零定数倍に依らない。
 > 3. **平行移動ポアンカレ写像$F_h$**：各群元$h \in G$に対し、平行移動と良い型への射影を施した写像を
 >
 >    $$
@@ -293,7 +295,7 @@ $$
 = (1 - 10 b^{-4})\dim_{\mathbb{C}} U
 $$
 
-が従う。次節以降ではこの一次評価を二次モーメント上界（誤差$\varepsilon$）と結合し、残り割合$\delta = 1 - \frac{\dim_{\mathbb{C}} W}{d_T} > 3\varepsilon$を満たす部分空間$W \subseteq \mathcal{H}_0$から外へ出る成分をもつ平行移動$h \in G$を取り出す。
+が従う（次節以降で用いる二次モーメント上界の誤差記号$\varepsilon \ge 0$は<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->の級数評価で用いる$x^\varepsilon$とは別の本章局所の記号であり、一般の$\varepsilon \ge 0$に対する設定と許容データにおける$\varepsilon = (8 b^2)^{-1}$の応用とを区別する）。次節以降ではこの一次評価を二次モーメント上界（誤差$\varepsilon$）と結合し、残り割合$\delta = 1 - \frac{\dim_{\mathbb{C}} W}{d_T} > 3\varepsilon$を満たす部分空間$W \subseteq \mathcal{H}_0$から外へ出る成分をもつ平行移動$h \in G$を取り出す。
 
 ---
 
@@ -339,7 +341,7 @@ $$
 >    \tag{72.2}
 >    $$
 >
->    が得られる。とくに$b^2 \ge 72$のとき$\varepsilon := (8 b^2)^{-1}$とおくと$0 < \varepsilon \le \frac{1}{576} < \frac{1}{16}$かつ$5 b^{-4} \le 9 b^{-4} \le \varepsilon$が成り立ち、式`(72.1)`と式`(72.2)`からそれぞれ
+>    が得られる。ここでも$\varepsilon$は<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->の$x^\varepsilon$とは別の本章局所の誤差記号であり、一般の$\varepsilon \ge 0$に対する評価に対し、とくに応用上$b^2 \ge 72$のもとで$\varepsilon := (8 b^2)^{-1}$とおくと$0 < \varepsilon \le \frac{1}{576} < \frac{1}{16}$かつ$5 b^{-4} \le 9 b^{-4} \le \varepsilon$が成り立ち、式`(72.1)`と式`(72.2)`からそれぞれ
 >
 >    $$
 >    \begin{aligned}
@@ -500,7 +502,7 @@ $$
 定理 72.3 は「任意の$W \subseteq \mathcal{H}_0$に対し、ある$h \in G$が存在して…」という$\forall W\,\exists h$の主張であり、$1$つの$h$ですべての$W$を同時に処理する$\exists h\,\forall W$ではありません。実際、導入の$5$次元模型（$d_X = 2,\ d_T = 5,\ e_0 = \operatorname{id}_{\mathcal{H}},\ \varepsilon = 0$）で固定した$h_0 \in G$に対し$W = \operatorname{Im}(\rho(h_0) B)$にとると$\alpha = \frac{2}{5}$で式`(72.3)`の右辺は$\frac{7}{5} < 2$となる一方、$h = h_0$の逆像は$V$全体（次元$2$）になります。
 :::
 
-なお$W = \{0\}$にとった場合、一次評価`(72.1)`と$\rho(h)$のユニタリ性・可換性だけで$\dim_{\mathbb{C}}\ker(e_0 \rho(h) B) = \dim_{\mathbb{C}}\ker(e_0 B) \le \varepsilon d_X$が直ちに出る。二次モーメント上界から来る平均作用素の評価が本質的に効くのは、$\alpha$が$0$より大きく$1$に近づいていく段階である。
+なお$W = \{0\}$にとった場合、定理 72.3 の仮定$1$（一般の一次評価）を$U = \ker(e_0 \rho(h) B)$へ当てはめることと、$e_0$が$\rho(h)$と可換で$\rho(h)$がユニタリであることから$\dim_{\mathbb{C}}\ker(e_0 \rho(h) B) = \dim_{\mathbb{C}}\ker(e_0 B) \le \varepsilon d_X$が直ちに出る。二次モーメント上界から来る平均作用素の評価が本質的に効くのは、$\alpha$が$0$より大きく$1$に近づいていく段階である。
 
 ここで冒頭の導入模型$V = \mathbb{C}^2 \to \mathcal{H}_0 = \mathbb{C}^5$（$d_X = 2,\ d_T = 5,\ e_0 = \operatorname{id}_{\mathcal{H}}$）に戻って式`(72.3)`の働きを確かめよう。この模型では$\varepsilon = 0$で定理 72.3 の$2$条件が成立する。
 
@@ -548,7 +550,7 @@ $$
 
 この不等式と、本編<!--ref:second-moment-preimage#thm-72-3|§{n}.4 定理 {n}.3-->[§72.4 定理 72.3](#thm-72-3)<!--/ref-->におけるコーシー＝シュワルツの不等式の使い方を比べると、共通点と相違点の双方が見える。共通点は、一次量と二次モーメントをコーシー＝シュワルツの不等式で繋いで極端な偏りを封じる点である。
 
-他方で異なる点もある。ペーリー＝ジグムントの不等式が単一の非負数値$X$について「平均の一定割合より**大きい**値の存在」を主張するのに対し、定理 72.3 では既知空間$W$への射影の大きさ$\lVert P_W \rho(h) B \rVert_{\mathrm{HS}}^2$について、二次モーメント上界から「平均以下で**小さい**重なりしか持たない平行移動$h \in G$」を$1$つ選び出し、$\delta > 3\varepsilon$の条件下で一次評価と組み合わせることで、$W$の外側へ出る新しい方向を保証している。
+他方で異なる点もある。ペーリー＝ジグムントの不等式が非負値の確率変数$X$について確率の定量的な下界（とくに「平均の一定割合より**大きい**値の存在」）を主張するのに対し、定理 72.3 では既知空間$W$への射影の大きさ$\lVert P_W \rho(h) B \rVert_{\mathrm{HS}}^2$について、二次モーメント上界から「平均以下で**小さい**重なりしか持たない平行移動$h \in G$」を$1$つ選び出し、$\delta > 3\varepsilon$の条件下で一次評価と組み合わせることで、$W$の外側へ出る新しい方向を保証している。
 
-さらに、古典的なポアンカレ級数の理論とも好対照をなす。<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の<!--ref:lattice-theta-poincare#thm-61-3|定理 {n}.3-->[定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->では、重さ$k$に対して$d = \lfloor k / 12 \rfloor$とおき、ピーターソン内積による係数抽出公式と零点の位数公式（先頭$d + 1$係数による決定）を使って$\{P_1, \dots, P_d\}$が尖点形式空間$S_k$全体を張ることを示した。高階ユニタリ群上の保型形式空間では、それと対応する「少ないポアンカレ像でほぼ全域を張る」要請が、2026年の証明における一次評価・二次モーメント上界と貪欲選択の結合によって達成されている。
+さらに、古典的なポアンカレ級数の理論とも好対照をなす。<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の<!--ref:lattice-theta-poincare#thm-61-3|定理 {n}.3-->[定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->では、偶数の重さ$k \ge 4$に対して$d = \lfloor k / 12 \rfloor$とおき、ピーターソン内積による係数抽出公式と零点の位数公式（先頭$d + 1$係数による決定）を使って$\{P_1, \dots, P_d\}$が尖点形式空間$S_k$全体を張ることを示した。高階ユニタリ群上の保型形式空間では、それと対応する「少ないポアンカレ像でほぼ全域を張る」要請が、2026年の証明における一次評価・二次モーメント上界と貪欲選択の結合によって達成されている。
 :::
