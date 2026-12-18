@@ -787,6 +787,32 @@
     font-size: 11px;
     padding: 2px 7px;
   }
+
+  .theorem-overview.is-board .to-edge-chip.is-join {
+    font-size: 11.5px;
+    padding: 2px 9px;
+  }
+}
+
+/* 拡大・移動ボード内の固定論理幅ワイド配置 */
+.theorem-overview.is-board {
+  width: 1080px;
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--to-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.theorem-overview.is-board .to-stage {
+  max-width: none;
+}
+
+.theorem-overview.is-board .to-aside-section,
+.theorem-overview.is-board .to-legend {
+  max-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

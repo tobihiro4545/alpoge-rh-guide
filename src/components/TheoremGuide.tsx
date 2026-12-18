@@ -1,5 +1,4 @@
 import {
-  Fragment,
   useCallback,
   useEffect,
   useId,
@@ -14,19 +13,27 @@ import { BOOK_PAGE_MAP } from '../data/bookCatalog';
 import {
   GUIDE_FIELDS,
   type GuideEntry,
-  type GuideField,
-  type LinkKind
+  type GuideField
 } from '../data/theoremGuide';
 import type { TheoremGuideProps } from '../types/content';
-import { parseInlineTokens, type InlineToken } from '../utils/markdownParser';
 import { isPublicStatus } from '../utils/pageStatus';
 import {
   buildItemRelativeHref,
   clearShareQueryParams,
   isPlainNavigationClick
 } from '../utils/shareLink';
-import { MathInline } from './Math';
+import {
+  TheoremBoardModal,
+  type BoardCloseResult,
+  type BoardMode
+} from './TheoremBoardModal';
+import {
+  EdgeLineGlyph,
+  InlineMathText,
+  prefersReducedMotion
+} from './TheoremBoardPrimitives';
 import { TheoremOverview } from './TheoremOverview';
+import { READING_PATH_TARGET_ID } from './TheoremReadingPath';
 import {
   buildGuideGraph,
   getEntryKind,
@@ -71,36 +78,49 @@ function getDefShortTitle(entry: GuideEntry): string {
   return DEF_SHORT_LABELS[entry.id] ?? (entry.short || toPlainTitle(entry.title));
 }
 
-function renderSafeInlineTokens(tokens: InlineToken[]): ReactNode {
-  return tokens.map((tok, idx) => {
-    switch (tok.type) {
-      case 'text':
-        return <Fragment key={idx}>{tok.value}</Fragment>;
-      case 'math':
-        return <MathInline key={idx} tex={tok.tex} />;
-      case 'code':
-        return (
-          <code key={idx} className="inline-code">
-            {tok.value}
-          </code>
-        );
-      case 'strong':
-        return <strong key={idx}>{renderSafeInlineTokens(tok.children)}</strong>;
-      case 'em':
-        return <em key={idx}>{renderSafeInlineTokens(tok.children)}</em>;
-      case 'link':
-        return <Fragment key={idx}>{renderSafeInlineTokens(tok.children)}</Fragment>;
-      case 'anchor':
-      case 'marginRef':
-      default:
-        return null;
-    }
-  });
+function BoardExpandIcon() {
+  return (
+    <svg
+      className="tg-board-icon"
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M6 2.5H2.5V6M10 2.5H13.5V6M13.5 10V13.5H10M6 13.5H2.5V10"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
-function InlineMathText({ text }: { text: string }) {
-  const tokens = useMemo(() => parseInlineTokens(text), [text]);
-  return <>{renderSafeInlineTokens(tokens)}</>;
+function ReadingPathIcon() {
+  return (
+    <svg
+      className="tg-path-icon"
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="4.5" cy="3.5" r="2" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="11.5" cy="12.5" r="2" fill="currentColor" />
+      <path
+        d="M4.5 5.5v2.2c0 1.3 1 2.3 2.3 2.3h2.4c1.3 0 2.3 1 2.3 2.3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
 }
 
 interface GuideLinkProps {
@@ -149,122 +169,10 @@ function GuideLink({
   );
 }
 
-function EdgeLineGlyph({
-  kind,
-  orientation = 'horizontal'
-}: {
-  kind: LinkKind;
-  orientation?: 'horizontal' | 'vertical';
-}) {
-  return (
-    <span className={`tg-edge-glyph is-${orientation} is-kind-${kind}`} aria-hidden="true">
-      <svg
-        className="tg-edge-glyph-svg"
-        viewBox="0 0 28 14"
-        width="28"
-        height="14"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {kind === 'use' && (
-          <>
-            <line x1="1.5" y1="7" x2="21" y2="7" stroke="currentColor" strokeWidth="1.9" />
-            <polygon points="27,7 20,3.2 20,10.8" fill="currentColor" />
-          </>
-        )}
-        {kind === 'idea' && (
-          <>
-            <line
-              x1="1.5"
-              y1="7"
-              x2="23"
-              y2="7"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="3.8 2.6"
-            />
-            <polyline
-              points="20.5,3.5 26,7 20.5,10.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </>
-        )}
-        {kind === 'compare' && (
-          <>
-            <line
-              x1="6.5"
-              y1="7"
-              x2="21.5"
-              y2="7"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="2 2.4"
-            />
-            <polyline
-              points="8,3.5 2.5,7 8,10.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <polyline
-              points="20,3.5 25.5,7 20,10.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </>
-        )}
-        {kind === 'apply' && (
-          <>
-            <line x1="1.5" y1="5.2" x2="20.5" y2="5.2" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="1.5" y1="8.8" x2="20.5" y2="8.8" stroke="currentColor" strokeWidth="1.4" />
-            <polygon points="27,7 20,3.2 20,10.8" fill="currentColor" />
-          </>
-        )}
-        {kind === 'verify' && (
-          <>
-            <line
-              x1="1.5"
-              y1="7"
-              x2="19.5"
-              y2="7"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="5 2 1.6 2"
-            />
-            <polygon
-              points="26.5,7 22.7,3.5 18.9,7 22.7,10.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </>
-        )}
-      </svg>
-    </span>
-  );
-}
-
 function getHeaderScrollOffset(): number {
   const headerEl = document.querySelector<HTMLElement>('.site-header');
   const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
   return Math.round(headerHeight) + 20;
-}
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
 }
 
 function scrollElementIntoSafeView(el: HTMLElement, forceAlignTop = false): void {
@@ -411,11 +319,17 @@ function createInitialMapState(initialItemId?: string): MapViewState {
   return base;
 }
 
+interface BoardSessionState {
+  initialMode: BoardMode;
+  initialItemId?: string;
+}
+
 function TheoremMapView({
   initialItemId,
   onNavigatePage
 }: Pick<TheoremGuideProps, 'initialItemId' | 'onNavigatePage'>) {
   const [state, setState] = useState<MapViewState>(() => createInitialMapState(initialItemId));
+  const [boardSession, setBoardSession] = useState<BoardSessionState | null>(null);
   const [focusSync, setFocusSync] = useState<{ token: number; forceAlignTop: boolean }>({
     token: 0,
     forceAlignTop: false
@@ -429,6 +343,9 @@ function TheoremMapView({
   const incomingTierRef = useRef<HTMLDivElement>(null);
   const outgoingTierRef = useRef<HTMLDivElement>(null);
   const prevInitialItemIdRef = useRef<string | undefined>(initialItemId);
+  const boardTriggerRef = useRef<HTMLElement | null>(null);
+  const boardSavedScrollRef = useRef<{ x: number; y: number } | null>(null);
+  const pendingBoardCloseRef = useRef<BoardCloseResult | null>(null);
 
   const searchInputId = useId();
   const overviewHeadingId = useId();
@@ -448,6 +365,10 @@ function TheoremMapView({
     if (initialItemId === prevInitialItemIdRef.current) return;
     prevInitialItemIdRef.current = initialItemId;
     if (initialItemId && GRAPH.byId.has(initialItemId)) {
+      pendingBoardCloseRef.current = null;
+      boardTriggerRef.current = null;
+      boardSavedScrollRef.current = null;
+      setBoardSession(null);
       setState((prev) => applyMapInitialItem(prev, initialItemId, true));
     }
   }, [initialItemId]);
@@ -584,6 +505,67 @@ function TheoremMapView({
     setState((prev) => ({ ...prev, showAllSearchResults: true }));
   }, []);
 
+  const handleOpenBoard = useCallback(
+    (initialMode: BoardMode, itemId?: string, triggerEl?: HTMLElement | null) => {
+      boardTriggerRef.current =
+        triggerEl ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      boardSavedScrollRef.current = { x: window.scrollX, y: window.scrollY };
+      pendingBoardCloseRef.current = null;
+      setBoardSession({ initialMode, initialItemId: itemId });
+    },
+    []
+  );
+
+  const handleCloseBoard = useCallback((result: BoardCloseResult) => {
+    pendingBoardCloseRef.current = result;
+    setBoardSession(null);
+  }, []);
+
+  useEffect(() => {
+    if (boardSession !== null) return;
+    const pending = pendingBoardCloseRef.current;
+    if (!pending) return;
+    pendingBoardCloseRef.current = null;
+
+    const rafId = window.requestAnimationFrame(() => {
+      if (pending.kind === 'inspect' && GRAPH.byId.has(pending.itemId)) {
+        boardTriggerRef.current = null;
+        boardSavedScrollRef.current = null;
+        selectTheorem(pending.itemId, { recordHistory: true, forceAlignTop: true });
+        return;
+      }
+
+      const savedScroll = boardSavedScrollRef.current;
+      boardSavedScrollRef.current = null;
+      if (
+        savedScroll &&
+        (Math.abs(window.scrollX - savedScroll.x) > 2 ||
+          Math.abs(window.scrollY - savedScroll.y) > 2)
+      ) {
+        try {
+          window.scrollTo({
+            left: savedScroll.x,
+            top: savedScroll.y,
+            behavior: 'instant' as ScrollBehavior
+          });
+        } catch {
+          window.scrollTo(savedScroll.x, savedScroll.y);
+        }
+      }
+
+      const triggerEl = boardTriggerRef.current;
+      boardTriggerRef.current = null;
+      if (triggerEl && triggerEl.isConnected) {
+        triggerEl.focus({ preventScroll: true });
+      }
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [boardSession, selectTheorem]);
+
   const trimmedQuery = state.query.trim();
   const isSearching = trimmedQuery.length > 0;
 
@@ -627,6 +609,15 @@ function TheoremMapView({
               第1章へ →
             </GuideLink>
           )}
+          <button
+            type="button"
+            className="tg-inline-action is-board"
+            aria-label="全体の見取り図を画面いっぱいに広げて拡大・移動する"
+            onClick={(e) => handleOpenBoard('overview', selectedEntry?.id, e.currentTarget)}
+          >
+            <BoardExpandIcon />
+            <span>図を拡大・移動</span>
+          </button>
           <GuideLink
             targetPageId="theorem-index"
             recordReturn={false}
@@ -831,6 +822,15 @@ function TheoremMapView({
                 >
                   ← 前の選択へ
                 </button>
+                <button
+                  type="button"
+                  className="tg-tool-btn is-board"
+                  aria-label={`${selectedEntry.label}の前後のつながりを広い図で拡大・移動して見る`}
+                  onClick={(e) => handleOpenBoard('item', selectedEntry.id, e.currentTarget)}
+                >
+                  <BoardExpandIcon />
+                  <span>この前後の図を拡大</span>
+                </button>
               </div>
 
               <div className="tg-center-meta">
@@ -864,6 +864,21 @@ function TheoremMapView({
                 >
                   本文を読む →
                 </GuideLink>
+                {selectedEntry.id !== READING_PATH_TARGET_ID &&
+                  GRAPH.byId.has(READING_PATH_TARGET_ID) && (
+                    <button
+                      type="button"
+                      className="tg-inline-action is-path"
+                      aria-label={`${selectedEntry.label}からリーマン予想までの読み進め方の道順を広い図で見る`}
+                      onClick={(e) => handleOpenBoard('path', selectedEntry.id, e.currentTarget)}
+                    >
+                      <ReadingPathIcon />
+                      <span className="tg-path-label-full">リーマン予想までの道順</span>
+                      <span className="tg-path-label-short" aria-hidden="true">
+                        予想までの道順
+                      </span>
+                    </button>
+                  )}
                 {!isDefEntry(selectedEntry) && (
                   <GuideLink
                     targetPageId="theorem-index"
@@ -931,6 +946,14 @@ function TheoremMapView({
             </div>
           </div>
         </section>
+      )}
+      {boardSession && (
+        <TheoremBoardModal
+          graph={GRAPH}
+          initialMode={boardSession.initialMode}
+          initialItemId={boardSession.initialItemId}
+          onClose={handleCloseBoard}
+        />
       )}
     </div>
   );

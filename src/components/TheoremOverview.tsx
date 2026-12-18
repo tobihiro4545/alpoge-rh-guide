@@ -9,11 +9,15 @@ import {
 } from 'react';
 import { RESULTS } from 'virtual:theorem-guide';
 import type { GuideEntry } from '../data/theoremGuide';
+import { getLogicalRelativeBox, type LogicalBox } from './TheoremBoardPrimitives';
 import './TheoremOverview.css';
 
 export interface TheoremOverviewProps {
   selectedId?: string;
   onSelect: (id: string) => void;
+  layoutMode?: 'auto' | 'wide';
+  boardMode?: boolean;
+  onContentSizeChange?: (size: { width: number; height: number }) => void;
 }
 
 interface NodeCopy {
@@ -24,16 +28,7 @@ interface NodeCopy {
   compactSub?: string;
 }
 
-interface Box {
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-  cx: number;
-  cy: number;
-  width: number;
-  height: number;
-}
+type Box = LogicalBox;
 
 interface RenderedPath {
   key: string;
@@ -223,21 +218,13 @@ function buildBranchToJoinPath(
   ].join(' ');
 }
 
-function getRelativeBox(el: HTMLElement, stageRect: DOMRect): Box {
-  const r = el.getBoundingClientRect();
-  return {
-    left: r.left - stageRect.left,
-    right: r.right - stageRect.left,
-    top: r.top - stageRect.top,
-    bottom: r.bottom - stageRect.top,
-    cx: r.left - stageRect.left + r.width / 2,
-    cy: r.top - stageRect.top + r.height / 2,
-    width: r.width,
-    height: r.height
-  };
-}
-
-export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) {
+export function TheoremOverview({
+  selectedId,
+  onSelect,
+  layoutMode = 'auto',
+  boardMode = false,
+  onContentSizeChange
+}: TheoremOverviewProps) {
   const rawUid = useId();
   const uid = rawUid.replace(/[^a-zA-Z0-9_-]/g, '');
   const headingId = `to-heading-${uid}`;
@@ -283,10 +270,14 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
   const topRowRef = useRef<HTMLDivElement>(null);
   const leftAnchorRef = useRef<HTMLButtonElement>(null);
   const rightAnchorRef = useRef<HTMLButtonElement>(null);
+  const onContentSizeChangeRef = useRef(onContentSizeChange);
+  onContentSizeChangeRef.current = onContentSizeChange;
+  const lastReportedSizeRef = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
 
-  const [isWide, setIsWide] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 840 : true
+  const [autoIsWide, setAutoIsWide] = useState<boolean>(() =>
+    layoutMode === 'wide' ? true : typeof window !== 'undefined' ? window.innerWidth >= 840 : true
   );
+  const isWide = layoutMode === 'wide' ? true : autoIsWide;
   const [geometry, setGeometry] = useState<LayoutGeometry>({
     width: 0,
     height: 0,
@@ -299,18 +290,18 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
     const stageEl = stageRef.current;
     if (!rootEl || !stageEl) return;
 
-    const rootWidth = rootEl.getBoundingClientRect().width;
+    const rootWidth = rootEl.offsetWidth;
+    const rootHeight = rootEl.offsetHeight;
     if (rootWidth <= 0) return;
 
-    const nextWide = rootWidth >= WIDE_ROOT_BREAKPOINT;
-    if (nextWide !== isWide) {
-      setIsWide(nextWide);
+    const nextWide = layoutMode === 'wide' ? true : rootWidth >= WIDE_ROOT_BREAKPOINT;
+    if (layoutMode !== 'wide' && nextWide !== autoIsWide) {
+      setAutoIsWide(nextWide);
       return;
     }
 
-    const stageRect = stageEl.getBoundingClientRect();
-    const width = stageRect.width;
-    const height = stageRect.height;
+    const width = stageEl.clientWidth;
+    const height = stageEl.clientHeight;
     if (width <= 0 || height <= 0) return;
 
     const boxes: Record<string, Box> = {};
@@ -318,7 +309,7 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
     nodeEls.forEach((el) => {
       const id = el.getAttribute('data-guide-node');
       if (id) {
-        boxes[id] = getRelativeBox(el, stageRect);
+        boxes[id] = getLogicalRelativeBox(el, stageEl);
       }
     });
 
@@ -479,7 +470,7 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
     if (apexBox) {
       if (nextWide) {
         const topRowBottom = topRowRef.current
-          ? Math.max(apexBox.bottom, getRelativeBox(topRowRef.current, stageRect).bottom)
+          ? Math.max(apexBox.bottom, getLogicalRelativeBox(topRowRef.current, stageEl).bottom)
           : apexBox.bottom;
         const hasBothTopEdges = Boolean(box31 && box81_2);
 
@@ -540,7 +531,7 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
       } else {
         // 狭幅時：各道筋の上端アンカーボタンへ節の中央から真っ直ぐ結線
         if (box31 && leftAnchorRef.current) {
-          const anchorBox = getRelativeBox(leftAnchorRef.current, stageRect);
+          const anchorBox = getLogicalRelativeBox(leftAnchorRef.current, stageEl);
           const midY = (box31.top + anchorBox.bottom) / 2;
           paths.push({
             key: 'compact-thm-31-1<->apex',
@@ -559,7 +550,7 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
         }
 
         if (box81_2 && rightAnchorRef.current) {
-          const anchorBox = getRelativeBox(rightAnchorRef.current, stageRect);
+          const anchorBox = getLogicalRelativeBox(rightAnchorRef.current, stageEl);
           const midY = (box81_2.top + anchorBox.bottom) / 2;
           paths.push({
             key: 'compact-thm-81-2->apex',
@@ -606,7 +597,17 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
       }
       return { width, height, paths, chips };
     });
-  }, [isWide]);
+
+    if (
+      rootWidth > 0 &&
+      rootHeight > 0 &&
+      (lastReportedSizeRef.current.width !== rootWidth ||
+        lastReportedSizeRef.current.height !== rootHeight)
+    ) {
+      lastReportedSizeRef.current = { width: rootWidth, height: rootHeight };
+      onContentSizeChangeRef.current?.({ width: rootWidth, height: rootHeight });
+    }
+  }, [autoIsWide, layoutMode]);
 
   useLayoutEffect(() => {
     if (!hasAnyVisibleNode) return;
@@ -653,7 +654,9 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
       });
     }
 
-    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    if (layoutMode !== 'wide') {
+      window.addEventListener('resize', scheduleMeasure, { passive: true });
+    }
 
     let cancelled = false;
     if (typeof document !== 'undefined' && typeof document.fonts?.ready?.then === 'function') {
@@ -672,9 +675,11 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
       ro?.disconnect();
       mo?.disconnect();
-      window.removeEventListener('resize', scheduleMeasure);
+      if (layoutMode !== 'wide') {
+        window.removeEventListener('resize', scheduleMeasure);
+      }
     };
-  }, [hasAnyVisibleNode, computeGeometry]);
+  }, [hasAnyVisibleNode, computeGeometry, layoutMode]);
 
   if (!hasAnyVisibleNode) {
     return null;
@@ -832,7 +837,9 @@ export function TheoremOverview({ selectedId, onSelect }: TheoremOverviewProps) 
   return (
     <section
       ref={rootRef}
-      className={`theorem-overview ${isWide ? 'is-wide' : 'is-compact'}`}
+      className={`theorem-overview ${isWide ? 'is-wide' : 'is-compact'}${
+        boardMode ? ' is-board' : ''
+      }`}
       aria-labelledby={headingId}
     >
       <h2 id={headingId} className="to-sr-only">
