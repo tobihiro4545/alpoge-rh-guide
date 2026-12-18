@@ -86,9 +86,9 @@
   { "id": "lean-verification", "kind": "chapter", "stem": "lean-formal-verification", "status": "ai-reviewed", "title": "証明支援系Lean 4と全関数化の規約——ゼータ関数とディリクレ$L$関数の定義監査" },
   { "id": "final-theorems-statement-comparison", "kind": "chapter", "stem": "final-theorems-and-statement-comparison", "status": "ai-reviewed", "title": "最終5定理の非循環導出と命題照合——課題モジュール分離と検証3条件の健全性" },
   { "id": "verification-stages", "kind": "chapter", "stem": "verification-stages", "status": "ai-reviewed", "title": "信頼計算基盤・独立検査器と公開検証の6段階——公理監査から人間の理解へ" },
-  { "id": "unconditional-consequences", "kind": "chapter", "stem": "consequences-for-primes", "status": "writing", "title": "算術級数の素数分布と平方根誤差——局所零点評価からペロン積分・直交分解へ" },
-  { "id": "abelian-dedekind-short-intervals", "kind": "chapter", "stem": "abelian-fields-and-short-interval-primes", "status": "writing", "title": "有限アーベル拡大のデデキントゼータと短区間の素数——ルジャンドル予想の壁" },
-  { "id": "least-nonresidue-primality", "kind": "chapter", "stem": "conductor-uniformity-and-primality-witnesses", "status": "writing", "title": "導手に一様な指標和——最小平方非剰余と素数判定の小さな証人" },
-  { "id": "epilogue", "kind": "epilogue", "label": "終章", "stem": "beyond-riemann-hypothesis", "status": "writing", "title": "リーマン予想の先に残る問い——双子素数と読書案内" },
-  { "id": "appendix", "kind": "appendix", "code": "A", "label": "巻末補遺", "file": "appendix.md", "exFile": "ex-appendix.md", "status": "writing", "title": "初等的定義から専門書の標準的定義への架け橋" }
+  { "id": "unconditional-consequences", "kind": "chapter", "stem": "consequences-for-primes", "status": "ai-reviewed", "title": "算術級数の素数分布と平方根誤差——局所零点評価からペロン積分・直交分解へ" },
+  { "id": "abelian-dedekind-short-intervals", "kind": "chapter", "stem": "abelian-fields-and-short-interval-primes", "status": "ai-reviewed", "title": "有限アーベル拡大のデデキントゼータと短区間の素数——ルジャンドル予想の壁" },
+  { "id": "least-nonresidue-primality", "kind": "chapter", "stem": "conductor-uniformity-and-primality-witnesses", "status": "ai-reviewed", "title": "導手に一様な指標和——最小平方非剰余と素数判定の小さな証人" },
+  { "id": "epilogue", "kind": "epilogue", "label": "終章", "stem": "beyond-riemann-hypothesis", "status": "ai-reviewed", "title": "リーマン予想の先に残る問い——双子素数と読書案内" },
+  { "id": "appendix", "kind": "appendix", "code": "A", "label": "巻末補遺", "file": "appendix.md", "exFile": "ex-appendix.md", "status": "ai-reviewed", "title": "初等的定義から専門書の標準的定義への架け橋" }
 ]
