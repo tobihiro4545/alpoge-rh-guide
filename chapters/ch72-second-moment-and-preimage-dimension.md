@@ -216,18 +216,37 @@ $$
 
 一方、下段$Y_0$は不定値エルミート空間であるため、主レベル離散系列空間$\mathcal{H} := \mathcal{P}(Y_0)$（`principalForms`）の正定値エルミート内積は<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の質量重み付き有限和ではなく、<!--ref:seesaw-theta-chains#sec-71-2|第{n}章 §{n}.2-->[第71章 §71.2](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-2)<!--/ref-->で導入した商空間上の積分（第$1$変数反線形・第$2$変数線形）で定まる。群$G$はこの内積に関してユニタリ表現$\rho\colon G \to \mathrm{U}(\mathcal{H})$として作用する。
 
-空間$\mathcal{H}$全体の中から一次評価が成り立つ良い部分を切り出すため、[`[Ser26]`](../references/bibliography.md#bib-ser26)では`New.IsLabel`、`New.goodTuples`、`New.Data.goodTupleFamilies`により、グリーンの指標対応のもとで多項式ラベルで表される$\mathrm{GL}_r(\mathbb{F}_w)$の既約表現の対象部分族を整理し、各$i \in \{0, 1\}$で次の$2$条件をともに満たすラベル組だけを**良い型**として選び出す：
+空間$\mathcal{H}$全体には、群$G$の作用のもとで振る舞いの異なる成分が混在している。そこで$G$の作用でそれ以上混ざり合わない最小の成分（既約表現の型）ごとに分けたうち、のちに比較する相手が組めて解析的な評価も利く成分だけを選び出したものが、以下で扱う**良い型**である。
+
+群の作用素の一次結合によって特定の変換成分だけを残し、しかも群の作用と交換させる仕組みを、<!--ref:seesaw-theta-chains#sec-71-1|第{n}章 §{n}.1-->[第71章 §71.1](./ch71-theta-lifts-and-seesaw-duality.md#sec-71-1)<!--/ref-->で試した座標$(v_0, v_1) \in \mathbb{C}^2$上の位数$2$の作用$Z(v_0, v_1) = (v_0, -v_1)$（本章の基底記号とは別に$\mathbb{C}^2$の成分を表す）で一度確かめておこう。恒等写像を$I := \operatorname{id}_{\mathbb{C}^2}$とおけば$Z^2 = I$であり、$\frac{I - Z}{2}$を作用させると
+
+$$
+\frac{I - Z}{2}(v_0, v_1) = \frac{(v_0, v_1) - (v_0, -v_1)}{2} = (0, v_1)
+$$
+
+となって$Z$で符号の変わる第$2$成分だけが残る（再度作用させても変わらない射影である）。さらに$Z^2 = I$より
+
+$$
+\begin{aligned}
+Z\,\frac{I - Z}{2}
+&= \frac{Z - Z^2}{2} \\
+&= \frac{Z - I}{2} \\
+&= \frac{I - Z}{2}\,Z
+\end{aligned}
+$$
+
+が成り立ち、$\frac{I - Z}{2}$は$Z$と交換する。一般に有限群$G$の元の形式的な複素係数線形結合$\sum_{g \in G} c_g g$（$c_g \in \mathbb{C}$）の全体に、群の積を線形に広げて積を定めた環を**群環**（group ring）$\mathbb{C}[G]$という。群環の中で二乗しても変わらず（冪等元）、かつすべての群元と積に関して可換（中心元）である元は、表現$\rho$を通じて$\mathcal{H}$上に作用させるとすべての$\rho(h)$（$h \in G$）と交換する射影を与える（$\operatorname{End}_{\mathbb{C}}(\mathcal{H})$のすべての線形変換との可換性までは仮定せず、本章の議論では各$\rho(h)$との可換性で十分である）。
+
+もっとも、上の位数$2$の計算は仕組みの確認であり、非可換群$G = \prod_w \mathrm{GL}_r(\mathbb{F}_w)$における既約表現のラベル条件・既約指標や射影の存在をこの例で証明するわけではない。実際の[`[Ser26]`](../references/bibliography.md#bib-ser26)では、`New.IsLabel`、`New.goodTuples`、`New.Data.goodTupleFamilies`により、グリーンの指標対応のもとで多項式ラベルで表される$\mathrm{GL}_r(\mathbb{F}_w)$の既約表現の対象部分族を整理し、各$i \in \{0, 1\}$で次の$2$条件をともに満たすラベル組だけを良い型として定める：
 
 - 選んだ$p_i$上の$f$個の素点$w$のすべてにおいて、ラベルは$\mathbb{F}_w$上の$r$次モニック無平方多項式であり、定数項が非零で、かつ$\mathbb{F}_w$における根の乗法位数が$q_2$を割らない（$1$の$q_2$乗根を根にもたない）。
 - 選んだ$p_i$上の$f$個の素点$w$の少なくとも$1$つにおいて、ラベルは$\mathbb{F}_w$上の$r$次原始多項式である。すなわち$\mathbb{F}_w$上既約であり、その根が位数$p_i^r$の$r$次拡大体の巡回乗法群（<!--ref:finite-fields#lem-33-2|第{n}章 補題 {n}.2-->[第33章 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 定理 {n}.1-->[第34章 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->）において最大の乗法位数$p_i^r - 1$をもつ。
 
-この良い型の組に対応する互いに直交する中心冪等元の和<!--mn:mn-72-1-->を作用させることで、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.e₀`と`New.Data.isCentralProj_e₀`が定める直交射影作用素$e_0\colon \mathcal{H} \to \mathcal{H}$が得られる。
+この良い型の組に対応する互いに直交する中心冪等元の和<!--mn:mn-72-1-->を作用させることで、[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Data.e₀`と`New.Data.isCentralProj_e₀`が定める直交射影作用素$e_0\colon \mathcal{H} \to \mathcal{H}$を文献の構成として受け取る。
 
 ::: margin mn-72-1 | 中心冪等元による直交射影 | 互いに直交する中心冪等元の和
 有限群$G$の既約指標$\chi$に対し、群環$\mathbb{C}[G]$の元$\frac{\chi(1)}{\#G}\sum_{g \in G}\chi(g^{-1})g$は指標の直交関係から中心冪等元となり、異なる既約指標同士の積は$0$になります。[`[Ser26]`](../references/bibliography.md#bib-ser26)では各良い型に対応する積冪等元`tupleIdem`を足し合わせた作用として$e_0$を構成し、エルミート射影性と群作用との可換性が保証されます。
 :::
-
-ここで「中心」とは群環$\mathbb{C}[G]$における中心性を意味し、表現像の上で$e_0$はすべての群元$h \in G$に対する作用$\rho(h)$と可換である（$\operatorname{End}_{\mathbb{C}}(\mathcal{H})$のすべての元との可換性までは仮定せず、本章の議論では各$\rho(h)$との可換性で十分である）。
 
 良い型を選んで目標空間$\mathcal{H}_0 := e_0(\mathcal{H})$を切り出す利点は$2$つある。第$1$に、次項の一次評価（式`(72.1)`）で確かめる通り、$e_0$で射影した後でも各部分空間$U \subseteq V$上で像のノルム二乗和の下界があり、とくに核$\ker(e_0 B)$の次元が$5 b^{-4} d_X$以下に抑えられることである。第$2$に、後の<!--ref:chain-determinant-hecke-ratios#sec-77-2|第{n}章 §{n}.2-->[第77章 §77.2](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-2)<!--/ref-->において、各段の比較テータリフトを共通の次元$d_T$をもつ空間へ渡して揃えるためにもこの良い型の部分空間が用いられる。
 
