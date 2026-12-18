@@ -1,8 +1,8 @@
 # 第<!--chnum:hermitian-lattices-->62<!--/chnum-->章 CM体上のエルミート格子と属——二つの双対格子と$p$進局所同型
 
-<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->（第XI部）では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、空間の次元$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と定数項$1$から$\theta_{E_8} = E_4$に確定して全殻の格子点数が決まり、さらに<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->でピーターソン内積による係数抽出ができる様子を見た。しかし<!--ch:cm-fields-inert-primes..hecke-l-functions-->[第55章](./ch55-cm-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で学んだCM体上の素数の分解・不活性を格子の側に映して後のテータリフトへ進むには、実格子ではなくCM体上のエルミート格子を舞台に据える必要がある。
+<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->（第XI部）では、$\mathbb{R}^8$の格子$E_8$から生まれるテータ級数$\theta_{E_8}(\tau)$が重さ$4$のモジュラー形式空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$に属し、空間の次元$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と定数項$1$から$\theta_{E_8} = E_4$に確定して全殻の格子点数が決まること、さらに非尖点形式の$\theta_{E_8}$自身ではなく尖点形式に対しては<!--ref:lattice-theta-poincare#thm-61-3|第{n}章 定理 {n}.3-->[第61章 定理 61.3](./ch61-lattice-theta-and-poincare-series.md#thm-61-3)<!--/ref-->でピーターソン内積による係数抽出ができる様子を見た。しかし<!--ch:cm-fields-inert-primes..hecke-l-functions-->[第55章](./ch55-cm-fields-and-inert-primes.md)〜[第57章](./ch57-hecke-characters-and-l-functions.md)<!--/ch-->で学んだCM体上の素数の分解・不活性を格子の側に映して後のテータリフトへ進むには、実格子ではなくCM体上のエルミート格子を舞台に据える必要がある。
 
-そこで第XII部では、同じ対称性と行列式をもつCM体上の格子を並べたとき、形を変えても同じ格子しか現れないのか、それとも異なる格子が共存し得るのかを問う。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つのエルミート行列が定める形式を比べてみよう。
+そこで第XII部では、CM体上の格子において同じ行列式と各素数$p$での同型があれば同じ格子に限られるのか、それとも異なる格子が共存し得るのかを問う。ガウス数体$E := \mathbb{Q}(i)$上の空間$V := E^2$で、次の二つのエルミート行列が定める形式を比べてみよう。
 
 $$
 \begin{aligned}
@@ -20,7 +20,7 @@ $$
 
 となるため、$z_2 = 0$なら偶数、$z_2 \ne 0$なら$\frac{5}{2}$以上となって値$1$を決して表さない。同じ行列式をもつことは、$\mathbb{Z}[i]^2$上で同じ整数値を表すことも、$\mathbb{Z}[i]$-基底変換で移り合うことも保証しないのである。
 
-ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上の局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で有限集合上の関数として保型形式と内積を組むことはできない。本章ではCM体上の総正定値エルミート格子とその二つの双対格子を定式化し、$\mathbb{Z}_p$上の局所同型と属・法$N$の合同レベル構造の基底非依存性および共通整性・行列式不変性を証明したうえで、$H_1$と$H_2$が実際に同じ属に属しながら大域非同型となる例を構成する。属の類数や自己同型群の有限性の一般証明とこの例がちょうど$2$類に尽きる決定は次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->で行う。
+ところが任意の素数冪$p^m$を法とする合同の世界（$p$進整数環$\mathbb{Z}_p$上で整数環の作用も保つ局所基底変換）に降りると、$H_1$と$H_2$はどの素数$p$でも区別がつかなくなる。このように局所的には見分けがつかない格子の族を**属**（genus）と呼び、同じ属の中で大域的に非同型な**類**（class）や異なるテータ級数がいくつ共存し得るかが問われる。もし一つの属の中に無限個の類が湧き出してしまえば、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->で有限集合上の関数として保型形式と内積を組むことはできない。本章ではCM体上の総正定値エルミート格子とその二つの双対格子を定式化し、$\mathbb{Z}_p$上の局所同型と属・法$N$の合同レベル構造の基底非依存性および共通整性・行列式不変性を証明したうえで、$H_1$と$H_2$が実際に同じ属に属しながら大域非同型となる例を構成する。属の類数や自己同型群の有限性の一般証明とこの例がちょうど$2$類に尽きる決定は次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->で行う。
 
 ---
 
@@ -99,7 +99,7 @@ $$
 
 ### $\mathcal{O}_E$-格子と二つの双対格子
 
-次に$(V, h)$の中に格子を入れる。<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->の$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般の$\mathcal{O}_E$では有限生成部分加群が$\mathcal{O}_E$-自由基底を持つとは限らないため、$\mathcal{O}_E$-自由性を仮定せず格子を定義する。また$E = \mathbb{Q}(i)$の標準形式$h(x, y) = \overline{x}y$と格子$L = \mathbb{Z}[i]$でも、$h(x, 1) \in \mathbb{Z}[i]$が要求する$x \in \mathbb{Z}[i]$に対し、有理トレース$\operatorname{Tr}_{E/\mathbb{Q}}(\overline{x}) = 2\operatorname{Re}(x) \in \mathbb{Z}$は$x = \frac{1}{2}$まで許すため、$h$に関する双対とトレース形式に関する双対は一致せず両者を区別して定義する必要がある。
+次に$(V, h)$の中に格子を入れる。<!--ch:prime-ideal-factorization-->[第53章](./ch53-ideals-and-prime-ideal-factorization.md)<!--/ch-->の$\mathbb{Z}[\sqrt{-5}]$のイデアル$\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$のように、一般の$\mathcal{O}_E$では有限生成部分加群が$\mathcal{O}_E$-自由基底を持つとは限らないため、$\mathcal{O}_E$-自由性を仮定せず格子を定義する。また$E = \mathbb{Q}(i)$の標準形式$h(x, y) = \overline{x}y$と格子$L = \mathbb{Z}[i]$でも、$x = \frac{1}{2}$ならすべての$y = a + bi \in \mathbb{Z}[i]$（$a, b \in \mathbb{Z}$）で$\operatorname{Tr}_{E/\mathbb{Q}}(h(x, y)) = a \in \mathbb{Z}$となるのに$h(x, 1) = \frac{1}{2} \notin \mathbb{Z}[i]$であるため、$h$に関する双対とトレース形式に関する双対は一致せず両者を区別して定義する必要がある。
 
 <a id="def-62-2"></a>
 > **定義 62.2（$\mathcal{O}_E$-格子・二つの双対格子・等長同型と自己同型群）**
@@ -532,7 +532,7 @@ $$
 
 となる。$L_2$の$u^2$は$y_2 = 0,\ \lvert y_1\rvert^2 = 1$の$4$本からなり、$u^3$の係数が$8$である理由は、$h_2(\mathbf{y}, \mathbf{y}) = \frac{1}{2}\lvert 2y_1 + y_2\rvert^2 + \frac{5}{2}\lvert y_2\rvert^2 = 3$で$\lvert y_2\rvert^2 = 1$より$y_2$が$4$つの単元$\{\pm 1, \pm i\}$を動き、各$y_2$に対して$2y_1 + y_2$は法$2\mathbb{Z}[i]$で$y_2$と同じ剰余類にある単元$\pm y_2$の$2$通り（$y_1 = 0, -y_2$）に限られるためである。
 
-こうして$\mathbb{Z}_p$上の局所同型をすべての素数$p$で保ちながら大域的には同型でない$2$つの格子$L_1, L_2 \in \operatorname{Gen}(L_1)$が得られた。では同じ属$\operatorname{Gen}(L_0)$の中には一般に何個の類が存在し得るのだろうか。$L_1, L_2$の属には第$3$・第$4$の格子、あるいは無限個の類が潜んでいないと言い切れるだろうか。次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->では正定値整対称行列の簡約法によって任意の属の類数および自己同型群の有限性を<!--ref:hermitian-class-finiteness#sec-63-3|§{n}.3-->[§63.3](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-3)<!--/ref-->で証明したうえで、<!--ref:hermitian-class-finiteness#sec-63-4|§{n}.4-->[§63.4](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-4)<!--/ref-->（<!--ref:hermitian-class-finiteness#prop-63-2|命題 {n}.2-->[命題 63.2](./ch63-hermitian-reduction-and-class-finiteness.md#prop-63-2)<!--/ref-->）において$\operatorname{Gen}(L_1)$がこの$L_1, L_2$のちょうど$2$類に尽きることと自己同型群の位数$16, 8$を決定し、続く<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の保型形式の舞台へ引き継ぐ。
+こうして$\mathbb{Z}_p$上の局所同型をすべての素数$p$で保ちながら大域的には同型でない$2$つの格子$L_1, L_2 \in \operatorname{Gen}(L_1)$が得られた。では同じ属$\operatorname{Gen}(L_0)$の中には一般に何個の類が存在し得るのだろうか。$L_1, L_2$の属には第$3$・第$4$の類、あるいは無限個の類が潜んでいないと言い切れるだろうか。次章<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->では正定値整対称行列の簡約法によって任意の属の類数および自己同型群の有限性を<!--ref:hermitian-class-finiteness#sec-63-3|§{n}.3-->[§63.3](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-3)<!--/ref-->で証明したうえで、<!--ref:hermitian-class-finiteness#sec-63-4|§{n}.4-->[§63.4](./ch63-hermitian-reduction-and-class-finiteness.md#sec-63-4)<!--/ref-->（<!--ref:hermitian-class-finiteness#prop-63-2|命題 {n}.2-->[命題 63.2](./ch63-hermitian-reduction-and-class-finiteness.md#prop-63-2)<!--/ref-->）において$\operatorname{Gen}(L_1)$がこの$L_1, L_2$のちょうど$2$類に尽きることと自己同型群の位数$16, 8$を決定し、続く<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の保型形式の舞台へ引き継ぐ。
 
 ---
 
