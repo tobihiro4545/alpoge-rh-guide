@@ -139,6 +139,26 @@
   color: var(--accent-hover);
 }
 
+.tg-inline-action.is-board-all {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tg-inline-action.is-board-all {
+  color: #0D1117;
+}
+
+.tg-inline-action.is-board-all:hover {
+  border-color: var(--accent-hover);
+  background-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tg-inline-action.is-board-all:hover {
+  color: #0D1117;
+}
+
 .tg-inline-action.is-path {
   border: 1.5px solid var(--accent-border);
   background-color: var(--bg-elevated);

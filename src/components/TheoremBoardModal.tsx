@@ -3,6 +3,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type FocusEvent as ReactFocusEvent,
@@ -11,6 +12,9 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import type { GuideGraph } from './theoremGuideModel';
+import { buildAtlasLayout, type AtlasLayout } from './theoremAtlasLayout';
+import { TheoremAtlasCanvas } from './TheoremAtlasCanvas';
+import { TheoremAtlasPanel } from './TheoremAtlasPanel';
 import { TheoremBoardLocalCanvas } from './TheoremBoardLocalCanvas';
 import {
   getLogicalRelativeBox,
@@ -19,12 +23,14 @@ import {
 } from './TheoremBoardPrimitives';
 import { TheoremOverview } from './TheoremOverview';
 import {
+  buildReadingPath,
   READING_PATH_TARGET_ID,
-  TheoremReadingPath
+  TheoremReadingPath,
+  type ReadingStep
 } from './TheoremReadingPath';
 import './TheoremBoard.css';
 
-export type BoardMode = 'overview' | 'item' | 'path';
+export type BoardMode = 'overview' | 'all' | 'item' | 'path';
 
 export type BoardCloseResult =
   | { kind: 'dismiss' }
@@ -57,6 +63,18 @@ interface TrackedPointer {
 }
 
 type ViewCameraPreset = 'initial' | 'fit' | 'center' | 'manual';
+type AtlasPanelMode = 'search' | 'detail';
+
+interface AtlasSelectionState {
+  activeId: string | undefined;
+  selectedIds: ReadonlySet<string>;
+}
+
+interface SavedAtlasCamera {
+  camera: CameraState;
+  preset: ViewCameraPreset;
+  viewport: { width: number; height: number };
+}
 
 interface HudFlags {
   canZoomIn: boolean;
@@ -96,8 +114,27 @@ interface SyntheticTapGuard {
 
 const MAX_SCALE = 3.5;
 const MIN_SCALE_FLOOR = 0.1;
-const MIN_FIT_SCALE_FLOOR = 0.03;
+const MIN_FIT_SCALE_FLOOR = 0.008;
 const MIN_SCALE_CAP = 0.2;
+const ATLAS_LOD_TINY_THRESHOLD = 0.1;
+const ATLAS_LOD_FAR_THRESHOLD = 0.25;
+const ATLAS_LOD_MID_THRESHOLD = 0.5;
+const ATLAS_APEX_TOP_MARGIN = 60;
+const EMPTY_ATLAS_SELECTION: ReadonlySet<string> = new Set();
+const ATLAS_LAYOUT_CACHE = new WeakMap<GuideGraph, AtlasLayout>();
+
+function getCachedAtlasLayout(graph: GuideGraph): AtlasLayout {
+  const cached = ATLAS_LAYOUT_CACHE.get(graph);
+  if (cached) return cached;
+  const built = buildAtlasLayout(graph);
+  ATLAS_LAYOUT_CACHE.set(graph, built);
+  return built;
+}
+
+function isTextEditingElement(el: Element | null): boolean {
+  if (!el) return false;
+  return Boolean(el.closest('input, textarea, select, [contenteditable="true"]'));
+}
 const PATH_BOARD_MIN_WIDTH = 320;
 const PATH_BOARD_MAX_WIDTH = 630;
 const ZOOM_STEP_FACTOR = 1.25;
@@ -424,6 +461,7 @@ export function TheoremBoardModal({
   const validInitialId =
     initialItemId && graph.byId.has(initialItemId) ? initialItemId : undefined;
   const [mode, setMode] = useState<BoardMode>(() => {
+    if (initialMode === 'all') return 'all';
     if (!validInitialId) return 'overview';
     if (initialMode === 'path') {
       return validInitialId === READING_PATH_TARGET_ID ? 'item' : 'path';
@@ -433,6 +471,14 @@ export function TheoremBoardModal({
   });
   const [activeItemId, setActiveItemId] = useState<string | undefined>(validInitialId);
   const [boardHistory, setBoardHistory] = useState<string[]>([]);
+  const [hasEnteredAll, setHasEnteredAll] = useState<boolean>(() => initialMode === 'all');
+  const [atlasSelection, setAtlasSelection] = useState<AtlasSelectionState>(() => ({
+    activeId: undefined,
+    selectedIds: EMPTY_ATLAS_SELECTION
+  }));
+  const [atlasMulti, setAtlasMulti] = useState<boolean>(false);
+  const [atlasRouteItemId, setAtlasRouteItemId] = useState<string | undefined>(undefined);
+  const [atlasPanelMode, setAtlasPanelMode] = useState<AtlasPanelMode | null>(null);
   const [viewportWidth, setViewportWidth] = useState<number>(() =>
     typeof window !== 'undefined' ? window.innerWidth : 640
   );
@@ -451,6 +497,9 @@ export function TheoremBoardModal({
   const zoomResetBtnRef = useRef<HTMLButtonElement>(null);
   const minimapCanvasRef = useRef<HTMLDivElement>(null);
   const minimapRectRef = useRef<HTMLDivElement>(null);
+  const atlasSearchBtnRef = useRef<HTMLButtonElement>(null);
+  const atlasMultiBtnRef = useRef<HTMLButtonElement>(null);
+  const atlasDetailBtnRef = useRef<HTMLButtonElement>(null);
 
   const cameraRef = useRef<CameraState>({ x: 0, y: 0, scale: 1 });
   const viewportSizeRef = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -460,7 +509,73 @@ export function TheoremBoardModal({
   const viewPresetRef = useRef<ViewCameraPreset>('initial');
   const animRafRef = useRef<number>(0);
   const lastPointerEndTimeRef = useRef<number>(0);
+  const lastInteractionWasKeyboardRef = useRef<boolean>(false);
   const keyDownHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  const savedAtlasCameraRef = useRef<SavedAtlasCamera | null>(null);
+  const atlasPanelTriggerRef = useRef<HTMLElement | null>(null);
+  const pendingPanelFocusRestoreRef = useRef<boolean>(false);
+  const pendingAtlasClearFocusRef = useRef<HTMLButtonElement | null>(null);
+  const atlasApexElRef = useRef<HTMLElement | null>(null);
+  const atlasApexInverseRef = useRef<string | null>(null);
+
+  const atlasLayout = useMemo<AtlasLayout | null>(
+    () => (hasEnteredAll ? getCachedAtlasLayout(graph) : null),
+    [graph, hasEnteredAll]
+  );
+  const totalEdgeCount = useMemo(() => {
+    let count = 0;
+    for (const edges of graph.outgoingById.values()) {
+      count += edges.length;
+    }
+    return count;
+  }, [graph]);
+  const atlasRoute = useMemo<readonly ReadingStep[] | undefined>(() => {
+    if (
+      !atlasRouteItemId ||
+      atlasRouteItemId !== atlasSelection.activeId ||
+      atlasRouteItemId === READING_PATH_TARGET_ID
+    ) {
+      return undefined;
+    }
+    const steps = buildReadingPath(graph, atlasRouteItemId);
+    return steps && steps.length > 0 ? steps : undefined;
+  }, [graph, atlasRouteItemId, atlasSelection.activeId]);
+  const atlasRouteHasNonUse = Boolean(atlasRoute?.some((step) => step.edge.kind !== 'use'));
+  const atlasRouteHasReverse = Boolean(atlasRoute?.some((step) => step.reverse));
+  const atlasRouteHasConditional = Boolean(
+    atlasRoute?.some(
+      (step) => step.edge.from.role === 'conditional' || step.edge.to.role === 'conditional'
+    )
+  );
+  const atlasRouteChipTitle = useMemo(() => {
+    if (!atlasRoute) return undefined;
+    const parts = ['リーマン予想までの読み方の一例です。'];
+    if (atlasRouteHasNonUse) {
+      parts.push('証明で使う矢印以外のつながりを含みます。');
+    }
+    if (atlasRouteHasReverse) {
+      parts.push('応用先などから元の結果へさかのぼる箇所があります。');
+    }
+    if (atlasRouteHasConditional) {
+      parts.push('仮定を置いた結果を含みます。');
+    }
+    return parts.join('');
+  }, [atlasRoute, atlasRouteHasConditional, atlasRouteHasNonUse, atlasRouteHasReverse]);
+
+  useLayoutEffect(() => {
+    if (atlasRouteItemId && atlasRouteItemId !== atlasSelection.activeId) {
+      setAtlasRouteItemId(undefined);
+    }
+  }, [atlasRouteItemId, atlasSelection.activeId]);
+
+  const atlasLayoutRef = useRef<AtlasLayout | null>(atlasLayout);
+  atlasLayoutRef.current = atlasLayout;
+  const atlasActiveIdRef = useRef<string | undefined>(atlasSelection.activeId);
+  atlasActiveIdRef.current = atlasSelection.activeId;
+  const atlasMultiRef = useRef<boolean>(atlasMulti);
+  atlasMultiRef.current = atlasMulti;
+  const atlasPanelModeRef = useRef<AtlasPanelMode | null>(atlasPanelMode);
+  atlasPanelModeRef.current = atlasPanelMode;
 
   const activePointersRef = useRef<Map<number, TrackedPointer>>(new Map());
   const gestureRef = useRef({
@@ -482,15 +597,23 @@ export function TheoremBoardModal({
   const isDispatchingSyntheticTapRef = useRef<boolean>(false);
 
   const activeEntry = activeItemId ? graph.byId.get(activeItemId) : undefined;
+  const atlasActiveEntry = atlasSelection.activeId
+    ? graph.byId.get(atlasSelection.activeId)
+    : undefined;
+  const hasAtlasApex = graph.byId.has(READING_PATH_TARGET_ID);
+  const hasAtlasApexRef = useRef<boolean>(hasAtlasApex);
+  hasAtlasApexRef.current = hasAtlasApex;
   const prevHistoryId =
     boardHistory.length > 0 ? boardHistory[boardHistory.length - 1] : undefined;
   const prevHistoryEntry = prevHistoryId ? graph.byId.get(prevHistoryId) : undefined;
   const viewKey =
-    mode === 'path' && activeEntry
-      ? `path:${activeEntry.id}`
-      : mode === 'item' && activeEntry
-        ? `item:${activeEntry.id}`
-        : 'overview';
+    mode === 'all'
+      ? 'all'
+      : mode === 'path' && activeEntry
+        ? `path:${activeEntry.id}`
+        : mode === 'item' && activeEntry
+          ? `item:${activeEntry.id}`
+          : 'overview';
   const pathBoardWidth = computePathBoardWidth(viewportWidth);
 
   const modeRef = useRef<BoardMode>(mode);
@@ -591,6 +714,65 @@ export function TheoremBoardModal({
         surfaceEl.style.transform = `translate3d(${clamped.x.toFixed(2)}px, ${clamped.y.toFixed(
           2
         )}px, 0) scale(${clamped.scale.toFixed(4)})`;
+
+        if (modeRef.current === 'all') {
+          const nextLod =
+            clamped.scale < ATLAS_LOD_FAR_THRESHOLD
+              ? 'far'
+              : clamped.scale < ATLAS_LOD_MID_THRESHOLD
+                ? 'mid'
+                : 'near';
+          if (surfaceEl.dataset.atlasLod !== nextLod) {
+            surfaceEl.dataset.atlasLod = nextLod;
+          }
+          if (nextLod === 'far' && clamped.scale < ATLAS_LOD_TINY_THRESHOLD) {
+            if (surfaceEl.dataset.atlasTiny !== 'true') {
+              surfaceEl.dataset.atlasTiny = 'true';
+            }
+          } else if ('atlasTiny' in surfaceEl.dataset) {
+            delete surfaceEl.dataset.atlasTiny;
+          }
+
+          let apexEl = atlasApexElRef.current;
+          if (apexEl && (!apexEl.isConnected || !surfaceEl.contains(apexEl))) {
+            apexEl = null;
+            atlasApexElRef.current = null;
+            atlasApexInverseRef.current = null;
+          }
+          if (nextLod === 'far' && clamped.scale > 0) {
+            if (!apexEl && hasAtlasApexRef.current) {
+              apexEl = surfaceEl.querySelector<HTMLElement>('[data-atlas-apex="true"]');
+              atlasApexElRef.current = apexEl;
+              atlasApexInverseRef.current = null;
+            }
+            if (apexEl) {
+              const nextInverse = String(1 / clamped.scale);
+              if (atlasApexInverseRef.current !== nextInverse) {
+                apexEl.style.setProperty('--ta-apex-inverse', nextInverse);
+                atlasApexInverseRef.current = nextInverse;
+              }
+            }
+          } else if (atlasApexInverseRef.current !== null) {
+            if (apexEl) {
+              apexEl.style.removeProperty('--ta-apex-inverse');
+            }
+            atlasApexInverseRef.current = null;
+          }
+        } else {
+          if ('atlasLod' in surfaceEl.dataset) {
+            delete surfaceEl.dataset.atlasLod;
+          }
+          if ('atlasTiny' in surfaceEl.dataset) {
+            delete surfaceEl.dataset.atlasTiny;
+          }
+          if (atlasApexElRef.current) {
+            if (atlasApexInverseRef.current !== null && atlasApexElRef.current.isConnected) {
+              atlasApexElRef.current.style.removeProperty('--ta-apex-inverse');
+            }
+            atlasApexElRef.current = null;
+            atlasApexInverseRef.current = null;
+          }
+        }
       }
 
       const viewportEl = viewportRef.current;
@@ -602,7 +784,7 @@ export function TheoremBoardModal({
         viewportEl.style.backgroundPosition = `${gx.toFixed(2)}px ${gy.toFixed(2)}px`;
       }
 
-      const pct = Math.round(clamped.scale * 100);
+      const pct = Math.max(1, Math.round(clamped.scale * 100));
       if (zoomTextRef.current) {
         zoomTextRef.current.textContent = `${pct}%`;
       }
@@ -619,7 +801,7 @@ export function TheoremBoardModal({
       const vw = viewportSizeRef.current.width;
       const vh = viewportSizeRef.current.height;
       const nextCanZoomIn = clamped.scale < MAX_SCALE - 0.01;
-      const nextCanZoomOut = clamped.scale > minScale + 0.005;
+      const nextCanZoomOut = clamped.scale > minScale + Math.min(0.005, minScale * 0.05);
       const shrinkThreshold =
         modeRef.current === 'item'
           ? Math.min(0.84, localReadableScaleRef.current * 0.92)
@@ -725,6 +907,32 @@ export function TheoremBoardModal({
     [animateToCamera, refreshLocalReadableScale]
   );
 
+  const restoreSavedAtlasCamera = useCallback(
+    (nextW: number, nextH: number, cw: number, ch: number): boolean => {
+      if (modeRef.current !== 'all' || !savedAtlasCameraRef.current) {
+        return false;
+      }
+      const saved = savedAtlasCameraRef.current;
+      savedAtlasCameraRef.current = null;
+      const { fitScale } = computeFitCamera(nextW, nextH, cw, ch);
+      fitScaleRef.current = fitScale;
+      if (saved.preset === 'fit') {
+        fitView(false);
+        return true;
+      }
+      const dx = saved.viewport.width > 0 ? (nextW - saved.viewport.width) / 2 : 0;
+      const dy = saved.viewport.height > 0 ? (nextH - saved.viewport.height) / 2 : 0;
+      viewPresetRef.current = saved.preset;
+      applyCamera({
+        x: saved.camera.x + dx,
+        y: saved.camera.y + dy,
+        scale: saved.camera.scale
+      });
+      return true;
+    },
+    [applyCamera, fitView]
+  );
+
   const applyInitialViewCamera = useCallback(
     (animated = false) => {
       const vw = viewportSizeRef.current.width;
@@ -737,6 +945,12 @@ export function TheoremBoardModal({
       fitScaleRef.current = fitScale;
       const focusCam = refreshLocalReadableScale(vw, vh);
       viewPresetRef.current = 'initial';
+
+      if (modeRef.current === 'all') {
+        viewPresetRef.current = 'fit';
+        animateToCamera(fitCamera, animated);
+        return;
+      }
 
       if (modeRef.current === 'path') {
         const pathCam = computePathInitialCamera(vw, vh, cw, ch);
@@ -780,12 +994,88 @@ export function TheoremBoardModal({
     [zoomToScaleAtPoint]
   );
 
+  const focusAtlasNode = useCallback(
+    (
+      id: string,
+      animated = true,
+      keepLargerScale = true,
+      verticalAlign: 'center' | 'top' = 'center'
+    ) => {
+      const layout = atlasLayoutRef.current;
+      const node = layout?.byId.get(id);
+      const vw = viewportSizeRef.current.width;
+      const vh = viewportSizeRef.current.height;
+      if (!node || vw <= 0 || vh <= 0) return;
+
+      const minScale = getMinScale(fitScaleRef.current);
+      const maxReadableScale = Math.min(
+        1.0,
+        (vw - 24) / Math.max(node.width, 1),
+        (vh - 24) / Math.max(node.height, 1)
+      );
+      const scaleFloor = verticalAlign === 'top' ? Math.min(0.72, maxReadableScale) : 0.72;
+      const baseScale = clamp(maxReadableScale, Math.max(minScale, scaleFloor), 1.0);
+      const targetScale = keepLargerScale
+        ? clamp(Math.max(cameraRef.current.scale, baseScale), baseScale, MAX_SCALE)
+        : baseScale;
+      const cx = node.x + node.width / 2;
+      const cy = node.y + node.height / 2;
+
+      let targetY = vh / 2 - cy * targetScale;
+      if (verticalAlign === 'top') {
+        const scaledH = node.height * targetScale;
+        const maxTopMargin = vh - scaledH - 12;
+        const topMargin =
+          maxTopMargin >= 12
+            ? Math.min(ATLAS_APEX_TOP_MARGIN, maxTopMargin)
+            : Math.max(0, (vh - scaledH) / 2);
+        targetY = topMargin - node.y * targetScale;
+      }
+
+      viewPresetRef.current = 'manual';
+      animateToCamera(
+        {
+          x: vw / 2 - cx * targetScale,
+          y: targetY,
+          scale: targetScale
+        },
+        animated
+      );
+    },
+    [animateToCamera]
+  );
+
+  const handleFocusAtlasApex = useCallback(() => {
+    focusAtlasNode(READING_PATH_TARGET_ID, true, false, 'top');
+  }, [focusAtlasNode]);
+
   const handleResetToOneHundred = useCallback(() => {
     const vw = viewportSizeRef.current.width;
     const vh = viewportSizeRef.current.height;
     const cw = contentSizeRef.current.width;
     const ch = contentSizeRef.current.height;
     if (vw <= 0 || vh <= 0) return;
+
+    if (mode === 'all') {
+      const nearFit =
+        viewPresetRef.current === 'fit' ||
+        Math.abs(cameraRef.current.scale - fitScaleRef.current) <
+          Math.max(0.04, fitScaleRef.current * 0.25);
+      if (nearFit) {
+        const targetId = atlasActiveIdRef.current ?? READING_PATH_TARGET_ID;
+        if (atlasLayoutRef.current?.byId.has(targetId)) {
+          focusAtlasNode(
+            targetId,
+            true,
+            false,
+            atlasActiveIdRef.current ? 'center' : 'top'
+          );
+          return;
+        }
+      }
+      zoomToScaleAtPoint(1.0, vw / 2, vh / 2, true);
+      return;
+    }
 
     const surfaceEl = surfaceRef.current;
     const centerEl =
@@ -821,7 +1111,7 @@ export function TheoremBoardModal({
     }
 
     zoomToScaleAtPoint(1.0, vw / 2, vh / 2, true);
-  }, [animateToCamera, mode, zoomToScaleAtPoint]);
+  }, [animateToCamera, focusAtlasNode, mode, zoomToScaleAtPoint]);
 
   const focusCenterCard = useCallback(
     (animated: boolean) => {
@@ -902,26 +1192,42 @@ export function TheoremBoardModal({
     gestureRef.current.suppressClickUntil = 0;
     viewportRef.current?.classList.remove('is-panning');
     viewPresetRef.current = 'initial';
+    if (modeRef.current !== 'all') {
+      atlasApexElRef.current = null;
+      atlasApexInverseRef.current = null;
+    }
 
     const viewportEl = viewportRef.current;
     const surfaceEl = surfaceRef.current;
     if (!viewportEl || !surfaceEl) return;
 
     const nextVw = viewportEl.clientWidth;
+    const nextVh = viewportEl.clientHeight;
     viewportSizeRef.current = {
       width: nextVw,
-      height: viewportEl.clientHeight
+      height: nextVh
     };
     if (nextVw > 0) {
       setViewportWidth((prev) => (prev === nextVw ? prev : nextVw));
     }
-    const cw = surfaceEl.offsetWidth;
-    const ch = surfaceEl.offsetHeight;
-    if (cw > 0 && ch > 0) {
+    const cw =
+      surfaceEl.offsetWidth || (modeRef.current === 'all' ? (atlasLayoutRef.current?.width ?? 0) : 0);
+    const ch =
+      surfaceEl.offsetHeight ||
+      (modeRef.current === 'all' ? (atlasLayoutRef.current?.height ?? 0) : 0);
+    if (cw > 0 && ch > 0 && nextVw > 0 && nextVh > 0) {
       contentSizeRef.current = { width: cw, height: ch };
-      applyInitialViewCamera(false);
+      if (!restoreSavedAtlasCamera(nextVw, nextVh, cw, ch)) {
+        applyInitialViewCamera(false);
+      }
     }
-  }, [viewKey, cancelAnimation, applyInitialViewCamera, clearTouchTapState]);
+  }, [
+    viewKey,
+    applyInitialViewCamera,
+    cancelAnimation,
+    clearTouchTapState,
+    restoreSavedAtlasCamera
+  ]);
 
   // 外側の #root を inert 化する前にモーダル内フォーカスを確立し、背面スクロールをロック
   useLayoutEffect(() => {
@@ -968,11 +1274,26 @@ export function TheoremBoardModal({
 
   // モード・項目切替やボタン消滅・無効化でフォーカスが失われたときのみモーダル内へ回収
   const hasBoardHistory = boardHistory.length > 0;
+  const hasAtlasSelection = atlasSelection.selectedIds.size > 0 || Boolean(atlasRoute);
+  const hasAtlasActive = Boolean(atlasActiveEntry);
   useLayoutEffect(() => {
+    const pendingTarget = pendingAtlasClearFocusRef.current;
+    if (pendingTarget) {
+      pendingAtlasClearFocusRef.current = null;
+      const dialogEl = dialogRef.current;
+      if (dialogEl && isElementFocusableInside(dialogEl, pendingTarget)) {
+        if (document.activeElement !== pendingTarget) {
+          pendingTarget.focus({ preventScroll: true });
+        }
+        return;
+      }
+    }
     ensureFocusInsideDialog();
   }, [
     viewKey,
     hasBoardHistory,
+    hasAtlasSelection,
+    hasAtlasActive,
     hudFlags.isShrunk,
     hudFlags.canZoomIn,
     hudFlags.canZoomOut,
@@ -1003,13 +1324,21 @@ export function TheoremBoardModal({
 
       viewportSizeRef.current = { width: nextW, height: nextH };
       setViewportWidth((prev) => (prev === nextW ? prev : nextW));
-      const cw = contentSizeRef.current.width || surfaceRef.current?.offsetWidth || 0;
-      const ch = contentSizeRef.current.height || surfaceRef.current?.offsetHeight || 0;
+      const cw =
+        contentSizeRef.current.width ||
+        surfaceRef.current?.offsetWidth ||
+        (modeRef.current === 'all' ? (atlasLayoutRef.current?.width ?? 0) : 0);
+      const ch =
+        contentSizeRef.current.height ||
+        surfaceRef.current?.offsetHeight ||
+        (modeRef.current === 'all' ? (atlasLayoutRef.current?.height ?? 0) : 0);
       if (cw <= 0 || ch <= 0) return;
       contentSizeRef.current = { width: cw, height: ch };
 
       if (prevW <= 0 || prevH <= 0 || preset === 'initial') {
-        applyInitialViewCamera(false);
+        if (!restoreSavedAtlasCamera(nextW, nextH, cw, ch)) {
+          applyInitialViewCamera(false);
+        }
       } else if (
         preset === 'fit' ||
         (modeRef.current !== 'path' && Math.abs(prevCam.scale - prevFit) <= prevFit * 0.06)
@@ -1148,25 +1477,235 @@ export function TheoremBoardModal({
     clearTouchTapState,
     fitView,
     focusCenterCard,
-    refreshLocalReadableScale
+    refreshLocalReadableScale,
+    restoreSavedAtlasCamera
   ]);
+
+  const saveAtlasViewIfNeeded = useCallback(() => {
+    if (modeRef.current === 'all') {
+      const vw = viewportSizeRef.current.width || viewportRef.current?.clientWidth || 0;
+      const vh = viewportSizeRef.current.height || viewportRef.current?.clientHeight || 0;
+      savedAtlasCameraRef.current = {
+        camera: { ...cameraRef.current },
+        preset: viewPresetRef.current,
+        viewport: { width: vw, height: vh }
+      };
+    }
+  }, []);
+
+  const closeAtlasPanel = useCallback((restoreFocus = true) => {
+    pendingPanelFocusRestoreRef.current = restoreFocus;
+    setAtlasPanelMode(null);
+  }, []);
+
+  const toggleAtlasPanel = useCallback(
+    (targetMode: AtlasPanelMode, triggerEl?: HTMLElement | null) => {
+      if (atlasPanelModeRef.current === targetMode) {
+        closeAtlasPanel(true);
+        return;
+      }
+      atlasPanelTriggerRef.current =
+        triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      pendingPanelFocusRestoreRef.current = false;
+      setAtlasPanelMode(targetMode);
+    },
+    [closeAtlasPanel]
+  );
+
+  useLayoutEffect(() => {
+    if (atlasPanelMode !== null || !pendingPanelFocusRestoreRef.current) return;
+    pendingPanelFocusRestoreRef.current = false;
+    const dialogEl = dialogRef.current;
+    if (!dialogEl) return;
+    const triggerEl = atlasPanelTriggerRef.current;
+    if (triggerEl && isElementFocusableInside(dialogEl, triggerEl)) {
+      triggerEl.focus({ preventScroll: true });
+      return;
+    }
+    if (isElementFocusableInside(dialogEl, atlasSearchBtnRef.current)) {
+      atlasSearchBtnRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    ensureFocusInsideDialog();
+  }, [atlasPanelMode, ensureFocusInsideDialog]);
+
+  const handleShowAll = useCallback(() => {
+    setHasEnteredAll(true);
+    setMode('all');
+  }, []);
+
+  const handleAtlasSelect = useCallback(
+    (id: string, additive: boolean) => {
+      if (!graph.byId.has(id)) return;
+      const isMultiAction = atlasMultiRef.current || additive;
+      if (!isMultiAction && atlasActiveIdRef.current !== id) {
+        setAtlasRouteItemId(undefined);
+      }
+      setAtlasSelection((prev) => {
+        if (!isMultiAction) {
+          if (prev.activeId === id && prev.selectedIds.size === 1 && prev.selectedIds.has(id)) {
+            return prev;
+          }
+          return {
+            activeId: id,
+            selectedIds: new Set([id])
+          };
+        }
+        const nextSet = new Set(prev.selectedIds);
+        if (nextSet.has(id)) {
+          nextSet.delete(id);
+          const nextActive =
+            prev.activeId === id ? Array.from(nextSet).pop() : prev.activeId;
+          return {
+            activeId: nextActive,
+            selectedIds: nextSet.size === 0 ? EMPTY_ATLAS_SELECTION : nextSet
+          };
+        }
+        nextSet.add(id);
+        return {
+          activeId: id,
+          selectedIds: nextSet
+        };
+      });
+    },
+    [graph]
+  );
+
+  const handleAtlasJump = useCallback(
+    (id: string) => {
+      if (!graph.byId.has(id)) return;
+      if (atlasActiveIdRef.current !== id) {
+        setAtlasRouteItemId(undefined);
+      }
+      setAtlasSelection((prev) => {
+        if (atlasMultiRef.current || prev.selectedIds.has(id)) {
+          if (prev.selectedIds.has(id)) {
+            return prev.activeId === id ? prev : { activeId: id, selectedIds: prev.selectedIds };
+          }
+          const nextSet = new Set(prev.selectedIds);
+          nextSet.add(id);
+          return { activeId: id, selectedIds: nextSet };
+        }
+        return {
+          activeId: id,
+          selectedIds: new Set([id])
+        };
+      });
+
+      const wasSearch = atlasPanelModeRef.current === 'search';
+      const isOverlayPanel =
+        typeof window !== 'undefined' && (window.innerWidth <= 900 || window.innerHeight <= 520);
+
+      if (wasSearch || isOverlayPanel) {
+        viewPresetRef.current = 'manual';
+        closeAtlasPanel(true);
+        window.requestAnimationFrame(() => {
+          const viewportEl = viewportRef.current;
+          if (!viewportEl || !viewportEl.isConnected || modeRef.current !== 'all') return;
+          if (viewportEl.clientWidth > 0 && viewportEl.clientHeight > 0) {
+            viewportSizeRef.current = {
+              width: viewportEl.clientWidth,
+              height: viewportEl.clientHeight
+            };
+          }
+          focusAtlasNode(id, true, true);
+        });
+      } else {
+        focusAtlasNode(id, true, true);
+      }
+    },
+    [closeAtlasPanel, focusAtlasNode, graph]
+  );
+
+  const handleToggleAtlasRoute = useCallback(() => {
+    const currentId = atlasActiveIdRef.current;
+    if (!currentId || currentId === READING_PATH_TARGET_ID) return;
+    setAtlasRouteItemId((prev) => {
+      if (prev === currentId) return undefined;
+      const steps = buildReadingPath(graph, currentId);
+      return steps && steps.length > 0 ? currentId : undefined;
+    });
+  }, [graph]);
+
+  const handleClearAtlasSelectionFromBar = useCallback(() => {
+    const dialogEl = dialogRef.current;
+    const preferred = atlasMultiRef.current
+      ? atlasMultiBtnRef.current
+      : atlasSearchBtnRef.current;
+    const fallback = atlasMultiRef.current
+      ? atlasSearchBtnRef.current
+      : atlasMultiBtnRef.current;
+    const target =
+      (dialogEl && isElementFocusableInside(dialogEl, preferred) ? preferred : null) ??
+      (dialogEl && isElementFocusableInside(dialogEl, fallback) ? fallback : null);
+
+    pendingAtlasClearFocusRef.current = target;
+    if (target) {
+      target.focus({ preventScroll: true });
+    }
+    setAtlasSelection({ activeId: undefined, selectedIds: EMPTY_ATLAS_SELECTION });
+    setAtlasRouteItemId(undefined);
+  }, []);
+
+  const handleClearAtlasSelectionFromPanel = useCallback(() => {
+    pendingAtlasClearFocusRef.current = null;
+    setAtlasSelection({ activeId: undefined, selectedIds: EMPTY_ATLAS_SELECTION });
+    setAtlasRouteItemId(undefined);
+  }, []);
+
+  const handleOpenAtlasNeighbors = useCallback(
+    (id: string) => {
+      if (!graph.byId.has(id)) return;
+      saveAtlasViewIfNeeded();
+      setAtlasPanelMode(null);
+      setActiveItemId(id);
+      setMode('item');
+    },
+    [graph, saveAtlasViewIfNeeded]
+  );
+
+  const handleOpenAtlasPath = useCallback(
+    (id: string) => {
+      if (!graph.byId.has(id) || id === READING_PATH_TARGET_ID) return;
+      saveAtlasViewIfNeeded();
+      setAtlasPanelMode(null);
+      setActiveItemId(id);
+      setMode('path');
+    },
+    [graph, saveAtlasViewIfNeeded]
+  );
+
+  const handleInspectAtlasItem = useCallback(
+    (id: string) => {
+      if (!graph.byId.has(id)) {
+        onClose({ kind: 'dismiss' });
+        return;
+      }
+      onClose({ kind: 'inspect', itemId: id });
+    },
+    [graph, onClose]
+  );
 
   const handleOpenItem = useCallback(
     (nextId: string) => {
       if (!graph.byId.has(nextId)) return;
+      saveAtlasViewIfNeeded();
+      setAtlasPanelMode(null);
       if ((mode === 'item' || mode === 'path') && activeItemId && activeItemId !== nextId) {
         setBoardHistory((prev) => pushBoardHistory(prev, activeItemId, nextId));
       }
       setActiveItemId(nextId);
       setMode('item');
     },
-    [activeItemId, graph, mode]
+    [activeItemId, graph, mode, saveAtlasViewIfNeeded]
   );
 
   const handleOpenReadingPath = useCallback(() => {
     if (!activeEntry || activeEntry.id === READING_PATH_TARGET_ID) return;
+    saveAtlasViewIfNeeded();
+    setAtlasPanelMode(null);
     setMode('path');
-  }, [activeEntry]);
+  }, [activeEntry, saveAtlasViewIfNeeded]);
 
   const handleBackToItem = useCallback(() => {
     if (!activeEntry) {
@@ -1187,8 +1726,10 @@ export function TheoremBoardModal({
   }, [boardHistory, graph]);
 
   const handleShowOverview = useCallback(() => {
+    saveAtlasViewIfNeeded();
+    setAtlasPanelMode(null);
     setMode('overview');
-  }, []);
+  }, [saveAtlasViewIfNeeded]);
 
   const handleInspectDetail = useCallback(() => {
     if (!activeEntry) {
@@ -1202,6 +1743,9 @@ export function TheoremBoardModal({
   const handleDialogKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
+      // IME変換中の Esc / Enter / 矢印を奪わない
+      if (e.isComposing || e.keyCode === 229) return;
+      lastInteractionWasKeyboardRef.current = true;
       clearTouchTapState(true);
 
       if (e.key === 'Enter' || e.key === ' ') {
@@ -1214,7 +1758,11 @@ export function TheoremBoardModal({
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
-        onClose({ kind: 'dismiss' });
+        if (modeRef.current === 'all' && atlasPanelModeRef.current !== null) {
+          closeAtlasPanel(true);
+        } else {
+          onClose({ kind: 'dismiss' });
+        }
         return;
       }
 
@@ -1244,6 +1792,11 @@ export function TheoremBoardModal({
       }
 
       if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+
+      const targetEl = getEventElement(e.target);
+      if (isTextEditingElement(targetEl) || Boolean(targetEl?.closest('.tapanel'))) {
         return;
       }
 
@@ -1307,6 +1860,7 @@ export function TheoremBoardModal({
     [
       animateToCamera,
       clearTouchTapState,
+      closeAtlasPanel,
       ensureFocusInsideDialog,
       fitView,
       handleResetToOneHundred,
@@ -1436,7 +1990,21 @@ export function TheoremBoardModal({
           gesture.lastTapX = tracked.x;
           gesture.lastTapY = tracked.y;
 
-          if (cam.scale < 0.72) {
+          if (modeRef.current === 'all') {
+            // 全展開では低倍率の余白シングルタップで唐突に 100% へ飛ばさず、ダブルタップで段階拡大する
+            if (isDoubleTap) {
+              gesture.lastTapTime = 0;
+              if (cam.scale < 0.35) {
+                zoomToScaleAtPoint(Math.max(0.55, cam.scale * 2.2), tracked.x, tracked.y, true);
+              } else if (cam.scale < 0.92) {
+                zoomToScaleAtPoint(1.0, tracked.x, tracked.y, true);
+              } else if (cam.scale < 1.55) {
+                zoomToScaleAtPoint(1.75, tracked.x, tracked.y, true);
+              } else {
+                fitView(true);
+              }
+            }
+          } else if (cam.scale < 0.72) {
             gesture.lastTapTime = 0;
             zoomToScaleAtPoint(1.0, tracked.x, tracked.y, true);
           } else if (isDoubleTap) {
@@ -1782,6 +2350,7 @@ export function TheoremBoardModal({
   }, [clearTouchTapState]);
 
   const handleDialogPointerDownCapture = useCallback(() => {
+    lastInteractionWasKeyboardRef.current = false;
     clearTouchTapState(true);
   }, [clearTouchTapState]);
 
@@ -1863,6 +2432,19 @@ export function TheoremBoardModal({
       const vy = e.clientY - rect.top;
       const cam = cameraRef.current;
 
+      if (modeRef.current === 'all') {
+        if (cam.scale < 0.35) {
+          zoomToScaleAtPoint(Math.max(0.55, cam.scale * 2.2), vx, vy, true);
+        } else if (cam.scale < 0.92) {
+          zoomToScaleAtPoint(1.05, vx, vy, true);
+        } else if (cam.scale < 1.6) {
+          zoomToScaleAtPoint(1.8, vx, vy, true);
+        } else {
+          fitView(true);
+        }
+        return;
+      }
+
       if (cam.scale < 0.92) {
         zoomToScaleAtPoint(1.05, vx, vy, true);
       } else if (cam.scale < 1.6) {
@@ -1886,8 +2468,10 @@ export function TheoremBoardModal({
 
       // ポインタ操作中・タップ直後はクリック対象を動かさない（キーボード移動時のみ追従）
       if (
+        !lastInteractionWasKeyboardRef.current ||
+        isDispatchingSyntheticTapRef.current ||
         activePointersRef.current.size > 0 ||
-        performance.now() - lastPointerEndTimeRef.current < 160
+        performance.now() - lastPointerEndTimeRef.current < 450
       ) {
         return;
       }
@@ -2012,21 +2596,27 @@ export function TheoremBoardModal({
     e.stopPropagation();
   }, []);
 
+  const handleCloseAtlasPanel = useCallback(() => {
+    closeAtlasPanel(true);
+  }, [closeAtlasPanel]);
+
   if (typeof document === 'undefined') {
     return null;
   }
 
   const dialogTitleText =
-    mode === 'path' && activeEntry
-      ? `${activeEntry.label}からリーマン予想までの道順`
-      : mode === 'item' && activeEntry
-        ? `${activeEntry.label}の前後のつながり`
-        : '全体の見取り図';
+    mode === 'all'
+      ? `定理のつながり（全${graph.allEntries.length}件）`
+      : mode === 'path' && activeEntry
+        ? `${activeEntry.label}からリーマン予想までの道順`
+        : mode === 'item' && activeEntry
+          ? `${activeEntry.label}の前後のつながり`
+          : '要点図';
 
   return createPortal(
     <div
       ref={dialogRef}
-      className="tb-overlay"
+      className={`tb-overlay${mode === 'all' ? ' is-mode-all' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby={dialogTitleId}
@@ -2035,169 +2625,399 @@ export function TheoremBoardModal({
       onPointerDownCapture={handleDialogPointerDownCapture}
       onClickCapture={handleDialogClickCapture}
     >
-      <header className="tb-header">
-        <div className="tb-header-left">
-          {mode === 'path' && activeEntry ? (
-            <>
-              <button
-                type="button"
-                className="tb-bar-btn"
-                onClick={handleShowOverview}
-              >
-                全体図
-              </button>
-              <button
-                type="button"
-                className="tb-bar-btn"
-                aria-label={`${activeEntry.label}の前後のつながりの図へ戻る`}
-                onClick={handleBackToItem}
-              >
-                ← 前後の図
-              </button>
-              <div className="tb-context-pill" id={dialogTitleId}>
-                <span className="tb-context-code">{activeEntry.label}</span>
-                <span className="tb-context-title">予想までの道順</span>
-              </div>
-            </>
-          ) : mode === 'item' && activeEntry ? (
-            <>
-              <button
-                type="button"
-                className="tb-bar-btn"
-                onClick={handleShowOverview}
-              >
-                全体図
-              </button>
-              <button
-                type="button"
-                className="tb-bar-btn"
-                disabled={!prevHistoryEntry}
-                aria-label={
-                  prevHistoryEntry
-                    ? `前の項目へ戻る（${prevHistoryEntry.label}）`
-                    : '前の項目へ戻る'
-                }
-                title={prevHistoryEntry ? `前：${prevHistoryEntry.label}` : undefined}
-                onClick={handleStepBack}
-              >
-                ← 戻る
-              </button>
-              <div className="tb-context-pill" id={dialogTitleId}>
-                <span className="tb-context-code">{activeEntry.label}</span>
-                <span className="tb-context-title">
-                  {toShortPlainTitle(activeEntry.title)}
-                </span>
-              </div>
-            </>
-          ) : (
-            <>
+      <header className={`tb-header${mode === 'all' ? ' tb-header--all' : ''}`}>
+        {mode === 'all' ? (
+          <>
+            <div className="tb-all-head-brand">
               <span className="tb-board-heading" id={dialogTitleId}>
-                {dialogTitleText}
+                定理のつながり
               </span>
-              {activeEntry && (
+              <span
+                className="tb-all-count-badge"
+                aria-label={`全${graph.allEntries.length}項目、${totalEdgeCount}件の関係`}
+              >
+                全{graph.allEntries.length}件
+              </span>
+            </div>
+
+            <div className="tb-all-head-tools" role="group" aria-label="定理のつながりの操作">
+              <button
+                type="button"
+                className="tb-bar-btn"
+                aria-label="要点図（主な節目の見取り図）へ切り替え"
+                onClick={handleShowOverview}
+              >
+                要点図
+              </button>
+              <button
+                ref={atlasSearchBtnRef}
+                type="button"
+                className={`tb-bar-btn${atlasPanelMode === 'search' ? ' is-toggled' : ''}`}
+                aria-expanded={atlasPanelMode === 'search'}
+                aria-label="全項目から定理を探す"
+                onClick={(e) => toggleAtlasPanel('search', e.currentTarget)}
+              >
+                探す
+              </button>
+              <button
+                ref={atlasMultiBtnRef}
+                type="button"
+                className={`tb-bar-btn${atlasMulti ? ' is-toggled' : ''}`}
+                aria-pressed={atlasMulti}
+                aria-label={
+                  atlasMulti
+                    ? `複数選択を終了する（現在${atlasSelection.selectedIds.size}件選択中）`
+                    : '複数選択に切り替える'
+                }
+                onClick={() => setAtlasMulti((prev) => !prev)}
+              >
+                <span>複数選択</span>
+                {(atlasMulti || atlasSelection.selectedIds.size > 1) &&
+                  atlasSelection.selectedIds.size > 0 && (
+                    <span className="tb-btn-badge">{atlasSelection.selectedIds.size}</span>
+                  )}
+              </button>
+            </div>
+
+            <div className="tb-all-head-close">
+              <button
+                type="button"
+                className="tb-bar-btn tb-close-btn"
+                aria-label="閉じる"
+                onClick={() => onClose({ kind: 'dismiss' })}
+              >
+                <span aria-hidden="true">×</span>
+                <span className="tb-close-label">閉じる</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="tb-header-left">
+              {mode === 'path' && activeEntry ? (
+                <>
+                  <button
+                    type="button"
+                    className="tb-bar-btn"
+                    onClick={handleShowOverview}
+                  >
+                    要点図
+                  </button>
+                  <button
+                    type="button"
+                    className="tb-bar-btn tb-bar-btn--subtle"
+                    aria-label={`全${graph.allEntries.length}項目をすべて展開して見る`}
+                    onClick={handleShowAll}
+                  >
+                    <span className="tb-btn-label-full">すべて展開</span>
+                    <span className="tb-btn-label-short" aria-hidden="true">
+                      すべて
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="tb-bar-btn"
+                    aria-label={`${activeEntry.label}の前後のつながりの図へ戻る`}
+                    onClick={handleBackToItem}
+                  >
+                    <span className="tb-btn-label-full">← 前後の図</span>
+                    <span className="tb-btn-label-short" aria-hidden="true">
+                      ← 前後
+                    </span>
+                  </button>
+                  <div className="tb-context-pill" id={dialogTitleId}>
+                    <span className="tb-context-code">{activeEntry.label}</span>
+                    <span className="tb-context-title">予想までの道順</span>
+                  </div>
+                </>
+              ) : mode === 'item' && activeEntry ? (
+                <>
+                  <button
+                    type="button"
+                    className="tb-bar-btn"
+                    onClick={handleShowOverview}
+                  >
+                    要点図
+                  </button>
+                  <button
+                    type="button"
+                    className="tb-bar-btn tb-bar-btn--subtle"
+                    aria-label={`全${graph.allEntries.length}項目をすべて展開して見る`}
+                    onClick={handleShowAll}
+                  >
+                    <span className="tb-btn-label-full">すべて展開</span>
+                    <span className="tb-btn-label-short" aria-hidden="true">
+                      すべて
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="tb-bar-btn"
+                    disabled={!prevHistoryEntry}
+                    aria-label={
+                      prevHistoryEntry
+                        ? `前の項目へ戻る（${prevHistoryEntry.label}）`
+                        : '前の項目へ戻る'
+                    }
+                    title={prevHistoryEntry ? `前：${prevHistoryEntry.label}` : undefined}
+                    onClick={handleStepBack}
+                  >
+                    <span className="tb-btn-label-full">← 戻る</span>
+                    <span className="tb-btn-label-short" aria-hidden="true">
+                      ←
+                    </span>
+                  </button>
+                  <div className="tb-context-pill" id={dialogTitleId}>
+                    <span className="tb-context-code">{activeEntry.label}</span>
+                    <span className="tb-context-title">
+                      {toShortPlainTitle(activeEntry.title)}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span className="tb-board-heading" id={dialogTitleId}>
+                    {dialogTitleText}
+                  </span>
+                  {activeEntry && (
+                    <button
+                      type="button"
+                      className="tb-bar-btn tb-bar-btn--subtle tb-bar-btn--overview-item"
+                      onClick={() => setMode('item')}
+                      aria-label={`${activeEntry.label}の前後のつながりを見る`}
+                    >
+                      {activeEntry.label}の前後
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+
+            <div className="tb-header-right">
+              {mode === 'overview' && (
                 <button
                   type="button"
-                  className="tb-bar-btn tb-bar-btn--subtle"
-                  onClick={() => setMode('item')}
-                  aria-label={`${activeEntry.label}の前後のつながりを見る`}
+                  className="tb-bar-btn is-primary"
+                  aria-label={`全${graph.allEntries.length}項目を1枚の広い図にすべて展開して見る`}
+                  onClick={handleShowAll}
                 >
-                  {activeEntry.label}の前後
+                  すべて展開
                 </button>
               )}
-            </>
-          )}
-        </div>
-
-        <div className="tb-header-right">
-          {(mode === 'item' || mode === 'path') && activeEntry && (
-            <button
-              type="button"
-              className="tb-bar-btn is-primary"
-              aria-label={`${activeEntry.label}の詳細・本文リンクへ進む`}
-              onClick={handleInspectDetail}
-            >
-              詳細を読む
-            </button>
-          )}
-          <button
-            type="button"
-            className="tb-bar-btn tb-close-btn"
-            aria-label="閉じる"
-            onClick={() => onClose({ kind: 'dismiss' })}
-          >
-            <span aria-hidden="true">×</span>
-            <span className="tb-close-label">閉じる</span>
-          </button>
-        </div>
+              {(mode === 'item' || mode === 'path') && activeEntry && (
+                <button
+                  type="button"
+                  className="tb-bar-btn is-primary"
+                  aria-label={`${activeEntry.label}の詳細・本文リンクへ進む`}
+                  onClick={handleInspectDetail}
+                >
+                  <span className="tb-btn-label-full">詳細を読む</span>
+                  <span className="tb-btn-label-short" aria-hidden="true">
+                    詳細
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="tb-bar-btn tb-close-btn"
+                aria-label="閉じる"
+                onClick={() => onClose({ kind: 'dismiss' })}
+              >
+                <span aria-hidden="true">×</span>
+                <span className="tb-close-label">閉じる</span>
+              </button>
+            </div>
+          </>
+        )}
       </header>
 
-      <div
-        ref={viewportRef}
-        className="tb-viewport"
-        role="region"
-        aria-label={
-          mode === 'path' && activeEntry
-            ? `${activeEntry.label}からリーマン予想までの読み進め方の道順図（ホイールやドラッグで上下移動、Ctrl付きホイールやピンチで拡大縮小できます）`
-            : mode === 'item' && activeEntry
-              ? `${activeEntry.label}の前後のつながりの図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）`
-              : '全体の見取り図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）'
-        }
-        onPointerDown={handleViewportPointerDown}
-        onPointerMove={handleViewportPointerMove}
-        onPointerUp={handleViewportPointerUp}
-        onPointerCancel={handleViewportPointerCancel}
-        onLostPointerCapture={handleViewportLostPointerCapture}
-        onContextMenuCapture={handleViewportContextMenuCapture}
-        onClickCapture={handleViewportClickCapture}
-        onDoubleClick={handleViewportDoubleClick}
-        onFocusCapture={handleViewportFocusCapture}
-        onScroll={handleViewportScroll}
-      >
-        <div ref={surfaceRef} className="tb-surface">
-          {mode === 'path' && activeEntry ? (
-            <PathBoardFrame
-              graph={graph}
-              itemId={activeEntry.id}
-              width={pathBoardWidth}
-              onSelectItem={handleOpenItem}
-              onContentSizeChange={handleContentSizeChange}
-            />
-          ) : mode === 'item' && activeEntry ? (
-            <TheoremBoardLocalCanvas
-              graph={graph}
-              itemId={activeEntry.id}
-              isShrunk={hudFlags.isShrunk}
-              onSelectItem={handleOpenItem}
-              onFocusCenter={handleFocusCenter}
-              onOpenReadingPath={handleOpenReadingPath}
-              onContentSizeChange={handleContentSizeChange}
-            />
-          ) : (
-            <TheoremOverview
-              selectedId={activeEntry?.id}
-              onSelect={handleOpenItem}
-              layoutMode="wide"
-              boardMode
-              onContentSizeChange={handleContentSizeChange}
-            />
+      {mode === 'all' && (
+        <div
+          className="tb-atlas-bar"
+          role="region"
+          aria-label="選択中の項目と操作"
+        >
+          <div className="tb-atlas-bar-info">
+            {atlasActiveEntry ? (
+              <>
+                <span className="tb-atlas-bar-code">{atlasActiveEntry.label}</span>
+                <span className="tb-atlas-bar-title">{atlasActiveEntry.short}</span>
+                {atlasSelection.selectedIds.size > 1 && (
+                  <span className="tb-atlas-bar-chip">
+                    {atlasSelection.selectedIds.size}件選択
+                  </span>
+                )}
+                {atlasRoute && (
+                  <span
+                    className="tb-atlas-bar-chip is-route"
+                    title={atlasRouteChipTitle}
+                  >
+                    読み方の一例
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="tb-atlas-bar-guide">
+                <span className="tb-atlas-guide-full">
+                  {atlasMulti
+                    ? '複数選択中：項目を押すと複数のつながりを同時に強調できます'
+                    : '下から上へ。頂点はリーマン予想です。項目を押すと、つながりが光ります'}
+                </span>
+                <span className="tb-atlas-guide-compact">
+                  {atlasMulti ? 'タップで選択・解除' : '下から上へ。頂点はリーマン予想'}
+                </span>
+              </span>
+            )}
+          </div>
+
+          <div className="tb-atlas-bar-actions">
+            {atlasActiveEntry && (
+              <button
+                type="button"
+                className="tb-bar-btn tb-bar-btn--compact"
+                aria-label={`${atlasActiveEntry.label}へ拡大して移動`}
+                onClick={() => focusAtlasNode(atlasActiveEntry.id, true, true)}
+              >
+                <span className="tb-btn-label-full">ここへ拡大</span>
+                <span className="tb-btn-label-short" aria-hidden="true">
+                  拡大
+                </span>
+              </button>
+            )}
+            <button
+              ref={atlasDetailBtnRef}
+              type="button"
+              className={`tb-bar-btn tb-bar-btn--compact${
+                atlasPanelMode === 'detail'
+                  ? ' is-toggled'
+                  : atlasActiveEntry
+                    ? ' is-primary'
+                    : ''
+              }`}
+              aria-expanded={atlasPanelMode === 'detail'}
+              aria-label={
+                atlasActiveEntry
+                  ? `${atlasActiveEntry.label}の関係・詳細を開く`
+                  : '図の見方と関係・詳細を開く'
+              }
+              onClick={(e) => toggleAtlasPanel('detail', e.currentTarget)}
+            >
+              <span className="tb-btn-label-full">関係・詳細</span>
+              <span className="tb-btn-label-short" aria-hidden="true">
+                詳細
+              </span>
+            </button>
+            {(atlasSelection.selectedIds.size > 0 || atlasRoute) && (
+              <button
+                type="button"
+                className="tb-bar-btn tb-bar-btn--compact"
+                aria-label="選択と強調をすべて解除"
+                onClick={handleClearAtlasSelectionFromBar}
+              >
+                解除
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="tb-atlas-frame">
+        <div
+          ref={viewportRef}
+          className="tb-viewport"
+          role="region"
+          aria-label={
+            mode === 'all'
+              ? `全${graph.allEntries.length}項目を下から上へ積み上げた関係図（最上段の頂点は定義 17.3 リーマン予想。ドラッグやピンチ、矢印キーで移動・拡大縮小でき、項目を押すと関係線を強調します）`
+              : mode === 'path' && activeEntry
+                ? `${activeEntry.label}からリーマン予想までの読み進め方の道順図（ホイールやドラッグで上下移動、Ctrl付きホイールやピンチで拡大縮小できます）`
+                : mode === 'item' && activeEntry
+                  ? `${activeEntry.label}の前後のつながりの図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）`
+                  : '全体の見取り図（ドラッグやピンチ、矢印キーで移動・拡大縮小できます）'
+          }
+          onPointerDown={handleViewportPointerDown}
+          onPointerMove={handleViewportPointerMove}
+          onPointerUp={handleViewportPointerUp}
+          onPointerCancel={handleViewportPointerCancel}
+          onLostPointerCapture={handleViewportLostPointerCapture}
+          onContextMenuCapture={handleViewportContextMenuCapture}
+          onClickCapture={handleViewportClickCapture}
+          onDoubleClick={handleViewportDoubleClick}
+          onFocusCapture={handleViewportFocusCapture}
+          onScroll={handleViewportScroll}
+        >
+          <div ref={surfaceRef} className="tb-surface">
+            {mode === 'all' && atlasLayout ? (
+              <TheoremAtlasCanvas
+                layout={atlasLayout}
+                activeId={atlasSelection.activeId}
+                selectedIds={atlasSelection.selectedIds}
+                route={atlasRoute}
+                onSelect={handleAtlasSelect}
+              />
+            ) : mode === 'path' && activeEntry ? (
+              <PathBoardFrame
+                graph={graph}
+                itemId={activeEntry.id}
+                width={pathBoardWidth}
+                onSelectItem={handleOpenItem}
+                onContentSizeChange={handleContentSizeChange}
+              />
+            ) : mode === 'item' && activeEntry ? (
+              <TheoremBoardLocalCanvas
+                graph={graph}
+                itemId={activeEntry.id}
+                isShrunk={hudFlags.isShrunk}
+                onSelectItem={handleOpenItem}
+                onFocusCenter={handleFocusCenter}
+                onOpenReadingPath={handleOpenReadingPath}
+                onContentSizeChange={handleContentSizeChange}
+              />
+            ) : (
+              <TheoremOverview
+                selectedId={activeEntry?.id}
+                onSelect={handleOpenItem}
+                layoutMode="wide"
+                boardMode
+                onContentSizeChange={handleContentSizeChange}
+              />
+            )}
+          </div>
+
+          {hudFlags.showMinimap && (
+            <div
+              className="tb-minimap"
+              aria-hidden="true"
+              onPointerDown={handleMinimapPointerDown}
+              onPointerMove={handleMinimapPointerMove}
+              onPointerUp={handleMinimapPointerEnd}
+              onPointerCancel={handleMinimapPointerEnd}
+              onLostPointerCapture={handleMinimapLostPointerCapture}
+              onClick={handleMinimapClick}
+            >
+              <div ref={minimapCanvasRef} className="tb-minimap-canvas">
+                <div ref={minimapRectRef} className="tb-minimap-rect" />
+              </div>
+            </div>
           )}
         </div>
 
-        {hudFlags.showMinimap && (
-          <div
-            className="tb-minimap"
-            aria-hidden="true"
-            onPointerDown={handleMinimapPointerDown}
-            onPointerMove={handleMinimapPointerMove}
-            onPointerUp={handleMinimapPointerEnd}
-            onPointerCancel={handleMinimapPointerEnd}
-            onLostPointerCapture={handleMinimapLostPointerCapture}
-            onClick={handleMinimapClick}
-          >
-            <div ref={minimapCanvasRef} className="tb-minimap-canvas">
-              <div ref={minimapRectRef} className="tb-minimap-rect" />
-            </div>
-          </div>
+        {mode === 'all' && atlasPanelMode !== null && (
+          <TheoremAtlasPanel
+            graph={graph}
+            mode={atlasPanelMode}
+            activeId={atlasSelection.activeId}
+            selectedIds={atlasSelection.selectedIds}
+            multi={atlasMulti}
+            route={atlasRoute}
+            onClose={handleCloseAtlasPanel}
+            onJump={handleAtlasJump}
+            onToggleRoute={handleToggleAtlasRoute}
+            onClearSelection={handleClearAtlasSelectionFromPanel}
+            onOpenNeighbors={handleOpenAtlasNeighbors}
+            onOpenPath={handleOpenAtlasPath}
+            onInspect={handleInspectAtlasItem}
+          />
         )}
       </div>
 
@@ -2236,7 +3056,7 @@ export function TheoremBoardModal({
           <button
             type="button"
             className="tb-zoom-btn tb-fit-btn"
-            aria-label="全体を画面に収める"
+            aria-label="現在の図の全体を画面に収める"
             title="全体を収める（0キー）"
             onClick={() => fitView(true)}
           >
@@ -2245,21 +3065,60 @@ export function TheoremBoardModal({
               全体
             </span>
           </button>
+          {mode === 'all' && hasAtlasApex && (
+            <button
+              type="button"
+              className="tb-zoom-btn tb-apex-btn"
+              aria-label="頂点の定義 17.3（リーマン予想）を上部中央に拡大表示"
+              title="頂点の定義 17.3（リーマン予想）を上部中央に拡大表示"
+              onClick={handleFocusAtlasApex}
+            >
+              <span className="tb-apex-label-full">リーマン予想へ</span>
+              <span className="tb-apex-label-short" aria-hidden="true">
+                予想へ
+              </span>
+            </button>
+          )}
         </div>
 
         <p className="tb-footer-hint tb-footer-hint--desktop">
-          {mode === 'path'
-            ? 'ホイールで上下移動・Ctrl＋ホイールで拡大／項目を押すと前後図へ'
-            : mode === 'item'
-              ? '関連項目を選ぶと続けてたどれます'
-              : '定理を選ぶと前後のつながりを開きます'}
+          <span className="tb-footer-hint-full">
+            {mode === 'all'
+              ? atlasRoute
+                ? '道順は読み方の一例／内訳は「関係・詳細」で確認・ドラッグ移動'
+                : '単線＝証明に使う・二重線＝応用／線種や説明は「関係・詳細」へ'
+              : mode === 'path'
+                ? 'ホイールで上下移動・Ctrl＋ホイールで拡大／項目を押すと前後図へ'
+                : mode === 'item'
+                  ? '関連項目を選ぶと続けてたどれます'
+                  : '定理を選ぶと前後のつながりを開きます'}
+          </span>
+          <span className="tb-footer-hint-short">
+            {mode === 'all'
+              ? atlasRoute
+                ? '道順は読み方の一例／「関係・詳細」'
+                : '単線＝証明・二重線＝応用／「関係・詳細」'
+              : mode === 'path'
+                ? 'ホイールで移動・項目で前後図へ'
+                : mode === 'item'
+                  ? '関連項目を選ぶと続けてたどれます'
+                  : '定理を選ぶと前後図を開きます'}
+          </span>
         </p>
-        <p className="tb-footer-hint tb-footer-hint--touch">
-          {mode === 'path'
-            ? '指で上下移動・広げて拡大／項目をタップで前後図へ'
-            : mode === 'item'
-              ? '指で移動・広げて拡大／左右に関連項目'
-              : '指で移動・広げて拡大／定理をタップ'}
+        <p
+          className={`tb-footer-hint tb-footer-hint--touch${
+            mode === 'all' && atlasRoute ? ' is-route-notice' : ''
+          }`}
+        >
+          {mode === 'all'
+            ? atlasRoute
+              ? '道順は読み方の一例／内訳は詳細で確認'
+              : '単線＝証明・二重線＝応用／解説は詳細へ'
+            : mode === 'path'
+              ? '指で移動・拡大／項目タップで前後図へ'
+              : mode === 'item'
+                ? '指で移動・広げて拡大／左右に関連項目'
+                : '指で移動・広げて拡大／定理をタップ'}
         </p>
       </footer>
     </div>,

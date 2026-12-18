@@ -100,6 +100,31 @@ function BoardExpandIcon() {
   );
 }
 
+function BoardExpandAllIcon() {
+  return (
+    <svg
+      className="tg-board-icon"
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="8" cy="3.5" r="2.1" fill="currentColor" />
+      <circle cx="3" cy="12.2" r="1.4" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="8" cy="12.5" r="1.4" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="13" cy="12.2" r="1.4" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="M4 10.4L6.9 5.3M8 10.5V5.6M12 10.4L9.1 5.3"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function ReadingPathIcon() {
   return (
     <svg
@@ -617,6 +642,15 @@ function TheoremMapView({
           >
             <BoardExpandIcon />
             <span>図を拡大・移動</span>
+          </button>
+          <button
+            type="button"
+            className="tg-inline-action is-board is-board-all"
+            aria-label={`全${GRAPH.allEntries.length}項目を1枚の広い図にすべて展開して見る`}
+            onClick={(e) => handleOpenBoard('all', undefined, e.currentTarget)}
+          >
+            <BoardExpandAllIcon />
+            <span>すべて展開</span>
           </button>
           <GuideLink
             targetPageId="theorem-index"
