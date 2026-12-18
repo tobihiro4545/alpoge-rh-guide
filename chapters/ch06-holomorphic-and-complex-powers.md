@@ -597,7 +597,20 @@ $$
 \end{aligned}
 $$
 
-となり、$n = 2$と$n = 4$の矢印はそれぞれ負と正の向きを向いて互いを弱め合う（もっとも$\sigma > 0$では$2^{-\sigma} > 4^{-\sigma}$ゆえ完全な相殺ではなく、たとえば$\sigma = 2$で$n = 1, 2, 4$の3つの項だけをとれば$1 - \frac{1}{4} + \frac{1}{16} = \frac{13}{16}$となる）。$n = 1, 2, 3, \dots$と足し合わせる操作は複素平面上で矢印を次々に繋いでいく作業であり、$t \ne 0$では向きが次々に回転し、とくに$\sigma > 0$かつ$t \ne 0$の領域では長さが縮みながら渦を巻いて、実変数のときには絶対に起きなかった**位相による干渉**を生み出すのである。ただし、有限部分和$\sum_{n=1}^N n^{-s}$の動きを見るだけでは、無限級数の収束やゼータ関数の零点は判定できないことにも注意しておこう。
+となり、$n = 2$と$n = 4$の矢印はそれぞれ負と正の向きを向いて互いを弱め合う（もっとも$\sigma > 0$では$2^{-\sigma} > 4^{-\sigma}$ゆえ完全な相殺ではなく、たとえば$\sigma = 2$で$n = 1, 2, 4$の3つの項だけをとれば$1 - \frac{1}{4} + \frac{1}{16} = \frac{13}{16}$となる）。$n = 1, 2, 3, \dots$と足し合わせる操作は複素平面上で矢印を次々に繋いでいく作業であり、$t \ne 0$では向きが次々に回転し、とくに$\sigma > 0$かつ$t \ne 0$の領域では長さが縮みながら渦を巻いて、実変数のときには絶対に起きなかった**位相による干渉**を生み出すのである。
+
+もっとも、矢印が縮みながら回転しても、普通の部分和列$S_N := \sum_{n=1}^N n^{-s}$が収束するのは$\sigma > 1$に限られる。実際、$\sigma > 1$では各項の長さ$\lvert n^{-s}\rvert = n^{-\sigma}$の和が収束する（<!--ref:zeta-euler#lem-4-1|第{n}章 補題 {n}.1-->[第4章 補題 4.1](./ch04-zeta-and-euler-product.md#lem-4-1)<!--/ref--> (1)）ため、実部・虚部とも$n^{-\sigma}$との絶対値比較から収束する。一方、$\sigma \le 1$では実数$t$を固定し、$\lvert t\rvert\log\lambda \le \frac{\pi}{3}$を満たす$1 < \lambda \le 2$（$t = 0$なら$\lambda = 2$、$t \ne 0$なら$\lambda = \min\bigl(2, \exp(\frac{\pi}{3\lvert t\rvert})\bigr)$）をとると、回転角$-t\log n$の進み方が遅いため、連続した区間$N < n \le \lambda N$の矢印は向きのずれ$\lvert t\rvert\log(n/N)$がすべて$\frac{\pi}{3}$以内に揃う。この区間の和$S_{\lfloor\lambda N\rfloor} - S_N$に長さ$1$の$e^{it\log N}$を掛けて基準の向きへ戻せば、各$n$（$1 \le N < n \le \lambda N$）で$\cos\bigl(t\log(n/N)\bigr) \ge \frac{1}{2}$かつ$\sigma \le 1$より$n^{-\sigma} \ge n^{-1} \ge \frac{1}{\lambda N}$であるから、各項の実部は$\frac{n^{-\sigma}}{2} \ge \frac{1}{2\lambda N}$以上となり、項数は$\lfloor\lambda N\rfloor - N > (\lambda - 1)N - 1$個ある。したがって$(\lambda - 1)N \ge 2$なるすべての自然数$N$で
+
+$$
+\begin{aligned}
+\bigl\lvert S_{\lfloor\lambda N\rfloor} - S_N\bigr\rvert
+&\ge \sum_{N < n \le \lambda N} \operatorname{Re}\bigl(e^{it\log N} n^{-s}\bigr) \\
+&\ge \frac{\lfloor\lambda N\rfloor - N}{2\lambda N}
+> \frac{\lambda - 1}{4\lambda} > 0
+\end{aligned}
+$$
+
+となり、連続した区間の和が$N \to \infty$で$0$に近づかないため$S_N$の収束に矛盾する。ゆえに有限部分和の動きだけで無限級数の収束や零点は判定できず、$\sigma \le 1$での有限部分和は後の章で解析接続により定める$\zeta(s)$とは明確に区別しなければならない。
 
 <a id="fig-06-01"></a>
 ::: figure fig-06-01 対話型図解 6.1：$n^{-\sigma - it}$の回転ベクトルとDomain Coloring入門
@@ -608,7 +621,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：位相$-t\log n$が素数の波と零点を生む仕組み
 <!--ref:complex-powers#prop-6-3|命題 {n}.3-->[命題 6.3](#prop-6-3)<!--/ref--> (3)で得た$n^{-s} = n^{-\sigma}e^{-it\log n}$は、複素変数$s = \sigma + it$の虚部$t$が**自然数$n$の対数スケール$\log n$の上を走る周波数**として働くことを告げています。
 
-異なる素数の対数$\log 2, \log 3, \log 5, \dots$は、有限個の有理係数一次関係の分母を払って指数に戻せば素因数分解の一意性からすべての係数が$0$に限られるため、$\mathbb{Q}$上一次独立です。たとえば$\frac{\log 3}{\log 2} \notin \mathbb{Q}$なので、任意の実数$t \ne 0$に対して$2^{-it}$と$3^{-it}$の位相を両方同時に$1$へ揃えることはできません（両方$1$なら$t\log 2, t\log 3 \in 2\pi\mathbb{Z}$で矛盾します）。この位相の不一致は直感的な背景を照らしますが、直線$\operatorname{Re}(s) = 1$上の零点非存在$\zeta(1 + it) \ne 0$（$t \ne 0$）の本証明には、<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->で対数微分や三角不等式などの解析的評価を別途組み立てる必要があり、こうして示される$\zeta(1 + it) \ne 0$が素数定理の証明における決定的な要となります。さらに<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式では、非自明零点$\rho = \beta + i\gamma$が$-\frac{x^\rho}{\rho} = -\frac{x^\beta}{\rho}e^{i\gamma\log x}$という項を生みます。$0 < \beta < 1$のとき、分子$x^\rho$の絶対値は$x^\beta$（主項$x$で割った比は$x^{\beta - 1}$）であり、項$-\frac{x^\rho}{\rho}$全体の絶対値は$x^\beta/\lvert\rho\rvert$と増大する一方で、主項$x$で割った相対振幅は$x^{\beta - 1}/\lvert\rho\rvert$と減衰し、零点$\rho$の虚部$\gamma$が対数軸$\log x$上の角周波数として素数の揺らぎ$\psi(x) - x$に姿を現します。
+異なる素数の対数$\log 2, \log 3, \log 5, \dots$は、有限個の有理係数一次関係の分母を払って指数に戻せば素因数分解の一意性からすべての係数が$0$に限られるため、$\mathbb{Q}$上一次独立です。たとえば$\frac{\log 3}{\log 2} \notin \mathbb{Q}$なので、任意の実数$t \ne 0$に対して$2^{-it}$と$3^{-it}$の位相を両方同時に$1$へ揃えることはできません（両方$1$なら$t\log 2, t\log 3 \in 2\pi\mathbb{Z}$で矛盾します）。この位相の不一致は直感的な背景を照らしますが、直線$\operatorname{Re}(s) = 1$上の零点非存在$\zeta(1 + it) \ne 0$（$t \ne 0$）の本証明には、<!--ch:pnt-->[第30章](./ch30-pnt-and-classical-wall.md)<!--/ch-->で対数展開・対数微分や三角多項式の非負性などの解析的評価を別途組み立てる必要があり、こうして示される$\zeta(1 + it) \ne 0$が素数定理の証明における決定的な要となります。さらに<!--ch:explicit-formula-->[第27章](./ch27-explicit-formula-and-spectrum.md)<!--/ch-->の明示公式では、非自明零点$\rho = \beta + i\gamma$が$-\frac{x^\rho}{\rho} = -\frac{x^\beta}{\rho}e^{i\gamma\log x}$という項を生みます。$0 < \beta < 1$のとき、分子$x^\rho$の絶対値は$x^\beta$（主項$x$で割った比は$x^{\beta - 1}$）であり、項$-\frac{x^\rho}{\rho}$全体の絶対値は$x^\beta/\lvert\rho\rvert$と増大する一方で、主項$x$で割った相対振幅は$x^{\beta - 1}/\lvert\rho\rvert$と減衰し、零点$\rho$の虚部$\gamma$が対数軸$\log x$上の角周波数として素数の揺らぎ$\psi(x) - x$に姿を現します。
 :::
 
 これで複素微分・べき級数・複素指数関数・複素対数の枝、そしてディリクレ項$n^{-s} = n^{-\sigma}e^{-it\log n}$の土台が揃った。しかし実軸の$s = 1$の壁を越えて$\zeta(s)$を複素平面側へ一意に延長するには、ある領域で正則な関数が別の円の近傍までどう繋がり、なぜ局所の値だけで領域全体が縛られるのかを示す道具がまだ足りない。続く<!--ch:cauchy-integral-->[第7章](./ch07-cauchy-integral-and-analyticity.md)<!--/ch-->では複素線積分とコーシーの積分定理・積分公式を築き、「開集合の全点で1回複素微分可能である（正則である）だけで、なぜ自動的に無限回微分可能かつ局所べき級数展開可能になるのか」を証明する。そのうえで<!--ch:identity-continuation-->[第8章](./ch08-identity-theorem-and-zeta-extension.md)<!--/ch-->において一致の定理を確立し、ついに$\zeta(s)$を$s = 1$の壁の向こうへただ一通りに延長する。
