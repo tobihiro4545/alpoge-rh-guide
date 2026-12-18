@@ -4,7 +4,7 @@
 
 しかし、周期$1$をもつ正則関数だけなら$1, u, u^2, \dots$（$u = e(\tau) = e^{2\pi i\tau}$）という無限個の波が自由に並び、係数$240, 2160, \dots$を縛ることはできない。では、周期$1$の対称性に反転$\tau \mapsto -1/\tau$を合わせると、上半平面$\mathbb{H}$全体で関数はどれほど狭い領域と変換則の制約を受けるのだろうか。
 
-本章では<!--ref:modular-forms-theta#sec-59-1|§{n}.1-->[§59.1](#sec-59-1)<!--/ref-->でこの$2$つの変換が生成する群$\mathrm{SL}_2(\mathbb{Z})$と基本領域$\mathcal{F}$による敷き詰めおよび境界の貼り合わせを証明し、<!--ref:modular-forms-theta#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->で無限遠点での正則性を備えた**モジュラー形式空間**$M_k$・$S_k$を定めて、任意の偶自己双対格子の階数が$8$の倍数になり$\theta_{E_8} \in M_4$に収まることを示す。さらに<!--ref:modular-forms-theta#sec-59-3|§{n}.3-->[§59.3](#sec-59-3)<!--/ref-->で基本領域の境界に現れる特別な固定点（楕円点$i, \rho$）の安定化群を分類し、変換則だけで関数値がゼロに強制される様子を確かめて、続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->の零点計数と空間次元の決定へ橋を架ける。
+本章では<!--ref:modular-forms-theta#sec-59-1|§{n}.1-->[§59.1](#sec-59-1)<!--/ref-->でこの$2$つの変換を表す行列$T, S$が生成する群$\mathrm{SL}_2(\mathbb{Z})$（および$\mathbb{H}$への作用の群$\mathrm{PSL}_2(\mathbb{Z})$）と基本領域$\mathcal{F}$による敷き詰め・境界の貼り合わせを証明し、<!--ref:modular-forms-theta#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->で無限遠点での正則性を備えた**モジュラー形式空間**$M_k$・$S_k$を定めて、任意の偶自己双対格子の階数が$8$の倍数になり$\theta_{E_8} \in M_4$に収まることを示す。さらに<!--ref:modular-forms-theta#sec-59-3|§{n}.3-->[§59.3](#sec-59-3)<!--/ref-->で基本領域の境界に現れる特別な固定点（楕円点$i, \rho$）の安定化群を分類し、変換則だけで関数値がゼロに強制される様子を確かめて、続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->の零点計数と空間次元の決定へ橋を架ける。
 
 ---
 
@@ -235,7 +235,7 @@ $\mathrm{SL}_2(\mathbb{Z}) = \langle S, T\rangle$およびコサイクル関係�
 
 <!--ref:lattice-poisson-theta#prop-58-3|第{n}章 命題 {n}.3-->[第58章 命題 58.3](./ch58-lattice-poisson-and-theta-series.md#prop-58-3)<!--/ref-->で見た一般の自己双対格子の反転公式$\theta_L(-1/\tau) = (\tau/i)^{r/2}\theta_L(\tau)$では、奇数階数で半整数べきの枝を選ぶ必要がある。また奇格子では$B(x, x) \in \mathbb{Z}$より周期$2$はあるものの、虚軸上の点$\tau = iy$で$\theta_L(\tau)$と$\theta_L(\tau + 1)$を比べると奇数長二乗の項だけ符号が反転し、正の数の和の分だけ値が下がるため周期$1$にならない。これに対し偶自己双対格子では、後の定理 59.2 で証明する通り階数$r$が必ず$8$の倍数になり、$(-i\tau)^{r/2} = \tau^{r/2}$の整数重さと周期$1$をもって$\mathrm{SL}_2(\mathbb{Z})$全体の変換則に収まる。
 
-この整数重さ$k \in \mathbb{Z}$と$\mathrm{SL}_2(\mathbb{Z})$全体の変換則の枠組みを整えれば、<!--ref:valence-formula-eisenstein#sec-60-2|第{n}章 §{n}.2-->[第60章 §60.2](./ch60-valence-formula-and-eisenstein-series.md#sec-60-2)<!--/ref-->の零点計数と有限次元性がそのまま適用できる。なお本書では$f(\gamma\tau) = (c\tau + d)^k f(\tau)$における変換則の指数そのものを重さと呼ぶ<!--mn:mn-59-3-->。
+この整数重さ$k \in \mathbb{Z}$の$\mathrm{SL}_2(\mathbb{Z})$変換則に、$\mathbb{H}$上および無限遠点での正則性を合わせて枠組みを整えれば、<!--ref:valence-formula-eisenstein#sec-60-2|第{n}章 §{n}.2-->[第60章 §60.2](./ch60-valence-formula-and-eisenstein-series.md#sec-60-2)<!--/ref-->の零点計数と有限次元性がそのまま適用できる。なお本書では$f(\gamma\tau) = (c\tau + d)^k f(\tau)$における変換則の指数そのものを重さと呼ぶ<!--mn:mn-59-3-->。
 
 ::: margin mn-59-3 | 文献との規約の違い | 変換則の指数そのものを重さと呼ぶ
 [`[MilneMF]`](../references/bibliography.md#bib-milnemf) §4, Proposition 4.7（p. 50）では重さ$2k$のアイゼンシュタイン級数を$G_k$（重さ自体は指数$2k$であり、本書で次章以降$G_{2k}$と書くもの）と表記しており、添字は本書の半分です。
@@ -285,7 +285,7 @@ $$
 
 (ii)$\implies$(iii)は$u \to 0$で有限極限$a_0$をもつことから十分小さい穿孔円板$0 < \lvert u\rvert \le e^{-2\pi Y_1}$上で極限値の絶対値$+ 1$（$\lvert a_0\rvert + 1$）以下となる。(iii)$\implies$(i)は$D^*(0, e^{-2\pi Y_1})$での有界性からリーマンの除去可能特異点定理（<!--ref:residues#thm-9-2|第{n}章 定理 {n}.2-->[第9章 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->(1)）を適用すれば従う。$\blacksquare$
 
-たとえば$f(\tau) := e(-\tau) = u^{-1}$は$\mathbb{H}$上正則で周期$1$をもつが、$S$による変換則を満たさず$\operatorname{Im}(\tau) \to +\infty$で発散する。また変換則を満たす有理型関数を考えても、$u = 0$に極（負べきの項）を許すと任意の階数で自由度が増え続けて空間が無限次元になる。格子テータ級数のように正則性と変換則に加え無限遠点での振る舞いまで整った関数を取り出すため、次の空間を定義する。
+たとえば$f(\tau) := e(-\tau) = u^{-1}$は$\mathbb{H}$上正則で周期$1$をもつが、$S$による変換則を満たさず$\operatorname{Im}(\tau) \to +\infty$で発散する。また変換則と$\mathbb{H}$上の正則性を満たす関数でも、無限遠点$u = 0$に極（負べきの項）を許して極の位数を制限しないと、偶数重さでは空間が無限次元になり得る。実際、次章の<!--ref:valence-formula-eisenstein#thm-60-3|第{n}章 定理 {n}.3-->[第60章 定理 60.3](./ch60-valence-formula-and-eisenstein-series.md#thm-60-3)<!--/ref-->では定数項$1$・重さ$4$の$E_4$と、重さ$12$で$\mathbb{H}$上非零な$\Delta = u - 24u^2 + \cdots$を構成する。そこから商$E_4^3/\Delta$を作ると、分子$E_4^3$と分母$\Delta$がともに重さ$12$ゆえ比は重さ$0$かつ$\mathbb{H}$上正則であり、$E_4^3$の定数項$1$と$\Delta$の先頭項$u$から$E_4^3/\Delta = u^{-1} + \cdots$と尖点$u = 0$に単純極をもつので、その非負整数べき$(E_4^3/\Delta)^m$（$m \in \mathbb{Z}_{\ge 0}$）は極の位数がすべて異なり一次独立となる。格子テータ級数のように$\mathbb{H}$上の正則性と変換則に加え無限遠点での正則性まで整った関数を取り出すため、次の空間を定義する。
 
 <a id="def-59-2"></a>
 > **定義 59.2（モジュラー形式空間$M_k$と尖点形式空間$S_k$）**
@@ -384,7 +384,7 @@ $\mathcal{F}$による$\mathbb{H}$の被覆、内点の非同値性、および�
 重さ$k$の変換則および偶自己双対格子の階数条件$8 \mid r$と$\theta_{E_8} \in M_4$。
 :::
 
-基本領域$\mathcal{F}$の内点$\tau \in \mathcal{F}^\circ$が$\gamma = \pm I$でしか自分自身に戻らないのに対し、境界$\partial\mathcal{F}$の角にあたる点$i$や$\rho, \rho + 1$では非自明な変換が点を固定し、その周りの内角も$\frac{1}{2}$や$\frac{1}{3}$に縮む。この固定部分群の構造を軌道ごとに分類しよう。
+基本領域$\mathcal{F}$の内点$\tau \in \mathcal{F}^\circ$が$\gamma = \pm I$でしか自分自身に戻らないのに対し、境界$\partial\mathcal{F}$の滑らかな円弧上の点$i$や両端の角点$\rho, \rho + 1$では非自明な変換が点を固定し、全周$2\pi$に対する内角の比も$i$で$\frac{1}{2}$、同一軌道の両端$\rho$と$\rho + 1$を合わせて$\frac{1}{3}$になる。この固定部分群の構造を軌道ごとに分類しよう。
 
 点$\tau \in \mathbb{H}$に対する**安定化群**（stabilizer）を$\Gamma_\tau := \{\gamma \in \mathrm{SL}_2(\mathbb{Z}) : \gamma\tau = \tau\}$、$\mathrm{PSL}_2(\mathbb{Z})$における**射影安定化群**（projective stabilizer）を
 
@@ -416,7 +416,7 @@ $$
 
 となる。$\rho^2 \ne 1$であるから、任意の$f \in M_4$、とくに<!--ref:modular-forms-theta#thm-59-2|定理 {n}.2-->[定理 59.2](#thm-59-2)<!--/ref-->の$\theta_{E_8} \in M_4$は**$\theta_{E_8}(\rho) = \theta_{E_8}(\rho + 1) = 0$を必ず満たす**（だからこそ<!--ref:modular-forms-theta#sec-59-2|§{n}.2-->[§59.2](#sec-59-2)<!--/ref-->で固定点$\rho$を避けて$\theta_L(i) > 0$を使ったのである）。
 
-こうして「変換則を満たす関数が境界の固定点でどう縛られるか」は見えたが、まだ謎が残る。$\theta_{E_8}$には強制された$\rho$以外の零点があるのか、また定数項$0$の重さ$4$モジュラー形式（尖点形式）が存在し得るのか。さらに、楕円点$i, \rho$で安定化群の位数が$e_i = 2, e_\rho = 3$へ増えるほど基本領域の角の割合が$\frac{1}{2}, \frac{1}{3}$に縮むこの現象は、次章<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で零点の重み$\frac{1}{2}, \frac{1}{3}$として空間の次元を確定するだけでなく、のちの第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）で対称性の多いエルミート格子を自己同型群の位数の逆数で重み付けする発想にも直結していく。
+こうして「変換則を満たす関数が境界の固定点でどう縛られるか」は見えたが、まだ謎が残る。$\theta_{E_8}$には強制された軌道$[\rho]$以外にも零点があるのか、また重さ$4$の非零な尖点形式が存在し得るのか。さらに、楕円点$i, \rho$で$\mathrm{PSL}_2(\mathbb{Z})$における射影安定化群の位数が$e_i = 2, e_\rho = 3$となるのに応じて、全周$2\pi$に対する$\mathcal{F}$の内角の比が$i$で$\frac{1}{2}$、両端$\rho$と$\rho + 1$を合わせて$\frac{1}{3}$になるこの現象は、次章<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で零点の重み$\frac{1}{2}, \frac{1}{3}$として空間の次元を確定するだけでなく、のちの第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）で対称性の多いエルミート格子を自己同型群の位数の逆数で重み付けする発想にも直結していく。
 
 ---
 
@@ -429,9 +429,9 @@ $$
 ::: info 章末余白コラム：基本領域の境界
 #### 1. 境界が作った分数$\frac{1}{2}, \frac{1}{3}$と重さ$8$の狭さ
 
-<!--ref:valence-formula-eisenstein#thm-60-1|第{n}章 定理 {n}.1-->[第60章 定理 60.1](./ch60-valence-formula-and-eisenstein-series.md#thm-60-1)<!--/ref--> の零点公式で目を引くのは、楕円点$i$と$\rho$の前に付く$\frac{1}{2}$と$\frac{1}{3}$である。$\mathcal{F}$の境界では、垂直辺どうしも円弧どうしも$2$辺が貼り合わさって内角$2\pi$を分け合うのに対し、$i$は自分自身と重なって内角$\pi$、両端$\rho$と$\rho + 1$は合わせて内角$\frac{2\pi}{3}$しかもたない。
+<!--ref:valence-formula-eisenstein#thm-60-1|第{n}章 定理 {n}.1-->[第60章 定理 60.1](./ch60-valence-formula-and-eisenstein-series.md#thm-60-1)<!--/ref--> の零点公式で目を引くのは、楕円点$i$と$\rho$の前に付く$\frac{1}{2}$と$\frac{1}{3}$である。$\mathcal{F}$の境界では、垂直辺どうしも開半弧どうしも対になる$2$点が貼り合わさって内角$2\pi$（全周との比$1$）を分け合うのに対し、滑らかな円弧上の点$i$は単独で内角$\pi$（比$\frac{1}{2}$）、両端の角点$\rho$と$\rho + 1$は合わせて内角$\frac{2\pi}{3}$（比$\frac{1}{3}$）をなし、$\mathrm{PSL}_2(\mathbb{Z})$での射影安定化群の位数$e_i = 2, e_\rho = 3$の逆数がそのまま現れる。
 
-この幾何学は重さ$k$の空間の次元を厳しく縛る。重さ$k = 8$では零点総量が$\frac{8}{12} = \frac{2}{3}$であり、非零形式は$\rho$に$2$位以上の零点を強制されるため（<!--ex:valence-formula-eisenstein#exr-60-1|第{n}章 問題 {n}.1-->[第60章 問題 60.1](../exercises/ex60.md#exr-60-1)<!--/ex-->・<!--ex:valence-formula-eisenstein#exr-60-2|問題 {n}.2-->[問題 60.2](../exercises/ex60.md#exr-60-2)<!--/ex-->）、その$\frac{1}{3} \cdot 2 = \frac{2}{3}$だけで上界に達して$\dim_{\mathbb{C}} M_8 = 1$となる。
+この幾何学は重さ$k$の空間の次元を厳しく縛る。重さ$k = 8$では零点総量が$\frac{8}{12} = \frac{2}{3}$であり、非零形式は$\rho$に$2$位以上の零点を強制されて$\frac{1}{3} \cdot 2 = \frac{2}{3}$だけで総量を使い切るため、尖点形式は零に限られ（$S_8 = \{0\}$、よって$\dim_{\mathbb{C}} M_8 \le 1$）、かつ$\theta_{E_8}^2 \in M_8$が定数項$1$をもつ非零元であることからちょうど$\dim_{\mathbb{C}} M_8 = 1$となる（<!--ex:valence-formula-eisenstein#exr-60-1|第{n}章 問題 {n}.1-->[第60章 問題 60.1](../exercises/ex60.md#exr-60-1)<!--/ex-->・<!--ex:valence-formula-eisenstein#exr-60-2|問題 {n}.2-->[問題 60.2](../exercises/ex60.md#exr-60-2)<!--/ex-->）。
 
 その結果、<!--ex:valence-formula-eisenstein#exr-60-3|第{n}章 問題 {n}.3-->[第60章 問題 60.3](../exercises/ex60.md#exr-60-3)<!--/ex-->で扱う$16$次元の偶自己双対格子$E_8 \oplus E_8$と$D_{16}^+$（**エルンスト・ヴィット** Ernst Witt が1941年に構成した格子対；[`[NRR23]`](../references/bibliography.md#bib-nrr23) pp. 57–58 では$E_{16}$と書かれている）は格子として等長ではないのに、テータ級数$\theta_{E_8 \oplus E_8} = \theta_{D_{16}^+}$が一致し、すべての半径の球面上の格子点個数が等しくなる。
 

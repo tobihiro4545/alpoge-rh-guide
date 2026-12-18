@@ -4,9 +4,9 @@
 
 では次元を上げて、$8$次元空間$\mathbb{R}^8$で次の点集合$E_8$を考えよう。$E_8$は、$8$個の座標がすべて整数であるか、すべて半整数（$\mathbb{Z} + \frac{1}{2}$）であり、かつ座標の総和が偶数となる点全体の集合である。このとき、原点以外の点で長さの二乗$\sum_{j=1}^8 x_j^2$は最小値$2$をとり、その長さのベクトルはちょうど$240$本、長さの二乗が$4$のベクトルは$2160$本ある。ではより一般に、長さの二乗が$2n$（$n \in \mathbb{N}$）となる$E_8$の点は何個あるのだろうか。
 
-$2$次元の$x^2 + y^2 = (x + iy)(x - iy)$では$2$次体のノルム分解が使えたが、$8$次元の平方和$\sum_{j=1}^8 x_j^2$にはそのような乗法的分解がなく、座標の組合せだけで$n = 3, 4, \dots$と数え続けるのも急激に難しくなる。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数を一斉に決定するのが第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）の立場である。
+$2$次元の$x^2 + y^2 = (x + iy)(x - iy)$では$2$次体のノルムから直ちに素イデアル分解によるイデアル計数へ移れたが、$8$次元の平方和$\sum_{j=1}^8 x_j^2$では$2$次体のノルムから直ちに同じイデアル計数へ移ることはできず、座標の組合せだけで$n = 3, 4, \dots$と数え続けるのも急激に難しくなる。そこで各長さの点の個数$r_L(n)$を係数に並べた上半平面$\mathbb{H}$上の母関数、すなわち**格子テータ級数**$\theta_L(\tau)$を導入し、フーリエ解析の対称性から個数を一斉に決定するのが第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）の立場である。
 
-<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->の$1$次元格子$\mathbb{Z}$と異なり、一般の$r$次元格子$L$のポアソン和には基本平行多面体の体積$\operatorname{vol}(L)$と**双対格子**$L^\vee$が現れ、$r$重ガウス積分から因子$(-i\tau)^{r/2}$が生じる。本章では<!--ref:lattice-poisson-theta#sec-58-1|§{n}.1-->[§58.1](#sec-58-1)<!--/ref-->〜<!--ref:lattice-poisson-theta#sec-58-4|§{n}.4-->[§58.4](#sec-58-4)<!--/ref-->で格子の体積・双対・多変数ポアソン和と$\theta_L(-1/\tau)$の反転公式を証明し、<!--ref:lattice-poisson-theta#sec-58-5|§{n}.5-->[§58.5](#sec-58-5)<!--/ref-->で偶自己双対格子$E_8$を構成して最短ベクトル$240$本と$\theta_{E_8}$の変換則を導く。その後、<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で基本領域とモジュラー形式の空間を整え、<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->ですべての$n$に対する殻の個数$r_{E_8}(n)$を決定する。
+<!--ch:poisson-theta-->[第21章](./ch21-fourier-series-poisson-and-theta.md)<!--/ch-->の$1$次元格子$\mathbb{Z}$では体積$1$かつ双対格子も$\mathbb{Z}$自身で自明だったが、一般の$r$次元格子$L$のポアソン和には基本平行多面体の体積$\operatorname{vol}(L)$と**双対格子**$L^\vee$が現れ、$r$重ガウス積分から因子$(-i\tau)^{r/2}$が生じる。本章では<!--ref:lattice-poisson-theta#sec-58-1|§{n}.1-->[§58.1](#sec-58-1)<!--/ref-->〜<!--ref:lattice-poisson-theta#sec-58-4|§{n}.4-->[§58.4](#sec-58-4)<!--/ref-->で格子の体積・双対・多変数ポアソン和と$\theta_L(-1/\tau)$の反転公式を証明し、<!--ref:lattice-poisson-theta#sec-58-5|§{n}.5-->[§58.5](#sec-58-5)<!--/ref-->で偶自己双対格子$E_8$を構成して最短ベクトル$240$本と$\theta_{E_8}$の変換則を導く。その後、<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で基本領域とモジュラー形式の空間を整え、<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->ですべての$n$に対する殻の個数$r_{E_8}(n)$を決定する。
 
 ---
 
@@ -21,7 +21,7 @@ $2$次体$\mathbb{Q}(\sqrt{D})$の整基底$(1, \omega)$とノルム、および
 $e^{2\pi i n x}$の周期$1$性と整数での値$1$。
 :::
 
-格子を最初から$\mathbb{Z}^r$の部分格子に限ると、正方形格子$\mathbb{Z}^2$（計量$x^2 + y^2$、面積$1$）はそのまま表せるものの、$\mathbb{Q}(\sqrt{-3})$の整数環$\mathbb{Z}[\omega]$（<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->の$\omega := \frac{1 + \sqrt{-3}}{2}$）でノルム$\mathrm{N}_{\mathbb{Q}(\sqrt{-3})/\mathbb{Q}}(x + y\omega) = x^2 + xy + y^2$が定める六角形格子$A_2$のように、正規直交座標で成分が整数に収まらない格子や、<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->で同じ空間に$2$種類の双対を入れる場面を統一的に扱えない。そのため、まず正定値対称形式を備えた実ベクトル空間$(V, B)$上の格子として定義を出発させる。
+格子を最初から$\mathbb{Z}^r$の部分格子に限ると、正方形格子$\mathbb{Z}^2$（長さの二乗$x^2 + y^2$、面積$1$）はそのまま表せるものの、$\mathbb{Q}(\sqrt{-3})$の整数環$\mathbb{Z}[\omega]$（<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->の$\omega := \frac{1 + \sqrt{-3}}{2}$）のノルム$\mathrm{N}_{\mathbb{Q}(\sqrt{-3})/\mathbb{Q}}(x + y\omega) = x^2 + xy + y^2$を二次形式$Q(v)$とし長さの二乗を$B(v, v) = 2Q(v)$で定める六角形格子$A_2$のように、正規直交座標で成分が整数に収まらない格子や、<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->で同じ空間に$2$種類の双対を入れる場面を統一的に扱えない。そのため、まず正定値対称形式を備えた実ベクトル空間$(V, B)$上の格子として定義を出発させる。
 
 <a id="def-58-1"></a>
 > **定義 58.1（実正定値対称形式・フルランク格子と体積）**
@@ -160,7 +160,7 @@ $$
 Q(x b_1 + y b_2) = x^2 + xy + y^2 = \frac{(2x + y)^2 + 3y^2}{4}
 $$
 
-を見るのが早い。$\lvert y\rvert \ge 2$では$(2x + y)^2 + 3y^2 \ge 12$となって$Q \ge 3$であり、$y = 0$では$x^2 = 1$より$x = \pm 1$、$y = \pm 1$では$(2x \pm 1)^2 + 3 = 4$すなわち$2x \pm 1 = \pm 1$より$(x, y) = (0, 1), (-1, 1), (0, -1), (1, -1)$を得る。よって$Q(v) \ge 1$であり、最小値$Q(v) = 1$をとる最短非零ベクトルは$\pm b_1, \pm b_2, \pm(b_1 - b_2)$の$6$本である（$\mathbb{Z}[\omega]$全体の計数や他格子の類例は<!--ex:dedekind-hecke#exr-56-1|第{n}章 問題 {n}.1-->[第56章 問題 56.1](../exercises/ex56.md#exr-56-1)<!--/ex-->でも扱っている）。双対基底は$G^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$より$b_1^\vee = \frac{2}{3}b_1 - \frac{1}{3}b_2,\ b_2^\vee = -\frac{1}{3}b_1 + \frac{2}{3}b_2$となり、$w = m b_1^\vee + n b_2^\vee$（$m, n \in \mathbb{Z}$）に対して
+を見るのが早い。非零の$(x, y) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$では$(2x + y)^2 + 3y^2 > 0$かつ$x^2 + xy + y^2 \in \mathbb{Z}$ゆえ$Q(v)$は正の整数（$Q(v) \ge 1$）であり、$Q(b_1) = 1$より最小値$Q(v) = 1$の解を探せばよい。$\lvert y\rvert \ge 2$では$(2x + y)^2 + 3y^2 \ge 12$となって$Q \ge 3$であり、$Q = 1$では$y = 0$のとき$x^2 = 1$より$x = \pm 1$、$y = \pm 1$のとき$(2x \pm 1)^2 + 3 = 4$すなわち$2x \pm 1 = \pm 1$より$(x, y) = (0, 1), (-1, 1), (0, -1), (1, -1)$を得る。よって最小値$Q(v) = 1$をとる最短非零ベクトルは$\pm b_1, \pm b_2, \pm(b_1 - b_2)$の$6$本である（$\mathbb{Z}[\omega]$全体の計数や他格子の類例は<!--ex:dedekind-hecke#exr-56-1|第{n}章 問題 {n}.1-->[第56章 問題 56.1](../exercises/ex56.md#exr-56-1)<!--/ex-->でも扱っている）。双対基底は$G^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$より$b_1^\vee = \frac{2}{3}b_1 - \frac{1}{3}b_2,\ b_2^\vee = -\frac{1}{3}b_1 + \frac{2}{3}b_2$となり、$w = m b_1^\vee + n b_2^\vee$（$m, n \in \mathbb{Z}$）に対して
 
 $$
 \begin{aligned}
@@ -169,7 +169,7 @@ Q(w) &= \frac{m^2 - mn + n^2}{3}, \\
 \end{aligned}
 $$
 
-を得る。さらに$w = m b_1^\vee + n b_2^\vee = \bigl(m - \frac{m + n}{3}\bigr)b_1 + \bigl(n - \frac{m + n}{3}\bigr)b_2$より$w \in A_2 \iff m + n \equiv 0 \pmod 3$が成り立つから、商群$A_2^\vee / A_2$は位数$3$の巡回群となり、$A_2$は$A_2^\vee$の指数$3$の部分格子である。
+を得る。さらに$w = m b_1^\vee + n b_2^\vee = \bigl(m - \frac{m + n}{3}\bigr)b_1 + \bigl(n - \frac{m + n}{3}\bigr)b_2$より$w \in A_2 \iff m + n \equiv 0 \pmod 3$が成り立つから、係数の和をとる準同型$A_2^\vee \to \mathbb{Z}/3\mathbb{Z}$（$(m, n) \mapsto m + n \bmod 3$）は全射で核が$A_2$となる。したがって商群$A_2^\vee / A_2$は位数$3$の巡回群となり、$A_2$は$A_2^\vee$の指数$3$の部分格子である。
 
 ---
 
@@ -180,8 +180,8 @@ $$
 ### 広義リーマン積分の極限交換・微分とフビニ型順序交換 | <!--ref:improper-integrals-fubini#thm-18-1|第{n}章 §{n}.1 定理 {n}.1-->[第18章 §18.1 定理 18.1](./ch18-improper-integrals-and-fubini.md#thm-18-1)<!--/ref-->・<!--ref:improper-integrals-fubini#thm-18-2|§{n}.3 定理 {n}.2-->[§18.3 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->
 共通の可積分優関数による積分記号下の微分と、反復絶対可積分な$2$変数積分の順序交換。
 
-### $1$変数シュワルツ空間とフーリエ変換の基本性質 | <!--ref:improper-schwartz#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-improper-integrals-and-schwartz-space.md#def-19-1)<!--/ref-->・<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->
-$\mathcal{S}(\mathbb{R})$とフーリエ変換の正規化・平行移動・変調・スケーリング則。
+### $1$変数シュワルツ空間とフーリエ変換の基本性質 | <!--ref:improper-schwartz#def-19-1|第{n}章 §{n}.1 定義 {n}.1-->[第19章 §19.1 定義 19.1](./ch19-improper-integrals-and-schwartz-space.md#def-19-1)<!--/ref-->・<!--ref:improper-schwartz#thm-19-1|定理 {n}.1-->[定理 19.1](./ch19-improper-integrals-and-schwartz-space.md#thm-19-1)<!--/ref-->・<!--ref:fourier#thm-20-1|第{n}章 §{n}.2 定理 {n}.1-->[第20章 §20.2 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->
+$\mathcal{S}(\mathbb{R})$とフーリエ変換の正規化・平行移動・変調・スケーリング則、および$1$変数フーリエ反転公式。
 
 ### ガウス自己双対性と$1$変数シフト付きポアソン和公式 | <!--ref:improper-schwartz#thm-19-2|第{n}章 §{n}.2 定理 {n}.2-->[第19章 §19.2 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref-->・<!--ref:poisson-theta#thm-21-2|第{n}章 §{n}.2 定理 {n}.2-->[第21章 §21.2 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->
 ガウス核のフーリエ変換と、$1$変数シフト付きポアソン和公式。
@@ -190,7 +190,7 @@ $\mathcal{S}(\mathbb{R})$とフーリエ変換の正規化・平行移動・変�
 表現行列$M$に対する$\operatorname{vol}(L) = \lvert\det M\rvert$と双対格子の表現行列$(M^{\mathsf{T}})^{-1}$。
 :::
 
-多変数のフーリエ級数収束定理やルベーグ測度論を一から導入する代わりに、積型優関数$\prod_{j=1}^r (1 + \lvert x_j\rvert)^{-2}$と「$1$座標だけの部分フーリエ変換が$r$変数シュワルツ性を保つこと」を示せば、<!--ref:poisson-theta#thm-21-2|第{n}章 定理 {n}.2-->[第21章 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->の$1$変数ポアソン和公式を$r$回繰り返して多変数ポアソン和公式を証明できる。一般の傾いた格子から変数変換$g(u) = f(Mu)$で$\mathbb{Z}^r$へ戻すと、ガウス関数のように座標ごとに積へ分離しないため、各座標方向での滑らかさと急減少を保ったまま$1$軸ずつ変換できるこの性質が要になる。
+多変数のフーリエ級数収束定理やルベーグ測度論を一から導入する代わりに、積型優関数$\prod_{j=1}^r (1 + \lvert x_j\rvert)^{-2}$と「$1$座標だけの部分フーリエ変換が$r$変数シュワルツ性を保つこと」を示せば、<!--ref:poisson-theta#thm-21-2|第{n}章 定理 {n}.2-->[第21章 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->の$1$変数ポアソン和公式を$r$回繰り返して多変数ポアソン和公式を証明できる。一般の傾いた格子から変数変換$g(u) = f(Mu)$で$\mathbb{Z}^r$へ戻すと、標準ガウス関数$e^{-\pi\lvert x\rvert^2}$であっても交差項が現れて一般に座標ごとの積へ分離しないため、各座標方向での滑らかさと急減少を保ったまま$1$軸ずつ変換できるこの性質が要になる。
 
 <a id="def-58-3"></a>
 > **定義 58.3（多変数シュワルツ空間$\mathcal{S}(\mathbb{R}^r)$・反復広義積分とフーリエ変換）**
@@ -229,7 +229,7 @@ $$
 \le \frac{C_{\alpha, \beta}(f)}{\prod_{j=1}^r (1 + \lvert x_j\rvert)^2} \qquad (\forall x \in \mathbb{R}^r)
 $$
 
-を満たす。この評価から積分順序交換・線形変数変換・部分フーリエ変換の不変性を示す。部分フーリエ変換の証明では、微分した積分から正の冪を左辺に降ろす<!--mn:mn-58-2-->ため、周波数$y_k = 0$で割らずに全点で上界が得られる。
+を満たす。この評価から積分順序交換・線形変数変換・部分フーリエ変換の不変性とフーリエ反転公式を示す。部分フーリエ変換の証明では、微分した積分から正の冪を左辺に降ろす<!--mn:mn-58-2-->ため、周波数$y_k = 0$で割らずに全点で上界が得られる。
 
 ::: margin mn-58-2 | ゼロ除算を避ける部分積分の向き | 微分した積分から正の冪を左辺に降ろす
 $e(-x_k y_k)$を積分して$y_k$で割る向きに部分積分すると、$y_k = 0$の近傍を別扱いする必要があります。代わりに$\partial_{x_k}^{\alpha_k} h$と$e(-x_k y_k)$の積から部分積分すれば、$e(-x_k y_k)$に微分がかかり正の冪$(2\pi i y_k)^{\alpha_k}$が左辺に出るため、$y_k = 0$を含む全点で等式が成立します。
@@ -255,7 +255,13 @@ $e(-x_k y_k)$を積分して$y_k$で割る向きに部分積分すると、$y_k 
 >    := \int_{-\infty}^{\infty} f(x_1, \dots, x_k, \dots, x_r)e(-x_k y_k)\,dx_k
 >    $$
 >
->    は$\mathcal{S}(\mathbb{R}^r)$に属する。とくに$\widehat{f} = (\mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f) \in \mathcal{S}(\mathbb{R}^r)$である。
+>    は$\mathcal{S}(\mathbb{R}^r)$に属し、$\widehat{f} = (\mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f) \in \mathcal{S}(\mathbb{R}^r)$である。さらにすべての$x \in \mathbb{R}^r$に対して二重変換$\widehat{\widehat{f}}(x) = f(-x)$、したがって**多変数フーリエ反転公式**
+>
+>    $$
+>    f(x) = \int_{\mathbb{R}^r} \widehat{f}(y)e(x \cdot y)\,dy
+>    $$
+>
+>    が成り立つ。
 
 **証明.** **(1)** $\int_{-\infty}^\infty (1 + \lvert t\rvert)^{-2}\,dt = 2$を用いる。第$k$変数を除く残りの変数を$x' \in \mathbb{R}^{r-1}$と書き、$G(x') := \int_{-\infty}^\infty g(x)\,dx_k$とおく。任意の収束列$x'^{(m)} \to x'^{(0)}$（ある有界閉箱$[-B, B]^{r-1}$に含まれる）と任意の$[c, d] \subset \mathbb{R}$に対し、コンパクト箱$[-B, B]^{r-1} \times [c, d]$上での$g$の一様連続性から$x_k \mapsto g(x'^{(m)}, x_k)$は$[c, d]$上で$g(x'^{(0)}, x_k)$に一様収束する。
 
@@ -291,7 +297,7 @@ $$
 \end{aligned}
 $$
 
-を得るから$\mathcal{F}_k f \in \mathcal{S}(\mathbb{R}^r)$である。(1)より$\widehat{f} = \mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f \in \mathcal{S}(\mathbb{R}^r)$も従う。$\blacksquare$
+を得るから$\mathcal{F}_k f \in \mathcal{S}(\mathbb{R}^r)$である。(1)より$\widehat{f} = \mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r f \in \mathcal{S}(\mathbb{R}^r)$も従う。さらに$j \ne k$と$g \in \mathcal{S}(\mathbb{R}^r)$に対し、他の変数を固定した$2$変数連続関数$(x_j, x_k) \mapsto g(x)e(-x_j y_j - x_k y_k)$は積型優関数評価より$C_{0, 0}(g)(1 + \lvert x_j\rvert)^{-2}(1 + \lvert x_k\rvert)^{-2}$で抑えられるため、(1)と$\mathcal{F}_k g, \mathcal{F}_j g \in \mathcal{S}(\mathbb{R}^r)$から積分順序を交換でき、別座標の部分変換は可換（$\mathcal{F}_j \circ \mathcal{F}_k = \mathcal{F}_k \circ \mathcal{F}_j$）である。また第$k$座標以外を固定した$1$変数関数$t \mapsto g(x_1, \dots, t, \dots, x_r)$は$\mathcal{S}(\mathbb{R})$に属するから、<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref--> (2)を$-x_k$に適用すれば$(\mathcal{F}_k^2 g)(x_1, \dots, x_k, \dots, x_r) = g(x_1, \dots, -x_k, \dots, x_r)$と第$k$座標のみの符号反転になる。よって可換性から$\widehat{\widehat{f}} = (\mathcal{F}_1 \circ \cdots \circ \mathcal{F}_r)^2 f = (\mathcal{F}_1^2 \circ \cdots \circ \mathcal{F}_r^2)f$は全座標の符号を反転して$\widehat{\widehat{f}}(x) = f(-x)$を与え、$x$を$-x$に替えて$f(x) = \widehat{\widehat{f}}(-x) = \int_{\mathbb{R}^r} \widehat{f}(y)e(x \cdot y)\,dy$を得る。$\blacksquare$
 
 ---
 
@@ -303,7 +309,7 @@ $$
 $f_h(x) = f(x - h)$に対する$\widehat{f_h}(y) = e^{-2\pi i h y}\widehat{f}(y)$と、ガウス関数$e^{-\pi x^2}$のフーリエ自己双対性。
 
 ### $1$変数シフト付きポアソン和公式 | <!--ref:poisson-theta#thm-21-2|第{n}章 §{n}.2 定理 {n}.2-->[第21章 §21.2 定理 21.2](./ch21-fourier-series-poisson-and-theta.md#thm-21-2)<!--/ref-->
-$f \in \mathcal{S}(\mathbb{R})$に対する周期化展開$\sum_{m \in \mathbb{Z}} f(x + m) = \sum_{n \in \mathbb{Z}} \widehat{f}(n)e^{2\pi i n x}$と両辺の絶対一様収束。
+$f \in \mathcal{S}(\mathbb{R})$に対する周期化展開$\sum_{m \in \mathbb{Z}} f(x + m) = \sum_{n \in \mathbb{Z}} \widehat{f}(n)e^{2\pi i n x}$（左辺は絶対かつコンパクト集合上一様収束、右辺は$\mathbb{R}$全体で絶対一様収束）。
 
 ### 格子の体積と双対格子の座標表示 | <!--ref:lattice-poisson-theta#def-58-1|§{n}.1 定義 {n}.1-->[§58.1 定義 58.1](#def-58-1)<!--/ref-->・<!--ref:lattice-poisson-theta#def-58-2|定義 {n}.2-->[定義 58.2](#def-58-2)<!--/ref-->・<!--ref:lattice-poisson-theta#thm-58-1|定理 {n}.1-->[定理 58.1](#thm-58-1)<!--/ref-->
 表現行列$M$に対する$\operatorname{vol}(L) = \lvert\det M\rvert$と、$m \mapsto (M^{\mathsf{T}})^{-1}m$による$\mathbb{Z}^r$から双対格子$L^\vee$への全単射。
@@ -395,7 +401,7 @@ $$
 
 を得る。よって$v = 0$の公式を$T_v f$に適用すれば式$(58.2)$が従う。$\blacksquare$
 
-$A_2$格子（$r = 2,\ \operatorname{vol}(A_2) = \sqrt{3}$）に$2$変数ガウス関数$f(v) := e^{-\pi B(v, v)} = e^{-2\pi Q(v)}$を入れて参考数値で検算しよう（$B$-正規直交座標で$f(x) = e^{-\pi x_1^2}e^{-\pi x_2^2}$と分離されるため、<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref--> (2)より$\widehat{f} = f$）。$A_2$の平方完成$(2x + y)^2 + 3y^2 = 4n$では$n = 2$で$8 - 3y^2 \in \{8, 5\}$が平方数にならず、同様に双対側の$Q(w) = \frac{m^2 - mn + n^2}{3}$では$(2m - n)^2 + 3n^2 = 4k$として$k = 3Q(\eta)$の解を数えられる。これにより$A_2$で$Q(v) = 0, 1, 2, 3$の解数はそれぞれ$1, 6, 0, 6$個、双対$A_2^\vee$で$3Q(\eta) = 0, 1, 2, 3, 4, 5, 6, 7$の解数はそれぞれ$1, 6, 0, 6, 6, 0, 0, 12$個である。
+$A_2$格子（$r = 2,\ \operatorname{vol}(A_2) = \sqrt{3}$）に$2$変数ガウス関数$f(v) := e^{-\pi B(v, v)} = e^{-2\pi Q(v)}$を入れて参考数値で検算しよう（$B$-正規直交座標で$f(x) = e^{-\pi x_1^2}e^{-\pi x_2^2}$と分離されるため、<!--ref:improper-schwartz#thm-19-2|第{n}章 定理 {n}.2-->[第19章 定理 19.2](./ch19-improper-integrals-and-schwartz-space.md#thm-19-2)<!--/ref--> (2)より$\widehat{f} = f$）。$A_2$の平方完成$(2x + y)^2 + 3y^2 = 4n$では$n = 2$で非負となる$8 - 3y^2$は$8, 5$のみで平方数にならず、同様に双対側の$\eta = m b_1^\vee + n b_2^\vee \in A_2^\vee$に対する$Q(\eta) = \frac{m^2 - mn + n^2}{3}$では$(2m - n)^2 + 3n^2 = 4k$として$k = 3Q(\eta)$の解を数えられる。これにより$A_2$で$Q(v) = 0, 1, 2, 3$の解数はそれぞれ$1, 6, 0, 6$個、双対$A_2^\vee$で$3Q(\eta) = 0, 1, 2, 3, 4, 5, 6, 7$の解数はそれぞれ$1, 6, 0, 6, 6, 0, 0, 12$個である。
 
 実験として双方の和を基底座標$\lvert x\rvert, \lvert y\rvert \le 10$および$\lvert m\rvert, \lvert n\rvert \le 10$までとって数値丸めすると（ここに示す数値は証明ではなく近似検算である）、
 
@@ -617,7 +623,7 @@ $$
 
 となり、周期$1$をもたない。一方、$K = \mathbb{Q}(i)$のトレース形式$(\alpha, \beta) \mapsto \operatorname{Tr}_{\mathbb{Q}(i)/\mathbb{Q}}(\alpha\overline{\beta})$を$V = \mathbb{C}$全体へ実双線形に延長した形式$B_{\mathrm{Tr}}(z, w) := 2\operatorname{Re}(z\overline{w})$を入れると、$Q_{\mathrm{Tr}}(x_1 + i x_2) = x_1^2 + x_2^2 \in \mathbb{Z}$ゆえ偶格子になるが、グラム行列$2I_2$から$\operatorname{vol} = 2$、双対格子は$\frac{1}{2}\mathbb{Z}[i] \supsetneq \mathbb{Z}[i]$となって自己双対ではない。
 
-正定値実内積空間上の偶自己双対格子の階数$r$が必ず$8$の倍数になることは、次章<!--ch:modular-forms-theta..valence-formula-eisenstein-->[第59章](./ch59-lattice-theta-and-modular-forms.md)〜[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->でモジュラー形式の理論から証明する。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
+正定値実内積空間上の偶自己双対格子の階数$r$が必ず$8$の倍数になることは、次章の<!--ref:modular-forms-theta#thm-59-2|第{n}章 定理 {n}.2-->[第59章 定理 59.2](./ch59-lattice-theta-and-modular-forms.md#thm-59-2)<!--/ref-->でテータ変換則から証明する。最小の次元$r = 8$で偶自己双対格子を作るため、まず$r \ge 2$の$\mathbb{R}^r$（標準内積$B(x, y) = \sum_{j=1}^r x_j y_j$、標準基底$(e_1, \dots, e_r)$）でチェッカーボード格子
 
 $$
 D_r := \left\{x = (x_1, \dots, x_r) \in \mathbb{Z}^r : \sum_{j=1}^r x_j \in 2\mathbb{Z}\right\}
@@ -678,7 +684,7 @@ $$
 ::: tip ここを覚えておこう（後の章への伏線）：$E_8$の対称性からモジュラー形式・エルミート格子へ
 式$(58.4)$の一次分数変換$\tau \mapsto \tau + 1$と$\tau \mapsto -1/\tau$自体は$\mathrm{PSL}_2(\mathbb{Z})$を生成し、対応する標準行列$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$と$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$が$\mathrm{SL}_2(\mathbb{Z})$を生成します。次章<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->で基本領域とモジュラー形式の空間$M_4(\mathrm{SL}_2(\mathbb{Z}))$を定め、続く<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->で$\dim_{\mathbb{C}} M_4(\mathrm{SL}_2(\mathbb{Z})) = 1$と$\theta_{E_8} = E_4$から全$n \ge 1$に対し$r_{E_8}(n) = 240\sigma_3(n)$（$\sigma_3(n) := \sum_{d \mid n} d^3$）を一斉に決定します。$8$次元の格子点を数える問題が、正の約数の立方和を求める問題に変わります。
 
-さらに第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）でCM体上のエルミート格子と代数的保型形式を構築し、第XIII部〜第XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、<!--ch:cm-theta-behrend-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)<!--/ch-->のCMテータの原点微分や<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の二本のテータリフト鎖を経て<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式へと進みます。
+さらに第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）でCM体上のエルミート格子と代数的保型形式を構築し、第XIII部〜第XV部（<!--ch:cm-theta-behrend..grh-rh-completion-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、第XIII部のうち<!--ch:cm-theta-behrend-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)<!--/ch-->のCMテータの原点微分や第XIV部のうち<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->の二本のテータリフト鎖などを経て、<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->の主要不等式から<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の片側上界へと進みます。
 :::
 
 ---
@@ -704,5 +710,5 @@ $$
 
 同論文でヴェイユは、フーリエ変換と二次式の指数による乗算作用素に注目し、それらの背後にある対称性をシンプレクティック群の中心拡大のユニタリ表現（後のヴェイユ表現）として定式化した。
 
-実際、[`[Weil1964]`](../references/bibliography.md#bib-weil1964)ではTheorem 4とTheorem 5の間で、Theorem 4の特別な場合が古典的なポアソン和公式に帰着することが明記されている。第XIV部・第XV部（<!--ch:theta-kernels-seesaw..doubling-rallis-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->）で扱うテータリフトや後の保型対応のすべてが1964年の時点で完成していたわけではなく、その後の双対対やリフトの理論（[`[How79]`](../references/bibliography.md#bib-how79)、[`[Ral84]`](../references/bibliography.md#bib-ral84)）を経て発展したものであり、本章で用いた多変数シュワルツ空間の$1$座標ずつの証明も現代的な初等的再構成である。
+実際、[`[Weil1964]`](../references/bibliography.md#bib-weil1964)ではTheorem 4とTheorem 5の間で、Theorem 4の特別な場合が古典的なポアソン和公式に帰着することが明記されている。第XIV部・第XV部のうち<!--ch:theta-kernels-seesaw..doubling-rallis-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第76章](./ch76-doubling-method-and-rallis-formula.md)<!--/ch-->で扱うテータリフトや後の保型対応のすべてが1964年の時点で完成していたわけではなく、その後の双対対やリフトの理論（[`[How79]`](../references/bibliography.md#bib-how79)、[`[Ral84]`](../references/bibliography.md#bib-ral84)）を経て発展したものであり、本章で用いた多変数シュワルツ空間の$1$座標ずつの証明も現代的な初等的再構成である。
 :::
