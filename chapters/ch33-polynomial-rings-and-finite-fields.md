@@ -93,7 +93,7 @@ $$
 >    f(X) = c\,(X - \alpha_1)(X - \alpha_2)\cdots(X - \alpha_n)
 >    $$
 >
->    が$L[X]$内で成り立つ。とくに、このような拡大体の中で根全体$\alpha_1, \dots, \alpha_n$を$K$に付け加えて生成される最小の拡大体$K(\alpha_1, \dots, \alpha_n) \subseteq L$（すなわち$K$と$\alpha_1, \dots, \alpha_n$を含む$L$の最小の部分体）を$f$の$K$上の**分解体**（splitting field）という。
+>    が$L[X]$内で成り立つ。とくに、このような拡大体$L$の中で$K$と根全体$\alpha_1, \dots, \alpha_n$を含む部分体すべての共通部分として定まる最小の部分体$K(\alpha_1, \dots, \alpha_n) \subseteq L$を$f$の$K$上の**分解体**（splitting field）という。
 > 2. **形式微分と単純根判定**
 >    体$L$上の多項式$f(X) = \sum_{k=0}^n a_k X^k \in L[X]$に対して、その**形式微分**（formal derivative）$f'(X) \in L[X]$を
 >
@@ -130,7 +130,7 @@ $$
 f(X) = (X - \alpha_1) g(X)
 $$
 
-と分解される。ここで$g \in K_1[X]$の次数は$\deg g = n - 1 \ge 1$で最高次係数は$c$である。体$K_1$と次数$n - 1$の多項式$g \in K_1[X]$に帰納法の仮定を適用すると、拡大体$L \supseteq K_1$（よって$L \supseteq K_1 \supseteq K$）が存在し、$L[X]$内で$g(X) = c(X - \alpha_2)\cdots(X - \alpha_n)$と分解される。これを代入すれば$f(X) = c(X - \alpha_1)(X - \alpha_2)\cdots(X - \alpha_n)$が得られ、必要なら$L$の中で$K$とすべての根$\alpha_1, \dots, \alpha_n$が生成する最小の部分体$K(\alpha_1, \dots, \alpha_n)$をとれば$f$の$K$上の分解体が得られる。
+と分解される。ここで$g \in K_1[X]$の次数は$\deg g = n - 1 \ge 1$で最高次係数は$c$である。体$K_1$と次数$n - 1$の多項式$g \in K_1[X]$に帰納法の仮定を適用すると、拡大体$L \supseteq K_1$（よって$L \supseteq K_1 \supseteq K$）が存在し、$L[X]$内で$g(X) = c(X - \alpha_2)\cdots(X - \alpha_n)$と分解される。これを代入すれば$L[X]$内で$f(X) = c(X - \alpha_1)(X - \alpha_2)\cdots(X - \alpha_n)$が得られる。ここで$K$と$\alpha_1, \dots, \alpha_n$を含む$L$の部分体全体の族は$L$自身を元にもつため空でなく、そのような各部分体が$0_L, 1_L$を含み$L$の和・差・積および非零元の逆元$x^{-1} \in L$について閉じていることから、それらすべての共通部分$K(\alpha_1, \dots, \alpha_n)$もまた同じ演算で閉じた$L$の部分体となり、$K$と$\alpha_1, \dots, \alpha_n$を含む最小の部分体を与える。しかも$c, \alpha_1, \dots, \alpha_n \in K(\alpha_1, \dots, \alpha_n)$ゆえ上の$1$次式分解は$K(\alpha_1, \dots, \alpha_n)[X]$内でも成り立ち、$f$の$K$上の分解体が得られる。
 
 **(2)** 線形性$(cf + g)' = cf' + g'$は係数の和の定義と$k\cdot(c a_k + b_k) = c(k\cdot a_k) + (k\cdot b_k)$から直ちに従う。ライプニッツ則は、まず単項式$f(X) = X^i,\ g(X) = X^j$（$i, j \ge 0$）で確かめる。$i = 0$のとき$(1 \cdot X^j)' = (X^j)' = 0\cdot X^j + 1\cdot (X^j)'$、$j = 0$のときも同様である。$i, j \ge 1$のときは$(X^i X^j)' = (X^{i+j})' = (i + j)X^{i + j - 1} = (i X^{i - 1})X^j + X^i (j X^{j - 1}) = (X^i)' X^j + X^i (X^j)'$が成り立つ。一般の$f = \sum_{i=0}^n a_i X^i,\ g = \sum_{j=0}^m b_j X^j$に対しては、積の定義と微分の線形性から
 
@@ -349,7 +349,7 @@ $$
 \end{aligned}
 $$
 
-が成り立つため、$x + y,\ -x,\ x - y = x + (-y),\ xy$はすべて$E$に属する。さらに$x \in E \setminus \{0_L\}$ならば$L$内の逆元$x^{-1} \in L^\times$について$(x^{-1})^q = (x^q)^{-1} = x^{-1}$となるから$x^{-1} \in E$である。こうして$E$は$L$の部分体であり、とくに体であって$\#E = q = p^r$を満たす！
+が成り立つため、$x + y,\ -x,\ x - y = x + (-y),\ xy$はすべて$E$に属する。さらに$x \in E \setminus \{0_L\}$ならば$L$内の逆元$x^{-1} \in L^\times$について$(x^{-1})^q = (x^q)^{-1} = x^{-1}$となるから$x^{-1} \in E$である。こうして$E$は$L$の部分体であり、とくに体であって$\#E = q = p^r$を満たす！ なお$L$として$F(X)$の$\mathbb{F}_p$上の分解体をとっておけば、$E$は素体$\mathbb{F}_p$と$F(X)$の根全体を含む$L$の部分体であるから、その最小性により$E = L$となる。
 
 後半の一般化もまったく同様である。要素数$q = p^r$の有限体$K$と$n \in \mathbb{N}$をとり、$K[X]$内の多項式$G(X) := X^{q^n} - X$の分解体$L_n \supseteq K$（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (1)）をとる。$K \subseteq L_n$ゆえ$\operatorname{char}(L_n) = p$であり、$q^n = p^{rn}$は$p$の倍数なので$G'(X) = -1_{L_n} \ne 0_{L_n}$、したがって根集合$E_n := \{x \in L_n : x^{q^n} = x\}$はちょうど$q^n$個の元からなり、$p^{rn}$乗の加法性と逆元閉性（<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](#lem-33-1)<!--/ref--> (3)）から$L_n$の部分体になる。最後に$K \subseteq E_n$を確かめよう：<!--ref:finite-fields#prop-33-1|命題 {n}.1-->[命題 33.1](#prop-33-1)<!--/ref--> (3)よりすべての$a \in K$で$a^q = a$が成り立つから、$k \in \mathbb{N}$に関する帰納法で$a^{q^k} = (a^{q^{k-1}})^q = a^q = a$、とくに$k = n$で$a^{q^n} = a$となる。ゆえに$K \subseteq E_n$であり、$E_n$は$K$を部分体として含む要素数$q^n$の拡大体である。
 
@@ -466,7 +466,7 @@ $\mathbb{F}_9$のように、次数$2$のモニック既約多項式自体は$\m
 - **$p^m$乗の加法性と$\mathbb{F}_q$の一意性**
   <!--ch:frobenius-orbits-->[第34章](./ch34-frobenius-orbits.md)<!--/ch-->で$x \mapsto x^p, x^q$をフロベニウス自己同型として捉え直し、部分体と軌道の決定から<!--ch:curve-models-zeta..stepanov-->[第36章](./ch36-curves-and-closed-points.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の代数曲線の合同ゼータ関数へ進む土台になります。
 - **任意次数の既約多項式の存在**
-  $\mathbb{F}_q[T]$の一意分解と合わせて、<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->で$\mathbb{F}_q[T]$のゼータ関数をモニック既約多項式にわたるオイラー積に表す根拠になります。
+  $\mathbb{F}_q[T]$のゼータ関数がモニック既約多項式にわたるオイラー積に分解できるのは一意分解と各次数の多項式の有限性によります。それに対し本定理の主張は、どの次数にも実際に因子が存在することを保証するものであり、<!--ch:frobenius-function-field-->[第35章](./ch35-frobenius-and-polynomial-zeta.md)<!--/ch-->ではさらにその個数を問います。
 - **乗法群$\mathbb{F}_q^\times$の巡回性と最小多項式表示**
   奇素数べき$q$における非零元$a \in \mathbb{F}_q^\times$の平方元判定$a \mapsto a^{(q - 1)/2} \in \{1, -1\}$（<!--ex:finite-fields#exr-33-2|問題 {n}.2-->[問題 33.2](../exercises/ex33.md#exr-33-2)<!--/ex--> (2)）を通じて<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->の二次指標和の基礎となり、さらに第VIII部（<!--ch:dirichlet-characters-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)<!--/ch-->）のディリクレ指標や第X部（<!--ch:number-fields..cm-fields-inert-primes-->[第52章](./ch52-number-fields-and-inert-primes.md)〜[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->）の数体における素数の分解法則へ合流します。
 :::

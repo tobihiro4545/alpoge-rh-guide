@@ -99,7 +99,7 @@ $$
 2. **符号の法則と環準同型の基本性質**
    $a + (-1_R)a = (1_R + (-1_R))a = 0_R\cdot a = 0_R$より$(-1_R)a = -a$、よって$(-a)(-b) = (-1_R)^2 ab = ab$が成り立つ。また環準同型$\varphi\colon R \to S$では$\varphi(0_R) = \varphi(0_R + 0_R) = \varphi(0_R) + \varphi(0_R)$から$\varphi(0_R) = 0_S$、続いて$\varphi(-a) = -\varphi(a)$、$\varphi(a - b) = \varphi(a) - \varphi(b)$が従う。もし$\varphi$が環同型なら、逆写像$\varphi^{-1}\colon S \to R$もまた環同型になることは$\varphi\bigl(\varphi^{-1}(x + y)\bigr) = x + y = \varphi\bigl(\varphi^{-1}(x) + \varphi^{-1}(y)\bigr)$と単射性から確かめられる。
 3. **なぜ$\varphi(1_R) = 1_S$を環準同型の条件に入れるのか**
-   もし$\varphi(1_R) = 1_S$を課さないと、零写像$x \mapsto 0_S$や直積環$S_1 \times S_2$の片方への埋め込み$x \mapsto (x, 0)$まで許されてしまう。$\varphi(1_R) = 1_S$を課すことで、たとえば$u \in R^\times$の像$\varphi(u)$が$\varphi(u)\varphi(u^{-1}) = \varphi(1_R) = 1_S$より必ず$S^\times$に入る、という単元群の保存が保証される。
+   もし$\varphi(1_R) = 1_S$を課さないと、非自明環$S$（$1_S \ne 0_S$）への零写像$x \mapsto 0_S$や、$S_2$を非自明環とする直積環$S_1 \times S_2$の片方への埋め込み$S_1 \to S_1 \times S_2$（$x \mapsto (x, 0_{S_2})$）まで許されてしまう。$\varphi(1_R) = 1_S$を課すことで、たとえば$u \in R^\times$の像$\varphi(u)$が$\varphi(u)\varphi(u^{-1}) = \varphi(1_R) = 1_S$より必ず$S^\times$に入る、という単元群の保存が保証される。
 4. **すべての体は整域であり、整域では簡約律が成り立つ**
    体$F$では$1_F \ne 0_F$である。もし$a, b \in F$が$ab = 0_F$かつ$a \ne 0_F$を満たせば、$a \in F^\times$ゆえ$b = (a^{-1}a)b = a^{-1}(ab) = 0_F$となる。よって体は整域である。逆に任意の整域$R$では、$a \ne 0_R$かつ$ab = ac$ならば$a(b - c) = 0_R$より$b - c = 0_R$、すなわち**乗法の簡約律**（cancellation law）$b = c$が成り立つ（また非自明環では零因子が単元になることはない）。
 
@@ -311,7 +311,7 @@ $$
 
 **証明.** すでに確認した通り、$R/I$の乗法単位元$1_R + I$と零元$0_R + I = I$が等しくないこと（$1_R + I \ne 0_R + I$）は$1_R \notin I$すなわち$I \ne R$と厳密に同値である。
 
-**(1)** 「$R/I$が整域である」とは、$1_R + I \ne 0_R + I$（すなわち$I \ne R$）かつ「任意の$a, b \in R$に対して$(a + I)(b + I) = 0_R + I \implies a + I = 0_R + I \text{ または } b + I = 0_R + I$」が成り立つことである。ここで$(a + I)(b + I) = ab + I = I \iff ab \in I$であり、$a + I = I \iff a \in I$であるから、後者の条件はまさに「$ab \in I \implies a \in I \text{ または } b \in I$」――すなわち$I$が素イデアルであることにほかならない。
+**(1)** 「$R/I$が整域である」とは、$1_R + I \ne 0_R + I$（すなわち$I \ne R$）かつ「任意の$a, b \in R$に対して$(a + I)(b + I) = 0_R + I \implies a + I = 0_R + I \text{ または } b + I = 0_R + I$」が成り立つことである。ここで$(a + I)(b + I) = ab + I = I \iff ab \in I$であり、$a + I = I \iff a \in I$であるから、後者の条件は「$ab \in I \implies a \in I \text{ または } b \in I$」と言い換えられる。この後者の条件だけでは$I = R$を排除しないため、先の$I \ne R$と合わせて、まさに$I$が素イデアルであることにほかならない。
 
 **(2) [$\Rightarrow$（$R/I$が体 $\implies$ $I$が極大イデアル）]**
 $R/I$が体であると仮定する。まず$1_R + I \ne 0_R + I$ゆえ$I \ne R$である。次に$I \subsetneq J \subseteq R$を満たす$R$のイデアル$J$を任意にとる。$I \subsetneq J$より$a \in J \setminus I$となる元$a$が存在する。$a \notin I$ゆえ$a + I \ne 0_R + I$であるから、$R/I$が体であることにより$a + I$の乗法逆元$b + I \in R/I$が存在して$(a + I)(b + I) = 1_R + I$、すなわち$1_R - ab \in I$が成り立つ。ここで$I \subseteq J$より$1_R - ab \in J$であり、また$a \in J$とイデアル$J$の吸収律より$ab \in J$である。よって和
@@ -454,7 +454,7 @@ $$
 >      $\deg f \in \{2, 3\}$のとき、$f$が$\mathbb{F}$上で既約であることと「すべての$a \in \mathbb{F}$に対して$f(a) \ne 0_{\mathbb{F}}$」は同値である。
 > 3. **単項イデアル性とユークリッドの互除法**
 >    $\mathbb{F}[T]$の任意のイデアル$I \subseteq \mathbb{F}[T]$は単項イデアルである。すなわち$I = (0)$であるか、さもなければ$I$に属する最小次数の**ただ$1$つのモニック多項式**$d \in I$によって$I = (d) = d\mathbb{F}[T]$と表される。
->    とくに$(f, g) \ne (0, 0)$なる$f, g \in \mathbb{F}[T]$に対し、イデアル$f\mathbb{F}[T] + g\mathbb{F}[T]$のただ$1$つのモニック生成元を$f$と$g$の**最大公約多項式**（greatest common divisor）と呼んで$\gcd(f, g)$と書く（$\gcd(f, g) = 1$のとき$f$と$g$は互いに素であるという）。$g \ne 0$のとき、割り算を反復する**ユークリッドの互除法**は高々$\deg g + 1$回の除算で余り$0$に達して停止し、最後の非零余りをその最高次係数で割ってモニック化した多項式は$\gcd(f, g)$に一致する。さらに逆算により
+>    とくに$(f, g) \ne (0, 0)$なる$f, g \in \mathbb{F}[T]$に対し、イデアル$f\mathbb{F}[T] + g\mathbb{F}[T]$のただ$1$つのモニック生成元を$f$と$g$の**最大公約多項式**（greatest common divisor）と呼んで$\gcd(f, g)$と書く（$\gcd(f, g) = 1$のとき$f$と$g$は互いに素であるという）。$g \ne 0$のとき、割り算を反復する**ユークリッドの互除法**は高々$\deg g + 1$回の除算で余り$0$に達して停止し、最後の非零余り（最初の割り算で割り切れる場合は$g$自身）をその最高次係数で割ってモニック化した多項式は$\gcd(f, g)$に一致する。さらに逆算により
 >
 >    $$
 >    A(T)f(T) + B(T)g(T) = \gcd(f, g)
@@ -496,7 +496,7 @@ $g(T) = T - a$（$\deg g = 1$）に対して割り算の原理を適用すると
 最後に$\deg f \in \{2, 3\}$のとき、もし$f$が可約で$f = gh$（$\deg g \ge 1,\ \deg h \ge 1$）と分解すれば、$\deg g + \deg h = \deg f \in \{2, 3\}$より$\deg g$と$\deg h$の少なくとも一方は$1$でなければならない。次数$1$の因子$cT + d$（$c \ne 0$）は根$-dc^{-1} \in \mathbb{F}$を持つから、$f$も$\mathbb{F}$内に根を持つ。対偶をとれば、$f$が$\mathbb{F}$内に根を持たなければ$f$は既約であり、逆にもし根$a \in \mathbb{F}$を持てば$(T - a) \mid f$（$\deg(f/(T - a)) = \deg f - 1 \ge 1$）ゆえ可約である。なお$4$次以上ではこの判定法は使えない（たとえば$\mathbb{F}_2[T]$の$4$次多項式$(T^2 + T + 1)^2 = T^4 + T^2 + 1$は$\mathbb{F}_2$に根を持たないが可約である）。
 
 **(3) [単項イデアル性]**
-$I \subseteq \mathbb{F}[T]$をイデアルとする。$I = \{0\}$なら$I = (0)$である。$I \ne \{0\}$のとき、集合$D := \{\deg h : h \in I \setminus \{0\}\} \subseteq \mathbb{Z}_{\ge 0}$は空でないため、自然数（$0$を含む）の整列性より最小値$d_0 = \min D$を持つ。$\deg h_0 = d_0$なる$h_0 \in I \setminus \{0\}$をとり、その最高次係数$c \in \mathbb{F}^\times$の逆元を掛けて$d(T) := c^{-1} h_0(T)$とおけば、$d \in I$は次数$d_0$のモニック多項式である。イデアルの吸収律より$(d) \subseteq I$は明らかである。逆に任意の$f \in I$をとって(2)の割り算により$f = Qd + R$（$\deg R < d_0$）と書くと、$R = f - Qd \in I$となる。もし$R \ne 0$なら$\deg R \in D$かつ$\deg R < d_0$となって$d_0$の最小性に反するから$R = 0$、すなわち$f = Qd \in (d)$を得る。よって$I = (d)$である。さらに別のモニック多項式$d'$でも$I = (d')$となったとすると、$d' \in (d)$かつ$d \in (d')$より$d' = ud,\ d = vd'$となり、次数公式から$\deg u = \deg v = 0$（非零定数）であって、両者とも最高次係数$1_{\mathbb{F}}$ゆえ$u = 1_{\mathbb{F}}$、すなわち$d' = d$とただ$1$通りに定まる。
+$I \subseteq \mathbb{F}[T]$をイデアルとする。$I = \{0\}$なら$I = (0)$である。$I \ne \{0\}$のとき、集合$D := \{\deg h : h \in I \setminus \{0\}\} \subseteq \mathbb{Z}_{\ge 0}$は空でないため、非負整数の整列性より最小値$d_0 = \min D$を持つ。$\deg h_0 = d_0$なる$h_0 \in I \setminus \{0\}$をとり、その最高次係数$c \in \mathbb{F}^\times$の逆元を掛けて$d(T) := c^{-1} h_0(T)$とおけば、$d \in I$は次数$d_0$のモニック多項式である。イデアルの吸収律より$(d) \subseteq I$は明らかである。逆に任意の$f \in I$をとって(2)の割り算により$f = Qd + R$（$\deg R < d_0$）と書くと、$R = f - Qd \in I$となる。もし$R \ne 0$なら$\deg R \in D$かつ$\deg R < d_0$となって$d_0$の最小性に反するから$R = 0$、すなわち$f = Qd \in (d)$を得る。よって$I = (d)$である。さらに別のモニック多項式$d'$でも$I = (d')$となったとすると、$d' \in (d)$かつ$d \in (d')$より$d' = ud,\ d = vd'$となり、次数公式から$\deg u = \deg v = 0$（非零定数）であって、両者とも最高次係数$1_{\mathbb{F}}$ゆえ$u = 1_{\mathbb{F}}$、すなわち$d' = d$とただ$1$通りに定まる。
 
 **[ユークリッドの互除法とベズーの等式]**
 $(f, g) \ne (0, 0)$のとき、和イデアル$I := f\mathbb{F}[T] + g\mathbb{F}[T]$は$0$でない元を含むため、いま証明した単項イデアル性により一意なモニック多項式$D_0 \in I$が存在して$f\mathbb{F}[T] + g\mathbb{F}[T] = (D_0)$となる。この$D_0 = \gcd(f, g)$は$f, g \in (D_0)$ゆえ$D_0 \mid f$かつ$D_0 \mid g$（公約多項式）であり、同時に$D_0 \in f\mathbb{F}[T] + g\mathbb{F}[T]$ゆえある$A, B \in \mathbb{F}[T]$で$A f + B g = D_0$と書ける。したがって$f$と$g$の任意の公約多項式$h$（$h \mid f$かつ$h \mid g$）は右辺$Af + Bg = D_0$を割り切り、とくに$\deg h \le \deg D_0$を満たす。
@@ -507,7 +507,7 @@ $$
 r_{k - 1}(T) = Q_k(T) r_k(T) + r_{k + 1}(T) \quad (\deg r_{k + 1} < \deg r_k)
 $$
 
-を定める。非負整数の狭義減少列$\deg r_1 > \deg r_2 > \deg r_3 > \cdots \ge 0$の長さは高々$\deg r_1 + 1 = \deg g + 1$であるから、必ずある番号$m \ge 1$で初めて$r_{m + 1} = 0$となって停止する（このとき$r_m \ne 0$が最後の非零余りである）。各段階$r_{k - 1} = Q_k r_k + r_{k + 1}$からイデアル$r_{k - 1}\mathbb{F}[T] + r_k\mathbb{F}[T]$は$r_k\mathbb{F}[T] + r_{k + 1}\mathbb{F}[T]$と集合として完全に一致するため、
+を定める。非負整数の狭義減少列$\deg r_1 > \deg r_2 > \deg r_3 > \cdots \ge 0$の長さは高々$\deg r_1 + 1 = \deg g + 1$であるから、必ずある番号$m \ge 1$で初めて$r_{m + 1} = 0$となって停止する（このとき$r_m \ne 0$が最後の非零余りであり、最初の割り算で割り切れる$m = 1$の場合は$r_1 = g$である）。各段階$r_{k - 1} = Q_k r_k + r_{k + 1}$からイデアル$r_{k - 1}\mathbb{F}[T] + r_k\mathbb{F}[T]$は$r_k\mathbb{F}[T] + r_{k + 1}\mathbb{F}[T]$と集合として完全に一致するため、
 
 $$
 \begin{aligned}
