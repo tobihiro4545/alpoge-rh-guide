@@ -1,6 +1,6 @@
 # 第<!--chnum:lean-verification-->84<!--/chnum-->章 証明支援系Lean 4と全関数化の規約——ゼータ関数とディリクレ$L$関数の定義監査
 
-<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->と前章（<!--ch:long-window-comparison-->[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で二つの帰着経路を比較し、形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理と紙の上の論証がどう噛み合うかを整理した。しかし「コンピュータ上で証明コードがエラーなく通った」という事実だけで本書の$\zeta(s)$やディリクレ$L$関数についての予想が示されたと言えるかどうかは、紙の複素解析だけでは判定できない。たとえば形式化の途中で「絶対収束しない無限級数には値$0$を返す」という規約を置いたなら、級数の定義式に$s = \frac{3}{4}$を代入した瞬間にその値は$0$になる。実数$s = \frac{3}{4}$のときの$\sum_{n=1}^\infty n^{-3/4}$で、任意の自然数$M \in \mathbb{N}$に対して二進区間$M < n \le 2M$の部分和を下から評価しよう。
+<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->と前章（<!--ch:long-window-comparison-->[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で二つの帰着経路を比較し、形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)の諸定理と紙の上の論証がどう噛み合うかを整理した。しかし「コンピュータ上で証明コードがエラーなく通った」という事実だけで本書の$\zeta(s)$やディリクレ$L$関数についての予想が示されたと言えるかどうかは、紙の複素解析だけでは判定できない。たとえば複素数上の無条件総和`tsum`のように「絶対収束しない無限級数には値$0$を返す」という規約のもとでは、係数$f \equiv 1$の生のディリクレ級数（`LSeries`）に$s = \frac{3}{4}$を代入した瞬間にその値は$0$になる。実数$s = \frac{3}{4}$のときの$\sum_{n=1}^\infty n^{-3/4}$で、任意の自然数$M \in \mathbb{N}$に対して二進区間$M < n \le 2M$の部分和を下から評価しよう。
 
 $$
 \begin{aligned}
@@ -175,7 +175,7 @@ Leanの型検査器にとって`a / b`が常に`G₀`の元を返すため、証
 
 として定義されている。`Mathlib/Topology/Algebra/InfiniteSum/Defs.lean` L133–146, L201–203（`to_additive`によって生成される補題`tsum_eq_zero_of_not_summable`）が定める通り、無条件総和`tsum`は総和可能でない（`¬ Summable f`）族に対して**既定値$0$を返す**規約に従う。さらに`Mathlib/Analysis/Normed/Module/FiniteDimension.lean` L605–606の`summable_norm_iff`により、$\mathbb{R}$上有限次元のノルム空間である複素数体$\mathbb{C}$では、`Summable f`はノルムの総和可能性`Summable (fun n ↦ ‖f n‖)`（絶対収束）と同値である。
 
-冒頭の疑問に戻ろう。法$1$の自明な指標、すなわちすべての正整数$n \ge 1$で$f(n) = 1$となる列に$s = \frac{3}{4}$を代入すると何が起きるか。章冒頭で確かめた通りこの級数は発散する（絶対収束しない）から、`LSeries (fun _ ↦ 1) (3 / 4)`の値は規約により**$0$**になり、真の値$\zeta(\frac{3}{4}) < 0$とは一致しない反例を与える。一方、たとえば$s = -2$のように発散級数へ規約値$0$を返した結果が自明な零点$\zeta(-2) = 0$と偶然一致する点もあるため、要点は「`LSeries`は$\operatorname{Re}(s) > 1$では本物の$\zeta(s)$との一致が保証され、その外では一般に解析接続を表せない」ということにある。
+冒頭の疑問に戻ろう。法$1$の自明な指標、すなわち係数$f \equiv 1$（すべての自然数$n$で$f(n) = 1$）の列に$s = \frac{3}{4}$を代入すると何が起きるか。章冒頭で確かめた通りこの生の級数は発散して絶対収束しないから、複素数上の無条件総和`tsum`の規約により`LSeries (fun _ ↦ 1) (3 / 4)`の値は**$0$**になり、真の値$\zeta(\frac{3}{4}) < 0$とは一致しない反例を与える。一方、たとえば$s = -2$のように発散級数へ規約値$0$を返した結果が自明な零点$\zeta(-2) = 0$と偶然一致する点もあるため、要点は「係数$f \equiv 1$の`LSeries (fun _ ↦ 1)`は$\operatorname{Re}(s) > 1$では本物の$\zeta(s)$との一致が保証されるが、絶対収束域の外では複素数上の無条件総和`tsum`の規約で$0$を返すため一般に解析接続を表せない」ということにある。
 
 ### 解析接続されたゼータ関数とリーマン予想の定義監査
 
@@ -198,7 +198,7 @@ $$
 \Gamma_{\mathbb{R}}(s) := \pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)
 $$
 
-と定義されており、同ファイルL76の`Gammaℝ_eq_zero_iff`が示す通り、全関数化のもとでは`Gammaℝ s = 0 ↔ ∃ n : ℕ, s = -(2 * n)`が成り立つ（<!--ref:gamma-function#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|定理 {n}.2-->[定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->の有理型関数$\Gamma(s/2)$は単純極$s = -2n$で値をとらないが、全関数化で極の値が$0$になるためちょうど$s = -2n$が`Gammaℝ`の零点になる）。また`completedRiemannZeta`は極因子$\frac{1}{2}s(s - 1)$を掛ける前の完備化関数であり、$s = 0, 1$に極をもつため、<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で導入した整関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$とは異なる点に注意しよう。
+と定義されており、同ファイルL76の`Gammaℝ_eq_zero_iff`が示す通り、全関数化のもとでは`Gammaℝ s = 0 ↔ ∃ n : ℕ, s = -(2 * n)`が成り立つ（<!--ref:gamma-function#thm-12-1|第{n}章 定理 {n}.1-->[第12章 定理 12.1](./ch12-gamma-function-and-reflection.md#thm-12-1)<!--/ref-->・<!--ref:gamma-function#thm-12-2|定理 {n}.2-->[定理 12.2](./ch12-gamma-function-and-reflection.md#thm-12-2)<!--/ref-->の通り有理型関数$\Gamma_{\mathbb{R}}(s)$は解析的な零点をもたず$s = -2n$は単純極であるが、全関数化の規約でその極の点に$0$を返すため、`Gammaℝ`が$0$を返す点がちょうど$s = -2n$になる）。また`completedRiemannZeta`は極因子$\frac{1}{2}s(s - 1)$を掛ける前の完備化関数であり、$s = 0, 1$に極をもつため、<!--ch:functional-equation-->[第14章](./ch14-functional-equation-and-xi.md)<!--/ch-->で導入した整関数$\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$とは異なる点に注意しよう。
 
 なぜ$s = 0$だけを`Function.update`で$-\frac{1}{2}$に指定し直しているのだろうか。もし$s = 0$でもそのまま`completedRiemannZeta 0 / Gammaℝ 0`を計算したとする。
 
@@ -248,7 +248,7 @@ def RiemannHypothesis : Prop :=
 > 2. **リーマン予想の同値性**
 >    命題「すべての$s \in \mathbb{C}$に対し、$Z(s) = 0$、$\neg(\exists n \in \mathbb{Z}_{\ge 0},\, s = -2(n + 1))$、かつ$s \ne 1$ならば$\operatorname{Re}(s) = \frac{1}{2}$である」（`RiemannHypothesis`）は、<!--ref:zeros#def-17-3|第{n}章 定義 {n}.3-->[第17章 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->のリーマン予想と同値である。
 
-**証明.** **(1)** $\Omega := \mathbb{C} \setminus \{1\}$とおく。$\Omega$内の任意の$2$点$z_1, z_2$は、点$1$を通る直線上にないときは線分で結べ、直線上にあり線分が$1$を含むときも$1$を小円弧で迂回する折れ線と円弧の連結で結べるため、$\Omega$は弧状連結、したがって連結な開集合（領域）である。
+**証明.** **(1)** $\Omega := \mathbb{C} \setminus \{1\}$とおく。$\Omega$内の任意の$2$点$z_1, z_2$は、両者を結ぶ線分が$1$を含まなければ（同一直線上にある場合を含む）そのまま線分で結べ、線分が$1$を含むときは$1$を小円弧で迂回する経路で結べるため、$\Omega$は弧状連結、したがって連結な開集合（領域）である。
 
 <!--ref:continuation#thm-13-1|第{n}章 定理 {n}.1-->[第13章 定理 13.1](./ch13-hankel-continuation-and-trivial-zeros.md#thm-13-1)<!--/ref--> (3)より$\zeta(s)$も$\Omega$上で正則であり、$\operatorname{Re}(s) > 1$では$\zeta(s) = \sum_{n=1}^\infty n^{-s}$を満たす。よって$Z$と$\zeta$は領域$\Omega$上で正則であり、$\Omega$に含まれる空でない開集合$\{\operatorname{Re}(s) > 1\}$（したがって内部の集積点、たとえば$s = 2$をもつ）上で一致する。<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->（一致の定理）により、すべての$s \in \mathbb{C} \setminus \{1\}$に対して$Z(s) = \zeta(s)$が成り立つ。
 
@@ -328,7 +328,7 @@ $$
 N^{-s} \sum_{j \in \mathbb{Z}/N\mathbb{Z}} \chi(j)\,\zeta_{\mathrm{H}}\!\bigl(\mathrm{toAddCircle}(j),\, s\bigr) \tag{84.1}
 $$
 
-で与えられる。ここで`Mathlib/NumberTheory/LSeries/HurwitzZeta.lean` L73–74の`hasSum_hurwitzZeta_of_one_lt_re`により、パラメータ$a \in [0, 1]$と$\operatorname{Re}(s) > 1$に対してフルヴィッツゼータ関数$\zeta_{\mathrm{H}}(a, s)$は級数$\sum_{n=0}^\infty \frac{1}{(n + a)^s}$の和に等しい。とくに$0$類（$j = 0$、`toAddCircle 0 = 0`すなわち$a = 0$）では、$\operatorname{Re}(s) > 1$（よって$s \ne 0$）のときライブラリの級数の$n = 0$の項が`1 / 0 ^ s = 1 / 0 = 0`となるため、級数は$\sum_{n=1}^\infty n^{-s} = \sum_{m=0}^\infty (m + 1)^{-s}$となり$a = 1$の級数と一致する。したがって手計算では$j = 0$に$a = 1$を代表として選び、$j \in \mathbb{Z}/N\mathbb{Z}$の代表元$r \in \{1, 2, \dots, N\}$（$0$類には$r = N$）に対して正の実数$\frac{r}{N} \in (0, 1]$の級数$\sum_{m=0}^\infty \bigl(m + \frac{r}{N}\bigr)^{-s}$を扱ってよい。
+で与えられる。ここで$\mathrm{toAddCircle}(j)$は剰余類$j$の代表元$r \in \mathbb{Z}$に対する$\frac{r}{N} \bmod 1$（加法円周群$\mathbb{R}/\mathbb{Z}$の元）の意である。`Mathlib/NumberTheory/LSeries/HurwitzZeta.lean` L73–74の`hasSum_hurwitzZeta_of_one_lt_re`により、パラメータ$a \in [0, 1]$と$\operatorname{Re}(s) > 1$に対してフルヴィッツゼータ関数$\zeta_{\mathrm{H}}(a, s)$は級数$\sum_{n=0}^\infty \frac{1}{(n + a)^s}$の和に等しい。とくに$0$類（$j = 0$、`toAddCircle 0 = 0`すなわち$a = 0$）では、$\operatorname{Re}(s) > 1$（よって$s \ne 0$）のときライブラリの級数の$n = 0$の項が`1 / 0 ^ s = 1 / 0 = 0`となるため、級数は$\sum_{n=1}^\infty n^{-s} = \sum_{m=0}^\infty (m + 1)^{-s}$となり$a = 1$の級数と一致する。したがって手計算では$j = 0$に$a = 1$を代表として選び、$j \in \mathbb{Z}/N\mathbb{Z}$の代表元$r \in \{1, 2, \dots, N\}$（$0$類には$r = N$）に対して正の実数$\frac{r}{N} \in (0, 1]$の級数$\sum_{m=0}^\infty \bigl(m + \frac{r}{N}\bigr)^{-s}$を扱ってよい。
 
 なぜ式(84.1)が$\operatorname{Re}(s) > 1$でディリクレ級数$\sum_{n=1}^\infty \chi(n)n^{-s}$に一致するのかを手計算で確かめよう。$\operatorname{Re}(s) > 1$のとき、$N \in \mathbb{N}$と$m + \frac{r}{N} > 0$はともに正の実数であるから、<!--ref:complex-powers#prop-6-3|第{n}章 命題 {n}.3-->[第6章 命題 6.3](./ch06-holomorphic-and-complex-powers.md#prop-6-3)<!--/ref--> (2)の正底の複素べきの指数法則により$N^{-s}\bigl(m + \frac{r}{N}\bigr)^{-s} = (mN + r)^{-s}$が成り立つ。しかも各$j$の級数が絶対収束し、和の項数が有限個（$N$個）であるため、有限和と無限和を交換できて
 
@@ -347,11 +347,12 @@ $$
 
 `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` L66–76およびL91–99には、この`DirichletCharacter.LFunction`に対する次の基本定理群が収められている。
 
-- **L66–76 `LFunction_eq_LSeries`**：`1 < s.re`ならば`DirichletCharacter.LFunction χ s = LSeries χ s`（すなわち$\sum_{n=1}^\infty \chi(n)n^{-s}$）。
-- **L91–92 `LFunction_modOne_eq`**：法$N = 1$の指標`χ : DirichletCharacter ℂ 1`に対して`χ.LFunction = riemannZeta`（点ごとの値だけでなく関数自体が等しい）。
-- **L95–99 `differentiableAt_LFunction`**：`s ≠ 1 ∨ χ ≠ 1`という条件のもとで、`χ.LFunction`は点$s$において複素微分可能（正則）である。
+- **L66–68 `LFunction_modOne_eq`**：法$N = 1$の指標`χ : DirichletCharacter ℂ 1`に対して`LFunction χ = riemannZeta`（点ごとの値だけでなく関数自体が等しい）。
+- **L74–76 `LFunction_eq_LSeries`**：`1 < s.re`ならば`LFunction χ s = LSeries (χ ·) s`（右辺の`(χ ·)`は剰余類の指標`χ`を自然数列`fun n : ℕ ↦ χ n`として扱う記法であり、$\sum_{n=1}^\infty \chi(n)n^{-s}$を表す）。
+- **L91–93 `differentiableAt_LFunction`**：仮定`(hs : s ≠ 1 ∨ χ ≠ 1)`のもとで、`LFunction χ`は点$s$において複素微分可能（正則）である。
+- **L97–99 `differentiable_LFunction`**：仮定`(hχ : χ ≠ 1)`のもとで、`LFunction χ`は$\mathbb{C}$全域で複素微分可能（整関数）である。
 
-ここで2つの点に注意しよう。第1に、`differentiableAt_LFunction`には`χ.IsPrimitive`の仮定がなく、非原始指標に対しても非主指標（`χ ≠ 1`）なら$\mathbb{C}$全域で、主指標（`χ = 1`）なら$\mathbb{C} \setminus \{1\}$全体で正則になる。実際、<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1)の通り、誘導された非主指標に加わる有限個のオイラー因子は$\mathbb{C}$全域で正則であり、$\zeta(s)$に由来する$s = 1$の単純極は主指標`χ = 1`のときだけ現れる。第2に、条件`s ≠ 1 ∨ χ ≠ 1`では論理和と論理積を取り違えてはならない<!--mn:mn-84-5-->。もし論理積`s ≠ 1 ∧ χ ≠ 1`で読めば、主指標`χ = 1`（とくに法$N = 1$の$\zeta(s)$）について$\mathbb{C} \setminus \{1\}$上の正則性が一切語られなくなってしまう。
+ここで2つの点に注意しよう。第1に、`differentiableAt_LFunction`や`differentiable_LFunction`には`χ.IsPrimitive`の仮定がなく、非原始指標に対しても非主指標（`χ ≠ 1`）なら$\mathbb{C}$全域で、主指標（`χ = 1`）なら$\mathbb{C} \setminus \{1\}$全体で正則になる。実際、<!--ref:dirichlet-grh#prop-50-1|第{n}章 命題 {n}.1-->[第50章 命題 50.1](./ch50-gauss-sums-and-dirichlet-grh.md#prop-50-1)<!--/ref--> (1)の通り、誘導された非主指標に加わる有限個のオイラー因子は$\mathbb{C}$全域で正則であり、$\zeta(s)$に由来する$s = 1$の単純極は主指標`χ = 1`のときだけ現れる。第2に、条件`s ≠ 1 ∨ χ ≠ 1`では論理和と論理積を取り違えてはならない<!--mn:mn-84-5-->。もし論理積`s ≠ 1 ∧ χ ≠ 1`で読めば、主指標`χ = 1`（とくに法$N = 1$の$\zeta(s)$）について$\mathbb{C} \setminus \{1\}$上の正則性が一切語られなくなってしまう。
 
 ::: margin mn-84-5 | 論理和と論理積の取り違え | 論理和と論理積を取り違えてはならない
 非主指標`χ ≠ 1`では$s = 1$も正則点なので除外する必要がなく、主指標`χ = 1`のときだけ$s = 1$が極になるため除外します。「`χ = 1`かつ`s = 1`の組だけを除外する」こと（$\neg(\chi = 1 \land s = 1)$）は、古典論理のド・モルガンの法則により論理和`χ ≠ 1 ∨ s ≠ 1`と同値になります。
@@ -376,7 +377,7 @@ $$
 
 よって$L_\chi(s)$と$L(s, \chi)$は領域$\Omega$上の正則関数であり、$\Omega$の内部の開集合$\{\operatorname{Re}(s) > 1\}$上で一致するから、<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->（一致の定理）により$\Omega$全域で$L_\chi(s) = L(s, \chi)$が成り立つ。$\blacksquare$
 
-ここで章冒頭の$s = \frac{3}{4}$の例と法$4$の具体例に戻ろう。絶対収束域の外では生の級数`LSeries`が発散和$s = \frac{3}{4}$だけでなく条件収束する$1 - \frac{1}{3} + \frac{1}{5} - \cdots$（<!--ex:lean-verification#exr-84-2|問題 {n}.2-->[問題 84.2](../exercises/ex84.md#exr-84-2)<!--/ex-->）でも既定値$0$へ潰れるのに対し、<!--ref:lean-verification#thm-84-1|定理 {n}.1-->[定理 84.1](#thm-84-1)<!--/ref-->と<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](#thm-84-2)<!--/ref-->により`riemannZeta`と`DirichletCharacter.LFunction`は本書の$\zeta(\frac{3}{4}) < 0$や$L(1, \chi_4) \ne 0$と同じ解析接続を表すことが確かめられた。これで素数の計数と零点を結ぶ基礎部品の監査は済んだが、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の最終定理ファイルはこれらの部品をどう組み合わせて5つの定理を主張し、なぜ循環や命題のすり替えが起きないのかという問いが次章（<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->）に残る。
+ここで章冒頭の$s = \frac{3}{4}$の例と法$4$の具体例に戻ろう。複素数上の無条件総和`tsum`の規約により絶対収束しない級数に既定値$0$を返す生の級数`LSeries`は、係数$f \equiv 1$に対する$s = \frac{3}{4}$の発散級数だけでなく、条件収束する$\chi_4$の$s = 1$での級数$1 - \frac{1}{3} + \frac{1}{5} - \cdots$（<!--ex:lean-verification#exr-84-2|問題 {n}.2-->[問題 84.2](../exercises/ex84.md#exr-84-2)<!--/ex-->）でも$0$へ潰れるのに対し、<!--ref:lean-verification#thm-84-1|定理 {n}.1-->[定理 84.1](#thm-84-1)<!--/ref-->と<!--ref:lean-verification#thm-84-2|定理 {n}.2-->[定理 84.2](#thm-84-2)<!--/ref-->により`riemannZeta`と`DirichletCharacter.LFunction`は本書の$\zeta(\frac{3}{4}) < 0$や$L(1, \chi_4) \ne 0$と同じ解析接続を表すことが確かめられた。これで素数の計数と零点を結ぶ基礎部品の監査は済んだが、短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)の最終定理ファイルはこれらの部品をどう組み合わせて5つの定理を主張し、なぜ循環や命題のすり替えが起きないのかという問いが次章（<!--ch:final-theorems-statement-comparison-->[第85章](./ch85-final-theorems-and-statement-comparison.md)<!--/ch-->）に残る。
 
 ---
 
@@ -393,5 +394,5 @@ $$
 
 統一ライブラリ上の既存の定義を最終定理の目標に据えることの最大の利点は、**周辺の基本定理群を通じた定義監査**が可能になる点にある。たとえば`riemannZeta`が本物のゼータ関数であることは、1行の定義式を眺めるだけでなく、`zeta_eq_tsum_one_div_nat_cpow`（絶対収束域の一致）と`differentiableAt_riemannZeta`（$\mathbb{C} \setminus \{1\}$上の正則性）という基本定理を一致の定理で突き合わせるだけで保証された。これは解析接続の具体的な実装がハンケル積分であろうとフルヴィッツゼータ経由であろうと揺るがない監査手法である。
 
-2026年11月20日に公開されたアルポゲらの原版形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)については、11月21日に公開された[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)が、同証明が追加公理なしでMathlibの`RiemannHypothesis`を証明していることを確認した共同声明を出している。続いて11月25日に公開されたサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、比較用の命題定義を収めた`Statements.lean`が`import Mathlib`のみに依存する独立モジュールとして切り出されており、原版と短縮版の双方に対する独立検証ログは**アンドリュー・サザーランド**（Andrew Sutherland）らによる[`[Sut26]`](../references/bibliography.md#bib-sut26)に記録されている。本編の巨大証明を一切読み込まずに命題の定義だけを切り離して監査できるこの構造が、続く<!--ch:final-theorems-statement-comparison..verification-stages-->[第85章](./ch85-final-theorems-and-statement-comparison.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->で見る命題照合と独立チェッカーの前提を支えているのである。
+2026年11月20日に公開されたアルポゲらの原版形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)については、11月21日に公開された共同声明[`[LeanFRO26]`](../references/bibliography.md#bib-leanfro26)が、Mathlibの`RiemannHypothesis`の命題についてのコンパイル・独立照合・証明検査を確認している。続いて11月25日に公開されたサーナウの短縮版[`[Ser26]`](../references/bibliography.md#bib-ser26)では、比較用の命題定義を収めた`Statements.lean`が`import Mathlib`のみに依存する独立モジュールとして切り出されており、原版と短縮版の双方について依存公理が標準$3$公理のみであることを含む独立検証ログは**アンドリュー・サザーランド**（Andrew Sutherland）らによる[`[Sut26]`](../references/bibliography.md#bib-sut26)に記録されている。本編の巨大証明を一切読み込まずに命題の定義だけを切り離して監査できるこの構造が、続く<!--ch:final-theorems-statement-comparison..verification-stages-->[第85章](./ch85-final-theorems-and-statement-comparison.md)〜[第86章](./ch86-verification-stages.md)<!--/ch-->で見る命題照合と独立チェッカーの前提を支えているのである。
 :::
