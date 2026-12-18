@@ -2,9 +2,9 @@
 
 前章（<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->）の<!--ref:height-product-formula#prop-78-1|命題 {n}.1-->[命題 78.1](./ch78-basis-completion-and-product-formula.md#prop-78-1)<!--/ref-->（式`(78.1)`）と<!--ref:height-product-formula#thm-78-1|定理 {n}.1-->[定理 78.1](./ch78-basis-completion-and-product-formula.md#thm-78-1)<!--/ref-->（式`(78.2)`）により、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->が与えた$n$本の一次独立列$y = (y_1, \dots, y_n)$に欠けた$n' = d_T - n$本の列$z = (z_1, \dots, z_{n'})$を補って同じ基底$w = (y, z)$を組めば、単一の正定数$G(1) = G(\xi)Z(1)/Z(\xi)$に対して全共役上界と対数高さ上界から不等式$0 \le A + (\text{高さ上界})$を立てられるようになった。
 
-しかし前章の代数的な枠組みだけでは、求める算術的下界（定理C）にはまだ届かない。<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の上界$c, \delta$と比較するには**同じ列$y$をそのまま基底の一部として使い続けなければならず**、そのうえで$3$つの関門が残っている。第$1$に、終点空間の内積が第$1$変数について複素共役線形であるため、体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$で内積を送ると第$1$変数側に共役合成$\iota'(a) := \iota(\overline{a})$が現れ、整化が二重に要る。第$2$に、場所$\iota$ごとに分母側の$Z(\xi_\iota)$（<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の部分ヘッケ$L$値比）が小さくなりすぎない許容捻り$\xi_\iota$を選び抜かねばならない。第$3$に、欠けた$n'$方向を補う外部の補助形式$z_k$は$1$本あたり$b^2$を含む大きな対数ノルム上界をもつため、補充の費用が主項$d_T h_{\mathrm{main}}$を押し潰さない保証が要る。
+しかし前章の代数的な枠組みだけでは、求める算術的下界（定理C）にはまだ届かない。<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の上界$c, \delta$と比較するには**同じ列$y$をそのまま基底の一部として使い続けなければならず**、そのうえで$3$つの関門が残っている。第$1$に、終点空間の内積が第$1$変数について複素共役線形であるため、体同型$\iota\colon \mathbb{C} \xrightarrow{\sim} \overline{\mathbb{Q}_\ell}$で内積を送ると第$1$変数側に共役合成$\iota'(a) := \iota(\overline{a})$が現れ、整化が二重に要る。第$2$に、$Z(\xi)$自体は鎖のグラム行列式であり、<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->の式`(77.4)`で部分ヘッケ$L$値比や圧縮行列式比へ分解される逆比の族$\bigl(Z(1)/Z(\xi_\iota)\bigr)_{\iota \in \mathcal{I}}$に対して、場所ごとの単なる絶対値条件ではなく共通乗数$H$を伴う対数高さ上界$\mathrm{HeightLe}$を抑えられるよう、各$\iota$に応じた許容捻り$\xi_\iota$を選び抜かねばならない。第$3$に、欠けた$n'$方向を補う外部の補助形式$z_k$は$1$本あたり$b^2$を含む大きな二乗ノルムの対数上界をもつため、補充の費用が主項$d_T h_{\mathrm{main}}$を押し潰さない保証が要る。
 
-本章の問いは明快である。同じ独立列$y$に欠けた$n' = d_T - n$方向を補助形式で補い、場所ごとに正則な捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$を選んだとき、なぜ整化・捻り比・補充のすべての費用が誤差$3 d_T \mathcal{E}$に収まり、算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）が無傷で残るのか。<!--ref:arithmetic-lower-bound#sec-79-1|§{n}.1-->[§79.1](#sec-79-1)<!--/ref-->で抽象下界不等式を立て、<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->で正則捻り族から鎖の比の高さ上界$B_v$を導き、<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->で補充列を結合して定理Cを閉じる。
+本章の問いは明快である。同じ独立列$y$（二重の同時整化費用$2\delta$は右辺に残す）に欠けた$n' = d_T - n$方向を補助形式で補い、場所ごとに正則な捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$を選んだとき、なぜ補充と捻りの比に由来する誤差が$3 d_T \mathcal{E}$へ吸収され、算術的下界$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + 2\delta$（定理C）が成り立つのか。<!--ref:arithmetic-lower-bound#sec-79-1|§{n}.1-->[§79.1](#sec-79-1)<!--/ref-->で抽象下界不等式を立て、<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->〜<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->で正則捻り族から鎖の比の高さ上界$B_v$を導き、<!--ref:arithmetic-lower-bound#sec-79-4|§{n}.4-->[§79.4](#sec-79-4)<!--/ref-->で補充列を結合して定理Cを閉じる。
 
 ---
 
@@ -71,7 +71,7 @@ $u$と$u'$が偶然一致する場合も妨げられませんが、一般に一�
 
 しかも$(\ell, \iota)$と$(\ell, \iota')$は同じ素数$\ell$を共有するため、$\ell \nmid q(\xi_\iota)$なる**固定した$1$つの許容捻り$\xi := \xi_\iota$**を両方に適用し、単一の内積空間$\mathcal{H}_{\xi_\iota}'$上で対にできる。
 
-さらに内積の局所整性には、[`[Ser26]`](../references/bibliography.md#bib-ser26)の抽象構造`New.TwistedLattice`の要件`norm_inner_le_one`を検証した`New.Data.targetLattice`（`New/Reduction/IntegralTargetForms.lean` L64–78）を用いる。終点空間の類和内積では最終レベルの安定化群の位数が$1$であるため、$\ell \nmid q(\xi)$なる許容捻り$\xi$と$(\ell, \iota) \in \mathcal{I}$に対し、$\phi' \in \mathcal{H}_\xi'$が$\iota'$-整かつ$\phi \in \mathcal{H}_\xi'$が$\iota$-整ならば$\lvert\iota(\langle \phi', \phi \rangle_{\mathcal{H}_\xi'})\rvert_\ell \le 1$が成り立つ。
+さらに内積の局所整性には、[`[Ser26]`](../references/bibliography.md#bib-ser26)の抽象構造`New.TwistedLattice`の要件`norm_inner_le_one`を検証した`New.Data.targetLattice`（`New/Reduction/IntegralTargetForms.lean` L64–78）を用いる。終点空間の類和内積で最終レベルの安定化群の位数が$1$であることに加え、値空間の整構造に対する同資料の内積評価`norm_nsmul_inner_le_one`を用いることで、$\ell \nmid q(\xi)$なる許容捻り$\xi$と$(\ell, \iota) \in \mathcal{I}$に対し、$\phi' \in \mathcal{H}_\xi'$が$\iota'$-整かつ$\phi \in \mathcal{H}_\xi'$が$\iota$-整ならば$\lvert\iota(\langle \phi', \phi \rangle_{\mathcal{H}_\xi'})\rvert_\ell \le 1$が成り立つ。
 
 ### 抽象下界不等式の導出
 
@@ -186,7 +186,7 @@ $$
 \le \exp(c + n' B_s)
 $$
 
-となり、基底$w$について$\mathrm{CovolumeLe}(w, c + n' B_s)$が従う（ここで$1$本ずつの直交射影分解の反復により定理 79.1に必要な評価は本文中で完結しており、一般の$2$ブロック版であるフィッシャーの不等式と等号条件は発展として<!--ex:arithmetic-lower-bound#exr-79-1|問題 {n}.1-->[問題 79.1](../exercises/ex79.md#exr-79-1)<!--/ex--> (1)で証明する）。
+となり、基底$w$について$\mathrm{CovolumeLe}(w, c + n' B_s)$が従う（ここで$1$本ずつの直交射影分解の反復により定理 79.1に必要な評価は本文中で完結しており、<!--ex:covolume-simultaneous-index#exr-74-1|第{n}章 問題 {n}.1-->[第74章 問題 74.1](../exercises/ex74.md#exr-74-1)<!--/ex--> (2)で小行列式展開から示した一般の$2$ブロック版フィッシャーの不等式と等号条件を、ブロック行列と固有値評価で再証明する発展は<!--ex:arithmetic-lower-bound#exr-79-1|問題 {n}.1-->[問題 79.1](../exercises/ex79.md#exr-79-1)<!--/ex--> (1)で扱う）。
 
 ここで元の実数$G(1) = \det G_{\mathrm{id}}(w)$単体の上界では<!--ref:height-product-formula#sec-78-3|第{n}章 §{n}.3-->[第78章 §78.3](./ch78-basis-completion-and-product-formula.md#sec-78-3)<!--/ref-->の$(1 - \sqrt{2})^n$の例で見たように<!--ref:height-product-formula#thm-78-1|同章 定理 {n}.1-->[同章 定理 78.1](./ch78-basis-completion-and-product-formula.md#thm-78-1)<!--/ref--> (2)に適用できないが、<!--ref:covolume-simultaneous-index#lem-74-1|第{n}章 補題 {n}.1-->[第74章 補題 74.1](./ch74-gram-determinant-and-simultaneous-index.md#lem-74-1)<!--/ref-->を$\mathrm{CovolumeLe}(w, c + n' B_s)$に適用すると、すべての$\sigma \in \operatorname{Aut}(\mathbb{C})$に対して一様に
 
@@ -239,10 +239,10 @@ $\ell \nmid q(\xi)$のもとでの同時整化、主項$h_{\mathrm{main}}$、な
 複素数族に対する片側対数高さ上界条件$\mathrm{HeightLe}(c, Y)$の定義。
 :::
 
-定理 79.1の定数$B_v$は族$\bigl(Z(1)/Z(\xi_\iota)\bigr)_{\iota \in \mathcal{I}}$の高さ上界である。<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->（<!--ref:chain-determinant-hecke-ratios#sec-77-3|§{n}.3-->[§77.3](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-3)<!--/ref-->の式`(77.4)`）で示したように$Z(1)/Z(\xi_\iota)$の分母側には$\xi_\iota$で捻ったヘッケ$L$関数の特殊値が現れるため、場所ごとの大きさを制御せずに$\xi_\iota$を選ぶと、分母側が$\iota$のもとで小さくなって必要な高さ上界$B_v$が得られないおそれがある。条件$\ell \nmid q(\xi_\iota)$は当該捻り$\xi_\iota$に対して同時整化を用いるための必要条件にすぎず、すべての許容捻りが同じ役割を果たすわけではない<!--mn:mn-79-2-->。
+定理 79.1の定数$B_v$は、グラム行列式$Z(1)$と$Z(\xi_\iota)$の比からなる族$\bigl(Z(1)/Z(\xi_\iota)\bigr)_{\iota \in \mathcal{I}}$の対数高さ上界である。<!--ch:chain-determinant-hecke-ratios-->[第77章](./ch77-comparison-lifts-and-hecke-ratios.md)<!--/ch-->（<!--ref:chain-determinant-hecke-ratios#sec-77-3|§{n}.3-->[§77.3](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-3)<!--/ref-->の式`(77.4)`）で示したように、比$Z(1)/Z(\xi_\iota)$の分解には捻った部分ヘッケ$L$値比の逆数や圧縮行列式比が現れ、しかも$\mathrm{HeightLe}$は各場所ごとの単なる絶対値条件ではなく共通乗数$H \in \mathbb{C}^\times$を掛けて族全体を一括制御する条件である。そのため捻りを適切に選ばずに$\xi_\iota$をとると、必要な高さ上界$B_v$が得られないおそれがある。条件$\ell \nmid q(\xi_\iota)$は当該捻り$\xi_\iota$に対して同時整化を用いるための必要条件にすぎず、すべての許容捻りが同じ役割を果たすわけではない<!--mn:mn-79-2-->。
 
 ::: margin mn-79-2 | 捻りの選び方の必要性 | すべての許容捻りが同じ役割を果たすわけではない
-$\ell \nmid q(\xi)$は当該捻り$\xi$に同時整化の条件を適用するための前提です。分母にある$Z(\xi_\iota)$側のヘッケ$L$値が$\iota$で小さくなりすぎるのを防ぐには、場所$\iota$に応じて$L$値比の逆数の高さが高くならない捻り$\xi_\iota$を選ぶ必要があります。
+$\ell \nmid q(\xi)$は当該捻り$\xi$に同時整化の条件を適用するための前提です。グラム行列式の比$Z(1)/Z(\xi_\iota)$を分解して現れる部分ヘッケ$L$値比の逆数や圧縮行列式比の族に対し、共通乗数を伴う高さ上界$\mathrm{HeightLe}$を小さく保つには、場所$\iota$に応じて正則な性質をもつ捻り$\xi_\iota$を選ぶ必要があります。
 :::
 
 ### 有限群の指標和による単元抽出と反例
@@ -275,10 +275,10 @@ $$
 
 ### 正則捻り族と尺度条件の検証
 
-以下では、補助組$P = (q_0, d)$と$\varepsilon \in (0, \frac{1}{100})$を固定し、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->（<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#prop-69-1|命題 {n}.1-->[命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref-->）が十分大きな自然数$x$に与える許容データ$D$のもとで議論する。まず[`[Ser26]`](../references/bibliography.md#bib-ser26)（`New/Determinant/Twist/FitTwists.lean` L112–116, 180–203, 214–231、`New/Congruences/FitTwistsExist.lean` L512–521）の定理`New.exists_isRegularFamily`により、次の$3$条件を満たす許容捻り（`MFoldTwist`）の族である**正則捻り族**（`IsRegularFamily`）$(\xi_\iota)_{\iota \in \mathcal{I}}$が存在する（存在証明は同資料による）。
+以下では、補助組$P = (q_0, d)$と$\varepsilon \in (0, \frac{1}{100})$を固定し、<!--ref:admissible-data-scales#thm-69-1|第{n}章 定理 {n}.1-->[第69章 定理 69.1](./ch69-admissible-data-and-scale-parameters.md#thm-69-1)<!--/ref-->（<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](./ch69-admissible-data-and-scale-parameters.md#def-69-1)<!--/ref-->・<!--ref:admissible-data-scales#prop-69-1|命題 {n}.1-->[命題 69.1](./ch69-admissible-data-and-scale-parameters.md#prop-69-1)<!--/ref-->）が十分大きな自然数$x$に与える許容データ$D$のもとで議論する。まず[`[Ser26]`](../references/bibliography.md#bib-ser26)（`New/Determinant/Twist/FitTwists.lean` L112–116, 180–203, 214–231、`New/Congruences/FitTwistsExist.lean` L512–521）の定理`New.exists_isRegularFamily`により、次の$3$条件を満たす許容捻り（`MFoldTwist`）の族である**正則捻り族**（`IsRegularFamily`）$(\xi_\iota)_{\iota \in \mathcal{I}}$が存在する（存在証明は同資料による；なお原典の`HasSmallRatios`は次の条件1と条件2の組を指す）。
 
 1. すべての$(\ell, \iota) \in \mathcal{I}$に対して$\ell \nmid q(\xi_\iota)$が成り立つ（各$\xi_\iota$は`MFoldTwist`ゆえ$q(\xi_\iota)$は$MN$と互いに素であり、$\xi_\iota$自身が$\pi_M$を割る素点で分岐することはない）。
-2. **分岐対に対する部分$L$値比の高さ評価**（`HasSmallRatios`）：<!--ref:chain-determinant-hecke-ratios#sec-77-2|第{n}章 §{n}.2-->[第77章 §77.2](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-2)<!--/ref-->で導入した`CriticalPair` $p = (\nu, z)$（指定された$\mathrm{U}(1)$保型指標$\nu$と整数$z \ge 1$の組）のうち、**捻る前の$\nu$の剰余指標が$\pi_M$を割る素点集合$S_M$のちょうどすべての素点で非自明（$S_M$外で自明）であるもの**を**分岐対**（ramified pair）という。任意の分岐対$p = (\nu, z)$、任意の$1 \le j \le m$、およびどちらの符号$s \in \{+1, -1\}$に対しても、$\eta := \xi_\iota^j$（$1 \le j \le m$ゆえ$Q(\eta) = Q(\xi_\iota),\ q(\eta) = q(\xi_\iota)$）に対する部分$L$値の比
+2. **分岐対に対する部分$L$値比の高さ評価**（条件1と合わせて`HasSmallRatios`）：<!--ref:chain-determinant-hecke-ratios#sec-77-2|第{n}章 §{n}.2-->[第77章 §77.2](./ch77-comparison-lifts-and-hecke-ratios.md#sec-77-2)<!--/ref-->で導入した`CriticalPair` $p = (\nu, z)$（指定された範囲の条件を満たす$\mathrm{U}(1)$保型指標$\nu$と整数$z \ge 1$の組のみからなる）のうち、**捻る前の$\nu$の剰余指標が$\pi_M$を割る素点集合$S_M$のちょうどすべての素点で非自明（$S_M$外で自明）であるもの**を**分岐対**（ramified pair）という。任意の分岐対$p = (\nu, z)$、任意の$1 \le j \le m$、およびどちらの符号$s \in \{+1, -1\}$に対しても、$\eta := \xi_\iota^j$（$1 \le j \le m$ゆえ$Q(\eta) = Q(\xi_\iota),\ q(\eta) = q(\xi_\iota)$）に対する部分$L$値の比
 
    $$
    \begin{aligned}
@@ -291,7 +291,7 @@ $$
    （$z = 1$では右極限）の逆数の族$\bigl(p.\mathrm{ratio}(\xi_\iota^j, s)^{-1}\bigr)_{\iota \in \mathcal{I}}$が$\mathrm{HeightLe}(x_1, \cdot)$を満たす。
 3. **各段のリフト射影に対する分母上界**（`IsDenominatorBound`）：<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->の$\mathcal{E}_0 = f a (\log b)^3$に対し$B := \frac{\mathcal{E}_0}{mk}$とおくとき、各段$1 \le j \le m$について実数列$(\beta_\ell)_{\ell \in \mathcal{P}} \subset \mathbb{R}$が存在し、任意の有限集合$T \subset \mathcal{P}$で$\sum_{\ell \in T} \beta_\ell \le B$を満たし、かつ全$(\ell, \iota) \in \mathcal{I}$で冪$\xi_\iota^j$に`HasDenominatorsLe`が成り立つ。
 
-   ここで`HasDenominatorsLe`は、リフト像への射影の分母を払う作用素の存在（`clearsProjection`）と、主対の試験形式$2$本をリフト直線へ射影した内積の$\ell$進絶対値が$\exp(\beta_\ell)$以下であること（`mainPair`）からなる。本書ではこの内部構成には立ち入らず、次節（<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->）でそこから従う定量的帰結を用いる。
+   ここで`HasDenominatorsLe`は、整な元のうち指定された直交条件を満たすものに対してリフト像への射影の分母を払う条件（`clearsProjection`）と、該当する任意の試験形式の組をリフト直線へ射影した内積の$\ell$進絶対値が$\exp(\beta_\ell)$以下であること（`mainPair`）からなる。本書ではこの内部構成には立ち入らず、次節（<!--ref:arithmetic-lower-bound#sec-79-3|§{n}.3-->[§79.3](#sec-79-3)<!--/ref-->）でそこから従う定量的帰結を用いる。
 
 ここで用いる補助データ$D$の定数を整理する。<!--ref:gram-upper-bound#def-75-1|第{n}章 定義 {n}.1-->[第75章 定義 75.1](./ch75-inert-factor-extraction-and-gram-upper-bound.md#def-75-1)<!--/ref-->の記法を引き継ぎ、正整数パラメータ$m, k, r, t$および尺度量$f, a, b, x_1$に対して
 
@@ -387,7 +387,7 @@ $$
 
 を満たす。
 
-第$3$に、<!--ref:chain-determinant-hecke-ratios#thm-77-2|第{n}章 定理 {n}.2-->[第77章 定理 77.2](./ch77-comparison-lifts-and-hecke-ratios.md#thm-77-2)<!--/ref-->の鎖の交差因子$D_{ij}(\xi_\iota)$（$1 \le i < j \le m$）の各因子は、ある分岐対から`p.lowerPoint`を用いて引数を$1$から$z \le t$まで動かして部分$L$値比を掛けた積（同じ数の$t$乗ではなく、最大$t$個の分岐対比の積；[`[Ser26]`](../references/bibliography.md#bib-ser26)の`IsRamifiedRatio`）である。組$(i, j)$（$1 \le i < j \le m$）は高々$m^2$個であり、$\ell \nmid q(\xi_\iota)$と合わせると`HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio`（`FitTwists.lean`）により、族
+第$3$に、<!--ref:chain-determinant-hecke-ratios#thm-77-2|第{n}章 定理 {n}.2-->[第77章 定理 77.2](./ch77-comparison-lifts-and-hecke-ratios.md#thm-77-2)<!--/ref-->の鎖の交差因子$D_{ij}(\xi_\iota)$（$1 \le i < j \le m$）の各因子は、ある分岐対から`p.lowerPoint`を用いて引数を$1$から$z \le t$まで動かして部分$L$値比を掛けた積（同じ数の$t$乗ではなく、最大$t$個の分岐対比の積；[`[Ser26]`](../references/bibliography.md#bib-ser26)の`IsRamifiedRatio`）である。組$(i, j)$（$1 \le i < j \le m$）は高々$m^2$個であり、$\ell \nmid q(\xi_\iota)$と合わせると`HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio`（`New/Determinant/Chain/NormOfChain.lean`）により、族
 
 $$
 \left(q(\xi_\iota)^{-e/2}\prod_{1 \le i < j \le m} D_{ij}(\xi_\iota)^{-1}\right)_{\iota \in \mathcal{I}}
@@ -502,7 +502,7 @@ $\mathrm{HeightLe}$の単調性と積・冪の演算規則。
 正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$の性質、十分大きな$x$での尺度不等式、および鎖の行列式逆比の高さ上界$B_v = d_T(b + \mathcal{E} - h_{\mathrm{main}})$。
 :::
 
-定理 79.1を完結させて定理Cを得るには、仮定に残していた**補充列$z_1, \dots, z_{n'}$の存在**と、スカラー族$\bigl(\lvert\gamma(\xi_\iota)\rvert^{-2}\bigr)_{\iota \in \mathcal{I}}$の高さ上界$B_d$を確定させる必要がある。
+既に証明した定理 79.1を適用して定理Cを得るには、仮定に残していた**補充列$z_1, \dots, z_{n'}$の存在**と、スカラー族$\bigl(\lvert\gamma(\xi_\iota)\rvert^{-2}\bigr)_{\iota \in \mathcal{I}}$の高さ上界$B_d$を確定させる必要がある。
 
 ### 補助形式による生成と補充スカラーの高さ
 
@@ -519,12 +519,12 @@ $$
 
 と表される。各$\mathrm{turnRatio}(i, j, \xi)$も分岐対から`p.lowerPoint`で$1$からある$z \le t$まで引数を動かした最大$t$個の部分$L$値比の積（`IsRamifiedRatio`）であり、組$(i, j)$は$m^2$個である。
 
-そこで<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->でとった**同じ正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$**がもつ`HasSmallRatios`の性質に[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`を適用すると、まず$\lvert\gamma(\xi_\iota)\rvert^{-1}$の族が$\mathrm{HeightLe}(m^2 t x_1, \cdot)$を満たす。続いて<!--ref:height-product-formula#lem-78-2|第{n}章 補題 {n}.2-->[第78章 補題 78.2](./ch78-basis-completion-and-product-formula.md#lem-78-2)<!--/ref--> (3)で二乗（$k = 2$）をとれば上界が$2$倍になり、族$\bigl(\lvert\gamma(\xi_\iota)\rvert^{-2}\bigr)_{\iota \in \mathcal{I}}$は$\mathrm{HeightLe}(2 m^2 t x_1, \cdot)$を満たす。<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->で確かめた尺度不等式$2 m^2 t x_1 \le b$と<!--ref:height-product-formula#lem-78-2|第{n}章 補題 {n}.2-->[第78章 補題 78.2](./ch78-basis-completion-and-product-formula.md#lem-78-2)<!--/ref--> (1)により、同じ捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$を保ったまま$B_d := b$ととれる。
+そこで<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->でとった**同じ正則捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$**がもつ`HasSmallRatios`の性質に[`[Ser26]`](../references/bibliography.md#bib-ser26)の宣言`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`を適用すると、まず$\lvert\gamma(\xi_\iota)\rvert^{-1}$の族が$\mathrm{HeightLe}(m^2 t x_1, \cdot)$を満たす。続いて<!--ref:height-product-formula#lem-78-2|第{n}章 補題 {n}.2-->[第78章 補題 78.2](./ch78-basis-completion-and-product-formula.md#lem-78-2)<!--/ref--> (3)のべき乗則を二乗（べき指数$2$；許容データの尺度$k$とは別）に適用すれば上界が$2$倍になり、族$\bigl(\lvert\gamma(\xi_\iota)\rvert^{-2}\bigr)_{\iota \in \mathcal{I}}$は$\mathrm{HeightLe}(2 m^2 t x_1, \cdot)$を満たす。<!--ref:arithmetic-lower-bound#sec-79-2|§{n}.2-->[§79.2](#sec-79-2)<!--/ref-->で確かめた尺度不等式$2 m^2 t x_1 \le b$と<!--ref:height-product-formula#lem-78-2|第{n}章 補題 {n}.2-->[第78章 補題 78.2](./ch78-basis-completion-and-product-formula.md#lem-78-2)<!--/ref--> (1)により、同じ捻り族$(\xi_\iota)_{\iota \in \mathcal{I}}$を保ったまま$B_d := b$ととれる。
 
-ここで$B_s = 2 x_1^2 b^2$という単体の上界には$b^2$という大きな因子が含まれるにもかかわらず、総和の誤差が$b$の次数に収まるのは、欠けた本数の少なさが一本当たりの長さを打ち消す<!--mn:mn-79-3-->からである。
+ここで$B_s = 2 x_1^2 b^2$という単体の上界には$b^2$という大きな因子が含まれるにもかかわらず、補充の総費用$n'(B_s + B_d)$が$d_T$で割ると$b$以下（全体で$d_T b$以下）に収まるのは、欠けた本数の少なさが一本当たりの長さを打ち消す<!--mn:mn-79-3-->からである。
 
 ::: margin mn-79-3 | 補充列の総コストの相殺 | 欠けた本数の少なさが一本当たりの長さを打ち消す
-定理A+Bにより一次独立列の本数$n$は$(1 - 4/b^2)d_T$以上確保されているため、補う本数は$n' = d_T - n \le \frac{4}{b^2}d_T$にとどまります。この因子$4/b^2$が$B_s = 2x_1^2 b^2$の$b^2$と約分し、総コストが$O(d_T x_1^2)$に下がります。
+定理A+Bにより一次独立列の本数$n$は$(1 - 4/b^2)d_T$以上確保されているため、補う本数は$n' = d_T - n \le \frac{4}{b^2}d_T$にとどまります。この因子$4/b^2$が$B_s = 2x_1^2 b^2$の$b^2$と約分し、$B_d = b$と合わせた総費用$n'(B_s + B_d)$を$d_T$で割った量は$8x_1^2 + 4/b$以下であり、したがって$b$以下に下がります。
 :::
 
 ### 定理Cの結合
@@ -578,7 +578,7 @@ $$
 
 ### 章冒頭の問いへの答えと次章への合流
 
-たとえば$d_T = b^2$の規模で独立列が$n = b^2 - 4$本取れていれば、欠けた$n' = 4$本に$1$本あたり$B_s = 2x_1^2 b^2$の対数ノルムが掛かっても、合計は$8x_1^2 b^2 = 8x_1^2 d_T$にとどまり、$1$本ごとの大きな因子$b^2$が消えて$d_T b \le d_T\mathcal{E}$へ吸収される。
+たとえば$d_T = b^2$の規模で独立列が$n = b^2 - 4$本取れていれば、欠けた$n' = 4$本に$1$本あたり二乗ノルムの対数上界$B_s = 2x_1^2 b^2$を割り当てても、その合計上界は$8x_1^2 b^2 = 8x_1^2 d_T$にとどまり、$1$本ごとの大きな因子$b^2$が消えて$d_T b \le d_T\mathcal{E}$へ吸収される。
 
 こうして、本章冒頭の問いおよび<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->冒頭から引き継いだ$2$つの問いがすべて閉じた。第$1$に、$n$本の同じ列$y$を補助形式の生成集合から補った$n' = d_T - n$本で延長して基底$w = (y, z)$を組むことで式`(78.1)`により空間全体の行列式比$Z(1)/Z(\xi)$と結び、さらに$n' \le \frac{4}{b^2}d_T$という不足本数の上界によって補充コストの$b^2$が相殺されて誤差項$3 d_T \mathcal{E}$の中に吸収された。
 
@@ -616,9 +616,17 @@ $$
 \end{aligned}
 $$
 
-となる。したがって第$2$変数側には整化因子$u = (2 + i)$（$\lvert\iota(u)\rvert_5 = 5^{-1}$）が要る一方、共役合成$\iota'$側では$y_1$が**最初から$\iota'$-整**であり、$u' = (1)$（$\lvert\iota'(u')\rvert_5 = 1$）で済む（混合内積$M = \langle y_1, (2 + i)y_1\rangle = \frac{1}{2 - i}$は$\lvert\iota(M)\rvert_5 = 1$となり、$\lvert\iota'(u')\rvert_5\lvert\iota(u)\rvert_5 = 5^{-1}$で割ればちょうど$5^1$が復元される）。ただし<!--ref:covolume-simultaneous-index#def-74-3|第{n}章 定義 {n}.3-->[第74章 定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->の$\mathrm{IndexLe}$は素数$5$の上の全埋め込み（$\iota$も$\iota'$も含む）を単一の指数$e_5 \ge 1$で一様に抑えるため、一様評価では$5^{2e_5} = 5^2 > 5^1$と$1$乗分の余裕が生じる。
+となる。したがって第$2$変数側には整化因子$u = (2 + i)$（$\lvert\iota(u)\rvert_5 = 5^{-1}$）が要る一方、共役合成$\iota'$側では$y_1$が**最初から$\iota'$-整**であり、$u' = (1)$（$\lvert\iota'(u')\rvert_5 = 1$）で済む（混合内積$M = \langle y_1, (2 + i)y_1\rangle = \frac{1}{2 - i}$は$\lvert\iota(M)\rvert_5 = 1$となり、$\lvert\iota'(u')\rvert_5\lvert\iota(u)\rvert_5 = 5^{-1}$で割ればちょうど$5^1$が復元される）。ただし<!--ref:covolume-simultaneous-index#def-74-3|第{n}章 定義 {n}.3-->[第74章 定義 74.3](./ch74-gram-determinant-and-simultaneous-index.md#def-74-3)<!--/ref-->の$\mathrm{IndexLe}$は素数$5$の上の全埋め込み（$\iota$も$\iota'$も含む）を単一の指数$e_5 \ge 1$で一様に抑えるため、最小の$e_5 = 1$をとった一様評価では$5^{2e_5} = 5^2 > 5^1$と$1$乗分の余裕が生じる。
 
 #### 2. 不活性素数 $\ell = 3$ で等号 $2e_3$ に達する対称な例
 
-これに対し、有理数座標のベクトル$y_2 := \bigl(\frac{1}{3},\ 0\bigr)^{\mathsf{T}}$を$\ell = 3$で見ると、グラム行列式は$G(y_2) = \frac{1}{9}$で$\lvert\iota(G(y_2))\rvert_3 = 3^2$となる。有理数は複素共役で動かず$\iota'(\frac{1}{3}) = \iota(\frac{1}{3})$であるため、$\iota$でも$\iota'$でも$\bigl\lvert\iota\bigl(\frac{1}{3}\bigr)\bigr\rvert_3 = \bigl\lvert\iota'\bigl(\frac{1}{3}\bigr)\bigr\rvert_3 = 3$となり、双方に$u = u' = (3)$（最小指数$e_3 = 1$）が不可欠になって$3^{2e_3} = 3^2 = \lvert\iota(G(y_2))\rvert_3$と**等号が成立**する（<!--ex:height-product-formula#exr-78-1|第{n}章 問題 {n}.1-->[第78章 問題 78.1](../exercises/ex78.md#exr-78-1)<!--/ex--> (2)の$\ell = 2, 3$でも同様である）。したがって定理 79.1と定理Cに現れる$2\delta$の係数$2$は、決して削れない最良の係数なのである。
+これに対し、有理数座標のベクトル$y_2 := \bigl(\frac{1}{3},\ 0\bigr)^{\mathsf{T}}$を$\ell = 3$で見ると、グラム行列式は$G(y_2) = \frac{1}{9}$で$\lvert\iota(G(y_2))\rvert_3 = 3^2$となる。有理数は複素共役で動かず$\iota'(\frac{1}{3}) = \iota(\frac{1}{3})$であるため、$\iota$でも$\iota'$でも$\bigl\lvert\iota\bigl(\frac{1}{3}\bigr)\bigr\rvert_3 = \bigl\lvert\iota'\bigl(\frac{1}{3}\bigr)\bigr\rvert_3 = 3$から双方に$\lvert\iota(u)\rvert_3, \lvert\iota'(u')\rvert_3 \le 3^{-1}$（最小指数$e_3 = 1$）が不可欠になり、達成例の$1$つである$u = u' = (3)$をとれば$3^{2e_3} = 3^2 = \lvert\iota(G(y_2))\rvert_3$と**等号が成立**する（<!--ex:height-product-formula#exr-78-1|第{n}章 問題 {n}.1-->[第78章 問題 78.1](../exercises/ex78.md#exr-78-1)<!--/ex--> (2)の$\ell = 2, 3$でも同様である）。
+
+もっとも、$\mathbb{C}^2$上の$1$列の小模型で局所評価の等号を見ただけでは、実際の標的空間$\mathcal{H}_0$における定理 79.3（定理C）の式`(79.6)`で$2\delta$の係数$2$が最良であるとまでは言えない。この定式化における最良性は、有理スケーリングで直接証明できる。十分大きな$x$と許容データ$D$を固定し、<!--ref:gram-upper-bound#thm-75-3|第{n}章 定理 {n}.3-->[第75章 定理 75.3](./ch75-inert-factor-extraction-and-gram-upper-bound.md#thm-75-3)<!--/ref-->により定理 79.3の仮定を満たす$n \ge 1$の組$(y, c, \delta)$を$1$つとる。任意の正整数$h \in \mathbb{N}$に対し$y' := 3^{-h}y = (3^{-h}y_1, \dots, 3^{-h}y_n)$も一次独立である。各$\sigma \in \operatorname{Aut}(\mathbb{C})$は有理倍率$3^{-h}$を固定するため、無捻り像について$\det G_\sigma(y') = 3^{-2nh}\det G_\sigma(y)$が成り立ち、$c' := c - 2nh\log 3$が$\mathrm{CovolumeLe}(y', c')$を満たす。一方、$y_k = 3^h y'_k$に<!--ex:covolume-simultaneous-index#exr-74-2|第{n}章 問題 {n}.2-->[第74章 問題 74.2](../exercises/ex74.md#exr-74-2)<!--/ex--> (2)を$A = 3^h I_n$（$\lvert\det A\rvert = 3^{nh}$）で適用すれば（直接には$y$の各行結合行列$u$を$3^h u$に置き換え、$e_3$に$nh$を加えれば）、$\delta' := \delta + nh\log 3$が$\mathrm{IndexLe}(y', \delta')$を満たす。もし固定した$D$のもとで定理 79.3の仮定を満たす全許容組について係数$\lambda < 2$で$d_T(h_{\mathrm{main}} - 3\mathcal{E}) \le c + \lambda\delta$が成り立てば、組$(y', c', \delta')$に対する右辺
+
+$$
+c' + \lambda\delta' = c + \lambda\delta - (2 - \lambda)nh\log 3
+$$
+
+は$2 - \lambda > 0,\ n \ge 1,\ \log 3 > 0$より十分大きな$h \in \mathbb{N}$で固定左辺$d_T(h_{\mathrm{main}} - 3\mathcal{E})$より小さくなり矛盾する。これが全許容組に対する定理 79.3（定理C）の定式化での最良性である。
 :::
