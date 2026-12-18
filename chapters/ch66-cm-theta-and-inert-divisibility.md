@@ -2,7 +2,7 @@
 
 <!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->では、総定値ユニタリ群上の代数的保型形式空間にレベル精密化で不変な質量重み付き内積を定め、同じ属のエルミート格子の重み付き平均から上半平面上のテータ級数$\Theta(f)(\tau)$（$\tau \in \mathbb{H}$）を作る$1$変数模型を調べた。後続のテータリフト鎖へ持ち越す基盤はこの質量と質量重み付き内積であり、あの$2$類模型で最初の$2$係数から見えた単射性が一般のリフト鎖に持ち込めるわけではない。第XIII部（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）の課題は、後続のリフト評価を支えるCMテータ関数の局所的な可除性模型と許容データを整えることにある。
 
-まず<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 §{n}.4 系 {n}.1-->[第51章 §51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の目標を簡潔に確認しておこう。対象法$q' \in \mathbb{N}$と補助法$q_0 = 18480 q'$（$d_0 = q_0/2 - 1$）、素数$d \equiv d_0 \pmod{q_0}$、および境界の実数$\beta \in (\frac{1}{2}, 1)$を固定する。ここで$\beta$は右半平面を切り出す境界の実数であって、実零点や特定の零点そのものではない。仮定するのではなくこれから示すべき目標は、各素数$d \equiv d_0 \pmod{q_0}$ごとに、十分大きなすべての実数$u \ge X_d$で片側上界$R_{q_0}(u) \le u^{\beta - 1}$を成り立たせることである。<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->まででこの上界を作り、<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->を用いれば、実零点に限らず半平面$\operatorname{Re}(s) > \beta$（$s \ne 1$）全体での無零点性へ帰着され、さらに$\beta \in (\frac{1}{2}, 1)$を任意に動かして境界を$\frac{1}{2}$へ押し下げられる。そのために独立列に対するグラム行列式（張る体積そのものではなく体積の二乗にあたる量）を上下から挟み込む骨格は、次の四段階からなる。
+まず<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 §{n}.4 系 {n}.1-->[第51章 §51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の目標を簡潔に確認しておこう。対象法$q' \in \mathbb{N}$と境界の実数$\beta \in (\frac{1}{2}, 1)$を任意に固定し、補助法$q_0 = 18480 q'$（$d_0 = q_0/2 - 1$）とおく。ここで$\beta$は右半平面を切り出す境界の実数であって、実零点や特定の零点そのものではない。仮定するのではなくこれから示すべき目標は、各素数$d \equiv d_0 \pmod{q_0}$ごとに、ある閾値$X_d \ge 1$（$q', \beta, d$に依存してよい）をとって、すべての実数$u \ge X_d$で片側上界$R_{q_0}(u) \le u^{\beta - 1}$を成り立たせることである。<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->まででこの上界を作れば、<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->と誘導指標の零点一致により、法$q'$のすべてのディリクレ指標$\chi \bmod q'$（誘導指標を含む）の$L$関数$L(s, \chi)$について半平面$\operatorname{Re}(s) > \beta$（$s \ne 1$）での無零点性が得られ、最後にすべての$q' \in \mathbb{N}$と$\beta \in (\frac{1}{2}, 1)$にわたって<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->を適用することでディリクレGRH（$q' = 1$でリーマン予想）が従う。そのために独立列に対するグラム行列式（<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->で定める複素内積に関する体積の二乗にあたる量）を上下から挟み込む骨格は、次の四段階からなる。
 
 1. **どの素数が効くかの選別**
    補助組$P = (q_0, d)$に付随する虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の分解法則を使い、不活性素数・分解素数・分岐素数のそれぞれでどの種の評価が使えるかを切り分ける。
@@ -11,9 +11,9 @@
 3. **疎配置と許容データの同時確保**
    ベーレントの球面に基づく疎配置で座標衝突を抑えつつ、二尺度重みや窓条件を満たす素数などの許容データを十分大きな自然数$x$ごとに同時に確保する（<!--ch:behrend-iwasawa-tower..admissible-data-scales-->[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）。ただし第XIII部（<!--ch:cm-theta-behrend..admissible-data-scales-->[第66章](./ch66-cm-theta-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->）で示すのはこの局所模型と許容データまでであり、独立列の存在や全リフトの算術的評価まで示すわけではない（後の定理Aへの一般化は原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の入力である）。
 4. **同じ独立列での上下界の突き合わせと実数補間**
-   第XIV部・第XV部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、まず<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の定理Bで独立方向を確保し、<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で原典の定理Aと合わせて短い独立列$y$を選び直すことで、体積の二乗にあたるグラム行列式の対数上界（素数冪残差が負号付きで入る）を得る。続いて<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->でその**同じ列$y$**に対して積公式から算術的下界を導く。先に選んだ同じ列$y$に対する上界と下界をこの順で突き合わせるからこそ、共通の主項が相殺して残差の上界が得られる。<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で離散尺度の残差を取り出した後も副尺度項の処理と実数への補間が一段残り、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の目標を満たす。
+   第XIV部・第XV部（<!--ch:theta-kernels-seesaw..grh-rh-completion-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、まず<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の定理Bで独立方向を確保し、<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->で原典の定理Aと合わせて短い独立列$y$を選び直すことで、<!--ch:covolume-simultaneous-index-->[第74章](./ch74-gram-determinant-and-simultaneous-index.md)<!--/ch-->で定める複素内積に関する体積の二乗にあたるグラム行列式の対数上界（素数冪残差が負号付きで入る）を得る。続いて<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->でその**同じ列$y$**に対して積公式から算術的下界を導く。先に選んだ同じ列$y$に対する上界と下界をこの順で突き合わせるからこそ、共通の主項が相殺して残差の上界が得られる。<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->で離散尺度の残差を取り出した後も副尺度項の処理と実数への補間が一段残り、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ref:quadratic-twist-reduction#cor-51-1|第{n}章 系 {n}.1-->[第51章 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の目標を満たす。
 
-では、標数$0$の数体上で「高階微分による高い可除性」への第一歩をどう踏み出すのか。<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、標数$p$で$p$乗写像が加法を保つ性質とハッセ微分作用素を組み合わせて高い重複度を得たが、標数$0$では$p$乗が加法的でなく同じ手は使えない。そこで第XIII部の入口となる本章では、周期尺度$J$で変数を正規化したCMテータ関数の**原点での高階偏微分と全素数での$p$進整性**に焦点を絞る。具体的には、$1$変数の平行移動が座標モーメントを取り出す仕組みと円分CM体の設定（<!--ref:cm-theta-behrend#sec-66-1|§{n}.1-->[§66.1](#sec-66-1)<!--/ref-->）、周期尺度$J$の定義とノルム変換（<!--ref:cm-theta-behrend#sec-66-2|§{n}.2-->[§66.2](#sec-66-2)<!--/ref-->）、および形式べき級数の原点微分と係数整性から従う初等的な$p$進整性定理（<!--ref:cm-theta-behrend#sec-66-3|§{n}.3-->[§66.3](#sec-66-3)<!--/ref-->）を本書で証明したうえで、実際のCMテータ級数の原点微分が全素数で$p$整になるという原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の深い算術的入力を導入して$\mathcal{O}_{\mathbb{C}_p}$係数の微分作用素へ拡張する（<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->）。形式的な展開係数の整性から初等的に言える範囲と、分母が現れ得るCMテータ級数に対する原典の算術的評価とを明確に切り分け、続く<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で正の付値下界を議論する土台を整えよう。
+では、標数$0$の数体上で「高階微分による高い可除性」への第一歩をどう踏み出すのか。<!--ch:hasse-derivatives..stepanov-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、標数$p$で$p$乗写像が加法を保つ性質とハッセ微分作用素を組み合わせて高い重複度を得たが、標数$0$では$p$乗が加法的でなく同じ手は使えない。そこで第XIII部の入口となる本章では、周期尺度$J$で変数を正規化したCMテータ関数の**原点での高階偏微分と全素数での$p$進整性**に焦点を絞る。具体的には、$1$変数の平行移動が座標モーメントを取り出す仕組みと円分CM体の設定（<!--ref:cm-theta-behrend#sec-66-1|§{n}.1-->[§66.1](#sec-66-1)<!--/ref-->）、原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部結果である周期尺度$J$の絶対値公式$\lvert J\rvert^2 = 1/\Omega$を導入したうえでの初等的なノルム変換（<!--ref:cm-theta-behrend#sec-66-2|§{n}.2-->[§66.2](#sec-66-2)<!--/ref-->）、および形式べき級数の原点微分と係数整性から従う初等的な$p$進整性定理（<!--ref:cm-theta-behrend#sec-66-3|§{n}.3-->[§66.3](#sec-66-3)<!--/ref-->）を順に証明したのち、実際のCMテータ級数の原点微分が各素数$p$の標準データと基準尺度のもとで$p$整になるという原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の算術的入力を導入して$\mathcal{O}_{\mathbb{C}_p}$係数の微分作用素へ拡張する（<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->）。形式的な展開係数の整性から初等的に言える範囲と、分母が現れ得るCMテータ級数に対する原典の算術的評価とを明確に切り分け、続く<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で正の付値下界を議論する土台を整えよう。
 
 ---
 
@@ -31,7 +31,7 @@
 $18480 \mid q_0$に対する虚$2$次体$\mathbb{Q}(\sqrt{-d})$での素数分解条件と、円分体における素イデアル分解。
 
 ### 2次体の整基底とCM体の内在的複素共役 | <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#prop-55-1|第{n}章 命題 {n}.1-->[第55章 命題 55.1](./ch55-cm-fields-and-inert-primes.md#prop-55-1)<!--/ref-->
-虚$2$次体の整基底・ノルム・基本平行四辺形面積、および内在的複素共役によるCM体の特徴づけ。
+虚$2$次体の整数環・整基底・ノルム、および内在的複素共役によるCM体の特徴づけ。
 
 ### 格子テータ級数とCM体上のエルミート空間 | <!--ref:lattice-poisson-theta#def-58-4|第{n}章 定義 {n}.4-->[第58章 定義 58.4](./ch58-lattice-poisson-and-theta-series.md#def-58-4)<!--/ref-->・<!--ref:hermitian-lattices#def-62-1|第{n}章 定義 {n}.1-->[第62章 定義 62.1](./ch62-hermitian-lattices-and-definite-unitary.md#def-62-1)<!--/ref-->
 上半平面上の格子テータ級数と、CM体上の総正定値エルミート空間の枠組み。
@@ -67,7 +67,7 @@ $$
 \vartheta_1''(0) = \sum_{n \in \mathbb{Z}} n^2 e^{-\pi n^2} = 2\sum_{n=1}^{\infty} n^2 e^{-\pi n^2} > 0
 $$
 
-となる。このように平行移動した座標$n - \frac{z}{2\pi}$に対する原点微分は格子ベクトルの座標モーメント$\sum_{n \in \mathbb{Z}} n^k e^{-\pi n^2}$を取り出す操作にほかならない。実際、<!--ex:cm-theta-behrend#exr-66-1|問題 {n}.1-->[問題 66.1](../exercises/ex66.md#exr-66-1)<!--/ex--> (1)で示す通り$\vartheta_1''(0)/\vartheta_1(0) = \frac{1}{4\pi}$が成り立つが、この比には超越数$\pi$の因子がむき出しのまま残っている。$\pi$を含んだ複素数に$p$進付値を直接測ることはできないから、高次元のテータ級数$\Theta_f(z)$では変数$z$にCM周期に由来する尺度$J$を掛けて超越因子を吸収しておく必要がある。こうして変数を周期尺度$J$でスケーリングして整えることで、<!--ref:cm-theta-behrend#sec-66-3|§{n}.3-->[§66.3](#sec-66-3)<!--/ref-->・<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->の$p$進整性評価と<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の正規形を使えるようになる<!--mn:mn-66-1-->。
+となる。このように平行移動したガウス和に外側の因子$\exp\bigl(\frac{z^2}{4\pi}\bigr)$を掛けた$\vartheta_1(z)$の原点微分は、格子ベクトルの座標モーメント$\sum_{n \in \mathbb{Z}} n^k e^{-\pi n^2}$を取り出す操作にほかならない。実際、<!--ex:cm-theta-behrend#exr-66-1|問題 {n}.1-->[問題 66.1](../exercises/ex66.md#exr-66-1)<!--/ex--> (1)で示す通り$\vartheta_1''(0)/\vartheta_1(0) = \frac{1}{4\pi}$と計算できる。もっとも、後述の<!--ref:cm-theta-behrend#sec-66-3|§{n}.3-->[§66.3](#sec-66-3)<!--/ref-->で環準同型$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$を一つ選べば展開の各係数を$\mathbb{C}_p$へ移すこと自体はできるものの、複素平面での級数収束だけでは値の$p$整性は保証されず、$\pi$などの因子を含む無正規化の式のままでは後述の算術的評価を適用できない。高次元のテータ級数$\Theta_f(z)$において、変数を周期尺度$J$でスケーリングして整えることで初めて、原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の算術的な$p$進整性評価（<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->）とCM正規形（<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->）を適用できるようになる<!--mn:mn-66-1-->。
 
 ::: margin mn-66-1 | 変数の役割の違い | 変数を周期尺度$J$でスケーリングして整える
 <!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の格子テータ級数は上半平面の変数$\tau$の関数ですが、本章の$\Theta_f(z)$は平行移動の複素座標$z$を変数にとります。後述の評価を適用できるよう、基準の周期尺度$J$を座標$z$に掛けて正規化します。
@@ -77,9 +77,9 @@ $$
 
 ### 補助組 $P = (q_0, d)$・円分CM体 $E$ と無限素点の座標
 
-<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の二重フィルタと<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->の分解法則を受けて、**ルーク・サーナウ**（Luke Sernau）らによる短縮版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)が用いる数体・CM型・標準エルミート空間を定めよう。ここで記号$\tau$の役割の変化を明確にしておく。<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->までの保型形式の文脈では$\tau \in \mathbb{H}$が上半平面上の複素変数であったが、本章以降は**CM型$\Phi = (\mathbb{Z}/q_1\mathbb{Z})^\times$の元$\tau$**——すなわち円分CM体$E = K(e(1/q_1))$の無限素点（複素埋め込み）を添字づける指標——へと役割が切り替わり、保型パラメータの側の変数には$z = (z_\tau)_{\tau \in \Phi}$を用いる。また下の定義 66.1 における標準エルミート形式$f$・格子埋め込み$\theta$・平行移動行列$\varrho(z)$は、上のような$1$変数平行移動$n - \frac{z}{2\pi}$を高次元のCM座標に拡張する写像である。$\theta$と$f$が格子上のエルミート計量を与え、$\varrho(z)$が各CM座標$\tau \in \Phi$に独立な移動量$z_\tau$を入れて和$\Theta_f(z)$から座標$\tau$ごとのモーメントを切り出す。
+<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の二重フィルタと<!--ch:prime-splitting-quadratic-->[第54章](./ch54-prime-splitting-and-quadratic-laws.md)<!--/ch-->の分解法則を受けて、**ルーク・サーナウ**（Luke Sernau）らによる短縮版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)が用いる数体・CM型・標準エルミート空間を定めよう。ここで記号$\tau$の役割の変化を明確にしておく。<!--ch:mass-inner-product-theta-->[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->までの保型形式の文脈では$\tau \in \mathbb{H}$が上半平面上の複素変数であったが、本章以降では円分CM体$E = K(e(1/q_1))$の複素共役をなす埋め込みの対それぞれから$K$上で$\iota_K$となる埋め込み$\sigma_\tau$を選んだ**CM型$\Phi$の添字$\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times$**（指標ではない）を表し、微分する側の複素変数には$z = (z_{\tau, i})_{\tau \in \Phi,\, 1 \le i \le n}$を用いる。下の定義 66.1 では、$V.\mathrm{finitePart}$に属するテストベクトル$f$にハイゼンベルク平行移動作用$\varrho(z)$を施してテータ汎関数$\theta$を作用させ、ガウス補正因子$\exp(\lVert z\rVert^2/2)$を掛けて$\Theta_f(z)$を作る（因子$\exp(\lVert z\rVert^2/2)$自体は$\lVert z\rVert^2 = \sum_{\tau, i} \lvert z_{\tau, i}\rvert^2$に複素共役も含み正則ではないが、補正後の積$\Theta_f(z)$全体が各座標$z_{\tau, i}$について正則な整関数になることが[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部入力である）。先ほどの$1$変数例$\vartheta_1(z)$とは、平行移動の変数に沿って原点で微分する点が共通している。
 
-なお本節では、標準エルミート空間の条件`IsStd`、整テータ関数$\Theta_f$と直線テイラー展開の定理`taylor_line_eq_subst_jetSeries`、ならびに周期尺度`jetScale`の絶対値公式`norm_jetScale_sq`を[`[Ser26]`](../references/bibliography.md#bib-ser26)から用い、非分解素数に対する$p \nmid q_1$、$K \cap \mathbb{Q}(e(1/q_1)) = \mathbb{Q}$と$E$のCM体構造、および命題 66.1 のノルム変換を本書で証明する。
+なお本節では標準エルミート空間の条件`IsStd`および整テータ関数$\Theta_f$と直線テイラー展開の定理`taylor_line_eq_subst_jetSeries`を[`[Ser26]`](../references/bibliography.md#bib-ser26)から用い、非分解素数に対する$p \nmid q_1$、$K \cap \mathbb{Q}(e(1/q_1)) = \mathbb{Q}$、および$E$のCM体構造を本書で証明する（周期尺度`jetScale`の絶対値公式`norm_jetScale_sq`は次節<!--ref:cm-theta-behrend#sec-66-2|§{n}.2-->[§66.2](#sec-66-2)<!--/ref-->で[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部結果として導入し、そこから従う命題 66.1 の初等的なノルム変換と区別する）。
 
 <a id="def-66-1"></a>
 > **定義 66.1（補助組 $P = (q_0, d)$・円分CM体 $E$・CM型 $\Phi$ とテータ核 $\Theta_f$）**
@@ -106,17 +106,17 @@ $$
 > 3. **CM型 $\Phi$ の単元群との同一視**
 >    体埋め込みの集合$\Phi := \{\sigma\colon E \hookrightarrow \mathbb{C} : \sigma|_K = \iota_K\}$をとる。各$\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times$に対し$\sigma_\tau|_K = \iota_K$かつ$\sigma_\tau\bigl(e(1/q_1)\bigr) := e(\tau/q_1)$を満たす埋め込み$\sigma_\tau \in \Phi$を通じて、$\Phi$を$(\mathbb{Z}/q_1\mathbb{Z})^\times$と同一視する（添字$\tau \in (\mathbb{Z}/q_1\mathbb{Z})^\times$は上半平面の変数$\tau \in \mathbb{H}$と文脈で区別する）。
 > 4. **標準エルミート空間 $V$ と整テータ関数 $\Theta_f(z)$**
->    階数$n \in \mathbb{N}$に対し、$V$を$E$上の標準エルミート空間（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`IsStd`、すなわちすべての実素点で符号がすべて正の$(n, 0)$であり、局所エルミート構造を指定するアデールの基点が単位元$1$である総正定値エルミート空間）とする。無限素点$\Phi$上の座標空間$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$の元$z = (z_{\tau, i})_{\tau \in \Phi,\, 1 \le i \le n}$にユークリッドノルム$\lVert z\rVert^2 := \sum_{\tau \in \Phi}\sum_{i=1}^n \lvert z_{\tau, i}\rvert^2$を定める。
+>    階数$n \in \mathbb{N}$に対し、$V$を$E$上の標準エルミート空間（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`IsStd`、すなわちすべての無限素点で符号がすべて正の$(n, 0)$であり、局所エルミート構造を指定するアデールの基点が単位元$1$である総正定値エルミート空間）とする。無限素点$\Phi$上の座標空間$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$の元$z = (z_{\tau, i})_{\tau \in \Phi,\, 1 \le i \le n}$にユークリッドノルム$\lVert z\rVert^2 := \sum_{\tau \in \Phi}\sum_{i=1}^n \lvert z_{\tau, i}\rvert^2$を定める。
 >
->    [`[Ser26]`](../references/bibliography.md#bib-ser26)のテータ汎関数$\theta$と無限成分上のハイゼンベルク平行移動作用$\varrho(z)$を用いて、$V$上のテストベクトル$f$に対し$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$上の整関数$\Theta_f$を
+>    [`[Ser26]`](../references/bibliography.md#bib-ser26)において真空ベクトルの有限成分ハイゼンベルク平行移動たちが張る複素線形包を$V.\mathrm{finitePart}$と記す。テストベクトル$f \in V.\mathrm{finitePart}$に対し、[`[Ser26]`](../references/bibliography.md#bib-ser26)のテータ汎関数$\theta$と無限成分上のハイゼンベルク平行移動作用$\varrho(z)$を用いて
 >
 >    $$
 >    \Theta_f(z) := \theta\bigl(\varrho(z)f\bigr)\exp\!\left(\frac{\lVert z\rVert^2}{2}\right)
 >    $$
 >
->    で定義する。
+>    と定める（これが各変数$z_{\tau, i}$について$\mathbb{C}^{\Phi \times \{1, \dots, n\}}$上の整関数になることは[`[Ser26]`](../references/bibliography.md#bib-ser26)の入力である）。
 
-定義 66.1 (2), (3)の整合性を手で証明しよう。まず$2 \mid q_0$かつ$3 \mid q_0$（$18480 \mid q_0$）であり、$q_1 = 3\ell_0 2^s q_0$に加わる新たな素因数は$2$と$3$だけだから、$q_1$と$q_0$はまったく同じ素因数集合を持つ。したがって素数$p \in \mathcal{P}$が$K$で分解しない（$\chi_{-d}(p) \ne +1$、すなわち不活性または分岐$p = d$）ならば、<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref--> (2)の対偶により$p \nmid q_0$、ゆえに自動的に
+定義 66.1 (2), (3)の整合性を手で証明しよう。まず$18480 \mid q_0$より$2$と$3$はすでに$q_0$を割っており、$q_1 = 3\ell_0 2^s q_0$（$\ell_0 = 3^{\lfloor\log_3 s\rfloor + 4}$）で新たな素因数は一つも加わらないから、$q_1$と$q_0$はまったく同じ素因数集合を持つ。したがって素数$p \in \mathcal{P}$が$K$で分解しない（$\chi_{-d}(p) \ne +1$、すなわち不活性または分岐$p = d$）ならば、<!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref--> (2)の対偶により$p \nmid q_0$、ゆえに自動的に
 
 $$
 p \nmid q_1
@@ -157,7 +157,7 @@ $$
 
 最小の補助組$q_0 = 18480,\ d = 9239$（<!--ref:prime-splitting-quadratic#sec-54-4|第{n}章 §{n}.4-->[第54章 §54.4](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-4)<!--/ref-->）で$s = 1$（$\ell_0 = 3^4 = 81$）とおくと、$q_1 = 3 \cdot 81 \cdot 2^1 \cdot 18480 = 8{,}981{,}280$となる（$s = 1$は仕組みを調べる最小例であり、<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->以降で十分大きい$x$に合わせてとる$s$とは異なる）。
 
-また[`[Ser26]`](../references/bibliography.md#bib-ser26)において、真空ベクトルの有限成分ハイゼンベルク平行移動たちが張る複素線形包を`V.finitePart`と記す。テストベクトル$f \in V.\mathrm{finitePart}$に対して、定理`taylor_line_eq_subst_jetSeries`により、任意の倍率$a \in \mathbb{C}$と方向$v = (v_{\tau, i}) \in \mathbb{C}^{\Phi \times \{1, \dots, n\}}$に対する$1$変数関数$t \mapsto \Theta_f(a t v)$の原点$t = 0$におけるテイラー展開は、倍率$a$込みで定まる多変数形式べき級数`V.jetSeries a f`（数式では$V.\mathrm{jetSeries}\;a\;f$）に$z_{\tau, i} = t v_{\tau, i}$を代入した級数と一致する（なお$V$の各因子および$\Theta_f$の表現論的構成の詳細は[`[Ser26]`](../references/bibliography.md#bib-ser26)による）。
+また定義 66.1 (4)のテストベクトル$f \in V.\mathrm{finitePart}$に対して、[`[Ser26]`](../references/bibliography.md#bib-ser26)の定理`taylor_line_eq_subst_jetSeries`により、任意の倍率$a \in \mathbb{C}$と方向$v = (v_{\tau, i}) \in \mathbb{C}^{\Phi \times \{1, \dots, n\}}$に対する$1$変数関数$t \mapsto \Theta_f(a t v)$の原点$t = 0$におけるテイラー展開は、倍率$a$込みで定まる多変数形式べき級数`V.jetSeries a f`（数式では$V.\mathrm{jetSeries}\;a\;f$）に$z_{\tau, i} = t v_{\tau, i}$を代入した級数と一致する（なお$V$の各因子および$\theta, \varrho(z), \Theta_f$の表現論的構成の詳細は[`[Ser26]`](../references/bibliography.md#bib-ser26)による）。
 
 ---
 
@@ -166,16 +166,16 @@ $$
 
 ::: prereq
 ### 実非主指標の非消滅 | <!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->
-実奇原始指標$\chi_{-d}$に対して$L(1, \chi_{-d}) > 0$であること（これにより$\Omega_0$や対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$の分母が消えない）。
+実奇原始指標$\chi_{-d}$に対して$L(1, \chi_{-d}) > 0$であること（これにより量$\Omega$に現れる対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$の分母が消えない；なおCM周期$\Omega_0 \in \mathbb{C}^\times$の非零性は周期格子の定義による別事項である）。
 
 ### 2次体の整基底とノルム | <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->
-虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の整数環$\mathcal{O}_K$と類数・基本平行四辺形面積。
+虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の整数環$\mathcal{O}_K$、整基底、およびノルム（基本平行四辺形の面積は本節で計算する）。
 
 ### CM座標とエルミート空間 | <!--ref:cm-theta-behrend#def-66-1|§{n}.1 定義 {n}.1-->[§66.1 定義 66.1](#def-66-1)<!--/ref-->
-補助組$P = (q_0, d)$、虚$2$次体の複素埋め込み$\iota_K\colon K \hookrightarrow \mathbb{C}$、円分CM体$E = K(e(1/q_1))$とCM埋め込み$\Phi$、および標準エルミート空間$V$（基準尺度$J$を導入したノルム変換は本節の命題 66.1 で初めて証明する）。
+補助組$P = (q_0, d)$、虚$2$次体の複素埋め込み$\iota_K\colon K \hookrightarrow \mathbb{C}$、円分CM体$E = K(e(1/q_1))$とCM埋め込み$\Phi$、および標準エルミート空間$V$（基準尺度$J$の絶対値公式は本節で外部結果として導入し、そこから従うノルム変換を命題 66.1 で証明する）。
 :::
 
-<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->の$p$進評価や<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->のCM正規形を適用できるよう、変数$z$に掛かる基準の周期尺度$J$を定めよう。<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref--> (2)より、$\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\frac{1 + \sqrt{-d}}{2}$の埋め込み像$\iota_K(\mathcal{O}_K) \subset \mathbb{C}$の基本平行四辺形面積（余体積）は$\frac{\sqrt{d}}{2}$である。したがってCM楕円曲線に付随するCM周期$\Omega_0 \in \mathbb{C}^\times$による周期格子$\Omega_0\,\iota_K(\mathcal{O}_K) \subset \mathbb{C}$は
+<!--ref:cm-theta-behrend#sec-66-4|§{n}.4-->[§66.4](#sec-66-4)<!--/ref-->の$p$進評価や<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->のCM正規形を適用できるよう、変数$z$に掛かる基準の周期尺度$J$を定めよう。<!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref--> (2)より$\mathcal{O}_K = \mathbb{Z} \oplus \mathbb{Z}\frac{1 + \sqrt{-d}}{2}$であり、$\iota_K(1) = 1,\ \iota_K\bigl(\frac{1 + \sqrt{-d}}{2}\bigr) = \frac{1 + i\sqrt{d}}{2}$は底辺$1$・高さ$\frac{\sqrt{d}}{2}$を張るから、埋め込み像$\iota_K(\mathcal{O}_K) \subset \mathbb{C}$の基本平行四辺形面積（余体積）は$1 \cdot \frac{\sqrt{d}}{2} = \frac{\sqrt{d}}{2}$と計算できる。したがってCM楕円曲線に付随するCM周期$\Omega_0 \in \mathbb{C}^\times$による周期格子$\Omega_0\,\iota_K(\mathcal{O}_K) \subset \mathbb{C}$は
 
 $$
 \operatorname{covol}\bigl(\Omega_0\,\iota_K(\mathcal{O}_K)\bigr) = \frac{\lvert\Omega_0\rvert^2\sqrt{d}}{2}
@@ -247,7 +247,7 @@ $\mathbb{Z}_p$と$\mathbb{Q}_p$上の$p$進付値の基本性質。
 $K, E, \Phi$および$V$上の$\Theta_f(z)$と`jetSeries`の定義。
 :::
 
-ここで注意すべきなのは、複素数値関数の「連続性」をそのまま$p$進完備体$\mathbb{C}_p$へ持ち込むことはできないという点である。$\mathbb{C}_p$の$p$進絶対値は有理数乗$p^{\mathbb{Q}}$（特に$1/p$の冪など分数次の指数）まで許し、しかも$1, 1/p, 1/p^2, \dots$は実数としては$0$に近づいても$p$進ノルムとしては発散する。したがって収束半径の議論はいったん脇へ置き、まずは多変数形式べき級数$F(z) = \sum_{\nu} c_\nu z^\nu \in \mathbb{C}_p[[z]]$という純代数的な枠組みの上で、階乗$\nu!$を掛け合わせた原点微分$(\partial^\nu F)(0) = \nu!\,c_\nu$の$p$進整性を定式化しよう。
+ここで注意すべきなのは、複素数値関数の「連続性」をそのまま$p$進完備体$\mathbb{C}_p$へ持ち込むことはできないという点である。$\mathbb{C}_p$の$p$進絶対値は$\lvert\sqrt{p}\rvert_p = p^{-1/2}$のように有理数乗$p^{\mathbb{Q}}$（分数次の指数）まで値をとり、しかも$1, 1/p, 1/p^2, \dots$は実数としては$0$に近づいても$p$進ノルムとしては$1, p, p^2, \dots$と発散する。したがって収束半径の議論はいったん脇へ置き、まずは多変数形式べき級数$F(z) = \sum_{\nu} c_\nu z^\nu \in \mathbb{C}_p[[z]]$という純代数的な枠組みの上で、階乗$\nu!$を掛け合わせた原点微分$(\partial^\nu F)(0) = \nu!\,c_\nu$の$p$進整性を定式化しよう。
 
 ### $p$進絶対値の小ささと通常の大きさ・$\mathbb{C}_p$の規約
 
@@ -294,7 +294,7 @@ $$
 第$2$に、$\iota_p\colon \mathbb{C} \to \mathbb{C}_p$は純粋に代数的な環準同型であり**連続写像ではない**。たとえば有理数列$p^{-k}$は通常の絶対値では$0$へ収束するが、$p$進ノルムは$\lvert p^{-k}\rvert_p = p^k$と発散する。そのため解析的無限和の記号を$\iota_p$でそのまま移送せず、定義 66.2 (2)のように原点での形式べき級数の各係数を$\iota_p$で移して扱う<!--mn:mn-66-3-->。
 
 ::: margin mn-66-3 | 代数準同型と距離の違い | 原点での形式べき級数の各係数を$\iota_p$で移して扱う
-$\mathbb{C}$の通常距離と$\mathbb{C}_p$の$p$進距離はまったく両立しません。そのため級数和を保ったまま$\iota_p$を通すことはできず、原点テイラー展開の各係数という代数的なデータだけを取り出してから$\iota_p$を施します。
+$\mathbb{C}$の通常距離と$\mathbb{C}_p$の$p$進距離は両立せず、$\iota_p$は連続ではありません。そのため無限級数の和に$\iota_p$をそのまま通せる保証は一般になく、原点テイラー展開の各係数という代数的なデータを取り出してから$\iota_p$を施します。
 :::
 
 第$3$に、$p$整性（$\mathcal{O}_{\mathbb{C}_p}$への所属）は素数$p$ごとの局所条件であり、たとえば$p = 19$では$v_{19}(1/2) = 0$ゆえ$\frac{1}{2} \in \mathcal{O}_{\mathbb{C}_{19}}$だが$\frac{1}{2} \notin \mathbb{Z}$である。第$4$に、$2$変数$\nu = (2, 3)$では$\lvert\nu\rvert = 5,\ \nu! = 2!\,3! = 12$、$\partial_1^2\partial_2^3(z_1^2 z_2^3) = 12$となる。
@@ -313,7 +313,7 @@ $$
 
 <a id="thm-66-1"></a>
 > **定理 66.1（多変数形式べき級数の原点微分・斉次変換と $p$ 進整性）**
-> 有限添字集合$I$上の変数$z = (z_j)_{j \in I}$に関する形式べき級数$F(z) = \sum_{\nu \in \mathbb{Z}_{\ge 0}^I} c_\nu z^\nu \in \mathbb{C}_p[[z]]$と、次数$l \in \mathbb{Z}_{\ge 0}$の同次多項式$Q(z) = \sum_{\lvert\nu\rvert = l} Q_\nu z^\nu \in \mathbb{C}_p[z]$を考える。
+> 有限添字集合$I$上の変数$z = (z_j)_{j \in I}$に関する形式べき級数$F(z) = \sum_{\nu \in \mathbb{Z}_{\ge 0}^I} c_\nu z^\nu \in \mathbb{C}_p[[z]]$と、次数$l \in \mathbb{Z}_{\ge 0}$の斉次多項式$Q(z) = \sum_{\lvert\nu\rvert = l} Q_\nu z^\nu \in \mathbb{C}_p[z]$を考える。
 >
 > 1. **原点微分公式とスケーリング則**
 >    形式偏微分による原点評価は
@@ -410,7 +410,7 @@ $$
 >
 >    が成り立つ。
 > 2. **一般の $c \in \mathbb{C}$ に対する斉次スケール評価**
->    任意の$l \in \mathbb{Z}_{\ge 0}$次同次多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$と任意の$c \in \mathbb{C}$に対し、
+>    任意の$l \in \mathbb{Z}_{\ge 0}$次斉次多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$と任意の$c \in \mathbb{C}$に対し、
 >
 >    $$
 >    \Bigl\lvert \bigl(Q(\partial)F_{f, cJ}\bigr)(0) \Bigr\rvert_p \le \left\lvert \iota_p\!\left(\frac{c}{\iota_K(\overline{\delta})\,d}\right)\right\rvert_p^l
@@ -428,7 +428,7 @@ $$
 
 ここで$3$点を明確にしておこう。第$1$に、命題 66.2 の(1)と全次数$l \in \mathbb{Z}_{\ge 0}$にわたる(2)は互いに導き合える。(2)を全次数$l$で既知とすれば、$c = c_0$とおいて一般の$Q = \sum_l Q_l \in \mathcal{O}_{\mathbb{C}_p}[z]$を斉次成分$Q_l$へ分解し、強三角不等式を適用して(1)を回収できる。逆に(1)からも、$h := \iota_p(c/c_0)$に対する$F_{f, cJ}(z) = F_{f, c_0 J}(hz)$と定理 66.1 (1)のスケーリング則を単項式ごとに適用することで(2)が従う。
 
-ここで**形式計算と実際の算術的整性の違い**もはっきり分けておこう。定理 66.1 は「展開係数$c_\nu$が最初からすべて$p$整であれば、原点微分$Q(\partial)F(0)$も$p$整である」という**形式べき級数環上の初等的な推論**にすぎない。これに対して命題 66.2 が主張しているのは、実際のCMテータ級数$F_{f, c_0 J}(z)$について、分解素数・分岐素数・不活性素数を含む**すべての素数$p \in \mathcal{P}$**で原点微分が$p$整になるという深い算術的事実（`norm_jet_jetSeries_le_one`）である。この性質は定理 66.1 だけからも、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で扱う非分解素数限定の正規形計算だけからも自動的に得られるものではない。
+ここで**形式計算と実際の算術的整性の違い**もはっきり分けておこう。定理 66.1 は「展開係数$c_\nu$が最初からすべて$p$整であれば、原点微分$Q(\partial)F(0)$も$p$整である」という**形式べき級数環上の初等的な推論**にすぎない。これに対して命題 66.2 (1)が主張しているのは、分解素数・分岐素数・不活性素数を含む**すべての素数$p \in \mathcal{P}$**において、各素数$p$（と$\iota_p$）ごとにその$p$の標準データ$f \in \mathrm{standardData}(V, \delta)$をとり基準尺度$c_0 = \iota_K(\overline{\delta})\,d$で正規化したCMテータ級数$F_{f, c_0 J}(z)$の原点微分が$p$整になるという深い算術的事実（`norm_jet_jetSeries_le_one`）である。この性質は定理 66.1 だけからも、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で扱う非分解素数限定の正規形計算だけからも自動的に得られるものではない。
 
 第$2$に、**原点微分の整性は展開係数すべての整性とは異なる**<!--mn:mn-66-4-->。たとえば$1$変数べき級数$F(z) = \frac{z^p}{p} \in \mathbb{C}_p[[z]]$は展開係数$\frac{1}{p} \notin \mathcal{O}_{\mathbb{C}_p}$を持つが、$p$階原点微分は$p!\cdot\frac{1}{p} = (p - 1)! \in \mathcal{O}_{\mathbb{C}_p}$（他階は$0$）ゆえ、任意の$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$で$\bigl\lvert(Q(\partial)F)(0)\bigr\rvert_p \le 1$となる。
 
@@ -436,11 +436,11 @@ $$
 定理 66.1 (2)は全係数$c_\nu$が$p$整なら原点微分も$p$整であることを与えますが、命題 66.2 (1)が保証するのは階乗を伴う原点微分$(Q(\partial)F)(0)$の$p$整性です。実際、<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の正規形では指数部分に$1/p$の分母が現れ、展開係数自体は$p$整とは限りません。
 :::
 
-第$3$に、分母$\iota_K(\overline{\delta})\,d$の働きを確認しよう。$\delta = 1$としたとき、$c_0 = d$が$p$進単元（$\lvert d\rvert_p = 1$）になるのは**$p \ne d$の場合に限られる**。このとき$\iota_p(c) \in \mathcal{O}_{\mathbb{C}_p}$なら(2)の右辺は$1$以下（$v_p \ge 0$）となるが、分岐素数$p = d$（$\delta = 1,\ \lvert\iota_d(c)\rvert_d = 1$）では右辺に$d^l$が残る。また分解素数$p \mid \mathrm{N}_{K/\mathbb{Q}}(\delta)$では$\iota_p\bigl(\iota_K(\delta)\bigr)$と$\iota_p\bigl(\iota_K(\overline{\delta})\bigr)$の付値が異なり得るため、分母には共役$\overline{\delta}$が現れる（<!--ex:cm-theta-behrend#exr-66-2|問題 {n}.2-->[問題 66.2](../exercises/ex66.md#exr-66-2)<!--/ex--> (2)で計算する）。
+第$3$に、分母$\iota_K(\overline{\delta})\,d$の働きを確認しよう。$\delta = 1$としたとき、$c_0 = d$が$p$進単元（$\lvert d\rvert_p = 1$）になるのは**$p \ne d$の場合に限られる**。このとき$\iota_p(c) \in \mathcal{O}_{\mathbb{C}_p}$なら(2)の右辺は$1$以下（$v_p \ge 0$）となるが、分岐素数$p = d$（$\delta = 1,\ \lvert\iota_d(c)\rvert_d = 1$）では右辺に$d^l$が残る。また基準尺度$c_0 = \iota_K(\overline{\delta})\,d$（したがって(2)の分母）には$\delta$ではなく共役$\overline{\delta}$が現れるが、分解素数$p \mid \mathrm{N}_{K/\mathbb{Q}}(\delta)$では$p$上の二つの共役素イデアルに対応して$\iota_p\bigl(\iota_K(\delta)\bigr)$と$\iota_p\bigl(\iota_K(\overline{\delta})\bigr)$の$p$進付値が一般に異なるため、分解時に分母の$\overline{\delta}$を$\delta$と取り違えることはできない（<!--ex:cm-theta-behrend#exr-66-2|問題 {n}.2-->[問題 66.2](../exercises/ex66.md#exr-66-2)<!--/ex--> (2)で計算する）。
 
-演習へ進む前に、本章の到達点を具体例$K = \mathbb{Q}(\sqrt{-9239})$（$d = 9239$；<!--ref:prime-splitting-quadratic#sec-54-4|第{n}章 §{n}.4-->[第54章 §54.4](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-4)<!--/ref-->）で整理し、<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref-->の二つの評価を切り分けておこう。基準尺度$c_0 = \iota_K(\overline{\delta})\,d$（$\delta = 1$なら$c_0 = 9239$）をとれば、<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref--> (1)は分岐素数$p = 9239$を含む**すべての素数$p \in \mathcal{P}$**に対して原点微分の$p$進付値が$v_p \ge 0$（$p$整）となることを保証する。これに対し、$\delta = 1$かつ$\lvert\iota_p(c)\rvert_p = 1$とおいて$l$次同次多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$へ斉次評価の<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref--> (2)を当てた場合は、右辺が$\lvert d\rvert_p^{-l}$となるため、分解素数$p = 13$や不活性素数$p = 19, 23$のような$p \ne d$では$v_p \ge 0$が得られる一方、分岐素数$p = d = 9239$ではこの評価からは$v_{9239} \ge -l$までしか言えない。したがって全素数で$v_p \ge 0$を与える基準尺度$c_0 = \iota_K(\overline{\delta})\,d$での整性(1)と、$\delta = 1,\ \lvert\iota_p(c)\rvert_p = 1$での斉次評価(2)を混同してはならない。
+演習へ進む前に、本章の到達点を具体例$K = \mathbb{Q}(\sqrt{-9239})$（$d = 9239$；<!--ref:prime-splitting-quadratic#sec-54-4|第{n}章 §{n}.4-->[第54章 §54.4](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-4)<!--/ref-->）で整理し、<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref-->の二つの評価を切り分けておこう。各素数$p \in \mathcal{P}$（と$\iota_p$）ごとにその$p$の標準データ$f \in \mathrm{standardData}(V, \delta)$をとり、基準尺度$c_0 = \iota_K(\overline{\delta})\,d$（$\delta = 1$なら$c_0 = 9239$）で評価すれば、<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref--> (1)は分岐素数$p = 9239$を含む**すべての素数$p \in \mathcal{P}$**に対して原点微分の$p$進付値が$v_p \ge 0$（$p$整）となることを保証する。これに対し、同じく各素数$p$の標準データ$f \in \mathrm{standardData}(V, 1)$（$\delta = 1$）に対して$\lvert\iota_p(c)\rvert_p = 1$とおき、$l$次斉次多項式$Q \in \mathcal{O}_{\mathbb{C}_p}[z]$へ斉次評価の<!--ref:cm-theta-behrend#prop-66-2|命題 {n}.2-->[命題 66.2](#prop-66-2)<!--/ref--> (2)を当てた場合は、右辺が$\lvert d\rvert_p^{-l}$となるため、分解素数$p = 13$や不活性素数$p = 19, 23$のような$p \ne d$では$v_p \ge 0$が得られる一方、分岐素数$p = d = 9239$ではこの評価からは$v_{9239} \ge -l$までしか言えない。したがって各$p$の標準データに対して基準尺度$c_0 = \iota_K(\overline{\delta})\,d$で全素数の$v_p \ge 0$を与える整性(1)と、$\delta = 1,\ \lvert\iota_p(c)\rvert_p = 1$での斉次評価(2)を混同してはならない。
 
-また$v_p \ge 0$が成り立つ場面であっても、それだけでは分母が現れないという土台にとどまり、後続の積公式（<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->）から算術的下界を引き出すには不活性素数で微分の階数とともに伸びる**正の付値下界**（$v_p > 0$）が要る。しかも次章<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で見る通り、正の下界は不活性素数で微分すれば無条件に出るものではなく、非分解素数のCM正規形の仮定と十分な微分階数・座標配置の条件が揃い、さらに$p$進桁和や相手座標$-p^e\tau$との衝突による損失を差し引いた後に初めて得られる。非分解素数のCM正規形からどの条件のもとで正の付値下界が残り、座標の衝突でどれだけ失われるのかを定量化するのが、続く<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の主題である。
+また$v_p \ge 0$が成り立つ場面であっても、それだけでは分母が現れないという土台にとどまる。この局所評価を多列のリフト鎖へ一般化したうえで<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の定理Aへ渡し、分母を制御しながら素数冪和を短い独立列$y$の余体積上界へ引き出す（その同じ独立列$y$のグラム行列式の下界側に<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の積公式を適用するのであって、個々の微分値に積公式を直に当てるのではない）には、不活性素数で微分の階数とともに伸びる**正の付値下界**（$v_p > 0$）が要る。しかも次章<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->で見る通り、正の下界は不活性素数で微分すれば無条件に出るものではなく、非分解素数のCM正規形の仮定と十分な微分階数・座標配置の条件が揃い、さらに$p$進桁和や相手座標$-p^e\tau$との衝突による損失を差し引いた後に初めて得られる。非分解素数のCM正規形からどの条件のもとで正の付値下界が残り、座標の衝突でどれだけ失われるのかを定量化するのが、続く<!--ch:inert-prime-divisibility-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)<!--/ch-->の主題である。
 
 ---
 
@@ -453,9 +453,9 @@ $$
 ::: info 章末余白コラム：クロネッカーの青春の夢、チョウラとセルバーグの符号確認、そして周期尺度 $J$
 #### 1. クロネッカーの青春の夢と高木貞治（1920年）
 
-有理数体$\mathbb{Q}$の有限次アーベル拡大はすべて円分体$\mathbb{Q}(e(1/m))$の部分体として得られ、指数関数$e(x) = e^{2\pi i x}$の有理点における特殊値がアーベル拡大を生成する。**レオポルト・クロネッカー**（Leopold Kronecker）は、同じ役割を虚$2$次体$K$に対して楕円関数とモジュラー関数の特殊値で果たすことを構想し、これを「愛する青春の夢」（*mein liebster Jugendtraum*）と呼んだ。
+有理数体$\mathbb{Q}$の有限次アーベル拡大はすべて円分体$\mathbb{Q}(e(1/m))$の部分体として得られ、指数関数$e(x) = e^{2\pi i x}$の有理点における特殊値がアーベル拡大を生成する。**レオポルト・クロネッカー**（Leopold Kronecker）は、虚$2$次体$K$に対してもモジュラー関数$j$の特殊値などによって同様にアーベル拡大を生成できると夢見、この構想を「愛する青春の夢」（*mein liebster Jugendtraum*）と呼んだ（ただし$j$の特殊値と$1$のべき根だけでは$K$のアーベル拡大全体は得られず、実際にはさらに他の楕円関数の特殊値も要る；[`[CFT20]`](../references/bibliography.md#bib-cft20), p. 176）。
 
-**高木貞治**（Teiji Takagi）の1920年の仕事は、一般の代数体の有限次アーベル拡大を、通常のイデアル類群に対応する不分岐拡大にとどまらず、法に応じて合同条件を課したイデアル類群の商で記述する類体論を築いた。しかし類体論は拡大の存在とガロア群の同型を与える一方、具体的にどの解析関数の特殊値を添加すればよいかという明示的構成（ヒルベルトの第12問題）は、有理数体や虚$2$次体などの場合を除いてなお深い問題として残った（[`[CFT20]`](../references/bibliography.md#bib-cft20), *Explicit global class field theory*）。虚$2$次体$K$においては、$\mathcal{O}_K$による虚数乗法を持つ楕円曲線$E_0$の$j$-不変量$j(E_0)$が$K$の最大不分岐アーベル拡大（ヒルベルト類体）を生成し、さらに$E_0$の等分点の特殊値（ウェーバー関数値など）を併せて用いることで$K$の一般のアーベル拡大が明示的に生成される。
+**高木貞治**（Teiji Takagi）の1920年の仕事は、一般の代数体の有限次アーベル拡大を、通常のイデアル類群に対応する不分岐拡大にとどまらず、法に応じて合同条件を課したイデアル類群の商で記述する類体論を築いた。しかし類体論は拡大の存在とガロア群の同型を与える一方、具体的にどの解析関数の特殊値を添加すればよいかという明示的構成（ヒルベルトの第12問題）は、有理数体や虚$2$次体などの場合を除いてなお深い問題として残った（[`[CFT20]`](../references/bibliography.md#bib-cft20), *Explicit global class field theory*, p. 176）。実際、虚$2$次体$K$においては、$\mathcal{O}_K$による虚数乗法を持つ楕円曲線$E_0$の$j$-不変量$j(E_0)$が$K$の最大不分岐アーベル拡大（ヒルベルト類体）を生成し、さらに$E_0$の等分点における他の楕円関数値（ウェーバー関数値など）を併せて用いることで初めて$K$の一般のアーベル拡大全体が明示的に生成される。
 
 #### 2. チョウラとセルバーグの逸話——$L(1/2, \chi_{-163})$の符号と4倍の取り違え
 
@@ -525,7 +525,7 @@ $$
 
 #### 4. 周期尺度 $J$ の絶対値公式と2026年の証明路線
 
-チョウラとセルバーグが$s = 1$で結んだCM周期$\Omega_0$と対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->の非消滅によって定義が支えられる）の関係こそ、<!--ref:cm-theta-behrend#sec-66-1|§{n}.1-->[§66.1](#sec-66-1)<!--/ref-->で動機を述べ<!--ref:cm-theta-behrend#sec-66-2|§{n}.2-->[§66.2](#sec-66-2)<!--/ref-->で量$\Omega$（$\Omega_0$とは別）を定めて文献から導入した周期尺度$J$の絶対値公式$\lvert J\rvert^2 = 1/\Omega$（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`norm_jetScale_sq`）の源流である。
+チョウラとセルバーグが$s = 1$で結んだCM周期$\Omega_0$と対数微分比$L'(1, \chi_{-d})/L(1, \chi_{-d})$（<!--ref:l1-nonvanishing#prop-46-1|第{n}章 命題 {n}.1-->[第46章 命題 46.1](./ch46-nonvanishing-of-dirichlet-l-at-one.md#prop-46-1)<!--/ref-->の非消滅によって定義が支えられる）の関係こそ、<!--ref:cm-theta-behrend#sec-66-1|§{n}.1-->[§66.1](#sec-66-1)<!--/ref-->で動機を述べ<!--ref:cm-theta-behrend#sec-66-2|§{n}.2-->[§66.2](#sec-66-2)<!--/ref-->で定数$\mathrm{periodFactor}$も込めて定義した周期尺度$J = \mathrm{periodFactor}\cdot\frac{\sqrt{2\pi/\sqrt{d}}}{\Omega_0}$の絶対値公式$\lvert J\rvert^2 = 1/\Omega$（$\Omega$は$\Omega_0$とは別の正実数；[`[Ser26]`](../references/bibliography.md#bib-ser26)の`norm_jetScale_sq`）の源流である。
 
-なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。虚数乗法論の周期とチョウラ＝セルバーグの公式が与えた尺度$J$（$\lvert J\rvert^2 = 1/\Omega$）を土台として、本章では$J$で正規化したCMテータ関数の原点における高階偏微分を組み立て、すべての素数に対する$p$進整性の土台を確立した。続く<!--ch:inert-prime-divisibility..admissible-data-scales-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で不活性素数上の高い$p$進付値下界と疎配置を構成し、これが<!--ch:height-product-formula-->[第78章](./ch78-basis-completion-and-product-formula.md)<!--/ch-->の積公式へと繋がっていく。
+なお2026年の関連資料については、**レヴェント・アルポゲ**（Levent Alpöge）らによる原版の形式証明[`[Alp26]`](../references/bibliography.md#bib-alp26)、本編が定式化の基準としたサーナウらによる短縮・再構成版の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)、および**マイケル・ルビンスタイン**（Michael Rubinstein）による人間向けの数学的書き直し・解説資料[`[Rub26]`](../references/bibliography.md#bib-rub26)の役割を区別して扱う。チョウラ＝セルバーグの周期公式を源流とする絶対値公式$\lvert J\rvert^2 = 1/\Omega$（$J$には$\mathrm{periodFactor}$も入る）を土台として、本章では$J$で正規化したCMテータ関数の原点における高階偏微分を組み立て、各素数$p$でその$p$の標準データに属する$f$と基準尺度$c_0$をとったときの全素数にわたる$p$進整性の土台を確立した。続く<!--ch:inert-prime-divisibility..admissible-data-scales-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で不活性素数上の正の$p$進付値下界と疎配置・許容データを整え、この局所利得を一般化したうえで<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の定理Aにおいて分母と素数冪和を制御する短い独立列$y$を構成し、さらに<!--ch:height-product-formula..arithmetic-lower-bound-->[第78章](./ch78-basis-completion-and-product-formula.md)〜[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の積公式によるその同じ列$y$の下界評価へと繋げていく。
 :::
