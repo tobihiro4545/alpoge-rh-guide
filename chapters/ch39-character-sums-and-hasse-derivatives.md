@@ -8,7 +8,7 @@ $$
 
 に収まることを示せれば、曲線版のリーマン予想とハッセ＝ヴェイユ境界$\lvert N_n - (q^n + 1)\rvert \le 2g\,q^{n/2}$が導かれる。
 
-続く<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、この平方根誤差評価を**ステパノフ法**（Stepanov's method）と呼ばれる多項式論法で証明する。その骨格は、指定した点の集合上で高い重複度$m \asymp \sqrt{q}$を持つ補助多項式$P(X)$を構成し、$P \ne 0$から従う「零点の個数$\times m \le \deg P$」という次数上界で点数を抑えることにある。しかし標数$p$の有限体上でこの論法を動かそうとすると、微分の段階で壁に突き当たる。**なぜ通常の微分は標数$p$で$m \asymp q^{n/2}$の重複度を見落としてしまうのか、そして標数$p$を超えても壊れない重複度の測り方は何か。**
+続く<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->では、この平方根誤差評価を**ステパノフ法**（Stepanov's method）と呼ばれる多項式論法で証明する。その骨格は、拡大体$\mathbb{F}_Q$（$Q = q^n$）ごとに指定した点の集合の各点で重複度$m = \lfloor\sqrt{Q}\rfloor$以上を持つ補助多項式$P(X)$を構成し、$P \ne 0$から従う「（指定集合の点数）$\times m \le \deg P$」という次数上界でその集合の点数を抑えることにある。ところが標数$p$を固定したまま$Q = q^n$を大きくし$m = \lfloor\sqrt{Q}\rfloor$を使う本書の方法では、やがて$m$が$p$を超えるため、通常の$p$階以上の微分では足りなくなる。**なぜ通常の微分は標数$p$を境に高階の重複度を見落としてしまうのか、そして標数$p$を超えても壊れない重複度の測り方は何か。**
 
 本章はこの微分の壁を越えることに専念する。まず<!--ref:hasse-derivatives#sec-39-1|§{n}.1-->[§39.1](#sec-39-1)<!--/ref-->では、形式展開$F(X + T)$の係数として**ハッセ微分作用素**（Hasse derivative）$D^{(k)}$を任意の体上で定義し、積の法則・反復合成則・標数$p$の$q$乗則を証明する。続く<!--ref:hasse-derivatives#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->では形式べき級数を用いて有理関数体と局所環$\mathcal{O}_a$へ$D^{(k)}$を拡張し、<!--ref:hasse-derivatives#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->では重複度の特徴づけと根の個数不等式（<!--ref:hasse-derivatives#thm-39-2|定理 {n}.2-->[定理 39.2](#thm-39-2)<!--/ref-->）を証明する。最後に<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->で次章の補助多項式に現れる高次べき$f(X)^e$の微分を低次多項式$U_k(X)$へ縮約する補題（<!--ref:hasse-derivatives#lem-39-2|補題 {n}.2-->[補題 39.2](#lem-39-2)<!--/ref-->）を閉じ、補助多項式の構成と非零性の証明は次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）と<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->へ渡す。
 
@@ -35,7 +35,7 @@ $$
 
 本節から<!--ref:hasse-derivatives#sec-39-3|§{n}.3-->[§39.3](#sec-39-3)<!--/ref-->までは、標数$p = 2$や標数$0$を含む任意の体$K$上でハッセ微分の理論を展開する（多項式$F(X)$との混同を避けるため、一般の体は$K$と書く）。
 
-続く<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、注目する点の集合上で各点ごとに**少なくとも$m$**（$m \asymp \sqrt{q}$）の重複度を持つ補助多項式$P(X)$を扱う。「多項式$P(X)$が点$c$で重複度$m$以上を持つこと」をどうやって判定すればよいだろうか。
+続く<!--ch:quadratic-twists-auxiliary..stepanov-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)〜[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法では、まず一般のサイズ$q$の有限体$\mathbb{F}_q$上で指定集合の各点ごとに**少なくとも$m$**（$m = \lfloor\sqrt{q}\rfloor$）の重複度を持つ補助多項式$P(X)$を扱い、そのうえでサイズ$q$を各拡大体の位数$Q = q^n$（$m = \lfloor\sqrt{Q}\rfloor$）へ替えて適用する。「多項式$P(X)$が点$c$で重複度$m$以上を持つこと」をどうやって判定すればよいだろうか。
 
 標数$0$の体上の多項式であれば、答えはテイラー展開
 
@@ -330,7 +330,7 @@ $$
 2. $(X - a)^p(X - a - 1)$（$p = 3,\ a = 1$）で評価点を$c = 1$と$c = 2$に切り替えると、最初の非零位置が$j = 3$（通常微分は全階$0$）と$j = 1$（両微分とも非零）へ移り変わる。
 :::
 
-ここまでで多項式環$K[X]$上のハッセ微分$D^{(k)}$と積・反復合成・標数$p$での$q$乗則が出揃った。続いて、分母を含む有理関数にも同じ微分を広げよう。
+ここまでで多項式環$K[X]$上のハッセ微分$D^{(k)}$と積・反復合成・標数$p$での$q$乗則が出揃った。続いて分母を含む有理関数にも同じ微分を広げるが、初読で補助多項式に絞るなら<!--ref:hasse-derivatives#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->は<!--ref:hasse-derivatives#def-39-2|定義 {n}.2-->[定義 39.2](#def-39-2)<!--/ref--> (3)の多項式の重複度を押さえ、<!--ref:hasse-derivatives#thm-39-2|§{n}.3 定理 {n}.2-->[§39.3 定理 39.2](#thm-39-2)<!--/ref--> (1), (3)から<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->（有理関数自体のハッセ微分則を必要とせず多項式の展開で済む）へ進み、有理関数の場合や<!--ex:hasse-derivatives#exr-39-3|問題 {n}.3-->[問題 39.3](../exercises/ex39.md#exr-39-3)<!--/ex-->で<!--ref:hasse-derivatives#sec-39-2|§{n}.2-->[§39.2](#sec-39-2)<!--/ref-->の詳細に戻ってもよい。
 
 ---
 
@@ -347,7 +347,7 @@ $$
 
 ### 具体例から有理関数へ：$\frac{1}{X + T}$の形式展開
 
-前節では多項式環$K[X]$上でハッセ微分$D^{(k)}$を定義した。後の<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->で$f(X)^e$のハッセ微分を$f(X)^e$で割った比$U_k(X)$を扱うときや、曲線の点$a$での局所的な振る舞いを調べるときには、分母を持つ有理関数にもハッセ微分を適用したくなる。最も単純な有理関数$R(X) = \frac{1}{X}$に$X \mapsto X + T$を代入してみよう。
+前節では多項式環$K[X]$上でハッセ微分$D^{(k)}$を定義した。後の<!--ref:hasse-derivatives#sec-39-4|§{n}.4-->[§39.4](#sec-39-4)<!--/ref-->では$f(X)^e$のハッセ微分に$f(X)^k$を掛けて$f(X)^e$で割った比$U_k(X)$を有理関数体内で定義し、さらに曲線の点$a$での局所的な振る舞いや極の位数を調べるときには、分母を持つ有理関数自身にもハッセ微分を適用したくなる。最も単純な有理関数$R(X) = \frac{1}{X}$に$X \mapsto X + T$を代入してみよう。
 
 等比級数の公式$\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \cdots$を形式的な文字式として使うと、
 
@@ -432,7 +432,7 @@ $$
 
 同様に$R \in \mathcal{O}_a$について、$Q(a) \ne 0$かつ$Q_1(a) \ne 0$を満たす$2$つの表示$R = P/Q = P_1/Q_1$では$P(a)Q_1(a) = P_1(a)Q(a)$より$\frac{P(a)}{Q(a)} = \frac{P_1(a)}{Q_1(a)}$となって$R(a)$は一意に定まる。また$Q_1(a) \ne 0$かつ$Q_2(a) \ne 0$なら$(Q_1 Q_2)(a) = Q_1(a)Q_2(a) \ne 0$ゆえ$\mathcal{O}_a$は和・積で閉じて$K[X] \subset \mathcal{O}_a \subset K(X)$なる部分環をなし、点評価$\mathrm{ev}_a\colon \mathcal{O}_a \to K,\ R \mapsto R(a)$は環準同型になる。
 
-さらに$\mathcal{O}_a$が**局所環**であることも確かめよう。定数多項式$c \in K \subset \mathcal{O}_a$に対して$\mathrm{ev}_a(c) = c$ゆえ$\mathrm{ev}_a$は全射であり、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)と<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (2)より$\mathcal{O}_a / \ker(\mathrm{ev}_a) \cong K$（体）であるから、核$\mathfrak{m}_a := \ker(\mathrm{ev}_a) = \{R \in \mathcal{O}_a : R(a) = 0\}$は$\mathcal{O}_a$の極大イデアルである。他方、核外の元$R = P/Q \in \mathcal{O}_a \setminus \mathfrak{m}_a$（$Q(a) \ne 0$）は$P(a) \ne 0$ゆえ逆元$1/R = Q/P$が$\mathcal{O}_a$内にあり単元となる。逆に単元$U \in \mathcal{O}_a^\times$は$U(a)(U^{-1})(a) = 1_K \ne 0_K$より$\mathfrak{m}_a$に属さない。したがって$\mathcal{O}_a$の非単元全体はちょうど核$\mathfrak{m}_a$に一致し、真のイデアルは単元を含まない（<!--ref:polynomial-rings#def-32-2|第{n}章 定義 {n}.2-->[第32章 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->）ためすべての真イデアルが$\mathfrak{m}_a$に含まれ、$\mathfrak{m}_a$は$\mathcal{O}_a$の唯一の極大イデアルとなる<!--mn:mn-39-4-->。
+さらに$\mathcal{O}_a$が**局所環**（極大イデアルが唯一の可換環）であることも確かめよう。定数多項式$c \in K \subset \mathcal{O}_a$に対して$\mathrm{ev}_a(c) = c$ゆえ$\mathrm{ev}_a$は全射であり、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)と<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (2)より$\mathcal{O}_a / \ker(\mathrm{ev}_a) \cong K$（体）であるから、核$\mathfrak{m}_a := \ker(\mathrm{ev}_a) = \{R \in \mathcal{O}_a : R(a) = 0\}$は$\mathcal{O}_a$の極大イデアルである。他方、核外の元$R = P/Q \in \mathcal{O}_a \setminus \mathfrak{m}_a$（$Q(a) \ne 0$）は$P(a) \ne 0$ゆえ逆元$1/R = Q/P$が$\mathcal{O}_a$内にあり単元となる。逆に単元$U \in \mathcal{O}_a^\times$は$U(a)(U^{-1})(a) = 1_K \ne 0_K$より$\mathfrak{m}_a$に属さない。したがって$\mathcal{O}_a$の非単元全体はちょうど核$\mathfrak{m}_a$に一致し、真のイデアルは単元を含まない（<!--ref:polynomial-rings#def-32-2|第{n}章 定義 {n}.2-->[第32章 定義 32.2](./ch32-ideals-and-polynomial-rings.md#def-32-2)<!--/ref-->）ためすべての真イデアルが$\mathfrak{m}_a$に含まれ、$\mathfrak{m}_a$は$\mathcal{O}_a$の唯一の極大イデアルとなる<!--mn:mn-39-4-->。
 
 ::: margin mn-39-4 | 記号の補足 | 唯一の極大イデアルとなる
 代数学では$\mathcal{O}_a$を多項式環$K[X]$の極大イデアル$(X - a)$における局所化環と呼びます。ここでは専門用語を前提とせず、単に「分母が点$a$で消えない表示を持つ有理関数」の環と覚えておけば十分です。なお$R = 0$に対してはすべての$m \ge 0$で$(X - a)^m \mid 0$が成り立つため、$\operatorname{ord}_a(0)$は有限値として定義しません。
@@ -686,10 +686,10 @@ $$
 
 ::: prereq
 ### 多項式環と有限体の基本性質 | <!--ref:polynomial-rings#def-32-1|第{n}章 §{n}.1 定義 {n}.1-->[第32章 §32.1 定義 32.1](./ch32-ideals-and-polynomial-rings.md#def-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-2|§{n}.3 補題 {n}.2-->[§32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:finite-fields#prop-33-1|第{n}章 §{n}.1 命題 {n}.1-->[第33章 §33.1 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref-->・<!--ref:finite-fields#lem-33-2|§{n}.2 補題 {n}.2-->[§33.2 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->
-多項式環$\mathbb{F}_q[X]$と有理関数体$\mathbb{F}_q(X)$の次数公式、$\mathbb{F}_q$における$a^q = a$、および乗法群$\mathbb{F}_q^\times$の巡回性。
+多項式環$\mathbb{F}_q[X]$の次数公式とその分数体$\mathbb{F}_q(X)$、$\mathbb{F}_q$における$a^q = a$、および乗法群$\mathbb{F}_q^\times$の巡回性。
 
 ### ハッセ微分の基本法則・局所環展開と重複度特徴づけ | <!--ref:hasse-derivatives#def-39-1|§{n}.1 定義 {n}.1-->[§39.1 定義 39.1](#def-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-1|定理 {n}.1-->[定理 39.1](#thm-39-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|§{n}.3 定理 {n}.2-->[§39.3 定理 39.2](#thm-39-2)<!--/ref-->
-形式展開$F(X + T)$による$D^{(k)}$の定義、ライプニッツ則・標数$p$の$q$乗則、および重複度と$(D^{(k)}F)(a) = 0$の同値性。
+形式展開$F(X + T)$による$D^{(k)}$の定義、ライプニッツ則・標数$p$の$q$乗則、および点$a$での重複度$m$以上とすべての$0 \le k < m$における$(D^{(k)}F)(a) = 0$の同値性。
 :::
 
 最後に、次章（<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->）でステパノフ法の補助多項式$P(X)$を構成し、高階のハッセ微分の消滅条件を低次の多項式へ縮約するために用いる補題を証明しておく。
@@ -700,7 +700,7 @@ $$
 U_k(X) := \frac{f(X)^k\,D^{(k)}\bigl(f(X)^e\bigr)}{f(X)^e}
 $$
 
-を定義できる。たとえば$k = 1$で試すと$D^{(1)}(f^e) = e f^{e-1} f'$より$U_1(X) = e\,f'(X)$となり、$f(X)^e$の導関数が持っていた次数$ed - 1$が$d - 1 = 1\cdot(d - 1)$次まで劇的に縮む。一般の$k$でも同様に分母$f(X)^e$が約分されて$U_k(X)$は常に多項式環$\mathbb{F}_q[X]$に属し、しかも$U_k(X) = 0$であるか、またはその次数が高々$k(d - 1)$に抑えられる。
+を定義できる。たとえば$k = 1$で試すと$D^{(1)}(f^e) = e f^{e-1} f'$より$U_1(X) = e\,f'(X)$となり、元の導関数$D^{(1)}(f^e)$で高々$ed - 1$であった次数が高々$d - 1 = 1\cdot(d - 1)$（$U_1 = 0$を含む；標数$p$が$d$を割ると次数はさらに下がり、たとえば$f(X) = X^p - X$では$f'(X) = -1$となる）まで大きく縮む。一般の$k$でも同様に分母$f(X)^e$が約分されて$U_k(X)$は常に多項式環$\mathbb{F}_q[X]$に属し、しかも$U_k(X) = 0$であるか、またはその次数が高々$k(d - 1)$に抑えられる。
 
 証明の仕方を誤って「$D^{(1)}D^{(k-1)} = k D^{(k)}$を用いて$k$に関する帰納法で示そう」とすると、標数$p$では$p \mid k$となるたびに$k$で割れなくなって証明が立ち往生する<!--mn:mn-39-6-->。ここでも定義 39.1 の形式変数$T$による展開へ直接立ち返れば、$k > e$や$p \mid k$の場合を含めて統一的に証明できる。
 

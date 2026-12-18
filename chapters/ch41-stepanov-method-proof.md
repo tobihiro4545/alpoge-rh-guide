@@ -123,7 +123,7 @@ $X = \alpha + T$とおいたあと、$\widetilde{A}(T, T^q)$と$f(\alpha + T)^e 
 
 最後に次数の上界は、$A(X, X^q) = \sum_{j=0}^{b-1} A_j(X) X^{qj}$の各非零項が次数$(a - 1) + q(b - 1)$以下、$f(X)^e B_0(X, X^q)$の各非零項が次数$ed + (a - 1) + q(b - 1)$以下であることから、$\deg P \le a - 1 + q(b - 1) + ed = D$を得る。$\blacksquare$
 
-ここまでで、$f$の無平方性と$(A, B_0) \ne (0, 0)$から常に$1$変数多項式$P(X) \ne 0$および次数上界$\deg P \le D$が従うことが証明できた。次節ではこれを<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)の根の個数不等式へ代入し、二次指標和の平方根評価を導く。
+ここまでで、$a = e = \frac{q - 1}{2}$および$A, B_0$のうち零でないものそれぞれに対する$\deg_X < a,\ \deg_Y < b$という<!--ref:stepanov#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->の次数制限のもとでは、$f$の無平方性と$(A, B_0) \ne (0, 0)$から常に$1$変数多項式$P(X) \ne 0$および次数上界$\deg P \le D$が従うことが証明できた。次節ではこれを<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)の根の個数不等式へ代入し、二次指標和の平方根評価を導く。
 
 ---
 
@@ -165,7 +165,7 @@ $X = \alpha + T$とおいたあと、$\widetilde{A}(T, T^q)$と$f(\alpha + T)^e 
 >
 >    が成り立つ。
 
-**証明.** **(1)** <!--ref:quadratic-twists-auxiliary#sec-40-3|第{n}章 §{n}.3-->[第40章 §40.3](./ch40-quadratic-twists-and-auxiliary-polynomials.md#sec-40-3)<!--/ref-->で定めた分割$\mathbb{F}_q = \mathcal{X}_0 \sqcup \mathcal{X}_+ \sqcup \mathcal{X}_-$の要素数$Z = R_0$、$N_+ = R_+$、$N_- = R_-$は$Z + N_+ + N_- = q$かつ$S_1(f) = N_+ - N_-$を満たすため、各符号$\sigma \in \{+1, -1\}$について$\sigma S_1(f) = 2N_\sigma - q + Z$が成り立つ。
+**証明.** **(1)** <!--ref:quadratic-twists-auxiliary#sec-40-2|第{n}章 §{n}.2-->[第40章 §40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#sec-40-2)<!--/ref-->で定めた分割$\mathbb{F}_q = \mathcal{X}_0 \sqcup \mathcal{X}_+ \sqcup \mathcal{X}_-$の要素数$Z = R_0$、$N_+ = R_+$、$N_- = R_-$は$Z + N_+ + N_- = q$かつ$S_1(f) = N_+ - N_-$を満たすため、各符号$\sigma \in \{+1, -1\}$について$\sigma S_1(f) = 2N_\sigma - q + Z$が成り立つ。
 
 そこで各符号$\sigma \in \{+1, -1\}$を固定するごとに、**$\sigma = +1$と$\sigma = -1$に対して別々に**<!--ref:quadratic-twists-auxiliary#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->と<!--ref:stepanov#lem-41-1|補題 {n}.1-->[補題 41.1](#lem-41-1)<!--/ref-->を適用する。これにより、すべての$x \in \mathcal{X}_\sigma$において$(X - x)^m \mid P_\sigma(X)$を満たし、しかも$P_\sigma(X) \ne 0$かつ$\deg P_\sigma \le D$である多項式$P_\sigma(X) \in \mathbb{F}_q[X]$がそれぞれ構成される。非零多項式の重複度込み根の個数不等式（<!--ref:hasse-derivatives#thm-39-2|第{n}章 定理 {n}.2-->[第39章 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref--> (3)）により、
 
@@ -315,7 +315,7 @@ $$
 すべての拡大次数$n \in \mathbb{N}$に対する一様評価$\lvert N_n - (q^n + 1)\rvert \le (8d + 7)q^{n/2}$に$n$乗根をとると、定数因子が$(8d + 7)^{1/n} \to 1$（$n \to \infty$）と消え去り、誤差の母関数の収束半径が$q^{-1/2}$以上であることが従います。これを有理関数$R(u) = u P_C'(u)/P_C(u)$の極（合同ゼータ関数の分子$P_C(u)$の零点）と突き合わせて上界$\lvert\alpha_j\rvert \le \sqrt{q}$を導き、さらに関数等式から下界$\lvert\alpha_j\rvert \ge \sqrt{q}$も得ることで、定数$8d + 7$が$2g$へ圧縮されます。
 :::
 
-以下、<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->の分子多項式$P(u)$は補助多項式$P(X)$と区別して$P_C(u)$と記す。
+以下、<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->の分子多項式$P(u)$は補助多項式$P(X)$と区別して$P_C(u)$と記す（また本節の$R(u) = u P_C'(u)/P_C(u)$は$N_n - (q^n + 1) = -S_n$の母関数$F(u)$に対応する有理関数であり、<!--ref:congruence-zeta#thm-38-2|第{n}章 §{n}.3 定理 {n}.2-->[第38章 §38.3 定理 38.2](./ch38-congruence-zeta-and-weil-rh.md#thm-38-2)<!--/ref-->で$S_n$から定めた$G(u) = -F(u)$および$H(u) = -u P_C'(u)/P_C(u)$とは符号が逆になる）。
 
 <a id="thm-41-2"></a>
 > **定理 41.2（奇標数の二重被覆に対する曲線版リーマン予想とハッセ＝ヴェイユ境界）**
@@ -443,24 +443,24 @@ $$
 ## §41.4 なぜ有限体の式を整数へ移植できないのか
 
 ::: prereq
-### 完備化ゼータ関数$\xi(s)$とリーマン予想の定式化 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->
-整関数$\xi(s)$の対称関数等式と、$\zeta(s)$の非自明零点が無限個存在し臨界帯に分布すること。
+### 完備化ゼータ関数$\xi(s)$・リーマン予想と素数誤差の同値性 | <!--ref:functional-equation#thm-14-2|第{n}章 §{n}.2 定理 {n}.2-->[第14章 §14.2 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->・<!--ref:zeros#def-17-3|第{n}章 §{n}.5 定義 {n}.3-->[第17章 §17.5 定義 17.3](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#def-17-3)<!--/ref-->・<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->
+整関数$\xi(s)$の対称関数等式、$\zeta(s)$の非自明零点が無限個存在し臨界帯に分布すること、および両側誤差評価と無零点半平面の同値性。
 
 ### 拡大体の包含条件と関数体の積公式・関数等式 | <!--ref:finite-fields#prop-33-1|第{n}章 §{n}.1 命題 {n}.1-->[第33章 §33.1 命題 33.1](./ch33-polynomial-rings-and-finite-fields.md#prop-33-1)<!--/ref-->・<!--ref:finite-fields#lem-33-1|補題 {n}.1-->[補題 33.1](./ch33-polynomial-rings-and-finite-fields.md#lem-33-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|第{n}章 §{n}.2 定理 {n}.1-->[第34章 §34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-35-1|第{n}章 命題 {n}.1-->[第35章 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->
 有限体上の$x^q = x$、標数$p$の$q$乗加法性、部分体の包含条件$\mathbb{F}_{q^n} \subseteq \mathbb{F}_{q^m} \iff n \mid m$、および関数体側の積公式と有理型ゼータ関数。
 
-### ステパノフ法の3段階 | <!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#thm-40-2|第{n}章 §{n}.5 定理 {n}.2-->[第40章 §40.5 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->・<!--ref:stepanov#lem-41-1|§{n}.1 補題 {n}.1-->[§41.1 補題 41.1](#lem-41-1)<!--/ref-->・<!--ref:stepanov#thm-41-1|§{n}.2 定理 {n}.1-->[§41.2 定理 41.1](#thm-41-1)<!--/ref-->・<!--ref:stepanov#thm-41-2|§{n}.3 定理 {n}.2-->[§41.3 定理 41.2](#thm-41-2)<!--/ref-->
-重複度の判定と根の個数不等式、次元比較$U > E$による補助構成、単根展開の非零性、および全拡大体での増幅。
+### ステパノフ法の3段階と二次ひねり | <!--ref:congruence-zeta#thm-38-1|第{n}章 §{n}.1 定理 {n}.1-->[第38章 §38.1 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref-->・<!--ref:hasse-derivatives#thm-39-2|第{n}章 §{n}.3 定理 {n}.2-->[第39章 §39.3 定理 39.2](./ch39-character-sums-and-hasse-derivatives.md#thm-39-2)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#thm-40-1|第{n}章 §{n}.2 定理 {n}.1-->[第40章 §40.2 定理 40.1](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-1)<!--/ref-->・<!--ref:quadratic-twists-auxiliary#thm-40-2|§{n}.5 定理 {n}.2-->[§40.5 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->・<!--ref:stepanov#lem-41-1|§{n}.1 補題 {n}.1-->[§41.1 補題 41.1](#lem-41-1)<!--/ref-->・<!--ref:stepanov#thm-41-1|§{n}.2 定理 {n}.1-->[§41.2 定理 41.1](#thm-41-1)<!--/ref-->・<!--ref:stepanov#thm-41-2|§{n}.3 定理 {n}.2-->[§41.3 定理 41.2](#thm-41-2)<!--/ref-->
+合同ゼータ関数の分子多項式と逆根の対、重複度の判定と根の個数不等式、二次ひねりの符号反転条件、次元比較$U > E$による補助構成、単根展開の非零性、および全拡大体での増幅。
 :::
 
-ここで本書が高次元を含むヴェイユ予想の一般論へ進まず整数$\mathbb{Z}$へ戻るのは、有限体上の一般論を広げても整数上のリーマン予想が自動的に解けるわけではなく、むしろこの先の数体側へ持ち込むべき「高い消失・非零性・上下界の比較」という骨格が、二重被覆の証明ですでに揃っているからである。実際、<!--ref:quadratic-twists-auxiliary#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->から<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->では、その$3$段階が別個の初等的仕組みとして独立に見えている。
+ここで本書が高次元を含むヴェイユ予想の一般論へ進まず整数$\mathbb{Z}$へ戻るのは、有限体上の一般論を広げても整数上のリーマン予想が自動的に解けるわけではなく、むしろこの先の数体側へ持ち込むべき「高い消失・非零性・上下界の比較」という骨格が、二重被覆の証明ですでに揃っているからである。実際、<!--ref:quadratic-twists-auxiliary#thm-40-2|第{n}章 定理 {n}.2-->[第40章 定理 40.2](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-2)<!--/ref-->から<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref-->では、粗い平方根評価までは初等的な仕組みで完結し、次の$3$段階の役割が独立に見えている。
 
 1. **高い重複度を持つ補助構成**
    線形代数の次元比較$U > E$によって非自明な係数組$(A, B_0) \ne (0, 0)$を選び、そこから$Y = X^q$を代入して得る$1$変数多項式$P(X) = A(X, X^q) + f(X)^e B_0(X, X^q)$が、対象集合$\mathcal{X}_\sigma$の全点で重複度$m$以上（$m \approx \sqrt{q}$）で消えるようにする。
 2. **非恒等零性の独立な保証**
    組$(A, B_0) \ne (0, 0)$だけでは代入後の$P(X)$が打ち消し合って恒等零になる余地が残るため、消失条件とは独立に、標数$p$の$q$乗加法性と無平方多項式$f$の単根展開による$\bmod\, q$次数分離で$P(X) \ne 0$を保証する。
 3. **上下界の比較と拡大体での増幅**
-   $P(X) \ne 0$のもとで根の個数不等式$m N_\sigma \le \deg P$から消失下界と次数上界を比べて平方根評価を導き、さらに全拡大体$\mathbb{F}_{q^n}$の評価を$R(u) = u P_C'(u)/P_C(u)$の極と関数等式に結びつけて定数を$2g$へ絞る。
+   $P(X) \ne 0$のもとで根の個数不等式$m N_\sigma \le \deg P$から消失下界と次数上界を比べて粗い平方根評価までは初等的に導き、そこから定数を$2g$へ絞る段階では<!--ref:congruence-zeta#thm-38-1|第{n}章 §{n}.1 定理 {n}.1-->[第38章 §38.1 定理 38.1](./ch38-congruence-zeta-and-weil-rh.md#thm-38-1)<!--/ref-->を要し、全拡大体$\mathbb{F}_{q^n}$の評価を$R(u) = u P_C'(u)/P_C(u)$の極と逆根の対に結びつける。
 
 とはいえ、本章の多項式$A(X, X^q) + f(X)^e B_0(X, X^q)$の議論をそのまま整数$\mathbb{Z}$上の$\zeta(s)$へ持ち込むことはできない。**有限体上の多項式環$\mathbb{F}_q[X]$や$\bmod\, p$の式を大域的な整数環$\mathbb{Z}$へ直接移植できない**主な障壁は、次の4点にある。
 
@@ -468,30 +468,30 @@ $$
 
 | 比較項目 | 有限体上の多項式環（$\mathbb{F}_q[X]$） | 整数の世界（$\mathbb{Z}$・$\mathbb{Q}$） | 整数上での構造的障壁 |
 | :--- | :--- | :--- | :--- |
-| 基礎の対称性 | $q$乗写像$x \mapsto x^q$（$(u + v)^q = u^q + v^q$かつ基礎体上で$x^q = x$） | 不分岐素点のフロベニウスはあるが、$q > 1$で整数環の$q$乗写像は加法的でない | 整数環での$q$乗の加法性と有限体の点の一律な関係式$x^q = x$が失われる |
-| 高い重複度の作り方 | ハッセ微分$D^{(k)}P(x) = 0$と$(X - x)^m \mid P$ | 標数$0$の多項式にも微分はあるが素数の集まりを1つの多項式次数で束ねられない | 多項式次数ではなく素イデアル冪による可除性等の別機構が必要 |
+| 基礎の対称性 | $q$乗写像$x \mapsto x^q$（$(u + v)^q = u^q + v^q$かつ基礎体上で$x^q = x$） | 数体の有限ガロア拡大で上の素点を選べば不分岐素点のフロベニウス元は定まるが、$q > 1$で整数環の$q$乗写像は加法的でない | 整数環での$q$乗の加法性と有限体の点の一律な関係式$x^q = x$が失われる |
+| 高い重複度の作り方 | すべての$0 \le k < m$でのハッセ微分$D^{(k)}P(x) = 0$と$(X - x)^m \mid P$ | 標数$0$の多項式にも微分はあるが素数の集まりを1つの多項式次数で束ねられない | 多項式次数ではなく素イデアル冪による可除性等の別機構が必要 |
 | 非零性と下界の保証 | 単根$\alpha$での$(\alpha + T)^q = \alpha^q + T^q$と$\bmod\, q$次数分離で$P \ne 0$を保証 | 標数$0$の環では$q$乗の分離恒等式が成立しない | 非零性（線形独立性）の根拠と、算術的可除性に基づく大きさの下界が別途必要 |
-| ゼータ関数の形 | 多項式分子$P_C(u)$（有限次数$2g$）と拡大体族$\mathbb{F}_{q^n}$（$n \mid m$で入れ子） | 超越的整関数$\xi(s)$（無限個の非自明零点） | 種数固定のまま基礎体を拡大して$R(u)$の極（$P_C$の零点）と関数等式で挟む仕組みがない |
+| ゼータ関数の形 | 多項式分子$P_C(u)$（有限次数$2g$）と拡大体族$\mathbb{F}_{q^n}$（共通の代数閉包内で$n \mid m$のとき入れ子） | 超越的整関数$\xi(s)$（無限個の非自明零点） | 種数固定のまま基礎体を拡大して$R(u)$の極（$P_C$の零点）と関数等式で挟む仕組みがない |
 
-標数$0$の多項式にも微分は存在し、代数体でも不分岐素点ごとにフロベニウスは存在する。それにもかかわらず整数環$\mathbb{Z}$上で同じ手法が動かないのは、まず$q > 1$のとき$\mathbb{Z}$では$(1 + 1)^q = 2^q \ne 2 = 1^q + 1^q$となるように**整数環の$q$乗写像が加法的でなく、有限体の全点が満たす$x^q = x$という一律の関係も失われる**ためである。
+標数$0$の多項式にも微分は存在し、数体の有限ガロア拡大でも不分岐素点の上の素点を選べばフロベニウス元が定まる。それにもかかわらず整数環$\mathbb{Z}$上で同じ手法が動かないのは、まず$q > 1$のとき$\mathbb{Z}$では$(1 + 1)^q = 2^q \ne 2 = 1^q + 1^q$となるように**整数環の$q$乗写像が加法的でなく、有限体の全点が満たす$x^q = x$という一律の関係も失われる**ためである。
 
 また多項式環$\mathbb{F}_q[X]$では単根展開の非重複性が$P \ne 0$（非零性）を導き、次数上界との比較が点数評価へ直結したのに対し、整数上の構成では対象が零でないことと、素数冪の整除性など算術的可除性から導かれる大きさの下界とを混同せずに別立てで証明する必要がある。
 
-さらに$\mathbb{F}_{q^n}$は$n \mid m$のときに限り$\mathbb{F}_{q^n} \subseteq \mathbb{F}_{q^m}$と入れ子になる拡大体族であり、固定した種数$g$の曲線に対して全$n \in \mathbb{N}$の評価を$R(u) = u P_C'(u)/P_C(u)$の極（分子$P_C(u)$の零点）と比較して上界を得て、さらに関数等式で下界も導く<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref--> (2)の増幅機構は、$\mathbb{Q}$上の$\zeta(s)$にはそのままの対応物がない。
+さらに共通の代数閉包の中で考えた$\mathbb{F}_{q^n}$は、$n \mid m$のときに限り$\mathbb{F}_{q^n} \subseteq \mathbb{F}_{q^m}$と入れ子になる拡大体族であり、固定した種数$g$の曲線に対して全$n \in \mathbb{N}$の評価を$R(u) = u P_C'(u)/P_C(u)$の極（分子$P_C(u)$の零点）と比較して上界を得て、さらに関数等式で下界も導く<!--ref:stepanov#thm-41-2|定理 {n}.2-->[定理 41.2](#thm-41-2)<!--/ref--> (2)の増幅機構は、$\mathbb{Q}$上の$\zeta(s)$にはそのままの対応物がない。
 
 それでも、「高い可除性を備えた有限次元の補助構成を作り、解析的な上界と算術的な非零・下界を組み合わせて平方根スケールの評価を引き出す」という設計思想自体は形を変えて後続の章へ引き継がれる（なお閉点とフロベニウスの対応については<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->で案内する）。
 
-もう1つ、次章への直接の橋渡しとなるのは「片側評価」と「正値性」の結び付きである。<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で確立した古典的同値性は、$\lvert\psi(x) - x\rvert \le C x^{\Theta_0}(\log x)^2$という**両側からの絶対値評価**を仮定して無零点半平面$\operatorname{Re}(s) > \Theta_0$を導くものであった。有限体では二次ひねり$cf$によって$\pm S_n(f)$の符号を反転できるため、片側上界$N_\sigma \le \frac{q}{2} + O_d(\sqrt{q})$を示せば自動的に両側評価が得られたが、整数環$\mathbb{Z}$上の素数誤差には$1$本の式で符号を丸ごと裏返す単純な対称性がないうえ、後半の手法が直接生み出すのも和の**片側からの上界**だけである。では片側だけの評価$\psi(x) - x \le C x^{\Theta_0}$からどうやって反対側の零点振動まで封じるのか。答えは、差$C x^{\Theta_0} - (\psi(x) - x) \ge 0$という**非負（正値）**の関数を組み、非負係数を持つメリン変換・ディリクレ級数の収束軸上には必ず実特異点が現れるという**ランダウの正値性定理**を次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->で証明して「片側評価$\implies$両側振動なし$\implies$無零点領域」の扉を開くことにある。
+もう1つ、次章への直接の橋渡しとなるのは「片側評価」と「正値性」の結び付きである。<!--ref:zero-free-classical-wall#thm-31-1|第{n}章 §{n}.1 定理 {n}.1-->[第31章 §31.1 定理 31.1](./ch31-zero-free-equivalence-and-classical-wall.md#thm-31-1)<!--/ref-->で確立した古典的同値性は、$\lvert\psi(x) - x\rvert \le C x^{\Theta_0}(\log x)^2$という**両側からの絶対値評価**を仮定して無零点半平面$\operatorname{Re}(s) > \Theta_0$を導くものであった。有限体では、$\mathbb{F}_q$の非平方元$c$を固定した二次ひねり$cf$で$S_n(cf) = (-1)^n S_n(f)$の符号が反転するのは奇数$n$だけであるものの（<!--ref:quadratic-twists-auxiliary#thm-40-1|第{n}章 §{n}.2 定理 {n}.1-->[第40章 §40.2 定理 40.1](./ch40-quadratic-twists-and-auxiliary-polynomials.md#thm-40-1)<!--/ref--> (3)）、各拡大体$\mathbb{F}_{q^n}$ごとにその体の非平方元$c_n$を選び直せることを手がかりに、平方元集合の片側上界を$f$と$c_n f$へ当てて両側評価を得ることができた。これに対し、整数環$\mathbb{Z}$上の素数誤差にはそのように符号を丸ごと裏返す単純な対称性がないうえ、後半の手法が直接生み出すのも和の**片側からの上界**だけである。では十分大きな$x$での片側評価$\psi(x) - x \le C x^\theta$だけから、どうやって零点の位置を縛るのか。答えは、定数を取り直して非負の差$C_1 x^\theta - (\psi(x) - x) \ge 0$（$x \ge 1$）を組み、**非負関数のメリン積分や非負係数ディリクレ級数は有限な収束軸$\sigma_c$を持つとき実境界点$s = \sigma_c$を越えて正則延長できない**という**ランダウの正値性定理**を次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->で証明することにある。これは振動そのものを消すのではなく（実際、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->では素数誤差の両方向振動も示す）、片側評価から当該指数$\theta$より右の半平面$\operatorname{Re}(s) > \theta$の零点を排除する扉を開くのである。
 
 ::: tip ここを覚えておこう（後の章への伏線）：片側評価の理由から目標条件とその達成へ
 $\mathbb{F}_5$上の$P(X) = 2X(X - 1)^2(X - 4)^2$（<!--ref:quadratic-twists-auxiliary#sec-40-3|第{n}章 §{n}.3-->[第40章 §40.3](./ch40-quadratic-twists-and-auxiliary-polynomials.md#sec-40-3)<!--/ref-->）で確かめた「高い消失・$0$に潰れない保証・上界との比較」という骨格は、この先の整数の議論では次の$3$つの節目へとつながります（以下は予告であり、各結論の証明は該当章で行います）。
 
 1. **片側だけで足りる理由を探る（<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->）**
    素数の誤差は正負の両側に揺れますが、次章<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->ではランダウの正値性定理により、上からの片側評価だけで零点の位置を縛れる理由を証明します。続く<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->では長い窓区間$[Y, Y^{3/2}]$上の平滑化残差による別経路の片側帰着（[`[Rub26]`](../references/bibliography.md#bib-rub26)）も確かめます。
-2. **ひねった素数冪和の片側条件を作る（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
-   割り算の余りごとの素数を扱うディリクレ指標と関数等式を整えたうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って、特定の合同類と実二次指標でひねった素数冪残差$R_{q_0}(x)$が満たすべき片側上界の条件を確定します。
-3. **独立性と上限・下限から条件に届く（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
-   数体で割れないまま残る素数の可除性と格子の保型形式を舞台に、原版の形式証明・概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の諸評価を入力として用いながら、独立な像の本数を確保してそれらが張る体積の上限と下限を比べることで、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の条件を達成し、ディリクレ$L$関数の一般化リーマン予想とその法$1$（導手$1$の自明指標）の場合である$\zeta(s)$のリーマン予想へ帰着します。
+2. **一般化リーマン予想をひねった素数冪和の片側条件へ帰着する（<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）**
+   割り算の余りごとの素数を扱うディリクレ指標と関数等式を整えたうえで、<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->では短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）に沿って、ディリクレ$L$関数の一般化リーマン予想（および法$1$の自明指標にあたる$\zeta(s)$のリーマン予想）を、特定の合同類と実二次指標でひねった素数冪残差$R_{q_0}(x)$の片側上界条件へと帰着します。
+3. **独立性と上限・下限から条件を満たして導く（<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）**
+   数体で割れないまま残る素数の可除性と格子の保型形式を舞台に、原版の形式証明・概説ノート（[`[Alp26]`](../references/bibliography.md#bib-alp26)）および短縮版（[`[Ser26]`](../references/bibliography.md#bib-ser26)）の諸評価を入力として用いながら、独立な像の本数を確保してそれらが張る体積の上限と下限を比べることで、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側条件を満たし、ディリクレ$L$関数の一般化リーマン予想と$\zeta(s)$のリーマン予想を導きます。
 :::
 
 ---

@@ -282,7 +282,7 @@ $P(u)$の次数$2g$・係数対称性・逆根分解$P(u) = \prod_{j=1}^{2g}(1 -
 
 ここで<!--ref:congruence-zeta#thm-38-1|定理 {n}.1-->[定理 38.1](#thm-38-1)<!--/ref-->の帰結を、<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->で直接数えた$\mathbb{F}_5$上の楕円曲線$E\colon y^2 = x^3 + x + 1$（$q = 5,\ g = 1$）で確かめてみよう。
 
-<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->の<!--ref:closed-points-euler-product#table-37-1|表 {n}.1-->[表 37.1](./ch37-rational-points-and-congruence-euler-product.md#table-37-1)<!--/ref-->では、アフィン点$N_1^{\mathrm{aff}} = 8$に無限遠点$N_1^\infty = 1$を加えた最初の体$\mathbb{F}_5$上の点数$N_1 = 9$だけを数えた。定理 38.1 (1), (4)によれば、$g = 1$のとき分子多項式は$2$次式$P(u) = 1 + c_1 u + 5u^2$の形に限られ、$S_1 = (5 + 1) - N_1 = 6 - 9 = -3$および$m = 1$のニュートンの恒等式$S_1 + c_1 = 0$から$c_1 = 3$が定まる。よって
+<!--ref:closed-points-euler-product#sec-37-1|第{n}章 §{n}.1-->[第37章 §37.1](./ch37-rational-points-and-congruence-euler-product.md#sec-37-1)<!--/ref-->では、<!--ref:closed-points-euler-product#table-37-1|表 {n}.1-->[表 37.1](./ch37-rational-points-and-congruence-euler-product.md#table-37-1)<!--/ref-->にアフィン点（計$N_1^{\mathrm{aff}} = 8$個）だけを掲載し、その直下で無限遠点$N_1^\infty = 1$を足して$\mathbb{F}_5$上の点数$N_1 = 9$を得た。まずこの最初の体$\mathbb{F}_5$上の$N_1 = 9$だけを使おう。定理 38.1 (1), (4)によれば、$g = 1$のとき分子多項式は$2$次式$P(u) = 1 + c_1 u + 5u^2$の形に限られ、$S_1 = (5 + 1) - N_1 = 6 - 9 = -3$および$m = 1$のニュートンの恒等式$S_1 + c_1 = 0$から$c_1 = 3$が定まる。よって
 
 $$
 \begin{aligned}
@@ -351,7 +351,7 @@ $$
 
 と書き直すことで見えてくる。
 
-まず分母$(1 - q^{-s})(1 - q^{1 - s})$が零になる点（$\zeta_C(s)$の極の候補）は、$q^s = 1$または$q^{1 - s} = 1$の解である。$\operatorname{Re}(s) = 0$や$\operatorname{Re}(s) = 1$はその必要条件に過ぎず、実際の零点は$q^{-s}$の周期$\frac{2\pi i}{\log q}$によって
+まず分母$(1 - q^{-s})(1 - q^{1 - s})$が零になる点（$\zeta_C(s)$の極の候補）は、$q^s = 1$または$q^{1 - s} = 1$の解である。$\operatorname{Re}(s) = 0$や$\operatorname{Re}(s) = 1$はその必要条件に過ぎず、分母の零点は$q^{-s}$の周期$\frac{2\pi i}{\log q}$によって
 
 $$
 s = \frac{2\pi i k}{\log q} \quad \text{または} \quad s = 1 + \frac{2\pi i k}{\log q} \qquad (k \in \mathbb{Z})
@@ -420,7 +420,9 @@ $P(u) = \prod_{j=1}^{2g}(1 - \alpha_j u)$、逆根の対$\alpha_k \alpha_{g+k} =
 
 逆に、誤差評価から曲線版リーマン予想を導く向きも成り立つ。種数$g = 1$の楕円曲線だけは特別で、$Q(T) = T^2 + c_1 T + q$（$c_1 = N_1 - (q + 1)$）となるため、$n = 1$だけの鋭い誤差境界$\lvert N_1 - (q + 1)\rvert \le 2\sqrt{q}$が分かれば$2$次方程式$Q(T) = 0$の判別式$c_1^2 - 4q \le 0$から直ちに$\lvert\alpha_{1, 2}\rvert = \sqrt{q}$が得られる。
 
-しかし一般種数$g \ge 2$の場合や、$n = 1$で粗い定数倍$\lvert N_1 - (q + 1)\rvert \le C_0 \sqrt{q}$（$C_0 > 2g$）しか得られない場合には、基礎体$\mathbb{F}_q$（あるいは有限個の拡大体）だけを検算しても足りない。$1$つの体上の点数$N_1$は和$\sum_{j=1}^{2g}\alpha_j$しか見せず、$2g \ge 4$個ある逆根のうち一方が絶対値$\sqrt{q}$を越えて外れていても互いに打ち消し合ってしまうためである。また誤差の定数$C_0(n)$が$n$とともに増大してしまえば、対数微分$R(u) = \sum_{n=1}^\infty S_n u^n$の収束半径を$q^{-1/2}$以上に保てない。これに対し次の定理 38.2 は、**すべての拡大次数$n \in \mathbb{N}$**にわたって$n$に依らない定数$C_0$で$\lvert N_n - (q^n + 1)\rvert \le C_0 q^{n/2}$を示せば、重複度$m_k \ge 1$の正値性により有理式$R(u)$の極が相殺せず全逆根が$\lvert\alpha_j\rvert \le \sqrt{q}$に縛られ、関数等式の対$q/\alpha_j$と挟み合って$\lvert\alpha_j\rvert = \sqrt{q}$へ確定するという無条件の同値性を与える。実際の誤差評価そのものの証明は、<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->で定めた奇素数冪$q$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$の族に対し、<!--ch:hasse-derivatives..quadratic-twists-auxiliary-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->の準備を経て<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で完成させる。
+しかし個別の曲線で最初の$g$個$N_1, \dots, N_g$の**正確な値**が分かれば$P(u)$を復元できること（<!--ref:congruence-zeta#sec-38-2|§{n}.2-->[§38.2](#sec-38-2)<!--/ref-->）とは異なり、一般種数$g \ge 2$へ進むときや、未知の曲線に対する誤差の**粗い不等式**$\lvert N_n - (q^n + 1)\rvert \le C_0 q^{n/2}$（$C_0 > 2g$）しか使えないときには、基礎体$\mathbb{F}_q$を含む有限個の$n$で粗い評価を試すだけでは一般に不十分である。有限個のべき和$S_n = \sum_{j=1}^{2g}\alpha_j^n$の粗い上界だけでは、逆根の一部が絶対値$\sqrt{q}$を越えて外れていても、項どうしの打ち消し合いや定数$C_0$の余裕に隠れてしまうためである。また$n$ごとに変わる係数$C_0(n)$では、たとえば$C_0(n) = n$なら$n$乗根$C_0(n)^{1/n}$が$1$へ収束して収束半径は保たれるものの、$C_0(n)$の増大に制限がなければ、この上界だけでは誤差母関数$G(u) = \sum_{n=1}^\infty S_n u^n$（原点近くで$-u P'(u)/P(u)$、証明中の右辺$H(u)$に一致する）の収束半径を$q^{-1/2}$以上に保証できない。
+
+これに対し次の定理 38.2 は、**すべての拡大次数$n \in \mathbb{N}$**にわたって$n$に依らない定数$C_0$で$\lvert N_n - (q^n + 1)\rvert \le C_0 q^{n/2}$を示せば、重複度$m_k \ge 1$の正値性により有理式$H(u) = -u P'(u)/P(u)$の極が相殺せず全逆根が$\lvert\alpha_j\rvert \le \sqrt{q}$に縛られ、関数等式の対$q/\alpha_j$と挟み合って$\lvert\alpha_j\rvert = \sqrt{q}$へ確定するという無条件の同値性を与える。実際の誤差評価そのものの証明は、<!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->で定めた奇素数冪$q$の有限体$\mathbb{F}_q$上の二重被覆$y^2 = f(x)$の族に対し、<!--ch:hasse-derivatives..quadratic-twists-auxiliary-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)〜[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->の準備を経て<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で完成させる。
 
 <a id="thm-38-2"></a>
 > **定理 38.2（点個数の平方根誤差評価と曲線版リーマン予想の同値性）**
@@ -577,7 +579,7 @@ $$
 $n$に依存しない定数$C_0$（たとえば$100 d^2$のような粗い値）で、**すべての拡大体$\mathbb{F}_{q^n}$**に対して$\lvert N_n - (q^n + 1)\rvert \le C_0\,q^{n/2}$を示せれば、定理 38.2 によって曲線版リーマン予想と係数$2g$の鋭い境界（ハッセ＝ヴェイユ境界）まで同時に従います。この仕組みが、<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->のハッセ微分と<!--ch:quadratic-twists-auxiliary-->[第40章](./ch40-quadratic-twists-and-auxiliary-polynomials.md)<!--/ch-->の二次指標・補助多項式を経て、<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->のステパノフ法で奇標数の二重被覆に対する証明を完成させる鍵になります。また「同一の底に束ねた係数が非零であるため母関数の極が消えない」という考え方は、第VIII部「正値性と素数の分布」の冒頭である<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->で扱う**ランダウの正値性定理**とも通じています。
 :::
 
-これで、すべての拡大体$\mathbb{F}_{q^n}$に共通の定数$C_0$で$\lvert N_n - (q^n + 1)\rvert \le C_0 q^{n/2}$を示せば曲線版リーマン予想まで閉じる道筋が見えた。ところが各$\mathbb{F}_{q^n}$の内部でも、$q^{n/2}$の誤差を出すには標数$p$より大きな重複度$m \asymp q^{n/2} \ge p$で消える多項式を扱う必要があり、通常の形式微分は$p$階で消えて歯が立たない。この壁を越えるため、次章（<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->）で**ハッセ微分**を導入しよう。
+これで、すべての拡大体$\mathbb{F}_{q^n}$に共通の定数$C_0$で$\lvert N_n - (q^n + 1)\rvert \le C_0 q^{n/2}$を示せば曲線版リーマン予想まで閉じる道筋が見えた。ところが標数$p$を固定したまま拡大体の位数$Q = q^n$を大きくし、重複度$m = \lfloor\sqrt{Q}\rfloor$で消える補助多項式を使う本書の方法では、やがて$m$が$p$を超えるため、$p$階以上で恒等的に消える通常の形式微分では足りない。この壁を越えるため、次章（<!--ch:hasse-derivatives-->[第39章](./ch39-character-sums-and-hasse-derivatives.md)<!--/ch-->）で**ハッセ微分**を導入しよう。
 
 最後に、具体的な楕円曲線の有理点配置、正規化誤差とハッセ境界、および逆根の共役対を対話的に確かめられる図解を置く。
 
@@ -597,7 +599,7 @@ $\mathbb{F}_p$上のアフィン有理点と無限遠点$\mathcal{O}$（$+1$点�
 ::: info 章末余白コラム：数学者たちはどうこの発想に辿り着いたか――1940年3月、ルーアンのヴェイユが妹シモーヌへ書き送った「三言語の文章」の比喩
 #### 1. アルティンからシュミット、ハッセへ
 
-**エミール・アルティン**（Emil Artin）は1921年の学位論文に始まる研究を1924年に$2$編の論文（[`[Art1924]`](../references/bibliography.md#bib-art1924)）として公刊し、奇素数$p$を標数とする素体$\mathbb{F}_p$上の$2$次関数体の整数環に付随するアフィン・ゼータ関数について有理性と関数等式の一般論を定式化した。同論文でアルティンは、無限遠素点を除いたことによる自明零点を除けば非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$に乗るという予想を掲げ、小次数の約$40$例で非自明零点を数値的に確認している（1921年の学位論文と1924年刊行論文、およびアフィン設定での数値例の詳細は[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1 に整理されている）。
+**エミール・アルティン**（Emil Artin）は1921年の学位論文に始まる研究を1924年に$2$編の論文（[`[Art1924]`](../references/bibliography.md#bib-art1924)）として公刊し、奇素数$p$を標数とする素体$\mathbb{F}_p$上の$2$次関数体の整数環に付随するアフィン・ゼータ関数について有理性と関数等式の一般論を定式化した。同論文でアルティンは、無限遠素点を除いたことによる自明零点を除けば非自明零点がすべて臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に乗るかを問い、小次数の約$40$例で確認した（[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1 の著者公開稿 pp. 41–42 に明記されている通り、アルティンは問題を提起して数値例で確かめたが、刊行論文に常に正しいと予想した記述はない）。
 
 続いて1930年代初頭に**フリードリヒ・カール・シュミット**（Friedrich Karl Schmidt）が、無限遠素点を含めた一般の代数関数体（滑らかな射影曲線に対応）に対して合同ゼータ関数の有理性と関数等式を整えた（[`[Roq18]`](../references/bibliography.md#bib-roq18)）。その後**ヘルムート・ハッセ**（Helmut Hasse）は1930年代に楕円曲線（種数$g = 1$）に対するリーマン予想（点個数評価$\lvert N_1 - (q + 1)\rvert \le 2\sqrt{q}$）を証明したが、種数$g \ge 2$の曲線には楕円曲線のような群構造がなく、新たな理論が必要であった。
 
