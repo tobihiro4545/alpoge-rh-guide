@@ -34,6 +34,7 @@ import {
 } from './TheoremBoardPrimitives';
 import { TheoremOverview } from './TheoremOverview';
 import { READING_PATH_TARGET_ID } from './TheoremReadingPath';
+import { TheoremTopicMap } from './TheoremTopicMap';
 import {
   buildGuideGraph,
   getEntryKind,
@@ -208,9 +209,25 @@ function scrollElementIntoSafeView(el: HTMLElement, forceAlignTop = false): void
 
   if (forceAlignTop || isAbove || isBelow) {
     const targetTop = Math.max(0, Math.round(window.scrollY + rect.top - offset));
+    if (prefersReducedMotion()) {
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      try {
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'instant' as ScrollBehavior
+        });
+      } catch {
+        window.scrollTo(window.scrollX, targetTop);
+      } finally {
+        root.style.scrollBehavior = prevBehavior;
+      }
+      return;
+    }
     window.scrollTo({
       top: targetTop,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      behavior: 'smooth'
     });
   }
 }
@@ -349,11 +366,20 @@ interface BoardSessionState {
   initialItemId?: string;
 }
 
+type InlineMapView = 'topics' | 'overview';
+
+let savedInlineMapView: InlineMapView = 'topics';
+let savedTopicExpandedIds: string[] = [];
+
 function TheoremMapView({
   initialItemId,
   onNavigatePage
 }: Pick<TheoremGuideProps, 'initialItemId' | 'onNavigatePage'>) {
   const [state, setState] = useState<MapViewState>(() => createInitialMapState(initialItemId));
+  const [mapView, setMapView] = useState<InlineMapView>(() => savedInlineMapView);
+  const [topicExpandedIds, setTopicExpandedIds] = useState<ReadonlySet<string>>(
+    () => new Set(savedTopicExpandedIds)
+  );
   const [boardSession, setBoardSession] = useState<BoardSessionState | null>(null);
   const [focusSync, setFocusSync] = useState<{ token: number; forceAlignTop: boolean }>({
     token: 0,
@@ -362,6 +388,8 @@ function TheoremMapView({
 
   const overviewSectionRef = useRef<HTMLElement>(null);
   const overviewHeadingRef = useRef<HTMLHeadingElement>(null);
+  const topicsSwitchBtnRef = useRef<HTMLButtonElement>(null);
+  const topicResetBtnRef = useRef<HTMLButtonElement>(null);
   const searchSectionRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const detailCardRef = useRef<HTMLElement>(null);
@@ -385,6 +413,14 @@ function TheoremMapView({
       showAllSearchResults: state.showAllSearchResults
     });
   }, [state.selectedId, state.history, state.query, state.showAllSearchResults]);
+
+  useEffect(() => {
+    savedInlineMapView = mapView;
+  }, [mapView]);
+
+  useEffect(() => {
+    savedTopicExpandedIds = Array.from(topicExpandedIds);
+  }, [topicExpandedIds]);
 
   useEffect(() => {
     if (initialItemId === prevInitialItemIdRef.current) return;
@@ -469,6 +505,30 @@ function TheoremMapView({
     }));
   }, []);
 
+  const handleToggleTopic = useCallback((id: string) => {
+    setTopicExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleResetTopics = useCallback(() => {
+    setTopicExpandedIds((prev) => (prev.size === 0 ? prev : new Set()));
+  }, []);
+
+  const handleResetTopicsFromBar = useCallback(() => {
+    const wasResetFocused = document.activeElement === topicResetBtnRef.current;
+    handleResetTopics();
+    if (wasResetFocused) {
+      topicsSwitchBtnRef.current?.focus({ preventScroll: true });
+    }
+  }, [handleResetTopics]);
+
   const handleJumpToOverview = useCallback(() => {
     clearShareQueryParams();
     setState((prev) =>
@@ -476,25 +536,32 @@ function TheoremMapView({
     );
     const overviewEl = overviewSectionRef.current;
     if (!overviewEl) return;
-    scrollElementIntoSafeView(overviewEl, true);
     if (state.selectedId) {
       const escaped =
         typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
           ? CSS.escape(state.selectedId)
           : state.selectedId.replace(/["\\]/g, '\\$&');
       const activeNode = overviewEl.querySelector<HTMLElement>(
-        `[data-guide-node="${escaped}"]`
+        `[data-topic-entry="${escaped}"], [data-guide-node="${escaped}"]`
       );
       if (activeNode && typeof activeNode.focus === 'function') {
         const isFocusable =
           activeNode.tabIndex >= 0 ||
           activeNode.matches('button:not([disabled]), a[href], [tabindex]');
         if (isFocusable) {
+          const overviewTop = overviewEl.getBoundingClientRect().top;
+          const nodeTop = activeNode.getBoundingClientRect().top;
+          const scrollTarget =
+            nodeTop - overviewTop > Math.max(240, window.innerHeight * 0.45)
+              ? activeNode
+              : overviewEl;
+          scrollElementIntoSafeView(scrollTarget, true);
           activeNode.focus({ preventScroll: true });
           return;
         }
       }
     }
+    scrollElementIntoSafeView(overviewEl, true);
     overviewHeadingRef.current?.focus({ preventScroll: true });
   }, [state.selectedId]);
 
@@ -622,47 +689,97 @@ function TheoremMapView({
   return (
     <div className="theorem-guide theorem-guide--map">
       <div className="tg-intro tg-intro--map">
-        <p className="tg-intro-text">図の定理を選ぶと、その前後をたどれる。</p>
-        <div className="tg-intro-links">
-          {IS_PREFACE_PUBLIC && (
+        <div className="tg-map-head-row">
+          <p className="tg-intro-text">
+            {mapView === 'topics'
+              ? '＋で開き、定理を選ぶと前後をたどれる。'
+              : '図の定理を選ぶと、その前後をたどれる。'}
+          </p>
+          <div className="tg-intro-links">
+            {IS_PREFACE_PUBLIC && (
+              <GuideLink
+                targetPageId="preface"
+                recordReturn={false}
+                className="tg-inline-action is-primary"
+                onNavigatePage={onNavigatePage}
+              >
+                第1章へ →
+              </GuideLink>
+            )}
             <GuideLink
-              targetPageId="preface"
+              targetPageId="theorem-index"
               recordReturn={false}
-              className="tg-inline-action is-primary"
+              className="tg-inline-action"
               onNavigatePage={onNavigatePage}
             >
-              第1章へ →
+              索引へ
             </GuideLink>
-          )}
-          <button
-            type="button"
-            className="tg-inline-action is-board"
-            aria-label="全体の見取り図を画面いっぱいに広げて拡大・移動する"
-            onClick={(e) => handleOpenBoard('overview', selectedEntry?.id, e.currentTarget)}
-          >
-            <BoardExpandIcon />
-            <span>図を拡大・移動</span>
-          </button>
-          <button
-            type="button"
-            className="tg-inline-action is-board is-board-all"
-            aria-label={`全${GRAPH.allEntries.length}項目を1枚の広い図にすべて展開して見る`}
-            onClick={(e) => handleOpenBoard('all', undefined, e.currentTarget)}
-          >
-            <BoardExpandAllIcon />
-            <span>すべて展開</span>
-          </button>
-          <GuideLink
-            targetPageId="theorem-index"
-            recordReturn={false}
-            className="tg-inline-action"
-            onNavigatePage={onNavigatePage}
-          >
-            索引へ
-          </GuideLink>
-          <button type="button" className="tg-inline-action" onClick={handleJumpToSearch}>
-            定理を探す
-          </button>
+            <button type="button" className="tg-inline-action" onClick={handleJumpToSearch}>
+              定理を探す
+            </button>
+          </div>
+        </div>
+
+        <div className="tg-map-toolbar">
+          <div className="tg-map-toolbar-primary">
+            <div className="tg-map-view-group" role="group" aria-label="図の見せ方">
+              <button
+                ref={topicsSwitchBtnRef}
+                type="button"
+                className={`tg-map-view-btn${mapView === 'topics' ? ' is-active' : ''}`}
+                aria-pressed={mapView === 'topics'}
+                onClick={() => setMapView('topics')}
+              >
+                まとまり
+              </button>
+              <button
+                type="button"
+                className={`tg-map-view-btn${mapView === 'overview' ? ' is-active' : ''}`}
+                aria-pressed={mapView === 'overview'}
+                onClick={() => setMapView('overview')}
+              >
+                要点図
+              </button>
+            </div>
+            {mapView === 'topics' && topicExpandedIds.size > 0 && (
+              <button
+                ref={topicResetBtnRef}
+                type="button"
+                className="tg-text-btn tg-map-reset-btn"
+                onClick={handleResetTopicsFromBar}
+              >
+                まとめて閉じる
+              </button>
+            )}
+          </div>
+
+          <div className="tg-map-board-actions">
+            <button
+              type="button"
+              className="tg-inline-action is-board"
+              aria-label={
+                mapView === 'topics'
+                  ? 'まとまり図を画面いっぱいに広げて拡大・移動する'
+                  : '要点図を画面いっぱいに広げて拡大・移動する'
+              }
+              onClick={(e) => handleOpenBoard(mapView, selectedEntry?.id, e.currentTarget)}
+            >
+              <BoardExpandIcon />
+              <span className="tg-board-label-full">図を拡大・移動</span>
+              <span className="tg-board-label-short" aria-hidden="true">
+                全画面
+              </span>
+            </button>
+            <button
+              type="button"
+              className="tg-inline-action is-board is-board-all"
+              aria-label={`全${GRAPH.allEntries.length}項目を1枚の広い図にすべて展開して見る`}
+              onClick={(e) => handleOpenBoard('all', undefined, e.currentTarget)}
+            >
+              <BoardExpandAllIcon />
+              <span>すべて展開</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -680,10 +797,20 @@ function TheoremMapView({
           全体の見取り図
         </h2>
         <div className="tg-overview-frame">
-          <TheoremOverview
-            selectedId={selectedEntry?.id}
-            onSelect={handleSelectFromOverview}
-          />
+          {mapView === 'topics' ? (
+            <TheoremTopicMap
+              graph={GRAPH}
+              expandedIds={topicExpandedIds}
+              onToggle={handleToggleTopic}
+              onSelect={handleSelectFromOverview}
+              activeId={selectedEntry?.id}
+            />
+          ) : (
+            <TheoremOverview
+              selectedId={selectedEntry?.id}
+              onSelect={handleSelectFromOverview}
+            />
+          )}
         </div>
       </section>
 
@@ -986,6 +1113,9 @@ function TheoremMapView({
           graph={GRAPH}
           initialMode={boardSession.initialMode}
           initialItemId={boardSession.initialItemId}
+          topicExpandedIds={topicExpandedIds}
+          onToggleTopic={handleToggleTopic}
+          onResetTopics={handleResetTopics}
           onClose={handleCloseBoard}
         />
       )}
