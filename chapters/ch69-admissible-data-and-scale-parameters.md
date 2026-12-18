@@ -1,15 +1,15 @@
 # 第<!--chnum:admissible-data-scales-->69<!--/chnum-->章 許容データの尺度設計と分解素数の選択——二尺度パラメータの存在定理
 
-<!--ref:behrend-iwasawa-tower#thm-68-2|第{n}章 定理 {n}.2-->[第68章 定理 68.2](./ch68-behrend-sphere-and-iwasawa-tower.md#thm-68-2)<!--/ref-->は、条件`(68.4)`のもとで疎な集合$T \subseteq \Phi_-$を構成する一般的な道具を与えた。しかし$x = 5$の検算で確かめた通り、前章末で選んだ箱$(n, H) = (3, 5)$では大きさ$5^3 = 125$に由来して$\#T \le 125$にとどまり、$D_s = 3\ell_0 2^s = 6561 \cdot 2^{44}$に対して個数条件$\#T \log b \ge D_s$を到底満たせない。そこで本章では動く自然数$x \ge 2$に応じて全パラメータの尺度を具体的に設計し（<!--ref:admissible-data-scales#sec-69-1|§{n}.1-->[§69.1](#sec-69-1)<!--/ref-->）、十分大きな$x$に対して必要な分解素数$p_0, p_1, N$の窓条件と相対ノルム表示まで一組のデータ上に同時に実現できることを証明する（<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->〜<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->）。
+<!--ref:behrend-iwasawa-tower#thm-68-2|第{n}章 定理 {n}.2-->[第68章 定理 68.2](./ch68-behrend-sphere-and-iwasawa-tower.md#thm-68-2)<!--/ref-->は、条件`(68.4)`のもとで疎な集合$T \subseteq \Phi_-$を構成する一般的な道具を与えた。しかし$x = 5$の検算で確かめた通り、前章末で選んだ箱$(n, H) = (3, 5)$では大きさ$5^3 = 125$に由来して$\#T \le 125$にとどまり、$D_s = 3\ell_0 2^s = 6561 \cdot 2^{44}$に対して窓条件$\log b \in [x^\varepsilon, x^\varepsilon + 1]$（$0 < \varepsilon < 1/100$）と個数条件$\#T \log b \ge D_s$を同時には満たせない。そこで本章では動く自然数$x \ge 2$に応じて全パラメータの尺度を具体的に設計し（<!--ref:admissible-data-scales#sec-69-1|§{n}.1-->[§69.1](#sec-69-1)<!--/ref-->）、対数窓内に合同条件付きの素数が存在すること自体は原典[`[Ser26]`](../references/bibliography.md#bib-ser26)の外部結果として用いたうえで、十分大きな$x$に対してその適用仮定と分解素数$p_0, p_1, N$の相対ノルム表示まで一組のデータ上に同時に実現できることを示す（<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->〜<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->）。
 
-ここで導入する主尺度群が後続の本編でどう使われるかも先に見通しておこう。<!--ref:main-inequality#thm-80-2|第{n}章 定理 {n}.2-->[第80章 定理 80.2](./ch80-main-inequality-and-completion.md#thm-80-2)<!--/ref-->の二尺度上界`(80.3)`では、$m \ge \sqrt{x}$が各方向での微分・補間次数の基準規模を与え、個数条件$\#T \log b \ge D_s$が「疎集合$T$上の重い座標の寄与」を岩澤塔の次元$D_s$より大きく保つ役割を担う。そして巨大な副尺度$x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$は、$T$の外側$\Phi \setminus T$に置く重み比$(a/x_1)/b = x/x_1$を極めて小さく抑えて二尺度上界`(80.3)`の誤差側を消すと同時に、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の二尺度比較`(81.1)`で元の尺度$x$と大尺度$x_1$をつなぐ橋渡しとなる。本章の目標は、これらすべての要請を矛盾なく満たす許容データ一式の存在を本編内で完全に閉じることにある。
+ここで選ぶ量が後続の式でどう使われるかも正確に確かめておこう。$m$は<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で組むテータリフト鎖の段数であり、<!--ref:main-inequality#thm-80-2|第{n}章 定理 {n}.2-->[第80章 定理 80.2](./ch80-main-inequality-and-completion.md#thm-80-2)<!--/ref-->の二尺度上界`(80.3)`の第$1$項$\varphi(q_0)(\log b)^6 / m$は、$\log b \asymp x^\varepsilon$に対して$\sqrt{x} \le m < 2\sqrt{x}$ととることで$x^{-1/2 + 6\varepsilon}$の規模へ小さくなる。また$D_s = \#\Phi_+ = \#\Phi_-$は法$q_0$への還元写像の繊維の大きさであり、式`(80.2)`を式`(80.1)`に代入し両辺を$m a \#T$で割って`(80.3)`を導く際、個数条件$\#T \log b \ge D_s$すなわち$D_s / \#T \le \log b$が第$1$項の比$D_s / \#T$と残差$R_1(x_1)$に掛かる係数$D_s / \#T$をともに$\log b$以下に抑える。なお、$\Phi \setminus T$と$T$の重み比$(a/x_1)/b = x/x_1$が小さいというだけで誤差が消えるわけではなく、`(80.3)`の右辺には大きな副尺度$x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$における残差$2$項$\lvert R_{q_0}(x_1)\rvert$と$(\log b)\lvert R_1(x_1)\rvert$が残る。この$2$項に対しては、<!--ref:grh-rh-completion#prop-81-1|第{n}章 命題 {n}.1-->[第81章 命題 81.1](./ch81-two-scale-interpolation-and-grh-completion.md#prop-81-1)<!--/ref-->で別途、固定法（$q = q_0, 1$）に対する無条件の素数定理（対数任意冪減衰）を適用して各残差$\lvert R_{q_0}(x_1)\rvert, \lvert R_1(x_1)\rvert$を$x^{-2}$以下に抑え、$(\log b)\lvert R_1(x_1)\rvert$のほうは$2x^{\varepsilon - 2}$以下と評価して単一尺度の冪上界`(81.1)`を導く。
 
 <a id="sec-69-1"></a>
 ## §69.1 尺度と疎集合の個数
 
 ::: prereq
 ### 漸近記号と暗黙定数の依存関係 | <!--ref:arithmetic-abel#def-2-4|第{n}章 定義 {n}.4-->[第2章 定義 2.4](./ch02-arithmetic-and-abel-summation.md#def-2-4)<!--/ref-->
-記号$\ll, \asymp, o(\cdot)$の定義、および暗黙定数がどのパラメータに依存するかを添字で明示する規約。
+記号$\ll, \asymp, o(\cdot)$の定義、および暗黙定数がどのパラメータに依存するかを添字または本文で明記する規約。
 
 ### 二次ひねり残差の片側帰着と閾値$X_d$ | <!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->
 $(q_0, d_0, \beta)$を固定し、各素数$d$ごとに閾値$X_d$以遠で片側上界を用いる帰着順序。
@@ -23,7 +23,7 @@ $\#\Phi_\pm = D_s$、$\varphi(q_1) = D_s \varphi(q_0)$、および条件`(68.4)`
 
 ここからは補助組$P = (q_0, d)$と実数$\varepsilon \in (0, 1/100)$を固定し、動く自然数$x$に応じてテータリフト鎖に必要なパラメータ一式を組む。
 
-**ルーク・サーナウ**（Luke Sernau）[`[Ser26]`](../references/bibliography.md#bib-ser26)および**マイケル・ルビンスタイン**（Michael Rubinstein）[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 では、後続の解析・算術評価が直接入力として受け取る一般の許容組`New.Data`と、具体的な$2$冪・$3$冪などの尺度選択のもとで条件を課す`New.Parameters.IsAdmissibleData`とが区別されている。すべての`New.Data`の定義に「最小の$2$冪・$3$冪」といった具体的な選び方が入っているわけではない。次の定義 69.1は後者の具体的な尺度選択と基本条件の組を定式化したものであり、`New.Data`がさらに要求する追加の尺度不等式群は、十分大きな$x$において同じ選択から従う別の帰結として命題 69.1の直後で個別に確かめる。構成の手順は「固定した$P = (q_0, d)$と$\varepsilon$に対し、十分大きな$x$をとって基本尺度$(m, r, s, L, q_2)$と体$E$を定め $\to$ 疎集合$T$と重み$(b, a, \kappa_\tau)$を決め $\to$ 分解素数対$p_0, p_1$から$M = \alpha\overline{\alpha}$を作り $\to$ $(\bar{\kappa}, M, \mathrm{rd}_E)$から定まる窓$[\log N_-, \log N_- + \sqrt{\log b}]$内で素数$N = \beta\overline{\beta}$を選ぶ」という一方向の順序になっている。
+**ルーク・サーナウ**（Luke Sernau）の形式証明[`[Ser26]`](../references/bibliography.md#bib-ser26)では、後続の解析・算術評価が直接入力として受け取る一般の許容組`New.Data`と、具体的な$2$冪・$3$冪などの尺度選択のもとで条件を課す`New.Parameters.IsAdmissibleData`とが区別されている。対応する数学的解説は**マイケル・ルビンスタイン**（Michael Rubinstein）[`[Rub26]`](../references/bibliography.md#bib-rub26)の短縮版解説 v1.5.15 にある。すべての`New.Data`の定義に「最小の$2$冪・$3$冪」といった具体的な選び方が入っているわけではない。次の定義 69.1は後者の具体的な尺度選択と基本条件の組を定式化したものであり、`New.Data`がさらに要求する追加の尺度不等式群は、十分大きな$x$において同じ選択から従う別の帰結として命題 69.1の直後で個別に確かめる。構成の手順は「固定した$P = (q_0, d)$と$\varepsilon$に対し、十分大きな$x$をとって基本尺度$(m, r, s, L, q_2)$と体$E$を定め $\to$ 疎集合$T$と重み$(b, a, \kappa_\tau)$を決め $\to$ 分解素数対$p_0, p_1$から$M = \alpha\overline{\alpha}$を作り $\to$ $(\bar{\kappa}, M, \mathrm{rd}_E)$から定まる窓$[\log N_-, \log N_- + \sqrt{\log b}]$内で素数$N = \beta\overline{\beta}$を選ぶ」という一方向の順序になっている。
 
 <a id="def-69-1"></a>
 > **定義 69.1（許容データ）**
@@ -92,7 +92,7 @@ $\#\Phi_\pm = D_s$、$\varphi(q_1) = D_s \varphi(q_0)$、および条件`(68.4)`
 >
 >    と表される。なお$N = \beta\overline{\beta} \in \mathbb{Q}$は$E/E^+$の相対ノルムであり、有理数体への絶対ノルム$\mathrm{N}_{E/\mathbb{Q}}(\beta) = N^{\varphi(q_1)}$ではない。
 
-$b$を$q_1 x_1$の倍数に選んだことには$2$つの意味がある。第$1$に$q_1 x_1 \mid b$ゆえ$\Phi \setminus T$上の重み$a/x_1 = x(b/x_1)$が正整数になり、さらに$b$も$a/x_1$もともに$q_1$の倍数となる。第$2$に$x \to \infty$で$x / x_1 \to 0$が成り立つから、$\Phi \setminus T$上の重みと$T$上の重みの比$(a/x_1)/b = x/x_1$が$0$へ近づき、同時に丸め幅の比$q_1 x_1/\exp(x^\varepsilon)$も$0$へ近づく。また式`(69.2)`の$\#T \log b \ge D_s$は、疎な配置を保って大きな重み$b$を置ける場所$T$の必要な個数を確保する条件であり、式`(69.3)`に現れる$\mathrm{rd}_E = \lvert d_E \rvert^{1/n_E}$は体判別式$d_E$そのものでも尺度$r$との積でもなく単一の根判別式（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Parameters.logLevelMin`）である。
+$b$を$\exp(x^\varepsilon)$を超える最小の$q_1 x_1$の倍数にとることで、$q_1 x_1 \mid b$から$\Phi \setminus T$上の重み$a/x_1 = x(b/x_1)$が正整数になり、$b$と$a/x_1$がともに$q_1$の倍数になると同時に、$\exp(x^\varepsilon)$からの丸め幅が高々$q_1 x_1$に抑えられる。さらに$x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$、$a = xb$、$q_1 \ll_{q_0} x^{11}\log x$、および$\exp(x^\varepsilon)$という尺度の選択によって、$x \to \infty$で$\Phi \setminus T$と$T$の重み比$(a/x_1)/b = x/x_1$も丸め幅の比$q_1 x_1/\exp(x^\varepsilon)$もともに$0$へ近づく。また式`(69.2)`の$\#T \log b \ge D_s$は、疎な配置を保って大きな重み$b$を置ける場所$T$の必要な個数を確保する条件であり、式`(69.3)`に現れる$\mathrm{rd}_E = \lvert d_E \rvert^{1/n_E}$は体判別式$d_E$そのものでも尺度$r$との積でもなく単一の根判別式（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.Parameters.logLevelMin`）である。
 
 ### 尺度の漸近評価と疎集合条件`(69.1)`・`(69.2)`の証明
 
@@ -126,7 +126,7 @@ $b$を$q_1 x_1$の倍数に選んだことには$2$つの意味がある。第$1
 >
 >    と選べば、$n$は$\varepsilon$のみに依存する固定整数で$\frac{22}{\varepsilon} < n$を満たし、十分大きなすべての$x \ge X_0(q_0, \varepsilon)$に対して<!--ref:behrend-iwasawa-tower#thm-68-2|第{n}章 定理 {n}.2-->[第68章 定理 68.2](./ch68-behrend-sphere-and-iwasawa-tower.md#thm-68-2)<!--/ref-->の仮定`(68.4)`および構成される集合$T$の個数条件$\#T \log b \ge D_s$がともに成り立つ。
 
-**証明.** **(1)** $m$は$\sqrt{x}$以上最小の$2$冪ゆえ$\sqrt{x} \le m < 2\sqrt{x}$、$r$は$x^5$以上最小の$3$冪ゆえ$x^5 \le r < 3x^5$である。$2^s = m^{22}$に代入して$x^{11} \le 2^s < 2^{22} x^{11}$を得る。また$x \ge 2$より$m < 2\sqrt{x} \le \frac{1}{2}x^5 \le \frac{r}{2}$（$x^{9/2} \ge 2^{9/2} > 4$）であるから$\frac{r}{2} < k = r + 1 - m \le r$となり、$t = 5r$と合わせて$\frac{5}{2}x^{10} < L = kt < 45 x^{10}$すなわち$L \asymp x^{10}$を得る。さらに$2^s < 2^{22}x^{11}$より$s < 22 + 11\log_2 x < 48\log x$であるから、<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (1)より$\ell_0 \le 81 s < 3888\log x \ll \log x$となる。
+**証明.** **(1)** $m$は$\sqrt{x}$以上最小の$2$冪ゆえ$\sqrt{x} \le m < 2\sqrt{x}$、$r$は$x^5$以上最小の$3$冪ゆえ$x^5 \le r < 3x^5$である。$2^s = m^{22}$に代入して$x^{11} \le 2^s < 2^{22} x^{11}$を得る。また$x \ge 2$より$m < 2\sqrt{x} \le \frac{1}{2}x^5 \le \frac{r}{2}$（$x^{9/2} \ge 2^{9/2} > 4$）であるから$\frac{r}{2} < k = r + 1 - m \le r$となり、$t = 5r$と合わせて$\frac{5}{2}x^{10} < L = kt < 45 x^{10}$すなわち$L \asymp x^{10}$を得る。さらに$2^s < 2^{22}x^{11}$と$x \ge 2$における$22 \le \frac{22}{\log 2}\log x$および$\frac{33}{\log 2} < 48$（$\log 2 > 0.69 > \frac{33}{48}$）から$s < 22 + 11\log_2 x \le \frac{33}{\log 2}\log x < 48\log x$であるから、<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (1)より$\ell_0 \le 81 s < 3888\log x \ll \log x$となる。
 
 **(2)** まず式`(69.1)`を示す。$b$の最小性から$\exp(x^\varepsilon) < b \le \exp(x^\varepsilon) + q_1 x_1$である。(1)と<!--ref:behrend-iwasawa-tower#prop-68-1|第{n}章 命題 {n}.1-->[第68章 命題 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#prop-68-1)<!--/ref--> (1)より$q_1 = 3\ell_0 2^s q_0 \ll q_0 x^{11}\log x$、かつ$x_1 \le \exp W = \exp(x^{\varepsilon/6})$ゆえ、
 
@@ -134,7 +134,7 @@ $$
 \frac{q_1 x_1}{\exp(x^\varepsilon)} \ll q_0\, x^{11}(\log x) \exp(W - x^\varepsilon)
 $$
 
-を得る。十分大きな$x$では$x^\varepsilon - x^{\varepsilon/6} \ge \frac{1}{2}x^\varepsilon$が成り立ち、$\exp(W - x^\varepsilon) = \exp(x^{\varepsilon/6} - x^\varepsilon)$は任意の固定した$A > 0$に対して$x^{-A}$より速く$0$に近づくため、右辺は$x \to \infty$で$0$に収束する。よって十分大きな$x$で$q_1 x_1 < (e - 1)\exp(x^\varepsilon)$、すなわち$\log b \in [x^\varepsilon, x^\varepsilon + 1]$が成り立つ。
+を得る。十分大きな$x$では$x^\varepsilon - x^{\varepsilon/6} \ge \frac{1}{2}x^\varepsilon$が成り立ち、$\exp(W - x^\varepsilon) = \exp(x^{\varepsilon/6} - x^\varepsilon)$は任意の固定した$A > 0$に対して$x^{-A}$より速く$0$に近づくため、右辺は$x \to \infty$で$0$に収束する。したがって十分大きな$x$で$q_1 x_1 < (e - 1)\exp(x^\varepsilon)$となり、$b \le \exp(x^\varepsilon) + q_1 x_1 < \exp(x^\varepsilon + 1)$が従う。よって式`(69.1)`の$\log b \in [x^\varepsilon, x^\varepsilon + 1]$が成り立つ。
 
 次に条件`(68.4)`を確かめる。$n = \lfloor 22/\varepsilon \rfloor + 1 > 22/\varepsilon > 2200$に対し、(1)より$\frac{2^{s/n}}{2\ell_0} \gg \frac{x^{11/n}}{\log x} \xrightarrow{x \to \infty} +\infty$であるから、十分大きな$x$で$\frac{2^{s/n}}{2\ell_0} \ge 2$となり、$H \ge 1$かつ
 
@@ -175,7 +175,7 @@ $$
 - **$x^{10^6} \le x_1$および$x_1^{10^6} \le b$**：十分大きな$x$では$x_1 > \exp W - 1 > \exp(W - 1)$かつ$10^6 \log x \le x^{\varepsilon/6} - 1 < \log x_1$、さらに$10^6 \log x_1 \le 10^6 x^{\varepsilon/6} \le x^\varepsilon \le \log b$となるから双方成り立つ。
 - **$10^{12} c(P) \le \log\log b$および$100\log\log b \le \log x$**：式`(69.1)`より十分大きな$x$（$x^\varepsilon \ge 1$）で$x^\varepsilon \le \log b \le x^\varepsilon + 1 \le 2x^\varepsilon$、よって$\varepsilon\log x \le \log\log b \le \varepsilon\log x + \log 2$が成り立つ。左側から十分大きな$x$で$10^{12} c(P) \le \varepsilon\log x \le \log\log b$が従い、右側から仮定$0 < \varepsilon < \frac{1}{100}$（すなわち$100\varepsilon < 1$）により十分大きな$x$で$100\log\log b \le 100\varepsilon\log x + 100\log 2 \le \log x$が従う。
 
-なお、命題 69.1の閾値$X_0$は$q_0$と$\varepsilon$に依存して決まるが、<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->の類数候補・根判別式評価および<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->の素数窓で法$q_2 = (q_0 d)^{s+6}$を扱う際に$d$への依存が入る。この順序は、<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->が固定した$\beta > \frac{1}{2}$に対して剰余類$d \equiv d_0 \pmod{q_0}$の各素数$d$ごとに閾値$X_d$が異なってよいことと整合する。ただし$\varepsilon$は本章で導入したパラメータであり、<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->には現れない。
+なお、命題 69.1の閾値$X_0$は$q_0$と$\varepsilon$に依存して決まるが、<!--ref:admissible-data-scales#sec-69-2|§{n}.2-->[§69.2](#sec-69-2)<!--/ref-->の有界ノルム整イデアルの候補数・根判別式評価および<!--ref:admissible-data-scales#sec-69-3|§{n}.3-->[§69.3](#sec-69-3)<!--/ref-->の素数窓で法$q_2 = (q_0 d)^{s+6}$を扱う際に$d$への依存が入る。この順序は、<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 定理 {n}.2-->[第51章 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->が固定した$\beta > \frac{1}{2}$に対して剰余類$d \equiv d_0 \pmod{q_0}$の各素数$d$ごとに閾値$X_d$が異なってよいことと整合する。ただし$\varepsilon$は本章で導入したパラメータであり、<!--ref:quadratic-twist-reduction#thm-51-2|定理 {n}.2-->[定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->には現れない。
 
 ---
 
@@ -189,8 +189,8 @@ $$
 ### 虚$2$次体の整基底・素イデアル分解と絶対ノルム | <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|定理 {n}.1-->[定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|定理 {n}.2-->[定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
 $K = \mathbb{Q}(\sqrt{-d})$の整基底$(1, \omega)$と体ノルム、与えられたイデアルを含む整イデアルの有限性、包含と整除の同値性・逆イデアルによる消去、および絶対ノルムの乗法性と単項イデアルのノルム公式。
 
-### トレース判別式・整基底とCM体の複素埋め込み | <!--ref:number-fields#def-52-2|第{n}章 定義 {n}.2-->[第52章 定義 52.2](./ch52-number-fields-and-inert-primes.md#def-52-2)<!--/ref-->・<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#sec-55-1|第{n}章 §{n}.1-->[第55章 §55.1](./ch55-cm-fields-and-inert-primes.md#sec-55-1)<!--/ref-->・<!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->
-代数体のトレース判別式、基底変換則$\operatorname{disc}(\mathcal{E}) = (\det P)^2 d_E$、整数環$\mathcal{O}_E$の$\mathbb{Z}$-基底の存在、および$K \cap \mathbb{Q}(e(1/q_1)) = \mathbb{Q}$による複素埋め込みの構成。
+### トレース判別式・整基底とCM体の複素埋め込み | <!--ref:number-fields#def-52-2|第{n}章 定義 {n}.2-->[第52章 定義 52.2](./ch52-number-fields-and-inert-primes.md#def-52-2)<!--/ref-->・<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#sec-55-1|第{n}章 §{n}.1-->[第55章 §55.1](./ch55-cm-fields-and-inert-primes.md#sec-55-1)<!--/ref-->・<!--ref:hermitian-lattices#sec-62-1|第{n}章 §{n}.1-->[第62章 §62.1](./ch62-hermitian-lattices-and-definite-unitary.md#sec-62-1)<!--/ref-->・<!--ref:cm-theta-behrend#sec-66-1|第{n}章 §{n}.1-->[第66章 §66.1](./ch66-cm-theta-and-inert-divisibility.md#sec-66-1)<!--/ref-->
+代数体のトレース判別式、基底変換則$\operatorname{disc}(\mathcal{E}) = (\det P)^2 d_E$、整数環$\mathcal{O}_E$の$\mathbb{Z}$-基底の存在、CM体における有理トレースと全複素埋め込みの和の一致、および$K \cap \mathbb{Q}(e(1/q_1)) = \mathbb{Q}$による複素埋め込みの構成。
 
 ### 虚$2$次体と円分体の素数分解法則 | <!--ref:prime-splitting-quadratic#cor-54-1|第{n}章 系 {n}.1-->[第54章 系 54.1](./ch54-prime-splitting-and-quadratic-laws.md#cor-54-1)<!--/ref-->・<!--ref:cm-fields-inert-primes#thm-55-1|第{n}章 定理 {n}.1-->[第55章 定理 55.1](./ch55-cm-fields-and-inert-primes.md#thm-55-1)<!--/ref-->
 $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円分体$K_{q_1}$での完全分解。
@@ -206,7 +206,7 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
 ### 分解素数の積と窓素数のノルム表示
 
-まずは素数が見つかれば初等的に閉じる代数部分を先に押さえる。$K = \mathbb{Q}(\sqrt{-d})$ではイデアル類数が$1$とは限らないため、個々の分解素数$p$を単独で$p = \alpha_0\overline{\alpha}_0$と書けるとは限らない。しかし、次のように$K$の整基底と鳩の巣原理だけで、相異なる分解素数$h + 1$個から必ず積が単項になる$2$個を選び出せる（これは[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Parameters.exists_prime_pair_norm`内の論法を、一般のイデアル類群の有限性を使わずに具体化したものである）。
+まずは素数が見つかれば初等的に閉じる代数部分を先に押さえる。$K = \mathbb{Q}(\sqrt{-d})$ではイデアル類数が$1$とは限らないため、個々の分解素数$p$を単独で$p = \alpha_0\overline{\alpha}_0$と書けるとは限らない。しかし、次のように$K$の整基底と鳩の巣原理だけで、$\mathrm{N}(J) \le C_K$を満たす非零整イデアル$J \subseteq \mathcal{O}_K$の候補数$h = h(d)$（類数そのものではない）に対し、相異なる分解素数$h + 1$個から共通の補助イデアル$J$をもつ$2$個を選び、選んだ一方の素イデアルと他方の共役の積を単項イデアルにできる（これは[`[Ser26]`](../references/bibliography.md#bib-ser26)の`Parameters.exists_prime_pair_norm`内の論法を、一般のイデアル類群の有限性を使わずに具体化したものである）。
 
 1. **有界ノルムの整イデアル$J$による因数切り出し**
    <!--ref:number-fields#thm-52-1|第{n}章 定理 {n}.1-->[第52章 定理 52.1](./ch52-number-fields-and-inert-primes.md#thm-52-1)<!--/ref--> (2)より$\mathcal{O}_K$は整基底$(1, \omega)$（$\omega = \frac{1 + \sqrt{-d}}{2}$）をもつ。定数$C_K := (1 + \lvert\iota_K(\omega)\rvert)^2$とおく（$d$のみに依存）。
@@ -219,12 +219,12 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
    すなわち$1 \le \mathrm{N}(J) \le C_K$が成り立つ。
 2. **候補イデアルの有限性と積の単項化**
-   指数$n := \mathrm{N}(J) = \#(\mathcal{O}_K/J)$の加法商群$\mathcal{O}_K/J$では<!--ref:dirichlet-characters#lem-44-1|第{n}章 補題 {n}.1-->[第44章 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref--> (1)より任意の元の$n$倍が$0$になるから$n\mathcal{O}_K \subseteq J$であり、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (1)より各$n \le \lfloor C_K \rfloor$ごとに$n\mathcal{O}_K$を含む整イデアルは有限個に限られる。よって$\mathrm{N}(J) \le C_K$を満たす非零整イデアル$J \subseteq \mathcal{O}_K$の候補数$h = h(d) \in \mathbb{N}$は有限である。
+   指数$n := \mathrm{N}(J) = \#(\mathcal{O}_K/J)$の加法商群$\mathcal{O}_K/J$では<!--ref:dirichlet-characters#lem-44-1|第{n}章 補題 {n}.1-->[第44章 補題 44.1](./ch44-dirichlet-characters-and-l-functions.md#lem-44-1)<!--/ref--> (1)より任意の元の$n$倍が$0$になるから$n\mathcal{O}_K \subseteq J$であり、<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 補題 {n}.1-->[第53章 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref--> (1)より各$n \le \lfloor C_K \rfloor$ごとに$n\mathcal{O}_K$を含む整イデアルは有限個に限られる。よって$\mathrm{N}(J) \le C_K$を満たす非零整イデアル$J \subseteq \mathcal{O}_K$の候補数$h = h(d) \in \mathbb{N}$（$K$のイデアル類数そのものではなく有界ノルム整イデアルの総数）は有限である。
 
    したがって$K$で分解する相異なる$h + 1$個の素数があれば、鳩の巣原理によりそのうちの相異なる二つの素数が同じ整イデアルを共有する<!--mn:mn-69-1-->。
 
-   ::: margin mn-69-1 | 共通の剰余因子による単項化 | 二つの素数が同じ整イデアルを共有する
-   $K$の類数が$1$とは限らないため、素数$p_0$単独では$p_0 = \alpha_0\overline{\alpha}_0$と書けるとは限りません（<!--ref:prime-splitting-quadratic#sec-54-3|第{n}章 §{n}.3-->[第54章 §54.3](./ch54-prime-splitting-and-quadratic-laws.md#sec-54-3)<!--/ref-->の$\mathbb{Z}[\sqrt{-5}]$の例）。しかし同じ整イデアル$J$を共有する$2$素数を選べば$\mathfrak{p}_0\overline{\mathfrak{p}}_1$が単項イデアルになります。
+   ::: margin mn-69-1 | 共通の補助イデアルによる単項化 | 二つの素数が同じ整イデアルを共有する
+   $K$の類数が$1$とは限らないため、素数$p_0$単独では上の素イデアルが単項にならず$p_0 = \alpha_0\overline{\alpha}_0$と書けるとは限りません（別の虚$2$次体$\mathbb{Q}(\sqrt{-5})$の整数環$\mathbb{Z}[\sqrt{-5}]$で分解素数$3$の上の素イデアルが非単項になる例は<!--ex:prime-ideal-factorization#exr-53-1|第{n}章 問題 {n}.1-->[第53章 問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->で確認しました）。しかし共通の補助イデアル$J$をもつ$2$素数を選べば、選んだ一方の素イデアル$\mathfrak{p}_0$と他方の共役$\overline{\mathfrak{p}}_1$の積$\mathfrak{p}_0\overline{\mathfrak{p}}_1$が単項イデアルになります。
    :::
 
    その$2$素数を$p_0 \ne p_1$、選んだ素イデアルを$\mathfrak{p}_0, \mathfrak{p}_1$、共通の整イデアルを$J$とすると、ある$\gamma_0, \gamma_1 \in \mathcal{O}_K \setminus \{0\}$に対して$\gamma_0\mathcal{O}_K = \mathfrak{p}_0 J$かつ$\gamma_1\mathcal{O}_K = \mathfrak{p}_1 J$が成り立つ。ここで$p_1\mathcal{O}_K = \mathfrak{p}_1\overline{\mathfrak{p}}_1$を掛けると
@@ -253,7 +253,7 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
 ### 幾何平均重み$\bar{\kappa}$・根判別式$\mathrm{rd}_E$と窓下端$\log N_-$の評価
 
-次節で短い対数窓から素数$N$を取り出すには、<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (4)の窓下端$\log N_-$（式`(69.3)`）を、動かす$x$に対しても個々の分解素数対$(p_0, p_1) \in [b^{10}, b^{11}]^2$の選び方に対しても独立な共通の尺度で上下から抑えておく必要がある。その準備として、$\bar{\kappa}$、根判別式$\mathrm{rd}_E$、および$\log N_-$の一様な漸近サイズをこの場で完全に証明しておこう。
+次節で短い対数窓から素数$N$を取り出すには、<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (4)の窓下端$\log N_-$（式`(69.3)`）を、$x$や$T \subseteq \Phi$、個々の分解素数対$(p_0, p_1) \in [b^{10}, b^{11}]^2$の選び方に依らない暗黙定数によって$x^{1/2 + \varepsilon}$の上下界で抑えておく必要がある。その準備として、$\bar{\kappa}$、根判別式$\mathrm{rd}_E$、および$\log N_-$の一様な漸近評価をこの場で証明しておこう。
 
 1. **幾何平均重み$\log\bar{\kappa}$の上下界**：
    定義 69.1 (2)および$\#\Phi = \varphi(q_1)$、$a/x_1 = x b/x_1$から、$\theta := \#T/\varphi(q_1) \in [0, 1]$とおくと
@@ -279,13 +279,13 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
    はすべて代数的整数からなる$E$の$\mathbb{Q}$-基底をなす（ここで$\mathcal{E}$が$\mathcal{O}_E$の$\mathbb{Z}$-整基底そのものであることは仮定しない；実際、$\frac{1 + \sqrt{-d}}{2} \in \mathcal{O}_K \subseteq \mathcal{O}_E$の存在などにより一般には$\mathbb{Z}$-張りが真部分格子になり得る）。
 
-   <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)により整数環$\mathcal{O}_E$には$\mathbb{Z}$-基底$\mathcal{B} = (b_1, \dots, b_{n_E})$が存在し、$\mathcal{E} \subset \mathcal{O}_E$から各$e_i$は$\mathcal{B}$の$\mathbb{Z}$-線形結合として$e_i = \sum_{j=1}^{n_E} P_{ji} b_j$（$P \in M_{n_E}(\mathbb{Z})$）と表せる。$\mathcal{E}$が$\mathbb{Q}$-基底ゆえ$\det P \in \mathbb{Z} \setminus \{0\}$、したがって$(\det P)^2 \in \mathbb{Z}_{\ge 1}$であり、<!--ref:number-fields#def-52-2|第{n}章 定義 {n}.2-->[第52章 定義 52.2](./ch52-number-fields-and-inert-primes.md#def-52-2)<!--/ref-->および同命題 (2)の変換則から
+   <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)により整数環$\mathcal{O}_E$には$\mathbb{Z}$-基底$\mathcal{B} = (b_1, \dots, b_{n_E})$が存在し、$\mathcal{E} \subset \mathcal{O}_E$から各$e_i$は$\mathcal{B}$の$\mathbb{Z}$-線形結合として$e_i = \sum_{j=1}^{n_E} P_{ji} b_j$（$P \in M_{n_E}(\mathbb{Z})$）と表せる。$\mathcal{E}$が$\mathbb{Q}$-基底ゆえ$\det P \in \mathbb{Z} \setminus \{0\}$、したがって$(\det P)^2 \in \mathbb{Z}_{\ge 1}$であり、<!--ref:number-fields#def-52-2|第{n}章 定義 {n}.2-->[第52章 定義 52.2](./ch52-number-fields-and-inert-primes.md#def-52-2)<!--/ref-->および<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (2)の変換則から
 
    $$
    \operatorname{disc}(\mathcal{E}) := \det\bigl(\mathrm{Tr}_{E/\mathbb{Q}}(e_i e_j)\bigr)_{1 \le i,j \le n_E} = (\det P)^2\,d_E
    $$
 
-   が従う。また$16 \mid q_1$より$E$は実埋め込みを持たない総虚CM体であり、全$n_E$個の埋め込み$E \hookrightarrow \mathbb{C}$は$r_2 := n_E/2 = \varphi(q_1)$組の複素共役対$(\sigma_1, \overline{\sigma_1}, \dots, \sigma_{r_2}, \overline{\sigma_{r_2}})$に並ぶ。基底$\mathcal{B}$の各複素像を$\sigma_k(b_i) = \operatorname{Re}\sigma_k(b_i) + i\operatorname{Im}\sigma_k(b_i)$と書くと、共役行の和・差を取り出す$2 \times 2$ブロック$\begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix}$の行列式は$-2i$であるから、実埋め込み行列$A \in M_{n_E}(\mathbb{R})$を用いて$\det\bigl(\sigma(b_i)\bigr) = (-2i)^{r_2}\det A$と表せる。ここで$16 \mid q_1$より$8 \mid \varphi(q_1)$（特に$r_2 = \varphi(q_1)$は偶数）ゆえ$(-4)^{r_2} = 4^{r_2} > 0$であり、$E/\mathbb{Q}$の分離性（$d_E \ne 0$）と$d_E \in \mathbb{Z}$から$d_E = 4^{r_2}(\det A)^2 \in \mathbb{Z}_{\ge 1}$すなわち$d_E \ge 1$を得る。よって指数比較から
+   が従う。また$16 \mid q_1$より$E$は実埋め込みを持たない総虚CM体であり、全$n_E$個の複素埋め込み$E \hookrightarrow \mathbb{C}$は$r_2 := n_E/2 = \varphi(q_1)$組の複素共役対$(\sigma_1, \overline{\sigma_1}, \dots, \sigma_{r_2}, \overline{\sigma_{r_2}})$に並ぶ。<!--ref:hermitian-lattices#sec-62-1|第{n}章 §{n}.1-->[第62章 §62.1](./ch62-hermitian-lattices-and-definite-unitary.md#sec-62-1)<!--/ref-->で示した通りCM体$E$の有理トレースは全複素埋め込みの和$\mathrm{Tr}_{E/\mathbb{Q}}(\gamma) = \sum_{\sigma\colon E \hookrightarrow \mathbb{C}} \sigma(\gamma)$に一致する（上の基底$\mathcal{E}$の各元の積についても$\sum_\sigma \sigma(e_i e_j) = \mathrm{Tr}_{E/\mathbb{Q}}(e_i e_j)$である）。したがって任意の組$\mathcal{V} = (v_1, \dots, v_{n_E}) \in E^{n_E}$とその埋め込み行列$M_{\mathcal{V}} := \bigl(\sigma(v_j)\bigr)_{\sigma, j} \in M_{n_E}(\mathbb{C})$に対し、複素共役をとらない転置行列${}^t M_{\mathcal{V}}$との積が$({}^t M_{\mathcal{V}} M_{\mathcal{V}})_{ij} = \sum_\sigma \sigma(v_i)\sigma(v_j) = \mathrm{Tr}_{E/\mathbb{Q}}(v_i v_j)$を与え、$\operatorname{disc}(\mathcal{V}) = \det({}^t M_{\mathcal{V}} M_{\mathcal{V}}) = (\det M_{\mathcal{V}})^2$が成り立つ。とくに整基底$\mathcal{B}$について$d_E = \det({}^t M_{\mathcal{B}} M_{\mathcal{B}}) = (\det M_{\mathcal{B}})^2$であり、各共役対$k \in \{1, \dots, r_2\}$の実部行$\bigl(\operatorname{Re}\sigma_k(b_j)\bigr)_{1 \le j \le n_E}$と虚部行$\bigl(\operatorname{Im}\sigma_k(b_j)\bigr)_{1 \le j \le n_E}$を第$2k - 1$行・第$2k$行に並べた実行列$A \in M_{n_E}(\mathbb{R})$を作ると、各$2$行ブロックは$\begin{pmatrix} \sigma_k(b_j) \\ \overline{\sigma_k}(b_j) \end{pmatrix} = \begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix}\begin{pmatrix} \operatorname{Re}\sigma_k(b_j) \\ \operatorname{Im}\sigma_k(b_j) \end{pmatrix}$を満たす。$\det\begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix} = -2i$より$\det M_{\mathcal{B}} = (-2i)^{r_2}\det A$であり、$16 \mid q_1$より$8 \mid \varphi(q_1) = r_2$（とくに$r_2$は偶数）ゆえ$(-4)^{r_2} = 4^{r_2} > 0$となる。よって<!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)の$d_E \in \mathbb{Z} \setminus \{0\}$と$\det A \in \mathbb{R}$から$d_E = (\det M_{\mathcal{B}})^2 = (-4)^{r_2}(\det A)^2 = 4^{r_2}(\det A)^2 \in \mathbb{Z}_{\ge 1}$すなわち$d_E \ge 1$を得る。ゆえに
 
    $$
    1 \le d_E \le (\det P)^2 d_E = \operatorname{disc}(\mathcal{E})
@@ -293,10 +293,10 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 
    が成り立つ。
 
-   次に$\operatorname{disc}(\mathcal{E})$を上から押さえよう。$E$の各複素埋め込み$\sigma\colon E \hookrightarrow \mathbb{C}$に対して$\sigma(\zeta)$は$1$の冪根（$\lvert\sigma(\zeta)\rvert = 1$）、$\sigma(\sqrt{-d}) = \pm\sqrt{-d}$（$\lvert\sigma(\sqrt{-d})\rvert = \sqrt{d}$）であるから、すべての$e_i \in \mathcal{E}$および埋め込み$\sigma$で$\lvert\sigma(e_i)\rvert \le \sqrt{d}$が成り立つ。したがって埋め込み行列$M_{\mathcal{E}} := \bigl(\sigma(e_i)\bigr)_{\sigma, i}$のどの列ベクトルもユークリッドノルム平方$\sum_{\sigma} \lvert\sigma(e_i)\rvert^2 \le n_E d$を満たす（実は$\zeta^j$の列は$n_E$、$\zeta^j\sqrt{-d}$の列は$n_E d$に等しい）。$M_{\mathcal{E}}$にアダマールの不等式を適用すれば（あるいはトレース行列の成分$\lvert\mathrm{Tr}_{E/\mathbb{Q}}(e_i e_j)\rvert \le \sum_\sigma \lvert\sigma(e_i)\rvert\lvert\sigma(e_j)\rvert \le n_E d$の列ノルム$\le n_E^{3/2} d$に適用しても）、
+   次に$\operatorname{disc}(\mathcal{E})$を$M_{\mathcal{E}} = \bigl(\sigma(e_j)\bigr)_{\sigma, j}$の列だけで上から押さえよう。$E$の各複素埋め込み$\sigma\colon E \hookrightarrow \mathbb{C}$に対して$\sigma(\zeta)$は$1$の冪根（$\lvert\sigma(\zeta)\rvert = 1$）、$\sigma(\sqrt{-d}) = \pm i\sqrt{d}$（$\lvert\sigma(\sqrt{-d})\rvert = \sqrt{d}$）であるから、すべての$e_j \in \mathcal{E}$および埋め込み$\sigma$で$\lvert\sigma(e_j)\rvert \le \sqrt{d}$が成り立つ。したがって$M_{\mathcal{E}}$のどの列ベクトル$\mathbf{m}_j \in \mathbb{C}^{n_E}$も、$\mathbb{C}^{n_E}$の標準エルミート内積$\langle \mathbf{u}, \mathbf{v} \rangle := \sum_\sigma \overline{u_\sigma} v_\sigma$に関するノルム平方$\lVert \mathbf{m}_j \rVert^2 = \sum_\sigma \lvert\sigma(e_j)\rvert^2 \le n_E d$を満たす（$\zeta^k$の列は$n_E$、$\zeta^k\sqrt{-d}$の列は$n_E d$に等しい）。$(\det M_{\mathcal{E}})^2 = \operatorname{disc}(\mathcal{E}) \ge 1$より列$\mathbf{m}_1, \dots, \mathbf{m}_{n_E}$は$\mathbb{C}$上一次独立であるから、グラム＝シュミット直交化$\mathbf{m}_j^\perp := \mathbf{m}_j - \sum_{l=1}^{j-1} \langle \mathbf{q}_l, \mathbf{m}_j \rangle \mathbf{q}_l$、$\mathbf{q}_j := \mathbf{m}_j^\perp / \lVert \mathbf{m}_j^\perp \rVert$を施すと、正規直交列からなるユニタリ行列$Q = (\mathbf{q}_1, \dots, \mathbf{q}_{n_E})$（$Q^* Q = I_{n_E}$より$\lvert\det Q\rvert = 1$）と対角成分$R_{jj} = \lVert \mathbf{m}_j^\perp \rVert$の上三角行列$R$で$M_{\mathcal{E}} = QR$と書ける。直交分解$\lVert \mathbf{m}_j \rVert^2 = \lVert \mathbf{m}_j - \mathbf{m}_j^\perp \rVert^2 + \lVert \mathbf{m}_j^\perp \rVert^2 \ge \lVert \mathbf{m}_j^\perp \rVert^2$により直交化で各列の長さは伸びない（アダマールの不等式）ため、
 
    $$
-   \operatorname{disc}(\mathcal{E}) = \lvert\det M_{\mathcal{E}}\rvert^2 \le (n_E d)^{n_E} \le (n_E^2 d)^{n_E}
+   \operatorname{disc}(\mathcal{E}) = \lvert\det M_{\mathcal{E}}\rvert^2 = \prod_{j=1}^{n_E} \lVert \mathbf{m}_j^\perp \rVert^2 \le \prod_{j=1}^{n_E} \lVert \mathbf{m}_j \rVert^2 \le (n_E d)^{n_E} \le (n_E^2 d)^{n_E}
    $$
 
    が得られる。両辺の$n_E$乗根と対数をとると
@@ -311,7 +311,7 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
    0 \le \log\mathrm{rd}_E \le \log(n_E^2 d) \le 2\log(2 q_1) + \log d \ll_{q_0, d} \log x
    $$
 
-   が成り立つ。
+   が成り立つ（暗黙定数は$q_0, d$のみに依存し$x$には依らない）。
 
 3. **窓下端$\log N_-$の$p_0, p_1$に関する一様評価**：
    $p_0, p_1 \in [b^{10}, b^{11}]$となる任意の組に対し$M = p_0 p_1 \in [b^{20}, b^{22}]$すなわち$\log M \in [20\log b, 22\log b]$が成り立つ。上の$\log\bar{\kappa} \in [\log b - W, \log b]$（$W = x^{\varepsilon/6}$）および$0 \le \log\mathrm{rd}_E \le \log(n_E^2 d)$を式`(69.3)`に代入すると、まず上からは
@@ -332,7 +332,7 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
    \log N_- \asymp_{q_0, d, \varepsilon} x^{1/2 + \varepsilon}
    $$
 
-   が成立する。
+   が成立する（上下界の暗黙定数は$q_0, d, \varepsilon$のみに依存し、$x, T, (p_0, p_1)$には依らない）。
 
 以上の代数的構成と漸近評価を、次節の素数選択へ引き渡す補題としてまとめておく（仮定を一切省かず明記する）。
 
@@ -341,11 +341,11 @@ $p \equiv 1 \pmod d$の$K$での分解、および$p \equiv 1 \pmod{q_1}$の円�
 > 補助組$P = (q_0, d)$（$q_0 \in \mathbb{N}$、$18480 \mid q_0$、素数$d \equiv q_0/2 - 1 \pmod{q_0}$、$K = \mathbb{Q}(\sqrt{-d})$）と実数$\varepsilon \in (0, \frac{1}{100})$を固定する。各自然数$x \ge 2$に対して<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (1), (2)および<!--ref:behrend-iwasawa-tower#def-68-1|第{n}章 定義 {n}.1-->[第68章 定義 68.1](./ch68-behrend-sphere-and-iwasawa-tower.md#def-68-1)<!--/ref-->に従って$W, x_1, m, r, s, q_2, q_1, E, n_E = 2\varphi(q_1), d_E, \mathrm{rd}_E, \Phi, b, a$を定め、任意の部分集合$T \subseteq \Phi$に対し<!--ref:admissible-data-scales#def-69-1|定義 {n}.1-->[定義 69.1](#def-69-1)<!--/ref--> (2)の重み$\kappa_\tau$と幾何平均$\bar{\kappa}$を定める。このとき次が成り立つ。
 >
 > 1. **法$q_2^2$での完全分解と相対ノルム表示**：
->    すべての$x \ge 2$に対して$q_1 \mid q_2$かつ$d \mid q_2$が成り立ち、$p \equiv 1 \pmod{q_2^2}$を満たす任意の素数$p$は円分体$K_{q_1}$と$K$の双方で完全分解する。さらに$d$のみに依存する自然数$h = h(d) \in \mathbb{N}$が存在して、$K$で分解する互いに相異なる任意の$h + 1$個の素数の中から相異なる$2$素数$p_0 \ne p_1$と$\alpha \in \mathcal{O}_K \setminus \{0\}$を選んで$M := p_0 p_1 = \alpha\overline{\alpha}$（$\overline{\alpha} = \tau_E(\alpha)$）と表せる。また$N \equiv 1 \pmod{q_2^2}$を満たす任意の素数$N$に対して$\beta \in \mathcal{O}_E$が存在し、$N = \beta\overline{\beta}$（$\overline{\beta} = \tau_E(\beta)$）と表せる。
+>    すべての$x \ge 2$に対して$q_1 \mid q_2$かつ$d \mid q_2$が成り立ち、$p \equiv 1 \pmod{q_2^2}$を満たす任意の素数$p$は円分体$K_{q_1}$と$K$の双方で完全分解する。さらに$d$のみに依存する自然数$h = h(d) \in \mathbb{N}$（有界ノルム整イデアルの候補数）が存在して、$K$で分解する互いに相異なる任意の$h + 1$個の素数の中から相異なる$2$素数$p_0 \ne p_1$と$\alpha \in \mathcal{O}_K \setminus \{0\}$を選んで$M := p_0 p_1 = \alpha\overline{\alpha}$（$\overline{\alpha} = \tau_E(\alpha)$）と表せる。また$N \equiv 1 \pmod{q_2^2}$を満たす任意の素数$N$に対して$\beta \in \mathcal{O}_E$が存在し、$N = \beta\overline{\beta}$（$\overline{\beta} = \tau_E(\beta)$）と表せる。
 > 2. **体判別式の正値性と根判別式の上界**：
->    すべての$x \ge 2$に対して$d_E \in \mathbb{Z}_{\ge 1}$かつ$1 \le \mathrm{rd}_E = d_E^{1/n_E} \le n_E^2 d$が成り立ち、十分大きな$x$に対して$0 \le \log\mathrm{rd}_E \le \log(n_E^2 d) \ll_{q_0, d} \log x$を満たす。
+>    すべての$x \ge 2$に対して$d_E \in \mathbb{Z}_{\ge 1}$かつ$1 \le \mathrm{rd}_E = d_E^{1/n_E} \le n_E^2 d$が成り立ち、十分大きな$x$に対して$0 \le \log\mathrm{rd}_E \le \log(n_E^2 d) \ll_{q_0, d} \log x$を満たす（暗黙定数は$x$に依らない）。
 > 3. **幾何平均重みと窓下端$\log N_-$の一様評価**：
->    $(P, \varepsilon)$に依存する閾値$X_* = X_*(P, \varepsilon) \in \mathbb{N}$が存在し、すべての$x \ge X_*$において任意の$T \subseteq \Phi$に対し$\log b - W \le \log\bar{\kappa} \le \log b$が成り立つ。さらに$p_0, p_1 \in [b^{10}, b^{11}]$を満たす任意の素数対と$M = p_0 p_1$に対し、式`(69.3)`で定まる窓下端$\log N_-$は$T$および$(p_0, p_1)$の選び方に依らず一様に
+>    $(P, \varepsilon)$に依存する閾値$X_* = X_*(P, \varepsilon) \in \mathbb{N}$が存在し、すべての$x \ge X_*$において任意の$T \subseteq \Phi$に対し$\log b - W \le \log\bar{\kappa} \le \log b$が成り立つ。さらに$p_0, p_1 \in [b^{10}, b^{11}]$を満たす任意の素数対と$M = p_0 p_1$に対し、式`(69.3)`で定まる窓下端$\log N_-$は上下界の暗黙定数も含めて$x, T, (p_0, p_1)$の選び方に依らず一様に
 >
 >    $$
 >    \log N_- \asymp_{q_0, d, \varepsilon} x^{1/2 + \varepsilon}
@@ -414,9 +414,9 @@ $$
 **ステップ3（窓素数$N$と$N = \beta\overline{\beta}$）.**
 この$M$に対する$\log N_- \asymp_{q_0, d, \varepsilon} x^{1/2 + \varepsilon}$は十分大きな$x$で$W \le \log N_- \le W^A$を満たすため、`New.exists_prime_modEq_one_log_mem`を$U = \log N_-$に適用すると$N \equiv 1 \pmod{q_2^2}$かつ$\log N \in [\log N_-, \log N_- + W]$となる素数$N$が存在する。ここで$\log b \ge x^\varepsilon$より$W = x^{\varepsilon/6} \le x^{\varepsilon/2} \le \sqrt{\log b}$ゆえ$\log N \in [\log N_-, \log N_- + \sqrt{\log b}]$が成り立つ。また、$\log N \gg_{q_0, d, \varepsilon} x^{1/2 + \varepsilon}$である一方、$\log p_i \le 11\log b \ll x^\varepsilon$より十分大きな$x$で$N > p_0, p_1$であり、<!--ref:admissible-data-scales#lem-69-1|補題 {n}.1-->[補題 69.1](#lem-69-1)<!--/ref--> (1)より$p_0, p_1, N$の$3$素数は円分体$K_{q_1}$と$K$で分解し、$N \equiv 1 \pmod{q_2^2}$から$N = \beta\overline{\beta}$（$\beta \in \mathcal{O}_E$）を得る。$\blacksquare$
 
-以上により、固定した$(P, \varepsilon)$のもとで任意の十分大きな自然数$x \ge X_1$ごとに、$\Phi_+$の元$g = 1 + 3\ell_0 q_0$から組んだ疎集合$T = \{-g^e \bmod q_1 : e \in S\} \subseteq \Phi_-$、重み分布$\kappa_\tau$、不活性素数の上限$L$、分解素数対$(p_0, p_1)$、および窓素数$N$に関する**すべての条件を同時に満たす許容データが少なくとも一組は存在すること**が導かれた。この定理では外部の窓素数存在定理（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.exists_prime_modEq_one_log_mem`）を採用しており、本書で示したのはその仮定の照合と、個別に準備してきた尺度・疎集合・ノルム表示の各条件を一組の許容データへ組み合わせる部分である。
+以上により、固定した$(P, \varepsilon)$のもとで任意の十分大きな自然数$x \ge X_1$ごとに、$\Phi_+$の元$g = 1 + 3\ell_0 q_0$から組んだ疎集合$T = \{-g^e \bmod q_1 : e \in S\} \subseteq \Phi_-$、重み分布$\kappa_\tau$、全素数$\ell \le L$への疎条件の上限$L$、分解素数対$(p_0, p_1)$、および窓素数$N$に関する**すべての条件を同時に満たす許容データが少なくとも一組は存在すること**が導かれた。この定理では外部の窓素数存在定理（[`[Ser26]`](../references/bibliography.md#bib-ser26)の`New.exists_prime_modEq_one_log_mem`）を採用しており、本書で示したのはその仮定の照合と、個別に準備してきた尺度・疎集合・ノルム表示の各条件を一組の許容データへ組み合わせる部分である。
 
-この許容データを入力として進む後続の部では、保型シーソー恒等式やモーメント評価、ラリス内積公式をはじめとする原典[`[Ser26]`](../references/bibliography.md#bib-ser26)からの入力も要所で用いながら議論を進める。まず次の第XIV部（<!--ch:theta-kernels-seesaw..gram-upper-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）では、<!--ch:theta-kernels-seesaw-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)<!--/ch-->の重み付きテータ核から<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->のシーソー恒等式を組み、二次モーメント評価で多数の一次独立列を選び出してグラム行列式の上界（定理A＋B）を導く。そして続く第XV部（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、その同じ列に算術的下界（定理C）を突き合わせて上下界から共通項を消し、素数冪残差の片側上界とリーマン予想へ到達する。
+この許容データを入力として進む後続の部では、一般の定理A・定理B・定理Cのうち原典[`[Ser26]`](../references/bibliography.md#bib-ser26)に頼る保型・算術的入力の範囲と本書で証明する範囲を明確に分けて議論を進める。次の第XIV部（<!--ch:theta-kernels-seesaw..gram-upper-bound-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->）では、原典の保型シーソー恒等式（<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）、不定値鎖上の一次・二次モーメント評価（<!--ch:second-moment-preimage-->[第72章](./ch72-second-moment-and-preimage-dimension.md)<!--/ch-->）および分岐部分空間の余次元評価を入力として貪欲法による独立列抽出（<!--ch:theta-lifts-->[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->の定理B）を本書で証明し、さらに$m$段鎖にわたる短い整形式の生成系と同時整化指数の上界を与える一般の定理Aそのものを原典から導入してグラム行列式の解析的上界（<!--ch:gram-upper-bound-->[第75章](./ch75-inert-factor-extraction-and-gram-upper-bound.md)<!--/ch-->の定理A＋B）を導く。続く第XV部（<!--ch:doubling-rallis..grh-rh-completion-->[第76章](./ch76-doubling-method-and-rallis-formula.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->）では、倍化法とラリス内積公式、ヘッケ$L$値比の高さ評価をもつ正則捻り族、補充形式の存在と内積の局所整性を原典からの入力とし、基底補充と積公式の結合を本書で証明して同じ独立列に対する算術的下界（<!--ch:arithmetic-lower-bound-->[第79章](./ch79-rallis-inner-product-and-lower-bound.md)<!--/ch-->の定理C）を確立したのち、<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->で上下界から共通項を消して素数冪残差の片側上界とリーマン予想へ到達する。
 
 ---
 
