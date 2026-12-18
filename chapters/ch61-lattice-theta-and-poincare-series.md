@@ -1,8 +1,8 @@
 # 第<!--chnum:lattice-theta-poincare-->61<!--/chnum-->章 ピーターソン内積とポアンカレ級数——基本領域の開展とフーリエ係数の抽出
 
-<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->では、重さ$4$のように尖点形式空間$S_k = \{0\}$となる重さでは定数項$1$だけで$\theta_{E_8} = E_4$が決まり、全係数が一斉に定まる様子を見た。しかし重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$と$1$次元の尖点形式空間$S_{12} = \mathbb{C}\Delta$が現れるため、無限遠の定数項を揃えただけでは形式を区別できず、第$m$フーリエ係数$a_f(m)$も決まらない。
+<!--ch:valence-formula-eisenstein-->[第60章](./ch60-valence-formula-and-eisenstein-series.md)<!--/ch-->では、重さ$4$のように尖点形式空間$S_k = \{0\}$となる重さでは定数項$1$だけで$\theta_{E_8} = E_4$が決まり、全係数が一斉に定まる様子を見た。しかし重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$と$1$次元の尖点形式空間$S_{12} = \mathbb{C}\Delta$が現れる。$\Delta(\tau) = u - 24u^2 + \cdots$は定数項$0$かつ$u$の係数が$1$であるため、$f \in M_{12}$に$\Delta$の定数倍を加えても無限遠の定数項は変わらず、第$1$フーリエ係数$a_f(1)$が変わって形式は$1$つに決まらない。
 
-区間$[0, 1]$上のフーリエ級数なら単一波$e(mx)$との内積で係数$a_m$を抽出できた。では同じ発想で上半平面$\mathbb{H}$上の重さ$k$尖点形式$f \in S_k$から任意の係数$a_f(m)$を取り出すにはどうすればよいだろうか。単一波$e(m\tau)$は$\tau \mapsto -1/\tau$の変換則を満たさず、素朴な積分を$\mathbb{H}$全体に広げても周期像が無限に重なって発散する。本章は「欲しい番号$m$の単一波$e(m\tau)$をモジュラー群の剰余類にわたって足し上げて変換則を守る**ポアンカレ級数**$P_m \in S_k$を作り、群作用で不変な**ピーターソン内積**$\langle P_m, f\rangle$を基本領域$\mathcal{F}$から縦帯$\mathcal{U}$へ開展して第$m$係数$a_f(m)$だけを拾い出す」ことに焦点を絞る。この仕組みは、のちの第XIV部（<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）で保型周期を内積として読み替える発想の予行演習でもある。
+区間$[0, 1]$上のフーリエ級数なら単一波$e(mx)$との内積で係数$a_m$を抽出できた。では同じ発想で上半平面$\mathbb{H}$上の偶数$k \ge 4$の尖点形式$f \in S_k$から、任意の整数$m \ge 1$に対する係数$a_f(m)$を取り出すにはどうすればよいだろうか。単一波$e(m\tau)$は$\tau \mapsto -1/\tau$の変換則を満たさず、非零の形式に対して積分を$\mathbb{H}$全体に広げても、平行移動の周期像ごとに同じ正の絶対値積分が無限に重なって絶対発散する。本章は「欲しい番号$m \ge 1$の単一波$e(m\tau)$をモジュラー群の剰余類にわたって足し上げて変換則を守る**ポアンカレ級数**$P_m \in S_k$を作り、群作用で不変な**ピーターソン内積**$\langle P_m, f\rangle$を基本領域$\mathcal{F}$から縦帯$\mathcal{U}$へ開展して第$m$係数$a_f(m)$だけを拾い出す」ことに焦点を絞る。この仕組みは、のちの第XIV部のうち<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で保型周期を内積として読み替える発想の予行演習でもある。
 
 以下、本章を通じて$\Gamma := \mathrm{SL}_2(\mathbb{Z})$、$M_k := M_k(\Gamma)$、$S_k := S_k(\Gamma)$、$u := e(\tau) = e^{2\pi i\tau}$（$\tau \in \mathbb{H}$）と略記し、$f \in M_k$のフーリエ展開を$f(\tau) = \sum_{n=0}^\infty a_f(n)u^n$と書く。
 
@@ -19,10 +19,10 @@
 無限区間上の広義リーマン積分の絶対収束と、実部・虚部を非負関数に分けて単調性で扱う方法。
 
 ### モジュラー群の基本領域と尖点形式 | <!--ref:modular-forms-theta#def-59-1|第{n}章 §{n}.1 定義 {n}.1-->[第59章 §59.1 定義 59.1](./ch59-lattice-theta-and-modular-forms.md#def-59-1)<!--/ref-->・<!--ref:modular-forms-theta#thm-59-1|定理 {n}.1-->[定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->・<!--ref:modular-forms-theta#def-59-2|§{n}.2 定義 {n}.2-->[§59.2 定義 59.2](./ch59-lattice-theta-and-modular-forms.md#def-59-2)<!--/ref-->
-閉基本領域$\mathcal{F}$と開内部$\mathcal{F}^\circ$による被覆性と非同値性、および$M_k, S_k$の定義。
+基本領域の閉包$\mathcal{F}$による$\mathbb{H}$の被覆性と内点$\tau \in \mathcal{F}^\circ$の非同値性、および$M_k, S_k$の定義。
 :::
 
-区間$[0, 1]$上の有限フーリエ和$g(x) = \sum_{n=1}^N a_n e(nx)$で第$m$係数$a_m$（$1 \le m \le N$）を取り出したいとき、単一波$e_m(x) := e(mx)$とのエルミート内積$\int_0^1 \overline{e_m(x)}\,g(x)\,dx = a_m$をとれば、直交性から他の項が消えて$a_m$だけが残る。本書では内積を一貫して**第$1$変数に関して反線形・第$2$変数に関して線形**に定める。
+区間$[0, 1]$上の有限フーリエ和$g(x) = \sum_{n=1}^N a_n e(nx)$で第$m$係数$a_m$（$1 \le m \le N$）を取り出したいとき、単一波$e_m(x) := e(mx)$とのエルミート内積$\int_0^1 \overline{e_m(x)}\,g(x)\,dx = a_m$をとれば、直交性から他の項が消えて$a_m$だけが残る。本書では内積$\langle \cdot, \cdot\rangle$を一貫して**第$1$変数に関して反線形・第$2$変数に関して線形**に定める（<!--ref:fourier#thm-20-2|第{n}章 定理 {n}.2-->[第20章 定理 20.2](./ch20-fourier-transform-and-inversion.md#thm-20-2)<!--/ref-->(1)の積分$\int_{-\infty}^\infty f(x)\overline{g(x)}\,dx$はこの規約で$\langle g, f\rangle$にあたり、上の例では第$1$変数に単一波$e_m$、第$2$変数に展開したい関数$g$を置くと$\langle e_m, g\rangle = a_m$と共役をとらずに$a_m$が得られる）。
 
 この仕組みを上半平面$\mathbb{H}$上の重さ$k$モジュラー形式へ移すには、積分する被積分密度が$\Gamma$の作用で不変になるよう調整する必要がある。まず$\mathrm{SL}_2(\mathbb{R})$の作用のもとでの虚部と面積要素の変換則を確かめよう。
 
@@ -179,9 +179,9 @@ $$
 
 **(2)** 第$2$変数線形性、共役対称性、および$\langle f, f\rangle \ge 0$は積分の定義から従う。いま$f \in S_k$が$\langle f, f\rangle = 0$を満たすとする。単調性から$\iint_{\mathcal{F}_2}\lvert f(\tau)\rvert^2 y^{k - 2}\,dx\,dy = 0$である。もし開集合$U := \mathcal{F}^\circ \cap \{y < 2\}$のある点$\tau_0 = x_0 + iy_0$で$f(\tau_0) \ne 0$なら、連続性より小長方形$Q := [x_0 - \delta, x_0 + \delta] \times [y_0 - \delta, y_0 + \delta] \subset U$（$\delta > 0$）上で$\lvert f(\tau)\rvert^2 y^{k - 2} \ge c_0 > 0$とでき、積分が$4\delta^2 c_0 > 0$以上となって矛盾する。よって$U$全体で$f(\tau) = 0$であり、一致の定理（<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->）から$\mathbb{H}$全体で$f \equiv 0$が従う。$\blacksquare$
 
-双曲面積に基づくこの内積は**ハンス・ピーターソン**（Hans Petersson）が1939年の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)で導入し、本節から<!--ref:lattice-theta-poincare#sec-61-3|§{n}.3-->[§61.3](#sec-61-3)<!--/ref-->までの構成は**ゼーヴ・ルドニック**（Zeev Rudnick）の講義録[`[Rud19]`](../references/bibliography.md#bib-rud19) Lemma 2.1, Theorem 2.2 に沿っている（同講義録では内積が第$1$変数に関して線形にとられている点に注意されたい）。
+双曲面積に基づくこの内積は**ハンス・ピーターソン**（Hans Petersson）が1939年の論文[`[Pet1939]`](../references/bibliography.md#bib-pet1939)で導入し、本節から<!--ref:lattice-theta-poincare#sec-61-4|§{n}.4-->[§61.4](#sec-61-4)<!--/ref-->までの構成は**ゼーヴ・ルドニック**（Zeev Rudnick）の講義録[`[Rud19]`](../references/bibliography.md#bib-rud19) Lemma 2.1, Theorem 2.2 に沿っている（同講義録では内積が第$1$変数に関して線形にとられている点に注意されたい）。
 
-また合同部分群$\Gamma_0(N)$のように$\Gamma$の中で有限指数をもつ部分群でも、基本領域を有限個の剰余類像で貼り合わせた領域上で同じ形の積分を考えられるが、一般には複数の尖点が現れるため各尖点で条件を見る必要があり、すべての尖点で消える形式どうしに限定して内積が定まる。これに対し、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の総定値ユニタリ群上の代数的保型形式では、連続的な積分領域の代わりに有限個の格子類の集合上で安定化群の位数の逆数を重みとする有限和の内積が現れる。
+また合同部分群$\Gamma_0(N)$のように$\Gamma$の中で有限指数をもつ部分群でも、基本領域を有限個の剰余類像で貼り合わせた領域上で同じ形の積分を考えられる。そこでは一般に複数の尖点が現れるため各尖点で条件を見る必要があり、少なくとも片方がすべての尖点で消える形式（尖点形式）なら積分は絶対収束し、すべての尖点で消える形式の空間上では正定値エルミート内積が定まる。これに対し、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->の総定値ユニタリ群上の代数的保型形式では、連続的な積分領域の代わりに有限個の格子類の集合上で安定化群の位数の逆数を重みとする有限和の内積が現れる。
 
 ---
 
@@ -299,10 +299,10 @@ $$
 
 したがって<!--ref:modular-forms-theta#lem-59-1|第{n}章 補題 {n}.1-->[第59章 補題 59.1](./ch59-lattice-theta-and-modular-forms.md#lem-59-1)<!--/ref-->および<!--ref:residues#thm-9-2|第{n}章 定理 {n}.2-->[第9章 定理 9.2](./ch09-laurent-series-and-residues.md#thm-9-2)<!--/ref-->(1)より$P_m \in S_k$である。さらに任意の$f \in S_k$に対し$\widetilde{f}(u) = \sum_{n=1}^\infty a_f(n)u^n$は$D(0, 1)$上で絶対収束するため（<!--ref:complex-powers#thm-6-2|第{n}章 定理 {n}.2-->[第6章 定理 6.2](./ch06-holomorphic-and-complex-powers.md#thm-6-2)<!--/ref-->）、固定した$y > 0$の円周$\lvert u\rvert = e^{-2\pi y}$上で$\sum_{n=1}^\infty \lvert a_f(n)\rvert e^{-2\pi n y} < \infty$となり、$x \in \mathbb{R}$に関し絶対かつ一様に収束する。$\blacksquare$
 
-<!--ref:lattice-theta-poincare#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->が示すのは$P_m \in S_k$という所属だけであり、恒等的に零でないことまでは保証していない<!--mn:mn-61-2-->。実際、偶数$k \in \{4, 6, 8, 10\}$では$S_k = \{0\}$ゆえすべての$m \ge 1$で$P_m \equiv 0$となる。$P_m$がいつ非零の尖点形式を与えるかを判定する手がかりが、次節のピーターソン内積との組合せである。
+<!--ref:lattice-theta-poincare#thm-61-2|定理 {n}.2-->[定理 61.2](#thm-61-2)<!--/ref-->が示すのは$P_m \in S_k$という所属だけであり、恒等的に零でないことまでは保証していない<!--mn:mn-61-2-->。実際、偶数$k \in \{4, 6, 8, 10\}$では$S_k = \{0\}$ゆえすべての$m \ge 1$で$P_m \equiv 0$となる。そこで次節<!--ref:lattice-theta-poincare#sec-61-3|§{n}.3-->[§61.3](#sec-61-3)<!--/ref-->ではまずピーターソン内積を縦帯へ開展する公式を用意し、その次の<!--ref:lattice-theta-poincare#sec-61-4|§{n}.4-->[§61.4](#sec-61-4)<!--/ref-->で係数抽出から$P_m$の非零性や比例関係を導く。
 
 ::: margin mn-61-2 | ポアンカレ級数の消滅と線形従属性 | 恒等的に零でないことまでは保証していない
-$S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決して線形独立にはならず、重さ$12$未満ではすべて$0$に潰れます。直交系や基底であることを仮定せず、内積の値から逆に非零性や比例関係を読み取るのが次節の要点です。
+$S_k$は有限次元空間なので、無限個ある$\{P_m\}_{m \ge 1}$は決して線形独立にはならず、重さ$12$未満ではすべて$0$に潰れます。直交系や基底であることを仮定せず、次節の開展を経て<!--ref:lattice-theta-poincare#sec-61-4|§{n}.4-->[§61.4](#sec-61-4)<!--/ref-->で内積の値から逆に非零性や比例関係を読み取ります。
 :::
 
 なお後に<!--ch:seesaw-theta-chains-->[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->・<!--ch:second-moment-preimage..theta-lifts-->[第72章](./ch72-second-moment-and-preimage-dimension.md)〜[第73章](./ch73-chained-theta-lifts-and-second-moment.md)<!--/ch-->で現れるポアンカレ写像$\Pi$は別の群の保型形式空間どうしを結ぶ写像であり、本節の級数$P_m(\tau)$そのものではないが、対称性をもつ対象を構成して内積と組み合わせ、必要な情報を抽出する動機は共通している。
@@ -332,13 +332,13 @@ $$
 
 となり、$\mathbb{H}$上連続な周期$1$関数$\psi(z) := \overline{e(mz)}\,f(z)\bigl(\operatorname{Im}(z)\bigr)^k$の像$\psi(\gamma\tau)$にまとまる。
 
-実直線上の$1$次元模型では、周期$1$区間上で平行移動の和を積分すると全実数の積分$\int_{-1/2}^{1/2}\bigl(\sum_{n \in \mathbb{Z}}\phi(x + n)\bigr)\,dx = \int_{-\infty}^\infty \phi(u)\,du$へ開ける。同様に基本領域$\mathcal{F}$上で$\sum_{\gamma \in \mathcal{R}}\psi(\gamma\tau)$を積分すると、各$\gamma(\mathcal{F})$を平行移動$T^{-n}$で折り返した小片たちが境界の面積$0$を除いて重複なく基本縦帯
+実直線上の$1$次元模型では、たとえばコンパクト台をもつ連続関数$\phi\colon \mathbb{R} \to \mathbb{C}$に対し、周期$1$区間上で平行移動の和を積分すると有限和のつなぎ合わせにより全実数の積分$\int_{-1/2}^{1/2}\bigl(\sum_{n \in \mathbb{Z}}\phi(x + n)\bigr)\,dx = \int_{-\infty}^\infty \phi(u)\,du$へ開ける。同様に基本領域$\mathcal{F}$上で$\sum_{\gamma \in \mathcal{R}}\psi(\gamma\tau)$を積分すると、各$\gamma(\mathcal{F})$を平行移動$T^{-n}$で折り返した小片たちが境界の面積$0$を除いて重複なく基本縦帯
 
 $$
 \mathcal{U} := \left\{z = x + iy \in \mathbb{H} : -\frac{1}{2} \le x \le \frac{1}{2},\ y > 0\right\}
 $$
 
-を埋め尽くす（**開展**、unfolding）。ただしここでは円弧境界をもつ像$\gamma(\mathcal{F})$が現れるうえ、$c \ne 0$の像$\gamma(\mathcal{F})$は測度$y^{-2}\,dx\,dy$が発散する実軸$y \to 0+$まで届いてしまう。そのため<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->を長方形分割のまま適用することはできず、有限切断$\mathcal{F}_Y$の上で有限個の像を折り畳んでから極限$Y \to +\infty$をとる手順で、広義リーマン積分の枠内で直接証明する。
+を埋め尽くす（**開展**、unfolding）。ただしここでは円弧境界をもつ像$\gamma(\mathcal{F})$が現れるうえ、各像$\gamma(\mathcal{F})$自身の双曲面積は不変性から有限値$\frac{\pi}{3}$であるものの、$c \ne 0$の像は密度$y^{-2}$が発散する実軸（$y \to 0+$）へいくらでも近づく。そのため<!--ref:improper-integrals-fubini#thm-18-2|第{n}章 定理 {n}.2-->[第18章 定理 18.2](./ch18-improper-integrals-and-fubini.md#thm-18-2)<!--/ref-->を長方形分割のまま適用することはできず、有限切断$\mathcal{F}_Y$の上で有限個の像を折り畳んでから極限$Y \to +\infty$をとる手順で、広義リーマン積分の枠内で直接証明する。
 
 以下、双曲面積要素を$d\mu(z) := \frac{dx\,dy}{y^2}$（$z = x + iy$）と書き、$0 < a < b < \infty$のコンパクト長方形$\mathcal{U}_{a, b} := \{x + iy \in \mathcal{U} : a \le y \le b\}$による$\mathcal{U}$上の広義積分を
 
@@ -550,9 +550,9 @@ $$
 
 が得られる（重さ$16$での比例関係や、$2$次元となる最小の重さ$24$で$P_1, P_2$が線形独立になることは<!--ex:lattice-theta-poincare#exr-61-2|問題 {n}.2-->[問題 61.2](../exercises/ex61.md#exr-61-2)<!--/ex-->で調べる）。
 
-こうして、望む波$e(m\tau)$を群で平均して変換則を満たすポアンカレ級数$P_m$を作り、内積の開展によって係数汎関数$f \mapsto a_f(m)$を内積$\langle P_m, f\rangle$として表現する道筋が見えた。第XIV部（<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->）で保型周期を内積で読み取る際には、ここで行った作業のまさに予行演習として同じ構造が再び現れる。ただしユニタリ群上の設定では、周期積分の収束・保型形式空間の有限次元性・表現ベクトルを保証する手続きがそちらの文脈で改めて必要になる。
+こうして、望む波$e(m\tau)$に重さ因子を付けて右剰余類$\Gamma_\infty \backslash \Gamma$にわたり足し上げたポアンカレ級数$P_m$を作り、内積の開展で得た$\langle P_m, f\rangle$に式$(61.4)$の明示因子の逆数$\frac{(4\pi m)^{k - 1}}{\Gamma(k - 1)}$を掛けて係数$a_f(m)$を取り出す道筋が見えた。本章のこの仕組みこそが、のちに第XIV部のうち<!--ch:theta-kernels-seesaw..seesaw-theta-chains-->[第70章](./ch70-theta-kernels-and-seesaw-duality.md)〜[第71章](./ch71-theta-lifts-and-seesaw-duality.md)<!--/ch-->で保型周期を内積として読み替える議論の予行演習にあたる。ただしユニタリ群上の設定では、周期積分の収束・保型形式空間の有限次元性・表現ベクトルを保証する手続きがそちらの文脈で改めて必要になる。
 
-一方、第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）が$\mathbb{R}^r$上の単一の格子や上半平面$\mathbb{H}$上の内積を扱ったのに対し、次の第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）では舞台をCM体上の総正定値エルミート格子へ移す。次章<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->では、同じ局所条件を満たす非同型な格子たちが有限個共存し得ること、そしてその有限集合上で内積を組む際に自己同型群の位数の逆数による重み付けがなぜ不可欠になるのかを問う。
+一方、第XI部（<!--ch:lattice-poisson-theta..lattice-theta-poincare-->[第58章](./ch58-lattice-poisson-and-theta-series.md)〜[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->）が$\mathbb{R}^r$上の単一の格子や上半平面$\mathbb{H}$上の内積を扱ったのに対し、次の第XII部（<!--ch:hermitian-lattices..mass-inner-product-theta-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->）では舞台をCM体上の総正定値エルミート格子へ移す。まず次章<!--ch:hermitian-lattices-->[第62章](./ch62-hermitian-lattices-and-definite-unitary.md)<!--/ch-->で$p$進局所同型と属を定めて同じ属に大域非同型な格子が共存し得ることを見極め、<!--ch:hermitian-class-finiteness-->[第63章](./ch63-hermitian-reduction-and-class-finiteness.md)<!--/ch-->で属の類数と自己同型群の有限性を示し、<!--ch:algebraic-automorphic-forms..mass-inner-product-theta-->[第64章](./ch64-definite-unitary-and-algebraic-modular-forms.md)〜[第65章](./ch65-mass-inner-product-and-genus-theta.md)<!--/ch-->でその有限類集合上に自己同型群（安定化群）の位数の逆数を重みとする代数的保型形式と質量重み付き内積を組み立てる。その基盤の上で不活性素数の可除性を担うテータリフト鎖と独立列のグラム行列式評価を結び、<!--ch:main-inequality..grh-rh-completion-->[第80章](./ch80-main-inequality-and-completion.md)〜[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->の主要不等式と二尺度補間を経て<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->の片側素数冪残差条件（ディリクレGRHとリーマン予想）、ひいては<!--ch:zero-free-classical-wall-->[第31章](./ch31-zero-free-equivalence-and-classical-wall.md)<!--/ch-->を通じた<!--ch:prime-map-->[第3章](./ch03-chebyshev-and-prime-error.md)<!--/ch-->の素数計数誤差の評価へと戻っていく。
 
 ---
 

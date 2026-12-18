@@ -22,7 +22,7 @@
 $\mathcal{F}$による被覆と境界同値分類、および空間$M_k$・$S_k$の定義。
 :::
 
-<!--ref:argument-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->（偏角の原理）を基本領域$\mathcal{F}$に適用したいが、そのままでは$2$つの障害がある。第$1$に$\mathcal{F}$は上方（$\operatorname{Im}(\tau) \to +\infty$）へ非有界に伸びていること、第$2$に前章末尾で見た$\theta_{E_8}(\rho) = 0$のように零点が境界$\partial\mathcal{F}$上や角$i, \rho, \rho + 1$に乗りうることである。そこでまず、恒等的に零でないモジュラー形式$f \in M_k$（$f \not\equiv 0$）に対して$\mathbb{H}$内の各点における位数$\operatorname{ord}_{\tau_0}(f)$（<!--ref:argument-products#def-10-1|第{n}章 定義 {n}.1-->[第10章 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->(2)）と無限遠点の位数を定める<!--mn:mn-60-1-->。これにより、十分高い水平線より上では零点がなくなることを示して$\mathcal{F}$を有界に切り取れる。
+<!--ref:argument-products#thm-10-1|第{n}章 定理 {n}.1-->[第10章 定理 10.1](./ch10-argument-principle-and-rouche.md#thm-10-1)<!--/ref-->（偏角の原理）を基本領域$\mathcal{F}$に適用したいが、そのままでは$2$つの障害がある。第$1$に$\mathcal{F}$は上方（$\operatorname{Im}(\tau) \to +\infty$）へ非有界に伸びていること、第$2$に前章末尾で見た$\theta_{E_8}(\rho) = 0$のように零点が楕円点$i$や両端の角$\rho, \rho + 1$を含む境界$\partial\mathcal{F}$上に乗りうることである。そこでまず、恒等的に零でないモジュラー形式$f \in M_k$（$f \not\equiv 0$）に対して$\mathbb{H}$内の各点における位数$\operatorname{ord}_{\tau_0}(f)$（<!--ref:argument-products#def-10-1|第{n}章 定義 {n}.1-->[第10章 定義 10.1](./ch10-argument-principle-and-rouche.md#def-10-1)<!--/ref-->(2)）と無限遠点の位数を定める<!--mn:mn-60-1-->。これにより、十分高い水平線より上では零点がなくなることを示して$\mathcal{F}$を有界に切り取れる。
 
 ::: margin mn-60-1 | 無限遠点の局所座標 | 無限遠点の位数を定める
 写像$u = e(\tau)$は幅$1$の半開帯$\{\tau \in \mathbb{H} : -\frac{1}{2} \le \operatorname{Re}(\tau) < \frac{1}{2}\}$を穿孔開円板$D^*(0, 1)$へ全単射で写し、無限遠点$\infty$に$u = 0$を補います。よって無限遠点での零点位数は$\widetilde{f}(u)$の$u = 0$における零点位数として定めます。
@@ -60,9 +60,9 @@ $$
 
 となる。$H$は$D(\tau_0, r_2)$上正則かつ$H(\tau_0) = \frac{h(\gamma\tau_0)}{(c\tau_0 + d)^{k + 2m}} \ne 0$ゆえ$\operatorname{ord}_{\tau_0}(f) = m$が従う。
 
-**(2)** $m_\infty := \operatorname{ord}_\infty(f)$に対し$D(0, 1)$上で$\widetilde{f}(u) = u^{m_\infty} g(u)$（$g$は正則かつ$g(0) \ne 0$）と書ける。ある$\delta_0 \in (0, e^{-2\pi})$に対し$\lvert u\rvert \le \delta_0$で$g(u) \ne 0$となるから、$Y_0 := -\frac{\log\delta_0}{2\pi} > 1$とおけば$\operatorname{Im}(\tau) \ge Y_0$で$f(\tau) \ne 0$である。さらに$\mathcal{F}_{Y_0}$は$\mathbb{H}$のコンパクト部分集合ゆえ、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(1)より$\mathcal{F}_{Y_0}$内の零点は有限個であり、<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)と(1)から零点軌道も有限個である。$\blacksquare$
+**(2)** $m_\infty := \operatorname{ord}_\infty(f)$に対し$D(0, 1)$上で$\widetilde{f}(u) = u^{m_\infty} g(u)$（$g$は正則かつ$g(0) \ne 0$）と書ける。ある$\delta_0 \in (0, e^{-2\pi})$に対し$\lvert u\rvert \le \delta_0$で$g(u) \ne 0$となるから、$Y_0 := -\frac{\log\delta_0}{2\pi} > 1$とおけば$\operatorname{Im}(\tau) \ge Y_0$で$f(\tau) \ne 0$である。さらに$\mathcal{F}_{Y_0}$は$\mathbb{H}$のコンパクト部分集合ゆえ、<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->(1)より$\mathcal{F}_{Y_0}$内の零点は有限個である。任意の零点軌道は<!--ref:modular-forms-theta#thm-59-1|第{n}章 定理 {n}.1-->[第59章 定理 59.1](./ch59-lattice-theta-and-modular-forms.md#thm-59-1)<!--/ref-->(1)により$\mathcal{F}$と交わり、本補題(1)の軌道不変性と上方無零点性からその代表元は$\mathcal{F}_{Y_0}$内の零点になるため、零点軌道も有限個である。$\blacksquare$
 
-続いて第$2$の障害、すなわち境界$\partial\mathcal{F}$上の点を小円板でくりぬいて迂回する際の極限公式と、$T, S$による境界の切り口の対応を準備する。<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->より、位数$m$の零点$z_0$の近傍で$f'/f$は$\frac{m}{z - z_0} + \psi(z)$（$\psi$は正則）と書ける。反時計回りの全周（角度$2\pi$）なら<!--ref:cauchy-integral#lem-7-1|第{n}章 補題 {n}.1-->[第7章 補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->により$\frac{1}{2\pi i}\int \frac{m}{z - z_0}\,dz = m$を返すが、境界上の点$z_0$を領域の内側から**時計回り**に角度$\Delta\theta$だけ迂回する小円弧は、全周の割合$-\frac{\Delta\theta}{2\pi}$に対応する。たとえば垂直辺や点$i$のような半円迂回（$\Delta\theta = \pi$）は全周の半分$-\frac{1}{2}m$を、角$\rho$や$\rho + 1$の迂回（$\Delta\theta = \frac{\pi}{3}$）は全周の$\frac{1}{6}$にあたる$-\frac{1}{6}m$を切り出すことになる。これを厳密な誤差評価とともに定式化しよう。
+続いて第$2$の障害、すなわち境界$\partial\mathcal{F}$上の点を小円板でくりぬいて迂回する際の極限公式と、$T, S$による境界の切り口の対応を準備する。<!--ref:argument-products#lem-10-1|第{n}章 補題 {n}.1-->[第10章 補題 10.1](./ch10-argument-principle-and-rouche.md#lem-10-1)<!--/ref-->より、位数$m$の零点$z_0$の近傍で$f'/f$は$\frac{m}{z - z_0} + \psi(z)$（$\psi$は正則）と書ける。反時計回りの全周（角度$2\pi$）なら<!--ref:cauchy-integral#lem-7-1|第{n}章 補題 {n}.1-->[第7章 補題 7.1](./ch07-cauchy-integral-and-analyticity.md#lem-7-1)<!--/ref-->により$\frac{1}{2\pi i}\int \frac{m}{z - z_0}\,dz = m$を返すが、境界上の点$z_0$を領域の内側から**時計回り**に迂回する小円弧は、半径$\varepsilon \to 0+$における角度幅の極限が$\Delta\theta$のとき全周の割合$-\frac{\Delta\theta}{2\pi}$に対応する。たとえば垂直辺の内点（半円迂回）や単位円弧上の点$i$では小円弧の角度幅の極限が$\Delta\theta = \pi$となって全周の半分$-\frac{1}{2}m$を、両端の角$\rho$や$\rho + 1$では角度幅の極限が$\Delta\theta = \frac{\pi}{3}$となって全周の$\frac{1}{6}$にあたる$-\frac{1}{6}m$を切り出すことになる。これを厳密な誤差評価とともに定式化しよう。
 
 <a id="lem-60-2"></a>
 > **補題 60.2（時計回り小円弧極限と境界の切り口）**
@@ -189,7 +189,7 @@ $$
 
 となる。ステップ1〜4を合わせて左辺へ移項すれば、<!--ref:modular-forms-theta#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lattice-theta-and-modular-forms.md#prop-59-1)<!--/ref-->(2)の軌道代表の分類より式$(60.1)$が従う。$\blacksquare$
 
-式$(60.1)$の右辺$\frac{k}{12}$は重さ$k$だけで決まり、左辺の$4$項は非負整数の$\operatorname{ord}$に正の重み$1, \frac{1}{2}, \frac{1}{3}, 1$を掛けた和である。たとえば$k = 2$を入れると右辺は$\frac{1}{6}$になるが、左辺の各項は$0$か$\frac{1}{3}$以上しかとれないため非零形式は存在しない（$M_2 = \{0\}$）。また$k = 4$では右辺が$\frac{1}{3}$に抑えられるため$\operatorname{ord}_\infty(f) = 0$（定数項$a_0 \ne 0$）しか許されず、$2$つの形式の差をとって$a_0$を消すと零に潰れてしまう。こうして空間$M_k$の有限次元性と$\dim_{\mathbb{C}} M_4 = 1$が導かれる。
+式$(60.1)$の右辺$\frac{k}{12}$は重さ$k$だけで決まり、左辺の$4$項は非負整数の$\operatorname{ord}$に正の重み$1, \frac{1}{2}, \frac{1}{3}, 1$を掛けた和である。たとえば$k = 2$を入れると右辺は$\frac{1}{6}$になるが、左辺の各項は$0$か$\frac{1}{3}$以上しかとれないため非零形式は存在しない（$M_2 = \{0\}$）。また$k = 4$では右辺が$\frac{1}{3}$に抑えられるため非零形式では$\operatorname{ord}_\infty(f) = 0$（定数項$a_0 \ne 0$）しか許されず、$2$つの形式の定数項$a_0$を定数倍で揃えて差をとると零に潰れてしまう。こうして空間$M_k$の有限次元性と$\dim_{\mathbb{C}} M_4 = 1$が導かれる。
 
 <a id="thm-60-2"></a>
 > **定理 60.2（モジュラー形式の有限次元性・先頭係数による一意決定と$M_4 = \mathbb{C}\theta_{E_8}$）**
@@ -238,7 +238,7 @@ $$
 
 となり、非負整数性から$\operatorname{ord}_\rho(\theta_{E_8}) = 1$、その他はすべて$0$と一意に決まる。補題 60.1(1)と<!--ref:modular-forms-theta#prop-59-1|第{n}章 命題 {n}.1-->[第59章 命題 59.1](./ch59-lattice-theta-and-modular-forms.md#prop-59-1)<!--/ref-->(2)より$\mathbb{H}$上の零点は単一軌道$[\rho]$（すべて単純零点）に限られる。$\blacksquare$
 
-こうして<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->の問い——「強制された$\rho$以外に$\theta_{E_8}$や定数項$0$の重さ$4$形式は零点を持てるのか」——に完全に答えられた。$\theta_{E_8}$の零点は単純零点$\rho, \rho + 1$の軌道$[\rho]$のみであり、$\dim_{\mathbb{C}} M_4 = 1$が確定した。しかし、$\theta_{E_8}$自身が張る$1$次元空間$M_4$の中で、私たちが実際に係数計算へ持ち込めるのは今のところ$\theta_{E_8}$ただ一つである。
+こうして<!--ch:modular-forms-theta-->[第59章](./ch59-lattice-theta-and-modular-forms.md)<!--/ch-->末尾の$2$つの問い、「$\theta_{E_8}$が軌道$[\rho]$以外に零点を持つか」と「非零の重さ$4$尖点形式が存在するか」に完全に答えられた。$\theta_{E_8}$の零点はちょうど軌道$[\rho]$の点で、いずれも単純である。基本領域の閉包$\mathcal{F}$での代表が$\rho$と$\rho + 1$の$2$点であり、あわせて$S_4 = \{0\}$かつ$\dim_{\mathbb{C}} M_4 = 1$も確定した。しかし、$\theta_{E_8}$自身が張る$1$次元空間$M_4$の中で、私たちが実際に係数計算へ持ち込めるのは今のところ$\theta_{E_8}$ただ一つである。
 
 もし格子$E_8$とはまったく別の方法で、定数項$1$をもつ重さ$4$のモジュラー形式$F \in M_4$をもう一つ構成できれば、その瞬間に$\theta_{E_8} - F \in S_4 = \{0\}$から$\theta_{E_8} = F$が成り立ち、$E_8$のすべての殻の点数が$F$の係数として一斉に読み取れる。同章の次節<!--ref:valence-formula-eisenstein#sec-60-3|§{n}.3-->[§60.3](#sec-60-3)<!--/ref-->では、その相手となる**アイゼンシュタイン級数**を構成して$E_8$の全殻点数を決定する。
 
@@ -481,7 +481,7 @@ $$
 
 公式$(60.4)$により、$n = 1$の最短ベクトル$240$本だけでなく、$n = 2$の$r_{E_8}(2) = 240(1 + 2^3) = 2160$本（<!--ex:lattice-poisson-theta#exr-58-2|第{n}章 問題 {n}.2-->[第58章 問題 58.2](../exercises/ex58.md#exr-58-2)<!--/ex-->の座標計数と一致する）、$n = 3$の$r_{E_8}(3) = 240(1 + 3^3) = 6720$本をはじめ、すべての正整数$n$の表現個数が一度に決定された。
 
-しかし定数項だけで全係数を決める手法は$S_k = \{0\}$の場合に限られる。重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$となるため、無限遠の定数項に加えて$u$の係数をもう$1$個知る必要がある（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:valence-formula-eisenstein#exr-60-5|問題 {n}.5-->[問題 60.5](../exercises/ex60.md#exr-60-5)<!--/ex-->で調べる）。より一般に任意の重さ$k$や任意の番号$m$について、モジュラー変換則と両立する方法でフーリエ係数$a_f(m)$を取り出すにはどうすればよいだろうか。それが次章<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の主題である。
+しかし定数項だけで全係数を決める手法は$S_k = \{0\}$の場合に限られる。重さ$12$では$M_{12} = \mathbb{C}E_{12} \oplus \mathbb{C}\Delta$となるため、無限遠の定数項に加えて$u$の係数をもう$1$個知る必要がある（重さ$8$と$12$の対比およびラマヌジャンの合同式は<!--ex:valence-formula-eisenstein#exr-60-5|問題 {n}.5-->[問題 60.5](../exercises/ex60.md#exr-60-5)<!--/ex-->で調べる）。より一般に偶数$k \ge 4$の尖点形式$f \in S_k$と整数$m \ge 1$について、モジュラー変換則と両立する方法でフーリエ係数$a_f(m)$を取り出すにはどうすればよいだろうか。それが次章<!--ch:lattice-theta-poincare-->[第61章](./ch61-lattice-theta-and-poincare-series.md)<!--/ch-->の主題である。
 
 ---
 
@@ -500,7 +500,7 @@ $$
 G_k(i) = \sum_{z \in \mathbb{Z}[i] \setminus \{0\}} \frac{1}{(iz)^k} = i^{-k} G_k(i)
 $$
 
-が成り立つ。$k = 6$では$i^{-6} = -1$となるため、たとえば最小の半径$1$にある$4$点$\{1, i, -1, -i\}$だけを集めても$1^{-6} + i^{-6} + (-1)^{-6} + (-i)^{-6} = 1 - 1 + 1 - 1 = 0$と互いに打ち消し合い、すべての$4$点軌道が$0$へ潰れて$G_6(i) = 0$（よって$E_6(i) = 0$）が直接に確かめられる。一方$k = 4$では$i^{-4} = +1$ゆえ消えず、半径$1$の$4$点から$+4$、対角の$4$点$\{\pm 1 \pm i\}$から$4\cdot(1 + i)^{-4} = -1$のように実数値を積み上げる。しかも<!--ref:valence-formula-eisenstein#thm-60-3|定理 {n}.3-->[定理 60.3](#thm-60-3)<!--/ref--> (3)の$\Delta(i) = (E_4(i)^3 - E_6(i)^2)/1728 = E_4(i)^3/1728 \ne 0$により$E_4(i) \ne 0$も確定する。
+が成り立つ。$k = 6$では$i^{-6} = -1$となるため、たとえば最小の半径$1$にある$4$点$\{1, i, -1, -i\}$だけを集めても$1^{-6} + i^{-6} + (-1)^{-6} + (-i)^{-6} = 1 - 1 + 1 - 1 = 0$と互いに打ち消し合い、すべての$4$点軌道が$0$へ潰れて$G_6(i) = 0$（よって$E_6(i) = 0$）が直接に確かめられる。一方$k = 4$では$i^{-4} = +1$ゆえ同じ$4$点回転軌道の中では項が打ち消し合わず、半径$1$の$4$点から$+4$、対角の$4$点$\{\pm 1 \pm i\}$から$4\cdot(1 + i)^{-4} = -1$が出る（一般の$4$点軌道$\{z, iz, -z, -iz\}$の寄与$4z^{-4}$は$z = 2 + i$のように実数とは限らず、複素共役な軌道と合算して実数になる）。軌道ごとの非消滅だけでは軌道間の相殺を排除できないが、<!--ref:valence-formula-eisenstein#thm-60-3|定理 {n}.3-->[定理 60.3](#thm-60-3)<!--/ref--> (3)の$\Delta(i) = (E_4(i)^3 - E_6(i)^2)/1728 = E_4(i)^3/1728 \ne 0$により級数全体の非消滅$E_4(i) \ne 0$も確定する。
 
-立場がちょうど入れ替わるのが$\tau = \rho = e(1/3)$である。点$z = a\rho + b$の集合は<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の$A_2$格子に対応する六角格子$\mathbb{Z}[\rho] \setminus \{0\}$をなし、$120^\circ$回転$z \mapsto \rho z$のもとで閉じている。$k = 4$では$(\rho z)^{-4} = \rho^2 z^{-4}$が掛かるため、半径$1$の$6$点のうち$3$点組$\{1, \rho, \rho^2\}$だけを見ても$1 + \rho^2 + \rho = 0$と打ち消し合い、すべての$3$点軌道が消えて$G_4(\rho) = 0$（$E_4(\rho) = 0$）となる。これに対し$k = 6$では$(\rho z)^{-6} = z^{-6}$と符号が揃うため消えず、再び$\Delta(\rho) = -E_6(\rho)^2/1728 \ne 0$から$E_6(\rho) \ne 0$が従う。$4$回対称な正方格子では重さ$6$が、$6$回対称な六角格子では重さ$4$がそれぞれ回転対称性によって自ら消えるのである。
+立場がちょうど入れ替わるのが$\tau = \rho = e(1/3)$である。点$z = a\rho + b$の集合は<!--ch:lattice-poisson-theta-->[第58章](./ch58-lattice-poisson-and-theta-series.md)<!--/ch-->の$A_2$格子に対応する六角格子$\mathbb{Z}[\rho] \setminus \{0\}$をなし、$120^\circ$回転$z \mapsto \rho z$のもとで閉じている。$k = 4$では$(\rho z)^{-4} = \rho^2 z^{-4}$が掛かるため、半径$1$の$6$点のうち$3$点組$\{1, \rho, \rho^2\}$だけを見ても$1 + \rho^2 + \rho = 0$と打ち消し合い、すべての$3$点軌道が消えて$G_4(\rho) = 0$（$E_4(\rho) = 0$）となる。これに対し$k = 6$では$(\rho z)^{-6} = z^{-6}$と値が揃うため同じ$3$点回転軌道内では消えず、級数全体の非消滅も再び$\Delta(\rho) = -E_6(\rho)^2/1728 \ne 0$から$E_6(\rho) \ne 0$として従う。$4$回対称な正方格子では重さ$6$が、$6$回対称な六角格子では重さ$4$がそれぞれ回転対称性によって自ら消えるのである。
 :::
