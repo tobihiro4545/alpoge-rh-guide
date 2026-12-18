@@ -1,8 +1,8 @@
 # 第<!--chnum:dirichlet-characters-->44<!--/chnum-->章 有限アーベル群の指標直交性とディリクレ指標——導手と周期の構造
 
-直前の<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単独の長い窓区間の片側帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#thm-43-1)<!--/ref-->）は、**第XVI部**（<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->）で比較する別経路として保存しておく。本章からはその長い窓定理を通らず、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積から続く本書の**主経路**へ進む。
+直前の<!--ch:smoothed-reduction-->[第43章](./ch43-landau-theorem-and-smoothed-reduction.md)<!--/ch-->で扱った$\zeta(s)$単独の長い窓区間の片側帰着（<!--ref:smoothed-reduction#thm-43-1|定理 {n}.1-->[定理 43.1](./ch43-landau-theorem-and-smoothed-reduction.md#thm-43-1)<!--/ref-->）は、**第XVI部**のうち<!--ch:original-main-inequality-cells..long-window-comparison-->[第82章](./ch82-original-main-inequality-and-cell-expansion.md)〜[第83章](./ch83-long-window-comparison.md)<!--/ch-->で比較する別経路として保存しておく。本章からはその長い窓定理を通らず、<!--ch:landau-positivity-->[第42章](./ch42-landau-positivity-and-oscillation.md)<!--/ch-->のランダウの正値性定理と<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->のオイラー積から続く本書の**主経路**へ進む。
 
-<!--ch:zeta-euler-->[第4章](./ch04-zeta-and-euler-product.md)<!--/ch-->では全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$（$\operatorname{Re}(s) > 1$）が素数ごとのオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$に分解されることを見た。いま**第VIII部「正値性と素数の分布」**の後半（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で挑む問いは、奇素数を$4$で割った余り$1$と$3$に分けるように、互いに素な合同類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）ごとに素数を切り分けて数えられるかである。ここで整える仕組みは、続く**第IX部**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の二次ひねり残差$R_{q_0}(x)$の片側帰着でも土台となる。
+<!--ref:zeta-euler#thm-4-3|第{n}章 定理 {n}.3-->[第4章 定理 4.3](./ch04-zeta-and-euler-product.md#thm-4-3)<!--/ref-->（実数$s > 1$）および<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref--> (2)（複素半平面$\operatorname{Re}(s) > 1$）では、全自然数にわたる級数$\zeta(s) = \sum_{n=1}^\infty n^{-s}$が素数ごとのオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$に分解されることを見た。いま**第VIII部「正値性と素数の分布」**の後半（<!--ch:dirichlet-characters..primes-in-progressions-->[第44章](./ch44-dirichlet-characters-and-l-functions.md)〜[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->）で挑む問いは、奇素数を$4$で割った余り$1$と$3$に分けるように、互いに素な合同類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）ごとに素数を切り分けて数えられるかである。ここで整える仕組みは、続く**第IX部**（<!--ch:gauss-sums-functional-eq..quadratic-twist-reduction-->[第48章](./ch48-gauss-sums-and-functional-equation.md)〜[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->）の二次ひねり残差$R_{q_0}(x)$の片側帰着でも土台となる。
 
 ところが、一般の法$q \in \mathbb{N}$と$\gcd(a, q) = 1$に対し合同類$n \equiv a \pmod q$だけを選り分ける指示関数$f(n) := \mathbf{1}_{n \equiv a \pmod q}$は、$q = 1, 2$を除いて乗法性を失う。実際、$q \ge 3$のとき、$a \not\equiv 1 \pmod q$なら正の代表元$b \equiv a \pmod q$をとれば$\gcd(1, b) = 1$でも$f(1)f(b) = 0 \ne 1 = f(1 \cdot b)$となり、$a \equiv 1 \pmod q$でも互いに素な$q - 1$と$2q - 1$はともに$-1 \not\equiv 1 \pmod q$の類にあって$f(q - 1)f(2q - 1) = 0$となるのに、積$(q - 1)(2q - 1) \equiv 1 \pmod q$だけは$1$の類に入って$f\bigl((q - 1)(2q - 1)\bigr) = 1$となる。たとえば$q = 4,\ a = 1$として、$n \equiv 1 \pmod 4$の自然数だけを素朴に拾った級数（$\operatorname{Re}(s) > 1$）と、$p \equiv 1 \pmod 4$の素数だけを掛けたオイラー積を並べて比べてみよう：
 
@@ -19,7 +19,7 @@ $$
 
 そこで、**先に完全乗法性を保つ数列を作り、その一次結合で合同類を抜き出す**という逆転をとる。法$4$で奇数にすべて$1$を割り当てる列と、$n \equiv 1, 3 \pmod 4$にそれぞれ$+1, -1$を割り当てる符号列（どちらも偶数では$0$）を用意すると、どちらの列も完全乗法性を保つためそれぞれがオイラー積をもつ。しかも$2$列の平均をとれば余り$1$だけ、差の半分をとれば余り$3$だけを選び出す指示関数に戻る。**ペーター・グスタフ・ルジューヌ・ディリクレ**（Peter Gustav Lejeune Dirichlet）は1837年の[`[Dir1837]`](../references/bibliography.md#bib-dir1837) §10で、これを$1$の冪根の直交和へ広げて任意の既約剰余類を抜き出した。
 
-本書ではこの仕組みを有限群の準同型として整理し、既約剰余類群$(\mathbb{Z}/q\mathbb{Z})^\times$の群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま、単元上では複素単位円上の値、非単元では$0$をとる。そして指標たちの一次結合（直交関係）をとることで、目的の合同類$n \equiv a \pmod q$（$\gcd(a, q) = 1$）だけを選び出す指示関数に戻る。
+本書ではこの仕組みを有限群の準同型として整理し、既約剰余類群（単元群）$(\mathbb{Z}/q\mathbb{Z})^\times$から$\mathbb{C}^\times$への群準同型を非単元で$0$に拡張した**ディリクレ指標**（Dirichlet character）$\chi$を導入する。各指標は整数全体での完全乗法性を保ったまま、単元上では複素単位円上の値、非単元では$0$をとる。そして指標たちの一次結合（直交関係）をとることで、目的の合同類$n \equiv a \pmod q$（$\gcd(a, q) = 1$）だけを選び出す指示関数に戻る。
 
 本章ではまず有限アーベル群の構造定理に頼らない部分群からの指標延長（<!--ref:dirichlet-characters#sec-44-1|§{n}.1-->[§44.1](#sec-44-1)<!--/ref-->）を証明し、続いて第1・第2直交関係による合同類の検出と素数レース（<!--ref:dirichlet-characters#sec-44-2|§{n}.2-->[§44.2](#sec-44-2)<!--/ref-->）、および指標の本質的な法である**導手**$f$と整数列としての**最小正周期**$\operatorname{lcm}(f, \operatorname{rad}(q))$の違い（<!--ref:dirichlet-characters#sec-44-3|§{n}.3-->[§44.3](#sec-44-3)<!--/ref-->）を確立する。指標を係数とするディリクレ$L$関数のオイラー積と$\operatorname{Re}(s) > 0$への解析接続は次章（<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->）で証明し、<!--ch:primes-in-progressions-->[第47章](./ch47-nonvanishing-l1-and-dirichlet-theorem.md)<!--/ch-->の算術級数定理と<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->の一般化リーマン予想（GRH）へ繋ぐ。
 
@@ -132,7 +132,7 @@ $$
 > 3. **非自明元の指標による分離**
 >    任意の$g \in G \setminus \{1_G\}$に対して、$\psi(g) \ne 1$を満たす$\psi \in \widehat{G}$が存在する。
 
-**証明.** **(1)** <!--ref:dirichlet-characters#lem-44-1|補題 {n}.1-->[補題 44.1](#lem-44-1)<!--/ref--> (1)より$u^{\#G} = 1_G \in H$ゆえ最小元$m \in \mathbb{N}$が存在し、$u \notin H$より$m \ge 2$である。$1_G = 1_G u^0 \in H'$かつ可換性より$(h_1 u^{j_1})(h_2 u^{j_2})^{-1} = (h_1 h_2^{-1})u^{j_1 - j_2} \in H'$なので$H' \le G$である。
+**証明.** **(1)** <!--ref:dirichlet-characters#lem-44-1|補題 {n}.1-->[補題 44.1](#lem-44-1)<!--/ref--> (1)より$u^{\#G} = 1_G \in H$ゆえ最小元$m \in \mathbb{N}$が存在し、$u \notin H$より$m \ge 2$である。$1_G = 1_G u^0 \in H'$であり、また任意の$x = h_1 u^{j_1},\ y = h_2 u^{j_2} \in H'$に対して可換性より$xy^{-1} = (h_1 h_2^{-1})u^{j_1 - j_2} \in H'$が成り立つから、まず$x = 1_G$として逆元$y^{-1} \in H'$で閉じ、ついで$y$を$y^{-1}$に取り替えて積$xy = x(y^{-1})^{-1} \in H'$でも閉じるため$H' \le G$である。
 
 任意の$h u^j \in H'$は$j = q_0 m + r\ (0 \le r \le m - 1)$と割れば$(h(u^m)^{q_0}) u^r$と表せる。もし$h_1 u^{r_1} = h_2 u^{r_2}\ (0 \le r_1 \le r_2 \le m - 1)$なら$u^{r_2 - r_1} = h_1 h_2^{-1} \in H$となり、$m$の最小性から$r_2 - r_1 = 0$、よって$h_1 = h_2$と一意性が従う。
 
@@ -231,7 +231,7 @@ $q = 4$の単元群$U_4 = \{\overline{1}, \overline{3}\}$上の$2$指標は、�
 1. **周期性**
    任意の$n \in \mathbb{Z}$で$\gcd(n + q, q) = \gcd(n, q)$かつ$(n + q) + q\mathbb{Z} = n + q\mathbb{Z}$であるから、$\chi(n + q) = \chi(n)$が成り立つ。
 2. **整数全体での完全乗法性**
-   <!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->（ベズーの等式・ユークリッドの補題）より$\gcd(mn, q) = 1 \iff \gcd(m, q) = \gcd(n, q) = 1$である。互いに素なら$\chi(mn) = \widetilde{\chi}(mn + q\mathbb{Z}) = \chi(m)\chi(n)$、一方が互いに素でなければ両辺$0$となる。よって**すべての$m, n \in \mathbb{Z}$で$\chi(mn) = \chi(m)\chi(n)$**かつ$\chi(1) = 1$が成り立つ。
+   <!--ref:arithmetic-abel#lem-2-1|第{n}章 補題 {n}.1-->[第2章 補題 2.1](./ch02-arithmetic-and-abel-summation.md#lem-2-1)<!--/ref-->（ベズーの等式・ユークリッドの補題）より$\gcd(mn, q) = 1 \iff \gcd(m, q) = \gcd(n, q) = 1$である。$m$と$n$がそれぞれ$q$と互いに素なら$\chi(mn) = \widetilde{\chi}(mn + q\mathbb{Z}) = \chi(m)\chi(n)$、少なくとも一方が$q$と互いに素でなければ$\gcd(mn, q) > 1$ともなって両辺$0$となる。よって**すべての$m, n \in \mathbb{Z}$で$\chi(mn) = \chi(m)\chi(n)$**かつ$\chi(1) = 1$が成り立つ。
 3. **逆対応と総数**
    逆に$f\colon \mathbb{Z} \to \mathbb{C}$が$f(1) = 1$、完全乗法性$f(mn) = f(m)f(n)$、周期$f(n + q) = f(n)$、および$\gcd(n, q) > 1 \implies f(n) = 0$を満たせば、$\widetilde{f}(n + q\mathbb{Z}) := f(n)$（$\gcd(n, q) = 1$）は良定義である。$\gcd(n, q) = 1$を満たす各$n \in \mathbb{Z}$に対し、ベズーの等式より$nm \equiv 1 \pmod q$を満たす整数$m \in \mathbb{Z}$をとれば、$f(n)f(m) = f(nm) = f(1) = 1 \ne 0$ゆえ終域を$\mathbb{C}^\times$にとれ、$\widetilde{f} \in \widehat{U_q}$を与える。したがって法$q$のディリクレ指標はちょうど$\varphi(q)$個存在し、共役指標$\overline{\chi}(n) := \overline{\chi(n)}$も法$q$のディリクレ指標となる。
 
@@ -313,7 +313,7 @@ $$
 
 合同類の検出公式では、$\gcd(a, q) = 1$より$u := a + q\mathbb{Z} \in U_q$である。$\gcd(n, q) > 1$なら$n \not\equiv a \pmod q$かつ全指標で$\chi(n) = 0$ゆえ両辺$0$となる。$\gcd(n, q) = 1$なら$v := n + q\mathbb{Z} \in U_q$に対し$v = u \iff n \equiv a \pmod q$なので、$G = U_q$の第2直交関係から所望の式を得る。$\blacksquare$
 
-仮定$\gcd(a, q) = 1$を外すと全指標で$\overline{\chi(a)} = 0$となりフィルターは働かない（$\gcd(a, q) = d > 1$の算術級数に素数があり得るのは$d$自身に限られる）。
+一方、$\gcd(a, q) > 1$の場合には全指標で$\overline{\chi(a)} = 0$となり、このフィルターは働かない（$\gcd(a, q) = d > 1$の算術級数に素数があり得るのは$d$自身に限られる）。
 
 ここで実数$x \ge 2$以下の算術級数中の素数個数を
 
@@ -505,7 +505,7 @@ $\operatorname{rad}(q) \mid h$と$h \mid q$より$q$と$h$の素因子集合は�
 
 冒頭の$q = 12$では$\operatorname{rad}(12) = 6$であり、主指標$\chi_{0, 12}$（$f = 1$）および法$3$の非主指標$\chi_3$からの誘導（$f = 3$）では最小正周期が$h = \operatorname{lcm}(f, 6) = 6$となる一方、法$4$の非主指標$\chi_4$からの誘導（$f = 4$）や原始指標（$f = 12$）では$h = \operatorname{lcm}(f, 6) = 12$となって観察と一致する。さらに$\chi_4$を法$q = 24$へ誘導すると$\operatorname{rad}(24) = 6$ゆえ、導手$f = 4$・最小正周期$h = \operatorname{lcm}(4, 6) = 12$・見かけの法$q = 24$の$3$つがすべて異なる値として分離される（<!--ex:dirichlet-characters#exr-44-4|問題 {n}.4-->[問題 44.4](../exercises/ex44.md#exr-44-4)<!--/ex-->）。
 
-この「導手$f$」と「整数列としての周期」の役割分担が、そのまま次章（<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->）の解析を支える。単元群上の本質的な法である導手$f$と原始指標$\chi^* \bmod f$への分解$\chi(n) = \chi_{0, q}(n)\chi^*(n)$（<!--ref:dirichlet-characters#thm-44-2|定理 {n}.2-->[定理 44.2](#thm-44-2)<!--/ref--> (1)）は、次章でディリクレ$L$関数のオイラー積を組んだとき、非原始指標の解析を原始指標と$p \mid q,\ p \nmid f$の有限個の局所因子へ帰着させる基盤となる（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->の関数等式や<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->のGRHでも原始指標が基準となる）。他方、$\mathbb{Z}$上の周期性と<!--ref:dirichlet-characters#thm-44-1|定理 {n}.1-->[定理 44.1](#thm-44-1)<!--/ref--> (2)の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（$\chi \ne \chi_0$）は、非主指標の累積和を一様に有界に抑えてディリクレ$L$関数を半平面$\operatorname{Re}(s) > 0$へ正則延長する原動力となる。
+この「導手$f$」と「整数列としての周期」の役割分担が、そのまま次章（<!--ch:dirichlet-l-continuation-->[第45章](./ch45-dirichlet-l-and-prime-sums.md)<!--/ch-->）の解析を支える。単元群上の本質的な法である導手$f$と原始指標$\chi^* \bmod f$への分解$\chi(n) = \chi_{0, q}(n)\chi^*(n)$（<!--ref:dirichlet-characters#thm-44-2|定理 {n}.2-->[定理 44.2](#thm-44-2)<!--/ref--> (1)）は、次章でディリクレ$L$関数のオイラー積を組んだとき、非原始指標の解析を原始指標と$p \mid q,\ p \nmid f$の有限個の局所因子へ帰着させる基盤となる（<!--ch:twisted-theta-functional-eq-->[第49章](./ch49-twisted-theta-and-dirichlet-functional-equation.md)<!--/ch-->の関数等式や<!--ch:dirichlet-grh-->[第50章](./ch50-gauss-sums-and-dirichlet-grh.md)<!--/ch-->のGRHでも原始指標が基準となる）。他方、$\mathbb{Z}$上の周期性と<!--ref:dirichlet-characters#thm-44-1|定理 {n}.1-->[定理 44.1](#thm-44-1)<!--/ref--> (2)の第1直交関係$\sum_{n=1}^q \chi(n) = 0$（$\chi \ne \chi_0$）は、固定した法$q$のもとで非主指標の累積和を$x \ge 0$に関して一様に有界に抑え、ディリクレ$L$関数を半平面$\operatorname{Re}(s) > 0$へ正則延長する原動力となる。
 
 ---
 
