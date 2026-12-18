@@ -158,7 +158,7 @@ const LEGACY_V5_CHAPTER_SHARE_MAP: Readonly<Record<string, LegacyChapterShareEnt
   'seesaw-theta-chains': { ch: 53, s: [['theta-kernels-seesaw', 1], ['theta-kernels-seesaw', 2], ['theta-kernels-seesaw', 3], 1, 2, 3, 4] },
   'theta-lifts': { ch: 54, s: [['second-moment-preimage', 1], ['second-moment-preimage', 2], ['second-moment-preimage', 3], ['second-moment-preimage', 4], 1, 2, 4], col: 'second-moment-preimage' },
   'gram-upper-bound': { ch: 55, s: [['covolume-simultaneous-index', 1], ['covolume-simultaneous-index', 2], ['covolume-simultaneous-index', 3], ['covolume-simultaneous-index', 4], 1, 3, 4], col: 'covolume-simultaneous-index' },
-  'doubling-rallis': { ch: 56, s: [1, 2, 3, ['chain-determinant-hecke-ratios', 1], ['chain-determinant-hecke-ratios', 2], ['chain-determinant-hecke-ratios', 3], 4], col: 'chain-determinant-hecke-ratios' },
+  'doubling-rallis': { ch: 56, s: [1, 2, 3, ['chain-determinant-hecke-ratios', 1], ['chain-determinant-hecke-ratios', 2], ['chain-determinant-hecke-ratios', 3], 5], col: 'chain-determinant-hecke-ratios' },
   'arithmetic-lower-bound': { ch: 57, s: [['height-product-formula', 1], ['height-product-formula', 2], ['height-product-formula', 3], 1, 2, 4, 5], col: 'height-product-formula' },
   'main-inequality': { ch: 58, s: [1, 3, 4, ['grh-rh-completion', 1], ['grh-rh-completion', 2], 5], col: 'grh-rh-completion' },
   'long-window-comparison': { ch: 59, s: [['original-main-inequality-cells', 1], ['original-main-inequality-cells', 2], ['original-main-inequality-cells', 3], 1, 2, 3, 4] },
