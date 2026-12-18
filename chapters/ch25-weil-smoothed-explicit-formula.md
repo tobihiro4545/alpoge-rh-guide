@@ -67,7 +67,7 @@ $$
 
 を得る（和は絶対収束列を項別に引き算しているため無条件収束する）。各項を順に評価しよう：
 - 基準点の値は<!--ref:identity-continuation#thm-8-5|第{n}章 定理 {n}.5-->[第8章 定理 8.5](./ch08-identity-theorem-and-zeta-extension.md#thm-8-5)<!--/ref-->より$\lvert\zeta'(2 + iT_m)/\zeta(2 + iT_m)\rvert \le \sum_{n=2}^\infty \Lambda(n)n^{-2} = O(1)$。また$\lvert s - 1\rvert \ge T_m \ge 3$ゆえ極項も$O(1)$。
-- ガンマ対数微分項は$\operatorname{Re}(\frac{s}{2} + 1) \ge \frac{1}{2} > 0$ゆえ第1象限（$\lvert\arg z\rvert < \frac{\pi}{2}$）に収まり、<!--ref:stirling-jensen#thm-15-1|第{n}章 定理 {n}.1-->[第15章 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref--> (3)より$O(\log T_m)$。
+- ガンマ対数微分項は$\operatorname{Re}(\frac{s}{2} + 1) \ge \frac{1}{2} > 0$ゆえ右半平面（$\lvert\arg z\rvert < \frac{\pi}{2}$）に収まり、<!--ref:stirling-jensen#thm-15-1|第{n}章 定理 {n}.1-->[第15章 定理 15.1](./ch15-stirling-formula-and-jensen.md#thm-15-1)<!--/ref--> (3)より$O(\log T_m)$。
 - 零点和を$\lvert T_m - \gamma\rvert \le 1$と$\lvert T_m - \gamma\rvert > 1$に分ける。<!--ref:zeros#thm-17-1|第{n}章 定理 {n}.1-->[第17章 定理 17.1](./ch17-critical-strip-zeros-and-riemann-hypothesis.md#thm-17-1)<!--/ref--> (2)よりすべての非自明零点は$0 \le \beta \le 1$を満たすから、$\lvert s_0 - \rho\rvert \ge 2 - \beta \ge 1$である。近傍$\lvert T_m - \gamma\rvert \le 1$（すなわち$[T_m - 1, T_m] \cup [T_m, T_m + 1]$、ただし$T_m - 1 > 2$）内の零点は多くとも$2A\log(T_m + 2)$個しかなく、各々で$\lvert s - \rho\rvert \ge \lvert T_m - \gamma\rvert \ge \frac{c_0}{\log m} \gg (\log T_m)^{-1}$かつ$\lvert s_0 - \rho\rvert \ge 1$ゆえ、その寄与の和は$O\bigl((\log T_m)^2\bigr)$である。一方、遠方$\lvert T_m - \gamma\rvert > 1$では$\lvert s - s_0\rvert = 2 - \sigma \le 3$より
 
 $$
@@ -90,7 +90,7 @@ $$
 
 すべて合算すれば$\lvert\zeta'(s)/\zeta(s)\rvert \le C_1(\log T_m)^2$が得られる。
 
-**(2)** <!--ref:functional-equation#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->の関数等式$\zeta(s) = 2^s \pi^{s - 1}\sin(\frac{\pi s}{2})\Gamma(1 - s)\zeta(1 - s)$を正則・非零な共通領域上で対数微分（<!--ref:complex-powers#thm-6-1|第{n}章 定理 {n}.1-->[第6章 定理 6.1](./ch06-holomorphic-and-complex-powers.md#thm-6-1)<!--/ref-->または一様収束級数と恒等式）すると、
+**(2)** <!--ref:functional-equation#thm-14-1|第{n}章 定理 {n}.1-->[第14章 定理 14.1](./ch14-functional-equation-and-xi.md#thm-14-1)<!--/ref-->の関数等式$\zeta(s) = 2^s \pi^{s - 1}\sin(\frac{\pi s}{2})\Gamma(1 - s)\zeta(1 - s)$を正則・非零な共通領域上で対数微分（<!--ref:complex-powers#sec-6-1|第{n}章 §{n}.1-->[第6章 §6.1](./ch06-holomorphic-and-complex-powers.md#sec-6-1)<!--/ref-->の<!--ref:complex-powers#def-6-2|定義 {n}.2-->[定義 6.2](./ch06-holomorphic-and-complex-powers.md#def-6-2)<!--/ref-->直後の積の微分法則と連鎖律により、両辺を微分して元の式で割る操作なので大域の対数を選ばない）すると、
 
 $$
 \begin{aligned}

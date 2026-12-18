@@ -50,9 +50,9 @@ $$
    となる。たとえ$x = 8$一点だけの値を<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->の中点正規化$\psi_0(8)$へ変えてもリーマン積分の値は一切変わらず、常に跳びの総量$\Delta\psi(8) = \log 2$が$\varphi(8)$の係数として現れる。
 2. **台の共通上界がなぜ必要か**：もし試験関数列の収束で「すべての$\varphi_j$の台が一つの有界閉区間$[-R, R]$に収まる」という条件を外し、各$\varphi_j(x) := \frac{1}{j}\rho(x - j)$（全導関数が$\mathbb{R}$上一様に$0$へ収束する列）まで収束列に数えてしまうと、速く増大する関数$f(x) = e^{x^2}$に対して$\int_{-\infty}^\infty f(x)\varphi_j(x)\,dx \ge \frac{1}{j}e^{(j-1)^2} \to \infty$となり連続性が壊れる。共通の有界閉区間$[-R, R]$で台を縛ることで初めて、増大度に制限のないすべての$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$関数に連続線形汎関数を対応させられるのである（上の$\psi$と$\psi_0$のように孤立点での値の違いは区別しないため単射ではない）。
 
-本書では学部の前提知識のみで完走できるよう、正則超関数に対応させる通常の関数を局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する<!--mn:mn-24-1-->。
+本書では学部の前提知識のみで完走できるよう、正則超関数に対応させる通常の関数を局所区分的連続関数$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に限って定義する<!--mn:mn-24-1-->。
 
-::: margin mn-24-1 | 標準的定義との対応 | 局所区分的連続関数$\mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$にとって定義する
+::: margin mn-24-1 | 標準的定義との対応 | 局所区分的連続関数$f \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$に限って定義する
 大学院・専門書ではより一般に局所ルベーグ可積分関数$L^1_{\mathrm{loc}}(\mathbb{R})$の元が正則超関数として$\mathcal{D}'(\mathbb{R})$へ埋め込まれます。本書の扱いとの完全な橋渡しは<!--ch:appendix-->[巻末補遺](./appendix.md)<!--/ch-->（§A.2）にまとめています。
 :::
 
@@ -362,7 +362,7 @@ $$
 = \sum_{n = 2}^{\infty} \Lambda(n)\,w\!\left(\frac{n}{x}\right)
 $$
 
-を得る。すなわち平滑化素数冪和とは、超関数導関数$T_\psi'$にスケール付き試験関数$w(\cdot/x)$を当てた観測値そのものである。なお対数座標$u = \log x$側の減衰条件については、<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2) で扱った生の階段$T_{\psi(e^u)}$（$u \to +\infty$で$\psi(e^u) \asymp e^u$、$u < \log 2$で$0$）に対する積分$\int_{-\infty}^\infty \psi(e^u)h(u)\,du$と、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）で新たに対称化して導く素数冪の対称和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)$とで必要な減衰率が異なる。前者の積分（$h \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$）では$u \to +\infty$で$h(u) = O(e^{-(1+\delta)u})$（$\delta > 0$）であれば十分であるのに対し、後者の対称和では因子$1/\sqrt{n} = e^{-(\log n)/2}$を掛けて初めて両側の減衰$h(u) = O(e^{-(1/2+\delta)\lvert u\rvert})$（$\delta > 0$）のもとで$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^{1+\delta}} < \infty$により絶対収束する。コンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や<!--ex:weil-explicit-formula#exr-25-1|第{n}章 問題 {n}.1-->[第25章 問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->のガウス型試験関数は、この両方の条件を満たす。
+を得る。すなわち平滑化素数冪和とは、超関数導関数$T_\psi'$にスケール付き試験関数$w(\cdot/x)$を当てた観測値そのものである。なお対数座標$u = \log x$側で絶対収束を保証する十分な減衰条件を比べると、<!--ref:distributions-weil#thm-24-2|定理 {n}.2-->[定理 24.2](#thm-24-2)<!--/ref--> (2) で扱った生の階段$T_{\psi(e^u)}$（$u \to +\infty$で$\psi(e^u) \asymp e^u$、$u < \log 2$で$0$）に対する積分$\int_{-\infty}^\infty \psi(e^u)h(u)\,du$と、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）で新たに対称化して導く素数冪の対称和$\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(h(\log n) + h(-\log n)\bigr)$とでは目安となる指数が異なる。前者の積分（$h \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$）では$u \to +\infty$で$h(u) = O(e^{-(1+\delta)u})$（$\delta > 0$）が一つの十分条件となるのに対し、後者の対称和では因子$1/\sqrt{n} = e^{-(\log n)/2}$が掛かっている分、両側の減衰$h(u) = O(e^{-(1/2+\delta)\lvert u\rvert})$（$\delta > 0$）という十分条件で$\sum_{n=2}^\infty \frac{\Lambda(n)}{n^{1+\delta}} < \infty$により絶対収束する。コンパクト台試験関数$h \in \mathcal{D}(\mathbb{R})$や<!--ex:weil-explicit-formula#exr-25-1|第{n}章 問題 {n}.1-->[第25章 問題 25.1](../exercises/ex25.md#exr-25-1)<!--/ex-->のガウス型試験関数は、この両方の十分条件を満たす。
 
 では、ディラックの櫛$\Delta_{\mathbb{Z}}$ではポアソン和公式$\widehat{\Delta_{\mathbb{Z}}} = \Delta_{\mathbb{Z}}$が整数格子の自己双対を与えたのに対し、素数冪の和とゼータ零点のスペクトルはどのような双対等式で結ばれるのか。ただし次章で導く対称和の明示公式は、$T_\psi' \in \mathcal{S}'(\mathbb{R})$そのものの加法フーリエ変換$\widehat{T_\psi'}$ではなく、対数座標$u = \log n$上で$1/\sqrt{n}$の重みと反射対称化を施したメリン＝フーリエ双対である。その等式を複素積分路の移動によって証明するのが、次章（<!--ch:weil-explicit-formula-->[第25章](./ch25-weil-smoothed-explicit-formula.md)<!--/ch-->）のヴェイユ型平滑化明示公式である。
 

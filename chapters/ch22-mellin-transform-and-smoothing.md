@@ -76,7 +76,7 @@ $$
 >    \end{aligned}
 >    $$
 >
->    が成り立つ（<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->で定義した逆フーリエ核$e^{2\pi i u y}$がそのまま現れる）。
+>    が成り立つ（<!--ref:fourier#thm-20-1|第{n}章 定理 {n}.1-->[第20章 定理 20.1](./ch20-fourier-transform-and-inversion.md#thm-20-1)<!--/ref-->で定義した逆フーリエ核$e^{2\pi i u y}$がそのまま現れる）。なお、この変数変換による対応は開帯領域$S(\sigma_1, \sigma_2)$がなくとも、単一の実数$c \in \mathbb{R}$に対して$\int_0^\infty \lvert f(x)\rvert x^{c - 1}\,dx < \infty$、すなわち単一の縦線$\operatorname{Re}(s) = c$上の絶対収束さえ成り立てばその$c$でそのまま置換でき、<!--ex:mellin#exr-22-2|問題 {n}.2-->[問題 22.2](../exercises/ex22.md#exr-22-2)<!--/ex--> (3) でもこの形で用いる。
 > 3. **鉛直積分記号**
 >    実数$c \in \mathbb{R}$と関数$F \colon \{c + it : t \in \mathbb{R}\} \to \mathbb{C}$（$t \mapsto F(c + it) \in \mathrm{PC}_{\mathrm{loc}}(\mathbb{R})$）に対し、広義リーマン積分$\int_{-\infty}^{\infty} F(c + it)\,dt$が収束するとき、直線$\operatorname{Re}(s) = c$を下から上へ辿る広義線積分を
 >
@@ -130,7 +130,7 @@ $\operatorname{Re}(s) > 0$における$\Gamma(s) = \int_0^\infty e^{-x}x^{s-1}\,
 >
 >    がすべての$s \in S(\sigma_1, \sigma_2)$に対して広義積分の記号下で微分して与えられる。
 > 2. **メリン反転公式（Mellin inversion formula）**
->    ある$c \in (\sigma_1, \sigma_2)$に対して、関数$G_c(u) := f(e^u)e^{cu}$が$\mathbb{R}$上で連続かつ有界であり（すなわち$f$も$(0, \infty)$上連続）、さらに
+>    ある$c \in (\sigma_1, \sigma_2)$に対して、関数$G_c(u) := f(e^u)e^{cu}$が$\mathbb{R}$上で連続かつ有界であり（$G_c$の連続性のみが$f$の$(0, \infty)$上の連続性と同値で、有界性は別）、さらに
 >
 >    $$
 >    \int_{(c)} \lvert \widetilde{f}(s)\rvert\,\lvert ds\rvert
@@ -264,7 +264,7 @@ $$
 となる（$-t \cdot \left(-\frac{c}{t}\right) = +c$と$-c$が$t > 0,\ t < 0$の両方で相殺する<!--mn:mn-22-2-->！）。したがって$\lvert t\rvert \ge \max(1, c)$で$\lvert\Gamma(c + it)\rvert \ll_c \lvert t\rvert^{c - 1/2} e^{-\frac{\pi}{2}\lvert t\rvert}$であり、有界区間$[-\max(1, c), \max(1, c)]$上で連続有界ゆえ$\int_{-\infty}^\infty \lvert\Gamma(c + it)\rvert\,dt < \infty$が確定する。よって(2)を適用すれば$e^{-x} = \frac{1}{2\pi i}\int_{(c)}\Gamma(s)x^{-s}\,ds$がすべての$c > 0,\ x > 0$で成立する。$\blacksquare$
 
 ::: margin mn-22-2 | 相殺して純粋な指数減衰が残る | $-t \cdot \left(-\frac{c}{t}\right) = +c$と$-c$が$t > 0,\ t < 0$の両方で相殺する
-スターリング展開の実部において、$\operatorname{Re}(-s) = -c$と虚軸方向偏角の線形補正$-t \cdot (-c/t) = +c$がちょうど打ち消し合うため、$\lvert \Gamma(c + it)\rvert$の漸近形$\sqrt{2\pi}\lvert t\rvert^{c-1/2}e^{-\frac{\pi}{2}\lvert t\rvert}$には$\exp(\pm c)$の因子が現れません。この指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$こそが、リーマン原論文の第2証明でガンマ因子とテータ積分を結び合わせる駆動力になります。
+スターリング展開の実部において、$\operatorname{Re}(-s) = -c$と虚軸方向偏角の線形補正$-t \cdot (-c/t) = +c$がちょうど打ち消し合うため、$\lvert \Gamma(c + it)\rvert$の漸近形$\sqrt{2\pi}\lvert t\rvert^{c-1/2}e^{-\frac{\pi}{2}\lvert t\rvert}$には$\exp(\pm c)$の因子が現れません。この縦方向の指数減衰$e^{-\frac{\pi}{2}\lvert t\rvert}$が効くのは、ここのカエン＝メリン反転や<!--ex:weil-explicit-formula#exr-25-3|第{n}章 問題 {n}.3-->[第25章 問題 25.3](../exercises/ex25.md#exr-25-3)<!--/ex-->における指数窓の積分路移動です。これに対し、<!--ch:riemann-1859-->[第28章](./ch28-reading-riemann-1859.md)<!--/ch-->のリーマン原論文の第2証明を支えるのは実変数$x$での$\theta(x) - 1$の指数減衰・テータ反転とガンマ積分であり、役割が異なります。
 :::
 
 ここで具体的な素数冪和に戻り、カエン＝メリン積分（<!--ref:mellin#thm-22-1|定理 {n}.1-->[定理 22.1](#thm-22-1)<!--/ref--> (4)）がどのような線積分表示を生み、どこに次の課題が残るかを確かめておこう。たとえば$X = 10$のようにスケールを固定して$x = n/X$を代入し$\Lambda(n)$を掛けて足し上げると、$n \le 10$では$e^{-n/10}$が$e^{-0.2} \approx 0.82$から$e^{-1} \approx 0.37$程度の重みを保ち、$n > 10$でも指数減衰の尾$e^{-n/10}$が残った指数重み付き素数冪和$\sum_{n=2}^\infty \Lambda(n)e^{-n/X}$が得られる。指数重み$e^{-y}$はコンパクト台ではないため次章（<!--ch:mollifiers-smoothed-primes-->[第23章](./ch23-mollifiers-and-smoothed-prime-sums.md)<!--/ch-->）の<!--ref:mollifiers-smoothed-primes#thm-23-2|定理 {n}.2-->[定理 23.2](./ch23-mollifiers-and-smoothed-prime-sums.md#thm-23-2)<!--/ref-->の枠外にあるが、$\operatorname{Re}(s) = c > 1$上では$\sum_{n=2}^\infty \Lambda(n)n^{-c} < \infty$と、大きい$\lvert t\rvert$での減衰評価$\lvert\Gamma(c + it)\rvert \le C_c\lvert t\rvert^{c - 1/2}e^{-\frac{\pi}{2}\lvert t\rvert}$（定数$C_c > 0$とべき因子$\lvert t\rvert^{c - 1/2}$付きの指数減衰）による$\Gamma(c + it)$の可積分性が揃うため、<!--ref:improper-integrals-fubini#cor-18-1|第{n}章 系 {n}.1-->[第18章 系 18.1](./ch18-improper-integrals-and-fubini.md#cor-18-1)<!--/ref-->による和と広義積分の順序交換で
