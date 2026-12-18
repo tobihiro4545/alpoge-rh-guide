@@ -12,7 +12,7 @@ $2$次体（$[K : \mathbb{Q}] = 2$）ではこの$3$通り（不活性・分解�
 ## §54.1 ガウス整数環$\mathbb{Z}[i]$における素数$5, 3, 2$の分解実験
 
 ::: prereq
-### 準同型定理と極大イデアルの体性 | <!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->
+### 準同型定理・極大イデアルと剰余環の体性 | <!--ref:polynomial-rings#prop-32-1|第{n}章 §{n}.2 命題 {n}.1-->[第32章 §32.2 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref-->・<!--ref:polynomial-rings#lem-32-1|補題 {n}.1-->[補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref-->
 環準同型の第一同型定理$R/\ker\varphi \cong \operatorname{Im}\varphi$、および$R/I$が体であることと$I$が極大イデアルであることの同値性。
 
 ### 多項式環の一意分解と剰余環の要素数 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->
@@ -48,7 +48,7 @@ $$
 \end{aligned}
 $$
 
-となって全射環準同型をなす。また$\deg(\overline{a} + \overline{b}T) < 2 = \deg(T^2 + 1)$ゆえ$\psi_p(a + bi) = 0 \iff p \mid a \text{ かつ } p \mid b \iff a + bi \in p\mathbb{Z}[i]$となるから、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)より
+となって環準同型をなし、$T^2 + 1$で割った余りとして各剰余類に$1$次以下の代表$\overline{a} + \overline{b}T$が必ず取れるため全射である。また$\deg(\overline{a} + \overline{b}T) < 2 = \deg(T^2 + 1)$ゆえ$\psi_p(a + bi) = 0 \iff p \mid a \text{ かつ } p \mid b \iff a + bi \in p\mathbb{Z}[i]$となるから、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)より
 
 $$
 \mathbb{Z}[i]/p\mathbb{Z}[i] \cong \mathbb{F}_p[T]/(T^2 + 1)
@@ -77,7 +77,7 @@ $$
 2. **素数$p = 3$（不活性）**
    $\mathbb{F}_3[T]$で$T^2 + 1$は$T = 0, 1, 2$で値$1, 2, 2 \ne 0$をとるため、<!--ref:polynomial-rings#lem-32-2|第{n}章 補題 {n}.2-->[第32章 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref--> (2)より$\mathbb{F}_3$上既約である。したがって先に導いた同型$\psi_3$から$\mathbb{Z}[i]/3\mathbb{Z}[i] \cong \mathbb{F}_3[T]/(T^2 + 1) \cong \mathbb{F}_9$は体となり、<!--ref:polynomial-rings#lem-32-1|第{n}章 補題 {n}.1-->[第32章 補題 32.1](./ch32-ideals-and-polynomial-rings.md#lem-32-1)<!--/ref--> (2)より$3\mathbb{Z}[i]$自身が極大イデアル（よって素イデアル）で$\mathrm{N}(3\mathbb{Z}[i]) = 9$となる。
 
-   幾何学的に見ると、$x^2 + y^2 = 3$に整数格子点が存在しないことと$3$の不活性が噛み合っているが、これは$\mathbb{Z}[i]$のすべてのイデアルが単項イデアルであるという特殊な性質（<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で証明する）に依拠している。実際、<!--ref:prime-splitting-quadratic#sec-54-3|§{n}.3-->[§54.3](#sec-54-3)<!--/ref-->で見る$\mathbb{Z}[\sqrt{-5}]$では$x^2 + 5y^2 = 3$に整数解がないにもかかわらず$3$は分解する。
+   幾何学的に見ると、$x^2 + y^2 = 3$に整数格子点が存在しないことと$3$の不活性が対応しているが、「不活性ならばノルム$\pm p$の元が存在しない」ことは一般の$2$次体で成り立つ一方、この例で逆向きの「ノルム$3$の元が存在しないならば（分岐もしないため）不活性になる」と言える方向に、$\mathbb{Z}[i]$のすべてのイデアルが単項イデアルであるという特殊な性質（<!--ch:dedekind-hecke-->[第56章](./ch56-dedekind-zeta-and-hecke-l-functions.md)<!--/ch-->で証明する）を使っている。実際、<!--ref:prime-splitting-quadratic#sec-54-3|§{n}.3-->[§54.3](#sec-54-3)<!--/ref-->で見る$\mathbb{Z}[\sqrt{-5}]$では$x^2 + 5y^2 = 3$に整数解がないにもかかわらず$3$は非単項素イデアルの積へ分解する。
 
 3. **素数$p = 2$（分岐）**
    $2 = (1 + i)(1 - i)$において$1 - i = -i(1 + i)$と単元$-i \in \mathbb{Z}[i]^\times$で結ばれるため、元としての分解は単元を伴う$2 = -i(1 + i)^2$である一方、イデアルとしては単元が吸収されて
@@ -106,7 +106,7 @@ $$
 有限体の素数標数$p$と、同じ要素数$p^d$をもつ有限体の同型一意性$\mathbb{F}_{p^d}$。
 
 ### 代数的整数の最小多項式・整基底と素イデアル分解・絶対ノルム | <!--ref:number-fields#lem-52-1|第{n}章 §{n}.1 補題 {n}.1-->[第52章 §52.1 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref-->・<!--ref:number-fields#prop-52-1|§{n}.2 命題 {n}.1-->[§52.2 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref-->・<!--ref:prime-ideal-factorization#lem-53-1|第{n}章 §{n}.1 補題 {n}.1-->[第53章 §53.1 補題 53.1](./ch53-ideals-and-prime-ideal-factorization.md#lem-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-1|§{n}.2 定理 {n}.1-->[§53.2 定理 53.1](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-1)<!--/ref-->・<!--ref:prime-ideal-factorization#thm-53-2|§{n}.3 定理 {n}.2-->[§53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref-->
-$m_\theta(T) \in \mathbb{Z}[T]$、$\mathcal{O}_K \cong \mathbb{Z}^n$、非零素イデアルの極大性、素イデアル一意分解および絶対ノルムの乗法性。
+$m_\theta(T) \in \mathbb{Z}[T]$、加法群としての$\mathcal{O}_K \cong \mathbb{Z}^n$、非零素イデアルの極大性、素イデアル一意分解および絶対ノルムの乗法性。
 :::
 
 前節で計算した$\mathbb{Z}[i]$の$3$つの素数$p = 5, 3, 2$を並べてみよう。$p = 5$はノルム$5^1$の相異なる素イデアル$2$個へ割れ（$1 \cdot 1 + 1 \cdot 1 = 2$）、$p = 3$はノルム$3^2$の素イデアル$1$個のまま残り（$1 \cdot 2 = 2$）、$p = 2$はノルム$2^1$の素イデアルの$2$乗になった（$2 \cdot 1 = 2$）。どの素数でも「各素因子の重複度$\times$剰余体の次数」の総和が$[\mathbb{Q}(i) : \mathbb{Q}] = 2$に揃っている。この$2$つの不変量を一般の$n$次代数体で定式化しよう。
@@ -132,7 +132,7 @@ $m_\theta(T) \in \mathbb{Z}[T]$、$\mathcal{O}_K \cong \mathbb{Z}^n$、非零素
 >
 >    （すなわち$\mathrm{N}(\mathfrak{p}_i) = \#(\mathcal{O}_K/\mathfrak{p}_i) = p^{f_i}$）を**剰余次数**（inertia degree）という。
 > 3. **分岐・不分岐・完全分解・不活性**
->    素数$p$（およびイデアル$p\mathcal{O}_K$）の振る舞いを次のように分類する。
+>    素数$p$（およびイデアル$p\mathcal{O}_K$）の代表的な振る舞いを次のように定める。$n = 2$の$2$次体では分岐・完全分解・不活性の$3$通りで尽くされるが、$n \ge 3$の高次代数体では、不分岐でも完全分解・不活性以外の部分的な分解があり得るほか、分岐に含まれる中でも$e_i = 1$の素因子と$e_i \ge 2$の素因子の混在があり得る。
 >    - **分岐**（ramified）：ある$i$で$e_i \ge 2$となるときをいう（すべての$e_i = 1$のとき**不分岐** unramified という）。
 >    - **完全分解**（split completely）：$g = n$かつすべての$i$で$e_i = f_i = 1$となるときをいう（$2$次体では単に**分解する** split という）。
 >    - **不活性**（inert）：$g = 1$、$e_1 = 1$、かつ$f_1 = n$となるとき、すなわち**分岐せずに$p\mathcal{O}_K$が素イデアルのまま残る**ときをいう。
@@ -181,7 +181,7 @@ $p\mathcal{O}_K$が常に非零真イデアルであることは、もし$p\math
 >    - (b) 各$\mathfrak{p}_i$は$P_i$の選び方に依らない$\mathcal{O}_K$の非零素イデアルで、$\mathfrak{p}_1, \dots, \mathfrak{p}_r$は互いに相異なる。また$\mathcal{O}_K/\mathfrak{p}_i \cong \mathbb{F}_p[T]/(\overline{P}_i(T)) \cong \mathbb{F}_{p^{d_i}}$ゆえ$f_i = d_i$かつ$\mathrm{N}(\mathfrak{p}_i) = p^{d_i}$である。
 >    - (c) $p\mathcal{O}_K = \mathfrak{p}_1^{\varepsilon_1} \mathfrak{p}_2^{\varepsilon_2} \cdots \mathfrak{p}_r^{\varepsilon_r}$が成り立ち、$g = r$および$e_i = \varepsilon_i$である。
 
-**証明.** **(1)** <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)より$\mathcal{O}_K \cong \mathbb{Z}^n$で$p\mathcal{O}_K \cong (p\mathbb{Z})^n$に対応するから、$\mathrm{N}(p\mathcal{O}_K) = p^n$である。一方<!--ref:prime-ideal-factorization#thm-53-2|第{n}章 §{n}.3 定理 {n}.2-->[第53章 §53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)の絶対ノルムの乗法性と$\mathrm{N}(\mathfrak{p}_i) = p^{f_i}$より
+**証明.** **(1)** <!--ref:number-fields#prop-52-1|第{n}章 命題 {n}.1-->[第52章 命題 52.1](./ch52-number-fields-and-inert-primes.md#prop-52-1)<!--/ref--> (3)より加法群として$\mathcal{O}_K \cong \mathbb{Z}^n$であり$p\mathcal{O}_K$が$(p\mathbb{Z})^n$に対応するから、$\mathrm{N}(p\mathcal{O}_K) = p^n$である。一方<!--ref:prime-ideal-factorization#thm-53-2|第{n}章 §{n}.3 定理 {n}.2-->[第53章 §53.3 定理 53.2](./ch53-ideals-and-prime-ideal-factorization.md#thm-53-2)<!--/ref--> (1)の絶対ノルムの乗法性と$\mathrm{N}(\mathfrak{p}_i) = p^{f_i}$より
 
 $$
 \begin{aligned}
@@ -196,7 +196,7 @@ $$
 **(2)** <!--ref:number-fields#lem-52-1|第{n}章 補題 {n}.1-->[第52章 補題 52.1](./ch52-number-fields-and-inert-primes.md#lem-52-1)<!--/ref--> (2)の分母払いから$K$は$\mathcal{O}_K$の$\mathbb{Q}$-線形包であるため、$\mathcal{O}_K = \mathbb{Z}[\theta]$より$K = \mathbb{Q}(\theta)$が従う。また$\theta \in \mathcal{O}_K$ゆえ同補題(3)から最小多項式$f(T)$は$f(T) \in \mathbb{Z}[T]$であり、<!--ref:number-fields#sec-52-1|第{n}章 §{n}.1-->[第52章 §52.1](./ch52-number-fields-and-inert-primes.md#sec-52-1)<!--/ref-->の$\mathbb{Q}$-基底$(1, \theta, \dots, \theta^{\deg f - 1})$より$\deg f = [K : \mathbb{Q}] = n$である。
 
 **(a) 商環の同型.**
-代入準同型$\mathrm{ev}_\theta\colon \mathbb{Z}[T] \to \mathcal{O}_K$（$g(T) \mapsto g(\theta)$）は仮定$\mathcal{O}_K = \mathbb{Z}[\theta]$より全射である。任意の$u \in \mathbb{Z}[T]$をモニック多項式$f \in \mathbb{Z}[T]$で割れば$u = qf + r$（$q, r \in \mathbb{Z}[T],\ \deg r < n$）と書け、$u(\theta) = 0 \implies r(\theta) = 0 \implies r = 0$（$f$の最小性）より$\ker(\mathrm{ev}_\theta) = f(T)\mathbb{Z}[T]$となる。したがって射影との合成$\phi\colon \mathbb{Z}[T] \twoheadrightarrow \mathcal{O}_K/p\mathcal{O}_K$は核$\ker\phi = p\mathbb{Z}[T] + f(T)\mathbb{Z}[T]$を持つ。係数還元$\mathbb{Z}[T] \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T))$も同じ核を持つため、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)から環同型
+代入準同型$\mathrm{ev}_\theta\colon \mathbb{Z}[T] \to \mathcal{O}_K$（$g(T) \mapsto g(\theta)$）は仮定$\mathcal{O}_K = \mathbb{Z}[\theta]$より全射である。任意の$u \in \mathbb{Z}[T]$を$f \in \mathbb{Z}[T]$で割るとき、$f$はモニックなので最高次項を消す際に先頭係数で割っても分母が出ず、$u = qf + r$（$q, r \in \mathbb{Z}[T],\ \deg r < n$）と書け、$u(\theta) = 0 \implies r(\theta) = 0 \implies r = 0$（$f$の最小性）より$\ker(\mathrm{ev}_\theta) = f(T)\mathbb{Z}[T]$となる。したがって射影との合成$\phi\colon \mathbb{Z}[T] \twoheadrightarrow \mathcal{O}_K/p\mathcal{O}_K$は核$\ker\phi = p\mathbb{Z}[T] + f(T)\mathbb{Z}[T]$を持つ。係数還元$\mathbb{Z}[T] \twoheadrightarrow \mathbb{F}_p[T]/(\overline{f}(T))$も同じ核を持つため、<!--ref:polynomial-rings#prop-32-1|第{n}章 命題 {n}.1-->[第32章 命題 32.1](./ch32-ideals-and-polynomial-rings.md#prop-32-1)<!--/ref--> (1)から環同型
 
 $$
 \begin{aligned}
@@ -330,7 +330,7 @@ $2$が$\mathbb{F}_p$で可逆なので$U := 2T - \overline{u}$と変数変換す
 - **$\chi_\Delta(p) = 0$（$p \mid \Delta$）**：$4\overline{f}(T) = (2T - \overline{u})^2$より$\overline{f}(T) = (T - r)^2$（重根$r := 2^{-1}\overline{u} \in \mathbb{F}_p$）となるため$p\mathcal{O}_K = \mathfrak{p}^2$である。$\sigma(p\mathcal{O}_K) = p\mathcal{O}_K$と素イデアル一意分解より$\sigma(\mathfrak{p}) = \mathfrak{p}$が従い、$\varepsilon := (T - r) + ((T - r)^2)$とおけば$\mathcal{O}_K/p\mathcal{O}_K \cong \mathbb{F}_p[T]/((T - r)^2) \cong \mathbb{F}_p[\varepsilon]/(\varepsilon^2)$を得る。
 
 **場合2：素数$p = 2$のとき.**
-無平方整数$D$は$4 \nmid D$ゆえ$D \bmod 8$は次の$4$場合で尽き、$2 = 0$の$\mathbb{F}_2[T]$では直接$D \bmod 8$ごとに$\overline{f}(T)$を計算する。
+無平方整数$D$は$4 \nmid D$ゆえ$D \bmod 8$は$1, 2, 3, 5, 6, 7$の$6$剰余をとり、$2, 6 \pmod 8$と$3, 7 \pmod 8$をそれぞれまとめた次の$4$場合で尽きる。$2 = 0$の$\mathbb{F}_2[T]$では各場合ごとに直接$\overline{f}(T)$を計算する。
 
 | $D$の剰余類 | $\Delta$ | $\chi_\Delta(2)$ | $\overline{f}(T) \in \mathbb{F}_2[T]$ | $2\mathcal{O}_K$の分解と剰余環 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -343,7 +343,7 @@ $2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathf
 
 定理 54.2 を$2$つの具体例で確かめよう。$\mathbb{Q}(\sqrt{-3})$（$D = -3 \equiv 5 \pmod 8,\ \Delta = -3$）では$\chi_{-3}(2) = -1$より$2$は不活性、$\chi_{-3}(3) = 0$より$3$は分岐する（元としては$(\sqrt{-3})^2 = -3$だが、イデアルとしては単元$-1$が吸収されて$3\mathcal{O}_K = (\sqrt{-3}\,\mathcal{O}_K)^2$となる）。奇素数$p \ge 5$では$\left(\frac{-3}{p}\right) = \left(\frac{p}{3}\right)$（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$p \equiv 1 \pmod 3$で分解、$p \equiv 2 \pmod 3$で不活性である。
 
-一方、前章<!--ex:prime-ideal-factorization#exr-53-1|第{n}章 問題 {n}.1-->[第53章 問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->の$K = \mathbb{Q}(\sqrt{-5})$（$D = -5 \equiv 3 \pmod 4,\ \Delta = -20,\ \mathcal{O}_K = \mathbb{Z}[\sqrt{-5}]$）では$2, 5 \mid \Delta$ゆえ$p = 2, 5$が分岐する。$p = 3$では$\chi_{-20}(3) = \left(\frac{-5}{3}\right) = \left(\frac{1}{3}\right) = +1$ゆえ$3\mathcal{O}_K = \mathfrak{p}_3\mathfrak{p}_3'$（$\mathfrak{p}_3 = (3, \sqrt{-5} - 1),\ \mathfrak{p}_3' = (3, \sqrt{-5} + 1)$、各ノルム$3$）と**分解する**にもかかわらず、$a^2 + 5b^2 = 3$に整数解がないため$\mathbb{Z}[\sqrt{-5}]$にはノルム$3$の元自体が存在しない（非単項素イデアルへの分解；<!--ex:prime-splitting-quadratic#exr-54-1|問題 {n}.1-->[問題 54.1](../exercises/ex54.md#exr-54-1)<!--/ex--> (2)）。これで任意の$2$次体$\mathbb{Q}(\sqrt{D})$における素数の振る舞いが$\chi_\Delta(p)$だけで判定できるようになった。次節ではこの一般法則を<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で選んだ素数$d \equiv 7 \pmod 8$の虚$2$次体$\mathbb{Q}(\sqrt{-d})$へ適用し、補助法$q_0 = 18480 q'$の合同条件がどの素数冪を残すかを決定しよう。
+一方、前章<!--ex:prime-ideal-factorization#exr-53-1|第{n}章 問題 {n}.1-->[第53章 問題 53.1](../exercises/ex53.md#exr-53-1)<!--/ex-->の$K = \mathbb{Q}(\sqrt{-5})$（$D = -5 \equiv 3 \pmod 4,\ \Delta = -20,\ \mathcal{O}_K = \mathbb{Z}[\sqrt{-5}]$）では$2, 5 \mid \Delta$ゆえ$p = 2, 5$が分岐する。$p = 3$では$\chi_{-20}(3) = \left(\frac{-5}{3}\right) = \left(\frac{1}{3}\right) = +1$ゆえ$3\mathcal{O}_K = \mathfrak{p}_3\mathfrak{p}_3'$（$\mathfrak{p}_3 = (3, \sqrt{-5} + 1),\ \mathfrak{p}_3' = (3, \sqrt{-5} - 1)$、各ノルム$3$）と**分解する**にもかかわらず、$a^2 + 5b^2 = 3$に整数解がないため$\mathbb{Z}[\sqrt{-5}]$にはノルム$3$の元自体が存在しない（非単項素イデアルへの分解；<!--ex:prime-splitting-quadratic#exr-54-1|問題 {n}.1-->[問題 54.1](../exercises/ex54.md#exr-54-1)<!--/ex--> (2)）。これで任意の$2$次体$\mathbb{Q}(\sqrt{D})$における素数の振る舞いが$\chi_\Delta(p)$だけで判定できるようになった。次節ではこの一般法則を<!--ch:quadratic-twist-reduction-->[第51章](./ch51-quadratic-twist-one-sided-reduction.md)<!--/ch-->で選んだ素数$d \equiv 7 \pmod 8$の虚$2$次体$\mathbb{Q}(\sqrt{-d})$へ適用し、補助法$q_0 = 18480 q'$の合同条件がどの素数冪を残すかを決定しよう。
 
 ---
 
@@ -351,8 +351,8 @@ $2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathf
 ## §54.4 素数$d \equiv 7 \pmod 8$の虚2次体と補助法$18480$の素数選別
 
 ::: prereq
-### ディリクレの算術級数定理 | <!--ref:primes-in-progressions#thm-47-1|第{n}章 §{n}.1 定理 {n}.1-->[第47章 §47.1 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->
-既約剰余類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）に属する素数$p$の無限性。
+### 中国剰余定理とディリクレの算術級数定理 | <!--ref:dirichlet-characters#lem-44-2|第{n}章 §{n}.3 補題 {n}.2-->[第44章 §44.3 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref-->・<!--ref:primes-in-progressions#thm-47-1|第{n}章 §{n}.1 定理 {n}.1-->[第47章 §47.1 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref-->
+互いに素な法に対する単元群の中国剰余定理とオイラー関数公式、および既約剰余類$p \equiv a \pmod q$（$\gcd(a, q) = 1$）に属する素数$p$の無限性。
 
 ### 平方剰余の相互法則と素数$d \equiv 7 \pmod 8$の原始実奇指標$\chi_{-d}$ | <!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 §{n}.2 定理 {n}.2-->[第48章 §48.2 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->・<!--ref:gauss-sums-functional-eq#cor-48-1|§{n}.3 系 {n}.1-->[§48.3 系 48.1](./ch48-gauss-sums-and-functional-equation.md#cor-48-1)<!--/ref-->
 補充法則・相互法則、および素数$d \equiv 7 \pmod 8$に対する$\chi_{-d}(n) = \left(\frac{n}{d}\right)$が法$d$の原始実奇指標であり、$\chi_{-d}(2) = +1$かつ全奇素数$p$で$\left(\frac{-d}{p}\right) = \left(\frac{p}{d}\right)$を満たすこと。
@@ -364,7 +364,7 @@ $2 \mid \Delta$の分岐では奇素数と同様に一意性から$\sigma(\mathf
 基本判別式$\Delta$に対する$\chi_\Delta(n)$の完全乗法的定義と、$\chi_\Delta(p) \in \{+1, -1, 0\}$による分解・不活性・分岐の判定。
 :::
 
-前節の<!--ref:prime-splitting-quadratic#thm-54-2|定理 {n}.2-->[定理 54.2](#thm-54-2)<!--/ref-->で一般の$2$次体の分解法則が揃った。ここで<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 §{n}.3 定理 {n}.2-->[第51章 §51.3 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->および<!--ref:quadratic-twist-reduction#cor-51-1|§{n}.4 系 {n}.1-->[§51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の本流へ戻ろう。そこでは任意の対象法$q' \in \mathbb{N}$（$q' = 1$の$\zeta(s)$を含む）に対して補助法$q_0 = 18480 q'$（よって$18480 \mid q_0$）と基準剰余類$d_0 = \frac{q_0}{2} - 1$を設定し、素数$d \equiv d_0 \pmod{q_0}$に対する二次ひねり残差$R_{q_0}(x)$（<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 §{n}.1 定義 {n}.1-->[第51章 §51.1 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->）の片側評価へディリクレGRHを帰着させた。では、$R_{q_0}(x)$の各項に掛かる二重フィルタ重み$\lambda(n) = \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod{q_0}}$を虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の素イデアル分解で読み直したとき、補助法$q_0$の素因数や分岐素数$p = d$自身とその平方$d^2$はどう扱われ、**補助法の合同条件はどの素数冪を残すのだろうか**。さらに、重み$2\log p$を担う不活性素数が枯渇せず無数に存在することはどう保証されるだろうか。これらを次の系として証明しよう。
+前節の<!--ref:prime-splitting-quadratic#thm-54-2|定理 {n}.2-->[定理 54.2](#thm-54-2)<!--/ref-->で一般の$2$次体の分解法則が揃った。ここで<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 §{n}.3 定理 {n}.2-->[第51章 §51.3 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->および<!--ref:quadratic-twist-reduction#cor-51-1|§{n}.4 系 {n}.1-->[§51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の本流へ戻ろう。そこでは任意の対象法$q' \in \mathbb{N}$（$q' = 1$の$\zeta(s)$を含む）に対して補助法$q_0 = 18480 q'$（よって$18480 \mid q_0$）と基準剰余類$d_0 = \frac{q_0}{2} - 1$を設定し、素数$d \equiv d_0 \pmod{q_0}$に対する二次ひねり残差$R_{q_0}(x)$（<!--ref:quadratic-twist-reduction#def-51-1|第{n}章 §{n}.1 定義 {n}.1-->[第51章 §51.1 定義 51.1](./ch51-quadratic-twist-one-sided-reduction.md#def-51-1)<!--/ref-->）の片側評価へディリクレGRHを帰着させた。では、$R_{q_0}(x)$の各項に掛かる二重フィルタ重み$\lambda(n) = \Lambda(n)\bigl(1 - \chi_{-d}(n)\bigr)\mathbf{1}_{n \equiv 1 \pmod{q_0}}$を虚$2$次体$K = \mathbb{Q}(\sqrt{-d})$の素イデアル分解で読み直したとき、補助法$q_0$の素因数や分岐素数$p = d$自身とその平方$d^2$はどう扱われ、**補助法の合同条件はどの素数冪を残すのだろうか**。さらに、不活性素数そのものだけでなく、合同条件$p \equiv 1 \pmod{q_0}$を通過して実際に重み$\lambda(p) = 2\log p$を供給する不活性素数も枯渇せず無数に存在することはどう保証されるだろうか。これらを次の系として証明しよう。
 
 <a id="cor-54-1"></a>
 > **系 54.1（素数$d \equiv 7 \pmod 8$の虚$2$次体と補助法$18480 \mid q_0$の素数冪選別）**
@@ -397,7 +397,7 @@ $$
 
 が成り立つ。したがって偶数冪$k = 2m$では$d^{2m} = (d^2)^m \equiv 1 \pmod{q_0}$ゆえ$\lambda(d^{2m}) = \log d$、奇数冪$k = 2m - 1$では$d^{2m - 1} = (d^2)^{m - 1} d \equiv d \not\equiv 1 \pmod{q_0}$ゆえ$\lambda(d^{2m - 1}) = 0$となる。
 
-**(4)** $d$は奇素数ゆえ法$d$の平方非剰余$a \in \{1, \dots, d - 1\}$（$\left(\frac{a}{d}\right) = -1$、したがって$\gcd(a, d) = 1$）が存在する。ディリクレの算術級数定理（<!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref--> (3)）より$p \equiv a \pmod d$を満たす奇素数$p \notin \{2, d\}$は無数に存在し、(1)よりそのすべてで$\chi_{-d}(p) = \left(\frac{p}{d}\right) = \left(\frac{a}{d}\right) = -1$（不活性）となる。$\blacksquare$
+**(4)** $d$は奇素数ゆえ法$d$の平方非剰余$a \in \{1, \dots, d - 1\}$（$\left(\frac{a}{d}\right) = -1$、したがって$\gcd(a, d) = 1$）が存在する。ディリクレの算術級数定理（<!--ref:primes-in-progressions#thm-47-1|第{n}章 定理 {n}.1-->[第47章 定理 47.1](./ch47-nonvanishing-l1-and-dirichlet-theorem.md#thm-47-1)<!--/ref--> (3)）より$p \equiv a \pmod d$を満たす奇素数$p \notin \{2, d\}$は無数に存在し、(1)よりそのすべてで$\chi_{-d}(p) = \left(\frac{p}{d}\right) = \left(\frac{a}{d}\right) = -1$（不活性）となる。さらに(2)のもとでは$\gcd(q_0, d) = 1$ゆえ、法$d$の非剰余$a$に対する$p \equiv a \pmod d$と$p \equiv 1 \pmod{q_0}$の同時合同も中国剰余定理（<!--ref:dirichlet-characters#lem-44-2|第{n}章 補題 {n}.2-->[第44章 補題 44.2](./ch44-dirichlet-characters-and-l-functions.md#lem-44-2)<!--/ref--> (1)）より法$q_0 d$の既約剰余類を定め、算術級数定理より$\lambda(p) = 2\log p$となる素数$p$も無数に存在する。$\blacksquare$
 
 <!--ref:prime-splitting-quadratic#cor-54-1|系 {n}.1-->[系 54.1](#cor-54-1)<!--/ref--> (3)の選別則がなぜ後の証明で効くのかを確かめておこう。第1に、(a)により$q_0$の素因数$p \mid q_0$は$K = \mathbb{Q}(\sqrt{-d})$ですべて分解するため、$q_0$と共通因子を持つ素数冪が$1 - \chi_{-d}(p^k) = 0$で自動的に落ちる仕組みが、後の第XV部（<!--ch:main-inequality-->[第80章](./ch80-main-inequality-and-completion.md)<!--/ch-->）の切り捨て和翻訳を支える。第2に、(b)で$R_{q_0}(x)$に重み$2\log p$を運ぶのは不活性素数の奇数冪のうち合同条件$p^{2m - 1} \equiv 1 \pmod{q_0}$に入るものに限られ、(c)で分岐素数$p = d$自身は$d \not\equiv 1 \pmod{q_0}$のため落ちる一方、平方$d^2 \equiv 1 \pmod{q_0}$以降の偶数冪だけが重み$\log d$で残る。
 
@@ -413,15 +413,15 @@ $q' = 1,\ q_0 = 18480$の具体例で手計算を確かめよう。$\frac{18480}
 | $31$ | $1$ | $59$ | $35$ | $89$ | $72$ |
 | | | $61$ | $28$ | | |
 
-系 54.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解するため、これらの素数冪では$1 - \chi_{-9239}(p^k) = 0$となる。一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になり、奇数冪に$1 - \chi_{-9239}(p^k) = 2$が立つ（さらに$R_{18480}(x)$に実際に入るのは$p^k \equiv 1 \pmod{18480}$を満たすものに限られるため、$k = 1$の$19, 23, 29, 31$はまだ落ちる）。また分岐素数$p = d = 9239$では$9239 \not\equiv 1 \pmod{18480}$ゆえ$\lambda(9239) = 0$であるが、$9239^2 = 18480 \cdot 4619 + 1 \equiv 1 \pmod{18480}$より$\lambda(9239^2) = \log 9239$として残る。
+系 54.1 (2)より$2, 3, 5, 7, 11$は$K = \mathbb{Q}(\sqrt{-9239})$で分解し、さらに$-9239 \equiv 4 \pmod{13},\ \equiv 9 \pmod{17}$から$13, 17$も分解するため、これらの素数冪では$1 - \chi_{-9239}(p^k) = 0$となる。一方、$p = 19, 23, 29, 31$では相互法則（<!--ref:gauss-sums-functional-eq#thm-48-2|第{n}章 定理 {n}.2-->[第48章 定理 48.2](./ch48-gauss-sums-and-functional-equation.md#thm-48-2)<!--/ref-->）より$\left(\frac{-5}{19}\right) = -1$、$\left(\frac{-16}{23}\right) = -1$、$\left(\frac{-17}{29}\right) = -1$、$\left(\frac{-1}{31}\right) = -1$となってすべて不活性になり、奇数冪に$1 - \chi_{-9239}(p^k) = 2$が立つ（ただし$R_{18480}(x)$に実際に入るには$p^k \equiv 1 \pmod{18480}$が必要であり、$16 \mid 18480$かつ単元群$(\mathbb{Z}/16\mathbb{Z})^\times$の位数は$8$であるため、いずれも$p \not\equiv 1 \pmod{16}$である$19, 23, 29, 31$は$k = 1$どころか$\gcd(k, 8) = 1$となるすべての奇数冪$k$で$p^k \not\equiv 1 \pmod{16}$となって落ちる）。また分岐素数$p = d = 9239$では$9239 \not\equiv 1 \pmod{18480}$ゆえ$\lambda(9239) = 0$であるが、$9239^2 = 18480 \cdot 4619 + 1 \equiv 1 \pmod{18480}$より$\lambda(9239^2) = \log 9239$として残る。
 
-ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-54-5-->。<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 §{n}.3 定理 {n}.2-->[第51章 §51.3 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->・<!--ref:quadratic-twist-reduction#cor-51-1|§{n}.4 系 {n}.1-->[§51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->では、任意の対象法$q' \in \mathbb{N}$に対して補助法$q_0 = 18480 q'$が定まり、素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$は$q'$、$\beta \in (\frac{1}{2}, 1)$、および目標零点候補の高さに応じて$1$つ選んで固定する。そしてその固定した$d$ごとに、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が十分大きなすべての実数$x \ge X_d$に対する上界を示す（$x$に応じて動かすのは第XIII部・<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で選ぶ許容データであり、$d$ではない）。
+ただし、この固定例$d = 9239$と一般証明のパラメータ依存を混同してはならない<!--mn:mn-54-5-->。任意の対象法$q' \in \mathbb{N}$（補助法$q_0 = 18480 q'$）と$\beta \in (\frac{1}{2}, 1)$に対し、供給側である<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->は（零点の高さとは無関係に）条件$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を満たすすべての対象素数$d$の各々について、ある閾値$X_d \ge 1$以上の全実数$x \ge X_d$に対する上界$R_{q_0}(x) \le x^{\beta - 1}$を示す（各$d$を固定した証明の中で$x$に応じて動かすのは第XIII部・<!--ch:admissible-data-scales-->[第69章](./ch69-admissible-data-and-scale-parameters.md)<!--/ch-->で選ぶ許容データであり、$d$ではない）。一方、<!--ref:quadratic-twist-reduction#thm-51-2|第{n}章 §{n}.3 定理 {n}.2-->[第51章 §51.3 定理 51.2](./ch51-quadratic-twist-one-sided-reduction.md#thm-51-2)<!--/ref-->・<!--ref:quadratic-twist-reduction#cor-51-1|§{n}.4 系 {n}.1-->[§51.4 系 51.1](./ch51-quadratic-twist-one-sided-reduction.md#cor-51-1)<!--/ref-->の適用時には、目標零点候補の高さに応じて同時非消滅を満たす素数$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$を$1$つ選び、その$d$に対する上界を用いる。
 
 ::: margin mn-54-5 | 具体例と証明構造の区別 | パラメータ依存を混同してはならない
-$d = 9239$は$q' = 1,\ q_0 = 18480$に対する最小の具体例です。一般証明では目標の$q',\ \beta$と零点高さに応じて選んだ素数$d$を先に固定し、その$d$に対して十分大きい全$x \ge X_d$での片側上界を示します。
+$d = 9239$は$q' = 1,\ q_0 = 18480$に対する最小の具体例です。一般証明では、<!--ch:grh-rh-completion-->[第81章](./ch81-two-scale-interpolation-and-grh-completion.md)<!--/ch-->が対象剰余類$d \equiv \frac{q_0}{2} - 1 \pmod{q_0}$のすべての素数$d$の各々に対して十分大きい全$x \ge X_d$での片側上界を示し、帰着の適用時に零点候補の高さに応じた$1$つの$d$を選んで当てはめます。
 :::
 
-ここまでで$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数と$R_{q_0}(x)$の重みが結ばれた。しかし$2$次体$K/\mathbb{Q}$では拡大次数が$2$に固定されているため、第XIII部（<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->）で不活性素数の可除性を保ちつつ多数の座標を衝突なく並べるには自由度が足りない。そこで次章<!--ch:cm-fields-inert-primes-->[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では、$1$の冪根を付け加えた高次の**CM体**と円分体へ舞台を移し、基礎体が$\mathbb{Q}$から総実体$F$へ広がったとき「複素共役」と「不活性」の関係がどう変わるかを調べる。
+ここまでで$2$次体$\mathbb{Q}(\sqrt{-d})$の不活性素数と$R_{q_0}(x)$の重みが結ばれた。しかし$2$次体$K/\mathbb{Q}$では拡大次数が$2$に固定されているため、第XIII部の<!--ch:inert-prime-divisibility..behrend-iwasawa-tower-->[第67章](./ch67-cm-normal-form-and-inert-divisibility.md)〜[第68章](./ch68-behrend-sphere-and-iwasawa-tower.md)<!--/ch-->で不活性素数の可除性を保ちつつ多数の座標を衝突なく並べるには自由度が足りない。そこで次章<!--ch:cm-fields-inert-primes-->[第55章](./ch55-cm-fields-and-inert-primes.md)<!--/ch-->では、$1$の冪根を付け加えた高次の**CM体**と円分体へ舞台を移し、基礎体が$\mathbb{Q}$から総実体$F$へ広がったとき「複素共役」と「不活性」の関係がどう変わるかを調べる。
 
 ---
 
