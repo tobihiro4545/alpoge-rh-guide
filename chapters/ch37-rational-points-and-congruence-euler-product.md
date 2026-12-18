@@ -12,13 +12,13 @@
 整関数$\exp(z)$の定義、および正底の複素べき$q^{-s} = \exp(-s\log q)$とその絶対値$\lvert q^{-s}\rvert = q^{-\operatorname{Re}(s)}$。
 
 ### 低次既約判定・既約多項式による拡大体と乗法群の巡回性 | <!--ref:polynomial-rings#lem-32-2|第{n}章 §{n}.3 補題 {n}.2-->[第32章 §32.3 補題 32.2](./ch32-ideals-and-polynomial-rings.md#lem-32-2)<!--/ref-->・<!--ref:polynomial-rings#thm-32-1|§{n}.4 定理 {n}.1-->[§32.4 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref-->・<!--ref:finite-fields#lem-33-2|第{n}章 §{n}.2 補題 {n}.2-->[第33章 §33.2 補題 33.2](./ch33-polynomial-rings-and-finite-fields.md#lem-33-2)<!--/ref-->
-$2$次・$3$次既約判定と商環による$2$次拡大体構成、および有限体$\mathbb{F}_{q^n}^\times$の巡回性。
+$2$次・$3$次既約判定と商環による$2$次拡大体構成、および有限体$\mathbb{F}_{q^n}$の乗法群$\mathbb{F}_{q^n}^\times$の巡回性。
 
 ### フロベニウス写像・軌道と射影直線のゼータ関数 | <!--ref:frobenius-orbits#def-34-1|第{n}章 §{n}.1 定義 {n}.1-->[第34章 §34.1 定義 34.1](./ch34-frobenius-orbits.md#def-34-1)<!--/ref-->・<!--ref:frobenius-orbits#thm-34-1|§{n}.2 定理 {n}.1-->[§34.2 定理 34.1](./ch34-frobenius-orbits.md#thm-34-1)<!--/ref-->・<!--ref:frobenius-function-field#prop-35-1|第{n}章 §{n}.3 命題 {n}.1-->[第35章 §35.3 命題 35.1](./ch35-frobenius-and-polynomial-zeta.md#prop-35-1)<!--/ref-->
 $\mathrm{Frob}_q(x) = x^q$の作用、既約多項式の拡大体での根、および射影直線$\mathbb{P}^1$のゼータ関数表示。
 
 ### 二重被覆の射影モデルと無限遠点個数 | <!--ref:curve-models-zeta#lem-36-1|第{n}章 §{n}.1 補題 {n}.1-->[第36章 §36.1 補題 36.1](./ch36-curves-and-closed-points.md#lem-36-1)<!--/ref-->・<!--ref:curve-models-zeta#def-36-1|§{n}.2 定義 {n}.1-->[§36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->・<!--ref:curve-models-zeta#prop-36-1|§{n}.3 命題 {n}.1-->[§36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->
-アフィン曲線の無平方性・非特異性、滑らかな射影モデル$C$の有理点集合、および無限遠点数$N_n^\infty$の分類。
+多項式$f$の無平方性とアフィン曲線の非特異性、滑らかな射影モデル$C$の有理点集合、および無限遠点数$N_n^\infty$の分類。
 :::
 
 <!--ref:curve-models-zeta#def-36-1|第{n}章 §{n}.2 定義 {n}.1-->[第36章 §36.2 定義 36.1](./ch36-curves-and-closed-points.md#def-36-1)<!--/ref-->と<!--ref:curve-models-zeta#prop-36-1|§{n}.3 命題 {n}.1-->[§36.3 命題 36.1](./ch36-curves-and-closed-points.md#prop-36-1)<!--/ref-->で確立した滑らかな射影モデルの上で、小さな具体例の有理点個数$N_n$を実際に手で数えてみよう。
@@ -92,7 +92,7 @@ $$
 となる（逆に$\mathrm{N}(\xi) \in \{2, 3\}$なら解なし）。さらに共役対$x = a \pm b\theta$（$b \ne 0$の$20$個）に対しては$f(a - b\theta) = \bigl(f(a + b\theta)\bigr)^5$ゆえ$\mathrm{N}\bigl(f(a - b\theta)\bigr) = \mathrm{N}\bigl(f(a + b\theta)\bigr)$が成り立ち、$10$組の共役対にまとめて平方判定できる<!--mn:mn-37-1-->。
 
 ::: margin mn-37-1 | ノルムによる平方判定 | $10$組の共役対にまとめて平方判定できる
-$\mathbb{F}_{25}$で直接$2$乗表を作る代わりに、ノルム$\mathrm{N}(\xi) = A^2 - 2B^2$で$\mathbb{F}_5$へ降ろすことで、$\xi = 0$（$\mathrm{N} = 0$）を分けたのち$\mathbb{F}_5^\times$の平方元判定「$A^2 - 2B^2 \in \{1, 4\}$」へ帰着できます。共役対$a \pm b\theta$は同じノルムを持つため、検査回数も半分になります。
+$\mathbb{F}_{25}$で直接$2$乗表を作る代わりに、ノルム$\mathrm{N}(\xi) = A^2 - 2B^2$で$\mathbb{F}_5$へ降ろすことで、$\xi = 0$（$\mathrm{N} = 0$）を分けたのち$\mathbb{F}_5^\times$の平方元判定「$A^2 - 2B^2 \in \{1, 4\}$」へ帰着できます。$b \ne 0$の$20$元では共役対$a \pm b\theta$が同じノルムを持つため、その検査回数も半分になります。
 :::
 
 まず$x \in \mathbb{F}_5$（$b = 0$の$5$個）では、<!--ref:closed-points-euler-product#table-37-1|表 {n}.1-->[表 37.1](#table-37-1)<!--/ref-->より$f(x) \in \{1, 3, 4\} \subset \mathbb{F}_5^\times$であり、任意の$c \in \mathbb{F}_5^\times$は$\mathrm{N}(c) = c^2 \in \{1, 4\}$を満たす（$\mathbb{F}_5$では非平方元だった$3$も$\mathbb{F}_{25}$では$(2\theta)^2 = 4 \cdot 2 = 3$と平方元になる）。よって$x \in \mathbb{F}_5$からは各$x$につき$2$個ずつ、計$5 \times 2 = 10$個の点が得られる。
@@ -413,5 +413,5 @@ $$
 
 この壁を越えて「無限遠素点を含むすべての素点を対等に扱う合同ゼータ関数」の現代的定式化を確立したのが、ドイツの数学者フリードリヒ・カール・シュミットによる1931年の仕事である。歴史的整理は**ペーター・ロケッテ**（Peter Roquette）の解説[`[Roq03]`](../references/bibliography.md#bib-roq03) §5.2.2 に基づく。
 
-シュミットは特定のアフィン変数$x$の選択に依らない大域的な関数体の立場をとり、有限素点と無限遠素点を区別せず、すべての素点（本章の言葉では閉点）の非負整数結合である有効**因子**（divisor）を用いてゼータ関数を定義した。この視点に立つと、<!--ref:closed-points-euler-product#lem-37-2|§{n}.3 補題 {n}.2-->[§37.3 補題 37.2](#lem-37-2)<!--/ref--> (3)で複素解析のべき級数から示した非負整数係数$Z_k \in \mathbb{Z}_{\ge 0}$は、そのまま「次数$k$の有効因子の総数」という意味を持つ。ここで**リーマン＝ロッホの定理**（Riemann–Roch theorem）が直接与えるのは有効因子の個数そのものではなく因子に付随する$\mathbb{F}_q$上の関数空間の次元$\ell$であり、非零関数の定数倍$\mathbb{F}_q^\times$（$q - 1$通り）が同じ有効因子を定めることから、その次元$\ell$を用いて各因子類の有効因子数$\frac{q^\ell - 1}{q - 1}$が得られる。シュミットはこの関係によって次数の大きい項が等比級数にまとまることを示し、次章<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で扱う有理式表示$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）と対称な関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 参照）を導いたのである。
+シュミットは特定のアフィン変数$x$の選択に依らない大域的な関数体の立場をとり、有限素点と無限遠素点を区別せず、閉点の有限個の整数結合である**因子**（divisor）、とりわけ閉点の有限個の非負整数結合$D = \sum_P m_P P$（$m_P \in \mathbb{Z}_{\ge 0}$、有限個を除き$m_P = 0$）である**有効因子**（effective divisor）を用いてゼータ関数を定義した。各閉点$P$の次数$\deg P$に係数$m_P$を掛けた総和$\deg D := \sum_P m_P \deg P$を次数と定めると、<!--ref:closed-points-euler-product#lem-37-2|§{n}.3 補題 {n}.2-->[§37.3 補題 37.2](#lem-37-2)<!--/ref--> (2)の閉点オイラー積$\prod_{d=1}^\infty (1 - u^d)^{-B_d}$で閉点$P$ごとの各局所因子$(1 - u^{\deg P})^{-1} = \sum_{m_P = 0}^\infty u^{m_P \deg P}$を等比級数に展開して重複回数$m_P$を選ぶ操作が$u^{\deg D}$を作るため、同補題 (3)で示した非負整数係数$Z_k \in \mathbb{Z}_{\ge 0}$はそのまま「次数$k$の有効因子の総数」という意味を持つ。ここで**リーマン＝ロッホの定理**（Riemann–Roch theorem）が直接与えるのは有効因子の個数そのものではなく因子に付随する$\mathbb{F}_q$上の関数空間の次元$\ell$であり、非零関数の定数倍$\mathbb{F}_q^\times$（$q - 1$通り）が同じ有効因子を定めることから、その次元$\ell$を用いて各因子類の有効因子数$\frac{q^\ell - 1}{q - 1}$が得られる。シュミットはこの関係によって次数の大きい項が等比級数にまとまることを示し、次章<!--ch:congruence-zeta-->[第38章](./ch38-congruence-zeta-and-weil-rh.md)<!--/ch-->で扱う有理式表示$Z(C, u) = \frac{P(u)}{(1 - u)(1 - qu)}$（$\deg P = 2g$）と対称な関数等式（[`[Han96]`](../references/bibliography.md#bib-han96) Theorem 2.4 参照）を導いたのである。
 :::

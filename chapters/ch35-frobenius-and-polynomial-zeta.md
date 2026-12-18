@@ -130,9 +130,19 @@ $$
 \end{aligned}
 $$
 
-が成り立つ。したがって正則関数の無限積の収束定理（<!--ref:infinite-products#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref--> (1), (2)）を$1 + f_P(u) = 1 - u^{\deg P}$（$\lvert u\rvert < \frac{1}{q}$上では$0$にならない）へ適用すれば、積$\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})$は開円板$\lvert u\rvert < \frac{1}{q}$上で広義一様かつ各点絶対収束する非零正則関数を定める。
+が成り立つ。したがって正則関数の無限積の収束定理（<!--ref:infinite-products#thm-11-1|第{n}章 定理 {n}.1-->[第11章 定理 11.1](./ch11-infinite-products-and-sine.md#thm-11-1)<!--/ref--> (1), (2)）を$1 + f_P(u) = 1 - u^{\deg P}$（$\lvert u\rvert < \frac{1}{q}$上では$0$にならない）へ適用すれば、積$\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})$は開円板$\lvert u\rvert < \frac{1}{q}$上で広義一様かつ各点絶対収束する非零正則関数を定める。また$u \in K$では$z := u^{\deg P}$が$\lvert z\rvert \le \rho^{\deg P} \le \rho < 1$を満たすから、
 
-さらにその逆数について、有限部分集合$\mathcal{F}_N := \{P \in \mathcal{I}_q : \deg P \le N\}$に対する有限積と級数$Z_{\mathbb{F}_q[T]}(u)$との差を評価しよう。任意の$N \in \mathbb{N}$と$\lvert u\rvert < \frac{1}{q}$に対し、$P \in \mathcal{F}_N$の有限積を絶対収束する等比級数$\sum_{e=0}^\infty u^{e\deg P}$の有限個の積として展開し、<!--ref:polynomial-rings#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (2)の一意分解を用いると、
+$$
+\begin{aligned}
+\bigl\lvert (1 - z)^{-1} - 1\bigr\rvert
+&= \frac{\lvert z\rvert}{\lvert 1 - z\rvert} \\
+&\le \frac{\lvert z\rvert}{1 - \rho}
+\end{aligned}
+$$
+
+より$\sum_{P \in \mathcal{I}_q}\sup_{u \in K}\bigl\lvert (1 - u^{\deg P})^{-1} - 1\bigr\rvert \le \frac{1}{1 - \rho}\sum_{d=1}^\infty q^d \rho^d < \infty$も従い、同じ定理より逆数側の無限積$\prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1}$も開円板$\lvert u\rvert < \frac{1}{q}$上で絶対かつ広義一様に収束する。
+
+さらにその極限が級数$Z_{\mathbb{F}_q[T]}(u)$に一致することを確かめるため、有限部分集合$\mathcal{F}_N := \{P \in \mathcal{I}_q : \deg P \le N\}$に対する有限積との差を評価しよう。任意の$N \in \mathbb{N}$と$\lvert u\rvert < \frac{1}{q}$に対し、$P \in \mathcal{F}_N$の有限積を絶対収束する等比級数$\sum_{e=0}^\infty u^{e\deg P}$の有限個の積として展開し、<!--ref:polynomial-rings#thm-32-1|第{n}章 定理 {n}.1-->[第32章 定理 32.1](./ch32-ideals-and-polynomial-rings.md#thm-32-1)<!--/ref--> (2)の一意分解を用いると、
 
 $$
 \prod_{\deg P \le N} \left(1 - u^{\deg P}\right)^{-1}
@@ -150,7 +160,7 @@ $$
 \end{aligned}
 $$
 
-となる。ゆえに$\lvert u\rvert < \frac{1}{q}$上で$Z_{\mathbb{F}_q[T]}(u) = \prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1} = \frac{1}{1 - qu}$が成立する。$u = q^{-s}$とおけば$0 < \lvert u\rvert < \frac{1}{q} \iff \operatorname{Re}(s) > 1$、かつ$u^{\deg f} = q^{-(\deg f)s} = \mathrm{N}(f)^{-s}$であるから、$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1-s}}$も直ちに従う。
+となる。上で示した逆数側の絶対収束性により無限積の値は因子の順序に依らないから、$\lvert u\rvert < \frac{1}{q}$上で$Z_{\mathbb{F}_q[T]}(u) = \prod_{P \in \mathcal{I}_q}(1 - u^{\deg P})^{-1} = \frac{1}{1 - qu}$が成立する。$u = q^{-s}$とおけば$0 < \lvert u\rvert < \frac{1}{q} \iff \operatorname{Re}(s) > 1$、かつ$u^{\deg f} = q^{-(\deg f)s} = \mathrm{N}(f)^{-s}$であるから、$\zeta_{\mathbb{F}_q[T]}(s) = \frac{1}{1 - q^{1-s}}$も直ちに従う。
 
 接続の性質については、右辺$\frac{1}{1 - qu}$は$u = \frac{1}{q}$のみに単純極を持つ有理関数である。また$s$変数では$\frac{1}{1 - q^{1-s}} = \frac{1}{1 - e^{(1 - s)\log q}}$の分母が整関数であり、零点集合は$(1 - s)\log q \in 2\pi i\mathbb{Z}$すなわち$s_k = 1 + \frac{2\pi i k}{\log q}$（$k \in \mathbb{Z}$）に限られる。各$s_k$で分母の導関数は$(\log q)q^{1 - s_k} = \log q \ne 0$ゆえすべて単純極で留数は$\frac{1}{\log q}$、分子は定数$1 \ne 0$ゆえ$\mathbb{C}$全域に零点は存在しない（解析接続の一意性は一致の定理<!--ref:identity-continuation#thm-8-1|第{n}章 定理 {n}.1-->[第8章 定理 8.1](./ch08-identity-theorem-and-zeta-extension.md#thm-8-1)<!--/ref-->による）。
 
@@ -443,7 +453,7 @@ $$
 ここで$\mathbb{Q}$の積公式$\lvert r\rvert_\infty\prod_{p \in \mathcal{P}}\lvert r\rvert_p = 1$（$r \in \mathbb{Q}^\times$；$\lvert r\rvert_\infty$は通常の実絶対値、$\lvert r\rvert_p := p^{-\nu_p(r)}$）と見比べてみよう。有理数体$\mathbb{Q}$では、$\operatorname{Re}(s) > 1$で有限素点$p$にわたるオイラー積$\prod_{p \in \mathcal{P}}(1 - p^{-s})^{-1}$として表される$\zeta(s)$（およびその有理型接続）だけでは非対称であり、$s = 0$に単純極を持つ無限素点因子$\Gamma_{\mathbb{R}}(s) = \pi^{-s/2}\Gamma(s/2)$を補うことで$\Gamma_{\mathbb{R}}(s)\zeta(s)$が$s \leftrightarrow 1 - s$で対称となり、さらに$\frac{1}{2}s(s - 1)$を掛けて整関数$\xi(s)$を得た（<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->）。それと平行して、関数体$\mathbb{F}_q(T)$でもアフィン・ゼータ$\zeta_{\mathbb{F}_q[T]}(s)$だけでは極が$s = 1$列にしかなく非対称であり、無限遠素点$\infty$の局所因子$(1 - q^{-s})^{-1}$と重み$q^{-s}$を補った有理型関数$\xi_{\mathbb{F}_q(T)}(s)$において$s = 0$列と$s = 1$列に極を持つ対称な関数等式が現れるのである<!--mn:mn-35-3-->。
 
 ::: margin mn-35-3 | 2つのゼータの明確な区別 | アフィン・ゼータ$\zeta_{\mathbb{F}_q[T]}(s)$だけでは極が$s = 1$列にしかなく非対称
-以降の章でも、多項式環の整イデアルを数えるアフィン・ゼータと、無限遠素点を加えた射影曲線の合同ゼータ$Z(C, u)$は必ず区別して扱います。両者の差は無限遠点での点の個数（$\mathbb{P}^1$なら$+1$点）を数えるかどうかに対応します。
+以降の章でも、多項式環の非零整イデアルを数えるアフィン・ゼータと、無限遠素点を加えた射影曲線の合同ゼータ$Z(C, u)$は必ず区別して扱います。両者の差は無限遠点での点の個数（$\mathbb{P}^1$なら$+1$点）を数えるかどうかに対応します。
 :::
 
 ---
@@ -501,7 +511,7 @@ u\frac{Z_{\mathbb{P}^1}'(u)}{Z_{\mathbb{P}^1}(u)}
 \end{aligned}
 $$
 
-の係数はちょうど射影直線$\mathbb{P}^1(\mathbb{F}_{2^n})$の点数$2^n + 1$（アフィンの$2^n$点と無限遠の$1$点の和）になる。つまり$\frac{1}{1 - u}$が無限遠素点$\infty$の局所オイラー因子であり、$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$に掛ける$u = q^{-s}$は関数等式$\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$を左右対称に整える正規化因子である。
+の係数はちょうど射影直線$\mathbb{P}^1(\mathbb{F}_{2^n})$の点数$2^n + 1$（アフィンの$2^n$点と無限遠の$1$点の和）になる。つまり$\frac{1}{1 - u}$が無限遠素点$\infty$の局所オイラー因子であり、$\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$に$u = q^{-s}$を掛けたものが$\xi_{\mathbb{F}_q(T)}(s) = q^{-s}\widehat{\zeta}_{\mathbb{F}_q(T)}(s)$であって、この因子$u = q^{-s}$は関数等式$\xi_{\mathbb{F}_q(T)}(1 - s) = \xi_{\mathbb{F}_q(T)}(s)$を左右対称に整える正規化因子である。
 
 ここで数体側と関数体側の完備化ゼータの性質を比較しておこう。<!--ref:functional-equation#thm-14-2|第{n}章 定理 {n}.2-->[第14章 定理 14.2](./ch14-functional-equation-and-xi.md#thm-14-2)<!--/ref-->におけるリーマンのクシー関数
 
@@ -527,11 +537,11 @@ $$
 | 標準代表系 | 正の整数 $n \in \mathbb{N}$（$1$を含む） | モニック多項式 $f \in \mathcal{M}_q$（$1$を含む） | 定数$1$がオイラー積の起点 |
 | ノルム（サイズ） | $n = \#(\mathbb{Z}/n\mathbb{Z})$ | $\mathrm{N}(f) = q^{\deg f} = \#(\mathbb{F}_q[T]/(f))$ | $\deg(fg) = \deg f + \deg g$で乗法的 |
 | 素元・素イデアル | 素数 $p \in \mathcal{P}$・非零素イデアル $(p)$ | モニック既約多項式 $P \in \mathcal{I}_q$・非零素イデアル $(P)$ | どちらも無数に存在（$I_q(d) \ge 1$） |
-| 素点の剰余体 | 有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ | 有限体 $\mathbb{F}_{q^{\deg P}} \cong \mathbb{F}_q[T]/(P)$ | どちらも有限体 |
+| 有限素点の剰余体 | 有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ | 有限体 $\mathbb{F}_{q^{\deg P}} \cong \mathbb{F}_q[T]/(P)$ | どちらも有限体 |
 | 無限素点 | 実絶対値 $\lvert x\rvert_\infty$（アルキメデス付値） | 次数付値 $\lvert R\rvert_\infty = q^{-\nu_\infty(R)}$（非アルキメデス） | 積公式 $\lvert x\rvert_\infty \prod_{v\text{:有限}} \lvert x\rvert_v = 1$（$x \ne 0$） |
 | アフィン・ゼータ | $\zeta(s) = \sum_{n=1}^\infty n^{-s}$（級数は$\operatorname{Re}(s) > 1$、極$s = 1$） | $\zeta_{\mathbb{F}_q[T]}(s) = \sum_{f \in \mathcal{M}_q}\mathrm{N}(f)^{-s} = \frac{1}{1 - q^{1 - s}}$（級数は$\operatorname{Re}(s) > 1$、$u = q^{-s}$） | アフィン側は無限遠因子を欠く |
 | 無限遠因子・完備化 | $\xi(s) = \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ | $\xi_{\mathbb{F}_q(T)}(s) = q^{-s}(1 - q^{-s})^{-1}\zeta_{\mathbb{F}_q[T]}(s)$ | 数体は整関数、関数体は有理型で$s \leftrightarrow 1 - s$対称 |
-| フォン・マンゴルト和 | $\psi(x) = \sum_{n \le x} \Lambda(n) \sim x$ | $\psi_q(n) = \sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f) = q^n$ | 関数体では主項が誤差ゼロで一致 |
+| フォン・マンゴルト和 | $\psi(x) = \sum_{n \le x} \Lambda(n) \sim x$（$x$以下の和） | $\psi_q(n) = \sum_{f \in \mathcal{M}_q(n)} \Lambda_q(f) = q^n$（次数ちょうど$n$の和） | 整数側は$x$以下、関数体側は次数ちょうど$n$で誤差ゼロ |
 | 素数分布の誤差 | RH $\iff \pi(x) = \operatorname{li}(x) + O(\sqrt{x}\log x)$ | $I_q(d) = \frac{q^d}{d} + O\!\left(\frac{q^{d/2}}{d}\right)$（絶対定数$2$） | 平方根誤差が関数体では無条件 |
 
 しかし、この対応表は「似ている点」だけでなく、両世界の構造的な違いをも照らし出す。本質的な相違は次の3点に集約される：
@@ -567,7 +577,7 @@ $$
 
 #### 2. 2次関数体のゼータ・数値例と後の展開
 
-続く後半（解析篇、[`[Art1924]`](../references/bibliography.md#bib-art1924)）でアルティンは、この2次関数体の整数環に付随するアフィン・ゼータ関数と2次指標の$L$関数を調べた。そこでアルティンは、変数$u = p^{-s}$を用いるとゼータ関数が有理関数に閉じることと関数等式を導き、<!--ref:frobenius-function-field#sec-35-3|§{n}.3-->[§35.3](#sec-35-3)<!--/ref-->で区別した無限遠素点を除いたための自明零点（$u = 1$または$-1$の生じる例）を除けば非自明零点がすべて$\operatorname{Re}(s) = \frac{1}{2}$上に乗るという2次関数体での類似を提示して、次数$3$または$4$・素数$p \le 7$の約40例で実際に非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことを数値的に確認している（[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1, pp. 38–41）。
+続く後半（解析篇、[`[Art1924]`](../references/bibliography.md#bib-art1924)）でアルティンは、この2次関数体の整数環に付随するアフィン・ゼータ関数と2次指標の$L$関数を調べた。そこでアルティンは、変数$u = p^{-s}$を用いるとゼータ関数が有理関数に閉じることと関数等式を導き、<!--ref:frobenius-function-field#sec-35-3|§{n}.3-->[§35.3](#sec-35-3)<!--/ref-->で区別した無限遠素点を除いたための自明零点（$u = 1$または$-1$の生じる例）を除いた2次関数体の非自明零点がすべて臨界線$\operatorname{Re}(s) = \frac{1}{2}$上に乗るかを問い、次数$3$または$4$・素数$p \le 7$の約40例で実際に非自明零点が$\operatorname{Re}(s) = \frac{1}{2}$上に並ぶことを数値的に確認した（アルティンは問題を提示して数値例で確かめたものの、刊行論文で予想を主張したとは言えないことが[`[Roq18]`](../references/bibliography.md#bib-roq18) §3.1 著者公開稿 pp. 38–42、とくに pp. 41–42 に明記されている）。
 
 その後、**ヘルムート・ハッセ**（Helmut Hasse）が楕円曲線（種数$g = 1$）に対して証明し、**アンドレ・ヴェイユ**（André Weil）が任意の種数$g$の滑らかな射影幾何学的既約曲線に対して証明を与えた。そして1969年に**セルゲイ・ステパノフ**（Sergei Stepanov）が有限素体上の超楕円曲線で同じ平方根オーダーの評価を初等的に得る道を開き（[`[Ste1969]`](../references/bibliography.md#bib-ste1969)）、その補助多項式の手法が<!--ch:stepanov-->[第41章](./ch41-stepanov-method-proof.md)<!--/ch-->で学ぶステパノフ法の出発点となったのである。
 :::
